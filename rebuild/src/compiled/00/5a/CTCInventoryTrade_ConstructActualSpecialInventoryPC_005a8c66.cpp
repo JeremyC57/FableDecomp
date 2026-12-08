@@ -1,7 +1,10 @@
 // CTCInventoryTrade::ConstructActualSpecialInventoryPC() -- builds the PC special-shop screen (barber / tattooist / title vendor): resets the trade lists, collects the hero's items the shop deals in (hair cards for a barber, valid tattoo cards for a tattooist), then creates the frame, position dummy, title, description viewport, parent list, description text, gold amount and coin sprite, fills the list with one buy entry per item (plus the sold-out specials), makes the parent list the open trade menu and registers its scroll / back / close clickables with the UI manager
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
 // Leaf: ?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005A8C66, 2135 bytes, plain `ret`. Frame-pointer size TU: optimize("y",off) + ("s",on).
-// Callees: map<CComponent*,CComponent*>::clear 0x0042ADE5 (ItemBuyLists), ResetTradeLists 0x0059D9AD, GetBuildingThing 0x005BC4C4,
+// Callees: map<CComponent*,CComponent*>::clear 0x0042ADE5 (ItemBuyLists), ResetInventoryTradeItems 0x0059D9AD, GetBuildingThing 0x005BC4C4,
 //   bitset::test 0x00410DE0 + CVectorMap::LowerBound 0x0040F020 / const 0x004365B0 (inline GetTC / PeekTC), InitialiseBuyableItems
 //   0x005A30A1, CTCInventoryBase::GetAllItems 0x005BF482, CTCShop::IsBarberShop 0x00772490 / IsTattooShop 0x00772510 / IsTitleShop
 //   0x00772590 / GetName 0x00772610, CTCInventoryItem::GetHairCardDef 0x005D9A10 / GetTattooCardDef 0x005D9AA0 (static `__fastcall`,
@@ -54,6 +57,7 @@
 #define FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
+#define FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29   // NFB3: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (0x0059D9AD)
 #include "engine/CTCInventoryTrade.h"
 #include "engine/CTCShop.h"
 #include "engine/CTCHeroStats.h"
@@ -81,7 +85,7 @@ using namespace NUISystem;
 void CTCInventoryTrade::ConstructActualSpecialInventoryPC()
 {
     ItemBuyLists.clear();
-    ResetTradeLists();
+    ResetInventoryTradeItems();
     std::vector<std::pair<long, long> > buyableItems;
     std::vector<std::pair<long, long> > allItems;
     CTCShop* pShop = 0;

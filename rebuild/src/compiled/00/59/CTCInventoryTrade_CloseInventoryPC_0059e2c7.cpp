@@ -1,11 +1,14 @@
 // CTCInventoryTrade::CloseInventoryPC() -- closes the PC trade screen: resets the trade lists, closes the base view, deletes the trade components and every UI component, clears the buy / sell maps, clears the UI manager's observers, action params, previous-selection stack and bastard child, restarts 3D scene rendering, restores the sound groups, plays the exit sound checks the weapons screen for sold wielded weapons and clears the open / initialised flags
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
 // Leaf: ?CloseInventoryPC@CTCInventoryTrade@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0059E2C7, plain `ret`. Frame-pointer size TU: optimize("y",off) + ("s",on).
 //   Identity: Ego_r.pdb / FableWin.pdb ?CloseInventoryPC@CTCInventoryTrade@@UAEXXZ; CTCInventoryTrade vtable 0x01253034 slot 87 (+0x15C) = 0x0059E2C7.
 // NF62 (2026-11-17, round 7): whole-row port onto the shared headers (the local CTCInventoryTrade / NInventory::CTCInventoryBase / CTCBase /
 //   CThing / NUISystem::CManager / CPlayerGui / CUserProfileManager / CMainGameComponent / CWorld models and the CComponentVector /
 //   CComponentPairMap / node-list / player-pointer stand-ins are gone). Callees, retail -> shared spelling:
-//   ResetTradeLists 0x0059D9AD; NInventory::CTCInventoryBase::CloseInventory 0x005BD597 (qualified;
+//   ResetInventoryTradeItems 0x0059D9AD; NInventory::CTCInventoryBase::CloseInventory 0x005BD597 (qualified;
 //   was the stand-in BaseCloseInventory); DeleteComponents 0x0059C8AE; vector<CComponent*>::erase 0x00485AA7; ItemsToBuy / ItemsToSell tree clear 0x005B1C18;
 //   NUISystem::CManager slots 6 ClearObservers / 29 ClearActionParams / 37 ClearBastardChild around the
 //   NUISystem::CList::GPreviousSelected (0x013B8A98) clear 0x004855A3; CIEngine slot 76 Enable3DSceneRendering / slot 56 CutscenePreload;
@@ -57,6 +60,7 @@
 #include "stlport/fable_containers.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
+#define FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29   // NFB3: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (0x0059D9AD)
 #include "engine/CTCInventoryTrade.h"
 #include "engine/CTCInventoryWeapons.h"
 #include "engine/NUISystem_CManager.h"
@@ -72,7 +76,7 @@
 
 void CTCInventoryTrade::CloseInventoryPC()
 {
-    ResetTradeLists();
+    ResetInventoryTradeItems();
     NInventory::CTCInventoryBase::CloseInventory();
     DeleteComponents();
     for (unsigned long i = 0; i < Components.size(); ++i)

@@ -1,0 +1,16 @@
+addr       parity           behav  name
+006b9d90   RELOCATION_MATCH PASS   GetDef<CFactionDef>
+007713c0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007713c0   WARN SHARED_HEADER_AVAILABLE CFactionDef (engine/CFactionDef.h)
+007713c0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007713c0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007713c0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007713c0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007713c0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+007713c0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007713c0   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+007713c0   RELOCATION_MATCH PASS   SetupFromDef
+
+WINS: 2
+  006b9d90 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z
+  007713c0 RELOCATION_MATCH CTCOpinionSource::SetupFromDef

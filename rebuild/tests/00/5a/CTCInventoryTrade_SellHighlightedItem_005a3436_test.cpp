@@ -78,7 +78,7 @@ struct CTCInventoryBase {
 };
 class CTCInventoryTrade : public CTCInventoryBase { public:
     long CategoryIdent;
-    void ResetTradeLists() { g_resetAt = ++g_order; }
+    void ResetInventoryTradeItems() { g_resetAt = ++g_order; }
     void InitialiseBuyableItems(CPairVector& items)
     {
         g_buyAt = ++g_order;
@@ -106,7 +106,7 @@ void CTCInventoryTrade::SellHighlightedItem()
             RemoveItem(item, 1);
         }
     }
-    ResetTradeLists();
+    ResetInventoryTradeItems();
     CPairVector buyable;
     InitialiseBuyableItems(buyable);
     InitialiseSellableItems();

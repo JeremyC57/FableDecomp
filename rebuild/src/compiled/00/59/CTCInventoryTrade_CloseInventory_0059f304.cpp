@@ -1,4 +1,7 @@
 // CTCInventoryTrade::CloseInventory() -- closes the console trade screen: returns the hero-info manager to the previous screen type, resets the trade lists, closes the base view, deletes every UI component, clears the buy / sell maps, clears the UI manager's observers, action params, previous-selection stack and bastard child, restarts 3D scene rendering, restores the sound groups, plays the exit sound, checks the weapons screen for sold wielded weapons and closes the menus
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
 // Leaf: ?CloseInventory@CTCInventoryTrade@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0059F304, 538 bytes, plain `ret`. Frame-pointer size TU: optimize("y",off) + ("s",on).
 //   Identity: Ego_r.pdb / FableWin.pdb ?CloseInventory@CTCInventoryTrade@@UAEXXZ; CTCInventoryTrade vtable 0x01253034 slot 31 (+0x7C) = 0x0059F304.
@@ -6,7 +9,7 @@
 //   CThing / NUISystem::CManager / CPlayerGui / CUserProfileManager / CMainGameComponent / CWorld models and the CComponentVector /
 //   CComponentPairMap / node-list / player-pointer stand-ins are gone). Callees, retail -> shared spelling:
 //   CPlayerGui::Get (PClass 0x013B8790) -> GetPHeroInfoScreensManager 0x00437CD0 -> NHeroInformationScreens::CManager::SelectScreenOfType
-//   0x0066E799 (PreviousScreenType +0x174); ResetTradeLists 0x0059D9AD; NInventory::CTCInventoryBase::CloseInventory 0x005BD597 (qualified;
+//   0x0066E799 (PreviousScreenType +0x174); ResetInventoryTradeItems 0x0059D9AD; NInventory::CTCInventoryBase::CloseInventory 0x005BD597 (qualified;
 //   was the stand-in BaseCloseInventory); vector<CComponent*>::erase 0x00485AA7; ItemsToBuy / ItemsToSell tree clear 0x005B1C18;
 //   NUISystem::CManager slots 6 ClearObservers / 29 ClearActionParams / 37 ClearBastardChild around the
 //   NUISystem::CList::GPreviousSelected (0x013B8A98) clear 0x004855A3; CIEngine slot 76 Enable3DSceneRendering / slot 56 CutscenePreload;
@@ -60,6 +63,7 @@
 #include "stlport/fable_containers.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
+#define FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29   // NFB3: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (0x0059D9AD)
 #include "engine/CTCInventoryTrade.h"
 #include "engine/CTCInventoryWeapons.h"
 #include "engine/NUISystem_CManager.h"
@@ -78,7 +82,7 @@
 void CTCInventoryTrade::CloseInventory()
 {
     CPlayerGui::Get().GetPHeroInfoScreensManager()->SelectScreenOfType(PreviousScreenType);
-    ResetTradeLists();
+    ResetInventoryTradeItems();
     NInventory::CTCInventoryBase::CloseInventory();
     for (unsigned long i = 0; i < Components.size(); ++i)
         delete Components[i];

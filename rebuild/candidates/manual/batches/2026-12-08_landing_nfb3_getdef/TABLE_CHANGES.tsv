@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??$GetDef@$$CBVCFactionDef@@@CGameDefinitionManager@@QBE_NJAAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	006b9d90	007713c0	the ported 0x007713C0 calls ??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z, 0x006B9D90's new self (this run); the CGameDefinitionManager / reference spelling is not a retail name (FableWin and Ego_r have no CGameDefinitionManager::GetDef)

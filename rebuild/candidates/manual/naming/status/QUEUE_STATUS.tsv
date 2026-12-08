@@ -11247,3 +11247,5 @@ line	tag	address	correct_symbol	status	other_spellings
 14384	acctB_b12a4	00ee8390	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	closed	
 14385	acctB_b12a4	0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	partial	?ResetTradeLists@CTCInventoryTrade@@QAEXXZ
 14386	acctB_b12b5	006b97e0	??0CFactionManager@@QAE@ABVCWorld@@@Z	closed	
+14388	PRIORITY t1b3	004379a0	?Run@T@@QAEXXZ	closed	
+14389	acctB_b12b6	006b9d90	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	open	??$GetDef@$$CBVCFactionDef@@@CGameDefinitionManager@@QBE_NJAAV?$CDefPointer@$$CBVCFactionDef@@@@@Z

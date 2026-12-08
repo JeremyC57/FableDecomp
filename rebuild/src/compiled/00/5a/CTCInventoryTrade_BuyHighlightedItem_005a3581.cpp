@@ -1,4 +1,7 @@
 // CTCInventoryTrade::BuyHighlightedItem() -- buy the highlighted item of the selected category: when the hero can pay the shop's price and the item's inventory can take it, the shop sells it, the hero pays, the item is added and the trade lists are rebuilt; the owned count is refreshed
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
 // Leaf: ?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005A3581, 435 bytes, plain `ret`. Frame-pointer size TU: optimize("y",off) + ("s",on).
 // Identity: Ego_r.pdb + FableWin.pdb ?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ.
@@ -6,7 +9,7 @@
 //   GetBuildingThing 0x005BC4C4, bitset::test 0x00410DE0 + LowerBound 0x0040F020 (the inline GetTC), CTCShop::GetCurrentSellPrice
 //   0x007743B0 / SellItem 0x00774730, GetMainPlayer 0x00449960, CPlayer::GetPControlledCreature 0x00487DC0,
 //   CTCInventoryItem::GetInventoryType 0x005D99D0, IsSpaceInInventoryForItem 0x005BF2ED, CTCHeroStats::AddMoney 0x0057B327, the virtual
-//   AddItemToInventory(long, long, bool, bool, long, bool), ResetTradeLists 0x0059D9AD, InitialiseBuyableItems 0x005A30A1,
+//   AddItemToInventory(long, long, bool, bool, long, bool), ResetInventoryTradeItems 0x0059D9AD, InitialiseBuyableItems 0x005A30A1,
 //   InitialiseSellableItems 0x0059D820, GetHighlightedItem 0x005BCAE3, ResetInventoryAnim 0x005BCD2D, SetNumberOfSelectedItemOwned
 //   0x005BE284, the CRT free thunk 0x00BFEA14 (the item vector's storage).
 // Name fix (agentNF89, q11164): moved off the row-local CThing / CPlayer / CPlayerManager / CMainGameComponent / CTCShop / CTCHeroStats
@@ -56,6 +59,7 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CThingPlayerCreature.h"
+#define FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29   // NFB3: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (0x0059D9AD)
 #include "engine/CTCInventoryTrade.h"
 #include "engine/CTCShop.h"
 #include "engine/CTCHeroStats.h"
@@ -84,7 +88,7 @@ void CTCInventoryTrade::BuyHighlightedItem()
                     shop->SellItem(item);
                     stats->AddMoney(-price, true);
                     inventory->AddItemToInventory(item, 1, false, true, price, false);
-                    ResetTradeLists();
+                    ResetInventoryTradeItems();
                     std::vector<std::pair<long, long> > buyable;
                     InitialiseBuyableItems(buyable);
                     InitialiseSellableItems();

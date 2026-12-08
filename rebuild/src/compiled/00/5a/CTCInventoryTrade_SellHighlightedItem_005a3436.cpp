@@ -1,10 +1,13 @@
 // CTCInventoryTrade::SellHighlightedItem() -- sell the highlighted item to the shop: the shop buys it at its current buy price, the hero is paid, the item leaves the inventory; then the trade lists are rebuilt
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
 // Leaf: ?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005A3436, 331 bytes; size TU with a frame pointer.
 // Callees: NInventory::CTCInventoryBase::GetSelectedCategory 0x005BCACE, NInventory::CCategory::GetItemInSlotWithIndex 0x005BC9B0 (the inline
 //   GetHighlightedItemIndex reads +0x24), GetBuildingThing 0x005BC4C4, std::bitset<274>::test 0x00410DE0 / the interface map LowerBound
 //   0x0040F020 (the inline GetTC), CTCShop::GetCurrentBuyPrice 0x007742C0 / BuyItem 0x00774D20, CPlayer::GetPControlledCreature 0x00487DC0,
-//   CTCHeroStats::AddMoney 0x0057B327, the virtual RemoveItemFromInventory (slot 79), ResetTradeLists 0x0059D9AD, InitialiseBuyableItems
+//   CTCHeroStats::AddMoney 0x0057B327, the virtual RemoveItemFromInventory (slot 79), ResetInventoryTradeItems 0x0059D9AD, InitialiseBuyableItems
 //   0x005A30A1, InitialiseSellableItems 0x0059D820, GetHighlightedItem 0x005BCAE3, ResetInventoryAnim 0x005BCD2D,
 //   SetNumberOfSelectedItemOwned 0x005BE284.
 // Name fix (agentNF91, q11199): the self name was already Ego_r.pdb + FableWin.pdb ?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ; the row moved
@@ -54,6 +57,7 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CThingPlayerCreature.h"
+#define FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29   // NFB3: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (0x0059D9AD)
 #include "engine/CTCInventoryTrade.h"
 #include "engine/CTCShop.h"
 #include "engine/CTCHeroStats.h"
@@ -80,7 +84,7 @@ void CTCInventoryTrade::SellHighlightedItem()
             RemoveItemFromInventory(item, 1);
         }
     }
-    ResetTradeLists();
+    ResetInventoryTradeItems();
     std::vector<std::pair<long, long> > buyable;
     InitialiseBuyableItems(buyable);
     InitialiseSellableItems();
