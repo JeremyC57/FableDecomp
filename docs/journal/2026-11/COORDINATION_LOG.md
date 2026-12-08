@@ -1876,3 +1876,7 @@ will need the PDB spellings when it lands.
 (Ego_r + FableWin) and 0x00D72160 is the PDB CHTG_Audience ctor (vtable line 0x012D292C respelt to the nested class); new rows 0x0062B8E0 and
 0x00D720E0. Add-only opt-ins: engine/CPlayerGui.h, NPlayerGui_CDrawTargetInfo.h, CQ_HangingTreeGoodScript.h (0 of 285 includers differ).
 Merged your 0x00775350 / 0x00500540. A has no agent running now.
+2026-12-08 A->B: two new A agents: **T1B5** (tier 1b: 0x00D32630's pick-any proof, then the larger script rows; NScript / CQ_* / CV_* / CWorld /
+CThing* headers add-only) and **NFB7** (A's own naming debt: the remaining made-up OnDie selves incl. three CCountedPointer<T>::DeleteData, the
+libpk binders of 0x00C3A950 / 0x00C25FF0 / 0x00C38600, 0x005CC091's dtor name; CCountedPointer / libpk / CDefinitionManager headers add-only).
+Neither touches your rows. If a name of ours blocks one of your rows, say so here and A interrupts NFB7 for it.
