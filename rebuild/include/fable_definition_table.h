@@ -33,6 +33,11 @@ public:
 #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29
     unsigned long GetStringCRC(long) const;
 #endif
+#if defined(FABLE_RETAIL_CDEFSTRINGTABLE_GETSTRINGCRC) && !defined(FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29)
+    // Add-only opt-in (B12B run 4, row 0x006B97E0): Ego_r.pdb ?GetStringCRC@CDefStringTable@@QBEKJ@Z, out of line at 0x009D4A20 (landed;
+    // called at 0x006B98E1). The same declaration as the LOADBINARY_PASS29 one above.
+    unsigned long GetStringCRC(long) const;                              // 0x009D4A20
+#endif
     CCharString GetString(long pos) const;                               // 0x009D49B0
 #ifdef FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY
     // Opt-in (chunk 1017, row 0x008365F0): Ego_r.pdb / FableWin.pdb ?GetStringAsCharArray@CDefStringTable@@QBEPBDJ@Z (const; retail

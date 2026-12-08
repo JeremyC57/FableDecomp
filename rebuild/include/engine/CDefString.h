@@ -124,6 +124,12 @@ public:
  // includes <string.h>.
  bool operator==(const char* text)const{return strcmp(GDefStringTable.GetStringAsCharArray(TablePos),text)==0;}
 #endif
+#if defined(FABLE_RETAIL_CDEFSTRING_GETCRC) && !(defined(FABLE_RETAIL_CDEFSTRING_TRANSFER) && defined(FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29))
+ // Add-only opt-in (B12B run 4, row 0x006B97E0 CFactionManager::CFactionManager): FableWin.pdb ?GetCRC@CDefString@@QBEKXZ (FableWin call
+ // 0x02442E8B), inline in retail (`push [def string] ; mov ecx,GDefStringTable ; call CDefStringTable::GetStringCRC 0x009D4A20` at
+ // 0x006B98D7). The same body as the TRANSFER / LOADBINARY_PASS29 copy below.
+ unsigned long GetCRC() const { return GDefStringTable.GetStringCRC(TablePos); }
+#endif
 #ifdef FABLE_RETAIL_CDEFSTRING_SETDEFAULTSTRING
  // Retail opt-in (chunk 1025, row 0x0062FE60 NUISystem::CUIDef::CUIDef): the PDB symbol in ghidra_out (function table)
  // ?SetDefaultString@CDefString@@QAEXABVCCharString@@@Z, out of line in retail at 0x009D5080. Declaration only.

@@ -1,3 +1,26 @@
+# 0x006B97E0 -- MATCHED, PICK-ANY CLEARED (B12B run 6): leaf RELOCATION_MATCH, every leaf-referenced copy EQ, vland strict PASS (41 grades)
+Run 6 (4 grades: g1-g4; ATTEMPTS.log):
+- _M_insert_overflow 0x006BAA90 (ours 258 v 240): + FABLE_STLP_OUTOFLINE_UNINIT_COPY + FABLE_STLP_OUTOFLINE_UNINIT_FILL_N +
+  FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL (existing defines; visible noinline __fastcall helper bodies = the landed owner's shape).
+  Leaf-neutral (g3 RELOCATION_MATCH); copies overflow 240 EQ, __uninitialized_copy 0x006B8DA0 / __uninitialized_fill_n 0x006B8DE0 /
+  __destroy_aux 0x004AD9E0 EQ (pk/pk2.py).
+- GetDef 0x006B9D90 (ours 116 v 108): the residue was not a null test (retail tests before the AddRef too) but the source handle's pointee
+  read once into esi (Assign) and the temporary's release re-testing it; retail re-reads [esp+8] after the Release and after the AddRef =
+  existing FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD (landed recipe of GetDef<CConfigOptionsDefaultsDef> 0x00410890, identical bytes).
+  Alone (g1/g2) it makes GetDef cheaper and VC7.1 then expands loop 1's site too (DIFFER 1486). With FableWin's own for-scope form on ALL
+  FOUR loops (g4) the per-site split returns: loop-1 GetDef called, loop-2 expanded, allied lower called, enemy lower expanded = RELOCATION_MATCH.
+  The old Inferred line (scope on 3 of 4 loops) is gone: the source now follows FableWin's loop form exactly.
+- Pick-any (pickany_g4.txt + pk/pk2.py on exp/g4.obj): GetDef 108 EQ, _M_insert_overflow 240 EQ, helpers EQ, DeleteData EQ, LowerBound EQ.
+  Remaining NEQ are NOT leaf-referenced, same four as run 5 (debt on landed owners): _Rb_global _M_increment 0x004292C0 / _M_decrement
+  0x004294E2, ??MCCharString 0x009E6530, less<CCharString>::operator() 0x0042AAB3.
+- vt PASS; addmatch payload.json / oracle.tsv rewritten; vland strict: RELOCATION_MATCH PASS, 1 WARN RELOC_NAME DeleteData -> 0x006BAA70
+  (landed label wrong; NAME_FIXES.tsv line, already queued by the coordinator).
+- Checks after the match: exp/g4.obj defines the same code symbols as final.obj (no new or lost COMDAT); the four hdr/ overlays have no
+  removed lines against today's repo headers. The old `// Inferred:` line (for-scope on 3 of 4 loops) is replaced by a `// Loop form:`
+  line: the source now uses FableWin's for macro on all four loops exactly as FableWin shows it, so the form is sourced, not inferred
+  (EXTRA_RULES 2026-11-12 covers unsourced wording only). Coordinator to confirm.
+- Header opt-ins: none new (hdr/ unchanged from run 4; the three helper defines and REREAD are existing repo defines).
+
 # 0x006B97E0 -- MATCHED (leaf RELOCATION_MATCH, vland strict PASS) -- PICK-ANY HOLD on _M_insert_overflow 0x006BAA90 (B12B run 5, 37 grades total)
 What made it match (symptom -> source form):
 - retail mov byte [ecx+0xd],al -> FABLE_RETAIL_CVECTORMAP_CTOR (Dirty(false)).

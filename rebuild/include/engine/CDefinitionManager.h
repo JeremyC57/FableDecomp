@@ -297,6 +297,23 @@ template <class T> inline bool CDefinitionManager::GetDef(long index, CDefPointe
     return false;
 }
 #endif
+#if defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_INLINE) && !defined(FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31) && !defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY)
+// Add-only opt-in (B12B run 4, row 0x006B97E0 CFactionManager::CFactionManager): the same plain-inline GetDef<T>(long, CDefPointer<const T>*)
+// body as above, under a name of its own for TUs outside the minimap. Retail 0x006B97E0 calls the out-of-line COMDAT
+// ??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z (0x006B9D90) at 0x006B9883 and expands
+// the same body at 0x006B9A62 (GetPDefFromGlobalIndex called in place): only a plain-inline body gives that per-site split.
+template <class T> inline bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
+{
+    if (index > 0) {
+        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+        if (def.Get()) {
+            out->SetDynamicCast(def);
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 // Original FableWin01ccd240 and native00513160: genuine global-index lookup.
 #if defined(_MSC_VER)
