@@ -1,0 +1,2 @@
+address	flag
+00d45dd0	vtgate2_preexisting: the object vtgate2 GATE2 BAD on ??_7CScriptThing@@6B@ (15 slot spellings v bindings, e.g. slot 70 SetToKillOnLevelUnload UAEX_N v bound QAEXH); the BAD list is identical to the landed 0x00D20A40 object (shared engine/CScriptThing.h v reloc_bindings), not this row. logs/VTGATE2.txt

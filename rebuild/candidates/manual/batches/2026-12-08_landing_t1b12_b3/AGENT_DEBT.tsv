@@ -1,0 +1,6 @@
+address	statement	evidence
+00d45dd0	the quest waits as `while (Game->IsQuestActive(name) != false)`	retail `test al,al; setne bl` after each IsQuestActive in the wait loops (0x00D46B30.., 0x00D47567.., 0x00D47C67.., 0x00D48160.., 0x00D4854D..); the plain test gives `mov bl,al` (v1, 14530 with the timer calls)
+00d45dd0	OpenDoor / SetThingPersistent on the secret bookcase (not GuildDoors) at the departure	retail 0x00D48AF0 / 0x00D48B02 pass [esp+0x38] = the SecretBookcase thing (built 0x00D45DFB); GuildDoors is [esp+0x2c] (SetThingAsUsable 0x00D46247 / 0x00D4925D)
+00d45dd0	the second FadeScreenOut as (0.0f, 0.5f, black)	retail 0x00D49104 `push 0x3f000000; push ebp` (ebp 0) v the first 0x00D48ADF `push ebp; push 0x3f000000`
+00d45dd0	the nag check `nagTimer.GetTime() == 0`	retail 0x00D48FCB `test eax,eax; jne` (not `<= 0`)
+00d45dd0	pick-any NEQ ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ 0x007E70E0 (not leaf-referenced, bound at HEAD; symeq to landed 0x00D6D670 / 0x00D8BCD0)	batches/b3/T3_PROPOSED.tsv, logs/PKPROOF.txt, logs/SYMEQ.txt

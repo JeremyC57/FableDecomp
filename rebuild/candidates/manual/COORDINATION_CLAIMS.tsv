@@ -2056,3 +2056,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB12nfb9b run nfb9b (NFB12: PRIORITY nfb9b, four CSymbolMap dtor binders onto UAE ~CSymbolMap)	naming	done	agent NFB12 handed back run nfb9b; coordinator lands it
 2026-12-08	A	NFB12nfb9b run nfb9b (NFB12: PRIORITY nfb9b, four CSymbolMap dtor binders onto UAE ~CSymbolMap)	naming	claimed	reverted before commit: post pk found a reach-only NEQ ??_GCManager@NAnimationEvents copy (67 v 65, at 0x006FD330) gained by 0x006FD400; back to NFB12
 2026-12-08	A	T1B12b3 batch b3 (T1B12: 0x00D45DD0 CQ_GuildTrainingScript::RunTutorials)	tier1b	done	agent T1B12 handed back batch b3; coordinator lands it
+2026-12-08	A	T1B12 tier 1b (PRIORITY t1b12: T1B12_ROWS.tsv, from 0x00F1CCE0)	tier1b	released	agent finished: b1-b3 landed; 3 held retries + 2 unattempted rows in pending/2026-12-08_t1b12_held
