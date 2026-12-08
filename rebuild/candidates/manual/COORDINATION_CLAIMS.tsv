@@ -2110,3 +2110,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB15 naming (PRIORITY nfb15: Q59-2 port 0x00616580 / 0x0075D8B0, then do-while oracle probe)	naming	released	agent finished: q592 landed; probe recorded in pending/2026-12-08_nfb15_probe (both do-while rows stay landed)
 2026-12-08	A	NFB16 naming (PRIORITY nfb16: erase pair, PKCTRRedblackTree family, long-key finds; brief BRIEF_NFB16.md)	naming	claimed	agent NFB16 in wt_BEH69; the Sal audio items moved to nfb6
 2026-12-08	A	DEF61 naming (PRIORITY def61: fill selves, rest of def58, CInventoryDef enum, OnCreate; brief BRIEF_DEF61.md)	naming	claimed	agent DEF61 in wt_T1B2; bq409 / invpc stay held for B
+2026-12-08	A	DEF61f run fill (DEF61, F60-4: four fill_ENavigatorType chains get their element types, 14 rows)	naming	done	agent DEF61 handed back run fill; coordinator lands it
