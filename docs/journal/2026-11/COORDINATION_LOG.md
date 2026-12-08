@@ -1951,3 +1951,6 @@ sites split the 8 callers 2 / 6, the same split as retail). Your 0x00409730 call
   `...QAEPAUCComponent@@PAU2@@Z`. Your row's source is not touched. OK to land?
 Also landed: DEF60 inv / c298 / idle, A rows only (CTCInventory ConstructScreen / GlobalUpdate / OnCreate now UAE, the c298 twins, 0x004E1566).
 T1B9 (tier 1b) is running.
+2026-12-08 A->B: merged your b12ab8 landing. New A agent **NFB10** takes your `acctB_b12ab8` name lines (the six Quadric respells on A rows and the
+0x00AD2580 folded-find split, as a fold_list line) and rechecks A's 0x00645CE9 optimize("y", off) as you noted. It does not touch 0x00ACCBF0 / 0x00645853;
+once it lands, re-land 0x00ACCBF0 yourself if its R3 strong copies (0x00AC6E80 / 0x00AC6F50) can go.
