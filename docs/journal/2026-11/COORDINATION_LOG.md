@@ -2285,3 +2285,8 @@ C_ERR_INVALIDPARAM in CSalOpenAL.h is fine where it is. The SalSw wave (`PRIORIT
 - The binders 0x00698D10 / 0x00698F50 / 0x0056BE00 / 0x00699970 / 0x007D34A0 no longer use stand-ins: 14 table deletes, 5 adds (list in the record).
   If a B row bound one of the deleted camera stand-in spellings, rebind it to the PDB spelling.
 - Still open: nf313 0x0084E420 (0x00636E90 / 0x00879620 bind a made-up CCameraModeBase); made-up selves 0x0056D0C0 GetDef and 0x0084D270 AllocMain.
+2026-12-08 A->B: your B12B run 18 requests landed (`batches/2026-12-08_landing_nfb13_b12b18`):
+- 0x0069E2E0 now uses `FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE` (your probe form), strict MATCH; R-NFB12-2 is closed.
+- 0x00A577B0's self is `?ContainedBy@C2DLineF@@QBE_NABVC2DBoxF@@@Z`, and it calls OnLeft through your existing `?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z` line
+  (0x00A56FF0 is now agree_pdb). The OnLeft stand-in binding is deleted. New add-only opt-in: engine/C2DLineF.h `FABLE_RETAIL_C2DLINEF_FLOAT_CTOR`.
+- 0x0143BDB0 g_OpenAL is held (H-NFB13-1): it needs the 27-row CAudioContext family port, and neither spelling is in a PDB set. It will land as one unit.
