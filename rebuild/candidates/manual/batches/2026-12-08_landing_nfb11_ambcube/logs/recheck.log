@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c36430   WARN RELOC_NAME: ?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z -> 00c461e0 labelled 'CMatrix::InterpolateViewport'
+00c36430   RELOCATION_MATCH PASS   InitParticleMorphs
+
+WINS: 1
+  00c36430 RELOCATION_MATCH CActionSummonerLightningAttackTarget::?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXABVC3DVector@@@Z

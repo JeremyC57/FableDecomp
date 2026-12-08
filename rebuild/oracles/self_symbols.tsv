@@ -23601,7 +23601,7 @@ address	symbol	status	leaf_given
 00c362f0	?AllocateForAll@CResourceWorld@@QAEXXZ	RELOCATION_MATCH	AllocateForAll
 00c36340	?OnActivate@CActivator_00c36340@@QAEXXZ	RELOCATION_MATCH	OnActivate_00c36340
 00c36390	?OnActivate@CActivator_00c36390@@QAEXXZ	RELOCATION_MATCH	OnActivate_00c36390
-00c36430	?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXJ@Z	RELOCATION_MATCH	InitParticleMorphs
+00c36430	?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXABVC3DVector@@@Z
 00c36480	_Forward	RELOCATION_MATCH	OnActivate
 00c36490	_Forward	RELOCATION_MATCH	SteeringAgentList_Constructor
 00c364a0	??0CResourceMapOwner_00c364a0@@QAE@PAUCOwner_00c364a0@@JJJMJJ@Z	RELOCATION_MATCH	PropertyContainerObject_Construct

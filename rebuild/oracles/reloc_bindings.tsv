@@ -5334,7 +5334,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CVtable_012b50e4@@6B@	012b50e4	00c362d0
 ??_7CParam_012b50d4@@6B@	012b50d4	00c36340
 ??_7CParam_012b50dc@@6B@	012b50dc	00c36390
-?Init@CParticleMorphs@@QAEXJPAX@Z	00c461e0	00c36430
 ?OnActivate@CActionSummonerLightningAttackTarget@@QAEXXZ	00c36340	00c36430
 ??0CNode_00c364a0@@QAE@J@Z	00c194f0	00c364a0
 ??0CPair_00c364a0@@QAE@MM@Z	00c1bd20	00c364a0
@@ -21400,7 +21399,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ??1CVtable_012b3a9c@@QAE@XZ	00c23fe0	00c22520
 ??1CVtable_012b3aa4@@QAE@XZ	00c24240	00c22520
 ?GetGroup@CSoundPlayParameters@@QBEGXZ	00c1bab0	00c27d80
-?Init@CAmbientCube@@QAEXJPAX@Z	00c461e0	00c36430
 ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	00c12940	00c12cd0
 ?StdcallForward_00c3cde0@@YGXPAX@Z	00c36090	00c27a60
 ?Update@CAmbientEmitter@@QAEXXZ	00c44e80	00c36230
@@ -42142,3 +42140,4 @@ _fprintf	00bfedf4	00a15890
 ??$sort@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z	008298f0	00828710
 ?DeleteData@?$CCountedPointer@VCRegionConnectionNode@@@@SIXPAX@Z	00829160	00828710
 ?reserve@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@2@@std@@QAEXI@Z	008292d0	00828710
+?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	00c461e0	00c36430

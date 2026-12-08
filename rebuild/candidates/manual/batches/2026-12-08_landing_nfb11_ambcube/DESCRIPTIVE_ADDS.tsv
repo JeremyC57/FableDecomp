@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c461e0	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	best-evidence:behaviour	descriptive (account B, B12B run 11): body reads a C3DVector& and a float time, trilinearly lerps the eight apex distances and sets the ramped level (CRampedParam::SetTarget 0x00C0B570); no name in Ego_r / FableWin / Ego_d carved / FSE manifest / engine_api / thirdparty / sdk (NFB11 ambcube search); was bound ?Init@CAmbientCube@@QAEXJPAX@Z / ?Init@CParticleMorphs@@QAEXJPAX@Z

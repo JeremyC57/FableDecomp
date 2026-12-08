@@ -20,6 +20,11 @@ public:
     CAmbientCube(float size);
     void SetCentre(const C3DVector& centre);
     void InterpolateLevel(const C3DVector& factors,float time);
+#ifdef FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL
+    // Opt-in (NFB11 run ambcube, row 0x00C36430): retail 0x00C36430 calls 0x00C45980 with this = &cube (+0x4C) and one float (`push ecx;
+    // fstp [esp]`), bound as ?UpdateLevel@CAmbientCube@@QAEXM@Z (reloc_bindings; descriptive, vendor naming V2).
+    void UpdateLevel(float dt);                                          // 0x00C45980
+#endif
 };
 
 

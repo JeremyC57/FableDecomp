@@ -583,7 +583,7 @@ address	set	witnessed_by_other_row	symbol
 004ab810	fablewin	n	??$Transfer@N@CPersistContext@@QAEXPBDAAN@Z
 004ab840	fablewin	y	??$GetDef@VCThingBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBuildingDef@@@@@Z
 004acab0	fablewin	n	??$GetTC@VCTCRegionDisplay@@@CThing@@QAE_NPAPAVCTCRegionDisplay@@@Z
-004ad220	fablewin	n	?push_back@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAEXABQAVCThingBuilding@@@Z
+004ad220	fablewin	y	?push_back@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAEXABQAVCThingBuilding@@@Z
 004ad810	fablewin	n	??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
 004adaa0	fablewin	n	?clear@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEXXZ
 004add30	fablewin	y	??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z
@@ -1404,7 +1404,7 @@ address	set	witnessed_by_other_row	symbol
 005129c0	fablewin	n	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatLevel3@@VCOldFileFormatLevel2@@@@SIJJJ@Z
 005136b0	fablewin	y	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z
 00514210	fablewin	n	??4?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z
-005143e0	fablewin	n	?size@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ
+005143e0	fablewin	y	?size@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ
 00514e20	fablewin	y	??0?$CArray@E@@QAE@I@Z
 005155f0	fablewin	n	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ
 00515620	fablewin	n	??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
@@ -1423,7 +1423,6 @@ address	set	witnessed_by_other_row	symbol
 005199e0	fablewin	n	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z
 00519fa0	fablewin	y	??$sort_heap@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z
 0051adf0	fablewin	n	?GetMaxSize@?$CReplaceSerialise@VCFileFormatMapHeader@@VCOldFileFormatMapHeader8@@@@SIJJJ@Z
-0051b6e0	fablewin	n	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ
 0051b720	fablewin	n	??1?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE@XZ
 0051c760	fablewin	n	??_GCNavigationLayerUpdate@CNavigationAreaUpdate@@QAEPAXI@Z
 0051c800	fablewin	n	?push_back@?$CArray@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@@QAEXABUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@Z
@@ -2848,8 +2847,8 @@ address	set	witnessed_by_other_row	symbol
 00826e50	fablewin	y	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@Z
 00827470	fablewin	n	??_GCCachedVolumes@@QAEPAXI@Z
 00827880	egod	n	??_GCMap@@W3AEPAXI@Z
-00829160	fablewin	n	?DeleteData@?$CCountedPointer@VCRegionConnectionNode@@@@SIXPAX@Z
-008292d0	fablewin	n	?reserve@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@2@@std@@QAEXI@Z
+00829160	fablewin	y	?DeleteData@?$CCountedPointer@VCRegionConnectionNode@@@@SIXPAX@Z
+008292d0	fablewin	y	?reserve@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@2@@std@@QAEXI@Z
 00829430	fablewin	y	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z
 00829760	fablewin	n	?Insert@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QAEXABJABV?$CCountedPointer@VCRegionConnectionNode@@@@@Z
 0082c370	fablewin	n	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z
