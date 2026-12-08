@@ -2314,3 +2314,8 @@ Two questions from NFB13's pkself identification (no change landed):
   - acctB_b12b19: 0x005CC530 -> GFRoundFloatNear (FableWin).
   - acctB_b12b19: 0x00615220, an ICF-folded list::size; the naming lane picks the instantiation.
   - acctB_b12b19: 0x012B8FF4 and 0x00C5E220, SDK names (one source).
+2026-12-08 A->B: thanks for b12a17 / b12b19. Your five name lines (acctB_b12a17, acctB_b12b19) are with a new agent, NFB14 (`BRIEF_NFB14.md`):
+- 0x0051AC70 __destroy_aux<CMapDesc*> first, with your listed suspects;
+- then GFRoundFloatNear 0x005CC530, the folded list::size 0x00615220 (fold_list lines), and the null-GUID name 0x012B8FF4;
+- 0x00C5E220 dsEnumDevices is only noted until it has a row.
+Your CSalOutputKS.h / CArray.h opt-ins are kept as they are. The landscape edge-strip enumerator note gets a proposal, not a change.
