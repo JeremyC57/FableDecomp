@@ -1983,7 +1983,7 @@ address	set	witnessed_by_other_row	symbol
 0069dd90	fablewin	n	?IsZTargeting@CStringAndCageBase@NCameraModes@@MBE_NXZ
 0069dda0	fablewin	n	?IsAutoGoBehind@CStringAndCageBase@NCameraModes@@MBE_NXZ
 0069dde0	fablewin	n	?IsDriftToMaxStringLength@CStringAndCageBase@NCameraModes@@MBE_NXZ
-0069dea0	fablewin	n	?GetModeType@CStringAndCage@NCameraModes@@UBE?AW4EMode@2@XZ
+0069dea0	fablewin	y	?GetModeType@CStringAndCage@NCameraModes@@UBE?AW4EMode@2@XZ
 0069df40	fablewin	n	?OnDieLeaf@CFixedDolly@NCameraModes@@UAEXXZ
 0069df80	fablewin	y	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
 0069dfd0	fablewin	y	?GetModeType@CTrack@NCameraModes@@UBE?AW4EMode@2@XZ

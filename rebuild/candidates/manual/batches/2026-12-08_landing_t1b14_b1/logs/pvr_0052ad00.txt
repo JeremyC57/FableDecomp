@@ -1,0 +1,30 @@
+pk_all:       2 EQ_AMBIG       4 NEQ      28 NOADDR 
+pvr: EQ 0 NEQ 3
+  NEQ 004cc220 5 ??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ [not referenced by the leaf]
+     47197c36fc00 insns=1 0052ad00.obj
+     nosym        insns=0 00d321c0.obj
+     nosym        insns=0 00d32630.obj
+     nosym        insns=0 00d62480.obj
+     nosym        insns=0 00d647f0.obj
+     nosym        insns=0 00d6d670.obj
+     nosym        insns=0 00d8bcd0.obj
+  NEQ 006a5d50 33 ??1CThingPhysical@@UAE@XZ [not referenced by the leaf]
+     e488f067d01b insns=9 0052ad00.obj
+     nosym        insns=0 00d321c0.obj
+     nosym        insns=0 00d32630.obj
+     nosym        insns=0 00d62480.obj
+     nosym        insns=0 00d647f0.obj
+     nosym        insns=0 00d6d670.obj
+     nosym        insns=0 00d8bcd0.obj
+  NEQ 00838a00 44 ??1CThingGameObject@@UAE@XZ [not referenced by the leaf]
+     6fc5085c32ad insns=11 0052ad00.obj
+     nosym        insns=0 00d321c0.obj
+     nosym        insns=0 00d32630.obj
+     nosym        insns=0 00d62480.obj
+     nosym        insns=0 00d647f0.obj
+     nosym        insns=0 00d6d670.obj
+     nosym        insns=0 00d8bcd0.obj
+  pk NEQ 004cc220	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ
+  pk NEQ 006a5d50	??1CThingPhysical@@UAE@XZ
+  pk NEQ 00838a00	??1CThingGameObject@@UAE@XZ
+  pk NEQ 005298c0	??_GCThingGameObject@@UAEPAXI@Z

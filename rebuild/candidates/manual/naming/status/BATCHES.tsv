@@ -60,7 +60,6 @@ T1	standin_alias	CTCInventoryExperience	2	2	engine/CTCInventoryExperience.h	0056
 T1	standin_alias	CTCTargetingPlayer	2	1	engine/CTCTargetingPlayer.h	013baf20 013baf21
 T1	standin_alias	GFSerialiseMapBinaryOut	2	2		004314c8 00475a51
 T1	standin_alias	AttackParticleAndEndPoints	1	1	engine/AttackParticleAndEndPoints.h	00769040
-T1	standin_alias	C2DLineF	1	1	engine/C2DLineF.h	00a56ff0
 T1	standin_alias	C3DAnimation2	1	2	engine/C3DAnimation2.h	00a555c0
 T1	standin_alias	C3DAnimationStats	1	1	engine/C3DAnimationStats.h	00a50bf0
 T1	standin_alias	CACompressor	1	1	engine/CACompressor.h	0129b424
@@ -824,7 +823,6 @@ T3	standin_alias	CTCInventoryTrade	2	2	engine/CTCInventoryTrade.h	0042d437 0042d
 T3	standin_alias	CTCPhysicsBase	2	2	engine/CTCPhysicsBase.h	006af790 006afcb0
 T3	standin_alias	CThingCreatureBase	2	2	engine/CThingCreatureBase.h	00661e80 00662030
 T3	standin_alias	CVirtualKeyboard	2	2	engine/CVirtualKeyboard.h	00851890 00851920
-T3	standin_alias	C2DLineF	1	1	engine/C2DLineF.h	00a577b0
 T3	standin_alias	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf800
 T3	standin_alias	C3DAnimationBlendState	1	1	engine/C3DAnimationBlendState.h	00710600
 T3	standin_alias	C3DAnimationSequenceData	1	1	engine/C3DAnimationSequenceData.h	00a4cd70

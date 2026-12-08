@@ -1,0 +1,8 @@
+47197c36fc00 insns=1 0052ad00.obj
+47197c36fc00 insns=1 create.obj
+e488f067d01b insns=9 0052ad00.obj
+e488f067d01b insns=9 create.obj
+6fc5085c32ad insns=11 0052ad00.obj
+6fc5085c32ad insns=11 create.obj
+2c32b7dd33ef insns=18 0052ad00.obj
+2c32b7dd33ef insns=18 create.obj

@@ -58638,3 +58638,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f1cce0	NScript::CQ_ArenaScript::CrowdChecker	NScript::CQ_ArenaScript	unknown	undefined	0		0			discovered	function_partition							
 00ce1c90	NScript::CHeroBoastsScript::ControlNewBoast	NScript::CHeroBoastsScript	unknown	undefined	0		0			discovered	function_partition							
 00d45dd0	NScript::CQ_GuildTrainingScript::RunTutorials	NScript::CQ_GuildTrainingScript	unknown	undefined	0		0			discovered	function_partition							
+0052ad00	CThingMarker::Alloc	CThingMarker	unknown	undefined	0		0			discovered	function_partition							

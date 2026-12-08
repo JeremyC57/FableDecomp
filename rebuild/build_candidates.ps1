@@ -412715,6 +412715,13 @@ $catalog = @(
         TestSource = '00/a5/C2DLineF_Intersects2D_00a57030_test.cpp'
         PassPattern = '00a57030_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0052ad00'
+        Module = 'CThingMarker'
+        Source = '00/52/CThingMarker_Alloc_0052ad00.cpp'
+        TestSource = '00/52/CThingMarker_Alloc_0052ad00_test.cpp'
+        PassPattern = '0052ad00_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

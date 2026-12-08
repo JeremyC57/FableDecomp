@@ -1,0 +1,2 @@
+none: no header changed (Alloc is declared in engine/CThingMarker.h under FABLE_RETAIL_CTHINGMARKER at HEAD; overlay $A/HEADERS empty).
+ppcheck same 0052ad00.cpp / 0052ad00_test.cpp against $W and the main checkout (logs/PPCHECK.txt).

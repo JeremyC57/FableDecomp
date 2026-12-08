@@ -29647,3 +29647,4 @@ address	symbol	status	leaf_given
 00c2d0a0	??_GCEventScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventScript@@UAEPAXI@Z
 00a90860	?Sizeof@C3DPrimitive2@@QBEKXZ	RELOCATION_MATCH	?Sizeof@C3DPrimitive2@@QBEKXZ
 0069e2e0	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ
+0052ad00	?Alloc@CThingMarker@@SIPAVCClass@@XZ	RELOCATION_MATCH	?Alloc@CThingMarker@@SIPAVCClass@@XZ

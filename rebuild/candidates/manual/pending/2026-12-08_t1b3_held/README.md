@@ -17,3 +17,6 @@ Re-held without an attempt: 0x0052AD00 (needs the full CThing virtual model: a v
 Coordinator: queued under `PRIORITY t1b3`. Proposed bindings (GUsePCProjectileWeaponThirdPersonAimingMode, GDummyBool, the GetAllThings
 instance) are not applied: no landed row needs them yet. The CThing.h virtual model question goes to RULINGS (shared header with a very large
 includer set).
+
+## Landed later
+- 0x0052AD00 CThingMarker::Alloc landed 2026-12-08 (`batches/2026-12-08_landing_t1b14_b1`, agent T1B14).
