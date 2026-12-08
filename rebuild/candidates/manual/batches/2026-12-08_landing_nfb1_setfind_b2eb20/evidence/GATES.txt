@@ -1,0 +1,5 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+00b2eb20 new:       9 NOADDR  head:       1 EQ       8 NOADDR 
+  GAINED 00b2eb20 ??$_M_find@K@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@ABEPAU?$_Rb_tree_node@J@1@ABK@Z
+00b2d9f0 new:       5 EQ      45 NOADDR  head:       5 EQ      45 NOADDR 
+  GAINED 00b2d9f0 ??$find@K@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABK@Z

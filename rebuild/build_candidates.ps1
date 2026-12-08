@@ -12,6 +12,10 @@ $vcRoot = 'D:\Tools\vc71'
 # (~11 retail objects RTM 3077 cannot reproduce) compile with this cl.exe; headers/libs stay
 # RTM. Override with $env:VC71_QFE. See docs/pipeline/QFE4035_COMPILER_GATE.md.
 $vcQfeRoot = if ($env:VC71_QFE) { $env:VC71_QFE } else { 'D:\Tools\vc71-qfe4035' }
+# Genuine VS .NET 2003 toolset. Entries tagged Compiler='rtm-vs2003' (rows built on VC7.1's own Dinkumware headers: libpk) compile,
+# test and link with its include + lib (SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1). D:\Tools\vc71 is that install, so
+# the default is $vcRoot; override with $env:FABLE_VC71_VS2003 (verify_and_land.py reads the same variable).
+$vcVs2003Root = if ($env:FABLE_VC71_VS2003) { $env:FABLE_VC71_VS2003 } else { $vcRoot }
 $sourceRoot = Join-Path $rebuildRoot 'src\compiled'
 $outDir = Join-Path $rebuildRoot "build\candidates-$Configuration"
 $reportDir = Join-Path $rebuildRoot 'compile-gate'
@@ -63337,9 +63341,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c28fa0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/c2/global_fillENavigatorTypeENavigatorType_00c28fa0.cpp'
         TestSource = '00/c2/global_fillENavigatorTypeENavigatorType_00c28fa0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr'
         PassPattern = 'FILL_OK'
     }
     [pscustomobject]@{
@@ -287424,9 +287429,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c29340'
-        Module = '_global'
+        Module = 'std'
         Source = '00/c2/global_UninitCopyDword00c29340_00c29340.cpp'
         TestSource = '00/c2/global_UninitCopyDword00c29340_00c29340_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c29340_TEST PASS'
     }
     [pscustomobject]@{
@@ -305920,7 +305927,8 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/c2/stdvector_Xlen_00c28dc0.cpp'
         TestSource = '00/c2/stdvector_Xlen_00c28dc0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c28dc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -307754,7 +307762,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5afc0'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_ApplyFilter_00c5afc0.cpp'
         TestSource = '00/c5/CSoftwareVoice_ApplyFilter_00c5afc0_test.cpp'
         PassPattern = '00c5afc0_TEST PASS'
@@ -309561,14 +309569,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6b8c0'
-        Module = 'CStateVariableFilter'
+        Module = 'CSalSwFilter'
         Source = '00/c6/CStateVariableFilter_FilterRamped_00c6b8c0.cpp'
         TestSource = '00/c6/CStateVariableFilter_FilterRamped_00c6b8c0_test.cpp'
         PassPattern = '00c6b8c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c6bae0'
-        Module = 'CStateVariableFilter'
+        Module = 'CSalSwFilter'
         Source = '00/c6/CStateVariableFilter_Filter_00c6bae0.cpp'
         TestSource = '00/c6/CStateVariableFilter_Filter_00c6bae0_test.cpp'
         PassPattern = '00c6bae0_TEST PASS'
@@ -313477,6 +313485,8 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/c2/stdvector_Ufill_00c29840.cpp'
         TestSource = '00/c2/stdvector_Ufill_00c29840_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c29840_TEST PASS'
     }
     [pscustomobject]@{
@@ -368473,7 +368483,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6b7c0'
-        Module = 'CStateVariableFilter'
+        Module = 'CSalSwFilter'
         Source = '00/c6/CStateVariableFilter_FilterRampedWithGain_00c6b7c0.cpp'
         TestSource = '00/c6/CStateVariableFilter_FilterRampedWithGain_00c6b7c0_test.cpp'
         PassPattern = '00c6b7c0_TEST PASS'
@@ -378047,7 +378057,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01213450_01213450.cpp'
         TestSource = '01/21/global_Unwind01213450_01213450_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01213450_TEST PASS'
     }
     [pscustomobject]@{
@@ -378055,7 +378066,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01213459_01213459.cpp'
         TestSource = '01/21/global_Unwind01213459_01213459_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01213459_TEST PASS'
     }
     [pscustomobject]@{
@@ -398084,7 +398096,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6b9d0'
-        Module = 'CStateVariableFilter'
+        Module = 'CSalSwFilter'
         Source = '00/c6/CStateVariableFilter_FilterWithGain_00c6b9d0.cpp'
         TestSource = '00/c6/CStateVariableFilter_FilterWithGain_00c6b9d0_test.cpp'
         PassPattern = '00c6b9d0_TEST PASS'
@@ -412305,12 +412317,28 @@ try {
             $entry.CompilerFlags -split '\s+'
         } else { @('/O2','/Oy','/W3') }
         # Entries tagged Compiler='qfe4035' need the 13.10.4035 backend to reproduce their bytes.
-        $entryCompilerRoot = if ($entry.PSObject.Properties['Compiler'] -and $entry.Compiler -eq 'qfe4035') {
+        $entryCompiler = if ($entry.PSObject.Properties['Compiler']) { $entry.Compiler } else { '' }
+        $entryCompilerRoot = if ($entryCompiler -eq 'qfe4035') {
             if (-not (Test-Path -LiteralPath (Join-Path $vcQfeRoot 'bin\cl.exe'))) {
                 throw "Entry $($entry.Address) needs the QFE-4035 toolset but $vcQfeRoot\bin\cl.exe is missing (see docs/pipeline/QFE4035_COMPILER_GATE.md)"
             }
             $vcQfeRoot
+        } elseif ($entryCompiler -eq 'rtm-vs2003') {
+            if (-not (Test-Path -LiteralPath (Join-Path $vcVs2003Root 'bin\cl.exe')) -or -not (Test-Path -LiteralPath (Join-Path $vcVs2003Root 'include\vector'))) {
+                throw "Entry $($entry.Address) needs the VS 2003 toolset but $vcVs2003Root has no bin\cl.exe or include\vector (set FABLE_VC71_VS2003)"
+            }
+            $vcVs2003Root
+        } elseif ($entryCompiler) {
+            throw "Entry $($entry.Address) has an unknown Compiler '$entryCompiler' (known: qfe4035, rtm-vs2003)"
         } else { $vcRoot }
+        # rtm-vs2003 swaps the include set and puts its lib first for this entry's compile, test compile and link (QFE keeps RTM's);
+        # restored after the test run.
+        $entryInclude = $env:INCLUDE
+        $entryLib = $env:LIB
+        if ($entryCompiler -eq 'rtm-vs2003') {
+            $env:INCLUDE = "$(Join-Path $vcVs2003Root 'include');$(Join-Path $rebuildRoot 'include');$(Join-Path $rebuildRoot 'tests')"
+            $env:LIB = "$(Join-Path $vcVs2003Root 'lib');$entryLib"
+        }
         # Row objects define use_ansi.h's guard: no lane /DEFAULTLIB:"libcp" (retail was /MD). Same rule as verify_and_land.py
         # row_defines(): not for a /MD or /MT entry, and never for the test compile below (tests link libcp).
         $rowDefines = if ($entryFlags | Where-Object { $_ -in @('/MD','/MDd','/MT','/MTd') }) { @() } else { @('/D_USE_ANSI_CPP') }
@@ -412350,6 +412378,8 @@ try {
         }
         $runOutput = & $testExe 2>&1
         $runExit = $LASTEXITCODE
+        $env:INCLUDE = $entryInclude
+        $env:LIB = $entryLib
         $runOutput | Set-Content -LiteralPath $testRunLog -Encoding UTF8
         $behaviorPassed = $runExit -eq 0 -and ($runOutput -match $entry.PassPattern)
         $results += [pscustomobject]@{

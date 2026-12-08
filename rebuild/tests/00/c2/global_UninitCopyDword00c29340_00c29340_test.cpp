@@ -1,34 +1,24 @@
-// Behaviour test for 0x00C29340 UninitCopy_Dword_00c29340: Dinkumware-style _Uninit_copy through an allocator's construct.
+// Behaviour test for std::_Uninit_copy<CHandleInfo*, CHandleInfo*, allocator<CHandleInfo> > @ 0x00C29340 on the genuine VS .NET 2003
+// <memory>: [_First, _Last) is constructed at _Dest through the allocator and the advanced _Dest comes back; an empty range copies nothing.
 #include <cstdio>
-#include <new>
+#define FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE
+#include "libpk/PKCHandleBasedMemoryPool.h"
 
-struct STag { };
-struct SDword { unsigned long m_value; };
-static int g_constructs = 0;
-struct SAllocator {
-    void construct(SDword* p, const SDword& v) { new (p) SDword(v); ++g_constructs; }
-};
-
-static SDword* UninitCopy(const SDword* first, const SDword* last, SDword* dest, SAllocator& al, STag)
-{
-    for (; first != last; ++dest, ++first)
-        al.construct(dest, *first);
-    return dest;
-}
+typedef PKCHandleBasedMemoryPool::CHandleInfo Handle;
+Handle::CHandleInfo() : NextUnusedHandle(-1) { }
 
 int main()
 {
-    SDword src[3];
-    SDword dst[4];
-    for (int i = 0; i < 3; ++i) { src[i].m_value = 0xA0u + i; }
-    dst[3].m_value = 0x55u;
-    SAllocator al;
-    STag tag;
-    SDword* r = UninitCopy(src, src + 3, dst, al, tag);
-    bool ok = r == dst + 3 && g_constructs == 3 && dst[3].m_value == 0x55u;
+    Handle src[3];
+    Handle dst[4];
+    for (int i = 0; i < 3; ++i) src[i].NextUnusedHandle = 0xA0 + i;
+    dst[3].NextUnusedHandle = 0x55;
+    std::allocator<Handle> al;
+    Handle* r = std::_Uninit_copy(src, src + 3, dst, al, std::_Nonscalar_ptr_iterator_tag());
+    bool ok = r == dst + 3 && dst[3].NextUnusedHandle == 0x55;
     for (int k = 0; k < 3; ++k)
-        if (dst[k].m_value != 0xA0u + k) ok = false;
-    if (UninitCopy(src + 1, src + 1, dst, al, tag) != dst || g_constructs != 3) ok = false;
+        if (dst[k].NextUnusedHandle != 0xA0 + k) ok = false;
+    if (std::_Uninit_copy(src + 1, src + 1, dst, al, std::_Nonscalar_ptr_iterator_tag()) != dst) ok = false;
     if (!ok) { std::printf("00c29340_TEST FAIL\n"); return 1; }
     std::printf("00c29340_TEST PASS\n");
     return 0;

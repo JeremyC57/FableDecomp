@@ -1,0 +1,2 @@
+## B object 0x00C5B7C0 (pending/2026-12-01_wfm1_matches row, stock flags, lane default), NFB1 salsw_filter selves simulated (--addrs)
+EQ	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z

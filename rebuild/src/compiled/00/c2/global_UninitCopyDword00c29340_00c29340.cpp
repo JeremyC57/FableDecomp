@@ -1,32 +1,25 @@
-// _global::UninitCopy_Dword_00c29340(const SDword_00c29340* first, const SDword_00c29340* last, SDword_00c29340* dest, SAllocator_00c29340& al, SNonscalarPtrTag_00c29340) -- Dinkumware-style _Uninit_copy over 4-byte elements: construct [first, last) into raw storage at dest through the allocator, return the advanced dest
-// Leaf: UninitCopy_Dword_00c29340
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C29340, length 38 bytes, `ret 0Ch`.
-// Callers: the forwarding wrapper 0x00C294F0 (`ret 8`: pushes its second stack argument twice -- the allocator
-//   reference and the uninitialised empty tag slot -- then the destination; first/last pass through ecx/edx, i.e. the
-//   `_Uninitialized_copy(first, last, dest, al)` -> `_Uninit_copy(..., _Ptr_cat(first, dest))` front end), the
-//   vector insert-range helpers 0x00C295B0 / 0x00C298D0 and their catch funclet 0x00C29A3C.
-// Identity: this TU is the EH-enabled Dinkumware vector code of 0x00C29xxx (vector<float> / vector<unsigned long>
-//   `_Ufill`, catch funclets); the catalog label `_Uninit_copy<_Vector_const_iterator<..unsigned int..>, ...>` is a
-//   propagated VC8 name but the shape is the Dinkumware `_Uninit_copy(first, last, dest, _Alloc&,
-//   _Nonscalar_ptr_iterator_tag)`: three stack arguments (dest, the allocator reference, the 1-byte tag by value)
-//   = `ret 0Ch`. The try/catch around the construct loop is dropped by VC7.1 because nothing in it can throw.
-// Shape: the same body as the STLport __uninitialized_copy 0x0082C420 -- empty-range test first, placement-new null
-//   test on dest, one dword copy through esi, both pointers stepped by 4, dest returned in eax.
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+// std::_Uninit_copy(CHandleInfo* _First, CHandleInfo* _Last, CHandleInfo* _Dest, allocator<CHandleInfo>& _Al,
+//   _Nonscalar_ptr_iterator_tag) -- VC7.1 Dinkumware <memory> copy into raw storage through the allocator: construct [_First, _Last)
+//   at _Dest, return the advanced _Dest
+// Leaf: ??$_Uninit_copy@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@00AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
+// Flags: /EHsc /Gr
+// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1): the
+//   element type comes from libpk/PKCHandleBasedMemoryPool.h's FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE branch, which includes the
+//   genuine <vector>.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C29340, 38 bytes, __fastcall under /Gr (_First ecx, _Last edx; _Dest, &_Al and the
+//   empty tag on the stack, `ret 0Ch`).
+// Callers: the forwarding wrapper 0x00C294F0 (`_Uninitialized_copy(first, last, dest, al)` -> `_Uninit_copy(..., _Ptr_cat(first,
+//   dest))`), the vector insert helpers 0x00C295B0 / 0x00C298D0 and the catch funclet 0x00C29A3C; the 0x00C298D0 object built on the
+//   same headers calls this spelling where retail calls 0x00C29340.
+// Shape: genuine <memory> `_TRY_BEGIN for (; _First != _Last; ++_Dest, ++_First) _Al.construct(_Dest, *_First); _CATCH_ALL ...`:
+//   the try/catch is dropped by VC7.1 because the trivial copy cannot throw; empty-range test first, placement-new null test on
+//   _Dest, one dword copy through esi, both pointers stepped by 4, _Dest returned in eax.
+#define FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE
+#include "libpk/PKCHandleBasedMemoryPool.h"
 
-struct SNonscalarPtrTag_00c29340 { };           // _Nonscalar_ptr_iterator_tag: empty, passed by value (one slot)
-
-struct SDword_00c29340 {                        // 4 bytes, trivially copyable
-    unsigned long m_value;
-};
-
-struct SAllocator_00c29340 {                    // allocator<T>: construct = placement copy
-    void construct(SDword_00c29340* p, const SDword_00c29340& v) { new (p) SDword_00c29340(v); }
-};
-
-SDword_00c29340* __fastcall UninitCopy_Dword_00c29340(const SDword_00c29340* first, const SDword_00c29340* last, SDword_00c29340* dest, SAllocator_00c29340& al, SNonscalarPtrTag_00c29340)
-{
-    for (; first != last; ++dest, ++first)
-        al.construct(dest, *first);
-    return dest;
+namespace std {
+template PKCHandleBasedMemoryPool::CHandleInfo* _Uninit_copy<PKCHandleBasedMemoryPool::CHandleInfo*,
+    PKCHandleBasedMemoryPool::CHandleInfo*, allocator<PKCHandleBasedMemoryPool::CHandleInfo> >(
+    PKCHandleBasedMemoryPool::CHandleInfo*, PKCHandleBasedMemoryPool::CHandleInfo*, PKCHandleBasedMemoryPool::CHandleInfo*,
+    allocator<PKCHandleBasedMemoryPool::CHandleInfo>&, _Nonscalar_ptr_iterator_tag);
 }

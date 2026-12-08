@@ -1,0 +1,46 @@
+## GameCODA 2.10 CODAApi.lib Release members (llvm-objdump -d -r), relocation offsets only; NFB1 2026-12-08
+SalSwFilter	<?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z>	+0x00000052:	?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z
+SalSwFilter	<?ProcessLP@CSalSwFilter@@QAEXPAFI@Z>	+0x00000043:	?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z
+SalSwBaseVoice	<?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z>	+0x00000059:	?Add@CSalSwBuffer@@QAEXI@Z
+SalSwBaseVoice	<?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z>	+0x00000044:	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z
+SalSwBaseVoice	<?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z>	+0x00000061:	?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z
+SalSwBaseVoice	<?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z>	+0x000000ae:	?Remove@CSalSwBuffer@@QAEXI@Z
+SalSwBaseVoice	<?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z>	+0x00000057:	?Release@CSalSwBuffer@@QAEXXZ
+SalSwBaseVoice	<?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z>	+0x0000008d:	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ
+SalSwBaseVoice	<?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z>	+0x000000b7:	?Advance@CCodaBufferQueue@@QAEIXZ
+SalSwBaseVoice	<?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z>	+0x000000be:	?QueueCallback@CCodaSource@@QAEXXZ
+SalSwBaseVoice	<?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z>	+0x0000010b:	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ
+SalSwBaseVoice	<?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z>	+0x00000123:	?Release@CSalSwBuffer@@QAEXXZ
+SalSwBaseVoice	<?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z>	+0x00000192:	?Add@CSalSwBuffer@@QAEXI@Z
+SalSwBaseVoice	<?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z>	+0x000001d5:	?ZeroChannel@CSalSwBuffer@@QAEXII@Z
+SalSwBaseVoice	<?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z>	+0x000001ea:	?Add@CSalSwBuffer@@QAEXI@Z
+SalSwBaseVoice	<?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z>	+0x00000240:	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z
+SalSwBaseVoice	<?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z>	+0x000002a4:	?Remove@CSalSwBuffer@@QAEXI@Z
+SalSwBaseVoice	<?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z>	+0x000002f9:	?Invalidate@CSalSwBuffer@@QAEXXZ
+SalSwBaseVoice	<?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z>	+0x0000032d:	?Add@CSalSwBuffer@@QAEXI@Z
+SalSwBaseVoice	<?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z>	+0x00000238:	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z
+SalSwBaseVoice	<?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z>	+0x00000246:	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z
+SalSwBaseVoice	<?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z>	+0x00000278:	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
+SalSwBaseVoice	<?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z>	+0x00000291:	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
+SalSwBaseVoice	<?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z>	+0x000002e1:	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
+SalSwBaseVoice	<?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z>	+0x0000030e:	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z
+SalSwBaseVoice	<?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z>	+0x00000328:	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z
+SalSwBaseVoice	<?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z>	+0x00000342:	?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z
+SalSwBaseVoice	<?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z>	+0x0000045f:	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z
+
+## COMDAT selection of the release SalSwBaseVoice.obj sections (1 = NODUPLICATES, out of line; 2 = ANY, inline) and length
+?IsStereoFiltering@CSalSwBaseVoice@@ABE_NPBVCCodaSource@@@Z	selection 2	length 30
+?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	selection 1	length 108
+?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	selection 1	length 105
+?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	selection 1	length 186
+?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z	selection 1	length 309
+?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	selection 1	length 831
+
+## HELD mapping pins (SetNextPlayBuffer, 309 bytes in both): SDK REL32 offset +N = retail call at 0x00C5B300+N-1
+retail c5b356: call 0xc5ce40
+retail c5b38c: call 0xc3c4a0
+retail c5b3b6: call 0xc44320
+retail c5b3bd: call 0xc432f0
+retail c5b40a: call 0xc35d10
+retail c5b422: call 0xc5ce40
+=> +0x57/+0x123 Release 0x00C5CE40, +0x8d GetDesc 0x00C3C4A0, +0xb7 CCodaBufferQueue::Advance 0x00C44320, +0xbe CCodaSource::QueueCallback 0x00C432F0, +0x10b CCodaBufferQueue::GetPlayBuffer 0x00C35D10

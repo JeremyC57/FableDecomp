@@ -61,6 +61,7 @@ for w in want:
     # '/GS') keeps the base /Oy (landing nf262: 0x00BD9B90 graded DIFFER 100v97 when /Oy- was forced on its '/d2inlT114')
     if fl and any(re.match(r"/O[12sxtdgib]", f) for f in fl) and "/Oy" not in fl and "/Oy-" not in extra: extra.append("/Oy-")
     if extra: e["flags"] = extra
+    if kv.get("Compiler"): e["compiler"] = kv["Compiler"]   # qfe4035 / rtm-vs2003: verify_and_land selects that row's toolset
     auth.append(e); orc.append("\t".join(q[:4]))
 json.dump({"result": {"authored": auth}}, open(f"{out}/payload.json", "w"))
 open(f"{out}/oracle.tsv", "w").write("\n".join(orc) + "\n")

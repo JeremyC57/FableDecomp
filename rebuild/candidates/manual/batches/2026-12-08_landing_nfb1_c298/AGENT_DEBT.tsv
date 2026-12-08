@@ -1,0 +1,2 @@
+id	address	debt
+D-NFB1-1	00c6b9a0	the constructor ??0CStateVariableFilter@@QAE@XZ (bound by 00c5b1a0, the CSoftwareVoice ctor's local model) is the SDK ??0CSalSwFilter@@QAE@XZ (CODAApi.lib SalSwFilter.obj); respelling it means porting 0x00C5B1A0 (= SDK ??0CSalSwBaseVoice) onto the shared header: out of this brief

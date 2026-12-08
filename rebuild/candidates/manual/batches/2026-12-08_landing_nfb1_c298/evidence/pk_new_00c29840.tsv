@@ -1,0 +1,9 @@
+# leaf ?_Ufill@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV34@IABV34@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??$_Ptr_cat@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@@std@@YI?AU_Nonscalar_ptr_iterator_tag@0@AAPAVCHandleInfo@PKCHandleBasedMemoryPool@@0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Construct@VCHandleInfo@PKCHandleBasedMemoryPool@@V12@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?construct@?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@QAEXPAVCHandleInfo@PKCHandleBasedMemoryPool@@ABV34@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?destroy@?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@QAEXPAVCHandleInfo@PKCHandleBasedMemoryPool@@@Z
+EQ	EQ	00c294b0	a,b,c	pickany	34	34	y	y	??$_Uninit_fill_n@PAVCHandleInfo@PKCHandleBasedMemoryPool@@IV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@IABV12@AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Uninitialized_fill_n@PAVCHandleInfo@PKCHandleBasedMemoryPool@@IV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@IABV12@AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@@Z

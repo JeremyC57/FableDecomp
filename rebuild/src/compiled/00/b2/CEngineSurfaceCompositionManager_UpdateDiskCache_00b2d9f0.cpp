@@ -8,14 +8,16 @@
 //   CGraphicDataBank::SetReduceSizeFrameDelay 0x009FD100 / SetUnloadFrameDelay 0x009FD0F0, CEngine::DeallocateShadowBuffer /
 //   ReallocateShadowBuffer, CBankFile vtable slots 4 OpenFileReadWrite / 5 Close, BeginUpdateEntries 0x009CE8D0 / EndUpdateEntries 0x009CEA70,
 //   GetEntryDataType 0x009CC210 (inline IsBump), vector<CCompositeBlendDesc>::operator= 0x006CADE0 (FABLE_RETAIL_STLP_VECTOR_ASSIGN, the
-//   inline SetCurrentMorph), set<long> tree find 0x00B2EB20 (member template, owner decision D1), UpdateDiskCacheTexture 0x00B2D330,
+//   inline SetCurrentMorph), set<long> tree find<unsigned long> 0x00B2EB20 (member template, owner decision D1; reached through the inline
+//   STLport 4.6.1 set::find<_KT>, FABLE_RETAIL_STLP_SET_FIND_TEMPLATE), UpdateDiskCacheTexture 0x00B2D330,
 //   ~CCompositeSurfaceCache 0x00B2B910, CopyIntermediateBank 0x00B2C8E0, PreloadCompletedBank 0x00B2C010.
 // Globals: NEngineInternal::GPEngine 0x01436EA4, NEngineInternal::GPResourceManager 0x01436E98.
 // Layout: this +0x8C IntermediateBankFile (CGraphicDataBank), +0x9B0 IntermediateDiskCacheFileName, +0x9BC GeneratedMorphs (map size
 //   test), +0x10D5 RequiresCopy; CGraphicDataBank +0x1E0 GraphicList, +0x268 UnloadFrameDelay, +0x26C ReduceSizeFrameDelay.
 //   Local models (header debt): engine/CBankFile.h is HOLD (flattened vptr) and CGraphicDataBank's bases are opaque in its header, so
 //   the bank / graphic-info / surface-cache classes are modelled here as in the Codex source.
-// Shape: the limit-set filter is a scoped `const long` key with a named const iterator compared `== end()` before `continue`
+// Shape: the limit-set filter is a scoped `const unsigned long` key (FableWin's graphic_index type; NFB1: was `const long` + static_cast)
+//   -- the copy is a device: FableWin lists no key local (graphic_index is the only one), but every direct-pass variant misses (NFB1 setfind VARIANTS.txt) with a named const iterator compared `== end()` before `continue`
 //   (key stored after the null test, find before end()); the CGraphicFrame ctor opt-in zeroes FrameData in member order inside the
 //   expanded CCompositeSurfaceCache ctor.
 #define FABLE_RETAIL_CENGINE
@@ -26,7 +28,7 @@
 #define FABLE_RETAIL_CGRAPHICFRAME_CTOR
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE
-#define FABLE_RETAIL_STLP_SET_FIND
+#define FABLE_RETAIL_STLP_SET_FIND_TEMPLATE
 #define FABLE_RETAIL_STLP_SET
 #include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
@@ -178,7 +180,7 @@ void CEngineSurfaceCompositionManager::UpdateDiskCache(const CArray<CEngineTextu
         surface_cache.SetCurrentMorph(all_morphs[c_morph]);
         unsigned long graphic_index = surface_cache.GetCurrentMorph().OriginalTextureIndex;
         {
-            const long filter_key = static_cast<long>(graphic_index);
+            const unsigned long filter_key = graphic_index;
             if (limit_to_textures) {
                 std::set<long>::iterator it = limit_to_textures->find(filter_key);
                 if (it == limit_to_textures->end()) continue;

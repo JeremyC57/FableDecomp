@@ -96,7 +96,7 @@ def parse_header(cls: str) -> tuple[list[HdrMember], int] | None:
 def catalog_block(addr: str) -> dict:
     text = CATALOG.read_text(encoding="utf-8")
     m = re.search(r"\[pscustomobject\]@\{\s*Address = '" + addr + r"'(.*?)\n\s*\}", text, re.S)
-    out = {"flags": None, "qfe": False, "pattern": "PASS"}
+    out = {"flags": None, "qfe": False, "compiler": "", "pattern": "PASS"}
     if not m:
         return out
     blk = m.group(1)
@@ -104,6 +104,8 @@ def catalog_block(addr: str) -> dict:
     if f:
         out["flags"] = f.group(1).split()
     out["qfe"] = "Compiler = 'qfe4035'" in blk
+    c = re.search(r"Compiler = '([^']*)'", blk)
+    out["compiler"] = c.group(1) if c else ""
     pp = re.search(r"PassPattern = '([^']*)'", blk)
     if pp:
         out["pattern"] = pp.group(1)
@@ -406,13 +408,13 @@ def main() -> int:
         if retail is None:
             log("skip", "NO_ORACLE"); continue
         cat = catalog_block(addr)
-        if cat["qfe"]:
+        if cat["compiler"]:
             try:
-                v.use_qfe()
-            except FileNotFoundError:
-                log("skip", "QFE_TOOLSET_MISSING"); continue
+                v.use_toolset(cat["compiler"])
+            except (FileNotFoundError, ValueError):
+                log("skip", "QFE_TOOLSET_MISSING" if cat["qfe"] else "TOOLSET_MISSING"); continue
         else:
-            v.CL_EXE, v.CC_BIN = orig_cl, orig_bin
+            v.use_default(); v.CL_EXE, v.CC_BIN = orig_cl, orig_bin
         e = v.env()
         leaf = label_trust.Manifest.leaf(r["name"])
         work = WORK / addr
@@ -447,7 +449,7 @@ def main() -> int:
             log("applied", "APPLIED" + suffix)
         else:
             log("retype", "RETYPED" + suffix)
-    v.CL_EXE, v.CC_BIN = orig_cl, orig_bin
+    v.use_default(); v.CL_EXE, v.CC_BIN = orig_cl, orig_bin
     logf.close()
     print("\nsummary:", dict(sorted(counts.items(), key=lambda kv: -kv[1])))
     return 0

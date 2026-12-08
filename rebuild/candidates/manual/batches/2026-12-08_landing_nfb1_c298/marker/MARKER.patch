@@ -1,0 +1,343 @@
+diff -ru a/rebuild/build_candidates.ps1 b/rebuild/build_candidates.ps1
+--- a/rebuild/build_candidates.ps1
++++ b/rebuild/build_candidates.ps1
+@@ -12,6 +12,10 @@
+ # (~11 retail objects RTM 3077 cannot reproduce) compile with this cl.exe; headers/libs stay
+ # RTM. Override with $env:VC71_QFE. See docs/pipeline/QFE4035_COMPILER_GATE.md.
+ $vcQfeRoot = if ($env:VC71_QFE) { $env:VC71_QFE } else { 'D:\Tools\vc71-qfe4035' }
++# Genuine VS .NET 2003 toolset. Entries tagged Compiler='rtm-vs2003' (rows built on VC7.1's own Dinkumware headers: libpk) compile,
++# test and link with its include + lib (SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1). D:\Tools\vc71 is that install, so
++# the default is $vcRoot; override with $env:FABLE_VC71_VS2003 (verify_and_land.py reads the same variable).
++$vcVs2003Root = if ($env:FABLE_VC71_VS2003) { $env:FABLE_VC71_VS2003 } else { $vcRoot }
+ $sourceRoot = Join-Path $rebuildRoot 'src\compiled'
+ $outDir = Join-Path $rebuildRoot "build\candidates-$Configuration"
+ $reportDir = Join-Path $rebuildRoot 'compile-gate'
+@@ -412009,12 +412013,28 @@
+             $entry.CompilerFlags -split '\s+'
+         } else { @('/O2','/Oy','/W3') }
+         # Entries tagged Compiler='qfe4035' need the 13.10.4035 backend to reproduce their bytes.
+-        $entryCompilerRoot = if ($entry.PSObject.Properties['Compiler'] -and $entry.Compiler -eq 'qfe4035') {
++        $entryCompiler = if ($entry.PSObject.Properties['Compiler']) { $entry.Compiler } else { '' }
++        $entryCompilerRoot = if ($entryCompiler -eq 'qfe4035') {
+             if (-not (Test-Path -LiteralPath (Join-Path $vcQfeRoot 'bin\cl.exe'))) {
+                 throw "Entry $($entry.Address) needs the QFE-4035 toolset but $vcQfeRoot\bin\cl.exe is missing (see docs/pipeline/QFE4035_COMPILER_GATE.md)"
+             }
+             $vcQfeRoot
++        } elseif ($entryCompiler -eq 'rtm-vs2003') {
++            if (-not (Test-Path -LiteralPath (Join-Path $vcVs2003Root 'bin\cl.exe')) -or -not (Test-Path -LiteralPath (Join-Path $vcVs2003Root 'include\vector'))) {
++                throw "Entry $($entry.Address) needs the VS 2003 toolset but $vcVs2003Root has no bin\cl.exe or include\vector (set FABLE_VC71_VS2003)"
++            }
++            $vcVs2003Root
++        } elseif ($entryCompiler) {
++            throw "Entry $($entry.Address) has an unknown Compiler '$entryCompiler' (known: qfe4035, rtm-vs2003)"
+         } else { $vcRoot }
++        # rtm-vs2003 swaps the include set and puts its lib first for this entry's compile, test compile and link (QFE keeps RTM's);
++        # restored after the test run.
++        $entryInclude = $env:INCLUDE
++        $entryLib = $env:LIB
++        if ($entryCompiler -eq 'rtm-vs2003') {
++            $env:INCLUDE = "$(Join-Path $vcVs2003Root 'include');$(Join-Path $rebuildRoot 'include');$(Join-Path $rebuildRoot 'tests')"
++            $env:LIB = "$(Join-Path $vcVs2003Root 'lib');$entryLib"
++        }
+         # Row objects define use_ansi.h's guard: no lane /DEFAULTLIB:"libcp" (retail was /MD). Same rule as verify_and_land.py
+         # row_defines(): not for a /MD or /MT entry, and never for the test compile below (tests link libcp).
+         $rowDefines = if ($entryFlags | Where-Object { $_ -in @('/MD','/MDd','/MT','/MTd') }) { @() } else { @('/D_USE_ANSI_CPP') }
+@@ -412054,6 +412074,8 @@
+         }
+         $runOutput = & $testExe 2>&1
+         $runExit = $LASTEXITCODE
++        $env:INCLUDE = $entryInclude
++        $env:LIB = $entryLib
+         $runOutput | Set-Content -LiteralPath $testRunLog -Encoding UTF8
+         $behaviorPassed = $runExit -eq 0 -and ($runOutput -match $entry.PassPattern)
+         $results += [pscustomobject]@{
+diff -ru a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/mk_recheck_extra.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/mk_recheck_extra.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/mk_recheck_extra.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/mk_recheck_extra.py
+@@ -24,6 +24,7 @@
+     r={"address":a,"module":d.get('Module','m'),"name":cat[a].split('\t')[1],"source_cpp":s,"test_cpp":open(tp,encoding='utf-8',errors='surrogateescape').read(),"pass_pattern":d.get('PassPattern',a+'_TEST PASS'),"leaf":leaf[0].strip() if leaf else ""}
+     fl=[t for t in d.get('CompilerFlags','').split() if t not in base]
+     if fl: r["flags"]=fl
++    if d.get('Compiler'): r["compiler"]=d['Compiler']   # qfe4035 / rtm-vs2003 (verify_and_land per-row toolset)
+     rows.append(r)
+ json.dump({"result":{"authored":rows}},open(out+'_payload.json','w'))
+ open(out+'_oracle.tsv','w').write('address\tname\tlength\tbytes\n'+''.join(cat[r['address']] for r in rows))
+diff -ru a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/mk_recheck_payload.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/mk_recheck_payload.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/mk_recheck_payload.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/mk_recheck_payload.py
+@@ -24,6 +24,7 @@
+     r={"address":a,"module":d.get('Module','m'),"name":cat[a].split('\t')[1],"source_cpp":s,"test_cpp":open(tp,encoding='utf-8',errors='surrogateescape').read(),"pass_pattern":d.get('PassPattern',a+'_TEST PASS'),"leaf":leaf[0].strip() if leaf else ""}
+     fl=[t for t in d.get('CompilerFlags','').split() if t not in base]
+     if fl: r["flags"]=fl
++    if d.get('Compiler'): r["compiler"]=d['Compiler']   # qfe4035 / rtm-vs2003 (verify_and_land per-row toolset)
+     rows.append(r)
+ json.dump({"result":{"authored":rows}},open(out+'_payload.json','w'))
+ open(out+'_oracle.tsv','w').write('address\tname\tlength\tbytes\n'+''.join(cat[r['address']] for r in rows))
+diff -ru a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/witness501s.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/witness501s.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/witness501s.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/witness501s.py
+@@ -194,7 +194,7 @@
+     fl = kv.get("CompilerFlags", "").split(); extra = [f for f in fl if f not in BASE] if fl else []
+     if fl and any(re.match(r"/O[12sxtdgib]", f) for f in fl) and "/Oy" not in fl and "/Oy-" not in extra: extra.append("/Oy-")
+     funclet = bool(re.search(r"funclet block offset", src)) and "Unwind@" in name
+-    return dict(src=src, leaf=leaf, extra=extra, funclet=funclet, qfe=kv.get("Compiler") == "qfe4035",
++    return dict(src=src, leaf=leaf, extra=extra, funclet=funclet, qfe=kv.get("Compiler") == "qfe4035", compiler=kv.get("Compiler", ""),
+                 toolchain=kv.get("Grade") == "toolchain_library", retail=bytes.fromhex(q[3]), source=kv["Source"])
+ 
+ # ---------- subcommands ----------
+@@ -239,7 +239,7 @@
+     if sp["toolchain"]: return put(status="SKIP_TOOLCHAIN")
+     if sp["funclet"]: return put(status="SKIP_FUNCLET")
+     import verify_and_land as V, reloc_identity as RI
+-    if sp["qfe"]: V.use_qfe()
++    V.use_toolset(sp["compiler"])   # qfe4035 / rtm-vs2003 / default
+     wd = d / "g" / a; wd.mkdir(parents=True, exist_ok=True)
+     try:
+         st, built, sec = V.parity_of(V.vc71(sp["src"]), a, sp["leaf"], sp["retail"], wd, V.env(), extra=tuple(sp["extra"]))
+diff -ru a/tools/decomp_pipeline/linux_lane/lane_tools/recheck.py b/tools/decomp_pipeline/linux_lane/lane_tools/recheck.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/recheck.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/recheck.py
+@@ -61,6 +61,7 @@
+     # '/GS') keeps the base /Oy (landing nf262: 0x00BD9B90 graded DIFFER 100v97 when /Oy- was forced on its '/d2inlT114')
+     if fl and any(re.match(r"/O[12sxtdgib]", f) for f in fl) and "/Oy" not in fl and "/Oy-" not in extra: extra.append("/Oy-")
+     if extra: e["flags"] = extra
++    if kv.get("Compiler"): e["compiler"] = kv["Compiler"]   # qfe4035 / rtm-vs2003: verify_and_land selects that row's toolset
+     auth.append(e); orc.append("\t".join(q[:4]))
+ json.dump({"result": {"authored": auth}}, open(f"{out}/payload.json", "w"))
+ open(f"{out}/oracle.tsv", "w").write("\n".join(orc) + "\n")
+diff -ru a/tools/decomp_pipeline/reloc_audit.py b/tools/decomp_pipeline/reloc_audit.py
+--- a/tools/decomp_pipeline/reloc_audit.py
++++ b/tools/decomp_pipeline/reloc_audit.py
+@@ -47,8 +47,7 @@
+         leaf = m.group(1) if m else orc[a]["name"].rsplit("::", 1)[-1]
+         extra = [f for f in d.get("CompilerFlags", "").split() if f not in V.BASE_FLAGS]
+         comp = d.get("Compiler", "")
+-        if comp == "qfe4035": V.use_qfe()
+-        else: V.use_default()
++        V.use_toolset(comp)   # qfe4035 / rtm-vs2003 / default
+         work = V.shard_directory(V.WORK_ROOT / "reloc_audit", a, leaf=True); work.mkdir(parents=True, exist_ok=True)
+         try:
+             st, built, sec = V.parity_of(V.vc71(src), a, leaf, retail, work, e, extra=tuple(extra))
+diff -ru a/tools/decomp_pipeline/reloc_rename.py b/tools/decomp_pipeline/reloc_rename.py
+--- a/tools/decomp_pipeline/reloc_rename.py
++++ b/tools/decomp_pipeline/reloc_rename.py
+@@ -103,8 +103,7 @@
+ def compile_row(addr, src, work, e):
+     """Compile `src` as row `addr` -> dict(st, leafsym, pairs, hard, defined)."""
+     extra, comp = flags_of(addr)
+-    if comp == "qfe4035": V.use_qfe()
+-    else: V.use_default()
++    V.use_toolset(comp)   # qfe4035 / rtm-vs2003 / default
+     retail = bytes.fromhex(oracle()[addr]["bytes"])
+     leaf = leaf_of(src, addr)
+     work.mkdir(parents=True, exist_ok=True)
+@@ -597,8 +596,7 @@
+ 
+ def compile_errors(addr, src, work, e):
+     extra, comp = flags_of(addr)
+-    if comp == "qfe4035": V.use_qfe()
+-    else: V.use_default()
++    V.use_toolset(comp)   # qfe4035 / rtm-vs2003 / default
+     work.mkdir(parents=True, exist_ok=True)
+     p = work / f"{addr}.err.cpp"; p.write_text(V.vc71(src), encoding="utf-8")
+     cp = V.cl(["/nologo", "/c"] + V.BASE_FLAGS + extra + [f"/Fo{work / (addr + '.err.obj')}", str(p)], e)
+diff -ru a/tools/decomp_pipeline/retype_landed.py b/tools/decomp_pipeline/retype_landed.py
+--- a/tools/decomp_pipeline/retype_landed.py
++++ b/tools/decomp_pipeline/retype_landed.py
+@@ -96,7 +96,7 @@
+ def catalog_block(addr: str) -> dict:
+     text = CATALOG.read_text(encoding="utf-8")
+     m = re.search(r"\[pscustomobject\]@\{\s*Address = '" + addr + r"'(.*?)\n\s*\}", text, re.S)
+-    out = {"flags": None, "qfe": False, "pattern": "PASS"}
++    out = {"flags": None, "qfe": False, "compiler": "", "pattern": "PASS"}
+     if not m:
+         return out
+     blk = m.group(1)
+@@ -104,6 +104,8 @@
+     if f:
+         out["flags"] = f.group(1).split()
+     out["qfe"] = "Compiler = 'qfe4035'" in blk
++    c = re.search(r"Compiler = '([^']*)'", blk)
++    out["compiler"] = c.group(1) if c else ""
+     pp = re.search(r"PassPattern = '([^']*)'", blk)
+     if pp:
+         out["pattern"] = pp.group(1)
+@@ -406,13 +408,13 @@
+         if retail is None:
+             log("skip", "NO_ORACLE"); continue
+         cat = catalog_block(addr)
+-        if cat["qfe"]:
++        if cat["compiler"]:
+             try:
+-                v.use_qfe()
+-            except FileNotFoundError:
+-                log("skip", "QFE_TOOLSET_MISSING"); continue
++                v.use_toolset(cat["compiler"])
++            except (FileNotFoundError, ValueError):
++                log("skip", "QFE_TOOLSET_MISSING" if cat["qfe"] else "TOOLSET_MISSING"); continue
+         else:
+-            v.CL_EXE, v.CC_BIN = orig_cl, orig_bin
++            v.use_default(); v.CL_EXE, v.CC_BIN = orig_cl, orig_bin
+         e = v.env()
+         leaf = label_trust.Manifest.leaf(r["name"])
+         work = WORK / addr
+@@ -447,7 +449,7 @@
+             log("applied", "APPLIED" + suffix)
+         else:
+             log("retype", "RETYPED" + suffix)
+-    v.CL_EXE, v.CC_BIN = orig_cl, orig_bin
++    v.use_default(); v.CL_EXE, v.CC_BIN = orig_cl, orig_bin
+     logf.close()
+     print("\nsummary:", dict(sorted(counts.items(), key=lambda kv: -kv[1])))
+     return 0
+diff -ru a/tools/decomp_pipeline/verify_and_land.py b/tools/decomp_pipeline/verify_and_land.py
+--- a/tools/decomp_pipeline/verify_and_land.py
++++ b/tools/decomp_pipeline/verify_and_land.py
+@@ -1,9 +1,12 @@
+ #!/usr/bin/env python3
+ """Verify authored candidates (byte-match + behaviour) and auto-land the wins.
+ Usage: python verify_and_land.py <workflow_output.json> <oracle.tsv>
+-       [--land] [--prune-outside-manifest] [--recheck-landed] [--qfe]
++       [--land] [--prune-outside-manifest] [--recheck-landed] [--qfe | --vs2003]
+ Env:   FABLE_ROOT, FABLE_VC71, FABLE_OBJDUMP override the Windows paths; FABLE_WINE=wine runs the
+        VC7.1 tools through Wine (FABLE_VC71_LIB adds library directories, os.pathsep-separated).
++       FABLE_VC71_VS2003: the genuine VS .NET 2003 toolset view (default FABLE_VC71) for `compiler: rtm-vs2003` rows.
++A payload entry's optional `compiler` (the catalog's Compiler value: 'qfe4035' or 'rtm-vs2003') selects that row's toolset;
++--qfe / --vs2003 force one toolset for every row and record it in the catalog entries --land writes.
+        python verify_and_land.py --prune-fragment-report <report.md>
+ Without --land: dry-run report only. With --land: writes src/tests/catalog/oracle for wins.
+ A source graded toolchain_library (crawl/purity.py: a stub for VC7.1 library bytes, or for vendor code compiled from
+@@ -27,8 +30,16 @@
+ # Alternate 13.10.4035 QFE toolset (WinDDK 3790.1830 c1xx.dll+c2.dll). --qfe swaps the
+ # compiler binaries only; headers/libs stay RTM. See docs/pipeline/QFE4035_COMPILER_GATE.md.
+ QFE = Path(os.environ.get("VC71_QFE", r"D:\Tools\vc71-qfe4035"))
+-CL_EXE = VC / "bin" / "cl.exe"   # active compiler (reset by use_qfe()/use_default())
++# Genuine VS .NET 2003 toolset view (Compiler='rtm-vs2003'; 0x00C298D0 READY.md, 2026-12-08): the RTM 13.10.3077 binaries with
++# the VS .NET 2003 Vc7/include + lib (SHA-1 libsig/vs2003_include.sha1) for rows built on VC7.1's own Dinkumware headers (libpk).
++# The Windows default D:\Tools\vc71 already is that install, so the default is FABLE_VC71; the Linux lane (whose FABLE_VC71
++# includes the WinDDK 3790.1830 headers) sets FABLE_VC71_VS2003=$S/wine/vc71rtm_vs2003. Unlike --qfe, it swaps include and lib.
++# Off Windows (Wine) there is no safe default: the lane's FABLE_VC71 carries the WinDDK headers, so use_vs2003() refuses until it is set.
++VS2003 = Path(os.environ["FABLE_VC71_VS2003"]) if os.environ.get("FABLE_VC71_VS2003") else (None if WINE else VC)
++TOOLSETS = ("qfe4035", "rtm-vs2003")   # the catalog's Compiler values ('' = the default FABLE_VC71)
++CL_EXE = VC / "bin" / "cl.exe"   # active compiler (reset by use_qfe()/use_vs2003()/use_default())
+ CC_BIN = VC / "bin"             # active compiler's bin dir (for PATH)
++INC_ROOT = VC                   # active toolset's include / lib root (VS2003 under use_vs2003(), else VC)
+ SP = ROOT / "rebuild" / "build"
+ WORK_ROOT = Path(os.environ.get("LANDVERIFY_WORK", SP / "landverify"))
+ WORK_ROOT.mkdir(parents=True, exist_ok=True)
+@@ -165,10 +176,39 @@
+             f"See docs/pipeline/QFE4035_COMPILER_GATE.md")
+     CL_EXE, CC_BIN = clexe, QFE / "bin"
+ 
++def use_vs2003():
++    """Switch to the genuine VS .NET 2003 toolset view: its cl.exe, include and lib. Fails loudly if absent."""
++    global CL_EXE, CC_BIN, INC_ROOT
++    if VS2003 is None:
++        raise FileNotFoundError("VS 2003 toolset view not set: export FABLE_VC71_VS2003 (the Wine lane's FABLE_VC71 has the WinDDK headers)")
++    clexe = VS2003 / "bin" / "cl.exe"
++    if not clexe.exists() or not (VS2003 / "include" / "vector").exists():
++        raise FileNotFoundError(
++            f"VS 2003 toolset view not found: {VS2003} (needs bin/cl.exe and include/vector)\nPoint $FABLE_VC71_VS2003 at RTM "
++            f"13.10.3077 bin + the VS .NET 2003 Vc7/include (SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1) + lib.")
++    CL_EXE, CC_BIN, INC_ROOT = clexe, VS2003 / "bin", VS2003
++
+ def use_default():
+     """Back to the default parity compiler (FABLE_VC71)."""
+-    global CL_EXE, CC_BIN
+-    CL_EXE, CC_BIN = VC / "bin" / "cl.exe", VC / "bin"
++    global CL_EXE, CC_BIN, INC_ROOT
++    CL_EXE, CC_BIN, INC_ROOT = VC / "bin" / "cl.exe", VC / "bin", VC
++
++def use_toolset(name):
++    """Select the parity toolset for a catalog `Compiler` value ('' or None = the default FABLE_VC71)."""
++    use_default()
++    if name == "qfe4035": use_qfe()
++    elif name == "rtm-vs2003": use_vs2003()
++    elif name: raise ValueError(f"unknown Compiler value {name!r} (known: {', '.join(TOOLSETS)})")
++
++def toolset_env(e):
++    """`e` for the active toolset (use_vs2003): its include directory in place of FABLE_VC71's, and its lib directory ahead of
++    FABLE_VC71's (the VS 2003 libs must come first, the lane's stay as a fallback). `e` itself for the default and QFE toolsets."""
++    if INC_ROOT == VC: return e
++    e2 = dict(e)
++    for k, sub, keep in (("INCLUDE", "include", False), ("LIB", "lib", True)):
++        old, new = wpath(VC / sub), wpath(INC_ROOT / sub)
++        e2[k] = ";".join((new + ";" + x if keep else new) if x == old else x for x in e2.get(k, "").split(";"))
++    return e2
+ 
+ def wpath(p):
+     """A path as the VC7.1 tools must see it: unchanged on Windows, Z:\\... under Wine."""
+@@ -213,7 +253,7 @@
+     e["PATH"]=str(CC_BIN)+";"+str(VC/"bin")+";"+e["PATH"]
+     e["INCLUDE"]=";".join(str(x) for x in inc);e["LIB"]=";".join(str(x) for x in lib);return e
+ 
+-def cl(args,e): return run_tool(CL_EXE, args, e)
++def cl(args,e): return run_tool(CL_EXE, args, toolset_env(e))
+ 
+ # Shared-header policy (CLAUDE.md "Shared headers"; widened 2026-11-20 with the owner's approval): a row may not define its own
+ # model of a class that has a shared header. A definition is `class|struct Name [: bases] {` in the row text with comments and
+@@ -485,12 +525,12 @@
+     def _run_exe():
+         rn=subprocess.run(([WINE] if WINE else [])+[str(exe)],capture_output=True,text=True,errors="replace",env=e)
+         return "PASS" if (rn.returncode==0 and re.search(re.escape(patt),rn.stdout or "")) else "FAIL"
+-    lk=run_tool(VC/"bin"/"link.exe",["/nologo",f"/out:{exe}",str(tobj)],e)
++    lk=run_tool(VC/"bin"/"link.exe",["/nologo",f"/out:{exe}",str(tobj)],toolset_env(e))
+     if lk.returncode==0 and exe.exists():
+         return _run_exe()
+     if sobj is not None and Path(sobj).exists():
+         exe.unlink(missing_ok=True)
+-        lk2=run_tool(VC/"bin"/"link.exe",["/nologo",f"/out:{exe}",str(sobj),str(tobj)],e)
++        lk2=run_tool(VC/"bin"/"link.exe",["/nologo",f"/out:{exe}",str(sobj),str(tobj)],toolset_env(e))
+         if lk2.returncode==0 and exe.exists():
+             return _run_exe()
+     return "LINK_FAIL"
+@@ -508,9 +548,15 @@
+     outf=Path(sys.argv[1]); oraclef=Path(sys.argv[2]); land="--land" in sys.argv
+     prune="--prune-outside-manifest" in sys.argv
+     qfe="--qfe" in sys.argv
++    vs2003="--vs2003" in sys.argv
++    if qfe and vs2003: raise SystemExit("--qfe and --vs2003 exclude each other")
++    forced="qfe4035" if qfe else ("rtm-vs2003" if vs2003 else None)   # one toolset for every row; else each entry's `compiler`
+     recheck="--recheck-landed" in sys.argv   # dry-run already-landed rows again (lane control)
+     if qfe:
+         use_qfe(); print(f"[toolset] QFE-4035 compiler: {CL_EXE}")
++    if vs2003:
++        use_vs2003(); print(f"[toolset] VS 2003 view: {VS2003}")
++    active=forced or ""
+     data=json.loads(outf.read_text(encoding="utf-8"))["result"]["authored"]
+     oracle_rows=list(csv.DictReader(open(oraclef,encoding="utf-8-sig"),delimiter="\t"))
+     required_oracle_fields={"address", "name", "length", "bytes"}
+@@ -564,6 +610,13 @@
+         if not o: print(f"{addr:10} {'NO_ORACLE':16} {'-':6} {name}"); continue
+         work=shard_directory(WORK_ROOT, addr, leaf=True); work.mkdir(parents=True, exist_ok=True)
+         src0=vc71(c["source_cpp"]); tst=vc71(c["test_cpp"]); patt=c["pass_pattern"]; mod=c.get("module","_global")
++        # Per-row toolset (the catalog's Compiler value, carried by recheck.py as `compiler`), unless --qfe / --vs2003 forces one.
++        want=forced or (c.get("compiler") or "")
++        if want!=active:
++            try: use_toolset(want)
++            except (FileNotFoundError, ValueError) as ex:
++                use_toolset(active); print(f"{addr:10} {'NO_TOOLSET':16} {'-':6} {name}  {str(ex).splitlines()[0]}"); continue
++            active=want
+         # Grade toolchain_library: a documentation stub for bytes the linker copies from a VC7.1 library member
+         # (no body to compile). Re-prove it from the library instead and never land it from a payload.
+         if purity.classify(src0) == "toolchain_library":
+@@ -669,7 +722,7 @@
+         if st.startswith(("MATCH","RELOCATION_MATCH")) and beh=="PASS":
+             base=make_base(mod, name.rsplit("::",1)[-1], addr)   # file names use the display leaf, not the symbol selector
+             wins.append({"addr":addr,"name":name,"leaf":leaf,"module":mod,"status":st,"pass":patt,"base":base,
+-                         "src":src,"test":tst,"oracle_row":o,"flags":list(winflags),"relocs":relpairs})
++                         "src":src,"test":tst,"oracle_row":o,"flags":list(winflags),"relocs":relpairs,"compiler":active})
+     print(f"\nWINS: {len(wins)}")
+     for w in wins: print(f"  {w['addr']} {w['status']} {w['module']}::{w['leaf']}")
+     if land and wins:
+@@ -686,8 +739,8 @@
+             if w.get("flags"):
+                 flagline=f"        CompilerFlags = '{' '.join(BASE_FLAGS+w['flags'])}'\n"
+             # Record the toolset so the real build recompiles QFE wins with 13.10.4035
+-            # (RTM cannot reproduce their bytes). See docs/pipeline/QFE4035_COMPILER_GATE.md.
+-            compilerline="        Compiler = 'qfe4035'\n" if qfe else ""
++            # (RTM cannot reproduce their bytes; docs/pipeline/QFE4035_COMPILER_GATE.md) and VS 2003 wins on the genuine headers.
++            compilerline=f"        Compiler = '{w['compiler']}'\n" if w.get("compiler") else ""
+             entries.append("    [pscustomobject]@{\n"
+                 f"        Address = '{w['addr']}'\n        Module = '{w['module']}'\n"
+                 f"        Source = '{source_rel}'\n        TestSource = '{test_rel}'\n"

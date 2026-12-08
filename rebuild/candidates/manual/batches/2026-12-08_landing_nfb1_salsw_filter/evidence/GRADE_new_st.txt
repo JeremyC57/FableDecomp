@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00c6b7c0   WARN STANDIN_LEAF ?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z (catalog CStateVariableFilter::FilterRampedWithGain; names another function)
+00c6b7c0   RELOCATION_MATCH PASS   FilterRampedWithGain
+00c6b8c0   WARN STANDIN_LEAF ?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z (catalog CStateVariableFilter::FilterRamped; names another function)
+00c6b8c0   RELOCATION_MATCH PASS   FilterRamped
+00c6b9d0   WARN RELOC_NAME: ?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z -> 00c6b7c0 labelled 'CStateVariableFilter::FilterRampedWithGain'
+00c6b9d0   WARN STANDIN_LEAF ?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z (catalog CStateVariableFilter::FilterWithGain; names another function)
+00c6b9d0   RELOCATION_MATCH PASS   FilterWithGain
+00c6bae0   WARN RELOC_NAME: ?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z -> 00c6b8c0 labelled 'CStateVariableFilter::FilterRamped'
+00c6bae0   WARN STANDIN_LEAF ?ProcessLP@CSalSwFilter@@QAEXPAFI@Z (catalog CStateVariableFilter::Filter; names another function)
+00c6bae0   RELOCATION_MATCH PASS   Filter
+00c5afc0   WARN RELOC_NAME: ?ProcessLP@CSalSwFilter@@QAEXPAFI@Z -> 00c6bae0 labelled 'CStateVariableFilter::Filter'
+00c5afc0   WARN RELOC_NAME: ?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z -> 00c6b9d0 labelled 'CStateVariableFilter::FilterWithGain'
+00c5afc0   WARN STANDIN_LEAF ?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z (catalog CSoftwareVoice::ApplyFilter; names another function)
+00c5afc0   RELOCATION_MATCH PASS   ApplyFilter
+
+WINS: 5
+  00c6b7c0 RELOCATION_MATCH CStateVariableFilter::?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z
+  00c6b8c0 RELOCATION_MATCH CStateVariableFilter::?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z
+  00c6b9d0 RELOCATION_MATCH CStateVariableFilter::?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z
+  00c6bae0 RELOCATION_MATCH CStateVariableFilter::?ProcessLP@CSalSwFilter@@QAEXPAFI@Z
+  00c5afc0 RELOCATION_MATCH CSoftwareVoice::?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
+EXIT 0

@@ -1,0 +1,8 @@
+## new 00b2eb20 (--addrs: find<unsigned long> -> 00b2eb20; the set-level wrapper -> 00b2ebf0, a check only, not a binding)
+## new 00b2d9f0 (--addrs: find<unsigned long> -> 00b2eb20; the set-level wrapper -> 00b2ebf0, a check only, not a binding)
+EQ	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+EQ	??0CManagedTextureOwner@@QAE@XZ
+EQ	??$find@K@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABK@Z
+EQ	??0CManagedTexture@@QAE@XZ
+EQ	??_GCManagedTexture@@UAEPAXI@Z
+EQ	??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z

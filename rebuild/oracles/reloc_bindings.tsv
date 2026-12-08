@@ -10266,7 +10266,6 @@ _ImmAssociateContext@8	00cb5564	00cb5130
 ?g_FrameStartCycleCount@@3_KA	013ca9f8	009e24b0
 ?g_LastRecalibrateCycleCount@@3_KA	013caa18	009e24b0
 ?g_LastRecalibrateTime@@3NA	013caa20	009e24b0
-?g_mixBlockLength@@3KA	0139c9f0	00c6b8c0
 ??$__make_heap@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@U12@H@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@0PAH@Z	00cb6bd0	00cb7140
 ??$__pop_heap@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@H@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@00U10@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@PAH@Z	00cb6b00	00cb7140
 ??$sort_heap@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@Z	00cb6f10	00cb7140
@@ -22061,7 +22060,6 @@ $notRedefined$4401	0068a01d	00689df0
 ?WriteStringNewLine@CDataOutputStream@@QAEXABVCCharString@@@Z	00995a20	009cf3a0
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@2@@Z	009d3e80	009cf3a0
 ?CheckUnknownSymbols@CPersistContext@@QAEXXZ	009bbbf0	009bc120
-??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z	00b2eb20	00b2d9f0
 ??1CCompositeSurfaceCache@@UAE@XZ	00b2b910	00b2d9f0
 ?BeginUpdateEntries@CBankFile@@QAEXXZ	009ce8d0	00b2d9f0
 ?CopyIntermediateBank@CEngineSurfaceCompositionManager@@AAEXXZ	00b2c8e0	00b2d9f0
@@ -37356,8 +37354,6 @@ _EAX_REVERB_EFFECT	012b94b8	00c68f90
 ?SetReverbAllParameters@CEAXListener@@QAEJKPBU_EAXREVERBPROPERTIES@@@Z	00c68d70	00c68f90
 ?SetSlotProperty@CEAXListener@@QAEJKABU_EAXFXSLOTPROPERTIES@@@Z	00c689b0	00c68f90
 ?SetSlotLock@CEAXListener@@QAEJKJ@Z	00c67470	00c68f90
-?FilterRampedWithGain@CStateVariableFilter@@QAEXPAFK@Z	00c6b7c0	00c6b9d0
-?FilterRamped@CStateVariableFilter@@QAEXPAFK@Z	00c6b8c0	00c6bae0
 ?SetPitchProperties@CAudioSource@@QAEXPBM_J@Z	00c71f10	00c72af0
 ?g_AudioContext@@3UCAudioContext@@A	0143bdb0	00c72af0
 ??1CScriptGameResourceObjectMovieFull@@UAE@XZ	006e7b80	00d37530
@@ -37366,8 +37362,6 @@ _COS_45	013bad6c	0121ee10
 ?g_CStatic_00c5d0a0_0143bf68@@3UCStatic_00c5d0a0@@A	0143bf68	01224c00
 ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z	00c51a20	00c52980
 ?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ	00c3c4a0	00c3f510
-?Process@CVoiceFilter@@QAEXPAFK@Z	00c6b9d0	00c5afc0
-?ProcessRamped@CVoiceFilter@@QAEXPAFK@Z	00c6bae0	00c5afc0
 ?g_smallObjectLightCacheDiameter_0122dcdc@@3MB	0122dcdc	00b46b90
 ?kTexScale_c1b9e0@@3MB	01230a5c	00c1b9e0
 ?kUvScale_c1ba00@@3MB	01230a5c	00c1ba00
@@ -42047,5 +42041,10 @@ _HEIGHT_OFFSET	012777f0	00879070
 ?CheckForValidRegion@CQ_AmbushTradersScript@NScript@@QAE_NXZ	00f0b890	00f0b810
 ?SpawnMinions@CQ_DragonBossFightScript@NScript@@QAEXXZ	00d26cc0	00d26ba0
 ?SpawnSummoners@CQ_DragonBossFightScript@NScript@@QAEXXZ	00d26e60	00d26ba0
+?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z	00c6b7c0	00c6b9d0
+?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z	00c6b8c0	00c6bae0
+?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z	00c6b9d0	00c5afc0
+?ProcessLP@CSalSwFilter@@QAEXPAFI@Z	00c6bae0	00c5afc0
+??$find@K@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABK@Z	00b2eb20	00b2d9f0
 ?OakValeFire@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	00ee8870	00ee8390
 ??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@JJ@Z	008185b0	00816410

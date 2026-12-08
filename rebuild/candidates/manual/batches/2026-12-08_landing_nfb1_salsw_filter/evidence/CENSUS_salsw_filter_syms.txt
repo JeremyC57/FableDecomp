@@ -1,0 +1,13 @@
+?ApplyFilter@CSoftwareVoice@@QAEXPAFKK@Z
+?Filter@CStateVariableFilter@@QAEXPAFK@Z
+?FilterRamped@CStateVariableFilter@@QAEXPAFK@Z
+?FilterRampedWithGain@CStateVariableFilter@@QAEXPAFK@Z
+?FilterWithGain@CStateVariableFilter@@QAEXPAFK@Z
+?Process@CVoiceFilter@@QAEXPAFK@Z
+?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z
+?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z
+?ProcessLP@CSalSwFilter@@QAEXPAFI@Z
+?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z
+?ProcessRamped@CVoiceFilter@@QAEXPAFK@Z
+?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
+?g_mixBlockLength@@3KA

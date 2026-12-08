@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z	00b2eb20	00b2d9f0	the ported 0x00B2D9F0 calls ??$find@K@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABK@Z, 0x00B2EB20's new self (this run); find<long> stays the spelling of the other copy 0x00616580 (B's 0x0082AFA0 binding)

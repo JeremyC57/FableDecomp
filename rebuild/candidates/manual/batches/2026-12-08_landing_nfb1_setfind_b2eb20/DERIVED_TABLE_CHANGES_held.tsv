@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_ECManagedTextureOwner@@UAEPAXI@Z	009ffb80	00b2d9f0	HP26 slot witness: ??_7CManagedTextureOwner@@6B@ slot 0 emitted by landed row 00b2d9f0 (other_spelling; target rtti_identified)
+add	?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ	00b2b120	00b2d9f0	HP26 slot witness: ??_7CCompositeSurfaceCache@@6B@ slot 10 emitted by landed row 00b2d9f0 (other_spelling; target standin)
+add	??_ECCompositeSurfaceCache@@UAEPAXI@Z	00b2ee00	00b2d9f0	HP26 slot witness: ??_7CCompositeSurfaceCache@@6B@ slot 0 emitted by landed row 00b2d9f0 (other_spelling; target agree_unverified)

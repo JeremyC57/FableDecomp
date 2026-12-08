@@ -194,7 +194,7 @@ def row_spec(a):
     fl = kv.get("CompilerFlags", "").split(); extra = [f for f in fl if f not in BASE] if fl else []
     if fl and any(re.match(r"/O[12sxtdgib]", f) for f in fl) and "/Oy" not in fl and "/Oy-" not in extra: extra.append("/Oy-")
     funclet = bool(re.search(r"funclet block offset", src)) and "Unwind@" in name
-    return dict(src=src, leaf=leaf, extra=extra, funclet=funclet, qfe=kv.get("Compiler") == "qfe4035",
+    return dict(src=src, leaf=leaf, extra=extra, funclet=funclet, qfe=kv.get("Compiler") == "qfe4035", compiler=kv.get("Compiler", ""),
                 toolchain=kv.get("Grade") == "toolchain_library", retail=bytes.fromhex(q[3]), source=kv["Source"])
 
 # ---------- subcommands ----------
@@ -239,7 +239,7 @@ def cmd_one(tag, a):
     if sp["toolchain"]: return put(status="SKIP_TOOLCHAIN")
     if sp["funclet"]: return put(status="SKIP_FUNCLET")
     import verify_and_land as V, reloc_identity as RI
-    if sp["qfe"]: V.use_qfe()
+    V.use_toolset(sp["compiler"])   # qfe4035 / rtm-vs2003 / default
     wd = d / "g" / a; wd.mkdir(parents=True, exist_ok=True)
     try:
         st, built, sec = V.parity_of(V.vc71(sp["src"]), a, sp["leaf"], sp["retail"], wd, V.env(), extra=tuple(sp["extra"]))

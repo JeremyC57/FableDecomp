@@ -41094,7 +41094,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b2e900	_M_find	std::_Rb_tree<CUnprovenKey_00b2e900, CUnprovenValue_00b2e900, CUnprovenKeyOfValue_00b2e900, std::less<CUnprovenKey_00b2e900>, std::allocator<CUnprovenValue_00b2e900>>	unknown	undefined	0		0			discovered	gapscan							
 00b2ea30	_Rb_tree	std::_Rb_tree<CUnprovenKey_00b2ea30,CUnprovenValue_00b2ea30,CUnprovenKeyOfValue_00b2ea30,std::less<CUnprovenKey_00b2ea30>,std::allocator<CUnprovenValue_00b2ea30> >	unknown	undefined	0		0	yes	accepted									
 00b2ea90	clear	std::_List_base<CCountedPointer<CCompositeSurfaceCache>,std::allocator<CCountedPointer<CCompositeSurfaceCache> > >	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
-00b2eb20	find<long>	std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
+00b2eb20	find<unsigned long>	std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
 00b2ebb0	~list	std::list<T_00b2ebb0>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\CActiveFile_OnReadFinished_00b2ebb0.cpp
 00b2ec30	list	std::list<T_0x8_00b2ec30>	unknown	undefined	0		0	yes	accepted									
 00b2ec50	~list	std::list<T_00b2ec50>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\CActiveFile_OnReadFinished_00b2ec50.cpp
@@ -45163,11 +45163,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c28c20	Allocate	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
 00c28dc0	_Xlen	std::vector	unknown	undefined	0		0	yes	accepted									
 00c28e50	_Xlen	std::vector	unknown	undefined	0		0	yes	accepted									
-00c28fa0	Fill_Elem0x4_00c28fa0	_global	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\global_fillENavigatorTypeENavigatorType_00c28fa0.cpp
+00c28fa0	fill	std	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\global_fillENavigatorTypeENavigatorType_00c28fa0.cpp
 00c28fc0	Fill_Elem0x4_00c28fc0	_global	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\global_fillENavigatorTypeENavigatorType_00c28fc0.cpp
 00c29250	copy_backward	std	__fastcall	CPixelFormat *	3	CPixelFormat *,CPixelFormat *,CPixelFormat *	1	yes	accepted									
 00c29290	copy_backward	std	__fastcall	EWeaponClass *	4	EWeaponClass *,EWeaponClass *,EWeaponClass *,_Scalar_ptr_iterator_tag	1	yes	accepted									
-00c29340	UninitCopy_Dword_00c29340	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00c29340	_Uninit_copy	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00c29480	_Ucopy	CVector_ulong_00c29480	__thiscall	CDataBankEntry * *	4	vector<NGameText::CDataBankEntry*,std::allocator<NGameText::CDataBankEntry*>_> *,CDataBankEntry * *,CDataBankEntry * *,CDataBankEntry * *	1	yes	accepted									
 00c294b0	_Uninit_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00c29550	~CBuffer_00c29550	_unattributed	unknown	undefined	0		0	yes	accepted									
@@ -47174,7 +47174,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5ab50	UpdateModulation	CCodaVoice	unknown	undefined	0		0	yes	accepted									
 00c5acb0	C3DMeshFileXBoundingBoxChunk::LoadData	C3DMeshFileXBoundingBoxChunk	unknown	undefined	0		0	yes	accepted									
 00c5af50	ClearMix	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
-00c5afc0	ApplyFilter	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
+00c5afc0	StereoFilter	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5b030	Resample	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
 00c5b0f0	RenderBlock	CSoftwareVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5b1a0	CSoftwareVoice	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
@@ -47512,11 +47512,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c6b490	salFrameFloatToIntInplace	_global	unknown	undefined	0		0	yes	accepted									
 00c6b5d0	salFrameIntToFloatInplace	_global	unknown	undefined	0		0	yes	accepted									
 00c6b720	ClearHistory	CSalSwFilter	__thiscall	C3DVector	1	CTCPhysicsRigidBody *	1	yes	accepted									
-00c6b7c0	FilterRampedWithGain	CStateVariableFilter	unknown	undefined	0		0	yes	accepted									
-00c6b8c0	FilterRamped	CStateVariableFilter	unknown	undefined	0		0	yes	accepted									
+00c6b7c0	ProcessEQFade	CSalSwFilter	unknown	undefined	0		0	yes	accepted									
+00c6b8c0	ProcessLPFade	CSalSwFilter	unknown	undefined	0		0	yes	accepted									
 00c6b9a0	CStateVariableFilter	CStateVariableFilter	__thiscall	undefined	1	pair<EHeroMorphType,CParticleMorphs::CEntry> *	0	yes	accepted									
-00c6b9d0	FilterWithGain	CStateVariableFilter	unknown	undefined	0		0	yes	accepted									
-00c6bae0	Filter	CStateVariableFilter	unknown	undefined	0		0	yes	accepted									
+00c6b9d0	ProcessEQ	CSalSwFilter	unknown	undefined	0		0	yes	accepted									
+00c6bae0	ProcessLP	CSalSwFilter	unknown	undefined	0		0	yes	accepted									
 00c6bbd0	SetFrequency	CSalSwFilter	unknown	undefined	0		0	yes	accepted									
 00c6bc80	SetLP	CSalSwFilter	unknown	undefined	0		0	yes	accepted									
 00c6bd00	SetEQ	CSalSwFilter	unknown	undefined	0		0	yes	accepted									

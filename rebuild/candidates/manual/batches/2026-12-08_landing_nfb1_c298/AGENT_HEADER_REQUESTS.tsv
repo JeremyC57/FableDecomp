@@ -1,0 +1,3 @@
+id	header	request	rows
+H-NFB1-1	engine/CSalSwBaseVoice.h	turn the inline StereoFilter body under FABLE_RETAIL_SAL_SW_BASE_VOICE_UPDATE_INLINES_PASS30 into a declaration (the SDK defines it out of line; 0x00C5AFC0 owns it after salsw_filter). Not add-only, so not done here; B's 0x00C5B7C0 then calls it (REL32 to its self) instead of emitting a copy: B regrades	00c5afc0, 00c5b7c0
+H-NFB1-2	stlport/fable_map.h	add-only opt-in FABLE_RETAIL_STLP_SET_FIND_TEMPLATE in std::set (before the FABLE_RETAIL_STLP_SET_FIND block): `template<class KT> iterator find(const KT& key) const { return _M_t.find(key); }` = STLport 4.6.1 _set.h 171-173; full file in runs/setfind_b2eb20/HEADERS/stlport/fable_map.h (diff = that one block). Needed by setfind_b2eb20	00b2d9f0, 00b2eb20

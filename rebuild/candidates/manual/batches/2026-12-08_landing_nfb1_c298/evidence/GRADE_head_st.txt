@@ -1,0 +1,9 @@
+00c28dc0   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28dc0   HEADER_POLICY    -      _Xlen
+00c29840   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c29840   HEADER_POLICY    -      _Ufill
+00c28fa0   MATCH            PASS   Fill_Elem0x4_00c28fa0
+00c29340   LEAF_MISMATCH(?UninitCopy_Dword_00c29340@@YIPAUSDword_00c29340@@PBU1@0PAU1) PASS   UninitCopy_Dword_00c29340
+01213450   SRC_FAIL         PASS   Unwind@01213450
+01213459   SRC_FAIL         PASS   Unwind@01213459
+EXIT 0

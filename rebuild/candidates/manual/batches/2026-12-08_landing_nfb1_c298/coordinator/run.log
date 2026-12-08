@@ -1,0 +1,15 @@
+pre c298
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb1/lc_c298/REPORT_pre.md
+pre salsw_filter
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb1/lc_salsw_filter/REPORT_pre.md
+ok
+total 64340 {'agree_unverified': 3373, 'agree_std': 5551, 'a
+ok
+land c298
+      {"accepted": 6, "landed": 4, "held": 2, "recheck_failed": 2, "rejects_queued": 0}
+ok
+land salsw_filter
+OK   lander: 5 landed, 0 held; multi-target lines 21 -> 21
+desc 3 removed 5 added
+6
+STOP after land: the lander held rows (see each record's rows_held.txt)

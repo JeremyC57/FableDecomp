@@ -1,0 +1,16 @@
+pre setfind_b2eb20
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb1b/lc_setfind_b2eb20/REPORT_pre.md
+total 64339 {'agree_unverified': 3371, 'agree_std': 5553, 'a
+ok
+land setfind_b2eb20
+OK   lander: 2 landed, 0 held; multi-target lines 21 -> 21
+1
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34161, agree_std 5553
+== setfind_b2eb20
+OK   pk_all --leaf on all 2 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 2 rows): rows with a missing pair 1 of 2; control 8 of 8 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+NOTE derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 3} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb1b/lc_setfind_b2eb20/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv SLOT_TABLE_CHANGES_1.tsv summary.txt 
+DONE

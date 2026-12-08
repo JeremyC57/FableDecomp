@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?FilterRampedWithGain@CStateVariableFilter@@QAEXPAFK@Z	00c6b7c0	00c6b9d0	ProcessEQ now calls ?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z = 0x00C6B7C0's new self (this run)
+delete	?FilterRamped@CStateVariableFilter@@QAEXPAFK@Z	00c6b8c0	00c6bae0	ProcessLP now calls ?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z = 0x00C6B8C0's new self (this run)
+delete	?Process@CVoiceFilter@@QAEXPAFK@Z	00c6b9d0	00c5afc0	StereoFilter now calls ?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z = 0x00C6B9D0's new self (this run)
+delete	?ProcessRamped@CVoiceFilter@@QAEXPAFK@Z	00c6bae0	00c5afc0	StereoFilter now calls ?ProcessLP@CSalSwFilter@@QAEXPAFI@Z = 0x00C6BAE0's new self (this run)
+delete	?g_mixBlockLength@@3KA	0139c9f0	00c6b8c0	the four filter rows now read g_SalCaps.SWMixer.nFrameStepSamples (?g_SalCaps@@3U_CCAPS@@A +0x68, bound at 0x0139C988 by 00c3db80); no other source emits g_mixBlockLength
