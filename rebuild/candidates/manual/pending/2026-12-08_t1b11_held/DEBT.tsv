@@ -1,0 +1,3 @@
+address	statement	evidence
+00e06440	while (Game->IsRegionLoaded("BarrowFields") != false)	retail 0x00E0756A / 0x00E075AC `test al,al ; setne bl`; the plain call gives `mov bl,al`; `!!x` / `!(!x)` / `x ? true : false` also EQ, `== true` DIFF (4611)
+00e06440	if (!end_trader.IsAlive() && !EndStarted) (after the EndTrader / M_EndTheQuestHere lookups)	retail 0x00E06E43..0x00E06E5E: the vptr IsAlive call, then EndStarted tested and threaded to the success block 0x00E073CF before the terminate check
