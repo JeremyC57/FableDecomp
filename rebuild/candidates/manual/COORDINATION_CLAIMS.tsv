@@ -2123,3 +2123,4 @@ date	account	item	kind	status	note
 2026-12-08	A	DEF61 naming (PRIORITY def61: fill selves, rest of def58, CInventoryDef enum, OnCreate; brief BRIEF_DEF61.md)	naming	released	agent finished: fill / iter / invdef / oncreate / iterp landed; held + owner questions in pending/2026-12-08_def61_held, leftovers PRIORITY def62
 2026-12-08	A	BEH70 naming (PRIORITY beh70: hair enum, list binders, rest of beh69; brief BRIEF_BEH70.md)	naming	claimed	agent BEH70 in wt_T1B2 (at 9816d92e4f)
 2026-12-08	A	NFB16q run pkctr2 (NFB16: 15 PKCTRRedblackTree QAE binders onto libpk/PKCTRRedblackTree.h)	naming	done	agent NFB16 handed back run pkctr2; coordinator lands it
+2026-12-08	A	NFB16r run pkctr3 (NFB16: 15 more PKCTRRedblackTree QAE binders onto libpk/PKCTRRedblackTree.h)	naming	done	agent NFB16 handed back run pkctr3; coordinator lands it
