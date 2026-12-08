@@ -58622,3 +58622,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00985890	CAIStateGroup_OpinionReactionRoot::HeroTitleToSelfIsRunnable	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 0062b8e0	CWorld::EAControlledCreatureUnsheatheMeleeWeapon	CWorld	unknown	undefined	0		0			discovered	function_partition							
 00d720e0	NScript::CQ_HangingTreeGoodScript::CHTG_Audience::Alloc	NScript::CQ_HangingTreeGoodScript::CHTG_Audience	unknown	undefined	0		0			discovered	function_partition							
+00d32630	NScript::CQ_EndGameBossBattleScript::JackOfBladesPhaseWatcher	NScript::CQ_EndGameBossBattleScript	unknown	undefined	0		0			discovered	function_partition							
+00ec29f0	NScript::CV_RandomPopulationSimScript::HighDetailPopulationSim	NScript::CV_RandomPopulationSimScript	unknown	undefined	0		0			discovered	function_partition							

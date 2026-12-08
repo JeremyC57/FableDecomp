@@ -15,3 +15,5 @@
   Four of the five (all but ReleaseData) are emitted NEQ identically by the landed same-compiland sibling 0x00D321C0
   (logs/pk_sibling_00d321c0.tsv: its fifth is STB operator= 0x008ABD10). ReleaseData 0x007E70E0 is new to this TU pair. Not
   scaffolded away: making the map / STB bodies declaration-only would lose the expanded first-exit pad. Coordinator decides.
+
+**Superseded 2026-12-08:** agent T1B5 proved all four pick-any conditions and 0x00D32630 landed (`batches/2026-12-08_landing_t1b5_b1`).

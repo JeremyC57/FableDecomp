@@ -1,0 +1,5 @@
+d86e897c466c insns=2       -> absent                     ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+b7e77f1529ba insns=26      -> absent                     ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+f0343fc8c9f5 insns=11      -> absent                     ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+0cdfd1dc51da insns=19      -> 9f0e4646c426 insns=19      ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+afd2503ca258 insns=49      -> absent                     ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString

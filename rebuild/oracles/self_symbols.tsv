@@ -29594,3 +29594,5 @@ address	symbol	status	leaf_given
 00d728f0	??1CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UAE@XZ	RELOCATION_MATCH	??1CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UAE@XZ
 0062b8e0	?EAControlledCreatureUnsheatheMeleeWeapon@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EAControlledCreatureUnsheatheMeleeWeapon@CWorld@@QAEXPBVCGameEvent@@@Z
 00d720e0	?Alloc@CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d32630	?JackOfBladesPhaseWatcher@CQ_EndGameBossBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	?JackOfBladesPhaseWatcher@CQ_EndGameBossBattleScript@NScript@@QAEXXZ
+00ec29f0	?HighDetailPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	RELOCATION_MATCH	?HighDetailPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ

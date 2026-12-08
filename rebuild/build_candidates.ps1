@@ -412299,6 +412299,20 @@ $catalog = @(
         TestSource = '00/d7/NScriptCQHangingTreeGoodScriptCHTGAudience_Alloc_00d720e0_test.cpp'
         PassPattern = '00d720e0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d32630'
+        Module = 'NScript::CQ_EndGameBossBattleScript'
+        Source = '00/d3/NScriptCQEndGameBossBattleScript_JackOfBladesPhaseWatcher_00d32630.cpp'
+        TestSource = '00/d3/NScriptCQEndGameBossBattleScript_JackOfBladesPhaseWatcher_00d32630_test.cpp'
+        PassPattern = '00d32630_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ec29f0'
+        Module = 'NScript::CV_RandomPopulationSimScript'
+        Source = '00/ec/NScriptCVRandomPopulationSimScript_HighDetailPopulationSim_00ec29f0.cpp'
+        TestSource = '00/ec/NScriptCVRandomPopulationSimScript_HighDetailPopulationSim_00ec29f0_test.cpp'
+        PassPattern = '00ec29f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

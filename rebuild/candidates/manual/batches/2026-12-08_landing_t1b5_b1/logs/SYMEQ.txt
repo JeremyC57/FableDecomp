@@ -1,0 +1,22 @@
+# legend: g = the graded 0x00D32630 object; sib = landed 0x00D321C0 (HEAD source, no overlay); d62480 = landed 0x00D62480; rd = landed owner 0x007E70E0 (ReleaseData)
+== ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+7e8ec4a9cd4b insns=8 g.obj
+7e8ec4a9cd4b insns=8 sib.obj
+7e8ec4a9cd4b insns=8 d62480.obj
+nosym        insns=0 rd.obj
+== ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ
+2ee94e55a56a insns=19 g.obj
+2ee94e55a56a insns=19 sib.obj
+nosym        insns=0 d62480.obj
+nosym        insns=0 rd.obj
+== ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+9f0e4646c426 insns=19 g.obj
+nosym        insns=0 sib.obj
+nosym        insns=0 d62480.obj
+9f0e4646c426 insns=19 rd.obj
+== COMDAT selection (graded / 0x00D321C0 / 0x00D62480)
+g ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+g ('Any', '51') ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScript
+sib ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+sib ('Any', '51') ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScript
+d62480 ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ

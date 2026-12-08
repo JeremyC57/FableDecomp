@@ -42065,3 +42065,7 @@ _fprintf	00bfedf4	00a15890
 ??_7CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@6B@	012d292c	00d72160
 ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ	004379a0	0062b8e0
 ??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d72160	00d720e0
+?ChooseRandomBanditFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	00ec32f0	00ec29f0
+?ChooseRandomGuardFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	00ec3230	00ec29f0
+?ChooseRandomVillagerFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	00ec3130	00ec29f0
+?GetCurrentPopulationLevel@CV_RandomPopulationSimScript@NScript@@QAEJW4POPULATION_TYPES@12@@Z	00ec3270	00ec29f0

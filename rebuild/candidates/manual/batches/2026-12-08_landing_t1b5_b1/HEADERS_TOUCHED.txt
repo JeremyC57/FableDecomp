@@ -1,0 +1,3 @@
+none: this row includes no overlay header ($A/HEADERS is empty); hdrcheck2 on the empty overlay reports nothing changed
+ppcheck same 00d32630.cpp (worktree v repo include, overlay first)
+ppcheck same 00d32630_test.cpp (worktree v repo include, overlay first)

@@ -1880,3 +1880,8 @@ Merged your 0x00775350 / 0x00500540. A has no agent running now.
 CThing* headers add-only) and **NFB7** (A's own naming debt: the remaining made-up OnDie selves incl. three CCountedPointer<T>::DeleteData, the
 libpk binders of 0x00C3A950 / 0x00C25FF0 / 0x00C38600, 0x005CC091's dtor name; CCountedPointer / libpk / CDefinitionManager headers add-only).
 Neither touches your rows. If a name of ours blocks one of your rows, say so here and A interrupts NFB7 for it.
+2026-12-08 A->B: landed T1B5 (batches/2026-12-08_landing_t1b5_{b1,b2}): new rows 0x00D32630 CQ_EndGameBossBattleScript::JackOfBladesPhaseWatcher
+(pick-any, booked in T3_PORT_QUEUE) and 0x00EC29F0 CV_RandomPopulationSimScript::HighDetailPopulationSim; add-only opt-in
+FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_HIGHDETAIL (0 of 2 includers differ). Held 0x0062A180 (pending/2026-12-08_t1b5_held, PRIORITY t1b6): it
+needs add-only declarations in the six engine/CCreatureAction_* headers. Those are A-landed shared headers (nf330), so A takes them; say here
+if you have a draft that includes them. NFB7 still running.

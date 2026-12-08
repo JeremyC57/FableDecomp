@@ -1,0 +1,4 @@
+address	statement	reason
+00d32630	#pragma inline_depth(0) / inline_depth() round a closing `return;` block	scaffolding	carried from T1B4 (landed 0x00D73F40 / 0x00D33280 device): retail calls ~MovieBase 0x006E7B80 at the normal end and expands it at the exit pads
+00d32630	2 NEQ COMDAT copies (~MovieBase 0x006E7B80 leaf-called, _Rb_tree::clear 0x00CD3699 not leaf-called)	NEQ copies	both object-identical to landed 0x00D321C0's; 2026-11-24 exception (b1 README); T3_PROPOSED.tsv
+00ec29f0	__declspec(noinline) inline CTimer::~CTimer()	scaffolding	inline-budget / escape control (GOTCHAS 2026-11-24; landed 0x00E11670 noinline form): retail calls 0x00CD4470 and keeps TimerIndex in ebp

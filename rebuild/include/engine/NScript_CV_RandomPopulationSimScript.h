@@ -23,6 +23,12 @@ public:
     CCharString ChooseRandomBanditGruntString(long level);
     CCharString ChooseRandomBanditFromDefs();
 #endif
+#ifdef FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_HIGHDETAIL
+    // Agent T1B5 (2026-12-08, row 0x00EC29F0): Ego_r + FableWin spellings, declarations only (no layout change).
+    void HighDetailPopulationSim();                                      // 0x00EC29F0
+    CCharString ChooseRandomVillagerFromDefs();                          // 0x00EC3130
+    CCharString ChooseRandomGuardFromDefs();                             // 0x00EC3230
+#endif
 };
 }
 #endif
