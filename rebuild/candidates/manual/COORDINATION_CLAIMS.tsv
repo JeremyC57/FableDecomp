@@ -2118,3 +2118,4 @@ date	account	item	kind	status	note
 2026-12-08	A	DEF61i run iter (DEF61, rest of def58: __distance / distance selves over the map<CComponent*,CComponent*> iterator, 2 rows)	naming	done	agent DEF61 handed back run iter; coordinator lands it
 2026-12-08	A	DEF61d run invdef (DEF61, D60-5: add-only opt-in in engine/CInventoryDef.h, header only)	naming	done	agent DEF61 handed back run invdef; coordinator lands it
 2026-12-08	A	NFB16p run pkctr1 (NFB16: PKCTRRedblackTree virtual dtor self + scalar deleting dtor + 2 EH funclets, 4 rows)	naming	done	agent NFB16 handed back run pkctr1; coordinator lands it
+2026-12-08	A	DEF61o run oncreate (DEF61, D60-6: CTCInventory OnCreate onto the shared headers, 1 row)	naming	done	agent DEF61 handed back run oncreate; coordinator lands it
