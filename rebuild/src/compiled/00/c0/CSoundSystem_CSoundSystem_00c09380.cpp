@@ -24,6 +24,11 @@ extern unsigned char g_bJumping_0143baf8;  // 0x0143BAF8
 //   (was ??1PKCTRRedblackTree@@QAE@XZ).
 #define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
 #include "libpk/PKCTRRedblackTree.h"
+// Binder port (NFB17 sndsys, 2026-12-09; F-NFB16-8, R-NFB17-1): the +0x38 manager is the shared libpk/CSoundEventManager.h class (was a
+//   local model of the same name), with the opt-in declaring its non-virtual destructor 0x00C13470 (??1CSoundEventManager@@QAE@XZ, spelling
+//   unchanged). The delete below also emits the pick-any ??_GCSoundEventManager@@QAEPAXI@Z, retail 0x00C09810 in this compiland.
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_DTOR
+#include "libpk/CSoundEventManager.h"
 struct CRoot_00c09380 {                    // vtable 0x012B1AB0
     virtual void v00();
     PKCTRRedblackTree* m_pNode;               // +4
@@ -35,7 +40,6 @@ struct CContainer_00c09380 : CRoot_00c09380 {   // vtable 0x012B1C98, +4
 };
 
 struct CAudioParamBlock { unsigned char _body[4]; ~CAudioParamBlock(); };       // 0x00C0A9A0
-struct CSoundEventManager { unsigned char _body[4]; ~CSoundEventManager(); };   // 0x00C13470
 struct CPart3c_00c09380 { unsigned char _body[0x20]; ~CPart3c_00c09380(); };   // +0x3c, 0x00C10320
 struct CHelper_00c09380 { unsigned char _body[4]; ~CHelper_00c09380(); };   // 0x00C16580
 struct IObject60_00c09380 { virtual ~IObject60_00c09380(); };   // slot 0 destroys

@@ -1,0 +1,25 @@
+# retail: every rel32 call of 0x00C13470
+00c09418 call 00c13470
+00c09813 call 00c13470
+# 0x00C09810 (30 bytes)
+00c09810 <.text+0x808810>:
+  c09810:	56                   	push   esi
+  c09811:	8b f1                	mov    esi,ecx
+  c09813:	e8 58 9c 00 00       	call   0xc13470
+  c09818:	f6 44 24 08 01       	test   BYTE PTR [esp+0x8],0x1
+  c0981d:	74 09                	je     0xc09828
+  c0981f:	56                   	push   esi
+  c09820:	e8 97 51 ff ff       	call   0xbfe9bc
+  c09825:	83 c4 04             	add    esp,0x4
+  c09828:	8b c6                	mov    eax,esi
+  c0982a:	5e                   	pop    esi
+  c0982b:	c2 04 00             	ret    0x4
+# 0x00C09405..0x00C09425 (0x00C09380's delete of +0x38)
+  c09414:	74 10                	je     0xc09426
+  c09416:	8b cf                	mov    ecx,edi
+  c09418:	e8 53 a0 00 00       	call   0xc13470
+  c0941d:	57                   	push   edi
+  c0941e:	e8 99 55 ff ff       	call   0xbfe9bc
+  c09423:	83 c4 04             	add    esp,0x4
+  c09426:	8b                   	.byte 0x8b
+  c09427:	7e                   	.byte 0x7e

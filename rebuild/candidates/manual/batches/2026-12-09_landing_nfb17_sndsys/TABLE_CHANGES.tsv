@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??1CSoundEventManager@@UAE@XZ	00c13470	00c09380	R-NFB17-1: wrong virtual-ness; no landed object references it after this run (census)
+add	??1CSoundEventManager@@QAE@XZ	00c13470	00c09380	same target and witness; 0x00C09380 already references this spelling

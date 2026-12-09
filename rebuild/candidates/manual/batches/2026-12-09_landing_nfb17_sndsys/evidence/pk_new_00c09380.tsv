@@ -1,0 +1,16 @@
+# leaf ??1CSoundSystem@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c09380@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainer_00c09380@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L788
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainer_00c09380@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionBase_00c09380@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCActionBase_00c09380@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCHelper_00c09380@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSoundEventManager@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCAudioParamBlock@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L843
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L844
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L845
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L859
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSoundSystem@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSoundSystem@@UAEPAXI@Z

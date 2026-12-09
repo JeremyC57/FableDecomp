@@ -1,5 +1,9 @@
 // CSoundEventManager::~CSoundEventManager() -- EH-framed destructor (vtable 0x012B2748; state 1 at entry): the module's profiling lock (0x0143BB14; @ 0x00C0FFC0 / 0x00C0FFE0, state 2) is held around Shutdown (@ 0x00C123B0), then the four owned parts at +0x7c4 / +0x7bc / +0x7b8 / +0x7b4 are deleted through non-virtual destructors (@ 0x00C25C20, @ 0x00C1C230, and two whose implicit destructors only destroy their PKCWorkerQueue member at +0xc @ 0x00C14630 / 0x00C14560) and cleared, and the members at +0x7d8 (@ 0x00C25E90, state 0) and the event set at +0x2c (@ 0x00C22520) destroyed
-// Leaf: ??1CSoundEventManager@@UAE@XZ
+// Leaf: ??1CSoundEventManager@@QAE@XZ
+// Not virtual (R-NFB17-1, run sndsys 2026-12-09; was ??1CSoundEventManager@@UAE@XZ): vtable 0x012B2748 (37 slots) has no
+//   deleting-destructor slot; the only callers are ~CSoundSystem 0x00C09380's direct call before operator delete (0x00C09418) and the
+//   unreferenced ??_GCSoundEventManager@@QAEPAXI@Z 0x00C09810 that delete emits. The class stays polymorphic (the vptr store at entry)
+//   through its slot 0 (0x00C10B30) in the libpk/CSoundEventManager.h spelling. Body and funclet block unchanged.
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C1C230 ??1CTripleResource_00c1c230@@QAE@XZ (was ??1CPartB_00c13470@@QAE@XZ)
 // Flags: /EHsc
@@ -29,7 +33,8 @@ struct CSoundEventSet { unsigned char _body[0x788]; ~CSoundEventSet(); };   // 0
 struct CMember7D8_00c13470 { unsigned char _body[4]; ~CMember7D8_00c13470(); };    // 0x00C25E90
 
 struct CSoundEventManager {
-    virtual ~CSoundEventManager();
+    virtual void AddToWorld(void* entry);  // slot 0 (0x00C10B30), libpk/CSoundEventManager.h spelling
+    ~CSoundEventManager();                 // not virtual (R-NFB17-1)
     unsigned char _pad[0x28];              // +4
     CSoundEventSet m_eventSet;               // +0x2c
     CPartD_00c13470* m_pD;                 // +0x7b4

@@ -1,0 +1,8 @@
+00000000 T ??1H@@QAE@XZ
+         U ??1M@@QAE@XZ
+         U ??3@YAXPAX@Z
+00000000 T ??_GM@@QAEPAXI@Z
+00000000 T ?kill2@@YAXPAUN@@@Z
+00000000 T ?kill@@YAXPAUM@@@Z
+00600c05 a @comp.id
+00000001 a @feat.00

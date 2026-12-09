@@ -1,0 +1,28 @@
+# land_check post pk checks simulated on run sndsys's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00c13470 leaf-line OK
+00c13470 note gained NOADDR reach n $L511
+00c13470 note gained NOADDR reach n $L512
+00c13470 note gained NOADDR reach n $L513
+00c13470 R524-1 (ehhandler rename-only, EHHANDLER.txt) NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSoundEventManager@@QAE@XZ
+0121180a leaf-line BAD: # leaf ??1CSoundEventManager@@UAE@XZ  source_a=yes  
+01211815 leaf-line BAD: # leaf ??1CSoundEventManager@@UAE@XZ  source_a=yes  
+01211823 leaf-line BAD: # leaf ??1CSoundEventManager@@UAE@XZ  source_a=yes  
+00c11d00 leaf-line OK
+00c11d00 note gained NOADDR reach n $L520
+00c11d00 note gained NOADDR reach n $L521
+00c11d00 note gained NOADDR reach n $L522
+0121162e leaf-line OK
+01211639 leaf-line OK
+01211647 leaf-line OK
+01211652 leaf-line OK
+0121165d leaf-line OK
+01211668 leaf-line OK
+00c09810 leaf-line OK
+00c09810 note gained NOADDR reach n ?Kill_00c09810@@YAXPAUCSoundEventManager@@@Z
+00c09380 leaf-line OK
+00c09380 note gained NOADDR reach n $L788
+00c09380 note gained NOADDR reach n $L843
+00c09380 note gained NOADDR reach n $L844
+00c09380 note gained NOADDR reach n $L845
+00c09380 note gained NOADDR reach n $L859
+holds: 0

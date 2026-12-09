@@ -1,0 +1,20 @@
+# funclet leaf-line in the after-tables sandbox (x/after_sndsys/root: the run's rows at their landed paths + the after self_symbols / reloc_bindings): pk_all --merge-anon --fold-eg on lvw_after_ns
+# (postsim's leaf-line BAD for 0121180a / 01211815 / 01211823 is an artefact of the new/ grade: a funclet row #includes its parent by worktree path, so lvw_new_ns built it on the HEAD parent, which still emits UAE)
+0121180a # leaf ??1CSoundEventManager@@QAE@XZ  source_a=yes   |      10 NOADDR 
+01211815 # leaf ??1CSoundEventManager@@QAE@XZ  source_a=yes   |      10 NOADDR 
+01211823 # leaf ??1CSoundEventManager@@QAE@XZ  source_a=yes   |      10 NOADDR 
+00c13470 # leaf ??1CSoundEventManager@@QAE@XZ  source_a=yes   |      10 NOADDR 
+# every after-sandbox object, references to the old spellings (llvm-nm):
+00c09380 old-spelling refs: 0
+00c09810 old-spelling refs: 0
+00c11d00 old-spelling refs: 0
+00c13470 old-spelling refs: 0
+0121162e old-spelling refs: 0
+01211639 old-spelling refs: 0
+01211647 old-spelling refs: 0
+01211652 old-spelling refs: 0
+0121165d old-spelling refs: 0
+01211668 old-spelling refs: 0
+0121180a old-spelling refs: 0
+01211815 old-spelling refs: 0
+01211823 old-spelling refs: 0

@@ -111,6 +111,12 @@ struct CSoundEventManager {
 #endif
  long m_nextId;
  CSoundEvent* PlayDriver(void*,long,const CPKVoiceParams*,long);
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_DTOR
+ // R-NFB17-1 opt-in (run sndsys, row 0x00C09380 / 0x00C09810): the destructor 0x00C13470 is NOT virtual. Vtable 0x012B2748 has no
+ // deleting-destructor slot, ~CSoundSystem 0x00C09380 calls it directly before operator delete (0x00C09418), and the unreferenced
+ // ??_GCSoundEventManager@@QAEPAXI@Z 0x00C09810 is the pick-any copy that delete emits. Declaration only.
+ ~CSoundEventManager();                                              // 0x00C13470
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
  CSoundEvent* StartEvent(CDriver*,long,const CPKVoiceParams*,long*);   // 0x00C12CD0 (landed self spelling)
 #endif
@@ -140,6 +146,12 @@ struct CSoundEventManager {
     unsigned char OpaqueManagerPrefix[0x360];
 #endif
     PKCHandleBasedMemoryPool m_pool;
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_DTOR
+    // R-NFB17-1 opt-in (run sndsys, row 0x00C09380 / 0x00C09810): the destructor 0x00C13470 is NOT virtual. Vtable 0x012B2748 has no
+    // deleting-destructor slot, ~CSoundSystem 0x00C09380 calls it directly before operator delete (0x00C09418), and the unreferenced
+    // ??_GCSoundEventManager@@QAEPAXI@Z 0x00C09810 is the pick-any copy that delete emits. Declaration only.
+    ~CSoundEventManager();                                              // 0x00C13470
+#endif
 #ifdef FABLE_RETAIL_LIBPK_CSOUNDEVENTMANAGER_FADER
     // Opt-in (landing gm, row 0x00C11700): the fader at +0x7D8 (constructed by 0x00C11D00 with CFader::CFader 0x00C26010,
     //   destroyed by 0x00C13470) and its one forwarder. Descriptive names (libpk has no PDB or RTTI).

@@ -1,0 +1,12 @@
+# leaf ??1CSoundEventManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCPartA_00c13470@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCTripleResource_00c1c230@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CPartC_00c13470@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CPartD_00c13470@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCPartC_00c13470@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCPartD_00c13470@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L516
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L517
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L518
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSoundEventManager@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSoundEventManager@@UAEPAXI@Z

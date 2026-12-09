@@ -1,0 +1,28 @@
+00c13470 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00c13470 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0121180a new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0121180a head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211815 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211815 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211823 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211823 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00c11d00 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00c11d00 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0121162e new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0121162e head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211639 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211639 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211647 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211647 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211652 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211652 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0121165d new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0121165d head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211668 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+01211668 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00c09810 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00c09810 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00c09380 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00c09380 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+# reason (vtgate2.py on lvw_{head,new}_ns objects, W set): every BAD is 'retail vftable not found' (libpk has no RTTI), identical at HEAD and new:
+#   00c13470 / 00c11d00 (and their funclets): ??_7CSoundEventManager@@6B@; 00c09380: ??_7CActionBase_00c09380 / CContainer_00c09380 / CRoot_00c09380 / CSoundSystem.

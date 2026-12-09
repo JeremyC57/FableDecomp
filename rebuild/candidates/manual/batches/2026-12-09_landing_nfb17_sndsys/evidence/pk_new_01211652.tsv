@@ -1,0 +1,10 @@
+# leaf ??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CVec3@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L524
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L525
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L526
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L527
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L528
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L529
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSoundEventManager@@UAEPAXI@Z

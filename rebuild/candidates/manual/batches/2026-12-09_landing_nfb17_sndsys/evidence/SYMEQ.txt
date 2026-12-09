@@ -1,0 +1,11 @@
+# sndsys: symeq (coordinator/symeq.py) of the gained / respelt ??_G across the run's new (lvw_new_ns), after (lvw_after_ns) and HEAD objects; plus cmpsym v retail 0x00C09810 (30 bytes, relocs masked)
+01de0d1249ee insns=11 00c09380.obj (after 00c09380)
+01de0d1249ee insns=11 00c09810.obj (after 00c09810)
+01de0d1249ee insns=11 00c09380.obj (HEAD 00c09380)
+01de0d1249ee insns=11 00c09380.obj (new 00c09380)
+01de0d1249ee insns=11 00c09810.obj (new 00c09810)
+cmpsym c0/00c09380.obj: len ours 30 retail 30 relocs 2 EQ
+cmpsym c0/00c09810.obj: len ours 30 retail 30 relocs 2 EQ
+cmpsym c0/00c09380.obj: len ours 30 retail 30 relocs 2 EQ
+cmpsym c0/00c09810.obj: len ours 30 retail 30 relocs 2 EQ
+# retail callers of 0x00C13470: 0x00C09418 (~CSoundSystem, direct call + operator delete) and 0x00C09813 (inside 0x00C09810); 0x00C09810 itself has no rel32 or data reference (evidence/RETAIL.txt)

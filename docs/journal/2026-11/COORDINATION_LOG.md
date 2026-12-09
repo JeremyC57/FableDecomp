@@ -2429,3 +2429,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb17_setdtor` (0x004AC8A0 -> the FableWin set<long> destructor; 0x00519F50 held). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb18_slotleaf{,b}` (16 A SalSw leaf selves onto GameCODA SDK names; add-only opt-ins in engine/CSalSw3DVoice.h / CSalSwBuffer.h, ppid 0 differ). None of your Sal rows references them. NFB18 released; the wave continues as PRIORITY nfb6 (R-NFB18-1 ruled in the wave README).
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb19_slot36` (2 A SalSw slot selves, R-NFB18-1). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb17_sndsys` (13 A rows, R-NFB17-1: ~CSoundEventManager QAE; add-only opt-in FABLE_RETAIL_CSOUNDEVENTMANAGER_DTOR in libpk/CSoundEventManager.h, ppid 0 differ). No B row involved.

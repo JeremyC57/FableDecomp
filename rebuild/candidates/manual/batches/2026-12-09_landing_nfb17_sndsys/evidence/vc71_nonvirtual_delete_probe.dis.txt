@@ -1,0 +1,68 @@
+
+/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentNFB17/x/t/g1.obj:	file format coff-i386
+
+Disassembly of section .text:
+
+00000000 <??_GM@@QAEPAXI@Z>:
+       0: 56                           	push	esi
+       1: 8b f1                        	mov	esi, ecx
+       3: e8 00 00 00 00               	call	0x8 <??_GM@@QAEPAXI@Z+0x8>
+			00000004:  IMAGE_REL_I386_REL32	??1M@@QAE@XZ
+       8: f6 44 24 08 01               	test	byte ptr [esp + 0x8], 0x1
+       d: 74 09                        	je	0x18 <??_GM@@QAEPAXI@Z+0x18>
+       f: 56                           	push	esi
+      10: e8 00 00 00 00               	call	0x15 <??_GM@@QAEPAXI@Z+0x15>
+			00000011:  IMAGE_REL_I386_REL32	??3@YAXPAX@Z
+      15: 83 c4 04                     	add	esp, 0x4
+      18: 8b c6                        	mov	eax, esi
+      1a: 5e                           	pop	esi
+      1b: c2 04 00                     	ret	0x4
+
+Disassembly of section .text:
+
+00000000 <?kill2@@YAXPAUN@@@Z>:
+       0: 8b 4c 24 04                  	mov	ecx, dword ptr [esp + 0x4]
+       4: 85 c9                        	test	ecx, ecx
+       6: 74 07                        	je	0xf <?kill2@@YAXPAUN@@@Z+0xf>
+       8: 8b 01                        	mov	eax, dword ptr [ecx]
+       a: 6a 01                        	push	0x1
+       c: ff 50 04                     	call	dword ptr [eax + 0x4]
+       f: c3                           	ret
+
+Disassembly of section .text:
+
+00000000 <??1H@@QAE@XZ>:
+       0: 56                           	push	esi
+       1: 57                           	push	edi
+       2: 8b f9                        	mov	edi, ecx
+       4: 8b 37                        	mov	esi, dword ptr [edi]
+       6: 85 f6                        	test	esi, esi
+       8: 74 10                        	je	0x1a <??1H@@QAE@XZ+0x1a>
+       a: 8b ce                        	mov	ecx, esi
+       c: e8 00 00 00 00               	call	0x11 <??1H@@QAE@XZ+0x11>
+			0000000d:  IMAGE_REL_I386_REL32	??1M@@QAE@XZ
+      11: 56                           	push	esi
+      12: e8 00 00 00 00               	call	0x17 <??1H@@QAE@XZ+0x17>
+			00000013:  IMAGE_REL_I386_REL32	??3@YAXPAX@Z
+      17: 83 c4 04                     	add	esp, 0x4
+      1a: c7 07 00 00 00 00            	mov	dword ptr [edi], 0x0
+      20: 5f                           	pop	edi
+      21: 5e                           	pop	esi
+      22: c3                           	ret
+
+Disassembly of section .text:
+
+00000000 <?kill@@YAXPAUM@@@Z>:
+       0: 56                           	push	esi
+       1: 8b 74 24 08                  	mov	esi, dword ptr [esp + 0x8]
+       5: 85 f6                        	test	esi, esi
+       7: 74 10                        	je	0x19 <?kill@@YAXPAUM@@@Z+0x19>
+       9: 8b ce                        	mov	ecx, esi
+       b: e8 00 00 00 00               	call	0x10 <?kill@@YAXPAUM@@@Z+0x10>
+			0000000c:  IMAGE_REL_I386_REL32	??1M@@QAE@XZ
+      10: 56                           	push	esi
+      11: e8 00 00 00 00               	call	0x16 <?kill@@YAXPAUM@@@Z+0x16>
+			00000012:  IMAGE_REL_I386_REL32	??3@YAXPAX@Z
+      16: 83 c4 04                     	add	esp, 0x4
+      19: 5e                           	pop	esi
+      1a: c3                           	ret
