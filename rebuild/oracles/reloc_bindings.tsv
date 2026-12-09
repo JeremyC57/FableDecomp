@@ -42215,3 +42215,6 @@ _$E5	0122ae50	01224c00
 ?Release@CSalSwBaseVoice@@UAEXXZ	00c5a1f0	00c3f490
 ??1CSalSwBaseVoice@@UAE@XZ	00c3f490	00c55130
 ??_7CSalSw3DVoice@@6B@	012b8ae0	00c55130
+?OnFileWriteCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z	009c3820	009c3fb0
+?MixFadeIn@CSalRenderPan@@CAXPBFPBUFilterPan@@PAH@Z	00c6da40	00c6dba0
+?MixFadeOut@CSalRenderPan@@CAXPBFPBUFilterPan@@PAH@Z	00c6dad0	00c6dba0
