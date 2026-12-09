@@ -92,3 +92,13 @@ Not B-blocking. B's EAXSet / EAXGet (0x00C71E10 / 0x00C71E90) do not wait on the
   fork does through the buffer-level helper 0x00C3C5F0 instead of the inline CCodaRefCounter::DecRefCount. Descriptive line, basis
   `one-source:gamecoda-sdk (native fork; ref-count release through 0x00C3C5F0)`.
 - 0x00C3C5F0 keeps its landed self unless a source names it; no SDK spelling is invented for a helper the SDK does not have.
+
+## Ruling R-NFB19-2 (coordinator, 2026-12-09; NFB19's R-NFB4-4 probe, `$S/w23/agentNFB19/evidence/R-NFB4-4_probe_00c3e4c0.txt`)
+**Accepted; this closes R-NFB2-3.**
+- **Self:** 0x00C3E4C0 takes `??1CSalSwBuffer@@UAE@XZ` as a best-evidence name, with descriptive basis `one-source:gamecoda-sdk (inline pick-any dtor)`.
+- **Evidence for the self:**
+  - Under the existing NF404 opt-in FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR, `~CSalSwBuffer() {}` gives retail's 7 bytes.
+  - SDK 2.10 carries the same 7-byte pick-any COMDAT in three objects.
+- **Pick-any COMDATs:** the copies the TU also emits (`??1CCodaObjectBase`, `??_GCCodaObjectBase`, `??_7CCodaObjectBase`) are accepted as pick-any symeq copies (T3 debt), as in the NF404 precedent rows. They are not new selves and must stay symeq in pk.
+- **Non-buffer unwinds** (0x01215208 / 0x01216168 / 0x012161F8) follow the ICF precedent: one self, with binders. A later owner adds its own spelling as a further table line to 0x00C3E4C0, so nothing waits on those owners.
+- **Follow-up:** 0x00C3C840's landed self `??_GCVtable_012b5868` is a placeholder-style name. Its vtable 0x012B5868 is `??_7CCodaObjectBase@@6B@`, so it should become `??_GCCodaObjectBase@@UAEPAXI@Z` (SDK one-source) in a small run of its own if cheap.
