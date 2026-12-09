@@ -23791,7 +23791,7 @@ address	symbol	status	leaf_given
 00c3c3e0	?SetDesc@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	RELOCATION_MATCH	SetDesc
 00c3c4a0	?M@C_00c3c4a0@@QAEPAXXZ	MATCH	GetAnimFilter
 00c3c4e0	?SetupEventNotification@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z	RELOCATION_MATCH	SetupEventNotification
-00c3c590	??0CVtable_012b5860@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b5860@
+00c3c590	??0CVtable_012b5860@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b5860@@QAE@XZ
 00c3c5b0	?Hook@T@@QAEXXZ	MATCH	sub_00c3c5b0
 00c3c5f0	?SetQuestPersistentFlagImpl@CItem@@QAIX_N@Z	MATCH	Release
 00c3c660	??0CAIStateGroupBase_00c3c660@@QAE@XZ	RELOCATION_MATCH	CAIStateGroupBase_00c3c660
@@ -23806,7 +23806,7 @@ address	symbol	status	leaf_given
 00c3cb30	??1CTCFishingSpot@@QAE@XZ	RELOCATION_MATCH	??1CTCFishingSpot@
 00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	RELOCATION_MATCH	?CreateCombatAction@CVtable_012b4f84
 00c3cde0	?RecycleGlobalNode_00c3cde0@@YAXPAUCPooledNode_00c3cde0@@@Z	RELOCATION_MATCH	?RecycleGlobalNode_00c3cde0@@
-00c3cea0	??0CVtable_012b5a84@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b5a84@
+00c3cea0	??0CVtable_012b5a84@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b5a84@@QAE@XZ
 00c3cec0	??1CScriptDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??1CScriptDefinitionManager@
 00c3cfa0	?Get@T@@QAE_NXZ	MATCH	sub_00c3cfa0
 00c3cfb0	?HasIndex_00c3cfb0@CClass_00c3cfb0@@QAEEXZ	MATCH	HasIndex_00c3cfb0
@@ -23822,7 +23822,7 @@ address	symbol	status	leaf_given
 00c3d970	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c3d990	?Get@T@@QAE_NXZ	MATCH	sub_00c3d990
 00c3da00	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z	RELOCATION_MATCH	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
-00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	RELOCATION_MATCH	CreateCharacterMorphAction
+00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	RELOCATION_MATCH	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ
 00c3df10	?CreateIndexBuffer@CTCHeroStats_00c3df10@@QAEPAUCIndexBuffer_00c3df10@@XZ	RELOCATION_MATCH	CreateSoundBankResizeAction
 00c3e260	?InitDefaultDescriptor_00c3e260@@YAXPAUSDescriptor_00c3e260@@@Z	RELOCATION_MATCH	InitDefaultDescriptor_00c3e260
 00c3e290	?Get@T@@QAEHXZ	RELOCATION_MATCH	sub_00c3e290
@@ -23896,7 +23896,7 @@ address	symbol	status	leaf_given
 00c42ab0	?CSmallVector_NavNode_index_a@@YIPAXPAUCSmallVector_NavNode@@PAXK@Z	MATCH	??A?$CSmallVector@
 00c42ac0	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
 00c42c30	?Pow10_00c42c30@@YAMM@Z	MATCH	?Pow10_00c42c30@@
-00c42d60	??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ	RELOCATION_MATCH	??0CIcicleData@
+00c42d60	??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ
 00c43420	?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z	MATCH	SetLoopPoints
 00c434a0	?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z	MATCH	SetVolumeParams
 00c438f0	?SetBankUpdateStatus@CBankFile@@QAEXPAVCCharString@@@Z	MATCH	SetBankUpdateStatus
@@ -29804,3 +29804,7 @@ address	symbol	status	leaf_given
 008ebf30	?erase@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@U32@@Z	RELOCATION_MATCH	?erase@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@U32@@Z
 008ebf90	?push_back@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z	RELOCATION_MATCH	?push_back@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
 008ec1a0	?push_back@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@QAEXABVCHoverState@CModeHoverBase@NCreatureMode@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@QAEXABVCHoverState@CModeHoverBase@NCreatureMode@@@Z
+00c3ce50	??0CMorphAction_00c3dcd0@@QAE@XZ	RELOCATION_MATCH	??0CMorphAction_00c3dcd0@@QAE@XZ
+00c3dde0	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	RELOCATION_MATCH	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+00c4cf20	??0CCodaObject@@QAE@XZ	RELOCATION_MATCH	??0CCodaObject@@QAE@XZ
+00c59ba0	??0CCodaVoice@@QAE@XZ	RELOCATION_MATCH	??0CCodaVoice@@QAE@XZ

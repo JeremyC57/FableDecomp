@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf348x	0x00C59BA0	stale table line	??0C3DAnimationBlendState@@QAE@XZ: B row 0x0070D940 copy is EQ retail 0x004C2DD0 (self_symbols) and NEQ at 0x00C59BA0 (reloc_bindings); one binding is stale (bstage 0x0070D940 pk_all EQ_AMBIG) | NF383 n8 (2026-11-24): 00c72600's compiled object binds ??0CCodaVoice@@QAE@XZ at 00c59ba0 (UND) and C3DAnimationBlendState's ctor is 0x004C2DD0 (FableWin CDrawReceivedItems::Draw): delete the line ??0C3DAnimationBlendState@@QAE@XZ 00c59ba0 (apply_table dry 0 misses); pending/2026-11-24_nf383_handback

@@ -1,0 +1,173 @@
+# NFB24 retired-spelling sweep at d6fee8e495: rebuild/src/compiled + rebuild/tests, minus the rows of runs initp / createp / initq (source grep; objects not compiled)
+## Configure\(CSoundDesc
+## SetParameters\(CCodaBuffer
+src/compiled/00/c5/CCodaVoice_UpdateEnvelope_00c5a480.cpp:154:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_UpdateEnvelope_00c5a480.cpp:169:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5C2D0
+src/compiled/00/c5/CCodaVoice_StartEnvelope_00c59c20.cpp:150:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_StartEnvelope_00c59c20.cpp:165:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5C2D0
+src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp:157:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp:172:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5C2D0
+src/compiled/00/c5/CCodaVoice_UpdateVibrato_00c59890.cpp:152:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_UpdateVibrato_00c59890.cpp:167:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5C2D0
+tests/00/c5/CSalSwBaseVoice_SetPitch_00c5a500_test.cpp:202:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5BD00
+tests/00/c5/CSalSwBaseVoice_SetPitch_00c5a500_test.cpp:217:    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5C2D0
+## SetModulation
+src/compiled/00/c5/CCodaVoice_UpdateEnvelope_00c5a480.cpp:132:    void SetModulation(const SModulationParams* mod);                       // 0x00C5A9D0
+src/compiled/00/c5/CCodaVoice_UpdateEnvelope_00c5a480.cpp:143:        SetModulation(mod);
+src/compiled/00/c5/CDecodedStream_SetProperties_00c54190.cpp:179:    void SetModulationTime(float v)
+src/compiled/00/c5/CDecodedStream_SetProperties_00c54190.cpp:183:            m_pending.SetModulationTime(v);
+src/compiled/00/c5/CDecodedStream_SetProperties_00c54190.cpp:186:    void SetModulationDepth(float v)
+src/compiled/00/c5/CDecodedStream_SetProperties_00c54190.cpp:190:            m_pending.SetModulationDepth(v);
+src/compiled/00/c5/CDecodedStream_SetProperties_00c54190.cpp:224:    SetModulationTime(p.ModulationTime);
+src/compiled/00/c5/CDecodedStream_SetProperties_00c54190.cpp:225:    SetModulationDepth(p.ModulationDepth);
+src/compiled/00/c5/CDecodedStream_Initialise_00c54510.cpp:17://   SetDensity 0x00C53980, SetEchoTime 0x00C53800, SetEchoDepth 0x00C53860, SetModulationTime 0x00C538C0, SetModulationDepth
+src/compiled/00/c5/CDecodedStream_Initialise_00c54510.cpp:88:    p.SetModulationTime(0.04f);
+src/compiled/00/c5/CDecodedStream_Initialise_00c54510.cpp:89:    p.SetModulationDepth(0.0f);
+src/compiled/00/c5/CCodaVoice_UpdateModulation_00c5ab50.cpp:4:// Caller: the software voice block update 0x00C5AED5 (desc+0x24, right after SetModulation 0x00C5A9D0 for the same
+src/compiled/00/c5/CCodaVoice_UpdateModulation_00c5ab50.cpp:7://   second LFO whose factors SetModulation 0x00C5A9D0 computes: +0x8C / +0x90 from the octave depth +8 (2^(+-2d/period)),
+src/compiled/00/c5/CCodaVoice_UpdateModulation_00c5ab50.cpp:9://   rate +4 (0.5 / rate seconds); SetModulation resets the three scales to 1.0 and the counter +0xAC to 0. The manifest's
+src/compiled/00/c5/CCodaVoice_UpdateModulation_00c5ab50.cpp:45:    void SetModulation(const SModulationParams* mod);       // 0x00C5A9D0
+src/compiled/00/c5/CCodaVoice_StartEnvelope_00c59c20.cpp:128:    void SetModulation(const SModulationParams* mod);                       // 0x00C5A9D0
+src/compiled/00/c5/CCodaVoice_StartEnvelope_00c59c20.cpp:139:        SetModulation(mod);
+src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp:135:    void SetModulation(const SModulationParams* mod);                       // 0x00C5A9D0
+src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp:146:        SetModulation(mod);
+src/compiled/00/c5/CCodaVoice_UpdateVibrato_00c59890.cpp:130:    void SetModulation(const SModulationParams* mod);                       // 0x00C5A9D0
+src/compiled/00/c5/CCodaVoice_UpdateVibrato_00c59890.cpp:141:        SetModulation(mod);
+src/compiled/00/c5/CHLRvbParams_SetModulationDepth_00c53920.cpp:1:// CHLRvbParams::SetModulationDepth(float fModulationDepth) -- clamp the value into [0.0f, 1.0f], store it in m_fModulationDepth (+0x48) and set update flag 0x10000
+src/compiled/00/c5/CHLRvbParams_SetModulationDepth_00c53920.cpp:2:// Leaf: ?SetModulationDepth@CHLRvbParams@@QAEXM@Z
+src/compiled/00/c5/CHLRvbParams_SetModulationDepth_00c53920.cpp:5:// Name (NF102, q11572; was a descriptive stand-in, old leaf in RENAMES.tsv): GameCODA 2.10 CodeView public ?SetModulationDepth@CHLRvbParams@@QAEXM@Z, a
+src/compiled/00/c5/CHLRvbParams_SetModulationDepth_00c53920.cpp:17:void CHLRvbParams::SetModulationDepth(float fModulationDepth)
+src/compiled/00/c5/CHLRvbParams_SetModulationTime_00c538c0.cpp:1:// CHLRvbParams::SetModulationTime(float fModulationTime) -- clamp the value into [0.04f, 5.0f], store it in m_fModulationTime (+0x44) and set update flag 0x80000 in
+src/compiled/00/c5/CHLRvbParams_SetModulationTime_00c538c0.cpp:2:// Leaf: ?SetModulationTime@CHLRvbParams@@QAEXM@Z
+src/compiled/00/c5/CHLRvbParams_SetModulationTime_00c538c0.cpp:5:// Name (NF102, q11571; was a descriptive stand-in, old leaf in RENAMES.tsv): GameCODA 2.10 CodeView public ?SetModulationTime@CHLRvbParams@@QAEXM@Z, a
+src/compiled/00/c5/CHLRvbParams_SetModulationTime_00c538c0.cpp:17:void CHLRvbParams::SetModulationTime(float fModulationTime)
+src/compiled/00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90.cpp:71:  if(value&&size>=sizeof(float))result=SetModulationTime(slot,*(const float*)value,true,false);
+src/compiled/00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90.cpp:74:  if(value&&size>=sizeof(float))result=SetModulationDepth(slot,*(const float*)value);
+src/compiled/00/c6/CEAXListener_SetReverbFlags_00c67a10.cpp:5://   0x01..0x80 (agent442's landed SetDecayTimeScale 0x00C63F90, SetReflectionsScale 0x00C64020, SetModulationTimeScale
+src/compiled/00/c6/CEAXListener_SetReverbFlags_00c67a10.cpp:91:    long SetModulationTimeScale(unsigned long slot, long enable);        // 0x00C64380
+src/compiled/00/c6/CEAXListener_SetReverbFlags_00c67a10.cpp:243:__declspec(noinline) long CEAXListener::SetModulationTimeScale(unsigned long slot, long enable)
+src/compiled/00/c6/CEAXListener_SetReverbFlags_00c67a10.cpp:281:        result = SetModulationTimeScale(slot, (flags >> 7) & 1);
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:124:    long SetModulationTime(unsigned long slot, float value, bool record, bool clamp); // 0x00C63BC0
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:125:    long SetModulationDepth(unsigned long slot, float value);                         // 0x00C63C80
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:139:    long SetModulationTimeScale(unsigned long slot, long enable);                     // 0x00C64380
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:468:// ---- 00c63bc0 (CEAXListener_SetModulationTime_00c63bc0.cpp) ----
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:469:__declspec(noinline) long CEAXListener::SetModulationTime(unsigned long slot, float value, bool record, bool clamp)
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:493:// ---- 00c63c80 (CEAXListener_SetModulationDepth_00c63c80.cpp) ----
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:494:__declspec(noinline) long CEAXListener::SetModulationDepth(unsigned long slot, float value)
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:741:__declspec(noinline) long CEAXListener::SetModulationTimeScale(unsigned long slot, long enable)
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:779:        result = SetModulationTimeScale(slot, (flags >> 7) & 1);
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:833:        SetModulationTime(slot, m_modulationTimeBase[slot] / m_modulationTimeSize[slot] * value, false, true);
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:843:// ---- 00c64380 (CEAXListener_SetModulationTimeScale_00c64380.cpp) ----
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:922:            if (SetModulationTime(slot, preset.flModulationTime, true, false) < 0) return 0;
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:923:            if (SetModulationDepth(slot, preset.flModulationDepth) < 0) return 0;
+src/compiled/00/c6/CEAXListener_SetEnvironment_00c68a50.cpp:937:            SetModulationTimeScale(slot, preset.lModulationTimeScale);
+src/compiled/00/c6/CEAXListener_SetModulationTime_00c63bc0.cpp:1:// CEAXListener::SetModulationTime(unsigned long slot, float value, bool record, bool clamp) -- EAX 4.0 reverb ModulationTime of an FX slot: range 0.04..4.0 through 
+src/compiled/00/c6/CEAXListener_SetModulationTime_00c63bc0.cpp:2:// Leaf: ?SetModulationTime@CEAXListener@@QAEJKM_N0@Z
+src/compiled/00/c6/CEAXListener_SetModulationTime_00c63bc0.cpp:92:    long SetModulationTime(unsigned long slot, float value, bool record, bool clamp);
+src/compiled/00/c6/CEAXListener_SetModulationTime_00c63bc0.cpp:95:long CEAXListener::SetModulationTime(unsigned long slot, float value, bool record, bool clamp)
+src/compiled/00/c6/CEAXListener_SetReverbAllParameters_00c68d70.cpp:15://   SetEchoDepth 0x00C63B20, SetModulationTime 0x00C63BC0, SetModulationDepth 0x00C63C80, SetSlotAirAbsorptionHF 0x00C63D20,
+src/compiled/00/c6/CEAXListener_SetReverbAllParameters_00c68d70.cpp:22:// Shape: retail does not reload ecx before SetRoom, SetRoomLF, SetDecayTime, SetDecayLFRatio, SetReflections, SetModulationTime,
+src/compiled/00/c6/CEAXListener_SetReverbAllParameters_00c68d70.cpp:107:    long SetModulationTime(unsigned long slot, float value, bool record, bool clamp);    // 0x00C63BC0
+src/compiled/00/c6/CEAXListener_SetReverbAllParameters_00c68d70.cpp:108:    long SetModulationDepth(unsigned long slot, float value);                            // 0x00C63C80
+src/compiled/00/c6/CEAXListener_SetReverbAllParameters_00c68d70.cpp:311:        if ((result = SetModulationTime(slot, value->flModulationTime, true, false)) < 0) break;
+src/compiled/00/c6/CEAXListener_SetReverbAllParameters_00c68d70.cpp:312:        if ((result = SetModulationDepth(slot, value->flModulationDepth)) < 0) break;
+src/compiled/00/c6/CEAXListener_SetModulationTimeScale_00c64380.cpp:1:// CEAXListener::SetModulationTimeScale(unsigned long slot, long enable) -- set or clear EAX 4.0 reverb flag EAXREVERBFLAGS_MODULATIONTIMESCALE (bit 7) of an FX
+src/compiled/00/c6/CEAXListener_SetModulationTimeScale_00c64380.cpp:2:// Leaf: ?SetModulationTimeScale@CEAXListener@@QAEJKJ@Z
+src/compiled/00/c6/CEAXListener_SetModulationTimeScale_00c64380.cpp:90:    long SetModulationTimeScale(unsigned long slot, long enable);
+src/compiled/00/c6/CEAXListener_SetModulationTimeScale_00c64380.cpp:93:long CEAXListener::SetModulationTimeScale(unsigned long slot, long enable)
+src/compiled/00/c6/CEAXListener_SetEnvironmentSize_00c677c0.cpp:12://   0x00C638E0, SetEchoTime 0x00C63A60, SetModulationTime 0x00C63BC0 (all (slot, value, record = false, clamp = true), the landed
+src/compiled/00/c6/CEAXListener_SetEnvironmentSize_00c677c0.cpp:101:    long SetModulationTime(unsigned long slot, float value, bool record, bool clamp);     // 0x00C63BC0
+src/compiled/00/c6/CEAXListener_SetEnvironmentSize_00c677c0.cpp:154:        SetModulationTime(slot, m_modulationTimeBase[slot] / m_modulationTimeSize[slot] * value, false, true);
+src/compiled/00/c6/CEAXListener_SetModulationDepth_00c63c80.cpp:1:// CEAXListener::SetModulationDepth(unsigned long slot, float value) -- EAX 4.0 reverb flModulationDepth of an FX slot (0.0f..1.0f, else last error -2 / result -3):
+src/compiled/00/c6/CEAXListener_SetModulationDepth_00c63c80.cpp:2:// Leaf: ?SetModulationDepth@CEAXListener@@QAEJKM@Z
+src/compiled/00/c6/CEAXListener_SetModulationDepth_00c63c80.cpp:77:    long SetModulationDepth(unsigned long slot, float value);
+src/compiled/00/c6/CEAXListener_SetModulationDepth_00c63c80.cpp:80:long CEAXListener::SetModulationDepth(unsigned long slot, float value)
+tests/00/c5/CDecodedStream_SetProperties_00c54190_test.cpp:43:        SetModulationTime(p.ModulationTime); SetModulationDepth(p.ModulationDepth); SetLFReference(p.LFReference);
+tests/00/c5/CSalSwBaseVoice_SetPitch_00c5a500_test.cpp:180:    void SetModulation(const SModulationParams* mod);                       // 0x00C5A9D0
+tests/00/c5/CSalSwBaseVoice_SetPitch_00c5a500_test.cpp:191:        SetModulation(mod);
+tests/00/c6/CEAXListener_SetModulationDepth_00c63c80_test.cpp:1:// behaviour test for 0x00C63C80 CEAXListener::SetModulationDepth: out-of-range values (0.0f..1.0f) fail with -3 and last error -2; an in-range change is stored and c
+tests/00/c6/CEAXListener_SetReverbAllParameters_00c68d70_test.cpp:21:    long SetEchoDepth(unsigned long, float) { return Step(16); } long SetModulationTime(unsigned long, float) { return Step(17); }
+tests/00/c6/CEAXListener_SetReverbAllParameters_00c68d70_test.cpp:22:    long SetModulationDepth(unsigned long, float) { return Step(18); } long SetSlotAirAbsorptionHF(unsigned long, float) { return Step(19); }
+tests/00/c6/CEAXListener_SetReverbAllParameters_00c68d70_test.cpp:46:            if ((result = SetModulationTime(slot, v->flModulationTime)) < 0) break;
+tests/00/c6/CEAXListener_SetReverbAllParameters_00c68d70_test.cpp:47:            if ((result = SetModulationDepth(slot, v->flModulationDepth)) < 0) break;
+tests/00/c6/CEAXListener_SetModulationTime_00c63bc0_test.cpp:1:// behaviour test for 0x00C63BC0 CEAXListener::SetModulationTime: EAX 4.0 reverb ModulationTime setter
+tests/00/c6/CEAXListener_SetModulationTime_00c63bc0_test.cpp:58:    int SetModulationTime(u32 slot, float value, bool record, bool clamp)
+tests/00/c6/CEAXListener_SetModulationTime_00c63bc0_test.cpp:78:    if (c.SetModulationTime(1, mid, true, false) != 0) { std::printf("00c63bc0_TEST FAIL\n"); return 1; }
+tests/00/c6/CEAXListener_SetModulationTime_00c63bc0_test.cpp:83:    if (c.SetModulationTime(2, mid, false, false) != 0 || !(std::fabs((c.m_reverb[2].flModulationTime) - (mid)) < 1e-5f) || c.m_dirty != 0 || c.m_modulationTimeBase[2
+tests/00/c6/CEAXListener_SetModulationTime_00c63bc0_test.cpp:85:    if (c.SetModulationTime(1, mid, false, false) != 0 || c.m_dirty != 0) { std::printf("00c63bc0_TEST FAIL\n"); return 1; }
+tests/00/c6/CEAXListener_SetModulationTime_00c63bc0_test.cpp:87:    if (c.SetModulationTime(1, (4.0f) * 2.0f + 1.0f, false, false) != -3 || c.m_lastError != -2 || !(std::fabs((c.m_reverb[1].flModulationTime) - (mid)) < 1e-5f)) { s
+tests/00/c6/CEAXListener_SetModulationTime_00c63bc0_test.cpp:90:    if (c.SetModulationTime(1, (4.0f) * 2.0f + 1.0f, false, true) != 0 || c.m_lastError != 0 || !(std::fabs((c.m_reverb[1].flModulationTime) - (4.0f)) < 1e-5f)) { std
+tests/00/c6/CEAXListener_SetModulationTime_00c63bc0_test.cpp:93:    if (c.SetModulationTime(0, (0.04f) - 1.0f, false, true) != 0 || !(std::fabs((c.m_reverb[0].flModulationTime) - (0.04f)) < 1e-5f)) { std::printf("00c63bc0_TEST FAI
+tests/00/c6/CEAXBuffer_SetSourceProperty00c68510_00c68510_test.cpp:302: EaxLong SetModulationTime(EaxULong,float,bool,bool); // 00c63bc0
+tests/00/c6/CEAXBuffer_SetSourceProperty00c68510_00c68510_test.cpp:303: EaxLong SetModulationDepth(EaxULong,float); // 00c63c80
+tests/00/c6/CEAXBuffer_SetSourceProperty00c68510_00c68510_test.cpp:527:EaxLong CEAXListener::SetModulationTime(EaxULong slot,float value,bool record,bool clamp){++SetterCalls;SeenCase=19;SeenSlot=slot;memcpy(SeenValue,&value,sizeo
+tests/00/c6/CEAXBuffer_SetSourceProperty00c68510_00c68510_test.cpp:528:EaxLong CEAXListener::SetModulationDepth(EaxULong slot,float value){++SetterCalls;SeenCase=20;SeenSlot=slot;memcpy(SeenValue,&value,sizeof(value));return Sette
+tests/00/c6/CEAXBuffer_CommitEAX3_00c65a00_test.cpp:316: EaxLong SetModulationTime(EaxULong,float,bool,bool); // 00c63bc0
+tests/00/c6/CEAXBuffer_CommitEAX3_00c65a00_test.cpp:317: EaxLong SetModulationDepth(EaxULong,float); // 00c63c80
+tests/00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90_test.cpp:302: EaxLong SetModulationTime(EaxULong,float,bool,bool); // 00c63bc0
+tests/00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90_test.cpp:303: EaxLong SetModulationDepth(EaxULong,float); // 00c63c80
+tests/00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90_test.cpp:436:  if(value&&size>=sizeof(float))result=SetModulationTime(slot,*(const float*)value,true,false);
+tests/00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90_test.cpp:439:  if(value&&size>=sizeof(float))result=SetModulationDepth(slot,*(const float*)value);
+tests/00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90_test.cpp:548:EaxLong CEAXListener::SetModulationTime(EaxULong slot,float value,bool record,bool clamp){++SetterCalls;SeenCase=19;SeenSlot=slot;memcpy(SeenValue,&value,siz
+tests/00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90_test.cpp:549:EaxLong CEAXListener::SetModulationDepth(EaxULong slot,float value){++SetterCalls;SeenCase=20;SeenSlot=slot;memcpy(SeenValue,&value,sizeof(value));return Set
+tests/00/c6/CEAXListener_SetModulationTimeScale_00c64380_test.cpp:1:// behaviour test for 0x00C64380 CEAXListener::SetModulationTimeScale: EAX 4.0 reverb flag bit 7
+tests/00/c6/CEAXListener_SetModulationTimeScale_00c64380_test.cpp:58:    int SetModulationTimeScale(u32 slot, int enable)
+tests/00/c6/CEAXListener_SetModulationTimeScale_00c64380_test.cpp:83:    if (c.SetModulationTimeScale(1, 1) != 0 || c.m_reverb[1].ulFlags != (0x100u | 0x80) || c.m_committed.ulFlags != (0x200u | 0x80) || c.m_dirty != 0x800000) { s
+tests/00/c6/CEAXListener_SetModulationTimeScale_00c64380_test.cpp:85:    if (c.SetModulationTimeScale(1, 1) != 0 || c.m_dirty != 0) { std::printf("00c64380_TEST FAIL\n"); return 1; }             // unchanged
+tests/00/c6/CEAXListener_SetModulationTimeScale_00c64380_test.cpp:86:    if (c.SetModulationTimeScale(1, 0) != 0 || c.m_reverb[1].ulFlags != 0x100u || c.m_committed.ulFlags != 0x200u || c.m_dirty != 0x800000) { std::printf("00c643
+tests/00/c6/CEAXListener_SetModulationTimeScale_00c64380_test.cpp:88:    if (c.SetModulationTimeScale(2, 1) != 0 || c.m_reverb[2].ulFlags != 0x80u || c.m_dirty != 0) { std::printf("00c64380_TEST FAIL\n"); return 1; }   // not the 
+tests/00/c6/CEAXListener_SetReverbFlags_00c67a10_test.cpp:75:    long SetModulationTimeScale(unsigned long slot, long enable);        // 0x00C64380
+tests/00/c6/CEAXListener_SetReverbFlags_00c67a10_test.cpp:226:long CEAXListener::SetModulationTimeScale(unsigned long slot, long enable)
+tests/00/c6/CEAXListener_SetReverbFlags_00c67a10_test.cpp:263:        result = SetModulationTimeScale(slot, (flags >> 7) & 1);
+tests/00/c6/CEAXListener_CommitDeferredSettings_00c67f60_test.cpp:316: EaxLong SetModulationTime(EaxULong,float,bool,bool); // 00c63bc0
+tests/00/c6/CEAXListener_CommitDeferredSettings_00c67f60_test.cpp:317: EaxLong SetModulationDepth(EaxULong,float); // 00c63c80
+## CSoftwareVoice_00c5a1d0
+## Initialise\(CAudioObject
+src/compiled/00/c4/CAudioPlatform_ReleaseVoice_00c4d070.cpp:37:    virtual long Initialise(CAudioObject* object);  // slot 1 (0x00C596E0)
+src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:169:    virtual long Initialise(CAudioObject* sound);         // slot 1 (0x00C596E0)
+src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:176:    virtual long Initialise(CAudioObject* sound);         // slot 1 (0x00C72930)
+## CVtable_012B5C10::Initialise|CVtable_012B5C60
+## Setup\(CVoiceDesc_00c556e0
+## BeginSound
+## StartPitchEnvelope|StartModulation
+src/compiled/00/c5/CCodaVoice_UpdateEnvelope_00c5a480.cpp:133:    void StartPitchEnvelope(const SEnvelopeParams* env)                     // inline in 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_UpdateEnvelope_00c5a480.cpp:141:    void StartModulation(const SModulationParams* mod)                      // inline in 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_StartEnvelope_00c59c20.cpp:129:    void StartPitchEnvelope(const SEnvelopeParams* env)                     // inline in 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_StartEnvelope_00c59c20.cpp:137:    void StartModulation(const SModulationParams* mod)                      // inline in 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp:136:    void StartPitchEnvelope(const SEnvelopeParams* env)                     // inline in 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp:144:    void StartModulation(const SModulationParams* mod)                      // inline in 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_UpdateVibrato_00c59890.cpp:131:    void StartPitchEnvelope(const SEnvelopeParams* env)                     // inline in 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_UpdateVibrato_00c59890.cpp:139:    void StartModulation(const SModulationParams* mod)                      // inline in 0x00C5BD00
+src/compiled/00/c5/CCodaVoice_StartVibrato_00c59fc0.cpp:14://     0x00C5BD00 (agent441's inline StartPitchEnvelope / StartModulation).
+tests/00/c5/CSalSwBaseVoice_SetPitch_00c5a500_test.cpp:181:    void StartPitchEnvelope(const SEnvelopeParams* env)                     // inline in 0x00C5BD00
+tests/00/c5/CSalSwBaseVoice_SetPitch_00c5a500_test.cpp:189:    void StartModulation(const SModulationParams* mod)                      // inline in 0x00C5BD00
+
+# run objctor (8474f9f4e0): spellings it retires, source grep of rebuild/src/compiled + rebuild/tests minus the 8 run rows
+## CBase_00c4cf20 (the ??0 / ??_7 stand-ins), and a row-local operator new of CMorphAction_00c3dcd0 / CListenerState
+src/compiled/00/c3/CMorphAction00c3dcd0_vectordeletingdestructor_00c3d9a0.cpp:9: a comment only ("was ... on a row-local CCodaObjectBase / CBase_00c4cf20 / CMorphAction_00c3dcd0")
+(no other hit: no TU outside the run declares or emits ??0CBase_00c4cf20, ??_7CBase_00c4cf20@@6B@, ??2CMorphAction_00c3dcd0 or ??2CListenerState)
+## CPooledNode (the second stand-in spelling of 0x00C4CF20): see the grep below; a hit that declares `CPooledNode();` would emit ??0CPooledNode
+src/compiled/00/c3/CNodePool_Init_00c3c8c0.cpp:16:    virtual ~CPooledNode();            // slot 0
+src/compiled/00/c3/CNodePool_RemoveFree_00c3ca50.cpp:13:    virtual ~CPooledNode();            // slot 0
+src/compiled/00/c3/CNodePool_RemoveActive_00c3c9e0.cpp:15:    virtual ~CPooledNode();            // slot 0
+src/compiled/00/c3/CNodePool_Clear_00c3c930.cpp:16:    virtual ~CPooledNode();            // slot 0
+src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp:13:class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPoo
+src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp:14:class CUnprovenCountedPooledNode_00C3C590:public CPooledNode{public:unsigned int RefCount;CUnprovenCount
+src/compiled/00/c3/CAudioSystem_DiscardEvent_00c3d610.cpp:24:    virtual ~CPooledNode();                     // slot 0 (a discarded node is deleted through it)
+src/compiled/00/c3/CAudioSystem_DiscardEvent_00c3d610.cpp:47:struct CAudioEvent : CPooledNode {              // a pooled libpk / GameCODA event
+src/compiled/00/c3/CNodePool_PushFree_00c3ca00.cpp:13:    virtual ~CPooledNode();                     // slot 0 (a discarded node is deleted through it)
+src/compiled/00/c3/CVtable012B5870_SetDefaultStateCallback_00c3d440.cpp:10:class CPooledNode:public CUnprovenLibraryObject_012B5868{public:virtual ~CPooledNode(){}CPooledNode* Prev;CPooledNode* Next;}
+src/compiled/00/c3/CVtable012B5870_SetDefaultStateCallback_00c3d440.cpp:14:class CAudioObject:public CPooledNode{public:unsigned char Unmodeled0C[208];TStateCallback StateCallback;void* StateContext;v
+src/compiled/00/c3/CListenerState_vectordeletingdestructor_00c3d0f0.cpp:13:class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CP
+src/compiled/00/c3/CListenerState_vectordeletingdestructor_00c3d0f0.cpp:15:class CListenerState:public CPooledNode{public:CUnprovenFloat3_00C40970 Vector0C,Vector18;int Integer24,Integer28,Integer2C;f
+src/compiled/00/c3/CNodePool_GetFree_00c3c9a0.cpp:13:    virtual ~CPooledNode();                     // slot 0 (a discarded node is deleted through it)
+src/compiled/00/c3/CNodePool_PopFree_00c3ca30.cpp:13:    virtual ~CPooledNode();                     // slot 0 (a discarded node is deleted through it)
+src/compiled/00/c3/CNodePool_PushActive_00c3c9b0.cpp:13:    virtual ~CPooledNode();                     // slot 0 (a discarded node is deleted through it)
+src/compiled/00/c4/CListenerState_SetVector18_00c40a70.cpp:6:class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
+src/compiled/00/c4/CListenerState_SetVector18_00c40a70.cpp:8:class CListenerState:public CPooledNode{public:CUnprovenFloat3_00C40970 Vector0C,Vector18;int Integer24,Integer28,Integer2C;float Float30,F
+src/compiled/00/c4/CAudioObject_SetUnprovenPairE4_00c43350.cpp:10:class CPooledNode:public CUnprovenLibraryObject_012B5868{public:virtual ~CPooledNode(){}CPooledNode* Prev;CPooledNode* Next;};
+src/compiled/00/c4/CAudioObject_SetUnprovenPairE4_00c43350.cpp:14:class CAudioObject:public CPooledNode{public:unsigned char Unmodeled0C[208];TStateCallback StateCallback;void* StateContext;void* Unpr
+src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_AttachBackend_00c418c0.cpp:9:class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();
+src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_AttachBackend_00c418c0.cpp:15:class CAudioObject:public CPooledNode{public:int Identifier;unsigned long StateFlags,DirtyFlags;float Scalar18,Sc
+src/compiled/00/c4/CListenerState_SetFloat30_00c408c0.cpp:8:class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
+src/compiled/00/c4/CListenerState_SetFloat30_00c408c0.cpp:10:class CListenerState:public CPooledNode{public:CUnprovenFloat3_00C40970 Vector0C,Vector18;int Integer24,(reading: all CPooledNode hits above are class models; several declare `CPooledNode();` but none can call 0x00C4CF20, whose eight retail call sites are the seven run rows and the held 0x00C596A0, so none emits ??0CPooledNode toward that address. They are stand-in leftovers of the CNodePool / CListenerState / CAudioObject rows, not this cut.)

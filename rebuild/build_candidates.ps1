@@ -341752,7 +341752,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4cf20'
-        Module = 'CBase_00c4cf20'
+        Module = 'CCodaObject'
         Source = '00/c4/CBase00c4cf20_CBase00c4cf20_00c4cf20.cpp'
         TestSource = '00/c4/CBase00c4cf20_CBase00c4cf20_00c4cf20_test.cpp'
         PassPattern = '00c4cf20_TEST PASS'

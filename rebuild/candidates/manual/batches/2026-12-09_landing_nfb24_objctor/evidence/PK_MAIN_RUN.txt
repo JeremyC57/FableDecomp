@@ -1,0 +1,8 @@
+00c4cf20:       3 EQ       1 NOADDR 
+00c3c590:       2 NOADDR 
+00c3ce50:       1 NOADDR 
+00c3cea0:       2 NOADDR 
+00c3dcd0:       6 NOADDR 
+00c3dde0:       1 EQ       6 NOADDR 
+00c42d60:       3 NOADDR 
+00c59ba0:       1 NOADDR 

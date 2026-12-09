@@ -6,8 +6,14 @@
 // Native CCodaSource m_ffCaps+0c, queue+54 and buffer+78 confirm it.
 class CCodaObject:public CCodaObjectBase {
 public:
+#ifdef FABLE_RETAIL_CCODAOBJECT_CTOR
+ // Retail opt-in (NFB24 run objctor, row 0x00C4CF20): the SDK 2.10 out-of-line constructor ??0CCodaObject@@QAE@XZ (native 0x00C4CF20, byte-identical to the SDK Object.obj COMDAT; eight retail call sites). Add-only: the default branch declares none..
+ CCodaObject();
+#endif
  virtual ~CCodaObject();
-#if !defined(FABLE_RETAIL_CCODACONTEXT_PROCESS) && !defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) && !defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE)
+#if !defined(FABLE_RETAIL_CCODACONTEXT_PROCESS) && !defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) && !defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE) && !defined(FABLE_RETAIL_CCODAOBJECT_CTOR)
+ // (FABLE_RETAIL_CCODAOBJECT_CTOR, NFB24 run objctor: retail vftable 0x012B8778 has the destructor slot only, so a translation unit that
+ //  emits a derived vftable must not see the nine stand-in slots.)
  virtual bool IsBuffer()const;
  virtual bool IsContext()const;
  virtual bool IsCreated()const;

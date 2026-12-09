@@ -1,0 +1,62 @@
+# Dependent rows (advisor check): the three landed EH funclet rows that #include a run row's source, regraded in the after sandbox (run objctor's rows + header + tables applied), non-strict then strict. 0x01215020 <- 00c3dcd0, 0x01215040 <- 00c3dde0, 0x012152F0 <- 00c42d60. No reloc_bindings line has one of the three as witness.
+## HEAD (8474f9f4e0), non-strict
+01215020   RELOCATION_MATCH PASS   Unwind@01215020
+012152f0   RELOCATION_MATCH PASS   Unwind@012152f0
+01215040   RELOCATION_MATCH PASS   Unwind@01215040
+## after, non-strict
+01215020   RELOCATION_MATCH PASS   Unwind@01215020
+012152f0   RELOCATION_MATCH PASS   Unwind@012152f0
+01215040   RELOCATION_MATCH PASS   Unwind@01215040
+## after, strict
+01215020   RELOCATION_MATCH PASS   Unwind@01215020
+012152f0   RELOCATION_MATCH PASS   Unwind@012152f0
+01215040   RELOCATION_MATCH PASS   Unwind@01215040
+## relocation symbols of the after objects (objdump -dr, count symbol)
+== 01215020
+      1 $T439
+      2 ??0CCodaObject@@QAE@XZ
+      1 ??1CMorphAction_00c3dcd0@@UAE@XZ
+      1 ??3CCodaObjectBase@@SAXPAX@Z
+      2 ??_7CMorphAction_00c3dcd0@@6B@
+      1 ?Discard@CTCHeroStats_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z
+      1 ?Init@CAction_00c3dcd0@@QAE_NXZ
+      1 ?Register@CPool_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z
+      1 ?Take@CPool_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ
+      1 ?Touch@CPool_00c3dcd0@@QAEXXZ
+      2 ?g_lastError_0143bb48@@3JA
+      1 ?g_pfnReport_0143bbd4@@3P6GXJ@ZA
+      2 _CodaFree
+      2 _CodaMalloc
+      1 ___CxxFrameHandler
+      1 __ehhandler$?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ
+      5 __except_list
+== 01215040
+      1 $T448
+      2 ??0CCodaObject@@QAE@XZ
+      1 ??1CListenerState@@UAE@XZ
+      1 ??3CCodaObjectBase@@SAXPAX@Z
+      2 ??_7CListenerState@@6B@
+      1 ?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z
+      1 ?GetFree@CNodePool@@QAEPAVCPooledNode@@XZ
+      1 ?Init@CListenerState@@QAEJXZ
+      1 ?PopFree@CNodePool@@QAEXXZ
+      1 ?PushActive@CNodePool@@QAEXPAVCPooledNode@@@Z
+      2 ?g_audioSystem@@3VCAudioSystem@@A
+      6 ?g_lastError_0143bb48@@3JA
+      2 _CodaFree
+      2 _CodaMalloc
+      1 ___CxxFrameHandler
+      1 __ehhandler$?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+      5 __except_list
+== 012152f0
+      1 $T366
+      1 ??0CCodaObject@@QAE@XZ
+      1 ??0CCoverMember_00c42d60@@QAE@XZ
+      1 ??1CAIStateGroup_CreatureUseCoverBase_00c42d60@@UAE@XZ
+      1 ??1CCodaObject@@UAE@XZ
+      1 ??_7CAIStateGroup_CreatureUseCoverBase_00c42d60@@6B@
+      1 _CodaFree
+      1 ___CxxFrameHandler
+      1 __ehhandler$??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ
+      3 __except_list
+## reading: the factories' allocation relocates to _CodaMalloc (0x00C3C360, bound) and their unwind funclets call ??3CCodaObjectBase@@SAXPAX@Z, the out-of-line pick-any copy of the header's inline operator delete (5 bytes, jmp _CodaFree). Retail funclets 0x01215020 / 0x01215040 call 0x00C33100, which is exactly that 5-byte jmp 0x00C3C370 (F-NFB24-10). At HEAD the same call was spelt ??3@YAXPAX@Z (bound to 0x00BFE9BC, not the retail target).

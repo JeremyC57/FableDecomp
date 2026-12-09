@@ -2214,3 +2214,5 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF67a run hover8 (0x008EA9F0 UpdateHoverAnim onto the shared headers)	naming	done	landing batches/2026-12-09_landing_def67_hover8
 2026-12-09	A	DEF67b run sdata (8 A rows 0x00CD4640..0x00CD4710, NScript master-data OnPersist / Init respells)	naming	done	landing batches/2026-12-09_landing_def67_sdata
 2026-12-09	A	NFB24c run objctor (0x00C4CF20 respelt to the CCodaObject ctor; calls-only ports 0x00C3C590 0x00C3CE50 0x00C3CEA0 0x00C3DCD0 0x00C3DDE0 0x00C42D60 0x00C59BA0)	naming	done	landing batches/2026-12-09_landing_nfb24_objctor
+2026-12-09	A	NFB24 naming (rest of PRIORITY nfb6 toward the ctor unit; brief BRIEF_NFB24.md)	naming	released	agent NFB24 finished: initp createp initq objctor landed; ctor unit held, hand-back pending/2026-12-08_nfb2_salsw_wave/nfb24
+2026-12-09	A	NFB25 naming (SalSw ctor unit: 0x00C596A0, 0x00C33100, then the Release / dtor / ctor rows around 0x00C5B1A0; brief BRIEF_NFB25.md)	naming	claimed	agent NFB25 in wt_BEH69

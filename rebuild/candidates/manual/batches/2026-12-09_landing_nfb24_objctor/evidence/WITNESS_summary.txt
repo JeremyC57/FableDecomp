@@ -1,0 +1,13 @@
+NOT_REPRODUCED 00c3dde0 ??_7CMorphAction_00c3dde0@@6B@ 012b5a84
+{'reproduced': 16, 'reproduced_leaf': 16, 'table_lines': 17, 'not_reproduced': 1}
+rows by grade: {'RELOCATION_MATCH': 8}
+pairs by (table, self_check, sym_kind):
+  ('missing', 'no_self', 'data')	1
+  ('missing', 'no_self', 'vftable')	1
+  ('missing', 'other_spelling', 'data')	6
+  ('other_witness', 'no_self', 'data')	2
+  ('other_witness', 'no_self', 'vftable')	1
+  ('other_witness', 'self', 'c')	15
+HAND_TABLE_CHANGES_1.tsv
+PAIRS.tsv
+summary.txt

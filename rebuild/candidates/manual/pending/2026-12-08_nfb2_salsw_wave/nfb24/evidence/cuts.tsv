@@ -1,0 +1,33 @@
+00c5d0a0	buffer definer	4	00c3f760 00c555e0 00c5b1a0 01224c00	
+00c5d0c0	buffer definer	0		
+0143bf68	static	6	00c5a2a0 00c5af50 00c5b1a0 00c5b480 00c5b7c0 0122ae50	
+0143bf88	static	5	00c5a2a0 00c5a5b0 00c5b1a0 00c5b480 0122ae40	
+0143c5c0	static	1	00c5b1a0	
+0143cbc0	static	1	00c5b1a0	
+00c5b1a0	forced flip (static user)	3	00c3f600 00c3f760 00c555e0	
+00c3f3d0	base dtor	7	00c3f470 00c3f490 00c564b0 00c56850 00c568e0 01215200 012162f0	OUT:00c564b0 00c56850 00c568e0
+00c59ba0	base ctor	2	00c5b1a0 00c72600	
+00c6b9a0	filter ctor	1	00c5b1a0	
+00c54f30	public user	0		
+00c3f760	ctor-0x00C5D0A0 user	1	00c3f970	OUT:00c3f970
+00c555e0	ctor-0x00C5D0A0 user	1	00c3ebb0	OUT:00c3ebb0
+00c43a10	QueueCallback user	0		
+00c73050	Advance / QueueCallback user	0		
+00c3f470	vtable slot 0 (012b5c10)	0		
+00c596e0	vtable slot 1 (012b5c10)	2	00c5a1d0 00c72930	OUT:00c72930
+00c59710	vtable slot 2 (012b5c10)	2	00c3f3d0 00c5a1f0	
+00c3f490	dtor (012b5c60 emitter)	4	00c3f5a0 00c3f620 00c3f630 00c55130	OUT:00c3f620 00c3f630
+00c3f5a0	vtable slot 0 (012b5c60)	0		
+00c5a1d0	vtable slot 1 (012b5c60)	2	00c556e0 00c5c1b0	
+00c5a1f0	vtable slot 2 (012b5c60)	1	00c3f490	
+00c5bd00	vtable slot 22	2	00c551d0 00c5c2d0	
+00c3f640	vtable slot 0 (012b5cd0)	0		
+00c3f6b0	vtable slot 0 (012b5d70)	0		
+00c5c1b0	vtable slot 1 (012b5d70)	0		
+00c5c2d0	vtable slot 22 (012b5d70)	0		
+00c5cdc0	vtable slot 25 (012b5d70)	0		
+00c5ca00	vtable slot 26 (012b5d70)	0		
+00c3f0b0	vtable slot 0 (012b8ae0)	0		
+00c551d0	vtable slot 22 (012b8ae0)	0		
+00c55130	3D dtor (012b8ae0 emitter)	2	00c3f0b0 00c55660	OUT:00c55660
+00c72600	base-ctor caller (CSalOpenALVoice ctor, vptr 012bee40)	4	00c564c0 00c56810 00c56860 00c56cd0	OUT:00c564c0 00c56810 00c56860 00c56cd0

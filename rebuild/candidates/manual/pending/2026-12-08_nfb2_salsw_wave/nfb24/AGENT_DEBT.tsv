@@ -1,0 +1,7 @@
+id	address	debt
+D-NFB22-1	0143bf68 0143bf88	unchanged: each static keeps two spellings until the ctor 0x00C5B1A0 flips (HELD.tsv)
+D-NFB23-1	00c5b250 00c59bc0	CLEARED by run initq (PlayQueue calls InitQueue from the header)
+D-NFB23-2	00c59820 00c4e380	unchanged (F-NFB23-2)
+D-NFB23-3	00c5b0f0 0143bc2c	unchanged (F-NFB23-4)
+D-NFB24-1	00c5bd00 00c59c20 00c59fc0	run initp: InitParams calls 0x00C59C20 / 0x00C59FC0 through a row-local view on their landed stand-in selves ?StartEnvelope@CCodaVoice@@... / ?StartVibrato@CCodaVoice@@...; re-port (two lines) when the F-NFB24-1 cut lands
+D-NFB24-2	00c72930 00c72fe0	runs createp / initq: the two OpenAL-voice rows keep their stand-in selves (?Initialise@CAudioSource@@..., ?Update@CAudioSource@@...) and stand-in parameter types, now over engine/CSalBaseVoice.h as base; their own respell (slots 1 / 8 of the OpenAL voice vtables 0x012B8CC8 / 0x012B8D48 / 0x012BEE40) is the g_OpenAL-family work

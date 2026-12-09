@@ -1,0 +1,17 @@
+00c4cf20 ??0CCodaObject@@QAE@XZ Object.obj sdk_len 17 retail_len 17 insns 6/6 structural_diffs 0 layout_only_diffs 0 relocs 1
+00c596a0 ??0CSalVoice@@QAE@XZ SalBaseVoice.obj sdk_len 18 retail_len 18 insns 7/7 structural_diffs 0 layout_only_diffs 0 relocs 2
+## Object.obj ??0CCodaObject@@QAE@XZ 17
+  0000 mov eax, ecx                       
+  0002 xor ecx, ecx                       
+  0004 mov dword ptr [eax], 0             ??_7CCodaObject@@6B@
+  000a mov dword ptr [eax + 4], ecx       
+  000d mov dword ptr [eax + 8], ecx       
+  0010 ret                                
+## SalBaseVoice.obj ??0CSalVoice@@QAE@XZ 18
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 call 8                             ??0CCodaObject@@QAE@XZ
+  0008 mov dword ptr [esi], 0             ??_7CSalVoice@@6B@
+  000e mov eax, esi                       
+  0010 pop esi                            
+  0011 ret                                

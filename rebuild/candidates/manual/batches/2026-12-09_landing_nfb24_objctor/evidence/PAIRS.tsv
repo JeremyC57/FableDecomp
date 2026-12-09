@@ -1,0 +1,51 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c3c590	4	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	same_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c3c590	10	dir32	??_7CVtable_012b5860@@6B@	012b5860	same_witness	self	vftable	standin	??_7CVtable_012b5860@@6B@	leaf	-
+00c3ce50	4	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	other_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c3ce50	10	dir32	??_7CMorphAction_00c3dcd0@@6B@	012b5a80	other_witness	no_self	vftable	split_unknown		leaf	-
+00c3cea0	4	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	other_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c3cea0	10	dir32	??_7CVtable_012b5a84@@6B@	012b5a84	same_witness	no_self	vftable	split_unknown		leaf	-
+00c3dcd0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3dcd0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3dcd0	37	DISP32	?Take@CPool_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	00c3c9a0	same_witness	other_spelling	func	split_unknown	?GetFree@CNodePool@@QAEPAUCPooledNode@@XZ	leaf	-
+00c3dcd0	62	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3dcd0	78	DISP32	_CodaMalloc	00c3c360	other_witness	self	c	split_unknown	_CodaMalloc	leaf	-
+00c3dcd0	106	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	other_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c3dcd0	112	dir32	??_7CMorphAction_00c3dcd0@@6B@	012b5a80	same_witness	no_self	vftable	split_unknown		leaf	-
+00c3dcd0	146	dir32	?g_lastError_0143bb48@@3JA	0143bb48	missing	other_spelling	data	agree_unverified	?CODA_Error@@3HA	leaf	-
+00c3dcd0	155	dir32	?g_pfnReport_0143bbd4@@3P6GXJ@ZA	0143bbd4	missing	no_self	data	untracked		leaf	-
+00c3dcd0	163	dir32	?g_lastError_0143bb48@@3JA	0143bb48	missing	other_spelling	data	agree_unverified	?CODA_Error@@3HA	leaf	-
+00c3dcd0	188	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3dcd0	199	DISP32	?Init@CAction_00c3dcd0@@QAE_NXZ	00c40410	same_witness	other_spelling	func	split_unknown	?Init@CVtable_012B5A80@@QAE_NXZ	leaf	-
+00c3dcd0	211	DISP32	?Discard@CTCHeroStats_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	00c3d660	same_witness	other_spelling	func	split_unknown	?DiscardMorphEvent@CAudioEventManager_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	leaf	-
+00c3dcd0	228	DISP32	?Touch@CPool_00c3dcd0@@QAEXXZ	00c3ca30	same_witness	other_spelling	func	split_unknown	?PopFree@CNodePool@@QAEXXZ	leaf	-
+00c3dcd0	237	DISP32	?Register@CPool_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	00c3c9b0	same_witness	other_spelling	func	split_unknown	?PushActive@CNodePool@@QAEXPAUCPooledNode@@@Z	leaf	-
+00c3dcd0	252	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3dde0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3dde0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3dde0	37	DISP32	?GetFree@CNodePool@@QAEPAVCPooledNode@@XZ	00c3c9a0	same_witness	other_spelling	func	split_unknown	?GetFree@CNodePool@@QAEPAUCPooledNode@@XZ	leaf	-
+00c3dde0	62	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3dde0	81	DISP32	_CodaMalloc	00c3c360	other_witness	self	c	split_unknown	_CodaMalloc	leaf	-
+00c3dde0	109	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	other_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c3dde0	115	dir32	??_7CListenerState@@6B@	012b5a84	missing	no_self	vftable	split_unknown		leaf	-
+00c3dde0	149	dir32	?g_lastError_0143bb48@@3JA	0143bb48	missing	other_spelling	data	agree_unverified	?CODA_Error@@3HA	leaf	-
+00c3dde0	158	dir32	?g_audioSystem@@3VCAudioSystem@@A	0143bb58	other_witness	no_self	data	split_unknown		leaf	-
+00c3dde0	166	dir32	?g_lastError_0143bb48@@3JA	0143bb48	missing	other_spelling	data	agree_unverified	?CODA_Error@@3HA	leaf	-
+00c3dde0	191	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3dde0	202	DISP32	?Init@CListenerState@@QAEJXZ	00c40750	same_witness	other_spelling	func	split_unknown	?Reset@CEffectOwner_00c40750@@QAEJXZ	leaf	-
+00c3dde0	212	dir32	?g_lastError_0143bb48@@3JA	0143bb48	missing	other_spelling	data	agree_unverified	?CODA_Error@@3HA	leaf	-
+00c3dde0	222	dir32	?g_audioSystem@@3VCAudioSystem@@A	0143bb58	other_witness	no_self	data	split_unknown		leaf	-
+00c3dde0	229	dir32	?g_lastError_0143bb48@@3JA	0143bb48	missing	other_spelling	data	agree_unverified	?CODA_Error@@3HA	leaf	-
+00c3dde0	242	DISP32	?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z	00c3d6a0	same_witness	other_spelling	func	split_unknown	?DiscardScreenEvent@CAudioEventManager_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	leaf	-
+00c3dde0	259	DISP32	?PopFree@CNodePool@@QAEXXZ	00c3ca30	other_witness	self	func	split_unknown	?PopFree@CNodePool@@QAEXXZ	leaf	-
+00c3dde0	268	DISP32	?PushActive@CNodePool@@QAEXPAVCPooledNode@@@Z	00c3c9b0	same_witness	other_spelling	func	split_unknown	?PushActive@CNodePool@@QAEXPAUCPooledNode@@@Z	leaf	-
+00c3dde0	283	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c42d60	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c42d60	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c42d60	30	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	other_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c42d60	47	dir32	??_7CAIStateGroup_CreatureUseCoverBase_00c42d60@@6B@	012b5a88	same_witness	no_self	vftable	split_fixable		leaf	-
+00c42d60	52	DISP32	??0CCoverMember_00c42d60@@QAE@XZ	00c44250	same_witness	self	func	standin	??0CCoverMember_00c42d60@@QAE@XZ	leaf	-
+00c42d60	90	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c4cf20	6	dir32	??_7CCodaObject@@6B@	012b8778	other_witness	self	vftable	agree_descriptive	??_7CCodaObject@@6B@	leaf	-
+00c59ba0	4	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	other_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c59ba0	10	dir32	??_7CCodaVoice@@6B@	012b5c10	same_witness	no_self	vftable	split_unknown		leaf	-

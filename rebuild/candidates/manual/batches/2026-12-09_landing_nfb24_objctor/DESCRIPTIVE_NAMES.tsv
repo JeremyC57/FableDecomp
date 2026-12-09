@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c4cf20	??0CCodaObject@@QAE@XZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release Object.obj defines this public constructor; it stores the vftable 0x012B8778 (tabled ??_7CCodaObject@@6B@) and clears m_pPrev / m_pNext. Body comparison: SDK COMDAT of the same 17 bytes / 6 instructions, no structural and no layout difference (one vftable relocation): byte-identical. Eight retail call sites; seven ported in run objctor (0x00C596A0 is held, nf370). Replaces the stand-ins ??0CBase_00c4cf20@@QAE@XZ / ??0CPooledNode@@QAE@XZ

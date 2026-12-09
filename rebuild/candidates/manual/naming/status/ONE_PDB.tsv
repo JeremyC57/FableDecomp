@@ -5004,9 +5004,17 @@ address	set	witnessed_by_other_row	symbol
 00cd4490	fablewin	n	??0CCounter@@QAE@XZ
 00cd4500	fablewin	n	??0CScriptDataBase@@QAE@XZ
 00cd4620	fablewin	n	??0CalextestData@NScript@@QAE@XZ
+00cd4640	fablewin	n	?OnPersist@CalextestData@NScript@@UAEXAAVCPersistContext@@@Z
+00cd4650	fablewin	n	?Init@CalextestData@NScript@@UAEXXZ
 00cd4660	fablewin	n	??0CEmptyData@NScript@@QAE@XZ
+00cd4680	fablewin	n	?OnPersist@CEmptyData@NScript@@UAEXAAVCPersistContext@@@Z
+00cd4690	fablewin	n	?Init@CEmptyData@NScript@@UAEXXZ
 00cd46a0	fablewin	n	??0Cjoss_test_scriptsData@NScript@@QAE@XZ
+00cd46c0	fablewin	n	?OnPersist@Cjoss_test_scriptsData@NScript@@UAEXAAVCPersistContext@@@Z
+00cd46d0	fablewin	n	?Init@Cjoss_test_scriptsData@NScript@@UAEXXZ
 00cd46e0	fablewin	n	??0CDanyalTestScriptsData@NScript@@QAE@XZ
+00cd4700	fablewin	n	?OnPersist@CDanyalTestScriptsData@NScript@@UAEXAAVCPersistContext@@@Z
+00cd4710	fablewin	n	?Init@CDanyalTestScriptsData@NScript@@UAEXXZ
 00cd4fa0	fablewin	n	??$_Destroy@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@YIXPAUTeleportData@CQ_BountyHuntScript@NScript@@@Z
 00cdb9e0	fablewin	n	??0CQ_SunnyvaleMasterData@NScript@@QAE@XZ
 00cdcbe0	fablewin	n	?TransferIn@?$CPersistContext_TransferableComponent@W4EGameflowPosition@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z

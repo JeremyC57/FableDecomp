@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	??0CBase_00c4cf20@@QAE@XZ	00c4cf20	00c3c590	the stand-in self spelling; 0x00C4CF20 is respelt in this run and seven of its eight callers are ported (0x00C596A0 is under coordinator hold nf370: F-NFB24-6)
+delete	??0CPooledNode@@QAE@XZ	00c4cf20	00c3c590	the second stand-in spelling of 0x00C4CF20 (vendor naming V2); no row spells it after this run
+add	??0CCodaObject@@QAE@XZ	00c4cf20	00c3c590	seven callers (0x00C3C590 0x00C3CE50 0x00C3CEA0 0x00C3DCD0 0x00C3DDE0 0x00C42D60 0x00C59BA0) spell the SDK self; the eighth, 0x00C596A0, has no table line for 0x00C4CF20 (namespace-local stand-in) and is held (nf370)
+delete	??_7CBase_00c4cf20@@6B@	012b8778	00c4cf20	the stand-in vftable spelling its witness 0x00C4CF20 no longer emits; 0x012B8778 keeps ??_7CCodaObject@@6B@ (witness 00c4cf40)
+delete	??2CMorphAction_00c3dcd0@@SAPAXI@Z	00c3c360	00c3dcd0	the row-local operator new; the ported 0x00C3DCD0 allocates through the inline CCodaObjectBase::operator new, which calls _CodaMalloc (bound, witness 00c42dd0)
+delete	??2CListenerState@@SAPAXI@Z	00c3c360	00c3dde0	the row-local operator new; the ported 0x00C3DDE0 allocates through the inline CCodaObjectBase::operator new, which calls _CodaMalloc (bound, witness 00c42dd0)

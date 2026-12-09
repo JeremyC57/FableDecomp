@@ -1,16 +1,18 @@
-// CBase_00c4cf20::CBase_00c4cf20() -- store the vtable and clear +0x04 and +0x08
-// Leaf: ??0CBase_00c4cf20@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00c4cf20, 17 bytes, thiscall, plain `ret`.
-// Identity (descriptive): it stores vtable 0x012B8778 (no RTTI; bound ??_7CVtable_012B8778@@6B@) and zeroes +0x04 / +0x08; it is the base constructor of the landed 0x00C3C590, 0x00C3CEA0, 0x00C3DCD0, 0x00C3DDE0, 0x00C42D60, 0x00C596A0 and 0x00C59BA0, which bind it under four stand-in names (CBase_00c4cf20 kept here) and, in 0x00C596A0, as CIndexBuffer (wrong: CIndexBuffer's RTTI constructor is 0x00AC1EC0).
-// Shape (family L114): `mov eax,ecx ; xor ecx,ecx`, the vtable 0x012B8778, two zero stores, `this` returned.
-class CBase_00c4cf20 {
-public:
-    CBase_00c4cf20();
-    virtual ~CBase_00c4cf20();
-    void* Field04;                                         // +0x04
-    void* Field08;                                         // +0x08
-};
-CBase_00c4cf20::CBase_00c4cf20()
-    : Field04(0), Field08(0)
+// CCodaObject::CCodaObject() -- the GameCODA object base constructor: store the CCodaObject vtable and clear the two list links (+0x04 m_pPrev, +0x08 m_pNext)
+// Leaf: ??0CCodaObject@@QAE@XZ
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C4CF20, 17 bytes, thiscall, plain `ret`.
+// Name: GameCODA SDK 2.10 symbol (CODAApi.lib Release Object.obj defines ??0CCodaObject@@QAE@XZ; its 17-byte COMDAT is byte-identical to
+//   retail after the one vftable relocation). One source: descriptive_names basis one-source:gamecoda-sdk. Was the stand-in
+//   CBase_00c4cf20 (second bound spelling CPooledNode), respelt by NFB24 run objctor with seven of its eight callers (0x00C596A0 is held, T3 nf370). The vtable it stores,
+//   0x012B8778, is already tabled ??_7CCodaObject@@6B@ (stored by ~CCodaObject 0x00C4CF40).
+// Model: engine/CCodaObject.h (FABLE_RETAIL_CCODAOBJECT_CTOR declares the constructor). The CCodaObjectBase vtable store of the
+//   implicit inline base constructor is dead and is not emitted.
+// Shape (family L114): `mov eax,ecx ; xor ecx,ecx`, the vtable, two zero stores, `this` returned.
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR   // the inline ~CCodaObjectBase of landed 0x00C3C840, so the base vftable copy this TU emits carries retail's ??_GCCodaObjectBase body
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#include "engine/CCodaObject.h"
+CCodaObject::CCodaObject()
+    : m_pPrev(0), m_pNext(0)
 {
 }

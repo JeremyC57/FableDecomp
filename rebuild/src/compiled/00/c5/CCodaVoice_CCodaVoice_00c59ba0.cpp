@@ -13,18 +13,15 @@
 //     engine's CIndexBuffer (a propagated layout);
 //   - +0x2c = 0x80000000 is the "unset" marker agent441's voice model records for the field after construction.
 //   Descriptive names (GameCODA: no PDB/RTTI).
-class CPooledNode {                                     // vtable 0x012B8778: the pooled-node base
-public:
-    CPooledNode();                                      // 0x00C4CF20
-    virtual void v00();
-    CPooledNode* m_pPrev;                               // +0x04
-    CPooledNode* m_pNext;                               // +0x08
-};
+// Base (NFB24 run objctor): the base constructor 0x00C4CF20 is ??0CCodaObject@@QAE@XZ on engine/CCodaObject.h (FABLE_RETAIL_CCODAOBJECT_CTOR; SDK 2.10
+//   Object.obj, byte-identical COMDAT), in place of the row-local stand-in base. Calls-only port: this row's self is unchanged.
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#include "engine/CCodaObject.h"
 
-class CCodaVoice : public CPooledNode {                 // vtable 0x012B5C10, 0xB4 bytes
+class CCodaVoice : public CCodaObject {                 // vtable 0x012B5C10, 0xB4 bytes
 public:
     CCodaVoice();
-    virtual void v00();
+    virtual ~CCodaVoice();
     unsigned char _pad0c[0x28 - 0x0c];
     unsigned long m_flags;                              // +0x28 state flags
     unsigned long m_x2c;                                // +0x2c (0x80000000 after construction)

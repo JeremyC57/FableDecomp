@@ -1,0 +1,35 @@
+# NFB24 ctor-unit probe (2026-12-09, base d6fee8e495): the six core bodies of the Release / destructor / ctor unit compiled from the
+# shared headers with the STAGED opt-ins in stage/HEADERS (nothing below is a landed or gated row; qcmp = masked-reloc byte compare of
+# one VC7.1 RTM object v retail, flags /O2 /Oy /GX). Source: stage/ctor_core/ctor_core_probe.cpp (one -D per body).
+P_BASE_REL   0x00C59710  ?Release@CSalBaseVoice@@UAEXXZ        len 8    MATCH
+P_SW_REL     0x00C5A1F0  ?Release@CSalSwBaseVoice@@UAEXXZ      len 29   MATCH
+P_BASE_DTOR  0x00C3F3D0  ??1CSalBaseVoice@@UAE@XZ              len 91   MATCH
+P_SW_DTOR    0x00C3F490  ??1CSalSwBaseVoice@@UAE@XZ            len 101  MATCH
+P_BASE_CTOR  0x00C59BA0  ??0CSalBaseVoice@@QAE@XZ              len 25   MATCH
+P_SW_CTOR    0x00C5B1A0  ??0CSalSwBaseVoice@@QAE@XZ            len 169  MATCH
+# vftables the ctor objects emit, slot by slot v evidence/VTABLE_012b5c10.tsv / VTABLE_012b5c60.tsv (header-spelling column):
+??_7CSalBaseVoice@@6B@    19 slots: all equal, except slots 8 / 9 / 11 / 13 / 14 emit __purecall (retail has 0x00BFEA08 = __purecall there;
+                          the table's header column still shows the non-pure CSalVoice spellings of the default header)
+??_7CSalSwBaseVoice@@6B@  28 slots: all equal
+# what made them match (measured):
+- the destructors' test `shr eax,1Fh ; not al ; test al,1` comes from `if ((unsigned char)~(unsigned char)(m_ffParams >> 31) & 1) Release();`
+  (also from a bool `!(m_ffParams >> 31)` tested with `& 1`); `(m_ffParams >> 31) != 0` gives `test eax,eax ; js` instead. The SDK
+  2.10 release destructors have the same three instructions, so the SDK source has an inline of that shape (its name is not known).
+- CSalVoice must declare NO destructor (and no constructor): with a user-declared empty inline ~CSalVoice, ~CSalBaseVoice keeps a
+  ??_7CSalVoice store before the ~CCodaObject call (97 bytes v retail 91).
+- ??0CSalBaseVoice needs CCodaObject's constructor out of line (call 0x00C4CF20): a declared `CCodaObject();`.
+- ~CSalSwBaseVoice needs ~CSalSwBuffer inline (the 0x012B5868 vptr store at +0xB4) under FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR.
+- retail's bodies are the SDK 2.10 bodies compiled with C++ EH on (/GX): the SDK release objects have no EH frame (that is the whole
+  "structural difference" sdkcmp2 reports for the two destructors and ??0CSalSwBaseVoice).
+# staged header opt-ins used (stage/HEADERS/engine; none is ppid-proven or part of a run):
+CSalVoice.h        FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER (R-NFB4-1, NFB18's), FABLE_RETAIL_CSALVOICE_PURE_SLOTS, FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+CCodaObject.h      FABLE_RETAIL_CCODAOBJECT_CTOR
+CSalBaseVoice.h    FABLE_RETAIL_CSALBASEVOICE_CTOR
+CSalSwBaseVoice.h  FABLE_RETAIL_CSALSWBASEVOICE_CTOR (ctor + static short m_asFormatBuffer[] / m_asProcessBuffer[])
+CSalSwFilter.h     FABLE_RETAIL_CSALSWFILTER_CTOR (declared; ??0CSalSwFilter itself not compiled)
+(CSalSw2DVoice.h, CCodaSource.h, CSalIIRFilter.h in stage/HEADERS are the runs' headers: initp + createp)
+
+Note (2026-12-09, after the advisor check): the ~CSalSwBaseVoice probe defines `inline CSalSwBuffer::~CSalSwBuffer() {}` in the probe TU itself; that destructor has no header home yet (under R-NFB19-2 it is a pick-any copy), so the unit needs a CSalSwBuffer.h opt-in for it.
+Note: the unit rows and binder ports were checked against UNMATCHED_ROWS.tsv only; apart from 0x00C72600 (R-NFB24-1) they were NOT checked against the acctB batches. T3 holds were not checked either: 0x00C3F600 is under hold nf370 (with 0x00C596A0, F-NFB24-6), and the other unit rows should be looked up in T3_PORT_QUEUE.tsv before the unit starts.
+Note: 0x00C596A0 is ??0CSalVoice (F-NFB24-6) and joins the unit; the retail CSalVoice vftable 0x012B8F78 has __purecall in slots 1-3 and 7-16, so FABLE_RETAIL_CSALVOICE_PURE_SLOTS must make Create / Release / SetBuffer / PlayBuffer / Resume / ReleaseEnvelopes / EAXSet / EAXGet pure as well before a TU emits ??_7CSalVoice.
+Note: FABLE_RETAIL_CCODAOBJECT_CTOR is no longer staged: it is in run objctor (which also makes it drop the nine stand-in Is* slots). The staged CSalVoice.h RETAIL_SLOT_ORDER block is not in main at 8474f9f4e0 either.

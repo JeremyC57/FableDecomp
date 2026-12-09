@@ -5394,7 +5394,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CVtable_012b4f74@@6B@	012b4f74	00c3c3b0
 ?AllocBuffer@@YAPAXK@Z	00c3c360	00c3c3e0
 ?g_pNotificationManager@@3PAUCNotificationManager@@A	0143bb5c	00c3c450
-??0CBase_00c4cf20@@QAE@XZ	00c4cf20	00c3c590
 ??_7CVtable_012b5860@@6B@	012b5860	00c3c590
 ?g_errSink@@3UErrSink@@A	0143bb58	00c3c5d0
 ??_7CAIStateGroupBase_00c3c660@@6B@	012b4f84	00c3c660
@@ -5419,14 +5418,12 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7SExpSpendUndo_00c3d7d0@@6B@	012b5870	00c3d7d0
 ??0CIcicleData@@QAE@XZ	00c42d60	00c3d970
 ??_7C3DAnimationUtil@@6B@	012b5ab0	00c3d970
-??2CMorphAction_00c3dcd0@@SAPAXI@Z	00c3c360	00c3dcd0
 ??_7CMorphAction_00c3dcd0@@6B@	012b5a80	00c3dcd0
 ?Discard@CTCHeroStats_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	00c3d660	00c3dcd0
 ?Init@CAction_00c3dcd0@@QAE_NXZ	00c40410	00c3dcd0
 ?Register@CPool_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	00c3c9b0	00c3dcd0
 ?Take@CPool_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	00c3c9a0	00c3dcd0
 ?Touch@CPool_00c3dcd0@@QAEXXZ	00c3ca30	00c3dcd0
-??2CListenerState@@SAPAXI@Z	00c3c360	00c3dde0
 ??_7CMorphAction_00c3dde0@@6B@	012b5a84	00c3dde0
 ?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z	00c3d6a0	00c3dde0
 ?Init@CListenerState@@QAEJXZ	00c40750	00c3dde0
@@ -5696,7 +5693,6 @@ __imp__mixerSetControlDetails@12	014404c8	00c715d0
 ??1CAudioContextBase_00c71cf0@@QAE@XZ	00c6ac50	00c71cf0
 ??_7CAudioContextEAX@@6B@	012bedf4	00c71cf0
 ?g_pfnEAXSet_0143bea0@@3P6AJPBXKKPAXK@ZA	0143bea0	00c71cf0
-??0C3DAnimationBlendState@@QAE@XZ	00c59ba0	00c72600
 ?g_eaxSourcePropertySetGuid_012beea0@@3QBEB	012beea0	00c73380
 _g_defStringInit	0143ccc0	00c73770
 ??_7CVtable_012beffc@@6B@	012beffc	00c73e70
@@ -16150,7 +16146,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??0CVtable_012b7e50@@QAE@PAX@Z	00c46ff0	00c47210
 ??0CVtable_012b7e58@@QAE@PAX@Z	00c47010	00c47260
 ??0CVtable_012b7e60@@QAE@PAX@Z	00c47030	00c472b0
-??_7CBase_00c4cf20@@6B@	012b8778	00c4cf20
 ??_7CGroupA_00c3ec80@@6B@	012b8df8	00c572f0
 ??$__final_insertion_sort@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@0V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z	00cbc2b0	00cbd370
 ??$__introsort_loop@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@U12@HV?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@00HV?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z	00cbca50	00cbd370
@@ -21247,7 +21242,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?Initialise@CSoundPlayParameters@@QAEXXZ	00c1bc90	00c12940
 ?IsActive@CSoundEvent@@QBEJXZ	00c20840	00c12940
 ??0CAudioContextBase@@QAE@XZ	00c6ad70	00c54090
-??0CPooledNode@@QAE@XZ	00c4cf20	00c3c590
 ??0CSoundOutput00c6afc0@@QAE@XZ	00c6afc0	00c54090
 ??1CActivationReceptor_00c38b20@@QAE@XZ	00c38b20	00c2d3b0
 ??1CAutoLock_00ca98e0@@QAE@XZ	00ca48c0	01216d00
@@ -42205,3 +42199,4 @@ _$E5	0122ae50	01224c00
 ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	00c59bc0	00c5b250
 ?erase@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@U32@@Z	008ebf30	008ea9f0
 ?push_back@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z	008ebf90	008ea9f0
+??0CCodaObject@@QAE@XZ	00c4cf20	00c3c590

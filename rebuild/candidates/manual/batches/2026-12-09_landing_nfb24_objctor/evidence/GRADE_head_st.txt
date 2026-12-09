@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00c4cf20   WARN STANDIN_LEAF ??0CBase_00c4cf20@@QAE@XZ (catalog CPooledNode::CPooledNode; address-only name)
+00c4cf20   RELOCATION_MATCH PASS   CPooledNode
+00c3c590   LEAF_MISMATCH(??0CVtable_012b5860@@QAE@XZ) PASS   CVtable_012b5860
+00c3ce50   RELOCATION_MATCH PASS   CMorphAction_00c3dcd0
+00c3cea0   LEAF_MISMATCH(??0CVtable_012b5a84@@QAE@XZ) PASS   CVtable_012b5a84
+00c3dcd0   LEAF_MISMATCH(?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAc) PASS   CreateCharacterMorphAction
+00c3dde0   WARN RELOC_NAME: ??2CListenerState@@SAPAXI@Z -> 00c3c360 labelled 'CodaMalloc'
+00c3dde0   WARN RELOC_NAME: ?Init@CListenerState@@QAEJXZ -> 00c40750 labelled 'CEffectOwner_00c40750::Reset'
+00c3dde0   WARN RELOC_NAME: ?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z -> 00c3d6a0 labelled 'CAudioEventManager_00c3d6a0::DiscardScreenEvent'
+00c3dde0   RELOCATION_MATCH PASS   CreateListenerState
+  WARN leaf '??0CIcicleData@' matches no symbol in 00c42d60.obj; graded the largest function
+00c42d60   LEAF_MISMATCH(??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ) PASS   CIcicleData
+00c59ba0   RELOCATION_MATCH PASS   CCodaVoice
+
+WINS: 4
+  00c4cf20 RELOCATION_MATCH CBase_00c4cf20::??0CBase_00c4cf20@@QAE@XZ
+  00c3ce50 RELOCATION_MATCH CMorphAction_00c3dcd0::??0CMorphAction_00c3dcd0@@QAE@XZ
+  00c3dde0 RELOCATION_MATCH CAudioSystem::?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+  00c59ba0 RELOCATION_MATCH CCodaVoice::??0CCodaVoice@@QAE@XZ
+EXIT 0

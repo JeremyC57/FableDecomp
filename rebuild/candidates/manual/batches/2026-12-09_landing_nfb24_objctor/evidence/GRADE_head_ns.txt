@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00c4cf20   WARN STANDIN_LEAF ??0CBase_00c4cf20@@QAE@XZ (catalog CPooledNode::CPooledNode; address-only name)
+00c4cf20   RELOCATION_MATCH PASS   CPooledNode
+00c3c590   RELOCATION_MATCH PASS   CVtable_012b5860
+00c3ce50   RELOCATION_MATCH PASS   CMorphAction_00c3dcd0
+00c3cea0   RELOCATION_MATCH PASS   CVtable_012b5a84
+00c3dcd0   WARN RELOC_NAME: ?Take@CPool_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ -> 00c3c9a0 labelled 'CNodePool::GetFree'
+00c3dcd0   WARN RELOC_NAME: ??2CMorphAction_00c3dcd0@@SAPAXI@Z -> 00c3c360 labelled 'CodaMalloc'
+00c3dcd0   WARN RELOC_NAME: ?Touch@CPool_00c3dcd0@@QAEXXZ -> 00c3ca30 labelled 'CNodePool::PopFree'
+00c3dcd0   WARN RELOC_NAME: ?Register@CPool_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z -> 00c3c9b0 labelled 'CNodePool::PushActive'
+00c3dcd0   WARN STANDIN_LEAF ?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ (catalog CTCHeroStats::CTCHeroStats::CreateCharacterMorphAction; address-only name)
+00c3dcd0   RELOCATION_MATCH PASS   CreateCharacterMorphAction
+00c3dde0   WARN RELOC_NAME: ??2CListenerState@@SAPAXI@Z -> 00c3c360 labelled 'CodaMalloc'
+00c3dde0   WARN RELOC_NAME: ?Init@CListenerState@@QAEJXZ -> 00c40750 labelled 'CEffectOwner_00c40750::Reset'
+00c3dde0   WARN RELOC_NAME: ?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z -> 00c3d6a0 labelled 'CAudioEventManager_00c3d6a0::DiscardScreenEvent'
+00c3dde0   RELOCATION_MATCH PASS   CreateListenerState
+  WARN leaf '??0CIcicleData@' matches no symbol in 00c42d60.obj; graded the largest function
+  WARN leaf '??0CIcicleData@' matches no symbol in 00c42d60.obj; graded the largest function
+00c42d60   WARN RELOC_NAME: ??0CCoverMember_00c42d60@@QAE@XZ -> 00c44250 labelled 'CDisplayEngineInit::CDisplayEngineInit'
+00c42d60   WARN STANDIN_LEAF ??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ (catalog CIcicleData::CIcicleData; address-only name)
+00c42d60   RELOCATION_MATCH PASS   CIcicleData
+00c59ba0   RELOCATION_MATCH PASS   CCodaVoice
+
+WINS: 8
+  00c4cf20 RELOCATION_MATCH CBase_00c4cf20::??0CBase_00c4cf20@@QAE@XZ
+  00c3c590 RELOCATION_MATCH CVtable_012b5860::??0CVtable_012b5860@
+  00c3ce50 RELOCATION_MATCH CMorphAction_00c3dcd0::??0CMorphAction_00c3dcd0@@QAE@XZ
+  00c3cea0 RELOCATION_MATCH CVtable_012b5a84::??0CVtable_012b5a84@
+  00c3dcd0 RELOCATION_MATCH CTCHeroStats::CreateCharacterMorphAction
+  00c3dde0 RELOCATION_MATCH CAudioSystem::?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+  00c42d60 RELOCATION_MATCH _unattributed::??0CIcicleData@
+  00c59ba0 RELOCATION_MATCH CCodaVoice::??0CCodaVoice@@QAE@XZ
+EXIT 0

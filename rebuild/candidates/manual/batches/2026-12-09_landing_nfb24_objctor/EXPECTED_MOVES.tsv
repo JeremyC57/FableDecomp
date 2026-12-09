@@ -1,0 +1,4 @@
+address	from	to	why
+00c4cf20	split_unknown	agree_descriptive	self respelt ??0CCodaObject@@QAE@XZ; both stand-in table spellings deleted; one-source:gamecoda-sdk line added
+012b8778	split_unknown	agree_descriptive	not a row: the stand-in vftable spelling ??_7CBase_00c4cf20@@6B@ is deleted (its witness 0x00C4CF20 now emits the tabled ??_7CCodaObject@@6B@, which has its descriptive line)
+00c59ba0	split_fixable	agree_unverified	the stale table line ??0C3DAnimationBlendState@@QAE@XZ 00c59ba0 is deleted by hand (T3 nf348x); its self ??0CCodaVoice@@QAE@XZ is unchanged (stand-in, respelt in the ctor unit)

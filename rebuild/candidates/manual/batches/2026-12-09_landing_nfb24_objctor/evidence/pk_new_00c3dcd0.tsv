@@ -1,0 +1,7 @@
+# leaf ?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CMorphAction_00c3dcd0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMorphAction_00c3dcd0@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L427
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ

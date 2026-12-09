@@ -17,24 +17,21 @@
 //   The CTCHeroStats name is a propagated game label; descriptive names (libpk, no PDB/RTTI), agent440's CListenerState.
 // Shape: the error latch is the inline SetError on the global object (absolute 0x0143BB48 / 0x0143BBD4 loads), not on
 //   `this`; `new` through the class's static operator new 0x00C3C360 with the EH state around the inline constructor.
-class CPooledNode {                                 // vtable 0x012B8778: the pooled-node base
-public:
-    CPooledNode();                                  // 0x00C4CF20
-    virtual void v00();
-    CPooledNode* m_pPrev;                           // +0x04
-    CPooledNode* m_pNext;                           // +0x08
-};
+// Base (NFB24 run objctor): the base constructor 0x00C4CF20 is ??0CCodaObject@@QAE@XZ on engine/CCodaObject.h (FABLE_RETAIL_CCODAOBJECT_CTOR; SDK 2.10
+//   Object.obj, byte-identical COMDAT), in place of the row-local stand-in base. Calls-only port: this row's self is unchanged.
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#include "engine/CCodaObject.h"
 
-class CListenerState : public CPooledNode {         // vtable 0x012B5A84, 0x80 bytes
+class CListenerState : public CCodaObject {         // vtable 0x012B5A84, 0x80 bytes
 public:
     CListenerState() : m_7c(0) { }
-    virtual void v00();
+    virtual ~CListenerState();
     long Init();                                    // 0x00C40750: 0 on success, else the error
-    static void* __cdecl operator new(unsigned int size);   // 0x00C3C360 (the library allocator)
     unsigned char m_body[0x7c - 0x0c];              // +0x0c: the 0x6c-byte EAX listener block, dirty bits +0x78
     long          m_7c;                             // +0x7c
 };
 
+class CPooledNode;                                  // the pool's landed parameter spelling (0x00C3C9A0 / 0x00C3C9B0), kept: not in this run's cut
 class CNodePool {                                   // 0x14 bytes (vtable 0x012B586C)
 public:
     CPooledNode* GetFree();                         // 0x00C3C9A0
@@ -86,6 +83,6 @@ CListenerState* CAudioSystem::CreateListenerState()
     }
     if (m_listenerBudget > 0)
         m_listenerPool.PopFree();
-    m_listenerPool.PushActive(state);
+    m_listenerPool.PushActive((CPooledNode*)state);
     return state;
 }

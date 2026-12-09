@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_7CListenerState@@6B@	012b5a84	00c3dde0	NF501 witness: leaf relocation of landed row 00c3dde0 (vftable, no_self; target split_unknown)
+add	?g_lastError_0143bb48@@3JA	0143bb48	00c3dcd0	NF501 witness: leaf relocation of landed row 00c3dcd0 (data, other_spelling; target agree_unverified)
+add	?g_pfnReport_0143bbd4@@3P6GXJ@ZA	0143bbd4	00c3dcd0	NF501 witness: leaf relocation of landed row 00c3dcd0 (data, no_self; target untracked)

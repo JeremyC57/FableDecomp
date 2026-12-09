@@ -140,3 +140,21 @@ Correction of an earlier line here: 0x00C72600 (the other caller of 0x00C59BA0) 
 `batches/2026-12-08_landing_acctB_b12b16/NOTES_00c724f0.md` only mentions it). The ctor unit may port it calls-only (self unchanged; only the
 base-ctor spelling moves), with a read-only regrade of B's 0x00C724F0 afterwards.
 B's 0x00C5B7C0 / 0x00C724F0 / 0x00C71E10 / 0x00C71E90 regraded read-only with all four runs stacked: unchanged.
+
+## NFB24 (2026-12-09, finished): initp, createp, initq, objctor landed; the ctor unit is still held
+Hand-back in `nfb24/` (AGENT_NOTES.md, AGENT_FLAGS.tsv F-NFB24-1..10, AGENT_HELD.tsv, stage/ with the unproven header overlays and the
+compiled probe of the six core bodies, evidence/CTOR_PROBE.txt). The Release / dtor / ctor unit (about 25 rows around 0x00C5B1A0) was not
+started as a run. It needs: T3 nf370 narrowed (below), T3 lines nf285 / nf334 / nf445 read, `FABLE_RETAIL_CSALVOICE_PURE_SLOTS` widened to every
+`__purecall` slot of 0x012B8F78, a header home for the inline empty `~CSalSwBuffer`, ppid for four staged headers, and a lookup of the unit
+rows in the acctB batches.
+
+Rulings (coordinator, 2026-12-09):
+- **R-NFB24-2:** 0x00C5C1B0 keeps `slot-position (SDK 2.10 fork; body differs)`. R-NFB23-1 covers encoding-length differences only; a
+  different instruction count (six gain channels v four) is a body difference.
+- **R-NFB24-3:** write the release test in line in the two destructor rows. No name is invented for an inline no source names.
+- **R-NFB24-4:** the `friend class CSalBaseVoice;` opt-in on CCodaSource.h is accepted (CSalBuffer.h precedent).
+- **R-NFB24-5:** a row under a T3 hold does not land, calls-only or not. But the nf370 identity question is answered for 0x00C596A0 by the
+  byte-identical SDK `??0CSalVoice` COMDAT (F-NFB24-6): the next run may respell it `??0CSalVoice@@QAE@XZ` (one-source:gamecoda-sdk, descriptive
+  line) with its calls-only port, and at that landing the nf370 line is narrowed to 0x00C3F600.
+- Open debts: F-NFB24-7 (stale `??_7CMorphAction_00c3dde0@@6B@` line; listener-class respell cut), F-NFB24-10 (0x00C33100 is the out-of-line
+  `??3CCodaObjectBase@@SAXPAX@Z` copy; respell with a table line), F-NFB24-1 / -9 (declaration-only leftovers in four stand-in rows).

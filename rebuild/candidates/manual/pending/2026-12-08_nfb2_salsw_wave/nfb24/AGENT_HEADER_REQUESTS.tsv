@@ -1,0 +1,5 @@
+header	request	state
+(none)	every header change of the three runs is an add-only opt-in inside the run (ppid in its logs/); the staged ctor-unit opt-ins are listed in evidence/CTOR_PROBE.txt and belong to that unit	-
+engine/CCodaObject.h	FABLE_RETAIL_CCODAOBJECT_CTOR (run objctor; add-only, ppid in runs/objctor/logs/ppid.txt)	in run objctor
+engine/CSalVoice.h	ctor unit: widen the staged FABLE_RETAIL_CSALVOICE_PURE_SLOTS to all retail __purecall slots of 0x012B8F78 (1-3, 7-16) and give ??0CSalVoice 0x00C596A0 a home	not started
+engine/CSalSwBuffer.h	ctor unit: an opt-in for the inline empty ~CSalSwBuffer the ~CSalSwBaseVoice probe defined in its own TU	not started

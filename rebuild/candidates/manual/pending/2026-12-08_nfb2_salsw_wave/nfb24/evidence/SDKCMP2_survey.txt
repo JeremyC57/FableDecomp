@@ -1,0 +1,23 @@
+00c5a2a0 ?InitPlay@CSalSwBaseVoice@@MAEXXZ sdk_len 49 retail_len 49 insns 12/12 structural_diffs 0 layout_only_diffs 3 relocs 5
+00c5a5b0 ?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z sdk_len 235 retail_len 250 insns 86/88 structural_diffs 62 layout_only_diffs 13 relocs 7
+00c59860 ?InitPlay@CSalBaseVoice@@MAEXXZ SalBaseVoice.obj sdk_len 25 retail_len 25 insns 8/8 BYTE-IDENTICAL
+00c5b030 ?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z sdk_len 186 retail_len 186 insns 62/62 structural_diffs 0 layout_only_diffs 3 relocs 1
+00c5a250 ?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z sdk_len 72 retail_len 72 insns 26/26 structural_diffs 0 layout_only_diffs 5 relocs 2
+00c3f510 ?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ SalPlatform.obj sdk_len 62 retail_len 62 insns 24/24 structural_diffs 0 layout_only_diffs 3 relocs 2
+00c59bc0 ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z SalBaseVoice.obj sdk_len 89 retail_len 89 insns 36/36 structural_diffs 0 layout_only_diffs 2 relocs 0
+00c5a1d0 ?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z sdk_len 29 retail_len 29 insns 5/5 structural_diffs 0 layout_only_diffs 3 relocs 1
+00c596e0 ?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z SalBaseVoice.obj sdk_len 11 retail_len 38 insns 4/13 structural_diffs 13 layout_only_diffs 0 relocs 0
+00c5a1f0 ?Release@CSalSwBaseVoice@@UAEXXZ sdk_len 29 retail_len 29 insns 8/8 structural_diffs 0 layout_only_diffs 1 relocs 2
+00c59710 ?Release@CSalBaseVoice@@UAEXXZ SalBaseVoice.obj sdk_len 8 retail_len 8 insns 2/2 BYTE-IDENTICAL
+00c5bd00 ?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z sdk_len 200 retail_len 203 insns 69/69 structural_diffs 0 layout_only_diffs 7 relocs 5
+00c3f490 ??1CSalSwBaseVoice@@UAE@XZ SalPlatform.obj sdk_len 70 retail_len 101 insns 21/26 structural_diffs 20 layout_only_diffs 1 relocs 6
+00c3f3d0 ??1CSalBaseVoice@@UAE@XZ SalOpenAL.obj sdk_len 34 retail_len 91 insns 12/25 structural_diffs 15 layout_only_diffs 1 relocs 3
+00c59ba0 ??0CSalBaseVoice@@QAE@XZ SalBaseVoice.obj sdk_len 25 retail_len 25 insns 8/8 structural_diffs 0 layout_only_diffs 0 relocs 2
+00c5b1a0 ??0CSalSwBaseVoice@@QAE@XZ sdk_len 113 retail_len 169 insns 36/49 structural_diffs 14 layout_only_diffs 4 relocs 10
+00c6b9a0 ??0CSalSwFilter@@QAE@XZ sdk_len 37 retail_len 37 insns 16/16 BYTE-IDENTICAL
+00c5c1b0 ?Create@CSalSw2DVoice@@UAEHPBVCCodaSource@@@Z sdk_len 96 retail_len 114 insns 22/25 structural_diffs 3 layout_only_diffs 11 relocs 1
+00c5c2d0 ?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z sdk_len 140 retail_len 140 insns 50/50 structural_diffs 0 layout_only_diffs 3 relocs 3
+00c551d0 ?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z sdk_len 153 retail_len 153 insns 47/47 structural_diffs 0 layout_only_diffs 8 relocs 3
+00c54f30 ?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z sdk_len 177 retail_len 245 insns 58/74 structural_diffs 19 layout_only_diffs 8 relocs 6
+00c5cdc0 ?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z sdk_len 56 retail_len 56 insns 18/18 structural_diffs 0 layout_only_diffs 0 relocs 2
+00c5ca00 ?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z sdk_len 89 retail_len 89 insns 32/32 structural_diffs 0 layout_only_diffs 2 relocs 1

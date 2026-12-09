@@ -46875,7 +46875,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4ceb0	ScalarDeletingDtor_00c4ceb0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c4ceb0.cpp
 00c4ced0	Link	CPooledNode	__fastcall	void	2	_func_uint_wchar_t *,_func_uint *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_WordWrapSetCallback_00c4ced0.cpp
 00c4cef0	Unlink	CPooledNode	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
-00c4cf20	CPooledNode	CPooledNode	__thiscall	undefined	1	CIndexBuffer *	0	yes	accepted									
+00c4cf20	CCodaObject	CCodaObject	__thiscall	undefined	1	CIndexBuffer *	0	yes	accepted									
 00c4cf40	~CCodaObject	CCodaObject	__thiscall	void	1	CTCWeapon *	1	yes	accepted									
 00c4cf80	`scalar_deleting_destructor'	CCodaObject	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c4cf80.cpp
 00c4d000	CAudioPlatform	CAudioPlatform	__thiscall	undefined	1	TeleportData *	0	yes	accepted									

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??0C3DAnimationBlendState@@QAE@XZ	00c59ba0	00c72600	T3 nf348x (queue line 0x00C59BA0, NF383 n8): the stale line; its witness 0x00C72600 emits ??0CCodaVoice@@QAE@XZ for 0x00C59BA0 (bound, same witness) and ??0C3DAnimationBlendState is 0x004C2DD0 (self_symbols). Hand change: the witness is not a row of this run

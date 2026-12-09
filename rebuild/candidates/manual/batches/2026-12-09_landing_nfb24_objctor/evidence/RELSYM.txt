@@ -1,0 +1,18 @@
+00c4cf20 UNDEF not in PDB sets / bindings: ??_GCCodaObject@@UAEPAXI@Z
+00c4cf20 UNDEF not in PDB sets / bindings: ??_GCCodaObjectBase@@UAEPAXI@Z
+00c3c590 UNDEF not in PDB sets / bindings: ??_GCVtable_012b5860@@UAEPAXI@Z
+00c3ce50 UNDEF not in PDB sets / bindings: ??1CMorphAction_00c3dcd0@@UAE@XZ
+00c3ce50 UNDEF not in PDB sets / bindings: ??_GCMorphAction_00c3dcd0@@UAEPAXI@Z
+00c3cea0 UNDEF not in PDB sets / bindings: ??1CVtable_012b5a84@@UAE@XZ
+00c3cea0 UNDEF not in PDB sets / bindings: ??_GCVtable_012b5a84@@UAEPAXI@Z
+00c3dcd0 UNDEF not in PDB sets / bindings: ??1CMorphAction_00c3dcd0@@UAE@XZ
+00c3dcd0 UNDEF not in PDB sets / bindings: ??_GCMorphAction_00c3dcd0@@UAEPAXI@Z
+00c3dcd0 UNDEF not in PDB sets / bindings: ?g_lastError_0143bb48@@3JA
+00c3dcd0 UNDEF not in PDB sets / bindings: ?g_pfnReport_0143bbd4@@3P6GXJ@ZA
+00c3dde0 UNDEF not in PDB sets / bindings: ??_GCListenerState@@UAEPAXI@Z
+00c3dde0 UNDEF not in PDB sets / bindings: ?g_lastError_0143bb48@@3JA
+00c42d60 UNDEF not in PDB sets / bindings: ??1CAIStateGroup_CreatureUseCoverBase_00c42d60@@UAE@XZ
+00c42d60 UNDEF not in PDB sets / bindings: ??_GCAIStateGroup_CreatureUseCoverBase_00c42d60@@UAEPAXI@Z
+00c59ba0 UNDEF not in PDB sets / bindings: ??1CCodaVoice@@UAE@XZ
+00c59ba0 UNDEF not in PDB sets / bindings: ??_GCCodaVoice@@UAEPAXI@Z
+relsym: 8 objects, 17 problems, 0 vftables unbound at the retail address
