@@ -2190,3 +2190,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF64d run crime1 (0x00638D70 self respell to the set<long> _Rb_tree erase, 0x0065A7A9 binder port)	naming	done	landing batches/2026-12-09_landing_def64_crime1
 2026-12-09	A	DEF64 naming (PRIORITY nfb21, then the rest of PRIORITY beh71; brief BRIEF_DEF64.md)	naming	done	lf3a / lf3b / lf3c / crime1 landed; rest in pending/2026-12-09_def64_held
 2026-12-09	A	DEF65 naming (rest of PRIORITY beh71, then the rest of PRIORITY nfb21; brief BRIEF_DEF65.md)	naming	claimed	agent DEF65 in wt_T1B2
+2026-12-09	A	NFB22b runs flipb srcv cur (SalSw step 03 sub-run 2b and step 04: 0x00C5A2A0 0x00C5A5B0 0x00C59860 0x00C5C290 0x00C5B030 0x00C5B480 0x00C5A250 0x00C3F510)	naming	done	landing batches/2026-12-09_landing_nfb22_{flipb,srcv,cur}
