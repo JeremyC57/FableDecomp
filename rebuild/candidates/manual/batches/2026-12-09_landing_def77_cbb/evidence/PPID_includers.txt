@@ -1,0 +1,28 @@
+# ppid: the 26 landed sources / tests that (transitively) include engine/CEngineScreenEffectDisplacementRenderer.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/b2/CEngine_Initialise_00b26360.cpp
+same rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_ApplyDisplacement_00b87870.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_BeginDisplacementRendering_00b87680.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_BeginDisplacementStencilRendering_00b871b0.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_FinishDisplacementRendering_00b869a0.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_FinishDisplacementStencilRendering_00b86bb0.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_InitialiseTextures_00b86a70.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_OnReleaseDefaultPoolResources_00b86970.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_PeekSceneFilterFlags_00b88fa0.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_Render_00b88ed0.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_SetEffectQuality_00b86b00.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_SetupShadowHWAsDepthBuffer_00b86a00.cpp
+same rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_ShowDisplacementTexture_00b88bc0.cpp
+same rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_RenderClockPrim_00bafa00.cpp
+same rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_RenderSpritePrim_00bb0970.cpp
+same rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_RenderPrimitive_00bbbf70.cpp
+same rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteGroup_RenderSubPrimitive_00bbf4a0.cpp
+same rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSingleSpriteTrail_00bbe090.cpp
+same rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_RenderSubPrimitive_00bc3f30.cpp
+same rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_RenderSubPrimitive_00bc25f0.cpp
+same rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_RenderSingleSprite_00bc04f0.cpp
+same rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_Render2DPrimitive_00be0cd0.cpp
+same rebuild/tests/00/b8/CEngineScreenEffectDisplacementRenderer_SetEffectQuality_00b86b00_test.cpp
+control DIFF 00b86a10.cpp

@@ -1,0 +1,29 @@
+# identifier grep, worktree and main (rebuild/src rebuild/include rebuild/tests): g_buyHost_b86a10 / FableBuyHelper_b86a10 / CBuyHost
+## /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_T1B2
+rebuild/src/compiled/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp:5:struct CBuyHost;
+rebuild/src/compiled/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp:6:extern CBuyHost *g_buyHost_b86a10;
+rebuild/src/compiled/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp:7:void * FABLE_FASTCALL FableBuyHelper_b86a10(CBuyHost *host);
+rebuild/src/compiled/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp:15:    f0c = FableBuyHelper_b86a10(g_buyHost_b86a10);
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:3:struct CBuyHost { int v; };
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:4:CBuyHost g_bh_b86a10 = {77};
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:5:CBuyHost *g_buyHost_b86a10 = &g_bh_b86a10;
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:6:void * FABLE_FASTCALL FableBuyHelper_b86a10(CBuyHost *host){ return (void*)(long)host->v; }
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:8:void CAIStateGroup_BuyFromSeller::BoughtSomething(){ f0c=FableBuyHelper_b86a10(g_buyHost_b86a10); }
+## /home/user/FableDecomp
+rebuild/src/compiled/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp:5:struct CBuyHost;
+rebuild/src/compiled/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp:6:extern CBuyHost *g_buyHost_b86a10;
+rebuild/src/compiled/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp:7:void * FABLE_FASTCALL FableBuyHelper_b86a10(CBuyHost *host);
+rebuild/src/compiled/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp:15:    f0c = FableBuyHelper_b86a10(g_buyHost_b86a10);
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:3:struct CBuyHost { int v; };
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:4:CBuyHost g_bh_b86a10 = {77};
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:5:CBuyHost *g_buyHost_b86a10 = &g_bh_b86a10;
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:6:void * FABLE_FASTCALL FableBuyHelper_b86a10(CBuyHost *host){ return (void*)(long)host->v; }
+rebuild/tests/00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp:8:void CAIStateGroup_BuyFromSeller::BoughtSomething(){ f0c=FableBuyHelper_b86a10(g_buyHost_b86a10); }
+## tables (worktree): every line naming a stand-in spelling, the old self at this address, or the address as a target
+rebuild/oracles/data_vas.tsv:5274:0x01436E1C	.data	bound	?g_buyHost_b86a10@@3PAUCBuyHost@@A (witness 00b86a10)
+rebuild/oracles/reloc_audit.tsv:23598:00b86a10	RELOCATION_MATCH	RELOC_NAME: ?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z -> 009bf5e0 labelled 'CopyBackBufferToTexture'	2
+rebuild/oracles/reloc_bindings.tsv:4534:?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z	009bf5e0	00b86a10
+rebuild/oracles/reloc_bindings.tsv:4535:?g_buyHost_b86a10@@3PAUCBuyHost@@A	01436e1c	00b86a10
+21553:00b86a10	?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ	RELOCATION_MATCH	BoughtSomething
+reloc_bindings lines targeting 00b86a10: 0
+## retail references to 0x00B86A10 (tools/refs.py: rel32 call / jmp sites and 4-byte absolute immediates, every section); nothing printed = none:

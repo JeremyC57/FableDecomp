@@ -5271,7 +5271,7 @@ va	section	kind	evidence
 0x01436E10	.data	bound	?g_pEngineInputManager_01436e10@@3PAVCInputManager@@A (witness 00b26360)
 0x01436E14	.data	bound	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A (witness 00b8d420)
 0x01436E18	.data	bound	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A (witness 00bc9800)
-0x01436E1C	.data	bound	?g_buyHost_b86a10@@3PAUCBuyHost@@A (witness 00b86a10)
+0x01436E1C	.data	bound	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A (witness 00b24690)
 0x01436E20	.data	bound	?g_pRenderSettings@@3PAUSRenderSettings@@A (witness 00b8ff00)
 0x01436E24	.data	bound	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (witness 00b761d0)
 0x01436E28	.data	bound	?GPDefinitionManager@NEngineInternal@@3PBVCDefinitionManager@@B (witness 00b412a0)

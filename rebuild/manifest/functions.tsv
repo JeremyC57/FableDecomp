@@ -42070,7 +42070,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b86970	OnReleaseDefaultPoolResources	CEngineScreenEffectDisplacementRenderer	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b8\CEngineScreenEffectDisplacementRenderer_OnReleaseDefaultPoolResources_00b86970.cpp
 00b869a0	FinishDisplacementRendering	CEngineScreenEffectDisplacementRenderer	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
 00b86a00	SetupShadowHWAsDepthBuffer	CEngineScreenEffectDisplacementRenderer	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b8\E2_E2_00b86a00.cpp
-00b86a10	BoughtSomething	CAIStateGroup_BuyFromSeller	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b8\CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp
+00b86a10	CaptureBackBuffer	CEngineScreenEffectDisplacementRenderer	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b8\CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp
 00b86a30	ReleaseDynamicTextures_00b86a30	CEngineScreenEffectDisplacementRenderer	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
 00b86a70	InitialiseTextures	CEngineScreenEffectDisplacementRenderer	__thiscall	bool	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
 00b86b00	SetEffectQuality	CEngineScreenEffectDisplacementRenderer	__thiscall	bool	2	CEngineScreenEffectDisplacementRenderer *,CEngineVideoOptionsDef const &	1	yes	accepted									

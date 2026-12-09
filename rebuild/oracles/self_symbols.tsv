@@ -21550,7 +21550,7 @@ address	symbol	status	leaf_given
 00b867a0	??$__introsort_loop@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@HU?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@YIXPAVCSortElement@CEngineSubPrimitiveRenderer@@00HU?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@0@@Z	RELOCATION_MATCH	??$__introsort_loop@
 00b86970	?OnReleaseDefaultPoolResources@CEngineScreenEffectDisplacementRenderer@@UAEXXZ	MATCH	?OnReleaseDefaultPoolResources@CEngineScreenEffectDisplacementRenderer@@UAEXXZ
 00b869a0	?FinishDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ	RELOCATION_MATCH	FinishDisplacementRendering
-00b86a10	?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ	RELOCATION_MATCH	BoughtSomething
+00b86a10	?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ	RELOCATION_MATCH	?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
 00b86a30	?ReleaseDynamicTextures_00b86a30@CEngineScreenEffectDisplacementRenderer@@QAEXXZ	RELOCATION_MATCH	ReleaseDynamicTextures_00b86a30
 00b86c00	??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z	RELOCATION_MATCH	??0CEngineScreenEffectDisplacementRenderer
 00b870a0	??1CEngineScreenEffectDisplacementRenderer@@UAE@XZ	RELOCATION_MATCH	??1CEngineScreenEffectDisplacementRenderer

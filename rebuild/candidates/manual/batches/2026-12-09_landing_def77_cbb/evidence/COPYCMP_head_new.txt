@@ -1,0 +1,4 @@
+## 00b86a10
+(self rename paired: ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ -> ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ)
+DIFF ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ: bytes equal (19 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z', '?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ'), ('?g_buyHost_b86a10@@3PAUCBuyHost@@A', '?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A')]
+copycmp: 1 head / 1 new sections, 1 differ

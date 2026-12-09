@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?g_buyHost_b86a10@@3PAUCBuyHost@@A	01436e1c	00b86a10	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside this run names it; row 0x00B86A10 now binds ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A, already in the table (witness 00b24690)
+delete	?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z	009bf5e0	00b86a10	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside this run names it; row 0x00B86A10 now binds ?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ, already in the table (witness 00b5fab0)

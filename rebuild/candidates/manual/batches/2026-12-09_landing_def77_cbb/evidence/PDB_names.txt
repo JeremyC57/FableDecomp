@@ -1,0 +1,20 @@
+# ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+  Ego_r.publics.txt:   13652644 | S_PUB32 [size = 84] `?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ`
+  FableWin.publics.txt:   39989944 | S_PUB32 [size = 84] `?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A
+  Ego_r.publics.txt:   12638824 | S_PUB32 [size = 72] `?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A`
+  FableWin.publics.txt:   36369596 | S_PUB32 [size = 72] `?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A`
+  egod_carved_names.tsv: ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	PUB32	1
+  sets: 3
+# ?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ
+  Ego_r.publics.txt:   10111324 | S_PUB32 [size = 76] `?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ`
+  FableWin.publics.txt:   29212744 | S_PUB32 [size = 76] `?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ
+  Ego_r.publics.txt: -
+  FableWin.publics.txt: -
+  egod_carved_names.tsv: -
+  sets: 0

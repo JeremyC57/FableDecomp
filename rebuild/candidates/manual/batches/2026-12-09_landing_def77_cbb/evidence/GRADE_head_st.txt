@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00b86a10   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+00b86a10   HEADER_POLICY    -      BoughtSomething
+
+WINS: 0
+EXIT 0

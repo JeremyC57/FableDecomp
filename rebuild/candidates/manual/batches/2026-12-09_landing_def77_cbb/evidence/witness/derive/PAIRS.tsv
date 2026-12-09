@@ -1,0 +1,3 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00b86a10	5	dir32	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	01436e1c	other_witness	self	data	agree_pdb	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	leaf	-
+00b86a10	10	DISP32	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	009bf5e0	other_witness	self	func	split_fixable	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	leaf	-

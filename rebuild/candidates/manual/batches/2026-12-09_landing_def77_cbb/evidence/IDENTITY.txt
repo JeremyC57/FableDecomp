@@ -1,0 +1,23 @@
+# Identity of retail 0x00B86A10 (agent DEF77, RN76-1): ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+Retail body (tools/rdis.py 00b86a10): push esi ; mov esi,ecx ; mov ecx,[0x01436E1C] ; call 0x009BF5E0 ; mov [esi+0Ch],eax ; pop esi ; ret (19 bytes).
+0x009BF5E0 = ?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ (landed self row; Ego_r.pdb 0x00B24A90, FableWin.pdb 0x0301CEA0).
+
+1. Ego_r.pdb / ego_r.exe: rel32 callers of 0x00B24A90 (tools/pdbcallers.py):
+     00405a63 009ffcbf 00a0e913 00a12201 00a1d9f8 00a2d569 00a2f4ba
+   retail callers of 0x009BF5E0 (tools/refs.py):
+     00406d6b 00b5a3ff 00b5ce32 00b60016 00b715e8 00b86a19 00b88efc
+   Seven in each image, same address order; the sixth pair is 00a2d569 <-> 00b86a19. The Ego_r function around 00a2d569 starts at 0x00A2D560:
+     56 8bf1 8b0d 743d2701 e8 22750f00 89460c 5e c3   (the retail body with Ego_r's addresses)
+   Ego_r.publics.txt: S_PUB32 `?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ` addr 0001:6473056 = 0x00A2D560.
+2. FableWin.pdb / FableWin.exe (debug, incremental thunks): CopyBackBufferToTexture 0x0301CEA0 is reached through the thunk 0x0180818A; one of the
+   thunk's six callers is 02dba91d, in the function starting at 0x02DBA910 (push ebp ; mov ebp,esp ; push ecx ; mov [ebp-4],ecx ; mov ecx,[GPDisplayManager] ;
+   call ; mov ecx,[ebp-4] ; mov [ecx+0Ch],eax). FableWin.publics.txt: S_PUB32 `?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ`
+   addr 0002:23247120 = 0x02DBA910.
+3. Layout: ghidra_out/struct_layouts_egor.tsv CEngineScreenEffectDisplacementRenderer +12 `CTexture * BackBufferCopyTexture` (the member written).
+4. Neighbour order (already in engine/CEngineScreenEffectDisplacementRenderer.h, chunk 2059 comment): Ego_r FinishDisplacementRendering 0x00A2D4F0,
+   SetupShadowHWAsDepthBuffer 0x00A2D550, CaptureBackBuffer 0x00A2D560 = retail 0x00B869A0, 0x00B86A00, 0x00B86A10; the next function InitialiseTextures is
+   Ego_r 0x00A2D5F0 = retail 0x00B86A70 (landed).
+Not found: any retail reference to 0x00B86A10 (no rel32 call / jmp, no absolute immediate: the private method is not called out of line in retail).
+The old catalog label CAIStateGroup_BuyFromSeller::BoughtSomething is a propagated label: that class's BoughtSomething is the inline
+`FrameLastBought = CWorld::GetFrame()` of engine/CAIStateGroup_BuyFromSeller.h; ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ is in no PDB set
+(evidence/PDB_names.txt).

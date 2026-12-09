@@ -1,0 +1,7 @@
+# compile census at HEAD (tools/census3.py): every landed source naming g_buyHost_b86a10 / FableBuyHelper_b86a10 (identifier grep: 1 source), object symbols matching b86a10|GPDisplayManager|CopyBackBufferToTexture|BoughtSomething
+00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp	T:?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ U:?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z U:?g_buyHost_b86a10@@3PAUCBuyHost@@A
+CENSUS_DONE 1
+# new object (runs/cbb/rows/00b86a10.cpp, graded):
+00000000 T ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+         U ?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ
+         U ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A

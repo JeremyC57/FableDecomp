@@ -1546,7 +1546,7 @@ T3	other	CParticleSimulation	1	2	engine/CParticleSimulation.h	00adf2a0
 T3	other	CParticleSystem	1	1	engine/CParticleSystem.h	00af5870
 T3	other	CParticleUpdateParameters	1	1	engine/CParticleUpdateParameters.h	006e2570
 T3	other	CPersistContext	1	2	engine/CPersistContext.h	009baa70
-T3	other	CPersistTraitsSLONG	1	3		009e2560
+T3	other	CPersistTraitsSLONG	1	2		009e2560
 T3	other	CPlane	1	1	engine/CPlane.h	0063ec80
 T3	other	CPlayerManager	1	1	engine/CPlayerManager.h	00449b40
 T3	other	CProfileManager	1	1		009f8d60

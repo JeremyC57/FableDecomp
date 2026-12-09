@@ -1,0 +1,6 @@
+00b86a10 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00b86a10 Bclaim=0 Bbatch=0 srcB=0
+00b86a10 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+# T3 lines naming the run's targets (not this row): 
+1047:nf311	0x009BF5E0	port	binder 0x00b88ed0: returns CTexture* for the PDB CTexture& (return type: port)
+1862:nf321	0x00B88ED0	held	00b88ed0 skipped-held ?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z callee 0x009BF5E0 is the nf311 T3 target whose binder is this row (CTexture* v the PDB CTexture&); header ABSEN

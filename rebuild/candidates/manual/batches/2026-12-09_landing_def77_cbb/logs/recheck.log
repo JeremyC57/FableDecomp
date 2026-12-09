@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00b86a10   RELOCATION_MATCH PASS   CaptureBackBuffer
+
+WINS: 1
+  00b86a10 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ

@@ -1,0 +1,3 @@
+address	from	to	why
+00b86a10	standin	agree_pdb	the row is re-identified: self, catalog label and class move from the propagated CAIStateGroup_BuyFromSeller::BoughtSomething to the two-PDB ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+01436e1c	split_fixable	agree_pdb	the last made-up binder spelling (?g_buyHost_b86a10@@3PAUCBuyHost@@A) is respelled and its table line deleted; queue line 8889 closes

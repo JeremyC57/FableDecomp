@@ -1,0 +1,2 @@
+00b86a10 OK
+passchk: 0 bad

@@ -1,0 +1,50 @@
+## strict new v head:
+1c1,3
+< 00b86a10   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+---
+> 00b86a10   WARN STANDIN_LEAF ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ (catalog CAIStateGroup_BuyFromSeller::BoughtSomething; names another function)
+> 00b86a10   RELOCATION_MATCH PASS   BoughtSomething
+>   00b86a10 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+## after:
+1
+## gates2 (worktree tables):
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+00b86a10 new:  head: 
+## relsym after:
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+relsym HEAD: relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+## rest:
+cbb: ppcheck 2 same / 0 DIFF
+00b86a10 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00b86a10 head vtgate2: GATE2 OK vtmi: GATE2 OK
+## crawl/purity.py classify, HEAD (orig/) / new (rows/): 00b86a10 genuine/genuine
+## pkam (main tables + run):
+00b86a10: 
+passchk: 0 bad
+## land_check:
+LC_DONE
+OK   stale: orig/ equals HEAD (2 files); head/payload.json equals a fresh payload for all 1 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 1 HEAD objects (pk_head_<addr>.tsv)
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF77/lc/cbb/REPORT_pre.md
+OK   stale: HEAD graded into headwd/ and pk_all run on all 1 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)
+## postsim:
+# land_check post pk checks simulated on run cbb's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00b86a10 leaf-line OK
+holds: 0
+## tracker (main, fresh before):
+00b86a10	standin	agree_pdb
+01436e1c	split_fixable	agree_pdb
+## witness:
+{'table_lines': 0}
+rows by grade: {'RELOCATION_MATCH': 1}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'self', 'data')	1
+  ('other_witness', 'self', 'func')	1
+R499-2 other-spelling pairs by (table, target status):
+rows with >= 1 missing pair: 0 of 1
+add lines: 0 in 0 files
+slots (HP26): vftables by resolution {}
+PAIRS.tsv
+summary.txt
+ALLGATES_DONE

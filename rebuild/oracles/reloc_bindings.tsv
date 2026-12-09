@@ -4531,8 +4531,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?g_sortDistanceNumerator@@3MA	012a3a20	00b84290
 ?Helper@ConsAlloc@@QAEXPAUPair24@@@Z	00b84400	00b847b0
 ?Override_00b866a0@CMulti_00b866a0@@UAEXXZ	00b866a0	00b86510
-?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z	009bf5e0	00b86a10
-?g_buyHost_b86a10@@3PAUCBuyHost@@A	01436e1c	00b86a10
 ??_7CEnginePrimitiveRenderUtil@@6B@	012a3bd0	00b8b5e0
 ??0CEnvironmentBase@@QAE@XZ	00b59710	00b8cee0
 ??_7CEngineEnvironment@@6B@	012a3c68	00b8cee0

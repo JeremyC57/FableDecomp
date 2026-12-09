@@ -40189,7 +40189,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b86a10'
-        Module = 'CAIStateGroup_BuyFromSeller'
+        Module = 'CEngineScreenEffectDisplacementRenderer'
         Source = '00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp'
         TestSource = '00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10_test.cpp'
         PassPattern = 'BOUGHT_OK'

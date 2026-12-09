@@ -64,6 +64,12 @@ private:
     // ?InitialiseTextures@CEngineScreenEffectDisplacementRenderer@@AAE_NXZ (private; retail order InitialiseTextures, SetEffectQuality = PDB order).
     bool InitialiseTextures();                               // 0x00B86A70
 #endif
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_CAPTUREBACKBUFFER
+    // DEF77 opt-in (row 0x00B86A10): Ego_r.pdb 0x00A2D560 / FableWin.pdb 0x02DBA910
+    // ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ (private; donor order SetupShadowHWAsDepthBuffer 0x00A2D550,
+    // CaptureBackBuffer 0x00A2D560 = retail 0x00B86A00, 0x00B86A10). Declaration only, no layout change.
+    void CaptureBackBuffer();                                // 0x00B86A10
+#endif
     CTexture*       BackBufferCopyTexture;                   // +0x0c
     CTexture*       DisplacementTexture;                     // +0x10
     long            DisplacementTextureHandle;               // +0x14

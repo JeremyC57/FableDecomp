@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00b86a10   WARN STANDIN_LEAF ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ (catalog CAIStateGroup_BuyFromSeller::BoughtSomething; names another function)
+00b86a10   RELOCATION_MATCH PASS   BoughtSomething
+
+WINS: 1
+  00b86a10 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+EXIT 0
