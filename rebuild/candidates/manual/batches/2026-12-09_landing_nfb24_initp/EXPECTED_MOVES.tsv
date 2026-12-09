@@ -1,0 +1,3 @@
+address	from	to	why
+00c5bd00	split_unknown	agree_descriptive	self respelt ?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z with a new one-source:gamecoda-sdk line; its two stand-in bindings are replaced by one line that spells the self
+00c5a9d0	split_unknown	agree_descriptive	not a row: its second bound spelling ?SetModulation@CCodaVoice@@... is deleted (witness 00c5bd00 re-authored) and a one-source:gamecoda-sdk line is added (R-NFB23-2)

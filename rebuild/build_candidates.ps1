@@ -307103,7 +307103,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c551d0'
-        Module = 'CAudioSource'
+        Module = 'CSalSw3DVoice'
         Source = '00/c5/CAudioSource_Start_00c551d0.cpp'
         TestSource = '00/c5/CAudioSource_Start_00c551d0_test.cpp'
         PassPattern = '00c551d0_TEST PASS'
@@ -307786,14 +307786,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5bd00'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_SetParameters_00c5bd00.cpp'
         TestSource = '00/c5/CSoftwareVoice_SetParameters_00c5bd00_test.cpp'
         PassPattern = '00c5bd00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5c2d0'
-        Module = 'CSoftwareStreamVoice'
+        Module = 'CSalSw2DVoice'
         Source = '00/c5/CSoftwareStreamVoice_SetParameters_00c5c2d0.cpp'
         TestSource = '00/c5/CSoftwareStreamVoice_SetParameters_00c5c2d0_test.cpp'
         PassPattern = '00c5c2d0_TEST PASS'

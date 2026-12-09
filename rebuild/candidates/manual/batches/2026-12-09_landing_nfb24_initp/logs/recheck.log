@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c551d0   RELOCATION_MATCH PASS   InitParams
+00c5bd00   RELOCATION_MATCH PASS   InitParams
+00c5c2d0   RELOCATION_MATCH PASS   InitParams
+
+WINS: 3
+  00c551d0 RELOCATION_MATCH CSalSw3DVoice::?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
+  00c5bd00 RELOCATION_MATCH CSalSwBaseVoice::?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
+  00c5c2d0 RELOCATION_MATCH CSalSw2DVoice::?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z

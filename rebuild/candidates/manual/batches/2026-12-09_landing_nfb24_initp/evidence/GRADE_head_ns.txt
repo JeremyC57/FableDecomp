@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c5bd00   WARN RELOC_NAME: ?SecondsToMixBlocks@@YAJM@Z -> 00c59b00 labelled 'CSalBaseVoice::TimeToFrames'
+00c5bd00   WARN RELOC_NAME: ?SetModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z -> 00c5a9d0 labelled 'CSalSwBaseVoice::UpdateMultiFuncLFO'
+00c5bd00   RELOCATION_MATCH PASS   SetParameters
+00c551d0   WARN RELOC_NAME: ?Configure@CAudioSource@@QAEKPAUCSoundDesc@@PAUCPlayParams@@@Z -> 00c5bd00 labelled 'CSoftwareVoice::SetParameters'
+00c551d0   RELOCATION_MATCH PASS   Start
+00c5c2d0   RELOCATION_MATCH PASS   SetParameters
+
+WINS: 3
+  00c5bd00 RELOCATION_MATCH CSoftwareVoice::?SetParameters@CSoftwareVoice@@
+  00c551d0 RELOCATION_MATCH CAudioSource::?Start@CAudioSource@@
+  00c5c2d0 RELOCATION_MATCH CSoftwareStreamVoice::?SetParameters@CSoftwareStreamVoice@@
+EXIT 0

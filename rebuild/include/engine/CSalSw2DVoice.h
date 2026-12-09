@@ -27,6 +27,13 @@ protected:
 private:
  static short m_asFrameBuffer[];
 #endif
+#ifdef FABLE_RETAIL_CSALSW2D_INITPARAMS
+ // Retail opt-in (NFB24, row 0x00C5C2D0): SDK 2.10 CODAApi.lib Release SalSw2DVoice.obj protected virtual override
+ // ?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z (slot 22 of the 2D voice vftable 0x012B5D70). It overrides
+ // CSalSwBaseVoice::InitParams, so the slot order is unchanged.
+protected:
+ virtual unsigned int InitParams(const CCodaSource *,const CODASOURCE &);
+#endif
 private:
  // Original SDK member names; native fork has six gain channels and history channels.
  CSalSwBuffer m_FrameBuffer;

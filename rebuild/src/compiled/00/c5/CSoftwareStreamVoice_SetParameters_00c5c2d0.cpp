@@ -1,181 +1,44 @@
-// CSoftwareStreamVoice::SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc) -- the stream voice's override: the software voice's parameter set-up, plus capability 0x1000 for a buffer flagged in +0x12 bit 0 and the two filter capabilities (0x80 / 0x100) when the description or (for a non-stream buffer) the sample header asks for that filter; both filters are reset
-// Leaf: ?SetParameters@CSoftwareStreamVoice@@
-// Vendor naming wave V1 (one address, one name): 0x00C6B720 ?Reset@SBodyRecord_00c55030@@QAEXXZ (was ?Reset@CVoiceFilter@@QAEXXZ)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5C2D0, length 140 bytes (+ int3 padding); `ret 8`. Virtual slot
-// 22 of vtable 0x012B5D70 (0x012B5DC8).
-// Callees: buffer virtual slot 1 (IsStream), CSoftwareVoice::SetParameters 0x00C5BD00 (qualified, direct),
-// CSalSwFilter::ClearHistory 0x00C6B720 (NF99; was SBodyRecord_00c55030::Reset) (x2, +0xDC / +0x100).
-// Label: the manifest's "CTCTavernGameCoinGolf_Update" is propagated; descriptive names (GameCODA, no PDB).
-// Shape: `neg al ; sbb eax,eax ; not eax ; and eax,esi ; add eax,0FCh` is `&(IsStream() ? 0 : sample)->m_info`,
-// homed in the dead `buffer` slot; the buffer flag is a byte test (`test byte ptr [esi+12h],1`; a dword
-// `& 0x10000` keeps the dword test).
-// GameCODA voice model (no PDB/RTTI; names descriptive). CCodaVoice = the voice base (vtable 0x012B5C10, 19 slots,
-// ctor 0x00C59BA0, 0xB4 bytes): the state flags +0x28 (envelope stage bits 0x02..0x40, vibrato phase 0x180, pitch
-// envelope 0x7E00, second pitch LFO 0x18000, filter bits 0x60000/0x180000), the amplitude envelope +0x30..+0x38, the vibrato
-// +0x3C..+0x4C, the pitch envelope +0x74..+0x84 and the second pitch LFO +0x88..+0xB0. CSoftwareVoice (vtable 0x012B5C60,
-// 28 slots, ctor 0x00C5B1A0) adds the source ring +0xB4, two biquad filters +0xDC and the resampler +0x1E8/+0x1EC;
-// CSoftwareStreamVoice (vtable 0x012B5D70) overrides slot 22 (SetParameters).
-long __cdecl SecondsToMixBlocks(float seconds);    // 0x00C59B00 (seconds -> mix blocks of the output rate, retail inline asm)
-
-struct SEnvelopeParams {                                // amplitude / pitch envelope description
-    float delay;                                        // +0x00
-    float attack;                                       // +0x04
-    float hold;                                         // +0x08
-    float decay;                                        // +0x0c
-    float sustain;                                      // +0x10
-    float release;                                      // +0x14
-};
-struct SVibratoParams {                                 // vibrato description
-    float delay;                                        // +0x00
-    float rate;                                         // +0x04 Hz
-    float depth;                                        // +0x08 octaves
-};
-struct SModulationParams {                              // the second pitch LFO (read by 0x00C5A9D0)
-    float delay;                                        // +0x00
-};
-struct SVoiceDesc {
-    unsigned long m_flags;                              // +0x00 requested capabilities
-    unsigned char _pad04[0xc];
-    unsigned long m_filter0;                            // +0x10
-    unsigned long m_filter1;                            // +0x14
-    const SEnvelopeParams* m_pEnvelope;                 // +0x18
-    const SEnvelopeParams* m_pPitchEnvelope;            // +0x1c
-    const SVibratoParams* m_pVibrato;                   // +0x20
-    const SModulationParams* m_pModulation;             // +0x24
-};
-class CCodaBuffer {                                     // a sound buffer handed to a voice
-public:
-    virtual void v00();
-    virtual bool IsStream();                            // slot 1
-    unsigned char _pad04[8];
-    unsigned long m_formatFlags;                        // +0x0c
-    unsigned char _pad10[2];
-    unsigned char m_bufferFlags;                        // +0x12 (bit 0: tested by the stream voice)
-    unsigned char _pad13;
-};
-struct SSampleInfo {
-    unsigned char _pad00[0x14];
-    unsigned long m_filter0;                            // +0x14
-    unsigned long m_filter1;                            // +0x18
-};
-class CSampleBuffer : public CCodaBuffer {              // a non-stream buffer: its sample header at +0xFC
-public:
-    unsigned char _pad14[0xe8];
-    SSampleInfo m_info;                                 // +0xfc
-};
-class CAudioRingBuffer {                                // vtable 0x012B8FC4 (the landed 0x00C5CE60.. rows)
-public:
-    virtual ~CAudioRingBuffer();
-    unsigned char* m_pData;                             // +0x04
-    unsigned long  m_capacity;                          // +0x08 frames
-    unsigned long  m_frameBytes;                        // +0x0c
-    unsigned long  m_channels;                          // +0x10
-    unsigned long  m_readPos;                           // +0x14
-    unsigned long  m_writePos;                          // +0x18
-    unsigned long  m_queued;                            // +0x1c
-    void SetCapacity(unsigned long bytes, bool keepQueued);   // 0x00C5CE60
-    void CommitWrite(unsigned long frames);                   // 0x00C5CF00
-    void CommitRead(unsigned long frames);                    // 0x00C5CF20
-    unsigned char* ReadPointer() const { return m_pData + m_readPos * m_frameBytes; }
-};
-extern CAudioRingBuffer g_mixRing;                      // 0x0143BF68 (the planar 16-bit mix ring)
-// Filters (NF99, q11412): the two 0x24-byte records at +0xdc / +0x100 are GameCODA's CSalSwFilter (engine/CSalSwFilter.h, the SDK
-//   CodeView layout PARAMS m_Params / m_NewParams, m_fZ0, m_fZ1, m_nFadeSamples; was the local SBodyRecord_00c55030 model); the call
-//   0x00C6B720 is ?ClearHistory@CSalSwFilter@@QAEXXZ (CODAApi.lib SalSwFilter.obj, byte-identical; landed 0x00C54C10 binds it so).
+// CSalSw2DVoice::InitParams(const CCodaSource* pcSource, const CODASOURCE& rParams) -- slot 22 of the GameCODA 2D software voice vtable:
+//   the base update mask, plus 0x1000 for a stereo-filter source and the low-pass / EQ bits (0x80 / 0x100) when the source parameters or
+//   the 2D parameters carry that filter; both voice filters lose their history
+// Leaf: ?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5C2D0, 140 bytes, thiscall `ret 8`.
+// Name: GameCODA SDK 2.10 symbol (CODAApi.lib Release SalSw2DVoice.obj defines ?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z,
+//   protected virtual). One source: descriptive_names basis one-source:gamecoda-sdk. Body comparison (NFB24
+//   runs/initp/evidence/SDKCMP.txt): SDK COMDAT of the same length (140 bytes, 50 instructions), no structural difference; 3
+//   instructions differ in a displacement only (the Is3D slot +0x04 v SDK +0x2C; m_Filter +0xDC / +0x100 v SDK +0xD4 / +0xF8). Was the
+//   stand-in ?SetParameters@CSoftwareStreamVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z (NFB24 run initp, SalSw wave).
+// Identity: slot 22 (+0x58) of the 2D voice vtable 0x012B5D70 (data reference 0x012B5DC8 only); no code reference, no binding as a target.
+//   The 2D identity of that vtable: its constructor 0x00C3F760 is bound as ??0CSalSw2DVoice@@QAE@XZ by the landed 0x00C3F800.
+// Model: engine/CSalSw2DVoice.h (opt-in FABLE_RETAIL_CSALSW2D_INITPARAMS): m_Filter +0xDC; the source's m_ffStatus +0x10 (bit 0x10000 =
+//   IsStereoFilter, a byte test at +0x12), CCoda2DSource::m_2D +0xFC (pStereoLPFilter +0x14, pStereoEQFilter +0x18).
+// Callees: the source's virtual slot 1 Is3D (CCodaSource::Get2D in line: `neg al ; sbb eax,eax ; not eax ; and eax,esi ; add eax,0FCh`
+//   is `&(Is3D() ? 0 : p2D)->m_2D`, homed in the dead pcSource slot); CSalSwBaseVoice::InitParams 0x00C5BD00 (qualified, direct;
+//   respelt in this run); CSalSwFilter::ClearHistory 0x00C6B720 (x2).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
 #define FABLE_RETAIL_CSALSW3D_CALCPARAMS
-#include "engine/CSalSwFilter.h"
-class CCodaVoice {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    unsigned char _pad04[0x24];
-    unsigned long m_flags;                              // +0x28
-    unsigned long m_x2c;                                // +0x2c (0x80000000 after the ctor)
-    float m_envLevel;                                   // +0x30
-    float m_envDelta;                                   // +0x34 per-block step / factor
-    long  m_envCounter;                                 // +0x38 mix blocks left in the stage
-    float m_pitchScale;                                 // +0x3c vibrato pitch multiplier
-    float m_vibratoUp;                                  // +0x40 per-block factor, rising half
-    float m_vibratoDown;                                // +0x44 per-block factor, falling half
-    long  m_vibratoCounter;                             // +0x48
-    long  m_vibratoPeriod;                              // +0x4c mix blocks per half cycle
-    unsigned char _pad50[8];
-    unsigned long m_state;                              // +0x58 playback state
-    unsigned long m_numChannels;                        // +0x5c
-    unsigned long m_sampleRate;                         // +0x60 source sample rate
-    unsigned long m_dataBytes;                          // +0x64
-    unsigned long m_playOffset;                         // +0x68
-    unsigned long m_prefetchBytes;                      // +0x6c
-    unsigned char* m_pSource;                           // +0x70
-    float m_pitchEnvLevel;                              // +0x74
-    unsigned char _pad78[4];
-    float m_pitchEnvScale;                              // +0x7c
-    unsigned char _pad80[4];
-    long  m_pitchEnvCounter;                            // +0x84
-    float m_modulationScale;                            // +0x88 second pitch LFO multiplier
-    unsigned char _pad8c[0x20];
-    long  m_modulationCounter;                          // +0xac
-    unsigned char _padb0[4];
-    void StartEnvelope(const SEnvelopeParams* env);                         // 0x00C59C20
-    bool UpdateEnvelopeStages(const SEnvelopeParams* env, bool recompute);  // 0x00C59E20
-    bool UpdateEnvelope(const SEnvelopeParams* env, bool recompute);        // 0x00C5A480
-    void SetVibrato(const SVibratoParams* vib);                             // 0x00C59C60
-    void UpdateVibrato(const SVibratoParams* vib);                          // 0x00C59890
-    void StartVibrato(const SVibratoParams* vib);                           // 0x00C59FC0
-    void SetModulation(const SModulationParams* mod);                       // 0x00C5A9D0
-    void StartPitchEnvelope(const SEnvelopeParams* env)                     // inline in 0x00C5BD00
-    {
-        m_flags &= ~0x7e20;
-        if (env)
-            m_pitchEnvCounter = SecondsToMixBlocks(env->delay);
-        m_pitchEnvLevel = 1.0f;
-        m_pitchEnvScale = 1.0f;
-    }
-    void StartModulation(const SModulationParams* mod)                      // inline in 0x00C5BD00
-    {
-        SetModulation(mod);
-        m_flags &= ~0x18000;
-        if (mod)
-            m_modulationCounter = SecondsToMixBlocks(mod->delay);
-    }
-};
-class CSoftwareVoice : public CCodaVoice {
-public:
-    virtual void v19();
-    virtual unsigned long GetLoopStart();               // slot 20 (+0x50)
-    virtual unsigned long GetLoopEnd();                 // slot 21 (+0x54)
-    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5BD00
-    CAudioRingBuffer m_ring;                            // +0xb4 (the voice's ring object spans 0x28 bytes)
-    unsigned char _padd4[8];
-    CSalSwFilter m_filters[2];                          // +0xdc
-    unsigned char _pad124[0xc4];
-    unsigned long m_step;                               // +0x1e8 resampling step, 20.12 fixed point
-    unsigned long m_phase;                              // +0x1ec resampling phase (fraction)
-    void SizeRing(bool streaming);                                          // 0x00C5A3C0
-    void ClearMix(unsigned long frames);                                    // 0x00C5AF50
-    void ApplyFilter(short* samples, unsigned long frames, unsigned long index);   // 0x00C5AFC0
-    void Resample(CAudioRingBuffer* out, CAudioRingBuffer* in, unsigned long frames, unsigned long channel);   // 0x00C5B030
-    void UpdateStep(float pitch, const SVoiceDesc* desc);                   // 0x00C5A500
-};
-class CSoftwareStreamVoice : public CSoftwareVoice {
-public:
-    virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5C2D0
-};
+#define FABLE_RETAIL_CSALSW2D_CALCPARAMS_PASS29
+#define FABLE_RETAIL_CCODACONTEXT_CREATE2D
+#define FABLE_RETAIL_CSALSW2D_INITPARAMS
+#include "engine/CSalSw2DVoice.h"
+#include "engine/CCodaSource.h"
+#include "engine/CCoda2DSource.h"
 
-unsigned long CSoftwareStreamVoice::SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc)
+unsigned int CSalSw2DVoice::InitParams(const CCodaSource* pcSource, const CODASOURCE& rParams)
 {
-    CSampleBuffer* sample = buffer->IsStream() ? 0 : (CSampleBuffer*)buffer;
-    SSampleInfo* info = &sample->m_info;
-    unsigned long caps = CSoftwareVoice::SetParameters(buffer, desc);
-    if (buffer->m_bufferFlags & 1)
-        caps |= 0x1000;
-    if (desc->m_filter0 || info->m_filter0)
-        caps |= 0x80;
-    if (desc->m_filter1 || info->m_filter1)
-        caps |= 0x100;
-    m_filters[0].ClearHistory();
-    m_filters[1].ClearHistory();
-    return caps;
+    const CODA2DSOURCE& r2DParams = pcSource->Get2D()->Get2DParams();
+    unsigned int ffUpdate = CSalSwBaseVoice::InitParams(pcSource, rParams);
+    if (pcSource->IsStereoFilter())
+        ffUpdate |= 0x1000;
+    if (rParams.pLPFilter || r2DParams.pStereoLPFilter)
+        ffUpdate |= 0x80;
+    if (rParams.pEQFilter || r2DParams.pStereoEQFilter)
+        ffUpdate |= 0x100;
+    m_Filter[0].ClearHistory();
+    m_Filter[1].ClearHistory();
+    return ffUpdate;
 }

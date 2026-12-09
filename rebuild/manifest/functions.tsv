@@ -46987,7 +46987,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c551a0	Is3D	CSalSw3DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c551b0	MixChannel	CSalSw3DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c551c0	MixReverbInput	CSalSw3DVoice	unknown	undefined	0		0			discovered	gapscan							
-00c551d0	Start	CAudioSource	unknown	undefined	0		0	yes	accepted									
+00c551d0	InitParams	CSalSw3DVoice	unknown	undefined	0		0	yes	accepted									
 00c55270	CreateRenderer	CSalSw3DVoice	unknown	undefined	0		0	yes	accepted									
 00c554c0	vfunc_0	CVtable_012b8a64	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c554c0.cpp
 00c554e0	TailJmp__CChunkedFileChunk_00c554e0	_global	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CChunkedFileChunk_CChunkedFileChunk_00c554e0.cpp
@@ -47182,7 +47182,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5b300	SetNextPlayBuffer	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5b480	ProcessSamples	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5b7c0	sub_00c5b7c0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c5bd00	SetParameters	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
+00c5bd00	InitParams	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5be20	ScaleAccumulate16MMX_00c5be20	_global	unknown	undefined	0		0	yes	accepted									
 00c5bef0	CUnprovenMixKernel_00c5bef0	_global	unknown	undefined	0		0	yes	accepted									
 00c5c050	Clear	CUnprovenMMXAudioBuffer_00C3F660	unknown	undefined	0		0			discovered	gapscan							
@@ -47192,7 +47192,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5c130	MillibelsToAmplitude_00c5c130	_global	unknown	undefined	0		0	yes	accepted									
 00c5c1b0	Setup	CSoftwareStreamVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5c290	InitPlay	CSalSw2DVoice	__thiscall	void	2	CArenaRoundDef *,CDefClassBase *	1	yes	accepted									
-00c5c2d0	SetParameters	CSoftwareStreamVoice	unknown	undefined	0		0	yes	accepted									
+00c5c2d0	InitParams	CSalSw2DVoice	unknown	undefined	0		0	yes	accepted									
 00c5c360	Mesh_UpdateVertexColors	_global	unknown	undefined	0		0	yes	accepted									
 00c5c800	MixMono	CSoftwareStreamVoice	unknown	undefined	0		0	yes	accepted									
 00c5c880	Mix	CSoftwareStreamVoice	unknown	undefined	0		0	yes	accepted									

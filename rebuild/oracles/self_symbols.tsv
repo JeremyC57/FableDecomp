@@ -24127,7 +24127,7 @@ address	symbol	status	leaf_given
 00c551a0	?Is3D@CSalSw3DVoice@@UBE_NXZ	MATCH	?Is3D@CSalSw3DVoice@@UBE_NXZ
 00c551b0	?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z	MATCH	?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z
 00c551c0	?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	MATCH	?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
-00c551d0	?Start@CAudioSource@@QAEKPAUCSoundDesc@@PAUCPlayParams@@@Z	RELOCATION_MATCH	?Start@CAudioSource@@
+00c551d0	?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	RELOCATION_MATCH	?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
 00c555e0	??0CLandscapeBackgroundTreeNode_00c555e0@@QAE@XZ	RELOCATION_MATCH	??1CBossDef@
 00c55660	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 00c55680	?Initialize@CSalSw3DVoice@@AAE_NW4CHRTFMODE@@@Z	RELOCATION_MATCH	?Open@CAudioSource@@
@@ -24200,11 +24200,11 @@ address	symbol	status	leaf_given
 00c5af50	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	RELOCATION_MATCH	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
 00c5afc0	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	RELOCATION_MATCH	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
 00c5b030	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	RELOCATION_MATCH	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z
-00c5bd00	?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	RELOCATION_MATCH	?SetParameters@CSoftwareVoice@@
+00c5bd00	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	RELOCATION_MATCH	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
 00c5bef0	?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	CUnprovenMixKernel_00c5bef0
 00c5c0b0	?Pow10_00c5c0b0@@YAMM@Z	MATCH	?Pow10_00c5c0b0@@
 00c5c290	?InitPlay@CSalSw2DVoice@@MAEXXZ	RELOCATION_MATCH	?InitPlay@CSalSw2DVoice@@MAEXXZ
-00c5c2d0	?SetParameters@CSoftwareStreamVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	RELOCATION_MATCH	?SetParameters@CSoftwareStreamVoice@@
+00c5c2d0	?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	RELOCATION_MATCH	?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
 00c5c800	?MixMono@CSoftwareStreamVoice@@QAEXPBF@Z	RELOCATION_MATCH	?MixMono@CSoftwareStreamVoice@@
 00c5c880	?Mix@CSoftwareStreamVoice@@QAEXPBFK@Z	RELOCATION_MATCH	?Mix@CSoftwareStreamVoice@@
 00c5c980	?SpeakerToChannelIndex@@YAJK@Z	RELOCATION_MATCH	?SpeakerToChannelIndex@@

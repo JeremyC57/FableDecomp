@@ -1,0 +1,4 @@
+# leaf ?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsStereoFilter@CCodaSource@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Get2DParams@CCoda2DSource@@QBEABUCODA2DSOURCE@@XZ

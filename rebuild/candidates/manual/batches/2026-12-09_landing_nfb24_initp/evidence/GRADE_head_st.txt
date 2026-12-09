@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c5bd00   LEAF_MISMATCH(?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoice) PASS   SetParameters
+00c551d0   LEAF_MISMATCH(?Start@CAudioSource@@QAEKPAUCSoundDesc@@PAUCPlayParams@@@Z) PASS   Start
+00c5c2d0   LEAF_MISMATCH(?SetParameters@CSoftwareStreamVoice@@UAEKPAVCCodaBuffer@@PBU) PASS   SetParameters
+
+WINS: 0
+EXIT 0

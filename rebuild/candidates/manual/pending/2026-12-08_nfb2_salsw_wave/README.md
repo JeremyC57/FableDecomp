@@ -134,6 +134,9 @@ Held: ctor 0x00C5B1A0 (closure in `nfb23/AGENT_HELD.tsv`). Still open at the two
 binders 0x00C3F600 / 0x00C3F760 / 0x00C555E0.
 Not started: the InitParams cut (0x00C5BD00 with 0x00C551D0 / 0x00C5C2D0), the Create pair (with 0x00C556E0 / 0x00C5C1B0 / 0x00C72930), InitQueue
 0x00C59BC0 (F-NFB23-1; cut 00c59bc0 / 00c5b250 / 00c72fe0), F-NFB22-3, six F-NFB22-1 rows, 0x00C5ACB0's own re-author, the g_OpenAL family, slot 19.
-0x00C72600 (the other caller of 0x00C59BA0) is not a landed row in any batch and is named in B's notes
-(`batches/2026-12-08_landing_acctB_b12b16/NOTES_00c724f0.md`): A does not port it; a unit that needs it stays held and goes to RULINGS_NEEDED.
+### R-NFB24-1 (coordinator, 2026-12-09): 0x00C72600 is A's row; a calls-only port is allowed
+Correction of an earlier line here: 0x00C72600 (the other caller of 0x00C59BA0) IS a landed A row (`rebuild/src/compiled/00/c7/C3DAnimationUtil_C3DAnimationUtil_00c72600.cpp`,
+`batches/2026-11-24_landing_nf383_b1`); it is not in UNMATCHED_ROWS and no acctB batch has it as a row (B's
+`batches/2026-12-08_landing_acctB_b12b16/NOTES_00c724f0.md` only mentions it). The ctor unit may port it calls-only (self unchanged; only the
+base-ctor spelling moves), with a read-only regrade of B's 0x00C724F0 afterwards.
 B's 0x00C5B7C0 / 0x00C724F0 / 0x00C71E10 / 0x00C71E90 regraded read-only with all four runs stacked: unchanged.

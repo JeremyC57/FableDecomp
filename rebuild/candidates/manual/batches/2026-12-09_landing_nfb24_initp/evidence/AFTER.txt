@@ -1,0 +1,9 @@
+      2   00c551d0 RELOCATION_MATCH CAudioSource::?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
+      2   00c5bd00 RELOCATION_MATCH CSoftwareVoice::?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
+      2   00c5c2d0 RELOCATION_MATCH CSoftwareStreamVoice::?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
+      2 00c551d0   RELOCATION_MATCH PASS   Start
+      2 00c551d0   WARN STANDIN_LEAF ?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z (catalog CAudioSource::Start; names another function)
+      2 00c5bd00   RELOCATION_MATCH PASS   SetParameters
+      2 00c5bd00   WARN STANDIN_LEAF ?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z (catalog CSoftwareVoice::SetParameters; names another function)
+      2 00c5c2d0   RELOCATION_MATCH PASS   SetParameters
+      2 00c5c2d0   WARN STANDIN_LEAF ?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z (catalog CSoftwareStreamVoice::SetParameters; names another function)

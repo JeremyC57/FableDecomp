@@ -1,0 +1,43 @@
+   layout: sdk je 0x74                                  retail je 0x77
+   layout: sdk mov dword ptr [esi + 0x7c], eax          retail mov dword ptr [esi + 0x84], eax
+   layout: sdk mov dword ptr [esi + 0x6c], eax          retail mov dword ptr [esi + 0x74], eax
+   layout: sdk mov dword ptr [esi + 0x74], eax          retail mov dword ptr [esi + 0x7c], eax
+   layout: sdk je 0x89                                  retail je 0x8c
+   layout: sdk je 0xc0                                  retail je 0xc3
+   layout: sdk mov dword ptr [esi + 0xa4], eax          retail mov dword ptr [esi + 0xac], eax
+00c5bd00 ?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z SalSwBaseVoice.obj sdk_len 200 retail_len 203 insns 69/69 structural_diffs 0 layout_only_diffs 7 relocs 5
+   layout: sdk call dword ptr [eax + 0x2c]              retail call dword ptr [eax + 4]
+   layout: sdk mov dword ptr [esi + 0x190], eax         retail mov dword ptr [esi + 0x218], eax
+   layout: sdk mov dword ptr [esi + 0x194], eax         retail mov dword ptr [esi + 0x21c], eax
+   layout: sdk mov ecx, dword ptr [esi + 0x198]         retail mov ecx, dword ptr [esi + 0x220]
+   layout: sdk lea ecx, [esi + 0xd4]                    retail lea ecx, [esi + 0xdc]
+   layout: sdk lea ecx, [esi + 0xf8]                    retail lea ecx, [esi + 0x100]
+   layout: sdk mov dword ptr [esi + 0x1a4], ebx         retail mov dword ptr [esi + 0x22c], ebx
+   layout: sdk mov dword ptr [esi + 0x1b0], ebx         retail mov dword ptr [esi + 0x238], ebx
+00c551d0 ?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z SalSw3DVoice.obj sdk_len 153 retail_len 153 insns 47/47 structural_diffs 0 layout_only_diffs 8 relocs 3
+   layout: sdk call dword ptr [eax + 0x2c]              retail call dword ptr [eax + 4]
+   layout: sdk lea ecx, [edi + 0xd4]                    retail lea ecx, [edi + 0xdc]
+   layout: sdk lea ecx, [edi + 0xf8]                    retail lea ecx, [edi + 0x100]
+00c5c2d0 ?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z SalSw2DVoice.obj sdk_len 140 retail_len 140 insns 50/50 structural_diffs 0 layout_only_diffs 3 relocs 3
+   layout: sdk mov dword ptr [esi + 0xa8], eax          retail mov dword ptr [esi + 0xb0], eax
+   layout: sdk mov dword ptr [esi + 0xa8], 0            retail mov dword ptr [esi + 0xb0], 0
+   layout: sdk mov eax, dword ptr [esi + 0xa8]          retail mov eax, dword ptr [esi + 0xb0]
+   layout: sdk fstp dword ptr [esi + 0x84]              retail fstp dword ptr [esi + 0x8c]
+   layout: sdk fstp dword ptr [esi + 0x88]              retail fstp dword ptr [esi + 0x90]
+   layout: sdk fstp dword ptr [esi + 0x9c]              retail fstp dword ptr [esi + 0xa4]
+   layout: sdk fstp dword ptr [esi + 0xa0]              retail fstp dword ptr [esi + 0xa8]
+   layout: sdk fstp dword ptr [esi + 0x90]              retail fstp dword ptr [esi + 0x98]
+   layout: sdk fstp dword ptr [esi + 0x94]              retail fstp dword ptr [esi + 0x9c]
+   layout: sdk mov dword ptr [esi + 0x84], ebx          retail mov dword ptr [esi + 0x8c], ebx
+   layout: sdk mov dword ptr [esi + 0x88], ebx          retail mov dword ptr [esi + 0x90], ebx
+   layout: sdk mov dword ptr [esi + 0x90], ebx          retail mov dword ptr [esi + 0x98], ebx
+   layout: sdk mov dword ptr [esi + 0x94], ebx          retail mov dword ptr [esi + 0x9c], ebx
+   layout: sdk mov dword ptr [esi + 0x9c], ebx          retail mov dword ptr [esi + 0xa4], ebx
+   layout: sdk mov dword ptr [esi + 0xa0], ebx          retail mov dword ptr [esi + 0xa8], ebx
+   layout: sdk mov dword ptr [esi + 0x80], ebx          retail mov dword ptr [esi + 0x88], ebx
+   layout: sdk mov dword ptr [esi + 0x8c], ebx          retail mov dword ptr [esi + 0x94], ebx
+   layout: sdk mov dword ptr [esi + 0x98], ebx          retail mov dword ptr [esi + 0xa0], ebx
+   layout: sdk mov dword ptr [esi + 0xa4], 0            retail mov dword ptr [esi + 0xac], 0
+00c5a9d0 ?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z SalSwBaseVoice.obj sdk_len 382 retail_len 382 insns 90/90 structural_diffs 0 layout_only_diffs 19 relocs 19
+00c59c20 ?InitLevelEnvelope@CSalBaseVoice@@IAEXPBU_CLEVELENVELOPE@@@Z SalBaseVoice.obj sdk_len 56 retail_len 56 insns 19/19 structural_diffs 0 layout_only_diffs 0 relocs 1
+00c59fc0 ?InitPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z SalBaseVoice.obj sdk_len 37 retail_len 37 insns 16/16 structural_diffs 0 layout_only_diffs 0 relocs 2

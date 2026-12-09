@@ -1,0 +1,12 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c551d0	26	DISP32	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	00c5bd00	same_witness	self	func	agree_descriptive	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	leaf	-
+00c551d0	117	DISP32	?ClearHistory@CSalSwFilter@@QAEXXZ	00c6b720	other_witness	self	func	agree_descriptive	?ClearHistory@CSalSwFilter@@QAEXXZ	leaf	-
+00c551d0	128	DISP32	?ClearHistory@CSalSwFilter@@QAEXXZ	00c6b720	other_witness	self	func	agree_descriptive	?ClearHistory@CSalSwFilter@@QAEXXZ	leaf	-
+00c5bd00	69	DISP32	?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	00c59c20	same_witness	self	func	agree_descriptive	?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	leaf	-
+00c5bd00	106	DISP32	?TimeToFrames@CSalBaseVoice@@KAHM@Z	00c59b00	other_witness	self	func	split_unknown	?TimeToFrames@CSalBaseVoice@@KAHM@Z	leaf	-
+00c5bd00	147	DISP32	?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	00c59fc0	same_witness	self	func	agree_descriptive	?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	leaf	-
+00c5bd00	158	DISP32	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	00c5a9d0	other_witness	self	func	agree_descriptive	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	leaf	-
+00c5bd00	182	DISP32	?TimeToFrames@CSalBaseVoice@@KAHM@Z	00c59b00	other_witness	self	func	split_unknown	?TimeToFrames@CSalBaseVoice@@KAHM@Z	leaf	-
+00c5c2d0	43	DISP32	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	00c5bd00	other_witness	self	func	agree_descriptive	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	leaf	-
+00c5c2d0	116	DISP32	?ClearHistory@CSalSwFilter@@QAEXXZ	00c6b720	other_witness	self	func	agree_descriptive	?ClearHistory@CSalSwFilter@@QAEXXZ	leaf	-
+00c5c2d0	127	DISP32	?ClearHistory@CSalSwFilter@@QAEXXZ	00c6b720	other_witness	self	func	agree_descriptive	?ClearHistory@CSalSwFilter@@QAEXXZ	leaf	-

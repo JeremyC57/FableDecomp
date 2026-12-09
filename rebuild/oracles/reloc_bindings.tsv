@@ -10020,7 +10020,6 @@ _StringCopyWorkerA@12	00c55750	00c56090
 ?SecondsToMixBlocks@@YAJM@Z	00c59b00	00c59c20
 ?ExponentialDecayStep@@YAMMM@Z	00c59d80	00c5a480
 ?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	00c59e20	00c5a480
-?SetModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	00c5a9d0	00c5bd00
 ?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	00c59c20	00c5bd00
 ?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	00c59fc0	00c5bd00
 ?MixMono@CSoftwareMixer@@QAEXPBFG@Z	00c6ac60	00c5c800
@@ -32672,9 +32671,7 @@ _D3DXCreateTextureFromFileExW@56	00bfefd4	009fa340
 ??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ	00719c30	0096fcd0
 ?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z	0097da40	0096fcd0
 ?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z	004cc340	0096fcd0
-?Configure@CAudioSource@@QAEKPAUCSoundDesc@@PAUCPlayParams@@@Z	00c5bd00	00c551d0
 ?Stop@CCodaVoice@@UAEXXZ	00c59710	00c5a1f0
-?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	00c5bd00	00c5c2d0
 ?SetFrequency@CSalSwFilter@@AAEXIM@Z	00c6bbd0	00c6bc80
 ?ReuseBusyTextures@CTextureManager@@0_NA	013d28e8	00b53f60
 ?UpdateBoxPositions@CEngineWeatherRenderer@@AAEXXZ	00b52990	00b53f60
@@ -42197,3 +42194,4 @@ _$E5	0122ae50	01224c00
 ?SetSize@CSalSwBuffer@@QAEXI_N@Z	00c5ce60	00c5a3c0
 ?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	00c556e0
 ?m_asFrameBuffer@CSalSw2DVoice@@0PAFA	0143bfa8	00c5c290
+?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	00c5bd00	00c551d0

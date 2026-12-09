@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Configure@CAudioSource@@QAEKPAUCSoundDesc@@PAUCPlayParams@@@Z	00c5bd00	00c551d0	the stand-in spelling; 0x00C551D0 is re-authored as CSalSw3DVoice::InitParams
+delete	?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	00c5bd00	00c5c2d0	the old self spelling; 0x00C5BD00 is respelt in this run and both callers are ported
+add	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	00c5bd00	00c551d0	both callers 0x00C551D0 / 0x00C5C2D0 spell the SDK self
+delete	?SetModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	00c5a9d0	00c5bd00	the second spelling of 0x00C5A9D0; 0x00C5BD00 now spells its landed self ?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z (bound, witness 00c5acb0)
