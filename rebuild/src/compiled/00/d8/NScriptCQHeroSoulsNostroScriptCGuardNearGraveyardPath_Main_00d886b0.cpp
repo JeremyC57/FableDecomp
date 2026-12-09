@@ -1,6 +1,22 @@
 // NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Main() -- a graveyard-path guard: live while alive, take scripted control and clear his information marker; each frame: when talked to say TEXT_QST_B04_<data>_ONTALK under a paused speech movie; when hit by the hero (not a heal-life spell) count the hit, pick TEXT_QST_B04_<data>_ONHIT_10 / _20 / _30 and say it (unless in a cut scene or dead); under three hits stay allied with the hero, on the third turn on him for good
-// Grade: DIFFER(2128v2064) -- 150 normalised lines: VC7.1 expands the first speech movie's pad dtor and the second movie's ctor and dtor, where retail calls 0x006E7B80-family out-of-line bodies at those sites (the per-site movie split), and the two movie frame slots are swapped; strings, callees and control flow otherwise as retail
-// Next idea: make the on-hit movie site colder than the talked-to one without a frequency loop (q1/q2 do-whiles made it hotter): try the on-hit branch as an else-if chain or a separate member-free helper scope, and declare the two movies in retail's slot order (on-hit first) to fix the swapped slots
+// Flags: /d2inlT23
+// Inline-budget: /d2inlT23 (smallest; /d2inlT22 gives 2032v2064, /d2inlT20 2016v2064; T23..T30 give the same RELOCATION_MATCH) -- retail
+//   expands the talk block's MovieBase ctor and its normal-exit ~MovieBase (vtable 0x01260EF4 store; 0x006E7AB0 + GROBase vtable 0x0126008C +
+//   ~CBaseObject 0x0099A430) but CALLS MovieBase() 0x006E7B60 in the on-hit block and ~MovieBase 0x006E7B80 at the other five exits; the
+//   default threshold expands the second ctor and more dtor sites (DIFFER(2128v2064)); T40 DIFFER(2080v2064). c2 inline trace (run 17,
+//   binl/, of the earlier b0 form that also declared the PImp dtor specialisation): at T30 every decision is on the heuristic path with
+//   retail's per-site counts (ctor expanded once / called once, dtor expanded once / called five times).
+// Pick-any: this object emits ??1CScriptGameResourceObjectMovieBase@@UAE@XZ (25 bytes, call form), which differs from retail 0x006E7B80
+//   and which this function calls. Retail both expands ~MovieBase (talk block) and calls 0x006E7B80 (five exits), so the dtor cannot be
+//   declaration-only. The copy equals the one landed 0x00D62480 already emits at object level (bytes, relocation symbols, COMDAT
+//   select-any), and the copy-EQ texts move this function: FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR (no copy)
+//   DIFFER(2048v2064) at T23; the copy expands the PImp release only at higher thresholds (still the 25-byte call form at T23 / T30 /
+//   T40, where T40 already gives DIFFER(2080v2064)). Landed as debt under the advisor decision (owner delegated) of 2026-11-24, as 0x00ED8680. ??1CIsThingAlive@NScript@@UAE@XZ
+//   (25 bytes, not called by this function) differs from its landed owner 0x00E241B0 and equals the copy the landed 0x00E10E60, 0x00D0A830
+//   and 0x00D067A0 emit (not leaf-bound, bound at HEAD: debt, 2026-11-21 rule). Every other copy equals retail under both checkers.
+// Placement: Main out of class, an ordinary preference-2 flag row (advisor 2026-12-08 correction to the run-17 hold; EXTRA_RULES R1 grants
+//   an in-class Main, it does not require one). FableWin.pdb marks this Main inline (S_FRAMEPROC); the in-class form grades on c2's budget
+//   path in a one-row TU (DIFFER(2176v2064), no T/S value moves it: run 15/17 traces).
 // Leaf: ?Main@CGuardNearGraveyardPath@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00D886B0, 2064 bytes, thiscall, plain `ret` (five epilogue copies), ends on its last `ret`.
 // Identity (proven): slot 1 (Main) of the CGuardNearGraveyardPath entity vtable stored by the landed Alloc 0x00D885E0
@@ -15,44 +31,31 @@
 //   SetThingHasInformation, 370 StartMovieSequence, 379 PauseAllNonScriptedEntities, 386 IsInCutscene, 451 GiveThingBestEnemyTarget,
 //   599 / 600 EntitySetThingAsAllyOfThing / EntityUnsetThingAsAllyOfThing; CScriptThing slots 3 GetDataString, 21 MsgIsHitBy, 27
 //   MsgIsTalkedToBy, 41 / 42 MsgIsHitBySpecialAbilityFrom / MsgIsHitByAnySpecialAbilityFrom.
-// Layout: Ego_r.pdb CGuardNearGraveyardPath (28 bytes = retail new size): ParentClass +0x14, PMasterData +0x18; no own members.
+// Layout: the shared header engine/CQ_HeroSoulsNostroScript.h, opt-in FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_GUARDNEARGRAVEYARDPATH (nested
+//   class, declarations only): Ego_r.pdb CGuardNearGraveyardPath (28 bytes = retail new size): ParentClass +0x14, PMasterData +0x18.
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+#define FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_GUARDNEARGRAVEYARDPATH
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
-class CScriptGameResourceObjectMovieBase;
-template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();                        // 0x006E7AB0
 #include "engine/CScriptThing.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CEntityScriptBase.h"
 #include "engine/CLevelScriptBase.h"
+#include "engine/CQ_HeroSoulsNostroScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CWideScreenMagicPauseEntities.h"
 #include "engine/CIsThingAlive.h"
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
-enum EHeroAbility { HERO_ABILITY_NULL=0, HERO_ABILITY_HEAL_LIFE_SPELL=14 };
+#include "engine/EHeroAbility.h"
+#include "engine/ETextGroupSelectionMethod.h"
 inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
 inline NScript::CIsThingAlive::~CIsThingAlive() { }
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_HeroSoulsNostroScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CGuardNearGraveyardPath;
-};
-class CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath : public CEntityScriptBase {
-public:
-    CQ_HeroSoulsNostroScript* ParentClass;          // +0x14
-    CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-private:
-    virtual void Main();
-};
-}
 
 void NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Main()
 {
@@ -83,7 +86,7 @@ void NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Main()
             Game->StartMovieSequence("", speech_movie);
             CWideScreenMagicPauseEntities PauseMyEntitiesPlease(*Game);
             if (Game->GetHealth(seh_me.GetScriptThing()) > 0.0f) {
-                seh_me.Speak(Game->GetHero(), "TEXT_QST_B04_" + Me.GetDataString() + "_ONTALK", (ETextGroupSelectionMethod)0, false, true, false);
+                seh_me.Speak(Game->GetHero(), "TEXT_QST_B04_" + Me.GetDataString() + "_ONTALK", GROUP_SELECT_NONE, false, true, false);
                 while (seh_me.IsPerformingScriptTask()) {
                     Game->NewScriptFrame();
                     if (IsActiveThreadTerminating())
@@ -120,7 +123,7 @@ void NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Main()
                 Game->StartMovieSequence("", speech_movie);
                 CWideScreenMagicPauseEntities PauseMyEntitiesPlease(*Game);
                 if (Game->GetHealth(seh_me.GetScriptThing()) > 0.0f) {
-                    seh_me.Speak(Game->GetHero(), on_hit_text, (ETextGroupSelectionMethod)0, false, true, false);
+                    seh_me.Speak(Game->GetHero(), on_hit_text, GROUP_SELECT_NONE, false, true, false);
                     while (seh_me.IsPerformingScriptTask()) {
                         Game->NewScriptFrame();
                         if (IsActiveThreadTerminating())

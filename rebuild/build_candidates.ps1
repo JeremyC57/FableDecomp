@@ -412901,6 +412901,14 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '007c5110_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d886b0'
+        Module = 'NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath'
+        Source = '00/d8/NScriptCQHeroSoulsNostroScriptCGuardNearGraveyardPath_Main_00d886b0.cpp'
+        TestSource = '00/d8/NScriptCQHeroSoulsNostroScriptCGuardNearGraveyardPath_Main_00d886b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT23'
+        PassPattern = '00d886b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
