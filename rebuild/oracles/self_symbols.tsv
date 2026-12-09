@@ -29747,3 +29747,9 @@ address	symbol	status	leaf_given
 00eebd40	?SuspendableProcess@?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEXXZ
 00eebd50	??_G?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEPAXI@Z
 00eebda0	??_GCExpression_PicklockScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_PicklockScript@NScript@@UAEPAXI@Z
+00eec3e0	??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eec400	?Init@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	MATCH	?Init@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
+00eec690	?RegisterMain@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
+00eec720	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEXXZ
+00eec730	??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z
+00eec780	??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z

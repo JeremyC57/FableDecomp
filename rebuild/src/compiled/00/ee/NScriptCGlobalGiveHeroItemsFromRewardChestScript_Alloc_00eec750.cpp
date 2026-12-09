@@ -11,26 +11,18 @@
 //   landed out-of-line row 0x00CDD2F0, RULINGS_NEEDED.) Ctor ??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z (FableWin), defined out of
 //   line here as in its compiland (Option S, R48-1: the landed ctor row and ??_G row define it the same way), inlined by /O2 (/Ob2) as retail; slots 1-3 the landed RegisterMain / Main / Init rows (Ego_r + FableWin ?..@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ); no
 //   user destructor (slot 0 the implicit scalar deleting destructor, ~CScriptBase inlined as retail's ??_G).
+// Port (agent DEF63, run givechest; PRIORITY beh71 nb1, the BEH70 run scripts + scaff form): the row-local class -> the NEW shared engine/CGlobal_GiveHeroItemsFromRewardChestScript.h
+//   (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb; Game +0x40 is the base's member), the constructor in the
+//   class, with FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE (R57-2). The row's own out-of-line constructor definition goes: this TU's code
+//   (new + the in-class constructor, inlined) makes VC7.1 emit the constructor 0x00EEC3E0 and the scalar deleting destructor 0x00EEC780 as
+//   pick-any COMDATs beside the vtable (pk: EQ at both addresses); those two rows are thin rows of this TU (Option S). Same code bytes.
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
+#define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
+#include "engine/CLevelScriptNoMasterBase.h"
+#include "engine/CGlobal_GiveHeroItemsFromRewardChestScript.h"
 namespace NScript {
-class CGlobal_GiveHeroItemsFromRewardChestScript : public CScriptBase {
-public:
-    CGlobal_GiveHeroItemsFromRewardChestScript(CGameScriptInterfaceBase& game);
-    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);
-    virtual void RegisterMain();                                         // slot 1  0x00EEC690
-    virtual void Main();                                                 // slot 2  0x00EEC410
-    virtual void Init();                                                 // slot 3  0x00EEC400
-    CGameScriptInterfaceBase* Game;                                      // +0x40
-};
-CGlobal_GiveHeroItemsFromRewardChestScript::CGlobal_GiveHeroItemsFromRewardChestScript(CGameScriptInterfaceBase& game) : Game(&game)
-{
-}
 CScriptBase* FABLE_FASTCALL CGlobal_GiveHeroItemsFromRewardChestScript::Alloc(CScriptDataBase*, CGameScriptInterfaceBase& game)
 {
     return new CGlobal_GiveHeroItemsFromRewardChestScript(game);
 }
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CGlobal_GiveHeroItemsFromRewardChestScript) == 0x44);
