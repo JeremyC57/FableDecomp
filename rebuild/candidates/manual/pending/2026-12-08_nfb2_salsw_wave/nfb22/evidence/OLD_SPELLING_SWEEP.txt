@@ -1,0 +1,16 @@
+# nm sweep of out-of-run HEAD objects (main 77221f97a0) for the seven retired spellings
+00c3f490: none
+00c3f600: none
+00c3f760: none
+00c555e0: none
+00c59720: none
+00c59890: none
+00c59c20: none
+00c59c60: none
+00c5a3c0: none
+00c5a480: none
+00c5b1a0: none
+00c5b250: none
+00c5bd00: none
+00c5c2d0: none
+00c72600: none

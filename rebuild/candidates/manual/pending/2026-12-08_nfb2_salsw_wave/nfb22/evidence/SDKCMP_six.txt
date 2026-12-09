@@ -1,0 +1,6 @@
+00c5a2a0 ?InitPlay@CSalSwBaseVoice@@MAEXXZ SalSwBaseVoice.obj len 49 DIFF at [17, 23, 29] (relocs masked 5)
+00c5a5b0 ?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z SalSwBaseVoice.obj len 235 DIFF at [5, 6, 7, 12, 13, 18, 19, 20] (relocs masked 7)
+00c59860 ?InitPlay@CSalBaseVoice@@MAEXXZ SalBaseVoice.obj len 25 IDENTICAL (relocs masked 0)
+00c5b030 ?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z SalSwBaseVoice.obj len 186 DIFF at [28, 82, 166] (relocs masked 1)
+00c5a250 ?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z SalSwBaseVoice.obj len 72 DIFF at [6, 19, 26, 57, 63] (relocs masked 2)
+00c3f510 ?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ SalPlatform.obj len 62 DIFF at [13, 20, 27] (relocs masked 2)

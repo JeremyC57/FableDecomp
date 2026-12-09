@@ -1,0 +1,2 @@
+id	address	debt
+D-NFB22-1	0143bf68 0143bf88	each static keeps two spellings (g_mixRing / g_monoRing next to the SDK members) until the ctor 0x00C5B1A0 flips (HELD.tsv); after runs flipa / flipb the ctor and its two funclets are the only emitters of the stand-ins

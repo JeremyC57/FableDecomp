@@ -1,0 +1,2 @@
+question	rows blocked	state
+R-NFB22-1: 0x00C5A5B0 landed (run flipb) as ?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z with basis one-source:gamecoda-sdk, but the SDK body differs (235 bytes v retail 250; evidence/SDKCMP_six.txt). The name rests on slot 23, on the ProcessSamples call and on the m_FormatBuffer access. Should its descriptive basis become slot-position (SDK 2.10 fork; body differs), as R-NFB18-1? The other five notes need only the wording in DESCRIPTIVE_NAMES_NOTE_FIXES.tsv.	none (00c5a5b0 is landed; only its descriptive_names basis text)	OPEN

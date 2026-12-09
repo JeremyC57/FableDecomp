@@ -102,3 +102,17 @@ Not B-blocking. B's EAXSet / EAXGet (0x00C71E10 / 0x00C71E90) do not wait on the
 - **Pick-any COMDATs:** the copies the TU also emits (`??1CCodaObjectBase`, `??_GCCodaObjectBase`, `??_7CCodaObjectBase`) are accepted as pick-any symeq copies (T3 debt), as in the NF404 precedent rows. They are not new selves and must stay symeq in pk.
 - **Non-buffer unwinds** (0x01215208 / 0x01216168 / 0x012161F8) follow the ICF precedent: one self, with binders. A later owner adds its own spelling as a further table line to 0x00C3E4C0, so nothing waits on those owners.
 - **Follow-up:** 0x00C3C840's landed self `??_GCVtable_012b5868` is a placeholder-style name. Its vtable 0x012B5868 is `??_7CCodaObjectBase@@6B@`, so it should become `??_GCCodaObjectBase@@UAEPAXI@Z` (SDK one-source) in a small run of its own if cheap.
+
+### R-NFB22-1 (coordinator, 2026-12-09): accepted, as R-NFB18-1
+0x00C5A5B0 keeps `?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z`, but its basis in descriptive_names.tsv is now
+`slot-position (SDK 2.10 fork; body differs)`: the SDK body is 235 bytes, retail 250, and they differ from the first bytes. The name rests on
+slot 23, the ProcessSamples call and the m_FormatBuffer access. The other five names NFB22 landed keep `one-source:gamecoda-sdk`; their notes
+now carry the body comparison (0x00C59860 byte-identical; the other four the SDK length with 3 to 5 differing displacement bytes).
+
+### NFB22 (2026-12-09): step 03 done except the ctor unit; step 04 started
+Landed: `batches/2026-12-09_landing_nfb22_{flipa,flipb,srcv,cur}` (10 rows). Resume point: `nfb22/stage/README.md`, then `nfb22/AGENT_NOTES.md`.
+Held: ctor 0x00C5B1A0 (with funclets 0x012162F0 / 0x012162F8 and 0x0143C5C0 / 0x0143CBC0): its vftable emitter needs 10 more CSalSwBaseVoice
+selves (dtor, ??_G, Create, Release, PlayQueue, Update, SetPlayBuffer, InitParams, Mix, StartRunOut) and 22 at the CSalBaseVoice / CSalVoice
+level; it is the last emitter of the stand-ins g_mixRing / g_monoRing. Not started: the rest of steps 04-06, 0x00C5ACB0, the g_OpenAL family, slot 19.
+Flags: F-NFB22-1 seven rows still declare an unused `extern g_mixRing`; F-NFB22-2 0x00C5C290 fits `?InitPlay@CSalSw2DVoice@@MAEXXZ` (waits on
+the 0x00C5CE00 cut); F-NFB22-3 0x00C3C4A0 still has four spellings.

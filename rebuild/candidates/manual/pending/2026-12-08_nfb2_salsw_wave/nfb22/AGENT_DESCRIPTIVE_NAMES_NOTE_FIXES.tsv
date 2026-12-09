@@ -1,0 +1,7 @@
+address	symbol	corrected basis detail (evidence/SDKCMP_six.txt)
+00c59860	?InitPlay@CSalBaseVoice@@MAEXXZ	byte-identical to the SDK SalBaseVoice.obj COMDAT (25 bytes); the defining object is SalBaseVoice.obj, not SalSwBaseVoice.obj as the landed note says
+00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	SDK COMDAT of the same length (49 bytes); 3 bytes differ, at the member displacements of the three stores (native layout)
+00c5b030	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	SDK COMDAT of the same length (186 bytes); 3 bytes differ, at member displacements (native layout)
+00c5a250	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	SDK COMDAT of the same length (72 bytes); 5 bytes differ, at member displacements (native layout)
+00c3f510	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ	SDK inline pick-any COMDAT (found in SalPlatform.obj) of the same length (62 bytes); 3 bytes differ, at member displacements
+00c5a5b0	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z	native fork: the SDK body is 235 bytes, retail 250, and the bodies differ from the first bytes; the name rests on slot 23 and on the ProcessSamples call, so the basis should read slot-position (SDK 2.10 fork; body differs)
