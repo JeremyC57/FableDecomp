@@ -25631,15 +25631,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0085d180	InitMapwhoLevels	NThingMap::CThingMap	__thiscall	void	1	CThingMap *	1	yes	accepted									
 0085d370	CThingMap	NThingMap::CThingMap	__thiscall	undefined	3	CThingMap *,CThingMapManager *,C2DBoxI *	0	yes	accepted									
 0085d680	fill	std	__fastcall	void	3	CTextureManagerPoolInfo *,CTextureManagerPoolInfo *,CTextureManagerPoolInfo *	1	yes	accepted									
-0085d6c0	Fill_Elem0x4_0085d6c0	_global	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\global_fillENavigatorTypeENavigatorType_0085d6c0.cpp
+0085d6c0	fill	std	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\global_fillENavigatorTypeENavigatorType_0085d6c0.cpp
 0085d6e0	__copy<NThingMap::CMapwhoLevelInfo*,NThingMap::CMapwhoLevelInfo*,int>	std	__fastcall	pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *	4	pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0085d7a0	__uninitialized_fill_n	std	__fastcall	void	3	CTextureManagerPoolInfo *,CTextureManagerPoolInfo *,CTextureManagerPoolInfo *	1	yes	accepted									
 0085d820	__uninitialized_copy<NThingMap::CThingMapCell const*,NThingMap::CThingMapCell*>	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0085d870	CopyBackward_SElement20_0085d870	_global	__fastcall	pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *	4	pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0085daa0	operator--	std::_Rb_tree_iterator<CTCMapwho*, std::_Nonconst_traits<CTCMapwho* > >	unknown	undefined	0		0	yes	accepted									
 0085db50	__uninitialized_copy<CTextureManagerPoolInfo*,CTextureManagerPoolInfo*>	std	__fastcall	CMapwhoLevelInfo *	4	CMapwhoLevelInfo *,CMapwhoLevelInfo *,CMapwhoLevelInfo *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-0085dbd0	UninitCopy_0085dbd0	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-0085dc30	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
+0085dbd0	__uninitialized_copy	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+0085dc30	uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 0085dca0	_M_allocate_and_copy<NThingMap::CThingMapCell const *>	std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell>>	unknown	undefined	0		0	yes	accepted									
 0085de40	vector	std::vector<CUnprovenEnum4_0085de40, std::allocator<CUnprovenEnum4_0085de40>>	unknown	undefined	0		0	yes	accepted									
 0085ded0	_M_insert	std::_Rb_tree<CTCMapwho*, CTCMapwho*, std::_Identity<CTCMapwho* >, std::less<CTCMapwho* >, std::allocator<CTCMapwho* > >	unknown	undefined	0		0	yes	accepted									
@@ -25654,7 +25654,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0085e4c0	CopyBackward_CElement12_0085dfd0_0085e4c0	_global	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0085e510	ScalarDeletingDestructor_CBufferOwner_0085e510	_unattributed	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
 0085e570	Resize_with_value	std::vector::std::vector	unknown	undefined	0		0	yes	accepted									
-0085e6c0	Insert_range	std::vector::std::vector	unknown	undefined	0		0	yes	accepted									
+0085e6c0	_M_fill_insert	std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell>>	unknown	undefined	0		0	yes	accepted									
 0085e870	resize	std::vector<NThingMap::CMapwhoLevelInfo, std::allocator<NThingMap::CMapwhoLevelInfo>>	__thiscall	void	3	vector<CBrainBehaviour,std::allocator<CBrainBehaviour>_> *,uint,CBrainBehaviour	1	yes	accepted									
 0085e8d0	resize	std::vector	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
 0085e9c0	Destroy_CRetailVector_0085e9c0	_unattributed	unknown	undefined	0		0	yes	accepted									

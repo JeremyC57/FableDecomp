@@ -1,0 +1,17 @@
+# PROBE_GR: 0x0085E6C0 row compiled with cl 13.10.3077 /O2 /Oy /W3, with and without /Gr (agentDEF62 x/p)
+## without /Gr: 99 instructions, calls:
+  ??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z
+  ??$__copy_backward_ptrs@PAVCThingMapCell@NThingMap@@PAV12@@std@@YAPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z
+  ??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
+  ??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z
+  ??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z
+  ??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
+  ?_M_insert_overflow@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IAEXPAVCThingMapCell@NThingMap@@ABV34@ABU__false_type@2@I_N@Z
+## with /Gr: 105 instructions (the copy-backward loop expanded, as retail 0x0085E736..0x0085E742), calls:
+  ??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z
+  ??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
+  ??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z
+  ??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z
+  ??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
+  ?_M_insert_overflow@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IAEXPAVCThingMapCell@NThingMap@@ABV34@ABU__false_type@2@I_N@Z
+## vland strict without /Gr: 0085e6c0 DIFFER(253v272); with /Gr: RELOCATION_MATCH (GRADE_new_st.txt)

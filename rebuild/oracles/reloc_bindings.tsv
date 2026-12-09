@@ -15791,10 +15791,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z	00827f80	008293b0
 ??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0082cd00	0082cee0
 ??RCUnprovenThingFilter_0085afd0@@QBE_NABVCThing@@@Z	0085afd0	0085b0d0
-??$__uninitialized_copy@PAW4CUnprovenEnum4_0085dc30@@PAW41@@std@@YIPAW4CUnprovenEnum4_0085dc30@@PAW41@00ABU__false_type@0@@Z	0085dbd0	0085e6c0
-??$fill@PAW4CUnprovenEnum4_0085dc30@@W41@@std@@YIXPAW4CUnprovenEnum4_0085dc30@@0ABW41@@Z	0085d6c0	0085e6c0
-??$uninitialized_fill_n@PAW4CUnprovenEnum4_0085dc30@@IW41@@std@@YIPAW4CUnprovenEnum4_0085dc30@@PAW41@IABW41@@Z	0085dc30	0085e6c0
-?_M_insert_overflow@?$vector@W4CUnprovenEnum4_0085dc30@@V?$allocator@W4CUnprovenEnum4_0085dc30@@@std@@@std@@IAEXPAW4CUnprovenEnum4_0085dc30@@ABW43@ABU__false_type@2@I_N@Z	0085e2f0	0085e6c0
 ?resize@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEXIABU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@@Z	0086d900	0086de40
 ??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@Z	008abed0	00893ab0
 ??A?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEAA_NABVCCharString@@@Z	008adf10	008a9760
@@ -42210,3 +42206,7 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ	00c35d10	00c5b300
 ?QueueCallback@CCodaSource@@QAEXXZ	00c432f0	00c43a10
 ?Advance@CCodaBufferQueue@@QAEIXZ	00c44320	00c5b300
+??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z	0085d6c0	0085e6c0
+??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z	0085dc30	0085e6c0
+??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z	0085dbd0	0085e6c0
+?_M_insert_overflow@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IAEXPAVCThingMapCell@NThingMap@@ABV34@ABU__false_type@2@I_N@Z	0085e2f0	0085e6c0

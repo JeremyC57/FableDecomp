@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0085d6c0   MATCH            PASS   Fill_Elem0x4_0085d6c0
+0085e6c0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z -> 0085dbd0 labelled '_global::UninitCopy_0085dbd0'
+0085e6c0   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z -> 0085dc30 labelled '_global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+0085e6c0   WARN STANDIN_LEAF ?_M_fill_insert@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEXPAVCThingMapCell@NThingMap@@IABV34@@Z (catalog std::vector::std::vector::Insert_range; names another function)
+0085e6c0   RELOCATION_MATCH PASS   Insert_range
+0085dc30   WARN STANDIN_LEAF ??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z (catalog _global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>; names another function)
+0085dc30   MATCH            PASS   _Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+0085dbd0   MATCH            PASS   UninitCopy_0085dbd0
+
+WINS: 4
+  0085d6c0 MATCH _global::??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
+  0085e6c0 RELOCATION_MATCH std::vector<CUnprovenEnum4_0085dc30>::?_M_fill_insert@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEXPAVCThingMapCell@NThingMap@@IABV34@@Z
+  0085dc30 MATCH std::??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z
+  0085dbd0 MATCH _global::??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z
+EXIT 0

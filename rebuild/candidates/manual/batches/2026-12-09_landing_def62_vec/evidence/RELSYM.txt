@@ -1,0 +1,2 @@
+0085e6c0 UNDEF not in PDB sets / bindings: ?_M_insert_overflow@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IAEXPAVCThingMapCell@NThingMap@@ABV34@ABU__false_type@2@I_N@Z
+relsym: 4 objects, 1 problems, 0 vftables unbound at the retail address

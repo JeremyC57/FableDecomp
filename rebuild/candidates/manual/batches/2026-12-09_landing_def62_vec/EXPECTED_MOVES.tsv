@@ -1,0 +1,6 @@
+address	from	to	why
+0085d6c0	split_unknown	agree_std	fill self respelt from the made-up fill_ENavigatorType to std::fill<NThingMap::CThingMapCell*>; the placeholder binding (witness 0x0085E6C0) respelt to it
+0085e6c0	split_unknown	agree_std	_M_fill_insert self respelt from the placeholder CUnprovenEnum4_0085dc30 element to vector<NThingMap::CThingMapCell>, the spelling its binder 0x0085E8D0 already binds
+0085dc30	standin	agree_std	uninitialized_fill_n self and its binding (witness 0x0085E6C0) respelt from the placeholder element to NThingMap::CThingMapCell
+0085dbd0	split_unknown	agree_std	__uninitialized_copy self respelt from the made-up UninitCopy_0085dbd0 to std::__uninitialized_copy<NThingMap::CThingMapCell*>; the placeholder binding respelt to it
+0085e2f0	split_unknown	agree_std	not a row of this run: its placeholder binding (witness 0x0085E6C0) is respelt to the landed row's own vector<NThingMap::CThingMapCell>::_M_insert_overflow leaf

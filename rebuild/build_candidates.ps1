@@ -63134,9 +63134,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085d6c0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/85/global_fillENavigatorTypeENavigatorType_0085d6c0.cpp'
         TestSource = '00/85/global_fillENavigatorTypeENavigatorType_0085d6c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'FILL_OK'
     }
     [pscustomobject]@{
@@ -179616,9 +179617,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085dbd0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/85/global_UninitCopy0085dbd0_0085dbd0.cpp'
         TestSource = '00/85/global_UninitCopy0085dbd0_0085dbd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0085dbd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -336173,6 +336175,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/85/std_uninitializedfilln_0085dc30.cpp'
         TestSource = '00/85/std_uninitializedfilln_0085dc30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0085dc30_TEST PASS'
     }
     [pscustomobject]@{
@@ -336184,9 +336187,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085e6c0'
-        Module = 'std::vector<CUnprovenEnum4_0085dc30>'
+        Module = 'std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell>>'
         Source = '00/85/stdvectorCUnprovenEnum40085dc30_Mfillinsert_0085e6c0.cpp'
         TestSource = '00/85/stdvectorCUnprovenEnum40085dc30_Mfillinsert_0085e6c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0085e6c0_TEST PASS'
     }
     [pscustomobject]@{

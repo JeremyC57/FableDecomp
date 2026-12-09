@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0085d6c0   MATCH            PASS   Fill_Elem0x4_0085d6c0
+0085e6c0   LEAF_MISMATCH(?_M_fill_insert@?$vector@W4CUnprovenEnum4_0085dc30@@V?$alloc) PASS   Insert_range
+0085dc30   LEAF_MISMATCH(??$uninitialized_fill_n@PAW4CUnprovenEnum4_0085dc30@@IW41@@s) PASS   _Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+0085dbd0   LEAF_MISMATCH(?UninitCopy_0085dbd0@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllo) PASS   UninitCopy_0085dbd0
+
+WINS: 1
+  0085d6c0 MATCH _global::?fill_ENavigatorType@@YIXPAW4ENavigatorType@@0PBW41@@Z
+EXIT 0

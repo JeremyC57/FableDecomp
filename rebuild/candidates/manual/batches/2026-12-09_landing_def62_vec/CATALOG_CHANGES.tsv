@@ -1,0 +1,5 @@
+address	CompilerFlags	Compiler	Module	note
+0085d6c0	/O2 /Oy /W3 /Gr			vec run: one /Gr retail unit (all free STLport helpers __fastcall; /Gr is what expands __copy_backward_ptrs into 0x0085E6C0 as retail), as the landed /Gr vector unit 0x00770990; the rows' // Flags line
+0085e6c0	/O2 /Oy /W3 /Gr			vec run: one /Gr retail unit (all free STLport helpers __fastcall; /Gr is what expands __copy_backward_ptrs into 0x0085E6C0 as retail), as the landed /Gr vector unit 0x00770990; the rows' // Flags line
+0085dc30	/O2 /Oy /W3 /Gr			vec run: one /Gr retail unit (all free STLport helpers __fastcall; /Gr is what expands __copy_backward_ptrs into 0x0085E6C0 as retail), as the landed /Gr vector unit 0x00770990; the rows' // Flags line
+0085dbd0	/O2 /Oy /W3 /Gr			vec run: one /Gr retail unit (all free STLport helpers __fastcall; /Gr is what expands __copy_backward_ptrs into 0x0085E6C0 as retail), as the landed /Gr vector unit 0x00770990; the rows' // Flags line

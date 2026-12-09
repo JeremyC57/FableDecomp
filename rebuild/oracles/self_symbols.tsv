@@ -12863,8 +12863,8 @@ address	symbol	status	leaf_given
 0085d680	??$fill@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z	MATCH	??$fill@
 0085d7a0	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@
 0085d870	?CopyBackward_SElement20_0085d870@@YIPAUSElement20@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	CopyBackward_SElement20_0085d870
-0085dbd0	?UninitCopy_0085dbd0@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	MATCH	UninitCopy_0085dbd0
-0085dc30	??$uninitialized_fill_n@PAW4CUnprovenEnum4_0085dc30@@IW41@@std@@YIPAW4CUnprovenEnum4_0085dc30@@PAW41@IABW41@@Z	MATCH	??$uninitialized_fill_n@
+0085dbd0	??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z
+0085dc30	??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z	MATCH	??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z
 0085dfd0	??4?$vector@VCThingMapCell@NThingMap@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@VCThingMapCell@NThingMap@@
 0085e200	?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@
 0085e3e0	?UninitCopy_CElement12_0085de40_0085e3e0@@YIPAUCElement12_0085de40@@PAU1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CElement12_0085de40_0085e3e0
@@ -12874,7 +12874,7 @@ address	symbol	status	leaf_given
 0085e4c0	?CopyBackward_CElement12_0085dfd0_0085e4c0@@YIPAUCElement12_0085dfd0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	RELOCATION_MATCH	CopyBackward_CElement12_0085dfd0_0085e4c0
 0085e510	??_GCBufferOwner_0085e510@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_0085e510
 0085e570	?_M_fill_insert@?$vector@UElement@N0085e570@@@N0085e570@@QAEXPAUElement@2@IABU32@@Z	RELOCATION_MATCH	_M_fill_insert
-0085e6c0	?_M_fill_insert@?$vector@W4CUnprovenEnum4_0085dc30@@V?$allocator@W4CUnprovenEnum4_0085dc30@@@std@@@std@@QAEXPAW4CUnprovenEnum4_0085dc30@@IABW43@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@W4CUnprovenEnum4_0085dc30@@
+0085e6c0	?_M_fill_insert@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEXPAVCThingMapCell@NThingMap@@IABV34@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEXPAVCThingMapCell@NThingMap@@IABV34@@Z
 0085e8d0	?resize@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEXIABVCThingMapCell@NThingMap@@@Z	RELOCATION_MATCH	?resize@?$vector@
 0085e9c0	?Destroy_CRetailVector_0085e9c0@CRetailVector_0085e9c0@@QAEXXZ	RELOCATION_MATCH	Destroy_CRetailVector_0085e9c0
 0085ea40	?erase@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QAEPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@PAV32@0@Z	RELOCATION_MATCH	?erase@?$vector@V?$vector@VCThingMapCell@NThingMap@@
@@ -29703,3 +29703,4 @@ address	symbol	status	leaf_given
 00c43a10	?Update@CAudioObject@@QAEX_J@Z	RELOCATION_MATCH	?Update@CAudioObject@@QAEX_J@Z
 00c44320	?Advance@CCodaBufferQueue@@QAEIXZ	RELOCATION_MATCH	?Advance@CCodaBufferQueue@@QAEIXZ
 00c73050	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
+0085d6c0	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z	MATCH	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z

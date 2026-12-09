@@ -1153,7 +1153,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1168	587	00ae80f0	?reserve@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXI@Z	partial	?reserve@
 1169	587	00ae83d0	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	partial	?push_back@
 1170	587	00ac4070	?SetBoneIndex@C3DGroup2@@QAEXJ@Z	closed	
-1171	587	00c432f0	?ReportQueueInfo@CAudioObject@@QAEXXZ	closed	
+1171	587	00c432f0	?ReportQueueInfo@CAudioObject@@QAEXXZ	open	?QueueCallback@CCodaSource@@QAEXXZ
 1172	587	00c39d30	??0CUnprovenBase_00c39d30@@QAE@XZ	partial	?CThingNoiseDef_baseTransfer@@YIXPAX@Z
 1173	587	00c39290	??0CScriptEntry_00c39290@@QAE@PAX0@Z	partial	?Transfer@CThingNoiseSub@@QAEXPAXH@Z
 1174	587	00c3a110	??0CSlotTable_00c3a110	partial	??0CSlotTable_00c3a110@@QAE@XZ || ?BaseChain@@YIXPAVCThingNoiseDef@@@Z
@@ -1231,7 +1231,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1247	592	00b7afa0	??$uninitialized_fill_n@PAUCPreTransposedBoneMatrix@@IU1@@std@@YIPAUCPreTransposedBoneMatrix@@PAU1@IABU1@@Z	closed	
 1248	592	00c48f20	?OldestIndex@?$PKCStaticQueue@USDecoderMessage@@@@QAEHXZ	closed	
 1249	592	00c48770	??0CUnprovenDecoderRecord_00C48770@@QAE@ABU0@@Z	closed	
-1250	592	00c35d10	?GetCurrentEntry@CircularQueue@@QBEPAVCSoundBuffer@@XZ	partial	GetCurrentEntry
+1250	592	00c35d10	?GetCurrentEntry@CircularQueue@@QBEPAVCSoundBuffer@@XZ	open	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ
 1251	592	00c5ce40	?Clear@CAudioRingBuffer@@QAEXXZ	open	?Release@CSalSwBuffer@@QAEXXZ
 1252	592	00c3c4a0	?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ	partial	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ || ?GetDesc@CSoundBuffer_00c3c750@@QBEPBUSBufferDesc_00c3c750@@XZ || ?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ
 1253	592	00af2250	?GetSystemTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z	closed	
@@ -9922,7 +9922,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12368	land1121nf215	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	partial	?Compare@@YIJPBD0@Z || ?Compare@N006d41f0@@YIHPBD0@Z || ?Compare_00411570@@YIJPBD0@Z
 12369	land1121nf215	0099e9b0	?UnassignString@CCharString@@IAEXXZ	closed	
 12370	land1121nf215	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z	partial	??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z || ?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z
-12371	land1121auth3	00c432f0	?ReportQueueInfo@CAudioObject@@QAEXXZ	closed	
+12371	land1121auth3	00c432f0	?ReportQueueInfo@CAudioObject@@QAEXXZ	open	?QueueCallback@CCodaSource@@QAEXXZ
 12374	land1121nf216	004fe630	?GetNavigationSectionOffsetInFile@CWorldMap@@IBE?AU?$pair@VCCharString@@J@std@@AAVCAFile@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@3@@Z	partial	GetNavigationSectionOffsetInFile
 12375	land1121nf216	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z	partial	??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z || ?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z
 12377	land1121nf217	00c442f0	?GetInfo@CircularQueue@@QAEAAUSQueueInfo@@AAU2@@Z	closed	

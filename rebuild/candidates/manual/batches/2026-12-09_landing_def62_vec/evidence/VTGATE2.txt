@@ -1,0 +1,8 @@
+0085d6c0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0085d6c0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0085e6c0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0085e6c0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0085dc30 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0085dc30 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0085dbd0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0085dbd0 head vtgate2: GATE2 OK vtmi: GATE2 OK

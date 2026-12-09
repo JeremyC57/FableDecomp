@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0085d6c0   MATCH            PASS   fill
+0085dbd0   MATCH            PASS   __uninitialized_copy
+0085dc30   MATCH            PASS   uninitialized_fill_n
+0085e6c0   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 4
+  0085d6c0 MATCH std::??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
+  0085dbd0 MATCH std::??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z
+  0085dc30 MATCH std::??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z
+  0085e6c0 RELOCATION_MATCH std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell>>::?_M_fill_insert@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEXPAVCThingMapCell@NThingMap@@IABV34@@Z

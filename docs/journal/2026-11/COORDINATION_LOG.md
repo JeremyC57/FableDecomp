@@ -2434,3 +2434,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: NFB17 released (23 A rows landed); leftovers PRIORITY nfb20 / nfb21. Next agent DEF62 takes the owner-free part of def62, then beh71 (no B rows).
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb19_bufdef` (12 A SalSw rows; 4 table lines respelt). Your 0x00C5B7C0 is not in the cut (it calls none of the four definers).
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb19_queue` (6 A SalSw rows; add-only opt-in in engine/CCodaBufferQueue.h, ppid 0 differ; 3 table lines respelt). Ruling R-NFB19-1 accepted (wave README).
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def62_vec` (4 A STLport vector rows over CThingMapCell, /Gr catalog flags; 4 table lines respelt). No B row involved.

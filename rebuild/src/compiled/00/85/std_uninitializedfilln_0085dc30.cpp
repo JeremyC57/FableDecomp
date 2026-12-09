@@ -1,28 +1,34 @@
-// std::uninitialized_fill_n(CUnprovenEnum4_0085dc30* first, unsigned int n, const CUnprovenEnum4_0085dc30& x) -- STLport placement fill of n raw 4-byte slots with x, returns the end
-// Leaf: ??$uninitialized_fill_n@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0085DC30, 34 bytes, /Gr `__fastcall` (first ecx, n edx, &x on the stack), `ret 4`.
-// Identity (descriptive): only caller the vector fill-insert 0x0085E6C0 (4-byte elements), element type not recoverable.
-// Shape (family K076, representative 0x0040EA70): STLport 4.6 `uninitialized_fill_n` dispatching to
-//   `__uninitialized_fill_n(first, n, x, __false_type())` (no __type_traits specialisation for the element), inlined:
-//   unsigned n (`test edx,edx ; jbe`), the placement new's null test, one dword copy per slot (the landed K022/H-family fill).
-inline void* operator new(unsigned int, void* where) { return where; }
-enum CUnprovenEnum4_0085dc30 { };          // a 4-byte element (enum or one-word class) of an unidentified vector
+// std::uninitialized_fill_n<NThingMap::CThingMapCell*, unsigned int, NThingMap::CThingMapCell>(CThingMapCell* first, unsigned int n, const CThingMapCell& x) -- STLport placement fill of n raw slots with x, returns the end
+// Leaf: ??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Name (agentDEF62 2026-12-09, run vec; was the placeholder uninitialized_fill_n<CUnprovenEnum4_0085dc30*>).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0085DC30, 34 bytes, __fastcall (first ecx, n edx, &x on the stack), `ret 4`: dispatch to
+//   __uninitialized_fill_n(.., __false_type()) inlined (unsigned n, placement new's null test, one dword copy per slot).
+// Model (agentDEF62 2026-12-09, run vec, H61-1): one retail unit, the shared STLport 4.6 vector (stlport/fable_containers.h,
+//   FABLE_RETAIL_STLP_VECTOR) over engine/NThingMap_CThingMap.h's NThingMap::CThingMapCell (Ego_r.pdb, 4 bytes, CMapwhoNode* PFirstNode).
+//   The opt-ins are the NF68 set of the landed 0x00AD85D0 vector<COptimisedVertex>::_M_fill_insert unit, less its out-of-line
+//   __copy_backward (this unit expands the counted copy-backward loop inside _M_fill_insert, 0x0085E736..0x0085E742): fill
+//   (FABLE_RETAIL_STLP_FILL_NOINLINE, 0x0085D6C0), uninitialized_fill_n (FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE, 0x0085DC30) and
+//   __uninitialized_copy (FABLE_STLP_OUTOFLINE_UNINIT_COPY, 0x0085DBD0) are the __fastcall COMDATs retail calls; _M_insert_overflow
+//   0x0085E2F0 is its own landed row (FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY).
+// Flags: /Gr, as the landed /Gr vector unit 0x00770990: every free STLport helper of this unit is __fastcall in retail (0x0085D6C0,
+//   0x0085DC30, 0x0085DBD0, ecx / edx), and only under /Gr does VC7.1 expand the (then __fastcall) inline __copy_backward_ptrs into
+//   _M_fill_insert as retail does (without /Gr it stays an out-of-line cdecl call: 253 v 272 bytes, evidence/PROBE_GR.txt).
+// Element evidence: the landed resize 0x0085E8D0 (vector<NThingMap::CThingMapCell>::resize, CThingMap::InitMapwhoLevels resizes the
+//   Cells rows; Ego_r.pdb CThingMap +0x14 vector<vector<NThingMap::CThingMapCell> > Cells) binds 0x0085E6C0 as
+//   vector<NThingMap::CThingMapCell>::_M_fill_insert; every call site of 0x0085E6C0 (0x0085D280 in InitMapwhoLevels, the resize
+//   0x0085E912, the insert(pos, n, x) tail jump 0x0085E830) is that vector; 0x0085D6C0 / 0x0085DC30 / 0x0085DBD0 are called only
+//   from 0x0085E6C0 (0x0085E74D / 0x0085E7A7, 0x0085E766, 0x0085E718 / 0x0085E786); the landed overflow 0x0085E2F0's self is
+//   already vector<NThingMap::CThingMapCell>::_M_insert_overflow. Retail has no ICF, so each address is that one instance.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "stlport/fable_containers.h"
+#include "engine/NThingMap_CThingMap.h"
 
-namespace std {
-struct __false_type { __false_type() { } };
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-template <class _ForwardIter, class _Size, class _Tp>
-inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
-{
-    _ForwardIter __cur = __first;
-    for (; __n > 0; --__n, ++__cur)
-        _Construct(&*__cur, __x);
-    return __cur;
-}
-template <class _ForwardIter, class _Size, class _Tp>
-_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
-{
-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
-}
-template CUnprovenEnum4_0085dc30* __fastcall uninitialized_fill_n<CUnprovenEnum4_0085dc30*, unsigned int, CUnprovenEnum4_0085dc30>(CUnprovenEnum4_0085dc30*, unsigned int, const CUnprovenEnum4_0085dc30&);
-} // namespace std
+typedef NThingMap::CThingMapCell CThingMapCell;
+
+template CThingMapCell* __fastcall std::uninitialized_fill_n<CThingMapCell*, unsigned int, CThingMapCell>(CThingMapCell*, unsigned int, const CThingMapCell&);
