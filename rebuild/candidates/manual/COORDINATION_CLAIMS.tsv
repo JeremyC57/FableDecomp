@@ -2247,3 +2247,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF68 naming (agent in wt_T1B2: open beh lines, then the rest of PRIORITY nfb21; brief BRIEF_DEF68.md)	naming	claimed	agent DEF68 in wt_T1B2
 2026-12-09	A	DEF68c run ora (OnReadyToAttack protected self respell with four A includer rows; plus the IsRunnable relabel of MinionReactToNoise)	naming	done	landing batches/2026-12-09_landing_def68_ora
 2026-12-09	A	DEF68d run maze3 (Maze constructor rows 0x0090082B 0x0090088F 0x009007C7 as thin rows of their Alloc units)	naming	done	landing batches/2026-12-09_landing_def68_maze3
+2026-12-09	A	DEF68e runs sbuf tagger (CStreamBuffer GetData respell on libpk/CStreamBuffer.h; CTCCreatureGroupTag GetTagger self and two binder ports)	naming	done	landing batches/2026-12-09_landing_def68_{sbuf,tagger}
