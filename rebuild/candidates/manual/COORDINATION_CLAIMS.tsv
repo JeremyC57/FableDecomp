@@ -2307,3 +2307,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB28 naming (agent in wt_BEH69: OpenAL voice classes, the 3D Mix slot, scope 3; brief BRIEF_NFB28.md)	naming	claimed	agent NFB28 in wt_BEH69
 2026-12-09	A	DEF71 naming (agent in wt_T1B2: DEF70 leftovers, B queued name fixes, then the next queue lines; brief BRIEF_DEF71.md)	naming	claimed	agent DEF71 in wt_T1B2
 2026-12-09	A	DEF71a run nymph (CTCNymph PickNewTargetPos parameter port, closes the GetValidPositions stand-in line)	naming	done	landing batches/2026-12-09_landing_def71_nymph
+2026-12-09	A	DEF71b run ctex (three CCountedPointer CTexture stand-in selves respelt onto the shared header)	naming	done	landing batches/2026-12-09_landing_def71_ctex
