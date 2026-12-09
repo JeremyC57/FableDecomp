@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??1CPartA_00c13470@@QAE@XZ	00c25c20	00c13470	the witness's old row-local timer stand-in; 0x00C13470 now deletes the CTimerHost (0x00C25C20's new self)
+add	??1CTimerHost@@QAE@XZ	00c25c20	00c13470	the new self of 0x00C25C20, called by 0x00C13470 (0x00C13590 calls it too; one line per (symbol, target))

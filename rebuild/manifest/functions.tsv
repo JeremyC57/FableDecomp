@@ -44123,7 +44123,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c13310	CNavigationLayer_LoadAndInitialize	_global	unknown	undefined	0		0	yes	accepted									
 00c133d0	Navigation_LoadAndInitializeLayer	_global	unknown	undefined	0		0	yes	accepted									
 00c13470	~CSoundEventManager	CSoundEventManager	__thiscall	void	1	C3DMesh2 *	1	yes	accepted									
-00c13590	ScalarDeletingDtor_00c13590	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c13590.cpp
+00c13590	`scalar deleting destructor'	CTimerHost	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c13590.cpp
 00c135b0	`scalar deleting destructor'	CAudioResources	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c135b0.cpp
 00c135e0	ScalarDeletingDtor_00c135e0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c135e0.cpp
 00c13600	ScalarDeletingDtor_00c13600	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c13600.cpp
@@ -45035,7 +45035,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c25a20	CVtable_012b3fa0	CVtable_012b3fa0	__thiscall	void	2	CLandscapeBackgroundSubNodeSplitBranch *,CLandscapeBackgroundTreeNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\OnPostParentRelocation_OnPostParentRelocation_00c25a20.cpp
 00c25a50	InitiateShutdown	PKCTimerManager	unknown	undefined	0		0	yes	accepted									
 00c25b10	CTimerHost	CTimerHost	unknown	undefined	0		0	yes	accepted									
-00c25c20	Close	CTimerHost_00c25c20	__thiscall	void	1	CGuiControlListBoxPane *	1	yes	accepted									
+00c25c20	~CTimerHost	CTimerHost	__thiscall	void	1	CGuiControlListBoxPane *	1	yes	accepted									
 00c25c50	CSampleRef	CSampleRef	__thiscall	undefined	1	C3DGroup2 *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\C3DGroup2_C3DGroup2_00c25c50.cpp
 00c25c60	GetSample	CSampleRef	__thiscall	EInputKey	1	CInputEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CInputEvent_GetKey_00c25c60.cpp
 00c25c70	Bind	CSampleRef	__thiscall	void	3	CAnimateThing *,C3DAnimationBlendState * *,C3DAnimationBlendState * *	1	yes	accepted									

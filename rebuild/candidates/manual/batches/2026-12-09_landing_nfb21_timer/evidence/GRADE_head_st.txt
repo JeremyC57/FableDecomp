@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00c25c20   LEAF_MISMATCH(?Close@CTimerHost_00c25c20@@QAEXXZ) PASS   Close
+00c13590   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c13590   HEADER_POLICY    -      ScalarDeletingDtor_00c13590
+00c13470   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c13470   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c13470   HEADER_POLICY    -      ~CSoundEventManager
+0121180a   RELOCATION_MATCH PASS   Unwind@0121180a
+01211815   RELOCATION_MATCH PASS   Unwind@01211815
+01211823   RELOCATION_MATCH PASS   Unwind@01211823
+
+WINS: 3
+  0121180a RELOCATION_MATCH _global::Unwind@0121180a
+  01211815 RELOCATION_MATCH _global::Unwind@01211815
+  01211823 RELOCATION_MATCH _global::Unwind@01211823
+EXIT 0

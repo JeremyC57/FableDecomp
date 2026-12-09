@@ -1,0 +1,7 @@
+00c13470 UNDEF not in PDB sets / bindings: ??1CAudioResources@@QAE@XZ
+00c13470 UNDEF not in PDB sets / bindings: ??1CFader@@QAE@XZ
+00c13470 UNDEF not in PDB sets / bindings: ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+0121180a UNDEF not in PDB sets / bindings: ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+01211815 UNDEF not in PDB sets / bindings: ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+01211823 UNDEF not in PDB sets / bindings: ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+relsym: 6 objects, 6 problems, 0 vftables unbound at the retail address

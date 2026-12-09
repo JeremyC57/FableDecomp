@@ -1,0 +1,7 @@
+00c13590	standin	agree_descriptive
+00c135b0	standin	agree_descriptive
+00c1bed0	standin	agree_descriptive
+00c1c230	standin	agree_descriptive
+00c25c20	split_unknown	agree_descriptive
+00c25e90	split_unknown	agree_descriptive
+012b3290	split_unknown	agree_std

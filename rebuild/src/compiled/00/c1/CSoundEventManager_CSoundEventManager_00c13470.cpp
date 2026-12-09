@@ -20,8 +20,10 @@
 //   owned-parts branch (FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS, the layout 0x00C11D00 builds): the +0x2C set is libpk/CSoundEventSet.h's
 //   aggregate (QAE dtor 0x00C22520, R-NFB21-1), the +0x7D8 fader is libpk/CFader.h's (dtor 0x00C25E90 = ??1CFader@@QAE@XZ, was the stand-in
 //   ??1CMember7D8_00c13470@@QAE@XZ), and the helpers take 0x00C11D00's class names (CVtable_012b4030 +0x7B4, CVtable_012b401c +0x7B8; was
-//   CPartD / CPartC_00c13470). The +0x7C4 timer host is deleted through its landed stand-in CPartA_00c13470 (binding ??1CPartA_00c13470 ->
-//   0x00C25C20 unchanged; the CTimerHost respell of 0x00C25C20 / 0x00C13590 is a later unit).
+//   CPartD / CPartC_00c13470).
+// Binder port (run timer, 2026-12-09): the +0x7C4 timer host is the header's forward-declared CTimerHost, completed here; its destructor
+//   0x00C25C20 is ??1CTimerHost@@QAE@XZ (was the stand-in ??1CPartA_00c13470@@QAE@XZ) and the delete emits ??_GCTimerHost@@QAEPAXI@Z
+//   (retail's pick-any copy 0x00C13590).
 // Identity: renamed (sweep1, 2026-10-25) from C3DMesh2_00c13470::~C3DMesh2 (manifest C3DMesh2::~C3DMesh2 propagated): the
 //   vptr store is the CSoundEventManager vtable 0x012B2748 and the lock-guarded call is its Shutdown 0x00C123B0 (agent433:
 //   'destructor 0x00C13470 landed as "C3DMesh2", a propagated label'); the worker queues are the landed PKCWorkerQueue
@@ -35,7 +37,7 @@
 void __cdecl operator delete(void* block);
 extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
 
-struct CPartA_00c13470 { unsigned char _body[4]; ~CPartA_00c13470(); };   // 0x00C25C20 (the +0x7C4 CTimerHost's destructor)
+class CTimerHost { public: unsigned char _body[0x18]; ~CTimerHost(); };   // +0x7C4 (ctor 0x00C25B10, dtor 0x00C25C20)
 struct PKCWorkerQueue_00c14630 { unsigned char _body[4]; ~PKCWorkerQueue_00c14630(); };   // 0x00C14630
 struct PKCWorkerQueue_00c14560 { unsigned char _body[4]; ~PKCWorkerQueue_00c14560(); };   // 0x00C14560
 struct CVtable_012b4030 {                  // +0x7B4 helper (ctor 0x00C26E90, 0x40 bytes): implicit destructor, only the +0xc member
@@ -56,7 +58,7 @@ CSoundEventManager::~CSoundEventManager()
         Shutdown();
     }
     if (Timer) {                           // each clear sits inside its own test (retail places the store before the join)
-        delete reinterpret_cast<CPartA_00c13470*>(Timer);
+        delete Timer;
         Timer = 0;
     }
     if (Resources) {

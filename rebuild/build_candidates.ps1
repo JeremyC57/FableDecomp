@@ -54955,7 +54955,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c13590'
-        Module = '_global'
+        Module = 'CTimerHost'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c13590.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c13590_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c13590_TEST PASS'
@@ -203646,7 +203646,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25c20'
-        Module = 'CTimerHost_00c25c20'
+        Module = 'CTimerHost'
         Source = '00/c2/CTimerHost00c25c20_Close_00c25c20.cpp'
         TestSource = '00/c2/CTimerHost00c25c20_Close_00c25c20_test.cpp'
         PassPattern = '00c25c20_TEST PASS'

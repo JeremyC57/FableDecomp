@@ -1,0 +1,5 @@
+# ??_GCTimerHost@@QAEPAXI@Z: the copy 0x00C13470 emits and 00c13590's own copy v retail 0x00C13590 (cmpsym, 30 bytes); pk_all EQ 00c13590 (PK_MAIN_RUN)
+## from 00c13470.obj
+len ours 30 retail 30 relocs 2 EQ
+## from 00c13590.obj
+len ours 30 retail 30 relocs 2 EQ

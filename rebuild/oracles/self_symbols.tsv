@@ -23162,7 +23162,7 @@ address	symbol	status	leaf_given
 00c258d0	?GetMagnitudeAndNormalise@C3DVector@@QAEMXZ	RELOCATION_MATCH	GetMagnitudeAndNormalise
 00c25970	?GetMagnitude@C3DVector@@QBEMXZ	MATCH	GetMagnitude
 00c25a50	?InitiateShutdown@PKCTimerManager@@QAEXXZ	RELOCATION_MATCH	InitiateShutdown
-00c25c20	?Close@CTimerHost_00c25c20@@QAEXXZ	RELOCATION_MATCH	Close
+00c25c20	??1CTimerHost@@QAE@XZ	RELOCATION_MATCH	??1CTimerHost@@QAE@XZ
 00c25ce0	?CompareEvents@SEventKey@@SI_NABU1@0@Z	RELOCATION_MATCH	CompareEvents
 00c25d50	?LessThanComparator@SEventKey@@SI_NABU1@0@Z	RELOCATION_MATCH	LessThanComparator
 00c25e00	?FreeBuffer@@YIXPAVCBankFileAsyncData@@@Z	MATCH	FreeBuffer
@@ -29761,3 +29761,4 @@ address	symbol	status	leaf_given
 00eec870	??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z
 00eeced0	??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z
 00743df0	?GetEffectHelperPointName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetEffectHelperPointName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
+00c13590	??_GCTimerHost@@QAEPAXI@Z	RELOCATION_MATCH	??_GCTimerHost@@QAEPAXI@Z

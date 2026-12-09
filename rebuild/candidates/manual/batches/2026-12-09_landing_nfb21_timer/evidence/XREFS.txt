@@ -1,0 +1,3 @@
+# E8/E9 rel32 and absolute references in retail Fable.exe (tools/refs.py)
+00c134d5 call 00c25c20
+00c13593 call 00c25c20

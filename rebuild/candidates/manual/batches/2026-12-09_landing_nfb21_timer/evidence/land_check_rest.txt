@@ -1,0 +1,5 @@
+OK   holds(rows): no T3 line, live lock or open claim names any of the 6 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (6)
+FAIL stale: 1 of 12 orig files
+      00c13470: orig differs from HEAD rebuild/src/compiled/00/c1/CSoundEventManager_CSoundEventManager_00c13470.cpp
+STOPPED
