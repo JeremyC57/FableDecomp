@@ -1,0 +1,11 @@
+address	symbol	reason	notes
+009e2560	self `?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z` -> ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	not started: target of T3 nf303 0x009E2560; needs runs to1..to4 and tm3 landed (a newer HEAD), then the T3 pull and a one-row self respell	after tm3 no stand-in binder is left in the worktree census; queue lines 670 / 1783 close with the self respell
+0043151d	self `??$GFSerialiseMapBinaryIn@...@@YIXAAUCMemoryDataInputStreamReader@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@@Z`	T3 nf291 target; the binder half is done by run tm3, the self row (123-line model row: own stream reader, 3-parameter map) is not ported	runs/tm3/T3_REWRITE.tsv proposes the T3 line text; PDB spelling is the table line witnessed by 00431493
+00463334	the three TransferMap rows keep the shared stand-in self ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z	not attempted: full re-port onto the member-template selfs ??$TransferMap@<V><K>@CPersistContext@@QAEXPBDAAV?$map@...@std@@AB<V>@Z (model: landed 0x007AE3D0)	see DEBT D-DEF77-1
+009f0d90	second spelling `?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z` (row 009f03b0)	not started: row 009f03b0 walks its maps through row-local tree views (DEF73 debt)	run gsd shows the header's std::map compiles to the retail bytes for find / end in 009f0240; the same form may work in 009f03b0
+009f0e30	self `?Erase_CRetailTree_009f0e30@CRetailTree_009f0e30@@QAEKPAUSNode@1@@Z`; binder in 009f03b0; row 009f1560 binds Erase@CNameToHandleMap / Erase@CSectionDescriptorMap	not started	-
+005d97f0	?CacheDef@CTCInventoryItem@@SI_NJ@Z user	carried from DEF75 / DEF76: T3 nf303 target	source in agentDEF75/x/keep/cdef/
+005d98b0	?CacheDef@CTCInventoryItem@@SI_NJ@Z user	carried: T3 nf303 target	as above
+00b53f60	?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B user	carried: B's landed row	-
+0070a570	full re-port	not started (scope 5)	plan in pending/2026-12-09_def72_held/AGENT_HELD.tsv
+0093d580	CTCFineDialogue header / two declarations	not started	-

@@ -1,0 +1,4 @@
+address	debt
+00463334	D-DEF77-1: rows 00463334 / 00475026 / 0047550f keep row-local models (CCharString, CStringParser, CPersistContext, CStringLongMap, SMapNode), one shared stand-in self for three addresses, and stand-in callees: erase / insert / insert_equal / clear / find of CStringLongMap, TransferMapIn_00463732 / TransferMapOut_0046367a (00463334), TransferMapIn_00475aa6 / TransferMapOut_00475a51, clear_00453630, erase_00475bf6, find_00475861, insert_004758e3 (0047550f). In 00475026 the two GFSerialise calls pass the local map model through a reference cast to the std::map it models.
+00b86a10	D-DEF77-2: file name CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp and pass pattern BOUGHT_OK keep the old propagated label (run form has no file-rename or PassPattern column).
+009f0240	D-DEF77-3: the scope ordinal of ?desc@?4??GetSectionDesc... (0x013CAA54) and of its guard is the VC7.1 compile's, not provable from a PDB; descriptive lines carry the basis.

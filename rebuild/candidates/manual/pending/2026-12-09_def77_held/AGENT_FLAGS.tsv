@@ -1,0 +1,8 @@
+id	address	flag
+F-DEF77-1	00b86a10	The test's pass pattern stays BOUGHT_OK after the re-identification (catalog PassPattern is not a run-form column). A hygiene edit could rename it with the file.
+F-DEF77-2	0047cfee 006bf7b0 007e5950 007f2100	self_symbols still spell ?BoughtSomething@CAIStateGroup_BuyFromSeller@@... at these rows (the real one is an inline of engine/CAIStateGroup_BuyFromSeller.h): probably more propagated labels like 00b86a10; not examined.
+F-DEF77-3	0043151d	T3 nf291 0x0043151d names 00475026 as a live stand-in binder; after run tm3 that is no longer true, but the self row still differs from the PDB spelling. Proposed replacement text in runs/tm3/T3_REWRITE.tsv; until the line changes land_check holds 00475026.
+F-DEF77-4	009f02f0	A table line's witness hides other binders: `?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z` had witness 009f02c0 but 009f02f0 bound it too (found by the compile census, not by the table or the brief).
+F-DEF77-5	009bf5e0	T3 nf311 0x009BF5E0 / nf321 0x00B88ED0 (binder returns CTexture* for the PDB CTexture&) are untouched by run cbb; 00b86a10 now binds the PDB spelling.
+F-DEF77-6	(method)	A retail function with no reference (00b86a10: no call, no immediate) can still be identified through its callee: pair the callee's caller lists in retail and in ego_r.exe by address order (tools/pdbcallers.py) and read the public at the paired function.
+F-DEF77-7	00b86a10 00463334 00475026 0047550f 009f0240 009f02c0 009f02f0	Rows handed back from wt_T1B2 at 005cac7000: do not rework them from this worktree once landed.
