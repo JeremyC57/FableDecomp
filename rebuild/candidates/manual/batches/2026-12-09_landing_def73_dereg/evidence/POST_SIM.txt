@@ -1,0 +1,5 @@
+# land_check post pk checks simulated on run dereg's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+009f03b0 leaf-line OK
+00cb5b90 leaf-line OK
+00cb5b90 debt reach-only NEQ also in HEAD 00485fe8
+holds: 0

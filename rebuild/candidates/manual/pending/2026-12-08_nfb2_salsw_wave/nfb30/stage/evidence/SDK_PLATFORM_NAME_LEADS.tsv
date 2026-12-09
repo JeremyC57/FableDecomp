@@ -1,0 +1,53 @@
+address	catalog_length	catalog_name	sdk CSalOpenAL members whose COMDAT is the same instruction sequence over the catalog length (sdkcmp2 RLEN, 0 structural, equal byte length; relocation fields and displacements masked, so shape-identical siblings all list)
+00c4d740	78	CAudioContext::GetProcAddress	 ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+00c4d790	50	CAudioContext::Suspend	 -
+00c4d7d0	50	CAudioContext::Process	 -
+00c4d870	65	CAudioContext::GenBuffers	 ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z ?GenBuffers@CSalOpenAL@@QAEXIPAI@Z ?GenSources@CSalOpenAL@@QAEXIPAI@Z
+00c4d8c0	65	CAudioContext::DeleteBuffers	 ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z ?GenBuffers@CSalOpenAL@@QAEXIPAI@Z ?GenSources@CSalOpenAL@@QAEXIPAI@Z
+00c4d910	80	CAudioContext::BufferData	 ?BufferData@CSalOpenAL@@QAEXIHPAXII@Z
+00c4d960	67	CAudioContext::GetError	 ?GetError@CSalOpenAL@@QAEHXZ
+00c4dbe0	85	CAudioContext::CheckError	 ?CheckError@CSalOpenAL@@QAEHXZ
+00c558a0	67	CAudioContext::EAXSet	 ?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z ?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+00c558f0	67	CAudioContext::EAXGet	 ?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z ?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+00c55940	64	CAudioContext::EAXGetGlobal	 ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
+00c55980	53	CAudioContext::LoadEntryPoints	 ?CheckDLL@CSalOpenAL@@AAE_NXZ
+00c559c0	71	CAudioContext::DestroyContext	 -
+00c55a10	67	CAudioContext::IsDeviceExtensionPresent	 ?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z
+00c55a60	50	CAudioContext::GetDeviceString	 ?GetALCString@CSalOpenAL@@AAEPAEH@Z
+00c55aa0	82	CAudioContext::OpenDevice	 ?OpenDevice@CSalOpenAL@@AAE_NPBD@Z
+00c55b00	107	CAudioContext::CreateContext	 ?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ
+00c55b70	268	CAudioContext::Reset	 -
+00c55d70	40	CAudioContext::SetDistanceExponent	 ?SetHeadroom@CSalOpenAL@@UAEXH@Z
+00c55da0	348	CAudioContext::GetPreferredDeviceName	 -
+00c55f60	127	CAudioContext::GetEAXGlobalProperty	 ?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z ?EAXSet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z
+00c55fe0	50	CAudioContext::SuspendContext	 -
+00c56020	60	CAudioContext::ProcessContext	 -
+00c56060	48	CAudioContext::SetDefaultSpeakerConfig	 ?SetCaps@CSalOpenAL@@UAEXXZ
+00c560f0	84	CAudioContext::Listener3f	 ?Listener3f@CSalOpenAL@@QAEXHMMM@Z
+00c56150	69	CAudioContext::DistanceModel	 ?DistanceModel@CSalOpenAL@@QAEXH@Z ?GetString@CSalOpenAL@@QAEPAEH@Z ?SourceRewind@CSalOpenAL@@QAEXI@Z
+00c561a0	69	CAudioContext::GetString	 ?DistanceModel@CSalOpenAL@@QAEXH@Z ?GetString@CSalOpenAL@@QAEPAEH@Z ?SourceRewind@CSalOpenAL@@QAEXI@Z
+00c561f0	86	CAudioContext::IsExtensionPresent	 ?IsExtensionPresent@CSalOpenAL@@QAE_NPBD@Z
+00c56250	64	CAudioContext::EAXSetGlobal	 ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
+00c56290	82	CAudioContext::CloseDevice	 ?CloseDevice@CSalOpenAL@@AAEXXZ
+00c562f0	126	CAudioContext::SupportsEAX3	 ?IsCreativeHW@CSalOpenAL@@AAE_NXZ
+00c56370	175	CAudioContext::~CAudioContext	 -
+00c56420	112	CAudioContext::Release	 -
+00c564f0	127	CAudioContext::SetEAXGlobalProperty	 ?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z ?EAXSet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z
+00c56590	64	CAudioContext::EAXSetListener	 ?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z
+00c565f0	535	CAudioContext::Initialise	 -
+00c568f0	334	CAudioContext::InitialiseListener	 ?InitializeParameters@CSalOpenAL@@AAEXXZ
+00c56a40	656	CAudioContext::Open	 -
+00c574b0	65	CAudioContext::GenSources	 ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z ?GenBuffers@CSalOpenAL@@QAEXIPAI@Z ?GenSources@CSalOpenAL@@QAEXIPAI@Z
+00c57500	65	CAudioContext::DeleteSources	 ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z ?GenBuffers@CSalOpenAL@@QAEXIPAI@Z ?GenSources@CSalOpenAL@@QAEXIPAI@Z
+00c57550	70	CAudioContext::Sourcei	 ?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z ?SourceF@CSalOpenAL@@QAEXIHM@Z ?SourceFv@CSalOpenAL@@QAEXIHPAM@Z ?SourceI@CSalOpenAL@@QAEXIHH@Z
+00c575a0	70	CAudioContext::GetSourcei	 ?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z ?SourceF@CSalOpenAL@@QAEXIHM@Z ?SourceFv@CSalOpenAL@@QAEXIHPAM@Z ?SourceI@CSalOpenAL@@QAEXIHH@Z
+00c575f0	75	CAudioContext::SourcePlay	 ?SourcePause@CSalOpenAL@@QAEXI@Z ?SourcePlay@CSalOpenAL@@QAEXI@Z ?SourceStop@CSalOpenAL@@QAEXI@Z
+00c57640	75	CAudioContext::SourceStop	 ?SourcePause@CSalOpenAL@@QAEXI@Z ?SourcePlay@CSalOpenAL@@QAEXI@Z ?SourceStop@CSalOpenAL@@QAEXI@Z
+00c57690	79	CAudioContext::SourceQueueBuffers	 ?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z ?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+00c576e0	79	CAudioContext::SourceUnqueueBuffers	 ?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z ?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+00c57730	77	CAudioContext::GetEnumValue	 -
+00c72510	70	CAudioContext::Sourcef	 ?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z ?SourceF@CSalOpenAL@@QAEXIHM@Z ?SourceFv@CSalOpenAL@@QAEXIHPAM@Z ?SourceI@CSalOpenAL@@QAEXIHH@Z
+00c72560	75	CAudioContext::SourcePause	 ?SourcePause@CSalOpenAL@@QAEXI@Z ?SourcePlay@CSalOpenAL@@QAEXI@Z ?SourceStop@CSalOpenAL@@QAEXI@Z
+00c725b0	69	CAudioContext::SourceRewind	 ?DistanceModel@CSalOpenAL@@QAEXH@Z ?GetString@CSalOpenAL@@QAEPAEH@Z ?SourceRewind@CSalOpenAL@@QAEXI@Z
+00c73380	67	CAudioContext::EAXSetSource	 ?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z
+00c88050	70	CAudioContext::Sourcefv	 ?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z ?SourceF@CSalOpenAL@@QAEXIHM@Z ?SourceFv@CSalOpenAL@@QAEXIHPAM@Z ?SourceI@CSalOpenAL@@QAEXIHH@Z

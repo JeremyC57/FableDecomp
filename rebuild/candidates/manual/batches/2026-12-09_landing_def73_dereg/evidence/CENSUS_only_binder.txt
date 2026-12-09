@@ -1,0 +1,43 @@
+census (grep -rn over rebuild/src rebuild/include rebuild/tests of wt_T1B2 and main), 2026-12-09
+## RemoveSection
+rebuild/src/compiled/00/cb/CActiveEntity_CActiveEntity_00cb5b90.cpp:31:        CCodeSectionManager::Get().RemoveSection(*it);
+rebuild/src/compiled/00/9f/stdmapunsignedlongCCodeSectionManagerCSectionDesc_erase_009f0e80.cpp:4:// Identity (probable): only caller the landed CCodeSectionManager::Remo
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:1:// 009f03b0 CCodeSectionManager::RemoveSection
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:3:// Leaf: RemoveSection
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:19: CCodeSection*GetSection(unsigned);void RemoveSection(CCharString);
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:26:void CCodeSectionManager::RemoveSection(CCharString name){
+rebuild/include/engine/CCodeSectionManager.h:18:    // every CodeSectionNames entry. The name is DESCRIPTIVE (in neither PDB; the landed self row 0x009F03B0 spells it Rem
+rebuild/include/engine/CCodeSectionManager.h:20:    void RemoveSection(CCharString name);                               // 0x009F03B0
+main: rebuild/src/compiled/00/cb/CActiveEntity_CActiveEntity_00cb5b90.cpp
+main: rebuild/src/compiled/00/9f/stdRbtreeunsignedlongstdpairconstunsignedlongCCodeSectionManagerCSectionDescstdS_find_009f0d90.cpp
+main: rebuild/src/compiled/00/9f/stdmapunsignedlongCCodeSectionManagerCSectionDesc_erase_009f0e80.cpp
+main: rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp
+main: rebuild/include/engine/CCodeSectionManager.h
+## REMOVESECTION
+rebuild/src/compiled/00/cb/CActiveEntity_CActiveEntity_00cb5b90.cpp:24:#define FABLE_RETAIL_CCODESECTIONMANAGER_REMOVESECTION
+rebuild/include/engine/CCodeSectionManager.h:16:#ifdef FABLE_RETAIL_CCODESECTIONMANAGER_REMOVESECTION
+main: rebuild/src/compiled/00/cb/CActiveEntity_CActiveEntity_00cb5b90.cpp
+main: rebuild/include/engine/CCodeSectionManager.h
+## GetSection(
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:19: CCodeSection*GetSection(unsigned);void RemoveSection(CCharString);
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:30:  if(GetSection(index)->active && index!=~0u && GetSection(index)->active)GetSection(index)->
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:33:  if(index>0){CCharString copy(GetSection(index)->name);_Rb_tree_node*p=References.find(copy)
+main: rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp
+## CodeSections
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:6:namespace CodeSections {
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:10:namespace CodeSections {
+rebuild/include/engine/CCodeSectionManager.h:19:    // inside a made-up namespace CodeSections). Declaration only.
+main: rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp
+main: rebuild/include/engine/CCodeSectionManager.h
+## table lines
+3834:?$S1@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4IA	013caa64	009f0240
+3836:?s_empty@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4U3@A	013caa54	009f0240
+3838:?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z	009f0240	009f02c0
+7864:?GetSection@CCodeSectionManager@CodeSections@@QAEPAUCCodeSection@2@I@Z	009f0240	009f03b0
+7865:?_Rb_tree_rebalance_for_erase@CodeSections@@YAPAU_Rb_tree_node@1@PAU21@AAPAU21@11@Z	0042a34e	009f03b0
+7866:?erase@CSectionIndexMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z	009f0e80	009f03b0
+7867:?erase@CStringSectionMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z	009f0e30	009f03b0
+7868:?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z	009f0d90	009f03b0
+19383:?find@CStringSectionMap@CodeSections@@QAEPAU_Rb_tree_node@2@ABVCCharString@@@Z	009d2dd0	009f03b0
+19630:?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	013caa54	0122a940
+42209:?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90

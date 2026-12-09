@@ -1,0 +1,8 @@
+Ego_r.publics.txt:  16111556 | S_PUB32 [size = 76] `?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z`
+Ego_r.publics.txt:  292328 | S_PUB32 [size = 76] `?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z`
+FableWin.publics.txt:  50342944 | S_PUB32 [size = 76] `?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z`
+FableWin.publics.txt:  779908 | S_PUB32 [size = 76] `?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z`
+# all CCodeSectionManager members taking (CCharString) and returning void, either PDB:
+      2 `?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z`
+      1 `?LoadSectionLongName@CCodeSectionManager@@QAEXVCCharString@@@Z`
+      1 `?UnloadSectionLongName@CCodeSectionManager@@QAEXVCCharString@@@Z`

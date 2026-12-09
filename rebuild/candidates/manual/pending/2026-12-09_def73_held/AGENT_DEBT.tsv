@@ -1,0 +1,9 @@
+address	debt
+009f03b0	run dereg is a name + class port, not the full re-port: the three maps are walked through row-local tree views in namespace CodeSections (casts of the header std::map members). Five made-up table lines stay, witness 009f03b0: _Rb_tree_rebalance_for_erase@CodeSections -> 0042a34e, erase@CSectionIndexMap@CodeSections -> 009f0e80, erase@CStringSectionMap@CodeSections -> 009f0e30, find@CSectionIndexMap@CodeSections -> 009f0d90, find@CStringSectionMap@CodeSections -> 009d2dd0. Port onto stlport/fable_map.h instances (the table already holds map<K,CSectionDesc>::erase at 009f0e80 and _M_find<CCharString> at 009d2dd0).
+engine/CCodeSectionManager.h	FABLE_RETAIL_CCODESECTIONMANAGER_REMOVESECTION (DEF72) has no user after run dereg; delete the block (not add-only, so left).
+009f70e0 009f7330	no self_symbols line for either (leaves are ??0 / ??1CVsyncCallbackTimer@@QAE@XZ); a table-only run can insert them.
+009c0e50	still row-local models for CDisplayManager, CRenderManager*, CDisplayManagerInit, CCreateDeviceParameters (T3 nf297); CAutoPtr is a stand-in for boost::scoped_ptr.
+0099bdb0	CWideString::GetSubString twin still a stand-in (queue land1011m); try the by-value form with AllocStringData / UnassignString bodies in the TU (run substr README).
+007e2790 007e27f0 0093d580	CTCFineDialogue shared header: not started (brief scope 5).
+0070a570	full re-port not started (brief scope 6; plan unchanged in pending/2026-12-09_def72_held/AGENT_HELD.tsv).
+0099ec70 004a8380 004a83a0 009c0e50 009f03b0 00cb5b90	tests unchanged in every run: they still model the old row-local bodies (as F-DEF70-14).

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+009f03b0   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009f03b0   HEADER_POLICY    -      RemoveSection
+00cb5b90   RELOCATION_MATCH PASS   ~CScriptInfoManager
+
+WINS: 1
+  00cb5b90 RELOCATION_MATCH CScriptInfoManager::??1CScriptInfoManager@@QAE@XZ
+EXIT 0

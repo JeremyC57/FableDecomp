@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90	descriptive name superseded by the PDB name; only binder (evidence/CENSUS_only_binder.txt)
+add	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90	the new self of 0x009F03B0 (Ego_r.pdb + FableWin.pdb), called by ~CScriptInfoManager 0x00CB5B90
+delete	?GetSection@CCodeSectionManager@CodeSections@@QAEPAUCCodeSection@2@I@Z	009f0240	009f03b0	made-up namespace and name; only binder (evidence/CENSUS_only_binder.txt)
+add	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	009f03b0	the PDB spelling (Ego_r.pdb + FableWin.pdb: private, nested struct) of the accessor at 0x009F0240; its own self and the other binder 0x009F02C0 still carry stand-in spellings (NAME_FIXES)

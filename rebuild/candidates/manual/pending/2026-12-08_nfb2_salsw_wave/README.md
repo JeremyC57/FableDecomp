@@ -208,3 +208,14 @@ ran past the unpadded row end), so earlier `body differs` verdicts on unpadded r
 The agent's corrected run READMEs and the three-emitter slot proof were copied into the batch records after landing.
 Open: debts D-NFB29-1 (0x00C72E00 / 0x00C72C40 through row-local binders) and D-NFB29-2 (row-local platform model), the CSalOpenAL platform
 class cut, 0x012B8D98, 0x00C4E1B0, scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB30.md`.
+
+## NFB30 (2026-12-09)
+Three runs, 10 rows, all landed: `batches/2026-12-09_landing_nfb30_{calc,pause,play}`. Hand-back in `nfb30/` (stage/evidence has
+SDK_PLATFORM_NAME_LEADS.tsv, 52 rows of shape classes, not names). The audit F-NFB29-1 changed nothing: all 34 landed `body differs` rows give the
+same verdict bounded to the row (`batches/2026-12-09_landing_nfb30_calc/SDK_COMPARE_AUDIT.tsv`).
+Rulings (coordinator): RN-NFB30-1 accepted: a row may include engine/CSalOpenALVoice.h to reach engine/CSalOpenAL.h (a direct include cannot be
+graded through a header overlay; the one-line fix of that header is B's to make, flagged F-NFB30-5). RN-NFB30-2 accepted: a header inline under
+the real SDK name beside a stand-in self row is allowed as stated debt (D-NFB30-3) until the row is respelt.
+Rule for the rest of the platform cut: size runs by caller, not by member (the verifier refuses one address under two spellings in a row).
+Open: vftable 0x012B8C18 and its slots, the remaining CAudioContext rows, 0x00C4D740 / 0x0143BDB0 respells of the remaining callers,
+0x012B8D98, 0x00C4E1B0, scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB31.md`.

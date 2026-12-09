@@ -35176,7 +35176,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f02c0	LoadSection	CCodeSectionManager	__thiscall	void	2	CCodeSectionManager *,ulong	1	yes	accepted									
 009f02f0	UnloadSection	CCodeSectionManager	__thiscall	void	2	CCodeSectionManager *,ulong	1	yes	accepted									
 009f0320	CCodeSectionManager	CCodeSectionManager	unknown	undefined	0		0	yes	accepted									
-009f03b0	RemoveSection	CCodeSectionManager	unknown	undefined	0		0	yes	accepted									
+009f03b0	DeregisterSection	CCodeSectionManager	unknown	undefined	0		0	yes	accepted									
 009f0500	GetHandleFromLongName	CCodeSectionManager	unknown	undefined	0		0	yes	accepted									
 009f0570	IsSectionRegisteredLongName	CCodeSectionManager	__thiscall	void	2	CTCCameraPointScriptedSpline *,long	1	yes	accepted									
 009f05a0	RegisterSection	CCodeSectionManager	__thiscall	ulong	5	CCodeSectionManager *,CCharString,CCharString,bool,bool	1	yes	accepted									

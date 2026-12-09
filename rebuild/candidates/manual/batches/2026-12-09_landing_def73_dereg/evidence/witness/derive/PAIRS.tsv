@@ -1,0 +1,30 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+009f03b0	20	DISP32	?find@CStringSectionMap@CodeSections@@QAEPAU_Rb_tree_node@2@ABVCCharString@@@Z	009d2dd0	same_witness	other_spelling	func	split_unknown	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharStri	leaf	-
+009f03b0	46	DISP32	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	same_witness	other_spelling	func	split_fixable	?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z	leaf	-
+009f03b0	66	DISP32	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	same_witness	other_spelling	func	split_fixable	?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z	leaf	-
+009f03b0	81	DISP32	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	same_witness	other_spelling	func	split_fixable	?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z	leaf	-
+009f03b0	106	DISP32	?_Rb_tree_rebalance_for_erase@CodeSections@@YAPAU_Rb_tree_node@1@PAU21@AAPAU21@11@Z	0042a34e	same_witness	other_spelling	func	split_unknown	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z	leaf	-
+009f03b0	119	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+009f03b0	129	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+009f03b0	151	DISP32	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	same_witness	other_spelling	func	split_fixable	?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z	leaf	-
+009f03b0	164	DISP32	??0CCharString@@QAE@ABV0@@Z	0099ec30	other_witness	self	func	split_fixable	??0CCharString@@QAE@ABV0@@Z	leaf	-
+009f03b0	179	DISP32	?find@CStringSectionMap@CodeSections@@QAEPAU_Rb_tree_node@2@ABVCCharString@@@Z	009d2dd0	same_witness	other_spelling	func	split_unknown	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharStri	leaf	-
+009f03b0	195	DISP32	?erase@CStringSectionMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z	009f0e30	same_witness	other_spelling	func	split_unknown	?Erase_CRetailTree_009f0e30@CRetailTree_009f0e30@@QAEKPAUSNode@1@@Z	leaf	-
+009f03b0	215	DISP32	?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z	009f0d90	same_witness	other_spelling	func	split_unknown	?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSe	leaf	-
+009f03b0	235	DISP32	?erase@CSectionIndexMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z	009f0e80	same_witness	other_spelling	func	split_unknown	?erase@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionMana	leaf	-
+009f03b0	244	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+009f03b0	253	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00cb5b90	20	dir32	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	other_witness	no_self	func	split_fixable		leaf	-
+00cb5b90	31	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00cb5b90	45	DISP32	??0CCodeSectionManager@@QAE@XZ	009f0320	other_witness	self	func	agree_pdb	??0CCodeSectionManager@@QAE@XZ	leaf	-
+00cb5b90	55	dir32	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	other_witness	no_self	func	split_fixable		leaf	-
+00cb5b90	60	DISP32	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	00413590	other_witness	self	func	split_fixable	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	leaf	-
+00cb5b90	66	dir32	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	other_witness	no_self	func	split_fixable		leaf	-
+00cb5b90	75	DISP32	??0CCharString@@QAE@ABV0@@Z	0099ec30	other_witness	self	func	split_fixable	??0CCharString@@QAE@ABV0@@Z	leaf	-
+00cb5b90	82	DISP32	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	same_witness	self	func	agree_pdb	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	leaf	-
+00cb5b90	107	DISP32	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z	0043336a	other_witness	self	func	agree_std	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z	leaf	-
+00cb5b90	131	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00cb5b90	151	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+00cb5b90	172	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00cb5b90	179	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00cb5b90	199	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-

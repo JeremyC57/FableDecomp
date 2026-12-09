@@ -1,0 +1,7 @@
+address	state	why	resume
+run play: 0x00C575F0, 0x00C57D80, 0x00C72800, 0x00C73050	land-ready, not landed	handed back last; gated on the old worktree with calc + pause stacked; orig/00c73050 and its head payload entry refreshed by hand from main; land_check needs a rerun on the landing tree	runs/play/README.md
+scope 3 rest: vftable 0x012B8C18 (two stand-in bindings, witnesses 0x00C55CD0 / 0x00C56370), ctor 0x00C55CD0, dtor 0x00C56370, slots 0-3 / 6-11, about 45 landed CAudioContext_* rows	not started	context budget; each caller must move whole (F-NFB30-2), so the cut is larger than NFB29 estimated	stage/README.md steps 1-3; leads in stage/evidence
+0x012B8D98 / 0x00C56E40 / 0x00C56D60 (F-NFB28-2, F-NFB29-4)	not started	no work done	stage/README.md step 4
+0x00C4E1B0 (F-NFB28-4)	not started	no work done; it binds GetError / CheckError / BufferData@CAudioContext (witness of three stand-in lines)	stage/README.md step 5
+scope 5: F-NFB25-2 (0x00C33110), F-NFB24-7, F-NFB24-1	not started	no work done	NFB28 stage/README.md step 3
+0x00C72D00, 0x00C6AD10	not mine	B's unmatched rows	B

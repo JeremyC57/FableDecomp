@@ -574,6 +574,8 @@ address	set	witnessed_by_other_row	symbol
 004a7750	fablewin	n	??1CTestQuest@@QAE@XZ
 004a8220	fablewin	y	?DeleteData@?$CCountedPointer@VCQuestManager@@@@SIXPAX@Z
 004a8260	fablewin	y	?DeleteData@?$CCountedPointer@VCSkeletalMorphResourceManager@@@@SIXPAX@Z
+004a8380	fablewin	n	??_GCAtmosProcess@@QAEPAXI@Z
+004a83a0	fablewin	n	??_GCScriptInfoManager@@QAEPAXI@Z
 004a8d80	fablewin	y	??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z
 004a8f50	fablewin	y	??4CTestQuest@@QAEAAV0@ABV0@@Z
 004a9730	fablewin	y	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z

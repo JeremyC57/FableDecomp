@@ -1,0 +1,7 @@
+NOTE 009f03b0 named by this agent's own claim (DEF73 naming (agent in wt_T1B2: DEF72 fl...)
+NOTE 00cb5b90 named by this agent's own claim (DEF73 naming (agent in wt_T1B2: DEF72 fl...)
+OK   holds(rows): no T3 line, live lock or open claim names any of the 2 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (2)
+OK   stale: orig/ equals HEAD (4 files); head/payload.json equals a fresh payload for all 2 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 2 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)

@@ -19,14 +19,29 @@ public:
     // inside a made-up namespace CodeSections). Declaration only.
     void RemoveSection(CCharString name);                               // 0x009F03B0
 #endif
+#ifdef FABLE_RETAIL_CCODESECTIONMANAGER_DEREGISTERSECTION
+    // DEF73 opt-in (2026-12-09, run dereg; rows 0x009F03B0 and its caller 0x00CB5B90): the real name of the member at 0x009F03B0, Ego_r.pdb +
+    // FableWin.pdb ?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z (the descriptive RemoveSection above is superseded; its
+    // opt-in is kept only because header changes are add-only). Declaration only.
+    void DeregisterSection(CCharString short_name);                     // 0x009F03B0
+#endif
 private:
+#ifdef FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
+    // DEF73 opt-in (run dereg): CSectionDesc as the PDBs mangle it (a struct: UCSectionDesc@CCodeSectionManager@@ in every map instance and in
+    // ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z, Ego_r.pdb + FableWin.pdb), and the private accessor at 0x009F0240.
+    struct CSectionDesc {
+#else
     class CSectionDesc {
     public:
+#endif
         CCharString ShortName;
         CCharString LongName;
         bool Loaded;
         long Size;
     };
+#ifdef FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
+    CSectionDesc& GetSectionDesc(unsigned long handle);                 // 0x009F0240
+#endif
     std::map<CCharString,unsigned long> ShortNameToHandle;
     std::map<CCharString,unsigned long> LongNameToHandle;
     std::map<unsigned long,CSectionDesc> SectionDesc;

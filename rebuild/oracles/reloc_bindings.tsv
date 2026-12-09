@@ -7860,7 +7860,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?EmptyString@X_009eb590@@3QBDB	0129aaf4	009eb590
 ?GetAsLowerCase@CCharString@X_009eb590@@QBE?AU12@XZ	0099ed10	009eb590
 ?SendMessageToUser@CConsole@X_009eb590@@QAEXABUCCharString@2@@Z	009eb260	009eb590
-?GetSection@CCodeSectionManager@CodeSections@@QAEPAUCCodeSection@2@I@Z	009f0240	009f03b0
 ?_Rb_tree_rebalance_for_erase@CodeSections@@YAPAU_Rb_tree_node@1@PAU21@AAPAU21@11@Z	0042a34e	009f03b0
 ?erase@CSectionIndexMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z	009f0e80	009f03b0
 ?erase@CStringSectionMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z	009f0e30	009f03b0
@@ -42198,9 +42197,10 @@ _$E5	0122ae50	01224c00
 ??1CGameScriptThingManager@@QAE@XZ	004bb600	004bb990
 ?DeleteData@?$CCountedPointer@VCScriptInfoManager@@@@SIXPAX@Z	004a9b70	004ab370
 ??1CScriptInfoManager@@QAE@XZ	00cb5b90	004a9b70
-?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90
 ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z	00c72e00	00c72fe0
 ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z	00c72c40	00c72fe0
 ?SourcePause@CSalOpenAL@@QAEXI@Z	00c72560	00c727b0
 ?SourcePlay@CSalOpenAL@@QAEXI@Z	00c575f0	00c57d80
 ??0CVsyncCallbackTimer@@QAE@XZ	009f70e0	009c0e50
+?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90
+?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	009f03b0

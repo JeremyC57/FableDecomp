@@ -18247,7 +18247,7 @@ address	symbol	status	leaf_given
 009f0240	?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z	RELOCATION_MATCH	GetSectionDesc
 009f02c0	?LoadSection@CCodeSectionManager@@QAEXK@Z	RELOCATION_MATCH	LoadSection
 009f02f0	?UnloadSection@CCodeSectionManager@@QAEXK@Z	RELOCATION_MATCH	UnloadSection
-009f03b0	?RemoveSection@CCodeSectionManager@CodeSections@@QAEXVCCharString@@@Z	RELOCATION_MATCH	RemoveSection
+009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	RELOCATION_MATCH	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z
 009f0900	??0CStringPair_009f0900@@QAE@J@Z	RELOCATION_MATCH	CStringPair_009f0900
 009f09f0	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Increment
 009f0b50	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement

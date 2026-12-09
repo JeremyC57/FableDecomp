@@ -1,0 +1,2 @@
+id	question	options	answer
+RN73-1	run vsync: its only row 0x009C0E50 is named in column 3 of T3 nf297 (unit 0x009BF7E0, the CreateDevice stand-ins), which the run does not resolve; land_check pre holds it.	(a) land vsync with the nf297 line left open; (b) hold until 0x009C0E50 is fully ported	ANSWERED (a) by the coordinator 2026-12-09: vsync lands with the T3 nf297 line on 0x009C0E50 set aside during the landing and restored unchanged afterwards

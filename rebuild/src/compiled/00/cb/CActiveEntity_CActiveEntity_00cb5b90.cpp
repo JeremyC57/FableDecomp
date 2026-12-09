@@ -21,13 +21,13 @@
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_DTOR_FORCEINLINE
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_NOINLINE
-#define FABLE_RETAIL_CCODESECTIONMANAGER_REMOVESECTION
+#define FABLE_RETAIL_CCODESECTIONMANAGER_DEREGISTERSECTION
 #include "engine/CScriptInfoManager.h"
 #include "engine/CCodeSectionManager.h"
 
 CScriptInfoManager::~CScriptInfoManager()
 {
     for (CCharString* it = CodeSectionNames.begin(); it != CodeSectionNames.end(); ++it)
-        CCodeSectionManager::Get().RemoveSection(*it);
+        CCodeSectionManager::Get().DeregisterSection(*it);
     CodeSectionNames.clear();
 }

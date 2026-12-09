@@ -1,0 +1,11 @@
+addr       parity           behav  name
+009f03b0   WARN RELOC_NAME: ?erase@CSectionIndexMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z -> 009f0e80 labelled '_global::RBTree_RemoveNode'
+009f03b0   WARN STANDIN_LEAF ?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z (catalog CCodeSectionManager::RemoveSection; names another function)
+009f03b0   RELOCATION_MATCH PASS   RemoveSection
+00cb5b90   WARN RELOC_NAME: ?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z -> 009f03b0 labelled 'CCodeSectionManager::RemoveSection'
+00cb5b90   RELOCATION_MATCH PASS   ~CScriptInfoManager
+
+WINS: 2
+  009f03b0 RELOCATION_MATCH CCodeSectionManager::?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z
+  00cb5b90 RELOCATION_MATCH CScriptInfoManager::??1CScriptInfoManager@@QAE@XZ
+EXIT 0

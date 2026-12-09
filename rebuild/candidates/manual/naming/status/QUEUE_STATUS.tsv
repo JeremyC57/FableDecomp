@@ -2886,7 +2886,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3282	c678	00dec7f0	??0CQ_SecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	closed	
 3283	c678	00a61b10	??1CBusyResourceManager@@QAE@XZ	partial	??1CDirectInputDeviceLists_00a61b10
 3284	c678	00a61a80	?ClearAllQueries@CBusyResourceManager@@QAEXXZ	partial	?ReleaseAll@CDirectInputDeviceLists_00a61b10@@QAEXXZ
-3285	c678	009f7330	??1CVsyncCallbackTimer@@QAE@XZ	partial	??1CDynamicTextureList@@QAE@XZ
+3285	c678	009f7330	??1CVsyncCallbackTimer@@QAE@XZ	closed	
 3286	c678	009c2220	??1?$_List_base@PAVCDeviceResetCallback@@V?$allocator@PAVCDeviceResetCallback@@@std@@@std@@QAE@XZ	closed	
 3287	c678	0098a7a0	?Uninitialise@CShaderRenderManager@@QAEXXZ	partial	Uninitialise
 3288	c678	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CActionBase@CTCScriptedControl@@UAE@XZ || ??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_5
@@ -3313,7 +3313,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3801	c703	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || 
 3802	c703	004c7590	?SetGraphicAppearanceChanged@CThing@@QAEXK@Z	open	?SetAsRenderedThisFrame@CThing@@QAEXK@Z
 3803	c704	006b1550	??1CAtmosProcess@@QAE@XZ	closed	
-3804	c704	004a8380	??_GCAtmosProcess@@QAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+3804	c704	004a8380	??_GCAtmosProcess@@QAEPAXI@Z	closed	
 3805	c704	004a9b50	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z	closed	
 3806	c704	00692930	?GetPlayer@CCreatureActionBase@@IAEAAVCPlayer@@XZ	closed	
 3807	c704	006345c0	?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z	closed	
@@ -9538,8 +9538,8 @@ line	tag	address	correct_symbol	status	other_spellings
 11787	land1120nf139	009f9f70	?Uninitialise@CTexture@@QAEXXZ	closed	
 11788	land1120nf139	00a03b30	??1CInputEvent@@QAE@XZ	closed	
 11789	land1120nf139	009fa1c0	??4CTexture@@QAEABV0@ABV0@@Z	closed	
-11793	landB1120b10	009f70e0	??0CVsyncCallbackTimer@@QAE@XZ	partial	??0CDynamicTextureList@@QAE@XZ
-11794	landB1120b10	009f7330	??1CVsyncCallbackTimer@@QAE@XZ	partial	??1CDynamicTextureList@@QAE@XZ
+11793	landB1120b10	009f70e0	??0CVsyncCallbackTimer@@QAE@XZ	closed	
+11794	landB1120b10	009f7330	??1CVsyncCallbackTimer@@QAE@XZ	closed	
 11796	land1120nf140	009bfe70	?ChangePresentationInterval@CDisplayManager@@QAEXABVCPresentationIntervalDesc@1@@Z	closed	
 11797	land1120nf140	009bff10	?ChangePresentationInterval@CDisplayManager@@QAEX_NJ0@Z	closed	
 11798	land1120nf140	009a4350	?Deallocate@CMemoryAllocator@@SIXPAX@Z	no_binding	

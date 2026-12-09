@@ -1,0 +1,3 @@
+009f03b0 OK
+00cb5b90 OK
+passchk: 0 bad

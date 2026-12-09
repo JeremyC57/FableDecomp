@@ -1,0 +1,3 @@
+id	question	my default
+RN-NFB30-1	Rows 0x00C72560 / 0x00C575F0 (CSalOpenAL members) and 0x00C57D80 (streaming buffer) include engine/CSalOpenALVoice.h to reach engine/CSalOpenAL.h, because a direct include cannot be graded through a header overlay. Accept, or allow the one-line fix of B's header (F-NFB30-5) and have the rows include engine/CSalOpenAL.h directly?	accept as handed back
+RN-NFB30-2	Run play adds the SDK inline names GetSourceI / SourceRewind / SourceUnqueueBuffers to the header while retail's out-of-line copies keep stand-in selves (D-NFB30-3). Is a header inline under the real name beside a stand-in self row acceptable until those rows are respelt (it is the state B's SourceI is already in)?	yes (no address gets two bound spellings; the inlines are NOADDR)

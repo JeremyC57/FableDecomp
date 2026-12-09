@@ -1,0 +1,3 @@
+address	landed	proposed	evidence	run
+009f0240	?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z (self); ...QAEAAUCSectionDesc@@K@Z (binder 009f02c0)	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	Ego_r.pdb + FableWin.pdb S_PUB32 (runs/dereg/evidence/PDB_names.txt); needs the self row and 0x009F02C0 ported onto engine/CCodeSectionManager.h (FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC)	dereg (1 of 3 binders done)
+0099bdb0	?SetSubstring@CWideString@@... (stand-in)	?GetSubString@CWideString@@QBE?AV1@KK@Z	already queued land1011m; method note in runs/substr/README.md	-

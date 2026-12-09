@@ -1,0 +1,6 @@
+address	symbol	reason	notes
+009c0e50	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z (run vsync)	land_check pre holds on T3 nf297 (unit 0x009BF7E0)	RN73-1 answered (a): lands with the line set aside and restored
+0070a570	-	not started (context budget)	unchanged from DEF72
+00638540	-	RN71-2	unchanged, not worked
+00561980 005621b0	-	RN71-3	unchanged, not worked
+0055f710	-	RN71-1 (b), B row	unchanged, not worked
