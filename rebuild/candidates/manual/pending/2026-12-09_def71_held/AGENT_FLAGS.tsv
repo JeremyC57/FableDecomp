@@ -1,0 +1,8 @@
+id	address	flag
+F-DEF71-1	004a9b50 004a9b70 004bb990 00566150 009c1e70	five more landed rows carry the generated self @OnDie@4 (the stand-in 0x0041BD80 had before run ctex); not examined
+F-DEF71-2	0083fb20	reloc_bindings.tsv holds the line ?SetConnectionDetails@LHHttp2@... 0083fb20 0055f710 twice (worktree and main)
+F-DEF71-3	0042913a	the old row comment says "family len38 x8": the other seven ShareData bodies of that family may carry propagated labels too (0x0042913A was labelled CCountedPointer<NUISystem::CAction>)
+F-DEF71-4	engine/LHHttp2.h	the comment `SetConnectionDetails // 0x0083FB20` in the _SCOREBOARD block is stale after run lhopen (the declaration is still used by B's 0x0055F710)
+F-DEF71-5	009ca950	element type NGameText::CDataBankEntry rests on the caller only (no PDB names the instance; 40 byte-identical bodies)
+F-DEF71-6	0080f270 0042913a 0041bd80 005669c0 and all other runs	tests unchanged; several model the old bodies or only print PASS (as F-DEF70-14)
+F-DEF71-7	009e6530	three different spellings are bound at this address (??MSymbolString@@QBE_NABU0@@Z, ?FastCompare@CCharString@@QBE_NABV1@@Z, ??MCCharString@@QBE_NABV0@@Z)

@@ -1,0 +1,3 @@
+id	rows	what	cost
+D-NFB28-1	0x00C73340	slot 19 of ??_7CSalOpenAL2DVoice (0x012B8D48) keeps its stand-in self ?GetSampleData@CAudioDeviceOpenAL; SDK-equal to ?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z (62 bytes, 0 differences)	closed by run oal2d_gb (stacks on oal23)
+D-NFB28-2	0x00C54F30 / 0x00C54EA0 (mix3d)	stand-in callee spellings kept: g_pAudioMaster, g_pEAXManager, CVolumeScaler::Ramp / Scale; row-local mix-buffer model	ends with F-NFB28-3 (the 0x0143BC2C / mixer-kernel cut)

@@ -1,0 +1,4 @@
+address	landed	proposed	evidence	run
+00638540	?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z	?Init@CThingMapManager@NThingMap@@QAEXAAVCWorld@@J@Z	Ego_r.pdb 0x00679180 + FableWin.pdb 0x0221F420; held (RN71-2)	-
+0041a5b0	?GetSaveDir@@YI?AVCWideString@@XZ (binders 00561980, 005621b0)	?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	Ego_r.pdb 0x0042BE10 + FableWin.pdb 0x01913780; llvm-nm of both HEAD objects shows the stand-in reference; held (RN71-3)	sbdir (1 of 3 binders done)
+0083fb20	?SetConnectionDetails@LHHttp2@LHNetworkLib@@... as bound by B row 0055f710	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	both PDBs + link order (runs/lhopen/README.md); B's row, left to B (RN71-1 b)	lhopen (self done)

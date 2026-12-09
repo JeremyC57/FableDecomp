@@ -1,0 +1,10 @@
+address	debt
+007c5080	T3 acctB_b13b1 pick-any half, not started: B's 0x007C5110 emits list<CIntelligentPointer<CThingCreatureBase>>::push_back from stlport/fable_containers.h, NEQ by register choice. Next step: header-port this owner row (form of the landed 0x006604EB: FABLE_RETAIL_STLP_LIST + CIntelligentPointer.h, try FABLE_RETAIL_CINTELLIGENTPOINTER_COPY) to find the opt-in set that reproduces the 73 retail bytes; B then adopts it
+009e6530	T3 acctB_b13b1, not started: the header inline CCharString::operator< emitted by B's 0x00A2F740 differs from the landed owner; also T3 nf382 (joint unit with the ??MCCharString binders); the address carries three spellings in the table (??MSymbolString, FastCompare, ??MCCharString)
+00c25860 004c3090	T3 acctB_b13a2, not started: C3DVector::Cross and the CEnginePrimitiveLine ctor copies emitted by B's 0x00875FB0 differ from the owners; the fix is on the B row's opt-in set or a new header opt-in proved on the owner rows
+0070a570	scope 4, not started (unchanged from DEF70's DEBT line: 382-line row, row-local namespace std, 7 table lines)
+0091d930 0093d580	scope 4, not started: class models still row-local (engine/CAIStateGroup_EnemyCreatureBase.h needs an add-only opt-in declaring IsInRangeOfHiddenPosition)
+0080f270	parameter port done (run nymph); the class models are still row-local (13 SHARED_HEADER_AVAILABLE warnings; CPositionVector remains as the CCardinalSpline::ControlPoints model)
+0055e850 0055ea80	still declare NResourceDirectoryNames::GetScoreboardImageCacheDir row-locally (row-local CWideString); the shared declaration exists since run sbdir
+00840070 00563410	LHHttp2 models still row-local (HEADER_POLICY as at HEAD)
+queue	scope 5: no NAME_FIXES_QUEUE line after the PRIORITY blocks was started. B queue lines not taken because the rows are B's or NFB28's: 0x008411D0, 0x009C8C00, 0x00C6E8F0, 0x00C6E8B0, 0x00C6DBA0, 0x00C6DB60; also not looked at: the local-model caller 0x0084A720 B mentions

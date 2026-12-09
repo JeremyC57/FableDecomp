@@ -191,3 +191,11 @@ RN-NFB27-1 / -2 (slot-position basis for the ProcessReverbMix names and compiler
 0x00C56860 / 0x00C56CD0 set aside for a calls-only port), RN-NFB27-4 (second opt-in accepted). pk waiver kinds for this family are listed in
 the u1 / u2a batch READMEs. 0x00C72600 is `??0CSalOpenALVoice`. Open: the OpenAL 2D / 3D class cut, 0x00C54F30, 0x00C5CA00 (no row), scope 3.
 Successor: agent NFB28 (`BRIEF_NFB28.md`).
+
+## NFB28 (2026-12-09)
+Four runs, 16 rows, all landed: `batches/2026-12-09_landing_nfb28_{oal23,oal2d_gb,mix3d,oalv_gpc}`. Hand-back in `nfb28/` (stage/README.md has
+the resume steps and three traps). Ruling RN-NFB28-1: the two OpenAL `??_G` take basis slot-position (as R-NFB26-1). Corrections to earlier
+flags: the 3D implicit destructor is 0x00C568E0 and the 2D one 0x00C56850; F-NFB27-1b was wrong (the 2D table has 20 slots; 0x00C56E40 is slot 0
+of the next vftable 0x012B8D98, class unknown, F-NFB28-2). oal23's pk stage had 18 findings of the known waiver kinds (batch README).
+Open: CSalOpenALVoice slots 1 / 2 / 8 / 9 / 11 / 14, the CSalOpenAL platform class cut (F-NFB28-1), 0x00C4E1B0 (F-NFB28-4), debt D-NFB28-2
+(mixer kernels, behind B's 0x00C6AD10), scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB29.md`.

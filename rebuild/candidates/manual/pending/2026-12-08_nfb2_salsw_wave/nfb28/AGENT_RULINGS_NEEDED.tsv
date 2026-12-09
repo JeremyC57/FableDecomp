@@ -1,0 +1,2 @@
+id	question	my default
+RN-NFB28-1	basis of ??_GCSalOpenAL2DVoice / ??_GCSalOpenAL3DVoice (0x00C56830 / 0x00C568C0, run oal23): the SDK COMDATs have the same 11 instructions (call target differs: shared ??1CSalOpenALVoice v the class own implicit destructor)	slot-position (SDK 2.10 fork; body differs) as staged (compiler-generated, standing ruling); one-source:gamecoda-sdk if you prefer

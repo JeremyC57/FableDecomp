@@ -1,0 +1,5 @@
+address	symbol	reason	notes
+00638540	?Init@CThingMapManager@NThingMap@@QAEXAAVCWorld@@J@Z (both PDBs)	binder 0x00507C30 is named by T3 def60_bq409	RN71-2: stays held. Plan: new add-only opt-in in engine/CThingMapManager.h declaring Init(CWorld&, long) (the existing _INIT pointer form is not edited), one-word call change in 0x00507C30, self respell, delete the PAVCWorld line
+00561980 005621b0	?GetSaveDir@@YI?AVCWideString@@XZ binders (-> 0041a5b0)	both rows named by T3 nf373 (owner question)	RN71-3: stay held. One-line callee respell each (form of 0x0055EA80 in run sbdir), then delete the table line (witness 00561980 after run sbdir) and pull T3 nf303 0x0041A5B0
+0055f710	binds ?SetConnectionDetails@LHHttp2@... -> 0083fb20	B's row	RN71-1 (b): left to B; after its call becomes Open(host, port) the SetConnectionDetails table line (present twice) can go
+00698840	-	T3 nf300	unchanged from DEF64 .. DEF70; not mine
