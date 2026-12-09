@@ -1,0 +1,18 @@
+# sdkcmp2 (NFB29, 2026-12-09): callee bodies named by the SDK relocations of the SDK-identical voice members; RLEN not needed unless noted
+00c72e00 ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z SalOpenALVoice.obj sdk_len 475 retail_len 475 insns 179/179 structural_diffs 0 layout_only_diffs 4 relocs 17
+00c72c40 ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z SalOpenALVoice.obj sdk_len 186 retail_len 186 insns 71/71 structural_diffs 0 layout_only_diffs 10 relocs 9
+00c72560 ?SourcePause@CSalOpenAL@@QAEXI@Z SalOpenALVoice.obj sdk_len 75 retail_len 75 insns 27/27 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c575f0 ?SourcePlay@CSalOpenAL@@QAEXI@Z SalOpenALVoice.obj sdk_len 75 retail_len 75 insns 27/27 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c4d740 ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z SalOpenAL.obj sdk_len 78 retail_len 78 insns 23/23 structural_diffs 0 layout_only_diffs 5 relocs 3
+00c55fe0 ?ProcessStart@CSalOpenAL@@UAEXXZ SalOpenAL.obj sdk_len 43 retail_len 50 insns 16/17 structural_diffs 1 layout_only_diffs 1 relocs 2
+00c56020 ?ProcessEnd@CSalOpenAL@@UAEXXZ SalOpenAL.obj sdk_len 53 retail_len 60 insns 17/18 structural_diffs 1 layout_only_diffs 2 relocs 2
+00c564f0 ?EAXSet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z SalOpenAL.obj sdk_len 127 retail_len 127 insns 41/41 structural_diffs 0 layout_only_diffs 3 relocs 2
+00c55f60 ?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z SalOpenAL.obj sdk_len 127 retail_len 127 insns 41/41 structural_diffs 0 layout_only_diffs 3 relocs 2
+00c55d70 ?SetHeadroom@CSalOpenAL@@UAEXH@Z SalOpenAL.obj sdk_len 40 retail_len 40 insns 10/10 structural_diffs 0 layout_only_diffs 2 relocs 2
+00c55f00 ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ SalOpenAL.obj sdk_len 27 retail_len 89 insns 9/24 structural_diffs 16 layout_only_diffs 2 relocs 2
+00c56060 ?SetCaps@CSalOpenAL@@UAEXXZ SalOpenAL.obj sdk_len 48 retail_len 90 insns 9/27 structural_diffs 18 layout_only_diffs 0 relocs 6
+00c56490 ?Release@CSalOpenAL@@UAEXXZ SalOpenAL.obj sdk_len 11 retail_len 22 insns 2/7 structural_diffs 6 layout_only_diffs 0 relocs 1
+00c56a40 ?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z SalOpenAL.obj sdk_len 367 retail_len 739 insns 112/222 structural_diffs 156 layout_only_diffs 23 relocs 18
+00c55cd0 ??0CSalOpenAL@@QAE@XZ SalOpenAL.obj sdk_len 91 retail_len 147 insns 28/41 structural_diffs 15 layout_only_diffs 5 relocs 3
+00c56370 ??1CSalOpenAL@@UAE@XZ SalOpenAL.obj sdk_len 114 retail_len 175 insns 32/47 structural_diffs 16 layout_only_diffs 7 relocs 7
+00c565d0 ??_GCSalOpenAL@@UAEPAXI@Z SalOpenAL.obj sdk_len 30 retail_len 30 insns 11/11 structural_diffs 0 layout_only_diffs 0 relocs 2

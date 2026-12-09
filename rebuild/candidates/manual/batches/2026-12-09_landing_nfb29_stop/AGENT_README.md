@@ -16,6 +16,10 @@ references to 0x00C727B0 are slot 11 of the three OpenAL voice vftables, the Sto
 (R-NFB23-1). No table line names the old self at this address (reloc_bindings and self_symbols grepped by symbol and by address), and no
 landed row calls it (virtual only): nothing to delete, so no census.
 
-Closing proof: the cut is the row alone. The landed vftable emitters (0x00C72600, 0x00C56860, 0x00C56CD0) already define
-FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES, so their objects already name this symbol in slot 11; this run gives it its address.
+Closing proof: the cut is the row alone. The landed vftable emitter 0x00C72600 defines FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES and its
+object names this symbol undefined (evidence/EMITTER_00c72600_nm.txt); the slot itself is shown in evidence/EMITTER_VFTABLE_SLOTS.txt.
 Inferred, not proven: the name itself (one source, the SDK). Gates: evidence/GATES.txt.
+
+Slot proof (added after the first hand-back message): evidence/EMITTER_VFTABLE_SLOTS.txt. The three landed vftable emitters (0x00C72600,
+0x00C56860, 0x00C56CD0) were recompiled from HEAD; in each table the relocation in this row's slot names the new symbol and the retail entry
+of that slot is this row.

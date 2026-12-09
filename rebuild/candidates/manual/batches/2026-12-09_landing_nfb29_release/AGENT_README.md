@@ -16,9 +16,13 @@ Evidence (verified): retail references to 0x00C72620 are slot 2 of the three Ope
 landed vftable emitter 0x00C72600 (??_7CSalOpenALVoice, on the fork's slot order) already names `?Release@CSalOpenALVoice@@UAEXXZ` undefined in that slot
 (evidence/EMITTER_00c72600_nm.txt): the header's override set fixes the name once the class is CSalOpenALVoice. SDK 2.10
 SalOpenALVoice.obj defines the same symbol, but its body is **not** retail's (232 v 385 bytes, 82 v 124 instructions, 67 structural differences; evidence/SDKCMP.txt), so the basis is
-`slot-position (SDK 2.10 fork; body differs)` (R-NFB26-1), not one-source:gamecoda-sdk. The old self is named only by its own
-self_symbols / descriptive_names lines; no reloc_bindings line targets 0x00C72620 and no landed row calls it (virtual only): nothing to
+`slot-position (SDK 2.10 fork; body differs)` (R-NFB26-1), not one-source:gamecoda-sdk. The old self is named only by its
+descriptive_names line (self_symbols.tsv has no line for this address today); no reloc_bindings line targets 0x00C72620 and no landed row calls it (virtual only): nothing to
 delete, so no census.
 
 EXPECTED_MOVES is empty: the tracker reads agree_descriptive before and after. Inferred, not proven: the name (slot position in a
 table whose class is itself SDK-named). Gates: evidence/GATES.txt.
+
+Slot proof (added after the first hand-back message): evidence/EMITTER_VFTABLE_SLOTS.txt. The three landed vftable emitters (0x00C72600,
+0x00C56860, 0x00C56CD0) were recompiled from HEAD; in each table the relocation in this row's slot names the new symbol and the retail entry
+of that slot is this row.

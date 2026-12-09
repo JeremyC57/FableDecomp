@@ -199,3 +199,12 @@ flags: the 3D implicit destructor is 0x00C568E0 and the 2D one 0x00C56850; F-NFB
 of the next vftable 0x012B8D98, class unknown, F-NFB28-2). oal23's pk stage had 18 findings of the known waiver kinds (batch README).
 Open: CSalOpenALVoice slots 1 / 2 / 8 / 9 / 11 / 14, the CSalOpenAL platform class cut (F-NFB28-1), 0x00C4E1B0 (F-NFB28-4), debt D-NFB28-2
 (mixer kernels, behind B's 0x00C6AD10), scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB29.md`.
+
+## NFB29 (2026-12-09)
+Six one-row runs, all landed: `batches/2026-12-09_landing_nfb29_{stop,spc,pq,create,release,update}` (every open A slot of `??_7CSalOpenALVoice`
+0x012BEE40). Hand-back in `nfb29/`. Ruling RN-NFB29-1 (coordinator): a body that is the SDK's instruction sequence once the compare is bounded
+to the row length takes basis `one-source:gamecoda-sdk`; Update keeps that basis. NFB28's "Update body differs" was a tool artefact (the compare
+ran past the unpadded row end), so earlier `body differs` verdicts on unpadded rows need an audit (F-NFB29-1; first scope of BRIEF_NFB30).
+The agent's corrected run READMEs and the three-emitter slot proof were copied into the batch records after landing.
+Open: debts D-NFB29-1 (0x00C72E00 / 0x00C72C40 through row-local binders) and D-NFB29-2 (row-local platform model), the CSalOpenAL platform
+class cut, 0x012B8D98, 0x00C4E1B0, scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB30.md`.

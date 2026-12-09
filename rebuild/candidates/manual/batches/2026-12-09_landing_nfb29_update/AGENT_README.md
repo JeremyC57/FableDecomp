@@ -30,3 +30,7 @@ The old self is named only by its own self_symbols / descriptive_names lines; no
 row calls it (virtual only): nothing to delete, so no census. Closing proof: the cut is the row alone; the landed vftable emitter
 0x00C72600 already names the new symbol undefined (evidence/EMITTER_00c72600_nm.txt). EXPECTED_MOVES is empty: agree_descriptive before
 and after. Inferred, not proven: the name (one source, the SDK). Gates: evidence/GATES.txt.
+
+Slot proof (added after the first hand-back message): evidence/EMITTER_VFTABLE_SLOTS.txt. The three landed vftable emitters (0x00C72600,
+0x00C56860, 0x00C56CD0) were recompiled from HEAD; in each table the relocation in this row's slot names the new symbol and the retail entry
+of that slot is this row.

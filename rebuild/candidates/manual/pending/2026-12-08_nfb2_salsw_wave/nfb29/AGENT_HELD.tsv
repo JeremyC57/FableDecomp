@@ -1,0 +1,6 @@
+address	state	why	resume
+scope 2: 0x012B8C18 platform class cut (ctor 0x00C55CD0, dtor 0x00C56370, slots 0-3 / 6-11)	not started	about 12 rows plus layout opt-ins on engine/CSalOpenAL.h (B's header; opaque entry-point members, sandbox-root regrades only); too large for the context left after scope 1. Not held by any gate	stage/README.md step 1; SDK compare of every slot body is done (stage/evidence/SDKCMP_platform_and_callees.txt)
+0x012B8D98 / 0x00C56E40 / 0x00C56D60 (F-NFB28-2)	not started	class lead found, not proven: the SDK's ?CreateReverb@CSalOpenAL (slot 6, retail 0x00C55F00) constructs CSalOpenALReverb, so 0x012B8D98 is probably ??_7CSalOpenALReverb@@6B@ and 0x00C56D60 its ctor; retail's CreateReverb body differs from the SDK's (27 v 89 bytes), so this needs the store sites 0x00C56D3A / 0x00C56D62 and the reverb table's slots compared first	stage/README.md step 2
+0x00C4E1B0 (F-NFB28-4)	not started	scope 3 of the brief; no work done	stage/README.md step 4
+scope 4: F-NFB25-2 (0x00C33110), F-NFB24-7, F-NFB24-1	not started	no work done	stage/README.md step 5
+0x00C72D00	not mine	slot 3 (SetBuffer); B's unmatched row	B

@@ -1,0 +1,31 @@
+# NFB29: vftable relocations of the landed emitter objects (VC7.1, HEAD sources), slot = (reloc offset - offset of ??_7 in its section) / 4, against the retail table entries
+00c72600 ??_7CSalOpenALVoice@@6B@ slot  0 retail[012bee40]=00c72910 obj=??_ECSalOpenALVoice@@UAEPAXI@Z
+00c72600 ??_7CSalOpenALVoice@@6B@ slot  1 retail[012bee44]=00c72930 obj=?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z  <-- run row, OK
+00c72600 ??_7CSalOpenALVoice@@6B@ slot  2 retail[012bee48]=00c72620 obj=?Release@CSalOpenALVoice@@UAEXXZ  <-- run row, OK
+00c72600 ??_7CSalOpenALVoice@@6B@ slot  3 retail[012bee4c]=00c72d00 obj=?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+00c72600 ??_7CSalOpenALVoice@@6B@ slot  8 retail[012bee60]=00c72fe0 obj=?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z  <-- run row, OK
+00c72600 ??_7CSalOpenALVoice@@6B@ slot  9 retail[012bee64]=00c73050 obj=?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z  <-- run row, OK
+00c72600 ??_7CSalOpenALVoice@@6B@ slot 11 retail[012bee6c]=00c727b0 obj=?Stop@CSalOpenALVoice@@UAE_N_J@Z  <-- run row, OK
+00c72600 ??_7CSalOpenALVoice@@6B@ slot 13 retail[012bee74]=00c71e00 obj=?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
+00c72600 ??_7CSalOpenALVoice@@6B@ slot 14 retail[012bee78]=00c72800 obj=?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z  <-- run row, OK
+00c72600 ??_7CSalOpenALVoice@@6B@ ALL SIX RUN SLOTS OK
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ slot  0 retail[012b8cc8]=00c568c0 obj=??_ECSalOpenAL3DVoice@@UAEPAXI@Z
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ slot  1 retail[012b8ccc]=00c72930 obj=?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z  <-- run row, OK
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ slot  2 retail[012b8cd0]=00c72620 obj=?Release@CSalOpenALVoice@@UAEXXZ  <-- run row, OK
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ slot  3 retail[012b8cd4]=00c72d00 obj=?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ slot  8 retail[012b8ce8]=00c72fe0 obj=?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z  <-- run row, OK
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ slot  9 retail[012b8cec]=00c73050 obj=?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z  <-- run row, OK
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ slot 11 retail[012b8cf4]=00c727b0 obj=?Stop@CSalOpenALVoice@@UAE_N_J@Z  <-- run row, OK
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ slot 13 retail[012b8cfc]=00c71e00 obj=?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ slot 14 retail[012b8d00]=00c72800 obj=?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z  <-- run row, OK
+00c56860 ??_7CSalOpenAL3DVoice@@6B@ ALL SIX RUN SLOTS OK
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ slot  0 retail[012b8d48]=00c56830 obj=??_ECSalOpenAL2DVoice@@UAEPAXI@Z
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ slot  1 retail[012b8d4c]=00c72930 obj=?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z  <-- run row, OK
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ slot  2 retail[012b8d50]=00c72620 obj=?Release@CSalOpenALVoice@@UAEXXZ  <-- run row, OK
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ slot  3 retail[012b8d54]=00c72d00 obj=?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ slot  8 retail[012b8d68]=00c72fe0 obj=?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z  <-- run row, OK
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ slot  9 retail[012b8d6c]=00c73050 obj=?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z  <-- run row, OK
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ slot 11 retail[012b8d74]=00c727b0 obj=?Stop@CSalOpenALVoice@@UAE_N_J@Z  <-- run row, OK
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ slot 13 retail[012b8d7c]=00c71e00 obj=?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ slot 14 retail[012b8d80]=00c72800 obj=?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z  <-- run row, OK
+00c56cd0 ??_7CSalOpenAL2DVoice@@6B@ ALL SIX RUN SLOTS OK
