@@ -1,0 +1,5 @@
+006381a0	split_unknown	agree_pdb
+00638310	split_fixable	agree_pdb
+00638340	agree_unverified	agree_pdb
+006387f0	split_unknown	agree_std
+0085d370	split_unknown	agree_pdb

@@ -1,0 +1,6 @@
+address	from	to	why
+006381a0	split_unknown	agree_pdb	self respelt to the Ego_r / FableWin name; its binder 0x00638310 respelt with it
+00638310	split_fixable	agree_pdb	self respelt to the Ego_r / FableWin name (T3 nf378); the other binder 0x006C2170 already spells it
+00638340	agree_unverified	agree_pdb	self respelt to the Ego_r / FableWin name; both landed binders (0x004FEDE0, 0x004FEEC0) respelt with it
+006387f0	split_unknown	agree_std	self respelt from the generated long* stand-in to the STLport __find instance; the made-up binder line of 0x00638340 deleted
+0085d370	split_unknown	agree_pdb	self respelt to the Ego_r / FableWin name; the global-namespace binder line of 0x006381A0 deleted

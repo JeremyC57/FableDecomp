@@ -1,0 +1,31 @@
+# ppid: the 23 landed sources / tests that (transitively) include engine/CThingMapManager.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/43/CDisplayEngine_DoRender_00435530.cpp
+same rebuild/src/compiled/00/49/CThingSearchTools_GetAllThingMapsInArea_0049c6f0.cpp
+same rebuild/src/compiled/00/50/CWorldMap_LoadFromFile_00507c30.cpp
+same rebuild/src/compiled/00/63/CTCLook_IsTurningBody_00638180.cpp
+same rebuild/src/compiled/00/63/CThingMapManager_AddGameMap_00638310.cpp
+same rebuild/src/compiled/00/63/NThingMapCThingMapManager_Clear_006380c0.cpp
+same rebuild/src/compiled/00/63/NThingMapCThingMapManager_DebugDraw_00637c80.cpp
+same rebuild/src/compiled/00/63/NThingMapCThingMapManager_DestroyMapwhoNode_00637a10.cpp
+same rebuild/src/compiled/00/63/NThingMapCThingMapManager_IsToBePlacedInMapwho_00637f40.cpp
+same rebuild/src/compiled/00/63/NThingMapCThingMapManager_PlaceThing_00637fc0.cpp
+same rebuild/src/compiled/00/6c/CLevelLoaderCObject_Load_006c2170.cpp
+same rebuild/src/compiled/00/71/CTCMapwho_CTCMapwho_0071a790.cpp
+same rebuild/src/compiled/00/71/CTCMapwho_CTCMapwho_0071a810.cpp
+same rebuild/src/compiled/00/71/CTCMapwho_MoveInMapwho_0071a750.cpp
+same rebuild/src/compiled/00/71/CTCMapwho_OnDie_0071a7c0.cpp
+same rebuild/src/compiled/00/71/CTCMapwho_PlaceInMapwho_0071a710.cpp
+same rebuild/src/compiled/00/71/CTCMapwho_RemoveFromMapwho_0071a730.cpp
+same rebuild/tests/00/43/CDisplayEngine_DoRender_00435530_test.cpp
+same rebuild/tests/00/63/NThingMapCThingMapManager_Clear_006380c0_test.cpp
+same rebuild/tests/00/63/NThingMapCThingMapManager_PlaceThing_00637fc0_test.cpp
+same rebuild/tests/00/71/CTCMapwho_MoveInMapwho_0071a750_test.cpp
+same rebuild/tests/00/71/CTCMapwho_PlaceInMapwho_0071a710_test.cpp
+same rebuild/tests/00/71/CTCMapwho_RemoveFromMapwho_0071a730_test.cpp
+control DIFF 004fede0.cpp
+control DIFF 004feec0.cpp
+control DIFF 006381a0.cpp
+control DIFF 00638310.cpp
+control DIFF 00638340.cpp
+control same 006387f0.cpp
+control same 0085d370.cpp

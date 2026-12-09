@@ -1,0 +1,12 @@
+# leaf ?UnloadRegion@CWorldMap@@IAEXJ_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CIteratorTag@@QAE@XZ
+EQ	EQ	0050e540	a,b	strong	112	112	y	y	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Erase@CLongArray@@QAEPAJPAJ@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@UCMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@J@@QAEAAJI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@UCMapInfo@@@@QAEAAUCMapInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@UCRegion@@@@QAEAAUCRegion@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

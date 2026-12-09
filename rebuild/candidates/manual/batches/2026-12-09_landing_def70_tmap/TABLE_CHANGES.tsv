@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?AddThingMap@CThingMapManager_Methods@@QAEXJPAUCGameMapRecord@@@Z	006381a0	00638310	the made-up binder spelling (derived stand-in class, made-up parameter type); row 0x00638310 now calls AddGameMapWithArea (T3 nf378)
+add	?AddGameMapWithArea@CThingMapManager@NThingMap@@IAEXJABVC2DBoxI@@@Z	006381a0	00638310	the Ego_r / FableWin spelling (the new self of 0x006381A0), witnessed by row 0x00638310
+delete	?RemoveGameMap@CThingMapManager@@QAEXJ@Z	00638340	004fede0	the global-namespace binder spelling; rows 0x004FEDE0 and 0x004FEEC0 (the only landed binders) now reference the NThingMap spelling
+add	?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z	00638340	004fede0	the Ego_r / FableWin spelling (the new self of 0x00638340), witnessed by row 0x004FEDE0 (0x004FEEC0 binds the same pair)
+delete	??$_M_insert_overflow@U__true_type@@@CThingMapInfoPtrVector@@QAEXPAPAUCThingMapInfo@@ABQAU1@ABU__true_type@@K_N@Z	00639090	006381a0	the made-up row-local vector spelling; row 0x006381A0 now references the STLport spelling
+add	?_M_insert_overflow@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@IAEXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@ABQAV345@ABU__true_type@2@I_N@Z	00639090	006381a0	the STLport spelling at 0x00639090 (the landed row there carries it as its Leaf prefix; no self line), witnessed by row 0x006381A0
+delete	??0CThingMap@@QAE@PAUCThingMapManager@@ABVC2DBoxI@@@Z	0085d370	006381a0	the global-namespace binder spelling; row 0x006381A0 now references the Ego_r / FableWin spelling
+add	??0CThingMap@NThingMap@@QAE@AAVCThingMapManager@1@ABVC2DBoxI@@@Z	0085d370	006381a0	the Ego_r / FableWin spelling (the new self of 0x0085D370), witnessed by row 0x006381A0
+delete	?__find@@YIPAPAUCThingMapInfo@@PAPAU1@0ABQAU1@ABU__true_type@@@Z	006387f0	00638340	the made-up same-TU stand-in spelling; row 0x00638340 now references the STLport spelling
+add	??$__find@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YIPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@0ABQAV123@ABUrandom_access_iterator_tag@0@@Z	006387f0	00638340	the STLport spelling (the new self of 0x006387F0), witnessed by row 0x00638340

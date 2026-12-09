@@ -1,0 +1,5 @@
+# bdiff.py (byte compare of a COFF function v retail Fable.exe, relocation sites masked) on the run's new objects
+row 006381a0 copy of ?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z v retail 0x00638180 (27 bytes): ours 27 bytes (section tail) retail 27; EQ 0 differing bytes; first at []
+row 00638340 copy of ?SetGameMapInactive@CThingMapManager@NThingMap@@IAEXJ@Z v retail 0x00638300 (16 bytes): ours 16 bytes (section tail) retail 16; EQ 0 differing bytes; first at []
+row 00638340 copy of ??$__find@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YIPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@0ABQAV123@ABUrandom_access_iterator_tag@0@@Z v retail 0x006387f0 (112 bytes): ours 112 bytes (section tail) retail 112; EQ 0 differing bytes; first at []
+row 006381a0 copy of ?_M_insert_overflow@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@IAEXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@ABQAV345@ABU__true_type@2@I_N@Z v retail 0x00639090 (216 bytes): ours 216 bytes (section tail) retail 216; EQ 0 differing bytes; first at []

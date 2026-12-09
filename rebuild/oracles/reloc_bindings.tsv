@@ -1544,7 +1544,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?Insert@CRetailVector_elem124@@QAEXPAUSElement124@@KABU2@@Z	00632ff0	00632f10
 ?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@QAEXPAUCThingMapCell@@PAUCMapwhoNode@@@Z	00637980	00637a10
 ?GetMemoryFootprint@CThingMapCalls@@QAEJXZ	0085cfe0	00637ae0
-?AddThingMap@CThingMapManager_Methods@@QAEXJPAUCGameMapRecord@@@Z	006381a0	00638310
 ?InsertN@CRetailVector_00639730@@QAEXPAJKABJ@Z	006392b0	00639730
 ??_7CTCRegionDisplay@@6B@	0125a0ec	006398b0
 ?ResetCurrentView@CDisplayViewManager@@QAEXPAUCViewBase@@@Z	006400b0	00640050
@@ -6303,7 +6302,6 @@ __imp__SleepEx@8	0143fddc	0098f1e0
 ?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	0050e540	004fede0
 ?IsNavigationMapLoaded@CNavigatorManager@@QBE_NJ@Z	00a14e80	004fede0
 ?OnLevelUnload@CThingManager@@QAEXJ_N@Z	00525d90	004fede0
-?RemoveGameMap@CThingMapManager@@QAEXJ@Z	00638340	004fede0
 ?SetMapAsUnloaded@CEngineManager@@QAEXJ@Z	00640430	004fede0
 ?RemoveNavigationMap@CNavigatorManager@@QAEXJ@Z	00a155d0	004fede0
 ?GetScarStrength@CWound@CTCWound@@QBEMXZ	00757340	00757570
@@ -7404,7 +7402,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ??4CSurfaceList@@QAEAAU0@ABU0@@Z	006cade0	00becba0
 ?LowerBound@CCompositeSurfaceMap@@QAEPAUCSurfacePair@@ABJ@Z	00bed2a0	00becba0
 ?reserve@CCompositeSurfaceMap@@QAEXK@Z	00beeb80	00becba0
-??$_M_insert_overflow@U__true_type@@@CThingMapInfoPtrVector@@QAEXPAPAUCThingMapInfo@@ABQAU1@ABU__true_type@@K_N@Z	00639090	006381a0
 ?clear@?$CSTLList@UCActiveQuestEntry@@@@QAEXXZ	004b9da0	004b4770
 ?clear@?$CSTLList@UCBoast@@@@QAEXXZ	004b8c00	004b4770
 ?clear@?$CSTLList@UCObjective@@@@QAEXXZ	004b8c50	004b4770
@@ -7428,7 +7425,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?CalcShuffleOperations@CRangeCompressor@@AAEJKPAK0@Z	00f39e50	00f39ed0
 ?g_RangeDecompressBytes@@3KA	0143e978	00f39ed0
 ?g_RangeDecompressTime@@3NA	0143e970	00f39ed0
-?__find@@YIPAPAUCThingMapInfo@@PAPAU1@0ABQAU1@ABU__true_type@@@Z	006387f0	00638340
 ??0CSBAgents@@QAE@H@Z	00c1b950	00c094a0
 ??0CSBDefaultAgents@@QAE@H@Z	00c1ac40	00c094a0
 ??0CSteeringList@@QAE@XZ	00c0a6d0	00c094a0
@@ -13113,7 +13109,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	00633f10
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00633f10
 ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z	00637da0	00637e70
-??0CThingMap@@QAE@PAUCThingMapManager@@ABVC2DBoxI@@@Z	0085d370	006381a0
 ?GetWaterSizeZOffsetAt@CMap@@QBEMABVC3DVector@@@Z	0081fec0	0063a420
 ?GetGroundSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	00820080	0063a660
 ?GetSoundAt@CMap@@QBEJABVC2DCoordI@@@Z	0081f590	0063a6e0
@@ -42215,3 +42210,8 @@ _$E5	0122ae50	01224c00
 ?Release@CSalSwBaseVoice@@UAEXXZ	00c5a1f0	00c3f490
 ??1CSalSwBaseVoice@@UAE@XZ	00c3f490	00c55130
 ??_7CSalSw3DVoice@@6B@	012b8ae0	00c55130
+?AddGameMapWithArea@CThingMapManager@NThingMap@@IAEXJABVC2DBoxI@@@Z	006381a0	00638310
+?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z	00638340	004fede0
+?_M_insert_overflow@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@IAEXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@ABQAV345@ABU__true_type@2@I_N@Z	00639090	006381a0
+??0CThingMap@NThingMap@@QAE@AAVCThingMapManager@1@ABVC2DBoxI@@@Z	0085d370	006381a0
+??$__find@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YIPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@0ABQAV123@ABUrandom_access_iterator_tag@0@@Z	006387f0	00638340

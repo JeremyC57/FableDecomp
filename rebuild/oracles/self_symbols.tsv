@@ -6736,11 +6736,11 @@ address	symbol	status	leaf_given
 00637f40	?IsToBePlacedInMapwho@CThingMapManager@NThingMap@@QBE_NABUCTCMapwho@2@ABVC3DVector@@@Z	RELOCATION_MATCH	?IsToBePlacedInMapwho@
 006380c0	?Clear@CThingMapManagerClearView@NThingMap@@QAEXXZ	RELOCATION_MATCH	Clear
 00638180	?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z	RELOCATION_MATCH	?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z
-006381a0	?AddGameMapWithArea@CThingMapManager@@QAEXJABVC2DBoxI@@@Z	RELOCATION_MATCH	?AddGameMapWithArea@CThingMapManager
-00638310	?AddGameMap@CThingMapManager_Methods@@QAEXJ@Z	RELOCATION_MATCH	AddGameMap
-00638340	?RemoveGameMap@CThingMapManager@@QAEXJ@Z	RELOCATION_MATCH	?RemoveGameMap@CThingMapManager
+006381a0	?AddGameMapWithArea@CThingMapManager@NThingMap@@IAEXJABVC2DBoxI@@@Z	RELOCATION_MATCH	?AddGameMapWithArea@CThingMapManager@NThingMap@@IAEXJABVC2DBoxI@@@Z
+00638310	?AddGameMap@CThingMapManager@NThingMap@@QAEXJ@Z	RELOCATION_MATCH	?AddGameMap@CThingMapManager@NThingMap@@QAEXJ@Z
+00638340	?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z	RELOCATION_MATCH	?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z
 00638540	?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z	RELOCATION_MATCH	?Init@CThingMapManager
-006387f0	?Find_006387f0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_006387f0
+006387f0	??$__find@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YIPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@0ABQAV123@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YIPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@0ABQAV123@ABUrandom_access_iterator_tag@0@@Z
 00638d70	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z
 00638e50	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00639050	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	MATCH	erase
@@ -12859,7 +12859,7 @@ address	symbol	status	leaf_given
 0085caf0	?LEASetDisplayMode@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	LEASetDisplayMode
 0085cec0	?Clear@CThingMap@NThingMap@@QAEXXZ	RELOCATION_MATCH	Clear
 0085cfe0	?GetMemoryFootprint@CThingMap@NThingMap@@QBEJXZ	RELOCATION_MATCH	GetMemoryFootprint
-0085d370	??0CThingMap@NThingMap@@QAE@PAVCThingMapManager@1@ABUC2DBoxI@1@@Z	RELOCATION_MATCH	??0CThingMap
+0085d370	??0CThingMap@NThingMap@@QAE@AAVCThingMapManager@1@ABVC2DBoxI@@@Z	RELOCATION_MATCH	??0CThingMap@NThingMap@@QAE@AAVCThingMapManager@1@ABVC2DBoxI@@@Z
 0085d680	??$fill@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z	MATCH	??$fill@
 0085d7a0	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@
 0085d870	?CopyBackward_SElement20_0085d870@@YIPAUSElement20@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	CopyBackward_SElement20_0085d870

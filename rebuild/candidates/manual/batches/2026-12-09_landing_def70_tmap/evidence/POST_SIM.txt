@@ -1,0 +1,46 @@
+# land_check post pk checks simulated on run tmap's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+006381a0 leaf-line OK
+006381a0 note gained NOADDR reach n ??0__true_type@std@@QAE@XZ
+006381a0 note gained NOADDR reach n ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+006381a0 note gained NOADDR reach n ?begin@?$vector@VCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@VCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEPAVCThingMapInfo@CThingMapManager@NThingMap@@XZ
+006381a0 note gained NOADDR reach n ??$_Construct@PAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YAXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@ABQAV123@@Z
+006381a0 note gained NOADDR reach n ?size@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QBEIXZ
+006381a0 note gained NOADDR reach n ?_M_set@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@IAEXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@00@Z
+006381a0 note gained NOADDR reach n ?allocate@?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@QAEPAPAVCThingMapInfo@CThingMapManager@NThingMap@@IPBX@Z
+006381a0 note gained NOADDR reach n ?deallocate@?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@QAEXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@I@Z
+006381a0 note gained NOADDR reach n ??$max@I@std@@YAABIABI0@Z
+006381a0 note gained NOADDR reach n ??$fill_n@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@IPAV123@@std@@YAPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@IABQAV123@@Z
+006381a0 note gained NOADDR reach n ??$__destroy_aux@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@YAXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@0ABU__true_type@0@@Z
+006381a0 note gained NOADDR reach n ??A?$CArray@VCThingMapInfo@CThingMapManager@NThingMap@@@@QAEAAVCThingMapInfo@CThingMapManager@NThingMap@@I@Z
+006381a0 note gained NOADDR reach n ??$__destroy@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YAXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@00@Z
+006381a0 note gained NOADDR reach n ??$_Destroy@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@YAXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@0@Z
+006381a0 note gained NOADDR reach n ?_M_clear@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@IAEXXZ
+006381a0 note gained NOADDR reach n ?push_back@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEXABQAVCThingMapInfo@CThingMapManager@NThingMap@@@Z
+00638340 leaf-line OK
+00638340 note gained NOADDR reach n ??0__true_type@std@@QAE@XZ
+00638340 note gained NOADDR reach n ??0forward_iterator_tag@std@@QAE@XZ
+00638340 note gained NOADDR reach n ??0bidirectional_iterator_tag@std@@QAE@XZ
+00638340 note gained NOADDR reach n ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+00638340 note gained NOADDR reach n ?begin@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEPAPAVCThingMapInfo@CThingMapManager@NThingMap@@XZ
+00638340 note gained NOADDR reach n ?end@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEPAPAVCThingMapInfo@CThingMapManager@NThingMap@@XZ
+00638340 note gained NOADDR reach n ?begin@?$vector@VCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@VCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEPAVCThingMapInfo@CThingMapManager@NThingMap@@XZ
+00638340 note gained NOADDR reach n ?begin@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QBEPBVCMapInfo@@XZ
+00638340 note gained NOADDR reach n ??$__copy_ptrs@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@@std@@YAPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@00ABU__true_type@0@@Z
+00638340 note gained NOADDR reach n ??$_Destroy@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@YAXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@@Z
+00638340 note gained NOADDR reach n ??0random_access_iterator_tag@std@@QAE@XZ
+00638340 note gained NOADDR reach n ??A?$CArray@VCThingMapInfo@CThingMapManager@NThingMap@@@@QAEAAVCThingMapInfo@CThingMapManager@NThingMap@@I@Z
+00638340 note gained NOADDR reach n ?erase@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV345@@Z
+00638340 note gained NOADDR reach n ??A?$CArray@VCMapInfo@@@@QBEABVCMapInfo@@I@Z
+00638340 note gained NOADDR reach n ??$find@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YAPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@0ABQAV123@@Z
+00638340 note gained NOADDR reach n ?GetMapBox@CWorldMap@@QBEABVC2DBoxI@@J@Z
+00638340 note gained NOADDR reach n ?SetGameMapInactive@CThingMapManager@NThingMap@@IAEXJ@Z
+00638310 leaf-line OK
+00638310 note gained NOADDR reach n ?begin@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QBEPBVCMapInfo@@XZ
+00638310 note gained NOADDR reach n ??A?$CArray@VCMapInfo@@@@QBEABVCMapInfo@@I@Z
+00638310 note gained NOADDR reach n ?GetMapBox@CWorldMap@@QBEABVC2DBoxI@@J@Z
+004fede0 leaf-line OK
+004feec0 leaf-line OK
+0085d370 leaf-line OK
+0085d370 note gained NOADDR reach n ??0C2DBoxI@@QAE@ABV0@@Z
+006387f0 leaf-line OK
+holds: 0

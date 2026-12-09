@@ -127453,7 +127453,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00638310'
-        Module = 'CThingMapManager'
+        Module = 'NThingMap::CThingMapManager'
         Source = '00/63/CThingMapManager_AddGameMap_00638310.cpp'
         TestSource = '00/63/CThingMapManager_AddGameMap_00638310_test.cpp'
         PassPattern = '00638310_TEST PASS'
@@ -160143,7 +160143,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006387f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/63/global_Find006387f0_006387f0.cpp'
         TestSource = '00/63/global_Find006387f0_006387f0_test.cpp'
         PassPattern = '006387f0_TEST PASS'
@@ -270461,7 +270461,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006381a0'
-        Module = 'CThingMapManager'
+        Module = 'NThingMap::CThingMapManager'
         Source = '00/63/CThingMapManager_AddGameMapWithArea_006381a0.cpp'
         TestSource = '00/63/CThingMapManager_AddGameMapWithArea_006381a0_test.cpp'
         PassPattern = '006381a0_TEST PASS'
@@ -270952,7 +270952,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00638340'
-        Module = 'CThingMapManager'
+        Module = 'NThingMap::CThingMapManager'
         Source = '00/63/CThingMapManager_RemoveGameMap_00638340.cpp'
         TestSource = '00/63/CThingMapManager_RemoveGameMap_00638340_test.cpp'
         PassPattern = '00638340_TEST PASS'

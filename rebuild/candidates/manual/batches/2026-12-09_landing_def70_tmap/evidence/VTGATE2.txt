@@ -1,0 +1,14 @@
+006381a0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+006381a0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00638340 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00638340 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00638310 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00638310 head vtgate2: GATE2 OK vtmi: GATE2 OK
+004fede0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+004fede0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+004feec0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+004feec0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0085d370 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0085d370 head vtgate2: GATE2 OK vtmi: GATE2 OK
+006387f0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+006387f0 head vtgate2: GATE2 OK vtmi: GATE2 OK
