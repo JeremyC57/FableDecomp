@@ -1,0 +1,17 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+0065ce56 new:       7 NOADDR  head:       6 NOADDR 
+  GAINED 0065ce56 ??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z
+  GAINED 0065ce56 ??D?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QBEABJXZ
+  GAINED 0065ce56 ??E?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ
+  GAINED 0065ce56 ?begin@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065ce56 ?begin@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065ce56 ?end@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065ce56 ?end@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+0065c2d0 new:       2 NEQ      11 NOADDR  head:       2 NEQ      10 NOADDR 
+  GAINED 0065c2d0 ??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z
+  GAINED 0065c2d0 ??D?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QBEABJXZ
+  GAINED 0065c2d0 ??E?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ
+  GAINED 0065c2d0 ?begin@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065c2d0 ?begin@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065c2d0 ?end@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065c2d0 ?end@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ

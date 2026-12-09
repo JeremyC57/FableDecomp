@@ -3,7 +3,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2	520	00c28610	?InternalFreeHandle@CHandleBasedMemoryPool@@AAEXJ@Z	open	?FreeHandle@PKCHandleBasedMemoryPool@@QAEXJ@Z || FreeHandle
 3	520	00c27ef0	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z	open	?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z || ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z
 4	520	00c282e0	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@@Z	open	?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z
-5	520	00c28380	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z	open	?Compute@SubObjectAt360@@QAEHH@Z || ?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z
+5	520	00c28380	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z	open	?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z
 6	520	00c2d260	?UseInstance@CInstanceManager@@QAEXIPAUSThemeRequest@@@Z	partial	?StartInstance@CInstanceManager@@QAEXJPBUSThemeRequest@@@Z
 7	520	00c38cd0	?Setup@CInstance@@QAEXJPBDJJJPAVCInstanceManager@@JJ@Z	partial	Setup
 8	520	00c38850	?SetScale@CInstance@@QAEXM@Z	partial	?Bind@CMeshPart_00c2d2f0@@QAEXPAX@Z || ?SetBankUpdateStatus@CBankFile_00c2d1e0@@QAEXJ@Z
@@ -883,7 +883,7 @@ line	tag	address	correct_symbol	status	other_spellings
 889	566	0073a840	?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ	partial	?RestartCurrentMode@CTCCreatureModeManager@@QAEXXZ || ?UpdateFrontMode@CTCCreatureModeManager@@QAEXXZ || func_0073a840
 890	566	007aed10	?GetBossPhase@CTCBoss@@QBEJXZ	closed	
 891	566	007aee90	?IsReadyForPhaseChange@CTCBoss@@QBE_NXZ	closed	
-892	566	008138e0	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ	partial	?CheckValid@CTCCreatureGroupTag@@QAEHXZ || ?GetTagger@CTCCreatureGroupTag@@QAEPAVCThing@@XZ
+892	566	008138e0	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ	closed	
 893	566	00838a00	??1CThingGameObject@@UAE@XZ	closed	
 894	566	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial	?FinishAction@CCombatActionBase@@QAEXXZ
 895	566	00859a70	?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ	partial	SetupCombatStrikeEvents
@@ -1549,7 +1549,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1691	c602	00c763e0	?ReadRing@CDspOps@@QAEXPAMPBUCRingBuffer@@II@Z	open	?CopySamples@CReverbFns@@QAEXPAMPBVCFloatCyclicBuffer@@II@Z
 1692	c602	0143ccdc	?s_pOps@CDspObject@@2PAUCDspOps@@A	open	?Backend_0143ccdc@@3PAUBackend@@A || ?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A || ?s_pSharedTable@CVtable_012BF050@@2PAXA || ?s_pSharedTable@CVtable_012bf050@@2PAXA
 1693	c602	00c26090	?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z	partial	?Equip@CItem_00c26de0@@QAEJPAUCOwner_00c26de0@@J@Z || ?FinishLoading@CStreamBuffer@@QAEJPAVCPooledResourceManager@@J@Z
-1694	c602	00c28380	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z	open	?Compute@SubObjectAt360@@QAEHH@Z || ?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z
+1694	c602	00c28380	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z	open	?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z
 1695	c602	00c1e9c0	?GetDataSize@CSoundSample@@QAEJXZ	partial	?BaseFootprintB@CMap@@QAEJXZ || ?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ || ?GetSubMemB@CMap@@QAEJXZ || ?Query@CFrameCounter_Retail@@QAEJXZ || ?isf_count@@YIHPAUS@@@Z
 1696	c602	00c2d920	?GetPCMBufferSize@CSoundFormat@@QAEKXZ	partial	?Count@CSub_00c1e280@@QAEJXZ || GetPCMBufferSize
 1697	c602	0143bb14	?g_lock_0143bb14@@3VPKCCriticalSection@@A	partial	?g_AtmosProfileSection_0143bb14@@3PAEA || ?g_AudioProfileSection_0143bb14@@3PAEA || ?g_SteeringTimer@@3PADA || ?g_lock_0143bb14@@3UCGlobalLockTarget@@A || ?g_settingsLock@@3UPKCCriticalSection@@A || ?g_settingsLock@@3VPKCCriticalSection@@A
@@ -8029,7 +8029,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10137	land1116gk	0095c7c0	??$GetAllThingsInRoughArea@VCThingObject@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	closed	
 10138	land1116gl	006afd40	?GetThingSearchTools@CTCPhysicsBase@@IBEABVCThingSearchTools@@XZ	closed	
 10139	land1116gl	006afd40	?GetThingSearchTools@CTCPhysicsBase@@IBEABVCThingSearchTools@@XZ	closed	
-10141	land1116gl	00c28380	?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z	partial	?Compute@SubObjectAt360@@QAEHH@Z
+10141	land1116gl	00c28380	?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z	closed	
 10142	land1116gl	007d97e0	??$iter_swap@PAUKnickKnack@@PAU1@@std@@YIXPAUKnickKnack@@0@Z	closed	
 10143	land1116gl	007d9a00	??$swap@UKnickKnack@@@std@@YIXAAUKnickKnack@@0@Z	closed	
 10144	land1116gl	009aa440	??1?$pair@$$CBVCCharString@@UCBankInfo_009aa210@@@std@@QAE@XZ	closed	

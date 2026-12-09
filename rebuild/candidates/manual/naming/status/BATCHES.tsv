@@ -1620,7 +1620,6 @@ T3	other	CTCCombatLeader	1	1	engine/CTCCombatLeader.h	004d8942
 T3	other	CTCContainerRewardHero	1	1	engine/CTCContainerRewardHero.h	004d37c6
 T3	other	CTCCreatedEntity	1	1	engine/CTCCreatedEntity.h	004daf4b
 T3	other	CTCCreatureGroupBoastingCrowd	1	1	engine/CTCCreatureGroupBoastingCrowd.h	00784b20
-T3	other	CTCCreatureGroupTag	1	3	engine/CTCCreatureGroupTag.h	008138e0
 T3	other	CTCCreatureModeManager	1	3	engine/CTCCreatureModeManager.h	0073a840
 T3	other	CTCCreatureNavigation	1	1	engine/CTCCreatureNavigation.h	006cb9d0
 T3	other	CTCDegradableBarrier	1	1		004d3e99
@@ -3858,7 +3857,6 @@ T3	-	CScriptHost	6	14		00c0e870 00c0e8e0 00c0ea10 00c0eaf0 00c0eb40 00c0ec10
 T3	-	CSoundEventManager	6	15		00c10cd0 00c11230 00c11f00 00c11f50 00c12140 00c12cd0
 T3	-	CV_StatueMasterScript	6	10	engine/CV_StatueMasterScript.h	00c393f0 00c395b0 00c39770 00c39930 00c49c30 00ed43d0
 T3	-	PKCFrallocStatic	6	19		00c13620 00c13700 00c22840 00c22920 00c22a40 00c22b40
-T3	-	PKCHandleBasedMemoryPool	6	12		00c27ef0 00c27fd0 00c28050 00c28120 00c28380 00c28c20
 T3	-	_Adjust_heap	6	13		00448950 00825b80 00828dc0 00a46040 00a81170 00ae9df0
 T3	-	__final_insertion_sort	6	12		007593c0 00809e40 0081d340 0081d3a0 00a34720 00a72240
 T3	-	__pop_heap	6	18		005946b2 006ba180 006bedc0 009b8770 00bee070 00beeda0
@@ -3883,6 +3881,7 @@ T3	-	CScreenEffectPriorityStack	5	7		00880f60 00881010 008810c0 00881150 008811d
 T3	-	CStreamBuffer	5	12		00c26090 00c262e0 00c26390 00c26410 00c26480
 T3	-	CTCMapwho	5	10	engine/CTCMapwho.h	00656e3e 00656fe9 00657022 006e26f0 00c0eb20
 T3	-	CVoiceParams	5	10		00c34410 00c34440 00c344d0 00c34500 00c34580
+T3	-	PKCHandleBasedMemoryPool	5	9		00c27ef0 00c27fd0 00c28050 00c28120 00c28c20
 T3	-	Tree	5	11		0042fe07 005bac73 005bac98 00bf67f0 00bf6d50
 T3	-	copy	5	10		00a0eb40 00a39460 00a557e0 00a74840 00a759e0
 T3	-	copy_backward	5	10		00497460 00758c50 0081ba10 00c13d40 00c13d70
@@ -4237,7 +4236,6 @@ T3	-	CAggregate_0090332e	1	2		0090332e
 T3	-	CAggregate_00903456	1	2		00903456
 T3	-	CAlignedRange_00c4c030	1	2		00c4c030
 T3	-	CAmbientEmitter	1	2		00c44ab0
-T3	-	CAnimFilterOfGroup	1	2	engine/CAnimFilterOfGroup.h	00c26240
 T3	-	CAnimateThing_00c15b00	1	2		00c15b00
 T3	-	CAnimatedBlock	1	2		00a8e770
 T3	-	CAnimationEnvironment	1	2		00c3ec30

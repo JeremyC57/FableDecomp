@@ -7110,7 +7110,7 @@ address	symbol	status	leaf_given
 0065c36e	?SetVillageLimbo@CTCVillage@@QAEX_N@Z	RELOCATION_MATCH	SetVillageLimbo
 0065c760	?PayFines@CTCVillage@@QAEXJ@Z	RELOCATION_MATCH	PayFines
 0065c781	?FrameUpdate@CTCVillage@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCVillage@@UAEXXZ
-0065ce56	?RemoveApologiseableCrimes@CTCVillage@@QAEXJ@Z	RELOCATION_MATCH	RemoveApologiseableCrimes
+0065ce56	?RemoveApologiseableCrimes@CTCVillage@@QAEXJ@Z	RELOCATION_MATCH	?RemoveApologiseableCrimes@CTCVillage@@QAEXJ@Z
 0065ce9b	?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@
 0065d55f	@FableIsAlive_65d55f@4	MATCH	@FableIsAlive_65d55f@4
 0065d655	?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	RELOCATION_MATCH	operator==<CThingBuilding>
@@ -29815,3 +29815,4 @@ address	symbol	status	leaf_given
 00902db9	?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ
 008138e0	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ	RELOCATION_MATCH	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ
 00934120	?OnActivate@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CAIStateGroup_MinionKidGroupTag@@UAEXXZ
+0065c2d0	?ClearCrimes@CTCVillage@@QAEXXZ	RELOCATION_MATCH	?ClearCrimes@CTCVillage@@QAEXXZ

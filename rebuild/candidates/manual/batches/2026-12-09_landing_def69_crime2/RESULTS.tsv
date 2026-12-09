@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0065ce56	ACCEPT	?RemoveApologiseableCrimes@CTCVillage@@QAEXJ@Z	?RemoveApologiseableCrimes@CTCVillage@@QAEXJ@Z	model port (PRIORITY nfb21, D-DEF64-5): the row-local CCrimeSet / SCrimeIterator / SRbNode models replaced by std::set<long> on stlport/fable_map.h (the landed 0x0065A7A9 pattern); the bare // Leaf: becomes the full PDB symbol (RN65-1); self and bytes unchanged
+0065c2d0	ACCEPT	?ClearCrimes@CTCVillage@@QAEXXZ	?ClearCrimes@CTCVillage@@QAEXXZ	model port (PRIORITY nfb21, D-DEF64-5): the row-local CCrimeSet / CCrimeSetIterator / _Rb_tree_node_base models and the made-up global _M_increment replaced by std::set<long> on stlport/fable_map.h; self and bytes unchanged
