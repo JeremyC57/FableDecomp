@@ -36803,7 +36803,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ?SetVWindowForDeprecatedDrawInterface@CPlayerGui@@QAEXABVC2DBoxF@@@Z	004375f0	0069e980
 ?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@QAEXABVCCamera@@@Z	0069e870	0069e980
 ?g_BettingHudEnabled_013bae1d@@3EA	013bae1d	0069e980
-?g_RenderFrame_013b7d70@@3KA	013b7d70	0069e980
 ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A	013b8384	0069e980
 ?g_RenderThrottleEnabled_013b860c@@3EA	013b860c	0069e980
 ?g_RenderThrottlePaused_013b8629@@3EA	013b8629	0069e980

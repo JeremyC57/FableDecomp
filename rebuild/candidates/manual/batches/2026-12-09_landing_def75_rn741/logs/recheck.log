@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00435530   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00435530   WARN RELOC_NAME: ?DrawProfiles@CProfileManager@@QAEXABVC2DBoxF@@ABVCFontBank@@@Z -> 009f8d60 labelled '_global::Nop_ret8_009f8d60'
+00435530   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCircle@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_OverlappingCircle@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 00436d60 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThing,std::vector<CThing*>,CThingFilter_OverlappingCircle>'
+00435530   RELOCATION_MATCH PASS   DoRender
+0069e980   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineInterpolationInfo (engine/CEngineInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+0069e980   WARN RELOC_NAME: ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A -> 013b8384 labelled 'PRenderManager'
+0069e980   WARN RELOC_NAME: ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ -> 00640020 labelled 'CViewBase::GetDisplayEngine'
+0069e980   WARN RELOC_NAME: ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ -> 00640000 labelled 'CViewBase::GetDisplayEngine'
+0069e980   WARN RELOC_NAME: ?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> 00438000 labelled '_global::Forward_Draw_via0x238_00438000'
+0069e980   RELOCATION_MATCH PASS   vfunc_3
+
+WINS: 2
+  00435530 RELOCATION_MATCH CDisplayEngine::?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z
+  0069e980 RELOCATION_MATCH NDisplayView::CView3DBase::?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z

@@ -130,7 +130,7 @@ extern long g_013B8A0C;                                                  // 0x01
 extern long g_013B8A10;                                                  // 0x013B8A10
 extern unsigned char g_RenderThrottleEnabled_013b860c;                   // 0x013B860C (landed spelling)
 extern unsigned char g_RenderThrottlePaused_013b8629;                    // 0x013B8629 (landed spelling)
-extern unsigned long g_RenderFrame_013b7d70;                             // 0x013B7D70 (landed spelling)
+extern unsigned long GWorldFrame;                             // 0x013B7D70 ?GWorldFrame@@3KA (RN74-1)
 extern bool g_DrawStatsText;                                             // 0x013B86EB (descriptive)
 extern bool g_DrawBuildVersion;                                          // 0x013B86E7 (descriptive)
 extern bool g_ScreenshotMode;                                            // 0x01375455 (descriptive)
@@ -214,7 +214,7 @@ CCharString GVersionString;
 CDefStringTable GDefStringTable;
 long g_LightsDrawnThisFrame = 99, g_DebugMapDrawLevel = -1, g_013B8A0C = 5, g_013B8A10 = 6, g_ScreenshotCount;
 unsigned char g_RenderThrottleEnabled_013b860c, g_RenderThrottlePaused_013b8629;
-unsigned long g_RenderFrame_013b7d70;
+unsigned long GWorldFrame;
 bool g_DrawStatsText, g_DrawBuildVersion, g_ScreenshotMode, g_InitialFadeActiveMirror;
 unsigned long CRenderStateManager::D3DTextureMipMapModeTable[3] = { 0, 1, 2 };
 // NF103 (round 10): the header's stand-ins became the PDB names (NThingMap::MaxLayers, NThingMap::LayerInfo, CThingSearchTools statics).
@@ -358,7 +358,7 @@ int main()
     Check(!Has("SetGamma") && !Has("SwapScreens") && E()->Frame == 9, "frame 2: no gamma change, no swap, frame");
 
     // frame 3: throttled (enabled, not paused, loading, frame % 15 != 0) -> no view; skipping text; gamma changed again
-    g_RenderThrottleEnabled_013b860c = 1; g_RenderThrottlePaused_013b8629 = 0; SET(g_im, 0x38, true); g_RenderFrame_013b7d70 = 4;
+    g_RenderThrottleEnabled_013b860c = 1; g_RenderThrottlePaused_013b8629 = 0; SET(g_im, 0x38, true); GWorldFrame = 4;
     g_DrawStatsText = false; SET(g_con, 0x78, false); E()->GammaRamp = 3.0f;
     Frame(true, true);
     Check(Has("EngineManager:OnRender") && !Has("View:"), "frame 3: throttled view skipped");

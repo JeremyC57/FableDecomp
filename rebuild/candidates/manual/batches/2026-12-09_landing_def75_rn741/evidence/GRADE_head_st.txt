@@ -1,0 +1,32 @@
+addr       parity           behav  name
+0069e980   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineInterpolationInfo (engine/CEngineInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+0069e980   HEADER_POLICY    -      vfunc_3
+00435530   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00435530   HEADER_POLICY    -      DoRender
+
+WINS: 0
+EXIT 0

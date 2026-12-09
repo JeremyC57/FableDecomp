@@ -185,7 +185,7 @@ struct CView3DThirdPerson : CView3DBase { CCamera GetCamera(const CInterpolation
 // Descriptive views of global state whose original symbols remain unverified.
 extern unsigned char g_RenderThrottleEnabled_013b860c;
 extern unsigned char g_RenderThrottlePaused_013b8629;
-extern unsigned long g_RenderFrame_013b7d70;
+extern unsigned long GWorldFrame;   // 0x013B7D70 ?GWorldFrame@@3KA (Ego_r.pdb + FableWin.pdb; RN74-1)
 // Original CInputManager.Loading is debug+44, retail+38: three preceding
 // vector headers each lose4 bytes in the retail STLport layout. The global
 // input-manager role is independently established by native input consumers.
@@ -199,7 +199,7 @@ extern unsigned char g_BettingHudEnabled_013bae1d;
 void NDisplayView::CView3DBase::Render(const CInterpolationInfo& interpolation,bool finalPass)
 {
     if(g_RenderThrottleEnabled_013b860c && !g_RenderThrottlePaused_013b8629 &&
-       GPInputManager->Loading && g_RenderFrame_013b7d70%15!=0)
+       GPInputManager->Loading && GWorldFrame%15!=0)
         return;
 
     PEngine->SetWindow(&Window);

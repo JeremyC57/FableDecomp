@@ -1,0 +1,16 @@
+## ego_r.exe
+  ?GRenderFrame@@3KA VA 0126c8b4 (section .data)
+  ?GWorldFrame@@3KA VA 0126c8b8 (section .data)
+  ?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z @004490e0 (first 0x900 bytes): ?GRenderFrame@@3KA at none; ?GWorldFrame@@3KA at +0x21c
+  ?Update@CMainGameComponent@@MAEXXZ @00416da7 (first 0x900 bytes): ?GRenderFrame@@3KA at +0x6ed; ?GWorldFrame@@3KA at +0x266,+0x6e7
+  ?Render@CMainGameComponent@@MAEXXZ @004162ff (first 0x900 bytes): ?GRenderFrame@@3KA at +0x266; ?GWorldFrame@@3KA at +0x84c
+  ?UpdateForcedTickSpeed@CMainGameComponent@@QAEXXZ @00416a85 (first 0x900 bytes): ?GRenderFrame@@3KA at none; ?GWorldFrame@@3KA at +0xc6,+0x588
+  - ?Init@CMainGameComponent@@MAEXXZ not in publics
+## FableWin.exe
+  ?GRenderFrame@@3KA VA 04abc444 (section .data)
+  ?GWorldFrame@@3KA VA 04abc448 (section .data)
+  ?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z @01adc6f0 (first 0x1800 bytes): ?GRenderFrame@@3KA at none; ?GWorldFrame@@3KA at +0x282
+  ?Update@CMainGameComponent@@MAEXXZ @018a7182 (first 0x1800 bytes): ?GRenderFrame@@3KA at +0x98e; ?GWorldFrame@@3KA at +0x36a
+  ?Render@CMainGameComponent@@MAEXXZ @018a76e9 (first 0x1800 bytes): ?GRenderFrame@@3KA at +0x427; ?GWorldFrame@@3KA at none
+  ?UpdateForcedTickSpeed@CMainGameComponent@@QAEXXZ @018a5b2f (first 0x1800 bytes): ?GRenderFrame@@3KA at none; ?GWorldFrame@@3KA at +0x149
+  - ?Init@CMainGameComponent@@MAEXXZ not in publics

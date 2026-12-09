@@ -159,7 +159,7 @@ struct CView3DThirdPerson : CView3DBase { CCamera GetCamera(const CInterpolation
 // Descriptive views of global state whose original symbols remain unverified.
 extern unsigned char g_RenderThrottleEnabled_013b860c;
 extern unsigned char g_RenderThrottlePaused_013b8629;
-extern unsigned long g_RenderFrame_013b7d70;
+extern unsigned long GWorldFrame;
 extern CMainGameComponent* g_MainGameComponent_013b86a0;
 // Original CInputManager.Loading is debug+44, retail+38: three preceding
 // vector headers each lose4 bytes in the retail STLport layout. The global
@@ -175,7 +175,7 @@ extern unsigned char g_BettingHudEnabled_013bae1d;
 void NDisplayView::CView3DBase::Render(const CInterpolationInfo& interpolation,bool finalPass)
 {
     if(g_RenderThrottleEnabled_013b860c && !g_RenderThrottlePaused_013b8629 &&
-       g_pInputManager->Loading && g_RenderFrame_013b7d70%15!=0)
+       g_pInputManager->Loading && GWorldFrame%15!=0)
         return;
 
     PEngine->SetWindow(&Window);
@@ -276,7 +276,7 @@ static int events[64],eventCount,prepareResult,preloadFlag,guiOpen,forceSubtitle
 static CInterpolationInfo expectedInfo;static CCamera expectedCamera;static int badPayload,worldPrepareCalls,guiPrepareCalls,renderCalls;
 static unsigned long renderFlags;static bool throttleOn,throttlePaused,throttleActive;static unsigned long frameNumber;
 static CDisplayEngine engine3d;static CWorld worldObject;static CIEngine engineObject;static CPlayerGui guiObject;static CPlayerManager playerManager;static CPlayer player;static CThingPlayerCreature creature;static CTCInGameMenu ingame;static CTCGamePlayer gamePlayer;static CTCTavernGame tavern;
-unsigned char g_RenderThrottleEnabled_013b860c=0;unsigned char g_RenderThrottlePaused_013b8629=0;unsigned long g_RenderFrame_013b7d70=0;CInputManager* g_pInputManager=0;
+unsigned char g_RenderThrottleEnabled_013b860c=0;unsigned char g_RenderThrottlePaused_013b8629=0;unsigned long GWorldFrame=0;CInputManager* g_pInputManager=0;
 static CMainGameComponent mainGame;CMainGameComponent* g_MainGameComponent_013b86a0=&mainGame;CRenderManagerCore* g_RenderManagerCore_013b8384=0;CPlayerGui* g_PlayerGui_013b8790=&guiObject;
 double g_DeprecatedScreenWidth_013961e8=65536.0,g_DeprecatedScreenHeight_013961f0=65536.0;unsigned char g_BettingHudEnabled_013bae1d=0;
 static void event(int e){events[eventCount++]=e;}
@@ -336,10 +336,10 @@ int main(){
     hasControlled=1;creature.Killed=0;creature.UsingComponents[8]=4;
     resetEvents();g_BettingHudEnabled_013bae1d=0;view.Render(expectedInfo,true);if(badPayload||countEvent(10)!=1||countEvent(23))return 3;
     // Throttle only skips an active unpaused non-fifteenth frame.
-    g_RenderThrottleEnabled_013b860c=1;inputManager.Loading=true;g_RenderFrame_013b7d70=1;g_RenderThrottlePaused_013b8629=0;
+    g_RenderThrottleEnabled_013b860c=1;inputManager.Loading=true;GWorldFrame=1;g_RenderThrottlePaused_013b8629=0;
     resetEvents();view.Render(expectedInfo,true);if(eventCount)return 4;
-    g_RenderFrame_013b7d70=15;resetEvents();view.Render(expectedInfo,true);if(badPayload||renderCalls!=1)return 5;
-    g_RenderFrame_013b7d70=1;g_RenderThrottlePaused_013b8629=1;resetEvents();view.Render(expectedInfo,true);if(badPayload||renderCalls!=1)return 6;
+    GWorldFrame=15;resetEvents();view.Render(expectedInfo,true);if(badPayload||renderCalls!=1)return 5;
+    GWorldFrame=1;g_RenderThrottlePaused_013b8629=1;resetEvents();view.Render(expectedInfo,true);if(badPayload||renderCalls!=1)return 6;
     g_RenderThrottleEnabled_013b860c=0;guiOpen=0;renderFlags=0;guiObject.ForceAllowSubtitleToRender=true;gamePlayer.Game=&tavern;bettingResult=1;engine3d.PreparePrimitives=false;
     resetEvents();view.Render(expectedInfo,false);const int closedOrder[]={17,18,19,21,22,14,8,9,13,11,23,12,24,25,20,6};
     if(badPayload||!ordered(closedOrder,16)||worldPrepareCalls||countEvent(12)!=1||countEvent(23)!=1)return 7;

@@ -1,0 +1,6 @@
+## 0069e980
+DIFF ?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z: bytes equal (917 b); relocations 55/55, same offsets+types: True; symbol substitutions: [('?g_RenderFrame_013b7d70@@3KA', '?GWorldFrame@@3KA')]
+copycmp: 8 head / 8 new sections, 1 differ
+## 00435530
+DIFF ?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z: bytes equal (2617 b); relocations 163/163, same offsets+types: True; symbol substitutions: [('?g_RenderFrame_013b7d70@@3KA', '?GWorldFrame@@3KA')]
+copycmp: 170 head / 170 new sections, 1 differ

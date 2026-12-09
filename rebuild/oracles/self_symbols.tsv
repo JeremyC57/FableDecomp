@@ -29879,3 +29879,4 @@ address	symbol	status	leaf_given
 00b72180	?CreateDynamicTextures@CEngineWaterRenderer@@AAE_N_N00@Z	RELOCATION_MATCH	?CreateDynamicTextures@CEngineWaterRenderer@@AAE_N_N00@Z
 00b77370	?RenderSeaReflectiveForeground@CEngineWaterRenderer@@AAEXM@Z	RELOCATION_MATCH	?RenderSeaReflectiveForeground@CEngineWaterRenderer@@AAEXM@Z
 00be9920	??0CEngineWaterSettings@@QAE@XZ	RELOCATION_MATCH	??0CEngineWaterSettings@@QAE@XZ
+00435530	?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z	RELOCATION_MATCH	?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z

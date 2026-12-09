@@ -1,0 +1,1 @@
+mainchk rn741 15:40: 2 rows equal to main, 0 differ

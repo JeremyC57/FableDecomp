@@ -24,7 +24,7 @@
 // CRGBColour(r,g,b,a) through the existing opt-in ..._CTOR4_INITIALISE (FableWin /Od 18i = ours; same release bytes).
 // Names: 0x013B85E0 is GVersionString (Ego_r.pdb dynamic initializer; landed spelling since agentNF26; was FableFullBuildVersion).
 // Descriptive names: the globals g_DebugMapDrawLevel / g_013B8A0C / g_013B8A10 / g_DrawStatsText / g_DrawBuildVersion / g_ScreenshotMode /
-//   g_ScreenshotCount (no PDB / FSE name found); g_LightsDrawnThisFrame / g_RenderThrottle*_013b86xx / g_RenderFrame_013b7d70 are landed spellings.
+//   g_ScreenshotCount (no PDB / FSE name found); g_LightsDrawnThisFrame / g_RenderThrottle*_013b86xx are landed spellings; GWorldFrame 0x013B7D70 is the PDB name (RN74-1).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -140,7 +140,7 @@ extern long g_013B8A0C;                                                  // 0x01
 extern long g_013B8A10;                                                  // 0x013B8A10
 extern unsigned char g_RenderThrottleEnabled_013b860c;                   // 0x013B860C (landed spelling)
 extern unsigned char g_RenderThrottlePaused_013b8629;                    // 0x013B8629 (landed spelling)
-extern unsigned long g_RenderFrame_013b7d70;                             // 0x013B7D70 (landed spelling)
+extern unsigned long GWorldFrame;                             // 0x013B7D70 ?GWorldFrame@@3KA (Ego_r.pdb + FableWin.pdb; both builds' DoRender read it: RN74-1)
 extern bool g_DrawStatsText;                                             // 0x013B86EB (descriptive)
 extern bool g_DrawBuildVersion;                                          // 0x013B86E7 (descriptive)
 extern bool g_ScreenshotMode;                                            // 0x01375455 (descriptive)
@@ -206,7 +206,7 @@ void CDisplayEngine::DoRender(const CInterpolationInfo* info, bool world_updated
         CTBaseSingleton<CEngineManager>::Get().OnRender();
         if (NUISystem::CManager::GetInstance()->HasErrorMessage())
             NUISystem::CManager::GetInstance()->RenderErrorMessage(*Engine3D);
-        if (!g_RenderThrottleEnabled_013b860c || g_RenderThrottlePaused_013b8629 || !GPInputManager->IsLoadingEvents() || g_RenderFrame_013b7d70 % 15 == 0) {
+        if (!g_RenderThrottleEnabled_013b860c || g_RenderThrottlePaused_013b8629 || !GPInputManager->IsLoadingEvents() || GWorldFrame % 15 == 0) {
             if (GetViewManager().GetCurrentView()) {
                 GetViewManager().GetCurrentView()->SetVWindow(window);
                 GetViewManager().GetCurrentView()->Render(*info, world_updated);

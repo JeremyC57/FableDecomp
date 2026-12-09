@@ -1,0 +1,3 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+0069e980 new:       7 NOADDR  head:       7 NOADDR 
+00435530 new:      16 EQ       2 NEQ     133 NOADDR  head:      16 EQ       2 NEQ     133 NOADDR 

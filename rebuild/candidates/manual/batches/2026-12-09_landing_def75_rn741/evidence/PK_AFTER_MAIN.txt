@@ -1,0 +1,4 @@
+0069e980:       7 NOADDR 
+00435530:      16 EQ       2 NEQ     133 NOADDR 
+   NEQ	00434740	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+   NEQ	00436d60	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCircle@@@CThingSearchTools@@Q

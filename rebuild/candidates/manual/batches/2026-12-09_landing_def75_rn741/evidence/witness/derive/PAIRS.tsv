@@ -1,0 +1,199 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00435530	25	DISP32	?SetAboutToRun@CDisplayEngine@@QAEXXZ	00434cd0	same_witness	self	func	agree_pdb	?SetAboutToRun@CDisplayEngine@@QAEXXZ	leaf	-
+00435530	48	DISP32	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ	004348d0	other_witness	self	func	agree_pdb	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ	leaf	-
+00435530	59	DISP32	__ftol2	00bfea70	other_witness	self	c	agree_pdb	__ftol2	leaf	-
+00435530	76	dir32	?VIRTUAL_SCREEN_HEIGHT@@3NA	013961f0	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_HEIGHT@@3NA	leaf	-
+00435530	85	dir32	?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_WIDTH@@3NA	leaf	-
+00435530	141	dir32	?g_LightsDrawnThisFrame@@3JA	013ba85c	other_witness	self	data	agree_descriptive	?g_LightsDrawnThisFrame@@3JA	leaf	-
+00435530	194	DISP32	??0CCamera@@QAE@ABVC3DVector@@0M_N@Z	00a0bf20	same_witness	self	func	agree_pdb	??0CCamera@@QAE@ABVC3DVector@@0M_N@Z	leaf	-
+00435530	199	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	300	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	308	DISP32	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	00a0b560	other_witness	self	func	agree_pdb	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	leaf	-
+00435530	343	dir32	?GPDisplayManager@@3PAVCDisplayManager@@A	013b8390	other_witness	self	data	agree_pdb	?GPDisplayManager@@3PAVCDisplayManager@@A	leaf	-
+00435530	353	DISP32	?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	009bece0	other_witness	self	func	agree_pdb	?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	leaf	-
+00435530	359	dir32	?GPDisplayManager@@3PAVCDisplayManager@@A	013b8390	other_witness	self	data	agree_pdb	?GPDisplayManager@@3PAVCDisplayManager@@A	leaf	-
+00435530	365	dir32	?g_013B8A0C@@3JA	013b8a0c	same_witness	self	data	standin	?g_013B8A0C@@3JA	leaf	-
+00435530	371	dir32	?g_013B8A10@@3JA	013b8a10	same_witness	self	data	standin	?g_013B8A10@@3JA	leaf	-
+00435530	376	DISP32	?BeginRender@CDisplayManager@@QAE_NXZ	009bef20	other_witness	self	func	agree_pdb	?BeginRender@CDisplayManager@@QAE_NXZ	leaf	-
+00435530	382	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	413	DISP32	?ClearRenderTarget@CRenderManager2D@@QAEXABVCRGBColour@@K@Z	009d8cf0	other_witness	self	func	agree_pdb	?ClearRenderTarget@CRenderManager2D@@QAEXABVCRGBColour@@K@Z	leaf	-
+00435530	436	DISP32	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	00436fb0	other_witness	self	func	split_fixable	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	leaf	-
+00435530	443	DISP32	?OnRender@CEngineManager@@QAEXXZ	00640500	other_witness	self	func	agree_pdb	?OnRender@CEngineManager@@QAEXXZ	leaf	-
+00435530	448	DISP32	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	other_witness	self	func	agree_pdb	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	leaf	-
+00435530	467	DISP32	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	other_witness	self	func	agree_pdb	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	leaf	-
+00435530	474	DISP32	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z	0041d03c	same_witness	self	func	agree_pdb	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z	leaf	-
+00435530	479	dir32	?g_RenderThrottleEnabled_013b860c@@3EA	013b860c	other_witness	no_self	data	split_unknown		leaf	-
+00435530	488	dir32	?g_RenderThrottlePaused_013b8629@@3EA	013b8629	other_witness	no_self	data	split_unknown		leaf	-
+00435530	498	dir32	?GPInputManager@@3PAVCInputManager@@A	013b8388	other_witness	no_self	data	split_fixable		leaf	-
+00435530	510	dir32	?GWorldFrame@@3KA	013b7d70	other_witness	self	data	agree_pdb	?GWorldFrame@@3KA	leaf	-
+00435530	581	DISP32	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	009a4ec0	other_witness	self	func	agree_pdb	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	leaf	-
+00435530	596	DISP32	?DrawProfiles@CProfileManager@@QAEXABVC2DBoxF@@ABVCFontBank@@@Z	009f8d60	same_witness	other_spelling	func	split_fixable	?M@C009f8d60@@QAEXHH@Z	leaf	-
+00435530	607	DISP32	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	0049d9d0	other_witness	self	func	agree_pdb	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	leaf	-
+00435530	623	DISP32	?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ	00633be0	other_witness	self	func	agree_pdb	?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ	leaf	-
+00435530	646	DISP32	?DrawFreeCamDebug@CPlayer@@QBEXPBVC2DBoxF@@ABVCFontBank@@@Z	00487570	same_witness	self	func	agree_pdb	?DrawFreeCamDebug@CPlayer@@QBEXPBVC2DBoxF@@ABVCFontBank@@@Z	leaf	-
+00435530	665	DISP32	?Update@CFadeInFadeOutBase@@QAEXM@Z	00434870	other_witness	self	func	agree_pdb	?Update@CFadeInFadeOutBase@@QAEXM@Z	leaf	-
+00435530	673	DISP32	?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z	00435000	same_witness	self	func	agree_pdb	?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z	leaf	-
+00435530	681	DISP32	?RenderHeroDrunkenness@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z	00435070	same_witness	self	func	agree_pdb	?RenderHeroDrunkenness@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z	leaf	-
+00435530	687	dir32	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	other_witness	self	data	agree_pdb	?DELTA_NOTIONAL_ZERO@@3MB	leaf	-
+00435530	708	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+00435530	716	DISP32	?IsWaitingForClickPast@CSubtitleRenderer@@QBE_NXZ	0048db46	other_witness	self	func	agree_pdb	?IsWaitingForClickPast@CSubtitleRenderer@@QBE_NXZ	leaf	-
+00435530	780	DISP32	?EndScreenFadeOut@CDisplayEngine@@QAEXXZ	00434c90	other_witness	self	func	agree_pdb	?EndScreenFadeOut@CDisplayEngine@@QAEXXZ	leaf	-
+00435530	831	DISP32	?Update@CFadeInFadeOutBase@@QAEXM@Z	00434870	other_witness	self	func	agree_pdb	?Update@CFadeInFadeOutBase@@QAEXM@Z	leaf	-
+00435530	836	dir32	?g_DebugMapDrawLevel@@3JA	01375720	same_witness	self	data	agree_descriptive	?g_DebugMapDrawLevel@@3JA	leaf	-
+00435530	872	DISP32	__ftol2	00bfea70	other_witness	self	c	agree_pdb	__ftol2	leaf	-
+00435530	883	DISP32	__ftol2	00bfea70	other_witness	self	c	agree_pdb	__ftol2	leaf	-
+00435530	908	dir32	?g_DebugMapDrawLevel@@3JA	01375720	same_witness	self	data	agree_descriptive	?g_DebugMapDrawLevel@@3JA	leaf	-
+00435530	924	DISP32	?DebugDraw@CThingMapManager@NThingMap@@QBEXABVC2DCoordI@@J@Z	00637c80	same_witness	self	func	agree_pdb	?DebugDraw@CThingMapManager@NThingMap@@QBEXABVC2DCoordI@@J@Z	leaf	-
+00435530	979	DISP32	__ftol2	00bfea70	other_witness	self	c	agree_pdb	__ftol2	leaf	-
+00435530	990	DISP32	__ftol2	00bfea70	other_witness	self	c	agree_pdb	__ftol2	leaf	-
+00435530	1043	DISP32	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCircle@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_OverlappingCircle@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	00436d60	same_witness	self	func	agree_pdb	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCi	leaf	-
+00435530	1143	dir32	?GDefStringTable@@3VCDefStringTable@@A	013ca828	other_witness	no_self	data	split_fixable		leaf	-
+00435530	1148	DISP32	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	009d49b0	other_witness	self	func	split_fixable	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	leaf	-
+00435530	1158	DISP32	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	other_witness	self	func	agree_pdb	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	leaf	-
+00435530	1167	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00435530	1177	DISP32	?GFAYToVY@@YIMM@Z	009e1dd0	other_witness	self	func	agree_pdb	?GFAYToVY@@YIMM@Z	leaf	-
+00435530	1195	DISP32	?GFAYToVY@@YIMM@Z	009e1dd0	other_witness	self	func	agree_pdb	?GFAYToVY@@YIMM@Z	leaf	-
+00435530	1205	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	1211	dir32	?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_WIDTH@@3NA	leaf	-
+00435530	1248	DISP32	?Draw3DScaledText@CRenderManager2D@@QAE_NABVC3DVector@@MVCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	009dbff0	other_witness	self	func	agree_pdb	?Draw3DScaledText@CRenderManager2D@@QAE_NABVC3DVector@@MVCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	leaf	-
+00435530	1279	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+00435530	1287	dir32	?g_RenderThrottlePaused_013b8629@@3EA	013b8629	other_witness	no_self	data	split_unknown		leaf	-
+00435530	1296	dir32	?GPInputManager@@3PAVCInputManager@@A	013b8388	other_witness	no_self	data	split_fixable		leaf	-
+00435530	1309	dir32	?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_WIDTH@@3NA	leaf	-
+00435530	1357	dir32	?VIRTUAL_SCREEN_HEIGHT@@3NA	013961f0	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_HEIGHT@@3NA	leaf	-
+00435530	1381	DISP32	??0CWideString@@QAE@PBG@Z	0099b6b0	other_witness	self	func	agree_descriptive	??0CWideString@@QAE@PBG@Z	leaf	-
+00435530	1387	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	1397	DISP32	?Draw2DText@CRenderManager2D@@QAE_NABVC2DVector@@VCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	009dd8f0	other_witness	self	func	agree_pdb	?Draw2DText@CRenderManager2D@@QAE_NABVC2DVector@@VCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	leaf	-
+00435530	1402	dir32	?g_DrawStatsText@@3_NA	013b86eb	same_witness	self	data	agree_descriptive	?g_DrawStatsText@@3_NA	leaf	-
+00435530	1460	DISP32	??0CWideString@@QAE@XZ	0099aed0	other_witness	self	func	split_fixable	??0CWideString@@QAE@XZ	leaf	-
+00435530	1476	DISP32	?Sprintf@CWideString@@QAAXPBGZZ	0099ba70	other_witness	self	func	agree_descriptive	?Sprintf@CWideString@@QAAXPBGZZ	leaf	-
+00435530	1493	DISP32	??0CWideString@@QAE@ABV0@@Z	0099b720	other_witness	self	func	split_fixable	??0CWideString@@QAE@ABV0@@Z	leaf	-
+00435530	1502	DISP32	??1CWideString@@QAE@XZ	0099b510	other_witness	self	func	split_fixable	??1CWideString@@QAE@XZ	leaf	-
+00435530	1508	dir32	?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_WIDTH@@3NA	leaf	-
+00435530	1532	dir32	?VIRTUAL_SCREEN_HEIGHT@@3NA	013961f0	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_HEIGHT@@3NA	leaf	-
+00435530	1560	DISP32	??H@YI?AVCWideString@@PBGABV0@@Z	0099bff0	other_witness	self	func	agree_unverified	??H@YI?AVCWideString@@PBGABV0@@Z	leaf	-
+00435530	1566	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	1576	DISP32	?Draw2DText@CRenderManager2D@@QAE_NABVC2DVector@@VCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	009dd8f0	other_witness	self	func	agree_pdb	?Draw2DText@CRenderManager2D@@QAE_NABVC2DVector@@VCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	leaf	-
+00435530	1585	DISP32	??1CWideString@@QAE@XZ	0099b510	other_witness	self	func	split_fixable	??1CWideString@@QAE@XZ	leaf	-
+00435530	1590	dir32	?g_RenderThrottleEnabled_013b860c@@3EA	013b860c	other_witness	no_self	data	split_unknown		leaf	-
+00435530	1599	dir32	?g_RenderThrottlePaused_013b8629@@3EA	013b8629	other_witness	no_self	data	split_unknown		leaf	-
+00435530	1609	dir32	?GPInputManager@@3PAVCInputManager@@A	013b8388	other_witness	no_self	data	split_fixable		leaf	-
+00435530	1622	dir32	?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_WIDTH@@3NA	leaf	-
+00435530	1670	dir32	?VIRTUAL_SCREEN_HEIGHT@@3NA	013961f0	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_HEIGHT@@3NA	leaf	-
+00435530	1694	DISP32	??0CWideString@@QAE@PBG@Z	0099b6b0	other_witness	self	func	agree_descriptive	??0CWideString@@QAE@PBG@Z	leaf	-
+00435530	1700	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	1710	DISP32	?Draw2DText@CRenderManager2D@@QAE_NABVC2DVector@@VCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	009dd8f0	other_witness	self	func	agree_pdb	?Draw2DText@CRenderManager2D@@QAE_NABVC2DVector@@VCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	leaf	-
+00435530	1716	dir32	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	same_witness	self	func	agree_pdb	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	leaf	-
+00435530	1730	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00435530	1744	DISP32	??0CConsole@@QAE@XZ	009ecd80	other_witness	self	func	agree_pdb	??0CConsole@@QAE@XZ	leaf	-
+00435530	1754	dir32	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	same_witness	self	func	agree_pdb	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	leaf	-
+00435530	1759	DISP32	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	other_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	leaf	-
+00435530	1765	dir32	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	same_witness	self	func	agree_pdb	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	leaf	-
+00435530	1778	dir32	?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_WIDTH@@3NA	leaf	-
+00435530	1793	dir32	?VIRTUAL_SCREEN_HEIGHT@@3NA	013961f0	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_HEIGHT@@3NA	leaf	-
+00435530	1830	DISP32	?Draw@CConsole@@QAEXABVC2DBoxF@@@Z	009ea550	same_witness	self	func	agree_pdb	?Draw@CConsole@@QAEXABVC2DBoxF@@@Z	leaf	-
+00435530	1835	dir32	?g_DrawBuildVersion@@3_NA	013b86e7	same_witness	self	data	agree_descriptive	?g_DrawBuildVersion@@3_NA	leaf	-
+00435530	1880	DISP32	?GFAYToVY@@YIMM@Z	009e1dd0	other_witness	self	func	agree_pdb	?GFAYToVY@@YIMM@Z	leaf	-
+00435530	1886	dir32	?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_WIDTH@@3NA	leaf	-
+00435530	1913	dir32	?GVersionString@@3VCCharString@@A	013b85e0	other_witness	self	data	agree_pdb	?GVersionString@@3VCCharString@@A	leaf	-
+00435530	1919	dir32	?VIRTUAL_SCREEN_HEIGHT@@3NA	013961f0	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_HEIGHT@@3NA	leaf	-
+00435530	1928	DISP32	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	other_witness	self	func	agree_pdb	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	leaf	-
+00435530	1939	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	1944	DISP32	?Draw2DText@CRenderManager2D@@QAE_NABVC2DVector@@VCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	009dd8f0	other_witness	self	func	agree_pdb	?Draw2DText@CRenderManager2D@@QAE_NABVC2DVector@@VCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	leaf	-
+00435530	1949	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	1955	dir32	?D3DTextureMipMapModeTable@CRenderStateManager@@0PAKA	01396e64	other_witness	self	data	agree_pdb	?D3DTextureMipMapModeTable@CRenderStateManager@@0PAKA	leaf	-
+00435530	2058	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	2065	DISP32	?DrawBufferedPolys@CRenderManager2D@@QAEXXZ	009d9c80	other_witness	self	func	agree_pdb	?DrawBufferedPolys@CRenderManager2D@@QAEXXZ	leaf	-
+00435530	2071	dir32	?GPRenderManager@@3PAVCRenderManager@@A	013b8384	other_witness	no_self	data	split_fixable		leaf	-
+00435530	2078	DISP32	?Render2DDrawList@CRenderManager2D@@QAEX_N@Z	009da9f0	other_witness	self	func	agree_pdb	?Render2DDrawList@CRenderManager2D@@QAEX_N@Z	leaf	-
+00435530	2084	dir32	?GPDisplayManager@@3PAVCDisplayManager@@A	013b8390	other_witness	self	data	agree_pdb	?GPDisplayManager@@3PAVCDisplayManager@@A	leaf	-
+00435530	2089	DISP32	?EndRender@CDisplayManager@@QAEXXZ	009bef50	other_witness	self	func	agree_pdb	?EndRender@CDisplayManager@@QAEXXZ	leaf	-
+00435530	2094	dir32	?g_ScreenshotMode@@3_NA	01375455	same_witness	self	data	agree_descriptive	?g_ScreenshotMode@@3_NA	leaf	-
+00435530	2107	dir32	?g_RenderThrottlePaused_013b8629@@3EA	013b8629	other_witness	no_self	data	split_unknown		leaf	-
+00435530	2121	dir32	?GPInputManager@@3PAVCInputManager@@A	013b8388	other_witness	no_self	data	split_fixable		leaf	-
+00435530	2146	DISP32	??0CWideString@@QAE@PBG@Z	0099b6b0	other_witness	self	func	agree_descriptive	??0CWideString@@QAE@PBG@Z	leaf	-
+00435530	2158	DISP32	?GFIntToWideString@@YI?AVCWideString@@J@Z	00405f00	other_witness	self	func	agree_pdb	?GFIntToWideString@@YI?AVCWideString@@J@Z	leaf	-
+00435530	2169	DISP32	?GetLength@CWideString@@QBEJXZ	0099b220	other_witness	self	func	agree_pdb	?GetLength@CWideString@@QBEJXZ	leaf	-
+00435530	2202	DISP32	??YCWideString@@QAEABV0@PBG@Z	0099b940	other_witness	self	func	agree_descriptive	??YCWideString@@QAEABV0@PBG@Z	leaf	-
+00435530	2212	DISP32	?GetLength@CWideString@@QBEJXZ	0099b220	other_witness	self	func	agree_pdb	?GetLength@CWideString@@QBEJXZ	leaf	-
+00435530	2237	DISP32	??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0	other_witness	self	func	agree_pdb	??YCWideString@@QAEABV0@ABV0@@Z	leaf	-
+00435530	2251	DISP32	??YCWideString@@QAEABV0@PBG@Z	0099b940	other_witness	self	func	agree_descriptive	??YCWideString@@QAEABV0@PBG@Z	leaf	-
+00435530	2264	dir32	?GPDisplayManager@@3PAVCDisplayManager@@A	013b8390	other_witness	self	data	agree_pdb	?GPDisplayManager@@3PAVCDisplayManager@@A	leaf	-
+00435530	2293	DISP32	?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z	009f4590	same_witness	self	func	agree_pdb	?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z	leaf	-
+00435530	2303	dir32	?g_ScreenshotCount@@3JA	013b862c	same_witness	self	data	agree_descriptive	?g_ScreenshotCount@@3JA	leaf	-
+00435530	2325	DISP32	??0CWideString@@QAE@PBG@Z	0099b6b0	other_witness	self	func	agree_descriptive	??0CWideString@@QAE@PBG@Z	leaf	-
+00435530	2337	DISP32	??0CWideString@@QAE@XZ	0099aed0	other_witness	self	func	split_fixable	??0CWideString@@QAE@XZ	leaf	-
+00435530	2353	DISP32	?Sprintf@CWideString@@QAAXPBGZZ	0099ba70	other_witness	self	func	agree_descriptive	?Sprintf@CWideString@@QAAXPBGZZ	leaf	-
+00435530	2370	DISP32	??0CWideString@@QAE@ABV0@@Z	0099b720	other_witness	self	func	split_fixable	??0CWideString@@QAE@ABV0@@Z	leaf	-
+00435530	2379	DISP32	??1CWideString@@QAE@XZ	0099b510	other_witness	self	func	split_fixable	??1CWideString@@QAE@XZ	leaf	-
+00435530	2390	DISP32	?GetLength@CWideString@@QBEJXZ	0099b220	other_witness	self	func	agree_pdb	?GetLength@CWideString@@QBEJXZ	leaf	-
+00435530	2426	DISP32	??YCWideString@@QAEABV0@PBG@Z	0099b940	other_witness	self	func	agree_descriptive	??YCWideString@@QAEABV0@PBG@Z	leaf	-
+00435530	2436	DISP32	?GetLength@CWideString@@QBEJXZ	0099b220	other_witness	self	func	agree_pdb	?GetLength@CWideString@@QBEJXZ	leaf	-
+00435530	2461	DISP32	??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0	other_witness	self	func	agree_pdb	??YCWideString@@QAEABV0@ABV0@@Z	leaf	-
+00435530	2475	DISP32	??YCWideString@@QAEABV0@PBG@Z	0099b940	other_witness	self	func	agree_descriptive	??YCWideString@@QAEABV0@PBG@Z	leaf	-
+00435530	2481	dir32	?GPDisplayManager@@3PAVCDisplayManager@@A	013b8390	other_witness	self	data	agree_pdb	?GPDisplayManager@@3PAVCDisplayManager@@A	leaf	-
+00435530	2498	DISP32	?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z	009f4590	same_witness	self	func	agree_pdb	?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z	leaf	-
+00435530	2504	dir32	?g_ScreenshotCount@@3JA	013b862c	same_witness	self	data	agree_descriptive	?g_ScreenshotCount@@3JA	leaf	-
+00435530	2513	DISP32	??1CWideString@@QAE@XZ	0099b510	other_witness	self	func	split_fixable	??1CWideString@@QAE@XZ	leaf	-
+00435530	2522	DISP32	??1CWideString@@QAE@XZ	0099b510	other_witness	self	func	split_fixable	??1CWideString@@QAE@XZ	leaf	-
+00435530	2565	dir32	?GPDisplayManager@@3PAVCDisplayManager@@A	013b8390	other_witness	self	data	agree_pdb	?GPDisplayManager@@3PAVCDisplayManager@@A	leaf	-
+00435530	2571	DISP32	?SetGamma@CDisplayManager@@QAEXM_N@Z	009beaa0	other_witness	self	func	agree_pdb	?SetGamma@CDisplayManager@@QAEXM_N@Z	leaf	-
+00435530	2588	dir32	?GPDisplayManager@@3PAVCDisplayManager@@A	013b8390	other_witness	self	data	agree_pdb	?GPDisplayManager@@3PAVCDisplayManager@@A	leaf	-
+00435530	2593	DISP32	?SwapScreens@CDisplayManager@@QAE_NXZ	009beeb0	other_witness	self	func	agree_pdb	?SwapScreens@CDisplayManager@@QAE_NXZ	leaf	-
+0069e980	1	dir32	?g_RenderThrottleEnabled_013b860c@@3EA	013b860c	same_witness	no_self	data	split_unknown		leaf	-
+0069e980	19	dir32	?g_RenderThrottlePaused_013b8629@@3EA	013b8629	same_witness	no_self	data	split_unknown		leaf	-
+0069e980	28	dir32	?GPInputManager@@3PAVCInputManager@@A	013b8388	other_witness	no_self	data	split_fixable		leaf	-
+0069e980	40	dir32	?GWorldFrame@@3KA	013b7d70	other_witness	self	data	agree_pdb	?GWorldFrame@@3KA	leaf	-
+0069e980	117	DISP32	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	00436fb0	other_witness	self	func	split_fixable	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	leaf	-
+0069e980	124	DISP32	?OnRender@CEngineManager@@QAEXXZ	00640500	same_witness	self	func	agree_pdb	?OnRender@CEngineManager@@QAEXXZ	leaf	-
+0069e980	130	dir32	?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A	013b8384	same_witness	no_self	data	split_fixable		leaf	-
+0069e980	136	DISP32	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	00a0b560	same_witness	self	func	agree_pdb	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	leaf	-
+0069e980	151	DISP32	?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@QAEXABVCCamera@@@Z	0069e870	same_witness	other_spelling	func	split_unknown	?UpdateCameraMovementInfo@CView3DBase@@QAEXABVCCamera@@@Z	leaf	-
+0069e980	183	DISP32	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	00640020	same_witness	other_spelling	func	split_fixable	?GetDisplayEngine@CViewBase@@QAEPAXXZ	leaf	-
+0069e980	200	DISP32	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ	00640000	same_witness	other_spelling	func	split_fixable	?GetDisplayEngine@CViewBase@@QAEPAXXZ	leaf	-
+0069e980	256	DISP32	??0CCamera@@QAE@ABV0@@Z	0049d380	other_witness	self	func	agree_pdb	??0CCamera@@QAE@ABV0@@Z	leaf	-
+0069e980	285	DISP32	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	00640020	same_witness	other_spelling	func	split_fixable	?GetDisplayEngine@CViewBase@@QAEPAXXZ	leaf	-
+0069e980	304	DISP32	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	00640020	same_witness	other_spelling	func	split_fixable	?GetDisplayEngine@CViewBase@@QAEPAXXZ	leaf	-
+0069e980	311	DISP32	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ	00640030	same_witness	other_spelling	func	split_fixable	?GetDisplayEngine@CViewBase@@QAEPAXXZ	leaf	-
+0069e980	356	DISP32	??0CCamera@@QAE@ABV0@@Z	0049d380	other_witness	self	func	agree_pdb	??0CCamera@@QAE@ABV0@@Z	leaf	-
+0069e980	362	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	367	DISP32	?IsOpen@CPlayerGui@@QBE_NXZ	004374f0	other_witness	self	func	agree_pdb	?IsOpen@CPlayerGui@@QBE_NXZ	leaf	-
+0069e980	375	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	387	dir32	?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_WIDTH@@3NA	leaf	-
+0069e980	402	dir32	?VIRTUAL_SCREEN_HEIGHT@@3NA	013961f0	other_witness	self	data	agree_pdb	?VIRTUAL_SCREEN_HEIGHT@@3NA	leaf	-
+0069e980	427	DISP32	?SetVWindowForDeprecatedDrawInterface@CPlayerGui@@QAEXABVC2DBoxF@@@Z	004375f0	same_witness	self	func	agree_pdb	?SetVWindowForDeprecatedDrawInterface@CPlayerGui@@QAEXABVC2DBoxF@@@Z	leaf	-
+0069e980	438	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	443	DISP32	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00439070	same_witness	self	func	agree_pdb	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	leaf	-
+0069e980	449	dir32	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	other_witness	no_self	data	split_fixable		leaf	-
+0069e980	457	DISP32	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	00449970	other_witness	self	func	agree_pdb	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	leaf	-
+0069e980	464	DISP32	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	other_witness	self	func	agree_pdb	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	leaf	-
+0069e980	517	DISP32	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	other_witness	self	func	agree_std	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEP	leaf	-
+0069e980	552	dir32	?g_BettingHudEnabled_013bae1d@@3EA	013bae1d	same_witness	no_self	data	split_fixable		leaf	-
+0069e980	571	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	576	DISP32	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00437d00	same_witness	self	func	agree_pdb	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	leaf	-
+0069e980	586	DISP32	?ClearGui@CPlayerGui@@QAEXXZ	00438230	other_witness	self	func	agree_pdb	?ClearGui@CPlayerGui@@QAEXXZ	leaf	-
+0069e980	592	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	602	DISP32	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00437660	same_witness	self	func	agree_pdb	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	leaf	-
+0069e980	608	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	618	DISP32	?DrawInventory@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00438cb0	same_witness	other_spelling	func	split_fixable	?DrawInventory@CPlayerGui@@QAEXPAX@Z	leaf	-
+0069e980	629	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	634	DISP32	?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00438ff0	same_witness	other_spelling	func	split_fixable	?DrawSaveScreen@CPlayerGui@@QAEXJ@Z	leaf	-
+0069e980	640	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	650	DISP32	?DrawScreenFade@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00437670	same_witness	self	func	agree_pdb	?DrawScreenFade@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	leaf	-
+0069e980	655	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	682	DISP32	?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00490494	same_witness	self	func	agree_pdb	?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	leaf	-
+0069e980	688	dir32	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	other_witness	no_self	data	split_fixable		leaf	-
+0069e980	696	DISP32	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	other_witness	self	func	agree_pdb	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	leaf	-
+0069e980	703	DISP32	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	other_witness	self	func	agree_pdb	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	leaf	-
+0069e980	747	DISP32	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	other_witness	self	func	agree_std	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEP	leaf	-
+0069e980	772	DISP32	?GetGame@CTCGamePlayer@@QBEPAVCTCTavernGame@@XZ	005edc90	other_witness	self	func	agree_pdb	?GetGame@CTCGamePlayer@@QBEPAVCTCTavernGame@@XZ	leaf	-
+0069e980	785	DISP32	?IsBetting@CTCTavernGame@@QAE_NXZ	005e9c30	other_witness	other_spelling	func	split_fixable	?CTCTavernGame_IsBetting@@YIHPBVCTCTavernGame@@@Z	leaf	-
+0069e980	800	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	805	DISP32	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00437d00	same_witness	self	func	agree_pdb	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	leaf	-
+0069e980	828	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	833	DISP32	?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00438000	same_witness	other_spelling	func	split_fixable	?Run@T@@QAEXXZ	leaf	-
+0069e980	839	dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	other_witness	no_self	func	split_fixable		leaf	-
+0069e980	849	DISP32	?DrawDebugSafeAreas@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	0043b050	same_witness	self	func	agree_pdb	?DrawDebugSafeAreas@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	leaf	-
+0069e980	869	DISP32	??0CEngineInterpolationInfo@@QAE@ABVCInterpolationInfo@@@Z	0069ede0	same_witness	self	func	agree_pdb	??0CEngineInterpolationInfo@@QAE@ABVCInterpolationInfo@@@Z	leaf	-
+00435530	-	slot	??_E?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z	004360f0	missing	other_spelling	slot	agree_std	??_GCTBaseSingleton@@UAEPAXI@Z	slot	??_7?$CTBaseSingleton@VCEngineManager@@@@6B@#0
+00435530	-	slot	??_ECEngineManager@@UAEPAXI@Z	00437020	other_witness	self	slot	agree_pdb	??_GCEngineManager@@UAEPAXI@Z	slot	??_7CEngineManager@@6B@#0

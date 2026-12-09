@@ -1,0 +1,10 @@
+# ?GWorldFrame@@3KA
+  Ego_r.publics.txt:   9937892 | S_PUB32 [size = 32] `?GWorldFrame@@3KA`
+  FableWin.publics.txt:   28576120 | S_PUB32 [size = 32] `?GWorldFrame@@3KA`
+  egod_carved_names.tsv: ?GWorldFrame@@3KA	PUB32	1
+  sets: 3
+# ?GRenderFrame@@3KA
+  Ego_r.publics.txt:   9937924 | S_PUB32 [size = 36] `?GRenderFrame@@3KA`
+  FableWin.publics.txt:   28576152 | S_PUB32 [size = 36] `?GRenderFrame@@3KA`
+  egod_carved_names.tsv: ?GRenderFrame@@3KA	PUB32	1
+  sets: 3

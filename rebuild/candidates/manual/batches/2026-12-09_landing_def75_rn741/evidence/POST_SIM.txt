@@ -1,0 +1,6 @@
+# land_check post pk checks simulated on run rn741's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0069e980 leaf-line OK
+00435530 leaf-line OK
+00435530 debt reach-only NEQ also in HEAD 00434740
+00435530 leafref NEQ (RN564-2: in run tables False) 00436d60 ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCircle@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_OverlappingCircle@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+holds: 0

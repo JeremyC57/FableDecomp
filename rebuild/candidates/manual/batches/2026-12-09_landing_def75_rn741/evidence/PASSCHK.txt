@@ -1,0 +1,3 @@
+0069e980 OK
+00435530 OK
+passchk: 0 bad
