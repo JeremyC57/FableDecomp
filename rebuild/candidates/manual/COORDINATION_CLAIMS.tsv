@@ -2207,3 +2207,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB24a run initp (0x00C5BD00 0x00C551D0 0x00C5C2D0: InitParams on CSalSwBaseVoice / CSalSw3DVoice / CSalSw2DVoice)	naming	done	landing batches/2026-12-09_landing_nfb24_initp
 2026-12-09	A	DEF66a run stb7 (ScriptedThingBase rows 0x007E72E0 0x007E7370 0x007E7380 0x007E73A0 0x007E73B0 0x007E7470 0x007E7480 and the deleting destructors 0x007E7520 0x006E7BD0 to their PDB virtual spellings)	naming	done	landing batches/2026-12-09_landing_def66_stb7
 2026-12-09	A	NFB24b runs createp initq (0x00C5A1D0 0x00C596E0 0x00C5C1B0 0x00C556E0 0x00C72930 Create; 0x00C59BC0 0x00C5B250 0x00C72FE0 InitQueue)	naming	done	landing batches/2026-12-09_landing_nfb24_{createp,initq}
+2026-12-09	A	DEF66b run hover6 (hover STL / helper rows 0x008EC1A0 0x008EC070 0x008EBA90 0x008EBF30 0x008EBF90 0x008EBE90 0x0073D630 onto shared headers)	naming	done	landing batches/2026-12-09_landing_def66_hover6
