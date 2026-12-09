@@ -1,0 +1,17 @@
+Base: wt_BEH69 (main af5aa756af), stacked in every sandbox on runs ool3, src3, lst3, eaxa (header only: this run's header is eaxa's + 17 lines).
+ownership (OWNERSHIP.txt): the three rows are in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, any batches/*acctB*/ file, T3_PORT_QUEUE.tsv columns 2-3
+sdk compare (SDKCMP.txt, bounded to the row length): 0 structural, 3 layout-only on each of the three
+callers (CALLERS.txt): no E8 / E9 site and no absolute reference to any of the three addresses
+census (CENSUS.txt): no table line targets the rows or names the old self spellings; lines whose witness is a run row are listed there and handled in the README's Tables section
+grade HEAD ns: 3 PASS, EXIT 0; HEAD strict: LEAF_MISMATCH where the HEAD payload leaf is a bare name (PASS behaviour)
+grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): 3 RELOCATION_MATCH PASS each, EXIT 0; WARN STANDIN_LEAF on each = the catalog label, cured by relabel.tsv
+after sandbox (stack + this run: tables incl. HAND_TABLE_CHANGES, rows and header at their landed paths): 3 RELOCATION_MATCH PASS ns and strict, EXIT 0
+witness control: 1 table line (?SAL_EAX30_ListenerProperties, witness 0x00C56590) reproduced, leaf reproduced
+pk (PK_MAIN_RUN.txt; corrected 2026-12-09 after reading the pk lines, the first text named the wrong symbol): 0x00C55940 1 NOADDR = the header inline ?EAXGet@CSalOpenAL it expands; 0x00C56250 1 NOADDR = ?EAXSet@CSalOpenAL; 0x00C56590 1 EQ = the header inline ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z, byte-equal to retail 0x00C56250 (this run's self) + 1 NOADDR = ?EAXSet@CSalOpenAL. The NOADDR inlines are run eaxa's selves 0x00C558A0 / 0x00C558F0, whose lines were not given to this pk pass (they are EQ candidates once eaxa's self_symbols are on main: not rerun); no NEQ
+relsym: 3 objects, 0 problems
+witness (stacked sandbox): rows with a missing pair: 0; add lines: 0
+purity: genuine / genuine on all three. passchk: tests unchanged (HEAD tests; catalog '<addr>_TEST PASS')
+ppid (logs/ppid.txt, this run's header v the worktree tree): 24 landed includers `same`; control: the three run rows DIFF. No landed file defines any of the run's macros (grep over rebuild/src, tests, include: 0)
+includer regrade, read-only (B_ROWS_REGRADE.txt; sandbox root, this run's header at the landed path, no overlay): 21 of 21 PASS ns and strict, EXIT 0
+land_check pre: stops only at the open claim; rest: holds, results, stale OK, PASS after the claim check (through the no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt; stack + this run, with the stack's descriptive_names lines applied): 0 moves (agree_descriptive before and after)

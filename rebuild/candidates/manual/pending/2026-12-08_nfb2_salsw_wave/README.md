@@ -219,3 +219,18 @@ the real SDK name beside a stand-in self row is allowed as stated debt (D-NFB30-
 Rule for the rest of the platform cut: size runs by caller, not by member (the verifier refuses one address under two spellings in a row).
 Open: vftable 0x012B8C18 and its slots, the remaining CAudioContext rows, 0x00C4D740 / 0x0143BDB0 respells of the remaining callers,
 0x012B8D98, 0x00C4E1B0, scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB31.md`.
+
+## NFB31 (2026-12-09)
+Six runs, 17 rows, all landed: `batches/2026-12-09_landing_nfb31_{ool3,src3,lst3,eaxa,eaxb,alc2}`. Every row is a self-only respell of a landed
+`CAudioContext_*` row onto its `CSalOpenAL` SDK name (basis one-source:gamecoda-sdk). Hand-back in `nfb31/` (stage/README.md has the ordered
+next work; stage/evidence/PLATFORM_CALLER_TABLE.txt the caller table). Debt D-NFB30-3 is ended for three rows (0x00C57550 remains); D-NFB31-1:
+0x012BEEA0 keeps two spellings until 0x00C56D70 is ported.
+Rulings (coordinator): RN-NFB31-1 accepted (per-member `_OUTOFLINE` switches, four wrapping B's inlines unchanged in `#else`). RN-NFB31-2 is B's
+to answer (one consolidated named entry-point branch on engine/CSalOpenAL.h; asked in the log); until then one add-only macro per run.
+RN-NFB31-3: 0x00C4D9B0 is not B's (not unmatched, in no acctB batch or pool, landed 2026-11-08); A may port it with 0x00C56420. RN-NFB31-4
+accepted (compile-and-read proof of an out-of-run rewitness target).
+Corrections: F-NFB31-2 the agents' inherited ownership check was vacuous on its acctB leg (fixed; the coordinator's retro-check of 127 rows is in
+`batches/2026-12-09_landing_nfb31_ool3/README.md`); F-NFB31-8 the first GATES.txt of eaxa / eaxb named the wrong symbols on their pk EQ lines
+(the agent's corrected text is kept as AGENT_GATES.txt in those two batch records).
+Open: SourceStop pair, 0x00C4D740 self, SetCaps, the virtual slots and vftable 0x012B8C18, the buffer / error unit (about 17 rows, one run),
+the create / release unit, 0x012B8D98, 0x00C4E1B0, scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB32.md`.

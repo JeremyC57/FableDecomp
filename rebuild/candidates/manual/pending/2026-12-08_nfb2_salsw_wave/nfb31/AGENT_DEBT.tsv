@@ -1,0 +1,7 @@
+id	rows	what	cost
+D-NFB31-1	0x00C56D70 (datum 0x012BEEA0)	run eaxa moves 0x00C73380 onto ?SAL_EAX30_BufferProperties@@3U_GUID@@B; the stand-in ?g_eaxSourcePropertySetGuid_012beea0@@3QBEB stays tabled, rewitnessed to the unported 0x00C56D70 (slot 4 of vftable 0x012B8D98), so the datum has two spellings	ends when 0x00C56D70 is ported (scope item 3, the 0x012B8D98 class)
+D-NFB31-2	the tests of all 17 run rows	the standalone HEAD tests are unchanged and still spell their local model CAudioContext (as in NFB30's runs)	cosmetic; a test rewrite per row if wanted
+D-NFB30-3 (carried, reduced)	0x00C57550	runs ool3 ended this debt for 0x00C575A0 / 0x00C725B0 / 0x00C576E0. Left: B's header inline SourceI beside the stand-in self ?Sourcei@CAudioContext of 0x00C57550	0x00C57550 has two callers: 0x00C57800 (A, unported) and B's unmatched 0x00C72D00. Self respell + 0x00C57800 moved whole (it also binds GenBuffers 0x00C4D870, GenSources 0x00C574B0, GetEnumValue 0x00C57730, GetError 0x00C4D960 x4)
+D-NFB30-1 (carried)	0x00C73050	unchanged	see nfb30/AGENT_DEBT.tsv
+D-NFB30-2 (carried)	0x00C72E00, 0x00C72C40	unchanged	see nfb30/AGENT_DEBT.tsv
+D-NFB29-2 (carried)	0x00C72930, 0x00C72620	unchanged: Create and Release still use the row-local platform model	each moved whole (F-NFB30-2)
