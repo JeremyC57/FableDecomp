@@ -2381,3 +2381,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB35a run csd (T3 rename2: 0x00C3EC80 becomes CSalPlatform CreateSwDirectSound)	naming	done	landing batches/2026-12-09_landing_nfb35_csd
 2026-12-09	A	NFB35a run csd (T3 rename2: 0x00C3EC80 becomes CSalPlatform CreateSwDirectSound)	naming	held	landing stopped at pk_all (7 gained-copy findings on the two funclet rows and the parent); returned to the agent
 2026-12-09	A	DEF77b run tm3 (the TransferMap trio and the T3 nf291 port)	naming	done	landing batches/2026-12-09_landing_def77_tm3
+2026-12-09	A	DEF77c run gsd (CCodeSectionManager GetSectionDesc and its two binders)	naming	done	landing batches/2026-12-09_landing_def77_gsd
