@@ -2186,3 +2186,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF64a run lf3a (nfb21 D-NFB17-1 sub-run 1: five long-key find binder ports)	naming	done	landing batches/2026-12-09_landing_def64_lf3a
 2026-12-09	A	NFB22a run flipa (SalSw step 03 sub-run 2a: ProcessSilence / ProcessSamples onto the SDK statics)	naming	done	landing batches/2026-12-09_landing_nfb22_flipa
 2026-12-09	A	DEF64b run lf3b (4 binder ports 0x00698F50 0x00801A50 0x005FB8F0 0x0052DA20 to the STLport spellings)	naming	done	landing batches/2026-12-09_landing_def64_lf3b
+2026-12-09	A	DEF64c run lf3c (0x006E5660 self respell to IsConversationActive, 0x007F1B70 binder port)	naming	done	landing batches/2026-12-09_landing_def64_lf3c
