@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0041bd80   RELOCATION_MATCH PASS   DeleteData
+0042913a   RELOCATION_MATCH PASS   ShareData
+005669c0   RELOCATION_MATCH PASS   Reset
+
+WINS: 3
+  0041bd80 RELOCATION_MATCH CCountedPointer<CTexture>::?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z
+  0042913a RELOCATION_MATCH CCountedPointer<CTexture>::?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z
+  005669c0 RELOCATION_MATCH CCountedPointer<CTexture>::?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z

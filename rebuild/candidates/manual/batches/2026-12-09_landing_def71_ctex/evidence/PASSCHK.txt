@@ -1,0 +1,4 @@
+0042913a OK
+005669c0 OK
+0041bd80 OK
+passchk: 0 bad

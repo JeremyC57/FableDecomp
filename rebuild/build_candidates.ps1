@@ -69650,7 +69650,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042913a'
-        Module = 'CCountedPointer<NUISystem::CAction>'
+        Module = 'CCountedPointer<CTexture>'
         Source = '00/42/CCountedPointerNUISystemCAction_ShareData_0042913a.cpp'
         TestSource = '00/42/CCountedPointerNUISystemCAction_ShareData_0042913a_test.cpp'
         PassPattern = 'PASS_0042913a'
@@ -93151,7 +93151,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0041bd80'
-        Module = '_global'
+        Module = 'CCountedPointer<CTexture>'
         Source = '00/41/CTCMapwho_OnDie_0041bd80.cpp'
         TestSource = '00/41/CTCMapwho_OnDie_0041bd80_test.cpp'
         PassPattern = 'PASS_0041bd80'
@@ -150037,7 +150037,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005669c0'
-        Module = 'CCountedPointer_0041bd80'
+        Module = 'CCountedPointer<CTexture>'
         Source = '00/56/CCountedPointer0041bd80_Reset_005669c0.cpp'
         TestSource = '00/56/CCountedPointer0041bd80_Reset_005669c0_test.cpp'
         PassPattern = '005669c0_TEST PASS'

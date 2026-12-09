@@ -1,0 +1,4 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF71/runs/ctex): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: 1 row(s) would be held
+      0041bd80 T3 tracker
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF71/lc/ctex/UNEXPECTED.txt

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0042913a   RELOCATION_MATCH PASS   ShareData
+005669c0   RELOCATION_MATCH PASS   Reset
+0041bd80   RELOCATION_MATCH PASS   DeleteObject_0041bd80
+
+WINS: 3
+  0042913a RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z
+  005669c0 RELOCATION_MATCH CCountedPointer_0041bd80::?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z
+  0041bd80 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z
+EXIT 0

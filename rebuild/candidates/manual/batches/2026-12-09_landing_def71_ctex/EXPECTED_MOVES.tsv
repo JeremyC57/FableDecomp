@@ -1,0 +1,4 @@
+address	from	to	why
+0041bd80	split_fixable	agree_pdb	self respelt to the Ego_r / FableWin name every binder already uses (T3 tracker line)
+0042913a	split_fixable	agree_pdb	self respelt to the spelling its only binder 0x00429A62 uses (FableWin.pdb, one PDB)
+005669c0	split_fixable	agree_pdb	self respelt to the Ego_r / FableWin name the table binds

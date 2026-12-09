@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0042913a   LEAF_MISMATCH(?ShareData@CCPtr@@QAEXPAXPAJ@Z) PASS   ShareData
+005669c0   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z -> 0041bd80 labelled '_global::DeleteObject_0041bd80'
+005669c0   RELOCATION_MATCH PASS   Reset
+0041bd80   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+0041bd80   HEADER_POLICY    -      DeleteObject_0041bd80
+
+WINS: 1
+  005669c0 RELOCATION_MATCH CCountedPointer_0041bd80::?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z
+EXIT 0

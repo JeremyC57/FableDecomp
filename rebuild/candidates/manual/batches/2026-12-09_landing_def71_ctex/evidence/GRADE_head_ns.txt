@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0042913a   WARN RELOC_NAME: ?ReleaseCur_0041bb30@CCPtr@@QAEXXZ -> 0041bb30 labelled 'CCountedPointer<CTexture>::ReleaseData'
+0042913a   WARN STANDIN_LEAF ?ShareData@CCPtr@@QAEXPAXPAJ@Z (catalog CCountedPointer<NUISystem::CAction>::ShareData; names another function)
+0042913a   RELOCATION_MATCH PASS   ShareData
+005669c0   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z -> 0041bd80 labelled '_global::DeleteObject_0041bd80'
+005669c0   RELOCATION_MATCH PASS   Reset
+0041bd80   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+0041bd80   RELOCATION_MATCH PASS   DeleteObject_0041bd80
+
+WINS: 3
+  0042913a RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::ShareData
+  005669c0 RELOCATION_MATCH CCountedPointer_0041bd80::?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z
+  0041bd80 RELOCATION_MATCH _global::OnDie
+EXIT 0

@@ -1,0 +1,8 @@
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+0042913a new:  head: 
+005669c0 new:       1 EQ       1 NOADDR  head:       1 NOADDR 
+  GAINED 005669c0 ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+  GAINED 005669c0 ?ReleaseData@?$CCountedPointer@VCTexture@@@@QAEXXZ
+0041bd80 new:       2 NOADDR  head: 
+  GAINED 0041bd80 ??1CTexture@@QAE@XZ
+  GAINED 0041bd80 ??_GCTexture@@QAEPAXI@Z

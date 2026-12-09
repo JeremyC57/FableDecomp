@@ -1,5 +1,5 @@
-// CCountedPointer_0041bd80::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
-// Leaf: ?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z
+// CCountedPointer<CTexture>::Reset(CTexture* data) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+// Leaf: ?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005669C0, oracle length 103 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -15,34 +15,17 @@
 // Naming (NF282, 2026-11-22): the count block's deleter 0x0041BD80 now binds its PDB spelling ?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z (FableWin.pdb name set;
 //   retail stores 0x0041BD80 as the count block's DeleteFunc here), declared by the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (only its
 //   address is stored here, T is only declared); was the free stand-in ?Destroy_0041bd80@@YIXPAX@Z. Object otherwise unchanged.
+// Respell + header port (agent DEF71, 2026-12-09, run ctex; F-DEF70-15): the self was the stand-in ?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z over a
+//   row-local count-block model. T is CTexture: Ego_r.pdb 0x005DE720 + FableWin.pdb 0x022E9580 ?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z,
+//   the spelling the table already binds here (witness 00a6a540), and the body stores DeleteData<CTexture> 0x0041BD80. Form: the sibling explicit
+//   instantiation of engine/CCountedPointer.h's member (NF371 R1 form b, as the landed 0x004366B0), because landed binders emit a pick-any copy of
+//   this Reset. Bytes unchanged.
+//   FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA: the Data-first ReleaseData body, so the pick-any ReleaseData<CTexture> copy this object emits equals its
+//   owner 0x0041BB30 (the default Info-first body gives the same Reset bytes but a 53-byte copy in another order: NF532-4).
+void* __cdecl operator new(unsigned int size);             // 0x00BFEA1A
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 class CTexture;
 
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(&CCountedPointer<CTexture>::DeleteData), m_pObject(object) { }
-};
-
-struct CCountedPointer_0041bd80 {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    void Reset(void* object);
-};
-
-void CCountedPointer_0041bd80::Reset(void* object)
-{
-    if (m_pCount) {
-        --m_pCount->m_references;
-        if (m_pCount->m_references == 0) {
-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-            delete m_pCount;
-        }
-    }
-    m_pCount = 0;
-    m_pObject = object;
-    if (object)
-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
-}
+template void CCountedPointer<CTexture>::Reset(CTexture*);

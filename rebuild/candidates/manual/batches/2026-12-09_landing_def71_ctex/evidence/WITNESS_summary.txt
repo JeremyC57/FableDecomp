@@ -1,0 +1,11 @@
+{'reproduced': 1, 'reproduced_leaf': 1, 'table_lines': 1}
+rows by grade: {'RELOCATION_MATCH': 3}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'self', 'func')	5
+  ('same_witness', 'self', 'func')	1
+R499-2 other-spelling pairs by (table, target status):
+rows with >= 1 missing pair: 0 of 3
+add lines: 0 in 0 files
+slots (HP26): vftables by resolution {}
+PAIRS.tsv
+summary.txt

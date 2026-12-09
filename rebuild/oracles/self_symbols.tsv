@@ -249,7 +249,7 @@ address	symbol	status	leaf_given
 0041a8d0	?Initialise@CSpriteInitialiseView@NUISystem@@QAEXXZ	RELOCATION_MATCH	Initialise@CSpriteInitialiseView
 0041a980	?DrawWithRenderManager@CSprite@@QAEXXZ	RELOCATION_MATCH	DrawWithRenderManager
 0041ac20	?GetDataFromDef@CSprite@NUISystem@@QAEXXZ	RELOCATION_MATCH	GetDataFromDef
-0041bd80	@OnDie@4	RELOCATION_MATCH	OnDie
+0041bd80	?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z
 0041be50	??0CEnginePrimitiveHandle@@QAE@XZ	RELOCATION_MATCH	??0CEnginePrimitiveHandle@
 0041bf60	??0CEnginePrimitive2DSprite@@QAE@_KPBVC2DBoxF@@KPAXKKMMEEEEKPBVC2DVector@@3@Z	MATCH	CEnginePrimitive2DSprite
 0041c0e0	??4CGraphicFrame@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CGraphicFrame
@@ -296,7 +296,7 @@ address	symbol	status	leaf_given
 00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
 00428d80	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
 00428ef4	?Self@T@@QAEPAU1@H@Z	MATCH	sub_00428ef4
-0042913a	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
+0042913a	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z
 004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	MATCH	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 00429418	??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	MATCH	__find
 0042943a	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
@@ -29832,3 +29832,4 @@ address	symbol	status	leaf_given
 0093d580	?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	RELOCATION_MATCH	?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
 00c564b0	??1CSalOpenALVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalOpenALVoice@@UAE@XZ
 00c72910	??_GCSalOpenALVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOpenALVoice@@UAEPAXI@Z
+005669c0	?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z

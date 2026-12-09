@@ -1,0 +1,8 @@
+# land_check post pk checks simulated on run ctex's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0042913a leaf-line OK
+005669c0 leaf-line OK
+005669c0 note gained NOADDR reach n ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+0041bd80 leaf-line OK
+0041bd80 note gained NOADDR reach n ??1CTexture@@QAE@XZ
+0041bd80 note gained NOADDR reach n ??_GCTexture@@QAEPAXI@Z
+holds: 0

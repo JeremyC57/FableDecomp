@@ -309,7 +309,6 @@ nf295	0x00811760	entry 52 (ENTRIES line 53): NF294 entry 108: global CEventHitBa
 nf295	0x00436560	entry 55 (ENTRIES line 56): NF294 entry 111: three stand-ins (SEntry_00594df4, NPlayerGui::CFadeInFadeOutBase, CFadeTimer): ports	NF295 skipped-port
 nf295	0x00699560	entry 59 (ENTRIES line 60): NF294 entry 115: stand-in CCamObj with C3DVector* for CGameCameraManager (const C3DVector&): port	NF295 skipped-port
 nf295	0x0093C4E0	flat CAIStateGroup_StealthSeekEnemy.h has no CAIStateGroupBase base: an opt-in adding the base (port)	NF295 Q1
-tracker	0x0041BD80	SELF PORT, callers already agree on ?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z; catalog _global::DeleteObject_0041bd80 (a good small unit)	tracker 2026-11-23 catalog_standin
 tracker	0x0073D180	SELF PORT, callers already agree on ??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z; catalog CCountedPointer_0073cc90::CCountedPointer_0073cc90 (a good small unit)	tracker 2026-11-23 catalog_standin
 tracker	0x00863090	SELF PORT, callers already agree on ?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z; catalog CCountedPointer_0073cc90::Reset (a good small unit)	tracker 2026-11-23 catalog_standin
 tracker	0x00A8CB70	SELF PORT, callers already agree on ?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z; catalog _unattributed::FreeSelf_00a8cb70 (a good small unit)	tracker 2026-11-23 catalog_standin

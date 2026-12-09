@@ -1,0 +1,7 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0041bd80	8	DISP32	?Uninitialise@CTexture@@QAEXXZ	009f9f70	same_witness	self	func	agree_pdb	?Uninitialise@CTexture@@QAEXXZ	leaf	-
+0041bd80	14	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+0042913a	14	DISP32	?ReleaseData@?$CCountedPointer@VCTexture@@@@QAEXXZ	0041bb30	other_witness	self	func	agree_pdb	?ReleaseData@?$CCountedPointer@VCTexture@@@@QAEXXZ	leaf	-
+005669c0	31	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+005669c0	58	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+005669c0	80	dir32	?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z	0041bd80	other_witness	self	func	agree_pdb	?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z	leaf	-

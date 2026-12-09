@@ -1,0 +1,2 @@
+0042913a UNDEF not in PDB sets / bindings: ?ReleaseCur_0041bb30@CCPtr@@QAEXXZ
+relsym: 3 objects, 1 problems, 0 vftables unbound at the retail address
