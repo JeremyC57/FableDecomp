@@ -2150,3 +2150,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB19c run queue (NFB19: 3 CCodaBufferQueue definers onto SDK spellings + 3 binder ports; one add-only opt-in)	naming	done	agent NFB19 handed back run queue; coordinator lands it
 2026-12-09	A	DEF62a run vec (DEF62, H61-1: the CThingMapCell vector unit onto the shared STLport vector, /Gr flags)	naming	done	agent DEF62 handed back run vec; coordinator lands it
 2026-12-09	A	DEF62b run iterp2 (DEF62, F61-3: 0x005B1AFD pragma below the include)	naming	done	agent DEF62 handed back run iterp2; coordinator lands it
+2026-12-09	A	NFB19d run setplay (SalSw wave: SetPlayBuffer SDK self + binder 0x00C5A2E0)	naming	done	landing batches/2026-12-09_landing_nfb19_setplay
