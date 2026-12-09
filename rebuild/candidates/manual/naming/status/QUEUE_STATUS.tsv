@@ -7957,7 +7957,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10063	land1115gb	00c294b0	??$_Uninit_fill_n@PAVCHandleInfo@PKCHandleBasedMemoryPool@@IV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@IABV12@AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z	partial	??$_Uninit_fill_n@ || ?_Uninitialized_fill_n@@YIXPAKIABKAAUallocator_ulong@@U_Scalar_ptr_iterator_tag@@@Z
 10064	land1115gb	00c298d0	?_Insert_n@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAEXViterator@12@IABVCHandleInfo@PKCHandleBasedMemoryPool@@@Z	closed	
 10065	land1115gb	00c29dc0	?GetPositionFlag@CSoundEventGroup@@UAE_NPAUCSoundEventManager@@@Z	closed	
-10066	land1115gb	00c33100	??3CCodaObjectBase@@SAXPAX@Z	open	_Forward
+10066	land1115gb	00c33100	??3CCodaObjectBase@@SAXPAX@Z	closed	
 10067	land1115gb	00c33110	??_VCCodaObjectBase@@SAXPAX@Z	open	_Forward
 10068	land1115gb	00c3c8c0	?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z	partial	?Init@CNodePool@@QAEXPAXJJ@Z
 10069	land1115gb	00c3ce50	??0CCodaListener@@QAE@XZ	partial	??0CMorphAction_00c3dcd0@@QAE@XZ

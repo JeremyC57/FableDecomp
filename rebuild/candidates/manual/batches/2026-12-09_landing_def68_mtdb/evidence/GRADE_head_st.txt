@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009d8630   LEAF_MISMATCH(?vfunc_0@CClass_009d8630@@UAEXXZ) PASS   vfunc_0
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 009d85f0.obj; graded the largest function
+009d85f0   LEAF_MISMATCH(??_GMicroThreadInfo@@UAEPAXI@Z) PASS   ScalarDeletingDestructor
+
+WINS: 0
+EXIT 0

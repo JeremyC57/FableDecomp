@@ -20026,7 +20026,7 @@ address	name	length	bytes
 0087fea0	NEntityEvents::CEventKicked::`scalar deleting destructor'	31	f644240401568bf1c706c4f22401740956e806eb370083c4048bc65ec20400
 00880920	ICustomProcessInterface::ScalarDeletingDestructor	31	f644240401568bf1c70600802701740956e886e0370083c4048bc65ec20400
 00882d00	NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry::`scalar deleting destructor'	31	f644240401568bf1c706f07f2701740956e8a6bc370083c4048bc65ec20400
-009d85f0	MicroThreadInfo::ScalarDeletingDestructor	31	f644240401568bf1c70628b92901740956e8b663220083c4048bc65ec20400
+009d85f0	MicroThread::MicroThreadInfo::`scalar deleting destructor'	31	f644240401568bf1c70628b92901740956e8b663220083c4048bc65ec20400
 00a3e290	LHA::CAllocator::`scalar deleting destructor'	31	f644240401568bf1c70664d22901740956e816071c0083c4048bc65ec20400
 00a3f9e0	CBBBSoundPhysicalAllocator::`scalar deleting destructor'	31	f644240401568bf1c70664d22901740956e8c6ef1b0083c4048bc65ec20400
 00add0e0	CFile::ScalarDeletingDestructor	31	f644240401568bf1c7066cf02901740956e8c618120083c4048bc65ec20400
@@ -21255,7 +21255,7 @@ address	name	length	bytes
 0065e21e	CIntelligentPointer<class CThingMarker>::CIntelligentPointer	31	568bf1e8ea383a00ff7424088bcec70660a82501e859393a008bc65ec20400
 00711fd0	CTCScriptedControl::CActionBase::OnActivate	5	c6410801c3
 0071b1a0	CTCThingOwner::OnDie	5	c6411001c3
-009d8630	_unattributed::vfunc_0	5	c6410401c3
+009d8630	MicroThread::MicroThreadInfo::MarkAsDead	5	c6410401c3
 00a0b990	CSoundBankLH::vfunc_8	5	c6411c01c3
 00d41ae0	NScript::CQ_GuildTrainingScript::CCombatApprentice::Init	5	c6411c01c3
 00d5ac90	NScript::CQ_GuildTrainingSkillScript::CTheRealGuildmaster::Init	5	c6411c01c3

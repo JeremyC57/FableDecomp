@@ -1,21 +1,10 @@
-// MicroThreadInfo::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D85F0, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset MicroThreadInfo::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~MicroThreadInfo() {}`: it
-// restores the class's vtable (0x0129B928, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
-// byte-identical copies exist; this file is the copy at this address.
-struct MicroThreadInfo {
-    virtual ~MicroThreadInfo() { }
-};
-
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-void* MakeOne()
-{
-    return new MicroThreadInfo;
-}
+// MicroThread::MicroThreadInfo::`scalar deleting destructor'(unsigned int flags) -- stores the class vptr (the inline empty destructor), then
+//   operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009D85F0, 31 bytes, thiscall, `ret 4`; slot 2 of the retail vftable 0x0129B928 (RTTI .?AVMicroThreadInfo@MicroThread@@).
+// Identity (agent DEF67, run mtdb): Ego_r.pdb S_GPROC32 (0x00B2B930, 31 bytes, lib_microthread.obj), FableWin.pdb (0x02F6D5B0) and Ego_d carry ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z; the Ego_r public is the vector
+//   form ??_EMicroThreadInfo@MicroThread@@MAEPAXI@Z (0x00B2B930). ??_G is VC7.1's scalar deleting destructor (GOTCHAS NF424). The destructor is
+//   protected (M). Was ??_GMicroThreadInfo@@UAEPAXI@Z (a global-namespace public stand-in class with a MakeOne helper).
+// TU: emitted as a pick-any COMDAT beside the vftable by CreateMicroThread 0x009D8710 (the base constructor's dead vptr store), included below with
+//   no code of its own (the BEH66 uJB 0x008E3700 form). One retail compiland (Ego_d lib_microthread.obj).
+#include "../src/compiled/00/9d/MicroThread_CreateMicroThread_009d8710.cpp"

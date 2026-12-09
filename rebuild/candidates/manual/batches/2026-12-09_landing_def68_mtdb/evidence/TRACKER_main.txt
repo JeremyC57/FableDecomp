@@ -1,0 +1,3 @@
+009d85f0	agree_std	agree_pdb
+009d8630	standin	agree_pdb
+0129b928	split_fixable	agree_pdb

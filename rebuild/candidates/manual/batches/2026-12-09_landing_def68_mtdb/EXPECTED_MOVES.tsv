@@ -1,0 +1,4 @@
+address	from	to	why
+009d85f0	agree_std	agree_pdb	self respelt to the Ego_r / FableWin ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+009d8630	standin	agree_pdb	self respelt to the Ego_r / FableWin MarkAsDead
+0129b928	split_fixable	agree_pdb	the stand-in ??_7MicroThreadInfo@@6B@ line (witness 009d85f0) is deleted; one vftable spelling left

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??_7MicroThreadInfo@@6B@	0129b928	009d85f0	the stand-in class vftable spelling; row 0x009D85F0 now references ??_7MicroThreadInfo@MicroThread@@6B@ (already bound at 0x0129B928, witness 009d88d0)
+add	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	009d8630	009d85f0	HP26 slot witness: ??_7MicroThreadDetails@MicroThread@@6B@ / ??_7MicroThreadInfo@MicroThread@@6B@ slot 0 emitted by row 0x009D85F0 (the new self of 0x009D8630; derive line of this run, the mtd record's DERIVED_NOT_APPLIED line 2 with an in-run witness)

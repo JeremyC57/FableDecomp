@@ -1,0 +1,2 @@
+009d85f0 UNDEF not in PDB sets / bindings: ??_GMicroThreadInfo@@UAEPAXI@Z
+relsym: 2 objects, 1 problems, 0 vftables unbound at the retail address

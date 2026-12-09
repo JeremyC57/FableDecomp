@@ -1,0 +1,30 @@
+# land_check post pk checks simulated on run mtdb's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+009d8630 leaf-line OK
+009d8630 note gained NOADDR reach n ??0input_iterator_tag@std@@QAE@XZ
+009d8630 note gained NOADDR reach n ??0forward_iterator_tag@std@@QAE@XZ
+009d8630 note gained NOADDR reach n ??0bidirectional_iterator_tag@std@@QAE@XZ
+009d8630 note gained NOADDR reach n ??0random_access_iterator_tag@std@@QAE@XZ
+009d8630 note gained NOADDR reach n ??0__false_type@std@@QAE@XZ
+009d8630 note gained NOADDR reach n ??0MicroThreadInfo@MicroThread@@QAE@XZ
+009d8630 note gained NOADDR reach n ??1MicroThreadInfo@MicroThread@@MAE@XZ
+009d8630 note gained NOADDR reach n ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+009d8630 note gained NOADDR reach n ??0?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+009d8630 note gained NOADDR reach n ?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+009d8630 note gained NOADDR reach n ??$_M_insert_dispatch@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABU__false_type@1@@Z
+009d8630 note gained NOADDR reach n ??0MicroThreadDetails@MicroThread@@QAE@XZ
+009d8630 note gained NOADDR reach n ??$insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+009d85f0 leaf-line OK
+009d85f0 note gained NOADDR reach n ??0input_iterator_tag@std@@QAE@XZ
+009d85f0 note gained NOADDR reach n ??0forward_iterator_tag@std@@QAE@XZ
+009d85f0 note gained NOADDR reach n ??0bidirectional_iterator_tag@std@@QAE@XZ
+009d85f0 note gained NOADDR reach n ??0random_access_iterator_tag@std@@QAE@XZ
+009d85f0 note gained NOADDR reach n ??0__false_type@std@@QAE@XZ
+009d85f0 note gained NOADDR reach n ??0MicroThreadInfo@MicroThread@@QAE@XZ
+009d85f0 note gained NOADDR reach n ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ
+009d85f0 note gained NOADDR reach n ??1MicroThreadInfo@MicroThread@@MAE@XZ
+009d85f0 note gained NOADDR reach n ??0?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+009d85f0 note gained NOADDR reach n ?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+009d85f0 note gained NOADDR reach n ??$_M_insert_dispatch@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABU__false_type@1@@Z
+009d85f0 note gained NOADDR reach n ??0MicroThreadDetails@MicroThread@@QAE@XZ
+009d85f0 note gained NOADDR reach n ??$insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+holds: 0

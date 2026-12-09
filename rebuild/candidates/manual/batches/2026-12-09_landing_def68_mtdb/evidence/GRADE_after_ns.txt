@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009d8630   MATCH            PASS   vfunc_0
+009d85f0   WARN STANDIN_LEAF ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z (catalog MicroThreadInfo::ScalarDeletingDestructor; names another function)
+009d85f0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 2
+  009d8630 MATCH _unattributed::?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ
+  009d85f0 RELOCATION_MATCH MicroThreadInfo::??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+EXIT 0

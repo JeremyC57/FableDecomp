@@ -1,0 +1,33 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+009d8630 new:       2 EQ      13 NOADDR  head: 
+  GAINED 009d8630 ??$_M_insert_dispatch@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABU__false_type@1@@Z
+  GAINED 009d8630 ??$insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+  GAINED 009d8630 ??0?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+  GAINED 009d8630 ??0MicroThreadDetails@MicroThread@@QAE@XZ
+  GAINED 009d8630 ??0MicroThreadInfo@MicroThread@@QAE@XZ
+  GAINED 009d8630 ??0__false_type@std@@QAE@XZ
+  GAINED 009d8630 ??0bidirectional_iterator_tag@std@@QAE@XZ
+  GAINED 009d8630 ??0forward_iterator_tag@std@@QAE@XZ
+  GAINED 009d8630 ??0input_iterator_tag@std@@QAE@XZ
+  GAINED 009d8630 ??0random_access_iterator_tag@std@@QAE@XZ
+  GAINED 009d8630 ??1MicroThreadInfo@MicroThread@@MAE@XZ
+  GAINED 009d8630 ??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z
+  GAINED 009d8630 ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+  GAINED 009d8630 ?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z
+  GAINED 009d8630 ?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+009d85f0 new:       2 EQ      13 NOADDR  head:       2 NOADDR 
+  GAINED 009d85f0 ??$_M_insert_dispatch@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABU__false_type@1@@Z
+  GAINED 009d85f0 ??$insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+  GAINED 009d85f0 ??0?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+  GAINED 009d85f0 ??0MicroThreadDetails@MicroThread@@QAE@XZ
+  GAINED 009d85f0 ??0MicroThreadInfo@MicroThread@@QAE@XZ
+  GAINED 009d85f0 ??0__false_type@std@@QAE@XZ
+  GAINED 009d85f0 ??0bidirectional_iterator_tag@std@@QAE@XZ
+  GAINED 009d85f0 ??0forward_iterator_tag@std@@QAE@XZ
+  GAINED 009d85f0 ??0input_iterator_tag@std@@QAE@XZ
+  GAINED 009d85f0 ??0random_access_iterator_tag@std@@QAE@XZ
+  GAINED 009d85f0 ??1MicroThreadInfo@MicroThread@@MAE@XZ
+  GAINED 009d85f0 ??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z
+  GAINED 009d85f0 ?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z
+  GAINED 009d85f0 ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ
+  GAINED 009d85f0 ?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ

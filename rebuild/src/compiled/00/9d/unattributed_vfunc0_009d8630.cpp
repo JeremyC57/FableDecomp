@@ -1,18 +1,10 @@
-// CClass_009d8630::vfunc_0() -- sets the byte flag at +0x4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D8630, oracle length 5 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov byte ptr [ecx+0x4],1 ; ret
-// Virtual setter: writes 1 into the one-byte member at +0x4 and returns. The class comes
-// from the vtable-slot label of this address; the flag's name is descriptive. One of 8 bodies.
-struct CClass_009d8630 {
-    virtual void v00();
-    virtual void vfunc_0();
-    bool m_flag;                           // +0x4
-};
-
-void CClass_009d8630::vfunc_0()
-{
-    m_flag = true;
-}
+// MicroThread::MicroThreadInfo::MarkAsDead() -- sets Dead (+0x04)
+// Leaf: ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009D8630, 5 bytes: mov byte ptr [ecx+4],1 ; ret. Slot 0 of the retail vftables 0x0129B928 (MicroThreadInfo) and
+//   0x0129B938 (MicroThreadDetails).
+// Identity (agent DEF67, run mtdb): Ego_r.pdb (0x00B2B960, 5 bytes) and FableWin.pdb (0x02F6C990) ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ (Ego_r: between ??_EMicroThreadInfo 0x00B2B930 and
+//   CreateMicroThread 0x00B2BAE0, as retail's 0x009D85F0 / 0x009D8630 / 0x009D8710) plus the two retail vftable slots. Was the generated stand-in
+//   ?vfunc_0@CClass_009d8630@@UAEXXZ.
+// TU: the virtual's COMDAT is emitted by the unit that emits the vftables, CreateMicroThread 0x009D8710, included below with no code of its own
+//   (the BEH66 uJB 0x008E3700 form). One retail compiland (Ego_d lib_microthread.obj).
+#include "../src/compiled/00/9d/MicroThread_CreateMicroThread_009d8710.cpp"

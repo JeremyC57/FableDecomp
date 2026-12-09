@@ -140389,7 +140389,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009d85f0'
-        Module = 'MicroThreadInfo'
+        Module = 'MicroThread::MicroThreadInfo'
         Source = '00/9d/MicroThreadInfo_ScalarDeletingDestructor_009d85f0.cpp'
         TestSource = '00/9d/MicroThreadInfo_ScalarDeletingDestructor_009d85f0_test.cpp'
         PassPattern = '009d85f0_TEST PASS'
@@ -148985,7 +148985,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009d8630'
-        Module = '_unattributed'
+        Module = 'MicroThread::MicroThreadInfo'
         Source = '00/9d/unattributed_vfunc0_009d8630.cpp'
         TestSource = '00/9d/unattributed_vfunc0_009d8630_test.cpp'
         PassPattern = '009d8630_TEST PASS'

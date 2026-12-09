@@ -1,0 +1,41 @@
+# vtgate2 / vtmi (agent DEF68). rest.sh reads the WORKTREE self_symbols, where 0x009D8630 / 0x009D85F0 still carry the stand-in selves this run respells: BAD by construction.
+# With the run's SELF_SYMBOLS.tsv applied (VTG_EXTRA) both new objects read GATE2 OK:
+## 009d8630 new object, worktree tables
+009d8630.obj ??_7MicroThreadDetails@MicroThread@@6B@ retail 0129b938 slots 3 BAD notes 0
+  0 BAD 009d8630 ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ want ?vfunc_0@CClass_009d8630@@UAEXXZ
+  2 OK 009d88b0 ??_EMicroThreadDetails@MicroThread@@UAEPAXI@Z ??_G bytes EQ (30)
+009d8630.obj ??_7MicroThreadInfo@MicroThread@@6B@ retail 0129b928 slots 3 BAD notes 0
+  0 BAD 009d8630 ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ want ?vfunc_0@CClass_009d8630@@UAEXXZ
+  2 OK 009d85f0 ??_EMicroThreadInfo@MicroThread@@MAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD
+## 009d8630 new object, worktree tables + run SELF_SYMBOLS
+VTG_EXTRA 009d8630 ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ
+VTG_EXTRA 009d85f0 ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+009d8630.obj ??_7MicroThreadDetails@MicroThread@@6B@ retail 0129b938 slots 3 OK notes 0
+  2 OK 009d88b0 ??_EMicroThreadDetails@MicroThread@@UAEPAXI@Z ??_G bytes EQ (30)
+009d8630.obj ??_7MicroThreadInfo@MicroThread@@6B@ retail 0129b928 slots 3 OK notes 0
+  2 OK 009d85f0 ??_EMicroThreadInfo@MicroThread@@MAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
+vtmi: GATE2 OK
+## 009d8630 head object, worktree tables
+GATE2 OK
+## 009d85f0 new object, worktree tables
+009d85f0.obj ??_7MicroThreadDetails@MicroThread@@6B@ retail 0129b938 slots 3 BAD notes 0
+  0 BAD 009d8630 ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ want ?vfunc_0@CClass_009d8630@@UAEXXZ
+  2 OK 009d88b0 ??_EMicroThreadDetails@MicroThread@@UAEPAXI@Z ??_G bytes EQ (30)
+009d85f0.obj ??_7MicroThreadInfo@MicroThread@@6B@ retail 0129b928 slots 3 BAD notes 0
+  0 BAD 009d8630 ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ want ?vfunc_0@CClass_009d8630@@UAEXXZ
+  2 OK 009d85f0 ??_EMicroThreadInfo@MicroThread@@MAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD
+## 009d85f0 new object, worktree tables + run SELF_SYMBOLS
+VTG_EXTRA 009d8630 ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ
+VTG_EXTRA 009d85f0 ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+009d85f0.obj ??_7MicroThreadDetails@MicroThread@@6B@ retail 0129b938 slots 3 OK notes 0
+  2 OK 009d88b0 ??_EMicroThreadDetails@MicroThread@@UAEPAXI@Z ??_G bytes EQ (30)
+009d85f0.obj ??_7MicroThreadInfo@MicroThread@@6B@ retail 0129b928 slots 3 OK notes 0
+  2 OK 009d85f0 ??_EMicroThreadInfo@MicroThread@@MAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
+vtmi: GATE2 OK
+## 009d85f0 head object, worktree tables
+??_7MicroThreadInfo@@6B@ retail vftable not found
+GATE2 BAD

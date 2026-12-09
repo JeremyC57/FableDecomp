@@ -3797,7 +3797,6 @@ __imp__InitializeCriticalSection@4	0143fee4	009d5eb0
 ?g_pendingFlag_013964a8@@3_NA	013964a8	009d81e0
 ?FreeTree_CTreeOwner_009d8460@CTreeOwner_009d8460@@QAEXPAUSNode@@@Z	009d8460	009d8460
 ?Erase@CRetailTree_erase009d8460@@QAEXPAUnode@1@@Z	009d8460	009d84e0
-??_7MicroThreadInfo@@6B@	0129b928	009d85f0
 ??0CVertexShaderConstantLayout@@QAE@XZ	0098d490	009e1690
 ??_7CVertexShaderConstantLayoutEmpty@@6B@	0129b9b0	009e1690
 ?InsertGrow@CRetailVector_CElement60_009de890@@QAEXPAUCElement60_009de890@@ABU2@ABUSScalarTag@@K_N@Z	009e1750	009e1870
@@ -42203,3 +42202,4 @@ _$E5	0122ae50	01224c00
 ??1MicroThreadDetails@MicroThread@@UAE@XZ	009d88d0	009d88b0
 ??_7CSalVoice@@6B@	012b8f78	00c596a0
 ??1CSalVoice@@UAE@XZ	00c3e4b0	00c596c0
+?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	009d8630	009d85f0

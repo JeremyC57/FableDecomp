@@ -34772,8 +34772,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009d84e0	~CRetailTree_erase009d8460	CRetailTree_erase009d8460	unknown	undefined	0		0	yes	accepted									
 009d8530	CUnprovenContainer_009d8460	CUnprovenContainer_009d8460	unknown	undefined	0		0	yes	accepted									
 009d8570	~CRetailTree_erase009d8460	CRetailTree_erase009d8460	unknown	undefined	0		0	yes	accepted									
-009d85f0	ScalarDeletingDestructor	MicroThreadInfo	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-009d8630	vfunc_0	_unattributed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+009d85f0	`scalar deleting destructor'	MicroThread::MicroThreadInfo	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+009d8630	MarkAsDead	MicroThread::MicroThreadInfo	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 009d8640	DeleteData	CCountedPointer<CJoystick>	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9d\global_DeleteData_009d8640.cpp
 009d8650	MicroThreadSleep	_global	__fastcall	void	0		1	yes	accepted									
 009d86b0	SetStack	MicroThread	__fastcall	void	2	uchar *,ulong	1	yes	accepted									

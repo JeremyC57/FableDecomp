@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009d85f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009d8630   MATCH            PASS   MarkAsDead
+
+WINS: 2
+  009d85f0 RELOCATION_MATCH MicroThread::MicroThreadInfo::??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+  009d8630 MATCH MicroThread::MicroThreadInfo::?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ

@@ -1,0 +1,15 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+009d85f0	10	dir32	??_7MicroThreadInfo@MicroThread@@6B@	0129b928	other_witness	self	vftable	agree_pdb	??_7MicroThreadInfo@MicroThread@@6B@	leaf	-
+009d85f0	18	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+009d85f0	-	slot	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	009d8630	same_witness	self	slot	agree_pdb	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	slot	??_7MicroThreadDetails@MicroThread@@6B@#0
+009d85f0	-	slot	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ	009d8890	other_witness	self	slot	agree_pdb	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ	slot	??_7MicroThreadDetails@MicroThread@@6B@#1
+009d85f0	-	slot	??_EMicroThreadDetails@MicroThread@@UAEPAXI@Z	009d88b0	missing	self	slot	agree_pdb	??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z	slot	??_7MicroThreadDetails@MicroThread@@6B@#2
+009d85f0	-	slot	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	009d8630	same_witness	self	slot	agree_pdb	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	slot	??_7MicroThreadInfo@MicroThread@@6B@#0
+009d85f0	-	slot	__purecall	00bfea08	other_witness	purecall	slot	agree_std	__purecall	slot	??_7MicroThreadInfo@MicroThread@@6B@#1
+009d85f0	-	slot	??_EMicroThreadInfo@MicroThread@@MAEPAXI@Z	009d85f0	self_target	-	slot	-	-	slot	??_7MicroThreadInfo@MicroThread@@6B@#2
+009d8630	-	slot	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	009d8630	self_target	-	slot	-	-	slot	??_7MicroThreadDetails@MicroThread@@6B@#0
+009d8630	-	slot	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ	009d8890	other_witness	self	slot	agree_pdb	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ	slot	??_7MicroThreadDetails@MicroThread@@6B@#1
+009d8630	-	slot	??_EMicroThreadDetails@MicroThread@@UAEPAXI@Z	009d88b0	missing	self	slot	agree_pdb	??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z	slot	??_7MicroThreadDetails@MicroThread@@6B@#2
+009d8630	-	slot	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	009d8630	self_target	-	slot	-	-	slot	??_7MicroThreadInfo@MicroThread@@6B@#0
+009d8630	-	slot	__purecall	00bfea08	other_witness	purecall	slot	agree_std	__purecall	slot	??_7MicroThreadInfo@MicroThread@@6B@#1
+009d8630	-	slot	??_EMicroThreadInfo@MicroThread@@MAEPAXI@Z	009d85f0	missing	self	slot	agree_pdb	??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z	slot	??_7MicroThreadInfo@MicroThread@@6B@#2

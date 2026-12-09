@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??_EMicroThreadInfo@MicroThread@@MAEPAXI@Z	009d85f0	009d8630	HP26 slot witness: ??_7MicroThreadInfo@MicroThread@@6B@ slot 2 emitted by landed row 009d8630 (self; target agree_pdb)
+add	??_EMicroThreadDetails@MicroThread@@UAEPAXI@Z	009d88b0	009d85f0	HP26 slot witness: ??_7MicroThreadDetails@MicroThread@@6B@ slot 2 emitted by landed row 009d85f0 (self; target agree_pdb)
