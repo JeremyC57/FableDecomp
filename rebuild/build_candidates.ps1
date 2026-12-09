@@ -56037,6 +56037,7 @@ $catalog = @(
         Module = 'CSalOutputDsReverb'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Ob1'
         PassPattern = 'CLandscapeBackgroundPatch_00c56e40_TEST PASS'
     }
     [pscustomobject]@{
@@ -134000,6 +134001,7 @@ $catalog = @(
         Module = 'CSalOutputDsReverb'
         Source = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c56d30.cpp'
         TestSource = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c56d30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Ob1'
         PassPattern = '00c56d30_TEST PASS'
     }
     [pscustomobject]@{
@@ -371097,6 +371099,7 @@ $catalog = @(
         Module = 'CSalOutputDsReverb'
         Source = '00/c5/CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70.cpp'
         TestSource = '00/c5/CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Ob1'
         PassPattern = '00c56d70_TEST PASS'
     }
     [pscustomobject]@{

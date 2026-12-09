@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00c56d30	ACCEPT	??0CSalOutputDsReverb@@QAE@XZ	??0CSalOutputDsReverb@@QAE@XZ	catalog flag /Ob1 (the unit's flag) + the row's Flags line; source otherwise unchanged; self unchanged; RELOCATION_MATCH
+00c56e40	ACCEPT	??_GCSalOutputDsReverb@@UAEPAXI@Z	??_GCSalOutputDsReverb@@UAEPAXI@Z	catalog flag /Ob1 + Flags line; self unchanged; RELOCATION_MATCH
+00c56d70	ACCEPT	?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z	?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z	catalog flag /Ob1 + Flags line; self unchanged; RELOCATION_MATCH

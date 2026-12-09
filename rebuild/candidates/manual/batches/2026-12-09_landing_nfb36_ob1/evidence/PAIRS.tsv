@@ -1,0 +1,10 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c56d30	4	DISP32	??0CSalOutputDs@@QAE@XZ	00c572f0	other_witness	self	func	agree_descriptive	??0CSalOutputDs@@QAE@XZ	leaf	-
+00c56d30	10	dir32	??_7CSalOutputDsReverb@@6B@	012b8d98	same_witness	self	vftable	agree_descriptive	??_7CSalOutputDsReverb@@6B@	leaf	-
+00c56d70	16	DISP32	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	00c57140	same_witness	self	func	agree_descriptive	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	leaf	-
+00c56d70	44	dir32	_IID_IDirectSound3DBuffer	012ac5e4	same_witness	self	c	agree_std	_IID_IDirectSound3DBuffer	leaf	-
+00c56d70	67	dir32	_IID_IKsPropertySet	012a9714	other_witness	self	c	agree_std	_IID_IKsPropertySet	leaf	-
+00c56d70	108	dir32	_IID_IKsPropertySet	012a9714	other_witness	self	c	agree_std	_IID_IKsPropertySet	leaf	-
+00c56d70	151	dir32	?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	other_witness	self	data	agree_unverified	?SAL_EAX30_BufferProperties@@3U_GUID@@B	leaf	-
+00c56e40	4	DISP32	??1CSalOutputDsReverb@@UAE@XZ	00c56d60	same_witness	self	func	agree_descriptive	??1CSalOutputDsReverb@@UAE@XZ	leaf	-
+00c56e40	17	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-

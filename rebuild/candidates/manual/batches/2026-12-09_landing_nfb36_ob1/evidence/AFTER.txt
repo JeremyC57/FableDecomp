@@ -1,0 +1,6 @@
+      2   00c56d30 RELOCATION_MATCH CSalOutputDsReverb::??0CSalOutputDsReverb@@QAE@XZ
+      2   00c56d70 RELOCATION_MATCH CSalOutputDsReverb::?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z
+      2   00c56e40 RELOCATION_MATCH CSalOutputDsReverb::??_GCSalOutputDsReverb@@UAEPAXI@Z
+      2 00c56d30   RELOCATION_MATCH PASS   CSalOutputDsReverb
+      2 00c56d70   RELOCATION_MATCH PASS   CreateReverbBuffer
+      2 00c56e40   RELOCATION_MATCH PASS   `scalar deleting destructor'

@@ -2,7 +2,9 @@
 // take its IDirectSound3DBuffer, switch 3D processing off (SetMode DS3DMODE_DISABLE, immediate), mute its direct path through the EAX 3.0 buffer property
 // set (IKsPropertySet::Set, all parameters zero but lDirect = -10000) and start it looping. Slot 4 of the vftable 0x012B8D98 (its only reference, 0x012B8DA8).
 // Leaf: ?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z
-// Flags: none
+// Flags: /Ob1
+// /Ob1 (NFB36 run ob1, D-NFB35-5): the CSalOutputDsReverb unit's flag (row 0x00C56D60 carries it). The leaf is the same 206 bytes with and
+//   without it.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C56D70, 206 bytes, thiscall `ret 4`.
 // Name: descriptive (style). Slot 4 is retail-only: engine/CSalOutputKS.h (account B) declares it on CSalOutput as the descriptive
 //   `virtual bool CreateReverbBuffer(unsigned int)`; this is its one override, in the class whose vftable 0x012B8D98 the SDK-identical ??0CSalOutputDsReverb

@@ -1,0 +1,12 @@
+# NFB36 base check, run ob1 (2026-12-09T20:18:52Z): worktree wt_BEH69 v the main checkout's files (cmp, no git)
+same rebuild/include/engine/CSalOutputDs.h
+same rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c56d30.cpp
+same rebuild/tests/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c56d30_test.cpp
+same rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40.cpp
+same rebuild/tests/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40_test.cpp
+same rebuild/src/compiled/00/c5/CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70.cpp
+same rebuild/tests/00/c5/CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70_test.cpp
+same rebuild/src/compiled/00/c5/CVtable012b8d98_CVtable012b8d98_00c56d60.cpp
+same rebuild/tests/00/c5/CVtable012b8d98_CVtable012b8d98_00c56d60_test.cpp
+same rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv
+same rebuild/candidates/manual/UNMATCHED_ROWS.tsv

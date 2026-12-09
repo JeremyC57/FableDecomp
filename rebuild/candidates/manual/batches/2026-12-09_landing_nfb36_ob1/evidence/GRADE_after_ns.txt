@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c56d30   RELOCATION_MATCH PASS   CSalOutputDsReverb
+00c56e40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c56d70   RELOCATION_MATCH PASS   CreateReverbBuffer
+
+WINS: 3
+  00c56d30 RELOCATION_MATCH CSalOutputDsReverb::??0CSalOutputDsReverb@@QAE@XZ
+  00c56e40 RELOCATION_MATCH CSalOutputDsReverb::??_GCSalOutputDsReverb@@UAEPAXI@Z
+  00c56d70 RELOCATION_MATCH CSalOutputDsReverb::?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z
+EXIT 0

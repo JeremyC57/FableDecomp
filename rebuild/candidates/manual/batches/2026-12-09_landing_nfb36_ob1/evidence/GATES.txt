@@ -1,0 +1,12 @@
+Base: wt_BEH69 = main b88be74589; no stack (touches none of a3d / sld / cso's files; 0x00C56E40's thin include is the 0x00C56D30 unit, not 0x00C572F0). No header change.
+base check (BASE_CHECK.txt): the 3 row sources and tests, 0x00C56D60's source and test, CSalOutputDs.h, T3_PORT_QUEUE, UNMATCHED_ROWS byte-equal worktree v main; main's catalog has no /Ob1 on the 3 rows
+ownership (OWNERSHIP.txt; worktree and main): 3 rows clean
+evidence for the flag: NFB35 runs/ds3/evidence/OB1_UNIT_CHECK.txt (the unit's four rows SAME under /Ob1; 0x00C56D60 already carries it, RN-NFB35-6)
+qc (VC7.1 v oracle bytes; rows with `// Flags: /Ob1`): SAME x3 (relocs 2 / 2 / 5); under /Ob1 ??_GCSalOutputDsReverb in the 0x00C56D30 unit is the 2-call form
+grade HEAD ns/st: 3 RELOCATION_MATCH PASS. grade new ns/st (payload flags /Ob1 from the Flags line): 3 RELOCATION_MATCH PASS, EXIT 0
+after sandbox (AFTER.txt; catalog with CATALOG_CHANGES applied): 3 RELOCATION_MATCH PASS ns and st
+pk (PK_MAIN_RUN.txt): 00c56d30 1 EQ, 00c56e40 1 EQ (both = HEAD), 00c56d70 no copies; pk landing form (PKLAND.txt): OK, 0 findings
+relsym (RELSYM.txt): 20 lines, the vftable-slot externals of the constructor unit (as HEAD; same class as ds3 / cso); 0 vftables unbound
+witness: 4 of 4 table lines reproduced; nothing derived. purity genuine x3. passchk: tests unchanged
+land_check pre: stops only at the open claim NFB36; rest: PASS after the claim check
+tracker sim: no move. worktree write check: find $W -newer x/W_MARK -type f: empty

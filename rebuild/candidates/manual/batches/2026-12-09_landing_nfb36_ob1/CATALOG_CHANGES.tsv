@@ -1,0 +1,4 @@
+address	CompilerFlags	Compiler	Module	note
+00c56d30	/O2 /Oy /W3 /Ob1	(unchanged)	(unchanged)	was no CompilerFlags. The CSalOutputDsReverb unit's flag, as 0x00C56D60 has it (RN-NFB35-6, D-NFB35-5); leaf the same 18 bytes either way. Apply before the lander runs (the recheck compiles with the catalog flags)
+00c56e40	/O2 /Oy /W3 /Ob1	(unchanged)	(unchanged)	was no CompilerFlags. Same unit flag; leaf the same 30 bytes either way (thin row on the 0x00C56D30 unit)
+00c56d70	/O2 /Oy /W3 /Ob1	(unchanged)	(unchanged)	was no CompilerFlags. Same unit flag; leaf the same 206 bytes either way
