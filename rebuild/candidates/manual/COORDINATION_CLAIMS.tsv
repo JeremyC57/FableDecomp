@@ -2343,3 +2343,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB31b runs src3 lst3 (CSalOpenAL DeleteSources, SourceF, SourceFv, Listener3f, DistanceModel, GetString)	naming	done	landing batches/2026-12-09_landing_nfb31_{src3,lst3}
 2026-12-09	A	DEF74a runs glob1 vscr (naming queue: made-up global spellings onto their PDB data names)	naming	done	landing batches/2026-12-09_landing_def74_{glob1,vscr}
 2026-12-09	A	NFB31c runs eaxa eaxb (the six EAX members of CSalOpenAL)	naming	done	landing batches/2026-12-09_landing_nfb31_{eaxa,eaxb}
+2026-12-09	A	NFB31d run alc2 (CSalOpenAL IsALCExtensionPresent and GetALCString)	naming	done	landing batches/2026-12-09_landing_nfb31_alc2
