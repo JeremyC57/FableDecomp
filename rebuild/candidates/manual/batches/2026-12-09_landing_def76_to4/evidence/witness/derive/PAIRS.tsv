@@ -1,0 +1,6 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+004aa340	22	DISP32	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	009e2560	other_witness	other_spelling	func	split_fixable	?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z	leaf	-
+0077fdc0	22	DISP32	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	009e2560	other_witness	other_spelling	func	split_fixable	?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z	leaf	-
+007b41a0	22	DISP32	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	009e2560	other_witness	other_spelling	func	split_fixable	?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z	leaf	-
+00cdcc00	22	DISP32	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	009e2560	other_witness	other_spelling	func	split_fixable	?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z	leaf	-
+00cdcf60	22	DISP32	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	009e2560	other_witness	other_spelling	func	split_fixable	?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z	leaf	-

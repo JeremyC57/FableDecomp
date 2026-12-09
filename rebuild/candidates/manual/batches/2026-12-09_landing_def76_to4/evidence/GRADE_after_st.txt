@@ -1,0 +1,13 @@
+addr       parity           behav  name
+004aa340   RELOCATION_MATCH PASS   TransferOut
+0077fdc0   RELOCATION_MATCH PASS   TransferOut
+007b41a0   LEAF_MISMATCH(?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistCont) PASS   TransferOut
+  WARN leaf 'TransferOut_CTransferableLong_009e2560' matches no symbol in 00cdcc00.obj; graded the largest function
+00cdcc00   LEAF_MISMATCH(?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistCont) PASS   TransferOut_CTransferableLong_009e2560
+  WARN leaf 'TransferOut_CTransferableLong_009e2560' matches no symbol in 00cdcf60.obj; graded the largest function
+00cdcf60   LEAF_MISMATCH(?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistCont) PASS   TransferOut_CTransferableLong_009e2560
+
+WINS: 2
+  004aa340 RELOCATION_MATCH CPersistContext_TransferableComponent<CWorld::ESaveType>::?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  0077fdc0 RELOCATION_MATCH CPersistContext_TransferableComponent<EHeroCentreDoorType>::?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+EXIT 0

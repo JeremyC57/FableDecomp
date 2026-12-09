@@ -1,0 +1,1 @@
+mainchk to4 16:49: 5 rows equal to main, 0 differ

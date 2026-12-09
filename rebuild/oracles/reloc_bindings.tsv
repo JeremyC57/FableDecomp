@@ -12635,7 +12635,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetAutoSaveCheckPointFileName@CUserProfileManager@@QBE?AVCWideString@@XZ	004066f0	004a0bb0
 ?GetPathNameForFileName@CWorld@@QBE?AVCWideString@@ABV2@@Z	0049ef50	004a3200
 ??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z	004a8d80	004a9da0
-?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z	009e2560	004aa340
 ?g_ZeroVector@@3VC3DVector@@A	0143e8e0	00d6b240
 ?HandleNull@CScriptThing@@QAEXPAV1@@Z	004abe90	004abe60
 ?g_EmptyQuestName@@3VCCharString@@A	013bd804	004af3c0

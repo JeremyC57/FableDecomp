@@ -11111,7 +11111,7 @@ address	symbol	status	leaf_given
 007b3fa0	?FreeBuffer@T@@QAEXXZ	RELOCATION_MATCH	FreeBuffer
 007b4010	?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ	MATCH	vfunc_0
 007b4060	?TransferOut@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCCrimeWaitingForBribe@@@Z	RELOCATION_MATCH	TransferOut
-007b41a0	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	TransferOut
+007b41a0	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
 007b42d0	?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXPAVCMemoryDataInputStream@@PAVCCrimeWaitingForBribe@@@Z	RELOCATION_MATCH	TransferBinaryIn
 007b45a0	??$Transfer@W4ECrimeSeverity@@@CPersistContext@@QAEXPBDAAW4ECrimeSeverity@@ABW41@@Z	RELOCATION_MATCH	Transfer
 007b48e0	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	MATCH	erase
@@ -25186,9 +25186,9 @@ address	symbol	status	leaf_given
 00cdca50	?Get@T@@QAEHXZ	MATCH	ArcheryOpenState>
 00cdca60	?Get@T@@QAEHXZ	MATCH	GetDefaultVal<EPlaceInHeroSouls>
 00cdcb50	?TransferBinaryIn_00cdcb50@@YGXPAVCMemoryDataInputStream@@PAJ@Z	RELOCATION_MATCH	TransferBinaryIn_00cdcb50
-00cdcc00	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	TransferOut_CTransferableLong_009e2560
+00cdcc00	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
 00cdceb0	?TransferBinaryIn_00cdceb0@@YGXPAVCMemoryDataInputStream@@PAJ@Z	RELOCATION_MATCH	TransferBinaryIn_00cdceb0
-00cdcf60	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	TransferOut_CTransferableLong_009e2560
+00cdcf60	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
 00cdd410	?Hook@T@@QAEXXZ	MATCH	sub_00cdd410
 00cdd420	?Hook@T@@QAEXXZ	MATCH	sub_00cdd420
 00cdd450	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	RELOCATION_MATCH	??0CSpawnedFuncBase

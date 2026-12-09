@@ -10,7 +10,11 @@
 // The manifest label (`CPersistContext_TransferableComponent::vfunc_0`) is propagated; the
 // class is named by the helper. One of 15 bodies of this shape.
 class CPersistContext;
-void __fastcall TransferOut_009e2560(CPersistContext* context, long name, long* value);   // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOut_009e2560`; bytes unchanged.
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 
 struct CTransferableLong_009e2560 {
     virtual void v00();
@@ -21,5 +25,5 @@ struct CTransferableLong_009e2560 {
 void CTransferableLong_009e2560::TransferOut(CPersistContext* context, long name)
 {
     long value = *m_pValue;
-    TransferOut_009e2560(context, name, &value);
+    CPersistTraitsSLONG::TransferOut(*context, *(CCharString*)name, value);
 }

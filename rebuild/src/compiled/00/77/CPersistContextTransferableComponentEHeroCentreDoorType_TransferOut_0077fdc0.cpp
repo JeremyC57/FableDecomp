@@ -7,11 +7,15 @@
 class CPersistContext;
 enum EHeroCentreDoorType { };                          // no engine header declares it; 4-byte enum (the TransferableComponent element)
 #include "engine/CPersistContext_TransferableComponent.h"
-void __fastcall TransferOut_009e2560(CPersistContext* context, long name, long* value);   // 0x009E2560 (HEAD stand-in spelling)
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOut_009e2560`; bytes unchanged.
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 template <class T>
 void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
 {
     long value = *Object;
-    TransferOut_009e2560(&context, (long)&out, &value);
+    CPersistTraitsSLONG::TransferOut(context, out, value);
 }
 template void CPersistContext_TransferableComponent<EHeroCentreDoorType>::TransferOut(CPersistContext& context, CCharString& out);

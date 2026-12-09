@@ -1,0 +1,6 @@
+relsym: 5 objects, 0 problems, 0 vftables unbound at the retail address
+004aa340 new:  head: 
+0077fdc0 new:  head: 
+007b41a0 new:  head: 
+00cdcc00 new:  head: 
+00cdcf60 new:  head: 
