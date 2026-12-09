@@ -9545,7 +9545,6 @@ __imp__LocalFree@4	0143fe78	00a5ed60
 ??$__unguarded_partition@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@V123@P6I_NABV123@0@Z@std@@YIPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@PAV123@0V123@P6I_NABV123@2@Z@Z	00ad2af0	00ad6f10
 ??$__uninitialized_copy@PBVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PBV12@0PAV12@ABU__false_type@0@@Z	00ad1b20	00ad75f0
 ??$__destroy_aux@PAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@YIXPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@0ABU__false_type@0@@Z	00ad37e0	00ad7dc0
-?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@V?$less@J@2@V?$allocator@J@2@@std@@QAE?AV?$pair@U?$_Rb_tree_iterator@J@std@@_N@2@ABJ@Z	00512da0	00ad9120
 ??$__copy_backward@PAVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@H@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00adab20	00adbc50
 ??$__unguarded_linear_insert@PAVCBlockInfo@CVertexGroupBlockOptimiser@@V12@U?$less@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@YIXPAVCBlockInfo@CVertexGroupBlockOptimiser@@V12@U?$less@VCBlockInfo@CVertexGroupBlockOptimiser@@@0@@Z	00adaa30	00adbc50
 ??$__adjust_heap@PAVCBlockInfo@CVertexGroupBlockOptimiser@@HV12@U?$less@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@YIXPAVCBlockInfo@CVertexGroupBlockOptimiser@@HHV12@U?$less@VCBlockInfo@CVertexGroupBlockOptimiser@@@0@@Z	00adb000	00adbf00

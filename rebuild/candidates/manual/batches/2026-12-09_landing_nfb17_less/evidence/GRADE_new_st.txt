@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00ad9120   WARN SHARED_HEADER_AVAILABLE CVertexGroupBlockOptimiser (engine/CVertexGroupBlockOptimiser.h)
+00ad9120   HEADER_POLICY    -      CountRemainingCurrentBlockSegments
+
+WINS: 0
+EXIT 0

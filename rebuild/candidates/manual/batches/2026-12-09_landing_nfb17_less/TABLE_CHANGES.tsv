@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@V?$less@J@2@V?$allocator@J@2@@std@@QAE?AV?$pair@U?$_Rb_tree_iterator@J@std@@_N@2@ABJ@Z	00512da0	00ad9120	one-off V?$less / V?$pair spelling; only 0x00AD9120 references it (census of the 21 sources with a local `class less`)

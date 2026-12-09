@@ -1,0 +1,5 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00ad9120	33	DISP32	_malloc	00bfea0e	other_witness	self	c	agree_std	_malloc	leaf	-
+00ad9120	111	DISP32	?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@_N@2@ABJ@Z	00512da0	same_witness	self	func	split_unknown	?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?	leaf	-
+00ad9120	152	DISP32	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0	other_witness	self	func	agree_std	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	leaf	-
+00ad9120	193	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-

@@ -1,0 +1,38 @@
+# census (tools/census_t.py, VC7.1, catalog flags): the 21 landed sources with a local `class less`; every symbol spelled V?$less@J@ or bound to 0x00512DA0 / 0x004A9CB0
+NONE	00/a6/STL_linearinsert_00a6b820.cpp
+CTCHeroOpinionDeedLog_FindDeed_006c5780.cpp	D	?begin@?$map@JPAVCOpinionDeed@@V?$less@J@std@@V?$allocator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@3@@std@@QAE?AV?$_Rb_tree_iterator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@XZ	UNBOUND
+CTCHeroOpinionDeedLog_FindDeed_006c5780.cpp	D	?end@?$map@JPAVCOpinionDeed@@V?$less@J@std@@V?$allocator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@3@@std@@QAE?AV?$_Rb_tree_iterator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@XZ	UNBOUND
+NONE	00/7a/global_GFSerialiseMapBinaryOut_007ad270.cpp
+NONE	00/a5/STLRbtree_Mcopy_00a547c0.cpp
+CTCHeroOpinionDeedLog_FindWitnessDeed_006c5710.cpp	D	?begin@?$map@JPAVCOpinionDeed@@V?$less@J@std@@V?$allocator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@3@@std@@QAE?AV?$_Rb_tree_iterator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@XZ	UNBOUND
+CTCHeroOpinionDeedLog_FindWitnessDeed_006c5710.cpp	D	?end@?$map@JPAVCOpinionDeed@@V?$less@J@std@@V?$allocator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@3@@std@@QAE?AV?$_Rb_tree_iterator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@XZ	UNBOUND
+CTCHeroOpinionDeedLog_FindCriminalDeed_006c5800.cpp	D	?begin@?$map@JPAVCOpinionDeed@@V?$less@J@std@@V?$allocator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@3@@std@@QAE?AV?$_Rb_tree_iterator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@XZ	UNBOUND
+CTCHeroOpinionDeedLog_FindCriminalDeed_006c5800.cpp	D	?end@?$map@JPAVCOpinionDeed@@V?$less@J@std@@V?$allocator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@3@@std@@QAE?AV?$_Rb_tree_iterator@V?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@XZ	UNBOUND
+NONE	00/a6/STL_partialsort_00a6bbb0.cpp
+NONE	00/a6/STL_unguardedlinearinsert_00a6b1a0.cpp
+NONE	00/a6/STL_unguardedinsertionsortaux_00a6b480.cpp
+NONE	00/a6/STL_unguardedpartition_00a6b420.cpp
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	D	??0?$_Rb_tree@JJU?$_Identity@J@std@@V?$less@J@2@V?$allocator@J@2@@std@@QAE@ABV?$less@J@1@ABV?$allocator@J@1@@Z	UNBOUND
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	D	??0?$set@JV?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	UNBOUND
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@V?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	UNBOUND
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	D	??1?$set@JV?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	UNBOUND
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	D	?_M_empty_initialize@?$_Rb_tree@JJU?$_Identity@J@std@@V?$less@J@2@V?$allocator@J@2@@std@@AAEXXZ	UNBOUND
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	U	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@V?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	UNBOUND
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	D	?clear@?$_Rb_tree@JJU?$_Identity@J@std@@V?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ	UNBOUND
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	D	?insert@?$set@JV?$less@J@std@@V?$allocator@J@2@@std@@QAE?AV?$pair@U?$_Rb_tree_iterator@J@std@@_N@2@ABJ@Z	UNBOUND
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	U	?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@V?$less@J@2@V?$allocator@J@2@@std@@QAE?AV?$pair@U?$_Rb_tree_iterator@J@std@@_N@2@ABJ@Z	00512da0
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	D	?size@?$_Rb_tree@JJU?$_Identity@J@std@@V?$less@J@2@V?$allocator@J@2@@std@@QBEIXZ	UNBOUND
+CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp	D	?size@?$set@JV?$less@J@std@@V?$allocator@J@2@@std@@QBEIXZ	UNBOUND
+NONE	00/ad/CVertexGroupBlock_CVertexGroupBlock_00ad9030.cpp
+NONE	00/ad/QuadricOptimiserInternalsCOptimisedVertex_Kill_00ad71b0.cpp
+NONE	00/ad/QuadricOptimiserInternalsCOptimisedVertex_COptimisedVertex_00ad7a00.cpp
+NONE	00/ad/QuadricOptimiserInternalsCUniqueVertex_CUniqueVertex_00ad4c40.cpp
+NONE	00/ad/STLRbtree_Minsert_00adb670.cpp
+CEngineStaticMapFileBlockManager_CEngineStaticMapFileBlockManager_00b44370.cpp	D	??0?$_Rb_tree@JV?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@V?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@V?$less@J@2@V?$allocator@V?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE@ABV?$less@J@1@ABV?$allocator@V?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@1@@Z	UNBOUND
+CEngineStaticMapFileBlockManager_CEngineStaticMapFileBlockManager_00b44370.cpp	D	??0?$map@JUCFileBlock@CEngineStaticMapFileBlockManager@@V?$less@J@std@@V?$allocator@V?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@4@@std@@QAE@XZ	UNBOUND
+CEngineStaticMapFileBlockManager_CEngineStaticMapFileBlockManager_00b44370.cpp	D	?_M_empty_initialize@?$_Rb_tree@JV?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@V?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@V?$less@J@2@V?$allocator@V?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@AAEXXZ	UNBOUND
+NONE	00/ad/STLRbtree_insertequal_00ad54b0.cpp
+NONE	00/d7/NScriptCQHeroSoulsThunderScript_CQHeroSoulsThunderScript_00d7acb0.cpp
+NONE	00/d8/NScriptCQHeroSoulsGuildmasterScript_CQHeroSoulsGuildmasterScript_00d84b50.cpp
+NONE	00/cf/NScriptCQAwakeningTheOracleScript_CQAwakeningTheOracleScript_00cfad30.cpp
+CENSUS_DONE 21

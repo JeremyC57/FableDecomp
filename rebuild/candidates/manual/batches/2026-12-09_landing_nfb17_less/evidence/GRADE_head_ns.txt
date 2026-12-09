@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00ad9120   WARN SHARED_HEADER_AVAILABLE CVertexGroupBlockOptimiser (engine/CVertexGroupBlockOptimiser.h)
+00ad9120   RELOCATION_MATCH PASS   CountRemainingCurrentBlockSegments
+
+WINS: 1
+  00ad9120 RELOCATION_MATCH CVertexGroupBlockOptimiser::?CountRemainingCurrentBlockSegments@CVertexGroupBlockOptimiser@@ABEKXZ
+EXIT 0

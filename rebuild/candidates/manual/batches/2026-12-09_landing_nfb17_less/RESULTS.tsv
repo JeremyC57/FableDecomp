@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00ad9120	ACCEPT	?CountRemainingCurrentBlockSegments@CVertexGroupBlockOptimiser@@ABEKXZ	?CountRemainingCurrentBlockSegments@CVertexGroupBlockOptimiser@@ABEKXZ	binder port (F-NFB16-3): set<long> from stlport/fable_map.h (+FABLE_RETAIL_STLP_SET); calls the canonical U?$less insert_unique 0x00512DA0 (was the one-off V?$less / V?$pair spelling) and emits the U?$less _M_erase self of 0x004A9CB0 (was an unbound V?$less reference); body 207 bytes EQ v retail
