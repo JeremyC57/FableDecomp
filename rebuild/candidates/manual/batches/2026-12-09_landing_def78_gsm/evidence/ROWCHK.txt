@@ -1,0 +1,7 @@
+0043151d UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[nf291	0x0043151d	SELF PORT: every binder agrees on the Ego_r.pdb + FableWin.pdb ??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMe] T3any=[nf291	0x0043151d ] claim=[]
+0043151d Bclaim=0 Bbatch=0 srcB=0
+0043151d Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+# witness-move target (HAND_TABLE_CHANGES): 00619620
+00619620 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00619620 Bclaim=0 Bbatch=0 srcB=0
+00619620 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 

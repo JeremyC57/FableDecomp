@@ -1,0 +1,11 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+0043151d new:       1 EQ      14 NOADDR  head:       2 NEQ      11 NOADDR 
+  GAINED 0043151d ??$?0VCCharString@@J@?$pair@$$CBVCCharString@@J@std@@QAE@ABU?$pair@VCCharString@@J@1@@Z
+  GAINED 0043151d ??$ReadType@J@CDataInputStream@@QAEJXZ
+  GAINED 0043151d ?IsValidPosition@CDataInputStream@@SA_N_J@Z
+  GAINED 0043151d ?Read@CDataInputStream@@QAEXPAXJ@Z
+  GAINED 0043151d ?ReadSLONG@CDataInputStream@@QAEJXZ
+  GAINED 0043151d ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+  GAINED 0043151d ?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCMemoryDataInputStream@@AAVCCharString@@@Z
+  GAINED 0043151d ?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ
+  GAINED 0043151d ?insert@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@J@2@@Z

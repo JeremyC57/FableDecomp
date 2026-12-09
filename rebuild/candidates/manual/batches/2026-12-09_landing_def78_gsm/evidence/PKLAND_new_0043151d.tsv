@@ -1,0 +1,16 @@
+# leaf ??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	100	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCMemoryDataInputStream@@AAVCCharString@@@Z
+EQ	EQ	0040fe60	a,b	pickany	129	129	y	y	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@$$CBVCCharString@@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?insert@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@J@2@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$pair@VCCharString@@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$?0VCCharString@@J@?$pair@$$CBVCCharString@@J@std@@QAE@ABU?$pair@VCCharString@@J@1@@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ

@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf291	0x0043151d	SELF PORT: every binder agrees on the Ego_r.pdb + FableWin.pdb ??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@...V?$allocator@...@std@@@Z (witness 0x00431493; the TransferMap binder ported by run tm3, DEF77); the self row 0x0043151D still defines ...YIXAAUCMemoryDataInputStreamReader@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@@Z (row-local stream reader and 3-parameter map model)	DEF77 run tm3 (was NF291 skipped-port)

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	0040fe60	00619620	witness move (2/2): landed row 0x00619620 (GFSerialiseVectorBinaryIn<long>, account A) still references this stand-in spelling (compile census U), so the line stays, witnessed by it

@@ -1,0 +1,19 @@
+# ppid: the 25678 landed sources / tests that (transitively) include stlport/fable_containers.h engine/CPersistTraits.h engine/CDataInputStream.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+DIFF rebuild/src/compiled/00/47/CSoundMap_TransferBinaryIn_0047042a.cpp
+DIFF rebuild/src/compiled/00/47/CSoundMap_TransferBinaryOut_0047034b.cpp
+DIFF rebuild/src/compiled/00/76/CTCEnemy_IsEnemyOf_0076cce0.cpp
+DIFF rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp
+DIFF rebuild/src/compiled/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_Initialise_0087d590.cpp
+DIFF rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_GetPNearCampfire_0093ab70.cpp
+DIFF rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_InitCreaturePosition_0093aa40.cpp
+DIFF rebuild/src/compiled/00/ab/C3DAnimationBuilder_BuildMeshAnimation_00ab2520.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+DIFF rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+DIFF rebuild/tests/00/47/CSoundMap_TransferBinaryIn_0047042a_test.cpp
+DIFF rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+DIFF rebuild/tests/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978_test.cpp
+DIFF rebuild/tests/00/76/CTCEnemy_IsEnemyOf_0076cce0_test.cpp
+control DIFF 0043151d.cpp
+# coordinator trim (land screen 400 KB limit): 25662 'same' lines removed; every DIFF / same-normalised / DIFF-normalised / control line kept verbatim

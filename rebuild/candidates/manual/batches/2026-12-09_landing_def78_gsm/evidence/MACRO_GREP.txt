@@ -1,0 +1,4 @@
+# macro proof: no landed source, test or header outside the run defines or tests the two new opt-ins (grep -rn over rebuild/src rebuild/tests rebuild/include at HEAD)
+(hits: 0)
+# FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION (added DEF78, third header opt-in): hits over the worktree rebuild/ tree (expect 0)
+0

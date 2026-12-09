@@ -1631,7 +1631,6 @@ T3	other	CTCInGameMenu	1	1	engine/CTCInGameMenu.h	004d559d
 T3	other	CTCInterestingToVillagers	1	1	engine/CTCInterestingToVillagers.h	004dc821
 T3	other	CTCInventoryItem	1	2	engine/CTCInventoryItem.h	005d92d0
 T3	other	CTCInventoryMap	1	1	engine/CTCInventoryMap.h	005fa900
-T3	other	CTCLightningOrb	1	1	engine/CTCLightningOrb.h	007f2100
 T3	other	CTCMultiArrow	1	1	engine/CTCMultiArrow.h	007cbee0
 T3	other	CTCPhysicsNavigator	1	1	engine/CTCPhysicsNavigator.h	004d29e1
 T3	other	CTCPreCalculatedNavigationRoute	1	2	engine/CTCPreCalculatedNavigationRoute.h	00800500
@@ -4160,7 +4159,6 @@ T3	-	CAIStateGroup_BirdFlyToFood_00c483a0	1	2		00c483a0
 T3	-	CAIStateGroup_BirdFlyToFood_00c48430	1	3		00c48430
 T3	-	CAIStateGroup_BirdFlyToFood_00c484b0	1	2		00c484b0
 T3	-	CAIStateGroup_BirdFlyToFood_00c48560	1	2		00c48560
-T3	-	CAIStateGroup_BuyFromSeller	1	2	engine/CAIStateGroup_BuyFromSeller.h	007e5950
 T3	-	CAIStateGroup_CreatureGoUnderground	1	5		00c1bb20
 T3	-	CAIStateGroup_CreatureUseCoverBase_00c42d60	1	4		00c42d60
 T3	-	CAIStateGroup_Derived_00c44580	1	2		00c44580
@@ -5324,7 +5322,6 @@ T3	shared name (3 addresses)	CRetailTree_erase00bd8a10	3	3		00bd9010 00bd90c0 00
 T3	shared name (3 addresses)	CTCActionUseBuyHouse	3	3		004dc83e 0072e7f0 007b2a90
 T3	shared name (3 addresses)	LTextTreeWalkThrough	3	3		00579dce 00593795 005b1e23
 T3	shared name (3 addresses)	Tree	3	3		0042a20a 004da4c2 0059ad64
-T3	shared name (2 addresses)	CAIStateGroup_BuyFromSeller	2	2	engine/CAIStateGroup_BuyFromSeller.h	0047cfee 006bf7b0
 T3	shared name (2 addresses)	CClickable	2	2		0055ad30 00c102b0
 T3	shared name (2 addresses)	CConsoleCommand	2	2		006bbee0 009efff0
 T3	shared name (2 addresses)	CDualArrayRecord	2	2		007f3de0 0090ba20

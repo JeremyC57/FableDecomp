@@ -7958,7 +7958,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?GetMaxSize@COldFileFormatHeightMapCell6@@SIJJJ@Z	00826560	008275b0
 ?Allocate@?$CSmallVector@VCCharString@@$07@@QAEXK@Z	009d2160	009d21d0
 ??0CScriptProcessBase@@QAE@_NJM@Z	00a44740	00cdd450
-?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	0040fe60	0043151d
 ?TransferBinaryIn@?$CPersistTraits@W4EGameAction@@@@QBEXAAUCMemoryDataInputStreamReader@@PAW4EGameAction@@@Z	00475b93	00475aa6
 ?TransferBinaryIn@?$CPersistTraits@UCUIMiniMapMarker@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCUIMiniMapMarker@@@Z	00614af0	006194a0
 ?resize@?$vector@UCUIMiniMapMarker@@@std@@QAEXI@Z	00619220	006194a0
@@ -12408,8 +12407,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSoundDirectory@@YI?AVCWideString@@XZ	0041a2b0	00418c3b
 ??0CMainGameComponentInit@@QAE@ABV0@@Z	00415e17	00418dca
 ?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@VCUIIconsDef@NUISystem@@@@@Z	0042b374	0041d98a
-?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAEXXZ	0043027a	0043151d
-?insert@?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	00431606	0043151d
 ??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAV01@ABV01@@Z	00431f90	00431ed0
 ?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z	006404b0	004354a0
 ?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z	0044c6b0	00438570
@@ -42158,3 +42155,4 @@ _IID_IDirectSound	012ac644	00c56f70
 ??1CSalOutputDs@@UAE@XZ	00c57310	00c56d60
 ??1CSalOutputDsReverb@@UAE@XZ	00c56d60	00c56e40
 ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z	007e5950	0074e560
+?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	0040fe60	00619620

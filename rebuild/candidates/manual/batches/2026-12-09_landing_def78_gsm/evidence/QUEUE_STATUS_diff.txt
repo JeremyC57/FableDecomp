@@ -1,0 +1,3 @@
+# QUEUE_STATUS.tsv lines whose status changed (main tracker, before -> after run gsm): line tag address correct_symbol before -> after
+8149	land1011by	0043151d	??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	partial -> closed
+# queue lines naming the run's targets that stay not closed:

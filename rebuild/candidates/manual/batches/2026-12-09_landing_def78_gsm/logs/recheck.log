@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0043151d   WARN RELOC_NAME: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ -> 0043027a labelled 'CTCCarryable::OnKill'
+0043151d   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn
+
+WINS: 1
+  0043151d RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z

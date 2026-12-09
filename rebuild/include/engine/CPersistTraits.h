@@ -403,9 +403,18 @@ template<class T> void CPersistTraits<T>::TransferBinaryIn(CMemoryDataInputStrea
 // CCharString::operator= 0x0099EFB0 and the temporary destroyed (0x00632C22..0x00632C3C). Needs FABLE_RETAIL_CCHARSTRING.
 #include "fable_string.h"
 #include "engine/CMemoryDataInputStream.h"
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CCHARSTRING_BINARYIN_FORCEINLINE
+// Nested opt-in (DEF78, row 0x0043151D GFSerialiseMapBinaryIn<long, CCharString>): the same body forced inline. That size TU
+// (optimize("s")) expands the read in place (0x00431598..0x004315B3: `call [eax+18h]`, operator=, ~CCharString), where a plain inline
+// specialisation stays a call under optimize("s") (cf. the long / float specialisations above).
+template<> FABLE_FORCEINLINE void CPersistTraits<CCharString>::TransferBinaryIn(CMemoryDataInputStream& is,CCharString& val) {
+    val=is.ReadNullTerminatedString();
+}
+#else
 template<> inline void CPersistTraits<CCharString>::TransferBinaryIn(CMemoryDataInputStream& is,CCharString& val) {
     val=is.ReadNullTerminatedString();
 }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_C2DVECTOR_BINARYIN
 // Retail opt-in (chunk 1018, row 0x00475DFA): FableWin.pdb ?TransferBinaryIn@?$CPersistTraits@VC2DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC2DVector@@@Z,

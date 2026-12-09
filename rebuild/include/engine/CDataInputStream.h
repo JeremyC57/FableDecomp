@@ -54,6 +54,22 @@ public:
             } else ReadWithSrcChunkOverflow((unsigned char*)dst,no_bytes);
         }
     }
+#elif defined(FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION)
+    // Retail opt-in (DEF78, row 0x0043151D; add-only): the Read of the landed per-row models 0x00757990 / 0x00755D00 / 0x007AD7F0 and
+    // 0x0040FE60 (`!IsValidPosition(newPosition)` then the in-chunk test), which gives CPersistTraits<long>::TransferBinaryIn 0x0040FE60's
+    // block order (the invalid-position exits: jb to the tail return, ja to the shared return); the #else spelling swaps those two targets.
+    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position>=0 && position<=0x7fffffff; }
+    FABLE_FORCEINLINE void Read(void* buffer,long size) {
+        if(size<=0)return;
+        __int64 newPosition=(__int64)(StreamPos+size);
+        if(!IsValidPosition(newPosition))return;
+        if(size<=SourceChunkBytesRemaining) {
+            memcpy(buffer,CurrentSourcePtr,size);
+            CurrentSourcePtr+=size;
+            SourceChunkBytesRemaining-=size;
+            StreamPos+=size;
+        } else ReadWithSrcChunkOverflow((unsigned char*)buffer,size);
+    }
 #else
     FABLE_FORCEINLINE void Read(void* buffer,long size) {
         if(size<=0)return;

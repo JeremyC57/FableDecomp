@@ -1,0 +1,20 @@
+## 0043151d
+(self rename paired: ??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@@Z -> ??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z)
+ONLY new ??$?0VCCharString@@J@?$pair@$$CBVCCharString@@J@std@@QAE@ABU?$pair@VCCharString@@J@1@@Z
+DIFF ??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z: bytes equal (233 b); relocations 12/12, same offsets+types: True; symbol substitutions: [('?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z', '?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z'), ('?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAEXXZ', '?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$
+ONLY new ??$ReadType@J@CDataInputStream@@QAEJXZ
+DIFF ??0?$CPersistTraits@J@@QAE@XZ: bytes DIFFER (3 b); relocations 0/0, same offsets+types: True; symbol substitutions: []
+ONLY head ??0?$pair@$$CBVCCharString@@J@std@@QAE@ABVCCharString@@ABJ@Z
+ONLY new ?IsValidPosition@CDataInputStream@@SA_N_J@Z
+ONLY head ?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+ONLY new ?Read@CDataInputStream@@QAEXPAXJ@Z
+ONLY head ?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+ONLY head ?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+ONLY new ?ReadSLONG@CDataInputStream@@QAEJXZ
+ONLY new ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+ONLY head ?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z
+ONLY new ?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCMemoryDataInputStream@@AAVCCharString@@@Z
+ONLY head ?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCCharString@@@Z
+ONLY new ?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ
+ONLY new ?insert@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@J@2@@Z
+copycmp: 13 head / 16 new sections, 17 differ

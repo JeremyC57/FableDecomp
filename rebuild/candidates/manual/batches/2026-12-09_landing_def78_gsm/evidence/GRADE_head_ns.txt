@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0043151d   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+0043151d   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0043151d   WARN RELOC_NAME: ?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAEXXZ -> 0043027a labelled 'CTCCarryable::OnKill'
+0043151d   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn
+
+WINS: 1
+  0043151d RELOCATION_MATCH _global::GFSerialiseMapBinaryIn
+EXIT 0

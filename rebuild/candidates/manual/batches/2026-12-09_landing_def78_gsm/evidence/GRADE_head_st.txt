@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0043151d   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+0043151d   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0043151d   HEADER_POLICY    -      GFSerialiseMapBinaryIn
+
+WINS: 0
+EXIT 0

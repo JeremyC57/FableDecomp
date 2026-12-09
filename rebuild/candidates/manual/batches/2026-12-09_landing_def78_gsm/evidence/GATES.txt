@@ -1,0 +1,62 @@
+## strict new v head:
+1,2c1,3
+< 0043151d   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+< 0043151d   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+---
+> 0043151d   WARN RELOC_NAME: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ -> 0043027a labelled 'CTCCarryable::OnKill'
+> 0043151d   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn
+>   0043151d RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
+## after:
+1
+## gates2 (worktree tables):
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+0043151d new:       1 EQ      14 NOADDR  head:       2 NEQ      11 NOADDR 
+  GAINED 0043151d ??$?0VCCharString@@J@?$pair@$$CBVCCharString@@J@std@@QAE@ABU?$pair@VCCharString@@J@1@@Z
+  GAINED 0043151d ??$ReadType@J@CDataInputStream@@QAEJXZ
+  GAINED 0043151d ?IsValidPosition@CDataInputStream@@SA_N_J@Z
+  GAINED 0043151d ?Read@CDataInputStream@@QAEXPAXJ@Z
+  GAINED 0043151d ?ReadSLONG@CDataInputStream@@QAEJXZ
+  GAINED 0043151d ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+  GAINED 0043151d ?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCMemoryDataInputStream@@AAVCCharString@@@Z
+  GAINED 0043151d ?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ
+  GAINED 0043151d ?insert@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@_
+## relsym after:
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+relsym HEAD: relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+## rest:
+gsm: ppcheck 1 same / 0 DIFF
+0043151d new vtgate2: GATE2 OK vtmi: GATE2 OK
+0043151d head vtgate2: GATE2 OK vtmi: GATE2 OK
+## crawl/purity.py classify, HEAD (orig/) / new (rows/): 0043151d genuine/genuine
+## pkam (main tables + run):
+0043151d:       1 EQ      14 NOADDR 
+passchk: 0 bad
+## land_check:
+LC_DONE
+FAIL holds: 1 row(s) would be held
+      0043151d T3 nf291
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF78/lc/gsm/UNEXPECTED.txt
+OK   stale: HEAD graded into headwd/ and pk_all run on all 1 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)
+## postsim:
+0043151d note gained NOADDR reach n ??$ReadType@J@CDataInputStream@@QAEJXZ
+0043151d note gained NOADDR reach n ?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ
+0043151d note gained NOADDR reach n ?insert@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pa
+0043151d note gained NOADDR reach n ??$?0VCCharString@@J@?$pair@$$CBVCCharString@@J@std@@QAE@ABU?$pair@VCCharString@@J@1@@Z
+0043151d note gained NOADDR reach n ?ReadSLONG@CDataInputStream@@QAEJXZ
+holds: 0
+## tracker (main, fresh before):
+0043151d	split_fixable	agree_pdb
+## witness:
+{'table_lines': 0}
+rows by grade: {'RELOCATION_MATCH': 1}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'other_spelling', 'func')	3
+  ('other_witness', 'self', 'func')	9
+R499-2 other-spelling pairs by (table, target status):
+  ('other_witness', 'split_fixable')	1
+  ('other_witness', 'split_unknown')	2
+rows with >= 1 missing pair: 0 of 1
+PAIRS.tsv
+summary.txt
+ALLGATES_DONE

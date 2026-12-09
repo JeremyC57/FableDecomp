@@ -1,0 +1,11 @@
+# land_check post pk checks simulated on run gsm's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0043151d leaf-line OK
+0043151d note gained NOADDR reach n ?IsValidPosition@CDataInputStream@@SA_N_J@Z
+0043151d note gained NOADDR reach n ?Read@CDataInputStream@@QAEXPAXJ@Z
+0043151d note gained NOADDR reach n ?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCMemoryDataInputStream@@AAVCCharString@@@Z
+0043151d note gained NOADDR reach n ??$ReadType@J@CDataInputStream@@QAEJXZ
+0043151d note gained NOADDR reach n ?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ
+0043151d note gained NOADDR reach n ?insert@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@J@2@@Z
+0043151d note gained NOADDR reach n ??$?0VCCharString@@J@?$pair@$$CBVCCharString@@J@std@@QAE@ABU?$pair@VCCharString@@J@1@@Z
+0043151d note gained NOADDR reach n ?ReadSLONG@CDataInputStream@@QAEJXZ
+holds: 0

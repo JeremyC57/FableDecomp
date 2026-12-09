@@ -1,0 +1,40 @@
+# ppid: the 25678 landed sources / tests that (transitively) include stlport/fable_containers.h engine/CPersistTraits.h engine/CDataInputStream.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+DIFF rebuild/src/compiled/00/47/CSoundMap_TransferBinaryIn_0047042a.cpp
+DIFF rebuild/src/compiled/00/47/CSoundMap_TransferBinaryOut_0047034b.cpp
+DIFF rebuild/src/compiled/00/76/CTCEnemy_IsEnemyOf_0076cce0.cpp
+DIFF rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp
+DIFF rebuild/src/compiled/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_Initialise_0087d590.cpp
+DIFF rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_GetPNearCampfire_0093ab70.cpp
+DIFF rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_InitCreaturePosition_0093aa40.cpp
+DIFF rebuild/src/compiled/00/ab/C3DAnimationBuilder_BuildMeshAnimation_00ab2520.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+DIFF rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+DIFF rebuild/tests/00/47/CSoundMap_TransferBinaryIn_0047042a_test.cpp
+DIFF rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+DIFF rebuild/tests/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978_test.cpp
+DIFF rebuild/tests/00/76/CTCEnemy_IsEnemyOf_0076cce0_test.cpp
+control DIFF 0043151d.cpp
+# ppidnorm: the DIFF lines of PPID_includers.txt rechecked with '/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_T1B2/rebuild/include' and '/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF78/x/incn_gsm/include' both replaced by INC before md5 (path-only __FILE__ differences removed)
+same-normalised rebuild/src/compiled/00/47/CSoundMap_TransferBinaryIn_0047042a.cpp
+same-normalised rebuild/src/compiled/00/47/CSoundMap_TransferBinaryOut_0047034b.cpp
+same-normalised rebuild/src/compiled/00/76/CTCEnemy_IsEnemyOf_0076cce0.cpp
+same-normalised rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp
+same-normalised rebuild/src/compiled/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_Initialise_0087d590.cpp
+same-normalised rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_GetPNearCampfire_0093ab70.cpp
+same-normalised rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_InitCreaturePosition_0093aa40.cpp
+same-normalised rebuild/src/compiled/00/ab/C3DAnimationBuilder_BuildMeshAnimation_00ab2520.cpp
+same-normalised rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
+same-normalised rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
+same-normalised rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+same-normalised rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+same-normalised rebuild/tests/00/47/CSoundMap_TransferBinaryIn_0047042a_test.cpp
+DIFF-normalised rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+DIFF-normalised rebuild/tests/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978_test.cpp
+same-normalised rebuild/tests/00/76/CTCEnemy_IsEnemyOf_0076cce0_test.cpp
+# the two DIFF-normalised tests (0x0064AE80, 0x0064E978) differ in one line only: the test defines `abort()` as `fixtureAbort(__LINE__)`, and
+# stlport/fable_containers.h's __stl_throw_out_of_range calls abort(); the six added lines of the FABLE_RETAIL_STLP_PAIR_CONVERT_FORCEINLINE
+# opt-in (inside std::pair, above that function) move it from line 2404 to 2410, so the fixture's abort code on the out-of-range failure path
+# reads 2410 instead of 2404. No code, layout or pass-path change; an add-only opt-in in std::pair cannot avoid it (two lines minimum).
+# coordinator trim (land screen 400 KB limit): 25662 'same' lines removed; every DIFF / same-normalised / DIFF-normalised / control line kept verbatim

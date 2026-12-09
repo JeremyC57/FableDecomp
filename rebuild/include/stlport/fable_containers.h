@@ -1737,6 +1737,12 @@ template<class _T1,class _T2> struct pair {
     pair(const pair& p):first(p.first),second(p.second) { }
 #if defined(FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29) && defined(_MSC_VER)
     template<class U1,class U2> __declspec(noinline) pair(const pair<U1,U2>& p):first(p.first),second(p.second){}
+#elif defined(FABLE_RETAIL_STLP_PAIR_CONVERT_FORCEINLINE)
+    // DEF78 opt-in (row 0x0043151D GFSerialiseMapBinaryIn<long, CCharString>): the same STLport converting constructor forced inline.
+    // That size TU (optimize("s")) expands pair<const CCharString, long>(const pair<CCharString, long>&) in place before the
+    // insert_unique call (0x004315C5..0x004315D7: the CCharString copy constructor, then the long copied), where a plain inline
+    // member template stays a COMDAT call under optimize("s").
+    template<class U1,class U2> FABLE_FORCEINLINE pair(const pair<U1,U2>& p):first(p.first),second(p.second){}
 #else
     template<class U1,class U2> pair(const pair<U1,U2>& p):first(p.first),second(p.second){}
 #endif

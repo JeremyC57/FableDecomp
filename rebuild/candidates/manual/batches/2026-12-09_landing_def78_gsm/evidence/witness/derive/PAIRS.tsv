@@ -1,0 +1,13 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0043151d	17	DISP32	??0CCharString@@QAE@XZ	0099e4b0	other_witness	self	func	split_fixable	??0CCharString@@QAE@XZ	leaf	-
+0043151d	25	DISP32	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ	0043027a	other_witness	other_spelling	func	split_unknown	?OnKill@T@@QAEXXZ	leaf	-
+0043151d	104	DISP32	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z	00993ca0	other_witness	self	func	agree_pdb	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z	leaf	-
+0043151d	119	DISP32	??0CCharString@@QAE@XZ	0099e4b0	other_witness	self	func	split_fixable	??0CCharString@@QAE@XZ	leaf	-
+0043151d	143	DISP32	??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	other_witness	self	func	split_fixable	??4CCharString@@QAEABV0@ABV0@@Z	leaf	-
+0043151d	151	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043151d	164	DISP32	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	0040fe60	other_witness	other_spelling	func	split_fixable	?TransferBinaryIn_0040fe60@@YGXPAVCMemoryDataInputStream@@PAJ@Z	leaf	-
+0043151d	176	DISP32	??0CCharString@@QAE@ABV0@@Z	0099ec30	other_witness	self	func	split_fixable	??0CCharString@@QAE@ABV0@@Z	leaf	-
+0043151d	198	DISP32	?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	00431606	other_witness	other_spelling	func	split_unknown	?insert_unique@_Rb_tree@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABQAV?$CBasicString@D@@@Z	leaf	-
+0043151d	206	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043151d	214	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043151d	225	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-

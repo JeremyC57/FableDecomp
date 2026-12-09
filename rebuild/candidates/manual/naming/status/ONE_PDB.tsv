@@ -525,6 +525,7 @@ address	set	witnessed_by_other_row	symbol
 004791c8	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EDialogueLayer@NSpeechGainManager@@@@QAEXAAVCMemoryDataInputStream@@AAW4EDialogueLayer@NSpeechGainManager@@@Z
 0047926c	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECrimeSeverity@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECrimeSeverity@@@Z
 0047bde0	fablewin	n	??0CQuestDesc@CHeroLogBook@@QAE@ABV01@@Z
+0047cfee	fablewin	n	?SetAsStarting3DRendering@CWorld@@QAEXXZ
 004850f9	fablewin	y	?ReleaseData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXXZ
 0048524c	fablewin	y	?ShareData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXPAVCMenuEntry@NUISystem@@PAVCCPPointerInfo@@@Z
 004852d1	fablewin	n	??_GCWideString@@QAEPAXI@Z
