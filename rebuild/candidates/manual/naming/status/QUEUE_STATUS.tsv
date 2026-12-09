@@ -757,7 +757,7 @@ line	tag	address	correct_symbol	status	other_spellings
 762	561	004a9210	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ	closed	
 763	561	004ab640	??$Transfer@W4ESaveType@CWorld@@@CPersistContext@@QAEXPBDAAW4ESaveType@CWorld@@ABW412@@Z	closed	
 764	561	004c8310	??1CThing@@MAE@XZ	closed	
-765	561	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	partial	DrawGetEnvironment
+765	561	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	closed	
 766	561	004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	partial	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z
 767	561	0052ccf0	??1CChangingStateComponent@NUISystem@@UAE@XZ	partial	??1CDraggableInto@NUISystem@@QAE@XZ || ?Dtor@COk@@QAEXXZ
 768	561	00639ba0	?SetCurrentAreaName@CTCRegionDisplay@@QAEXABVCCharString@@M_N11@Z	partial	?d@AstmTarget@@QAEXPAXM_NHH@Z || SetCurrentAreaName
@@ -2170,7 +2170,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2527	c647	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	closed	
 2532	c648	006b1600	?ApplyReverbSettings@CAtmosProcess@@AAEXXZ	closed	
 2533	c648	006b2720	??$GetAllThingsInRoughArea@$$CBVCThingBuilding@@V?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z	closed	
-2534	c648	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	partial	DrawGetEnvironment
+2534	c648	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	closed	
 2535	c648	004fb490	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	closed	
 2536	c648	0049d870	?GetFrame@CWorld@@SIJXZ	closed	
 2537	c648	0044c6b0	?Get@CGameDefinitionManager@@SIAAV1@XZ	partial	?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z || ?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ
@@ -2735,7 +2735,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3128	cg10	004c9c10	?SetThingScanInclusion@CThing@@QAEX_N@Z	closed	
 3129	cg10	004c9d60	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	closed	
 3130	cg10	004cf810	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	partial	?Erase@?$CRbTree@K@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@K@2@@Z || ?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z || ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z || ?_M_erase@CStringSet@@QAEXPAU_Rb_tree_node_base@@@Z
-3131	cg10	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	partial	DrawGetEnvironment
+3131	cg10	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	closed	
 3132	cg10	004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	partial	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z
 3133	cg10	00514c10	?insert_unique@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@std@@_N@2@ABK@Z	partial	?helper2@CTCLook@@QAE_NPAULoc@@PAUArg@@@Z || ?insert@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABK@Z || ?insert_unique@?$_Rb_tree@
 3134	cg10	005252b0	?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	closed	
@@ -6967,7 +6967,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8975	land1011dh	00658a80	?IsStoryTime@CTCVillage@@QBE_NXZ	closed	
 8976	land1011dh	00662410	?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ	closed	
 8977	land1011di	0079c740	?GetTimeMultiplier@CTCBulletTime@@QBEMXZ	closed	
-8978	land1011di	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	partial	DrawGetEnvironment
+8978	land1011di	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	closed	
 8979	land1011dl	004c24c0	??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ	closed	
 8980	land1011dl	006c1250	?FrameUpdate@CTCBuyableHouse@@UAEXXZ	closed	
 8981	land1011dl	00b4a700	?Render@CEnginePrimitiveRenderer2D@@UAEXABVCEngineComponentRenderParams@@@Z	closed	

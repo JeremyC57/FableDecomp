@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??0C3DAnimationUtil@@QAE@XZ	00c72600	00c564c0	stand-in spelling of ??0CSalOpenALVoice (propagated label, T3 nf285)
+delete	??0CBase_00c56860@@QAE@XZ	00c72600	00c56860	stand-in spelling of ??0CSalOpenALVoice; the factory now calls the real name
+delete	??0CBase_00c56cd0@@QAE@XZ	00c72600	00c56cd0	stand-in spelling of ??0CSalOpenALVoice; the factory now calls the real name
+delete	??2CDerived_00c56860@@SAPAXI@Z	00c3c360	00c56860	stand-in operator new; the factory now spells _CodaMalloc (bound) through the inline CCodaObjectBase operator
+delete	??2CDerived_00c56cd0@@SAPAXI@Z	00c3c360	00c56cd0	stand-in operator new; the factory now spells _CodaMalloc (bound) through the inline CCodaObjectBase operator
+add	??0CSalOpenALVoice@@QAE@XZ	00c72600	00c564c0	the OpenAL voice constructor (SDK-identical body); callers 0x00C564C3, 0x00C56813, 0x00C56896, 0x00C56D06
+add	??_7CSalOpenALVoice@@6B@	012bee40	00c72600	the vftable ??0CSalOpenALVoice stores (20 slots; SDK override set)
+add	??1CSalOpenALVoice@@UAE@XZ	00c564b0	00c72910	the implicit destructor the deleting destructor in slot 0 calls

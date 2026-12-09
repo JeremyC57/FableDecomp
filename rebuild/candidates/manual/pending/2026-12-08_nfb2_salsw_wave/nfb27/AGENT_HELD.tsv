@@ -1,0 +1,4 @@
+address	state	why	resume
+0x00C54F30	not started	slot 24 of the CSalSw3DVoice vftable; self ?MixBlock@CAudioSource -> ?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z; SDK body differs (177 v 245 bytes, 19 structural diffs) so basis = slot-position (R-NFB26-1); /GS row on stand-in CAudioSource; binds sibling 0x00C54EA0	own run stacked on u2a; port onto engine/CSalSw3DVoice.h; check 0x00C54EA0 identity first (sdkcmp2 against the SalSw3DVoice.obj privates)
+0x00C56860 / 0x00C56CD0	ported calls-only in run oal; selves stay	T3 rename2 holds the factory selves; class identities are F-NFB27-1 / 1b	respell with the 2D/3D OpenAL class run
+scope 3 BRIEF_NFB26	not started	F-NFB25-2 (0x00C330F0 / 0x00C33110), listener-class cut F-NFB24-7 with regrade of 0x00C33100, F-NFB24-1	see BRIEF_NFB26; note pk shows ??3CCodaObjectBase ADDR_CONFLICT(EQ) at 0x00C33100 in every TU using the inline operator delete

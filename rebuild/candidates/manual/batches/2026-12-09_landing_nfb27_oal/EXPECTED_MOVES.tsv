@@ -1,0 +1,5 @@
+address	from	to	why
+00c72600	split_fixable	agree_descriptive	respelt to ??0CSalOpenALVoice (one-source SDK) with a descriptive_names line; T3 nf285 pulled
+00c72910	standin	agree_descriptive	respelt to ??_GCSalOpenALVoice with a descriptive_names line
+00c564b0	standin	agree_descriptive	respelt to ??1CSalOpenALVoice with a descriptive_names line
+012bee40	-	agree_descriptive	new binding ??_7CSalOpenALVoice@@6B@ with a descriptive_names line

@@ -1377,7 +1377,6 @@ T3	other	CThemeChannel	2	2		006b5fb0 006b6180
 T3	other	CThingBuilding	2	2	engine/CThingBuilding.h	0082dd90 0082de20
 T3	other	CUIState	2	3		00429e29 0052f440
 T3	other	CUIStateDef	2	4		006250b0 00630350
-T3	other	CWorldMap	2	3	engine/CWorldMap.h	004fb150 0051d1e0
 T3	other	CXMVPlayer	2	2	engine/CXMVPlayer.h	009bc890 009bc8a0
 T3	other	IS_THING_DEAD	2	2		005cbdbd 0065d639
 T3	other	NAnimationEvents	2	6		006f90b0 006f90c0
@@ -1705,6 +1704,7 @@ T3	other	CVideoSys	1	1	engine/CVideoSys.h	00a3b1a0
 T3	other	CVillageMemberDef	1	1	engine/CVillageMemberDef.h	004da7ad
 T3	other	CVillagePeopleDef	1	1	engine/CVillagePeopleDef.h	00453ae0
 T3	other	CWaterPatchMesh	1	1	engine/CWaterPatchMesh.h	00beaa30
+T3	other	CWorldMap	1	2	engine/CWorldMap.h	0051d1e0
 T3	other	CWoundMorphs	1	1	engine/CWoundMorphs.h	00757500
 T3	other	FindMostRecentMessage	1	4		004ab8b0
 T3	other	GFSerialiseMapBinaryIn	1	2		0043151d

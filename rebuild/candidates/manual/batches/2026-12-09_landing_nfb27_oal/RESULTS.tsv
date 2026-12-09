@@ -1,0 +1,10 @@
+address	verdict	old	new	reason
+00c72600	ACCEPT	??0C3DAnimationUtil@@QAE@XZ	??0CSalOpenALVoice@@QAE@XZ	self respelt onto engine/CSalOpenALVoice.h (new add-only opt-ins FABLE_RETAIL_CSALOPENALVOICE_CTOR / _SLOT_OVERRIDES); /EHsc; RELOCATION_MATCH PASS non-strict and strict
+00c72910	ACCEPT	?VecDel@T@@QAEPAXI@Z	??_GCSalOpenALVoice@@UAEPAXI@Z	thin row of the 0x00C72600 TU (compiler-generated deleting destructor, slot 0 of 0x012BEE40); /EHsc; PASS ns and strict
+00c564b0	ACCEPT	_Forward	??1CSalOpenALVoice@@UAE@XZ	thin row of the 0x00C72600 TU (implicit destructor, R-NFB26-2); /EHsc; PASS ns and strict
+00c564c0	ACCEPT	??0C3DAnimationUtil_Derived_012b8cc8@@QAE@XZ	??0C3DAnimationUtil_Derived_012b8cc8@@QAE@XZ	calls-only port: base class is the header CSalOpenALVoice, so the base-constructor call spells ??0CSalOpenALVoice; PASS ns and strict
+00c56810	ACCEPT	??0C3DAnimationUtil_Derived_012b8d48@@QAE@XZ	??0C3DAnimationUtil_Derived_012b8d48@@QAE@XZ	calls-only port, as 0x00C564C0; PASS ns and strict
+00c56860	ACCEPT	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	calls-only port: ??0CBase_00c56860 -> ??0CSalOpenALVoice, ??2CDerived_00c56860 -> _CodaMalloc (inline CCodaObjectBase operators); self held by T3 rename2; PASS ns and strict
+01216270	ACCEPT	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	unwind funclet of 0x00C56860, source unchanged; PASS on the new parent object
+00c56cd0	ACCEPT	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	calls-only port, as 0x00C56860; PASS ns and strict
+01216290	ACCEPT	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	unwind funclet of 0x00C56CD0, source unchanged; PASS on the new parent object

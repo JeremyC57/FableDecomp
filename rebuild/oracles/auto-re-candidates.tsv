@@ -10900,7 +10900,7 @@ address	name	length	bytes
 00c55570	_global::TailJmp__CChunkedFileChunk_00c55570	5	e94b750100
 00c555a0	_global::TailJmp__CChunkedFileChunk_00c555a0	5	e98b840100
 00c555d0	_global::TailJmp__CChunkedFileChunk_00c555d0	5	e9ab910100
-00c564b0	_global::TailJmp__CVtable_012B5C10_00c564b0	5	e91b8ffeff
+00c564b0	CSalOpenALVoice::~CSalOpenALVoice	5	e91b8ffeff
 00c56850	_global::TailJmp__CVtable_012B5C10_00c56850	5	e97b8bfeff
 00c568e0	_global::TailJmp__CVtable_012B5C10_00c568e0	5	e9eb8afeff
 00c763c0	_global::TailJmp_operator_new_00c763c0	5	e99b5ffcff
@@ -11743,7 +11743,7 @@ address	name	length	bytes
 00c69a10	CVtable_012b958c::`scalar deleting destructor'	30	568bf1e818fffffff644240801740956e8974ff9ff83c4048bc65ec20400
 00c6e6d0	CSalRender::`scalar deleting destructor'	30	568bf1e858fffffff644240801740956e88bdcfcff83c4048bc65ec20400
 00c70a30	CVtable_012bedcc::`scalar deleting destructor'	30	568bf1e898f7fffff644240801740956e82bb9fcff83c4048bc65ec20400
-00c72910	CVtable_012bee40::vfunc_0	30	568bf1e8983bfefff644240801740956e84b9afcff83c4048bc65ec20400
+00c72910	CSalOpenALVoice::`scalar deleting destructor'	30	568bf1e8983bfefff644240801740956e84b9afcff83c4048bc65ec20400
 00c73f80	CVtable_012bf014::`scalar deleting destructor'	30	568bf1e818fffffff644240801740956e827aaf8ff83c4048bc65ec20400
 00c754a0	CFloatDiffuser::`scalar deleting destructor'	30	568bf1e898fffffff644240801740956e80795f8ff83c4048bc65ec20400
 00c77650	CVtable_012bf0c8::`scalar deleting destructor'	30	568bf1e848fffffff644240801740956e85773f8ff83c4048bc65ec20400
@@ -19119,7 +19119,7 @@ address	name	length	bytes
 00c697a0	CReverbPreDelay::CReverbPreDelay	18	568bf1e878ac0000c70680952b018bc65ec3
 00c69880	CCombFilter::CCombFilter	18	568bf1e898ab0000c70688952b018bc65ec3
 00c71710	CAudioContextEAX::CAudioContextEAX	18	568bf1e85896ffffc706f4ed2b018bc65ec3
-00c72600	CVtable_012bee40::CVtable_012bee40	18	568bf1e89875feffc70640ee2b018bc65ec3
+00c72600	CSalOpenALVoice::CSalOpenALVoice	18	568bf1e89875feffc70640ee2b018bc65ec3
 00cd4620	NScript::CalextestData::CalextestData	18	568bf1e8c85cccffc70618272c018bc65ec3
 00cd4660	NScript::CEmptyData::CEmptyData	18	568bf1e8885cccffc70624272c018bc65ec3
 00cd46a0	NScript::Cjoss_test_scriptsData::Cjoss_test_scriptsData	18	568bf1e8485cccffc70630272c018bc65ec3

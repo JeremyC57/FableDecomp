@@ -1,0 +1,19 @@
+      2   00c564b0 RELOCATION_MATCH _global::??1CSalOpenALVoice@@UAE@XZ
+      2   00c564c0 RELOCATION_MATCH C3DAnimationUtil_Derived_012b8cc8::??0C3DAnimationUtil_Derived_012b8cc8@@QAE@XZ
+      2   00c56810 RELOCATION_MATCH C3DAnimationUtil_Derived_012b8d48::??0C3DAnimationUtil_Derived_012b8d48@@QAE@XZ
+      2   00c56860 RELOCATION_MATCH _global::?Create_00c56860@@YAPAUCDerived_00c56860@@XZ
+      2   00c56cd0 RELOCATION_MATCH _global::?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ
+      2   00c72600 RELOCATION_MATCH CVtable_012bee40::??0CSalOpenALVoice@@QAE@XZ
+      2   00c72910 RELOCATION_MATCH CVtable_012bee40::??_GCSalOpenALVoice@@UAEPAXI@Z
+      2   01216270 RELOCATION_MATCH _global::Unwind@01216270
+      2   01216290 RELOCATION_MATCH _global::Unwind@01216290
+      2 00c564b0   RELOCATION_MATCH PASS   TailJmp__CVtable_012B5C10_00c564b0
+      2 00c564c0   RELOCATION_MATCH PASS   C3DAnimationUtil_Derived_012b8cc8
+      2 00c56810   RELOCATION_MATCH PASS   C3DAnimationUtil_Derived_012b8d48
+      2 00c56860   RELOCATION_MATCH PASS   Create_00c56860
+      2 00c56cd0   RELOCATION_MATCH PASS   Create_00c56cd0
+      2 00c72600   RELOCATION_MATCH PASS   CVtable_012bee40
+      2 00c72600   WARN STANDIN_LEAF ??0CSalOpenALVoice@@QAE@XZ (catalog CVtable_012bee40::CVtable_012bee40; names another function)
+      2 00c72910   RELOCATION_MATCH PASS   vfunc_0
+      2 01216270   RELOCATION_MATCH PASS   Unwind@01216270
+      2 01216290   RELOCATION_MATCH PASS   Unwind@01216290

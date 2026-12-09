@@ -5593,14 +5593,9 @@ __imp__GetProcAddress@8	0143fe44	00c4d740
 __imp__FreeLibrary@4	0143fe3c	00c56370
 ?Sub_Cleanup@@YIXPAUSub@@@Z	00c715d0	00c56490
 ?T_Base@@YIXPAUT@@@Z	00c56420	00c56490
-??0C3DAnimationUtil@@QAE@XZ	00c72600	00c564c0
 ??_7C3DAnimationUtil_Derived_012b8cc8@@6B@	012b8cc8	00c564c0
 ??_7C3DAnimationUtil_Derived_012b8d48@@6B@	012b8d48	00c56810
-??0CBase_00c56860@@QAE@XZ	00c72600	00c56860
-??2CDerived_00c56860@@SAPAXI@Z	00c3c360	00c56860
 ??_7CDerived_00c56860@@6B@	012b8cc8	00c56860
-??0CBase_00c56cd0@@QAE@XZ	00c72600	00c56cd0
-??2CDerived_00c56cd0@@SAPAXI@Z	00c3c360	00c56cd0
 ??_7CDerived_00c56cd0@@6B@	012b8d48	00c56cd0
 ??_7CDisplayManager@@6B@	012b8df8	00c57310
 ??_7CDisplayManagerBase_00c57310@@6B@	012b5868	00c57310
@@ -42212,3 +42207,6 @@ _$E5	0122ae50	01224c00
 ?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	00c5c800	00c5cdc0
 ?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	00c5c880	00c5cdc0
 ?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	0093d580	0093d720
+??0CSalOpenALVoice@@QAE@XZ	00c72600	00c564c0
+??_7CSalOpenALVoice@@6B@	012bee40	00c72600
+??1CSalOpenALVoice@@UAE@XZ	00c564b0	00c72910

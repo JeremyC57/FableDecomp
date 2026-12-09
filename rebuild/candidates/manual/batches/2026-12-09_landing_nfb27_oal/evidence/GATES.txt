@@ -1,0 +1,32 @@
+relsym: 9 objects, 159 problems, 0 vftables unbound at the retail address
+00c72600 new:       2 NOADDR  head:       6 EQ_AMBIG 
+  GAINED 00c72600 ??1CSalOpenALVoice@@UAE@XZ
+  GAINED 00c72600 ??_GCSalOpenALVoice@@UAEPAXI@Z
+00c72910 new:       1 EQ       1 NOADDR  head: 
+  GAINED 00c72910 ??0CSalOpenALVoice@@QAE@XZ
+  GAINED 00c72910 ??1CSalOpenALVoice@@UAE@XZ
+00c564b0 new:       2 NOADDR  head: 
+  GAINED 00c564b0 ??0CSalOpenALVoice@@QAE@XZ
+  GAINED 00c564b0 ??_GCSalOpenALVoice@@UAEPAXI@Z
+00c564c0 new:       2 NOADDR  head: 
+  GAINED 00c564c0 ??1CSalOpenALVoice@@UAE@XZ
+  GAINED 00c564c0 ??_GC3DAnimationUtil_Derived_012b8cc8@@UAEPAXI@Z
+00c56810 new:       2 NOADDR  head: 
+  GAINED 00c56810 ??1CSalOpenALVoice@@UAE@XZ
+  GAINED 00c56810 ??_GC3DAnimationUtil_Derived_012b8d48@@UAEPAXI@Z
+00c56860 new:       1 EQ       7 NOADDR  head:       3 NOADDR 
+  GAINED 00c56860 $L755
+  GAINED 00c56860 ??1CDerived_00c56860@@UAE@XZ
+  GAINED 00c56860 ??1CSalOpenALVoice@@UAE@XZ
+  GAINED 00c56860 ??2CCodaObjectBase@@SAPAXI@Z
+  GAINED 00c56860 ??3CCodaObjectBase@@SAXPAX@Z
+  GAINED 00c56860 ??_GCDerived_00c56860@@UAEPAXI@Z
+01216270 new:       7 NOADDR       2 NOREAD  head:       7 NOADDR       2 NOREAD 
+00c56cd0 new:       1 EQ       7 NOADDR  head:       3 NOADDR 
+  GAINED 00c56cd0 $L755
+  GAINED 00c56cd0 ??1CDerived_00c56cd0@@UAE@XZ
+  GAINED 00c56cd0 ??1CSalOpenALVoice@@UAE@XZ
+  GAINED 00c56cd0 ??2CCodaObjectBase@@SAPAXI@Z
+  GAINED 00c56cd0 ??3CCodaObjectBase@@SAXPAX@Z
+  GAINED 00c56cd0 ??_GCDerived_00c56cd0@@UAEPAXI@Z
+01216290 new:       7 NOADDR       2 NOREAD  head:       7 NOADDR       2 NOREAD 
