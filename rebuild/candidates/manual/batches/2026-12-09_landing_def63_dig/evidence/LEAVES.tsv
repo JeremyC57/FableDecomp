@@ -1,0 +1,7 @@
+00eea790	??0CExpression_DigScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eea7b0	?Init@CExpression_DigScript@NScript@@UAEXXZ
+00eeadb0	?RegisterMain@CExpression_DigScript@NScript@@UAEXXZ
+00eeae40	?SuspendableProcess@?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEXXZ
+00eeae50	??_G?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEPAXI@Z
+00eeae70	?Alloc@CExpression_DigScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eeaea0	??_GCExpression_DigScript@NScript@@UAEPAXI@Z

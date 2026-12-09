@@ -1,0 +1,27 @@
+00eea790 after: ??_7CExpression_DigScript@NScript@@6B@ retail vftable not found
+00eea790 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eea790 after: GATE2 BAD
+00eea790 head: ??_7CExpression_DigScript@NScript@@6B@ retail vftable not found
+00eea790 head: GATE2 BAD
+00eea7b0 after: GATE2 OK
+00eea7b0 head: GATE2 OK
+00eeadb0 after: ??_7?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@6B@ retail vftable not found
+00eeadb0 after: GATE2 BAD
+00eeadb0 head: ??_7?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@6B@ retail vftable not found
+00eeadb0 head: GATE2 BAD
+00eeae40 after: GATE2 OK
+00eeae40 head: GATE2 OK
+00eeae50 after: ??_7?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@6B@ retail vftable not found
+00eeae50 after: GATE2 BAD
+00eeae50 head: ??_7?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@6B@ retail vftable not found
+00eeae50 head: GATE2 BAD
+00eeae70 after: ??_7CExpression_DigScript@NScript@@6B@ retail vftable not found
+00eeae70 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eeae70 after: GATE2 BAD
+00eeae70 head: ??_7CExpression_DigScript@NScript@@6B@ retail vftable not found
+00eeae70 head: GATE2 BAD
+00eeaea0 after: ??_7CExpression_DigScript@NScript@@6B@ retail vftable not found
+00eeaea0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eeaea0 after: GATE2 BAD
+00eeaea0 head: ??_7CExpression_DigScript@NScript@@6B@ retail vftable not found
+00eeaea0 head: GATE2 BAD

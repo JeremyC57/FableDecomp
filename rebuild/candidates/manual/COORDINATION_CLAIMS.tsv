@@ -2169,3 +2169,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB21a run ares (sndown sub-run 1: CAudioResources dtor / ??_G / SetHeadroomBits respells + binders)	naming	done	landing batches/2026-12-09_landing_nfb21_ares
 2026-12-09	A	DEF63c run wait (beh71 nb1: CExpression_WaitScript family onto a new header)	naming	done	landing batches/2026-12-09_landing_def63_wait
 2026-12-09	A	DEF63d run dig (beh71 nb1: CExpression_DigScript family onto a new header)	naming	done	landing batches/2026-12-09_landing_def63_dig
+2026-12-09	A	DEF63e run picklock (beh71 nb1: CExpression_PicklockScript family onto a new header)	naming	done	landing batches/2026-12-09_landing_def63_picklock

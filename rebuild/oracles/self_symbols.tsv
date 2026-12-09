@@ -29735,3 +29735,9 @@ address	symbol	status	leaf_given
 00eea710	?SuspendableProcess@?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEXXZ
 00eea720	??_G?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEPAXI@Z
 00eea770	??_GCExpression_WaitScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_WaitScript@NScript@@UAEPAXI@Z
+00eea790	??0CExpression_DigScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_DigScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eea7b0	?Init@CExpression_DigScript@NScript@@UAEXXZ	MATCH	?Init@CExpression_DigScript@NScript@@UAEXXZ
+00eeadb0	?RegisterMain@CExpression_DigScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CExpression_DigScript@NScript@@UAEXXZ
+00eeae40	?SuspendableProcess@?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEXXZ
+00eeae50	??_G?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEPAXI@Z
+00eeaea0	??_GCExpression_DigScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_DigScript@NScript@@UAEPAXI@Z

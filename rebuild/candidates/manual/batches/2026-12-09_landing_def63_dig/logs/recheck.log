@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00eea790   RELOCATION_MATCH PASS   CExpression_DigScript
+00eea7b0   MATCH            PASS   Init
+00eeadb0   RELOCATION_MATCH PASS   RegisterMain
+00eeae40   MATCH            PASS   SuspendableProcess
+00eeae50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeae70   RELOCATION_MATCH PASS   Alloc
+00eeaea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00eea790 RELOCATION_MATCH NScript::CExpression_DigScript::??0CExpression_DigScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00eea7b0 MATCH NScript::CExpression_DigScript::?Init@CExpression_DigScript@NScript@@UAEXXZ
+  00eeadb0 RELOCATION_MATCH NScript::CExpression_DigScript::?RegisterMain@CExpression_DigScript@NScript@@UAEXXZ
+  00eeae40 MATCH CSpawnedFunc<NScript::CExpression_DigScript>::?SuspendableProcess@?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEXXZ
+  00eeae50 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_DigScript>::??_G?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEPAXI@Z
+  00eeae70 RELOCATION_MATCH NScript::CExpression_DigScript::?Alloc@CExpression_DigScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eeaea0 RELOCATION_MATCH NScript::CExpression_DigScript::??_GCExpression_DigScript@NScript@@UAEPAXI@Z
