@@ -2333,3 +2333,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB30b run pause (CSalOpenAL::SourcePause and its caller Stop)	naming	done	landing batches/2026-12-09_landing_nfb30_pause
 2026-12-09	A	DEF73a run substr (CCharString::GetSubString self onto its two-PDB name)	naming	done	landing batches/2026-12-09_landing_def73_substr
 2026-12-09	A	NFB30c run play (CSalOpenAL::SourcePlay and its three callers)	naming	done	landing batches/2026-12-09_landing_nfb30_play
+2026-12-09	A	DEF73b runs gdtor vsync (two scalar deleting destructor selves; CVsyncCallbackTimer constructor and destructor callees of CDisplayManager::Init)	naming	done	landing batches/2026-12-09_landing_def73_{gdtor,vsync}
