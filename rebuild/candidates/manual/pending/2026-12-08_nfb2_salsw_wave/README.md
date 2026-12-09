@@ -284,3 +284,18 @@ Open: 0x00C880A0 (last binder of the stand-in outside the create unit, D-NFB32-1
 the create / release unit (waits on B). Not clean: the eight rows keep stand-in classes and descriptive selves; relsym shows one undefined
 `?v00@CAudioContextBase_00c71cf0@@UAEXXZ` on 0x00C71CF0 at HEAD and after; stale comments in 0x00C57C90 / 0x00C72AF0 (D-NFB34-5).
 Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB35.md`.
+
+## NFB35 (2026-12-09)
+Four runs, 25 rows, landed: `batches/2026-12-09_landing_nfb35_{csd,ds1,ds2,ds3}`. csd resolves T3 rename2 (0x00C3EC80 =
+`CSalPlatform::CreateSwDirectSound`, descriptive); ds1..ds3 are the 18-row DirectSound output cut on the NEW header engine/CSalOutputDs.h
+(GameCODA CSalOutputDs / CSalOutputDsReverb with the retail member order, proven by compile; B's headers unchanged) and resolve T3 nf372 and
+nf404. Hand-back in `nfb35/`.
+Rulings (coordinator, in the batch READMEs): RN-NFB35-1 accepted (0x00C53260 in ds1). RN-NFB35-2: ds1's two GUID data lines stay as landed.
+RN-NFB35-3: the class name of vftable 0x012B8ED4 is decided with its own cut (proposal `CSalOutputOpenAL`, style). RN-NFB35-4 accepted
+(style resolution of nf404 after a reference census). RN-NFB35-5: csd's 7 and ds3's 3 pk findings waived with byte evidence (by-name
+artefacts of renamed EH functions; precedent wfm4_eax). RN-NFB35-6 accepted (/Ob1 on 0x00C56D60; the unit's other three rows in a follow-up).
+Finding worth a tool fix (F-NFB35-1): the landing pk stage compares copies by name, so every respelled EH function shows its own
+`__ehhandler$` as gained and funclet rows read bogus addresses; the agent's tools/pkland.py mirrors the stage for pre-landing checks.
+Open: 0x00C880A0, the 0x00C4E1B0 class port, the 0x012B8ED4 class cut, leads `??1CSalOutput` = 0x00C56E60 and `??_GCSalOutput` likely
+0x00C572D0 (no table line yet), 0x00C56EC0's class is `CSalWaveFormatExtensible` in the SDK, the /Ob1 follow-up (D-NFB35-5), stand-in file
+names (D-NFB35-6). No successor started (one agent at a time, owner 2026-12-09); next brief `pending/2026-12-06_alloc_factories/BRIEF_NFB36.md`.

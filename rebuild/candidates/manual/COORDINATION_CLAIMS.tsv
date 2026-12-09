@@ -2387,3 +2387,5 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB35a run csd (T3 rename2: 0x00C3EC80 becomes CSalPlatform CreateSwDirectSound)	naming	done	landing batches/2026-12-09_landing_nfb35_csd (second attempt, pk findings waived with evidence)
 2026-12-09	A	NFB35c run ds2 (DS output cut 2 of 3: the three buffer-creation rows)	naming	done	landing batches/2026-12-09_landing_nfb35_ds2
 2026-12-09	A	NFB35d run ds3 (DS output cut 3 of 3: CSalOutputDs and CSalOutputDsReverb ctors and dtors, slot 4, the creator binder port)	naming	done	landing batches/2026-12-09_landing_nfb35_ds3
+2026-12-09	A	NFB35 naming (agent in wt_BEH69: the DS output cut and the OpenAL leftovers; brief BRIEF_NFB35.md)	naming	released	finished: 4 runs / 25 rows landed; hand-back pending/2026-12-08_nfb2_salsw_wave/nfb35
+2026-12-09	A	DEF78 naming (agent in wt_T1B2: the naming queue, continued; brief BRIEF_DEF78.md)	naming	claimed	agent work, landed run by run

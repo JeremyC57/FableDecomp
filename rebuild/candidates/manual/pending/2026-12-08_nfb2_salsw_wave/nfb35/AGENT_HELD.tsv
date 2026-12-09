@@ -1,0 +1,8 @@
+address	state	why	resume
+run csd (0x00C3EC80, 0x01215140, 0x0121514B)	LANDED on main (batch 2026-12-09_landing_nfb35_csd; the 7 pk findings waived by the coordinator on my evidence)	-	-
+run ds1 (8 rows)	LANDED on main (batch 2026-12-09_landing_nfb35_ds1)	RN-NFB35-2 still open (state of its two data lines)	-
+run ds2 (3 rows)	LANDED on main (batch 2026-12-09_landing_nfb35_ds2)	-	-
+run ds3 (11 rows)	closed, handed back; not landed when I stopped	needs: CATALOG_CHANGES (/Ob1 on 0x00C56D60) before the lander, T3 pulls nf372 / nf404, waiver of 3 pk by-name findings (evidence/PK_LANDING_FINDINGS.md); the gate chain ran on the worktree sandbox, not on main	runs/ds3/README.md, evidence/GATES.txt
+0x012B8ED4 class rows (the OpenAL streaming output; 0x00C57AF0 0x00C57B60 0x00C57C90 ...)	not started	none of its rows is in the 18-row DS cut; the brief asks a descriptive class name for it: proposed with basis in RULINGS_NEEDED RN-NFB35-3, rows wait for their own cut	stage/README.md section C
+0x00C880A0	not started (scope item 3)	context budget: the DS cut and the csd landing stop took the session; 229-line float-heavy row, stop rule two source forms	stage/README.md section D; NFB34 stage/README.md section A
+0x00C4E1B0 class port (F-NFB28-4), scope 3 of BRIEF_NFB26	not started (scope item 4)	context budget	stage/README.md section D

@@ -1,0 +1,2 @@
+address	landed spelling	proven spelling	evidence	note
+-	-	-	-	none: every respell of this session is carried by its own run (SELF_SYMBOLS.tsv / TABLE_CHANGES.tsv); no landed spelling outside my runs was proven wrong with two sources (F-NFB35-2 is one-source, so it is a flag, not a fix)

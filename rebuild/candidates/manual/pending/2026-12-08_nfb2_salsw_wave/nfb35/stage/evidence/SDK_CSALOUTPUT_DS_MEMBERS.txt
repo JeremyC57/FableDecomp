@@ -1,0 +1,42 @@
+# NFB34: GameCODA SDK 2.10 CODAApiDbg.lib SalOutputDsReverb.obj, CodeView type records (llvm-readobj --codeview): classes CSalOutput / CSalOutputDs / CSalOutputDsReverb
+== CSalOutput size 4
+  base CCodaObjectBase (0x104B)
+  method CSalOutput overloaded
+  method ~CSalOutput Virtual Public void CSalOutput::() (0x1065) 
+  method Create PureIntroducingVirtual Public bool CSalOutput::(const _GUID*, HWND__*, const bool) (0x106C) 0x4
+  method Release PureIntroducingVirtual Public void CSalOutput::() (0x1065) 0x8
+  method CreateBuffer PureIntroducingVirtual Public bool CSalOutput::(const unsigned, const unsigned) (0x106F) 0xC
+  method ReleaseBuffer PureIntroducingVirtual Public void CSalOutput::() (0x1065) 0x10
+  method FrameIsReady PureIntroducingVirtual Public bool CSalOutput::() (0x1070) 0x14
+  method FrameLock PureIntroducingVirtual Public void* CSalOutput::() (0x1071) 0x18
+  method FrameUnlock PureIntroducingVirtual Public void CSalOutput::(void*) (0x1072) 0x1C
+  method GetMinBufferSamples PureIntroducingVirtual Public unsigned CSalOutput::() (0x1074) 0x20
+  method __local_vftable_ctor_closure  Public void CSalOutput::() (0x1065) 
+  method __vecDelDtor IntroducingVirtual Public void* CSalOutput::(unsigned) (0x1075) 0x0
+== CSalOutputDs size 24
+  base CSalOutput (0x105F)
+  method CSalOutputDs overloaded
+  method ~CSalOutputDs Virtual Public void CSalOutputDs::() (0x1080) 
+  method Create Virtual Public bool CSalOutputDs::(const _GUID*, HWND__*, const bool) (0x1082) 
+  method Release Virtual Public void CSalOutputDs::() (0x1080) 
+  method CreateBuffer Virtual Public bool CSalOutputDs::(const unsigned, const unsigned) (0x1083) 
+  method ReleaseBuffer Virtual Public void CSalOutputDs::() (0x1080) 
+  method FrameIsReady Virtual Public bool CSalOutputDs::() (0x1084) 
+  method FrameLock Virtual Public void* CSalOutputDs::() (0x1085) 
+  method FrameUnlock Virtual Public void CSalOutputDs::(void*) (0x1086) 
+  method GetMinBufferSamples Virtual Public unsigned CSalOutputDs::() (0x1087) 
+  method CreateDSBuffer  Protected bool CSalOutputDs::(IDirectSoundBuffer*&, int, unsigned, bool) (0x108C) 
+  +0x4 m_pDs : IDirectSound* (0x108E) (Protected)
+  +0x8 m_outputOffset : unsigned (0x75) (Protected)
+  +0xC m_outputBufferSize : unsigned (0x75) (Protected)
+  +0x10 m_outputFrameSize : unsigned (0x75) (Protected)
+  +0x14 m_pDsBuffer : IDirectSoundBuffer* (0x1089) (Protected)
+  method __local_vftable_ctor_closure  Public void CSalOutputDs::() (0x1080) 
+  method __vecDelDtor IntroducingVirtual Public void* CSalOutputDs::(unsigned) (0x108F) 0x0
+== CSalOutputDsReverb size 24
+  base CSalOutputDs (0x1079)
+  method CSalOutputDsReverb overloaded
+  method ~CSalOutputDsReverb Virtual Public void CSalOutputDsReverb::() (0x10C4) 
+  method CreateBuffer Virtual Public bool CSalOutputDsReverb::(const unsigned, const unsigned) (0x10C6) 
+  method __local_vftable_ctor_closure  Public void CSalOutputDsReverb::() (0x10C4) 
+  method __vecDelDtor IntroducingVirtual Public void* CSalOutputDsReverb::(unsigned) (0x10C7) 0x0
