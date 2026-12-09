@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008ea9b0	ACCEPT	?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ	?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ	PRIORITY beh71 (run hover2): the row-local CModeBase / CModeHoverBase -> engine/CTCCreatureModeManager.h (FABLE_RETAIL_CMODEBASE_ONDEACTIVATE_INLINE) + the shared engine/NCreatureMode_CModeHoverBase.h; code bytes unchanged, the inline base OnDeactivate now carries its PDB spelling
+008eac30	ACCEPT	?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	PRIORITY beh71 (run hover2): the row-local CModeHoverBase -> the shared engine/NCreatureMode_CModeHoverBase.h + the add-only opt-in FABLE_RETAIL_CMODEHOVERBASE_UPDATEHOVERANIM; object EQUAL HEAD

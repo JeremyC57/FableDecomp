@@ -1,0 +1,4 @@
+008ea9b0 head v new: DIFF symbols differ: [('?OnDeactivate@CModeBase@CTCCreatureModeManager@@UAEXXZ', '.text', 0, 2), ('?OnDeactivate@CModeBase@NCreatureMode@@UAEXXZ', '.text', 0, 2)]
+008ea9b0 after v new(Alloc if thin): EQUAL 6 sections, 7 symbols
+008eac30 head v new: EQUAL 2 sections, 2 symbols
+008eac30 after v new(Alloc if thin): EQUAL 2 sections, 2 symbols

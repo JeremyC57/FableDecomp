@@ -2463,3 +2463,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb21_timer` (A rows: CTimerHost dtor 0x00C25C20, ??_G 0x00C13590, binder 0x00C13470, 3 funclets). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_watch` (A rows: CGlobal_WatchForHeroDeathScript family, 8; new header). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb21_c840` (A row 0x00C3C840 -> SDK ??_GCCodaObjectBase; T3 nf404 lines narrowed, nf432 hold done). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_hover2` (A rows 0x008EA9B0 / 0x008EAC30; add-only opt-in on the CModeHoverBase header). Agent DEF63 finished; held work in pending/2026-12-09_def63_held. No B row involved.

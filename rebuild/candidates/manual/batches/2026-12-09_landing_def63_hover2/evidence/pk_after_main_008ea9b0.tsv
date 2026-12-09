@@ -1,0 +1,5 @@
+# leaf ?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+EQ	EQ	00739e60	b	pickany	5	5	n	n	?OnDeactivate@CModeBase@CTCCreatureModeManager@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z

@@ -12,12 +12,19 @@
 // IS_THING_ALIVE(const CBaseIntelligentPointer&) inline from CModeOutOfActionBase::OnDeactivate 0x008D8F30 (the
 // pointer's address in esi for all three GetPItem calls) and `Kill(true)`. Plain `ret`.
 #include "engine/CThing.h"
-
-class CBaseObject;
-class CBaseObjectPointer;
+// Port (agent DEF63, run hover2): the row-local CModeBase / CModeHoverBase -> the shared engine/CTCCreatureModeManager.h
+//   (FABLE_RETAIL_CMODEBASE_ONDEACTIVATE_INLINE, the inline `Active = false` of 0x008E74F0) and engine/NCreatureMode_CModeHoverBase.h. Same bytes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_ONDEACTIVATE_INLINE
+#include "fable_string.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 
 inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
 {
@@ -29,21 +36,6 @@ inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
 }
 
 namespace NCreatureMode {
-
-struct CModeBase {                         // CTCCreatureModeManager::CModeBase
-    virtual ~CModeBase();
-    CThing*       ParentThing;             // +0x04
-    unsigned char WeaponBasedFilter[0xc];  // +0x08 CAnimFilterOfGroup
-    long          FramesBeforeRemovingSelf;   // +0x14
-    bool          Active;                  // +0x18
-    virtual void OnDeactivate() { Active = false; }
-};
-
-struct CModeHoverBase : CModeBase {
-    unsigned char           _pad1c[0x38 - 0x1c];   // HoverStates, CurrentName, PCurrentState, CurrentMovementType, AnimQueue
-    CIntelligentPointer<CThing> PParticleEffect;       // +0x38
-    virtual void OnDeactivate();
-};
 
 void CModeHoverBase::OnDeactivate()
 {

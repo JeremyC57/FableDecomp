@@ -1,0 +1,3 @@
+id	flag
+F63-1	00eebdf0: its landed test rebuild/tests/00/ee/NScriptCExpressionStealScript_Main_00eebdf0_test.cpp line 222 `const char* Z = "000...0"` (80 zeros) trips land_check screen HEX_RUN (\b[0-9a-fA-F]{64,}\b) for any run that carries the row (orig/, head/payload.json, tests/). A false positive (a "never terminate" input script); a test that builds Z with memset (or a shorter repeated literal) would clear it
+F63-2	00743dd0	landed file name NCreatureModeCModeBase_GetEffectName_00743dd0.cpp names CModeBase; the function is NCreatureMode::CModeHoverBase::GetEffectName (leaf/self). File rename only

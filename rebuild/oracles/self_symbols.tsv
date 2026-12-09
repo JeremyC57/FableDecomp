@@ -29769,3 +29769,4 @@ address	symbol	status	leaf_given
 00ee8f50	?Main@CGlobal_WatchForHeroDeathScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CGlobal_WatchForHeroDeathScript@NScript@@UAEXXZ
 00ee9080	??_G?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEPAXI@Z
 00ee90d0	??_GCGlobal_WatchForHeroDeathScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_WatchForHeroDeathScript@NScript@@UAEPAXI@Z
+008ea9b0	?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ

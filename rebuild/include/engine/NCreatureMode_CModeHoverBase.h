@@ -2,16 +2,13 @@
 #define FABLE_ENGINE_NCREATUREMODE_CMODEHOVERBASE_H
 // NEW header (agent BEH68, 2026-12-08; RN67-4): NCreatureMode::CModeHoverBase : CTCCreatureModeManager::CModeBase, the base of the hover modes
 // (CModeHoverNormal 0x00744040, CModeWalkInAllDirections 0x00743DB0). The model the landed 0x00743D40 (BEH67 uHV) declared row-locally, moved here.
-// - Layout: Ego_r.pdb record (sizeof 0x4C) at retail offsets (retail CModeBase 0x1C, STLport 12-byte vector and one-pointer list): HoverStates +0x1C,
-//   CurrentName +0x28, PCurrentState +0x2C, CurrentMovementType +0x30, AnimQueue +0x34, PParticleEffect +0x38; sizeof 0x40 (the derived Filter is +0x40).
+// - Layout: Ego_r.pdb record (sizeof 0x4C) at retail offsets (retail CModeBase 0x1C, STLport 12-byte vector and one-pointer list): HoverStates +0x1C, CurrentName +0x28, PCurrentState +0x2C, CurrentMovementType +0x30, AnimQueue +0x34, PParticleEffect +0x38; sizeof 0x40 (the derived Filter is +0x40).
 //   Nested CRadialArea (ThetaLow, ThetaHigh, RadHigh) and CHoverState (AnimName, Area, MovementType, MovementSpeed) from Ego_r.
-// - Members: the ctor ??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z (Ego_r 0x009111A0, FableWin; 0x008EAC40). No user-declared destructor:
-//   ~CModeHoverBase is `public virtual compiler-generated` in Ego_r and FableWin (R1); its pick-any copy is 0x00743D40.
+// - Members: the ctor ??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z (Ego_r 0x009111A0, FableWin; 0x008EAC40). No user-declared destructor: ~CModeHoverBase is `public virtual compiler-generated` in Ego_r and FableWin (R1); its pick-any copy is 0x00743D40.
 // - Virtuals (retail vftable 0x01287D14, RTTI .?AVCModeHoverBase@NCreatureMode@@, 16 slots): AnimUpdate 2 (0x008EAC30), OnActivate 5 (0x008EACB0),
-//   OnDeactivate 6 (0x008EA9B0), GetMovementSpeed 7 (0x008EA8A0); protected pure GetAnimPrefix 12 / GetAnimUpdateType 13 (_purecall in retail);
-//   protected GetEffectName 14 (0x00743DD0) / GetEffectHelperPointName 15 (0x00743DF0) (Ego_r / FableWin MBE spellings).
-// Needs FABLE_RETAIL_CMODEBASE_VIRTUALS (the CModeBase slots 2..11), FABLE_RETAIL_CCHARSTRING, FABLE_RETAIL_CINTELLIGENTPOINTER and
-// FABLE_RETAIL_C3DVECTOR (the includer's macro set, as every NCreatureMode row on the typed view).
+//   OnDeactivate 6 (0x008EA9B0), GetMovementSpeed 7 (0x008EA8A0); protected pure GetAnimPrefix 12 / GetAnimUpdateType 13 (_purecall in retail); protected GetEffectName 14 (0x00743DD0) / GetEffectHelperPointName 15 (0x00743DF0) (Ego_r / FableWin MBE spellings).
+// DEF63 hover2: add-only, default-off opt-in FABLE_RETAIL_CMODEHOVERBASE_UPDATEHOVERANIM declares the private non-virtual UpdateHoverAnim (Ego_r / FableWin ?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ, landed self 0x008EA9F0; row 0x008EAC30); 2 lines joined above so the asserts keep their __LINE__.
+// Needs FABLE_RETAIL_CMODEBASE_VIRTUALS (the CModeBase slots 2..11), FABLE_RETAIL_CCHARSTRING, FABLE_RETAIL_CINTELLIGENTPOINTER and FABLE_RETAIL_C3DVECTOR (the includer's macro set, as every NCreatureMode row on the typed view).
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
@@ -46,6 +43,9 @@ protected:
     virtual CCharString GetEffectName() const;                           // slot 14, 0x00743DD0
     virtual CCharString GetEffectHelperPointName() const;                // slot 15, 0x00743DF0
 private:
+#ifdef FABLE_RETAIL_CMODEHOVERBASE_UPDATEHOVERANIM
+    void UpdateHoverAnim();                                              // 0x008EA9F0 (opt-in: see the header comment)
+#endif
     std::vector<CHoverState>                    HoverStates;             // +0x1C
     CCharString                                 CurrentName;             // +0x28
     CHoverState*                                PCurrentState;           // +0x2C

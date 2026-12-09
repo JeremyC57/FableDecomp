@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008ea9b0   RELOCATION_MATCH PASS   OnDeactivate
+008eac30   RELOCATION_MATCH PASS   AnimUpdate
+
+WINS: 2
+  008ea9b0 RELOCATION_MATCH NCreatureMode::CModeHoverBase::?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ
+  008eac30 RELOCATION_MATCH NCreatureMode::CModeHoverBase::?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+EXIT 0
