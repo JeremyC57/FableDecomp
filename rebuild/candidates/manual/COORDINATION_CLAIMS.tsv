@@ -2324,3 +2324,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF72c runs ccatm ccgst ccsim (three CCountedPointer DeleteData selves with their Reset rows, and the CScriptInfoManager destructor)	naming	done	landing batches/2026-12-09_landing_def72_{ccatm,ccgst,ccsim}
 2026-12-09	A	NFB29 naming (agent in wt_BEH69: CSalOpenALVoice slots, the CSalOpenAL platform class cut, scope 3; brief BRIEF_NFB29.md)	naming	released	agent finished; six runs handed back and landed
 2026-12-09	A	NFB30 naming (agent in wt_BEH69: SDK-compare audit, the CSalOpenAL platform class cut, leftovers; brief BRIEF_NFB30.md)	naming	claimed	agent NFB30 in wt_BEH69
+2026-12-09	A	DEF72d run chkdel (two boost checked_delete selves, one-PDB names)	naming	done	landing batches/2026-12-09_landing_def72_chkdel
