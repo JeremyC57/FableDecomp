@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c2cc60	ACCEPT	??1CEventScript@@UAE@XZ	??1CEventScript@@UAE@XZ	binder port (owner priority, R-NFB16-1; claim line 0x00C2CC60 granted): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a row-local non-virtual model); the destructor 0x00C19250 is called as its UAE spelling (was QAE); self unchanged

@@ -1,0 +1,14 @@
+# vtgate2 full output, HEAD object v new object: identical (diff empty)
+??_7CContainerRoot@@6B@ retail vftable not found
+??_7CEventContainer@@6B@ retail vftable not found
+??_7CEventScript@@6B@ retail vftable not found
+??_7CFlagOverrideBase@@6B@ retail vftable not found
+??_7CScriptRoot@@6B@ retail vftable not found
+GATE2 BAD
+# vtmi (same at HEAD)
+??_7CContainerRoot@@6B@ retail vftable not found
+??_7CEventContainer@@6B@ retail vftable not found
+??_7CEventScript@@6B@ retail vftable not found
+??_7CFlagOverrideBase@@6B@ retail vftable not found
+??_7CScriptRoot@@6B@ retail vftable not found
+GATE2 BAD

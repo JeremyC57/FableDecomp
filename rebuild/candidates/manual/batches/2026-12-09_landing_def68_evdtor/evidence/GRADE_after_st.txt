@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c2cc60   WARN SHARED_HEADER_AVAILABLE CEventScript (libpk/CEventScript.h)
+00c2cc60   HEADER_POLICY    -      ~CEventScript
+
+WINS: 0
+EXIT 0

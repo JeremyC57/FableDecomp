@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c2cc60   WARN SHARED_HEADER_AVAILABLE CEventScript (libpk/CEventScript.h)
+00c2cc60   WARN RELOC_NAME: ?HandleEvent@CEventScript@@QAEXPAUCEvent@@@Z -> 00c2c8f0 labelled '_global::Combat_HandleBlockParryEvent'
+00c2cc60   RELOCATION_MATCH PASS   ~CEventScript
+
+WINS: 1
+  00c2cc60 RELOCATION_MATCH CEventScript::??1CEventScript@@UAE@XZ
+# ---- includers of the landed files
+addr       parity           behav  name
+01213a0b   RELOCATION_MATCH PASS   Unwind@01213a0b
+01213a13   RELOCATION_MATCH PASS   Unwind@01213a13
+01213a1e   RELOCATION_MATCH PASS   Unwind@01213a1e
+01213a29   RELOCATION_MATCH PASS   Unwind@01213a29
+
+WINS: 4
+  01213a0b RELOCATION_MATCH _global::Unwind@01213a0b
+  01213a13 RELOCATION_MATCH _global::Unwind@01213a13
+  01213a1e RELOCATION_MATCH _global::Unwind@01213a1e
+  01213a29 RELOCATION_MATCH _global::Unwind@01213a29

@@ -18813,7 +18813,7 @@ _IID_IDirectInput8W	012acbf4	00a60050
 ?NewChunkDemandPaged@CMemoryAllocatorVariableSize@@IAEPAVCMemoryAreaChunk@1@PAXJ@Z	00a65830	00a65930
 ?SingleInstanceCollisionSet@CPhysicsMesh@@0V?$vector@JV?$allocator@J@std@@@std@@A	013d2d1c	00a6cbb0
 ?InvalidateAll@CEngineSceneGridCell@@AAEXXZ	00b91710	00b918b0
-??1PKCTRRedblackTree@@QAE@XZ	00c19250	00c2cc60
+??1PKCTRRedblackTree@@QAE@XZ	00c19250	00c46860
 ?GGame@@3VCGame@@A	013b83d0	00401b80
 ?Uninitialise@CGame@@QAEXXZ	00412f60	00401b80
 ?GetString@CDefString@@QBE?AVCCharString@@XZ	00415d70	00e02e50

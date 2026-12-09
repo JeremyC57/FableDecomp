@@ -1,0 +1,11 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c2cc60	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c2cc60	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c2cc60	34	dir32	??_7CEventScript@@6B@	012b46fc	same_witness	self	vftable	agree_std	??_7CEventScript@@6B@	leaf	-
+00c2cc60	68	DISP32	?HandleEvent@CEventScript@@QAEXPAUCEvent@@@Z	00c2c8f0	same_witness	other_spelling	func	split_unknown	?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	leaf	-
+00c2cc60	98	dir32	??_7CFlagOverrideBase@@6B@	012b2828	same_witness	no_self	vftable	split_unknown		leaf	-
+00c2cc60	108	dir32	??_7CEventContainer@@6B@	012b46b8	same_witness	no_self	vftable	split_unknown		leaf	-
+00c2cc60	121	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	self	func	split_unknown	??1PKCTRRedblackTree@@UAE@XZ	leaf	-
+00c2cc60	131	dir32	??_7CContainerRoot@@6B@	012b1ab0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c2cc60	137	dir32	??_7CScriptRoot@@6B@	012b463c	same_witness	no_self	vftable	split_unknown		leaf	-
+00c2cc60	146	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-

@@ -711,6 +711,7 @@ T1	other	GetPFirstThingInRoughArea	1	1		0096f260
 T1	other	GetPTarget	1	1		006af520
 T1	other	ICustomProcessInterface	1	1		01278000
 T1	other	IsAppropriateEntryExisting	1	1		00738f90
+T1	other	MicroThread	1	1		009d8710
 T1	other	MicroThreadInfo	1	1		0129b928
 T1	other	NBankFileManager	1	4		013ca79c
 T1	other	NCameraModes	1	1		00874f80
@@ -3843,12 +3844,12 @@ T3	-	CRetailList_CountedPointer	8	25		00441140 004b9da0 005356a0 0062e2b0 007192
 T3	-	CRetailTree_ulongkey	8	19		004c3760 00513420 0052d6b0 006699c0 008839e0 00a2adc0 00a7f830 00b83520
 T3	-	CRetailVector_SBufferEntry12	8	16		00569a40 00765ad0 00770950 007dc930 00a74f70 00afe6b0 00bcda90 00bcdad0
 T3	-	_Deque_base	8	15		0040f4a0 00493875 00493bf4 0059aa64 0059ac9f 00655516 007b4420 009137f0
-T3	-	_M_range_insert	8	16		00519cd0 005e2c20 006fc950 009b3630 009b4430 009b5310 009e73f0 00a39610
 T3	-	deque	8	16		00411630 0059ad35 0065676f 00656e0c 007b4980 007b4d60 00913a80 00913d60
 T3	-	CCodaVoice	7	11		00c59710 00c59890 00c59c60 00c5a480 00c5a700 00c5ab50 012b5c10
 T3	-	CManager	7	14	engine/CManager.h	004b1670 0066e941 006f9130 006f9640 006f9820 006f9ac0 006f9b50
 T3	-	GetAllThings	7	13		004baa50 0052b300 00799fb0 007ea040 007ea0e0 0085b0d0 00943830
 T3	-	_Construct	7	23		0045bb8f 004aa030 004eac30 004eaf7e 004ec08a 008ac120 00f26f00
+T3	-	_M_range_insert	7	14		00519cd0 005e2c20 006fc950 009b4430 009b5310 009e73f0 00a39610
 T3	-	_Rb_tree_iterator	7	15		006da040 006da0b0 009aa3e0 00a290e0 00a60890 00ad0a30 00b2e5e0
 T3	-	__push_heap	7	14		0073d020 00748880 009b1d10 009b1d80 00a45bc0 00b84fd0 00cbac70
 T3	-	fill_n	7	14		0043e060 0048514c 006149b0 00654d0c 0066ec31 00788c87 00a5c510
@@ -4089,7 +4090,6 @@ T3	-	GetPBestLeafThing	2	5		00936070 00936950
 T3	-	GetPBestThing	2	4		009650c0 00965e80
 T3	-	GetPFirstLeafThing	2	4		005c0d9d 00685ee0
 T3	-	LTextTreeWalkThrough	2	5		00450774 00451b4b
-T3	-	MicroThread	2	4		009d8710 013ca8a0
 T3	-	NAnimationEvents	2	3		013babb4 013babbc
 T3	-	NCombatActionHelpers	2	3		013baff4 013baff8
 T3	-	Object	2	3		00c213c0 00c21c20
@@ -5173,6 +5173,7 @@ T3	-	ListWrapper_0066056d	1	2		0066056d
 T3	-	ListWrapper_00660587	1	2		00660587
 T3	-	ListWrapper_006605a1	1	2		006605a1
 T3	-	ListWrapper_006605bb	1	2		006605bb
+T3	-	MicroThread	1	2		013ca8a0
 T3	-	N004c1f80	1	2		004c1f80
 T3	-	N004c2000	1	2		004c2000
 T3	-	N004cb640	1	2		004cb640

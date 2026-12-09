@@ -1,0 +1,8 @@
+# land_check post pk checks simulated on run evdtor's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00c2cc60 leaf-line OK
+00c2cc60 note gained NOADDR reach n $L684
+00c2cc60 note gained NOADDR reach n $L709
+00c2cc60 note gained NOADDR reach n $L710
+00c2cc60 note gained NOADDR reach n $L711
+00c2cc60 note gained NOADDR reach n $L722
+holds: 0

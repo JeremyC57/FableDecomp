@@ -4281,7 +4281,7 @@ address	set	witnessed_by_other_row	symbol
 009d6100	egor	y	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z
 009d6fd0	fablewin	y	??4?$CCountedPointer@VCThreadedFile@@@@QAEAAV0@ABV0@@Z
 009d83e0	fablewin	n	??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z
-009d88d0	fablewin	n	??1MicroThreadDetails@MicroThread@@UAE@XZ
+009d88d0	fablewin	y	??1MicroThreadDetails@MicroThread@@UAE@XZ
 009d8ad0	fablewin	n	??0CScopedShadersEnable@@QAE@_N0@Z
 009d8b40	fablewin	n	??1CScopedShadersEnable@@QAE@XZ
 009de6f0	fablewin	y	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z

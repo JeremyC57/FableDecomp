@@ -13,6 +13,9 @@
 //   CFlagOverride at +0x38 (ctor 0x00C2C6B0, vtable 0x012B4630, base 0x012B2828) and the registration with the
 //   owner's script registry (slot 9; slot 8 removes here). Descriptive (no PDB covers libpk); the class model is
 //   agent436's.
+// Binder port (agent DEF68 2026-12-09, run evdtor; R-NFB16-1 answered by the owner, claim line `0x00C2CC60 granted`): the tree member is
+//   the shared libpk/PKCTRRedblackTree.h class (was a row-local non-virtual model of the same name), so its out-of-line destructor
+//   0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ (was ??1PKCTRRedblackTree@@QAE@XZ). Self and bytes unchanged.
 // Callees: CEventScript::HandleEvent @ 0x00C2C8F0 (the catalog's "Combat_HandleBlockParryEvent" is propagated),
 //   ~PKCTRRedblackTree @ 0x00C19250.
 class CEventScript;
@@ -30,12 +33,8 @@ struct CScriptOwner {
     CScriptRegistry m_registry;             // +0x10
 };
 
-class PKCTRRedblackTree {                   // 0x28 bytes (vtable 0x012B2F0C)
-public:
-    ~PKCTRRedblackTree();                   // 0x00C19250
-private:
-    void* m_words[10];
-};
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#include "libpk/PKCTRRedblackTree.h"        // 0x28 bytes (vtable 0x012B2F0C); virtual destructor 0x00C19250
 
 struct CEventTarget; struct CEventPosition; class CFlagOverrideBase;
 class CScriptRoot {                         // vtable 0x012B463C: slots 0..6 _purecall, slot 7 the deleting dtor 0x00C2C710

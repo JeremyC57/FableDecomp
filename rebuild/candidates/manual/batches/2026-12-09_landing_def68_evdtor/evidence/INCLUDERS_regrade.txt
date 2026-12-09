@@ -1,0 +1,47 @@
+# Includer regrade (agent DEF68): the four EH funclet rows 0x01213A0B / 13 / 1E / 29 #include the 0x00C2CC60 source and are otherwise unchanged (not rows of this run).
+# HEAD = worktree sources; after = sandbox with run evdtor's row at its landed path (tools/after.sh evdtor_inc evdtor). ns = non-strict, st = strict.
+## head_ns
+01213a0b   RELOCATION_MATCH PASS   Unwind@01213a0b
+01213a13   RELOCATION_MATCH PASS   Unwind@01213a13
+01213a1e   RELOCATION_MATCH PASS   Unwind@01213a1e
+01213a29   RELOCATION_MATCH PASS   Unwind@01213a29
+  01213a0b RELOCATION_MATCH _global::Unwind@01213a0b
+  01213a13 RELOCATION_MATCH _global::Unwind@01213a13
+  01213a1e RELOCATION_MATCH _global::Unwind@01213a1e
+  01213a29 RELOCATION_MATCH _global::Unwind@01213a29
+EXIT 0
+## head_st
+01213a0b   RELOCATION_MATCH PASS   Unwind@01213a0b
+01213a13   RELOCATION_MATCH PASS   Unwind@01213a13
+01213a1e   RELOCATION_MATCH PASS   Unwind@01213a1e
+01213a29   RELOCATION_MATCH PASS   Unwind@01213a29
+  01213a0b RELOCATION_MATCH _global::Unwind@01213a0b
+  01213a13 RELOCATION_MATCH _global::Unwind@01213a13
+  01213a1e RELOCATION_MATCH _global::Unwind@01213a1e
+  01213a29 RELOCATION_MATCH _global::Unwind@01213a29
+EXIT 0
+## after_ns
+01213a0b   RELOCATION_MATCH PASS   Unwind@01213a0b
+01213a13   RELOCATION_MATCH PASS   Unwind@01213a13
+01213a1e   RELOCATION_MATCH PASS   Unwind@01213a1e
+01213a29   RELOCATION_MATCH PASS   Unwind@01213a29
+  01213a0b RELOCATION_MATCH _global::Unwind@01213a0b
+  01213a13 RELOCATION_MATCH _global::Unwind@01213a13
+  01213a1e RELOCATION_MATCH _global::Unwind@01213a1e
+  01213a29 RELOCATION_MATCH _global::Unwind@01213a29
+EXIT 0
+## after_st
+01213a0b   RELOCATION_MATCH PASS   Unwind@01213a0b
+01213a13   RELOCATION_MATCH PASS   Unwind@01213a13
+01213a1e   RELOCATION_MATCH PASS   Unwind@01213a1e
+01213a29   RELOCATION_MATCH PASS   Unwind@01213a29
+  01213a0b RELOCATION_MATCH _global::Unwind@01213a0b
+  01213a13 RELOCATION_MATCH _global::Unwind@01213a13
+  01213a1e RELOCATION_MATCH _global::Unwind@01213a1e
+  01213a29 RELOCATION_MATCH _global::Unwind@01213a29
+EXIT 0
+## tree destructor symbol in the after objects (llvm-nm)
+01213a0b.obj:          U ??1PKCTRRedblackTree@@UAE@XZ 
+01213a13.obj:          U ??1PKCTRRedblackTree@@UAE@XZ 
+01213a1e.obj:          U ??1PKCTRRedblackTree@@UAE@XZ 
+01213a29.obj:          U ??1PKCTRRedblackTree@@UAE@XZ 

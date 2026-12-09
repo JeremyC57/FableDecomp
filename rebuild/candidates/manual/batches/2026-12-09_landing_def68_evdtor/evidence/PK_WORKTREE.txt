@@ -1,0 +1,7 @@
+relsym: 1 objects, 23 problems, 0 vftables unbound at the retail address
+00c2cc60 new:       2 EQ      12 NOADDR  head:       2 EQ      12 NOADDR 
+  GAINED 00c2cc60 $L684
+  GAINED 00c2cc60 $L709
+  GAINED 00c2cc60 $L710
+  GAINED 00c2cc60 $L711
+  GAINED 00c2cc60 $L722
