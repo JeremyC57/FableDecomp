@@ -2193,3 +2193,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB22b runs flipb srcv cur (SalSw step 03 sub-run 2b and step 04: 0x00C5A2A0 0x00C5A5B0 0x00C59860 0x00C5C290 0x00C5B030 0x00C5B480 0x00C5A250 0x00C3F510)	naming	done	landing batches/2026-12-09_landing_nfb22_{flipb,srcv,cur}
 2026-12-09	A	NFB22 naming (rest of PRIORITY nfb6 from step 03 sub-run 2; brief BRIEF_NFB22.md)	naming	done	flipa / flipb / srcv / cur landed; rest in pending/2026-12-08_nfb2_salsw_wave/nfb22
 2026-12-09	A	NFB23 naming (rest of PRIORITY nfb6 from step 04; brief BRIEF_NFB23.md)	naming	claimed	agent NFB23 in wt_BEH69
+2026-12-09	A	DEF65a run mainsa (body re-ports of 0x00EEA020 0x00EEA460 0x00EE8FE0 onto the script headers)	naming	done	landing batches/2026-12-09_landing_def65_mainsa
