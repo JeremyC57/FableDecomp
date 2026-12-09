@@ -1,0 +1,3 @@
+address	landed	proposed	evidence	run
+009e2560	?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z (self) + six stand-in binder spellings	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	Ego_r.pdb + FableWin.pdb S_PUB32 (runs/tin/evidence/PDB_names.txt); queue lines 670 / 1783; already bound by 00566360 and (after tin) 00756d00	not done (DEBT D-DEF74-2)
+013cb530	g_ArcCosTable in row 00b03ca0 (no table line)	?GFastArcCosTable@@3PAMA	Ego_r.pdb + FableWin.pdb S_PUB32 (runs/arccos/evidence/PDB_names.txt)	held (HELD.tsv: T3 pickany_d2inlS15)
