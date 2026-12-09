@@ -29897,3 +29897,8 @@ address	symbol	status	leaf_given
 00c57800	?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z	RELOCATION_MATCH	?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z
 00b2cb40	??0CEngineSurfaceCompositionManager@@QAE@XZ	RELOCATION_MATCH	??0CEngineSurfaceCompositionManager@@QAE@XZ
 00bea110	?UpdateConstants@CEngineWaterSettings@@QAEXABVCEngineComponentRenderParams@@@Z	RELOCATION_MATCH	?UpdateConstants@CEngineWaterSettings@@QAEXABVCEngineComponentRenderParams@@@Z
+0040e910	?TransferOut@?$CPersistContext_TransferableComponent@J@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@J@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+0040f970	?TransferOut@?$CPersistContext_TransferableComponent@K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+004b8680	?TransferOut@?$CPersistContext_TransferableComponent@W4ENumAcceptedBoasts@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@W4ENumAcceptedBoasts@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+0057f95e	?CPersistContext_TransferableComponent_TransferOut@@YIXPAUCPersistContext_TransferableComponent@@HPAVCPersistContext@@PAVCCharString@@@Z	RELOCATION_MATCH	?CPersistContext_TransferableComponent_TransferOut@@YIXPAUCPersistContext_TransferableComponent@@HPAVCPersistContext@@PAVCCharString@@@Z
+00685860	?TransferOut@?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z

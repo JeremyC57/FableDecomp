@@ -1,0 +1,7 @@
+0040e910 new object: PDB symbol refs=1 old stand-in refs=0
+0040f970 new object: PDB symbol refs=1 old stand-in refs=0
+004b8680 new object: PDB symbol refs=1 old stand-in refs=0
+00685860 new object: PDB symbol refs=1 old stand-in refs=0
+007ad7d0 new object: PDB symbol refs=1 old stand-in refs=0
+006859f0 new object: PDB symbol refs=1 old stand-in refs=0
+0057f95e new object: PDB symbol refs=1 old stand-in refs=0

@@ -1293,7 +1293,6 @@ _puts	00bfeaf2	00565360
 ?Helper@CForwarder_0057f62d@@QAEPAXPAXABUSScalarTag@@J@Z	0057f188	0057f62d
 ??0CElement16_0057f092@@QAE@ABU0@@Z	0057f092	0057f658
 ?Helper@CForwarder_0057f929@@QAEPAXPAXABUSScalarTag@@J@Z	0057f29e	0057f929
-@Transfer_9e2560@12	009e2560	0057f95e
 ?Helper@CForwarder_0057f97d@@QAEPAXPAXABUSScalarTag@@J@Z	0057f338	0057f97d
 ?AllocateInsertNode_0057fd7d@@YGPAUInsertNode_0057fd7d@@K@Z	0057f4e3	0057fd7d
 ?AllocateInsertNode_0057fe01@@YGPAUInsertNode_0057fe01@@K@Z	0057f525	0057fe01
@@ -13512,7 +13511,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z	007a3b60	007a3fa0
 ??0CCreatureAction_BattleChargeImpact@@QAE@PAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z	008ce4b0	007a7bf0
 ?FindValidTeleportPos@CTCAssassinRush@@QAE_NABVC3DVector@@0PAUCWorldMapRef@@PBVCThing@@M@Z	007aa880	007aa9e0
-?TransferOutLong@@YIXAAVCPersistContext@@AAVCCharString@@PAJ@Z	009e2560	007ad7d0
 ??4CAIScratchpadDef@@QAEAAV0@ABV0@@Z	007adf00	007adef0
 ?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z	007afb90	007af050
 ?GetPFishingRodDef@CTCFishing@@QBEPBVCFishingRodDef@@XZ	007b0880	007b0ba0
@@ -32221,7 +32219,6 @@ _MAX_NODE_SIZE	01230894	00a770b0
 ?resize@CGameMapCellVector@NThingMap@@QAEXI@Z	00639810	00638540
 ?PlaySoundEvent@CThingSoundEmitter@@QAEKAAVCASoundBank@@ABVCCharString@@_NAAVCSoundInit@@2@Z	00836840	0066a920
 ?GetPotentialCriteriaStrings@CTCSoundPlayer@@QAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0066bc10	0066bdf0
-?AppendIntegerText_009e2560@@YIXPAVCPersistContext@@AAVCCharString@@ABH@Z	009e2560	006859f0
 ?_M_insert_overflow@?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@2@ABU32@ABU__false_type@2@I_N@Z	006a3a70	006a3cd0
 ?Save@CThing@@UAEXAAVCCharString@@@Z	004c9120	006a4ba0
 ?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	006a2220	006c3ca0

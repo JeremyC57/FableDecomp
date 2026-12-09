@@ -12,14 +12,18 @@ class CCharString;
 
 enum EScriptingStateGroups { SCRIPTING_STATE_GROUP_NONE };
 
-void __fastcall TransferOutLong(CPersistContext& context, CCharString& out, long* value);      // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 
 template <class T> struct CPersistTraits {
     T DefaultVal;
     void TransferOut(CPersistContext& context, CCharString& out, T* value)
     {
         long v = *value;
-        TransferOutLong(context, out, &v);
+        CPersistTraitsSLONG::TransferOut(context, out, v);
     }
 };
 

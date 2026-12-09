@@ -4032,7 +4032,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4566	c722	01436e44	?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A	partial	?g_pShaderBankStateBlock@@3PAUCShaderBankStateBlock@@A
 4567	c722	01436e60	?g_pEngineShadowRenderer@@3PAVCEngineShadowRenderer@@A	open	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A
 4568	c722	01436e7c	?g_pEnginePrimitiveRenderer2D@@3PAVCEnginePrimitiveRenderer2D@@A	open	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A
-4569	c722	01436e8c	?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A	open	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A || ?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A || ?g_pEngineState_01436e8c@@3PAUSEngineState_01436e8c@@A
+4569	c722	01436e8c	?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A	open	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
 4570	c722	01436ea0	?g_pEngineCamera@@3PAVCEngineCamera@@A	open	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A
 4571	c722	01436eac	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A	partial	?g_pResourceBank_01436eac@@3PAVCResourceBank@@A || ?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A
 4572	c722	01436e80	?g_pEnginePrimitiveRenderer@@3PAVCEnginePrimitiveRenderer@@A	open	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A
@@ -6879,7 +6879,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8886	land1011cr	013b8388	?GPInputManager@@3PAVCInputManager@@A	partial	?PInputManager@@3PAVCInputManager@@A
 8887	land1011cr	013bca20	?NoStrings@CWideString@@1JA	closed	
 8888	land1011cr	013cd550	?GFastCosTable@@3PAMA	closed	
-8889	land1011cr	01436e1c	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	partial	?g_buyHost_b86a10@@3PAUCBuyHost@@A || ?g_pDisplayManager_01436e1c@@3PAUCDisplayManager_01436e1c@@A || ?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A || ?g_pEngineDisplay@@3PAUCEngineDisplay@@A
+8889	land1011cr	01436e1c	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	partial	?g_buyHost_b86a10@@3PAUCBuyHost@@A
 8890	land1011cr	01436e9c	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	closed	
 8891	land1011cr	0143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	partial	?g_ZeroVector@@3VC3DVector@@A
 8892	land1011cr	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	partial	?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A || ?g_pScriptTimerManager@@3PAUCTimerManager@@A
@@ -7794,7 +7794,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9900	land1115ga	01436e7c	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A	closed	
 9901	land1115ga	01436e80	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A	closed	
 9902	land1115ga	01436e84	?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A	partial	?g_pPrimitiveManagers@@3PAUCEnginePrimitiveManagerTable@@A
-9903	land1115ga	01436e8c	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	partial	?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A || ?g_pEngineState_01436e8c@@3PAUSEngineState_01436e8c@@A
+9903	land1115ga	01436e8c	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	closed	
 9904	land1115ga	01436e98	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	partial	?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A
 9905	land1115ga	01436e9c	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	closed	
 9906	land1115ga	01436ea0	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	closed	
@@ -10049,7 +10049,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12518	land1122p26	013b8384	?GPRenderManager@@3PAVCRenderManager@@A	partial	?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A || ?g_pRenderManager2D@@3PAVCRenderManager2D@@A
 12519	land1122p26	013bae10	?g_nLightningEffect@CLightningBeam@CTCWillLightning@@2JA	open	?g_LightningBeamEffect@@3JA
 12520	land1122p26	013bae14	?g_nLargeLightningEffect@CLightningBeam@CTCWillLightning@@2JA	open	?g_LightningBeamLargeEffect@@3JA
-12521	land1122p26	01436e8c	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	partial	?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A || ?g_pEngineState_01436e8c@@3PAUSEngineState_01436e8c@@A
+12521	land1122p26	01436e8c	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	closed	
 12533	land1122nf221	00a5f1c0	?AcquireFont@CStreamingFontDataBankEntry@@QBE?AV?$CCountedPointer@VCFontBank@@@@XZ	closed	
 12534	land1122nf221	00a634f0	?AcquireFont@CFontDataBankEntry@@QBE?AV?$CCountedPointer@VCFontBank@@@@XZ	closed	
 12535	land1122nf221	00419036	?DeleteData@?$CCountedPointer@VCGraphicDataBank@@@@SIXPAX@Z	closed	

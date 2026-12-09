@@ -9955,6 +9955,7 @@ address	set	witnessed_by_other_row	symbol
 01436e78	egod	y	?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A
 01436e7c	egod	y	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A
 01436e80	egod	y	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A
+01436e8c	egod	y	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
 01436e90	egod	y	?GPEngineStateBlocks@NEngineInternal@@3PAVCEngineStateBlocks@@A
 01436e9c	egod	y	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A
 01436ea0	egod	y	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A

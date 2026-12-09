@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0040e910   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0040e910   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+0040e910   RELOCATION_MATCH PASS   TransferOut
+0040f970   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0040f970   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+0040f970   RELOCATION_MATCH PASS   TransferOut
+004b8680   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+004b8680   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+004b8680   RELOCATION_MATCH PASS   TransferOut
+00685860   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00685860   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+00685860   RELOCATION_MATCH PASS   TransferOut
+007ad7d0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+007ad7d0   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+007ad7d0   RELOCATION_MATCH PASS   TransferOut
+006859f0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006859f0   WARN RELOC_NAME: ?AppendIntegerText_009e2560@@YIXPAVCPersistContext@@AAVCCharString@@ABH@Z -> 009e2560 labelled 'CPersistContext::TransferOutLong'
+006859f0   RELOCATION_MATCH PASS   TransferOut
+0057f95e   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+0057f95e   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 7
+  0040e910 RELOCATION_MATCH CPersistContext_TransferableComponent<long>::?TransferOut@?$CPersistContext_TransferableComponent@J@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  0040f970 RELOCATION_MATCH CPersistContext_TransferableComponent<unsigned long>::?TransferOut@?$CPersistContext_TransferableComponent@K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  004b8680 RELOCATION_MATCH CPersistContext_TransferableComponent<ENumAcceptedBoasts>::?TransferOut@?$CPersistContext_TransferableComponent@W4ENumAcceptedBoasts@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  00685860 RELOCATION_MATCH CPersistContext_TransferableComponent<EOpinionAttitudeType>::?TransferOut@?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  007ad7d0 RELOCATION_MATCH CPersistContext_TransferableComponent<EScriptingStateGroups>::?TransferOut@?$CPersistContext_TransferableComponent
+  006859f0 RELOCATION_MATCH CPersistTraits<COpinionTransientOffset>::TransferOut
+  0057f95e RELOCATION_MATCH CPersistContext_TransferableComponent<EHeroTrainingStatus>::?CPersistContext_TransferableComponent_TransferOut@@YIXPAUCPersistContext_TransferableComponent@@HPAVCPersistContext@@PAVCCharString@@@Z
+EXIT 0

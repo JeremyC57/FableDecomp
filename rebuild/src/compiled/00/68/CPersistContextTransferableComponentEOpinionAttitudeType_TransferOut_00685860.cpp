@@ -10,13 +10,17 @@ class CPersistContext;
 class CStringParser;
 class CCharString;
 enum EOpinionAttitudeType { EOpinionAttitudeType_Max = 0x7fffffff };   // enumerators not needed here
-void __fastcall TransferOutLong(CPersistContext& context, CCharString& out, long* value);   // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 template <class T> class CPersistTraits {               // Ego_r.pdb: T DefaultVal (not touched here)
 public:
     void TransferOut(CPersistContext& context, CCharString& out, const T& value)
     {
         long text = (long)value;
-        TransferOutLong(context, out, &text);
+        CPersistTraitsSLONG::TransferOut(context, out, text);
     }
 };
 class CPersistContext_TransferableComponentGenericType {

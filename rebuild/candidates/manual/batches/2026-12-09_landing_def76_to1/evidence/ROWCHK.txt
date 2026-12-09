@@ -1,0 +1,21 @@
+0040e910 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+0040f970 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+004b8680 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[2026-11-20	A	q4411,q6321,q6405,q6457,q6500,q6530,q6532,q6928,q6931,q6932	naming	done	round 10 agent NF200 (landed nf200, 15 rows) (remaining queue, next 50 in q]
+00685860 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+007ad7d0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+006859f0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+0057f95e UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+0040e910 Bclaim=0 Bbatch=0 srcB=0
+0040f970 Bclaim=0 Bbatch=0 srcB=0
+004b8680 Bclaim=0 Bbatch=0 srcB=0
+00685860 Bclaim=0 Bbatch=0 srcB=0
+007ad7d0 Bclaim=0 Bbatch=0 srcB=0
+006859f0 Bclaim=0 Bbatch=0 srcB=0
+0057f95e Bclaim=0 Bbatch=0 srcB=0
+0040e910 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+0040f970 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+004b8680 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+00685860 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+007ad7d0 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+006859f0 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+0057f95e Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
