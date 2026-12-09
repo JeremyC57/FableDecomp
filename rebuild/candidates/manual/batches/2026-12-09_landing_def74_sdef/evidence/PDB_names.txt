@@ -1,0 +1,5 @@
+# ?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A
+  Ego_r.publics.txt:   182700 | S_PUB32 [size = 72] `?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A`
+  FableWin.publics.txt:   375512 | S_PUB32 [size = 72] `?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A`
+  egod_carved_names.tsv: ?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	PUB32	1
+  sets: 3

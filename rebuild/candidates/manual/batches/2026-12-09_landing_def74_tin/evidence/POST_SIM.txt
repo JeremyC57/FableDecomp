@@ -1,0 +1,5 @@
+# land_check post pk checks simulated on run tin's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00756d00 leaf-line OK
+00756d00 leafref NEQ (RN564-2: in run tables False) 00755f40 ?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z
+00756d00 leafref NEQ (RN564-2: in run tables False) 00755a30 ?TransferOut@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@JJ@std@@@Z
+holds: 0

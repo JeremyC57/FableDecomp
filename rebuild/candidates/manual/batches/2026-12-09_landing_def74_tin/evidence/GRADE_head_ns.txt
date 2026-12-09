@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00756d00   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00756d00   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00756d00   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00756d00   RELOCATION_MATCH PASS   pair<long, long>, CCharString>
+
+WINS: 1
+  00756d00 RELOCATION_MATCH CPersistContext::??$TransferMap@U?$pair@JJ@std@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@ABU?$pair@JJ@2@@Z
+EXIT 0

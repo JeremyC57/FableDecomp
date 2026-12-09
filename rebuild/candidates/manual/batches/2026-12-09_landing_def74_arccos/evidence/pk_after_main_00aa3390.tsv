@@ -1,0 +1,4 @@
+# leaf ?CalculateSlerpWeights@CQuaternion@@SIXAAV1@ABV1@1M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?GFFastArcCos@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?GFFastSin@@YIMM@Z

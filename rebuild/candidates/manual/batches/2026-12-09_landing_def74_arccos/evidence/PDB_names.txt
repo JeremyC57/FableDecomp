@@ -1,0 +1,5 @@
+# ?GFastArcCosTable@@3PAMA
+  Ego_r.publics.txt:   13839024 | S_PUB32 [size = 40] `?GFastArcCosTable@@3PAMA`
+  FableWin.publics.txt:   40606520 | S_PUB32 [size = 40] `?GFastArcCosTable@@3PAMA`
+  egod_carved_names.tsv: ?GFastArcCosTable@@3PAMA	PUB32	1
+  sets: 3

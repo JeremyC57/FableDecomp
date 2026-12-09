@@ -18,7 +18,7 @@
 //   GFFastSin `i -= 256; i &= 0x3ff; float a = GFastCosTable[i]; float b = GFastCosTable[i + 1]; return (1.0f - frac) * a + frac * b;` --
 //     PROVEN-by-size in chunk 2044 (VC7.1 /Od 35i/120b v FableWin ?GFFastSin@@YIMM@Z 37i/121b, the same +2i/+1b residual as the sibling
 //     GFFastCos; the matched pending rows 0x00AA0090 / 0x00A9F540 use this exact text); alone it fixes the SIB order here (grade 2).
-//   GFFastArcCos `float a = g_ArcCosTable[i]; float b = g_ArcCosTable[i + 1]; return ((1.0f - frac) * a + frac * b) * 0.15915494f;` --
+//   GFFastArcCos `float a = GFastArcCosTable[i]; float b = GFastArcCosTable[i + 1]; return ((1.0f - frac) * a + frac * b) * 0.15915494f;` --
 //     FITTED: the same named-table-value style as GFFastSin (no FableWin size evidence: its debug copy carries asserts, 119i/443b). It
 //     supplies the records that put the SSE-loop dot products in retail's operand order (a dead-local ruler measured +6 / +7 units short
 //     without it). Every landed user still grades RELOCATION_MATCH with it (out-of-line GFFastArcCos 0x00A22530, CalculateSlerpWeights
@@ -43,7 +43,7 @@
 #include "engine/C3DAnimationManager.h"
 #include "engine/GFFloatToLongNear.h"
 #include "engine/GFGetCycleCount.h"
-extern float g_ArcCosTable[1026];       // 0x013CB530
+extern float GFastArcCosTable[1026];       // 0x013CB530
 extern float GFastCosTable[1025];          // 0x013CD550
 extern bool GEnableSIMD;             // 0x013D2880
 extern unsigned __int64 g_BlendAnimationsCycles;       // 0x013D2D88 (descriptive)
@@ -66,8 +66,8 @@ FABLE_FORCEINLINE float __fastcall GFFastArcCos(float cosine)
     cosine = (cosine + 1.0f) * 512.5f;
     long i = GFFloatToLongNear(cosine - 0.5f);
     float frac = cosine - (float)i;
-    float a = g_ArcCosTable[i];
-    float b = g_ArcCosTable[i + 1];
+    float a = GFastArcCosTable[i];
+    float b = GFastArcCosTable[i + 1];
     return ((1.0f - frac) * a + frac * b) * 0.15915494f;
 }
 // FableWin ?GFFastSin@@YIMM@Z 37i/121b (this text 35i/120b at /Od; GFFastCos sibling the same +2i/+1b): named table values.

@@ -1,0 +1,11 @@
+# leaf ?BlendAnimations@C3DAnimationManager@@AAEXPAVC3DKeyframe@@PBV2@KM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CQuaternion@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?GFFastArcCos@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?GFFastSin@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?Dot@CQuaternion@@QBEMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	462	-	n	n	?CalculateSlerpWeights@CQuaternion@@SIXAAV1@ABV1@1M@Z
+NOADDR	NOADDR	-	-	pickany	514	-	n	n	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??$AllocateType@VCQuaternion@@@CSimpleMemoryPool@@QAEPAVCQuaternion@@K@Z

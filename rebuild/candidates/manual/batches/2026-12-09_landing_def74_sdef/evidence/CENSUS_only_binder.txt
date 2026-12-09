@@ -1,0 +1,13 @@
+# census: declarations of pGlobalScriptDef that are not CDefPointer<const CScriptDef> (the only way a TU can emit ?pGlobalScriptDef@@3PAVCScriptDef@@A), rebuild/src + rebuild/include
+## /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_T1B2
+src/compiled/00/ee/NScriptCVTravellingHeroesScript_DoConversation_00ee2a80.cpp:97:extern CScriptDef* pGlobalScriptDef;                            // 0x0143E90C (Ego_r.pdb `pGlobalScriptDef`, a def poi
+## all declaration forms (count):
+      2 CDefPointer<const CScriptDef> pGlobalScriptDef;
+     65 extern CDefPointer<const CScriptDef> pGlobalScriptDef;
+      1 extern CScriptDef* pGlobalScriptDef;
+## /home/user/FableDecomp
+src/compiled/00/ee/NScriptCVTravellingHeroesScript_DoConversation_00ee2a80.cpp:97:extern CScriptDef* pGlobalScriptDef;                            // 0x0143E90C (Ego_r.pdb `pGlobalScriptDef`, a def poi
+## all declaration forms (count):
+      2 CDefPointer<const CScriptDef> pGlobalScriptDef;
+     65 extern CDefPointer<const CScriptDef> pGlobalScriptDef;
+      1 extern CScriptDef* pGlobalScriptDef;

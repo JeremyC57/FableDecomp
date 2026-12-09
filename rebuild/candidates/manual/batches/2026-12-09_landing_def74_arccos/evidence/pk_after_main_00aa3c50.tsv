@@ -1,0 +1,12 @@
+# leaf ?BlendWith@C3DKeyframe@@QAEXABV1@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?GFFastArcCos@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?GFFastSin@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?Dot@CQuaternion@@QBEMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??DC4DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??GC4DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??HC4DVector@@QBE?BV0@ABV0@@Z
+EQ	EQ	00a5b7d0	c	pickany	117	117	n	n	?Interpolate@C4DVector@@QBE?BV1@ABV1@M@Z

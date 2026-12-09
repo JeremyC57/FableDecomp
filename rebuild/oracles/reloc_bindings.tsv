@@ -30808,7 +30808,6 @@ __imp__recvfrom@24	01440518	008f9320
 ?_M_insert@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBHVCCharString@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBHVCCharString@@@2@0@Z	00cd300b	00cd3093
 ?insert_unique@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBHVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBHVCCharString@@@2@@Z	00cd3093	00cd34c5
 ?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	0143e90c	00cbeeb0
-?pGlobalScriptDef@@3PAVCScriptDef@@A	0143e90c	00ee2a80
 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	0143e8f8	00cef3b0
 ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	008ac970	00cfe030
 ?RemoveCursedTablets@COracleTablet@CQ_AwakeningTheOracleScript@NScript@@AAEXXZ	00cfee30	00cfe030
@@ -36259,7 +36258,6 @@ _ForwardTarget_008fd288	008fd288	008fda24
 ?resize@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXIABVCParticleEmitterInfo@NParticleEngine@@@Z	00af2170	00af2200
 ?resize@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QAEXIABV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@@Z	0085ed20	0085ed90
 ?TransferIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAPAVCOpinionDeed@@@Z	006c9490	006c9350
-?TransferIn@@YIXPAVCPersistContext@@PAVCStringParser@@PAJ@Z	009e2590	00756d00
 ?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z	00437800	0040b790
 ?GEnableTutorials@NGlobalConsole@@3_NA	01375740	0040b790
 ?_M_push_back_aux_v@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXABW4ETutorialCategory@@@Z	004127e0	0040b790

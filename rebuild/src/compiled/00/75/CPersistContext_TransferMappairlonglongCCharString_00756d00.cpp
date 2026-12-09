@@ -21,7 +21,7 @@
 //   ~CBaseClass 0x0099A2E0;
 //   CPersistTraits<CCharString>::TransferIn 0x0040E510 / TransferOut 0x0040E630 (PDB reference forms);
 //   CPersistTraits<std::pair<long,long> >::TransferIn 0x00755F40 / TransferOut 0x00755A30 (same-TU noinline bodies, GOTCHAS
-//   24l recipe; PDB reference forms), their long helpers TransferIn 0x009E2590 / TransferOutLong 0x009E2560 (__fastcall);
+//   24l recipe; PDB reference forms), their long helpers CPersistTraitsSLONG::TransferIn 0x009E2590 / TransferOut 0x009E2560 (static __fastcall);
 //   the tree's _Rb_tree_iterator::operator++ 0x00755BB0, _Rb_tree::_M_find 0x00756350 (the iterator-free lookup: the result is
 //   compared with the header in eax), erase(const key_type&) 0x00756C60, insert_unique 0x00756250, clear 0x007563E0;
 //   GFSerialiseMapBinaryOut 0x00756540 (mode 3, save stream) / GFSerialiseMapBinaryIn 0x007565E0 (mode 2, load stream), __fastcall.
@@ -232,8 +232,11 @@ protected:
     void CleanOutLine(long start, long end);              // 0x009BB0D0
 };
 
-void __fastcall TransferIn(CPersistContext* context, CStringParser* parser, long* value);        // 0x009E2590
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+class CPersistTraitsSLONG {                                // Ego_r.pdb + FableWin.pdb: static __fastcall members (the form of the landed 0x00E1E0F0 family)
+public:
+    static void __fastcall TransferIn(CPersistContext& context, CStringParser& parser, long& value);         // 0x009E2590
+    static void __fastcall TransferOut(CPersistContext& context, CCharString& out, const long& value);       // 0x009E2560
+};
 
 template <class T> class CPersistTraits {
 public:
@@ -250,10 +253,10 @@ public:
     {
         if (parser.ReadAsSymbol() == "(") {
             long read;
-            ::TransferIn(&context, &parser, &read);
+            CPersistTraitsSLONG::TransferIn(context, parser, read);
             value.first = read;
             if (parser.ReadAsSymbol() == ",") {
-                ::TransferIn(&context, &parser, &read);
+                CPersistTraitsSLONG::TransferIn(context, parser, read);
                 value.second = read;
                 parser.ReadAsSymbol();
             }
@@ -262,9 +265,9 @@ public:
     __declspec(noinline) void TransferOut(CPersistContext& context, CCharString& out, std::pair<T1, T2>& value)       // 0x00755A30
     {
         out += "(";
-        TransferOutLong(&context, &out, &value.first);
+        CPersistTraitsSLONG::TransferOut(context, out, value.first);
         out += ",";
-        TransferOutLong(&context, &out, &value.second);
+        CPersistTraitsSLONG::TransferOut(context, out, value.second);
         out += ")";
     }
 };

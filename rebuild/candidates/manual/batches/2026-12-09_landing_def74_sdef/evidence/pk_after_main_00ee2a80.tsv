@@ -1,0 +1,13 @@
+# leaf ?DoConversation@CV_TravellingHeroesScript@NScript@@QAEXJ@Z  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare_00411570@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??8CBasicStringChar@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+EQ	EQ	006e7b40	b	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+NEQ	NEQ	004ab170	c	pickany	30	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	004aa8d0	b,c	pickany	42	42	n	n	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+NEQ	NEQ	004ab130	b	pickany	21	28	n	n	?IsAlive@CScriptThing@@UBE_NXZ
+EQ	EQ	004ab150	b,c	pickany	28	28	n	n	?IsNull@CScriptThing@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ

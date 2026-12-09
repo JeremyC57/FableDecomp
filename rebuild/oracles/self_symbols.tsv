@@ -29862,3 +29862,10 @@ address	symbol	status	leaf_given
 00b01900	?AddToBoundingSphere@CPSCRenderMesh@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z	RELOCATION_MATCH	?AddToBoundingSphere@CPSCRenderMesh@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
 00499d90	?StopProgress@CProgressDisplay@@UAEX_N0@Z	RELOCATION_MATCH	?StopProgress@CProgressDisplay@@UAEX_N0@Z
 00c56590	?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z	RELOCATION_MATCH	?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z
+00756d00	??$TransferMap@U?$pair@JJ@std@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@ABU?$pair@JJ@2@@Z	RELOCATION_MATCH	??$TransferMap@U?$pair@JJ@std@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@ABU?$pair@JJ@2@@Z
+00a22590	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	RELOCATION_MATCH	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z
+00a9eb90	?BlendAnimations@C3DAnimationManager@@AAEXPAVC3DKeyframe@@PBV2@KM@Z	RELOCATION_MATCH	?BlendAnimations@C3DAnimationManager@@AAEXPAVC3DKeyframe@@PBV2@KM@Z
+00aa3390	?CalculateSlerpWeights@CQuaternion@@SIXAAV1@ABV1@1M@Z	RELOCATION_MATCH	?CalculateSlerpWeights@CQuaternion@@SIXAAV1@ABV1@1M@Z
+00aa3560	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	RELOCATION_MATCH	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z
+00aa3c50	?BlendWith@C3DKeyframe@@QAEXABV1@M@Z	RELOCATION_MATCH	?BlendWith@C3DKeyframe@@QAEXABV1@M@Z
+00b05620	?GetInterpolatedOrientation@CParticle@NParticleEngine@@QBE?AVCQuaternion@@M@Z	RELOCATION_MATCH	?GetInterpolatedOrientation@CParticle@NParticleEngine@@QBE?AVCQuaternion@@M@Z

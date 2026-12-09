@@ -1,0 +1,4 @@
+relsym: 1 objects, 1 problems, 0 vftables unbound at the retail address
+00ee2a80 new:       4 EQ       2 NEQ       6 NOADDR  head:       4 EQ       2 NEQ       4 NOADDR 
+  GAINED 00ee2a80 ??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+  GAINED 00ee2a80 ?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ

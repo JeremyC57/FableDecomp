@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?pGlobalScriptDef@@3PAVCScriptDef@@A	0143e90c	00ee2a80	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside this run names it; row 0x00EE2A80 now binds ?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A, already in the table (witness 00cbeeb0)

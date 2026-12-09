@@ -1,0 +1,56 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00a22590	175	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00a22590	184	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00a22590	309	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a22590	318	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a22590	401	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a22590	410	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	54	DISP32	?GFInterpolateVectors@NVectorMath@@YAXPAVC4DVector@@KPBV2@KKM@Z	00a5b870	other_witness	self	func	agree_pdb	?GFInterpolateVectors@NVectorMath@@YAXPAVC4DVector@@KPBV2@KKM@Z	leaf	-
+00a9eb90	59	dir32	?GEnableSIMD@@3_NA	013d2880	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	108	DISP32	?Allocate@CSimpleMemoryPool@@QAEPAXK@Z	00a5c910	same_witness	self	func	agree_pdb	?Allocate@CSimpleMemoryPool@@QAEPAXK@Z	leaf	-
+00a9eb90	343	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00a9eb90	352	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00a9eb90	471	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	480	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	562	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	571	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	646	DISP32	?GFFinishPartialSlerp@NVectorMath@@YAXPAVCQuaternion@@KPBV2@K1KK@Z	00a5c2b0	same_witness	self	func	agree_pdb	?GFFinishPartialSlerp@NVectorMath@@YAXPAVCQuaternion@@KPBV2@K1KK@Z	leaf	-
+00a9eb90	867	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00a9eb90	876	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00a9eb90	995	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	1004	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	1087	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	1096	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00a9eb90	1270	dir32	?g_BlendAnimationsCycles@@3_KA	013d2d88	same_witness	self	data	agree_descriptive	?g_BlendAnimationsCycles@@3_KA	leaf	-
+00a9eb90	1276	dir32	?g_BlendAnimationsCycles@@3_KA	013d2d88	same_witness	self	data	agree_descriptive	?g_BlendAnimationsCycles@@3_KA	leaf	-
+00a9eb90	1283	dir32	?g_BlendAnimationsKeyframes@@3_KA	013d2d90	same_witness	self	data	agree_descriptive	?g_BlendAnimationsKeyframes@@3_KA	leaf	-
+00a9eb90	1293	dir32	?g_BlendAnimationsKeyframes@@3_KA	013d2d90	same_witness	self	data	agree_descriptive	?g_BlendAnimationsKeyframes@@3_KA	leaf	-
+00a9eb90	1301	dir32	?g_BlendAnimationsCycles@@3_KA	013d2d88	same_witness	self	data	agree_descriptive	?g_BlendAnimationsCycles@@3_KA	leaf	-
+00a9eb90	1310	dir32	?g_BlendAnimationsCycles@@3_KA	013d2d88	same_witness	self	data	agree_descriptive	?g_BlendAnimationsCycles@@3_KA	leaf	-
+00a9eb90	1321	dir32	?g_BlendAnimationsKeyframes@@3_KA	013d2d90	same_witness	self	data	agree_descriptive	?g_BlendAnimationsKeyframes@@3_KA	leaf	-
+00a9eb90	1326	dir32	?g_BlendAnimationsKeyframes@@3_KA	013d2d90	same_witness	self	data	agree_descriptive	?g_BlendAnimationsKeyframes@@3_KA	leaf	-
+00aa3390	168	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00aa3390	177	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00aa3390	300	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3390	309	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3390	389	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3390	398	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3560	143	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00aa3560	152	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00aa3560	275	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3560	284	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3560	366	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3560	375	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3c50	168	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00aa3c50	177	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00aa3c50	300	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3c50	309	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3c50	388	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00aa3c50	397	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00b05620	135	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00b05620	144	dir32	?GFastArcCosTable@@3PAMA	013cb530	other_witness	self	data	agree_pdb	?GFastArcCosTable@@3PAMA	leaf	-
+00b05620	265	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00b05620	274	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00b05620	357	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00b05620	366	dir32	?GFastCosTable@@3PAMA	013cd550	other_witness	no_self	data	split_fixable		leaf	-
+00b05620	452	DISP32	??DCQuaternion@@QBE?AV0@ABV0@@Z	00a88b60	other_witness	self	func	agree_pdb	??DCQuaternion@@QBE?AV0@ABV0@@Z	leaf	-

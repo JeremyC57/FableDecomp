@@ -86,15 +86,17 @@ class CScriptGameResourceObjectScriptedThingBase { public:        // 0x10 bytes,
     virtual void PlayAnimation(const CCharString& animation, bool a, bool b, bool c, bool d, bool e, bool f, bool g);   // slot 18 (+0x48), descriptive name
     unsigned char _body[0xc];
 };
-class CScriptDef { public:                                         // retail layout (STLport 12-byte vectors; only _M_start used)
-    unsigned char _pad0[0x92c];
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"                     // CDefPointer, CDefPointeeBase (0x1c)
+class CScriptDef : public CDefPointeeBase { public:                // retail layout (STLport 12-byte vectors; only _M_start used); a def pointee, as CDefPointer requires
+    unsigned char _pad0[0x92c - 0x1c];
     CCharString* TH_ThunderConv_Speaker;   unsigned char _pad930[8];   // +0x92c
     CCharString* TH_ThunderConv_Dialogue;  unsigned char _pad93c[8];   // +0x938
     CCharString* TH_ThunderConv_Actor;     unsigned char _pad948[8];   // +0x944
     CCharString* TH_ThunderConv_Animation; unsigned char _pad954[8];   // +0x950
     float*       TH_ThunderConv_AnimDelay;                             // +0x95c
 };
-extern CScriptDef* pGlobalScriptDef;                            // 0x0143E90C (Ego_r.pdb `pGlobalScriptDef`, a def pointer: its first word)
+extern CDefPointer<const CScriptDef> pGlobalScriptDef;             // 0x0143E90C ?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A (Ego_r.pdb + FableWin.pdb; the spelling of engine/fable_script_def_global.h)
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"

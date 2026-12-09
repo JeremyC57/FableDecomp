@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00ee2a80   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00ee2a80   WARN SHARED_HEADER_AVAILABLE CScriptDef (engine/CScriptDef.h)
+00ee2a80   WARN SHARED_HEADER_AVAILABLE CV_TravellingHeroesScript (engine/CV_TravellingHeroesScript.h)
+00ee2a80   RELOCATION_MATCH PASS   DoConversation
+
+WINS: 1
+  00ee2a80 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::?DoConversation@CV_TravellingHeroesScript@NScript@@QAEXJ@Z
+EXIT 0

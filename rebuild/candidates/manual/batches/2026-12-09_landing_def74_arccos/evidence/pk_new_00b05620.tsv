@@ -1,0 +1,5 @@
+# leaf ?GetInterpolatedOrientation@CParticle@NParticleEngine@@QBE?AVCQuaternion@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?GFFastArcCos@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?GFFastSin@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	447	-	n	n	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z

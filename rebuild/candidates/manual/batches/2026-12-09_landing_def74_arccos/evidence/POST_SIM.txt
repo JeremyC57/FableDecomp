@@ -1,0 +1,8 @@
+# land_check post pk checks simulated on run arccos's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00a22590 leaf-line OK
+00a9eb90 leaf-line OK
+00aa3c50 leaf-line OK
+00aa3390 leaf-line OK
+00aa3560 leaf-line OK
+00b05620 leaf-line OK
+holds: 0

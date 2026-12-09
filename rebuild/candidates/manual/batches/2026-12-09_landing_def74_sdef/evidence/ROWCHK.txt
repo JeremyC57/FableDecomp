@@ -1,0 +1,2 @@
+00ee2a80 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[2026-11-21	A	q12300,q11760,q11873,q12340,q12262,q12265	naming	claimed	round 10 agent NF215 (owner 2026-11-21: "start an agent to continue the naming"): rows 009]
+00ee2a80 Bclaim=0 Bbatch=0 srcB=0

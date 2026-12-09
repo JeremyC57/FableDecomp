@@ -1,0 +1,7 @@
+# land_check post pk checks simulated on run sdef's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00ee2a80 leaf-line OK
+00ee2a80 note gained NOADDR reach n ?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+00ee2a80 debt reach-only NEQ also in HEAD 004ab170
+00ee2a80 debt reach-only NEQ also in HEAD 004ab130
+00ee2a80 note gained NOADDR reach n ??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+holds: 0

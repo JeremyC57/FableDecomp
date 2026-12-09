@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00a22590   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00a22590   RELOCATION_MATCH PASS   SetSlerp
+00a9eb90   RELOCATION_MATCH PASS   BlendAnimations
+00aa3c50   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00aa3c50   WARN SHARED_HEADER_AVAILABLE C3DKeyframe (engine/C3DKeyframe.h)
+00aa3c50   RELOCATION_MATCH PASS   BlendWith
+00aa3390   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00aa3390   RELOCATION_MATCH PASS   CalculateSlerpWeights
+00aa3560   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00aa3560   RELOCATION_MATCH PASS   SetSlerpFromIdentity
+00b05620   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00b05620   WARN SHARED_HEADER_AVAILABLE CParticle (engine/CParticle.h)
+00b05620   RELOCATION_MATCH PASS   GetInterpolatedOrientation
+
+WINS: 6
+  00a22590 RELOCATION_MATCH CQuaternion::?SetSlerp@CQuaternion@@QAEXABV1@0M@Z
+  00a9eb90 RELOCATION_MATCH C3DAnimationManager::?BlendAnimations@C3DAnimationManager@@AAEXPAVC3DKeyframe@@PBV2@KM@Z
+  00aa3c50 RELOCATION_MATCH C3DKeyframe::?BlendWith@C3DKeyframe@@QAEXABV1@M@Z
+  00aa3390 RELOCATION_MATCH CQuaternion::?CalculateSlerpWeights@CQuaternion@@SIXAAV1@ABV1@1M@Z
+  00aa3560 RELOCATION_MATCH CQuaternion::?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z
+  00b05620 RELOCATION_MATCH NParticleEngine::CParticle::?GetInterpolatedOrientation@CParticle@NParticleEngine@@QBE?AVCQuaternion@@M@Z
+EXIT 0

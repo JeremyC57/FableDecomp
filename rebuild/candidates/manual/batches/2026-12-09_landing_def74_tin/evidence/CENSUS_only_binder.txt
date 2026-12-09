@@ -1,0 +1,5 @@
+# census: code lines (comments dropped) declaring a function named exactly TransferIn(CPersistContext*, CStringParser*, long*): the only source form that can emit ?TransferIn@@YIXPAVCPersistContext@@PAVCStringParser@@PAJ@Z; rebuild/src + rebuild/include
+## /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_T1B2
+src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp:235:void __fastcall TransferIn(CPersistContext* context, CStringParser* parser, long* value);        // 0x009E2590
+## /home/user/FableDecomp
+src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp:235:void __fastcall TransferIn(CPersistContext* context, CStringParser* parser, long* value);        // 0x009E2590

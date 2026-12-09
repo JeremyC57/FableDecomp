@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00ee2a80	ACCEPT	?DoConversation@CV_TravellingHeroesScript@NScript@@QAEXJ@Z	?DoConversation@CV_TravellingHeroesScript@NScript@@QAEXJ@Z	data respell (queue lines 2404 3273 6560 8893 10421 10533 12351 13179): the row-local `CScriptDef* pGlobalScriptDef` at 0x0143E90C becomes the PDB `CDefPointer<const CScriptDef> pGlobalScriptDef` (?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A; Ego_r.pdb + FableWin.pdb publics; engine/CDefPointer.h, the row-local CScriptDef now derives from CDefPointeeBase); self unchanged; bytes unchanged

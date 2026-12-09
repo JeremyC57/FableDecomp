@@ -1,0 +1,14 @@
+# QUEUE_STATUS.tsv lines whose status changed (main tracker, before -> after run sdef): line tag address correct_symbol before -> after
+2404	c641	0143e90c	?pGlobalScriptDef@@3PAVCScriptDef@@A	partial -> open
+3273	cg10	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	partial -> closed
+6560	land0711e	0143e90c	?pGlobalScriptDef@@3PAVCScriptDef@@A	partial -> open
+8893	land1011cr	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	partial -> closed
+10421	land1116fu	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	partial -> closed
+10533	land1117fu	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	partial -> closed
+12251	land1120nf194	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	partial -> closed
+12351	land1121p25	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	partial -> closed
+13179	land1122p28	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	partial -> closed
+# queue lines naming the run's targets that stay not closed:
+2404	c641	0143e90c	?pGlobalScriptDef@@3PAVCScriptDef@@A	open	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A
+6379	land0511x	0143e90c	?pGlobalScriptDef@@3PAVCScriptDef@@A,	open	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A
+6560	land0711e	0143e90c	?pGlobalScriptDef@@3PAVCScriptDef@@A	open	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A

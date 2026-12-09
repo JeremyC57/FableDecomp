@@ -17,7 +17,7 @@
 // Shape: SetSlerpFromIdentity __forceinline (plain inline stays a call); a named result local, which VC7.1 (no NRVO)
 //   copies to the hidden result -- `return Orientation * change;` builds straight into it (grade 2, 466v495).
 #include "fable_compiler.h"
-extern float g_ArcCosTable[1026];       // 0x013CB530
+extern float GFastArcCosTable[1026];       // 0x013CB530
 extern float GFastCosTable[1025];      // 0x013CD550 ?GFastCosTable@@3PAMA (cos(2*pi*k/1024), k = 0..1024)
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -29,7 +29,7 @@ FABLE_FORCEINLINE float __fastcall GFFastArcCos(float cosine)
     cosine = (cosine + 1.0f) * 512.5f;
     long i = GFFloatToLongNear(cosine - 0.5f);
     float frac = cosine - (float)i;
-    return ((1.0f - frac) * g_ArcCosTable[i] + frac * g_ArcCosTable[i + 1]) * 0.15915494f;
+    return ((1.0f - frac) * GFastArcCosTable[i] + frac * GFastArcCosTable[i + 1]) * 0.15915494f;
 }
 FABLE_FORCEINLINE float __fastcall GFFastSin(float angle)
 {

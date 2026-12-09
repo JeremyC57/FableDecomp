@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00a22590   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00a22590   HEADER_POLICY    -      SetSlerp
+00a9eb90   RELOCATION_MATCH PASS   BlendAnimations
+00aa3c50   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00aa3c50   WARN SHARED_HEADER_AVAILABLE C3DKeyframe (engine/C3DKeyframe.h)
+00aa3c50   HEADER_POLICY    -      BlendWith
+00aa3390   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00aa3390   HEADER_POLICY    -      CalculateSlerpWeights
+00aa3560   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00aa3560   HEADER_POLICY    -      SetSlerpFromIdentity
+00b05620   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00b05620   WARN SHARED_HEADER_AVAILABLE CParticle (engine/CParticle.h)
+00b05620   HEADER_POLICY    -      GetInterpolatedOrientation
+
+WINS: 1
+  00a9eb90 RELOCATION_MATCH C3DAnimationManager::?BlendAnimations@C3DAnimationManager@@AAEXPAVC3DKeyframe@@PBV2@KM@Z
+EXIT 0

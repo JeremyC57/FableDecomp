@@ -1,0 +1,12 @@
+00a22590 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00a9eb90 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[2026-11-20	A	q4411,q6321,q6405,q6457,q6500,q6530,q6532,q6928,q6931,q6932	naming	done	round 10 agent NF200 (landed nf200, 15 rows) (remaining queue, next 50 in q]
+00aa3c50 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00aa3390 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00aa3560 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00b05620 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00a22590 Bclaim=0 Bbatch=0 srcB=0
+00a9eb90 Bclaim=0 Bbatch=0 srcB=0
+00aa3c50 Bclaim=0 Bbatch=0 srcB=0
+00aa3390 Bclaim=0 Bbatch=0 srcB=0
+00aa3560 Bclaim=0 Bbatch=0 srcB=0
+00b05620 Bclaim=0 Bbatch=0 srcB=0
