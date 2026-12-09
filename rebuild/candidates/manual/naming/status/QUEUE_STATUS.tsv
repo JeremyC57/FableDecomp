@@ -1520,7 +1520,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1631	sec1b	005d99d0	?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z	open	?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z
 1646	sec4b	008bd880	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@@Z	closed	
 1647	sec4b	00692990	?PeekThingSearchTools@CCreatureActionBase@@IBEABVCThingSearchTools@@XZ	closed	
-1648	sec4b	0074a5d0	?GetValidPositions@NCreatureHiding@@YIXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	closed	
+1648	sec4b	0074a5d0	?GetValidPositions@NCreatureHiding@@YIXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	partial	?GetValidPositions@@YIXAAUCPositionVector@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z
 1649	sec4b	0085ee40	?IsUnconscious@NCreatureMode@@YI_NABVCThing@@@Z	closed	
 1650	sec4b	008c33e0	??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z	partial	?GetSubDef@CDefClassBase@@QAE_NPAPAUCJackOfBladesDeathDef@@@Z || ?GetSubDef@CDefClassBase@@QAE_NPAPAVCAICreatureWillPowerIndicatorDef@@@Z
 1651	sec4b	0073a680	?GetWorld@CModeBase@CTCCreatureModeManager@@QBEAAVCWorld@@XZ	closed	
@@ -5608,7 +5608,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7580	land1011bb	00744b50	?UpdateSmell@CTCPerceiveThing@@AAEXXZ	closed	
 7581	land1011bb	00746db0	?GetStabPosOnThing@NStealth@@YI?AVC3DVector@@AAVCThing@@@Z	closed	
 7582	land1011bb	00746ec0	?GetPositionToMoveToForStabOn@CTCStealth@@QBE?AVC3DVector@@AAVCThing@@AAM@Z	closed	
-7583	land1011bb	0074a5d0	?GetValidPositions@NCreatureHiding@@YIXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	closed	
+7583	land1011bb	0074a5d0	?GetValidPositions@NCreatureHiding@@YIXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	partial	?GetValidPositions@@YIXAAUCPositionVector@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z
 7584	land1011bb	007525c0	?GetTurningAnglesAndCheckForTurningBody@CTCLook@@AAE_NAAM0@Z	closed	
 7585	land1011bb	00752e00	?SetBodyMoving@CTCLook@@AAEXXZ	closed	
 7586	land1011bb	00782e90	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@1@AB_K@Z	partial	?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@AB_K@Z || ?find@CHeroCrowdMap@@QAEPAU_Rb_tree_node_base@@AB_K@Z || ?find@CHeroCrowdMa
