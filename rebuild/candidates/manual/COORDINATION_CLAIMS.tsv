@@ -2276,3 +2276,4 @@ date	account	item	kind	status	note
 2026-12-09	B	0x00D886B0	author	done	B13A: landed RELOCATION_MATCH /d2inlT23 after A cleared the CQ_* opt-in (batches/2026-12-09_landing_acctB_b13a1b)
 2026-12-09	A	DEF69b run crime3 (four A rows of the CCrimeSet / stop-time set family onto stlport/fable_map.h and engine/CGameTimeManager.h)	naming	done	landing batches/2026-12-09_landing_def69_crime3
 2026-12-09	A	DEF69c run crime4 (SetGameMapActive and AddAnimIndexToAvailableAnimList respells, two set binder ports)	naming	done	landing batches/2026-12-09_landing_def69_crime4
+2026-12-09	A	DEF69d run destroy1 (std _Destroy of CMapDesc respell and its one caller row)	naming	done	landing batches/2026-12-09_landing_def69_destroy1
