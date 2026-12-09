@@ -1,0 +1,102 @@
+# identifier grep, worktree and main (rebuild/src rebuild/include): GetSectionDesc / CSectionMap / s_empty (code and comment positions)
+## /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_T1B2
+rebuild/src/compiled/00/9f/CCodeSectionManager_UnloadSection_009f02f0.cpp:3:// Callees: CCodeSectionManager::GetSectionDesc(unsigned long) @ 0x009F0240 (returns a reference into
+rebuild/src/compiled/00/9f/CCodeSectionManager_UnloadSection_009f02f0.cpp:18:    CSectionDesc& GetSectionDesc(unsigned long handle);     // 0x009F0240
+rebuild/src/compiled/00/9f/CCodeSectionManager_UnloadSection_009f02f0.cpp:25:        if (GetSectionDesc(handle).Loaded)
+rebuild/src/compiled/00/9f/CCodeSectionManager_UnloadSection_009f02f0.cpp:26:            GetSectionDesc(handle).Loaded = false;
+rebuild/src/compiled/00/9f/stdRbtreeunsignedlongstdpairconstunsignedlongCCodeSectionManagerCSectionDescstdS_find_009f0d90.cpp:4:// Identity (sweep2 1b, owner decision 1b): callers CCodeSectionManager:
+rebuild/src/compiled/00/9f/CCodeSectionManager_LoadSection_009f02c0.cpp:3:// Callees: CCodeSectionManager::GetSectionDesc(unsigned long) @ 0x009F0240 (returns a reference into
+rebuild/src/compiled/00/9f/CCodeSectionManager_LoadSection_009f02c0.cpp:18:    CSectionDesc& GetSectionDesc(unsigned long handle);     // 0x009F0240
+rebuild/src/compiled/00/9f/CCodeSectionManager_LoadSection_009f02c0.cpp:25:        if (!GetSectionDesc(handle).Loaded)
+rebuild/src/compiled/00/9f/CCodeSectionManager_LoadSection_009f02c0.cpp:26:            GetSectionDesc(handle).Loaded = true;
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:9://   ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z (0x009F0240); its `name` / `active` are LongName +4 / Loa
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:35:  if(GetSectionDesc(index).Loaded && index!=~0u && GetSectionDesc(index).Loaded)GetSectionDesc(index).Loaded=false;
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:38:  if(index>0){CCharString copy(GetSectionDesc(index).LongName);_Rb_tree_node*p=((CStringSectionMap*)&LongNameToHandle)->fin
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:1:// CCodeSectionManager::GetSectionDesc(unsigned long) -- returns the description registered for a section handle, or a shar
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:2:// Leaf: GetSectionDesc
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:37:struct CSectionMap {                                // STLport map<unsigned long, CSectionDesc>, 12 bytes in retail
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:50:    CSectionMap SectionDesc;                        // +0x1c
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:52:    const CSectionDesc& GetSectionDesc(unsigned long handle);
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:55:const CSectionDesc& CCodeSectionManager::GetSectionDesc(unsigned long handle)
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:57:    CSectionMap::iterator it = SectionDesc.find(handle);
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:1:// _$E2() -- `dynamic atexit destructor for 'desc'' (the function-local static CSectionDesc of CCodeSectionManager::GetSectionDesc): the implicit ~C
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:6://   the scope of CCodeSectionManager::GetSectionDesc; the static at 0x013CAA54 is the 16-byte CSectionDesc {ShortName +0,
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:7://   LongName +4, Loaded +8, Size +0xC} that GetSectionDesc 0x009F0240 returns when the handle is not in SectionDesc (it clears
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:9://   (2) compiling GetSectionDesc with `static CSectionDesc desc;` makes VC7.1 emit exactly this thunk as _$E2 and the static as
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:10://   ?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A (private AAE and the non-const reference
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:15:// Shape: the TU is GetSectionDesc itself (the leaf is the compiler-generated thunk; GetSectionDesc's own COMDAT is a separate
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:108:    CSectionDesc& GetSectionDesc(unsigned long handle); // 0x009F0240
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:115:CCodeSectionManager::CSectionDesc& CCodeSectionManager::GetSectionDesc(unsigned long handle)
+rebuild/include/engine/CCodeSectionManager.h:31:    // ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z, Ego_r.pdb + FableWin.pdb), and the private accessor at 0x009F0240.
+rebuild/include/engine/CCodeSectionManager.h:43:    CSectionDesc& GetSectionDesc(unsigned long handle);                 // 0x009F0240
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:59:        static CSectionDesc s_empty;
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:60:        s_empty.Loaded = false;
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:61:        s_empty.Handle = 0;
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:62:        return s_empty;
+## /home/user/FableDecomp
+rebuild/src/compiled/00/9f/CCodeSectionManager_UnloadSection_009f02f0.cpp:3:// Callees: CCodeSectionManager::GetSectionDesc(unsigned long) @ 0x009F0240 (returns a reference into
+rebuild/src/compiled/00/9f/CCodeSectionManager_UnloadSection_009f02f0.cpp:18:    CSectionDesc& GetSectionDesc(unsigned long handle);     // 0x009F0240
+rebuild/src/compiled/00/9f/CCodeSectionManager_UnloadSection_009f02f0.cpp:25:        if (GetSectionDesc(handle).Loaded)
+rebuild/src/compiled/00/9f/CCodeSectionManager_UnloadSection_009f02f0.cpp:26:            GetSectionDesc(handle).Loaded = false;
+rebuild/src/compiled/00/9f/stdRbtreeunsignedlongstdpairconstunsignedlongCCodeSectionManagerCSectionDescstdS_find_009f0d90.cpp:4:// Identity (sweep2 1b, owner decision 1b): callers CCodeSectionManager:
+rebuild/src/compiled/00/9f/CCodeSectionManager_LoadSection_009f02c0.cpp:3:// Callees: CCodeSectionManager::GetSectionDesc(unsigned long) @ 0x009F0240 (returns a reference into
+rebuild/src/compiled/00/9f/CCodeSectionManager_LoadSection_009f02c0.cpp:18:    CSectionDesc& GetSectionDesc(unsigned long handle);     // 0x009F0240
+rebuild/src/compiled/00/9f/CCodeSectionManager_LoadSection_009f02c0.cpp:25:        if (!GetSectionDesc(handle).Loaded)
+rebuild/src/compiled/00/9f/CCodeSectionManager_LoadSection_009f02c0.cpp:26:            GetSectionDesc(handle).Loaded = true;
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:9://   ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z (0x009F0240); its `name` / `active` are LongName +4 / Loa
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:35:  if(GetSectionDesc(index).Loaded && index!=~0u && GetSectionDesc(index).Loaded)GetSectionDesc(index).Loaded=false;
+rebuild/src/compiled/00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp:38:  if(index>0){CCharString copy(GetSectionDesc(index).LongName);_Rb_tree_node*p=((CStringSectionMap*)&LongNameToHandle)->fin
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:1:// CCodeSectionManager::GetSectionDesc(unsigned long) -- returns the description registered for a section handle, or a shar
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:2:// Leaf: GetSectionDesc
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:37:struct CSectionMap {                                // STLport map<unsigned long, CSectionDesc>, 12 bytes in retail
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:50:    CSectionMap SectionDesc;                        // +0x1c
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:52:    const CSectionDesc& GetSectionDesc(unsigned long handle);
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:55:const CSectionDesc& CCodeSectionManager::GetSectionDesc(unsigned long handle)
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:57:    CSectionMap::iterator it = SectionDesc.find(handle);
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:1:// _$E2() -- `dynamic atexit destructor for 'desc'' (the function-local static CSectionDesc of CCodeSectionManager::GetSectionDesc): the implicit ~C
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:6://   the scope of CCodeSectionManager::GetSectionDesc; the static at 0x013CAA54 is the 16-byte CSectionDesc {ShortName +0,
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:7://   LongName +4, Loaded +8, Size +0xC} that GetSectionDesc 0x009F0240 returns when the handle is not in SectionDesc (it clears
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:9://   (2) compiling GetSectionDesc with `static CSectionDesc desc;` makes VC7.1 emit exactly this thunk as _$E2 and the static as
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:10://   ?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A (private AAE and the non-const reference
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:15:// Shape: the TU is GetSectionDesc itself (the leaf is the compiler-generated thunk; GetSectionDesc's own COMDAT is a separate
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:108:    CSectionDesc& GetSectionDesc(unsigned long handle); // 0x009F0240
+rebuild/src/compiled/01/22/global_E2_0122a940.cpp:115:CCodeSectionManager::CSectionDesc& CCodeSectionManager::GetSectionDesc(unsigned long handle)
+rebuild/include/engine/CCodeSectionManager.h:31:    // ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z, Ego_r.pdb + FableWin.pdb), and the private accessor at 0x009F0240.
+rebuild/include/engine/CCodeSectionManager.h:43:    CSectionDesc& GetSectionDesc(unsigned long handle);                 // 0x009F0240
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:59:        static CSectionDesc s_empty;
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:60:        s_empty.Loaded = false;
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:61:        s_empty.Handle = 0;
+rebuild/src/compiled/00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp:62:        return s_empty;
+## reloc_bindings lines at 009f0240 009f0d90 013caa54 013caa64 or witnessed by the run's rows (009f0240 009f02c0 009f02f0), worktree then main
+?$S1@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4IA	013caa64	009f0240
+?find@CSectionMap@@QAE?AUiterator@1@ABK@Z	009f0d90	009f0240
+?s_empty@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4U3@A	013caa54	009f0240
+_atexit	004012bc	009f0240
+?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z	009f0240	009f02c0
+?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z	009f0d90	009f03b0
+?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	013caa54	0122a940
+?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	009f03b0
+--
+?$S1@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4IA	013caa64	009f0240
+?find@CSectionMap@@QAE?AUiterator@1@ABK@Z	009f0d90	009f0240
+?s_empty@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4U3@A	013caa54	009f0240
+_atexit	004012bc	009f0240
+?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z	009f0240	009f02c0
+?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z	009f0d90	009f03b0
+?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	013caa54	0122a940
+?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	009f03b0
+--
+## retail rel32 callers of 0x009F0240 / 0x009F0D90 (tools/refs.py)
+009f0251 call 009f0d90
+009f02ce call 009f0240
+009f02dd call 009f0240
+009f02fe call 009f0240
+009f030d call 009f0240
+009f03dd call 009f0240
+009f03f1 call 009f0240
+009f0400 call 009f0240
+009f0446 call 009f0240
+009f0486 call 009f0d90
+009f0edb call 009f0d90
+009f1395 call 009f0240
+009f13a6 call 009f0240

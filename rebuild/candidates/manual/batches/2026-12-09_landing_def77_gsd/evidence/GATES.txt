@@ -1,0 +1,77 @@
+## strict new v head:
+1,3c1,7
+< 009f0240   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+< 009f02c0   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+< 009f02f0   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+---
+> 009f0240   WARN RELOC_CONFLICT: _$E2 -> 0122a940 here, 01228930 in landed 01219f00
+> 009f0240   RELOCATION_MATCH PASS   GetSectionDesc
+> 009f02c0   RELOCATION_MATCH PASS   LoadSection
+> 009f02f0   RELOCATION_MATCH PASS   UnloadSection
+>   009f0240 RELOCATION_MATCH CCodeSectionManager::?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z
+>   009f02c0 RELOCATION_MATCH CCodeSectionManager::?LoadSection@CCodeSectionManager@@QAEXK@Z
+>   009f02f0 RELOCATION_MATCH CCodeSectionManager::?UnloadSection@CCodeSectionManager@@QAEXK@Z
+## after:
+3
+## gates2 (worktree tables):
+relsym: 3 objects, 1 problems, 0 vftables unbound at the retail address
+009f0240 new:       2 EQ       8 NOADDR  head:       1 EQ       2 NOADDR 
+  GAINED 009f0240 ??0?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@1@@Z
+  GAINED 009f0240 ??0CSectionDesc@CCodeSectionManager@@QAE@XZ
+  GAINED 009f0240 ??1CSectionDesc@CCodeSectionManager@@QAE@XZ
+  GAINED 009f0240 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  GAINED 009f0240 ??C?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QBEPAU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@1@XZ
+  GAINED 009f0240 ??D?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QBEAAU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@1@XZ
+  GAINED 009f0240 ?end@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_
+  GAINED 009f0240 ?end@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$p
+  GAINED 009f0240 ?find@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$
+009f02c0 new:  head: 
+009f02f0 new:  head: 
+## relsym after:
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+relsym HEAD: relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+## rest:
+gsd: ppcheck 3 same / 0 DIFF
+009f0240 new vtgate2: GATE2 OK vtmi: GATE2 OK
+009f0240 head vtgate2: GATE2 OK vtmi: GATE2 OK
+009f02c0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+009f02c0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+009f02f0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+009f02f0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+## crawl/purity.py classify, HEAD (orig/) / new (rows/): 009f0240 genuine/genuine 009f02c0 genuine/genuine 009f02f0 genuine/genuine
+## pkam (main tables + run):
+009f0240:       2 EQ       8 NOADDR 
+009f02c0: 
+009f02f0: 
+passchk: 0 bad
+## land_check:
+LC_DONE
+OK   stale: orig/ equals HEAD (6 files); head/payload.json equals a fresh payload for all 3 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 3 HEAD objects (pk_head_<addr>.tsv)
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF77/lc/gsd/REPORT_pre.md
+OK   stale: HEAD graded into headwd/ and pk_all run on all 3 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)
+## postsim:
+009f0240 note gained NOADDR reach n ??C?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QBEPAU?$pair@$$CBKUCSectionDesc@CCodeSection
+009f0240 note gained NOADDR reach n ?end@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSecti
+009f0240 note gained NOADDR reach n ?end@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionM
+009f02c0 leaf-line OK
+009f02f0 leaf-line OK
+holds: 0
+## tracker (main, fresh before):
+009f0240	split_fixable	agree_pdb
+013caa54	split_unknown	agree_unverified
+013caa64	agree_descriptive	agree_unverified
+## witness:
+{'reproduced': 3, 'reproduced_leaf': 3, 'table_lines': 3}
+rows by grade: {'RELOCATION_MATCH': 3}
+pairs by (table, self_check, sym_kind):
+  ('missing', 'e_thunk_symbol', 'c')	1
+  ('other_witness', 'self', 'func')	11
+  ('same_witness', 'other_spelling', 'c')	1
+  ('same_witness', 'self', 'func')	4
+R499-2 other-spelling pairs by (table, target status):
+  ('same_witness', 'split_fixable')	1
+PAIRS.tsv
+summary.txt
+ALLGATES_DONE

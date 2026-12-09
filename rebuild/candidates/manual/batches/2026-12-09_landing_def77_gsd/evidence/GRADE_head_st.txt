@@ -1,0 +1,10 @@
+addr       parity           behav  name
+009f0240   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009f0240   HEADER_POLICY    -      GetSectionDesc
+009f02c0   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009f02c0   HEADER_POLICY    -      LoadSection
+009f02f0   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009f02f0   HEADER_POLICY    -      UnloadSection
+
+WINS: 0
+EXIT 0

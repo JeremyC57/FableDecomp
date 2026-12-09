@@ -1,0 +1,6 @@
+# QUEUE_STATUS.tsv lines whose status changed (main tracker, before -> after run gsd): line tag address correct_symbol before -> after
+3947	c711	009f0240	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	partial -> closed
+3948	c711	013caa54	?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	partial -> closed
+3949	c711	013caa64	?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA	open -> closed
+3961	c711	013caa54	?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	partial -> closed
+# queue lines naming the run's targets that stay not closed:

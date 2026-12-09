@@ -1,0 +1,22 @@
+## 009f0240
+(self rename paired: ?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z -> ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z)
+DIFF .text$yd#0: bytes equal (20 b); relocations 4/4, same offsets+types: True; symbol substitutions: [('?s_empty@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4U3@A', '?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A')]
+ONLY new ??0?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@1@@Z
+ONLY head ??0CSectionDesc@@QAE@XZ
+ONLY new ??0CSectionDesc@CCodeSectionManager@@QAE@XZ
+ONLY head ??1CSectionDesc@@QAE@XZ
+ONLY new ??1CSectionDesc@CCodeSectionManager@@QAE@XZ
+ONLY new ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+ONLY new ??C?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QBEPAU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@1@XZ
+ONLY new ??D?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QBEAAU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@1@XZ
+DIFF ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z: bytes equal (123 b); relocations 13/13, same offsets+types: True; symbol substitutions: [('?$S1@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4IA', '?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA'), ('?find@CSectionMap@@QAE?AUiterator@1@ABK@Z', '?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$
+ONLY new ?end@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@XZ
+ONLY new ?end@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@XZ
+ONLY new ?find@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z
+copycmp: 6 head / 13 new sections, 13 differ
+## 009f02c0
+DIFF ?LoadSection@CCodeSectionManager@@QAEXK@Z: bytes equal (43 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z', '?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
+## 009f02f0
+DIFF ?UnloadSection@CCodeSectionManager@@QAEXK@Z: bytes equal (43 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z', '?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z')]
+copycmp: 1 head / 1 new sections, 1 differ

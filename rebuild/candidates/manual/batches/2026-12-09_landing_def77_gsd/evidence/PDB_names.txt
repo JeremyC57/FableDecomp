@@ -1,0 +1,23 @@
+# ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z
+  Ego_r.publics.txt:   16111556 | S_PUB32 [size = 76] `?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z`
+  FableWin.publics.txt:   50342944 | S_PUB32 [size = 76] `?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?LoadSection@CCodeSectionManager@@QAEXK@Z
+  Ego_r.publics.txt:   10977088 | S_PUB32 [size = 56] `?LoadSection@CCodeSectionManager@@QAEXK@Z`
+  FableWin.publics.txt:   31569136 | S_PUB32 [size = 56] `?LoadSection@CCodeSectionManager@@QAEXK@Z`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?UnloadSection@CCodeSectionManager@@QAEXK@Z
+  Ego_r.publics.txt:   10977224 | S_PUB32 [size = 60] `?UnloadSection@CCodeSectionManager@@QAEXK@Z`
+  FableWin.publics.txt:   31563448 | S_PUB32 [size = 60] `?UnloadSection@CCodeSectionManager@@QAEXK@Z`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z
+  Ego_r.publics.txt: -
+  FableWin.publics.txt: -
+  egod_carved_names.tsv: -
+  sets: 0
+# the function-local static: S_LPROC32 names in the symbol streams (scope ordinal differs per build: 5 in Ego_r, 13 in FableWin; this compile gives 4)
+ 15084 | S_LPROC32 [size = 124] ``CCodeSectionManager::GetSectionDesc'::`5'::`dynamic atexit destructor for 'desc''`
+ 94192 | S_LPROC32 [size = 124] ``CCodeSectionManager::GetSectionDesc'::`13'::`dynamic atexit destructor for 'desc''`

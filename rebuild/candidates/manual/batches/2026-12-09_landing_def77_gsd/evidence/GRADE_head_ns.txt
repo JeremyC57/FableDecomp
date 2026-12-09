@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009f0240   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009f0240   WARN RELOC_NAME: ?s_empty@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4U3@A -> 013caa54 labelled '?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A'
+009f0240   WARN RELOC_CONFLICT: _$E2 -> 0122a940 here, 01228930 in landed 01219f00
+009f0240   RELOCATION_MATCH PASS   GetSectionDesc
+009f02c0   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009f02c0   RELOCATION_MATCH PASS   LoadSection
+009f02f0   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009f02f0   RELOCATION_MATCH PASS   UnloadSection
+
+WINS: 3
+  009f0240 RELOCATION_MATCH CCodeSectionManager::GetSectionDesc
+  009f02c0 RELOCATION_MATCH CCodeSectionManager::LoadSection
+  009f02f0 RELOCATION_MATCH CCodeSectionManager::UnloadSection
+EXIT 0

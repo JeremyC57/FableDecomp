@@ -3826,11 +3826,7 @@ __imp__SystemTimeToFileTime@8	0143fd4c	009e9d40
 ?RevertToUserEntry@CConsole@@AAEXXZ	009ea660	009ea9e0
 ?Erase@CRetailTree_erase009eecc0@@QAEXPAUnode@1@@Z	009eecc0	009ef430
 ?Erase@CRetailTree_erase009ef6e0@@QAEXPAUnode@1@@Z	009ef6e0	009eff10
-?$S1@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4IA	013caa64	009f0240
-?find@CSectionMap@@QAE?AUiterator@1@ABK@Z	009f0d90	009f0240
-?s_empty@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4U3@A	013caa54	009f0240
 _atexit	004012bc	009f0240
-?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z	009f0240	009f02c0
 ?Erase@CRetailTree_erase009f0d40@@QAEXPAUnode@1@@Z	009f0d40	009f1130
 ?Erase@CNameToHandleMap@@QAEXPAUCSectionMapNode@@@Z	00579435	009f1560
 ?Erase@CSectionDescriptorMap@@QAEXPAUCSectionMapNode@@@Z	009f0d40	009f1560
@@ -42162,3 +42158,5 @@ _$E5	0122ae50	01224c00
 ?GetError@CSalOpenAL@@QAEHXZ	00c4d960	00c4e1b0
 ?CheckError@CSalOpenAL@@QAEHXZ	00c4dbe0	00c4dc40
 ?SourceI@CSalOpenAL@@QAEXIHH@Z	00c57550	00c57800
+?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z	009f0d90	009f0240
+?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA	013caa64	009f0240

@@ -1,0 +1,4 @@
+009f0240 OK
+009f02c0 OK
+009f02f0 OK
+passchk: 0 bad

@@ -1,0 +1,77 @@
+# compile census at HEAD (tools/census3.py): every landed source naming GetSectionDesc, CSectionMap or CCodeSectionManager (50 sources); object symbols matching GetSectionDesc|CSectionMap|find@.*CSectionDesc|CSectionIndexMap
+00/41/CCodeSectionManagerSingleton_Get_00414ce0.cpp	
+00/41/CCountedPointerCCodeSectionManager_Reset_00413590.cpp	
+00/41/CCountedPointer_DeleteData_00413300.cpp	
+00/41/CTBaseSingletonCConsole_Get_00414c90.cpp	
+00/42/CNewFrontendGameComponent_Init_0042f75e.cpp	
+00/42/stdRbtreeCCharStringpairconstCCharStringunsignedlong_Mcreatenode_0042b587.cpp	
+00/42/stdRbtree_Minsert_0042bcb5.cpp	
+00/42/stdRbtree_Mlowerbound_0042ad34.cpp	
+00/42/stdRbtree_insertunique_0042bd4a.cpp	
+00/42/stdRbtree_insertunique_0042c940.cpp	
+00/42/stdpairconstCCharStringunsignedlong_pair_004297db.cpp	
+00/49/CWorld_IsHeroStateFileValid_0049d4e0.cpp	
+00/4a/CCodeSectionManager_LoadSectionLongName_004af000.cpp	
+00/4b/CQuestManager_DeactivateQuest_004b3a20.cpp	
+00/4b/CQuestManager_LoadGameState_004b5500.cpp	
+00/59/CFrontEndManager_Action_0059a238_match.cpp	
+00/59/NUISystemCFrontEndManager_LoadProfile_0059899a.cpp	
+00/6e/CCombatManager_IsAttackerOn_006e9310.cpp	
+00/9b/CXMVPlayer_GlobalRegisterPlayer_009bd020.cpp	
+00/9b/CXMVPlayer_StaticLoadXMVCode_009bcf70.cpp	
+00/9b/CXMVPlayer_StaticReleaseXMVCode_009bcfc0.cpp	
+00/9d/stdRbtree_Mfind_009d2dd0.cpp	
+00/9f/CCodeSectionManager_CCodeSectionManager_009f0320.cpp	
+00/9f/CCodeSectionManager_GetHandleFromLongName_009f0500.cpp	
+00/9f/CCodeSectionManager_GetSectionDesc_009f0240.cpp	T:?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z U:?find@CSectionMap@@QAE?AUiterator@1@ABK@Z b:?$S1@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4IA b:?s_empty@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4U3@A
+00/9f/CCodeSectionManager_IsSectionRegisteredLongName_009f0570.cpp	
+00/9f/CCodeSectionManager_Kill_009f1560.cpp	U:?Erase@CNameToHandleMap@@QAEXPAUCSectionMapNode@@@Z U:?Erase@CSectionDescriptorMap@@QAEXPAUCSectionMapNode@@@Z
+00/9f/CCodeSectionManager_LoadSection_009f02c0.cpp	U:?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z
+00/9f/CCodeSectionManager_RegisterSection_009f05a0.cpp	
+00/9f/CCodeSectionManager_RemoveSection_009f03b0.cpp	T:?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z U:?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z U:?erase@CSectionIndexMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z
+00/9f/CCodeSectionManager_ScalarDeletingDestructor_009f1540.cpp	
+00/9f/CCodeSectionManager_UnloadSection_009f02f0.cpp	U:?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z
+00/9f/CStringPair009f0900_CStringPair009f0900_009f0900.cpp	
+00/9f/CUnprovenRecord009f00d0_CUnprovenRecord009f00d0_009f00d0.cpp	
+00/9f/STLRbtreeunsignedlongpairconstunsignedlongCSectionDesc_Mcreatenode_009f0de0.cpp	
+00/9f/STLRbtreeunsignedlongpairconstunsignedlongCSectionDesc_Minsert_009f0fa0.cpp	
+00/9f/STLRbtreeunsignedlongpairconstunsignedlongCSectionDesc_erase_009f0c90.cpp	
+00/9f/STLmapunsignedlongCSectionDesc_operator_009f1470.cpp	
+00/9f/stdRbtree_Merase_009f0d40.cpp	
+00/9f/stdRbtree_insertunique_009f1040.cpp	
+00/9f/stdRbtree_insertunique_009f1180.cpp	
+00/9f/stdRbtreeunsignedlongstdpairconstunsignedlongCCodeSectionManagerCSectionDescstdS_find_009f0d90.cpp	T:?_M_find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@ABK@Z T:?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z
+00/9f/stdmapunsignedlongCCodeSectionManagerCSectionDesc_erase_009f0e80.cpp	
+00/9f/stdmapunsignedlongCCodeSectionManagerCSectionDesc_map_009f13c0.cpp	
+00/cb/CActiveEntity_CActiveEntity_00cb5b90.cpp	
+00/cb/CScriptInfoManager_AddScript_00cb5c90.cpp	
+00/cd/stdpairconstCCharStringCUnprovenValue400cd237a_pair_00cd237a.cpp	
+01/22/global_E2_0122a940.cpp	T:?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z T:?find@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z U:?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z b:?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA b:?desc@?4??GetSectionDes
+01/22/global_Release013caa68_0122a960.cpp	
+01/22/staticinit_gCStatic0122a9600122a960_01224230.cpp	
+CENSUS_DONE 50
+# new objects (graded):
+## 009f0240
+00000000 b ?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA
+00000000 T ??0?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@1@@Z
+         U ??0CCharString@@QAE@XZ
+00000000 T ??0CSectionDesc@CCodeSectionManager@@QAE@XZ
+         U ??1CCharString@@QAE@XZ
+00000000 T ??1CSectionDesc@CCodeSectionManager@@QAE@XZ
+00000000 T ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+00000000 T ??C?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QBEPAU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@1@XZ
+00000000 T ??D?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QBEAAU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@1@XZ
+00000000 T ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z
+00000000 b ?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A
+00000000 T ?end@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@XZ
+00000000 T ?end@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@XZ
+         U ?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z
+00000000 T ?find@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z
+00000000 t _$E2
+         U _atexit
+## 009f02c0
+         U ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z
+00000000 T ?LoadSection@CCodeSectionManager@@QAEXK@Z
+## 009f02f0
+         U ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z
+00000000 T ?UnloadSection@CCodeSectionManager@@QAEXK@Z

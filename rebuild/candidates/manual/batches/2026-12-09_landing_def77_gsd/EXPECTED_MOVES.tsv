@@ -1,0 +1,3 @@
+address	from	to	why
+009f0240	split_fixable	agree_pdb	self and its two stand-in binders (0x009F02C0, 0x009F02F0) move to the two-PDB private spelling the third binder 0x009F03B0 already binds; queue line 3947 closes
+013caa54	split_unknown	agree_descriptive	the made-up static name s_empty (row 0x009F0240) becomes the PDB-named `desc` under the spelling row 0x0122A940 already binds; one spelling left, listed in descriptive_names (DESCRIPTIVE_NAMES.tsv); without that line the state is agree_unverified; queue lines 3948 / 3961 close

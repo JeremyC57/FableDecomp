@@ -18244,9 +18244,9 @@ address	symbol	status	leaf_given
 009effa0	??1CRetailTree_erase009ef6e0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase009ef6e0@
 009efff0	?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 009f0040	?CConsole_scalar_deleting_destructor@@YIPAXPAVCConsole@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-009f0240	?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z	RELOCATION_MATCH	GetSectionDesc
-009f02c0	?LoadSection@CCodeSectionManager@@QAEXK@Z	RELOCATION_MATCH	LoadSection
-009f02f0	?UnloadSection@CCodeSectionManager@@QAEXK@Z	RELOCATION_MATCH	UnloadSection
+009f0240	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	RELOCATION_MATCH	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z
+009f02c0	?LoadSection@CCodeSectionManager@@QAEXK@Z	RELOCATION_MATCH	?LoadSection@CCodeSectionManager@@QAEXK@Z
+009f02f0	?UnloadSection@CCodeSectionManager@@QAEXK@Z	RELOCATION_MATCH	?UnloadSection@CCodeSectionManager@@QAEXK@Z
 009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	RELOCATION_MATCH	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z
 009f0900	??0CStringPair_009f0900@@QAE@J@Z	RELOCATION_MATCH	CStringPair_009f0900
 009f09f0	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Increment

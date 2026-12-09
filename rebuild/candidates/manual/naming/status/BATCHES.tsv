@@ -56,7 +56,6 @@ T1	standin_alias	CTCDoor	2	1	engine/CTCDoor.h	007308f0 00730f90
 T1	standin_alias	CTCInventoryBase	2	2		005bfac6 005bfc90
 T1	standin_alias	CTCInventoryExperience	2	2	engine/CTCInventoryExperience.h	0056ff3d 0056ffc5
 T1	standin_alias	CTCTargetingPlayer	2	1	engine/CTCTargetingPlayer.h	013baf20 013baf21
-T1	standin_alias	GFSerialiseMapBinaryOut	2	2		004314c8 00475a51
 T1	standin_alias	AttackParticleAndEndPoints	1	1	engine/AttackParticleAndEndPoints.h	00769040
 T1	standin_alias	C3DAnimation2	1	2	engine/C3DAnimation2.h	00a555c0
 T1	standin_alias	C3DAnimationStats	1	1	engine/C3DAnimationStats.h	00a50bf0
@@ -176,6 +175,7 @@ T1	standin_alias	CVertexStreamConverter	1	2		00ac4d70
 T1	standin_alias	CVertexStreamFormat	1	2	engine/CVertexStreamFormat.h	00ab37b0
 T1	standin_alias	CWaterSeaGenerator	1	1		00be91e0
 T1	standin_alias	CWorldMap	1	1	engine/CWorldMap.h	004fc180
+T1	standin_alias	GFSerialiseMapBinaryOut	1	1		00475a51
 T1	standin_alias	GFSerialiseMultiMapBinaryOut	1	1		0046367a
 T1	standin_alias	GetEvent	1	1		008af0a0
 T1	standin_alias	GetPBestThing	1	1		00935040
@@ -1006,6 +1006,7 @@ T3	signature	CTCShop	2	3	engine/CTCShop.h	00773aa0 00773c00
 T3	signature	CTCShopKeeper	2	2	engine/CTCShopKeeper.h	00798d90 00798dd0
 T3	signature	CThingCompare_BestForTargeting2	2	4	engine/CThingCompare_BestForTargeting2.h	007f9e70 007f9f00
 T3	signature	CUserProfileManager	2	2	engine/CUserProfileManager.h	005485b0 00548610
+T3	signature	GFSerialiseMapBinaryIn	2	2		0043151d 006dba50
 T3	signature	AddEngineComponent	1	1		00b2a010
 T3	signature	C2DBoxI	1	1	engine/C2DBoxI.h	004fab40
 T3	signature	C2DLineF	1	1	engine/C2DLineF.h	00a57bd0
@@ -1225,7 +1226,6 @@ T3	signature	CWorldMap	1	1	engine/CWorldMap.h	0063e950
 T3	signature	FindAllMessages	1	2		00493eab
 T3	signature	ForEachMessage	1	1		008ad050
 T3	signature	GFReadVectorMapMemDump	1	1		0086deb0
-T3	signature	GFSerialiseMapBinaryIn	1	1		006dba50
 T3	signature	GetDefaultVal	1	1		0040e1e0
 T3	signature	IsThingInTaskList	1	1		0065ff5e
 T3	signature	NSpeechGainManager	1	2	engine/NSpeechGainManager.h	006e2b70
@@ -1546,7 +1546,7 @@ T3	other	CParticleSimulation	1	2	engine/CParticleSimulation.h	00adf2a0
 T3	other	CParticleSystem	1	1	engine/CParticleSystem.h	00af5870
 T3	other	CParticleUpdateParameters	1	1	engine/CParticleUpdateParameters.h	006e2570
 T3	other	CPersistContext	1	2	engine/CPersistContext.h	009baa70
-T3	other	CPersistTraitsSLONG	1	2		009e2560
+T3	other	CPersistTraitsSLONG	1	1		009e2560
 T3	other	CPlane	1	1	engine/CPlane.h	0063ec80
 T3	other	CPlayerManager	1	1	engine/CPlayerManager.h	00449b40
 T3	other	CProfileManager	1	1		009f8d60
@@ -1698,7 +1698,6 @@ T3	other	CWaterPatchMesh	1	1	engine/CWaterPatchMesh.h	00beaa30
 T3	other	CWorldMap	1	2	engine/CWorldMap.h	0051d1e0
 T3	other	CWoundMorphs	1	1	engine/CWoundMorphs.h	00757500
 T3	other	FindMostRecentMessage	1	4		004ab8b0
-T3	other	GFSerialiseMapBinaryIn	1	2		0043151d
 T3	other	GFSerialiseVectorBinaryIn	1	1		00412d20
 T3	other	GetAllThings	1	2		0052b270
 T3	other	GetAllThingsInRoughArea	1	1		0078954d
