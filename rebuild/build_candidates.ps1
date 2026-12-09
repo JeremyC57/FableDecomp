@@ -266517,7 +266517,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c564f0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_SetEAXGlobalProperty_00c564f0.cpp'
         TestSource = '00/c5/CAudioContext_SetEAXGlobalProperty_00c564f0_test.cpp'
         PassPattern = '00c564f0_TEST PASS'
@@ -307173,7 +307173,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55f60'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_GetEAXGlobalProperty_00c55f60.cpp'
         TestSource = '00/c5/CAudioContext_GetEAXGlobalProperty_00c55f60_test.cpp'
         PassPattern = '00c55f60_TEST PASS'

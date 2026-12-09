@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c564f0   RELOCATION_MATCH PASS   SetEAXGlobalProperty
+00c55f60   RELOCATION_MATCH PASS   GetEAXGlobalProperty
+
+WINS: 2
+  00c564f0 RELOCATION_MATCH CAudioContext::SetEAXGlobalProperty
+  00c55f60 RELOCATION_MATCH CAudioContext::?GetEAXGlobalProperty@CAudioContext@@
+EXIT 0

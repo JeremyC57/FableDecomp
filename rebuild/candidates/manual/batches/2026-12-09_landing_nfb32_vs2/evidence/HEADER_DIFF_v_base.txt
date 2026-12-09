@@ -1,0 +1,71 @@
+37a38,50
+> #ifdef FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+> // Opt-in (NFB32 run vs1, rows 0x00C55D70 / 0x00C55FE0 / 0x00C56020; add-only, declarations only, default off; needs
+> // FABLE_RETAIL_CSALOPENAL_CREATE_VOICE): the remaining six virtuals, in the order of SDK 2.10 CODAApi.lib Release SalOpenAL.obj
+> // ??_7CSalOpenAL@@6B@ (slots 6..11: CreateReverb, SetHeadroom, EAXSet, EAXGet, ProcessStart, ProcessEnd). Retail vftable 0x012B8C18
+> // holds 0x00C55F00 / 0x00C55D70 / 0x00C564F0 / 0x00C55F60 / 0x00C55FE0 / 0x00C56020 there. The gain SetHeadroom stores (+0xF8) is
+> // named below where FABLE_RETAIL_CSALOPENAL_ALC_QUERIES lays the device slot out (define both for row 0x00C55D70).
+>  virtual class CSalBaseReverb* CreateReverb();
+>  virtual void SetHeadroom(int headroom);
+>  virtual int EAXSet(const GUID* guid, int property, void* value, int size);
+>  virtual int EAXGet(const GUID* guid, int property, void* value, int size);
+>  virtual void ProcessStart();
+>  virtual void ProcessEnd();
+> #endif
+57a71,77
+> #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_STOP
+> // Opt-in (NFB32 run stop, rows 0x00C57640 / 0x00C579C0; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES, in whose
+> // layout branch the entry-point slot +0x7C is named): SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj public
+> // ?SourceStop@CSalOpenAL@@QAEXI@Z (75 bytes, the same instruction sequence as retail 0x00C57640; inline in the SDK header, out of line in
+> // retail, called once from 0x00C579C0). Declaration only: row 0x00C57640 defines it.
+>  void SourceStop(unsigned int source);
+> #endif
+97a118,127
+> #ifdef FABLE_RETAIL_CSALOPENAL_DELETESOURCES_INLINE
+> // Opt-in (NFB32 run stop, row 0x00C579C0; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_SOURCE_PARAMS): the SDK header's inline
+> // body of DeleteSources, for the TU that expands it in line (0x00C579C0 does). Without this macro DeleteSources is a
+> // declaration and row 0x00C57500 defines retail's out-of-line copy.
+>  void DeleteSources(unsigned int count, unsigned int* sources) {
+>   if (!m_pDeleteSources)
+>    m_pDeleteSources = (void (__cdecl*)(unsigned int, unsigned int*))GetALProcAddress("alDeleteSources");
+>   m_pDeleteSources(count, sources);
+>  }
+> #else
+98a129
+> #endif
+202a234,253
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAX_VIRTUALS
+> // Opt-in (NFB32 run vs2, rows 0x00C564F0 / 0x00C55F60, the virtual EAXSet / EAXGet of slots 8 / 9; add-only, default off; needs
+> // FABLE_RETAIL_CSALOPENAL_EAX_ERRORS and FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26 for the codes and EnumToCRESULT): the two SDK header
+> // inlines those rows expand. EAXErrorToCRESULT is SDK 2.10 SalOpenAL.obj public ?EAXErrorToCRESULT@CSalOpenAL@@QAEHH@Z (the switch B's
+> // rows 0x00C71E10 / 0x00C71E90 write out; retail also keeps an out-of-line copy at 0x00C55850, byte-identical to the SDK COMDAT, no
+> // row). EAXGetGlobal is the inline body of ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z (out of line at 0x00C55940), defined here
+> // only with FABLE_RETAIL_CSALOPENAL_EAXGET (its slot) and without FABLE_RETAIL_CSALOPENAL_EAXGETGLOBAL_OUTOFLINE.
+> #if defined(FABLE_RETAIL_CSALOPENAL_EAXGET) && !defined(FABLE_RETAIL_CSALOPENAL_EAXGETGLOBAL_OUTOFLINE)
+>  int EAXGetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size){return EAXGet(guid,property,0,value,size);}
+> #endif
+>  int EAXErrorToCRESULT(int error) {
+>   switch (error) {
+>   case AL_NO_ERROR: return C_OK;
+>   case AL_INVALID_NAME:
+>   case AL_INVALID_VALUE: return C_ERR_INVALIDPARAM;
+>   case AL_INVALID_OPERATION: return C_ERR_INVALIDPARAM;
+>   default: return EnumToCRESULT(error);
+>   }
+>  }
+> #endif
+309a361,365
+> #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_STOP
+>  unsigned char Opaque078[4];
+>  void (__cdecl* m_pSourceStop)(unsigned int);   // +0x7C "alSourceStop"
+>  unsigned char Opaque080[4];
+> #else
+310a367
+> #endif
+352a410,413
+> #ifdef FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+>  unsigned char Opaque0f4[4];
+>  float m_fHeadroomGain;   // +0xF8: 2^-headroom (SetHeadroom); the name B's DIMENSION_PARAMS_PASS31 branch gives this slot
+> #else
+353a415
+> #endif

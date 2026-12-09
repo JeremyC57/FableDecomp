@@ -1,0 +1,6 @@
+      2   00c55f60 RELOCATION_MATCH CAudioContext::?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z
+      2   00c564f0 RELOCATION_MATCH CAudioContext::?EAXSet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z
+      2 00c55f60   RELOCATION_MATCH PASS   GetEAXGlobalProperty
+      2 00c55f60   WARN STANDIN_LEAF ?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z (catalog CAudioContext::GetEAXGlobalProperty; names another function)
+      2 00c564f0   RELOCATION_MATCH PASS   SetEAXGlobalProperty
+      2 00c564f0   WARN STANDIN_LEAF ?EAXSet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z (catalog CAudioContext::SetEAXGlobalProperty; names another function)

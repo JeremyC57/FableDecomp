@@ -1,0 +1,2 @@
+# raw scan: no E8 / E9 rel32 site; absolute 32-bit occurrences in the image (file offset): 00c564f0 1 (0xeb8c38), 00c55f60 1 (0xeb8c3c)
+# retail vftable 0x012B8C18 slots 0..11: 00c565d0 00c56a40 00c56490 00c56060 00c56cd0 00c56860 00c55f00 00c55d70 00c564f0 00c55f60 00c55fe0 00c56020

@@ -231,6 +231,26 @@ public:
 // expands): the declaration of SDK 2.10 SalOpenAL.obj ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z, the EAXGet twin of EAXSetGlobal.
  int EAXGetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size);
 #endif
+#ifdef FABLE_RETAIL_CSALOPENAL_EAX_VIRTUALS
+// Opt-in (NFB32 run vs2, rows 0x00C564F0 / 0x00C55F60, the virtual EAXSet / EAXGet of slots 8 / 9; add-only, default off; needs
+// FABLE_RETAIL_CSALOPENAL_EAX_ERRORS and FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26 for the codes and EnumToCRESULT): the two SDK header
+// inlines those rows expand. EAXErrorToCRESULT is SDK 2.10 SalOpenAL.obj public ?EAXErrorToCRESULT@CSalOpenAL@@QAEHH@Z (the switch B's
+// rows 0x00C71E10 / 0x00C71E90 write out; retail also keeps an out-of-line copy at 0x00C55850, byte-identical to the SDK COMDAT, no
+// row). EAXGetGlobal is the inline body of ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z (out of line at 0x00C55940), defined here
+// only with FABLE_RETAIL_CSALOPENAL_EAXGET (its slot) and without FABLE_RETAIL_CSALOPENAL_EAXGETGLOBAL_OUTOFLINE.
+#if defined(FABLE_RETAIL_CSALOPENAL_EAXGET) && !defined(FABLE_RETAIL_CSALOPENAL_EAXGETGLOBAL_OUTOFLINE)
+ int EAXGetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size){return EAXGet(guid,property,0,value,size);}
+#endif
+ int EAXErrorToCRESULT(int error) {
+  switch (error) {
+  case AL_NO_ERROR: return C_OK;
+  case AL_INVALID_NAME:
+  case AL_INVALID_VALUE: return C_ERR_INVALIDPARAM;
+  case AL_INVALID_OPERATION: return C_ERR_INVALIDPARAM;
+  default: return EnumToCRESULT(error);
+  }
+ }
+#endif
 #ifdef FABLE_RETAIL_CSALOPENAL_EAXSETGLOBAL_OUTOFLINE
 // Opt-in (NFB31 run eaxb, row 0x00C56250; add-only, default off): EAXSetGlobal as a declaration instead of the inline body below, for
 // the row that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z).

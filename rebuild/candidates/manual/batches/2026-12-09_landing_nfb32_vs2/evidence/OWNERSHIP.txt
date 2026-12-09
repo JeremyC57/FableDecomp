@@ -1,0 +1,9 @@
+00c564f0: ACCTB(2026-12-08_landing_acctB_b12b18 )
+00c55f60: clean
+# the ACCTB hit on 00c564f0 is a mention, not a landing: B's NOTES_00c71e10.md / NOTES_00c71e90.md (batch b12b18) cite 'the 0x00C564F0 switch' as the model of their rows' switch:
+batches/2026-12-08_landing_acctB_b12b18/NOTES_00c71e90.md:AX{Set,Get}(guid, property, m_uiVoice, value, size) + the 0x00C564F0 switch, default EnumToCRESULT). The blo
+batches/2026-12-08_landing_acctB_b12b18/NOTES_00c71e10.md:AX{Set,Get}(guid, property, m_uiVoice, value, size) + the 0x00C564F0 switch, default EnumToCRESULT). The blo
+# oldest batch dirs naming the address:
+2026-10-15_linux_hand123
+2026-10-20_linux_retry10b
+# not in UNMATCHED_ROWS.tsv, not in pending/2026-12-09_b_authoring, no T3 line

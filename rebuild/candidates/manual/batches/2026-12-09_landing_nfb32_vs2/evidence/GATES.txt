@@ -1,0 +1,17 @@
+Base: wt_BEH69 = main 314484b834, stacked in every sandbox on runs stop and vs1 (header only).
+ownership (OWNERSHIP.txt, fixed ownchk.sh): 0x00C55F60 clean; 0x00C564F0 reports ACCTB(b12b18): a mention only (B's notes for rows 0x00C71E10 / 0x00C71E90 cite "the 0x00C564F0 switch"); the row was landed 2026-10, is not in UNMATCHED_ROWS.tsv or B's pool
+sdk compare (SDKCMP.txt, bounded to the row length 127): both rows 41 / 41 instructions, 0 structural, 3 layout-only; plus 0x00C55850 v ?EAXErrorToCRESULT@CSalOpenAL@@QAEHH@Z: BYTE-IDENTICAL (70 bytes; not a row)
+callers (CALLERS.txt): no E8 / E9 site; one absolute reference each = slots 8 / 9 of vftable 0x012B8C18
+census (CENSUS.txt): no table line targets the rows, names the old spellings or has a run row as witness
+qc (VC7.1 compile v oracle bytes): 2 SAME; the header inline EAXErrorToCRESULT COMDAT the rows emit is byte-equal to retail 0x00C55850 (70 bytes)
+grade HEAD ns: 2 PASS, EXIT 0
+grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): 2 RELOCATION_MATCH PASS each, EXIT 0; WARN STANDIN_LEAF = the catalog labels, cured by relabel.tsv
+after sandbox (stop + vs1 + this run at the landed paths): 2 RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk: EQ ?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z v 0x00C558A0, EQ ?EAXSetGlobal v 0x00C56250, EQ ?EAXGet (5-arg) v 0x00C558F0, EQ ?EAXGetGlobal v 0x00C55940; NOADDR for ?EnumToCRESULT and ?EAXErrorToCRESULT (no table line; 0x00C55850 is not in the manifest); no NEQ
+relsym: 2 objects, 0 problems
+witness (stacked sandbox, the 7 rows of stop + vs1 + vs2): 7 rows RELOCATION_MATCH; control reproduced the stack's one table line; no missing pair, no add line for these rows
+purity: genuine / genuine. passchk: tests unchanged (HEAD tests; catalog '<addr>_TEST PASS')
+ppid (logs/ppid.txt, this run's header v the worktree tree): 41 landed includers `same`; 0 landed files define FABLE_RETAIL_CSALOPENAL_EAX_VIRTUALS; control: the two run rows DIFF
+includer regrade, read-only (B_ROWS_REGRADE.txt; sandbox root, this run's cumulative header at the landed path, no overlay): 38 of 38 PASS ns and strict, EXIT 0
+land_check pre: stops only at the open claim; rest: holds, results, stale OK, PASS after the claim check (through the no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt; stop, vs1, vs2 applied in order): 0 moves

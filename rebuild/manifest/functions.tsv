@@ -47030,7 +47030,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c55d70	SetHeadroom	CSalOpenAL	unknown	undefined	0		0			discovered	gapscan							
 00c55da0	GetPreferredDeviceName	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c55f00	Create_C3DAnimationUtil_00c55f00	_global	unknown	undefined	0		0	yes	accepted									
-00c55f60	GetEAXGlobalProperty	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c55f60	EAXGet	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c55fe0	ProcessStart	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56020	ProcessEnd	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56060	SetCaps	CSalOpenAL	unknown	undefined	0		0			discovered	gapscan							
@@ -47048,7 +47048,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c564b0	~CSalOpenALVoice	CSalOpenALVoice	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c564b0.cpp
 00c564c0	CSalOpenAL3DVoice	CSalOpenAL3DVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c564e0	Is3D	CSalOpenAL3DVoice	unknown	undefined	0		0			discovered	gapscan							
-00c564f0	SetEAXGlobalProperty	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c564f0	EAXSet	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56590	EAX3SetGlobal	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c565d0	vfunc_0	CVtable_012b8c18	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c565d0.cpp
 00c565f0	Initialise	CAudioContext	unknown	undefined	0		0	yes	accepted									

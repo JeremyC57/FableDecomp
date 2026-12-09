@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c564f0   LEAF_MISMATCH(?SetEAXGlobalProperty@CAudioContext@@UAEJPBXKPAXK@Z) PASS   SetEAXGlobalProperty
+00c55f60   LEAF_MISMATCH(?GetEAXGlobalProperty@CAudioContext@@QAEJPBXKPAXK@Z) PASS   GetEAXGlobalProperty
+
+WINS: 0
+EXIT 0

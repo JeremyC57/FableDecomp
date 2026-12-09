@@ -1,0 +1,10 @@
+   layout: sdk mov eax, dword ptr [esi + 0xec]          retail mov eax, dword ptr [esi + 0xf0]
+   layout: sdk mov dword ptr [esi + 0xec], eax          retail mov dword ptr [esi + 0xf0], eax
+   layout: sdk call dword ptr [esi + 0xec]              retail call dword ptr [esi + 0xf0]
+00c564f0 ?EAXSet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z SalOpenAL.obj sdk_len 127 retail_len 127 insns 41/41 structural_diffs 0 layout_only_diffs 3 relocs 2
+   layout: sdk mov eax, dword ptr [esi + 0xf0]          retail mov eax, dword ptr [esi + 0xf4]
+   layout: sdk mov dword ptr [esi + 0xf0], eax          retail mov dword ptr [esi + 0xf4], eax
+   layout: sdk call dword ptr [esi + 0xf0]              retail call dword ptr [esi + 0xf4]
+00c55f60 ?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z SalOpenAL.obj sdk_len 127 retail_len 127 insns 41/41 structural_diffs 0 layout_only_diffs 3 relocs 2
+# the out-of-line copy of the inline the two rows expand (not a row; not in rebuild/manifest/functions.tsv):
+00c55850 ?EAXErrorToCRESULT@CSalOpenAL@@QAEHH@Z SalOpenAL.obj sdk_len 70 retail_len 70 insns 22/22 BYTE-IDENTICAL
