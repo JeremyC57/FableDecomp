@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00405a10	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside runs to2 + to3 binds it (to2's eight rows bind it at HEAD: land to2 first); row 0x00405A10 now binds ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z, already in the table (witness 00566360)

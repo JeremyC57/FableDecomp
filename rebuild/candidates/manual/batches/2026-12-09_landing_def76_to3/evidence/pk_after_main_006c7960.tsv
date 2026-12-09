@@ -1,0 +1,11 @@
+# leaf ?TransferOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBQAVCOpinionDeed@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?TransferOut@?$CPersistTraits@J@@QBEXPAVCPersistContext@@PAVCCharString@@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?TransferOut@?$CPersistTraits@_N@@QBEXPAVCPersistContext@@PAVCCharString@@PB_N@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CPersistTraits@VC3DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ

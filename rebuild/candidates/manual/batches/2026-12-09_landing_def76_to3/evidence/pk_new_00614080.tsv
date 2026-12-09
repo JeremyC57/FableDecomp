@@ -1,0 +1,5 @@
+# leaf ?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIMiniMapMarker@CTCInventoryMap@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?TransferOut@?$CPersistTraits@J@@QBEXPAVCPersistContext@@PAVCCharString@@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?TransferOut@?$CPersistTraits@M@@QBEXPAVCPersistContext@@PAVCCharString@@PBM@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ

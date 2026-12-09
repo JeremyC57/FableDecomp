@@ -9,7 +9,7 @@ extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected 
 extern "C" char NF420TrapData[4096] = { 0 };
 class CPersistContext;
 class CCharString { public: void* PStringData; CCharString(); ~CCharString(); const CCharString& operator+=(const char* text); };
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value);
+class CPersistTraitsSLONG { public: static void __fastcall TransferOut(CPersistContext& context, CCharString& out, const long& value); };   // 0x009E2560 (DEF76: the row binds the PDB spelling)
 namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CCharString> { CCharString DefaultVal; void TransferOut(CPersistContext& context, CCharString& out, const CCharString& value); };
@@ -21,8 +21,8 @@ static char g_out[256]; static CPersistContext* g_ctx = 0; static int g_ctxOk = 
 CCharString::CCharString() { PStringData = 0; ++g_live; }
 CCharString::~CCharString() { --g_live; }
 const CCharString& CCharString::operator+=(const char* text) { strcat((char*)PStringData, text); return *this; }
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value)
-{ char b[16]; if (context != g_ctx) g_ctxOk = 0; sprintf(b, "%ld", *value); strcat((char*)out->PStringData, b); }
+void __fastcall CPersistTraitsSLONG::TransferOut(CPersistContext& context_, CCharString& out_, const long& value_)
+{ CPersistContext* context = &context_; CCharString* out = &out_; const long* value = &value_; char b[16]; if (context != g_ctx) g_ctxOk = 0; sprintf(b, "%ld", *value); strcat((char*)out->PStringData, b); }
 void CPersistTraits<CCharString>::TransferOut(CPersistContext& context, CCharString& out, const CCharString& value)
 { if (&context != g_ctx) g_ctxOk = 0; out += "'"; out += (const char*)value.PStringData; out += "'"; }
 // Row-object externals this test does not model (generated): a call reaches a trap that prints FAIL and exits; a data

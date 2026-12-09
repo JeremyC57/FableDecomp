@@ -30,7 +30,11 @@ public:
 };
 // 0x009A08B0: Ego_r.pdb + FableWin.pdb ?GFFloatToCharString@@YI?AVCCharString@@NJ@Z (NF94, q11248; was the stand-in CCharString::FormatDouble)
 CCharString __fastcall GFFloatToCharString(double n, long precision);
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value);   // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 
 class C2DVector {
 public:
@@ -56,7 +60,7 @@ template <> struct CPersistTraits<long> {
     FABLE_FORCEINLINE void TransferOut(CPersistContext* context, CCharString* out, const long* value) const
     {
         long copy = *value;
-        TransferOutLong(context, out, &copy);
+        CPersistTraitsSLONG::TransferOut(*context, *out, copy);
     }
 };
 template <> struct CPersistTraits<float> {

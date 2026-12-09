@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00614080   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00614080   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00614080   RELOCATION_MATCH PASS   TransferOut
+00614290   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00614290   RELOCATION_MATCH PASS   TransferOut
+006c7960   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006c7960   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006c7960   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+006c7960   RELOCATION_MATCH PASS   TransferOut
+006c78f0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006c78f0   RELOCATION_MATCH PASS   TransferOut
+006d3880   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006d3880   RELOCATION_MATCH PASS   TransferOut
+00755a30   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00755a30   RELOCATION_MATCH PASS   TransferOut
+00405a10   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 7
+  00614080 RELOCATION_MATCH CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@
+  00614290 RELOCATION_MATCH CPersistTraits<CTCInventoryMap::CUIRegionInfo>::?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@
+  006c7960 RELOCATION_MATCH CPersistTraits<COpinionDeed*>::?TransferOut@?$CPersistTraits@PAVCOpinionDeed@@
+  006c78f0 RELOCATION_MATCH CPersistTraits<std::pair<long,COpinionDeed*> >::TransferOut
+  006d3880 RELOCATION_MATCH CPersistTraits<std::pair<CCharString,long> >::TransferOut
+  00755a30 RELOCATION_MATCH CPersistTraits<std::pair<long,long> >::?TransferOut@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@JJ@std@@@Z
+  00405a10 RELOCATION_MATCH CPersistContext_TransferableComponent<unsigned char>::?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+EXIT 0

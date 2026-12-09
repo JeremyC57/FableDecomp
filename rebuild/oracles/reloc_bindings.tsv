@@ -12393,7 +12393,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z	00f3f960	00f3faf0
 ?erase@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEPAV?$CArray@G@@PAV3@0@Z	00f3f7c0	00f3faf0
 ?TransferIn@?$CPersistTraits@_N@@QAEXPAVCPersistContext@@PAVCStringParser@@PA_N@Z	00403ff0	00403fc0
-?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00405a10
 ?Render@CDisplayEngine@@QAEXPBVCInterpolationInfo@@_N1@Z	00435f70	00406cc0
 ?CreateDirectoryW@CDriveManager@@QAEJABVCWideString@@@Z	009e4da0	00406e30
 ?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z	00406350	00406e30

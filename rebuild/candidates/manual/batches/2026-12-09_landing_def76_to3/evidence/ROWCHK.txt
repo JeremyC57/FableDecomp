@@ -1,0 +1,21 @@
+00614080 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00614290 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+006c7960 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+006c78f0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+006d3880 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00755a30 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00405a10 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00614080 Bclaim=0 Bbatch=0 srcB=0
+00614290 Bclaim=0 Bbatch=0 srcB=0
+006c7960 Bclaim=0 Bbatch=0 srcB=0
+006c78f0 Bclaim=0 Bbatch=0 srcB=0
+006d3880 Bclaim=0 Bbatch=0 srcB=0
+00755a30 Bclaim=0 Bbatch=0 srcB=0
+00405a10 Bclaim=0 Bbatch=0 srcB=0
+00614080 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+00614290 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+006c7960 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+006c78f0 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+006d3880 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+00755a30 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+00405a10 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 

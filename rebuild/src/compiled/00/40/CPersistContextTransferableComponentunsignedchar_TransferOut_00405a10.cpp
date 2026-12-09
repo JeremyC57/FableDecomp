@@ -7,12 +7,16 @@
 //   The callee keeps its HEAD spelling (stand-in, unchanged here).
 class CPersistContext;
 class CCharString;
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value);   // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 #include "engine/CPersistContext_TransferableComponent.h"
 template <class T>
 void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
 {
     long value = *Object;
-    TransferOutLong(&context, &out, &value);
+    CPersistTraitsSLONG::TransferOut(context, out, value);
 }
 template void CPersistContext_TransferableComponent<unsigned char>::TransferOut(CPersistContext& context, CCharString& out);

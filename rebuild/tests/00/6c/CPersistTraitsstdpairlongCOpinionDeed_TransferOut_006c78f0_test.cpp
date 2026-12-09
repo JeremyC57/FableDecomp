@@ -9,7 +9,7 @@ extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected 
 extern "C" char NF420TrapData[4096] = { 0 };
 class CPersistContext;
 class CCharString { public: void* PStringData; const CCharString& operator+=(const char* text); };
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value);
+class CPersistTraitsSLONG { public: static void __fastcall TransferOut(CPersistContext& context, CCharString& out, const long& value); };   // 0x009E2560 (DEF76: the row binds the PDB spelling)
 namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
 class COpinionDeed { public: int Id; };
 template <class T> struct CPersistTraits { T DefaultVal; void TransferOut(CPersistContext& context, CCharString& out, const T* value) const; };
@@ -19,8 +19,8 @@ template <class T1, class T2> struct CPersistTraits<std::pair<T1, T2> > {   // t
 };
 static char g_out[256]; static CPersistContext* g_ctx = 0; static int g_ctxOk = 1;
 const CCharString& CCharString::operator+=(const char* text) { strcat((char*)PStringData, text); return *this; }
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value)
-{ char b[16]; if (context != g_ctx) g_ctxOk = 0; sprintf(b, "%ld", *value); strcat((char*)out->PStringData, b); }
+void __fastcall CPersistTraitsSLONG::TransferOut(CPersistContext& context_, CCharString& out_, const long& value_)
+{ CPersistContext* context = &context_; CCharString* out = &out_; const long* value = &value_; char b[16]; if (context != g_ctx) g_ctxOk = 0; sprintf(b, "%ld", *value); strcat((char*)out->PStringData, b); }
 template <> void CPersistTraits<COpinionDeed*>::TransferOut(CPersistContext& context, CCharString& out, COpinionDeed* const* value) const
 { char b[16]; if (&context != g_ctx) g_ctxOk = 0; sprintf(b, "deed%d", (*value)->Id); out += b; }
 // Row-object externals this test does not model (generated): a call reaches a trap that prints FAIL and exits; a data

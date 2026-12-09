@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00614080   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00614080   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00614080   HEADER_POLICY    -      TransferOut
+00614290   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00614290   HEADER_POLICY    -      TransferOut
+006c7960   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006c7960   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006c7960   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+006c7960   HEADER_POLICY    -      TransferOut
+006c78f0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006c78f0   HEADER_POLICY    -      TransferOut
+006d3880   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006d3880   HEADER_POLICY    -      TransferOut
+00755a30   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00755a30   HEADER_POLICY    -      TransferOut
+00405a10   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 1
+  00405a10 RELOCATION_MATCH CPersistContext_TransferableComponent<unsigned char>::?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+EXIT 0
