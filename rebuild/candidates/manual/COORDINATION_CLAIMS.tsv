@@ -2179,3 +2179,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB21d run c840 (??_GCCodaObjectBase SDK self; T3 nf404 / nf432 lines for it released)	naming	done	landing batches/2026-12-09_landing_nfb21_c840
 2026-12-09	A	DEF63j run hover2 (beh71: CModeHoverBase OnDeactivate / AnimUpdate onto the shared header; UPDATEHOVERANIM opt-in)	naming	done	landing batches/2026-12-09_landing_def63_hover2
 2026-12-09	A	DEF63 naming (rest of PRIORITY beh71, then PRIORITY nfb21; brief BRIEF_DEF63.md)	naming	released	agent DEF63 finished: 10 runs / 60 rows landed; held + rest in pending/2026-12-09_def63_held
+2026-12-09	A	DEF64 naming (PRIORITY nfb21, then the rest of PRIORITY beh71; brief BRIEF_DEF64.md)	naming	claimed	agent DEF64 in wt_T1B2
