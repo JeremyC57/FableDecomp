@@ -1,0 +1,5 @@
+header	opt_in	state	needed_by	notes
+engine/NCreatureMode_CModeHoverBase.h	FABLE_RETAIL_CMODEHOVERBASE_HOVERANIM	delivered in runs/hover7/HEADERS (add-only; ppid 18 same)	008ebdd0	nested CHoverAnim: AnimToUse, AnimName, Looping + ctor
+engine/CAnimSet.h	IsLooping() const inline	requested	008ea9f0	FableWin ?IsLooping@CAnimSet@@QBE_NXZ; bit 1 of +0x51
+engine/CAnimateThing.h	IsMainAnimLooping() const inline; IsMainAnimFinished as CurrentAnim.MainAnimSet.IsFinished()	requested	008ea9f0	FableWin ?IsMainAnimLooping@ / ?IsMainAnimFinished@CAnimateThing@@QBE_NXZ; current inline forwards to 0x0070C0E0
+engine/CAIBrain.h	named bool at +0x05 (stopping flag)	requested	008fd010	name not searched to two sources yet

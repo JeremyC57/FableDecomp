@@ -1,0 +1,6 @@
+id	address	flag
+F-DEF66-1	007e7520,006e7bd0	binding ??_G/??_E at these selves makes the short ??_G copies (30/46 B) in 193/145 landed OUTOFLINE_DTOR rows read NEQ at a table address; Main rows' slot 0 stays BAD in vtgate2. Alternative: runs/stb7/ALT_SEVEN_ONLY/HAND_TABLE_CHANGES.tsv (8 lines, witness 00eea7c0). See RN66-1
+F-DEF66-2	0097d130,008c0020,008c0040	queue lines are stale: the landed selves already read ??_G...UAEPAXI
+F-DEF66-3	008ebe90	the row's DeleteData copy reads NEQ at 008ebdd0 at HEAD and after hover6 alike (not a regression; hover7 lands the genuine 008ebdd0 row)
+F-DEF66-4	007e7520	STANDIN_LEAF warning in stb7 is cosmetic; expected to clear when relabel.tsv is applied at the lander (inference)
+F-DEF66-5	008e3720	already landed by beh66_uJB; only an optional beh67 improvement remains

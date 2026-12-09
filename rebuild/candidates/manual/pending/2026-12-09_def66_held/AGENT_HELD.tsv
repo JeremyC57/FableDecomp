@@ -1,0 +1,4 @@
+address	symbol	reason	notes
+008ea9f0	UpdateHoverAnim (NCreatureMode::CModeHoverBase)	needs add-only opt-ins in CAnimSet.h / CAnimateThing.h / hover header, a per-instance CCountedPointer dtor inlining answer, and table deletes of the made-up CAnimQueue erase/push_back lines (witness 008ea9f0); no compile made	HELD_008ea9f0_notes.md
+008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	examined only: CAIBrain member at +0x05 is unnamed in engine/CAIBrain.h; landed self returns long on a row-local model	NOTES.md
+00698840	-	still held on T3 nf300 (not touched)	-

@@ -1,0 +1,2 @@
+id	question	options
+RN66-1	stb7 binds ??_G/??_E at 0x007E7520 and 0x006E7BD0, which makes the short inline ??_G copies in 193/145 landed OUTOFLINE_DTOR rows read NEQ at a table address. Keep the full TABLE_CHANGES (10 adds), or land the seven forwarders only?	A: land runs/stb7 as is; B: use runs/stb7/ALT_SEVEN_ONLY/HAND_TABLE_CHANGES.tsv (8 lines, witness 00eea7c0) and drop the two ??_G rows

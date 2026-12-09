@@ -42,6 +42,18 @@ public:
 #endif
     };
     class CHoverAnim;
+#ifdef FABLE_RETAIL_CMODEHOVERBASE_HOVERANIM
+    // DEF66 hover7: add-only, default-off opt-in: the definition of the nested CHoverAnim (Ego_r.pdb record, 12 bytes: AnimToUse +0, AnimName +4, Looping +8;
+    // FableWin.pdb ??0CHoverAnim@CModeHoverBase@NCreatureMode@@QAE@ABVCAnimationEntry@@ABVCCharString@@_N@Z, inline in retail). Rows that delete or build one
+    // (CCountedPointer<CHoverAnim>::DeleteData 0x008EBDD0, UpdateHoverAnim 0x008EA9F0) need it complete. The includer declares CAnimationEntry first. The parameter names are descriptive.
+    class CHoverAnim {                                                   // 12 bytes
+    public:
+        const CAnimationEntry* AnimToUse;                                // +0x00
+        CCharString            AnimName;                                 // +0x04
+        bool                   Looping;                                  // +0x08
+        CHoverAnim(const CAnimationEntry& anim, const CCharString& animName, bool looping) : AnimToUse(&anim), AnimName(animName), Looping(looping) { }
+    };
+#endif
 #ifdef FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES
     // DEF65 hover3: add-only, default-off opt-in. The two hover-state predicates std::find_if takes by value in GetMovementSpeed 0x008EA8A0 / GetBestHoverState
     // 0x008EA930 (Ego_r / FableWin ??$_Find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@...; retail's STLport

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008ebae0   LEAF_MISMATCH(??$__uninitialized_fill_n@PAUCHoverState@NCreatureMode@@IU12) PASS   __uninitialized_fill_n
+008ebdd0   LEAF_MISMATCH(?DeleteObject@SCountedNamedRecord_008ebdd0@@SIXPAU1@@Z) PASS   DeleteData
+
+WINS: 0
+EXIT 0

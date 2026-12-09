@@ -1,0 +1,4 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+008ebae0	24	DISP32	??0CCharString@@QAE@ABV0@@Z	0099ec30	other_witness	self	func	split_fixable	??0CCharString@@QAE@ABV0@@Z	leaf	-
+008ebdd0	11	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+008ebdd0	17	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-

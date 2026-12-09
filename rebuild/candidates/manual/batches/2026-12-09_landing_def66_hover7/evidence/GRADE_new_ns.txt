@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008ebae0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+008ebdd0   RELOCATION_MATCH PASS   DeleteData
+
+WINS: 2
+  008ebae0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCHoverState@CModeHoverBase@NCreatureMode@@IV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@IABV123@ABU__false_type@0@@Z
+  008ebdd0 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>::?DeleteData@?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@SIXPAX@Z
+EXIT 0

@@ -1,0 +1,8 @@
+# land_check post pk checks simulated on run hover7's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+008ebae0 leaf-line OK
+008ebae0 note gained NOADDR reach n ??0CHoverState@CModeHoverBase@NCreatureMode@@QAE@ABV012@@Z
+008ebae0 note gained NOADDR reach n ??$_Construct@VCHoverState@CModeHoverBase@NCreatureMode@@V123@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV123@@Z
+008ebdd0 leaf-line OK
+008ebdd0 note gained NOADDR reach n ??1CHoverAnim@CModeHoverBase@NCreatureMode@@QAE@XZ
+008ebdd0 note gained NOADDR reach n ??_GCHoverAnim@CModeHoverBase@NCreatureMode@@QAEPAXI@Z
+holds: 0
