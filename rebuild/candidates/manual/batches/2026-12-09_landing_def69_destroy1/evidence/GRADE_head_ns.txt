@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00519f50   RELOCATION_MATCH PASS   ~CRetailTree_erase004a9cb0
+0051ac70   RELOCATION_MATCH PASS   CMapDesc*>
+
+WINS: 2
+  00519f50 RELOCATION_MATCH CRetailTree_erase004a9cb0::??1CRetailTree_erase004a9cb0@
+  0051ac70 RELOCATION_MATCH std::??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z
+EXIT 0

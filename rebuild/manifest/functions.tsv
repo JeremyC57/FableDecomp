@@ -8704,7 +8704,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00519cd0	_M_range_insert<const CMapInfo*>	std::vector<CMapInfo>	unknown	undefined	0		0	yes	accepted									
 00519eb0	__destroy_aux	_global	__fastcall	CPixelFormat *	3	CPixelFormat *,CPixelFormat *,CPixelFormat *	1	yes	accepted									
 00519ef0	__destroy_aux<CNavigationAreaUpdate::CSwitchableBlockage*>	std	__fastcall	pair<unsigned_long,CSoundPair> *	4	pair<unsigned_long,class_CSoundPair> *,pair<unsigned_long,class_CSoundPair> *,pair<unsigned_long,class_CSoundPair> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00519f50	~CRetailTree_erase004a9cb0	CRetailTree_erase004a9cb0	unknown	undefined	0		0	yes	accepted									
+00519f50	_Destroy<CStaticMapGenerationVisibiilityInfo::CMapDesc>	std	unknown	undefined	0		0	yes	accepted									
 00519fa0	sort_heap<CThingBuilding **, CIsHouseLargerThan>	std	__fastcall	void	2	long *,long *	1	yes	accepted									
 00519ff0	__copy<CNavigationAreaUpdate::CSwitchableBlockage const *, CNavigationAreaUpdate::CSwitchableBlockage *, int>	std	__fastcall	CEngineTextureMorph *	4	CEngineTextureMorph *,CEngineTextureMorph *,CEngineTextureMorph *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0051a040	CSetAndArray_0051a040	CSetAndArray_0051a040	unknown	undefined	0		0	yes	review-medium									

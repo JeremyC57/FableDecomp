@@ -1,0 +1,9 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+00519f50 new:       4 EQ       7 NOADDR  head:       1 EQ       6 NOADDR       1 SELF 
+  GAINED 00519f50 ??$_Destroy@J@std@@YIXPAJ@Z
+  GAINED 00519f50 ??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ
+  GAINED 00519f50 ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+  GAINED 00519f50 ??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
+  GAINED 00519f50 ??_GCMapDesc@CStaticMapGenerationVisibiilityInfo@@QAEPAXI@Z
+0051ac70 new:       4 EQ       8 NOADDR  head:       4 EQ       8 NOADDR 
+  GAINED 0051ac70 ??$_Destroy@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z

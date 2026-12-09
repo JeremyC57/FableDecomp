@@ -1,0 +1,6 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00519f50	19	DISP32	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0	other_witness	self	func	agree_std	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	leaf	-
+00519f50	57	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+0051ac70	40	DISP32	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0	other_witness	self	func	agree_std	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	leaf	-
+0051ac70	49	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+0051ac70	92	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-

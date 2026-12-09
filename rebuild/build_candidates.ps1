@@ -150841,7 +150841,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00519f50'
-        Module = 'CRetailTree_erase004a9cb0'
+        Module = 'std'
         Source = '00/51/CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_00519f50.cpp'
         TestSource = '00/51/CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_00519f50_test.cpp'
         PassPattern = '00519f50_TEST PASS'

@@ -4362,7 +4362,7 @@ address	symbol	status	leaf_given
 00519b80	??4CRegion@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CRegion@
 00519cd0	??$_M_range_insert@PBVCMapInfo@@@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXPAVCMapInfo@@PBV2@1ABUforward_iterator_tag@1@@Z	RELOCATION_MATCH	??$_M_range_insert@
 00519eb0	??$__destroy_aux@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux
-00519f50	??1CRetailTree_erase004a9cb0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase004a9cb0@@QAE@XZ
+00519f50	??$_Destroy@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z	RELOCATION_MATCH	??$_Destroy@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z
 0051a040	??0CSetAndArray_0051a040@@QAE@XZ	RELOCATION_MATCH	??0CSetAndArray_0051a040
 0051a080	?CThingMapManager_scalar_deleting_destructor@@YIPAXPAUCThingMapManager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0051a110	??1CRegion@@QAE@XZ	RELOCATION_MATCH	??1CRegion

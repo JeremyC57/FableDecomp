@@ -133,7 +133,8 @@ void _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_erase(_Link_type 
     }
 }
 
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+// DEF69: __fastcall, the /Gr default of this TU (as __destroy_aux below): the pick-any copy is then retail's out-of-line _Destroy<CMapDesc> at 0x00519F50.
+template <class _Tp> inline void __fastcall _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 
 template <class _ForwardIterator>
 void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)

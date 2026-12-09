@@ -1,0 +1,7 @@
+# land_check post pk checks simulated on run destroy1's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00519f50 leaf-line OK
+00519f50 note gained NOADDR reach n ??$_Destroy@J@std@@YIXPAJ@Z
+00519f50 note gained NOADDR reach n ??_GCMapDesc@CStaticMapGenerationVisibiilityInfo@@QAEPAXI@Z
+0051ac70 leaf-line OK
+0051ac70 note gained NOADDR reach n ??$_Destroy@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z
+holds: 0

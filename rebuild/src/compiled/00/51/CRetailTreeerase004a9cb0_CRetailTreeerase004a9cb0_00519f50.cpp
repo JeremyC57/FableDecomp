@@ -1,18 +1,24 @@
-// CRetailTree_erase004a9cb0::~CRetailTree_erase004a9cb0() -- a byte-identical copy of the STLport set<long> tree destructor (clear() erases every node through _M_erase and re-links the header, then the base frees the header node)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00519F50, oracle length 66 bytes, thiscall plain `ret`, /O2.
-// Identity: not proven. The body is byte-identical to the set<long> tree destructor 0x004AC140 (and to ~CMapDesc 0x00517850); retail has
-//   no ICF, so this is another instance (another class whose only member is a set<long>, or an implicit ~set<long>), but nothing in retail
-//   calls or references it (no E8/E9 site, no data reference), so the owner is not identified (FLAGS: the made-up self stays, shared with
-//   the other unreferenced copy 0x004AC8A0 / 0x00519F50).
-// Binder port (run erase, 2026-12-08): the tree is now the shared STLport set<long> tree of stlport/fable_map.h, so the erase call binds
-//   std::_Rb_tree<long,...>::_M_erase 0x004A9CB0 by its STLport spelling (was the made-up ?Erase@CRetailTree_erase004a9cb0@@QAEXPAUnode@1@@Z).
-// Callees: std::_Rb_tree<long,...>::_M_erase 0x004A9CB0, free 0x00BFEA14.
+// std::_Destroy<CStaticMapGenerationVisibiilityInfo::CMapDesc>(CMapDesc* p) -- STLport 4.6 _construct.h `_Destroy(_Tp* __pointer) { __pointer->~_Tp(); }` for the world map's
+//   CMapDesc: the implicit destructor expanded in line (the set<long> tree clear()s through _M_erase and re-links its header, then the base frees the header node)
+// Leaf: ??$_Destroy@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00519F50, 66 bytes, plain `ret`, /O2; the pointer arrives in ecx (the /Gr TU's __fastcall).
+// Identity (DEF69, D-NFB17-3 / D-DEF64-7): was the made-up ??1CRetailTree_erase004a9cb0@@QAE@XZ ("a byte-identical copy of the set<long> tree destructor",
+//   owner unknown, nothing in retail calls it). The three destructor names with this body are taken (~_Rb_tree<long> 0x004AC140, ~set<long> 0x004AC8A0,
+//   ~CMapDesc 0x00517850) and retail folds no identical COMDATs, so the copy has another name. It sits in the world-map TU's block of
+//   CMapDesc / CSeaBodyDesc STLport helpers (0x00519EB0 __destroy_aux<CSeaBodyDesc*>, 0x0051AC70 __destroy_aux<CMapDesc*>, 0x0051C470 .. vector<CMapDesc>),
+//   whose landed selves are __fastcall (YI: the TU's default convention). __destroy_aux<CMapDesc*> calls _Destroy(&*first) per element and expands it in
+//   line; the out-of-line COMDAT of that _Destroy<CMapDesc> is then a fastcall function with exactly this body and no caller: the 0x004DD6F3 pattern
+//   (stlport/fable_containers.h FABLE_RETAIL_STLP_DESTROY_FASTCALL, NF398). FableWin.pdb carries exactly this symbol (0x01CE94E0, fastcall YIX): one PDB name set (noted).
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL         // the /Gr TU's _construct.h _Destroy as a __fastcall COMDAT
+#include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 
-struct CRetailTree_erase004a9cb0 : std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> > {
-    ~CRetailTree_erase004a9cb0();
+class CStaticMapGenerationVisibiilityInfo {
+public:
+    struct CMapDesc {                              // Ego_r.pdb: 16 bytes there (MSVC set); retail STLport set<long> is 12 bytes
+        std::set<long> VisibleMaps;                // +0x00
+    };
 };
 
-CRetailTree_erase004a9cb0::~CRetailTree_erase004a9cb0()
-{
-}
+template void __fastcall std::_Destroy<CStaticMapGenerationVisibiilityInfo::CMapDesc>(CStaticMapGenerationVisibiilityInfo::CMapDesc*);
