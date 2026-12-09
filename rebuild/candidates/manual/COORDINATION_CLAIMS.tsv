@@ -2147,3 +2147,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB17 naming (PRIORITY nfb17: longfind binders, ~CSoundSystem / ~CSoundEventManager, the set<long> dtor copies; brief BRIEF_NFB17.md)	naming	released	agent finished: longfind2 / setdtor / sndsys / less landed (23 rows); held in pending/2026-12-09_nfb17_held, leftovers PRIORITY nfb20 / nfb21
 2026-12-09	A	DEF62 naming (owner-free part of PRIORITY def62, then PRIORITY beh71; brief BRIEF_DEF62.md)	naming	claimed	agent DEF62 in wt_T1B2
 2026-12-09	A	NFB19b run bufdef (NFB19: 4 CSalSwBuffer definers onto SDK spellings + 8 binder ports; 4 table respells)	naming	done	agent NFB19 handed back run bufdef; coordinator lands it
+2026-12-09	A	NFB19c run queue (NFB19: 3 CCodaBufferQueue definers onto SDK spellings + 3 binder ports; one add-only opt-in)	naming	done	agent NFB19 handed back run queue; coordinator lands it
