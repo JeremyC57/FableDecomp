@@ -2309,3 +2309,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF71a run nymph (CTCNymph PickNewTargetPos parameter port, closes the GetValidPositions stand-in line)	naming	done	landing batches/2026-12-09_landing_def71_nymph
 2026-12-09	A	DEF71b run ctex (three CCountedPointer CTexture stand-in selves respelt onto the shared header)	naming	done	landing batches/2026-12-09_landing_def71_ctex
 2026-12-09	A	DEF71c run sbdir (scoreboard image cache dir callee respell in two rows, shared header opt-in)	naming	done	landing batches/2026-12-09_landing_def71_sbdir
+2026-12-09	A	NFB28a run oal23 (OpenAL 2D and 3D voice classes: factories, constructors, destructors, Is3D)	naming	done	landing batches/2026-12-09_landing_nfb28_oal23
