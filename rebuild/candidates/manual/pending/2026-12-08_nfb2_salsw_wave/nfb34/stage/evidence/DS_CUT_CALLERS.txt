@@ -1,0 +1,15 @@
+00c3ecb4 call 00c572f0
+00c3ed51 call 00c56d30
+00c56d33 call 00c572f0
+00c56d66 jmp 00c57310
+00c56d7f call 00c57140
+00c56e43 call 00c56d60
+00c57391 call 00c57140
+00c573c3 call 00c57310
+# NFB34 reading of the sites above (tools/callers.py on the 17 rows of DS_OUTPUT_CLASS_LEADS.tsv; raw E8 / E9 scan of the retail PE):
+# 00c3ecb4 and 00c3ed51 lie in landed row 0x00C3EC80 (self ?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z,
+#   next row 0x00C3EE10; T3 hold rename2): it constructs both DS outputs, so it joins the cut (18 rows).
+# 00c56d33 is in 0x00C56D30 (DsReverb ctor -> base ctor); 00c56d66 in 0x00C56D60 (DsReverb dtor -> base dtor, tail jump); 00c56e43 in 0x00C56E40;
+# 00c573c3 in 0x00C573C0; 00c56d7f in 0x00C56D70 and 00c57391 in 0x00C57380 (both -> CreateDSBuffer 0x00C57140).
+# No site in the 0x012B8ED4 rows (ctor 0x00C57780, dtor 0x00C577B0): that class does not derive from the DS output.
+# Rows with no E8 / E9 caller (vftable slots only): 00c56f70 00c57010 00c57040 00c57070 00c570d0 00c57110 00c56d50 00c57380 00c572c0 00c56d70.

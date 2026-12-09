@@ -1,0 +1,15 @@
+00/c5/COpenALVoice_UnqueueBuffer_00c57c90.cpp	D:	U:0
+00/c5/CAudioContext_IsExtensionPresent_00c561f0.cpp	D:	U:0
+00/c5/CVtable012b8ed4_IsChunkReady_00c57af0.cpp	D:	U:0
+00/c5/CAudioContext_LoadEntryPoints_00c55980.cpp	D:	U:0
+00/c5/CVtable012b8ed4_QueueChunk_00c57b60.cpp	D:	U:0
+00/c5/CAudioContext_InitialiseListener_00c568f0.cpp	D:	U:0
+00/c5/CAudioContext_SupportsEAX3_00c562f0.cpp	D:	U:0
+00/c4/CAudioBuffer_Destroy_00c4d9b0.cpp	D:	U:0
+00/c8/CAudioSource_ApplyHardware_00c880a0.cpp	D:0	U:
+00/c7/CAudioSource_Stop_00c72620.cpp	D:	U:0
+00/c7/CAudioContextEAX_DisableReverb_00c71820.cpp	D:	U:0
+00/c7/CAudioContextEAX_CAudioContextEAXdtor_00c71cf0.cpp	D:	U:0
+00/c7/CAudioSource_InitializeProperties_00c72af0.cpp	D:	U:0
+01/21/global_Unwind01216730_01216730.cpp	D:	U:0
+CENSUS_DONE 84

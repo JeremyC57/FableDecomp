@@ -1,0 +1,38 @@
+# NFB34 2026-12-09: DS output cut, ownership of the 17 rows + the caller 0x00C3EC80 (tools/ownchk.sh, worktree wt_BEH69 = main 1ba66c6999)
+00c572f0: clean
+00c57310: clean
+00c573c0: clean
+00c56f70: clean
+00c57010: clean
+00c57380: clean
+00c572c0: T3col23[nf404 ]
+00c57040: clean
+00c57070: clean
+00c570d0: clean
+00c57110: clean
+00c56d50: clean
+00c57140: clean
+00c56d30: T3col23[nf372 ]
+00c56d60: clean
+00c56e40: clean
+00c56d70: clean
+00c3ec80: T3col23[rename2 ]
+# the same addresses in the main checkout's UNMATCHED_ROWS.tsv / pending/2026-12-09_b_authoring / batches/*acctB* (grep -l, files of main, no git):
+00c572f0 unmatched=0 bpool=0 acctB=[]
+00c57310 unmatched=0 bpool=0 acctB=[]
+00c573c0 unmatched=0 bpool=0 acctB=[]
+00c56f70 unmatched=0 bpool=0 acctB=[]
+00c57010 unmatched=0 bpool=0 acctB=[]
+00c57380 unmatched=0 bpool=0 acctB=[]
+00c572c0 unmatched=0 bpool=0 acctB=[]
+00c57040 unmatched=0 bpool=0 acctB=[]
+00c57070 unmatched=0 bpool=0 acctB=[]
+00c570d0 unmatched=0 bpool=0 acctB=[]
+00c57110 unmatched=0 bpool=0 acctB=[]
+00c56d50 unmatched=0 bpool=0 acctB=[]
+00c57140 unmatched=0 bpool=0 acctB=[]
+00c56d30 unmatched=0 bpool=0 acctB=[]
+00c56d60 unmatched=0 bpool=0 acctB=[]
+00c56e40 unmatched=0 bpool=0 acctB=[]
+00c56d70 unmatched=0 bpool=0 acctB=[]
+00c3ec80 unmatched=0 bpool=0 acctB=[]

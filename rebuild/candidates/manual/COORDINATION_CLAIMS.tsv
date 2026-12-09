@@ -2375,3 +2375,5 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF76to4 run to4 (naming queue: CPersistTraitsSLONG TransferOut binders, part 4)	naming	done	landing batches/2026-12-09_landing_def76_to4
 2026-12-09	A	DEF76 naming (agent in wt_T1B2: the naming queue, continued; brief BRIEF_DEF76.md)	naming	released	finished: 6 runs / 33 rows landed; hand-back pending/2026-12-09_def76_held
 2026-12-09	A	DEF77 naming (agent in wt_T1B2: the naming queue, continued; brief BRIEF_DEF77.md)	naming	claimed	agent work, landed run by run
+2026-12-09	A	NFB34 naming (agent in wt_BEH69: the GameCODA output classes and the OpenAL leftovers; brief BRIEF_NFB34.md)	naming	released	finished: 5 runs / 8 rows landed; hand-back pending/2026-12-08_nfb2_salsw_wave/nfb34
+2026-12-09	A	NFB35 naming (agent in wt_BEH69: the DS output cut and the OpenAL leftovers; brief BRIEF_NFB35.md)	naming	claimed	agent work, landed run by run

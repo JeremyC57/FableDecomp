@@ -1,0 +1,7 @@
+address	state	why	resume
+runs rvb, rel, ip (4 rows: 0x00C71820, 0x00C71CF0; 0x00C72620; 0x00C72AF0)	closed, gated, handed back by message; not landed when I stopped (d70 and q2 are landed: batches 2026-12-09_landing_nfb34_d70 / _q2)	wait on the coordinator	runs/<run>/README.md, evidence/GATES.txt
+0x00C880A0	not started	229-line float-heavy row (CAudioSource::ApplyHardware; 55 relocations against the stand-in global); defines ?GetProcAddress@CAudioContext as a row-local inline and is the witness of ?SAL_EAX30_BufferProperties; context	stage/README.md section A
+DS output class cut: 0x00C572F0, 0x00C57310, 0x00C573C0, 0x00C56F70, 0x00C57010, 0x00C57380, 0x00C572C0, 0x00C57040, 0x00C57070, 0x00C570D0, 0x00C57110, 0x00C56D50, 0x00C57140, 0x00C56D30, 0x00C56D60, 0x00C56E40, 0x00C56D70 + caller 0x00C3EC80; vftables 0x012B8DF8, 0x012B8D98	pre-flight only (callers, ownership, SDK layout); no run dir	18 rows + new header engine/CSalOutputDs.h; waits on B's answer to RN-NFB33-4 for landing; three T3 holds (nf372, nf404, rename2); context	stage/README.md section B, stage/evidence/DS_CUT_*.txt
+0x00C4E1B0 class port (F-NFB28-4)	not started	context	nfb33/stage/README.md section B
+scope 3 of BRIEF_NFB26	not started	context	BRIEF_NFB26.md
+create / release / vftable unit	not mine (waits on B)	as the brief	nfb32/stage/README.md section A

@@ -267,3 +267,20 @@ Open: the DS output cut, 0x00C56D70 (D-NFB31-1), the 0x00C4E1B0 class (F-NFB28-4
 spelling outside the create unit (0x00C57B60, 0x00C57C90, 0x00C71820, 0x00C72620), the create / release unit (waits on B), scope 3 of
 BRIEF_NFB26. B's unmatched 0x00C72D00 calls 0x00C4DBE0-family members and must bind the CSalOpenAL spellings when authored (told to B).
 Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB34.md`.
+
+## NFB34 (2026-12-09)
+Five runs, 8 rows, landed: `batches/2026-12-09_landing_nfb34_{d70,q2,rvb,rel,ip}`. d70 respells the EAX buffer property-set datum
+(0x012BEEA0, ends D-NFB31-1); q2 / rvb / rel / ip port seven callers off the row-local `CAudioContext::GetProcAddress` stand-in onto
+engine/CSalOpenAL.h (one add-only macro, `FABLE_RETAIL_CSALOPENAL_SOURCESTOP_INLINE`). Hand-back in `nfb34/`.
+Rulings (coordinator): RN-NFB34-1 accepted (three rows beyond the brief's list, found by the compiled census). RN-NFB34-2: no. 0x00C3EC80
+is the target of T3 rename2, so it stays held (RN75-3); the successor resolves rename2 as its own run first, and the constructor run takes
+the caller only after that, else it leaves the stand-in constructor lines tabled. RN-NFB34-3 accepted (as RN-NFB33-3).
+RN-NFB33-4: B has not answered. The DS output cut touches no B row and no B file (a NEW header engine/CSalOutputDs.h that includes B's
+engine/CSalOutputKS.h unchanged), so the successor builds it; the coordinator checks at landing that B's branch has no file of that name.
+Pre-flight result: the cut is 18 rows; retail orders the CSalOutputDs members m_pDsBuffer +4, m_pDs +8, m_outputOffset +0xC,
+m_outputBufferSize +0x10, m_outputFrameSize +0x14 (differs from the SDK). Name-collision check needed against def76's display-manager
+respells (`??1CDisplayManager`, `??_7CDisplayManager` stand-ins in the cut).
+Open: 0x00C880A0 (last binder of the stand-in outside the create unit, D-NFB32-1), the DS output cut, 0x00C4E1B0, scope 3 of BRIEF_NFB26,
+the create / release unit (waits on B). Not clean: the eight rows keep stand-in classes and descriptive selves; relsym shows one undefined
+`?v00@CAudioContextBase_00c71cf0@@UAEXXZ` on 0x00C71CF0 at HEAD and after; stale comments in 0x00C57C90 / 0x00C72AF0 (D-NFB34-5).
+Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB35.md`.

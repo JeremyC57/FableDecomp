@@ -1,0 +1,27 @@
+# NFB34: bounded SDK compares, -v (tools/sdkcmp2.py, SDKOBJ = x/sdk Release objects), the layout-only lines: SDK displacement v retail displacement
+   layout: sdk call dword ptr [eax + 0x10]              retail call dword ptr [eax + 0x14]
+   layout: sdk mov eax, dword ptr [esi + 4]             retail mov eax, dword ptr [esi + 8]
+   layout: sdk mov dword ptr [esi + 4], 0               retail mov dword ptr [esi + 8], 0
+00c57010 ?Release@CSalOutputDs@@UAEXXZ SalOutputDs.obj sdk_len 36 retail_len 36 insns 14/14 structural_diffs 0 layout_only_diffs 3 relocs 1
+   layout: sdk mov eax, dword ptr [esi + 0x14]          retail mov eax, dword ptr [esi + 4]
+   layout: sdk mov eax, dword ptr [esi + 0x14]          retail mov eax, dword ptr [esi + 4]
+   layout: sdk mov dword ptr [esi + 0x14], 0            retail mov dword ptr [esi + 4], 0
+   layout: sdk mov dword ptr [esi + 0xc], 0             retail mov dword ptr [esi + 0x10], 0
+00c57040 ?ReleaseBuffer@CSalOutputDs@@UAEXXZ SalOutputDs.obj sdk_len 41 retail_len 41 insns 16/16 structural_diffs 0 layout_only_diffs 4 relocs 0
+   layout: sdk mov eax, dword ptr [esi + 0x14]          retail mov eax, dword ptr [esi + 4]
+   layout: sdk mov edx, dword ptr [esi + 8]             retail mov edx, dword ptr [esi + 0xc]
+   layout: sdk mov edx, dword ptr [esi + 0x10]          retail mov edx, dword ptr [esi + 0x14]
+   layout: sdk mov eax, dword ptr [esi + 0xc]           retail mov eax, dword ptr [esi + 0x10]
+   layout: sdk mov edx, dword ptr [esi + 0x10]          retail mov edx, dword ptr [esi + 0x14]
+00c57070 ?FrameIsReady@CSalOutputDs@@UAE_NXZ SalOutputDs.obj sdk_len 86 retail_len 86 insns 40/40 structural_diffs 0 layout_only_diffs 5 relocs 0
+   layout: sdk mov eax, dword ptr [ecx + 0x14]          retail mov eax, dword ptr [ecx + 4]
+   layout: sdk mov esi, dword ptr [ecx + 0x10]          retail mov esi, dword ptr [ecx + 0x14]
+   layout: sdk mov ecx, dword ptr [ecx + 8]             retail mov ecx, dword ptr [ecx + 0xc]
+00c570d0 ?FrameLock@CSalOutputDs@@UAEPAXXZ SalOutputDs.obj sdk_len 62 retail_len 62 insns 28/28 structural_diffs 0 layout_only_diffs 3 relocs 0
+   layout: sdk mov edx, dword ptr [esi + 0x10]          retail mov edx, dword ptr [esi + 0x14]
+   layout: sdk mov eax, dword ptr [esi + 0x14]          retail mov eax, dword ptr [esi + 4]
+   layout: sdk mov eax, dword ptr [esi + 8]             retail mov eax, dword ptr [esi + 0xc]
+   layout: sdk add eax, dword ptr [esi + 0x10]          retail add eax, dword ptr [esi + 0x14]
+   layout: sdk div dword ptr [esi + 0xc]                retail div dword ptr [esi + 0x10]
+   layout: sdk mov dword ptr [esi + 8], edx             retail mov dword ptr [esi + 0xc], edx
+00c57110 ?FrameUnlock@CSalOutputDs@@UAEXPAX@Z SalOutputDs.obj sdk_len 43 retail_len 43 insns 19/19 structural_diffs 0 layout_only_diffs 6 relocs 0

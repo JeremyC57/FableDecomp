@@ -1,0 +1,5 @@
+id	question	my default	state
+RN-NFB34-1	Runs q2 / rvb / ip port three rows the brief did not list (0x00C57AF0, 0x00C71CF0, 0x00C72AF0), found by the compiled census as binders of the same stand-in. Accept them in scope item 1, or drop them from the runs (q2 and rvb then shrink; ip goes)?	accept (same kind of port, same gates)	OPEN
+RN-NFB34-2	DS output cut: 0x00C3EC80 (T3 hold rename2) constructs both DS outputs. May the cut's ctor run take that row as a binder-only port (self unchanged, T3_PULL line for rename2), or does the caller wait for its own rename?	binder-only port in the ctor run	OPEN
+RN-NFB34-3	Run rel defines FABLE_RETAIL_CSALOPENAL_BUFFER_ERROR_API in a row that needs only its friend line (the class is 0x1B8 under it). Accept (as RN-NFB33-3), or ask for a separate friend-only macro?	accept	OPEN
+RN-NFB33-1..4, RN-NFB32-4 / -5 (carried)	as nfb33/AGENT_RULINGS_NEEDED.tsv	as there	OPEN as far as I know (no answer reached me)
