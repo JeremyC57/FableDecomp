@@ -4637,7 +4637,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ac780	ScalarDeletingDestructor_CPairCounted_004ac780	_unattributed	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted									
 004ac800	~COpinionReactionManager	COpinionReactionManager	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted									
 004ac860	insert	std::set	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted									
-004ac8a0	~CRetailTree_erase004a9cb0	CRetailTree_erase004a9cb0	unknown	undefined	0		0	yes	accepted									
+004ac8a0	~set	std::set<long, std::less<long>, std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
 004ac8f0	~_Rb_tree	std::_Rb_tree<CCharString,CCharString,std::_Identity<CCharString>,std::less<CCharString>,std::allocator<CCharString>>	__thiscall	void	1	std::_Rb_tree<CCharString,CCharString,std::_Identity<CCharString>,std::less<CCharString>,std::allocator<CCharString>> *	1	yes	accepted									
 004ac940	Std_Vector_Insert_Range_SmartPtr	_global	unknown	undefined	0		0	yes	accepted									
 004aca50	StdList_Dtor_004aca50	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CActiveFile_OnReadFinished_004aca50.cpp

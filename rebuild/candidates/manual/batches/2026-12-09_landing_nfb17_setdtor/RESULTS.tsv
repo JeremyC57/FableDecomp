@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004ac8a0	ACCEPT	??1CRetailTree_erase004a9cb0@@QAE@XZ	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	self respelt from the made-up stand-in (shared with 0x00519F50) to the implicit STLport ~set<long> (FableWin.pdb name; Ego_r world.obj emits it); strict LEAF_MISMATCH -> RELOCATION_MATCH

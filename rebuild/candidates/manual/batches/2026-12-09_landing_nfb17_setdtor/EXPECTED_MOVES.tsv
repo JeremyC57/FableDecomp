@@ -1,0 +1,3 @@
+address	from	to	why
+004ac8a0	standin	agree_pdb	self respelt from the made-up stand-in to the FableWin.pdb name ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ (one PDB set)
+00519f50	standin	agree_unverified	its made-up self ??1CRetailTree_erase004a9cb0@@QAE@XZ is no longer shared with 0x004AC8A0 (row itself unchanged, held)

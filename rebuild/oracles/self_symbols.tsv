@@ -2414,7 +2414,7 @@ address	symbol	status	leaf_given
 004ac780	??_GCPairCounted_004ac780@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CPairCounted_004ac780
 004ac800	??1COpinionReactionManager@@QAE@XZ	RELOCATION_MATCH	??1COpinionReactionManager@@QAE@XZ
 004ac860	?insert@?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@_N@2@ABVCCharString@@@Z	RELOCATION_MATCH	?insert@?$set@VCCharString@@
-004ac8a0	??1CRetailTree_erase004a9cb0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase004a9cb0@@QAE@XZ
+004ac8a0	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
 004ac8f0	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ
 004ac940	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@
 004aca50	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished

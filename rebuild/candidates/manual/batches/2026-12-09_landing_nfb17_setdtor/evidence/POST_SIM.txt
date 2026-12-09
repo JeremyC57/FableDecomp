@@ -1,0 +1,4 @@
+# land_check post pk checks simulated on run setdtor's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+004ac8a0 leaf-line OK
+004ac8a0 note gained NOADDR reach n ?DestroySetOfLong@@YAXPAV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z
+holds: 0

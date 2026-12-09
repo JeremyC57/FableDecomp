@@ -150759,7 +150759,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ac8a0'
-        Module = 'CRetailTree_erase004a9cb0'
+        Module = 'std::set<long, std::less<long>, std::allocator<long> >'
         Source = '00/4a/CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_004ac8a0.cpp'
         TestSource = '00/4a/CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_004ac8a0_test.cpp'
         PassPattern = '004ac8a0_TEST PASS'
