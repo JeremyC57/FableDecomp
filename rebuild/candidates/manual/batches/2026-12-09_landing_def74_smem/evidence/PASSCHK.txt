@@ -1,0 +1,4 @@
+0088fba0 OK
+0088fbb0 OK
+00a69830 OK
+passchk: 0 bad

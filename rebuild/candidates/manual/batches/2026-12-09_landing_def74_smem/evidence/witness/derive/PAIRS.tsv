@@ -1,0 +1,6 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0088fba0	5	dir32	?CountBetMoneyDown@CTCAIScratchpad@@2_NA	013bae24	other_witness	self	data	agree_pdb	?CountBetMoneyDown@CTCAIScratchpad@@2_NA	leaf	-
+0088fbb0	1	dir32	?CountBetMoneyDown@CTCAIScratchpad@@2_NA	013bae24	other_witness	self	data	agree_pdb	?CountBetMoneyDown@CTCAIScratchpad@@2_NA	leaf	-
+00a69830	33	DISP32	?SetAsMRU@CManagedTextureData@@QAEXXZ	009fc4a0	same_witness	other_spelling	func	split_unknown	?SetAsMRU@CResource_Methods@@QAEXXZ	leaf	-
+00a69830	48	DISP32	?IsStillLoading@CLoadRequest@@QAE_NXZ	009f9d50	same_witness	other_spelling	func	split_unknown	?fn_operator@@YI_NXZ	leaf	-
+00a69830	60	dir32	?ReuseBusyTextures@CTextureManager@@0_NA	013d28e8	other_witness	self	data	agree_pdb	?ReuseBusyTextures@CTextureManager@@0_NA	leaf	-

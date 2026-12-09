@@ -4139,7 +4139,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?CheckBusy@CTextureResource@@QAE_NXZ	009f9d50	00a69810
 ?IsStillLoading@CLoadRequest@@QAE_NXZ	009f9d50	00a69830
 ?SetAsMRU@CManagedTextureData@@QAEXXZ	009fc4a0	00a69830
-?g_bStealPendingTextures@@3_NA	013d28e8	00a69830
 ?FrameEnd@CPreallocTexturePool@@QAEXXZ	009fc150	00a698b0
 ??_7CManagedTextureData@@6B@	0129dc24	00a69980
 ?GetUnusedFrames@CManagedTextureData_Calls@@QBEKXZ	009fbf70	00a69ed0
@@ -37072,8 +37071,6 @@ _COS_45	013bad6c	0121ee10
 ?g_GlobalTargetingDistanceOffset@@3MA	013bae28	0088fbf0
 ?SetCombatAbility@CTCInterface30@@QAEXM_N@Z	00734210	0089aff0
 ?g_bettingAmount@@3HA	013bae20	0088fb80
-?g_countBetMoneyDown@@3EA	013bae24	0088fba0
-?g_countBetMoneyDown@@3_NA	013bae24	0088fbb0
 ?g_DebugDrawStealth@@3_NA	013b8a80	006aa2e0
 ?Hud_Disable@@YIXPAUCHud@@@Z	00438440	00892050
 ?Hud_Enable@@YIXPAUCHud@@@Z	004374d0	00892050

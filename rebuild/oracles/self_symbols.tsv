@@ -19608,7 +19608,7 @@ address	symbol	status	leaf_given
 00a69730	?GetPoolIndex@CTextureManager@@AAEJK@Z	MATCH	?GetPoolIndex@CTextureManager@@AAEJK@Z
 00a697a0	?CreateTexture@CManagedTextureData@@QAE_NKKJABVCPixelFormat@@@Z	RELOCATION_MATCH	CreateTexture
 00a69810	?IsBusy@CManagedTextureData@@QAE_NXZ	RELOCATION_MATCH	IsBusy
-00a69830	?Allocate@CPreallocTexturePool@@QAEPAVCManagedTextureData@@XZ	RELOCATION_MATCH	Allocate
+00a69830	?Allocate@CPreallocTexturePool@@QAEPAVCManagedTextureData@@XZ	RELOCATION_MATCH	?Allocate@CPreallocTexturePool@@QAEPAVCManagedTextureData@@XZ
 00a698b0	?FrameEnd@CTextureManager@@QAEXXZ	RELOCATION_MATCH	FrameEnd
 00a69980	??0CManagedTextureData@@QAE@XZ	RELOCATION_MATCH	??0CManagedTextureData@
 00a69e60	?Sizeof@CManagedTexture@@QBEKXZ	MATCH	?Sizeof@CManagedTexture@@QBEKXZ

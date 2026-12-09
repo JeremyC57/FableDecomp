@@ -1,0 +1,15 @@
+# ?CountBetMoneyDown@CTCAIScratchpad@@2_NA
+  Ego_r.publics.txt:   5426920 | S_PUB32 [size = 56] `?CountBetMoneyDown@CTCAIScratchpad@@2_NA`
+  FableWin.publics.txt:   12726600 | S_PUB32 [size = 56] `?CountBetMoneyDown@CTCAIScratchpad@@2_NA`
+  egod_carved_names.tsv: ?CountBetMoneyDown@CTCAIScratchpad@@2_NA	PUB32	1
+  sets: 3
+# ?ReuseBusyTextures@CTextureManager@@0_NA
+  Ego_r.publics.txt:   13542632 | S_PUB32 [size = 56] `?ReuseBusyTextures@CTextureManager@@0_NA`
+  FableWin.publics.txt:   39620348 | S_PUB32 [size = 56] `?ReuseBusyTextures@CTextureManager@@0_NA`
+  egod_carved_names.tsv: ?ReuseBusyTextures@CTextureManager@@0_NA	PUB32	1
+  sets: 3
+# ?GetReuseBusyTextures@CTextureManager@@SI_NXZ
+  Ego_r.publics.txt: -
+  FableWin.publics.txt:   39620288 | S_PUB32 [size = 60] `?GetReuseBusyTextures@CTextureManager@@SI_NXZ`
+  egod_carved_names.tsv: -
+  sets: 1

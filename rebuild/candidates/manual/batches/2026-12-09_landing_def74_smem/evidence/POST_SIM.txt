@@ -1,0 +1,6 @@
+# land_check post pk checks simulated on run smem's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0088fba0 leaf-line OK
+0088fbb0 leaf-line OK
+00a69830 leaf-line OK
+00a69830 note gained NOADDR reach n ?GetReuseBusyTextures@CTextureManager@@SI_NXZ
+holds: 0

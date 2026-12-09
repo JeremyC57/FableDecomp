@@ -34,7 +34,8 @@ class CManagedTextureData : public CResourceNode { public:
     void SetAsMRU();                                        // 0x009FC4A0 (CResource::SetAsMRU)
 };
 
-extern bool g_bStealPendingTextures;                        // 0x013D28E8
+#define FABLE_RETAIL_CTEXTUREMANAGER_REUSEBUSY
+#include "engine/CTextureManager.h"                      // private static bool ReuseBusyTextures 0x013D28E8 (?ReuseBusyTextures@CTextureManager@@0_NA, both PDBs) behind the FableWin.pdb static inline GetReuseBusyTextures()
 
 struct CPreallocTexturePool {
     void*          vfptr;                                   // +0x00
@@ -54,7 +55,7 @@ CManagedTextureData* CPreallocTexturePool::Allocate()
             tex->SetAsMRU();
             if (tex->m_bLoadPending) {
                 tex->m_bLoadPending = tex->m_pLoadRequest->IsStillLoading();
-                if (tex->m_bLoadPending && !g_bStealPendingTextures)
+                if (tex->m_bLoadPending && !CTextureManager::GetReuseBusyTextures())
                     continue;
             }
             if (!tex->m_bReleasing) {

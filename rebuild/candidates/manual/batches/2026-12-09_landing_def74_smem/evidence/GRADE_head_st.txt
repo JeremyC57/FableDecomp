@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0088fba0   RELOCATION_MATCH PASS   SetCountBetMoneyDown
+0088fbb0   RELOCATION_MATCH PASS   GetCountBetMoneyDown
+00a69830   WARN SHARED_HEADER_AVAILABLE CManagedTextureData (engine/CManagedTextureData.h)
+00a69830   WARN SHARED_HEADER_AVAILABLE CPreallocTexturePool (engine/CPreallocTexturePool.h)
+00a69830   HEADER_POLICY    -      Allocate
+
+WINS: 2
+  0088fba0 RELOCATION_MATCH CGameScriptInterface::?SetCountBetMoneyDown@CGameScriptInterface@@UAEX_N@Z
+  0088fbb0 RELOCATION_MATCH CGameScriptInterface::?GetCountBetMoneyDown@CGameScriptInterface@@UAE_NXZ
+EXIT 0

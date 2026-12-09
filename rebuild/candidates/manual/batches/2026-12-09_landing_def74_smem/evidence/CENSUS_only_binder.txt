@@ -1,0 +1,10 @@
+worktree	g_countBetMoneyDown	code: 2	comment-only: 0
+    code  src/compiled/00/88/CGameScriptInterface_GetCountBetMoneyDown_0088fbb0.cpp  [run row]
+    code  src/compiled/00/88/CGameScriptInterface_SetCountBetMoneyDown_0088fba0.cpp  [run row]
+worktree	g_bStealPendingTextures	code: 1	comment-only: 0
+    code  src/compiled/00/a6/CPreallocTexturePool_Allocate_00a69830.cpp  [run row]
+main	g_countBetMoneyDown	code: 2	comment-only: 0
+    code  src/compiled/00/88/CGameScriptInterface_GetCountBetMoneyDown_0088fbb0.cpp  [run row]
+    code  src/compiled/00/88/CGameScriptInterface_SetCountBetMoneyDown_0088fba0.cpp  [run row]
+main	g_bStealPendingTextures	code: 1	comment-only: 0
+    code  src/compiled/00/a6/CPreallocTexturePool_Allocate_00a69830.cpp  [run row]

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?g_countBetMoneyDown@@3EA	013bae24	0088fba0	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside this run names it; row 0x0088FBA0 now binds ?CountBetMoneyDown@CTCAIScratchpad@@2_NA, already in the table (witness 007e5570)
+delete	?g_countBetMoneyDown@@3_NA	013bae24	0088fbb0	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside this run names it; row 0x0088FBB0 now binds ?CountBetMoneyDown@CTCAIScratchpad@@2_NA, already in the table (witness 007e5570)
+delete	?g_bStealPendingTextures@@3_NA	013d28e8	00a69830	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside this run names it; row 0x00A69830 now binds ?ReuseBusyTextures@CTextureManager@@0_NA, already in the table (witness 00b53f60)

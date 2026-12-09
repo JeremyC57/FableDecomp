@@ -1,0 +1,8 @@
+0088fba0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+0088fbb0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00a69830 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+013bae24 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+013d28e8 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+0088fba0 Bclaim=0 Bbatch=0 srcB=0
+0088fbb0 Bclaim=0 Bbatch=0 srcB=0
+00a69830 Bclaim=0 Bbatch=0 srcB=0

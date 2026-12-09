@@ -9975,6 +9975,7 @@ address	set	witnessed_by_other_row	symbol
 0143e684	egod	y	?_GetReadingString@@3P6GIPAUHIMC__@@IPAGPAH2PAI@ZA
 0143e8e4	egod	y	?NullCoord@CScriptThing@@1VC3DVector@@A
 0143e8e8	egod	y	?NullCoord@CScriptThing@@1VC3DVector@@A
+0143e90c	egod	y	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A
 0143e91c	egod	y	?GlobalConsoleCutsceneName@@3VCCharString@@A
 0143e928	egod	y	?NPCAttitudes@@3PAJA
 0143e934	egod	y	?NPCAttitudeStrings@@3PAVCCharString@@A
