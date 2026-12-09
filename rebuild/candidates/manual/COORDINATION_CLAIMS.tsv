@@ -2274,3 +2274,4 @@ date	account	item	kind	status	note
 2026-12-09	B	0x007C5110	author	done	B13B: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13b1)
 2026-12-09	B	0x00507070	author	released	B13B: held for object mode (compile_order; UNMATCHED status)
 2026-12-09	B	0x00D886B0	author	done	B13A: landed RELOCATION_MATCH /d2inlT23 after A cleared the CQ_* opt-in (batches/2026-12-09_landing_acctB_b13a1b)
+2026-12-09	A	DEF69b run crime3 (four A rows of the CCrimeSet / stop-time set family onto stlport/fable_map.h and engine/CGameTimeManager.h)	naming	done	landing batches/2026-12-09_landing_def69_crime3
