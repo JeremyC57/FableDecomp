@@ -1,0 +1,5 @@
+id	address	debt
+D-NFB25-1	00c596a0	run salvoice defines ??0CSalVoice through FABLE_RETAIL_CSALVOICE_OUTOFLINE_CTOR although the member is implicit in retail; retire with unit U1 (R-NFB25-3: thin rows of the 0x00C59BA0 TU)
+D-NFB25-2	00c33100 00c3dde0	run delobj: the thin row takes ??3CCodaObjectBase from the TU of 0x00C3DDE0, a row with stand-in listener spellings (F-NFB24-7); its object carries that TU other COMDATs (NOADDR ??2CCodaObjectBase, ??0CListenerState, ??_GCListenerState). Regrade 0x00C33100 when the listener cut changes 0x00C3DDE0
+D-NFB25-3	01214f40..01216290	funclet parents that spell the new-cleanup callee 0x00C33100 as the global ??3@YAXPAX@Z (bound to 0x00BFE9BC) or a row-local stand-in were not surveyed (only the two objctor factories were read); each binds once its class sits on CCodaObjectBase
+D-NFB22-1 D-NFB24-1 D-NFB24-2 D-NFB23-2 D-NFB23-3	(status)	unchanged (nfb24/AGENT_DEBT.tsv)

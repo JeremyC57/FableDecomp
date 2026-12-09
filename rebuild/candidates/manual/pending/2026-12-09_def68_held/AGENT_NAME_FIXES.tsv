@@ -1,0 +1,4 @@
+address	landed	proposed	evidence
+01213a0b,01213a13,01213a1e,01213a29	??1CEventScript@@QAE@XZ (funclet selves)	??1CEventScript@@UAE@XZ	the parent 0x00C2CC60 self is UAE since nfb12_pkdtor; read in self_symbols at c569c2478e; not regraded as a respell
+00c2c8f0	?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z (self) v ?HandleEvent@CEventScript@@QAEXPAUCEvent@@@Z (binder from 00c2cc60)	one spelling (the CEventScript member is the better-supported one: the row 0x00C2CC60 calls it on this)	evdtor witness PAIRS.tsv; candidate only, not researched
+00812790	?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z and ?find@CMemberMap@@QAEPAUCMemberNode@@AB_K@Z (binders)	the STLport _M_find self	tagger witness PAIRS.tsv; reloc_bindings lines 2543 / 2544 at c569c2478e

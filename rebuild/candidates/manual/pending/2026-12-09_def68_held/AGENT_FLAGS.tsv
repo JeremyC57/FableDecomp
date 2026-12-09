@@ -1,0 +1,10 @@
+id	address	flag
+F-DEF68-1	00c2cc60	run evdtor: strict stays HEADER_POLICY with one warning fewer than HEAD (not text-identical, R-NFB11-3); vtgate2 BAD identical at HEAD (row-local vftable names not found)
+F-DEF68-2	01213a0b,01213a13,01213a1e,01213a29	the funclet selves read ??1CEventScript@@QAE@XZ in self_symbols while the parent 0x00C2CC60 is UAE (as at HEAD; not changed)
+F-DEF68-3	00c2cc60	its object carries ??1CEventContainer@@QAE@XZ (row-local model) while the landed self of 0x00C2D030 is ??1CEventContainer@@UAE@XZ; pk reads it NOADDR; as at HEAD
+F-DEF68-4	009d85f0,009d88b0,00900744,009007dd,00900841,009008a5	the derive proposes ??_E alias slot lines beside ??_G selves (mtdb, maze3, ora evidence/witness/derive); none taken
+F-DEF68-5	0090082b,0090088f,009007c7	run maze3: 9 NF532-4 postsim holds, identity shown by SYMEQ against the landed Alloc objects
+F-DEF68-6	00902392,00902db9,0090236e	run ora: vtgate2 BAD at HEAD and new, one inherited line (??_7CAIStateGroup_MeleeCombatNearbyBase@@6B@ retail vftable ambiguous 0128b954,01449880)
+F-DEF68-7	009d8630,009d85f0,0090082b,0090088f,009007c7	thin rows: the unchanged behaviour tests model the old stand-in classes; their PASS is not coverage of the thin rows
+F-DEF68-8	0091cdc0	the source and test FILE names keep the stand-in class CAIStateGroupMinionReactToNoiseMethods (relabel does not rename files)
+F-DEF68-9	00c26240	run sbuf: the rewritten test keeps the catalog pass string FILTEROFGROUP_OP_OK; a neutral string needs a catalog PassPattern change

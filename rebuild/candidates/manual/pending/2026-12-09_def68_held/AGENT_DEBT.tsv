@@ -1,0 +1,11 @@
+address	debt
+00c2cc60	full port onto libpk/CEventScript.h (clears the last strict warning; respells the five ??_7 lines the row witnesses and needs a HandleEvent member in that header)
+00c19250	the line ??1PKCTRRedblackTree@@QAE@XZ (now witness 00c46860) is deleted when 0x00C46860 is ported (R-NFB16-2)
+0093d720	the binder call to 0x008FCFF0 still spells the made-up ?PeekWorldMap@CAIStateGroupBase@@QAEPAVCWorldMap@@XZ (T3 nf290 stays); the row is still on a row-local model (strict HEADER_POLICY)
+0093d720	engine/CAIStateGroup_MeleeCombatNearbyBase.h: after run ora no landed source uses the public (default) arm of the R1_DECLS OnReadyToAttack declaration; it can be folded
+008138e0	row still on a row-local model; the member map find is reached through a const_cast to keep its landed non-const binder spelling (?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z 00812790); port onto engine/CTCCreatureGroupTag.h / the STLport map
+00934100,00934120	still declare CTCCreatureGroupTag row-locally (strict HEADER_POLICY)
+009d8710	stays split_fixable: the made-up global-namespace CreateMicroThread line of witness 00a44740 (DEF67 debt, unchanged)
+0093c4e0,0094feb0	IsStopping binders (DEF67 debt, unchanged; T3 nf295)
+00639590,0065c146,0065c2d0,0065ce56	scope 3 not started
+0055fc90,0070a570,00519f50	scope 4 not started

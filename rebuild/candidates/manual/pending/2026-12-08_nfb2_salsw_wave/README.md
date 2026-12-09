@@ -158,3 +158,20 @@ Rulings (coordinator, 2026-12-09):
   line) with its calls-only port, and at that landing the nf370 line is narrowed to 0x00C3F600.
 - Open debts: F-NFB24-7 (stale `??_7CMorphAction_00c3dde0@@6B@` line; listener-class respell cut), F-NFB24-10 (0x00C33100 is the out-of-line
   `??3CCodaObjectBase@@SAXPAX@Z` copy; respell with a table line), F-NFB24-1 / -9 (declaration-only leftovers in four stand-in rows).
+
+## NFB25 (2026-12-09, finished): salvoice and delobj landed; units U1 / U2 still held
+Hand-back in `nfb25/` (stage/README.md is the step list for U1 and U2; evidence/IDENT_00c3f600_00c3f760.txt). Landed:
+`batches/2026-12-09_landing_nfb25_{salvoice,delobj}`. Not started: U1 (Release pair, both destructors, `??0CSalBaseVoice`, eight binder
+ports) and U2 (the Sw ctors).
+
+Rulings (coordinator, 2026-12-09):
+- **R-NFB25-1:** 0x00C3F450 is `?IsCreated@CSalVoice@@UBE_NXZ` (slot 6 of vftable 0x012B8F78); corrects the class of R-NFB18-1's name.
+- **R-NFB25-2:** a T3-held row takes no port, calls-only or not, until its identity is settled with evidence.
+- **R-NFB25-3:** when 0x00C59BA0 is respelt, 0x00C596A0 / 0x00C3E4B0 / 0x00C596C0 become thin rows of it and
+  `FABLE_RETAIL_CSALVOICE_OUTOFLINE_CTOR` is retired.
+- **R-NFB25-4:** (a) T3 nf370 (0x00C3F600) and nf334 (0x00C3F760) are released for the U2 cut on the IDENT evidence: 0x00C3F600 is the
+  byte-identical SDK `??0CSalSwVoice` COMDAT; 0x00C3F760 stores vftable 0x012B5D70 whose slot 1 is the landed `?Create@CSalSw2DVoice`. The U2
+  run carries both T3_PULL lines. (b) Basis: 0x00C3F600 `one-source:gamecoda-sdk`; the EH-framed 0x00C3F760 / 0x00C555E0 take
+  `slot-position (SDK 2.10 fork; body differs)` with a note that the class comes from the vftable they store.
+- Landing notes: an open agent claim that names a row address makes land_check hold the row (claims are now written without addresses);
+  CATALOG_CHANGES flags are applied after the pre step, before the land step (a flag set earlier reads as a stale payload).
