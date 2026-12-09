@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008ea3f0   RELOCATION_MATCH PASS   IsPosInArea
+008ebb50   RELOCATION_MATCH PASS   __find_if
+008ebc90   RELOCATION_MATCH PASS   __find_if
+
+WINS: 3
+  008ea3f0 RELOCATION_MATCH NCreatureMode::CModeHoverBase::CRadialArea::?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z
+  008ebb50 RELOCATION_MATCH std::??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForMovementType@23@ABUrandom_access_iterator_tag@0@@Z
+  008ebc90 RELOCATION_MATCH std::??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForVelocity@23@ABUrandom_access_iterator_tag@0@@Z

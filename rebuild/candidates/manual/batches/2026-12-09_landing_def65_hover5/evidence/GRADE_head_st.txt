@@ -1,0 +1,10 @@
+addr       parity           behav  name
+008eacb0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008eacb0   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008eacb0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008eacb0   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+008eacb0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008eacb0   HEADER_POLICY    -      OnActivate
+
+WINS: 0
+EXIT 0

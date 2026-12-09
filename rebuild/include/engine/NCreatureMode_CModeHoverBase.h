@@ -23,6 +23,9 @@ public:
         float ThetaLow;                                                  // +0x00
         float ThetaHigh;                                                 // +0x04
         float RadHigh;                                                   // +0x08
+#ifdef FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_CTORS
+        CRadialArea(float thetaLow, float thetaHigh) : ThetaLow(thetaLow), ThetaHigh(thetaHigh), RadHigh(100.0f) { }   // DEF65 hover5: inlined in OnActivate 0x008EACB0
+#endif
 #ifdef FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES
         bool IsPosInArea(const C2DVector& pos, bool checkRadius) const;  // 0x008EA3F0
 #endif
@@ -33,6 +36,10 @@ public:
         CRadialArea   Area;                                              // +0x04
         EMovementType MovementType;                                      // +0x10
         float         MovementSpeed;                                     // +0x14
+#ifdef FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_CTORS
+        CHoverState(const CCharString& animName, const CRadialArea& area, EMovementType movementType)                  // DEF65 hover5: inlined in OnActivate 0x008EACB0
+            : AnimName(animName), Area(area), MovementType(movementType), MovementSpeed(0.0f) { }
+#endif
     };
     class CHoverAnim;
 #ifdef FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES
@@ -91,4 +98,6 @@ FABLE_STATIC_ASSERT_AT(57, sizeof(CModeHoverBase) == 0x40);
 // DEF65 hover3: the two asserts are pinned (FABLE_STATIC_ASSERT_AT 56 / 57). The comment lines DEF63 joined above stay joined: wrapping them changes
 //   clang -E -P's blank-line output for four includers (the ppid proof), though no token. New add-only, default-off opt-ins, described at their blocks:
 //   FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES and FABLE_RETAIL_CMODEHOVERBASE_INITIALISEMOVEMENTSPEEDS.
+// DEF65 hover5: add-only, default-off opt-in FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_CTORS: the inline CRadialArea(float, float) and CHoverState(name, area, type)
+//   constructors OnActivate 0x008EACB0 builds its push_back temporaries with (parameter and argument names descriptive).
 #endif

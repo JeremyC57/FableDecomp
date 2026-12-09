@@ -1,0 +1,5 @@
+# land_check post pk checks simulated on run hover5's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+008eacb0 leaf-line OK
+008eacb0 note gained NOADDR reach n ??0CAnimFrameInfo@@QAE@XZ
+008eacb0 debt reach-only NEQ also in HEAD 005b33f4
+holds: 0

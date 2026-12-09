@@ -1,0 +1,10 @@
+# superset check (DEF65): the nine hover3 / hover4 rows, clang -E -P with runs/hover3/HEADERS v runs/hover5/HEADERS overlaid on the worktree include tree
+same 00743e20.cpp dc5d0bc6b0de dc5d0bc6b0de lines=1841
+same 007440d0.cpp 2dbbba44a878 2dbbba44a878 lines=1843
+same 00744250.cpp 1d77facdf9db 1d77facdf9db lines=1844
+same 008ea500.cpp d9769482b051 d9769482b051 lines=2517
+same 008ea8a0.cpp 05d1c264c5e9 05d1c264c5e9 lines=2182
+same 008ea930.cpp 665bd33c57e5 665bd33c57e5 lines=2182
+same 008ea3f0.cpp c1d2fa123a60 c1d2fa123a60 lines=2143
+same 008ebb50.cpp d66897784ef1 d66897784ef1 lines=2215
+same 008ebc90.cpp a11cae81e759 a11cae81e759 lines=2215

@@ -1,0 +1,3 @@
+id	question	evidence
+RN65-1	Coordinator: land hover4's two __find_if rows (0x008EBB50 / 0x008EBC90) with the strict LEAF_MISMATCH (non-strict PASS), change their leaf_given to the full symbol, or pull the two rows and land only 0x008EA3F0? (tried on a copy: the full `// Leaf:` line gives strict PASS)	FLAGS F-DEF65-4; runs/hover4/evidence/GRADE_new_st.txt
+RN65-2	Coordinator: add the HP26 slot lines for the ScriptedThingBase / MovieBase vftables now, or after the seven selves at 0x007E72E0..0x007E7480 are re-ported onto the class (NAME_FIXES.tsv)?	FLAGS F-DEF65-1 / -2

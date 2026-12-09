@@ -1,0 +1,7 @@
+# leaf ??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForMovementType@23@ABUrandom_access_iterator_tag@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Dot@C2DVector@@QBEMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetMagnitude@C2DVector@@QBEMXZ
+EQ	EQ	008ea3f0	a,b	strong	230	230	y	y	?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??RCIsValidHoverStateForMovementType@CModeHoverBase@NCreatureMode@@QBE_NABVCHoverState@12@@Z

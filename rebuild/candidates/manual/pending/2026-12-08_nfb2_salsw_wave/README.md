@@ -116,3 +116,24 @@ selves (dtor, ??_G, Create, Release, PlayQueue, Update, SetPlayBuffer, InitParam
 level; it is the last emitter of the stand-ins g_mixRing / g_monoRing. Not started: the rest of steps 04-06, 0x00C5ACB0, the g_OpenAL family, slot 19.
 Flags: F-NFB22-1 seven rows still declare an unused `extern g_mixRing`; F-NFB22-2 0x00C5C290 fits `?InitPlay@CSalSw2DVoice@@MAEXXZ` (waits on
 the 0x00C5CE00 cut); F-NFB22-3 0x00C3C4A0 still has four spellings.
+
+### R-NFB23-1 (coordinator, 2026-12-09): same instruction sequence keeps the SDK basis
+A body with the SDK's exact instruction sequence whose length differs only by disp8 v disp32 encodings and padding (Mix 0x00C5B0F0, 116 v 119
+bytes; CalcParams 0x00C5ACB0, 653 v 662; later InitParams 0x00C5BD00, 200 v 203) keeps `one-source:gamecoda-sdk`. The note must say so.
+`slot-position (SDK 2.10 fork; body differs)` is for a body whose instructions differ (R-NFB18-1, R-NFB22-1).
+
+### R-NFB23-2 (coordinator, 2026-12-09): accepted
+A run may carry a descriptive_names line for an address that is not one of its rows when the run leaves that address with one bound name
+(0x00C5ACB0 CalcParams, nfb23_swleaf). The line is per address, not per row.
+
+### NFB23 (2026-12-09): steps 04-05 partly done; the ctor unit still held
+Landed: `batches/2026-12-09_landing_nfb23_{swleaf,bvleaf,bufsz,create}` (13 rows plus a calls-only port of the held ctor). Resume point:
+`nfb23/stage/README.md`, then `nfb23/AGENT_NOTES.md`; slot state in `nfb23/evidence/SLOT_STATE_after_nfb23.tsv` (33 of 50 slot targets named).
+Held: ctor 0x00C5B1A0 (closure in `nfb23/AGENT_HELD.tsv`). Still open at the two base vtables: ??_G 0x00C3F5A0 / 0x00C3F470, Create 0x00C5A1D0 /
+0x00C596E0, Release 0x00C5A1F0 / 0x00C59710, InitParams 0x00C5BD00, the destructors 0x00C3F490 / 0x00C3F3D0, plus 0x00C59BA0, 0x00C6B9A0 and
+binders 0x00C3F600 / 0x00C3F760 / 0x00C555E0.
+Not started: the InitParams cut (0x00C5BD00 with 0x00C551D0 / 0x00C5C2D0), the Create pair (with 0x00C556E0 / 0x00C5C1B0 / 0x00C72930), InitQueue
+0x00C59BC0 (F-NFB23-1; cut 00c59bc0 / 00c5b250 / 00c72fe0), F-NFB22-3, six F-NFB22-1 rows, 0x00C5ACB0's own re-author, the g_OpenAL family, slot 19.
+0x00C72600 (the other caller of 0x00C59BA0) is not a landed row in any batch and is named in B's notes
+(`batches/2026-12-08_landing_acctB_b12b16/NOTES_00c724f0.md`): A does not port it; a unit that needs it stays held and goes to RULINGS_NEEDED.
+B's 0x00C5B7C0 / 0x00C724F0 / 0x00C71E10 / 0x00C71E90 regraded read-only with all four runs stacked: unchanged.

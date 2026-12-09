@@ -9712,7 +9712,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12021	land1120nf165	00c5a1f0	?Release@CSalSwBaseVoice@@UAEXXZ	open	?Stop@CSoftwareVoice@@UAEXXZ || ?Stop@CVtable_012b5c60@@UAEXXZ
 12022	land1120nf165	00c3f490	??1CSalSwBaseVoice@@UAE@XZ	open	??1CTreeNodeBase_00c55130@@QAE@XZ || ??1CVtable_012b5c60
 12023	land1120nf165	00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	closed	
-12024	land1120nf165	00c5c290	?InitPlay@CSalSw2DVoice@@MAEXXZ	open	?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ
+12024	land1120nf165	00c5c290	?InitPlay@CSalSw2DVoice@@MAEXXZ	closed	
 12029	land1120nf166	004164e0	?ForceRender@CMainGameComponent@@IAEXJ@Z	closed	
 12030	land1120nf166	00417001	?Render@CMainGameComponent@@MAEXXZ	closed	
 12031	land1120nf166	006bb390	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z	closed	

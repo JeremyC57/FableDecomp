@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008ea3f0   RELOCATION_MATCH PASS   IsPosInArea
+008ebb50   LEAF_MISMATCH(??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VC) PASS   __find_if
+008ebc90   LEAF_MISMATCH(??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VC) PASS   __find_if
+
+WINS: 1
+  008ea3f0 RELOCATION_MATCH NCreatureMode::CModeHoverBase::CRadialArea::?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z
+EXIT 0

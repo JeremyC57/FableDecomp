@@ -2243,7 +2243,6 @@ T3	standin	CAtmosOwner_00c14820	1	1		00c14820
 T3	standin	CAtmosOwner_00c14930	1	1		00c14930
 T3	standin	CAtmosOwner_00c1e570	1	1		00c1e570
 T3	standin	CAudioBank_00caabe0	1	1		01216ea0
-T3	standin	CAudioDevice_00c5c290	1	1		00c5c290
 T3	standin	CAudioDevice_00cadc10	1	1		01217160
 T3	standin	CAudioListener_00c11150	1	1		00c11150
 T3	standin	CAudioObject_00c0aa10	1	1		00c0aa10
@@ -3974,7 +3973,6 @@ T3	-	CAnimationEntry	2	5	engine/CAnimationEntry.h	013b8c1c 013b8c28
 T3	-	CAudioBuffer	2	6		00c4d9b0 00c4dc40
 T3	-	CAudioDevice_00c3e760	2	3		00c3e760 00c3e890
 T3	-	CAudioParamBlock	2	6		00c0b130 00c0b420
-T3	-	CAudioRingBuffer	2	6		00c5ce00 00c5d0a0
 T3	-	CAudioSource	2	4		00c71f10 00c71f80
 T3	-	CBankFile	2	4	engine/CBankFile.h	00c438f0 00c4bfa0
 T3	-	CBase_00c4cf20	2	3		00c4cf20 012b8778
@@ -4273,6 +4271,7 @@ T3	-	CAudioMixer	1	2		00c715d0
 T3	-	CAudioObjectBase00caefb0	1	3		00caefb0
 T3	-	CAudioOutput_00c3f280	1	2		00c3f280
 T3	-	CAudioOwner7C_Retail	1	2		00c40e20
+T3	-	CAudioRingBuffer	1	3		00c5d0a0
 T3	-	CAudioSoundBuffer	1	2		00c4e1b0
 T3	-	CAutoDeleteArray_00c169d0	1	2		00c169d0
 T3	-	CAutoDeleteArray_00c16b10	1	3		00c16b10

@@ -1,0 +1,16 @@
+rows by grade: {'RELOCATION_MATCH': 1}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'no_self', 'vftable')	1
+  ('other_witness', 'other_spelling', 'func')	2
+  ('other_witness', 'self', 'func')	91
+  ('same_witness', 'self', 'func')	22
+R499-2 other-spelling pairs by (table, target status):
+  ('other_witness', 'split_fixable')	2
+rows with >= 1 missing pair: 0 of 1
+add lines: 0 in 0 files
+slots (HP26): vftables by resolution {'single_line': 1}
+slots (HP26): {'slot_match_exact': 1, 'slot_other_witness': 1, 'slots_read': 1}
+slot pairs by (slot, table, self_check):
+  ('slot', 'other_witness', 'self')	1
+slot rows with >= 1 missing slot pair: 0 of 1
+slot add lines: 0 in 0 files (distinct folded (symbol, target), none already a leaf add)

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008eacb0   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 1
+  008eacb0 RELOCATION_MATCH NCreatureMode::CModeHoverBase::?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ
+EXIT 0

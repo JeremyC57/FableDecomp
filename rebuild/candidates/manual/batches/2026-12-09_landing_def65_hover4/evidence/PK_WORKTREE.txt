@@ -1,0 +1,12 @@
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+008ea3f0 new:       4 NOADDR  head:       1 EQ       2 NOADDR 
+  GAINED 008ea3f0 ?GetMagnitude@C2DVector@@QBEMXZ
+  GAINED 008ea3f0 _sqrtf
+008ebb50 new:       1 EQ       5 NOADDR  head:       2 EQ       2 NOADDR 
+  GAINED 008ebb50 ??0C2DVector@@QAE@XZ
+  GAINED 008ebb50 ?GetMagnitude@C2DVector@@QBEMXZ
+  GAINED 008ebb50 _sqrtf
+008ebc90 new:       1 EQ       5 NOADDR  head:       2 EQ       2 NOADDR 
+  GAINED 008ebc90 ??0C2DVector@@QAE@XZ
+  GAINED 008ebc90 ?GetMagnitude@C2DVector@@QBEMXZ
+  GAINED 008ebc90 _sqrtf

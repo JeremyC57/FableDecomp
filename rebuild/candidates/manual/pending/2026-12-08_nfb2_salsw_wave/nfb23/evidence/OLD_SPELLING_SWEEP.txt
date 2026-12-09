@@ -1,0 +1,37 @@
+# retired spellings (NFB23 runs) in landed sources outside the runs' rows: grep of rebuild/src/compiled at 473921bdeb, comment lines dropped
+== ScheduleSound
+== StartSound
+== RenderBlock
+== StoreConstant_00c5a6b0
+== GetEAXProperty
+rebuild/src/compiled/00/c3/CCodaSystem_GetEAXProperty_00c3eb80.cpp:32:    long GetEAXProperty(const void* set, unsigned long id, void* data, unsigned long size);
+rebuild/src/compiled/00/c3/CCodaSystem_GetEAXProperty_00c3eb80.cpp:35:long CCodaSystem::GetEAXProperty(const void* set, unsigned long id, void* data, unsigned long size)
+rebuild/src/compiled/00/c5/CEAXManager_GetEAXProperty_00c51a00.cpp:15:    long GetEAXProperty(const _GUID* propertySet, unsigned long id, CEAXVoice* voice, void* data, unsigned long size);
+rebuild/src/compiled/00/c5/CEAXManager_GetEAXProperty_00c51a00.cpp:18:long CEAXManager::GetEAXProperty(const _GUID* propertySet, unsigned long id, CEAXVoice* voice, void* data, unsigned long size)
+== CCodaVoice::Play\b|[^a-zA-Z]Play\(CAudioObject
+rebuild/src/compiled/00/c3/global_AudioObjectPlay_00c359e0.cpp:11:int __stdcall AudioObject_Play(CAudioObject* object, long a, long b, long c)
+rebuild/src/compiled/00/c4/CAudioObject_Update_00c43a10.cpp:38:    virtual unsigned long Play(CAudioObject* object);                          // slot 7 (+0x1C)
+rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp:86:extern "C" int __stdcall AudioObject_Play(CAudioObject* object, unsigned long frames, PFNFRAMEDONE_00c49820 callb
+== SetCapacity
+rebuild/src/compiled/00/c5/CCodaVoice_UpdateEnvelope_00c5a480.cpp:77:    void SetCapacity(unsigned long bytes, bool keepQueued);   // 0x00C5CE60
+rebuild/src/compiled/00/c5/CCodaVoice_StartEnvelope_00c59c20.cpp:73:    void SetCapacity(unsigned long bytes, bool keepQueued);   // 0x00C5CE60
+rebuild/src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp:80:    void SetCapacity(unsigned long bytes, bool keepQueued);   // 0x00C5CE60
+rebuild/src/compiled/00/c5/CCodaVoice_UpdateVibrato_00c59890.cpp:75:    void SetCapacity(unsigned long bytes, bool keepQueued);   // 0x00C5CE60
+rebuild/src/compiled/00/c5/CSoftwareVoice_SetParameters_00c5bd00.cpp:75:    void SetCapacity(unsigned long bytes, bool keepQueued);   // 0x00C5CE60
+rebuild/src/compiled/00/c5/CSoftwareStreamVoice_SetParameters_00c5c2d0.cpp:76:    void SetCapacity(unsigned long bytes, bool keepQueued);   // 0x00C5CE60
+rebuild/src/compiled/00/c6/CSimpleMemoryPool_SetCapacity_00c6ad70.cpp:10:CSimpleMemoryPool* __fastcall SetCapacity(CSimpleMemoryPool* self) {
+== SizeRing
+rebuild/src/compiled/00/c5/CCodaVoice_UpdateEnvelope_00c5a480.cpp:161:    void SizeRing(bool streaming);                                          // 0x00C5A3C0
+rebuild/src/compiled/00/c5/CCodaVoice_StartEnvelope_00c59c20.cpp:157:    void SizeRing(bool streaming);                                          // 0x00C5A3C0
+rebuild/src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp:164:    void SizeRing(bool streaming);                                          // 0x00C5A3C0
+rebuild/src/compiled/00/c5/CCodaVoice_UpdateVibrato_00c59890.cpp:159:    void SizeRing(bool streaming);                                          // 0x00C5A3C0
+rebuild/src/compiled/00/c5/CSoftwareVoice_SetParameters_00c5bd00.cpp:159:    void SizeRing(bool streaming);                                          // 0x00C5A3C0
+rebuild/src/compiled/00/c5/CSoftwareStreamVoice_SetParameters_00c5c2d0.cpp:156:    void SizeRing(bool streaming);                                          // 0x00C5A3C0
+== g_audioScratch
+== OpenScratchStream
+== CAudioStream_00c5c290
+== [.>]Init\(.*0x80|void Init\(unsigned char\* data
+== [.>]Reset\(\).*ring|void Reset\(\); *// 0x00C5CEB0
+== SetBuffer\(CSoundBuffer
+rebuild/src/compiled/00/c4/CAudioObject_SetBuffer_00c43e20.cpp:63:    bool SetBuffer(CSoundBuffer* buffer);
+rebuild/src/compiled/00/c4/CAudioObject_SetBuffer_00c43e20.cpp:66:bool CAudioObject::SetBuffer(CSoundBuffer* buffer)

@@ -14,38 +14,35 @@
 //   gave its own false exit and X-first dots. Retail needs (a) the radius test as the condition of a block that falls
 //   through to the shared `return false`, and (b) the normalised vector built by two statements so its Y load is created
 //   after its X load: the dots then come out Y-term first (GOTCHAS load-creation rule), as retail's do.
-extern "C" double __cdecl sin(double);
-extern "C" double __cdecl cos(double);
-extern "C" double __cdecl sqrt(double);
+// Re-port (agent DEF65, run hover4; PRIORITY beh71): the row-local CModeHoverBase / CRadialArea / C2DVector models replaced by the shared
+//   engine/NCreatureMode_CModeHoverBase.h (opt-in FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES declares the member) and engine/C2DVector.h
+//   (FABLE_RETAIL_C2DVECTOR: GetMagnitude, Dot). Same bytes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES
+#include <math.h>
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/C2DVector.h"
+#include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 #pragma intrinsic(sin, cos, sqrt)
 
 static const float TWO_PI = 6.2831855f;
 
-class C2DVector {
-public:
-    float X, Y;
-    C2DVector() {}
-    C2DVector(float x, float y) : X(x), Y(y) {}
-    float GetLength() const { return (float)sqrt(X * X + Y * Y); }
-    float Dot(const C2DVector& other) const { return X * other.X + Y * other.Y; }
-};
-
-namespace NCreatureMode {
-class CModeHoverBase {
-public:
-    class CRadialArea {
-    public:
-        float ThetaLow;                                 // +0x00
-        float ThetaHigh;                                // +0x04
-        float RadHigh;                                  // +0x08
-        bool IsPosInArea(const C2DVector& pos, bool checkRadius) const;
-    };
-};
-}
-
 bool NCreatureMode::CModeHoverBase::CRadialArea::IsPosInArea(const C2DVector& pos, bool checkRadius) const
 {
-    float length = pos.GetLength();
+    float length = pos.GetMagnitude();
     if (length < 0.0001f)
         return true;
     double thetaLow = ThetaLow * (double)TWO_PI;

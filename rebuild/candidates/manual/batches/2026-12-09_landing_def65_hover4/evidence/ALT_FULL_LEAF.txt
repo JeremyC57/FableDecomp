@@ -1,0 +1,10 @@
+## alternative: the two __find_if rows with '// Leaf:' = the full object symbol (only that line changed); VS=new grade, strict then non-strict
+008ea3f0   RELOCATION_MATCH PASS   IsPosInArea
+008ebb50   RELOCATION_MATCH PASS   __find_if
+008ebc90   RELOCATION_MATCH PASS   __find_if
+008ea3f0   RELOCATION_MATCH PASS   IsPosInArea
+008ebb50   RELOCATION_MATCH PASS   __find_if
+008ebc90   RELOCATION_MATCH PASS   __find_if
+## the two changed lines:
+// Leaf: ??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForMovementType@23@ABUrandom_access_iterator_tag@0@@Z
+// Leaf: ??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForVelocity@23@ABUrandom_access_iterator_tag@0@@Z

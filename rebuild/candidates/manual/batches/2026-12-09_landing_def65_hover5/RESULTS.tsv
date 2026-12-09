@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008eacb0	ACCEPT	?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ	?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ	body re-port (PRIORITY beh71 rest): the row-local CModeHoverBase replaced by engine/NCreatureMode_CModeHoverBase.h; same bytes

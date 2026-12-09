@@ -1,5 +1,8 @@
 // NCreatureMode::CModeHoverBase::OnActivate() -- activate the hover mode: the base OnActivate (a player also re-reads its movement speeds and finishes its current animation), build the hover-state table (three IDLE sectors, then the four directional SLOW / MEDIUM / FAST states of each speed whose FORWARD animation the creature has), pick the best state for a forward heading, start a random prefix animation unless the creature is acting, and create the hover particle effect attached to the effect helper point
 // Leaf: ?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ
+// DEF65 hover5 (2026-12-09): the row-local CModeHoverBase, CAnimationEntry, CAnimInit, CAnimateThing, CTCAnimationComplex and CTCDParticleEmitter replaced by the shared
+//   engine headers (NCreatureMode_CModeHoverBase.h with the add-only opt-in FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_CTORS; CAnimInit.h CTORS; CAnimateThing.h SETASFINISHED;
+//   CTCDParticleEmitter.h FULL, whose Create takes its third argument explicitly). Same bytes.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008EACB0, 2548 bytes, thiscall `ret`, virtual: slot 5 of the CModeHoverBase vtable 0x01287D14
 //   (also of CModeWalkInAllDirections 0x012687AC and CModeHoverNormal 0x012687FC, which inherit it).
 // Identity: Ego_r.pdb ?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ (donor 0x00911240, right after the ctor 0x009111A0 as retail
@@ -15,6 +18,13 @@
 // Virtuals: CModeHoverBase slots 12 GetAnimPrefix (+0x30), 13 GetAnimUpdateType (+0x34), 14 GetEffectName (+0x38), 15
 //   GetEffectHelperPointName (+0x3c), all protected const (Ego_r / FableWin MBE).
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CANIMINIT_CTORS
+#define FABLE_RETAIL_CANIMATETHING_SETASFINISHED
+#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
+#define FABLE_RETAIL_CMODEHOVERBASE_INITIALISEMOVEMENTSPEEDS
+#define FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES
+#define FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_CTORS
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -33,6 +43,7 @@
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
+#include "engine/C2DVector.h"
 #include "engine/CThing.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CThingPlayerCreature.h"
@@ -59,96 +70,18 @@ template<> __declspec(noinline) bool CDefClassBase::GetSubDef<CSpecialEffectsDef
 
 CCharString __fastcall operator+(const CCharString& left, const char* right);          // 0x0099F600
 
-enum EAnimUpdateMode;
 
-class CAnimationEntry {
-public:
-    long BankIndex;                                                                    // +0x00
-};
-
-class CBlendPair {
-public:
-    float First;
-    float Second;
-    CBlendPair() : First(0.0f), Second(0.0f) { }
-};
-
-class CAnimInit {                                                                      // 0x2c bytes, Ego_r.pdb members
-public:
-    EAnimUpdateMode UpdateMode;                                                        // +0x00
-    unsigned char   Type;                                                              // +0x04
-    bool            Looping;                                                           // +0x05
-    long            Anim;                                                              // +0x08
-    float           Speed;                                                             // +0x0c
-    float           Alpha;                                                             // +0x10
-    float           LastAlpha;                                                         // +0x14
-    CBlendPair      Frame;                                                             // +0x18 CAnimFrameInfo
-    unsigned long   Flags;                                                             // +0x20
-    unsigned long   TypeFlags;                                                         // +0x24
-    long            Priority;                                                          // +0x28
-    // ?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z, out of line; the ctor ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z is inline
-    void Init(unsigned char type, unsigned long typeFlags, long anim, EAnimUpdateMode mode, bool looping, unsigned long flags, long priority);   // 0x0070C050
-    CAnimInit(unsigned char type, unsigned long typeFlags, long anim, EAnimUpdateMode mode, bool looping, unsigned long flags, long priority)
-    {
-        Init(type, typeFlags, anim, mode, looping, flags, priority);
-    }
-};
-
-class CAnimateThing {
-public:
-    void SetAsFinished();                                                              // 0x0070BE80
-    void SetMainAnim(const CAnimInit& init, long mode, long delay);                    // 0x0070D580
-};
-
-class CTCAnimationComplex {
-public:
-    CAnimateThing& GetAnimation();                                                     // 0x0070B460
-};
-
-class CTCDParticleEmitter : public CTCDriverBase {
-public:
-    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_PARTICLE_EMITTER; }
-    static CThing* __fastcall Create(long effect, const C3DVector& pos, bool persistent = false);   // 0x006E0880
-    void AttachToThing(CThing& thing, long priority, const CCharString& helperName, long helperIndex, float delay);   // 0x006E0BE0
-};
+#include "engine/CAnimationEntry.h"
+#include "engine/CAnimInit.h"
+#include "engine/CAnimateThing.h"
+#include "engine/CTCAnimationComplex.h"
+#include "engine/CTCDParticleEmitter.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 
 namespace NCreatureMode {
 const CAnimationEntry* __fastcall GetAnimationFromCreature(const CCharString& name, const CThingCreatureBase& creature);   // 0x008618B0
-
-class CModeHoverBase : public CTCCreatureModeManager::CModeBase {
-public:
-    class CRadialArea {
-    public:
-        CRadialArea(float thetaLow, float thetaHigh) : ThetaLow(thetaLow), ThetaHigh(thetaHigh), RadHigh(100.0f) { }
-        float ThetaLow;                                                                // +0x00
-        float ThetaHigh;                                                               // +0x04
-        float RadHigh;                                                                 // +0x08
-    };
-    class CHoverState {
-    public:
-        CHoverState(const CCharString& animName, const CRadialArea& area, EMovementType movementType)
-            : AnimName(animName), Area(area), MovementType(movementType), MovementSpeed(0.0f) { }
-        CCharString   AnimName;                                                        // +0x00
-        CRadialArea   Area;                                                            // +0x04
-        EMovementType MovementType;                                                    // +0x10
-        float         MovementSpeed;                                                   // +0x14
-    };
-    virtual void OnActivate();
-protected:
-    virtual CCharString GetAnimPrefix() const = 0;                                     // slot 12 (+0x30)
-    virtual EAnimUpdateMode GetAnimUpdateType() const = 0;                             // slot 13 (+0x34)
-    virtual CCharString GetEffectName() const;                                         // slot 14 (+0x38)
-    virtual CCharString GetEffectHelperPointName() const;                              // slot 15 (+0x3c)
-private:
-    const CHoverState* GetBestHoverState(const C3DVector& forward, const C3DVector& velocity) const;   // 0x008EA930
-    void InitialiseMovementSpeeds();                                                   // 0x008EA500
-    std::vector<CHoverState> HoverStates;                                              // +0x1c
-    CCharString CurrentName;                                                           // +0x28
-    const CHoverState* PCurrentState;                                                  // +0x2c
-    long CurrentMovementType;                                                          // +0x30
-    std::list<void*> AnimQueue;                                                        // +0x34 list<CCountedPointer<CHoverAnim> >
-    CIntelligentPointer<CThing> PParticleEffect;                                       // +0x38
-};
 
 void CModeHoverBase::OnActivate()
 {
@@ -184,8 +117,8 @@ void CModeHoverBase::OnActivate()
         HoverStates.push_back(CHoverState(prefix + "BACK_FAST", CRadialArea(135.0f / 360.0f, 226.0f / 360.0f), (EMovementType)10));
         HoverStates.push_back(CHoverState(prefix + "LEFT_FAST", CRadialArea(225.0f / 360.0f, 316.0f / 360.0f), (EMovementType)10));
     }
-    CurrentMovementType = 0;
-    PCurrentState = GetBestHoverState(C3DVector(0.0f, 0.0f, 0.0f), C3DVector(1.0f, 0.0f, 0.0f));
+    CurrentMovementType = (EMovementType)0;
+    PCurrentState = (CHoverState*)GetBestHoverState(C3DVector(0.0f, 0.0f, 0.0f), C3DVector(1.0f, 0.0f, 0.0f));
     CurrentName = PCurrentState->AnimName;
     InitialiseMovementSpeeds();
     if (!creature.IsPerformingAnyAction()) {
@@ -199,7 +132,7 @@ void CModeHoverBase::OnActivate()
     if (creature.PeekBaseDef().GetSubDef(&effects)) {
         long effect = 0;
         if (effects->GetEffectFromString(GetEffectName(), effect)) {
-            PParticleEffect = CIntelligentPointer<CThing>(CTCDParticleEmitter::Create(effect, creature.GetPos()));
+            PParticleEffect = CIntelligentPointer<CThing>(CTCDParticleEmitter::Create(effect, creature.GetPos(), false));
             if (PParticleEffect.Get() && !PParticleEffect->IsDead()) {
                 CTCDParticleEmitter* emitter = 0;
                 PParticleEffect->PeekTCDriver(&emitter);

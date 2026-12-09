@@ -15322,8 +15322,8 @@ address	symbol	status	leaf_given
 008eba50	?Construct_PairCharStringContainedBank_008eba50@@YIXPAUCCharStringBankPair@@ABU1@@Z	RELOCATION_MATCH	Construct_PairCharStringContainedBank_008eba50
 008eba90	??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@00ABU__false_type@0@@Z	RELOCATION_MATCH	__uninitialized_copy
 008ebae0	??$__uninitialized_fill_n@PAUCHoverState@NCreatureMode@@IU12@@std@@YIPAUCHoverState@NCreatureMode@@PAU12@IABU12@ABU__false_type@@@Z	RELOCATION_MATCH	__uninitialized_fill_n
-008ebb50	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForMovementType@23@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@
-008ebc90	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForVelocity@23@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@
+008ebb50	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForMovementType@23@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForMovementType@23@ABUrandom_access_iterator_tag@0@@Z
+008ebc90	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForVelocity@23@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForVelocity@23@ABUrandom_access_iterator_tag@0@@Z
 008ebdb0	??0list_T_0x8_008ebdb0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_008ebdb0@std@@
 008ebdd0	?DeleteObject@SCountedNamedRecord_008ebdd0@@SIXPAU1@@Z	RELOCATION_MATCH	DeleteObject
 008ebe80	?Init@T@@QAEPAU1@H@Z	MATCH	sub_008ebe80
@@ -29792,3 +29792,5 @@ address	symbol	status	leaf_given
 00c5ceb0	?Validate@CSalSwBuffer@@QAEXXZ	MATCH	?Validate@CSalSwBuffer@@QAEXXZ
 00c5b1a0	??0CSoftwareVoice@@QAE@XZ	RELOCATION_MATCH	??0CSoftwareVoice@@QAE@XZ
 00c5ce00	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	MATCH	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z
+008ea3f0	?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z	RELOCATION_MATCH	?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z
+008eacb0	?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ

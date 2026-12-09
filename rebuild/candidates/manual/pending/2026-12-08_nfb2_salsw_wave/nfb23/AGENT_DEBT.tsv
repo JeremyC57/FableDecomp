@@ -1,0 +1,5 @@
+id	address	debt
+D-NFB22-1	0143bf68 0143bf88	unchanged: each static keeps two spellings until the ctor 0x00C5B1A0 flips (HELD.tsv)
+D-NFB23-1	00c5b250 00c59bc0	run swleaf's PlayQueue calls 0x00C59BC0 through a row-local view on the stand-in spelling ?BeginSound@CAudioSource@@...; it is re-ported (one line) when the InitQueue cut lands (F-NFB23-1)
+D-NFB23-2	00c59820 00c4e380	run bvleaf's EAXGet calls 0x00C4E380 through a row-local view on its stand-in self; re-port with that row's respell (F-NFB23-2)
+D-NFB23-3	00c5b0f0 0143bc2c	run swleaf's Mix keeps the stand-in spelling ?g_pCodaSystem@@3PAUCCodaSystem@@A for the platform global (F-NFB23-4)

@@ -1,0 +1,4 @@
+address	symbol	basis	note
+-	NCreatureMode::CModeHoverBase::CIsValidHoverStateForMovementType::MvDir / ::Type	member names only; the class name is in the Ego_r / FableWin __find_if instance spellings (0x008EBB50)	descriptive members (C2DVector at +0, EMovementType at +8); no symbol carries them, so no descriptive_names.tsv line is needed unless members are tracked
+-	NCreatureMode::CModeHoverBase::CIsValidHoverStateForVelocity::Vel	member name only; class name from the __find_if instance spelling (0x008EBC90)	descriptive member (C2DVector at +0)
+-	CRadialArea(float thetaLow, float thetaHigh) / CHoverState(animName, area, movementType) parameter names	the landed row 0x008EACB0's own spellings, moved into the header opt-in	descriptive parameters only
