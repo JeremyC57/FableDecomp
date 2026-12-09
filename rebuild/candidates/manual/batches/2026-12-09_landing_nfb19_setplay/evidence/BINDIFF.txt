@@ -1,0 +1,2 @@
+00c59880 text(insn+reloc kinds)=same bytes=same symbols: < ?AddExclusiveObserver@CObservable@@QAEXJJ@Z > ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z 
+00c5a2e0 text(insn+reloc kinds)=same bytes=same symbols: < ?SetBuffer@CCodaVoice@@UAEXPAVCSoundBuffer@@_N@Z > ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z 

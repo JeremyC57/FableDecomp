@@ -1,0 +1,3 @@
+address	role	self today	target	change	code refs (kind:site>owner)	rdata refs	witness bindings (spelling<-witness)	B marks
+00c5a2e0	Create user	?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z	?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z	yes	-	012b5ca8 012b5d18 012b5db8 012b8b28	-	-
+00c59880	vtable slot 18 (012b5c10)	?AddExclusiveObserver@CObservable@@QAEXJJ@Z	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	yes	call:00c5a3b1>00c5a2e0	012b5c58 012b8d10 012b8d90 012bee88	?SetBuffer@CCodaVoice@@UAEXPAVCSoundBuffer@@_N@Z<-00c5a2e0	-

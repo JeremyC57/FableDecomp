@@ -24187,7 +24187,7 @@ address	symbol	status	leaf_given
 00c59570	??0CLimiter@@QAE@XZ	RELOCATION_MATCH	??0CLimiter@@
 00c595a0	??_GCVtable_012b8f64@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00c596a0	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
-00c59880	?AddExclusiveObserver@CObservable@@QAEXJJ@Z	MATCH	AddExclusiveObserver
+00c59880	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	MATCH	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z
 00c59890	?UpdateVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	RELOCATION_MATCH	?UpdateVibrato@CCodaVoice@@
 00c59960	?ComputePanGains@@YAXMPAM0@Z	RELOCATION_MATCH	?ComputePanGains@@
 00c59b00	?TimeToFrames@CSalBaseVoice@@KAHM@Z	RELOCATION_MATCH	?SecondsToMixBlocks@@
@@ -29705,3 +29705,4 @@ address	symbol	status	leaf_given
 00c73050	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
 0085d6c0	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z	MATCH	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
 005b1afd	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	RELOCATION_MATCH	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+00c5a2e0	?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z	RELOCATION_MATCH	?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z

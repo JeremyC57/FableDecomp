@@ -47144,7 +47144,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c597e0	EAXSet	CSalBaseVoice	__thiscall	void	1	CThing *	1	yes	accepted									
 00c59820	GetEAXProperty	CCodaVoice	__thiscall	void	1	CThing *	1	yes	accepted									
 00c59860	Reset	CCodaVoice	__thiscall	void	1	CDataInputStream *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CDataInputStream_Close_00c59860.cpp
-00c59880	vfunc_18	CVtable_012b5c10	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted									
+00c59880	SetPlayBuffer	CSalBaseVoice	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted									
 00c59890	UpdateVibrato	CCodaVoice	unknown	undefined	0		0	yes	accepted									
 00c59960	ComputePanGains	_global	unknown	undefined	0		0	yes	accepted									
 00c599c0	CalcAzimuthElevation	CSalBaseVoice	unknown	undefined	0		0	yes	accepted									

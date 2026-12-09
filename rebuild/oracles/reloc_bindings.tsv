@@ -16760,7 +16760,6 @@ __imp__GetModuleHandleW@4	0143fea4	00cb0d80
 ?SetOrientationVectors@COrientedEngineObject@@QAEXABVC3DVector@@0@Z	00c404f0	00c40650
 ?SourcePlay@CAudioContext@@QAEXK@Z	00c575f0	00c57d80
 ?UnqueueBuffer@COpenALVoice@@QAEXXZ	00c57c90	00c57d80
-?SetBuffer@CCodaVoice@@UAEXPAVCSoundBuffer@@_N@Z	00c59880	00c5a2e0
 ?g_monoRing@@3VCAudioRingBuffer@@A	0143bf88	00c5a5b0
 __imp__CreateSemaphoreW@16	0143fe54	00cabae0
 ??_7CQ_OrchardFarmRaidScript@NScript@@6B@	012daf78	00dcc040
@@ -42210,3 +42209,4 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ??$uninitialized_fill_n@PAVCThingMapCell@NThingMap@@IV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@IABV12@@Z	0085dc30	0085e6c0
 ??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z	0085dbd0	0085e6c0
 ?_M_insert_overflow@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IAEXPAVCThingMapCell@NThingMap@@ABV34@ABU__false_type@2@I_N@Z	0085e2f0	0085e6c0
+?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	00c59880	00c5a2e0

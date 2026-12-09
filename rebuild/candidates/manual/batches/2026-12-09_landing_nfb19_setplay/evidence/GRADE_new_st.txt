@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c59880   MATCH            PASS   vfunc_18
+00c5a2e0   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5a2e0   WARN RELOC_NAME: ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z -> 00c59880 labelled 'CVtable_012b5c10::vfunc_18'
+00c5a2e0   RELOCATION_MATCH PASS   SetBuffer
+
+WINS: 2
+  00c59880 MATCH CVtable_012b5c10::?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z
+  00c5a2e0 RELOCATION_MATCH CSoftwareVoice::?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z
+EXIT 0

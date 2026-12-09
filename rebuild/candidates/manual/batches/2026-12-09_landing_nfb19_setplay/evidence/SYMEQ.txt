@@ -1,0 +1,3 @@
+# symeq: ??_G / ??_E / ??1 symbols in new v HEAD objects; pk_all: nothing gained (the first draft's row-local inline accessor emitted a 5-byte COMDAT ?Call@...; replaced by a using-declaration view, which emits none)
+00c59880 new:  head:  | new defined: ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z 
+00c5a2e0 new:  head:  | new defined: ?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z 

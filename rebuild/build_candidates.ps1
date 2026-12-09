@@ -159151,7 +159151,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c59880'
-        Module = 'CVtable_012b5c10'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CObservable_AddExclusiveObserver_00c59880.cpp'
         TestSource = '00/c5/CObservable_AddExclusiveObserver_00c59880_test.cpp'
         PassPattern = '00c59880_TEST PASS'

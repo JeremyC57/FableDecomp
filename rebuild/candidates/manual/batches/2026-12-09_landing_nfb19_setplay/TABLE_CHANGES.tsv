@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SetBuffer@CCodaVoice@@UAEXPAVCSoundBuffer@@_N@Z	00c59880	00c5a2e0	the old stand-in spelling of the base call; after the run no object emits it (0x00C5A2E0 is a binder port of the run)
+add	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	00c59880	00c5a2e0	the new self of 00c59880 as 0x00C5A2E0 now spells its direct base call (witness derive NF501)
