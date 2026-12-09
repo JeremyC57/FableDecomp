@@ -1,52 +1,34 @@
-// CCodaVoice::GetEAXProperty(const void* set, unsigned long id, void* data, unsigned long size) -- read an EAX property of this voice through the global EAX manager (0x0143BB70) when the voice supports EAX (virtual slot 4); else -9
-// Leaf: ?GetEAXProperty@CCodaVoice@@UAEJPBXKPAXK@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C59820, 55 bytes, thiscall, `ret 10h`.
-// Identity (sweep1, 2026-10-25; FINDINGS chunk 440 "0xC597E0/0xC59820 "CThing::AddToRenderList" = a voice's EAX Set/Get"):
-//   - this is slot 16 (+0x40) of the GameCODA voice base vtable 0x012B5C10 (agent441's CCodaVoice, ctor 0x00C59BA0) and of
-//     the derived voice vtables 0x012B5C60 (CSoftwareVoice), 0x012B5CD0, 0x012B5D70 (CSoftwareStreamVoice) and 0x012B8AE0;
-//   - the callee 0x00C4E380 is agent440's landed CEAXManager::GetVoiceProperty(id, data, size, voice), thiscall on the manager
-//     pointer 0x0143BB70; the voice's EAX handle at +0x50 is its `voice` argument;
-//   - slot 4 is the EAX capability test: the base's 0x00C3F430 is `return false;` (-9, the library's "unsupported"
-//     result), CSoftwareVoice's 0x00C3F500 `return true;`;
-//   - the first stack argument (unused) is the property-set GUID, as in CEAXManager::SetListenerProperty 0x00C52980
-//     (EAXSet/EAXGet signature: set, property, source, value, size).
-//   The catalog "CThing::AddToRenderList" is a propagated label; descriptive names (no PDB/RTTI covers GameCODA).
-// Shape: `ret 10h` (four stack arguments, the first unused); the handle is loaded first, then (id, data, size) pushed
-//   right to left.
-struct CEAXVoice;
+// CSalBaseVoice::EAXGet(const _GUID* guid, int property, void* pValue, int size) -- slot 16 of the GameCODA voice vtables: read an EAX
+//   source property of this voice through the EAX object (0x0143BB70) when the voice is a software voice (slot 4); else -9
+// Leaf: ?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C59820, 55 bytes, thiscall `ret 10h`.
+// Name: slot position (R-NFB18-1 / R-NFB22-1 form). GameCODA SDK 2.10 declares ?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z (CODAApi.lib
+//   Release SalBaseVoice.obj defines it) in the slot after EAXSet, and retail has this body at slot 16 of all five voice vtables, after the
+//   landed ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z 0x00C597E0 at slot 15. The body differs: the SDK COMDAT is the 8-byte stub
+//   `mov eax,-9 ; ret 10h`, the native fork forwards to the EAX object as its EAXSet does (NFB23 evidence/SDKCMP.txt). So
+//   descriptive_names basis `slot-position (SDK 2.10 fork; body differs)`. Was the stand-in ?GetEAXProperty@CCodaVoice@@UAEJPBXKPAXK@Z
+//   (NFB23 run bvleaf, SalSw wave step 05).
+// Identity: slot 16 (+0x40) of the voice base vtable 0x012B5C10 and of the derived voice vtables (data references only); no code
+//   reference, no binding as a target.
+// Model: `this` is engine/CSalBaseVoice.h; m_pEAXSource +0x50; slot 4 is IsSoftware (base 0x00C3F430 false, software 0x00C3F500 true).
+// Callee: 0x00C4E380 on the object at 0x0143BB70, both still on the landed stand-in spellings this row binds today
+//   (?GetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z, its landed self, and ?g_pEAXManager@@3PAVCEAXManager@@A), through row-local
+//   views: their respell (the SDK's CCodaEAX, as the landed EAXSet spells its own callee) is that row's cut, not this one's.
+// Shape: `ret 10h` (four stack arguments, the first unused); the EAX source is loaded first, then (property, value, size) pushed.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#include "engine/CSalBaseVoice.h"
 
-class CEAXManager {
+struct CEAXVoice;
+class CEAXManager {                                 // landed stand-in spelling of the EAX object for the 0x00C4E380 call
 public:
     long GetVoiceProperty(unsigned long id, void* data, unsigned long size, CEAXVoice* voice);   // 0x00C4E380
 };
 extern CEAXManager* g_pEAXManager;                  // 0x0143BB70
 
-class CCodaVoice {                                  // vtable 0x012B5C10 (19 slots)
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual bool SupportsEAX();                     // slot 4 (+0x10): 0x00C3F430 in the base (false)
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual long SetEAXProperty(const void* set, unsigned long id, void* data, unsigned long size);   // slot 15: 0x00C597E0
-    virtual long GetEAXProperty(const void* set, unsigned long id, void* data, unsigned long size);   // slot 16: 0x00C59820
-    unsigned char _pad04[0x50 - 4];
-    CEAXVoice*    m_pEAXVoice;                      // +0x50 (the EAX manager's per-voice record)
-};
-
-long CCodaVoice::GetEAXProperty(const void* set, unsigned long id, void* data, unsigned long size)
+int CSalBaseVoice::EAXGet(const _GUID* guid, int property, void* pValue, int size)
 {
-    if (SupportsEAX())
-        return g_pEAXManager->GetVoiceProperty(id, data, size, m_pEAXVoice);
+    if (IsSoftware())
+        return g_pEAXManager->GetVoiceProperty(property, pValue, size, reinterpret_cast<CEAXVoice*>(m_pEAXSource));
     return -9;
 }

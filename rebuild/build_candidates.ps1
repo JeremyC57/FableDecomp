@@ -159396,7 +159396,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5a6b0'
-        Module = '_unattributed'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/unattributed_StoreConstant00c5a6b0_00c5a6b0.cpp'
         TestSource = '00/c5/unattributed_StoreConstant00c5a6b0_00c5a6b0_test.cpp'
         PassPattern = '00c5a6b0_TEST PASS'
@@ -218271,7 +218271,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c59820'
-        Module = 'CCodaVoice'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CCodaVoice_GetEAXProperty_00c59820.cpp'
         TestSource = '00/c5/CCodaVoice_GetEAXProperty_00c59820_test.cpp'
         PassPattern = '00c59820_TEST PASS'
@@ -349769,7 +349769,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5b0f0'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_RenderBlock_00c5b0f0.cpp'
         TestSource = '00/c5/CSoftwareVoice_RenderBlock_00c5b0f0_test.cpp'
         PassPattern = '00c5b0f0_TEST PASS'
@@ -351912,7 +351912,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5b250'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_StartSound_00c5b250.cpp'
         TestSource = '00/c5/CSoftwareVoice_StartSound_00c5b250_test.cpp'
         PassPattern = '00c5b250_TEST PASS'
@@ -360975,7 +360975,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c59720'
-        Module = 'CCodaVoice'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CCodaVoice_Play_00c59720.cpp'
         TestSource = '00/c5/CCodaVoice_Play_00c59720_test.cpp'
         PassPattern = '00c59720_TEST PASS'

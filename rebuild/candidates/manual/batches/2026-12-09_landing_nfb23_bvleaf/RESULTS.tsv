@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00c59720	ACCEPT	?Play@CCodaVoice@@UAEJPAVCAudioObject@@@Z	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z	self respelt onto engine/CSalBaseVoice.h and engine/CCodaSource.h (slot 7; no code reference, no binding as a target); MATCH PASS non-strict and strict
+00c59820	ACCEPT	?GetEAXProperty@CCodaVoice@@UAEJPBXKPAXK@Z	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	self respelt onto engine/CSalBaseVoice.h (slot 16; no code reference, no binding as a target); its callee and global keep their bound spellings; RELOCATION_MATCH PASS non-strict and strict

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?ScheduleSound@CSoftwareVoice@@QAEXPAVCAudioObject@@_J@Z	00c5acb0	00c5b250	the stand-in spelling of the 0x00C5ACB0 call; the ported 0x00C5B250 spells the landed self ?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z (pair already bound, witness 00c5b7c0), so 0x00C5ACB0 is left with one name

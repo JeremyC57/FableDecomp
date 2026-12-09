@@ -1,0 +1,10 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c5b0f0	24	dir32	?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	other_witness	no_self	data	split_unknown		leaf	-
+00c5b0f0	105	DISP32	?Remove@CSalSwBuffer@@QAEXI@Z	00c5cf20	other_witness	self	func	agree_descriptive	?Remove@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c5b250	29	DISP32	?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z	00c59bc0	same_witness	self	func	agree_descriptive	?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z	leaf	-
+00c5b250	54	DISP32	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	00c5acb0	other_witness	self	func	agree_unverified	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	leaf	-
+00c5b250	60	dir32	?g_AudioClockRate@@3_JA	0139ca20	other_witness	self	data	agree_unverified	?g_AudioClockRate@@3_JA	leaf	-
+00c5b250	66	dir32	?g_AudioClockRate@@3_JA	0139ca20	other_witness	self	data	agree_unverified	?g_AudioClockRate@@3_JA	leaf	-
+00c5b250	80	DISP32	__allmul	00bfeb50	other_witness	self	c	agree_pdb	__allmul	leaf	-
+00c5b250	94	DISP32	__alldiv	00f3fc50	other_witness	self	c	agree_std	__alldiv	leaf	-
+00c5b250	146	DISP32	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	00c5acb0	other_witness	self	func	agree_unverified	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	leaf	-

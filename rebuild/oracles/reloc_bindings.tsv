@@ -37123,7 +37123,6 @@ _DSPROPSETID_EAX30_ListenerProperties	012b9418	00c51a20
 ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z	00c51a20	00c51eb0
 ?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5b1a0
 ?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z	00c59bc0	00c5b250
-?ScheduleSound@CSoftwareVoice@@QAEXPAVCAudioObject@@_J@Z	00c5acb0	00c5b250
 ?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z	00c67c00	00c68510
 ?SetObstructionParameters@CEAXBuffer@@QAEJPBU_EAXOBSTRUCTIONPROPERTIES@@@Z	00c647b0	00c68510
 ?SetOcclusionParameters@CEAXBuffer@@QAEJPBU_EAXOCCLUSIONPROPERTIES@@@Z	00c64840	00c68510
@@ -42198,3 +42197,4 @@ _$E5	0122ae50	01224c00
 ?InitPlay@CSalSwBaseVoice@@MAEXXZ	00c5a2a0	00c5c290
 ?InitPlay@CSalBaseVoice@@MAEXXZ	00c59860	00c5a2a0
 ?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	00c5b030	00c5b480
+?GetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z	00c4e380	00c59820

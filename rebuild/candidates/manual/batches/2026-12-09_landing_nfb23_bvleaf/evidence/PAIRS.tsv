@@ -1,0 +1,3 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c59820	33	dir32	?g_pEAXManager@@3PAVCEAXManager@@A	0143bb70	other_witness	no_self	data	split_unknown		leaf	-
+00c59820	38	DISP32	?GetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z	00c4e380	same_witness	self	func	agree_descriptive	?GetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z	leaf	-

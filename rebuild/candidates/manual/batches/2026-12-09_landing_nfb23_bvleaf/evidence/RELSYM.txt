@@ -1,0 +1,2 @@
+00c59820 UNDEF not in PDB sets / bindings: ?GetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z
+relsym: 2 objects, 1 problems, 0 vftables unbound at the retail address

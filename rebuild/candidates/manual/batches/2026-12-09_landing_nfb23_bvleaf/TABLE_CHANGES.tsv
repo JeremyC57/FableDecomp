@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z	00c4e380	00c59820	pre-existing gap the witness derive reports: 0x00C59820 calls 0x00C4E380 by its landed self spelling and the table had no line for the pair (HEAD emits the same symbol); in-run witness

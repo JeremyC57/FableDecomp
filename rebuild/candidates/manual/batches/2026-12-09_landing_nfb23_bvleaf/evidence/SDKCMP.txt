@@ -1,0 +1,20 @@
+   layout: sdk call dword ptr [eax + 0x68]              retail call dword ptr [eax + 0x48]
+   layout: sdk call dword ptr [eax + 0x58]              retail call dword ptr [eax + 0x38]
+   layout: sdk call dword ptr [edx + 0x64]              retail call dword ptr [edx + 0x44]
+00c59720 ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z SalBaseVoice.obj sdk_len 74 retail_len 74 insns 29/29 structural_diffs 0 layout_only_diffs 3 relocs 0
+   - sdk    mov eax, 0xfffffff7
+   - sdk    ret 0x10
+   + retail push esi
+   + retail mov esi, ecx
+   + retail mov eax, dword ptr [esi]
+   + retail call dword ptr [eax + 0x10]
+   + retail test al, al
+   + retail je 0x2e
+   + retail mov ecx, dword ptr [esi + 0x50]
+   + retail mov edx, dword ptr [esp + 0x14]
+   + retail mov eax, dword ptr [esp + 0x10]
+   + retail push ecx
+   + retail mov ecx, dword ptr [esp + 0x10]
+   + retail push edx
+   + retail push eax
+00c59820 ?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z SalBaseVoice.obj sdk_len 8 retail_len 30 insns 2/13 structural_diffs 13 layout_only_diffs 0 relocs 0

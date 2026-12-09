@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c5b0f0   WARN STANDIN_LEAF ?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z (catalog CSoftwareVoice::RenderBlock; names another function)
+00c5b0f0   RELOCATION_MATCH PASS   RenderBlock
+00c5a6b0   MATCH            PASS   StoreConstant_00c5a6b0
+00c5b250   WARN STANDIN_LEAF ?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z (catalog CSoftwareVoice::StartSound; names another function)
+00c5b250   RELOCATION_MATCH PASS   StartSound
+
+WINS: 3
+  00c5b0f0 RELOCATION_MATCH CSoftwareVoice::?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z
+  00c5a6b0 MATCH _unattributed::?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z
+  00c5b250 RELOCATION_MATCH CSoftwareVoice::?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z
+EXIT 0

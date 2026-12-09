@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c59720   MATCH            PASS   PlayBuffer
+00c59820   RELOCATION_MATCH PASS   EAXGet
+
+WINS: 2
+  00c59720 MATCH CSalBaseVoice::?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z
+  00c59820 RELOCATION_MATCH CSalBaseVoice::?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z

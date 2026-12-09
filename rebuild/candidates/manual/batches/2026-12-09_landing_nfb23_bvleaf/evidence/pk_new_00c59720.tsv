@@ -1,0 +1,4 @@
+# leaf ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsLooping@CCodaSource@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBuffer@CCodaSource@@QBEPAVCSalBuffer@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSourcePlayCursor@CCodaSource@@QBEIXZ

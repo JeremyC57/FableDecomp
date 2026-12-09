@@ -1,0 +1,17 @@
+   layout: sdk je 0x2f                                  retail je 0x2c
+   layout: sdk call dword ptr [eax + 0x84]              retail call dword ptr [eax + 0x64]
+   layout: sdk mov eax, dword ptr [esi + 0xd0]          retail mov eax, dword ptr [esi + 0xd8]
+   layout: sdk jbe 0x64                                 retail jbe 0x61
+   - sdk    mov edi, edi
+   + retail jmp 0x40
+   + retail lea ecx, [ecx]
+   layout: sdk call dword ptr [edx + 0x88]              retail call dword ptr [edx + 0x68]
+   layout: sdk mov ecx, dword ptr [esi + 0xd0]          retail mov ecx, dword ptr [esi + 0xd8]
+00c5b0f0 ?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z SalSwBaseVoice.obj sdk_len 119 retail_len 116 insns 48/49 structural_diffs 2 layout_only_diffs 6 relocs 2
+   layout: sdk mov dword ptr [ecx + 0xcc], 0            retail mov dword ptr [ecx + 0xd4], 0
+00c5a6b0 ?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z SalSwBaseVoice.obj sdk_len 13 retail_len 13 insns 2/2 structural_diffs 0 layout_only_diffs 1 relocs 0
+   layout: sdk mov eax, dword ptr [esi + 0xb0]          retail mov eax, dword ptr [esi + 0xb8]
+   layout: sdk call dword ptr [eax + 0x64]              retail call dword ptr [eax + 0x44]
+   layout: sdk mov eax, dword ptr [esi + 0xb0]          retail mov eax, dword ptr [esi + 0xb8]
+00c5b250 ?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z SalSwBaseVoice.obj sdk_len 162 retail_len 162 insns 63/63 structural_diffs 0 layout_only_diffs 3 relocs 7
+00c5acb0 ?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z SalSwBaseVoice.obj sdk_len 653 retail_len 662 insns 240/240 structural_diffs 0 layout_only_diffs 34 relocs 20

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c59720   WARN STANDIN_LEAF ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z (catalog CCodaVoice::Play; names another function)
+00c59720   MATCH            PASS   Play
+00c59820   WARN STANDIN_LEAF ?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z (catalog CCodaVoice::GetEAXProperty; names another function)
+00c59820   RELOCATION_MATCH PASS   GetEAXProperty
+
+WINS: 2
+  00c59720 MATCH CCodaVoice::?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z
+  00c59820 RELOCATION_MATCH CCodaVoice::?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+EXIT 0

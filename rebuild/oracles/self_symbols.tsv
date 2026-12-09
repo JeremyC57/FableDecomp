@@ -24195,7 +24195,7 @@ address	symbol	status	leaf_given
 00c59c60	?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	RELOCATION_MATCH	?SetVibrato@CCodaVoice@@
 00c5a3c0	?SizeRing@CSoftwareVoice@@QAEX_N@Z	RELOCATION_MATCH	?SizeRing@CSoftwareVoice@@
 00c5a480	?UpdateEnvelope@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	RELOCATION_MATCH	?UpdateEnvelope@CCodaVoice@@
-00c5a6b0	?StoreConstant_00c5a6b0@CClass_00c5a6b0@@QAEXJJ@Z	MATCH	StoreConstant_00c5a6b0
+00c5a6b0	?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z	MATCH	?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z
 00c5ab50	?UpdateModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	RELOCATION_MATCH	?UpdateModulation@CCodaVoice@@
 00c5af50	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	RELOCATION_MATCH	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
 00c5afc0	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	RELOCATION_MATCH	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
@@ -29697,7 +29697,7 @@ address	symbol	status	leaf_given
 00c5a250	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	RELOCATION_MATCH	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z
 00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	RELOCATION_MATCH	?InitPlay@CSalSwBaseVoice@@MAEXXZ
 00c5a5b0	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z	RELOCATION_MATCH	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z
-00c5b0f0	?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z	RELOCATION_MATCH	?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z
+00c5b0f0	?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z	RELOCATION_MATCH	?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z
 00c5cea0	?Invalidate@CSalSwBuffer@@QAEXXZ	MATCH	?Invalidate@CSalSwBuffer@@QAEXXZ
 00c432f0	?QueueCallback@CCodaSource@@QAEXXZ	RELOCATION_MATCH	?QueueCallback@CCodaSource@@QAEXXZ
 00c43a10	?Update@CAudioObject@@QAEX_J@Z	RELOCATION_MATCH	?Update@CAudioObject@@QAEX_J@Z
@@ -29786,3 +29786,6 @@ address	symbol	status	leaf_given
 008ea500	?InitialiseMovementSpeeds@CModeHoverBase@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	?InitialiseMovementSpeeds@CModeHoverBase@NCreatureMode@@AAEXXZ
 008ea8a0	?GetMovementSpeed@CModeHoverBase@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z	RELOCATION_MATCH	?GetMovementSpeed@CModeHoverBase@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z
 008ea930	?GetBestHoverState@CModeHoverBase@NCreatureMode@@ABEPBVCHoverState@12@ABVC3DVector@@0@Z	RELOCATION_MATCH	?GetBestHoverState@CModeHoverBase@NCreatureMode@@ABEPBVCHoverState@12@ABVC3DVector@@0@Z
+00c5b250	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	RELOCATION_MATCH	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z
+00c59720	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z	MATCH	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z
+00c59820	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	RELOCATION_MATCH	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c5a6b0   MATCH            PASS   StartRunOut
+00c5b0f0   RELOCATION_MATCH PASS   Mix
+00c5b250   RELOCATION_MATCH PASS   PlayQueue
+
+WINS: 3
+  00c5a6b0 MATCH CSalSwBaseVoice::?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z
+  00c5b0f0 RELOCATION_MATCH CSalSwBaseVoice::?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z
+  00c5b250 RELOCATION_MATCH CSalSwBaseVoice::?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z

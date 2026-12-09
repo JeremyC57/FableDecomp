@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c59720   MATCH            PASS   Play
+00c59820   RELOCATION_MATCH PASS   GetEAXProperty
+
+WINS: 2
+  00c59720 MATCH CCodaVoice::?Play@CCodaVoice@@UAEJPAVCAudioObject@@@Z
+  00c59820 RELOCATION_MATCH CCodaVoice::?GetEAXProperty@CCodaVoice@@UAEJPBXKPAXK@Z
+EXIT 0
