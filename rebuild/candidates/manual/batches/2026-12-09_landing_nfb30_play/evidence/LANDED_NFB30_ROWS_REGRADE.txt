@@ -1,0 +1,19 @@
+# regrade of the rows landed by nfb30_calc / nfb30_pause at their landed text (the runs' new payloads; 0x00C73050 left out: it is a row of this run) in a sandbox root with this run's CSalOpenAL.h at its landed path (no overlay; worktree tables)
+## calc ns
+00c72e00   RELOCATION_MATCH PASS   ApplySound
+00c72c40   RELOCATION_MATCH PASS   QueueNextBuffer
+00c72fe0   RELOCATION_MATCH PASS   PlayQueue
+EXIT 0
+## calc st
+00c72e00   RELOCATION_MATCH PASS   ApplySound
+00c72c40   RELOCATION_MATCH PASS   QueueNextBuffer
+00c72fe0   RELOCATION_MATCH PASS   PlayQueue
+EXIT 0
+## pause ns
+00c72560   RELOCATION_MATCH PASS   SourcePause
+00c727b0   RELOCATION_MATCH PASS   Stop
+EXIT 0
+## pause st
+00c72560   RELOCATION_MATCH PASS   SourcePause
+00c727b0   RELOCATION_MATCH PASS   Stop
+EXIT 0

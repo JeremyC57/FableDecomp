@@ -1,0 +1,4 @@
+   layout: sdk mov al, byte ptr [esi + 0x100]           retail mov al, byte ptr [esi + 0x104]
+00c575f0 ?SourcePlay@CSalOpenAL@@QAEXI@Z SalOpenALVoice.obj sdk_len 75 retail_len 75 insns 27/27 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c72800 ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z SalOpenALVoice.obj sdk_len 179 retail_len 179 insns 58/58 structural_diffs 0 layout_only_diffs 3 relocs 17
+00c73050 ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z SalOpenALVoice.obj sdk_len 672 retail_len 672 insns 225/225 structural_diffs 0 layout_only_diffs 9 relocs 45

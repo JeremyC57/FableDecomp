@@ -1,0 +1,5 @@
+# leaf ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetOpenAL@CSalOpenALVoice@@IBEAAVCSalOpenAL@@XZ
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?SourceRewind@CSalOpenAL@@QAEXI@Z

@@ -42,8 +42,41 @@ public:
 // FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31 for the two entry-point slots below): SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj
 // public ?SourcePlay@CSalOpenAL@@QAEXI@Z and ?SourcePause@CSalOpenAL@@QAEXI@Z (75 bytes each, the same instruction sequences as retail
 // 0x00C575F0 / 0x00C72560; inline in the SDK header, out of line in retail). Declarations only: the rows define them.
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCEPLAY_INLINE
+// Opt-in (NFB30 run play, row 0x00C73050; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE): the SDK header's
+// inline body of SourcePlay, for the TU that expands it in line (CSalOpenALVoice::Update expands it at two sites and calls the
+// out-of-line copy 0x00C575F0 at the third). Without this macro SourcePlay is a declaration and row 0x00C575F0 defines it.
+ void SourcePlay(unsigned int source) {
+  if (!m_pSourcePlay)
+   m_pSourcePlay = (void (__cdecl*)(unsigned int))GetALProcAddress("alSourcePlay");
+  m_pSourcePlay(source);
+ }
+#else
  void SourcePlay(unsigned int source);
+#endif
  void SourcePause(unsigned int source);
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
+// Opt-in (NFB30 run play, rows 0x00C57D80 / 0x00C72800 / 0x00C73050; add-only, default off; needs
+// FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE and is laid out only when FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31 is off): the SDK header
+// inlines those callers expand in line, under their SDK 2.10 names (?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z, ?SourceRewind@CSalOpenAL@@QAEXI@Z,
+// ?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z). Retail's out-of-line copies (0x00C575A0, 0x00C725B0, 0x00C576E0) are separate rows,
+// still under stand-in selves.
+ void GetSourceI(unsigned int source, int param, int* value) {
+  if (!m_pGetSourceI)
+   m_pGetSourceI = (void (__cdecl*)(unsigned int, int, int*))GetALProcAddress("alGetSourcei");
+  m_pGetSourceI(source, param, value);
+ }
+ void SourceRewind(unsigned int source) {
+  if (!m_pSourceRewind)
+   m_pSourceRewind = (void (__cdecl*)(unsigned int))GetALProcAddress("alSourceRewind");
+  m_pSourceRewind(source);
+ }
+ void SourceUnqueueBuffers(unsigned int source, unsigned int count, unsigned int* buffers) {
+  if (!m_pSourceUnqueueBuffers)
+   m_pSourceUnqueueBuffers = (void (__cdecl*)(unsigned int, unsigned int, unsigned int*))GetALProcAddress("alSourceUnqueueBuffers");
+  m_pSourceUnqueueBuffers(source, count, buffers);
+ }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
  int GetError() {
@@ -177,11 +210,24 @@ private:
  unsigned char Opaque090[0x50];
 #else
 #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
+ unsigned char Opaque060[8];
+ void (__cdecl* m_pGetSourceI)(unsigned int, int, int*);   // +0x68 "alGetSourcei"
+#else
  unsigned char Opaque060[0x0c];
+#endif
  void (__cdecl* m_pSourcePlay)(unsigned int);   // +0x6C "alSourcePlay"
  unsigned char Opaque070[4];
  void (__cdecl* m_pSourcePause)(unsigned int);  // +0x74 "alSourcePause"
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
+ unsigned char Opaque078[0x0c];
+ void (__cdecl* m_pSourceRewind)(unsigned int); // +0x84 "alSourceRewind"
+ unsigned char Opaque088[8];
+ void (__cdecl* m_pSourceUnqueueBuffers)(unsigned int, unsigned int, unsigned int*);   // +0x90 "alSourceUnqueueBuffers"
+ unsigned char Opaque094[0x4c];
+#else
  unsigned char Opaque078[0x68];
+#endif
 #else
  unsigned char Opaque060[0x80];
 #endif

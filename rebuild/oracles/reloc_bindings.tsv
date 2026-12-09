@@ -16660,7 +16660,6 @@ __imp__GetModuleHandleW@4	0143fea4	00cb0d80
 ??0CPlaybackEntry@@QAE@XZ	00c42a60	00c34f30
 ?Add@CPlaybackEntry@@QAEXPAUCTableEntry@@@Z	00c42b50	00c34f30
 ?SetOrientationVectors@COrientedEngineObject@@QAEXABVC3DVector@@0@Z	00c404f0	00c40650
-?SourcePlay@CAudioContext@@QAEXK@Z	00c575f0	00c57d80
 ?UnqueueBuffer@COpenALVoice@@QAEXXZ	00c57c90	00c57d80
 __imp__CreateSemaphoreW@16	0143fe54	00cabae0
 ??_7CQ_OrchardFarmRaidScript@NScript@@6B@	012daf78	00dcc040
@@ -42205,3 +42204,4 @@ _$E5	0122ae50	01224c00
 ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z	00c72e00	00c72fe0
 ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z	00c72c40	00c72fe0
 ?SourcePause@CSalOpenAL@@QAEXI@Z	00c72560	00c727b0
+?SourcePlay@CSalOpenAL@@QAEXI@Z	00c575f0	00c57d80

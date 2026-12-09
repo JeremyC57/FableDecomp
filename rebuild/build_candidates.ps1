@@ -358347,7 +358347,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c575f0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_SourcePlay_00c575f0.cpp'
         TestSource = '00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp'
         PassPattern = '00c575f0_TEST PASS'

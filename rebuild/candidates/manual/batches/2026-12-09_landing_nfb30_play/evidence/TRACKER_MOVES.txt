@@ -1,0 +1,6 @@
+# tracker sim, runs calc + pause + play applied in order v the worktree: moves = 1
+00c575f0 agree_unverified agree_descriptive
+row 00c575f0 agree_unverified -> agree_descriptive
+row 00c57d80 standin -> standin
+row 00c72800 agree_descriptive -> agree_descriptive
+row 00c73050 agree_descriptive -> agree_descriptive

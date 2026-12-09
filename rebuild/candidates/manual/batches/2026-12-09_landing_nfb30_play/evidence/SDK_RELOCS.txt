@@ -1,0 +1,47 @@
+## SalOpenALVoice.obj ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z 179
+  000f mov eax, dword ptr [0x68]          ?g_OpenAL@@3VCSalOpenAL@@A
+  0023 mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  0031 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  0036 call 0x3b                          ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  003d mov eax, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  0045 mov dword ptr [0x68], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  0057 mov eax, dword ptr [0x84]          ?g_OpenAL@@3VCSalOpenAL@@A
+  0066 mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  0074 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  0079 call 0x7e                          ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  0080 mov edx, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  0089 mov dword ptr [0x84], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  00a5 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  00aa call 0xaf                          ?SourcePlay@CSalOpenAL@@QAEXI@Z
+## SalOpenALVoice.obj ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z 672
+  0030 mov eax, dword ptr [0x6c]          ?g_OpenAL@@3VCSalOpenAL@@A
+  003c mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  004a mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  004f call 0x54                          ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  0056 mov edx, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  0063 mov dword ptr [0x6c], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  00ac mov eax, dword ptr [0x68]          ?g_OpenAL@@3VCSalOpenAL@@A
+  00bb mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  00c9 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  00ce call 0xd3                          ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  00d5 mov ecx, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  00e2 mov dword ptr [0x68], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  010f mov eax, dword ptr [0x90]          ?g_OpenAL@@3VCSalOpenAL@@A
+  0118 mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  0126 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  012b call 0x130                         ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  0132 mov eax, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  013e mov dword ptr [0x90], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  01d0 mov eax, dword ptr [0x68]          ?g_OpenAL@@3VCSalOpenAL@@A
+  01dc mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  01ea mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  01ef call 0x1f4                         ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  01f6 mov edx, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  0203 mov dword ptr [0x68], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  022e mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  0233 call 0x238                         ?SourcePlay@CSalOpenAL@@QAEXI@Z
+  0249 mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  0257 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  025c call 0x261                         ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  0263 mov eax, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  026f mov dword ptr [0x68], eax          ?g_OpenAL@@3VCSalOpenAL@@A

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SourcePlay@CAudioContext@@QAEXK@Z	00c575f0	00c57d80	stand-in spelling of ?SourcePlay@CSalOpenAL@@QAEXI@Z (census: every landed row that binds it is in this run)
+add	?SourcePlay@CSalOpenAL@@QAEXI@Z	00c575f0	00c57d80	called at 0x00C57E61 (UnlockChunk), 0x00C728AA (SetPlayCursor) and 0x00C73283 (Update): the three retail call sites (the SDK bodies of SetPlayCursor and Update relocate to this symbol there)

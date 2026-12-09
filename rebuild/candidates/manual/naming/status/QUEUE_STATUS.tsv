@@ -9928,7 +9928,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12377	land1121nf217	00c442f0	?GetInfo@CircularQueue@@QAEAAUSQueueInfo@@AAU2@@Z	closed	
 12380	land1121nf218	00c44550	?Release@CircularQueue@@QAEXXZ	closed	
 12384	land1121nf219	013bd804	?NullString@CCharString@@2V1@A	partial	?g_EmptyName@@3VCCharString@@A || ?g_EmptyQuestName@@3VCCharString@@A || ?g_defaultQuestName@@3VCCharString@@A
-12385	land1121nf219	013bd800	?NoStrings@CCharString@@1JA	partial	?g_CCharStringInstanceCount@@3JA || ?g_CCharStringInstanceCount_013BD800@@3HA || _g_charStringRefTrace_013bd800
+12385	land1121nf219	013bd800	?NoStrings@CCharString@@1JA	partial	?g_CCharStringInstanceCount@@3JA || ?g_CCharStringInstanceCount_013BD800@@3HA
 12386	land1121nf219	0099e9b0	?UnassignString@CCharString@@IAEXXZ	closed	
 12387	land1121nf219	00c443d0	?Clear@CircularQueue@@QAEXXZ	closed	
 12389	land1121nf219	0099b4d0	?UnassignString@CWideString@@IAEXXZ	closed	

@@ -1,0 +1,3 @@
+# leaf ?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z

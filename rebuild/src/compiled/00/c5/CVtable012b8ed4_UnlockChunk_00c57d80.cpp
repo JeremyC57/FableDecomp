@@ -5,34 +5,22 @@
 //   0x012B8ED4 (reference 0x012B8EF4; derived table 0x012B8E20 at 0x012B8E40), the class of the landed IsChunkReady
 //   0x00C57AF0; it is the counterpart of the DirectSound CDSoundStreamBuffer::UnlockChunk 0x00C57110 (the same slot of
 //   0x012B8D90). The landed UnqueueBuffer 0x00C57C90 names this row as its caller. Catalog gapscan name is a placeholder.
-// Callees: the inline CAudioContext::GetSourcei on g_AudioContext 0x0143BDB0 (entry +0x68, "alGetSourcei" 0x012B8E64,
-//   resolved through CAudioContext::GetProcAddress 0x00C4D740 or the GetProcAddress import, hoisted into ebx), the
-//   out-of-line CAudioContext::SourcePlay 0x00C575F0 (descriptive), UnqueueBuffer 0x00C57C90 (landed on the descriptive
+// Callees: the header inline CSalOpenAL::GetSourceI on ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 (entry +0x68, "alGetSourcei" 0x012B8E64,
+//   resolved through ?ALGetProcAddress@CSalOpenAL 0x00C4D740 or the GetProcAddress import, hoisted into ebx; the row-local stand-in
+//   platform model CAudioContext / g_AudioContext is gone), the
+//   out-of-line ?SourcePlay@CSalOpenAL@@QAEXI@Z 0x00C575F0 on ?g_OpenAL@@3VCSalOpenAL@@A (the same object under B's spelling, through
+//   engine/CSalOpenAL.h; respelt from the stand-in ?SourcePlay@CAudioContext@@QAEXK@Z in NFB30 run play; the header is reached through
+//   engine/CSalOpenALVoice.h because it includes by same-directory lookup), UnqueueBuffer 0x00C57C90 (landed on the descriptive
 //   COpenALVoice over this same object: reached through a cast so it keeps its one spelling), the chunk queue step
 //   0x00C57B60 (descriptive).
 // Shape: `while (processed-- > 0)` gives the memory-counter loop and the trailing decrement; AL_PLAYING is 0x1012.
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
-typedef void (__cdecl* PFN_alGetSourcei)(unsigned long source, long param, long* value);
-
-struct CAudioContext {
-    void*            __vftable;                     // +0x00
-    void*            Module;                        // +0x04 (0x0143BDB4)
-    unsigned char    _pad08[0x60];
-    PFN_alGetSourcei pfnGetSourcei;                 // +0x68 (0x0143BE18)
-    unsigned char    _pad6c[0x98];
-    bool             UseALGetProcAddress;           // +0x104 (0x0143BEB4)
-    void* GetProcAddress(const char* name);         // 0x00C4D740
-    void SourcePlay(unsigned long source);          // 0x00C575F0 (alSourcePlay, out of line)
-    void GetSourcei(unsigned long source, long param, long* value)   // inline here (out of line at 0x00C575A0)
-    {
-        if (!pfnGetSourcei)
-            pfnGetSourcei = (PFN_alGetSourcei)(UseALGetProcAddress ? GetProcAddress("alGetSourcei")
-                                                        : ::GetProcAddress(Module, "alGetSourcei"));
-        pfnGetSourcei(source, param, value);
-    }
-};
-extern CAudioContext g_AudioContext;                // 0x0143BDB0
-
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
+#include "engine/CSalOpenALVoice.h"
 struct COpenALVoice {
     void UnqueueBuffer();                           // 0x00C57C90
 };
@@ -50,13 +38,13 @@ public:
 
 void CVtable_012b8ed4::UnlockChunk(void* chunk)
 {
-    long processed;
-    g_AudioContext.GetSourcei(m_source, 0x1016, &processed);
+    int processed;
+    g_OpenAL.GetSourceI(m_source, 0x1016, &processed);
     while (processed-- > 0)
         ((COpenALVoice*)this)->UnqueueBuffer();
     QueueChunk();
-    long state;
-    g_AudioContext.GetSourcei(m_source, 0x1010, &state);
+    int state;
+    g_OpenAL.GetSourceI(m_source, 0x1010, &state);
     if (state != 0x1012)
-        g_AudioContext.SourcePlay(m_source);
+        g_OpenAL.SourcePlay(m_source);
 }

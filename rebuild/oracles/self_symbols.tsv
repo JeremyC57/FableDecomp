@@ -29844,3 +29844,5 @@ address	symbol	status	leaf_given
 00c727b0	?Stop@CSalOpenALVoice@@UAE_N_J@Z	RELOCATION_MATCH	?Stop@CSalOpenALVoice@@UAE_N_J@Z
 00c72620	?Release@CSalOpenALVoice@@UAEXXZ	RELOCATION_MATCH	?Release@CSalOpenALVoice@@UAEXXZ
 00c72560	?SourcePause@CSalOpenAL@@QAEXI@Z	RELOCATION_MATCH	?SourcePause@CSalOpenAL@@QAEXI@Z
+00c575f0	?SourcePlay@CSalOpenAL@@QAEXI@Z	RELOCATION_MATCH	?SourcePlay@CSalOpenAL@@QAEXI@Z
+00c57d80	?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z	RELOCATION_MATCH	?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z

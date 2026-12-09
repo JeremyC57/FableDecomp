@@ -1,0 +1,9 @@
+NOTE 00c575f0 named by this agent's own claim (NFB30 naming (agent in wt_BEH69: SDK-com...)
+NOTE 00c57d80 named by this agent's own claim (NFB30 naming (agent in wt_BEH69: SDK-com...)
+NOTE 00c72800 named by this agent's own claim (NFB30 naming (agent in wt_BEH69: SDK-com...)
+NOTE 00c73050 named by this agent's own claim (NFB30 naming (agent in wt_BEH69: SDK-com...)
+OK   holds(rows): no T3 line, live lock or open claim names any of the 4 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (4)
+FAIL stale: head/payload.json differs from a fresh payload for 1 row(s)
+      00c73050
+STOPPED

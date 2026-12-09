@@ -1,0 +1,77 @@
+# read-only regrade (vland --recheck-landed, HEAD payloads) of the landed includers of the run's headers outside the run: 00c4de00 00c56860 00c56cd0 00c72600 00c73340 00c72930 00c72620 00c72fe0 00c71870 00c71e90 00c71e10 00c724f0 00c71e00 00c4d9b0 00c727b0 00c72560 ; sandbox root with rebuild/include/engine/CSalOpenAL.h replaced at the landed paths (no overlay)
+## ns
+00c4de00   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c4de00   RELOCATION_MATCH PASS   MakeStereoBuffer
+00c56860   RELOCATION_MATCH PASS   Create3DVoice
+00c56cd0   RELOCATION_MATCH PASS   Create2DVoice
+00c72600   RELOCATION_MATCH PASS   CSalOpenALVoice
+00c73340   RELOCATION_MATCH PASS   GetBufferID
+00c72930   RELOCATION_MATCH PASS   Create
+00c72620   RELOCATION_MATCH PASS   Release
+00c72fe0   RELOCATION_MATCH PASS   PlayQueue
+00c71870   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c71870   RELOCATION_MATCH PASS   Update
+00c71e90   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c71e90   RELOCATION_MATCH PASS   EAXGet
+00c71e10   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c71e10   RELOCATION_MATCH PASS   EAXSet
+00c724f0   MATCH            PASS   GetBufferID
+00c71e00   MATCH            PASS   GetPlayCursor
+00c4d9b0   RELOCATION_MATCH PASS   Destroy
+00c727b0   RELOCATION_MATCH PASS   Stop
+00c72560   RELOCATION_MATCH PASS   SourcePause
+  00c4de00 RELOCATION_MATCH CSalOpenALBuffer::?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ
+  00c56860 RELOCATION_MATCH CSalOpenAL::?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ
+  00c56cd0 RELOCATION_MATCH CSalOpenAL::?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ
+  00c72600 RELOCATION_MATCH CSalOpenALVoice::??0CSalOpenALVoice@@QAE@XZ
+  00c73340 RELOCATION_MATCH CSalOpenAL2DVoice::?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z
+  00c72930 RELOCATION_MATCH CSalOpenALVoice::?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+  00c72620 RELOCATION_MATCH CSalOpenALVoice::?Release@CSalOpenALVoice@@UAEXXZ
+  00c72fe0 RELOCATION_MATCH CSalOpenALVoice::?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+  00c71870 RELOCATION_MATCH CSalOpenALReverb::?Update@CSalOpenALReverb@@UAEXPBVCCodaEnvironment@@@Z
+  00c71e90 RELOCATION_MATCH CSalOpenALVoice::?EAXGet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c71e10 RELOCATION_MATCH CSalOpenALVoice::?EAXSet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c724f0 MATCH CSalOpenALVoice::?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z
+  00c71e00 MATCH CSalOpenALVoice::?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
+  00c4d9b0 RELOCATION_MATCH CAudioBuffer::?Destroy@CAudioBuffer@@QAEXXZ
+  00c727b0 RELOCATION_MATCH CSalOpenALVoice::?Stop@CSalOpenALVoice@@UAE_N_J@Z
+  00c72560 RELOCATION_MATCH CAudioContext::?SourcePause@CAudioContext@@QAEXK@Z
+EXIT 0
+## st
+00c4de00   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c4de00   RELOCATION_MATCH PASS   MakeStereoBuffer
+00c56860   RELOCATION_MATCH PASS   Create3DVoice
+00c56cd0   RELOCATION_MATCH PASS   Create2DVoice
+00c72600   RELOCATION_MATCH PASS   CSalOpenALVoice
+00c73340   RELOCATION_MATCH PASS   GetBufferID
+00c72930   RELOCATION_MATCH PASS   Create
+00c72620   RELOCATION_MATCH PASS   Release
+00c72fe0   RELOCATION_MATCH PASS   PlayQueue
+00c71870   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c71870   RELOCATION_MATCH PASS   Update
+00c71e90   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c71e90   RELOCATION_MATCH PASS   EAXGet
+00c71e10   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c71e10   RELOCATION_MATCH PASS   EAXSet
+00c724f0   MATCH            PASS   GetBufferID
+00c71e00   MATCH            PASS   GetPlayCursor
+00c4d9b0   RELOCATION_MATCH PASS   Destroy
+00c727b0   RELOCATION_MATCH PASS   Stop
+00c72560   RELOCATION_MATCH PASS   SourcePause
+  00c4de00 RELOCATION_MATCH CSalOpenALBuffer::?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ
+  00c56860 RELOCATION_MATCH CSalOpenAL::?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ
+  00c56cd0 RELOCATION_MATCH CSalOpenAL::?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ
+  00c72600 RELOCATION_MATCH CSalOpenALVoice::??0CSalOpenALVoice@@QAE@XZ
+  00c73340 RELOCATION_MATCH CSalOpenAL2DVoice::?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z
+  00c72930 RELOCATION_MATCH CSalOpenALVoice::?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+  00c72620 RELOCATION_MATCH CSalOpenALVoice::?Release@CSalOpenALVoice@@UAEXXZ
+  00c72fe0 RELOCATION_MATCH CSalOpenALVoice::?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+  00c71870 RELOCATION_MATCH CSalOpenALReverb::?Update@CSalOpenALReverb@@UAEXPBVCCodaEnvironment@@@Z
+  00c71e90 RELOCATION_MATCH CSalOpenALVoice::?EAXGet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c71e10 RELOCATION_MATCH CSalOpenALVoice::?EAXSet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c724f0 MATCH CSalOpenALVoice::?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z
+  00c71e00 MATCH CSalOpenALVoice::?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
+  00c4d9b0 RELOCATION_MATCH CAudioBuffer::?Destroy@CAudioBuffer@@QAEXXZ
+  00c727b0 RELOCATION_MATCH CSalOpenALVoice::?Stop@CSalOpenALVoice@@UAE_N_J@Z
+  00c72560 RELOCATION_MATCH CAudioContext::?SourcePause@CAudioContext@@QAEXK@Z
+EXIT 0

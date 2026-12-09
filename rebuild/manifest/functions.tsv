@@ -47092,7 +47092,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c57500	DeleteSources	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c57550	Sourcei	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c575a0	GetSourcei	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c575f0	SourcePlay	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c575f0	SourcePlay	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57640	SourceStop	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c57690	SourceQueueBuffers	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c576e0	SourceUnqueueBuffers	CAudioContext	unknown	undefined	0		0	yes	accepted									

@@ -1,0 +1,104 @@
+# census before the table delete (main checkout rebuild/src + rebuild/tests, 2026-12-09): every line that mentions SourcePlay with CAudioContext or g_AudioContext context, or declares / calls a SourcePlay / PlaySource member
+rebuild/src/compiled/00/c4/CircularQueue_Enqueue_00c44460.cpp:4:// Identity (descriptive, libpk has no PDB): the landed caller CAudioObject::PlaySource 0x00C43F80 declares this callee as
+rebuild/src/compiled/00/c4/CAudioContext_CheckError_00c4dbe0.cpp:74:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c4/CAudioContext_GetError_00c4d960.cpp:73:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c4/CAudioContext_BufferData_00c4d910.cpp:73:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c4/CAudioContext_Suspend_00c4d790.cpp:74:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c4/CAudioContext_Process_00c4d7d0.cpp:73:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c4/CAudioObject_StopVoice_00c43370.cpp:10://   The audio object's times are 64-bit (CircularQueue m_times, CAudioObject::PlaySource's start time), so the argument is a
+rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp:87:extern "C" long __stdcall CODA_SourcePlay(CAudioObject* source, long looping);            // 0x00C35DD0
+rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp:143:    CODA_SourcePlay(m_pSource, 1);
+rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp:1:// CAudioObject::PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime) -- queue a sound buffer on the audio object: when the object can t
+rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp:2:// Leaf: ?PlaySource@CAudioObject@@QAE_NPAUCSoundBuffer@@_K@Z
+rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp:4:// Identity (sweep1, 2026-10-25; FINDINGS chunk 439 "0xC43F80 = CAudioObject::PlaySource"): `this` is the libpk audio object --
+rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp:7://   forwarder 0x00C35A10, catalogued _global::AudioObject_PlaySource. Descriptive names (no PDB covers libpk).
+rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp:48:    bool PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime);
+rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp:51:bool CAudioObject::PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime)
+rebuild/src/compiled/00/c4/CAudioContext_DeleteBuffers_00c4d8c0.cpp:77:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650.cpp:14:extern "C" long __stdcall CODA_IsSourcePlaying(void* source);               // 0x00C35CA0 (non-throwing)
+rebuild/src/compiled/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650.cpp:61:        if (CODA_IsSourcePlaying(m_pSource))
+rebuild/src/compiled/00/c4/CCodaFrameStreamer_SubmitFrame_00c49470.cpp:18:extern "C" void __stdcall CODA_SourcePlay(void*,int);
+rebuild/src/compiled/00/c4/CCodaFrameStreamer_SubmitFrame_00c49470.cpp:47:  if(!CODA_SourceIsPlaying(m_pSource))CODA_SourcePlay(m_pSource,1);
+rebuild/src/compiled/00/c4/CAudioContext_GenBuffers_00c4d870.cpp:77:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_GetSourcei_00c575a0.cpp:84:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_SourceQueueBuffers_00c57690.cpp:72:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_GetPreferredDeviceName_00c55da0.cpp:85:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_Sourcei_00c57550.cpp:84:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_IsExtensionPresent_00c561f0.cpp:72:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_GetString_00c561a0.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmodele
+rebuild/src/compiled/00/c5/CAudioContext_SourceStop_00c57640.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmodel
+rebuild/src/compiled/00/c5/CAudioContext_GetEAXGlobalProperty_00c55f60.cpp:74:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_CreateContext_00c55b00.cpp:72:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_GetDeviceString_00c55a60.cpp:71:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CCodaVoice_Play_00c59720.cpp:29:    SetPlayCursor(pSource->GetSourcePlayCursor());
+rebuild/src/compiled/00/c5/CAudioContext_IsDeviceExtensionPresent_00c55a10.cpp:72:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioSource_BeginSound_00c59bc0.cpp:31:    SetPlayCursor(pSource->GetSourcePlayCursor());
+rebuild/src/compiled/00/c5/CAudioContext_Initialise_00c565f0.cpp:83:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_LoadEntryPoints_00c55980.cpp:73:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_Release_00c56420.cpp:73:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CVtable012b8ed4_UnlockChunk_00c57d80.cpp:1:// CVtable_012b8ed4::UnlockChunk(void* chunk) -- hand a written chunk to the OpenAL source: unqueue every buffer the source has processed (a
+rebuild/src/compiled/00/c5/CVtable012b8ed4_UnlockChunk_00c57d80.cpp:10://   out-of-line CAudioContext::SourcePlay 0x00C575F0 (descriptive), UnqueueBuffer 0x00C57C90 (landed on the descriptive
+rebuild/src/compiled/00/c5/CVtable012b8ed4_UnlockChunk_00c57d80.cpp:25:    void SourcePlay(unsigned long source);          // 0x00C575F0 (alSourcePlay, out of line)
+rebuild/src/compiled/00/c5/CVtable012b8ed4_UnlockChunk_00c57d80.cpp:61:        g_AudioContext.SourcePlay(m_source);
+rebuild/src/compiled/00/c5/CAudioContext_GenSources_00c574b0.cpp:77:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_DistanceModel_00c56150.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmo
+rebuild/src/compiled/00/c5/CAudioContext_DeleteSources_00c57500.cpp:77:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_OpenDevice_00c55aa0.cpp:73:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_SupportsEAX3_00c562f0.cpp:74:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_SourcePlay_00c575f0.cpp:1:// CAudioContext::SourcePlay(unsigned long value) -- Resolve and cache the OpenAL entry point before forwarding the argument.
+rebuild/src/compiled/00/c5/CAudioContext_SourcePlay_00c575f0.cpp:2:// Leaf: ?SourcePlay@CAudioContext@@QAEXK@Z
+rebuild/src/compiled/00/c5/CAudioContext_SourcePlay_00c575f0.cpp:3:// Identity: own literal alSourcePlay and function slot0x6c; actual helper00c4d740 and kernel GetProcAddress0143fe44. OpenAL API identity prove
+rebuild/src/compiled/00/c5/CAudioContext_SourcePlay_00c575f0.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmodel
+rebuild/src/compiled/00/c5/CAudioContext_SourcePlay_00c575f0.cpp:15:void CAudioContext::SourcePlay(unsigned long value){if(!pfnSourcePlay){if(UseALGetProcAddress)pfnSourcePlay=(SourceFunction)GetProcAddress("al
+rebuild/src/compiled/00/c5/CAudioContext_SuspendContext_00c55fe0.cpp:72:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c5/CAudioContext_DestroyContext_00c559c0.cpp:73:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:4:// Inline-budget: /d2inlT145 (smallest) -- retail expands the platform's SourcePlay / GetSourcei / SourceUnqueueBuffers and both
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:5://   is-playing tests inline (0x00C73080, 0x00C730FC, 0x00C7315F, 0x00C73220, 0x00C73295) but calls the out-of-line SourcePlay 0x00C575F0
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:7://   600 v 672; T270 and above: the last SourcePlay expanded, 720 v 672).
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:25://   CAudioContext model (GetProcAddress 0x00C4D740, SourcePlay 0x00C575F0; ends with the platform class cut F-NFB28-1); and the two
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:55:typedef void (__cdecl* PFN_alSourcePlay)(unsigned long source);
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:64:    PFN_alSourcePlay pfnSourcePlay;                      // +0x6c (0x0143BE1C) "alSourcePlay" @ 0x012B8E74
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:70:    void SourcePlay(unsigned long source)                // out of line 0x00C575F0
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:72:        if (!pfnSourcePlay)
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:73:            pfnSourcePlay = (PFN_alSourcePlay)(UseALGetProcAddress ? GetProcAddress("alSourcePlay") : (void*)::GetProcAddress((HMODULE)Module
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:74:        pfnSourcePlay(source);
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:128:        g_AudioContext.SourcePlay(m_uiVoice);
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:153:            g_AudioContext.SourcePlay(m_uiVoice);
+rebuild/src/compiled/00/c7/CAudioContext_SourceRewind_00c725b0.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmod
+rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:83:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c7/CAudioSource_SetSourceProperty_00c72a40.cpp:43:    void PlaySource(unsigned long source);          // 0x00C575F0 ("alSourcePlay", out of line)
+rebuild/src/compiled/00/c7/CAudioContext_Sourcef_00c72510.cpp:84:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c7/CAudioSource_Initialise_00c72930.cpp:78:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/src/compiled/00/c7/CAudioSource_Rewind_00c72800.cpp:13://   ?SourcePlay@CAudioContext@@QAEXK@Z 0x00C575F0. The platform object keeps its landed stand-in spellings through the row-local model
+rebuild/src/compiled/00/c7/CAudioSource_Rewind_00c72800.cpp:50:    void SourcePlay(unsigned long source);          // 0x00C575F0 ("alSourcePlay", out of line)
+rebuild/src/compiled/00/c7/CAudioSource_Rewind_00c72800.cpp:85:        context.SourcePlay(m_uiVoice);
+rebuild/src/compiled/00/c8/CAudioContext_Sourcefv_00c88050.cpp:84:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/tests/00/c4/CCodaFrameStreamer_SubmitFrame_00c49470_test.cpp:30:extern "C" void __stdcall CODA_SourcePlay(void*,int);
+rebuild/tests/00/c4/CCodaFrameStreamer_SubmitFrame_00c49470_test.cpp:59:  if(!CODA_SourceIsPlaying(m_pSource))CODA_SourcePlay(m_pSource,1);
+rebuild/tests/00/c4/CCodaFrameStreamer_SubmitFrame_00c49470_test.cpp:127:extern "C" void __stdcall CODA_SourcePlay(void* source,int looping){check(locked&&source==active->m_pSource&&queried==1&&looping==1&&!isP
+rebuild/tests/00/c4/CAudioObject_PlaySource_00c43f80_test.cpp:1:// Behaviour test for 00c43f80: CAudioObject::PlaySource -- refused buffer, failed hardware buffer (error latched), queued buffer
+rebuild/tests/00/c4/CAudioObject_PlaySource_00c43f80_test.cpp:11:    bool PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime)
+rebuild/tests/00/c4/CAudioObject_PlaySource_00c43f80_test.cpp:25:    g_canUse = 0; ok &= !o.PlaySource(&b, 5) && g_enqueued == 0 && g_error == 0;
+rebuild/tests/00/c4/CAudioObject_PlaySource_00c43f80_test.cpp:26:    g_canUse = 1; g_hr = -7; ok &= !o.PlaySource(&b, 5) && g_enqueued == 0 && g_error == -7;
+rebuild/tests/00/c4/CAudioObject_PlaySource_00c43f80_test.cpp:27:    g_hr = 0; ok &= o.PlaySource(&b, 0x100000002ULL) && g_enqueued == 1 && g_time == 0x100000002ULL;
+rebuild/tests/00/c5/CAudioContext_SourceStop_00c57640_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmodeled
+rebuild/tests/00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp:4:// CAudioContext::SourcePlay(unsigned long value) -- Resolve and cache the OpenAL entry point before forwarding the argument.
+rebuild/tests/00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp:5:// Leaf: ?SourcePlay@CAudioContext@@QAEXK@Z
+rebuild/tests/00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp:6:// Identity: own literal alSourcePlay and function slot0x6c; actual helper00c4d740 and kernel GetProcAddress0143fe44. OpenAL API identity proven,
+rebuild/tests/00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmodeled
+rebuild/tests/00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp:18:void CAudioContext::SourcePlay(unsigned long value){if(!pfnSourcePlay){if(UseALGetProcAddress)pfnSourcePlay=(SourceFunction)GetProcAddress("alSo
+rebuild/tests/00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp:21:extern "C" void* __stdcall GetProcAddress(void* m,const char* name){++directResolves;if(m!=module||strcmp(name,"alSourcePlay"))++errors;return (
+rebuild/tests/00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp:22:void* CAudioContext::GetProcAddress(const char* name){++alResolves;if(this!=owner||strcmp(name,"alSourcePlay"))++errors;return (void*)&Target;}
+rebuild/tests/00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp:23:int main(){CAudioContext context;owner=&context;int token;module=&token;context.Module=module;context.pfnSourcePlay=0;context.UseALGetProcAddres
+rebuild/tests/00/c5/CAudioContext_GetString_00c561a0_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmodeled7
+rebuild/tests/00/c5/CAudioContext_GetPreferredDeviceName_00c55da0_test.cpp:79:    void*                     pfnSourcePlay;             // +0x6c
+rebuild/tests/00/c5/CAudioContext_DistanceModel_00c56150_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmode
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:3:// Checks: lazy resolve (both resolver arms, cached after first use); SourcePlay for types 1 / 0x10 only; due position-B request -> 8;
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:26:    void SourcePlay(unsigned long s) {
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:27:        if (!pfnPlay) { void* proc = UseAL ? GetProcAddress("alSourcePlay") : SysGetProcAddress("alSourcePlay"); pfnPlay = (PFN_Play)proc; }
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:57:        if (type == 1 || type == 0x10) g_ctx.SourcePlay(SourceId);
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:71:            if (!IsPlaying() && m_queued > 0) g_ctx.SourcePlay(SourceId);
+rebuild/tests/00/c7/CAudioContext_SourcePause_00c72560_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmodele
+rebuild/tests/00/c7/CAudioContext_SourceRewind_00c725b0_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmodel
+rebuild/tests/00/c7/CAudioSource_Rewind_00c72800_test.cpp:7:    void PlaySource(unsigned long s) { g_lastSource = (int)s; ++g_plays; }
+rebuild/tests/00/c7/CAudioSource_Rewind_00c72800_test.cpp:19:        if (state == 0x1012) context.PlaySource(SourceId);
