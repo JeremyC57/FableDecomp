@@ -2456,3 +2456,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_wait` (A rows: CExpression_WaitScript family, 7; new header engine/CExpression_WaitScript.h). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_dig` (A rows: CExpression_DigScript family, 7; new header). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_picklock` (A rows: CExpression_PicklockScript family, 7; new header). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_givechest` (A rows: CGlobal_GiveHeroItemsFromRewardChestScript family, 7; new header). No B row involved.

@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00eec3e0   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec3e0   HEADER_POLICY    -      CGlobal_GiveHeroItemsFromRewardChestScript
+00eec400   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec400   HEADER_POLICY    -      Init
+00eec690   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec690   HEADER_POLICY    -      RegisterMain
+00eec720   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec720   HEADER_POLICY    -      SuspendableProcess
+00eec730   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec730   HEADER_POLICY    -      `scalar deleting destructor'
+00eec750   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec750   HEADER_POLICY    -      Alloc
+00eec780   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec780   HEADER_POLICY    -      `scalar deleting destructor'
+
+WINS: 0
+EXIT 0

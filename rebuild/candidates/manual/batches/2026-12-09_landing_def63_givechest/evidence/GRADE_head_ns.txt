@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00eec3e0   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec3e0   RELOCATION_MATCH PASS   CGlobal_GiveHeroItemsFromRewardChestScript
+00eec400   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec400   MATCH            PASS   Init
+00eec690   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec690   RELOCATION_MATCH PASS   RegisterMain
+00eec720   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec720   MATCH            PASS   SuspendableProcess
+00eec730   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eec750   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec750   RELOCATION_MATCH PASS   Alloc
+00eec780   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00eec3e0 RELOCATION_MATCH NScript::CGlobal_GiveHeroItemsFromRewardChestScript::??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00eec400 MATCH NScript::CGlobal_GiveHeroItemsFromRewardChestScript::?Init@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
+  00eec690 RELOCATION_MATCH NScript::CGlobal_GiveHeroItemsFromRewardChestScript::?RegisterMain@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
+  00eec720 MATCH CSpawnedFunc<NScript::CGlobal_GiveHeroItemsFromRewardChestScript>::?SuspendableProcess@?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEXXZ
+  00eec730 RELOCATION_MATCH CSpawnedFunc<NScript::CGlobal_GiveHeroItemsFromRewardChestScript>::??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z
+  00eec750 RELOCATION_MATCH NScript::CGlobal_GiveHeroItemsFromRewardChestScript::?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eec780 RELOCATION_MATCH NScript::CGlobal_GiveHeroItemsFromRewardChestScript::??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z
+EXIT 0

@@ -1,0 +1,7 @@
+00eec3e0	??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eec400	?Init@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
+00eec690	?RegisterMain@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
+00eec720	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEXXZ
+00eec730	??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z
+00eec750	?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eec780	??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z

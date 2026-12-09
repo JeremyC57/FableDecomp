@@ -1,0 +1,27 @@
+00eec3e0 after: ??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ retail vftable not found
+00eec3e0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eec3e0 after: GATE2 BAD
+00eec3e0 head: ??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ retail vftable not found
+00eec3e0 head: GATE2 BAD
+00eec400 after: GATE2 OK
+00eec400 head: GATE2 OK
+00eec690 after: ??_7?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@6B@ retail vftable not found
+00eec690 after: GATE2 BAD
+00eec690 head: ??_7?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@6B@ retail vftable not found
+00eec690 head: GATE2 BAD
+00eec720 after: GATE2 OK
+00eec720 head: GATE2 OK
+00eec730 after: ??_7?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@6B@ retail vftable not found
+00eec730 after: GATE2 BAD
+00eec730 head: ??_7?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@6B@ retail vftable not found
+00eec730 head: GATE2 BAD
+00eec750 after: ??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ retail vftable not found
+00eec750 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eec750 after: GATE2 BAD
+00eec750 head: ??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ retail vftable not found
+00eec750 head: GATE2 BAD
+00eec780 after: ??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ retail vftable not found
+00eec780 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eec780 after: GATE2 BAD
+00eec780 head: ??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ retail vftable not found
+00eec780 head: GATE2 BAD

@@ -1,0 +1,8 @@
+# ppid: the 0 landed sources / tests that (transitively) include engine/CGlobal_GiveHeroItemsFromRewardChestScript.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+control same 00eec3e0.cpp
+control DIFF 00eec400.cpp
+control DIFF 00eec690.cpp
+control DIFF 00eec720.cpp
+control DIFF 00eec730.cpp
+control DIFF 00eec750.cpp
+control same 00eec780.cpp
