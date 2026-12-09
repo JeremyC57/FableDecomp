@@ -1,0 +1,28 @@
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+008138e0 new:       3 EQ      15 NOADDR  head:       2 NOADDR 
+  GAINED 008138e0 ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@AB_K@Z
+  GAINED 008138e0 ??$find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@1@AB_K@Z
+  GAINED 008138e0 ??0?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+  GAINED 008138e0 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  GAINED 008138e0 ??C?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBEPBU?$pair@$$CB_KVCGroupMemberData@@@1@XZ
+  GAINED 008138e0 ??D?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBEABU?$pair@$$CB_KVCGroupMemberData@@@1@XZ
+  GAINED 008138e0 ??R?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@QBEAB_KABU?$pair@$$CB_KVCGroupMemberData@@@1@@Z
+  GAINED 008138e0 ??R?$less@_K@std@@QBE_NAB_K0@Z
+  GAINED 008138e0 ?Get@?$CIntelligentPointer@$$CBVCThingAICreature@@@@QBEPBVCThingAICreature@@XZ
+  GAINED 008138e0 ?GetPointer@?$CIntelligentPointer@$$CBVCThingAICreature@@@@ABEPBVCThingAICreature@@XZ
+  GAINED 008138e0 ?_M_root@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@XZ
+  GAINED 008138e0 ?_S_key@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAB_KPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@Z
+  GAINED 008138e0 ?_S_left@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU32@@Z
+  GAINED 008138e0 ?_S_right@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU32@@Z
+  GAINED 008138e0 ?_S_value@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAU?$pair@$$CB_KVCGroupMemberData@@@2@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@Z
+  GAINED 008138e0 ?end@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@XZ
+  GAINED 008138e0 ?end@?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@XZ
+  GAINED 008138e0 ?find@?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@AB_K@Z
+00934100 new:  head: 
+00934120 new:       3 EQ      14 NOADDR  head:       3 EQ       9 NOADDR 
+  GAINED 00934120 ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCCreatureModeManager@@@@YIPAVCTCCreatureModeManager@@PAVCTCBase@@PAV0@@Z
+  GAINED 00934120 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+  GAINED 00934120 ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  GAINED 00934120 ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+  GAINED 00934120 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+  GAINED 00934120 ?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ

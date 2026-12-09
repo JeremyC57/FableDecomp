@@ -9,71 +9,37 @@
 // Shape: `TaggerUID > 0` on the unsigned 64-bit member is the `test edx,edx ; ja` + `cmp [eax],0 ; jbe` pair; the member's
 // address (`lea eax,[ecx+28h]`) is formed once because find takes the key by reference. The node's IsActive byte
 // (+0x20) gates the GetPItem tail call on the node's PMember (+0x18).
-#include "engine/CThing.h"
-
-class CBaseObject;
-class CBaseObjectPointer;
+// The define set of the landed sibling CTCCreatureGroup::AddNewMember 0x00813010 (the header's map branch), plus the group-tag class.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBOASTINGCROWDCONTROL
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-
-class CGroupMemberData { public:
-    CIntelligentPointer<CThing> PMember;        // +0x00
-    bool IsActive;                          // +0x08
-    unsigned long JoinedFrame;              // +0x0c
-    unsigned long DeactivatedFrame;         // +0x10
-};
-
-struct SGroupMemberNode {                   // STLport _Rb_tree_node<pair<const unsigned __int64, CGroupMemberData> >
-    long Color;                             // +0x00
-    SGroupMemberNode* Parent;               // +0x04
-    SGroupMemberNode* Left;                 // +0x08
-    SGroupMemberNode* Right;                // +0x0c
-    unsigned __int64 Key;                   // +0x10
-    CGroupMemberData Value;                 // +0x18
-};
-
-struct CGroupMemberMap {                    // STLport map<unsigned __int64, CGroupMemberData>
-    SGroupMemberNode* Header;               // +0x00
-    unsigned long NodeCount;                // +0x04
-    unsigned long _compare;                 // +0x08
-    SGroupMemberNode* find(const unsigned __int64& key);   // 0x00812790
-    SGroupMemberNode* end() const { return Header; }
-};
-
-class CTCCreatureGroup { public:
-    virtual void v00();
-    CThing* ParentThing;                    // +0x04 (CTCBase)
-    bool ToBeRemoved;                       // +0x08
-    bool IsInGlobalUpdateTCs;               // +0x09
-    unsigned long MemberCount;              // +0x0c
-    unsigned long ActiveMemberCount;        // +0x10
-    bool ShutdownOnEmpty;                   // +0x14
-    CGroupMemberMap Members;                // +0x18
-    bool IsActiveMember(const CThing* member);          // 0x00812F70
-    bool RemoveMember(const CThing* member);            // vtable slot 29: 0x00813100
-    bool DeactivateMember(const CThing* member);        // vtable slot 30: 0x00812E20
-};
-
-long GetWorldFrame();                       // 0x0049D870 (returns the global frame counter @ 0x013B89BC)
-
-class CThingAICreature;
-class CTCCreatureGroupTag : public CTCCreatureGroup { public:
-    unsigned __int64 TaggerUID;             // +0x28
-    unsigned long TaggedFrame;              // +0x30
-    bool ChooseNewTagger();                 // 0x008137E0
-    bool SetTagger(const CThing* tagger);
-    bool RemoveMember(const CThing* member);
-    bool DeactivateMember(const CThing* member);
-    const CThingAICreature* GetTagger() const;
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY   // const find in line: `return const_iterator(_M_find(k))`, _M_find 0x00812790 out of line
+#define FABLE_RETAIL_KID_EVADE_PASS23              // engine/CTCCreatureGroupTag.h: the retail class over CTCCreatureGroup
+#include "engine/CThingAICreature.h"
+#include "engine/CGroupMemberData.h"
+#include "engine/CTCCreatureGroup.h"
+#include "engine/CTCCreatureGroupTag.h"
 
 const CThingAICreature* CTCCreatureGroupTag::GetTagger() const
 {
     if (TaggerUID > 0) {
-        SGroupMemberNode* it = const_cast<CGroupMemberMap&>(Members).find(TaggerUID);
-        if (it != Members.end() && it->Value.IsActive)
-            return (const CThingAICreature*)it->Value.PMember.Get();
+        std::map<unsigned __int64,CGroupMemberData>::const_iterator it = Members.find(TaggerUID);
+        if (it != Members.end() && it->second.IsActive)
+            return it->second.PMember.Get();
     }
     return 0;
 }
