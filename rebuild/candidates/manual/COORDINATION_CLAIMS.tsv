@@ -2235,3 +2235,8 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF68 naming (staged MicroThread rows 0x009D8630 0x009D85F0, open beh lines, then the rest of PRIORITY nfb21; brief BRIEF_DEF68.md)	naming	claimed	agent DEF68 in wt_T1B2
 2026-12-09	A	DEF68a run evdtor (0x00C2CC60 ~CEventScript onto libpk/PKCTRRedblackTree.h; B row, granted R-NFB16-1 by the owner through B)	naming	done	landing batches/2026-12-09_landing_def68_evdtor
 2026-12-09	A	0x00C2CC60	naming	done	grant taken: A lands the port as batches/2026-12-09_landing_def68_evdtor (claim DEF68a)
+2026-12-09	A	Tier 1b round T1B2: the last 36 unlanded tier-1b rows (pending/2026-12-06_alloc_factories/BRIEF_T1B2.md, T1B2_ROWS.tsv)	author	released	agent finished earlier (stale claim closed 2026-12-09; B asked for the header claim)
+2026-12-09	A	engine/NScript*.h engine/CQ_*.h engine/CQR_*.h engine/CV_*.h engine/CScript*.h engine/CHeroBoastsScript.h engine/CExpression_FollowScript.h engine/CAIStateGroup_OpinionReactionRoot.h engine/CWorld.h engine/CThing*.h	header	released	agent finished earlier (stale claim closed 2026-12-09; B asked for the header claim)
+2026-12-09	A	NFB11 runs tree6140 fillnav def58it (+ nfb9b) (PRIORITY nfb11 / def61 / nfb9b: A naming leftovers)	naming	released	agent finished earlier (stale claim closed 2026-12-09; B asked for the header claim)
+2026-12-09	A	NFB12 naming (PRIORITY nfb12: B leftovers acctB_b12b13 lines 3-4 + NFB11 open items; then def61, nfb9b)	naming	released	agent finished earlier (stale claim closed 2026-12-09; B asked for the header claim)
+2026-12-09	A	BEH70 naming (PRIORITY beh70: hair enum, list binders, rest of beh69; brief BRIEF_BEH70.md)	naming	released	agent finished earlier (stale claim closed 2026-12-09; B asked for the header claim)
