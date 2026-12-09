@@ -1,0 +1,36 @@
+# symeq (coordinator/symeq.py): gained / carried pick-any copies, new objects v HEAD (landed) objects of this run
+## ??1CIsThingConscious@NScript@@UAE@XZ
+head 821df2a421b1 insns=8 00eea020.obj
+head nosym        insns=0 00eea460.obj
+new 821df2a421b1 insns=8 00eea020.obj
+new 821df2a421b1 insns=8 00eea460.obj
+## ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+head f9fefeb806f6 insns=14 00eea020.obj
+head nosym        insns=0 00eea460.obj
+new f9fefeb806f6 insns=14 00eea020.obj
+new f9fefeb806f6 insns=14 00eea460.obj
+## ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+head 7e8ec4a9cd4b insns=8 00eea020.obj
+head cb71890ab4b2 insns=8 00eea460.obj
+new 7e8ec4a9cd4b insns=8 00eea020.obj
+new 7e8ec4a9cd4b insns=8 00eea460.obj
+## ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+head fa5275486de8 insns=15 00eea020.obj
+head c1df4bf7060e insns=15 00eea460.obj
+new fa5275486de8 insns=15 00eea020.obj
+new fa5275486de8 insns=15 00eea460.obj
+## ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+head 7279ced0cc0c insns=11 00eea020.obj
+head 7279ced0cc0c insns=11 00eea460.obj
+new 7279ced0cc0c insns=11 00eea020.obj
+new 7279ced0cc0c insns=11 00eea460.obj
+## ??_GCPredicateBase@NScript@@UAEPAXI@Z
+head a04810b4d3ec insns=11 00eea020.obj
+head nosym        insns=0 00eea460.obj
+new a04810b4d3ec insns=11 00eea020.obj
+new a04810b4d3ec insns=11 00eea460.obj
+## ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+head 18d816331096 insns=12 00eea020.obj
+head 18d816331096 insns=12 00eea460.obj
+new 18d816331096 insns=12 00eea020.obj
+new 18d816331096 insns=12 00eea460.obj

@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00eea020   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00eea020   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00eea020   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eea020   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00eea020   WARN SHARED_HEADER_AVAILABLE CExpression_FollowScript (engine/CExpression_FollowScript.h)
+00eea020   HEADER_POLICY    -      Main
+00eea460   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CExpression_WaitScript (engine/CExpression_WaitScript.h)
+00eea460   HEADER_POLICY    -      Main
+00ee8fe0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8fe0   HEADER_POLICY    -      WatchForHeroDeath
+
+WINS: 0
+EXIT 0

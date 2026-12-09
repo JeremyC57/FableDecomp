@@ -9,131 +9,59 @@
 //   70 GetHero, 280 DeactivateQuest, 281 DeactivateQuestLater, 370 StartMovieSequence, 373 FadeScreenOut, 374 FadeScreenIn,
 //   376 Pause, 416 CameraDefault, 655 GetActiveQuestName. Literals "" 0x0122D70E, "FollowThread" 0x012F55E8,
 //   "Expression_Follow" 0x01259170. Manifest labels for 0x00CB7920 / 0x0099EAE0 / 0x004AA840 are propagated.
-// Layout: the retail quest-script base (as the landed CQ_* rows): CScriptBase 0x40 bytes, the interface pointer at +0x40.
-// Shape: the predicate (CIsThingConscious, vtable 0x012C2FE8) is a scoped object; the hero handle's dtor is out of line (both
+// Layout: engine/CExpression_WaitScript.h (base CLevelScriptNoMasterBase, Game +0x40).
+// Shape: the predicate (NScript::CIsThingConscious, vtable 0x012C2FE8) is a scoped object; the hero handle's dtor is out of line (both
 //   exits share one call), the movie handle's compiler-generated dtor is expanded inline; the CRGBColour argument is built in its
-//   stack slot in R +2, G +1, B +0, A +3 order, which needs the value ctor written as body assignments R, G, B, A (member
-//   initialisers store in declaration order) plus a __forceinline user copy ctor; string literals convert into a CCharString temporary before the pushes.
+//   stack slot in R +2, G +1, B +0, A +3 order; string literals convert into a CCharString temporary before the pushes.
+// Re-port (agent DEF65, run mainsa; PRIORITY beh71): the row-local class on a local CScriptBase / CQuestScriptBase replaced by the shared
+//   engine/CExpression_WaitScript.h (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb); the local CCharString,
+//   CRGBColour, CIsThingConscious, CScriptGameResourceObject* models replaced by the shared headers. Same bytes.
 // Naming wave 35: identity Anniversary wave 2026-11-04 (high): vtable 0x012F55F8 slot 2; Anniversary RTTI NScript::CExpression_WaitScript (string-literal match, validated 257/258); PDB name set has the Main member of NScript::CExpression_WaitScript; slot layout from named TLC siblings; function referenced by this vtable only (2026-11-04_anniversary/labels_high.tsv); PDB ?Main@CExpression_WaitScript@NScript@@UAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CExpression_WaitScript@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
-#include "fable_compiler.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                        // 0x0099EAE0
-};
-
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    FABLE_FORCEINLINE CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) : B(other.B), G(other.G), R(other.R), A(other.A) { }
-};
-
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CCountedPointer.h"
-#include "engine/CScriptThing.h"
-
-struct CIsThingConscious {                                 // vtable 0x012C2FE8
-    CScriptThing Thing;                                    // +0x04
-    CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
-    ~CIsThingConscious() { }
-    virtual bool operator()() const;
-};
-
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-
-class CScriptGameResourceObjectBase : public CBaseObject { public:       // vtable 0x0126008C
-    virtual ~CScriptGameResourceObjectBase() { }
-};
-
-struct CCountedPointerWords {
-    void* Data;
-    void* Info;
-    CCountedPointerWords() : Data(0), Info(0) { }
-};
-
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
-    CCountedPointerWords PImp;                             // +0x08
-    CScriptGameResourceObjectScriptedThingBase() { }
-    ~CScriptGameResourceObjectScriptedThingBase();         // 0x007E74D0
-    virtual void v01();
-};
-
-struct CMovieImpPointer {
-    void* Data;
-    void* Info;
-    CMovieImpPointer() : Data(0), Info(0) { }
-    ~CMovieImpPointer();                                   // 0x006E7AB0
-};
-
-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4
-    CMovieImpPointer PImp;                                 // +0x08
-    virtual void v01();
-};
-
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_HIGHEST = 4 };
-
-#define VPAD1(a) virtual void a() const;
-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
-class CScriptBase { public:                                       // retail 0x40 bytes
-    virtual void v00();
-    unsigned char _body[0x3c];
-    void SetPredicate(CIsThingConscious& predicate);       // 0x00CB7920
-    bool IsActiveThreadTerminating();                      // 0x00CB7940
-    void KillSpawnedFunction(const CCharString& name, unsigned long id);   // 0x00CB7AA0
-};
-
-struct CQuestScriptBase : CScriptBase {
-    CGameScriptInterface* GSI;                             // +0x40
-};
-
-namespace NScript {
-class CExpression_WaitScript : public CQuestScriptBase {
-public:
-public:
-    virtual void Main();                          // PDB ?Main@CExpression_WaitScript@NScript@@UAEXXZ
-};
-}
-using NScript::CExpression_WaitScript;
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+#define FABLE_RETAIL_MURDER_GUARD_MOVIE_PIMP_DECL_P50
+#define FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CRGBColour.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CIsThingConscious.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CExpression_WaitScript.h"
+inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingConscious::~CIsThingConscious() { }
 
 void NScript::CExpression_WaitScript::Main()
 {
     {
-        CIsThingConscious predicate(GSI->GetHero());
+        CIsThingConscious predicate(Game->GetHero());
         SetPredicate(predicate);
     }
-    GSI->NewScriptFrame();
+    Game->NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
     CScriptGameResourceObjectScriptedThingBase hero;
-    while (!GSI->StartScriptingEntity(GSI->GetHero(), hero, SCRIPT_AI_PRIORITY_HIGHEST)) {
-        GSI->NewScriptFrame();
+    while (!Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4)) {
+        Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
     if (IsActiveThreadTerminating())
         return;
     CScriptGameResourceObjectMovieBase movie;
-    GSI->StartMovieSequence("", movie);
-    GSI->FadeScreenOut(0.5f, 0.5f, CRGBColour(0, 0, 0, 255));
-    GSI->Pause(1.0f);
+    Game->StartMovieSequence("", movie);
+    Game->FadeScreenOut(0.5f, 0.5f, CRGBColour(0, 0, 0, 255));
+    Game->Pause(1.0f);
     KillSpawnedFunction("FollowThread", 0);
-    GSI->DeactivateQuest("Expression_Follow", 0);
-    GSI->CameraDefault();
-    GSI->Pause(1.0f);
-    GSI->FadeScreenIn();
-    GSI->DeactivateQuestLater(GSI->GetActiveQuestName(), 0);
+    Game->DeactivateQuest("Expression_Follow", 0);
+    Game->CameraDefault();
+    Game->Pause(1.0f);
+    Game->FadeScreenIn();
+    Game->DeactivateQuestLater(Game->GetActiveQuestName(), 0);
 }

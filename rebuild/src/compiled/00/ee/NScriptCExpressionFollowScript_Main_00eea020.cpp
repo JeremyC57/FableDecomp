@@ -15,73 +15,40 @@
 //   slots 7 NewScriptFrame, 8 StartScriptingEntity, 70 GetHero, 370 StartMovieSequence, 373 FadeScreenOut, 374 FadeScreenIn,
 //   376 Pause, 416 CameraDefault.
 // Literals: "" 0x0122D70E (movie sequence and region name), "FollowThread" 0x012F55E8; floats 0.5f, 0.5f, 1.0f, 1.0f (immediates).
-// Layout: retail NScript headers (FABLE_RETAIL_NSCRIPT: CScriptThing, CLevelScriptBase, CGameScriptInterfaceBase, CPredicateBase,
-//   CSpawnedFuncBase through FABLE_RETAIL_SUSPENDABLE_PROCESS); Ego_r.pdb gives the class no members of its own.
-// Local models (no shared header yet; NOTES.md "Header debt"): NScript::CIsThingConscious (CPredicateBase + Thing, vtable
-//   0x012C2FE8, the landed 0x00CDDAB0 / 0x00CDDAE0 / 0x00CDDB10 model), CBaseObject / CScriptGameResourceObjectBase /
-//   ScriptedThingBase / MovieBase (the landed 0x00D7AA30 model), CSpawnedFunc<T> (the template every landed spawning row defines).
+// Layout: engine/CExpression_FollowScript.h (base CLevelScriptNoMasterBase, Game +0x40; Ego_r.pdb gives the class no members of its own).
+// Re-port (agent DEF65, run mainsa; PRIORITY beh71): the row-local class on CLevelScriptBase<CQ_SunnyvaleMasterData> replaced by the shared
+//   engine/CExpression_FollowScript.h (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb); the local CCharString,
+//   CRGBColour, CScriptGameResourceObject* models replaced by fable_string.h, engine/CRGBColour.h, engine/CScriptGameResourceObjectScriptedThingBase.h
+//   (its destructor 0x007E74D0 out of line: FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR) and
+//   engine/CScriptGameResourceObjectMovieBase.h (the PImp release 0x006E7AB0 declared only: FABLE_RETAIL_MURDER_GUARD_MOVIE_PIMP_DECL_P50). Same bytes.
+// Source-level spawn helper of the landed quest rows (TalentlessBard Main 0x00ED7830, EscortTrader DoMission 0x00E1F0C0), here a file-local
+//   forced-inline function (the shared class has no such member); no symbol: retail allocates the thread first and builds the region-name
+//   temporary after it, while both temporaries live to the end of the statement.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+#define FABLE_RETAIL_MURDER_GUARD_MOVIE_PIMP_DECL_P50
 #include "fable_compiler.h"
-class CCharStringData;
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
+#include "fable_string.h"
 void* __cdecl operator new(unsigned int bytes);         // 0x00BFEA1A (MSVCR71)
 void operator delete(void* block);                      // 0x00BFE9BC
 #include "engine/CCountedPointer.h"
-class CRGBColour {                                      // Ego_r.pdb union: B, G, R, A bytes (D3DCOLOR order)
-public:
-    unsigned char B, G, R, A;
-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    CRGBColour(const CRGBColour& other) : B(other.B), G(other.G), R(other.R), A(other.A) { }
-};
-#define FABLE_RETAIL_NSCRIPT
+#include "engine/CRGBColour.h"
 #include "engine/CScriptThing.h"
-#include "engine/CLevelScriptBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CPredicateBase.h"
-#define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "engine/CSpawnedFuncBase.h"
-
-class CBaseObjectPointer;
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-class CScriptGameResourceObjectBase : public CBaseObject {   // vtable 0x0126008C
-public:
-    CScriptGameResourceObjectBase() { }
-    virtual ~CScriptGameResourceObjectBase() { }
-};
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase {   // vtable 0x0127094C, 0x10 bytes
-public:
-    CCountedPointer<CScriptGameResourceObjectScriptedThingBase> PImp;   // +0x08
-    virtual ~CScriptGameResourceObjectScriptedThingBase();               // 0x007E74D0 (out of line here)
-};
-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase {   // vtable 0x01260EF4, 0x10 bytes
-public:
-    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;   // +0x08
-};
-template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0 (out of line in retail)
-
 #include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
-
 #include "engine/CIsThingConscious.h"                 // vtable 0x012C2FE8: operator() / Clone / ~ (slots 0-2)
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CExpression_FollowScript.h"
 namespace NScript {
 inline CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }   // inline here (retail expands it)
 inline CIsThingConscious::~CIsThingConscious() { }      // inline here; out of line 0x00EF7AB0
-class CQ_SunnyvaleMasterData;
-// Master data (wave 8): RegisterScripts 0x00CD52D0 registers CExpression_FollowScript with no master-data Alloc (`ebx` = 0),
-// so its T is not recoverable from retail; T enters no symbol of this row and stays as landed (unproven).
-class CExpression_FollowScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    virtual void Main();
-    void FollowThread();                                // 0x00EEA240
-    // Source-level spawn helper of the landed quest rows (TalentlessBard Main 0x00ED7830, EscortTrader DoMission 0x00E1F0C0); no
-    // symbol: retail allocates the thread first and builds the region-name temporary after it, while both temporaries live to the
-    // end of the statement, which a direct AddSpawnedFunction(new ..., CCharString("")) call evaluates the other way round.
-    FABLE_FORCEINLINE void SpawnFunction(CSpawnedFuncBase* func, const char* regionName = "") { AddSpawnedFunction(func, CCharString(regionName)); }
-};
+static FABLE_FORCEINLINE void SpawnFunction(CScriptBase* script, CSpawnedFuncBase* func, const char* regionName = "") { script->AddSpawnedFunction(func, CCharString(regionName)); }
 
 void CExpression_FollowScript::Main()
 {
@@ -101,7 +68,7 @@ void CExpression_FollowScript::Main()
     Game->StartMovieSequence("", movie);
     Game->FadeScreenOut(0.5f, 0.5f, CRGBColour(0, 0, 0, 255));
     Game->Pause(1.0f);
-    SpawnFunction(new CSpawnedFunc<CExpression_FollowScript>("FollowThread", 0, this, &CExpression_FollowScript::FollowThread));
+    SpawnFunction(this, new CSpawnedFunc<CExpression_FollowScript>("FollowThread", 0, this, &CExpression_FollowScript::FollowThread));
     Game->CameraDefault();
     Game->Pause(1.0f);
     Game->FadeScreenIn();

@@ -1,0 +1,62 @@
+-- 00eea460 head
+??_7CIsThingConscious@@6B@ retail vftable not found
+00eea460.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00eea460.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 3 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  2 BAD retail slot 0133fbb8 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 006e7c90 is a code address (function entry, or after CC / C3 / C2 xx 00)
+00eea460.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 3 BAD notes 1
+  0 BAD 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 007e72c0 ?Validate@CBaseObject@@UBEXXZ want ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+  2 BAD 007e72d0 ?v01@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  RETAIL_LONGER next dword 007e72e0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD
+-- 00eea460 new
+??_7CIsThingConscious@NScript@@6B@ retail vftable not found
+??_7CPredicateBase@NScript@@6B@ retail vftable not found
+00eea460.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00eea460.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00eea460.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 BAD notes 1
+  0 BAD 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  3 BAD 007e72e0 ?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z want ?FireProjectileWeaponAtTarget@S@@QAEXH@Z
+  11 BAD 007e7370 ?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?CScriptGameResourceObjectScriptedThingBase_WaitWhilePerformingTasks@@YIXPAUOuter@@@Z
+  14 BAD 007e7380 ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z want ?Speak@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHH@Z
+  15 BAD 007e73a0 ?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z want ?AskHeroQuestion@S@@QAEXHHHHHHH@Z
+  16 BAD 007e73b0 ?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z want ?Converse@S@@QAEXHH@Z
+  28 BAD 007e7470 ?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z want ?WaitForEntityToFinishPerformingTasks@S@@QAEXH@Z
+  29 BAD 007e7480 ?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z want ?Wait@S@@QAEXH@Z
+GATE2 BAD
+-- 00eea020 head
+??_7?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@6B@ retail vftable not found
+??_7CIsThingConscious@NScript@@6B@ retail vftable not found
+??_7CPredicateBase@NScript@@6B@ retail vftable not found
+00eea020.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00eea020.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00eea020.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 2 BAD notes 1
+  0 BAD 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 007e72c0 ?Validate@CBaseObject@@UBEXXZ want ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+  RETAIL_LONGER next dword 007e72d0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD
+-- 00eea020 new
+??_7?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@6B@ retail vftable not found
+??_7CIsThingConscious@NScript@@6B@ retail vftable not found
+??_7CPredicateBase@NScript@@6B@ retail vftable not found
+00eea020.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00eea020.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00eea020.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 BAD notes 1
+  0 BAD 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  3 BAD 007e72e0 ?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z want ?FireProjectileWeaponAtTarget@S@@QAEXH@Z
+  11 BAD 007e7370 ?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?CScriptGameResourceObjectScriptedThingBase_WaitWhilePerformingTasks@@YIXPAUOuter@@@Z
+  14 BAD 007e7380 ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z want ?Speak@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHH@Z
+  15 BAD 007e73a0 ?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z want ?AskHeroQuestion@S@@QAEXHHHHHHH@Z
+  16 BAD 007e73b0 ?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z want ?Converse@S@@QAEXHH@Z
+  28 BAD 007e7470 ?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z want ?WaitForEntityToFinishPerformingTasks@S@@QAEXH@Z
+  29 BAD 007e7480 ?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z want ?Wait@S@@QAEXH@Z
+GATE2 BAD

@@ -5906,7 +5906,6 @@ _rand	00bfeb16	00d2c530
 ??0CScriptBaseNative@@QAE@XZ	00cb8110	00ed76e0
 ??_7CScriptThingConstructorView@@6B@	01238c8c	00ed76e0
 ??_7CEvent_00ed9960@@6B@	01238c8c	00ed9960
-?IsActiveThreadTerminating@CScriptBase_Retail@@QAE_NXZ	00cb7940	00ee8fe0
 ??_7CEvent_00ef8cc0@@6B@	01238c8c	00ef8cc0
 ??_7CEvent_00f06370@@6B@	01238c8c	00f06370
 ??0CArenaCreatureDefVector@@QAE@ABU0@@Z	00f25d20	00f25f50
@@ -7323,7 +7322,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ??_7CVSConstantPointB@@6B@	012b3b10	00c22520
 ??_7CVSConstantShadow@@6B@	012b3ba8	00c22520
 ??_7CVSConstantSpot@@6B@	012b3b58	00c22520
-?SetPredicate@CScriptBase@@QAEXAAUCIsThingConscious@@@Z	00cb7920	00eea460
 ??_7CActionParam@NUISystem@@6B@	0122f83c	005334a0
 ??_7CComponent@NUISystem@@6BCActionParam@1@@	0124605c	005334a0
 ??_7CComponent@NUISystem@@6BCObserver@1@@	01246064	005334a0

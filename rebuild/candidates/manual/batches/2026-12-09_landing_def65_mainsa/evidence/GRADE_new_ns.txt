@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00eea020   RELOCATION_MATCH PASS   Main
+00eea460   RELOCATION_MATCH PASS   Main
+00ee8fe0   RELOCATION_MATCH PASS   WatchForHeroDeath
+
+WINS: 3
+  00eea020 RELOCATION_MATCH NScript::CExpression_FollowScript::?Main@CExpression_FollowScript@NScript@@UAEXXZ
+  00eea460 RELOCATION_MATCH NScript::CExpression_WaitScript::?Main@CExpression_WaitScript@NScript@@UAEXXZ
+  00ee8fe0 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::?WatchForHeroDeath@CGlobal_WatchForHeroDeathScript@NScript@@QAEXXZ
+EXIT 0

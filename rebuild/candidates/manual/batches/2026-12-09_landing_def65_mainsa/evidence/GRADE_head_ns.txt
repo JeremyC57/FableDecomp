@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00eea020   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00eea020   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00eea020   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eea020   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00eea020   WARN SHARED_HEADER_AVAILABLE CExpression_FollowScript (engine/CExpression_FollowScript.h)
+00eea020   RELOCATION_MATCH PASS   Main
+00eea460   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00eea460   WARN SHARED_HEADER_AVAILABLE CExpression_WaitScript (engine/CExpression_WaitScript.h)
+00eea460   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00eea460   RELOCATION_MATCH PASS   Main
+00ee8fe0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8fe0   RELOCATION_MATCH PASS   WatchForHeroDeath
+
+WINS: 3
+  00eea020 RELOCATION_MATCH NScript::CExpression_FollowScript::?Main@CExpression_FollowScript@NScript@@UAEXXZ
+  00eea460 RELOCATION_MATCH NScript::CExpression_WaitScript::?Main@CExpression_WaitScript@NScript@@UAEXXZ
+  00ee8fe0 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::?WatchForHeroDeath@CGlobal_WatchForHeroDeathScript@NScript@@QAEXXZ
+EXIT 0

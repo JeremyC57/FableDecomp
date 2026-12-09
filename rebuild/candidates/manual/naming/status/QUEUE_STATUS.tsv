@@ -4229,7 +4229,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4771	land0311f	0041cf47	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	closed	
 4772	land0311g	00c5a1f0	?Stop@CSoftwareVoice@@UAEXXZ	partial	?Stop@CVtable_012b5c60@@UAEXXZ
 4773	land0311g	00c59710	?Stop@CCodaVoice@@UAEXXZ	partial	?Stop@CVtable_012B5C10@@UAEXXZ
-4774	land0311g	00c5a2a0	?Reset@CSoftwareVoice@@UAEXXZ	partial	?Prepare@CAudioDevice_00c5c290@@QAEXXZ
+4774	land0311g	00c5a2a0	?Reset@CSoftwareVoice@@UAEXXZ	open	?InitPlay@CSalSwBaseVoice@@MAEXXZ
 4775	land0311g	00a770b0	?GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z	closed	
 4777	land0311g	00a80a20	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ	closed	
 4778	land0311g	00a7af60	?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z	closed	
@@ -9711,8 +9711,8 @@ line	tag	address	correct_symbol	status	other_spellings
 12020	land1120nf165	00c5ca60	?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z	closed	
 12021	land1120nf165	00c5a1f0	?Release@CSalSwBaseVoice@@UAEXXZ	open	?Stop@CSoftwareVoice@@UAEXXZ || ?Stop@CVtable_012b5c60@@UAEXXZ
 12022	land1120nf165	00c3f490	??1CSalSwBaseVoice@@UAE@XZ	open	??1CTreeNodeBase_00c55130@@QAE@XZ || ??1CVtable_012b5c60
-12023	land1120nf165	00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	open	?Prepare@CAudioDevice_00c5c290@@QAEXXZ || ?Reset@CSoftwareVoice@@UAEXXZ
-12024	land1120nf165	00c5c290	?InitPlay@CSalSw2DVoice@@MAEXXZ	no_binding	
+12023	land1120nf165	00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	closed	
+12024	land1120nf165	00c5c290	?InitPlay@CSalSw2DVoice@@MAEXXZ	open	?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ
 12029	land1120nf166	004164e0	?ForceRender@CMainGameComponent@@IAEXJ@Z	closed	
 12030	land1120nf166	00417001	?Render@CMainGameComponent@@MAEXXZ	closed	
 12031	land1120nf166	006bb390	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z	closed	

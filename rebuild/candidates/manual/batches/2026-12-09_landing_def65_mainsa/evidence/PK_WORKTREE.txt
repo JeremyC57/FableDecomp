@@ -1,0 +1,15 @@
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+00eea020 new:       7 EQ       3 NEQ      14 NOADDR  head:       7 EQ       3 NEQ      14 NOADDR 
+  GAINED 00eea020 ?SpawnFunction@NScript@@YAXPAVCScriptBase@@PAVCSpawnedFuncBase@@PBD@Z
+00eea460 new:       4 EQ       2 NEQ      12 NOADDR  head:       4 EQ       1 NEQ       8 NOADDR 
+  NEW NEQ 00eea460 ??1CIsThingConscious@NScript@@UAE@XZ
+  GAINED 00eea460 ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+  GAINED 00eea460 ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+  GAINED 00eea460 ??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+  GAINED 00eea460 ??0CPredicateBase@NScript@@QAE@XZ
+  GAINED 00eea460 ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+  GAINED 00eea460 ??1CIsThingConscious@NScript@@UAE@XZ
+  GAINED 00eea460 ??1CPredicateBase@NScript@@UAE@XZ
+  GAINED 00eea460 ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+  GAINED 00eea460 ??_GCPredicateBase@NScript@@UAEPAXI@Z
+00ee8fe0 new:  head: 

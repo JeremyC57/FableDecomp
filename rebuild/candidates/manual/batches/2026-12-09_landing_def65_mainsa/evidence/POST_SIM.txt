@@ -1,0 +1,19 @@
+# land_check post pk checks simulated on run mainsa's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00eea020 leaf-line OK
+00eea020 debt reach-only NEQ also in HEAD 00ef7ab0
+00eea020 note gained NOADDR reach n ?SpawnFunction@NScript@@YAXPAVCScriptBase@@PAVCSpawnedFuncBase@@PBD@Z
+00eea020 debt reach-only NEQ also in HEAD 006e7b80
+00eea020 debt reach-only NEQ also in HEAD 00cdd4c0
+00eea460 leaf-line OK
+00eea460 note gained NOADDR reach n ??0CPredicateBase@NScript@@QAE@XZ
+00eea460 note gained NOADDR reach n ??1CPredicateBase@NScript@@UAE@XZ
+00eea460 note gained NOADDR reach n ??_GCPredicateBase@NScript@@UAEPAXI@Z
+00eea460 note gained NOADDR reach n ??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+00eea460 HOLD NF532-4 NEQ	NEQ	00ef7ab0	b	pickany	25	84	n	n	??1CIsThingConscious@NScript@@UAE@XZ
+00eea460 debt reach-only NEQ also in HEAD 006e7b80
+00eea460 note gained NOADDR reach n ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+00eea460 note gained NOADDR reach n ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+00eea460 note gained NOADDR reach n ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00eea460 note gained NOADDR reach n ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+00ee8fe0 leaf-line OK
+holds: 1
