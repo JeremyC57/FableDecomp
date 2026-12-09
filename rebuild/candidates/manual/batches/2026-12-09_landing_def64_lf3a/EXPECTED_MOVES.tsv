@@ -1,0 +1,5 @@
+address	from	to	why
+004d0980	split_unknown	agree_std	its one binder line (0x004CE4E0, made-up CIndexTextMap::find) is replaced by the member-template self spelling
+006c7830	split_unknown	agree_std	its one binder line (0x006C58F0, made-up COpinionDeedMap::find) is replaced by the member-template self spelling
+00701fc0	split_unknown	agree_std	its last made-up binder line (0x00701940, CToleranceMap::find) is deleted; the template pair is already bound (witness 0x007735D0)
+007f9830	split_unknown	agree_std	its two made-up binder lines (0x007F98E0 CDistanceMap::find, 0x00802890 CTargetingRangeMap::find) are deleted; the template pair is already bound (witness 0x008028D0)

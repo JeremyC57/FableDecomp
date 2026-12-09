@@ -2467,3 +2467,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A: agent DEF64 starts (BRIEF_DEF64.md: nfb21, then the rest of beh71). No B row in scope.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb21_stat` (A rows 0x01224BE0 / 0x0122AE40 / 0x01224C00 / 0x0122AE50, the SDK static definitions). It adds the binding ?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A 0143bf68, which binds the reference B row 0x00C5B7C0 already emits (row untouched; pk on its object unchanged). Agent NFB21 finished.
 2026-12-09 A: agent NFB22 starts (BRIEF_NFB22.md: the SalSw wave from step 03 sub-run 2). B rows 0x00C5B7C0 / 0x00C724F0 are regraded read-only only.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def64_lf3a` (A binder rows 0x004CE4E0 / 0x006C58F0 / 0x00701940 / 0x007F98E0 / 0x00802890). No B row involved.

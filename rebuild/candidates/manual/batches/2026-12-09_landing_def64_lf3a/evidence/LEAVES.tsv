@@ -1,0 +1,5 @@
+004ce4e0	?AddCameraTagFromIndex@CSubtitledMessage@@AAE_NJMV?$CDefPointer@$$CBVCGlobalDef@@@@@Z
+006c58f0	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+00701940	?GetToleranceToBeingHit@COpinionReactionManager@@QBEMABVCThing@@@Z
+007f98e0	?OnInitialActivate@CTCTargetingSpirit@@QAEXXZ
+00802890	?GetTargetingRange@@YIMABVCTargetingDef@@W4ETargetingType@@@Z

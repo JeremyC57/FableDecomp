@@ -1,0 +1,6 @@
+004ce4e0:       1 EQ       8 NOADDR 
+006c58f0:       1 EQ       6 NOADDR 
+00701940:       1 EQ       6 NOADDR 
+007f98e0:       1 EQ       1 NEQ       8 NOADDR 
+   NEQ	007ea960	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@@@@Z
+00802890:       1 EQ       7 NOADDR 

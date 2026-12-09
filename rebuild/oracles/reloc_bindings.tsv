@@ -613,7 +613,6 @@ _FreeThing@4	00451b82	00453630
 ??_7CMessageClearPrimitives@@6B@	01239a8c	004cb750
 ?AdjustHeap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cbed0	004cd130
 ?AddCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z	004cdc40	004ce4e0
-?find@CIndexTextMap@@QBE?AUCTagIterator@@ABJ@Z	004d0980	004ce4e0
 ?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z	004cf810	004d0740
 ?__copy_backward@@YIPAUSFloatKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	004cf5c0	004d1000
 ?__unguarded_linear_insert@@YIXPAUSFloatKeyedRecord@@U1@USFloatKeyLess@@@Z	004cfd40	004d1000
@@ -6493,7 +6492,6 @@ _wcscmp	00bfe94c	004fdab0
 ?IsWallMountTargeted@CTCCarriedActionUseFish@@QBE_NABVCThing@@@Z	007edb80	007edbe0
 ?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ	007f53a0	007f50b0
 ?OnInitialActivate@CTCTargetingBase@@QAEXXZ	007f59c0	007f98e0
-?find@CDistanceMap@@QBE?AUiterator@1@ABJ@Z	007f9830	007f98e0
 ?_M_insert_overflow@CUpdateAreaVector@@QAEXPAUCScriptedMapBrushUpdateArea@@ABU2@ABU__false_type@@K_N@Z	00826450	00820b80
 ?FindIf_0082c720@@YI?AUCMarkerIterator@@U1@0UCIsMarkerBoundToThing@@ABUbidirectional_iterator_tag_0082a340@@@Z	0082c720	0082a340
 ?IsForSale@CTCBuyableHouse@@QBE_NXZ	006bf960	0082acd0
@@ -8982,7 +8980,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??$__push_heap@PAUSKeyedBlock40@@HU1@UCKeyPairCompareLess@@@std@@YIXPAUSKeyedBlock40@@HHU1@UCKeyPairCompareLess@@@Z	00819bc0	0081ab40
 ?_M_erase@CIdleStateMap@@QAEXPAUSIdleNode@@@Z	004da468	008018b0
 ?_M_erase@CIdleWeightMap@@QAEXPAUSIdleNode@@@Z	004da43b	008018b0
-?find@CTargetingRangeMap@@QBE?AUCRangeConstIterator@@ABW4ETargetingType@@@Z	007f9830	00802890
 ??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	006a7380	008060c0
 ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCThingFilter_IsInFOV@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCThingFilter_IsInFOV@@ABUrandom_access_iterator_tag@0@@Z	008060c0	00806640
 ??$find_if@PAVCTargetPoint@NPlayerTargeting@@VCThingFilter_IsInFOV@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCThingFilter_IsInFOV@@@Z	00806640	008078a0
@@ -23442,7 +23439,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0056d0c0	0069a010
 ??$__copy@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0069cb80	0069a010
 ?Initialise@CCreatureActionBase@@UAEXXZ	00694d10	0069f480
-?find@COpinionDeedMap@@QBE?AUCOpinionDeedIterator@@ABJ@Z	006c7830	006c58f0
 ?ForceReset@CAIBrain@@QAEXXZ	0088bb60	006d5ab0
 ??F?$_Rb_tree_iterator@JVCDefString@@@std@@QAEAAU01@XZ	006da140	006d75c0
 ??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z	008b0ab0	006ec4f0
@@ -34432,7 +34428,6 @@ _z_inflateInit_	00c02310	00a3a840
 ?GetRecord1E8@CThingCreatureBase@@QBEPBUCCreatureRecord1E8@@XZ	006a98d0	005dab10
 ?GetWeaponClass@CTCWeapon_Getters@@QBE?AW4EWeaponClass@@XZ	005da7f0	005dab10
 ?GetToleranceToBeingHit@COpinionReactionManager@@QBEMABVCThing@@@Z	00701940	00681940
-?find@CToleranceMap@@QBE?AUCToleranceIterator@@ABW4EOpinionAttitudeType@@@Z	00701fc0	00701940
 ?SetThingOpinionSource@COpinionReactionManager@@QAEXPAVCThing@@@Z	00700770	00894e60
 ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@QAEXPAVCThing@@@Z	008e9850	008e9950
 ??0CThreadedFile@@QAE@XZ	0098dfd0	009d56c0
@@ -42207,3 +42202,5 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	01224c00
 _$E2	0122ae40	01224be0
 _$E5	0122ae50	01224c00
+??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCCharString@@@std@@@2@@1@ABJ@Z	004d0980	004ce4e0
+??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Const_traits@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@1@ABJ@Z	006c7830	006c58f0

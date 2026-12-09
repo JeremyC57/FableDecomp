@@ -15,36 +15,15 @@
 //   `it != end()` with end() read after the call, the found arm first, the 0.0f literal from the pool.
 enum ETargetingType { TARGETING_TYPE_ANY };
 
-struct SRangeNode {                                  // STLport _Rb_tree_node<pair<const ETargetingType, float> >
-    long        _M_color;
-    SRangeNode* _M_parent;                           // +0x04
-    SRangeNode* _M_left;                             // +0x08
-    SRangeNode* _M_right;                            // +0x0c
-    long        first;                               // +0x10
-    float       second;                              // +0x14
-};
-
-struct CRangeConstIterator {
-    SRangeNode* _M_node;
-    CRangeConstIterator(SRangeNode* node) : _M_node(node) {}
-    bool operator!=(const CRangeConstIterator& other) const { return _M_node != other._M_node; }
-    const SRangeNode* operator->() const { return _M_node; }
-};
-
-struct CTargetingRangeMap {                          // STLport map<ETargetingType, float> (12 bytes in retail)
-    SRangeNode*   _M_header;                         // +0x00
-    unsigned long _M_node_count;                     // +0x04
-    unsigned long _M_key_compare;                    // +0x08 (empty less<>, padded)
-    CRangeConstIterator find(const ETargetingType& key) const;   // 0x007F9830
-    CRangeConstIterator end() const { return CRangeConstIterator(_M_header); }
-};
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // nfb21 (DEF64): the STLport const member-template find (0x007F9830 self, longfind1)
+#include "stlport/fable_map.h"
 
 class CTargetingDef { public:
     unsigned char      _pad00[0x74];
-    CTargetingRangeMap TargetingRanges;              // +0x74
+    std::map<ETargetingType, float> TargetingRanges; // +0x74
     float GetTargetingRange(ETargetingType type) const
     {
-        CRangeConstIterator it = TargetingRanges.find(type);
+        std::map<ETargetingType, float>::const_iterator it = TargetingRanges.find(type);
         if (it != TargetingRanges.end())
             return it->second;
         return 0.0f;

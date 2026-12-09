@@ -10,31 +10,14 @@ class CCharString {
 public:
     void* m_pStringData;
 };
-struct CTagNode {                                  // STLport _Rb_tree_node<pair<const long, CCharString> >
-    long        Colour;
-    CTagNode*   Parent;
-    CTagNode*   Left;
-    CTagNode*   Right;
-    long        Key;                               // +0x10
-    CCharString Value;                             // +0x14
-};
-struct CTagIterator {
-    CTagNode* Node;
-    bool operator!=(const CTagIterator& o) const { return Node != o.Node; }
-    CTagNode* operator->() const { return Node; }
-};
-struct CIndexTextMap {                             // STLport map<long, CCharString>: the header node pointer first
-    CTagNode*     Header;
-    unsigned long Count;
-    CTagIterator find(const long& key) const;      // 0x004D0980
-    CTagIterator end() const { CTagIterator it; it.Node = Header; return it; }
-};
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // nfb21 (DEF64): the STLport const member-template find (0x004D0980 self, longfind1)
+#include "stlport/fable_map.h"
 class CGlobalDef { public:
     virtual void v00();
     virtual void Release();                        // slot 1: frees the def when the last reference goes
     long          RefCount;                        // +0x04
     unsigned char _pad08[0xec];
-    CIndexTextMap CameraTagTexts;                  // +0xf4
+    std::map<long, CCharString> CameraTagTexts;     // +0xf4
 };
 template <class T> class CDefPointer { public:
     T* Ptr;
@@ -58,8 +41,8 @@ public:
 
 bool CSubtitledMessage::AddCameraTagFromIndex(long index, float time, CDefPointer<const CGlobalDef> def)
 {
-    CTagIterator it = def->CameraTagTexts.find(index);
-    if (it.Node != def->CameraTagTexts.Header)
-        return AddCameraTagFromText(time, it->Value);
+    std::map<long, CCharString>::const_iterator it = def->CameraTagTexts.find(index);
+    if (it != def->CameraTagTexts.end())
+        return AddCameraTagFromText(time, it->second);
     return false;
 }

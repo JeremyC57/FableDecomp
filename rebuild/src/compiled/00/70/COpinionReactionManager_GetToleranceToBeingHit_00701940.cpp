@@ -17,32 +17,12 @@
 class CThing;
 enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE = 0 };
 
-struct SToleranceNode {                            // STLport red-black node: colour, parent, left, right, value
-    long                 m_color;                  // +0x00
-    SToleranceNode*      m_pParent;                // +0x04
-    SToleranceNode*      m_pLeft;                  // +0x08
-    SToleranceNode*      m_pRight;                 // +0x0C
-    EOpinionAttitudeType first;                    // +0x10
-    float                second;                   // +0x14
-};
-
-struct CToleranceIterator {
-    SToleranceNode* m_pNode;
-    CToleranceIterator() {}
-    CToleranceIterator(SToleranceNode* node) : m_pNode(node) {}
-    SToleranceNode* operator->() const { return m_pNode; }
-    bool operator!=(const CToleranceIterator& other) const { return m_pNode != other.m_pNode; }
-};
-
-struct CToleranceMap {                             // map<EOpinionAttitudeType, float>
-    SToleranceNode* m_pHeader;
-    CToleranceIterator find(const EOpinionAttitudeType& key) const;   // 0x00701FC0
-    CToleranceIterator end() const { return CToleranceIterator(m_pHeader); }
-};
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // nfb21 (DEF64): the STLport const member-template find (0x00701FC0 self, longfind1)
+#include "stlport/fable_map.h"
 
 class COpinionReactionManagerDef { public:
     unsigned char _pad00[0x6C];
-    CToleranceMap ToleranceToBeingHit;             // +0x6C (PDB +0x80)
+    std::map<EOpinionAttitudeType, float> ToleranceToBeingHit;   // +0x6C (PDB +0x80)
 };
 
 class COpinionReactionManager {
@@ -55,8 +35,8 @@ public:
 float COpinionReactionManager::GetToleranceToBeingHit(const CThing& thing) const
 {
     EOpinionAttitudeType attitude = GetThingAttitudeToPlayer(thing);
-    const CToleranceMap& tolerance = PDef->ToleranceToBeingHit;
-    CToleranceIterator it = tolerance.find(attitude);
+    const std::map<EOpinionAttitudeType, float>& tolerance = PDef->ToleranceToBeingHit;
+    std::map<EOpinionAttitudeType, float>::const_iterator it = tolerance.find(attitude);
     if (it != tolerance.end())
         return it->second;
     return 0.0f;

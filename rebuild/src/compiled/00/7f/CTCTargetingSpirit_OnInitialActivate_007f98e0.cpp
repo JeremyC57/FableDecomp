@@ -12,34 +12,20 @@
 // `it._M_node != map._M_header` compared directly; the float is a ternary stored once.
 #include "fable_compiler.h"
 class CThing;
-struct CRbNode {
-    long     _M_color;
-    CRbNode* _M_parent;
-    CRbNode* _M_left;
-    CRbNode* _M_right;
-    long     first;                             // +0x10
-    float    second;                            // +0x14
-};
-struct CDistanceMap {                           // std::map<long, float>
-    struct iterator {
-        CRbNode* _M_node;
-        iterator() { }
-    };
-    CRbNode* _M_header;                         // +0x00
-    long     _M_node_count;                     // +0x04
-    iterator find(const long& key) const;       // 0x007F9830
-};
-static FABLE_FORCEINLINE float FindDistance(const CDistanceMap& map, long key)
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // nfb21 (DEF64): the STLport const member-template find (0x007F9830 self, longfind1)
+#include "stlport/fable_map.h"
+enum ETargetingType { TARGETING_TYPE_ANY };
+static FABLE_FORCEINLINE float FindDistance(const std::map<ETargetingType, float>& map, ETargetingType key)
 {
-    CDistanceMap::iterator it = map.find(key);
-    return it._M_node != map._M_header ? it._M_node->second : 0.0f;
+    std::map<ETargetingType, float>::const_iterator it = map.find(key);
+    return it != map.end() ? it->second : 0.0f;
 }
 struct CTargetingSpiritDef {
     virtual void v00();
     virtual void Destroy();                     // slot 1
     long RefCount;                              // +0x04
     unsigned char _pad08[0x74 - 0x08];
-    CDistanceMap Distances;                     // +0x74
+    std::map<ETargetingType, float> Distances;  // +0x74 (CTargetingDef::TargetingRanges)
 };
 template<class T> class CDefPointer { public:
     T* Object;
@@ -82,7 +68,7 @@ void CTCTargetingSpirit::OnInitialActivate()
     CDefPointer<CTargetingSpiritDef> def;
     ParentThing->PDef->GetSubDef(&def);
     CTargetingSpiritDef* d = def.Object;
-    MaxTargetingDistance = FindDistance(d->Distances, 0x10);
+    MaxTargetingDistance = FindDistance(d->Distances, (ETargetingType)0x10);
     if (--d->RefCount == 0)
         d->Destroy();
 }

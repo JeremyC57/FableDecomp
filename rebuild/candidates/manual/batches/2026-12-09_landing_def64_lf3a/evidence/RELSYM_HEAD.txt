@@ -1,0 +1,2 @@
+007f98e0 UNDEF not in PDB sets / bindings: ?FindDef_CDefClassBase_GetSubDef_0@@YAPAXXZ
+relsym: 5 objects, 1 problems, 0 vftables unbound at the retail address

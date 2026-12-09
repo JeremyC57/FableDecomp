@@ -1,0 +1,24 @@
+addr       parity           behav  name
+004ce4e0   WARN SHARED_HEADER_AVAILABLE CGlobalDef (engine/CGlobalDef.h)
+004ce4e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004ce4e0   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+004ce4e0   RELOCATION_MATCH PASS   AddCameraTagFromIndex
+006c58f0   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+006c58f0   RELOCATION_MATCH PASS   GetDeedFromHandle
+00701940   WARN SHARED_HEADER_AVAILABLE COpinionReactionManagerDef (engine/COpinionReactionManagerDef.h)
+00701940   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00701940   RELOCATION_MATCH PASS   GetToleranceToBeingHit
+007f98e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007f98e0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007f98e0   WARN SHARED_HEADER_AVAILABLE CTCTargetingBase (engine/CTCTargetingBase.h)
+007f98e0   WARN SHARED_HEADER_AVAILABLE CTCTargetingSpirit (engine/CTCTargetingSpirit.h)
+007f98e0   RELOCATION_MATCH PASS   OnInitialActivate
+00802890   WARN SHARED_HEADER_AVAILABLE CTargetingDef (engine/CTargetingDef.h)
+00802890   RELOCATION_MATCH PASS   GetTargetingRange
+
+WINS: 5
+  004ce4e0 RELOCATION_MATCH CSubtitledMessage::?AddCameraTagFromIndex@CSubtitledMessage@@AAE_NJMV?$CDefPointer@$$CBVCGlobalDef@@@@@Z
+  006c58f0 RELOCATION_MATCH CTCHeroOpinionDeedLog::?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+  00701940 RELOCATION_MATCH COpinionReactionManager::GetToleranceToBeingHit
+  007f98e0 RELOCATION_MATCH CTCTargetingSpirit::OnInitialActivate
+  00802890 RELOCATION_MATCH _global::?GetTargetingRange@@YI

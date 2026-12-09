@@ -29770,3 +29770,5 @@ address	symbol	status	leaf_given
 00ee9080	??_G?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEPAXI@Z
 00ee90d0	??_GCGlobal_WatchForHeroDeathScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_WatchForHeroDeathScript@NScript@@UAEPAXI@Z
 008ea9b0	?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ
+006c58f0	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	RELOCATION_MATCH	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+00802890	?GetTargetingRange@@YIMABVCTargetingDef@@W4ETargetingType@@@Z	RELOCATION_MATCH	?GetTargetingRange@@YI

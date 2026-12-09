@@ -16,42 +16,21 @@
 
 class COpinionDeed;
 
-struct SOpinionDeedNode {                     // STLport _Rb_tree_node<pair<const long, COpinionDeed*>>
-    long              Color;                  // +0x00
-    SOpinionDeedNode* Parent;                 // +0x04
-    SOpinionDeedNode* Left;                   // +0x08
-    SOpinionDeedNode* Right;                  // +0x0C
-    long              Key;                    // +0x10
-    COpinionDeed*     Value;                  // +0x14
-};
-
-struct COpinionDeedIterator {
-    SOpinionDeedNode* m_pNode;
-    COpinionDeedIterator(SOpinionDeedNode* node) : m_pNode(node) {}
-    bool operator==(const COpinionDeedIterator& other) const { return m_pNode == other.m_pNode; }
-    SOpinionDeedNode* operator->() const { return m_pNode; }
-};
-
-struct COpinionDeedMap {                      // retail map<long, COpinionDeed*>: header pointer, count, compare
-    SOpinionDeedNode* m_pHeader;              // +0x00
-    unsigned long     m_count;                // +0x04
-    unsigned char     m_compare[4];           // +0x08
-    COpinionDeedIterator find(const long& key) const;      // 0x006C7830
-    COpinionDeedIterator end() const { return COpinionDeedIterator(m_pHeader); }
-};
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // nfb21 (DEF64): the STLport const member-template find (0x006C7830 self, longfind1)
+#include "stlport/fable_map.h"
 
 struct CTCHeroOpinionDeedLog {
     void*           __vftable;                // +0x00
     unsigned char   _pad_0x04[0x8];           // +0x04 CTCBase
-    COpinionDeedMap OpinionDeedMap;           // +0x0C
+    std::map<long, COpinionDeed*> OpinionDeedMap;   // +0x0C (12-byte retail STLport map)
 
     const COpinionDeed* GetDeedFromHandle(long handle) const;
 };
 
 const COpinionDeed* CTCHeroOpinionDeedLog::GetDeedFromHandle(long handle) const
 {
-    COpinionDeedIterator it = OpinionDeedMap.find(handle);
+    std::map<long, COpinionDeed*>::const_iterator it = OpinionDeedMap.find(handle);
     if (it == OpinionDeedMap.end())
         return 0;
-    return it->Value;
+    return it->second;
 }

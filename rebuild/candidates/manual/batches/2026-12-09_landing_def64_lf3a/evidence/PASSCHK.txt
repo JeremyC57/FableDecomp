@@ -1,0 +1,6 @@
+004ce4e0 OK
+006c58f0 OK
+00701940 OK
+007f98e0 OK
+00802890 OK
+passchk: 0 bad

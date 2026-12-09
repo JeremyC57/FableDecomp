@@ -1,0 +1,20 @@
+addr       parity           behav  name
+004ce4e0   WARN SHARED_HEADER_AVAILABLE CGlobalDef (engine/CGlobalDef.h)
+004ce4e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004ce4e0   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+004ce4e0   HEADER_POLICY    -      AddCameraTagFromIndex
+006c58f0   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+006c58f0   HEADER_POLICY    -      GetDeedFromHandle
+00701940   WARN SHARED_HEADER_AVAILABLE COpinionReactionManagerDef (engine/COpinionReactionManagerDef.h)
+00701940   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00701940   HEADER_POLICY    -      GetToleranceToBeingHit
+007f98e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007f98e0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007f98e0   WARN SHARED_HEADER_AVAILABLE CTCTargetingBase (engine/CTCTargetingBase.h)
+007f98e0   WARN SHARED_HEADER_AVAILABLE CTCTargetingSpirit (engine/CTCTargetingSpirit.h)
+007f98e0   HEADER_POLICY    -      OnInitialActivate
+00802890   WARN SHARED_HEADER_AVAILABLE CTargetingDef (engine/CTargetingDef.h)
+00802890   HEADER_POLICY    -      GetTargetingRange
+
+WINS: 0
+EXIT 0
