@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c5b030   WARN STANDIN_LEAF ?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z (catalog CSoftwareVoice::Resample; names another function)
+00c5b030   RELOCATION_MATCH PASS   Resample
+00c5b480   RELOCATION_MATCH PASS   ProcessSamples
+
+WINS: 2
+  00c5b030 RELOCATION_MATCH CSoftwareVoice::?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z
+  00c5b480 RELOCATION_MATCH CSalSwBaseVoice::?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z
+EXIT 0

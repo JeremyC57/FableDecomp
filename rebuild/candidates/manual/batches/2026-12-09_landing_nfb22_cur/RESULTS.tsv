@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00c5a250	ACCEPT	?SeekBytes@CSoftwareVoice@@UAEXK@Z	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	self respelt onto engine/CSalSwBaseVoice.h (slot 14; no code reference, no binding as a target); its two callees keep their bound spellings; RELOCATION_MATCH PASS non-strict and strict
+00c3f510	ACCEPT	?GetDataSize@CVtable_012b5c60@@QAEJXZ	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ	self respelt onto engine/CSalSwBaseVoice.h (slot 13; no code reference, no binding as a target); the 0x00C3C4A0 call keeps the spelling this row binds; RELOCATION_MATCH PASS non-strict and strict

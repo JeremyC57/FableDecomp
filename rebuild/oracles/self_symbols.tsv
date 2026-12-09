@@ -23856,7 +23856,7 @@ address	symbol	status	leaf_given
 00c3f450	?IsCreated@CSalBaseVoice@@UBE_NXZ	MATCH	?IsCreated@CSalBaseVoice@@UBE_NXZ
 00c3f490	??1CVtable_012b5c60@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012b5c60
 00c3f500	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ	MATCH	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ
-00c3f510	?GetDataSize@CVtable_012b5c60@@QAEJXZ	RELOCATION_MATCH	GetDataSize
+00c3f510	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ	RELOCATION_MATCH	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ
 00c3f550	?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ	MATCH	?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ
 00c3f560	?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ	MATCH	?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ
 00c3f570	?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ	MATCH	?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ
@@ -24199,11 +24199,11 @@ address	symbol	status	leaf_given
 00c5ab50	?UpdateModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	RELOCATION_MATCH	?UpdateModulation@CCodaVoice@@
 00c5af50	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	RELOCATION_MATCH	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
 00c5afc0	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	RELOCATION_MATCH	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
-00c5b030	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	RELOCATION_MATCH	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z
+00c5b030	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	RELOCATION_MATCH	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z
 00c5bd00	?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	RELOCATION_MATCH	?SetParameters@CSoftwareVoice@@
 00c5bef0	?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	CUnprovenMixKernel_00c5bef0
 00c5c0b0	?Pow10_00c5c0b0@@YAMM@Z	MATCH	?Pow10_00c5c0b0@@
-00c5c290	?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ	RELOCATION_MATCH	Reset
+00c5c290	?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ	RELOCATION_MATCH	?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ
 00c5c2d0	?SetParameters@CSoftwareStreamVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	RELOCATION_MATCH	?SetParameters@CSoftwareStreamVoice@@
 00c5c800	?MixMono@CSoftwareStreamVoice@@QAEXPBF@Z	RELOCATION_MATCH	?MixMono@CSoftwareStreamVoice@@
 00c5c880	?Mix@CSoftwareStreamVoice@@QAEXPBFK@Z	RELOCATION_MATCH	?Mix@CSoftwareStreamVoice@@
@@ -29694,9 +29694,9 @@ address	symbol	status	leaf_given
 00c11d00	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	RELOCATION_MATCH	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z
 00c13470	??1CSoundEventManager@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventManager@@QAE@XZ
 00c54f30	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z	RELOCATION_MATCH	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z
-00c5a250	?SeekBytes@CSoftwareVoice@@UAEXK@Z	RELOCATION_MATCH	?SeekBytes@CSoftwareVoice@@UAEXK@Z
-00c5a2a0	?Reset@CSoftwareVoice@@UAEXXZ	RELOCATION_MATCH	?Reset@CSoftwareVoice@@UAEXXZ
-00c5a5b0	?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z	RELOCATION_MATCH	?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z
+00c5a250	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	RELOCATION_MATCH	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z
+00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	RELOCATION_MATCH	?InitPlay@CSalSwBaseVoice@@MAEXXZ
+00c5a5b0	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z	RELOCATION_MATCH	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z
 00c5b0f0	?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z	RELOCATION_MATCH	?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z
 00c5cea0	?Invalidate@CSalSwBuffer@@QAEXXZ	MATCH	?Invalidate@CSalSwBuffer@@QAEXXZ
 00c432f0	?QueueCallback@CCodaSource@@QAEXXZ	RELOCATION_MATCH	?QueueCallback@CCodaSource@@QAEXXZ
@@ -29774,3 +29774,4 @@ address	symbol	status	leaf_given
 00802890	?GetTargetingRange@@YIMABVCTargetingDef@@W4ETargetingType@@@Z	RELOCATION_MATCH	?GetTargetingRange@@YI
 0052da20	?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z
 007f1b70	?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z	RELOCATION_MATCH	?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z
+00c59860	?InitPlay@CSalBaseVoice@@MAEXXZ	MATCH	?InitPlay@CSalBaseVoice@@MAEXXZ

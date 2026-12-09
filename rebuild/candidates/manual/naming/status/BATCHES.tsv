@@ -4706,7 +4706,6 @@ T3	-	CRegionTracker_00c465f0	1	2		00c465f0
 T3	-	CRegistryKey	1	2		00c73830
 T3	-	CRegistryLayer_00c383d0	1	3		00c383d0
 T3	-	CRegistryOwner_00c21ee0	1	2		00c21ee0
-T3	-	CRemovalTable_00638d70	1	2		00638d70
 T3	-	CRemovalTable_00990430	1	2		00990430
 T3	-	CRenderSetting_00c44880	1	2		00c44880
 T3	-	CRenderStateManager_Methods	1	2		00a07900

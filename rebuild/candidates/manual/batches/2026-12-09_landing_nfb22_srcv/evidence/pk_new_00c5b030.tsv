@@ -1,0 +1,4 @@
+# leaf ?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumObjects@CSalSwBuffer@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetWriteBuffer@CSalSwBuffer@@QBEPAXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetReadBuffer@CSalSwBuffer@@QBEPBXXZ

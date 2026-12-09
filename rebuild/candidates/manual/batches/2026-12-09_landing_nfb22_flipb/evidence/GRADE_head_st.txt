@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c5a2a0   RELOCATION_MATCH PASS   Reset
+00c5a5b0   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5a5b0   RELOCATION_MATCH PASS   ReadChannel
+00c59860   MATCH            PASS   Reset
+  WARN leaf 'Reset' matches no symbol in 00c5c290.obj; graded the largest function
+00c5c290   LEAF_MISMATCH(?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ) PASS   Reset
+
+WINS: 3
+  00c5a2a0 RELOCATION_MATCH CSoftwareVoice::?Reset@CSoftwareVoice@@UAEXXZ
+  00c5a5b0 RELOCATION_MATCH CSoftwareVoice::?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z
+  00c59860 MATCH CCodaVoice::?Reset@CCodaVoice@@UAEXXZ
+EXIT 0

@@ -1,0 +1,16 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c5a2a0	4	DISP32	?InitPlay@CSalBaseVoice@@MAEXXZ	00c59860	same_witness	self	func	agree_unverified	?InitPlay@CSalBaseVoice@@MAEXXZ	leaf	-
+00c5a2a0	11	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5a2a0	34	DISP32	?Invalidate@CSalSwBuffer@@QAEXXZ	00c5cea0	same_witness	self	func	agree_descriptive	?Invalidate@CSalSwBuffer@@QAEXXZ	leaf	-
+00c5a2a0	39	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5a2a0	45	DISP32	?Invalidate@CSalSwBuffer@@QAEXXZ	00c5cea0	same_witness	self	func	agree_descriptive	?Invalidate@CSalSwBuffer@@QAEXXZ	leaf	-
+00c5a5b0	7	DISP32	?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ	00c3c4a0	other_witness	other_spelling	func	split_unknown	?M@C_00c3c4a0@@QAEPAXXZ	leaf	-
+00c5a5b0	13	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5a5b0	20	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5a5b0	26	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5a5b0	213	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5a5b0	218	DISP32	?Add@CSalSwBuffer@@QAEXI@Z	00c5cf00	same_witness	self	func	agree_descriptive	?Add@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c5a5b0	240	DISP32	?Remove@CSalSwBuffer@@QAEXI@Z	00c5cf20	other_witness	self	func	agree_descriptive	?Remove@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c5c290	5	DISP32	?InitPlay@CSalSwBaseVoice@@MAEXXZ	00c5a2a0	same_witness	self	func	agree_unverified	?InitPlay@CSalSwBaseVoice@@MAEXXZ	leaf	-
+00c5c290	20	dir32	?g_audioScratch@@3PAEA	0143bfa8	same_witness	self	data	agree_descriptive	?g_audioScratch@@3PAEA	leaf	-
+00c5c290	42	DISP32	?Open@CAudioStream_00c5c290@@QAEXPAEKJKPAX1@Z	00c5ce00	same_witness	other_spelling	func	split_unknown	?Init@CAudioRingBuffer@@QAEXPAEKKKKK@Z	leaf	-

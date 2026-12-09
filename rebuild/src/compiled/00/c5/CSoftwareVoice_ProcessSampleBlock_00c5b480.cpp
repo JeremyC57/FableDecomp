@@ -14,9 +14,9 @@
 //   m_FormatBuffer (protected), defined by the static rows 0x01224BE0 / 0x01224C00 (run stat), read through engine/CSalSwBuffer.h's inline
 //   accessors and its SDK methods Add 0x00C5CF00 / Remove 0x00C5CF20 / ZeroChannel 0x00C5CFD0 / Invalidate 0x00C5CEA0.
 //   (NFB22 flipa, step 03 of the SalSw wave, R-NFB2-2: were the stand-in globals g_mixRing / g_monoRing.)
-// Callees still on landed stand-in spellings, until their own cuts land: the converter ?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z
-//   0x00C5B030 (called on `this` through its landed CSoftwareVoice declaration, the statics passed through a pointer cast) and the
-//   source's stand-in CAudioObject (read hook +0xE4 / +0xE8).
+// Callees: the converter is ?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z 0x00C5B030 (NFB22 srcv: was the stand-in
+//   CSoftwareVoice::Resample through a pointer cast). Still on a landed stand-in spelling until its own cut lands: the source's
+//   CAudioObject view (read hook +0xE4 / +0xE8).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
@@ -43,18 +43,11 @@ public:
     PFN_SOURCEHOOK m_pfnSourceHook;                     // +0xe4
     unsigned long  m_sourceHookBytes;                   // +0xe8
 };
-class CAudioRingBuffer;                                 // landed stand-in spelling of CSalSwBuffer in the converter's signature (0x00C5B030)
-
 struct SResampler {                                     // landed row's view of the converter pair (m_uiSrcRate +0x1E8, m_uiSrcCount +0x1EC)
     unsigned long m_step;                               // +0x00 resampling step, 20.12 fixed point
     unsigned long m_phase;                              // +0x04 resampling phase (fraction)
     unsigned long SourceFrames(unsigned long frames) const { return ((m_step * frames + m_phase) >> 12) + 2; }
 };
-class CSoftwareVoice {                                  // landed stand-in self of this class (vtable 0x012B5C60), the converter only
-public:
-    void Resample(CAudioRingBuffer* out, CAudioRingBuffer* in, unsigned long frames, unsigned long channel);   // 0x00C5B030
-};
-
 unsigned int CSalSwBaseVoice::ProcessSamples(CCodaSource* pSource, bool playing, unsigned int frames)
 {
     CAudioObject* sound = reinterpret_cast<CAudioObject*>(pSource);
@@ -113,8 +106,7 @@ unsigned int CSalSwBaseVoice::ProcessSamples(CCodaSource* pSource, bool playing,
             unsigned long most = (((needed - 1) << 12) - phase) / step;
             if (most < frames)
                 frames = most;
-            reinterpret_cast<CSoftwareVoice*>(this)->Resample(reinterpret_cast<CAudioRingBuffer*>(&m_ProcessBuffer),
-                                                              reinterpret_cast<CAudioRingBuffer*>(&m_FormatBuffer), frames, channel);
+            ConvertSampleRate(m_ProcessBuffer, m_FormatBuffer, frames, channel);
         } else {
             unsigned char* dst = (unsigned char*)m_ProcessBuffer.GetWriteBuffer()
                                + m_ProcessBuffer.GetNumObjects() * channel * 2;

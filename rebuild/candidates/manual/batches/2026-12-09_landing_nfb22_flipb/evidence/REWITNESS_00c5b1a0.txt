@@ -1,0 +1,4 @@
+         U ?g_mixRing@@3VCAudioRingBuffer@@A
+         U ?g_mixRingData@@3PAEA
+         U ?g_monoRing@@3VCAudioRingBuffer@@A
+         U ?g_monoRingData@@3PAEA

@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00c5a2a0   WARN RELOC_NAME: ?InitPlay@CSalBaseVoice@@MAEXXZ -> 00c59860 labelled 'CCodaVoice::Reset'
+00c5a2a0   WARN STANDIN_LEAF ?InitPlay@CSalSwBaseVoice@@MAEXXZ (catalog CSoftwareVoice::Reset; names another function)
+00c5a2a0   RELOCATION_MATCH PASS   Reset
+00c5a5b0   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5a5b0   WARN STANDIN_LEAF ?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z (catalog CSoftwareVoice::ReadChannel; names another function)
+00c5a5b0   RELOCATION_MATCH PASS   ReadChannel
+00c59860   WARN STANDIN_LEAF ?InitPlay@CSalBaseVoice@@MAEXXZ (catalog CCodaVoice::Reset; names another function)
+00c59860   MATCH            PASS   Reset
+00c5c290   WARN RELOC_NAME: ?InitPlay@CSalSwBaseVoice@@MAEXXZ -> 00c5a2a0 labelled 'CSoftwareVoice::Reset'
+00c5c290   WARN RELOC_NAME: ?Open@CAudioStream_00c5c290@@QAEXPAEKJKPAX1@Z -> 00c5ce00 labelled 'CAudioRingBuffer::Init'
+00c5c290   WARN STANDIN_LEAF ?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ (catalog CSoftwareStreamVoice::Reset; address-only name)
+00c5c290   RELOCATION_MATCH PASS   Reset
+
+WINS: 4
+  00c5a2a0 RELOCATION_MATCH CSoftwareVoice::?InitPlay@CSalSwBaseVoice@@MAEXXZ
+  00c5a5b0 RELOCATION_MATCH CSoftwareVoice::?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z
+  00c59860 MATCH CCodaVoice::?InitPlay@CSalBaseVoice@@MAEXXZ
+  00c5c290 RELOCATION_MATCH CAudioDevice_00c5c290::?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ
+EXIT 0

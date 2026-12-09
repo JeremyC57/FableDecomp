@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00c5b030	ACCEPT	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	self respelt onto engine/CSalSwBaseVoice.h (SDK private member, one caller = ProcessSamples); buffers through the CSalSwBuffer.h inline accessors; RELOCATION_MATCH PASS non-strict and strict
+00c5b480	ACCEPT	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	binder port (R-NFB4-2): the 0x00C5B030 call spells ConvertSampleRate; the CSoftwareVoice / CAudioRingBuffer stand-in declarations are gone; RELOCATION_MATCH PASS non-strict and strict

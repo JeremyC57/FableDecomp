@@ -1,0 +1,4 @@
+00c5a2a0 test unchanged (HEAD test), catalog '00c5a2a0_TEST PASS'
+00c5a5b0 test unchanged (HEAD test), catalog '00c5a5b0_TEST PASS'
+00c59860 test unchanged (HEAD test), catalog 'CLOSE_OK'
+00c5c290 test unchanged (HEAD test), catalog '00c5c290_TEST PASS'

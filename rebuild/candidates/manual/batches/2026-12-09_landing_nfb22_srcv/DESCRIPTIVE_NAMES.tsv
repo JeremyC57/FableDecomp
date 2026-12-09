@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c5b030	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release SalSwBaseVoice.obj defines this private member, called only by the SDK ProcessSamples with the two static buffers, as retail 0x00C5B480 calls this body; REPLACES the style line ?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z

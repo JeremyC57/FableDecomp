@@ -1,0 +1,5 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c3f510	32	DISP32	?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ	00c3c4a0	same_witness	other_spelling	func	split_unknown	?M@C_00c3c4a0@@QAEPAXXZ	leaf	-
+00c3f510	45	DISP32	?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ	00c3c4a0	same_witness	other_spelling	func	split_unknown	?M@C_00c3c4a0@@QAEPAXXZ	leaf	-
+00c5a250	33	DISP32	?Reset@CAudioRingBuffer@@QAEXXZ	00c5ceb0	same_witness	self	func	agree_descriptive	?Reset@CAudioRingBuffer@@QAEXXZ	leaf	-
+00c5a250	49	DISP32	?Remove@CSalSwBuffer@@QAEXI@Z	00c5cf20	other_witness	self	func	agree_descriptive	?Remove@CSalSwBuffer@@QAEXI@Z	leaf	-

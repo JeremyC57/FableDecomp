@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Prepare@CAudioDevice_00c5c290@@QAEXXZ	00c5a2a0	00c5c290	the stand-in spelling of the 0x00C5A2A0 call; the binder now spells the SDK self
+add	?InitPlay@CSalSwBaseVoice@@MAEXXZ	00c5a2a0	00c5c290	0x00C5C290 calls CSalSwBaseVoice::InitPlay directly (qualified, through a using-declaration view)
+delete	?Reset@CCodaVoice@@UAEXXZ	00c59860	00c5a2a0	the stand-in base call; 0x00C59860 is respelt in this run
+add	?InitPlay@CSalBaseVoice@@MAEXXZ	00c59860	00c5a2a0	0x00C5A2A0 calls its base InitPlay first

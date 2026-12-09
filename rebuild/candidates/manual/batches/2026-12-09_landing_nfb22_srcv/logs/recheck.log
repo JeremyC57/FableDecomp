@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c5b030   RELOCATION_MATCH PASS   ConvertSampleRate
+00c5b480   RELOCATION_MATCH PASS   ProcessSamples
+
+WINS: 2
+  00c5b030 RELOCATION_MATCH CSalSwBaseVoice::?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z
+  00c5b480 RELOCATION_MATCH CSalSwBaseVoice::?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z

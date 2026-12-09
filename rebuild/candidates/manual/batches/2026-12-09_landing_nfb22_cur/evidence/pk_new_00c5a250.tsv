@@ -1,0 +1,3 @@
+# leaf ?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsCreated@CSalSwBuffer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetObjectSize@CSalSwBuffer@@QBEIXZ

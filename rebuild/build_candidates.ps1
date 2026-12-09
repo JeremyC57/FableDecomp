@@ -46962,7 +46962,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c59860'
-        Module = 'CCodaVoice'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CDataInputStream_Close_00c59860.cpp'
         TestSource = '00/c5/CDataInputStream_Close_00c59860_test.cpp'
         PassPattern = 'CLOSE_OK'
@@ -208531,7 +208531,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f510'
-        Module = 'CVtable_012b5c60'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c3/CVtable012b5c60_GetDataSize_00c3f510.cpp'
         TestSource = '00/c3/CVtable012b5c60_GetDataSize_00c3f510_test.cpp'
         PassPattern = '00c3f510_TEST PASS'
@@ -307779,7 +307779,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5b030'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_Resample_00c5b030.cpp'
         TestSource = '00/c5/CSoftwareVoice_Resample_00c5b030_test.cpp'
         PassPattern = '00c5b030_TEST PASS'
@@ -349762,7 +349762,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5a250'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_SeekBytes_00c5a250.cpp'
         TestSource = '00/c5/CSoftwareVoice_SeekBytes_00c5a250_test.cpp'
         PassPattern = '00c5a250_TEST PASS'
@@ -351905,7 +351905,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5a5b0'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_ReadChannel_00c5a5b0.cpp'
         TestSource = '00/c5/CSoftwareVoice_ReadChannel_00c5a5b0_test.cpp'
         PassPattern = '00c5a5b0_TEST PASS'
@@ -381598,7 +381598,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5a2a0'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_Reset_00c5a2a0.cpp'
         TestSource = '00/c5/CSoftwareVoice_Reset_00c5a2a0_test.cpp'
         PassPattern = '00c5a2a0_TEST PASS'

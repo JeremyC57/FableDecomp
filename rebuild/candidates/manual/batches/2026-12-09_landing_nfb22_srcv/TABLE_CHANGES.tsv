@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	00c5b030	00c5b480	the stand-in spelling of the converter; 0x00C5B030 is respelt in this run and its one caller is ported
+add	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	00c5b030	00c5b480	ProcessSamples calls ConvertSampleRate(m_ProcessBuffer, m_FormatBuffer, nSamples, nChannel)

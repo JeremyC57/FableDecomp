@@ -1,0 +1,7 @@
+      2   00c3f510 RELOCATION_MATCH CVtable_012b5c60::?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ
+      2   00c5a250 RELOCATION_MATCH CSoftwareVoice::?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z
+      2 00c3f510   RELOCATION_MATCH PASS   GetDataSize
+      2 00c3f510   WARN RELOC_NAME: ?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+      2 00c3f510   WARN STANDIN_LEAF ?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ (catalog CVtable_012b5c60::GetDataSize; names another function)
+      2 00c5a250   RELOCATION_MATCH PASS   SeekBytes
+      2 00c5a250   WARN STANDIN_LEAF ?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z (catalog CSoftwareVoice::SeekBytes; names another function)

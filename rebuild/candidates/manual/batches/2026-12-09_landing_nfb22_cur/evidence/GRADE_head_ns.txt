@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c5a250   RELOCATION_MATCH PASS   SeekBytes
+00c3f510   WARN RELOC_NAME: ?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c3f510   RELOCATION_MATCH PASS   GetDataSize
+
+WINS: 2
+  00c5a250 RELOCATION_MATCH CSoftwareVoice::?SeekBytes@CSoftwareVoice@@UAEXK@Z
+  00c3f510 RELOCATION_MATCH CVtable_012b5c60::GetDataSize
+EXIT 0
