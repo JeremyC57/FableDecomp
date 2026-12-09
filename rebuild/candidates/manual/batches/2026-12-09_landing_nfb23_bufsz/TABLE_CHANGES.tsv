@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Reset@CAudioRingBuffer@@QAEXXZ	00c5ceb0	00c5a250	the stand-in spelling; 0x00C5CEB0 is respelt in this run
+add	?Validate@CSalSwBuffer@@QAEXXZ	00c5ceb0	00c5a250	0x00C5A250 SetPlayCursor calls Validate on m_PlayBuffer
+delete	?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z	00c5ce60	00c5a3c0	the stand-in spelling; 0x00C5CE60 is respelt in this run
+add	?SetSize@CSalSwBuffer@@QAEXI_N@Z	00c5ce60	00c5a3c0	0x00C5A3C0 UpdatePlayBuffer calls SetSize on m_PlayBuffer (three sites)

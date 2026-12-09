@@ -1,0 +1,11 @@
+      2   00c5a250 RELOCATION_MATCH CSalSwBaseVoice::?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z
+      2   00c5a3c0 RELOCATION_MATCH CSoftwareVoice::?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z
+      2   00c5ce60 MATCH CAudioRingBuffer::?SetSize@CSalSwBuffer@@QAEXI_N@Z
+      2   00c5ceb0 MATCH CAudioRingBuffer::?Validate@CSalSwBuffer@@QAEXXZ
+      2 00c5a250   RELOCATION_MATCH PASS   SetPlayCursor
+      2 00c5a3c0   RELOCATION_MATCH PASS   SizeRing
+      2 00c5a3c0   WARN STANDIN_LEAF ?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z (catalog CSoftwareVoice::SizeRing; names another function)
+      2 00c5ce60   MATCH            PASS   SetCapacity
+      2 00c5ce60   WARN STANDIN_LEAF ?SetSize@CSalSwBuffer@@QAEXI_N@Z (catalog CAudioRingBuffer::SetCapacity; names another function)
+      2 00c5ceb0   MATCH            PASS   Reset
+      2 00c5ceb0   WARN STANDIN_LEAF ?Validate@CSalSwBuffer@@QAEXXZ (catalog CAudioRingBuffer::Reset; names another function)

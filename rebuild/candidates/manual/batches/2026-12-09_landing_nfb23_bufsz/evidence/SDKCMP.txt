@@ -1,0 +1,18 @@
+00c5ceb0 ?Validate@CSalSwBuffer@@QAEXXZ SalSwBuffer.obj sdk_len 15 retail_len 15 insns 6/6 BYTE-IDENTICAL
+00c5ce60 ?SetSize@CSalSwBuffer@@QAEXI_N@Z SalSwBuffer.obj sdk_len 54 retail_len 54 insns 22/22 BYTE-IDENTICAL
+   layout: sdk mov ebp, dword ptr [esi + 0x64]          retail mov ebp, dword ptr [esi + 0x6c]
+   layout: sdk mov eax, dword ptr [esi + 0x5c]          retail mov eax, dword ptr [esi + 0x64]
+   layout: sdk mov eax, dword ptr [esi + 0xc0]          retail mov eax, dword ptr [esi + 0xc8]
+   layout: sdk imul eax, dword ptr [esi + 0xb8]         retail imul eax, dword ptr [esi + 0xc0]
+   layout: sdk mov edi, dword ptr [esi + 0xb0]          retail mov edi, dword ptr [esi + 0xb8]
+   layout: sdk lea ecx, [esi + 0xac]                    retail lea ecx, [esi + 0xb4]
+   layout: sdk mov eax, dword ptr [esi + 0x68]          retail mov eax, dword ptr [esi + 0x70]
+   layout: sdk mov ecx, dword ptr [esi + 0x50]          retail mov ecx, dword ptr [esi + 0x58]
+   layout: sdk call dword ptr [eax + 0x70]              retail call dword ptr [eax + 0x50]
+   layout: sdk call dword ptr [edx + 0x74]              retail call dword ptr [edx + 0x54]
+   layout: sdk mov ecx, dword ptr [esi + 0x68]          retail mov ecx, dword ptr [esi + 0x70]
+   layout: sdk cmp ecx, dword ptr [esi + 0xb0]          retail cmp ecx, dword ptr [esi + 0xb8]
+   layout: sdk mov ecx, dword ptr [esi + 0x60]          retail mov ecx, dword ptr [esi + 0x68]
+   layout: sdk lea ecx, [esi + 0xac]                    retail lea ecx, [esi + 0xb4]
+   layout: sdk lea ecx, [esi + 0xac]                    retail lea ecx, [esi + 0xb4]
+00c5a3c0 ?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z SalSwBaseVoice.obj sdk_len 187 retail_len 187 insns 77/77 structural_diffs 0 layout_only_diffs 15 relocs 3

@@ -10,24 +10,20 @@
 //   no code reference.
 // Model: `this` is engine/CSalSwBaseVoice.h (FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23 for the six-channel history): m_PlayBuffer +0xB4,
 //   m_nHistorySamples +0x1E4, m_uiSrcCount +0x1EC.
-// Callees: 0x00C5CEB0 on the play buffer, still on its landed stand-in spelling ?Reset@CAudioRingBuffer@@QAEXXZ (its own cut,
-//   min(00c5ceb0); called through a row-local view of the buffer), then CSalSwBuffer::Remove 0x00C5CF20.
+// Callees: CSalSwBuffer::Validate 0x00C5CEB0 (NFB23 run bufsz: the callee is respelt with this row, its one caller; was called through a
+//   row-local view on the stand-in spelling ?Reset@CAudioRingBuffer@@QAEXXZ), then CSalSwBuffer::Remove 0x00C5CF20.
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALSWBUFFER_VALIDATE_SETSIZE
 #include "engine/CSalSwBaseVoice.h"
-
-class CAudioRingBuffer {                                // landed stand-in spelling of the buffer for the 0x00C5CEB0 call
-public:
-    void Reset();                                       // 0x00C5CEB0
-};
 
 void CSalSwBaseVoice::SetPlayCursor(unsigned int cbCursor)
 {
     if (m_PlayBuffer.IsCreated()) {
         unsigned int cbObject = m_PlayBuffer.GetObjectSize();
-        reinterpret_cast<CAudioRingBuffer&>(m_PlayBuffer).Reset();
+        m_PlayBuffer.Validate();
         m_PlayBuffer.Remove(cbCursor / cbObject);
     }
     m_uiSrcCount = 0;

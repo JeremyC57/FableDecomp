@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00c5ceb0	ACCEPT	?Reset@CAudioRingBuffer@@QAEXXZ	?Validate@CSalSwBuffer@@QAEXXZ	self respelt onto engine/CSalSwBuffer.h (opt-in FABLE_RETAIL_CSALSWBUFFER_VALIDATE_SETSIZE); byte-identical to the SDK COMDAT; MATCH PASS non-strict and strict
+00c5a250	ACCEPT	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	binder port: the one caller of 0x00C5CEB0 now spells ?Validate@CSalSwBuffer@@QAEXXZ (the row-local view is gone); self unchanged; RELOCATION_MATCH PASS non-strict and strict
+00c5ce60	ACCEPT	?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z	?SetSize@CSalSwBuffer@@QAEXI_N@Z	self respelt onto engine/CSalSwBuffer.h (same opt-in); byte-identical to the SDK COMDAT; MATCH PASS non-strict and strict (strict was LEAF_MISMATCH at HEAD)
+00c5a3c0	ACCEPT	?SizeRing@CSoftwareVoice@@QAEX_N@Z	?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z	self respelt onto engine/CSalSwBaseVoice.h: it now equals the spelling its one caller 0x00C5ACB0 has bound since pass 22; its three 0x00C5CE60 calls spell SetSize; RELOCATION_MATCH PASS non-strict and strict (strict was LEAF_MISMATCH at HEAD)

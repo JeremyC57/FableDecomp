@@ -1,0 +1,6 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c5a250	33	DISP32	?Validate@CSalSwBuffer@@QAEXXZ	00c5ceb0	same_witness	self	func	agree_descriptive	?Validate@CSalSwBuffer@@QAEXXZ	leaf	-
+00c5a250	49	DISP32	?Remove@CSalSwBuffer@@QAEXI@Z	00c5cf20	other_witness	self	func	agree_descriptive	?Remove@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c5a3c0	84	DISP32	?SetSize@CSalSwBuffer@@QAEXI_N@Z	00c5ce60	same_witness	self	func	agree_descriptive	?SetSize@CSalSwBuffer@@QAEXI_N@Z	leaf	-
+00c5a3c0	157	DISP32	?SetSize@CSalSwBuffer@@QAEXI_N@Z	00c5ce60	same_witness	self	func	agree_descriptive	?SetSize@CSalSwBuffer@@QAEXI_N@Z	leaf	-
+00c5a3c0	177	DISP32	?SetSize@CSalSwBuffer@@QAEXI_N@Z	00c5ce60	same_witness	self	func	agree_descriptive	?SetSize@CSalSwBuffer@@QAEXI_N@Z	leaf	-

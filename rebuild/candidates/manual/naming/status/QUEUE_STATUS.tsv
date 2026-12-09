@@ -7984,7 +7984,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10090	land1115gb	00c5a3c0	?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z	partial	?SizeRing@CSoftwareVoice@@
 10091	land1115gb	00c5a480	?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	partial	?UpdateEnvelope@CCodaVoice@@
 10092	land1115gb	00c5ab50	?CalcMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	partial	?UpdateModulation@CCodaVoice@@
-10093	land1115gb	00c5acb0	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	partial	?ScheduleSound@CSoftwareVoice@@QAEXPAVCAudioObject@@_J@Z
+10093	land1115gb	00c5acb0	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	closed	
 10094	land1115gb	00c5e050	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z	partial	?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z || SetProperty
 10095	land1115gb	00c6a8b0	?Create@CFloatReverbDspEngine@@QAE_NPAVCFloatReverbConstants@@@Z	closed	
 10096	land1115gb	00c6adb0	??0CHLRvbParams@@QAE@XZ	partial	SetDefaults

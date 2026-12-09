@@ -24193,7 +24193,7 @@ address	symbol	status	leaf_given
 00c59b00	?TimeToFrames@CSalBaseVoice@@KAHM@Z	RELOCATION_MATCH	?SecondsToMixBlocks@@
 00c59c20	?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	RELOCATION_MATCH	?StartEnvelope@CCodaVoice@@
 00c59c60	?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	RELOCATION_MATCH	?SetVibrato@CCodaVoice@@
-00c5a3c0	?SizeRing@CSoftwareVoice@@QAEX_N@Z	RELOCATION_MATCH	?SizeRing@CSoftwareVoice@@
+00c5a3c0	?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z	RELOCATION_MATCH	?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z
 00c5a480	?UpdateEnvelope@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	RELOCATION_MATCH	?UpdateEnvelope@CCodaVoice@@
 00c5a6b0	?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z	MATCH	?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z
 00c5ab50	?UpdateModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	RELOCATION_MATCH	?UpdateModulation@CCodaVoice@@
@@ -24208,7 +24208,7 @@ address	symbol	status	leaf_given
 00c5c800	?MixMono@CSoftwareStreamVoice@@QAEXPBF@Z	RELOCATION_MATCH	?MixMono@CSoftwareStreamVoice@@
 00c5c880	?Mix@CSoftwareStreamVoice@@QAEXPBFK@Z	RELOCATION_MATCH	?Mix@CSoftwareStreamVoice@@
 00c5c980	?SpeakerToChannelIndex@@YAJK@Z	RELOCATION_MATCH	?SpeakerToChannelIndex@@
-00c5ce60	?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z	MATCH	?SetCapacity@CAudioRingBuffer@@
+00c5ce60	?SetSize@CSalSwBuffer@@QAEXI_N@Z	MATCH	?SetSize@CSalSwBuffer@@QAEXI_N@Z
 00c5cf00	?Add@CSalSwBuffer@@QAEXI@Z	MATCH	?Add@CSalSwBuffer@@QAEXI@Z
 00c5cf20	?Remove@CSalSwBuffer@@QAEXI@Z	MATCH	?Remove@CSalSwBuffer@@QAEXI@Z
 00c5cf90	?CopyChannel@CSalSwBuffer@@QAEXII@Z	MATCH	?CopyChannel@CAudioRingBuffer@@
@@ -29789,3 +29789,4 @@ address	symbol	status	leaf_given
 00c5b250	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	RELOCATION_MATCH	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z
 00c59720	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z	MATCH	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z
 00c59820	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	RELOCATION_MATCH	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+00c5ceb0	?Validate@CSalSwBuffer@@QAEXXZ	MATCH	?Validate@CSalSwBuffer@@QAEXXZ

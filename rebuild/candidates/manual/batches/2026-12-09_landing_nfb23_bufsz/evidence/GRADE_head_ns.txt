@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c5ceb0   MATCH            PASS   Reset
+00c5a250   RELOCATION_MATCH PASS   SetPlayCursor
+00c5ce60   MATCH            PASS   SetCapacity
+00c5a3c0   RELOCATION_MATCH PASS   SizeRing
+
+WINS: 4
+  00c5ceb0 MATCH CAudioRingBuffer::?Reset@CAudioRingBuffer@@QAEXXZ
+  00c5a250 RELOCATION_MATCH CSalSwBaseVoice::?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z
+  00c5ce60 MATCH CAudioRingBuffer::?SetCapacity@CAudioRingBuffer@@
+  00c5a3c0 RELOCATION_MATCH CSoftwareVoice::?SizeRing@CSoftwareVoice@@
+EXIT 0

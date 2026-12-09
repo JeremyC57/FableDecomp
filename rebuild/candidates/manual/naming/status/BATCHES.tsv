@@ -2411,7 +2411,6 @@ T3	standin	CClass_00c44c40	1	1		00c44c40
 T3	standin	CClass_00c46f60	1	1		00c46f60
 T3	standin	CClass_00c46f70	1	1		00c46f70
 T3	standin	CClass_00c46f80	1	1		00c46f80
-T3	standin	CClass_00c5a6b0	1	1		00c5a6b0
 T3	standin	CClass_00c5d690	1	1		00c5d690
 T3	standin	CClass_00c5e2a0	1	1		00c5e2a0
 T3	standin	CClass_00c6abf0	1	1		00c6abf0
@@ -4044,7 +4043,6 @@ T3	-	CRetailVector_elem24	2	4		0046ffd0 005811f1
 T3	-	CRetailVector_poly0x34	2	4		00d34e80 00f273b0
 T3	-	CReverbProcessor	2	4		00c6a3d0 00c6a780
 T3	-	CSBAgents_00c62c70	2	3		00c62c70 012b938c
-T3	-	CSalSwBaseVoice	2	5	engine/CSalSwBaseVoice.h	00c5a9d0 00c5acb0
 T3	-	CScreenMessage	2	3		004380a0 004381b0
 T3	-	CScriptDefinitionManager	2	5	engine/CScriptDefinitionManager.h	00c331a0 00c3cec0
 T3	-	CScriptDefinitionManager_00c48220	2	3		00c48220 012b8034
@@ -4833,6 +4831,7 @@ T3	-	CSTLportVector	1	2		00a6b620
 T3	-	CSalBaseVoice	1	3	engine/CSalBaseVoice.h	00c59b00
 T3	-	CSalOpenALBuffer	1	3	engine/CSalOpenALBuffer.h	00c4de00
 T3	-	CSalPlatform	1	2	engine/CSalPlatform.h	00c3f9d0
+T3	-	CSalSwBaseVoice	1	3	engine/CSalSwBaseVoice.h	00c5a9d0
 T3	-	CSampleHeader	1	2		00c356f0
 T3	-	CSampleScaler_00c6ac60	1	3		00c6ac60
 T3	-	CScaledQuery_Retail	1	2		00c46f40

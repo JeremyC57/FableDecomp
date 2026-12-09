@@ -10020,7 +10020,6 @@ _StringCopyWorkerA@12	00c55750	00c56090
 ?GetOutputMode@CCodaSystem@@QAEJXZ	00c3ea60	00c59960
 ?g_pCodaSystem@@3PAVCCodaSystem@@A	0143bc2c	00c59960
 ?SecondsToMixBlocks@@YAJM@Z	00c59b00	00c59c20
-?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z	00c5ce60	00c5a3c0
 ?ExponentialDecayStep@@YAMMM@Z	00c59d80	00c5a480
 ?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	00c59e20	00c5a480
 ?SetModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	00c5a9d0	00c5bd00
@@ -16645,7 +16644,6 @@ _AMGetWideString@8	00cb0940	00ca84b0
 ?CreateBuffer@CDSoundStreamBuffer@@QAE_NKK_N@Z	00c57140	00c57380
 ?Initialize@CAudioContext@@QAE_N_N@Z	00c565f0	00c57460
 ?Process@CLimiter@@QAEXPAFKPBJJ@Z	00c593c0	00c591c0
-?Reset@CAudioRingBuffer@@QAEXXZ	00c5ceb0	00c5a250
 ?Mix@CSoftwareStreamVoice@@QAEXPBFK@Z	00c5c880	00c5cdc0
 ?MixMono@CSoftwareStreamVoice@@QAEXPBF@Z	00c5c800	00c5cdc0
 ?AddFloat128BlockSSE2@@YAXPBMPAJ@Z	00c5d2e0	00c5d490
@@ -42198,3 +42196,5 @@ _$E5	0122ae50	01224c00
 ?InitPlay@CSalBaseVoice@@MAEXXZ	00c59860	00c5a2a0
 ?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	00c5b030	00c5b480
 ?GetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z	00c4e380	00c59820
+?Validate@CSalSwBuffer@@QAEXXZ	00c5ceb0	00c5a250
+?SetSize@CSalSwBuffer@@QAEXI_N@Z	00c5ce60	00c5a3c0

@@ -24,6 +24,12 @@ public: virtual ~CSalSwBuffer();
  // ?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z (141 bytes, byte-identical to retail 0x00C5D010).
  void MoveFrom(CSalSwBuffer &,unsigned int );
 #endif
+#ifdef FABLE_RETAIL_CSALSWBUFFER_VALIDATE_SETSIZE
+ // Retail opt-in (NFB23, rows 0x00C5CEB0 / 0x00C5CE60): SDK 2.10 CODAApi.lib Release SalSwBuffer.obj public non-virtuals
+ // ?Validate@CSalSwBuffer@@QAEXXZ (15 bytes) and ?SetSize@CSalSwBuffer@@QAEXI_N@Z (54 bytes), both byte-identical to retail.
+ void Validate();
+ void SetSize(unsigned int ,bool );
+#endif
 private:
 #ifdef FABLE_RETAIL_CSALSW_UPDATE_PASS30
 public:
