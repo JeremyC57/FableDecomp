@@ -2243,3 +2243,5 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB25a runs salvoice delobj (0x00C596A0 0x00C3E4B0 0x00C596C0 0x00C3F450 CSalVoice ctor / dtor / IsCreated; 0x00C33100 CCodaObjectBase operator delete)	naming	done	landing batches/2026-12-09_landing_nfb25_{salvoice,delobj}
 2026-12-09	A	NFB25 naming (SalSw ctor unit: 0x00C596A0, 0x00C33100, then the Release / dtor / ctor rows around 0x00C5B1A0; brief BRIEF_NFB25.md)	naming	released	agent NFB25 finished: runs salvoice and delobj handed back; U1 / U2 held, hand-back pending/2026-12-08_nfb2_salsw_wave/nfb25
 2026-12-09	A	DEF68b run mtdb (MicroThreadInfo MarkAsDead and deleting destructor respells, two A rows)	naming	done	landing batches/2026-12-09_landing_def68_mtdb
+2026-12-09	A	DEF68 naming (staged MicroThread rows 0x009D8630 0x009D85F0, open beh lines, then the rest of PRIORITY nfb21; brief BRIEF_DEF68.md)	naming	released	replaced by the next line (an open claim naming a row address holds that row in land_check)
+2026-12-09	A	DEF68 naming (agent in wt_T1B2: open beh lines, then the rest of PRIORITY nfb21; brief BRIEF_DEF68.md)	naming	claimed	agent DEF68 in wt_T1B2
