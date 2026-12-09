@@ -63,7 +63,9 @@ class CCombatActionBase { public:                      // retail sizeof 0x114
     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
     virtual ~CCombatActionBase();                       // 0x0062E900
-    void FinishAction();                        // 0x00859A20
+protected:
+    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+public:
 };
 
 class CCreatureAction_BanditKingUnstuck : public CCombatActionBase { public:   // retail sizeof 0x118, vtable 0x01281D9C
@@ -79,7 +81,7 @@ class CCreatureAction_BanditKingUnstuck : public CCombatActionBase { public:   /
 
 class CCreatureAction_BanditKingStuckGetHit : public CCombatActionBase { public:
     CBaseIntelligentPointer PStuckThing;        // +0x114
-    void FinishAction();
+    virtual void FinishAction();                // ?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
 };
 
 void CCreatureAction_BanditKingStuckGetHit::FinishAction()

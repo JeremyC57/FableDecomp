@@ -1,5 +1,5 @@
 // CCreatureAction_TentacleStrikeInto::FinishAction() -- base FinishAction, add creature mode 0x53 through the owner's mode manager, queue the tentacle's strike damage, then make a CCreatureAction_TentacleStrikeLoop the owner's current action
-// Leaf: ?FinishAction@CCreatureAction_TentacleStrikeInto@@QAEXXZ
+// Leaf: ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CF700, length 203 bytes (+ int3 padding), plain `ret` (virtual).
 // Callees: CCombatActionBase::FinishAction @ 0x00859A20, CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CVectorMap::LowerBound
@@ -54,7 +54,9 @@ class CCombatActionBase { public:
     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
     virtual ~CCombatActionBase();                       // 0x0062E900
-    void FinishAction();                        // 0x00859A20
+protected:
+    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+public:
 };
 
 class CCreatureAction_TentacleStrikeLoop : public CCombatActionBase { public:   // vtable 0x01284EF4
@@ -68,7 +70,7 @@ class CCreatureAction_TentacleStrikeLoop : public CCombatActionBase { public:   
 
 class CCreatureAction_TentacleStrikeInto : public CCombatActionBase { public:
     CTCKrakenTentacle* PTCTentacle;             // +0x114 (PDB +0x12c)
-    void FinishAction();
+    virtual void FinishAction();                // ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
 };
 
 void CCreatureAction_TentacleStrikeInto::FinishAction()

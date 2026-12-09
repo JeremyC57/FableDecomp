@@ -45,8 +45,9 @@ template <class T> struct CThingDefPointer {
     T* operator->() const { return Object; }
 };
 class CTCInventoryItem {                                // static API only
+private:
+    static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
 public:
-    static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0
     static bool __fastcall IsTrophy(long defIndex);
     static CThingDefPointer<const CThingDef> s_CachedThingDef;        // 0x013B8C14
 };

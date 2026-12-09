@@ -1,0 +1,28 @@
+## 005d9630
+DIFF ?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z: bytes equal (110 b); relocations 7/7, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z')]
+copycmp: 7 head / 7 new sections, 1 differ
+## 005d96a0
+DIFF ?GetEngineGraphic@CTCInventoryItem@@SI?AVCEngineGraphic@@J@Z: bytes equal (72 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z')]
+copycmp: 3 head / 3 new sections, 1 differ
+## 005d9730
+DIFF ?GetStartingRightHandedSet@CTCInventoryItem@@SI?AVCRightHandedSet@@J@Z: bytes equal (88 b); relocations 9/9, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z'), ('?DEFAULT_ORIENTATION@?A0x8000f993@@3VCRightHandedSet@@B', '?DEFAULT_ORIENTATION@?A0x176c20d5@@3VCRightHandedSet@@B')]
+copycmp: 4 head / 4 new sections, 1 differ
+## 005d9830
+DIFF ?IsExpression@CTCInventoryItem@@SI_NJ@Z: bytes equal (64 b); relocations 3/3, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z')]
+copycmp: 6 head / 6 new sections, 1 differ
+## 005d9870
+DIFF ?IsAugmentation@CTCInventoryItem@@SI_NJ@Z: bytes equal (64 b); relocations 3/3, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z')]
+copycmp: 6 head / 6 new sections, 1 differ
+## 005d98f0
+DIFF ?IsHeroTitle@CTCInventoryItem@@SI_NJ@Z: bytes equal (64 b); relocations 3/3, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z')]
+copycmp: 6 head / 6 new sections, 1 differ
+## 005d9930
+DIFF ?IsTrophy@CTCInventoryItem@@SI_NJ@Z: bytes equal (64 b); relocations 3/3, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z')]
+copycmp: 6 head / 6 new sections, 1 differ
+## 005d9970
+DIFF ?IsBook@CTCInventoryItem@@SI_NJ@Z: bytes equal (64 b); relocations 3/3, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z')]
+copycmp: 6 head / 6 new sections, 1 differ
+## 005d9c60
+DIFF ?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z: bytes equal (21 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z')]
+DIFF ?IsClothing@CTCInventoryItem@@SI_NJ@Z: bytes equal (41 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?CacheDef@CTCInventoryItem@@SI_NJ@Z', '?CacheDef@CTCInventoryItem@@CI_NJ@Z')]
+copycmp: 3 head / 3 new sections, 2 differ

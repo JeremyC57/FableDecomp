@@ -1,0 +1,6 @@
+# leaf ?IsTrophy@CTCInventoryItem@@SI_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CThingDefPointer@$$CBVCThingDef@@@@QBEPBVCThingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCTrophyDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCTrophyDef@@@@QAE@XZ
+NEQ	NEQ	005da300	a,b,c	pickany	27	182	y	y	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z

@@ -1,0 +1,6 @@
+# leaf ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??0CCreatureAction_UndeadIdleUnderground@@QAE@PAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_UndeadIdleUnderground@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCCreatureAction_UndeadIdleUnderground@@UAEPAXI@Z

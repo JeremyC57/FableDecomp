@@ -9743,6 +9743,7 @@ address	set	witnessed_by_other_row	symbol
 013b7d58	egod	y	?GOldGameComponentToDelete@@3PAVCGameComponent@@A
 013b7d5c	egod	y	?RelaunchSaveGameName@@3VCWideString@@A
 013b7d6c	egod	y	?GRenderFrame@@3KA
+013b7d70	egod	y	?GWorldFrame@@3KA
 013b8390	egod	y	?GPDisplayManager@@3PAVCDisplayManager@@A
 013b83b8	egod	y	?GDummyInt1@@3JA
 013b83bc	egod	y	?GDummyInt2@@3JA

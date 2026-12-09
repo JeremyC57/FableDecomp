@@ -14,8 +14,9 @@ template <class T> class CDefPointer { public:
     T* operator->() const { return Object; }
 };
 class CTCInventoryItem {                                // static API only (instance layout: engine/CTCInventoryItem.h)
+private:
+    static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
 public:
-    static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0
     static ETCInterfaceType __fastcall GetInventoryType(long defIndex)
     {
         if (CacheDef(defIndex))

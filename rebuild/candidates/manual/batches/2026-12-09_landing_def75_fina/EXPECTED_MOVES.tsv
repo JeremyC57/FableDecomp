@@ -1,0 +1,12 @@
+address	from	to	why
+00859a20	split_fixable	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008c55b0	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008c8f70	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008c91e0	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008cd820	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008cda30	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008cf610	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008cf700	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008ec470	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008ec700	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)
+008f47e0	rtti_identified	agree_pdb	the public non-virtual spelling is gone from every binder; the override is virtual (self = the PDB spelling)

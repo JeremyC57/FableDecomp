@@ -33248,7 +33248,6 @@ _time	00bfed22	008405f0
 ??_7CCreatureAction_ScorpionCharge@@6B@	01281024	008c4ea0
 ??_7CCreatureAction_ScorpionChargeStrike@@6B@	01281184	008c4f50
 ?Detach@CTCDParticleEmitter@@QAEXXZ	006e0de0	008c52c0
-?FinishAction@CCombatActionBase@@QAEXXZ	00859a20	008cf610
 ??0CCreatureAction_BanditKingStuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@J11@Z	008c94d0	008c8c30
 ??_7CCreatureAction_BanditKingUnstuck@@6B@	01281d9c	008c8c30
 ??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c95b0	008c8f70

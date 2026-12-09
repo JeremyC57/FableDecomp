@@ -44,7 +44,9 @@ class CCombatActionBase : public CCreatureActionBase { public:
     CIntelligentPointer<CThing> PTarget;                  // +0xa8
     unsigned char _padb0[0x114 - 0xb0];
     virtual ~CCombatActionBase();                             // 0x0062E900
-    void FinishAction();                              // 0x00859A20
+protected:
+    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+public:
     CThing* GetTarget() const { return PTarget.Get(); }
     bool IsTargetAlive() const { return PTarget.Get() && !PTarget.Get()->IsDead(); }
 };
@@ -52,7 +54,7 @@ class CCreatureAction_ScorpionCharge : public CCombatActionBase { public:
     float     ChargeDistance;                         // +0x114
     C3DVector StartPos;                               // +0x118
     CCreatureAction_ScorpionCharge(CThingCreatureBase& owner, CThing& target, float distance);   // 0x008C4EA0
-    void FinishAction();
+    virtual void FinishAction();                // ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
 };
 class CCreatureAction_ScorpionChargeStrike : public CCombatActionBase { public:
     unsigned char _pad114[0x10];

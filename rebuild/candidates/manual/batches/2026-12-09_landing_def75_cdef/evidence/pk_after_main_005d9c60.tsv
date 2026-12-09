@@ -1,0 +1,3 @@
+# leaf ?IsClothing@CTCInventoryItem@@SI_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCInventoryItemDef@@@@QBEPBVCInventoryItemDef@@XZ
+EQ	EQ	005d99d0	b	pickany	21	21	n	n	?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z

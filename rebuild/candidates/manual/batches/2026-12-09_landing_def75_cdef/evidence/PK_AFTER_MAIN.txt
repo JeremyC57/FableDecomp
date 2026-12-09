@@ -1,0 +1,14 @@
+005d9630:       6 NOADDR 
+005d96a0:       2 NOADDR 
+005d9730:       1 EQ       2 NOADDR 
+005d9830:       1 NEQ       4 NOADDR 
+   NEQ	005da240	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z
+005d9870:       1 NEQ       4 NOADDR 
+   NEQ	0042b248	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+005d98f0:       1 NEQ       4 NOADDR 
+   NEQ	005b1e5a	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+005d9930:       1 NEQ       4 NOADDR 
+   NEQ	005da300	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z
+005d9970:       1 NEQ       4 NOADDR 
+   NEQ	005da3c0	??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z
+005d9c60:       1 EQ       1 NOADDR 

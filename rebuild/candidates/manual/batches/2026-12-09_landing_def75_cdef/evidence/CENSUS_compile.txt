@@ -1,0 +1,26 @@
+00/5d/CTCInventoryItem_IsExpression_005d9830.cpp	D:	U:0
+00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730.cpp	D:	U:0
+00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp	D:	U:1
+00/5d/CTCInventoryItem_GetInventoryType_005d99d0.cpp	D:	U:1
+00/5d/CTCInventoryItem_IsBook_005d9970.cpp	D:	U:0
+00/5d/CTCInventoryItem_IsAugmentation_005d9870.cpp	D:	U:0
+00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp	D:	U:1
+00/5d/CTCInventoryItem_IsTrophy_005d9930.cpp	D:	U:0
+00/5d/CTCInventoryItem_GetTutorialCategory_005d9b70.cpp	D:	U:1
+00/5d/CTCInventoryItem_GetDetails_005d9630.cpp	D:	U:0
+00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp	D:	U:1
+00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp	D:	U:1
+00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp	D:	U:1
+00/5d/CTCInventoryItem_IsStockItem_005d98b0.cpp	D:	U:0
+00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp	D:	U:1
+00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp	D:1	U:
+00/5d/CTCInventoryItem_IsWeapon_005d97f0.cpp	D:	U:0
+00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp	D:	U:1
+00/5d/CTCInventoryItem_GetMaxNumberOfItems_005d99f0.cpp	D:	U:1
+00/5d/CTCInventoryItem_GetDescription_005d95c0.cpp	D:	U:1
+00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp	D:	U:0
+00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp	D:	U:1
+00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp	D:	U:0
+00/5d/CTCInventoryItem_GetContextSensitiveType_005d9b90.cpp	D:	U:1
+00/5d/CTCInventoryItem_IsHeroTitle_005d98f0.cpp	D:	U:0
+CENSUS_DONE 28

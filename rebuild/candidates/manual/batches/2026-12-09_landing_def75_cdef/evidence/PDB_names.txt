@@ -1,0 +1,5 @@
+# ?CacheDef@CTCInventoryItem@@CI_NJ@Z
+  Ego_r.publics.txt:   6955552 | S_PUB32 [size = 52] `?CacheDef@CTCInventoryItem@@CI_NJ@Z`
+  FableWin.publics.txt:   18297380 | S_PUB32 [size = 52] `?CacheDef@CTCInventoryItem@@CI_NJ@Z`
+  egod_carved_names.tsv: -
+  sets: 2

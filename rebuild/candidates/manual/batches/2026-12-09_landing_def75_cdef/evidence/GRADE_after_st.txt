@@ -1,0 +1,46 @@
+addr       parity           behav  name
+005d9630   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9630   HEADER_POLICY    -      GetDetails
+005d96a0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+005d96a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d96a0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d96a0   HEADER_POLICY    -      GetEngineGraphic
+005d9730   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+005d9730   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9730   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9730   HEADER_POLICY    -      GetStartingRightHandedSet
+005d9830   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d9830   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9830   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d9830   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9830   HEADER_POLICY    -      IsExpression
+005d9870   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d9870   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9870   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d9870   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9870   HEADER_POLICY    -      IsAugmentation
+005d98f0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d98f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d98f0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d98f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d98f0   HEADER_POLICY    -      IsHeroTitle
+005d9930   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d9930   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9930   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d9930   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9930   HEADER_POLICY    -      IsTrophy
+005d9970   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d9970   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9970   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d9970   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9970   HEADER_POLICY    -      IsBook
+005d9c60   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9c60   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9c60   HEADER_POLICY    -      IsClothing
+
+WINS: 0
+EXIT 0

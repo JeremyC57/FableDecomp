@@ -125,7 +125,9 @@ class CCombatActionBase { public:                            // retail sizeof 0x
     unsigned char _pad04[4];
     CIntelligentPointer<CThing> PCreature;                // +0x08
     unsigned char _pad10[0x114 - 0x10];
-    void FinishAction();                              // 0x00859A20
+protected:
+    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+public:
     CThing* GetCreature() const { return PCreature.GetPItem(); }
 };
 class CCreatureAction_DragonTakeOffIntoFlying : public CCombatActionBase { public:
@@ -135,7 +137,7 @@ class CCreatureAction_DragonTakeOffIntoFlying : public CCombatActionBase { publi
     C3DVectorVector       MovementPoints;             // +0x138
     bool                  UsePreviousPoint;           // +0x144
     CCountedActionPointer PEndAction;                 // +0x148
-    void FinishAction();
+    virtual void FinishAction();                // ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
 };
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

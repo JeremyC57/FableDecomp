@@ -10045,7 +10045,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12514	land1122p26	0138de48	?MemTrackingID@CWideString@@2JA	closed	
 12515	land1122p26	0138e064	?MemTrackingID@CCharString@@2JA	closed	
 12516	land1122p26	01399d44	?ZBUFFER_PARTITION_MAIN_SCENE_START@@3MB	open	?g_DefaultZBufferStart@@3MA
-12517	land1122p26	013b7d70	?GRenderFrame@@3KA	open	?GWorldFrame@@3KA || ?g_RenderFrame_013b7d70@@3KA
+12517	land1122p26	013b7d70	?GRenderFrame@@3KA	open	?GWorldFrame@@3KA
 12518	land1122p26	013b8384	?GPRenderManager@@3PAVCRenderManager@@A	partial	?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A || ?g_pRenderManager2D@@3PAVCRenderManager2D@@A
 12519	land1122p26	013bae10	?g_nLightningEffect@CLightningBeam@CTCWillLightning@@2JA	open	?g_LightningBeamEffect@@3JA
 12520	land1122p26	013bae14	?g_nLargeLightningEffect@CLightningBeam@CTCWillLightning@@2JA	open	?g_LightningBeamLargeEffect@@3JA

@@ -87,12 +87,14 @@ class CCombatActionBase { public:                            // retail sizeof 0x
     unsigned char _pad10[0x2c - 0x10];
     CIntelligentPointer<CThing> PItemRemoved;         // +0x2c
     unsigned char _pad34[0x114 - 0x34];
-    void FinishAction();                              // 0x00859A20
+protected:
+    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+public:
 };
 class CCreatureAction_BattleChargeMiss : public CCombatActionBase { public:
     CIntelligentPointer<CThing> Left;                 // +0x114 left feet effect
     CIntelligentPointer<CThing> Right;                // +0x11c right feet effect
-    void FinishAction();
+    virtual void FinishAction();                // ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
 };
 
 void CCreatureAction_BattleChargeMiss::FinishAction()

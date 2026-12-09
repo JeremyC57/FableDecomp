@@ -47,7 +47,9 @@ class CCombatActionBase { public:
     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
     virtual ~CCombatActionBase();                       // 0x0062E900
-    void FinishAction();                        // 0x00859A20
+protected:
+    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+public:
 };
 
 class CCreatureAction_UndeadIdleUnderground : public CCombatActionBase { public:   // retail sizeof 0x114, vtable 0x0126908C
@@ -66,7 +68,7 @@ class CThingCreatureBase { public:
 };
 
 class CCreatureAction_UndeadReturnToEarth : public CCombatActionBase { public:
-    void FinishAction();
+    virtual void FinishAction();                // ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
 };
 
 void CCreatureAction_UndeadReturnToEarth::FinishAction()

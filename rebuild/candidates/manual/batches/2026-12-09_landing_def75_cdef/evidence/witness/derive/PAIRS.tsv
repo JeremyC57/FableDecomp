@@ -1,0 +1,36 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+005d9630	7	DISP32	?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	other_witness	self	func	split_fixable	?CacheDef@CTCInventoryItem@@CI_NJ@Z	leaf	-
+005d9630	16	dir32	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	013b8c18	other_witness	self	data	agree_descriptive	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	leaf	-
+005d9630	32	dir32	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	other_witness	no_self	data	split_fixable		leaf	-
+005d9630	48	DISP32	?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z	009c9070	other_witness	self	func	agree_pdb	?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z	leaf	-
+005d9630	56	DISP32	?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ	009c7a40	other_witness	self	func	agree_pdb	?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ	leaf	-
+005d9630	94	dir32	?NullString@CWideString@@2V1@A	013bca24	other_witness	self	data	agree_pdb	?NullString@CWideString@@2V1@A	leaf	-
+005d9630	101	DISP32	??0CWideString@@QAE@ABV0@@Z	0099b720	other_witness	self	func	split_fixable	??0CWideString@@QAE@ABV0@@Z	leaf	-
+005d96a0	6	DISP32	?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	other_witness	self	func	split_fixable	?CacheDef@CTCInventoryItem@@CI_NJ@Z	leaf	-
+005d96a0	15	dir32	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	013b8c18	other_witness	self	data	agree_descriptive	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	leaf	-
+005d9730	6	DISP32	?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	other_witness	self	func	split_fixable	?CacheDef@CTCInventoryItem@@CI_NJ@Z	leaf	-
+005d9730	15	dir32	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	013b8c18	other_witness	self	data	agree_descriptive	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	leaf	-
+005d9730	25	DISP32	?GetRHSetFromOrientation@CTCInventoryItem@@CI?AVCRightHandedSet@@W4EInventoryObjectOrientation@@@Z	005d8ef0	same_witness	self	func	agree_pdb	?GetRHSetFromOrientation@CTCInventoryItem@@CI?AVCRightHandedSet@@W4EInventoryObjectOrientation@@@Z	leaf	-
+005d9730	35	dir32	?DEFAULT_ORIENTATION@?A0xf5255852@@3VCRightHandedSet@@B	0137cf74	other_witness	self	data	agree_descriptive	?DEFAULT_ORIENTATION@?A0x825ce476@@3VCRightHandedSet@@B	leaf	-
+005d9730	43	dir32	?DEFAULT_ORIENTATION@?A0xf5255852@@3VCRightHandedSet@@B	0137cf74	other_witness	self	data	agree_descriptive	?DEFAULT_ORIENTATION@?A0x825ce476@@3VCRightHandedSet@@B	leaf	-
+005d9730	51	dir32	?DEFAULT_ORIENTATION@?A0xf5255852@@3VCRightHandedSet@@B	0137cf74	other_witness	self	data	agree_descriptive	?DEFAULT_ORIENTATION@?A0x825ce476@@3VCRightHandedSet@@B	leaf	-
+005d9730	60	dir32	?DEFAULT_ORIENTATION@?A0xf5255852@@3VCRightHandedSet@@B	0137cf74	other_witness	self	data	agree_descriptive	?DEFAULT_ORIENTATION@?A0x825ce476@@3VCRightHandedSet@@B	leaf	-
+005d9730	69	dir32	?DEFAULT_ORIENTATION@?A0xf5255852@@3VCRightHandedSet@@B	0137cf74	other_witness	self	data	agree_descriptive	?DEFAULT_ORIENTATION@?A0x825ce476@@3VCRightHandedSet@@B	leaf	-
+005d9730	77	dir32	?DEFAULT_ORIENTATION@?A0xf5255852@@3VCRightHandedSet@@B	0137cf74	other_witness	self	data	agree_descriptive	?DEFAULT_ORIENTATION@?A0x825ce476@@3VCRightHandedSet@@B	leaf	-
+005d9830	2	DISP32	?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	other_witness	self	func	split_fixable	?CacheDef@CTCInventoryItem@@CI_NJ@Z	leaf	-
+005d9830	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	other_witness	no_self	data	split_fixable		leaf	-
+005d9830	31	DISP32	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z	005da240	same_witness	self	func	agree_pdb	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z	leaf	-
+005d9870	2	DISP32	?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	other_witness	self	func	split_fixable	?CacheDef@CTCInventoryItem@@CI_NJ@Z	leaf	-
+005d9870	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	other_witness	no_self	data	split_fixable		leaf	-
+005d9870	31	DISP32	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	0042b248	same_witness	self	func	split_fixable	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	leaf	-
+005d98f0	2	DISP32	?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	other_witness	self	func	split_fixable	?CacheDef@CTCInventoryItem@@CI_NJ@Z	leaf	-
+005d98f0	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	other_witness	no_self	data	split_fixable		leaf	-
+005d98f0	31	DISP32	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	005b1e5a	same_witness	self	func	agree_pdb	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	leaf	-
+005d9930	2	DISP32	?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	other_witness	self	func	split_fixable	?CacheDef@CTCInventoryItem@@CI_NJ@Z	leaf	-
+005d9930	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	other_witness	no_self	data	split_fixable		leaf	-
+005d9930	31	DISP32	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z	005da300	same_witness	self	func	agree_pdb	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z	leaf	-
+005d9970	2	DISP32	?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	other_witness	self	func	split_fixable	?CacheDef@CTCInventoryItem@@CI_NJ@Z	leaf	-
+005d9970	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	other_witness	no_self	data	split_fixable		leaf	-
+005d9970	31	DISP32	??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z	005da3c0	same_witness	self	func	agree_pdb	??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z	leaf	-
+005d9c60	1	DISP32	?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	other_witness	self	func	split_fixable	?CacheDef@CTCInventoryItem@@CI_NJ@Z	leaf	-
+005d9c60	10	dir32	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	013b8c18	other_witness	self	data	agree_descriptive	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	leaf	-

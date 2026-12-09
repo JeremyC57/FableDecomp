@@ -1,0 +1,54 @@
+addr       parity           behav  name
+005d9630   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9630   RELOCATION_MATCH PASS   GetDetails
+005d96a0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+005d96a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d96a0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d96a0   RELOCATION_MATCH PASS   GetEngineGraphic
+005d9730   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+005d9730   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9730   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9730   RELOCATION_MATCH PASS   GetStartingRightHandedSet
+005d9830   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d9830   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9830   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d9830   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9830   RELOCATION_MATCH PASS   IsExpression
+005d9870   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d9870   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9870   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d9870   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9870   RELOCATION_MATCH PASS   IsAugmentation
+005d98f0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d98f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d98f0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d98f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d98f0   RELOCATION_MATCH PASS   IsHeroTitle
+005d9930   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d9930   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9930   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d9930   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9930   RELOCATION_MATCH PASS   IsTrophy
+005d9970   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d9970   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9970   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d9970   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9970   RELOCATION_MATCH PASS   IsBook
+005d9c60   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9c60   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9c60   RELOCATION_MATCH PASS   IsClothing
+
+WINS: 9
+  005d9630 RELOCATION_MATCH CTCInventoryItem::?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z
+  005d96a0 RELOCATION_MATCH CTCInventoryItem::?GetEngineGraphic@CTCInventoryItem@@SI?AVCEngineGraphic@@J@Z
+  005d9730 RELOCATION_MATCH CTCInventoryItem::?GetStartingRightHandedSet@CTCInventoryItem@@SI?AVCRightHandedSet@@J@Z
+  005d9830 RELOCATION_MATCH CTCInventoryItem::?IsExpression@CTCInventoryItem@@SI_NJ@Z
+  005d9870 RELOCATION_MATCH CTCInventoryItem::?IsAugmentation@CTCInventoryItem@@SI_NJ@Z
+  005d98f0 RELOCATION_MATCH CTCInventoryItem::?IsHeroTitle@CTCInventoryItem@@SI_NJ@Z
+  005d9930 RELOCATION_MATCH CTCInventoryItem::?IsTrophy@CTCInventoryItem@@SI_NJ@Z
+  005d9970 RELOCATION_MATCH CTCInventoryItem::?IsBook@CTCInventoryItem@@SI_NJ@Z
+  005d9c60 RELOCATION_MATCH CTCInventoryItem::?IsClothing@CTCInventoryItem@@SI_NJ@Z

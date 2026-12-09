@@ -1,0 +1,10 @@
+# llvm-nm of each NEW row object: references to the spellings (U)
+005d9630  U ?CacheDef@CTCInventoryItem@@CI_NJ@Z;
+005d96a0  U ?CacheDef@CTCInventoryItem@@CI_NJ@Z;
+005d9730  U ?CacheDef@CTCInventoryItem@@CI_NJ@Z;
+005d9830  U ?CacheDef@CTCInventoryItem@@CI_NJ@Z;
+005d9870  U ?CacheDef@CTCInventoryItem@@CI_NJ@Z;
+005d98f0  U ?CacheDef@CTCInventoryItem@@CI_NJ@Z;
+005d9930  U ?CacheDef@CTCInventoryItem@@CI_NJ@Z;
+005d9970  U ?CacheDef@CTCInventoryItem@@CI_NJ@Z;
+005d9c60  U ?CacheDef@CTCInventoryItem@@CI_NJ@Z;

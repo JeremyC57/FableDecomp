@@ -1,0 +1,55 @@
+# ?FinishAction@CCombatActionBase@@MAEXXZ
+  Ego_r.publics.txt:   5510576 | S_PUB32 [size = 56] `?FinishAction@CCombatActionBase@@MAEXXZ`
+  FableWin.publics.txt:   13031620 | S_PUB32 [size = 56] `?FinishAction@CCombatActionBase@@MAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ
+  Ego_r.publics.txt:   8913584 | S_PUB32 [size = 68] `?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ`
+  FableWin.publics.txt:   24810836 | S_PUB32 [size = 68] `?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ
+  Ego_r.publics.txt:   8792788 | S_PUB32 [size = 68] `?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ`
+  FableWin.publics.txt:   24608564 | S_PUB32 [size = 68] `?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ
+  Ego_r.publics.txt:   8793376 | S_PUB32 [size = 76] `?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ`
+  FableWin.publics.txt:   24609760 | S_PUB32 [size = 76] `?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
+  Ego_r.publics.txt:   8367500 | S_PUB32 [size = 72] `?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ`
+  FableWin.publics.txt:   23428180 | S_PUB32 [size = 72] `?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
+  Ego_r.publics.txt:   8367572 | S_PUB32 [size = 72] `?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ`
+  FableWin.publics.txt:   23429284 | S_PUB32 [size = 72] `?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ
+  Ego_r.publics.txt:   8873928 | S_PUB32 [size = 68] `?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ`
+  FableWin.publics.txt:   24758648 | S_PUB32 [size = 68] `?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ
+  Ego_r.publics.txt:   8873996 | S_PUB32 [size = 72] `?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ`
+  FableWin.publics.txt:   24759672 | S_PUB32 [size = 72] `?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ
+  Ego_r.publics.txt:   5511592 | S_PUB32 [size = 68] `?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ`
+  FableWin.publics.txt:   13037480 | S_PUB32 [size = 68] `?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
+  Ego_r.publics.txt:   8953820 | S_PUB32 [size = 72] `?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ`
+  FableWin.publics.txt:   24867148 | S_PUB32 [size = 72] `?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ
+  Ego_r.publics.txt:   8829092 | S_PUB32 [size = 76] `?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ`
+  FableWin.publics.txt:   24697308 | S_PUB32 [size = 76] `?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2

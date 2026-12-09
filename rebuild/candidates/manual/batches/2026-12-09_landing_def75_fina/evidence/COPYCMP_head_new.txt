@@ -1,0 +1,45 @@
+## 008c55b0
+ONLY head ?FinishAction@CCreatureAction_ScorpionCharge@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ
+copycmp: 26 head / 26 new sections, 2 differ
+## 008c8f70
+DIFF ??_7CCreatureAction_BanditKingUnstuck@@6B@: bytes DIFFER (8 b); relocations 2/3, same offsets+types: False; symbol substitutions: RELOC SHAPE DIFFERS
+ONLY head ?FinishAction@CCreatureAction_BanditKingStuck@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ
+copycmp: 15 head / 15 new sections, 3 differ
+## 008c91e0
+DIFF ??_7CCreatureAction_BanditKingUnstuck@@6B@: bytes DIFFER (8 b); relocations 2/3, same offsets+types: False; symbol substitutions: RELOC SHAPE DIFFERS
+ONLY head ?FinishAction@CCreatureAction_BanditKingStuckGetHit@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ
+copycmp: 13 head / 13 new sections, 3 differ
+## 008cd820
+ONLY head ?FinishAction@CCreatureAction_BattleChargeImpact@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
+copycmp: 23 head / 23 new sections, 2 differ
+## 008cda30
+ONLY head ?FinishAction@CCreatureAction_BattleChargeMiss@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
+copycmp: 23 head / 23 new sections, 2 differ
+## 008cf610
+DIFF ??_7CCreatureAction_TentacleIdle@@6B@: bytes DIFFER (8 b); relocations 2/3, same offsets+types: False; symbol substitutions: RELOC SHAPE DIFFERS
+ONLY head ?FinishAction@CCreatureAction_TentacleRise@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ
+copycmp: 22 head / 22 new sections, 3 differ
+## 008cf700
+DIFF ??_7CCreatureAction_TentacleStrikeLoop@@6B@: bytes DIFFER (8 b); relocations 2/3, same offsets+types: False; symbol substitutions: RELOC SHAPE DIFFERS
+ONLY head ?FinishAction@CCreatureAction_TentacleStrikeInto@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ
+copycmp: 20 head / 20 new sections, 3 differ
+## 008ec470
+ONLY head ?FinishAction@CCreatureAction_UndeadRiseUp@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ
+copycmp: 15 head / 15 new sections, 2 differ
+## 008ec700
+DIFF ??_7CCreatureAction_UndeadIdleUnderground@@6B@: bytes DIFFER (8 b); relocations 2/3, same offsets+types: False; symbol substitutions: RELOC SHAPE DIFFERS
+ONLY head ?FinishAction@CCreatureAction_UndeadReturnToEarth@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
+copycmp: 7 head / 7 new sections, 3 differ
+## 008f47e0
+ONLY head ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@QAEXXZ
+ONLY new ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ
+copycmp: 16 head / 16 new sections, 2 differ

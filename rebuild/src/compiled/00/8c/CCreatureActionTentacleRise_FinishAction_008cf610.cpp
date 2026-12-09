@@ -1,5 +1,5 @@
 // CCreatureAction_TentacleRise::FinishAction() -- remove creature mode 0x54 through the owner's mode manager, set the flag byte +0x10 of the owner's interface-9 component, base FinishAction, then make a CCreatureAction_TentacleIdle the owner's current action
-// Leaf: ?FinishAction@CCreatureAction_TentacleRise@@QAEXXZ
+// Leaf: ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ
 // Naming (NF457, r454b unit with 0x008CF920): the in-class CCreatureAction_TentacleIdle constructor takes `CThingCreatureBase&`, ??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z as FableWin.pdb spells it (the out-of-line row 0x008CF920); it stays inline here (retail expands it), so the object is unchanged.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CF610, length 231 bytes (+ int3 padding), plain `ret` (virtual).
@@ -57,7 +57,9 @@ class CCombatActionBase { public:
     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
     virtual ~CCombatActionBase();                       // 0x0062E900
-    void FinishAction();                        // 0x00859A20
+protected:
+    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+public:
     FABLE_FORCEINLINE CTCInterface9* GetInterface9() const
     {
         CTCInterface9* component;
@@ -72,7 +74,7 @@ class CCreatureAction_TentacleIdle : public CCombatActionBase { public:   // vta
 };
 
 class CCreatureAction_TentacleRise : public CCombatActionBase { public:
-    void FinishAction();
+    virtual void FinishAction();                // ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
 };
 
 void CCreatureAction_TentacleRise::FinishAction()

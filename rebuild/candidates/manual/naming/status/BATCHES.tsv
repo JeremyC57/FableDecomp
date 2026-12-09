@@ -24,9 +24,9 @@ T1	access	CTCTavernGameCardBase	1	1	engine/CTCTavernGameCardBase.h	008f1d40
 T1	access	CThingBuilding	1	1	engine/CThingBuilding.h	0082e0e0
 T1	standin_alias	vector	12	11		004774d6 004e34b2 005bba94 005e3040 006755e0 006fcf10 00708ca0 0082c620 0082c8a0 00ad83a0 00b83df0 00cdbc90
 T1	standin_alias	pair	7	7		004dd728 005799fd 005f8736 006b8e20 00825090 00827f80 00ae98e0
-T1	standin_alias	(none)	6	6		00cbe2ff 013b7d70 013b8af4 013bace4 013bace8 013bacfc
 T1	standin_alias	GetBestTaskForThing	6	6		0065f856 0065f884 00660034 00660062 00660090 006600be
 T1	standin_alias	remove_if	6	6		006603a0 006603dd 0066041a 00660457 00660494 0082c6e0
+T1	standin_alias	(none)	5	5		00cbe2ff 013b8af4 013bace4 013bace8 013bacfc
 T1	standin_alias	CBankFile	4	3	engine/CBankFile.h	009cbfe0 009ce370 009cfbc0 012b87f4
 T1	standin_alias	CRenderStateManager	4	3	engine/CRenderStateManager.h	00a04630 00a059e0 01396dc8 01396f9c
 T1	standin_alias	FindMostRecentMessage	4	5		008abf20 0090dee0 0090edc0 00939cb0

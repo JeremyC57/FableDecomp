@@ -1,0 +1,5 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF75/runs/cdef): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: 2 row(s) would be held
+      005d97f0 T3 nf303
+      005d98b0 T3 nf303
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF75/lc/cdef/UNEXPECTED.txt

@@ -1,0 +1,7 @@
+005d9730 UNDEF not in PDB sets / bindings: ?DEFAULT_ORIENTATION@?A0x8000f993@@3VCRightHandedSet@@B
+005d9830 UNDEF not in PDB sets / bindings: ?FindDef_005d9830@@YAPAVCDefPointeeBase@@PBX@Z
+005d9870 UNDEF not in PDB sets / bindings: ?FindDef_005d9870@@YAPAVCDefPointeeBase@@PBX@Z
+005d98f0 UNDEF not in PDB sets / bindings: ?FindDef_005d98f0@@YAPAVCDefPointeeBase@@PBX@Z
+005d9930 UNDEF not in PDB sets / bindings: ?FindDef_005d9930@@YAPAVCDefPointeeBase@@PBX@Z
+005d9970 UNDEF not in PDB sets / bindings: ?FindDef_005d9970@@YAPAVCDefPointeeBase@@PBX@Z
+relsym: 9 objects, 6 problems, 0 vftables unbound at the retail address

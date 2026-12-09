@@ -77,7 +77,9 @@ class CCombatActionBase { public:                      // retail sizeof 0x114
     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
     virtual ~CCombatActionBase();                       // 0x0062E900
-    void FinishAction();                        // 0x00859A20
+protected:
+    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+public:
     CThingCreatureBase* GetCreature() const { return PCreature.GetPItem(); }
 };
 
@@ -99,7 +101,7 @@ class CCreatureAction_BanditKingStuck : public CCombatActionBase { public:   // 
     CIntelligentPointer PObstruction;           // +0x120
     CCreatureAction_BanditKingStuck(CThingCreatureBase* owner, CThing* target, long timesToLoop, CThing* obstruction,
                                     CThing* stuckEffect);   // 0x008C94D0
-    void FinishAction();
+    virtual void FinishAction();                // ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
 };
 
 void CCreatureAction_BanditKingStuck::FinishAction()

@@ -1,0 +1,10 @@
+008c8f70 UNDEF not in PDB sets / bindings: ??_GCIntelligentPointer@@UAEPAXI@Z
+008c8f70 UNDEF not in PDB sets / bindings: ?v00@CCreatureAction_BanditKingUnstuck@@UAEXXZ
+008c8f70 UNDEF not in PDB sets / bindings: ?v00@CIntelligentPointer@@UAEXXZ
+008c91e0 UNDEF not in PDB sets / bindings: ??_GCIntelligentPointer@@UAEPAXI@Z
+008c91e0 UNDEF not in PDB sets / bindings: ?v00@CCreatureAction_BanditKingUnstuck@@UAEXXZ
+008c91e0 UNDEF not in PDB sets / bindings: ?v00@CIntelligentPointer@@UAEXXZ
+008cf610 UNDEF not in PDB sets / bindings: ?v00@CCreatureAction_TentacleIdle@@UAEXXZ
+008cf700 UNDEF not in PDB sets / bindings: ?v00@CCreatureAction_TentacleStrikeLoop@@UAEXXZ
+008ec700 UNDEF not in PDB sets / bindings: ?v00@CCreatureAction_UndeadIdleUnderground@@UAEXXZ
+relsym: 10 objects, 9 problems, 0 vftables unbound at the retail address

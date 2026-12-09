@@ -1,0 +1,11 @@
+# llvm-nm of each NEW row object: references to the spellings (U)
+008c55b0  U ?FinishAction@CCombatActionBase@@MAEXXZ;
+008c8f70  U ?FinishAction@CCombatActionBase@@MAEXXZ;
+008c91e0  U ?FinishAction@CCombatActionBase@@MAEXXZ;
+008cd820  U ?FinishAction@CCombatActionBase@@MAEXXZ;
+008cda30  U ?FinishAction@CCombatActionBase@@MAEXXZ;
+008cf610  U ?FinishAction@CCombatActionBase@@MAEXXZ;
+008cf700  U ?FinishAction@CCombatActionBase@@MAEXXZ;
+008ec470  U ?FinishAction@CCombatActionBase@@MAEXXZ;
+008ec700  U ?FinishAction@CCombatActionBase@@MAEXXZ;
+008f47e0  U ?FinishAction@CCombatActionBase@@MAEXXZ;

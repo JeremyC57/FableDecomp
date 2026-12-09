@@ -1,0 +1,11 @@
+008c55b0 BAD pass=[] catalog='008c55b0_TEST PASS'
+008c8f70 OK
+008c91e0 OK
+008cd820 OK
+008cda30 OK
+008cf610 OK
+008cf700 OK
+008ec470 OK
+008ec700 OK
+008f47e0 BAD pass=[] catalog='008f47e0_TEST PASS'
+passchk: 2 bad

@@ -1,0 +1,12 @@
+008c55b0:       3 EQ      19 NOADDR 
+008c8f70:       1 EQ       1 NEQ      10 NOADDR 
+   NEQ	00a01b50	?GetPItem@CCreaturePointer@@QBEPAVCThingCreatureBase@@XZ
+008c91e0:       1 EQ       1 NEQ       8 NOADDR 
+   NEQ	00a01b50	?GetPItem@CCreaturePointer@@QBEPAVCThingCreatureBase@@XZ
+008cd820:       3 EQ      16 NOADDR 
+008cda30:       3 EQ      16 NOADDR 
+008cf610:       5 EQ      14 NOADDR 
+008cf700:       3 EQ      14 NOADDR 
+008ec470:       3 EQ      10 NOADDR 
+008ec700:       5 NOADDR 
+008f47e0:       1 EQ      13 NOADDR 

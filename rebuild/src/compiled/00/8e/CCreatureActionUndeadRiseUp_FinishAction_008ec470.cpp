@@ -1,5 +1,5 @@
 // CCreatureAction_UndeadRiseUp::FinishAction() -- if still rising: flag the creature's type-9 component (+0x10 = 1), drop the underground mode and clear the rising flag; then un-suspend the creature's animation and run the base FinishAction
-// Leaf: ?FinishAction@CCreatureAction_UndeadRiseUp@@QAEXXZ
+// Leaf: ?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008EC470, length 119 bytes.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, twice), CVectorMap::LowerBound @ 0x0040F020 (the
@@ -33,7 +33,9 @@ class CCombatActionBase { public:                  // retail sizeof 0x114
     unsigned char _pad04[4];                // +0x04
     CIntelligentPointer<CThing> PCreature;      // +0x08 CIntelligentPointer<CThingCreatureBase>
     unsigned char _pad10[0x114 - 0x10];     // +0x10
-    void FinishAction();                    // 0x00859A20
+protected:
+    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+public:
 };
 
 class CCreatureAction_RiseUp : public CCombatActionBase { public:   // retail sizeof 0x118
@@ -46,7 +48,7 @@ class CCreatureAction_RiseUp : public CCombatActionBase { public:   // retail si
 
 class CCreatureAction_UndeadRiseUp : public CCreatureAction_RiseUp { public:
     unsigned char m_rising;                 // +0x118
-    void FinishAction();
+    virtual void FinishAction();                // ?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
 };
 
 void CCreatureAction_UndeadRiseUp::FinishAction()

@@ -1,0 +1,8 @@
+# QUEUE_STATUS.tsv lines whose status changed (main tracker, before -> after run fina): line tag address correct_symbol before -> after
+894	566	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial -> closed
+3873	c708	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial -> closed
+3888	c706	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial -> closed
+7593	land1011bb	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial -> closed
+12970	land1122nf253	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial -> closed
+13811	nf458	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial -> closed
+# queue lines naming the run's targets that stay not closed:
