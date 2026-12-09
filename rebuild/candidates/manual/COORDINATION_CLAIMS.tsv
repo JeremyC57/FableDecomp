@@ -2280,3 +2280,5 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB26 naming (agent in wt_BEH69: SalSw units U1 and U2; brief BRIEF_NFB26.md)	naming	released	agent finished; U1 handed back, U2 not started
 2026-12-09	A	DEF69 naming (agent in wt_T1B2: CCrimeSet rows of PRIORITY nfb21, leftover rows, then the next queue lines; brief BRIEF_DEF69.md)	naming	released	agent finished; four runs landed
 2026-12-09	A	NFB26a run u1 (SalSw base-voice unit U1: CSalBaseVoice / CSalSwBaseVoice ctor, Release and destructor rows)	naming	done	landing batches/2026-12-09_landing_nfb26_u1
+2026-12-09	A	NFB27 naming (agent in wt_BEH69: SalSw unit U2 and scope 3; brief BRIEF_NFB27.md)	naming	claimed	agent NFB27 in wt_BEH69
+2026-12-09	A	DEF70 naming (agent in wt_T1B2: DEF69 leftovers, then the next queue lines; brief BRIEF_DEF70.md)	naming	claimed	agent DEF70 in wt_T1B2

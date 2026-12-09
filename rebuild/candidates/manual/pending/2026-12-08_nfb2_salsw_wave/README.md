@@ -175,3 +175,12 @@ Rulings (coordinator, 2026-12-09):
   `slot-position (SDK 2.10 fork; body differs)` with a note that the class comes from the vftable they store.
 - Landing notes: an open agent claim that names a row address makes land_check hold the row (claims are now written without addresses);
   CATALOG_CHANGES flags are applied after the pre step, before the land step (a flag set earlier reads as a stale payload).
+
+## NFB26 (2026-12-09): unit U1 landed as `batches/2026-12-09_landing_nfb26_u1`; U2 not started
+Hand-back in `nfb26/` (AGENT_NOTES.md, stage/README.md with the U2 resume steps). Rulings (coordinator):
+- R-NFB26-1: EH-framed destructors of the family (0x00C3F3D0, 0x00C3F490, 0x00C55130) and their deleting forms take basis
+  `slot-position (SDK 2.10 fork; body differs)`; SDK-identical bodies take `one-source:gamecoda-sdk`.
+- R-NFB26-2: forwarders 0x00C564B0 / 0x00C56850 / 0x00C568E0 / 0x00C3F630 are implicit derived destructors; they go with the classes of U2, held until then.
+- R-NFB26-3: T3 nf445's header line stays, annotated: a row that defines FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER may name SetBuffer / Release through CSalVoice.h.
+- Landing rule learned: a header change that retires a macro a landed row still defines is installed after land_check pre (see the batch README).
+Successor: agent NFB27 (`BRIEF_NFB27.md`).
