@@ -1918,7 +1918,7 @@ address	symbol	status	leaf_given
 0047cf3f	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXPAVCMemoryDataInputStream@@PAVC3DVector@@@Z	RELOCATION_MATCH	TransferBinaryIn
 0047cfc2	?GetSoundVolume@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 0047cfd3	?GetDialogueVolume@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
-0047cfee	?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ	RELOCATION_MATCH	BoughtSomething
+0047cfee	?SetAsStarting3DRendering@CWorld@@QAEXXZ	RELOCATION_MATCH	?SetAsStarting3DRendering@CWorld@@QAEXXZ
 0047d012	?ConfirmedVideoOptionsChanged@CTCInGameMenu@@QAEXXZ	RELOCATION_MATCH	ConfirmedVideoOptionsChanged
 0047d1ac	?DrawPreparePrimitivesForRendering@CTCInGameMenu@@QAEXABUCDrawPrepareContext@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
 0047d21c	?CloseInGameMenuViaGameEvent@CTCInGameMenu@@QAEXXZ	RELOCATION_MATCH	CloseInGameMenuViaGameEvent
@@ -8403,7 +8403,7 @@ address	symbol	status	leaf_given
 006bf6a0	?Sort_SElement24_006bf6a0@@YIXPAUSElement24@@0USCompare@@@Z	RELOCATION_MATCH	Sort_SElement24_006bf6a0
 006bf700	?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	RELOCATION_MATCH	TransferToGui
 006bf720	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	RELOCATION_MATCH	OnInitialActivate
-006bf7b0	?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ	RELOCATION_MATCH	BoughtSomething
+006bf7b0	?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ	RELOCATION_MATCH	?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ
 006bf810	?GetRentsDue@CTCBuyableHouse@@QBEJXZ	RELOCATION_MATCH	GetRentsDue
 006bf860	?MovedInNotification@CTCBuyableHouse@@QAEXJ@Z	MATCH	MovedInNotification
 006bf890	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	MATCH	CanBeHitByMeleeStrike
@@ -11555,7 +11555,7 @@ address	symbol	status	leaf_given
 007e5680	?DrawPreparePrimitivesForRendering@CTCBetting@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
 007e58f0	?GetClassTypeName@CTCBetting@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCBetting@@UBE?AVCCharString@@XZ
 007e5920	?CTCBetting_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007e5950	?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXM@Z	RELOCATION_MATCH	BoughtSomething
+007e5950	?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z	RELOCATION_MATCH	?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z
 007e5970	??0CTCLifeTimer@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCLifeTimer
 007e59b0	?FrameUpdate@CTCLifeTimer@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
 007e5ae0	?GetClassTypeName@CTCLifeTimer@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCLifeTimer@@UBE?AVCCharString@@XZ
@@ -11723,7 +11723,7 @@ address	symbol	status	leaf_given
 007f1930	?OnInitialActivate@CTCDRumble@@QAEXXZ	RELOCATION_MATCH	OnInitialActivate
 007f1fa0	??$find@W4EQuakeStrength@@@?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@1@ABW4EQuakeStrength@@@Z	MATCH	??$find@W4EQuakeStrength@@@?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@1@ABW4EQuakeStrength@@@Z
 007f1ff0	??$find@W4EQuakeLength@@@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@1@ABW4EQuakeLength@@@Z	MATCH	??$find@W4EQuakeLength@@@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@1@ABW4EQuakeLength@@@Z
-007f2100	?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXM@Z	RELOCATION_MATCH	SetLifeTime
+007f2100	?SetLifeTime@CTCLightningOrb@@QAEXM@Z	RELOCATION_MATCH	?SetLifeTime@CTCLightningOrb@@QAEXM@Z
 007f2410	?OnDie@CTCLightningOrb@@QAEXXZ	RELOCATION_MATCH	OnDie
 007f26b0	?Initialise@CTCLightningOrb@@QAEXAAVCThing@@0@Z	RELOCATION_MATCH	?Initialise@CTCLightningOrb@@QAEXAAVCThing@@0@Z
 007f2dc0	?FrameUpdate@CTCLightningNode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCLightningNode@@UAEXXZ
@@ -29917,3 +29917,4 @@ address	symbol	status	leaf_given
 00c56e40	??_GCSalOutputDsReverb@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOutputDsReverb@@UAEPAXI@Z
 00c572f0	??0CSalOutputDs@@QAE@XZ	RELOCATION_MATCH	??0CSalOutputDs@@QAE@XZ
 00c573c0	??_GCSalOutputDs@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOutputDs@@UAEPAXI@Z
+0074e560	?CreateNewObject@CTCContainerRewardHero@@AAEPAVCThingObject@@JABVC3DVector@@0ABVCCharString@@@Z	RELOCATION_MATCH	?CreateNewObject@CTCContainerRewardHero@@AAEPAVCThingObject@@JABVC3DVector@@0ABVCCharString@@@Z

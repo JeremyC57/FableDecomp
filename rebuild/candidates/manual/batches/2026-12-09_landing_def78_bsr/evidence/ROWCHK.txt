@@ -1,0 +1,15 @@
+0047cfee UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+0047cfee Bclaim=0 Bbatch=0 srcB=0
+0047cfee Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+006bf7b0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+006bf7b0 Bclaim=0 Bbatch=0 srcB=0
+006bf7b0 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+007e5950 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+007e5950 Bclaim=0 Bbatch=0 srcB=0
+007e5950 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+007f2100 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[2026-11-20	A	q3988,q4022,q4205,q4206,q4207,q4208,q4209,q4211,q4364,q4489,q4523,q4731,q4732,q4834,q4889,q4913,q4966,q5000,q5001,q5060,q6285,q6286,q6287,q10180,q1]
+007f2100 Bclaim=0 Bbatch=0 srcB=0
+007f2100 Bfiles=1 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+0074e560 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+0074e560 Bclaim=0 Bbatch=0 srcB=0
+0074e560 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 

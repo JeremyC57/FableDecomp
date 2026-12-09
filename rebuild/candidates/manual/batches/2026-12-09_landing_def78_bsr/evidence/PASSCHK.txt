@@ -1,0 +1,6 @@
+0047cfee OK
+006bf7b0 OK
+007e5950 OK
+007f2100 OK
+0074e560 OK
+passchk: 0 bad

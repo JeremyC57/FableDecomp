@@ -1,0 +1,2 @@
+# ppidnorm: the DIFF lines of PPID_includers.txt rechecked with '/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_T1B2/rebuild/include' and '/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF78/x/incn_bsr/include' both replaced by INC before md5 (path-only __FILE__ differences removed)
+same-normalised rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp

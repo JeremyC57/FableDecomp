@@ -1,0 +1,15 @@
+## 0047cfee
+(self rename paired: ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ -> ?SetAsStarting3DRendering@CWorld@@QAEXXZ)
+copycmp: 1 head / 1 new sections, 0 differ
+## 006bf7b0
+(self rename paired: ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ -> ?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ)
+copycmp: 1 head / 1 new sections, 0 differ
+## 007e5950
+(self rename paired: ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXM@Z -> ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z)
+copycmp: 2 head / 2 new sections, 0 differ
+## 007f2100
+(self rename paired: ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXM@Z -> ?SetLifeTime@CTCLightningOrb@@QAEXM@Z)
+copycmp: 2 head / 2 new sections, 0 differ
+## 0074e560
+DIFF ?CreateNewObject@CTCContainerRewardHero@@AAEPAVCThingObject@@JABVC3DVector@@0ABVCCharString@@@Z: bytes equal (330 b); relocations 18/18, same offsets+types: True; symbol substitutions: [('?SetLifeTime@CTCLifeTimer@@QAEXM@Z', '?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z')]
+copycmp: 20 head / 20 new sections, 1 differ

@@ -1,0 +1,54 @@
+# compile census at HEAD (tools/census3.py): the 37 landed sources naming BoughtSomething / SetLifeTime / SetAsStarting3DRendering / ForceCheckIfWeNeedToCreateAnything or the four addresses; object symbols matching BoughtSomething|SetLifeTime|SetAsStarting3DRendering|ForceCheckIfWeNeedToCreateAnything
+# result: the old selves ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ / @@QAEXM@Z are defined (T) only by the four rows of this run; no object references (U) them.
+#   ?SetLifeTime@CTCLifeTimer@@QAEXM@Z (made-up, table witness 0074e560) is referenced only by 0x0074E560, respelled in this run. ?SetLifeTime@CTCLightningOrb@@QAEXM@Z is referenced only by 0x008CB250 (already its table witness).
+#   ?ForceCheckIfWeNeedToCreateAnything / ?SetLifeTimeInSeconds: no other object. ?BoughtSomething@CAIStateGroup_BuyFromSeller@@AAEXXZ (T in 0x00919AE0) is the real private member, inline there, another symbol.
+#   ?SetAsStarting3DRendering@CWorld@@QAEXXZ is emitted (T, inline COMDAT copies) by 10 landed sources; they become pick-any copies of 0x0047CFEE. Each compared with bdiff to retail 0x0047CFEE (16 bytes):
+#     CTCInventory_CloseInventory_00589d30: KeyError: 'FABLE_EXE'
+#     CTCInventoryTrade_CloseInventoryPC_0059e2c7: KeyError: 'FABLE_EXE'
+#     CTCInventoryTrade_CloseInventory_0059f304: KeyError: 'FABLE_EXE'
+#     CTCQuestCompletionUI_CTCQuestCompletionUI_005e41e0: KeyError: 'FABLE_EXE'
+#     CWorld_UpdateRegionLoad_004a3740: KeyError: 'FABLE_EXE'
+#     CTCInventoryExperience_CloseInventory_0056f30b: KeyError: 'FABLE_EXE'
+#     CTCQuestCompletionUI_GlobalUpdate_005e78f0: KeyError: 'FABLE_EXE'
+#     CTCInventoryMap_CloseInventory_005fce60: KeyError: 'FABLE_EXE'
+#     CTCInventoryQuests_CloseInventoryPC_00621720: KeyError: 'FABLE_EXE'
+#     CTCInventoryQuests_CloseInventory_00621c80: KeyError: 'FABLE_EXE'
+#   The one NEQ copy (0x004A3740 CWorld::UpdateRegionLoad's TU, 12 bytes: GetFrame inlined as `mov eax,[?Frame@CWorld@@0JA]`) is not referenced by that object's code (llvm-objdump -dr: the symbol appears only as its own label), and retail has no reference to 0x0047CFEE (refs.py: none): not reachable (R524-1 'may land' class).
+00/65/NPlayerGuiCDrawNPCName_ShowScreenshotMessage_00657280.cpp	
+00/66/CThingCreatureBase_OnHit_00667d30.cpp	U:?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z
+00/6b/CAIStateGroupBuyFromSeller_BoughtSomething_006bf7b0.cpp	T:?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ
+00/74/CTCContainerRewardHero_CreateNewObject_0074e560.cpp	U:?SetLifeTime@CTCLifeTimer@@QAEXM@Z
+00/78/CTCTrapBase_Trigger_00788229.cpp	U:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+00/7e/CAIStateGroupBuyFromSeller_BoughtSomething_007e5950.cpp	T:?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXM@Z
+00/7e/CLandscapeBackgroundSubNodeSplitBranch_OnPostParentRelocation_007e33a0.cpp	T:?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z
+00/7e/CTCFlashOnHit_CTCFlashOnHit_007e3420.cpp	
+00/58/CTCInventory_CloseInventory_00589d30.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/59/CTCInventoryTrade_CloseInventoryPC_0059e2c7.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/59/CTCInventoryTrade_CloseInventory_0059f304.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e41e0.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/7f/CAIStateGroupBuyFromSeller_BoughtSomething_007f2100.cpp	T:?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXM@Z
+00/7f/CTCDPhysicalObstruction_OnInitialActivate_007fd3c0.cpp	
+00/7f/CTCDPhysicalObstruction_SetLifeTimeSeconds_007fd3d0.cpp	T:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+00/7f/CTCDPhysicalObstruction_SetParams_007fd3f0.cpp	
+00/43/CPlayerGui_ShowScreenshotMessage_004379e0.cpp	
+00/47/CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee.cpp	T:?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ
+00/4a/CWorld_UpdateRegionLoad_004a3740.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/56/CTCInventoryExperience_CloseInventory_0056f30b.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/5e/CTCQuestCompletionUI_GlobalUpdate_005e78f0.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/5f/CTCInventoryMap_CloseInventory_005fce60.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/62/CTCInventoryQuests_CloseInventoryPC_00621720.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/62/CTCInventoryQuests_CloseInventory_00621c80.cpp	T:?SetAsStarting3DRendering@CWorld@@QAEXXZ
+00/b8/CAIStateGroupBuyFromSeller_BoughtSomething_00b86a10.cpp	
+00/8f/CCreatureActionSnapDragonFast_PerformAction_008f5220.cpp	U:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+00/8f/CCreatureActionSnapDragon_PerformAction_008f5060.cpp	U:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+00/91/CAIStateGroupBuyFromSeller_Update_00919ae0.cpp	T:?BoughtSomething@CAIStateGroup_BuyFromSeller@@AAEXXZ
+00/91/CCombatSequence_BoughtSomething_00919a30.cpp	T:?BoughtSomething@@YIXPAUS@@@Z
+00/87/CTimedState00878b00_ResetDuration_00878b00.cpp	
+00/8c/CCreatureActionSummonerLightningOrbOutOf_PerformAction_008cb250.cpp	U:?SetLifeTime@CTCLightningOrb@@QAEXM@Z
+00/8d/NCreatureModeCModeScorpionKingVulnerable_OnActivate_008dd0f0.cpp	U:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+00/8f/CCreatureActionDragonRoar_PerformAction_008f5490.cpp	U:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+00/94/CAIStateGroupJackDragon_IsTargetOnATower_0094fbb0.cpp	U:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+00/97/CAIStateGroupJackOfBladesStage1_PowerUpSword_00974770.cpp	U:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+00/97/CAIStateGroupJackOfBladesStage1_Update_00975bb0.cpp	U:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+00/97/CAIStateGroupScorpionKing_UpdateCombat_0097bda0.cpp	U:?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+CENSUS_DONE 37

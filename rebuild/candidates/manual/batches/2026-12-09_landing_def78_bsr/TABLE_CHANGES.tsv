@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SetLifeTime@CTCLifeTimer@@QAEXM@Z	007e5950	0074e560	made-up spelling (no PDB set has CTCLifeTimer::SetLifeTime); the binder 0x0074E560 is respelled in this run to the two-PDB name
+add	?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z	007e5950	0074e560	Ego_r.pdb + FableWin.pdb S_PUB32; the self of row 0x007E5950 in this run; same witness

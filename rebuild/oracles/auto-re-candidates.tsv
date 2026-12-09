@@ -6443,7 +6443,7 @@ address	name	length	bytes
 007e2490	CTCFishingRod::GetClassTypeName	25	568b7424086aff688cdc23018bcee84dc71b008bc65ec20400
 007e26f0	CTCElectrocuteOnTouch::GetClassTypeName	25	568b7424086aff6848dd23018bcee8edc41b008bc65ec20400
 007e48a0	CTCWillResponse::GetClassTypeName	25	568b7424086aff680ce323018bcee83da31b008bc65ec20400
-007e5950	CAIStateGroup_BuyFromSeller::BoughtSomething	25	db0550553701568bf1d84c2408e80e91410089460c5ec20400
+007e5950	CTCLifeTimer::SetLifeTimeInSeconds	25	db0550553701568bf1d84c2408e80e91410089460c5ec20400
 007e7280	NTCScriptedControl::CActionMoveTo::GetActionName	25	568b7424086aff68340927018bcee85d791b008bc65ec20400
 007e8140	CTCActionUseReadable::OnCreate	25	568bf1e8c82a00008b4e048b49708d461450e8a90000005ec3
 007f5050	CTCStockItem::OnInitialActivate	25	568bf1e868ffffff85c074078a460c84c07504c6460c005ec3
@@ -6671,7 +6671,7 @@ address	name	length	bytes
 00cdb730	std::list<T_00cdb730>::~list	25	568bf1e8b896ffff8b3685f6740956e8d032f2ff83c4045ec3
 00f35a10	NCreatureMode::CModeSitBase::RemoveModeWithAction	25	568bf18b4c24088b01ff5004508d4e2ce87b0000005ec20400
 00478751	std::_Destroy<CAbilityTrackLevelDef*>	26	56578bfa8bf1eb0b8b066a008bceff1083c6483bf775f15f5ec3
-0047cfee	CAIStateGroup_BuyFromSeller::BoughtSomething	16	568bf1e87a08020089868c0000005ec3
+0047cfee	CWorld::SetAsStarting3DRendering	16	568bf1e87a08020089868c0000005ec3
 004874f0	CPlayer::IsUsingJoystickDeviceNumber	26	8b442404568b71288b491050e88f24fcff3bc60f94c05ec20400
 0049e350	CWorld::DrawGetEnvironment	4	8b4114c3
 004a9760	CIntelligentPointer<CThing>::operator=	26	568bf18b4c2408e8e4835500508bcee81c8455008bc65ec20400
@@ -18096,7 +18096,7 @@ address	name	length	bytes
 00a63890	CFontBankStateBlock::CreateCRC	12	6a0c8d410450e8b5d0f9ffc3
 007e33a0	CTCFlashOnHit::SetLifeTime	13	8b442404894118894114c20400
 00416231	CMainGameComponent::GetCurrentGameTime	13	568bf1e887b95c00dc66605ec3
-006bf7b0	BoughtSomething	13	568bf1e8b8e0ddff8946345ec3
+006bf7b0	CTCBuyableHouse::ForceCheckIfWeNeedToCreateAnything	13	568bf1e8b8e0ddff8946345ec3
 00749dd0	SetAsActive	14	8a44240488414cc6415c00c20400
 00747b00	CTCStealth::IsAvailableForAttack	14	6a00e889fdffff40f7d81bc040c3
 009bd090	CXMVPlayer::LoadXMVCode	13	568bf1e8d8feffffff46545ec3

@@ -45451,7 +45451,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007e5950'
-        Module = 'CAIStateGroup_BuyFromSeller'
+        Module = 'CTCLifeTimer'
         Source = '00/7e/CAIStateGroupBuyFromSeller_BoughtSomething_007e5950.cpp'
         TestSource = '00/7e/CAIStateGroupBuyFromSeller_BoughtSomething_007e5950_test.cpp'
         PassPattern = 'BUYFROMSELLER_OK'
@@ -47047,7 +47047,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047cfee'
-        Module = 'CAIStateGroup_BuyFromSeller'
+        Module = 'CWorld'
         Source = '00/47/CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee.cpp'
         TestSource = '00/47/CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee_test.cpp'
         PassPattern = 'BUYFROMSELLER_OK'
@@ -92496,7 +92496,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f2100'
-        Module = 'CAIStateGroup_BuyFromSeller'
+        Module = 'CTCLightningOrb'
         Source = '00/7f/CAIStateGroupBuyFromSeller_BoughtSomething_007f2100.cpp'
         TestSource = '00/7f/CAIStateGroupBuyFromSeller_BoughtSomething_007f2100_test.cpp'
         PassPattern = 'PASS_007f2100'
@@ -126881,7 +126881,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bf7b0'
-        Module = 'CAIStateGroup_BuyFromSeller'
+        Module = 'CTCBuyableHouse'
         Source = '00/6b/CAIStateGroupBuyFromSeller_BoughtSomething_006bf7b0.cpp'
         TestSource = '00/6b/CAIStateGroupBuyFromSeller_BoughtSomething_006bf7b0_test.cpp'
         PassPattern = 'BOUGHT_SOMETHING PASS'

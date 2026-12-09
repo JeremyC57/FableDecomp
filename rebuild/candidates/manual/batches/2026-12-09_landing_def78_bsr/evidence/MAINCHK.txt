@@ -1,0 +1,1 @@
+mainchk bsr 18:57: 5 rows equal to main, 0 differ

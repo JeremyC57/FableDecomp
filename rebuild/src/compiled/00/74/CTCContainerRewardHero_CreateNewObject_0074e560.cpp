@@ -69,9 +69,9 @@ class CTCSolidToThing { public:
 };
 class CTCLifeTimer { public:
     unsigned char _pad00[0x10];
-    bool          Active;                               // +0x10
-    bool          Expired;                              // +0x11
-    void SetLifeTime(float seconds);                    // 0x007E5950
+    bool          FadeOutBeforeKill;                    // +0x10 (Ego_r.pdb member names; DEF78: were Active / Expired)
+    bool          PerformOnDie;                         // +0x11
+    void SetLifeTimeInSeconds(float seconds);           // 0x007E5950 Ego_r + FableWin ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z (DEF78: was SetLifeTime)
 };
 class CTCContainerRewardHero : public CTCBase {
 public:
@@ -108,9 +108,9 @@ CThingObject* CTCContainerRewardHero::CreateNewObject(long def, const C3DVector&
                 timer = ((CTCLifeTimer*)&thing->GetTC(TCI_LIFE_TIMER));
             else
                 timer = (CTCLifeTimer*)thing->AddTC("CTCLifeTimer", false, 0);
-            timer->SetLifeTime(90.0f);
-            timer->Active = true;
-            timer->Expired = false;
+            timer->SetLifeTimeInSeconds(90.0f);
+            timer->FadeOutBeforeKill = true;
+            timer->PerformOnDie = false;
         }
     }
     return thing;

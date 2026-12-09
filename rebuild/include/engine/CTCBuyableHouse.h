@@ -78,6 +78,12 @@ private:
     void CreateMainSignPost();                                           // 0x006C0F00
     void CreateDressingSignPost();                                       // 0x006C0F70
     void CreateRentMoney();                                              // 0x006C0C90
+#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_FORCECHECK
+    // Nested opt-in (DEF78, row 0x006BF7B0; add-only): Ego_r.pdb / FableWin.pdb ?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ
+    // (private; Ego_r 0x006F7920 is the unique byte twin: CWorld::GetFrame stored to FrameToNextCheckIfWeNeedToCreateAnything +0x34).
+    // No layout change.
+    void ForceCheckIfWeNeedToCreateAnything();
+#endif
     long DaySomeoneWillMoveIn;                                           // +0x14
     long DayNextRentIsDue;                                               // +0x18
     long CurrentDressLevel;                                              // +0x1c

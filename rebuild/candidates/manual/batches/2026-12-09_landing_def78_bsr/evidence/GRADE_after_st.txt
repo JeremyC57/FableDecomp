@@ -1,0 +1,22 @@
+addr       parity           behav  name
+0047cfee   WARN STANDIN_LEAF ?SetAsStarting3DRendering@CWorld@@QAEXXZ (catalog CAIStateGroup_BuyFromSeller::BoughtSomething; names another function)
+0047cfee   RELOCATION_MATCH PASS   BoughtSomething
+006bf7b0   WARN STANDIN_LEAF ?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ (catalog BoughtSomething; names another function)
+006bf7b0   RELOCATION_MATCH PASS   BoughtSomething
+007e5950   WARN STANDIN_LEAF ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z (catalog CAIStateGroup_BuyFromSeller::BoughtSomething; names another function)
+007e5950   RELOCATION_MATCH PASS   BoughtSomething
+007f2100   RELOCATION_MATCH PASS   SetLifeTime
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCContainerRewardHero (engine/CTCContainerRewardHero.h)
+0074e560   HEADER_POLICY    -      CreateNewObject
+
+WINS: 4
+  0047cfee RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?SetAsStarting3DRendering@CWorld@@QAEXXZ
+  006bf7b0 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ
+  007e5950 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z
+  007f2100 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?SetLifeTime@CTCLightningOrb@@QAEXM@Z
+EXIT 0

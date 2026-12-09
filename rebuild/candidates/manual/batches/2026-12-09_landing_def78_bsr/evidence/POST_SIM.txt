@@ -1,0 +1,7 @@
+# land_check post pk checks simulated on run bsr's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0047cfee leaf-line OK
+006bf7b0 leaf-line OK
+007e5950 leaf-line OK
+007f2100 leaf-line OK
+0074e560 leaf-line OK
+holds: 0

@@ -1,0 +1,6 @@
+relsym: 5 objects, 0 problems, 0 vftables unbound at the retail address
+0047cfee new:  head: 
+006bf7b0 new:  head: 
+007e5950 new:       1 NOADDR  head:       1 NOADDR 
+007f2100 new:       1 NOADDR  head:       1 NOADDR 
+0074e560 new:       3 EQ      13 NOADDR  head:       3 EQ      13 NOADDR 

@@ -3782,7 +3782,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0047cf3f	TransferBinaryIn	CPersistTraits	__thiscall	C3DVector	1	CPhysicsForceModelGotoOutsideSimple *	1	yes	accepted									
 0047cfc2	GetSoundVolume	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CUserProfileManager_GetCameraSensitivity_0047cfc2.cpp
 0047cfd3	GetDialogueVolume	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CUserProfileManager_GetCameraSensitivity_0047cfd3.cpp
-0047cfee	BoughtSomething	CAIStateGroup_BuyFromSeller	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee.cpp
+0047cfee	SetAsStarting3DRendering	CWorld	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee.cpp
 0047d008	LoadGame	CTCInGameMenu	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CObservable_AddExclusiveObserver_0047d008.cpp
 0047d012	ConfirmedVideoOptionsChanged	CTCInGameMenu	__thiscall	void	1	CTCInGameMenu *	1	yes	accepted									
 0047d0d5	PCCancelQuitToFrontEnd	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -16788,7 +16788,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006bf700	CVectorMap_Sort_006bf700	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CGuiVarTransferBool_TransferToGui_006bf700.cpp
 006bf720	CVectorMap_SortIfDirty_006bf720	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CTCVillage_OnInitialActivate_006bf720.cpp
 006bf7a0	HasFrameUpdate	CTCBuyableHouse	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-006bf7b0	BoughtSomething	_global	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted									
+006bf7b0	ForceCheckIfWeNeedToCreateAnything	CTCBuyableHouse	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted									
 006bf7c0	IsComponentSerialisable	CTCBuyableHouse	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006bf7f0	HasMultipleDressLevels	CTCBuyableHouse	__thiscall	bool	1	CTCBuyableHouse *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CTCBuyableHouse_HasMultipleDressLevels_006bf7f0.cpp
 006bf810	GetRentsDue	CTCBuyableHouse	__thiscall	long	1	CTCBuyableHouse *	1	yes	accepted									
@@ -23162,7 +23162,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007e58f0	GetClassTypeName	CTCBetting	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 007e5910	HasFrameUpdate	CTCBetting	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e5920	`scalar_deleting_destructor'	CTCBetting	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CThingSwitch_vectordeletingdestructor_007e5920.cpp
-007e5950	BoughtSomething	CAIStateGroup_BuyFromSeller	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CAIStateGroupBuyFromSeller_BoughtSomething_007e5950.cpp
+007e5950	SetLifeTimeInSeconds	CTCLifeTimer	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CAIStateGroupBuyFromSeller_BoughtSomething_007e5950.cpp
 007e5970	CTCLifeTimer	CTCLifeTimer	__thiscall	undefined	2	CTCLifeTimer *,CThing *	0	yes	accepted									
 007e59b0	FrameUpdate	CTCLifeTimer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e5ad0	GetInterfaceType	CTCLifeTimer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

@@ -1,36 +1,26 @@
+// Test for row 0x007E5950 CTCLifeTimer::SetLifeTimeInSeconds: a local model (FramesLeft +0x0C) and a local ConstantFPS; the seconds
+// convert to frames truncated toward zero.
 #include <cstdio>
-
-int g_buyFromSellerInt = 3;
-
-struct CAIStateGroup_BuyFromSeller
-{
-    char pad[0xC];
-    int  m_result; // +0xC
-    void BoughtSomething(float amount);
+#include <cstddef>
+static long g_constantFPS = 3;
+class CTCLifeTimer {
+public:
+    char _pad00[0xc];
+    long FramesLeft;                                     // +0x0c
+    bool FadeOutBeforeKill;                              // +0x10
+    bool PerformOnDie;                                   // +0x11
+    void SetLifeTimeInSeconds(float seconds);
 };
-
-void CAIStateGroup_BuyFromSeller::BoughtSomething(float amount)
-{
-    this->m_result = (int)((float)g_buyFromSellerInt * amount);
-}
-
+void CTCLifeTimer::SetLifeTimeInSeconds(float seconds) { FramesLeft = (long)((float)g_constantFPS * seconds); }
 int main()
 {
-    CAIStateGroup_BuyFromSeller o;
-    o.m_result = -999;
-
-    g_buyFromSellerInt = 3;
-    o.BoughtSomething(4.0f);      // 3*4 = 12
-    if (o.m_result != 12) { printf("FAIL a %d\n", o.m_result); return 1; }
-
-    g_buyFromSellerInt = 10;
-    o.BoughtSomething(2.5f);      // 10*2.5 = 25
-    if (o.m_result != 25) { printf("FAIL b %d\n", o.m_result); return 1; }
-
-    g_buyFromSellerInt = 7;
-    o.BoughtSomething(0.0f);      // 0
-    if (o.m_result != 0) { printf("FAIL c %d\n", o.m_result); return 1; }
-
+    if (offsetof(CTCLifeTimer, FramesLeft) != 0xc) { printf("FAIL layout\n"); return 1; }
+    CTCLifeTimer t;
+    t.FramesLeft = -999;
+    g_constantFPS = 3;  t.SetLifeTimeInSeconds(4.0f);  if (t.FramesLeft != 12) { printf("FAIL a %ld\n", t.FramesLeft); return 1; }
+    g_constantFPS = 10; t.SetLifeTimeInSeconds(2.5f);  if (t.FramesLeft != 25) { printf("FAIL b %ld\n", t.FramesLeft); return 1; }
+    g_constantFPS = 30; t.SetLifeTimeInSeconds(0.05f); if (t.FramesLeft != 1)  { printf("FAIL c %ld\n", t.FramesLeft); return 1; }
+    g_constantFPS = 7;  t.SetLifeTimeInSeconds(0.0f);  if (t.FramesLeft != 0)  { printf("FAIL d %ld\n", t.FramesLeft); return 1; }
     printf("BUYFROMSELLER_OK\n");
     return 0;
 }

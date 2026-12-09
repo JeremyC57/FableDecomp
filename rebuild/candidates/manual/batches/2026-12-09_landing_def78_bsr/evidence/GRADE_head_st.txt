@@ -1,0 +1,22 @@
+addr       parity           behav  name
+0047cfee   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0047cfee   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+0047cfee   HEADER_POLICY    -      BoughtSomething
+006bf7b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006bf7b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+006bf7b0   HEADER_POLICY    -      BoughtSomething
+007e5950   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007e5950   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+007e5950   HEADER_POLICY    -      BoughtSomething
+007f2100   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+007f2100   HEADER_POLICY    -      SetLifeTime
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCContainerRewardHero (engine/CTCContainerRewardHero.h)
+0074e560   HEADER_POLICY    -      CreateNewObject
+
+WINS: 0
+EXIT 0

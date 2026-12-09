@@ -30831,7 +30831,6 @@ __imp__recvfrom@24	01440518	008f9320
 ?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z	00744a70	00745120
 ?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z	00744a00	00745120
 ?reserve@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXI@Z	007463e0	00745120
-?SetLifeTime@CTCLifeTimer@@QAEXM@Z	007e5950	0074e560
 ??0CHitParameters@@QAE@XZ	007a3bc0	007be0f9
 ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z	008113c0	007be0f9
 ?OnCollision@CTCShotDefinitionBase@NThingShot@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	007bf510	007be0f9
@@ -42158,3 +42157,4 @@ _IID_IDirectSound	012ac644	00c56f70
 ??0CSalOutputDsReverb@@QAE@XZ	00c56d30	00c3ec80
 ??1CSalOutputDs@@UAE@XZ	00c57310	00c56d60
 ??1CSalOutputDsReverb@@UAE@XZ	00c56d60	00c56e40
+?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z	007e5950	0074e560

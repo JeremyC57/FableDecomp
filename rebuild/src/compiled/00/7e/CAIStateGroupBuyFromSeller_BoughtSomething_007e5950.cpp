@@ -1,24 +1,25 @@
-// CAIStateGroup_BuyFromSeller::BoughtSomething @ 007e5950
-// Naming wave 18: the global stand-in g_buyFromSellerInt (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
-// __fastcall(this) + float stack arg; ret 4
+// CTCLifeTimer::SetLifeTimeInSeconds -- set the thing's remaining life from seconds to world frames (FramesLeft = (long)(ConstantFPS * seconds))
+// Leaf: ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E5950 (`fild [0x01375550] ; fmul [esp+4] ; call _ftol ; mov [esi+0Ch],eax`, ret 4).
+// Identity (DEF78, F-DEF77-2): Ego_r.pdb + FableWin.pdb ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z (Ego_r 0x007E0D80, the unique Ego_r body
+//   of this shape on +0x0C). Caller pairing: the retail call 0x0074E696 sits in CTCContainerRewardHero::CreateNewObject 0x0074E560, the Ego_r
+//   caller of 0x007E0D80. Ego_r.pdb members (struct_layouts_egor.tsv, sizeof 20): CTCBase +0x00..0x0B, FramesLeft +0x0C, FadeOutBeforeKill
+//   +0x10, PerformOnDie +0x11. Was the propagated label CAIStateGroup_BuyFromSeller::BoughtSomething(float).
+// Callees: CMainGameComponent::ConstantFPS 0x01375550 (protected static, through the inline GetConstantFPS), _ftol.
+// Model: no engine/CTCLifeTimer.h exists; the class is modelled here on the shared CTCBase (FABLE_RETAIL_CTCBASE) with the Ego_r members.
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+#include "engine/CMainGameComponent.h"
 
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+class CTCLifeTimer : public CTCBase {
 public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+    void SetLifeTimeInSeconds(float seconds);
+    long FramesLeft;                                                     // +0x0c
+    bool FadeOutBeforeKill;                                              // +0x10
+    bool PerformOnDie;                                                   // +0x11
 };
 
-struct CAIStateGroup_BuyFromSeller
+void CTCLifeTimer::SetLifeTimeInSeconds(float seconds)
 {
-    char pad[0xC];
-    int  m_result; // +0xC
-
-    void BoughtSomething(float amount);
-};
-
-void CAIStateGroup_BuyFromSeller::BoughtSomething(float amount)
-{
-    this->m_result = (int)((float)CMainGameComponent::GetConstantFPS() * amount);
+    FramesLeft = (long)((float)CMainGameComponent::GetConstantFPS() * seconds);
 }

@@ -1,0 +1,86 @@
+## strict new v head:
+1,7c1,7
+< 0047cfee   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+< 0047cfee   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+< 006bf7b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+< 006bf7b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+< 007e5950   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+< 007e5950   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+< 007f2100   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+---
+> 0047cfee   WARN STANDIN_LEAF ?SetAsStarting3DRendering@CWorld@@QAEXXZ (catalog CAIStateGroup_BuyFromSeller::BoughtSomething; names another function)
+> 0047cfee   RELOCATION_MATCH PASS   BoughtSomething
+> 006bf7b0   WARN STANDIN_LEAF ?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ (catalog BoughtSomething; names another function)
+> 006bf7b0   RELOCATION_MATCH PASS   BoughtSomething
+> 007e5950   WARN STANDIN_LEAF ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z (catalog CAIStateGroup_BuyFromSeller::BoughtSomething; names another function)
+> 007e5950   RELOCATION_MATCH PASS   BoughtSomething
+> 007f2100   RELOCATION_MATCH PASS   SetLifeTime
+13a14,17
+>   0047cfee RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?SetAsStarting3DRendering@CWorld@@QAEXXZ
+>   006bf7b0 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ
+>   007e5950 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z
+>   007f2100 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?SetLifeTime@CTCLightningOrb@@QAEXM@Z
+## after:
+5
+## gates2 (worktree tables):
+relsym: 5 objects, 0 problems, 0 vftables unbound at the retail address
+0047cfee new:  head: 
+006bf7b0 new:  head: 
+007e5950 new:       1 NOADDR  head:       1 NOADDR 
+007f2100 new:       1 NOADDR  head:       1 NOADDR 
+0074e560 new:       3 EQ      13 NOADDR  head:       3 EQ      13 NOADDR 
+## relsym after:
+relsym: 5 objects, 0 problems, 0 vftables unbound at the retail address
+relsym HEAD: relsym: 5 objects, 0 problems, 0 vftables unbound at the retail address
+## rest:
+bsr: ppcheck 10 same / 0 DIFF
+0047cfee new vtgate2: GATE2 OK vtmi: GATE2 OK
+0047cfee head vtgate2: GATE2 OK vtmi: GATE2 OK
+006bf7b0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+006bf7b0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+007e5950 new vtgate2: GATE2 OK vtmi: GATE2 OK
+007e5950 head vtgate2: GATE2 OK vtmi: GATE2 OK
+007f2100 new vtgate2: GATE2 OK vtmi: GATE2 OK
+007f2100 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0074e560 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0074e560 head vtgate2: GATE2 OK vtmi: GATE2 OK
+## crawl/purity.py classify, HEAD (orig/) / new (rows/): 0047cfee genuine/genuine 006bf7b0 genuine/genuine 007e5950 genuine/genuine 007f2100 genuine/genuine 0074e560 genuine/genuine
+## pkam (main tables + run):
+0047cfee: 
+006bf7b0: 
+007e5950:       1 NOADDR 
+007f2100:       1 NOADDR 
+0074e560:       3 EQ      13 NOADDR 
+passchk: 0 bad
+## land_check:
+LC_DONE
+OK   stale: orig/ equals HEAD (10 files); head/payload.json equals a fresh payload for all 5 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 5 HEAD objects (pk_head_<addr>.tsv)
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF78/lc/bsr/REPORT_pre.md
+OK   stale: HEAD graded into headwd/ and pk_all run on all 5 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)
+## postsim:
+0047cfee leaf-line OK
+006bf7b0 leaf-line OK
+007e5950 leaf-line OK
+007f2100 leaf-line OK
+0074e560 leaf-line OK
+holds: 0
+## tracker (main, fresh before):
+0047cfee	standin	agree_pdb
+006bf7b0	standin	agree_pdb
+007e5950	split_unknown	agree_pdb
+007f2100	split_fixable	agree_pdb
+## witness:
+{'table_lines': 1, 'reproduced': 1, 'reproduced_leaf': 1}
+rows by grade: {'RELOCATION_MATCH': 5}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'no_self', 'data')	2
+  ('other_witness', 'other_spelling', 'func')	1
+  ('other_witness', 'self', 'c')	2
+  ('other_witness', 'self', 'func')	16
+  ('same_witness', 'self', 'func')	1
+R499-2 other-spelling pairs by (table, target status):
+PAIRS.tsv
+summary.txt
+ALLGATES_DONE

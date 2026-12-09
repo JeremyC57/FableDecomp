@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0047cfee   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0047cfee   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+0047cfee   RELOCATION_MATCH PASS   BoughtSomething
+006bf7b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006bf7b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+006bf7b0   RELOCATION_MATCH PASS   BoughtSomething
+007e5950   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007e5950   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+007e5950   RELOCATION_MATCH PASS   BoughtSomething
+007f2100   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+  WARN leaf 'SetLifeTime' matches no symbol in 007f2100.obj; graded the largest function
+  WARN leaf 'SetLifeTime' matches no symbol in 007f2100.obj; graded the largest function
+007f2100   WARN STANDIN_LEAF ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXM@Z (catalog CTCLightningOrb::SetLifeTime; names another function)
+007f2100   RELOCATION_MATCH PASS   SetLifeTime
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+0074e560   WARN SHARED_HEADER_AVAILABLE CTCContainerRewardHero (engine/CTCContainerRewardHero.h)
+0074e560   WARN RELOC_NAME: ?SetLifeTime@CTCLifeTimer@@QAEXM@Z -> 007e5950 labelled 'CAIStateGroup_BuyFromSeller::BoughtSomething'
+0074e560   RELOCATION_MATCH PASS   CreateNewObject
+
+WINS: 5
+  0047cfee RELOCATION_MATCH CAIStateGroup_BuyFromSeller::BoughtSomething
+  006bf7b0 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::BoughtSomething
+  007e5950 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::BoughtSomething
+  007f2100 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::SetLifeTime
+  0074e560 RELOCATION_MATCH CTCContainerRewardHero::?CreateNewObject@CTCContainerRewardHero@@AAEPAVCThingObject@@JABVC3DVector@@0ABVCCharString@@@Z
+EXIT 0

@@ -1,0 +1,23 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0047cfee	4	DISP32	?GetFrame@CWorld@@SIJXZ	0049d870	other_witness	self	func	agree_pdb	?GetFrame@CWorld@@SIJXZ	leaf	-
+006bf7b0	4	DISP32	?GetFrame@CWorld@@SIJXZ	0049d870	other_witness	self	func	agree_pdb	?GetFrame@CWorld@@SIJXZ	leaf	-
+0074e560	24	DISP32	?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z	00703210	other_witness	self	func	agree_pdb	?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z	leaf	-
+0074e560	61	DISP32	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	006b0210	other_witness	self	func	agree_pdb	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	leaf	-
+0074e560	68	DISP32	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	00686a80	other_witness	self	func	agree_pdb	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	leaf	-
+0074e560	75	DISP32	?GetWorldSeed@CWorld@@QBEPAKXZ	0049d810	other_witness	self	func	split_fixable	?GetWorldSeed@CWorld@@QBEPAKXZ	leaf	-
+0074e560	87	DISP32	?GFFloatRandom@@YIMMPAK@Z	004978a0	other_witness	self	func	split_fixable	?GFFloatRandom@@YIMMPAK@Z	leaf	-
+0074e560	123	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0074e560	139	DISP32	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	004c9d60	other_witness	self	func	agree_pdb	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	leaf	-
+0074e560	150	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0074e560	161	DISP32	?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z	00770fa0	other_witness	self	func	split_fixable	?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z	leaf	-
+0074e560	192	DISP32	?SetLightingChannel@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitiveThemeChannelDesc@@_N1@Z	004bfb40	other_witness	self	func	agree_pdb	?SetLightingChannel@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitiveThemeChannelDesc@@_N1@Z	leaf	-
+0074e560	202	DISP32	?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	004bf9e0	other_witness	other_spelling	func	split_fixable	?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z	leaf	-
+0074e560	238	DISP32	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	other_witness	self	func	agree_std	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEP	leaf	-
+0074e560	272	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0074e560	288	DISP32	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	004c9d60	other_witness	self	func	agree_pdb	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	leaf	-
+0074e560	299	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0074e560	311	DISP32	?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z	007e5950	same_witness	self	func	agree_pdb	?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z	leaf	-
+007e5950	2	dir32	?ConstantFPS@CMainGameComponent@@1JA	01375550	other_witness	no_self	data	split_fixable		leaf	-
+007e5950	14	DISP32	__ftol2	00bfea70	other_witness	self	c	agree_pdb	__ftol2	leaf	-
+007f2100	2	dir32	?ConstantFPS@CMainGameComponent@@1JA	01375550	other_witness	no_self	data	split_fixable		leaf	-
+007f2100	14	DISP32	__ftol2	00bfea70	other_witness	self	c	agree_pdb	__ftol2	leaf	-

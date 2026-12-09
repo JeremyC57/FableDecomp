@@ -108,9 +108,9 @@ class CTCSolidToThing { public:
 };
 class CTCLifeTimer { public:
     unsigned char _pad00[0x10];
-    bool          Active;                               // +0x10
-    bool          Expired;                              // +0x11
-    void SetLifeTime(float seconds);                    // 0x007E5950
+    bool          FadeOutBeforeKill;                    // +0x10 (Ego_r.pdb member names; DEF78: were Active / Expired)
+    bool          PerformOnDie;                         // +0x11
+    void SetLifeTimeInSeconds(float seconds);           // 0x007E5950 Ego_r + FableWin ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z (DEF78: was SetLifeTime)
 };
 class CTCContainerRewardHero {
 public:
@@ -144,9 +144,9 @@ CThing* CTCContainerRewardHero::CreateNewObject(long def, const C3DVector& posit
                 timer = thing->GetTC<CTCLifeTimer>(0x103);
             else
                 timer = (CTCLifeTimer*)thing->AddTC("CTCLifeTimer", false, 0);
-            timer->SetLifeTime(90.0f);
-            timer->Active = true;
-            timer->Expired = false;
+            timer->SetLifeTimeInSeconds(90.0f);
+            timer->FadeOutBeforeKill = true;
+            timer->PerformOnDie = false;
         }
     }
     return thing;
@@ -254,7 +254,7 @@ void CTCGraphicAppearance::SetLightingChannel(CEnginePrimitiveThemeChannelDesc* 
 static unsigned long g_changed; static CTCGraphicAppearance* g_changedThis;
 void CTCGraphicAppearance::SetAsChanged(unsigned long what) { g_changed = what; g_changedThis = this; }
 static float g_life; static CTCLifeTimer* g_lifeThis; static int g_lifes;
-void CTCLifeTimer::SetLifeTime(float seconds) { g_life = seconds; g_lifeThis = this; ++g_lifes; }
+void CTCLifeTimer::SetLifeTimeInSeconds(float seconds) { g_life = seconds; g_lifeThis = this; ++g_lifes; }
 struct TestPhys : CTCPhysicsBase {};
 static void Reset()
 {
@@ -283,16 +283,16 @@ int main()
     CHECK(g_notSolid == container && g_notSolidThis == &g_solid);
     CHECK(g_light == 1 && g_lightThis == &rewardGfx && g_lightCh == (CEnginePrimitiveThemeChannelDesc*)contGfx.LightingChannel && g_la && g_lb);
     CHECK(g_changed == 4 && g_changedThis == &rewardGfx);
-    CHECK(g_lifes == 1 && g_lifeThis == &g_newTimer && g_life == 90.0f && g_newTimer.Active && !g_newTimer.Expired);
+    CHECK(g_lifes == 1 && g_lifeThis == &g_newTimer && g_life == 90.0f && g_newTimer.FadeOutBeforeKill && !g_newTimer.PerformOnDie);
     CHECK(g_strs == 0);
     // existing life timer (interface 0x103) found through the map, not added
-    static CTCLifeTimer existing; existing.Active = false; existing.Expired = true;
+    static CTCLifeTimer existing; existing.FadeOutBeforeKill = false; existing.PerformOnDie = true;
     CInterfaceMap::SEntry e[] = { { 4, 0 }, { 0x103, (CTCBase*)&existing }, { 0x110, 0 } };
     for (int i = 0; i < 3; ++i) reward->m_presentBits[e[i].type >> 5] |= 1UL << (e[i].type & 31);
     reward->m_interfaces.first = e; reward->m_interfaces.last = e + 3;
     Reset();
     r = h.CreateNewObject(7, pos, acc, script);
-    CHECK(r == reward && g_adds == 1 && g_lifes == 1 && g_lifeThis == &existing && existing.Active && !existing.Expired);
+    CHECK(r == reward && g_adds == 1 && g_lifes == 1 && g_lifeThis == &existing && existing.FadeOutBeforeKill && !existing.PerformOnDie);
     // no time-out: no timer at all
     Reset(); h.CreateObjectsThatTimeOut = false;
     r = h.CreateNewObject(7, pos, acc, script);

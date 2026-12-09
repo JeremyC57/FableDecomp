@@ -576,6 +576,12 @@ public:
     bool IsPerformingRegionLoad() const { return RegionLoadStatus != 0 && RegionLoadStatus != 9; }
 #endif
 #endif
+#if defined(FABLE_RETAIL_CWORLD_SETASSTARTING3DRENDERING_OUTOFLINE) && !defined(FABLE_RETAIL_CWORLD_QUESTCOMPLETIONUI)
+    // Retail opt-in (DEF78, row 0x0047CFEE; add-only): FableWin.pdb ?SetAsStarting3DRendering@CWorld@@QAEXXZ (0x01AAB55B; Ego_r inlines it:
+    // see FABLE_RETAIL_CWORLD_QUESTCOMPLETIONUI above), declared for the out-of-line copy retail keeps at 0x0047CFEE (`call GetFrame ;
+    // mov [esi+8Ch],eax`: FrameStarted3DRendering +0x8C). No layout change.
+    void SetAsStarting3DRendering();
+#endif
     // Ego_r.pdb / FableWin.pdb ?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ, out of line in retail at 0x0049D9D0 (CalculateSecuritySweepTasks
     // 0x006598D0 on CMainGameComponent::Get()->PeekWorld()). Declaration only.
 #ifdef FABLE_RETAIL_GENERATOR_FRAME_PASS29

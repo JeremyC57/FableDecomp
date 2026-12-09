@@ -1,0 +1,35 @@
+# ?SetAsStarting3DRendering@CWorld@@QAEXXZ
+  Ego_r.publics.txt: -
+  FableWin.publics.txt:   16654564 | S_PUB32 [size = 56] `?SetAsStarting3DRendering@CWorld@@QAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 1
+# ?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ
+  Ego_r.publics.txt:   5287844 | S_PUB32 [size = 76] `?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ`
+  FableWin.publics.txt:   12091256 | S_PUB32 [size = 76] `?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z
+  Ego_r.publics.txt:   5664864 | S_PUB32 [size = 60] `?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z`
+  FableWin.publics.txt:   13753448 | S_PUB32 [size = 60] `?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?SetLifeTime@CTCLightningOrb@@QAEXM@Z
+  Ego_r.publics.txt:   7687900 | S_PUB32 [size = 52] `?SetLifeTime@CTCLightningOrb@@QAEXM@Z`
+  FableWin.publics.txt:   21336428 | S_PUB32 [size = 52] `?SetLifeTime@CTCLightningOrb@@QAEXM@Z`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?SetLifeTime@CTCLifeTimer@@QAEXM@Z
+  Ego_r.publics.txt: -
+  FableWin.publics.txt: -
+  egod_carved_names.tsv: -
+  sets: 0
+# ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ
+  Ego_r.publics.txt: -
+  FableWin.publics.txt: -
+  egod_carved_names.tsv: -
+  sets: 0
+# ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXM@Z
+  Ego_r.publics.txt: -
+  FableWin.publics.txt: -
+  egod_carved_names.tsv: -
+  sets: 0

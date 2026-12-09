@@ -1,0 +1,5 @@
+address	from	to	why
+0047cfee	standin	agree_pdb	self respell from the propagated ?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ to the FableWin.pdb ?SetAsStarting3DRendering@CWorld@@QAEXXZ (one PDB)
+006bf7b0	standin	agree_pdb	self respell to the two-PDB ?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ
+007e5950	split_unknown	agree_pdb	self respell to the two-PDB ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z; the binder 0x0074E560 and its table line move with it
+007f2100	split_fixable	agree_pdb	self respell to the two-PDB ?SetLifeTime@CTCLightningOrb@@QAEXM@Z, the spelling its binder 0x008CB250 already binds

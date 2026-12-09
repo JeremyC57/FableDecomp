@@ -1,0 +1,3 @@
+RAWDIFF rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp
+DIFF rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp
+lvl1=9 files=1798 differ_raw=1 differ_ignoring_blank_lines=1 overlay_pp_errors=0
