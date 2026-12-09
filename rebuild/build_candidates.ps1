@@ -191921,7 +191921,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5c290'
-        Module = 'CAudioDevice_00c5c290'
+        Module = 'CSalSw2DVoice'
         Source = '00/c5/CAudioDevice00c5c290_OpenScratchStream_00c5c290.cpp'
         TestSource = '00/c5/CAudioDevice00c5c290_OpenScratchStream_00c5c290_test.cpp'
         PassPattern = '00c5c290_TEST PASS'
@@ -209133,7 +209133,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5ce00'
-        Module = 'CAudioRingBuffer'
+        Module = 'CSalSwBuffer'
         Source = '00/c5/CAudioRingBuffer_Init_00c5ce00.cpp'
         TestSource = '00/c5/CAudioRingBuffer_Init_00c5ce00_test.cpp'
         PassPattern = '00c5ce00_TEST PASS'
@@ -351898,7 +351898,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5a2e0'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_SetBuffer_00c5a2e0.cpp'
         TestSource = '00/c5/CSoftwareVoice_SetBuffer_00c5a2e0_test.cpp'
         PassPattern = '00c5a2e0_TEST PASS'

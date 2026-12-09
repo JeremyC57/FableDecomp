@@ -15,10 +15,12 @@
 //   - the global rings: 0x0143BF88 gets 1 channel over 0x0143CBC0 (0x100 bytes), 0x0143BF68 gets 6 channels over
 //     0x0143C5C0 (0x600 bytes, ending at 0x0143CBC0) -- agent441's g_mixRing is the planar 0x0143BF68.
 //   The CLandscapeBackgroundTree name is a propagated manifest label; descriptive names (GameCODA: no PDB/RTTI).
-class CCodaObjectBase {
-public:
-    virtual ~CCodaObjectBase();
-};
+// NFB23 run create (binder port, SalSw wave; the row stays HELD for its forced flip, nfb22 HELD.tsv): the two 0x00C5CE00 calls now spell
+//   the GameCODA SDK self ?Create@CSalSwBuffer@@QAEXPAXIIIII@Z (engine/CSalSwBuffer.h, opt-in FABLE_RETAIL_CSALSWBUFFER_CREATE) through a cast of the stand-in rings. The self, the stand-in classes and
+//   the four stand-in statics are unchanged.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_CREATE
+#include "engine/CSalSwBuffer.h"                        // CCodaObjectBase (the stand-in ring's base, was a row-local copy) and CSalSwBuffer::Create
 
 class CAudioRingBuffer : public CCodaObjectBase {             // vtable 0x012B8FC4, 0x20 bytes
 public:
@@ -30,8 +32,6 @@ public:
     unsigned long  m_readPos;                           // +0x14
     unsigned long  m_writePos;                          // +0x18
     unsigned long  m_queued;                            // +0x1c
-    void Init(unsigned char* data, unsigned long capacity, unsigned long frameBytes, unsigned long channels,
-              unsigned long readPos, unsigned long queued);   // 0x00C5CE00
 };
 
 class CStateVariableFilter {                            // 0x24 bytes, trivially destructible
@@ -66,6 +66,6 @@ extern unsigned char    g_mixRingData[0x600];           // 0x0143C5C0
 
 CSoftwareVoice::CSoftwareVoice()
 {
-    g_monoRing.Init(g_monoRingData, 0x80, 2, 1, 0, 0);
-    g_mixRing.Init(g_mixRingData, 0x80, 2, 6, 0, 0);
+    reinterpret_cast<CSalSwBuffer&>(g_monoRing).Create(g_monoRingData, 0x80, 2, 1, 0, 0);
+    reinterpret_cast<CSalSwBuffer&>(g_mixRing).Create(g_mixRingData, 0x80, 2, 6, 0, 0);
 }

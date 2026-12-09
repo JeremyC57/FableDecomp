@@ -18,6 +18,15 @@ private:
  void SetSingleChannelGain(unsigned int,float);
  void SetReverbLevel(int);
 #endif
+#ifdef FABLE_RETAIL_CSALSW2D_INITPLAY
+ // Retail opt-in (NFB23, row 0x00C5C290): SDK 2.10 CODAApi.lib Release SalSw2DVoice.obj protected virtual override
+ // ?InitPlay@CSalSw2DVoice@@MAEXXZ (slot 17 of the 2D voice vftable 0x012B5D70) and the private static frame storage it aligns,
+ // ?m_asFrameBuffer@CSalSw2DVoice@@0PAFA (native 0x0143BFA8).
+protected:
+ virtual void InitPlay();
+private:
+ static short m_asFrameBuffer[];
+#endif
 private:
  // Original SDK member names; native fork has six gain channels and history channels.
  CSalSwBuffer m_FrameBuffer;

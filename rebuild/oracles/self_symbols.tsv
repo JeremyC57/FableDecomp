@@ -24203,7 +24203,7 @@ address	symbol	status	leaf_given
 00c5bd00	?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	RELOCATION_MATCH	?SetParameters@CSoftwareVoice@@
 00c5bef0	?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	CUnprovenMixKernel_00c5bef0
 00c5c0b0	?Pow10_00c5c0b0@@YAMM@Z	MATCH	?Pow10_00c5c0b0@@
-00c5c290	?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ	RELOCATION_MATCH	?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ
+00c5c290	?InitPlay@CSalSw2DVoice@@MAEXXZ	RELOCATION_MATCH	?InitPlay@CSalSw2DVoice@@MAEXXZ
 00c5c2d0	?SetParameters@CSoftwareStreamVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	RELOCATION_MATCH	?SetParameters@CSoftwareStreamVoice@@
 00c5c800	?MixMono@CSoftwareStreamVoice@@QAEXPBF@Z	RELOCATION_MATCH	?MixMono@CSoftwareStreamVoice@@
 00c5c880	?Mix@CSoftwareStreamVoice@@QAEXPBFK@Z	RELOCATION_MATCH	?Mix@CSoftwareStreamVoice@@
@@ -29705,7 +29705,7 @@ address	symbol	status	leaf_given
 00c73050	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
 0085d6c0	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z	MATCH	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
 005b1afd	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	RELOCATION_MATCH	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
-00c5a2e0	?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z	RELOCATION_MATCH	?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z
+00c5a2e0	?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z	RELOCATION_MATCH	?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z
 00c13a80	??$fill@PAUPKCStreamRequest@@@std@@YIXPAPAUPKCStreamRequest@@0ABQAU1@@Z	MATCH	??$fill@PAUPKCStreamRequest@@@std@@YIXPAPAUPKCStreamRequest@@0ABQAU1@@Z
 00c13aa0	??$fill@PAUPKCRequest@@@std@@YIXPAPAUPKCRequest@@0ABQAU1@@Z	MATCH	??$fill@PAUPKCRequest@@@std@@YIXPAPAUPKCRequest@@0ABQAU1@@Z
 00c14080	?_Insert_n@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEXPAPAUPKCStreamRequest@@IABQAU3@@Z	RELOCATION_MATCH	?_Insert_n@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEXPAPAUPKCStreamRequest@@IABQAU3@@Z
@@ -29790,3 +29790,5 @@ address	symbol	status	leaf_given
 00c59720	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z	MATCH	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z
 00c59820	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	RELOCATION_MATCH	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
 00c5ceb0	?Validate@CSalSwBuffer@@QAEXXZ	MATCH	?Validate@CSalSwBuffer@@QAEXXZ
+00c5b1a0	??0CSoftwareVoice@@QAE@XZ	RELOCATION_MATCH	??0CSoftwareVoice@@QAE@XZ
+00c5ce00	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	MATCH	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z

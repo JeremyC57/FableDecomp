@@ -1,0 +1,29 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c556e0	10	DISP32	?Setup@CSoftwareVoice_00c5a1d0@@UAEJPAUCVoiceDesc_00c556e0@@@Z	00c5a1d0	same_witness	other_spelling	func	split_unknown	?Initialise@CVtable_012B5C60@@UAEJPAVCAudioObject@@@Z	leaf	-
+00c556e0	39	dir32	?g_scratchRing_0143bcb0@@3PAEA	0143bcb0	same_witness	self	data	standin	?g_scratchRing_0143bcb0@@3PAEA	leaf	-
+00c556e0	46	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	same_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-
+00c556e0	79	DISP32	?Initialize@CSalSw3DVoice@@AAE_NW4CHRTFMODE@@@Z	00c55680	same_witness	self	func	agree_descriptive	?Initialize@CSalSw3DVoice@@AAE_NW4CHRTFMODE@@@Z	leaf	-
+00c5a250	33	DISP32	?Validate@CSalSwBuffer@@QAEXXZ	00c5ceb0	same_witness	self	func	agree_unverified	?Validate@CSalSwBuffer@@QAEXXZ	leaf	-
+00c5a250	49	DISP32	?Remove@CSalSwBuffer@@QAEXI@Z	00c5cf20	other_witness	self	func	agree_descriptive	?Remove@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c5a2e0	12	DISP32	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ	00c3c4a0	other_witness	other_spelling	func	split_unknown	?M@C_00c3c4a0@@QAEPAXXZ	leaf	-
+00c5a2e0	193	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	other_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-
+00c5a2e0	210	DISP32	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	00c59880	same_witness	self	func	agree_descriptive	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	leaf	-
+00c5a3c0	84	DISP32	?SetSize@CSalSwBuffer@@QAEXI_N@Z	00c5ce60	same_witness	self	func	agree_unverified	?SetSize@CSalSwBuffer@@QAEXI_N@Z	leaf	-
+00c5a3c0	157	DISP32	?SetSize@CSalSwBuffer@@QAEXI_N@Z	00c5ce60	same_witness	self	func	agree_unverified	?SetSize@CSalSwBuffer@@QAEXI_N@Z	leaf	-
+00c5a3c0	177	DISP32	?SetSize@CSalSwBuffer@@QAEXI_N@Z	00c5ce60	same_witness	self	func	agree_unverified	?SetSize@CSalSwBuffer@@QAEXI_N@Z	leaf	-
+00c5b1a0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c5b1a0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c5b1a0	32	DISP32	??0CCodaVoice@@QAE@XZ	00c59ba0	other_witness	self	func	split_fixable	??0CCodaVoice@@QAE@XZ	leaf	-
+00c5b1a0	52	dir32	??_7CSoftwareVoice@@6B@	012b5c60	same_witness	no_self	vftable	split_unknown		leaf	-
+00c5b1a0	57	DISP32	??0CAudioRingBuffer@@QAE@XZ	00c5d0a0	other_witness	self	func	split_unknown	??0CAudioRingBuffer@@QAE@XZ	leaf	-
+00c5b1a0	83	DISP32	??0CStateVariableFilter@@QAE@XZ	00c6b9a0	same_witness	self	func	agree_unverified	??0CStateVariableFilter@@QAE@XZ	leaf	-
+00c5b1a0	107	dir32	?g_monoRingData@@3PAEA	0143cbc0	same_witness	self	data	agree_unverified	?g_monoRingData@@3PAEA	leaf	-
+00c5b1a0	112	dir32	?g_monoRing@@3VCAudioRingBuffer@@A	0143bf88	same_witness	no_self	data	split_unknown		leaf	-
+00c5b1a0	117	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	other_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-
+00c5b1a0	135	dir32	?g_mixRingData@@3PAEA	0143c5c0	same_witness	self	data	agree_unverified	?g_mixRingData@@3PAEA	leaf	-
+00c5b1a0	140	dir32	?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	same_witness	no_self	data	split_unknown		leaf	-
+00c5b1a0	145	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	other_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-
+00c5b1a0	161	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c5c290	5	DISP32	?InitPlay@CSalSwBaseVoice@@MAEXXZ	00c5a2a0	same_witness	self	func	agree_descriptive	?InitPlay@CSalSwBaseVoice@@MAEXXZ	leaf	-
+00c5c290	20	dir32	?m_asFrameBuffer@CSalSw2DVoice@@0PAFA	0143bfa8	same_witness	self	data	agree_descriptive	?m_asFrameBuffer@CSalSw2DVoice@@0PAFA	leaf	-
+00c5c290	42	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	other_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-

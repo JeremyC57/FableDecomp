@@ -3907,7 +3907,6 @@ T3	-	CMouseCursor	4	5		0124c200 0124c208 0124c22c 013b8ad8
 T3	-	CRetailList_node0xc_dword	4	8		00429fe3 00493a40 0057f525 00592ad3
 T3	-	CRetailVector_elem56	4	8		00f26490 00f28870 00f34c50 00f35450
 T3	-	CRetailVector_poly0x38	4	8		00f25ac0 00f26110 00f26d70 00f27d10
-T3	-	CSoftwareVoice	4	8		00c5a1f0 00c5a3c0 00c5bd00 012b5c60
 T3	-	CSteeringGroup	4	8		00c29eb0 00c29ec0 00c29ee0 00c29f50
 T3	-	CTCInventoryBase_Retail	4	8		005bca46 005bcea4 005bcef8 005bf414
 T3	-	CTCShotDefinitionBase	4	11		006bf890 007befa0 007bf3d0 007bf460
@@ -3937,6 +3936,7 @@ T3	-	CPreAllocVectorMap	3	5	engine/CPreAllocVectorMap.h	00a31700 00a31790 00a317
 T3	-	CRedefinerList	3	2		0124a968 0124a970 0124a994
 T3	-	CRenderLayerWin32	3	4		00c4d240 00c4d440 00c4d4b0
 T3	-	CShaderRenderManager	3	5	engine/CShaderRenderManager.h	00988600 009886c0 009887b0
+T3	-	CSoftwareVoice	3	6		00c5a1f0 00c5bd00 012b5c60
 T3	-	CSoundEventSet	3	5		00c21df0 00c21e60 00c222d0
 T3	-	CSoundPlayParameters	3	9		00c1bbe0 00c1bc10 00c1bd10
 T3	-	CString	3	9	engine/CString.h	00c0ba40 00c0dab0 00c0de00

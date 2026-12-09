@@ -7981,7 +7981,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10087	land1115gb	00c59890	?CalcPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	partial	?UpdateVibrato@CCodaVoice@@
 10088	land1115gb	00c59d80	?CalcExpDelta@CSalBaseVoice@@KAMMM@Z	partial	?ExponentialDecayStep@@YAMMM@Z
 10089	land1115gb	00c59de0	?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z	partial	?OctaveRampStep@@YAMMMM@Z
-10090	land1115gb	00c5a3c0	?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z	partial	?SizeRing@CSoftwareVoice@@
+10090	land1115gb	00c5a3c0	?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z	closed	
 10091	land1115gb	00c5a480	?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	partial	?UpdateEnvelope@CCodaVoice@@
 10092	land1115gb	00c5ab50	?CalcMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	partial	?UpdateModulation@CCodaVoice@@
 10093	land1115gb	00c5acb0	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	closed	

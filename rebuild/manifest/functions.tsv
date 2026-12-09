@@ -47163,7 +47163,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5a210	Stop	CSalSwBaseVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5a250	SetPlayCursor	CSalSwBaseVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5a2a0	InitPlay	CSalSwBaseVoice	__thiscall	void	1	CMap *	1	yes	accepted									
-00c5a2e0	SetBuffer	CSoftwareVoice	unknown	undefined	0		0			discovered	gapscan							
+00c5a2e0	SetPlayBuffer	CSalSwBaseVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5a3c0	UpdatePlayBuffer	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5a480	UpdateEnvelope	CCodaVoice	unknown	undefined	0		0	yes	accepted									
 00c5a500	SetPitch	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
@@ -47191,7 +47191,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5c0b0	Pow10_00c5c0b0	_global	unknown	undefined	0		0	yes	accepted									
 00c5c130	MillibelsToAmplitude_00c5c130	_global	unknown	undefined	0		0	yes	accepted									
 00c5c1b0	Setup	CSoftwareStreamVoice	unknown	undefined	0		0			discovered	gapscan							
-00c5c290	Reset	CSoftwareStreamVoice	__thiscall	void	2	CArenaRoundDef *,CDefClassBase *	1	yes	accepted									
+00c5c290	InitPlay	CSalSw2DVoice	__thiscall	void	2	CArenaRoundDef *,CDefClassBase *	1	yes	accepted									
 00c5c2d0	SetParameters	CSoftwareStreamVoice	unknown	undefined	0		0	yes	accepted									
 00c5c360	Mesh_UpdateVertexColors	_global	unknown	undefined	0		0	yes	accepted									
 00c5c800	MixMono	CSoftwareStreamVoice	unknown	undefined	0		0	yes	accepted									
@@ -47199,7 +47199,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5c980	SpeakerToChannelIndex	_global	unknown	undefined	0		0	yes	accepted									
 00c5ca60	CalcParams	CSalSw2DVoice	unknown	undefined	0		0	yes	accepted									
 00c5cdc0	MixBlock	CSoftwareStreamVoice	unknown	undefined	0		0			discovered	gapscan							
-00c5ce00	Init	CAudioRingBuffer	__thiscall	undefined	9	CReactionMatch_SecondaryAxisCentredMRShifted *,EOpinionReactionType,EOpinion,float,float,float,float,float,float	0	yes	accepted									
+00c5ce00	Create	CSalSwBuffer	__thiscall	undefined	9	CReactionMatch_SecondaryAxisCentredMRShifted *,EOpinionReactionType,EOpinion,float,float,float,float,float,float	0	yes	accepted									
 00c5ce40	Release	CSalSwBuffer	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CGameflowAssistanceScript_Init_00c5ce40.cpp
 00c5ce60	SetSize	CSalSwBuffer	unknown	undefined	0		0	yes	accepted									
 00c5cea0	Invalidate	CSalSwBuffer	__thiscall	void	1	CV_MurderTwistScript *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CVMurderTwistScript_CVMurderTwistScriptInitb_00c5cea0.cpp

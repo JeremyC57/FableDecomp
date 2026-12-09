@@ -1,0 +1,3 @@
+address	from	to	why
+00c5c290	standin	agree_descriptive	self respelt ?InitPlay@CSalSw2DVoice@@MAEXXZ with a new one-source:gamecoda-sdk line (was the address-suffixed stand-in class CAudioDevice_00c5c290)
+00c5ce00	split_unknown	agree_descriptive	self respelt ?Create@CSalSwBuffer@@QAEXPAXIIIII@Z with a new one-source:gamecoda-sdk line; its two stand-in bindings are replaced by one line that spells the self

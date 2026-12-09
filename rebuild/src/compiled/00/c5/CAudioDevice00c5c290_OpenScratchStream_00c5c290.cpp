@@ -1,48 +1,29 @@
-// CAudioDevice_00c5c290::OpenScratchStream() -- runs the software voice base InitPlay, opens the embedded stream object at +0x1f0 on
-// the 16-byte-aligned global scratch buffer (0x80 bytes, mode 2, the device's format word at +0x5c, no callbacks)
-// and makes it the active stream (+0xd8).
-// Leaf: ?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5C290, length 55 bytes.
-// Callees: CSalSwBaseVoice::InitPlay 0x00C5A2A0 (on `this`, no arguments; the manifest's "CMap::Update" label is
-//          propagated), CAudioStream_00c5c290::Open 0x00C5CE00 (__fastcall on the member at +0x1f0, six arguments; the
-//          manifest's nine-argument CReactionMatch constructor label is propagated garbage).
-// The aligned buffer address is `(g_scratch + 15) & ~15`: VC7.1 folds the +15 into the relocation addend
-// (`mov ecx, offset g_scratch+0Fh ; and ecx,0FFFFFFF0h`); the global lives at 0x0143BFA8. The chunk's
-// CArenaRoundDef::Copy label does not fit (no def base, a 0x1f0+ byte audio object in the 0x00C5xxxx audio module).
-// Binder port (NFB22 flipb, SalSw wave step 03, R-NFB2-2 / R-NFB4-2): the first callee 0x00C5A2A0 is spelt with its GameCODA SDK 2.10 self
-// ?InitPlay@CSalSwBaseVoice@@MAEXXZ (engine/CSalSwBaseVoice.h; was a row-local stand-in method). The member is protected and virtual, so
-// the call names it through a row-local derived view whose using-declaration makes it accessible; the qualified name keeps the call
-// direct, as retail's `call 0x00C5A2A0`. The self and the other callee / global keep their landed stand-in spellings until their own
-// cut lands (this function is slot 17 of the stream voice vtable 0x012B5D70, i.e. the stream voice's own InitPlay).
+// CSalSw2DVoice::InitPlay() -- slot 17 of the 2D software voice vtable: the base InitPlay, then create the voice's frame buffer over the
+//   16-byte-aligned static frame storage (0x80 objects of 2 bytes, the buffer's channel count) and make it the mix buffer
+// Leaf: ?InitPlay@CSalSw2DVoice@@MAEXXZ
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5C290, 55 bytes, thiscall.
+// Name: GameCODA SDK 2.10 symbol (CODAApi.lib Release SalSw2DVoice.obj defines ?InitPlay@CSalSw2DVoice@@MAEXXZ, protected virtual). One
+//   source: descriptive_names basis one-source:gamecoda-sdk. Body comparison (NFB23 evidence/SDKCMP.txt): the SDK COMDAT has the same 55
+//   bytes and instruction sequence (call CSalSwBaseVoice::InitPlay, Create on m_FrameBuffer over (m_asFrameBuffer + 15) & ~15, store
+//   m_pMixBuffer); 3 instructions differ in a displacement only (nChannels +0x5C v SDK +0x54, m_FrameBuffer +0x1F0 v +0x168,
+//   m_pMixBuffer +0xD8 v +0xD0). Was the stand-in ?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ (F-NFB22-2; NFB23 run create).
+// Identity: slot 17 (+0x44) of the vtable 0x012B5D70 (its one data reference), the vtable the constructor 0x00C3F760 stores, which the
+//   landed CSalPlatform create row 0x00C3F800 binds as ??0CSalSw2DVoice@@QAE@XZ; no code reference, no binding as a target.
+// Model: `this` is engine/CSalSw2DVoice.h (opt-in FABLE_RETAIL_CSALSW2D_INITPLAY for the override and the static): m_BufferDesc +0x58,
+//   m_pMixBuffer +0xD8, m_FrameBuffer +0x1F0; the static storage is 0x0143BFA8 (was bound as ?g_audioScratch@@3PAEA by this row alone).
+// Shape: VC7.1 folds the +15 into the relocation addend (`mov ecx, offset m_asFrameBuffer+0Fh ; and ecx,0FFFFFFF0h`).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
-#include "engine/CSalSwBaseVoice.h"
-struct CSalSwBaseVoiceInitPlayView : CSalSwBaseVoice {  // row-local access to the protected base call (declares no function)
-    using CSalSwBaseVoice::InitPlay;
-};
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALSWBUFFER_CREATE
+#define FABLE_RETAIL_CSALSW2D_INITPLAY
+#include "engine/CSalSw2DVoice.h"
 
-extern unsigned char g_audioScratch[];                   // 0x0143BFA8
-
-struct CAudioStream_00c5c290 {
-    unsigned char _body[0x20];
-    void Open(unsigned char* buffer, unsigned long bufferSize, long mode, unsigned long format,
-              void* callback, void* callbackContext);    // 0x00C5CE00
-};
-
-struct CAudioDevice_00c5c290 {
-    unsigned char _pad0[0x5c];
-    unsigned long Format;                                // +0x5c
-    unsigned char _pad1[0x78];
-    CAudioStream_00c5c290* ActiveStream;                 // +0xd8
-    unsigned char _pad2[0x114];
-    CAudioStream_00c5c290 ScratchStream;                 // +0x1f0
-    void OpenScratchStream();
-};
-
-void CAudioDevice_00c5c290::OpenScratchStream()
+void CSalSw2DVoice::InitPlay()
 {
-    reinterpret_cast<CSalSwBaseVoiceInitPlayView*>(this)->CSalSwBaseVoiceInitPlayView::InitPlay();
-    ScratchStream.Open((unsigned char*)(((unsigned long)g_audioScratch + 15) & ~15u), 0x80, 2, Format, 0, 0);
-    ActiveStream = &ScratchStream;
+    CSalSwBaseVoice::InitPlay();
+    m_FrameBuffer.Create((void*)(((unsigned int)m_asFrameBuffer + 15) & ~15u), 0x80, 2, m_BufferDesc.nChannels, 0, 0);
+    m_pMixBuffer = &m_FrameBuffer;
 }

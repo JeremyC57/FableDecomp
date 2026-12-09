@@ -30,6 +30,11 @@ public: virtual ~CSalSwBuffer();
  void Validate();
  void SetSize(unsigned int ,bool );
 #endif
+#ifdef FABLE_RETAIL_CSALSWBUFFER_CREATE
+ // Retail opt-in (NFB23, row 0x00C5CE00): SDK 2.10 CODAApi.lib Release SalSwBuffer.obj public non-virtual
+ // ?Create@CSalSwBuffer@@QAEXPAXIIIII@Z (56 bytes, byte-identical to retail): buffer, objects, object size, channels, read cursor, valid.
+ void Create(void * ,unsigned int ,unsigned int ,unsigned int ,unsigned int ,unsigned int );
+#endif
 private:
 #ifdef FABLE_RETAIL_CSALSW_UPDATE_PASS30
 public:

@@ -11,21 +11,21 @@
 //   0x00C5A1D0 as ?Setup@CSoftwareVoice_00c5a1d0@@UAEJPAUCVoiceDesc_00c556e0@@@Z, CSalSwBuffer::Create 0x00C5CE00 as
 //   ?Init@CAudioRingBuffer@@QAEXPAEKKKKK@Z and l_frameBuffer 0x0143BCB0 as ?g_scratchRing_0143bcb0@@3PAEA. Their classes are
 //   declaration-only shells (no layout); every member access goes through the shared headers.
+// NFB23 run create (binder port, SalSw wave): the frame-buffer call now spells the GameCODA SDK self of 0x00C5CE00,
+//   ?Create@CSalSwBuffer@@QAEXPAXIIIII@Z (engine/CSalSwBuffer.h, opt-in FABLE_RETAIL_CSALSWBUFFER_CREATE), directly on m_FrameBuffer; the
+//   row-local CAudioRingBuffer shell is gone. The 0x00C5A1D0 and 0x0143BCB0 spellings are unchanged (their own cuts).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
 #define FABLE_RETAIL_CSALSW3D_CREATE
 #define FABLE_RETAIL_CCODA3DSOURCE_HRTFMODE
+#define FABLE_RETAIL_CSALSWBUFFER_CREATE
 #include "engine/CSalSw3DVoice.h"
 #include "engine/CCoda3DSource.h"
 
 struct CVoiceDesc_00c556e0;                             // spelling of the base create's parameter (the CCodaSource)
 struct CSoftwareVoice_00c5a1d0 {                        // spelling of CSalSwBaseVoice::Create 0x00C5A1D0
     virtual long Setup(CVoiceDesc_00c556e0* desc);
-};
-struct CAudioRingBuffer {                               // spelling of CSalSwBuffer::Create 0x00C5CE00
-    void Init(unsigned char* data, unsigned long capacity, unsigned long frameBytes, unsigned long channels,
-              unsigned long readPos, unsigned long queued);
 };
 extern unsigned char g_scratchRing_0143bcb0[];          // l_frameBuffer 0x0143BCB0
 
@@ -35,7 +35,7 @@ int CSalSw3DVoice::Create(const CCodaSource* pSource)
         reinterpret_cast<CVoiceDesc_00c556e0*>(const_cast<CCodaSource*>(pSource)));
     if (hr < 0)
         return hr;
-    reinterpret_cast<CAudioRingBuffer*>(&m_FrameBuffer)->Init(g_scratchRing_0143bcb0, 0x80, 2, 1, 0, 0);
+    m_FrameBuffer.Create(g_scratchRing_0143bcb0, 0x80, 2, 1, 0, 0);
     m_pMixBuffer = &m_FrameBuffer;
     return Initialize(pSource->Get3D()->GetHrtfMode()) ? 0 : -5;
 }

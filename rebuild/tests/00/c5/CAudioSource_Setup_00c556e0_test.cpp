@@ -7,6 +7,7 @@
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
 #define FABLE_RETAIL_CSALSW3D_CREATE
 #define FABLE_RETAIL_CCODA3DSOURCE_HRTFMODE
+#define FABLE_RETAIL_CSALSWBUFFER_CREATE
 #include "engine/CSalSw3DVoice.h"
 #include "engine/CCoda3DSource.h"
 #include <cstdio>
@@ -14,10 +15,6 @@
 // The callee spellings the row binds (declaration-only shells, as in the row).
 struct CVoiceDesc_00c556e0;
 struct CSoftwareVoice_00c5a1d0 { virtual long Setup(CVoiceDesc_00c556e0* desc); };
-struct CAudioRingBuffer {
-    void Init(unsigned char* data, unsigned long capacity, unsigned long frameBytes, unsigned long channels,
-              unsigned long readPos, unsigned long queued);
-};
 unsigned char g_scratchRing_0143bcb0[0x100];
 static long g_baseResult; static int g_baseCalls; static void* g_baseThis; static void* g_baseDesc;
 static int g_initCalls; static void* g_initThis; static unsigned long g_initArgs[5]; static unsigned char* g_initData;
@@ -25,8 +22,8 @@ static int g_initializeCalls; static bool g_initializeResult; static CHRTFMODE g
 static const void* g_mixBuffer; static const void* g_frameBuffer;
 static CHRTFMODE g_ctorMode; static bool g_is3D;
 long CSoftwareVoice_00c5a1d0::Setup(CVoiceDesc_00c556e0* desc) { ++g_baseCalls; g_baseThis = this; g_baseDesc = desc; return g_baseResult; }
-void CAudioRingBuffer::Init(unsigned char* data, unsigned long a, unsigned long b, unsigned long c, unsigned long d, unsigned long e)
-{ ++g_initCalls; g_initThis = this; g_initData = data; g_initArgs[0] = a; g_initArgs[1] = b; g_initArgs[2] = c; g_initArgs[3] = d; g_initArgs[4] = e; }
+void CSalSwBuffer::Create(void* data, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e)   // 0x00C5CE00 (NFB23 run create: the row spells the SDK self)
+{ ++g_initCalls; g_initThis = this; g_initData = (unsigned char*)data; g_initArgs[0] = a; g_initArgs[1] = b; g_initArgs[2] = c; g_initArgs[3] = d; g_initArgs[4] = e; }
 bool CSalSw3DVoice::Initialize(CHRTFMODE mode)
 { ++g_initializeCalls; g_mode = mode; g_mixBuffer = m_pMixBuffer; g_frameBuffer = &m_FrameBuffer; return g_initializeResult; }
 // The source: the shared CCoda3DSource, its out-of-line members defined here (the test is their only user).

@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00c5ce00   WARN SHARED_HEADER_AVAILABLE CCodaObjectBase (engine/CCodaObjectBase.h)
+00c5ce00   MATCH            PASS   Init
+00c556e0   WARN RELOC_NAME: ?Setup@CSoftwareVoice_00c5a1d0@@UAEJPAUCVoiceDesc_00c556e0@@@Z -> 00c5a1d0 labelled 'CVtable_012B5C60::Initialise'
+00c556e0   RELOCATION_MATCH PASS   Create
+00c5a2e0   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5a2e0   RELOCATION_MATCH PASS   SetBuffer
+00c5c290   WARN RELOC_NAME: ?Open@CAudioStream_00c5c290@@QAEXPAEKJKPAX1@Z -> 00c5ce00 labelled 'CAudioRingBuffer::Init'
+00c5c290   WARN STANDIN_LEAF ?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ (catalog CSoftwareStreamVoice::Reset; address-only name)
+00c5c290   RELOCATION_MATCH PASS   Reset
+00c5b1a0   WARN SHARED_HEADER_AVAILABLE CCodaObjectBase (engine/CCodaObjectBase.h)
+00c5b1a0   RELOCATION_MATCH PASS   CSoftwareVoice
+
+WINS: 5
+  00c5ce00 MATCH CAudioRingBuffer::?Init@CAudioRingBuffer@@QAEXPAEKKKKK@Z
+  00c556e0 RELOCATION_MATCH CSalSw3DVoice::?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z
+  00c5a2e0 RELOCATION_MATCH CSoftwareVoice::?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z
+  00c5c290 RELOCATION_MATCH CAudioDevice_00c5c290::?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ
+  00c5b1a0 RELOCATION_MATCH CSoftwareVoice::??0CSoftwareVoice@@QAE@XZ
+EXIT 0
