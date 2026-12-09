@@ -1,0 +1,4 @@
+id	address	debt
+D-NFB18-1	(wave)	the CLOSURE.tsv rows outside slotleaf: stage/README.md (bufdef+queue cut needs 12 binder ports; the vftable emitters need R-NFB4-1's opt-in, staged)
+D-NFB18-2	00c3f580 00c3f590	SDK 2.10 declares CSalSwBaseVoice::MixReverbInput / MixChannel pure; the native fork defines them empty. If a later probe shows the header should keep them pure, these two selves stay (the spelling is the same either way)
+D-R-NFB4-1	(voice includers)	two slot orders for CSalVoice stay until the wave lands (R-NFB4-1 debt): landed voice includers move to the retail order and the old branch is retired as its own unit

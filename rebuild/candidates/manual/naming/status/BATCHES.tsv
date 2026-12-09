@@ -5395,7 +5395,6 @@ T3	shared name (2 addresses)	CPersistContext_TransferableComponent	2	2	engine/CP
 T3	shared name (2 addresses)	CPersistContext_TransferableVector	2	2	engine/CPersistContext_TransferableVector.h	00614420 007b4010
 T3	shared name (2 addresses)	CRegion	2	2	engine/CRegion.h	0059ab5f 005b1546
 T3	shared name (2 addresses)	CRetailTree_erase0047c6a0	2	2		0048d6e0 0048d770
-T3	shared name (2 addresses)	CRetailTree_erase004a9cb0	2	2		004ac8a0 00519f50
 T3	shared name (2 addresses)	CRetailTree_erase004c2950	2	2		004c3f10 004c4310
 T3	shared name (2 addresses)	CRetailTree_erase004c4490	2	2		004c53b0 004c5840
 T3	shared name (2 addresses)	CRetailTree_erase00510da0	2	2		00514620 005159e0

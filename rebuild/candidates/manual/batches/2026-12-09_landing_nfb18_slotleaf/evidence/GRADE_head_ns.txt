@@ -1,0 +1,58 @@
+addr       parity           behav  name
+  WARN leaf 'sub_00c3f430' matches no symbol in 00c3f430.obj; graded the largest function
+  WARN leaf 'sub_00c3f430' matches no symbol in 00c3f430.obj; graded the largest function
+00c3f430   MATCH            PASS   sub_00c3f430
+  WARN leaf 'sub_00c3f440' matches no symbol in 00c3f440.obj; graded the largest function
+  WARN leaf 'sub_00c3f440' matches no symbol in 00c3f440.obj; graded the largest function
+00c3f440   MATCH            PASS   sub_00c3f440
+  WARN leaf 'sub_00c3f500' matches no symbol in 00c3f500.obj; graded the largest function
+  WARN leaf 'sub_00c3f500' matches no symbol in 00c3f500.obj; graded the largest function
+00c3f500   MATCH            PASS   sub_00c3f500
+  WARN leaf 'sub_00c3f550' matches no symbol in 00c3f550.obj; graded the largest function
+  WARN leaf 'sub_00c3f550' matches no symbol in 00c3f550.obj; graded the largest function
+00c3f550   MATCH            PASS   sub_00c3f550
+  WARN leaf 'sub_00c3f560' matches no symbol in 00c3f560.obj; graded the largest function
+  WARN leaf 'sub_00c3f560' matches no symbol in 00c3f560.obj; graded the largest function
+00c3f560   MATCH            PASS   sub_00c3f560
+  WARN leaf 'sub_00c3f570' matches no symbol in 00c3f570.obj; graded the largest function
+  WARN leaf 'sub_00c3f570' matches no symbol in 00c3f570.obj; graded the largest function
+00c3f570   MATCH            PASS   sub_00c3f570
+  WARN leaf 'sub_00c3f580' matches no symbol in 00c3f580.obj; graded the largest function
+  WARN leaf 'sub_00c3f580' matches no symbol in 00c3f580.obj; graded the largest function
+00c3f580   MATCH            PASS   sub_00c3f580
+  WARN leaf 'sub_00c3f590' matches no symbol in 00c3f590.obj; graded the largest function
+  WARN leaf 'sub_00c3f590' matches no symbol in 00c3f590.obj; graded the largest function
+00c3f590   MATCH            PASS   sub_00c3f590
+00c54c00   WARN STANDIN_LEAF ?StoreConstant_00c54c00@CClass_00c54c00@@QAEXJJ@Z (catalog _unattributed::StoreConstant_00c54c00; address-only name)
+00c54c00   MATCH            PASS   StoreConstant_00c54c00
+  WARN leaf 'sub_00c551a0' matches no symbol in 00c551a0.obj; graded the largest function
+  WARN leaf 'sub_00c551a0' matches no symbol in 00c551a0.obj; graded the largest function
+00c551a0   MATCH            PASS   sub_00c551a0
+  WARN leaf 'sub_00c551b0' matches no symbol in 00c551b0.obj; graded the largest function
+  WARN leaf 'sub_00c551b0' matches no symbol in 00c551b0.obj; graded the largest function
+00c551b0   MATCH            PASS   sub_00c551b0
+  WARN leaf 'sub_00c551c0' matches no symbol in 00c551c0.obj; graded the largest function
+  WARN leaf 'sub_00c551c0' matches no symbol in 00c551c0.obj; graded the largest function
+00c551c0   MATCH            PASS   sub_00c551c0
+00c59770   MATCH            PASS   CheckPosition
+00c597b0   MATCH            PASS   SetPositionC
+00c5a210   MATCH            PASS   SetPositionB
+00c5d010   MATCH            PASS   CopyFrom
+WINS: 16
+  00c3f430 MATCH _gapscan::sub_00c3f430
+  00c3f440 MATCH _gapscan::sub_00c3f440
+  00c3f500 MATCH _gapscan::sub_00c3f500
+  00c3f550 MATCH _gapscan::sub_00c3f550
+  00c3f560 MATCH _gapscan::sub_00c3f560
+  00c3f570 MATCH _gapscan::sub_00c3f570
+  00c3f580 MATCH _gapscan::sub_00c3f580
+  00c3f590 MATCH _gapscan::sub_00c3f590
+  00c54c00 MATCH _unattributed::StoreConstant_00c54c00
+  00c551a0 MATCH _gapscan::sub_00c551a0
+  00c551b0 MATCH _gapscan::sub_00c551b0
+  00c551c0 MATCH _gapscan::sub_00c551c0
+  00c59770 MATCH CCodaVoice::?CheckPosition@CCodaVoice@@UAEJ_J@Z
+  00c597b0 MATCH CCodaVoice::?SetPositionC@CCodaVoice@@UAEX_J@Z
+  00c5a210 MATCH CSoftwareVoice::?SetPositionB@CSoftwareVoice@@UAE_NKK@Z
+  00c5d010 MATCH CAudioRingBuffer::?CopyFrom@CAudioRingBuffer@@
+EXIT 0

@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00c3f430   MATCH            FAIL   IsSoftware
+00c3f440   MATCH            FAIL   Is3D
+00c3f500   MATCH            FAIL   IsSoftware
+00c3f550   MATCH            FAIL   GetPlatformObjectSize
+00c3f560   MATCH            FAIL   GetPlatformBufferLoopStart
+00c3f570   MATCH            FAIL   GetPlatformBufferEnd
+00c3f580   MATCH            FAIL   MixReverbInput
+00c3f590   MATCH            FAIL   MixChannel
+00c54c00   MATCH            PASS   StartRunOut
+00c551a0   MATCH            FAIL   Is3D
+00c551b0   MATCH            FAIL   MixChannel
+00c551c0   MATCH            FAIL   MixReverbInput
+00c59770   MATCH            PASS   Resume
+00c597b0   MATCH            PASS   ReleaseEnvelopes
+00c5a210   MATCH            PASS   Stop
+00c5d010   MATCH            PASS   MoveFrom
+
+WINS: 5
+  00c54c00 MATCH CSalSw3DVoice::?StartRunOut@CSalSw3DVoice@@UAEX_J@Z
+  00c59770 MATCH CSalBaseVoice::?Resume@CSalBaseVoice@@UAEI_J@Z
+  00c597b0 MATCH CSalBaseVoice::?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z
+  00c5a210 MATCH CSalSwBaseVoice::?Stop@CSalSwBaseVoice@@UAE_N_J@Z
+  00c5d010 MATCH CSalSwBuffer::?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z

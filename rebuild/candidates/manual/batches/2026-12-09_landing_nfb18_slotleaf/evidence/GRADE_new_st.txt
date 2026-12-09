@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00c3f430   MATCH            PASS   sub_00c3f430
+00c3f440   MATCH            PASS   sub_00c3f440
+00c3f500   MATCH            PASS   sub_00c3f500
+00c3f550   MATCH            PASS   sub_00c3f550
+00c3f560   MATCH            PASS   sub_00c3f560
+00c3f570   MATCH            PASS   sub_00c3f570
+00c3f580   MATCH            PASS   sub_00c3f580
+00c3f590   MATCH            PASS   sub_00c3f590
+00c54c00   MATCH            PASS   StoreConstant_00c54c00
+00c551a0   MATCH            PASS   sub_00c551a0
+00c551b0   MATCH            PASS   sub_00c551b0
+00c551c0   MATCH            PASS   sub_00c551c0
+00c59770   WARN STANDIN_LEAF ?Resume@CSalBaseVoice@@UAEI_J@Z (catalog CCodaVoice::CheckPosition; names another function)
+00c59770   MATCH            PASS   CheckPosition
+00c597b0   WARN STANDIN_LEAF ?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z (catalog CCodaVoice::SetPositionC; names another function)
+00c597b0   MATCH            PASS   SetPositionC
+00c5a210   WARN STANDIN_LEAF ?Stop@CSalSwBaseVoice@@UAE_N_J@Z (catalog CSoftwareVoice::SetPositionB; names another function)
+00c5a210   MATCH            PASS   SetPositionB
+00c5d010   WARN STANDIN_LEAF ?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z (catalog CAudioRingBuffer::CopyFrom; names another function)
+00c5d010   MATCH            PASS   CopyFrom
+WINS: 16
+  00c3f430 MATCH _gapscan::?IsSoftware@CSalVoice@@UBE_NXZ
+  00c3f440 MATCH _gapscan::?Is3D@CSalVoice@@UBE_NXZ
+  00c3f500 MATCH _gapscan::?IsSoftware@CSalSwBaseVoice@@UBE_NXZ
+  00c3f550 MATCH _gapscan::?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ
+  00c3f560 MATCH _gapscan::?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ
+  00c3f570 MATCH _gapscan::?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ
+  00c3f580 MATCH _gapscan::?MixReverbInput@CSalSwBaseVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
+  00c3f590 MATCH _gapscan::?MixChannel@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@II@Z
+  00c54c00 MATCH _unattributed::?StartRunOut@CSalSw3DVoice@@UAEX_J@Z
+  00c551a0 MATCH _gapscan::?Is3D@CSalSw3DVoice@@UBE_NXZ
+  00c551b0 MATCH _gapscan::?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z
+  00c551c0 MATCH _gapscan::?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
+  00c59770 MATCH CCodaVoice::?Resume@CSalBaseVoice@@UAEI_J@Z
+  00c597b0 MATCH CCodaVoice::?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z
+  00c5a210 MATCH CSoftwareVoice::?Stop@CSalSwBaseVoice@@UAE_N_J@Z
+  00c5d010 MATCH CAudioRingBuffer::?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z
+EXIT 0

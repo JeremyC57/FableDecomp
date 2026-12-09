@@ -1,44 +1,21 @@
-#include <cstdio>
-#include <cstring>
-struct CAudioRingBuffer {
-    unsigned char* m_pData;
-    unsigned int m_capacity, m_frameBytes, m_channels, m_readPos, m_writePos, m_queued;
-    void CopyChannel(unsigned int dstChannel, unsigned int srcChannel)
-    {
-        unsigned int stride = m_frameBytes * m_capacity;
-        std::memcpy(m_pData + dstChannel * stride, m_pData + srcChannel * stride, stride);
-    }
-    void ClearChannel(unsigned int channel, unsigned int frames)
-    {
-        std::memset(m_pData + (m_capacity * channel + m_writePos) * m_frameBytes, 0, m_frameBytes * frames);
-    }
-    void CopyFrom(const CAudioRingBuffer* src, unsigned int frames)
-    {
-        const unsigned char* from = src->m_pData + src->m_readPos * src->m_frameBytes;
-        unsigned char* to = m_pData + m_writePos * m_frameBytes;
-        unsigned int fromStride = src->m_capacity * m_frameBytes;
-        unsigned int toStride = m_capacity * m_frameBytes;
-        unsigned int bytes = m_frameBytes * frames;
-        for (unsigned int c = 0; c < src->m_channels; ++c) {
-            std::memcpy(to, from, bytes);
-            from += fromStride;
-            to += toStride;
-        }
-    }
-};
-static short g_a[3 * 16], g_b[2 * 8];
-static void Setup(CAudioRingBuffer& r, short* data, unsigned int cap, unsigned int ch)
-{ std::memset(&r, 0, sizeof(r)); r.m_pData = (unsigned char*)data; r.m_capacity = cap; r.m_frameBytes = 2; r.m_channels = ch; }
-int main()
-{
-    CAudioRingBuffer dst, src; Setup(dst, g_a, 16, 3); Setup(src, g_b, 8, 2);
-    for (int i = 0; i < 48; ++i) g_a[i] = 0;
-    for (int i = 0; i < 16; ++i) g_b[i] = (short)(100 + i);
-    src.m_readPos = 2; dst.m_writePos = 10;
-    dst.CopyFrom(&src, 3);                            // channels 0 and 1, frames 2..4 -> 10..12
-    int ok = g_a[10] == 102 && g_a[12] == 104 && g_a[13] == 0 && g_a[9] == 0
-          && g_a[16 + 10] == 110 && g_a[16 + 12] == 112 && g_a[32 + 10] == 0;
-    if (!ok) { std::printf("00c5d010_TEST FAIL\n"); return 1; }
-    std::printf("00c5d010_TEST PASS\n");
-    return 0;
+// Pass: 00c5d010_TEST PASS
+// Production-linked: the member comes from the row object. Buffers are raw storage laid out as engine/CSalSwBuffer.h (vptr, data, objects,
+// object size, channels, read, write, valid); the call is non-virtual.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALSWBUFFER_MOVEFROM
+#include "engine/CSalSwBuffer.h"
+#include <stdio.h>
+#include <string.h>
+static unsigned int rs[8], rd[8]; static short ds[3*16], dd[3*8];
+static int run(){
+    unsigned int i; for (i=0;i<3*16;++i) ds[i]=(short)(100+i); memset(dd,0,sizeof dd);
+    memset(rs,0,sizeof rs); rs[1]=(unsigned)(size_t)ds; rs[2]=16; rs[3]=2; rs[4]=3; rs[5]=5;
+    memset(rd,0,sizeof rd); rd[1]=(unsigned)(size_t)dd; rd[2]=8; rd[3]=2; rd[4]=3; rd[6]=2;
+    reinterpret_cast<CSalSwBuffer*>(rd)->MoveFrom(*reinterpret_cast<CSalSwBuffer*>(rs),4);
+    for (unsigned c=0;c<3;++c) for (i=0;i<8;++i){ short want=(i>=2&&i<6)?(short)(100+c*16+5+i-2):0; if (dd[c*8+i]!=want) return 0; }
+    return rs[5]==5 && rd[6]==2 && rd[7]==0;
 }
+int main(){ if(!run()){ printf("00c5d010_TEST FAIL\n"); return 1;} printf("00c5d010_TEST PASS\n"); return 0; }

@@ -1,0 +1,1 @@
+# symeq: no ??_G / ??_E gained. pk_all on every new object lists only the leaf (and, for 0x00C597B0, the pick-any NOADDR inline COMDAT ?IsReleasingEnvelopes@CSalBaseVoice@@IBE_NXZ, as HEAD's object carried its own inline getter); evidence/GATES.txt

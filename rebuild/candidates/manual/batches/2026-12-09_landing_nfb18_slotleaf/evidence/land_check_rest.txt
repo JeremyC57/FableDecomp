@@ -1,0 +1,5 @@
+OK   holds(rows): no T3 line, live lock or open claim names any of the 16 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (16)
+OK   stale: orig/ equals HEAD (32 files); head/payload.json equals a fresh payload for all 16 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 16 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)

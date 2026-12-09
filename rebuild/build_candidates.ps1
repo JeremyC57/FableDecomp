@@ -107244,14 +107244,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f430'
-        Module = '_gapscan'
+        Module = 'CSalVoice'
         Source = '00/c3/gapscan_sub00c3f430_00c3f430.cpp'
         TestSource = '00/c3/gapscan_sub00c3f430_00c3f430_test.cpp'
         PassPattern = 'PASS_00c3f430'
     }
     [pscustomobject]@{
         Address = '00c3f440'
-        Module = '_gapscan'
+        Module = 'CSalVoice'
         Source = '00/c3/gapscan_sub00c3f440_00c3f440.cpp'
         TestSource = '00/c3/gapscan_sub00c3f440_00c3f440_test.cpp'
         PassPattern = 'PASS_00c3f440'
@@ -107265,42 +107265,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f500'
-        Module = '_gapscan'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c3/gapscan_sub00c3f500_00c3f500.cpp'
         TestSource = '00/c3/gapscan_sub00c3f500_00c3f500_test.cpp'
         PassPattern = 'PASS_00c3f500'
     }
     [pscustomobject]@{
         Address = '00c3f550'
-        Module = '_gapscan'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c3/gapscan_sub00c3f550_00c3f550.cpp'
         TestSource = '00/c3/gapscan_sub00c3f550_00c3f550_test.cpp'
         PassPattern = 'PASS_00c3f550'
     }
     [pscustomobject]@{
         Address = '00c3f560'
-        Module = '_gapscan'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c3/gapscan_sub00c3f560_00c3f560.cpp'
         TestSource = '00/c3/gapscan_sub00c3f560_00c3f560_test.cpp'
         PassPattern = 'PASS_00c3f560'
     }
     [pscustomobject]@{
         Address = '00c3f570'
-        Module = '_gapscan'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c3/gapscan_sub00c3f570_00c3f570.cpp'
         TestSource = '00/c3/gapscan_sub00c3f570_00c3f570_test.cpp'
         PassPattern = 'PASS_00c3f570'
     }
     [pscustomobject]@{
         Address = '00c3f580'
-        Module = '_gapscan'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c3/gapscan_sub00c3f580_00c3f580.cpp'
         TestSource = '00/c3/gapscan_sub00c3f580_00c3f580_test.cpp'
         PassPattern = 'PASS_00c3f580'
     }
     [pscustomobject]@{
         Address = '00c3f590'
-        Module = '_gapscan'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c3/gapscan_sub00c3f590_00c3f590.cpp'
         TestSource = '00/c3/gapscan_sub00c3f590_00c3f590_test.cpp'
         PassPattern = 'PASS_00c3f590'
@@ -107370,21 +107370,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c551a0'
-        Module = '_gapscan'
+        Module = 'CSalSw3DVoice'
         Source = '00/c5/gapscan_sub00c551a0_00c551a0.cpp'
         TestSource = '00/c5/gapscan_sub00c551a0_00c551a0_test.cpp'
         PassPattern = 'PASS_00c551a0'
     }
     [pscustomobject]@{
         Address = '00c551b0'
-        Module = '_gapscan'
+        Module = 'CSalSw3DVoice'
         Source = '00/c5/gapscan_sub00c551b0_00c551b0.cpp'
         TestSource = '00/c5/gapscan_sub00c551b0_00c551b0_test.cpp'
         PassPattern = 'PASS_00c551b0'
     }
     [pscustomobject]@{
         Address = '00c551c0'
-        Module = '_gapscan'
+        Module = 'CSalSw3DVoice'
         Source = '00/c5/gapscan_sub00c551c0_00c551c0.cpp'
         TestSource = '00/c5/gapscan_sub00c551c0_00c551c0_test.cpp'
         PassPattern = 'PASS_00c551c0'
@@ -159388,7 +159388,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c54c00'
-        Module = '_unattributed'
+        Module = 'CSalSw3DVoice'
         Source = '00/c5/unattributed_StoreConstant00c54c00_00c54c00.cpp'
         TestSource = '00/c5/unattributed_StoreConstant00c54c00_00c54c00_test.cpp'
         PassPattern = '00c54c00_TEST PASS'
@@ -307854,7 +307854,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d010'
-        Module = 'CAudioRingBuffer'
+        Module = 'CSalSwBuffer'
         Source = '00/c5/CAudioRingBuffer_CopyFrom_00c5d010.cpp'
         TestSource = '00/c5/CAudioRingBuffer_CopyFrom_00c5d010_test.cpp'
         PassPattern = '00c5d010_TEST PASS'
@@ -349737,21 +349737,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c59770'
-        Module = 'CCodaVoice'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CCodaVoice_CheckPosition_00c59770.cpp'
         TestSource = '00/c5/CCodaVoice_CheckPosition_00c59770_test.cpp'
         PassPattern = '00c59770_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c597b0'
-        Module = 'CCodaVoice'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CCodaVoice_SetPositionC_00c597b0.cpp'
         TestSource = '00/c5/CCodaVoice_SetPositionC_00c597b0_test.cpp'
         PassPattern = '00c597b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5a210'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_SetPositionB_00c5a210.cpp'
         TestSource = '00/c5/CSoftwareVoice_SetPositionB_00c5a210_test.cpp'
         PassPattern = '00c5a210_TEST PASS'

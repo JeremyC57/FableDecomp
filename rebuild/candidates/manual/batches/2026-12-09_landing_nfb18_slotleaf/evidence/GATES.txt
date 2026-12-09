@@ -1,0 +1,18 @@
+relsym: 16 objects, 0 problems, 0 vftables unbound at the retail address
+00c3f430 new:  head: 
+00c3f440 new:  head: 
+00c3f500 new:  head: 
+00c3f550 new:  head: 
+00c3f560 new:  head: 
+00c3f570 new:  head: 
+00c3f580 new:  head: 
+00c3f590 new:  head: 
+00c54c00 new:  head: 
+00c551a0 new:  head: 
+00c551b0 new:  head: 
+00c551c0 new:  head: 
+00c59770 new:  head: 
+00c597b0 new:       1 NOADDR  head:       1 NOADDR 
+  GAINED 00c597b0 ?IsReleasingEnvelopes@CSalBaseVoice@@IBE_NXZ
+00c5a210 new:  head: 
+00c5d010 new:  head: 

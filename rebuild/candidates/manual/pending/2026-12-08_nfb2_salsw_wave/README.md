@@ -64,3 +64,24 @@ GetDesc alias at 0x00C3C4A0 that B already accepted).
    - Respell 0x00C73340 to the derived voice's GetBufferID once the 2D / 3D class of 0x012B8D48 is proven.
 
 Not B-blocking. B's EAXSet / EAXGet (0x00C71E10 / 0x00C71E90) do not wait on the wave (COORDINATION_LOG A->B 2026-12-08).
+
+## NFB18 (2026-12-09; files in `nfb18/`, resume point `nfb18/stage/README.md`)
+- Landed: `batches/2026-12-09_landing_nfb18_slotleaf{,b}` (16 leaf slot selves onto GameCODA SDK spellings; opt-ins
+  FABLE_RETAIL_CSALSW3D_SLOT_OVERRIDES, FABLE_RETAIL_CSALSWBUFFER_MOVEFROM).
+- R-NFB4-3 answered: 0x00C59880's self is a propagated label in no PDB set (F-NFB18-1), not a fold. It takes the SDK self
+  `?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z` with a descriptive line (staged in `nfb18/stage/DESCRIPTIVE_NAMES_STAGED.tsv`),
+  landing together with its binder 0x00C5A2E0.
+- R-NFB4-1 opt-in FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER is written and ppid-proven (54 same) on the stage overlay only
+  (`nfb18/stage/HEADERS/engine/CSalVoice.h`); no landed row uses it yet.
+- Stage: the bufdef + queue group is not closed alone (needs binder ports of 12 rows, listed in the stage README); smaller pair cuts exist
+  but would put binders on two buffer models, so the next agent does the group as one unit. Not started: step 03, the 0x00C3E4C0 probe
+  (R-NFB4-4), steps 04-06, 0x00C5ACB0, the g_OpenAL family, slot 19, the read-only regrade of B's rows.
+
+### R-NFB18-1 (coordinator, 2026-12-09): accepted as best-evidence names
+- 0x00C3F450 -> `?IsCreated@CSalBaseVoice@@UBE_NXZ` (slot 6) and 0x00C3F460 -> `?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z` (slot 3).
+- Basis: each is the same entry at that slot in all five voice vftables (and the OpenAL voice tables), and every other slot of those tables
+  matches the SDK's override pattern; the bodies differ from SDK 2.10 because the native classes are a fork (F-NFB18-2). A name that rests
+  on slot position is a layout-predictor name under the owner's best-guess rule (2026-11-25): it lands with a descriptive_names line whose
+  basis says `slot-position (SDK 2.10 fork; body differs)`, so later evidence can correct it.
+- Both rows close alone (no code reference, no binding, leaf); they may land as their own small run or with step 03, whose vftable emitters
+  spell slots 3 and 6 from the header.

@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00c3f430   MATCH            PASS   IsSoftware
+00c3f440   MATCH            PASS   Is3D
+00c3f500   MATCH            PASS   IsSoftware
+00c3f550   MATCH            PASS   GetPlatformObjectSize
+00c3f560   MATCH            PASS   GetPlatformBufferLoopStart
+00c3f570   MATCH            PASS   GetPlatformBufferEnd
+00c3f580   MATCH            PASS   MixReverbInput
+00c3f590   MATCH            PASS   MixChannel
+00c551a0   MATCH            PASS   Is3D
+00c551b0   MATCH            PASS   MixChannel
+00c551c0   MATCH            PASS   MixReverbInput
+
+WINS: 11
+  00c3f430 MATCH CSalVoice::?IsSoftware@CSalVoice@@UBE_NXZ
+  00c3f440 MATCH CSalVoice::?Is3D@CSalVoice@@UBE_NXZ
+  00c3f500 MATCH CSalSwBaseVoice::?IsSoftware@CSalSwBaseVoice@@UBE_NXZ
+  00c3f550 MATCH CSalSwBaseVoice::?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ
+  00c3f560 MATCH CSalSwBaseVoice::?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ
+  00c3f570 MATCH CSalSwBaseVoice::?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ
+  00c3f580 MATCH CSalSwBaseVoice::?MixReverbInput@CSalSwBaseVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
+  00c3f590 MATCH CSalSwBaseVoice::?MixChannel@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@II@Z
+  00c551a0 MATCH CSalSw3DVoice::?Is3D@CSalSw3DVoice@@UBE_NXZ
+  00c551b0 MATCH CSalSw3DVoice::?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z
+  00c551c0 MATCH CSalSw3DVoice::?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z

@@ -1,0 +1,33 @@
+addr       parity           behav  name
+  WARN leaf 'sub_00c3f430' matches no symbol in 00c3f430.obj; graded the largest function
+00c3f430   LEAF_MISMATCH(?Get@T@@QAE_NXZ) PASS   sub_00c3f430
+  WARN leaf 'sub_00c3f440' matches no symbol in 00c3f440.obj; graded the largest function
+00c3f440   LEAF_MISMATCH(?Get@T@@QAE_NXZ) PASS   sub_00c3f440
+  WARN leaf 'sub_00c3f500' matches no symbol in 00c3f500.obj; graded the largest function
+00c3f500   LEAF_MISMATCH(?Get@T@@QAE_NXZ) PASS   sub_00c3f500
+  WARN leaf 'sub_00c3f550' matches no symbol in 00c3f550.obj; graded the largest function
+00c3f550   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c3f550
+  WARN leaf 'sub_00c3f560' matches no symbol in 00c3f560.obj; graded the largest function
+00c3f560   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c3f560
+  WARN leaf 'sub_00c3f570' matches no symbol in 00c3f570.obj; graded the largest function
+00c3f570   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c3f570
+  WARN leaf 'sub_00c3f580' matches no symbol in 00c3f580.obj; graded the largest function
+00c3f580   LEAF_MISMATCH(?Hook@T@@QAEXHHH@Z) PASS   sub_00c3f580
+  WARN leaf 'sub_00c3f590' matches no symbol in 00c3f590.obj; graded the largest function
+00c3f590   LEAF_MISMATCH(?Hook@T@@QAEXHHH@Z) PASS   sub_00c3f590
+00c54c00   LEAF_MISMATCH(?StoreConstant_00c54c00@CClass_00c54c00@@QAEXJJ@Z) PASS   StoreConstant_00c54c00
+  WARN leaf 'sub_00c551a0' matches no symbol in 00c551a0.obj; graded the largest function
+00c551a0   LEAF_MISMATCH(?Get@T@@QAE_NXZ) PASS   sub_00c551a0
+  WARN leaf 'sub_00c551b0' matches no symbol in 00c551b0.obj; graded the largest function
+00c551b0   LEAF_MISMATCH(?Hook@T@@QAEXHHH@Z) PASS   sub_00c551b0
+  WARN leaf 'sub_00c551c0' matches no symbol in 00c551c0.obj; graded the largest function
+00c551c0   LEAF_MISMATCH(?Hook@T@@QAEXHHH@Z) PASS   sub_00c551c0
+00c59770   MATCH            PASS   CheckPosition
+00c597b0   MATCH            PASS   SetPositionC
+00c5a210   MATCH            PASS   SetPositionB
+00c5d010   LEAF_MISMATCH(?CopyFrom@CAudioRingBuffer@@QAEXPBV1@K@Z) PASS   CopyFrom
+WINS: 3
+  00c59770 MATCH CCodaVoice::?CheckPosition@CCodaVoice@@UAEJ_J@Z
+  00c597b0 MATCH CCodaVoice::?SetPositionC@CCodaVoice@@UAEX_J@Z
+  00c5a210 MATCH CSoftwareVoice::?SetPositionB@CSoftwareVoice@@UAE_NKK@Z
+EXIT 0

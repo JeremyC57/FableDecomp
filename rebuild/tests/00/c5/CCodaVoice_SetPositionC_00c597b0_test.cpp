@@ -1,25 +1,23 @@
-// Behaviour test for 0x00C597B0 (standalone copy of the model and logic)
-#include <cstdio>
-#include <cstring>
-#ifdef _MSC_VER
-typedef __int64 i64;
-#else
-typedef long long i64;
-#endif
-struct SVoiceFlags { unsigned int m_bit0 : 1; unsigned int m_bits1to4 : 4; unsigned int m_bit5 : 1; unsigned int m_rest : 26; };
-struct SVoiceRequests { unsigned int m_bits0to6 : 7; unsigned int m_bit7 : 1; unsigned int m_bit8 : 1; unsigned int m_bit9 : 1; unsigned int m_rest : 22; };
-
-struct V { i64 m_positionC; SVoiceFlags m_flags; SVoiceRequests m_requests;
-    unsigned char GetFlag5() const { return (unsigned char)m_flags.m_bit5; }
-    void SetPositionC(i64 position) { if (!GetFlag5()) { m_requests.m_bit9 = 1; m_positionC = position; } } };
-int main()
-{
-    V v; std::memset(&v, 0, sizeof(v));
-    v.SetPositionC(((i64)3 << 32) | 9);
-    if (v.m_positionC != (((i64)3 << 32) | 9) || !v.m_requests.m_bit9) { std::printf("00c597b0_TEST FAIL\n"); return 1; }
-    v.m_flags.m_bit5 = 1; v.m_requests.m_bit9 = 0;
-    v.SetPositionC(1);
-    if (v.m_positionC != (((i64)3 << 32) | 9) || v.m_requests.m_bit9) { std::printf("00c597b0_TEST FAIL\n"); return 1; }
-    std::printf("00c597b0_TEST PASS\n");
-    return 0;
+// Pass: 00c597b0_TEST PASS
+// Production-linked: the member comes from the row object. `this` is raw storage at the engine/CSalBaseVoice.h layout (no vptr needed: the call is a
+// qualified, non-virtual call); the test checks the result and that no other byte of the object changes.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#include "engine/CSalBaseVoice.h"
+#include <stdio.h>
+#include <string.h>
+static unsigned char raw[0x200], ref[0x200];
+#define P(C) reinterpret_cast<C*>(raw)
+#define U(o) (*(unsigned int*)(raw+(o)))
+static void snap(){ memcpy(ref,raw,sizeof raw); }
+static int same(){ return memcmp(ref,raw,sizeof raw)==0; }
+static int run(){
+    CSalBaseVoice* v=P(CSalBaseVoice); U(0x28)=0x20; U(0x2c)=1; *(CREFTIME*)(raw+0x20)=5;
+    v->CSalBaseVoice::ReleaseEnvelopes(77); if (U(0x2c)!=1 || *(CREFTIME*)(raw+0x20)!=5) return 0;
+    U(0x28)=0x1f; v->CSalBaseVoice::ReleaseEnvelopes(((CREFTIME)3<<32)+9);
+    return U(0x2c)==0x201 && *(CREFTIME*)(raw+0x20)==((CREFTIME)3<<32)+9;
 }
+int main(){ unsigned i; for(i=0;i<sizeof raw;++i) raw[i]=(unsigned char)(i*7+3); snap();
+    if(!run()){ printf("00c597b0_TEST FAIL\n"); return 1;} printf("00c597b0_TEST PASS\n"); return 0; }

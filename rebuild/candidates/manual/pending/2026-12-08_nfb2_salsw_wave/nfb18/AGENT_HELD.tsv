@@ -1,0 +1,4 @@
+address	name	reason	next step
+00c3f450	?Get@T@@QAE_NXZ -> ?IsCreated@CSalBaseVoice@@UBE_NXZ (slot 6)	closed alone (no code ref, no binding, leaf), but the retail body `xor al,al; ret` is not the SDK body (SalPlatform.obj ?IsCreated@CSalBaseVoice: `mov eax,[ecx+2Ch]; shr eax,1Fh; not eax; and eax,1`): the name rests on the slot position only (R-NFB4-1)	R-NFB18-1
+00c3f460	?ClearField0C@CCodaVoice@@UAEJJ@Z -> ?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z (slot 3)	as 00c3f450: retail `mov [ecx+0Ch],0; xor eax,eax; ret 4` v SDK `xor eax,eax; ret 4` (the native fork also clears m_pcBuffer)	R-NFB18-1
+(wave)	the rest of CLOSURE.tsv	not closed in this context: stage/README.md is the resume point	next agent

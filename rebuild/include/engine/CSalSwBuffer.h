@@ -19,6 +19,11 @@ public: virtual ~CSalSwBuffer();
  // CODAApiDbg SalSwBaseVoice.obj out-of-line copy calls IsCreated, then tests m_nValid (+0x1c) == 0.
  bool IsEmpty() const { return IsCreated() && m_nValid == 0; }
 #endif
+#ifdef FABLE_RETAIL_CSALSWBUFFER_MOVEFROM
+ // Retail opt-in (NFB18, row 0x00C5D010): SDK 2.10 CODAApi.lib Release SalSwBuffer.obj public non-virtual
+ // ?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z (141 bytes, byte-identical to retail 0x00C5D010).
+ void MoveFrom(CSalSwBuffer &,unsigned int );
+#endif
 private:
 #ifdef FABLE_RETAIL_CSALSW_UPDATE_PASS30
 public:

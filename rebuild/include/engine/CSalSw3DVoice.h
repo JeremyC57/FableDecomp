@@ -24,6 +24,20 @@ private:
  bool Initialize(CHRTFMODE);
  CSalRender* CreateRenderer(CHRTFMODE);
 #endif
+#ifdef FABLE_RETAIL_CSALSW3D_SLOT_OVERRIDES
+ // Retail opt-in (H-NFB4-2, NFB18; needs PASS23): the SDK 2.10 CODAApi.lib SalSw3DVoice.obj overrides that fill retail vftable 0x012B8AE0
+ // (slots 5 / 22 / 24-27: 0x00C551A0 Is3D, 0x00C551D0 InitParams, 0x00C54F30 Mix, 0x00C551C0 MixReverbInput, 0x00C551B0 MixChannel,
+ // 0x00C54C00 StartRunOut). Each overrides a CSalVoice / CSalSwBaseVoice virtual, so the slot order is unchanged. Access as the SDK
+ // symbols: ?Is3D@CSalSw3DVoice@@UBE_NXZ, ?Mix / ?MixReverbInput / ?MixChannel / ?StartRunOut@CSalSw3DVoice@@UAE..., ?InitParams@CSalSw3DVoice@@MAE...
+public:
+ virtual bool Is3D() const;
+ virtual void Mix(CSalSwBuffer &,unsigned int ,bool );
+ virtual void MixReverbInput(CSalReverb *,CSalSwBuffer &,unsigned int );
+ virtual void MixChannel(CSalSwBuffer &,unsigned int ,unsigned int );
+ virtual void StartRunOut(CREFTIME );
+protected:
+ virtual unsigned int InitParams(const CCodaSource *,const CODASOURCE &);
+#endif
 private:
  // SDK names and native ctor00c555e0: frame1f0, render220, filters224/230.
  CSalSwBuffer m_FrameBuffer;

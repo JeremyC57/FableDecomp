@@ -1,0 +1,19 @@
+# R-NFB4-3 fact check, 0x00C59880 (agent NFB18, 2026-12-09, FABLE_ROOT wt_BEH69 at ba0073c239)
+retail bytes 0x00C59880 (10): 8b 44 24 04 / 89 41 0c / c2 08 00   mov eax,[esp+4]; mov [ecx+0Ch],eax; ret 8   (two stack args, store +0xC)
+SDK 2.10 CODAApi.lib Release SalBaseVoice.obj ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z: identical 10 bytes (llvm-objdump -d), store into m_pcBuffer (+0xC)
+retail references of 0x00C59880 (tools/xrefs.py, whole image, abs dwords + E8/E9 rel32): 5
+  call .text 0x00C5A3B1 (inside 0x00C5A2E0 = SDK ?SetBuffer@CSalSwBaseVoice: the SDK body calls CSalBaseVoice::SetPlayBuffer)
+  .rdata 0x012B5C58 (0x012B5C10 CSalBaseVoice slot 18), 0x012B8D10 / 0x012B8D90 / 0x012BEE88 (OpenAL voice vftables, slot 18, inherited)
+  no non-Sal reference.
+landed self ?AddExclusiveObserver@CObservable@@QAEXJJ@Z: in NONE of the three PDB name sets (egor_pdb_names / fablewin_pdb_names / egod_carved_names:
+  grep 'AddExclusiveObserver@CObservable@@' -> 0 lines). The only PDB name is ?AddExclusiveObserver@CObservable@NUISystem@@UAEXPAVCObserver@2@@Z
+  (Ego_r 0x005D5D20 / FableWin 0x0225B9C0): a different class scope (NUISystem), virtual, ONE pointer arg.
+the real NUISystem::CObservable::AddExclusiveObserver in retail is 0x0055C930 (vftable refs 0x01230050 / 0x01230140; landed
+  NUISystemCObservable_AddExclusiveObserver_0055c930.cpp): bytes 8b 44 24 04 / 89 41 08 / c2 04 00 (store +8, ret 4) != 0x00C59880. Not identical code,
+  so no ICF fold can put it at 0x00C59880.
+manifest 0x00C59880: name vfunc_18, module CVtable_012b5c10, prototype (CObservable *,CObserver *) = the AddExclusiveObserver prototype propagated by
+  Ghidra across ~45 tiny setter bodies; the landed row header says "Tiny-body shape `SetDword` synthesised ... the class comes from the vtable-slot/manifest
+  label". label_trust.py CObservable -> "0 trusted landed rows for CObservable".
+ANSWER: the PDB-set premise of R-NFB4-3 does not hold; the self is a propagated label. Ruling branch 2: the self becomes the SDK spelling
+  ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z with a descriptive_names line (one-source:gamecoda-sdk). No fold_list line.
+  The binder 0x00C5A2E0 (reloc_bindings ?SetBuffer@CCodaVoice@@UAEXPAVCSoundBuffer@@_N@Z 00c59880 00c5a2e0) must move in the same cut (R-NFB4-2).

@@ -1,0 +1,99 @@
+address	role	self today	target	change	code refs (kind:site>owner)	rdata refs	witness bindings (spelling<-witness)	B marks
+00c5ce00	buffer definer	?Init@CAudioRingBuffer@@QAEXPAEKKKKK@Z	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	yes	call:00c5570d>00c556e0 call:00c5a3a0>00c5a2e0 call:00c5b214>00c5b1a0 call:00c5b230>00c5b1a0 call:00c5c2b9>00c5c290	-	?Open@CAudioStream_00c5c290@@QAEXPAEKJKPAX1@Z<-00c5c290 ?Init@CAudioRingBuffer@@QAEXPAEKKKKK@Z<-00c556e0	-
+00c5ce40	buffer definer	?Release@CSalSwBuffer@@QAEXXZ	?Release@CSalSwBuffer@@QAEXXZ	no	call:00c54bd9>00c54bd0 call:00c54c4c>00c54c10 call:00c5a1f9>00c5a1f0 call:00c5b356>00c5b300 call:00c5b422>00c5b300 call:00c5ca92>00c5ca60	-	?Release@CSalSwBuffer@@QAEXXZ<-00c54c10	-
+00c5ce60	buffer definer	?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z	?SetSize@CSalSwBuffer@@QAEXI_N@Z	yes	call:00c5a413>00c5a3c0 call:00c5a45c>00c5a3c0 call:00c5a470>00c5a3c0	-	?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z<-00c5a3c0	-
+00c5cea0	buffer definer	?Flush@CAudioRingBuffer@@QAEXXZ	?Invalidate@CSalSwBuffer@@QAEXXZ	yes	call:00c5a2c1>00c5a2a0 jmp:00c5a2cc>00c5a2a0 call:00c5b778>00c5b480	-	?Flush@CAudioRingBuffer@@QAEXXZ<-00c5a2a0	-
+00c5ceb0	buffer definer	?Reset@CAudioRingBuffer@@QAEXXZ	?Validate@CSalSwBuffer@@QAEXXZ	yes	call:00c5a270>00c5a250	-	?Reset@CAudioRingBuffer@@QAEXXZ<-00c5a250	-
+00c5cf00	buffer definer	?CommitWrite@CAudioRingBuffer@@QAEXK@Z	?Add@CSalSwBuffer@@QAEXI@Z	yes	call:00c5a689>00c5a5b0 call:00c5afa8>00c5af50 call:00c5b611>00c5b480 call:00c5b669>00c5b480 call:00c5b7ac>00c5b480	-	?CommitWrite@CAudioRingBuffer@@QAEXK@Z<-00c5a5b0	-
+00c5cf20	buffer definer	?CommitRead@CAudioRingBuffer@@QAEXK@Z	?Remove@CSalSwBuffer@@QAEXI@Z	yes	call:00c5500b>00c54f30 call:00c5a280>00c5a250 call:00c5a69f>00c5a5b0 call:00c5b0dd>00c5b030 call:00c5b158>00c5b0f0 call:00c5b723>00c5b480	-	?CommitRead@CAudioRingBuffer@@QAEXK@Z<-00c5b030	-
+00c5cf90	buffer definer	?CopyChannel@CSalSwBuffer@@QAEXII@Z	?CopyChannel@CSalSwBuffer@@QAEXII@Z	no	call:00c5bb3d>00c5b7c0	-	?CopyChannel@CSalSwBuffer@@QAEXII@Z<-00c5b7c0	00c5b7c0
+00c5cfd0	buffer definer	?ClearChannel@CAudioRingBuffer@@QAEXKK@Z	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	yes	call:00c5b654>00c5b480	-	?ClearChannel@CAudioRingBuffer@@QAEXKK@Z<-00c5b480	-
+00c5d010	buffer definer	?CopyFrom@CAudioRingBuffer@@QAEXPBV1@K@Z	?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z	yes	-	-	-	-
+00c5d0a0	buffer definer	??0CAudioRingBuffer@@QAE@XZ	??0CSalSwBuffer@@QAE@XZ	yes	call:00c3f796>00c3f760 call:00c55616>00c555e0 call:00c5b1d8>00c5b1a0 call:01224be5>01224be0 call:01224c05>01224c00	-	??0CStatic_00c5d0a0@@QAE@XZ<-01224be0 ??0CAudioRingBuffer@@QAE@XZ<-00c3f760	-
+00c5d0c0	buffer definer	?VecDel@T@@QAEPAXI@Z	??_GCSalSwBuffer@@UAEPAXI@Z	yes	-	012b8fc4	-	-
+00c3e4c0	folded dtor	??1T@@QAE@XZ	??1CSalSwBuffer@@UAE@XZ	yes	call:00c5d0c3>00c5d0c0 jmp:01215211>01215208 jmp:01216171>01216168 jmp:01216201>012161f8 jmp:01216301>012162f8 jmp:0122ae45>0122ae40 jmp:0122ae55>0122ae50	-	-	-
+00c44320	queue definer	?DequeueNext@CircularQueue@@QAEKXZ	?Advance@CCodaBufferQueue@@QAEIXZ	yes	call:00c5b3b6>00c5b300 call:00c731a2>00c73050	-	?DequeueNext@CircularQueue@@QAEKXZ<-00c5b300	-
+00c35d10	queue definer	?GetCurrentEntry@CEntryTable_00c35d10@@QBEPAUCEntry_00c35d10@@XZ	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ	yes	call:00c5b40a>00c5b300	-	?GetCurrentEntry@CircularQueue@@QBEPAVCSoundBuffer@@XZ<-00c5b300	-
+00c432f0	source definer	?ReportQueueInfo@CAudioObject@@QAEXXZ	?QueueCallback@CCodaSource@@QAEXXZ	yes	call:00c43b03>00c43a10 call:00c5b3bd>00c5b300 call:00c731a9>00c73050	-	?ReportQueueInfo@CAudioObject@@QAEXXZ<-00c43a10	-
+00c5b030	voice definer	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	yes	call:00c5b6bf>00c5b480	-	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z<-00c5b480	-
+0143bf68	static	-	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	yes	abs:00c5a2c7>00c5a2a0 abs:00c5afa4>00c5af50 abs:00c5b22c>00c5b1a0 abs:00c5b6b9>00c5b480 abs:00c5b7a2>00c5b480 abs:00c5bb39>00c5b7c0 abs:00c5bbb2>00c5b7c0 abs:01224c01>01224c00 abs:0122ae51>0122ae50	-	?g_mixRing@@3VCAudioRingBuffer@@A<-00c5af50 ?g_CStatic_00c5d0a0_0143bf68@@3UCStatic_00c5d0a0@@A<-01224c00	00c5b7c0
+0143bf88	static	-	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	yes	abs:00c5a2ab>00c5a2a0 abs:00c5a685>00c5a5b0 abs:00c5b210>00c5b1a0 abs:00c5b60d>00c5b480 abs:00c5b650>00c5b480 abs:00c5b665>00c5b480 abs:00c5b6b4>00c5b480 abs:00c5b71f>00c5b480 abs:00c5b774>00c5b480 abs:01224be1>01224be0 abs:0122ae41>0122ae40	-	?g_CStatic_00c5d0a0_0143bf88@@3UCStatic_00c5d0a0@@A<-01224be0 ?g_monoRing@@3VCAudioRingBuffer@@A<-00c5a5b0	-
+0143c5c0	static	-	?m_asProcessBuffer@CSalSwBaseVoice@@0PAFA	yes	abs:00c5b227>00c5b1a0	-	?g_mixRingData@@3PAEA<-00c5b1a0	-
+0143cbc0	static	-	?m_asFormatBuffer@CSalSwBaseVoice@@0PAFA	yes	abs:00c5b20b>00c5b1a0	-	?g_monoRingData@@3PAEA<-00c5b1a0	-
+00c5a2a0	forced flip (static user)	?Reset@CSoftwareVoice@@UAEXXZ	?InitPlay@CSalSwBaseVoice@@MAEXXZ	yes	call:00c5c294>00c5c290	012b5ca4 012b5d14 012b8b24	?Prepare@CAudioDevice_00c5c290@@QAEXXZ<-00c5c290	-
+00c5a5b0	forced flip (static user)	?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z	yes	-	012b5cbc 012b5d2c 012b5dcc 012b8b3c	-	-
+00c5b1a0	forced flip (static user)	??0CSoftwareVoice@@QAE@XZ	??0CSalSwBaseVoice@@QAE@XZ	yes	call:00c3f603>00c3f600 call:00c3f77d>00c3f760 call:00c555fd>00c555e0	-	??0CSoftwareVoice@@QAE@XZ<-00c3f600	-
+012162f0	funclet	??0CSoftwareVoice@@QAE@XZ	-	?	-	013708f4	-	-
+012162f8	funclet	??0CSoftwareVoice@@QAE@XZ	-	?	-	013708fc	-	-
+00c3f3d0	base dtor	??1CVtable_012B5C10@@UAE@XZ	??1CSalBaseVoice@@UAE@XZ	yes	call:00c3f473>00c3f470 call:00c3f4e0>00c3f490 jmp:00c564b0>00c564b0 jmp:00c56850>00c56850 jmp:00c568e0>00c568e0 jmp:01215203>01215200 jmp:012162f3>012162f0	-	??1CVtable_012B5C10@@UAE@XZ<-00c3f490	-
+00c59ba0	base ctor	??0CCodaVoice@@QAE@XZ	??0CSalBaseVoice@@QAE@XZ	yes	call:00c5b1bf>00c5b1a0 call:00c72603>00c72600	-	??0C3DAnimationBlendState@@QAE@XZ<-00c72600 ??0CCodaVoice@@QAE@XZ<-00c72600	-
+00c6b9a0	filter ctor	??0CStateVariableFilter@@QAE@XZ	??0CSalSwFilter@@QAE@XZ	yes	call:00c5b1f2>00c5b1a0	-	??0CStateVariableFilter@@QAE@XZ<-00c5b1a0	-
+00c3f600	ctor caller	??0C3DAnimationUtil@@QAE@XZ	-	?	-	-	-	-
+01224c00	static init	_$E1	-	?	-	01374984	-	-
+01224be0	static init	_$E1	-	?	-	01374980	-	-
+0122ae50	atexit thunk	?GlobalMethodTailThunk_0122ae50@@YIXXZ	-	?	abs:01224c0b>01224c00	-	-	-
+0122ae40	atexit thunk	?GlobalMethodTailThunk_0122ae40@@YIXXZ	-	?	abs:01224beb>01224be0	-	-	-
+00c5a250	public user	?SeekBytes@CSoftwareVoice@@UAEXK@Z	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	yes	-	012b5c98 012b5d08 012b5da8 012b8b18	-	-
+00c5b0f0	public user	?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z	?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z	yes	-	012b5cc0 012b5d30 012b5dd0	-	-
+00c54f30	public user	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	yes	-	012b8b40	-	-
+00c3f760	ctor-0x00C5D0A0 user	??0CAIStateGroupBase@@QAE@XZ	??0CSalSw2DVoice@@QAE@XZ	yes	abs:00c3f85c>00c3f800 call:00c3f9a4>00c3f970	-	??0CAIStateGroupBase_00c3f970@@QAE@XZ<-00c3f970 ??0CSalSw2DVoice@@QAE@XZ<-00c3f800	-
+00c555e0	ctor-0x00C5D0A0 user	??0CLandscapeBackgroundTreeNode_00c555e0@@QAE@XZ	??0CSalSw3DVoice@@QAE@XZ	yes	abs:00c3f909>00c3f800 call:00c3ebe4>00c3ebb0	-	??0CObject_00c3ebb0_00c3ebb0@@QAE@XZ<-00c3ebb0 ??0CSalSw3DVoice@@QAE@XZ<-00c3f800	-
+00c556e0	Create user	?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z	?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z	no	-	012b8ae4	-	-
+00c5c290	Create user	?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ	?InitPlay@CSalSw2DVoice@@MAEXXZ	yes	-	012b5db4	-	-
+00c5a2e0	Create user	?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z	?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z	yes	-	012b5ca8 012b5d18 012b5db8 012b8b28	-	-
+00c43a10	QueueCallback user	?Update@CAudioObject@@QAEX_J@Z	?Process@CCodaSource@@QAEX_J@Z	yes	call:00c3d56d>00c3d470 call:00c3d59e>00c3d470	-	?Process@CCodaSource@@QAEX_J@Z<-00c3d470	-
+00c73050	Advance / QueueCallback user	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z	yes	-	012b8cec 012b8d6c 012bee64	-	-
+00c5af50	voice row	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	no	call:00c5ba37>00c5b7c0 call:00c5ba50>00c5b7c0	-	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z<-00c5b7c0	00c5b7c0
+00c5b300	voice row	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z	no	call:00c5ba05>00c5b7c0 call:00c5bc32>00c5b7c0	-	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z<-00c5b7c0	00c5b7c0
+00c5b480	voice row	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	no	call:00c5b9f7>00c5b7c0	-	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z<-00c5b7c0	00c5b7c0
+00c5b7c0	B's row (not touched)	?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	no	-	012b5c84 012b5cf4 012b5d94 012b8b04	-	-
+00c44270	queue callee (Advance port)	?DequeueItem@CircularQueue@@QAE_NK@Z	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	yes	call:00c35a6c>00c35a10 call:00c44331>00c44320	-	?DequeueItem@CircularQueue@@QAE_NK@Z<-00c44320	-
+00c59860	base InitPlay (InitPlay port)	?Reset@CCodaVoice@@UAEXXZ	?InitPlay@CSalBaseVoice@@MAEXXZ	yes	call:00c5a2a3>00c5a2a0	012b5c54 012b8d0c 012b8d8c 012bee84	?Reset@CCodaVoice@@UAEXXZ<-00c5a2a0	-
+00c3f470	vtable slot 0 (012b5c10)	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_ECSalBaseVoice@@UAEPAXI@Z	yes	-	012b5c10	-	-
+00c596e0	vtable slot 1 (012b5c10)	?Initialise@CVtable_012B5C10@@UAEJPAVCAudioObject@@@Z	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	yes	jmp:00c5a1e8>00c5a1d0 call:00c72938>00c72930	012b5c14	?Initialise@CVtable_012B5C10@@UAEJPAVCAudioObject@@@Z<-00c5a1d0	-
+00c59710	vtable slot 2 (012b5c10)	?Stop@CCodaVoice@@UAEXXZ	?Release@CSalBaseVoice@@UAEXXZ	yes	call:00c3f407>00c3f3d0 jmp:00c5a208>00c5a1f0	012b5c18	?Stop@CVtable_012B5C10@@UAEXXZ<-00c3f3d0 ?Stop@CCodaVoice@@UAEXXZ<-00c5a1f0	-
+00c3f460	vtable slot 3 (all five voice vftables)	?ClearField0C@CCodaVoice@@UAEJJ@Z	?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	yes	-	012b5c1c 012b5c6c 012b5cdc 012b5d7c 012b8aec	-	-
+00c3f430	vtable slot 4 (012b5c10)	?Get@T@@QAE_NXZ	?IsSoftware@CSalVoice@@UBE_NXZ	yes	-	012b5c20 012b8cd8 012b8d58 012b8f88 012bee50	-	-
+00c3f440	vtable slot 5 (4 voice vftables)	?Get@T@@QAE_NXZ	?Is3D@CSalVoice@@UBE_NXZ	yes	-	012b5c24 012b5c74 012b5ce4 012b5d84 012b8d5c 012b8f8c 012bee54	-	-
+00c3f450	vtable slot 6 (all five)	?Get@T@@QAE_NXZ	?IsCreated@CSalBaseVoice@@UBE_NXZ	yes	-	012b5c28 012b5c78 012b5ce8 012b5d88 012b8af8 012b8ce0 012b8d60 012b8f90 012bee58	-	-
+00c59720	vtable slot 7 (all five)	?Play@CCodaVoice@@UAEJPAVCAudioObject@@@Z	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z	yes	-	012b5c2c 012b5c7c 012b5cec 012b5d8c 012b8afc 012b8ce4 012b8d64 012bee5c	-	-
+00c59770	vtable slot 10 (all five)	?CheckPosition@CCodaVoice@@UAEJ_J@Z	?Resume@CSalBaseVoice@@UAEI_J@Z	yes	-	012b5c38 012b5c88 012b5cf8 012b5d98 012b8b08 012b8cf0 012b8d70 012bee68	-	-
+00c597b0	vtable slot 12 (all five)	?SetPositionC@CCodaVoice@@UAEX_J@Z	?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z	yes	-	012b5c40 012b5c90 012b5d00 012b5da0 012b8b10 012b8cf8 012b8d78 012bee70	-	-
+00c59820	vtable slot 16 (all five)	?GetEAXProperty@CCodaVoice@@UAEJPBXKPAXK@Z	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	yes	-	012b5c50 012b5ca0 012b5d10 012b5db0 012b8b20	-	-
+00c59880	vtable slot 18 (012b5c10)	?AddExclusiveObserver@CObservable@@QAEXJJ@Z	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	yes	call:00c5a3b1>00c5a2e0	012b5c58 012b8d10 012b8d90 012bee88	?SetBuffer@CCodaVoice@@UAEXPAVCSoundBuffer@@_N@Z<-00c5a2e0	-
+012151e0	funclet of 00c3f3d0	??1CVtable_012B5C10@@UAE@XZ	-	?	-	0136f3f0	-	-
+00c3f490	dtor (012b5c60 emitter)	??1CVtable_012b5c60@@UAE@XZ	??1CSalSwBaseVoice@@UAE@XZ	yes	call:00c3f5a3>00c3f5a0 jmp:00c3f620>00c3f620 jmp:00c3f63a>00c3f630 call:00c5517f>00c55130	-	??1CTreeNodeBase_00c55130@@QAE@XZ<-00c55130	-
+01215200	funclet of 00c3f490	??1CVtable_012b5c60@@UAE@XZ	-	?	-	0136f414	-	-
+01215208	funclet of 00c3f490	??1CVtable_012b5c60@@UAE@XZ	-	?	-	0136f41c	-	-
+00c3f5a0	vtable slot 0 (012b5c60)	?VecDel@T@@QAEPAXI@Z	??_ECSalSwBaseVoice@@UAEPAXI@Z	yes	-	012b5c60	-	-
+00c5a1d0	vtable slot 1 (012b5c60)	?Initialise@CVtable_012B5C60@@UAEJPAVCAudioObject@@@Z	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	yes	call:00c556e9>00c556e0 call:00c5c1b8>00c5c1b0	012b5c64 012b5cd4	?Setup@CSoftwareVoice_00c5a1d0@@UAEJPAUCVoiceDesc_00c556e0@@@Z<-00c556e0	-
+00c5a1f0	vtable slot 2 (012b5c60)	?Stop@CSoftwareVoice@@UAEXXZ	?Release@CSalSwBaseVoice@@UAEXXZ	yes	call:00c3f4c7>00c3f490	012b5c68 012b5cd8 012b5d78 012b8ae8	?Stop@CVtable_012b5c60@@UAEXXZ<-00c3f490	-
+00c3f500	vtable slot 4 (4 vftables)	?Get@T@@QAE_NXZ	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ	yes	-	012b5c70 012b5ce0 012b5d80 012b8af0	-	-
+00c5b250	vtable slot 8	?StartSound@CSoftwareVoice@@UAEJPAVCAudioObject@@_J@Z	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	yes	-	012b5c80 012b5cf0 012b5d90 012b8b00	-	-
+00c5a210	vtable slot 11	?SetPositionB@CSoftwareVoice@@UAE_NKK@Z	?Stop@CSalSwBaseVoice@@UAE_N_J@Z	yes	-	012b5c8c 012b5cfc 012b5d9c 012b8b0c	-	-
+00c3f510	vtable slot 13	?GetDataSize@CVtable_012b5c60@@QAEJXZ	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ	yes	-	012b5c94 012b5d04 012b5da4 012b8b14	-	-
+00c3f550	vtable slot 19	?Get@T@@QAEHXZ	?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ	yes	-	012b5cac 012b5d1c 012b5dbc 012b8b2c	-	-
+00c3f560	vtable slot 20	?Get@T@@QAEHXZ	?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ	yes	-	012b5cb0 012b5d20 012b5dc0 012b8b30	-	-
+00c3f570	vtable slot 21	?Get@T@@QAEHXZ	?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ	yes	-	012b5cb4 012b5d24 012b5dc4 012b8b34	-	-
+00c5bd00	vtable slot 22	?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	yes	call:00c551e9>00c551d0 call:00c5c2fa>00c5c2d0	012b5cb8 012b5d28	?Configure@CAudioSource@@QAEKPAUCSoundDesc@@PAUCPlayParams@@@Z<-00c551d0 ?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z<-00c5c2d0	-
+00c3f580	vtable slot 25	?Hook@T@@QAEXHHH@Z	?MixReverbInput@CSalSwBaseVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	yes	-	012b5cc4 012b5d34	-	-
+00c3f590	vtable slot 26	?Hook@T@@QAEXHHH@Z	?MixChannel@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@II@Z	yes	-	012b5cc8 012b5d38	-	-
+00c5a6b0	vtable slot 27	?StoreConstant_00c5a6b0@CClass_00c5a6b0@@QAEXJJ@Z	?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z	yes	-	012b5ccc 012b5d3c 012b5ddc	-	-
+00c3f640	vtable slot 0 (012b5cd0)	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_ECSalSwVoice@@UAEPAXI@Z	yes	-	012b5cd0	-	-
+00c3f6b0	vtable slot 0 (012b5d70)	??_ECUnprovenObject_00c3f6b0@@UAEPAXI@Z	??_ECSalSw2DVoice@@UAEPAXI@Z	yes	-	012b5d70	-	-
+00c5c1b0	vtable slot 1 (012b5d70)	?Setup@CSoftwareStreamVoice@@UAEJPAUCVoiceDesc_00c556e0@@@Z	?Create@CSalSw2DVoice@@UAEHPBVCCodaSource@@@Z	yes	-	012b5d74	-	-
+00c5c2d0	vtable slot 22 (012b5d70)	?SetParameters@CSoftwareStreamVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	yes	-	012b5dc8	-	-
+00c5cdc0	vtable slot 25 (012b5d70)	?MixBlock@CSoftwareStreamVoice@@UAEXPAVCSoftwareMixer@@PAVCAudioRingBuffer@@K@Z	?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	yes	-	012b5dd4	-	-
+00c5ca00	vtable slot 26 (012b5d70)	-	?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z	yes	-	012b5dd8	-	-
+00c3f0b0	vtable slot 0 (012b8ae0)	??_ECUnprovenObject_00c3f0b0@@UAEPAXI@Z	??_ECSalSw3DVoice@@UAEPAXI@Z	yes	-	012b8ae0	-	-
+00c551a0	vtable slot 5 (012b8ae0)	?Get@T@@QAE_NXZ	?Is3D@CSalSw3DVoice@@UBE_NXZ	yes	-	012b8af4	-	-
+00c551d0	vtable slot 22 (012b8ae0)	?Start@CAudioSource@@QAEKPAUCSoundDesc@@PAUCPlayParams@@@Z	?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	yes	-	012b8b38	-	-
+00c551c0	vtable slot 25 (012b8ae0)	?Hook@T@@QAEXHHH@Z	?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	yes	-	012b8b44	-	-
+00c551b0	vtable slot 26 (012b8ae0)	?Hook@T@@QAEXHHH@Z	?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z	yes	-	012b8b48	-	-
+00c54c00	vtable slot 27 (012b8ae0)	?StoreConstant_00c54c00@CClass_00c54c00@@QAEXJJ@Z	?StartRunOut@CSalSw3DVoice@@UAEX_J@Z	yes	-	012b8b4c	-	-
+00c55130	3D dtor (012b8ae0 emitter)	??1CLandscapeBackgroundTreeNode@@QAE@XZ	??1CSalSw3DVoice@@UAE@XZ	yes	abs:00c3f0c2>00c3f0b0 abs:00c3f904>00c3f800 call:00c3f0ed>00c3f0b0 call:00c55663>00c55660	-	??1CUnprovenObject_00c3f0b0@@UAE@XZ<-00c3f0b0 ??1CSalSw3DVoice@@UAE@XZ<-00c3f800	-
+01216160	funclet of 00c55130	??1CLandscapeBackgroundTreeNode@@QAE@XZ	-	?	-	0137073c	-	-
+01216168	funclet of 00c55130	??1CLandscapeBackgroundTreeNode@@QAE@XZ	-	?	-	01370744	-	-
+012161f0	funclet of 00c555e0	??0CLandscapeBackgroundTreeNode_00c555e0@@QAE@XZ	-	?	-	013707c4	-	-
+012161f8	funclet of 00c555e0	??0CLandscapeBackgroundTreeNode_00c555e0@@QAE@XZ	-	?	-	013707cc	-	-
+00c72600	base-ctor caller (CSalOpenALVoice ctor, vptr 012bee40)	??0C3DAnimationUtil@@QAE@XZ	??0CSalOpenALVoice@@QAE@XZ	yes	call:00c564c3>00c564c0 call:00c56813>00c56810 call:00c56896>00c56860 call:00c56d06>00c56cd0	-	??0C3DAnimationUtil@@QAE@XZ<-00c564c0 ??0CBase_00c56860@@QAE@XZ<-00c56860 ??0CBase_00c56cd0@@QAE@XZ<-00c56cd0	-

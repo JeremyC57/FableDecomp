@@ -1,0 +1,11 @@
+00c3f430	landing recheck ('MATCH', 'FAIL') symbol ?IsSoftware@CSalVoice@@UBE_NXZ
+00c3f440	landing recheck ('MATCH', 'FAIL') symbol ?Is3D@CSalVoice@@UBE_NXZ
+00c3f500	landing recheck ('MATCH', 'FAIL') symbol ?IsSoftware@CSalSwBaseVoice@@UBE_NXZ
+00c3f550	landing recheck ('MATCH', 'FAIL') symbol ?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ
+00c3f560	landing recheck ('MATCH', 'FAIL') symbol ?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ
+00c3f570	landing recheck ('MATCH', 'FAIL') symbol ?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ
+00c3f580	landing recheck ('MATCH', 'FAIL') symbol ?MixReverbInput@CSalSwBaseVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
+00c3f590	landing recheck ('MATCH', 'FAIL') symbol ?MixChannel@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@II@Z
+00c551a0	landing recheck ('MATCH', 'FAIL') symbol ?Is3D@CSalSw3DVoice@@UBE_NXZ
+00c551b0	landing recheck ('MATCH', 'FAIL') symbol ?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z
+00c551c0	landing recheck ('MATCH', 'FAIL') symbol ?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
