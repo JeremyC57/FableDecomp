@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_7CIntelligentPointerConstThing@@6B@	0123e7d8	00793d20	NF501 witness: leaf relocation of landed row 00793d20 (vftable, no_self; target split_fixable)

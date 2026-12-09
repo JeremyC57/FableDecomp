@@ -4,7 +4,7 @@
 // Callees: CAIStateGroupBase::GetWorld @ 0x008FCFC0, NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon::IsRunnable
 // (slot 0 of vtable 0x0128FFD4 = 0x00982890, called through the vtable of the local), CVectorMap<ETCInterfaceType,
 // CTCBase*>::LowerBound @ 0x004365B0 (type 8), component slot 29 (+0x74), IsBestTargetForAttack(CThing*, CThing*) @ 0x00864840
-// (__fastcall), CIntelligentPointer<const CThing>::CIntelligentPointer(const CThing*) @ 0x00668B60 (emitted out of line in
+// (__fastcall), CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer(CThingCreatureBase*) @ 0x00668B60 (emitted out of line in
 // this TU), CBaseIntelligentPointer GetPItem/SetPItem/dtor @ 0x00A01B50/0x00A01B90/0x00A01C10, IsAbleToFire @ 0x0091EA70.
 // Shape: the 12-byte module local {vptr, world, creature}; the creature is read before the GetPWorld call (arguments
 // right to left) and the member stores precede the vtable store (novtable base ctor). The module is a temporary (a named local
@@ -16,6 +16,10 @@
 //   private IsAbleToFire const and PTargetThing a CIntelligentPointer<CThingCreatureBase> +0x14) over CAIStateGroupBase.h (GetWorld from
 //   FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD); Ego_r.pdb / FableWin.pdb ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ.
 //   The row-local CThing / module / attack-target / pointer models stay (shape-critical, NF557-3). Second check (NF542-2): the Ego_r twin 0x00942440 calls GetWorld, the module virtual, LowerBound, the attack-target virtual, IsBestTargetForAttack, the pointer ctor / SetPItem / GetPItem / SetPItem / dtor, IsAbleToFire (`ret`), FableWin 0x02C17B50 the same order with debug wrappers; slot 13 (ret 8) of vftable 0x0128C814 is agree_pdb. Was the row-local public non-virtual ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@QAE_NXZ.
+// beh71 bind668 (2026-12-09): the out-of-line pointer constructor 0x00668B60 is the shared
+// CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) (FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE), Ego_r.pdb and
+// FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
+// ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
@@ -25,6 +29,7 @@ class CThing;
 
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
 #include "engine/CIntelligentPointer.h"
 
 
@@ -128,12 +133,6 @@ class CThingAICreature;  // NF481: forward declaration
 class CThingCreatureBase;  // NF481: forward declaration
 namespace NCreatureAI { bool __fastcall IsBestTargetForAttack(CThingAICreature const &, CThingCreatureBase const *); }  /* NF481: PDB declaration (bodiless, r3) */   // 0x00864840
 
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer    // CIntelligentPointer<const CThing>, vtable 0x0123E7D8
-{
-    virtual void v00();
-    CIntelligentPointerConstThing(const CThing* item);    // 0x00668B60 (out of line here)
-};
-
 bool CAIStateGroup_CreatureRangedCombat2::IsRunnable()
 {
     if (NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon(&GetWorld(), PBrain->Creature).IsRunnable()
@@ -143,7 +142,7 @@ bool CAIStateGroup_CreatureRangedCombat2::IsRunnable()
         if (target && NCreatureAI::IsBestTargetForAttack(*reinterpret_cast<CThingAICreature const*>(PBrain->Creature), reinterpret_cast<CThingCreatureBase const *>(target)))
         {
             {
-                CIntelligentPointerConstThing item(target);
+                CIntelligentPointer<CThingCreatureBase> item((CThingCreatureBase*)target);
                 ((CBaseIntelligentPointer&)PTargetThing).SetPItem((CBaseObject*)(((CThing*)item.GetPItem())));
             }
             if (IsAbleToFire())

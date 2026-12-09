@@ -1,0 +1,9 @@
+# leaf ?SetPTarget@CTCUnholyPower@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CIntelligentPointerConstThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerConstThing@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerConstThing@@QAEAAU0@ABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerConstThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCIntelligentPointerConstThing@@UAEPAXI@Z

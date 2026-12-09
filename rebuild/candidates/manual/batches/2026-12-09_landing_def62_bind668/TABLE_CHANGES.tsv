@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z	00668b60	0078e820	bind668: made-up binder of 0x00668B60 (its only witness 0x0078E820 now calls the PDB spelling); the real pair ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z 00668b60 (witness 0092fab0) already exists, so no add

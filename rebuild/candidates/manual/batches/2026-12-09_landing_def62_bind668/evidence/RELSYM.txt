@@ -1,0 +1,12 @@
+0078e820 UNDEF not in PDB sets / bindings: ??_GCIntelligentPointerCreature@@UAEPAXI@Z
+0078e820 UNDEF not in PDB sets / bindings: ?v00@CIntelligentPointerCreature@@UAEXXZ
+00793d20 UNDEF not in PDB sets / bindings: ??_GCIntelligentPointerConstThing@@UAEPAXI@Z
+00793d20 UNDEF not in PDB sets / bindings: ?v00@CIntelligentPointerConstThing@@UAEXXZ
+0096c2e0 UNDEF not in PDB sets / bindings: ??_GCIntelligentPointerCreature@@UAEPAXI@Z
+0096c2e0 UNDEF not in PDB sets / bindings: ??_GCIntelligentPointerThing@@UAEPAXI@Z
+0096c2e0 UNDEF not in PDB sets / bindings: ?Find_CDefClassBase_GetSubDef@@YAPAXPBX@Z
+0096c2e0 UNDEF not in PDB sets / bindings: ?Find_CThingSearchTools_GetPFirstThing@@YAPAXPBX0@Z
+0096c2e0 UNDEF not in PDB sets / bindings: ?v00@CIntelligentPointerCreature@@UAEXXZ
+0096c2e0 UNDEF not in PDB sets / bindings: ?v00@CIntelligentPointerThing@@UAEXXZ
+0091eb60 UNDEF not in PDB sets / bindings: ?IsRunnable@CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@UBE_NXZ
+relsym: 4 objects, 11 problems, 0 vftables unbound at the retail address

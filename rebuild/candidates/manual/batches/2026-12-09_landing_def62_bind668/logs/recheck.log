@@ -1,0 +1,27 @@
+addr       parity           behav  name
+0078e820   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0078e820   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0078e820   WARN SHARED_HEADER_AVAILABLE CTCDivineWrath (engine/CTCDivineWrath.h)
+0078e820   RELOCATION_MATCH PASS   SetPTarget
+00793d20   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00793d20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00793d20   WARN SHARED_HEADER_AVAILABLE CTCUnholyPower (engine/CTCUnholyPower.h)
+00793d20   RELOCATION_MATCH PASS   SetPTarget
+0091eb60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0091eb60   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0091eb60   RELOCATION_MATCH PASS   IsRunnable
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_Thunder (engine/CAIStateGroup_Thunder.h)
+0096c2e0   WARN RELOC_NAME: ?GetValue@CTCEnvironmentValue@@QAEJXZ -> 007aed40 labelled 'CTCBoss::Getter_007aed40'
+0096c2e0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 4
+  0078e820 RELOCATION_MATCH CTCDivineWrath::?SetPTarget@CTCDivineWrath@@AAEXXZ
+  00793d20 RELOCATION_MATCH CTCUnholyPower::?SetPTarget@CTCUnholyPower@@AAEXXZ
+  0091eb60 RELOCATION_MATCH CAIStateGroup_CreatureRangedCombat2::?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ
+  0096c2e0 RELOCATION_MATCH CAIStateGroup_Thunder::?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ

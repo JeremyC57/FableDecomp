@@ -24634,7 +24634,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ	0044c6b0	007f1b70
 ?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z	007f1ee0	007f1b70
 ?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCSummonDef_Retail@@@@@Z	007fe5b0	007fde70
-??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z	00668b60	0078e820
 ?PickNewTargetPos@CTCNymph@@IAEXXZ	0080f270	0080fad0
 ?g_FramesPerSecondF@@3MA	013844f4	0080fad0
 ?resize@CVector3D@@QAEXIABVC3DVector@@@Z	0075c040	0080fd90

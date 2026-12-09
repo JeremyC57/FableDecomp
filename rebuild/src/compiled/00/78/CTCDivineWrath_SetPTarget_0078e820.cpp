@@ -5,8 +5,8 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0078E820, 220 bytes (plain `ret`).
 // Callees: CBaseIntelligentPointer ctor @ 0x00A01B10 / SetPItem @ 0x00A01B90 / GetPItem @ 0x00A01B50 / dtor @ 0x00A01C10
 // (CIntelligentPointer vtable 0x0123E7D8), CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound const @ 0x004365B0, the targeting
-// component's virtual slot 33 (+0x84, the targeted thing; as CTCCarriedActionUseTrophy 0x007EDEE0), CIntelligentPointer<const
-// CThing>::CIntelligentPointer(const CThing*) @ 0x00668B60 (out of line), CThing::PeekPlayer @ 0x004C7A10.
+// component's virtual slot 33 (+0x84, the targeted thing; as CTCCarriedActionUseTrophy 0x007EDEE0), CIntelligentPointer<CThingCreatureBase>::
+// CIntelligentPointer(CThingCreatureBase*) @ 0x00668B60 (out of line), CThing::PeekPlayer @ 0x004C7A10.
 // Layout: Ego_r.pdb CTCDivineWrath PTarget +0x71 / IsZTargetting +0x79 sit at retail +0x6d / +0x75 (4 bytes lower; the pointer
 // classes are `pack(1)`); retail CThing ThingTypeFlags +0x6c (PDB +0x7c), dead bit +0x91; the player's Z-targeting byte +0x20a
 // (named descriptively).
@@ -15,6 +15,10 @@
 // out-of-line const-thing pointer temporary and re-addresses it with `lea ecx,[esp+8]`; an explicit
 // `CIntelligentPointerConstThing(target)` functional cast reuses the ctor's returned this, `mov ecx,eax`); the targeting
 // component is the one-ternary GetTC (straight into ecx for the virtual call).
+// beh71 bind668 (2026-12-09): the out-of-line pointer constructor 0x00668B60 is the shared
+// CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) (FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE), Ego_r.pdb and
+// FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
+// ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
 #include "fable_compiler.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -53,16 +57,14 @@ struct CTCTargetSource {                                // the interface-8 compo
 #pragma pack(push, 1)
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>
-    virtual void v00();
-    CIntelligentPointerConstThing(const CThing* item);  // 0x00668B60
-};
+class CThingCreatureBase;
 struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
     virtual void v00();
     CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
     FABLE_FORCEINLINE CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
-    FABLE_FORCEINLINE CIntelligentPointerCreature& operator=(const CIntelligentPointerConstThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+    FABLE_FORCEINLINE CIntelligentPointerCreature& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
 };
 #pragma pack(pop)
 class CTCDivineWrath { public:
@@ -83,7 +85,7 @@ void CTCDivineWrath::SetPTarget()
     if (ParentThing->HasTC(8)) {
         const CThing* target = ((CTCTargetSource*)ParentThing->GetTCSelect(8))->GetPTargetedThing();
         if (target && !(target->Flags91 & 1) && (target->ThingTypeFlags & 8) && (ParentThing->ThingTypeFlags & 0x20)) {
-            PTarget = target;
+            PTarget = (CThingCreatureBase*)target;
             IsZTargetting = ParentThing->PeekPlayer().ZTargeting;
         }
     }

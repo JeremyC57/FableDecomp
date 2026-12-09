@@ -8,11 +8,15 @@
 //          GetSubDef<CAICreatureWillPowerIndicatorDef> label is propagated: this def reads +0x3c/+0x40), FindHitEvent
 //          @ 0x0096C250 (labelled CAIStateGroup_JackDragon), CCharString 0x0099EBF0/0x0099EC30/0x0099EAE0,
 //          PeekThingSearchTools 0x008FD000, GetPFirstThing<HasScriptName> 0x0056D050, CBaseIntelligentPointer
-//          0x00A01B10/0x00A01B50/0x00A01B90/0x00A01C10, CIntelligentPointer<const CThing>(const CThing*) 0x00668B60,
+//          0x00A01B10/0x00A01B50/0x00A01B90/0x00A01C10, CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) 0x00668B60,
 //          interface 0xAD's 0x007AED40 (manifest "CWorld::DrawGetEnvironment" is propagated).
 // Shape: the const-thing pointer is a named local in its own block (an unnamed temporary lets VC use the ctor's eax
 //          `this` and tail-merge the two latch exits); GetInterface uses a separate `long type` key local.
 // Layout: Ego_r.pdb CAIStateGroup_Thunder (pack 1): PArenaCentre +0x14, bIsRangeAttack +0x1c, PTargetThing +0x1d, HitCount +0x28.
+// beh71 bind668 (2026-12-09): the out-of-line pointer constructor 0x00668B60 is the shared
+// CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) (FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE), Ego_r.pdb and
+// FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
+// ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
 #include "fable_compiler.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -107,21 +111,19 @@ class CAIBrain { public:
 };
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
 #include "engine/CIntelligentPointer.h"
+class CThingCreatureBase;
 struct CIntelligentPointerThing : CBaseIntelligentPointer {          // vtable 0x01238C6C
     virtual void v00();
     CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
     CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
 };
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointer<const CThing>
-    virtual void v00();
-    CIntelligentPointerConstThing(const CThing* item);                // 0x00668B60
-};
 struct CIntelligentPointerCreature : CBaseIntelligentPointer {       // vtable 0x0123E7D8
     virtual void v00();
     CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
     CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-    CIntelligentPointerCreature& operator=(const CIntelligentPointerConstThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+    CIntelligentPointerCreature& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
 };
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();
@@ -171,7 +173,7 @@ bool CAIStateGroup_Thunder::IsRunnable()
         PArenaCentre = CIntelligentPointerThing(arena);
         if (++HitCount == def->HitsBeforeTarget) {
             {
-                CIntelligentPointerConstThing targetPointer(target);
+                CIntelligentPointer<CThingCreatureBase> targetPointer((CThingCreatureBase*)target);
                 PTargetThing = targetPointer;
             }
             if (--def->RefCount == 0)

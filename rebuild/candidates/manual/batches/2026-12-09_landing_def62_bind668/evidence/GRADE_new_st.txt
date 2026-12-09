@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0078e820   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0078e820   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0078e820   WARN SHARED_HEADER_AVAILABLE CTCDivineWrath (engine/CTCDivineWrath.h)
+0078e820   HEADER_POLICY    -      SetPTarget
+00793d20   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00793d20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00793d20   WARN SHARED_HEADER_AVAILABLE CTCUnholyPower (engine/CTCUnholyPower.h)
+00793d20   HEADER_POLICY    -      SetPTarget
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_Thunder (engine/CAIStateGroup_Thunder.h)
+0096c2e0   HEADER_POLICY    -      IsRunnable
+0091eb60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0091eb60   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0091eb60   HEADER_POLICY    -      IsRunnable
+
+WINS: 0
+EXIT 0

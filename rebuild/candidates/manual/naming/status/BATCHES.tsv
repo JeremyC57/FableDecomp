@@ -4013,7 +4013,7 @@ T3	-	CHeightMap	2	4	engine/CHeightMap.h	00825440 008f63c0
 T3	-	CHoverable	2	6	engine/CHoverable.h	0055bb40 013b8ad4
 T3	-	CInitialiser	2	4		00c61ca0 00c62400
 T3	-	CInstanceRegistry	2	4		00c2baf0 00c2bc10
-T3	-	CItem	2	6	engine/CItem.h	005bc6f9 00c3c5f0
+T3	-	CItem	2	5	engine/CItem.h	005bc6f9 00c3c5f0
 T3	-	CItem_Methods	2	4		005bd8a0 005bf03c
 T3	-	CKeyRedefiner	2	4		00557ca0 00557d20
 T3	-	CKsObject	2	5		00c5e050 012b90d4

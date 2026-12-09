@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_ECIntelligentPointerConstThing@@UAEPAXI@Z	0048a4f0	00793d20	HP26 slot witness: ??_7CIntelligentPointerConstThing@@6B@ slot 0 emitted by landed row 00793d20 (other_spelling; target agree_pdb)
+add	??_ECIntelligentPointerThing@@UAEPAXI@Z	004a9710	0096c2e0	HP26 slot witness: ??_7CIntelligentPointerThing@@6B@ slot 0 emitted by landed row 0096c2e0 (other_spelling; target agree_pdb)
+add	?IsRunnable@CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@UBE_NXZ	00982890	0091eb60	HP26 slot witness: ??_7CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@6B@ slot 0 emitted by landed row 0091eb60 (other_spelling; target agree_pdb)

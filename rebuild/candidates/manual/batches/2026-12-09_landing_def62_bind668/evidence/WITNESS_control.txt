@@ -1,0 +1,1 @@
+{'reproduced': 6, 'reproduced_leaf': 6, 'table_lines': 6}

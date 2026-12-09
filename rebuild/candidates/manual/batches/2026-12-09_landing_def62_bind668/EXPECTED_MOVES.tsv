@@ -1,0 +1,2 @@
+address	from	to	why
+00668b60	split_fixable	agree_pdb	the made-up binder ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z (witness 0x0078E820) deleted; every remaining spelling of 0x00668B60 is the PDB name

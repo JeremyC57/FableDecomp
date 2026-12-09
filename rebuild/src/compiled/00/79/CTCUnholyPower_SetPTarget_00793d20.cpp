@@ -3,7 +3,7 @@
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00793D20, length 220 bytes (+ int3 padding). __fastcall, `ret`.
 // Callees: CBaseIntelligentPointer ctor/GetPItem/SetPItem/dtor @ 0x00A01B10/0x00A01B50/0x00A01B90/0x00A01C10,
-//          CIntelligentPointer<const CThing>::CIntelligentPointer(const CThing*) @ 0x00668B60 (vtable 0x0123E7D8),
+//          CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer(CThingCreatureBase*) @ 0x00668B60 (vtable 0x0123E7D8),
 //          CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound const @ 0x004365B0 (interface 8, bitset word 0 bit 8:
 //          `test ch,1`), the targeting component's slot 33 (+0x84), CThing::PeekPlayer @ 0x004C7A10.
 // Label: the catalog says CTCDivineWrath, but the only caller is CTCUnholyPower::FrameUpdate (0x00795300, vtable
@@ -14,6 +14,10 @@
 //        interface lookup key. The component is the one-ternary entry select, so it lands straight in ecx for the virtual.
 // Layout: retail CTCUnholyPower sits 4 bytes below the PDB here: PTarget +0x6D (PDB +0x71, an odd-offset
 //         CIntelligentPointer, so the pointer classes are pack(1)), IsZTargetting +0x75 (PDB +0x79). CPlayer::ZTargeting +0x20A.
+// beh71 bind668 (2026-12-09): the out-of-line pointer constructor 0x00668B60 is the shared
+// CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) (FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE), Ego_r.pdb and
+// FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
+// ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
 #include "fable_compiler.h"
 class CTCBase;
 class CThing;
@@ -21,13 +25,20 @@ class CBaseObject;
 
 #pragma pack(push, 1)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
 #include "engine/CIntelligentPointer.h"
+class CThingCreatureBase;
 
 struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x0123E7D8
     virtual void v00();
     CIntelligentPointerConstThing() { SetPItem(0); }
-    CIntelligentPointerConstThing(const CThing* item);              // 0x00668B60
     FABLE_FORCEINLINE CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other)
+    {
+        CThing* item = ((CThing*)other.GetPItem());
+        SetPItem((CBaseObject*)item);
+        return *this;
+    }
+    FABLE_FORCEINLINE CIntelligentPointerConstThing& operator=(const CIntelligentPointer<CThingCreatureBase>& other)
     {
         CThing* item = ((CThing*)other.GetPItem());
         SetPItem((CBaseObject*)item);
@@ -111,7 +122,7 @@ void CTCUnholyPower::SetPTarget()
         if (target && !(target->m_flags91 & 1) && (target->ThingTypeFlags & 8)
             && (ParentThing->ThingTypeFlags & 0x20)) {
             {
-                CIntelligentPointerConstThing newTarget(target);
+                CIntelligentPointer<CThingCreatureBase> newTarget((CThingCreatureBase*)target);
                 PTarget = newTarget;
             }
             IsZTargetting = ParentThing->PeekPlayer().ZTargeting;

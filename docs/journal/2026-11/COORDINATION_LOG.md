@@ -2439,3 +2439,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb19_setplay` (A rows 0x00C59880 self -> SDK SetPlayBuffer, binder 0x00C5A2E0). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb19_rmbuf` (A rows 0x00C44270 -> SDK RemoveBuffer, Advance 0x00C44320; engine/CCodaBufferQueue.h add-only opt-in). Also deleted the stale reloc_bindings line `?Release@CItem@@QAEXXZ 00c3c5f0 00c44270` (no emitter; F-NFB19-1). No B row involved.
 2026-12-09 A: ruling R-NFB19-2 (A agent NFB19): 0x00C3E4C0 = ??1CSalSwBuffer@@UAE@XZ best-evidence (SDK pick-any inline dtor, NF404 opt-in); emitted CCodaObjectBase pick-any COMDATs accepted as T3 symeq debt; closes R-NFB2-3 (ICF: one self + binders). Wave README.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def62_bind668` (A binder rows 0x0078E820 / 0x00793D20 / 0x0096C2E0 / 0x0091EB60; T3 nf303 0x00668B60 retired). No B row involved.
