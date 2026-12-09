@@ -1,0 +1,8 @@
+# leaf ?RemoveApologiseableCrimes@CTCVillage@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QBEABJXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??E?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ

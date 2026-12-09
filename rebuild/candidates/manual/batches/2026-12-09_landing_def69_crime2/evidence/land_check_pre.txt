@@ -1,0 +1,6 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF69/runs/crime2): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+OK   holds: claim DEF68 done; no T3 line, live lock or open claim names any of the 2 rows
+OK   results: RESULTS.tsv has one header and one line per row (2)
+OK   stale: orig/ equals HEAD (4 files); head/payload.json equals a fresh payload for all 2 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 2 HEAD objects (pk_head_<addr>.tsv)
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF69/lc/crime2/REPORT_pre.md

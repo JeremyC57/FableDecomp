@@ -1,0 +1,3 @@
+0065ce56 OK
+0065c2d0 OK
+passchk: 0 bad

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0065ce56   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065ce56   RELOCATION_MATCH PASS   RemoveApologiseableCrimes
+0065c2d0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065c2d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065c2d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065c2d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0065c2d0   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0065c2d0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065c2d0   RELOCATION_MATCH PASS   ClearCrimes
+
+WINS: 2
+  0065ce56 RELOCATION_MATCH CTCVillage::RemoveApologiseableCrimes
+  0065c2d0 RELOCATION_MATCH CTCVillage::?ClearCrimes@CTCVillage@@QAEXXZ
+EXIT 0
