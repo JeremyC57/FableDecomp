@@ -41,3 +41,10 @@ claim on the CQ_* headers (COORDINATION_LOG 2026-12-09).
 
 **Note for 0x00C6E8B0 (Mix):** this row's object defines Mix out of line (as the SDK object does). Land 0x00C6E8B0 as a thin row on
 this source, never from another TU, or the definition is duplicated.
+
+## Recheck
+- Includers, regraded from the catalog after landing (`recheck.py` + `--recheck-landed`): 111 rows, all pass (12 MATCH, 99 RELOCATION_MATCH).
+  - Every landed includer of LHHttp2.h, LHHttpHeaderStatus.h, CSalPlatform.h and CSalRenderDisable.h (71 rows).
+  - A seeded sample (seed 20261209) of 40 of the 18,099 rows that include stlport/fable_string.h. The header has no `__LINE__` or
+    assert text, and its default branches are unchanged. Sample: 00892df0 0092c070 009dfda0 0121a2bf 0085ff10 008e3300 004627f5 007d8ab0 00730dd0 0072e550 007aef60 007ebb30 006a0ff0 00838990 007034d0 00a475c0 004c88e0 0085fbc0 0096bb70 00a9ad80 007f5730 009b77b0 0084ca60 007d2220 00a0aa80 006881d0 00acc490 005c71aa 00582ace 00761c00 00938240 008bbab0 004a6e30 004da9fb 006d76c0 0042bea9 00dcd160 005b4340 00724cd0 01219f60
+- The warnings in that run (SHARED_HEADER_AVAILABLE, RELOC_NAME, STANDIN_LEAF) belong to those rows' own text, not this landing.
