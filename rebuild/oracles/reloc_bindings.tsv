@@ -5593,10 +5593,6 @@ __imp__GetProcAddress@8	0143fe44	00c4d740
 __imp__FreeLibrary@4	0143fe3c	00c56370
 ?Sub_Cleanup@@YIXPAUSub@@@Z	00c715d0	00c56490
 ?T_Base@@YIXPAUT@@@Z	00c56420	00c56490
-??_7C3DAnimationUtil_Derived_012b8cc8@@6B@	012b8cc8	00c564c0
-??_7C3DAnimationUtil_Derived_012b8d48@@6B@	012b8d48	00c56810
-??_7CDerived_00c56860@@6B@	012b8cc8	00c56860
-??_7CDerived_00c56cd0@@6B@	012b8d48	00c56cd0
 ??_7CDisplayManager@@6B@	012b8df8	00c57310
 ??_7CDisplayManagerBase_00c57310@@6B@	012b5868	00c57310
 ??_7CVtable_012b8ed4@@6B@	012b8ed4	00c57780
@@ -42209,3 +42205,7 @@ _$E5	0122ae50	01224c00
 ??A?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@3@@std@@QAEAAV?$CCountedPointer@VCTexture@@@@ABJ@Z	005698a0	0055fc90
 ??$find@J@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@1@ABJ@Z	00566f00	0055fc90
 ?GetSaveDir@@YI?AVCWideString@@XZ	0041a5b0	00561980
+??_7CSalOpenAL3DVoice@@6B@	012b8cc8	00c56860
+??_7CSalOpenAL2DVoice@@6B@	012b8d48	00c56cd0
+??1CSalOpenAL3DVoice@@UAE@XZ	00c568e0	00c568c0
+??1CSalOpenAL2DVoice@@UAE@XZ	00c56850	00c56830

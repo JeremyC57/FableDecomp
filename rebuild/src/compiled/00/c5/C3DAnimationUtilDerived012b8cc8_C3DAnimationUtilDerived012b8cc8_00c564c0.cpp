@@ -1,36 +1,14 @@
-// C3DAnimationUtil_Derived_012b8cc8::C3DAnimationUtil_Derived_012b8cc8() -- base C3DAnimationUtil() then this class's vtable
-// Leaf: ??0C3DAnimationUtil_Derived_012b8cc8@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C564C0, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call C3DAnimationUtil::C3DAnimationUtil ; mov dword ptr [esi],offset C3DAnimationUtil_Derived_012b8cc8::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x00C72600 runs, then the compiler stores this class's vtable (0x012B8CC8
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
-// bodies of this shape.
-// NFB27 run oal (calls-only port; the self and the stand-in derived class are unchanged): the base class is engine/CSalOpenALVoice.h's
-//   CSalOpenALVoice (0x88 bytes), so the base-constructor call spells ??0CSalOpenALVoice@@QAE@XZ (0x00C72600; was a stand-in). The
-//   stand-in vftable this TU emits carries the CSalOpenALVoice-level slot names (flag F-NFB27-1).
-#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
-#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
-#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
-#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
-#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
-#define FABLE_RETAIL_CCODAOBJECT_CTOR
-#define FABLE_RETAIL_CSALBASEVOICE_CTOR
-#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
-#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
-#define FABLE_RETAIL_CSALOPENALVOICE_CTOR
-#define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
-#define FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES
-#define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
-#include "engine/CSalOpenALVoice.h"
-
-struct C3DAnimationUtil_Derived_012b8cc8 : CSalOpenALVoice {
-    C3DAnimationUtil_Derived_012b8cc8();
-};
-
-C3DAnimationUtil_Derived_012b8cc8::C3DAnimationUtil_Derived_012b8cc8()
-{
-}
+// CSalOpenAL3DVoice::CSalOpenAL3DVoice() -- the implicit constructor: ??0CSalOpenALVoice, then this class's vftable
+// Leaf: ??0CSalOpenAL3DVoice@@QAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C564C0, 18 bytes:
+//   push esi ; mov esi,ecx ; call ??0CSalOpenALVoice (0x00C72600) ; mov dword ptr [esi],offset ??_7CSalOpenAL3DVoice (0x012B8CC8) ; mov eax,esi ; pop esi ; ret
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release SalOpenAL.obj ??0CSalOpenAL3DVoice@@QAE@XZ: an 18-byte COMDAT of the same 7
+//   instructions (sdkcmp2: 0 structural, 0 layout differences). The class is fixed by the vftable it stores (0x012B8CC8: the
+//   CSalOpenALVoice table with the SDK class's one override, Is3D (slot 5 -> 0x00C564E0, byte-identical to the SDK COMDAT)) and by the factory that stores the same table,
+//   ?Create3DVoice@CSalOpenAL 0x00C56860 (slot 5 of the platform vftable 0x012B8C18, the SDK slot). No retail caller (the factory inlines
+//   it; the out-of-line copy is the COMDAT the compiler keeps, as in the SDK object). No PDB set names it. Was a stand-in class
+//   named by vftable address (NFB28 run oal23).
+// A compiler-generated member has no source of its own: it is produced by the translation unit of ?Create3DVoice@CSalOpenAL 0x00C56860
+//   (which holds the class's only `new`), included below.
+#include "../src/compiled/00/c5/global_Create00c56860_00c56860.cpp"

@@ -1,0 +1,10 @@
+# leaf ??0CSalOpenAL3DVoice@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+EQ	EQ	00c564b0	b,c	pickany	5	5	n	n	??1CSalOpenALVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Is3D@CSalOpenAL3DVoice@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalOpenAL3DVoice@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CSalOpenAL3DVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	83	-	n	n	?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1755
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ

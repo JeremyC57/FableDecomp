@@ -56018,16 +56018,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56830'
-        Module = 'CVtable_012b8d48'
+        Module = 'CSalOpenAL2DVoice'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56830.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56830_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c56830_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c568c0'
-        Module = 'CVtable_012b8cc8'
+        Module = 'CSalOpenAL3DVoice'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c568c0.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c568c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c568c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -76689,16 +76691,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56850'
-        Module = '_global'
+        Module = 'CSalOpenAL2DVoice'
         Source = '00/c5/CParticleEffect_CParticleEffect_00c56850.cpp'
         TestSource = '00/c5/CParticleEffect_CParticleEffect_00c56850_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c56850'
     }
     [pscustomobject]@{
         Address = '00c568e0'
-        Module = '_global'
+        Module = 'CSalOpenAL3DVoice'
         Source = '00/c5/CParticleEffect_CParticleEffect_00c568e0.cpp'
         TestSource = '00/c5/CParticleEffect_CParticleEffect_00c568e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c568e0'
     }
     [pscustomobject]@{
@@ -107408,9 +107412,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c564e0'
-        Module = '_gapscan'
+        Module = 'CSalOpenAL3DVoice'
         Source = '00/c5/gapscan_sub00c564e0_00c564e0.cpp'
         TestSource = '00/c5/gapscan_sub00c564e0_00c564e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c564e0'
     }
     [pscustomobject]@{
@@ -133976,16 +133981,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c564c0'
-        Module = 'C3DAnimationUtil_Derived_012b8cc8'
+        Module = 'CSalOpenAL3DVoice'
         Source = '00/c5/C3DAnimationUtilDerived012b8cc8_C3DAnimationUtilDerived012b8cc8_00c564c0.cpp'
         TestSource = '00/c5/C3DAnimationUtilDerived012b8cc8_C3DAnimationUtilDerived012b8cc8_00c564c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c564c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c56810'
-        Module = 'C3DAnimationUtil_Derived_012b8d48'
+        Module = 'CSalOpenAL2DVoice'
         Source = '00/c5/C3DAnimationUtilDerived012b8d48_C3DAnimationUtilDerived012b8d48_00c56810.cpp'
         TestSource = '00/c5/C3DAnimationUtilDerived012b8d48_C3DAnimationUtilDerived012b8d48_00c56810_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c56810_TEST PASS'
     }
     [pscustomobject]@{
@@ -185552,7 +185559,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56860'
-        Module = '_global'
+        Module = 'CSalOpenAL'
         Source = '00/c5/global_Create00c56860_00c56860.cpp'
         TestSource = '00/c5/global_Create00c56860_00c56860_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185560,7 +185567,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56cd0'
-        Module = '_global'
+        Module = 'CSalOpenAL'
         Source = '00/c5/global_Create00c56cd0_00c56cd0.cpp'
         TestSource = '00/c5/global_Create00c56cd0_00c56cd0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

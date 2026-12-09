@@ -26,6 +26,16 @@ public:virtual ~CSalHw();
 class CSalOpenAL:public CSalHw {
 public:
  virtual ~CSalOpenAL();
+#ifdef FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+// Opt-in (NFB28 run oal23, rows 0x00C56CD0 / 0x00C56860; add-only, declarations only): the first five virtuals after the destructor, in
+// the order of SDK 2.10 CODAApi.lib Release SalOpenAL.obj ??_7CSalOpenAL@@6B@ (slots 1..5: Create, Release, SetCaps, Create2DVoice,
+// Create3DVoice). Retail vftable 0x012B8C18 holds 0x00C56CD0 in slot 4 and 0x00C56860 in slot 5. Slots 6..11 are not declared.
+ virtual int Create(const struct _CRESOURCEDESC*, const struct CPLATFORMDESC*);
+ virtual void Release();
+ virtual void SetCaps();
+ virtual class CSalVoice* Create2DVoice();
+ virtual class CSalVoice* Create3DVoice();
+#endif
  void* ALGetProcAddress(unsigned char*);
 #ifdef FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
  int GetError() {

@@ -47046,21 +47046,21 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c56420	Release	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56490	vfunc_2	CVtable_012b8c18	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00c56490.cpp
 00c564b0	~CSalOpenALVoice	CSalOpenALVoice	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c564b0.cpp
-00c564c0	C3DAnimationUtil_Derived_012b8cc8	C3DAnimationUtil_Derived_012b8cc8	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c564e0	sub_00c564e0	_global	unknown	undefined	0		0			discovered	gapscan							
+00c564c0	CSalOpenAL3DVoice	CSalOpenAL3DVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c564e0	Is3D	CSalOpenAL3DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c564f0	SetEAXGlobalProperty	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56590	EAXSetListener	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c565d0	vfunc_0	CVtable_012b8c18	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c565d0.cpp
 00c565f0	Initialise	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56810	C3DAnimationUtil_Derived_012b8d48	C3DAnimationUtil_Derived_012b8d48	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c56830	vfunc_0	CVtable_012b8d48	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c56830.cpp
-00c56850	TailJmp__CVtable_012B5C10_00c56850	_global	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c56850.cpp
-00c56860	Create_00c56860	_global	__fastcall	CScriptDataBase *	0		1	yes	accepted									
-00c568c0	vfunc_0	CVtable_012b8cc8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c568c0.cpp
-00c568e0	TailJmp__CVtable_012B5C10_00c568e0	_global	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c568e0.cpp
+00c56810	CSalOpenAL2DVoice	CSalOpenAL2DVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c56830	`scalar deleting destructor'	CSalOpenAL2DVoice	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c56830.cpp
+00c56850	~CSalOpenAL2DVoice	CSalOpenAL2DVoice	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c56850.cpp
+00c56860	Create3DVoice	CSalOpenAL	__fastcall	CScriptDataBase *	0		1	yes	accepted									
+00c568c0	`scalar deleting destructor'	CSalOpenAL3DVoice	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c568c0.cpp
+00c568e0	~CSalOpenAL3DVoice	CSalOpenAL3DVoice	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c568e0.cpp
 00c568f0	InitialiseListener	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56a40	sub_00c56a40	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c56cd0	Create_00c56cd0	_global	__fastcall	CScriptDataBase *	0		1	yes	accepted									
+00c56cd0	Create2DVoice	CSalOpenAL	__fastcall	CScriptDataBase *	0		1	yes	accepted									
 00c56d30	CVtable_012b8d98	CVtable_012b8d98	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c56d50	sub_00c56d50	_global	unknown	undefined	0		0			discovered	gapscan							
 00c56d60	~CVtable_012b8d98	CVtable_012b8d98	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									

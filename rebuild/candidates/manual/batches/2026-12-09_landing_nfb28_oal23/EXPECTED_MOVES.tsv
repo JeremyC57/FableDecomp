@@ -1,0 +1,14 @@
+address	from	to	why
+00c564c0	standin	agree_descriptive	respelt with a descriptive_names line
+00c564e0	standin	agree_descriptive	respelt with a descriptive_names line
+00c56810	standin	agree_descriptive	respelt with a descriptive_names line
+00c56830	standin	agree_descriptive	respelt with a descriptive_names line
+00c56850	standin	agree_descriptive	respelt with a descriptive_names line
+00c56860	standin	agree_descriptive	respelt with a descriptive_names line
+00c568c0	standin	agree_descriptive	respelt with a descriptive_names line
+00c568e0	standin	agree_descriptive	respelt with a descriptive_names line
+00c56cd0	standin	agree_descriptive	respelt with a descriptive_names line
+01216270	standin	agree_std	funclet follows the parent self (?Create?DVoice@CSalOpenAL)
+01216290	standin	agree_std	funclet follows the parent self (?Create?DVoice@CSalOpenAL)
+012b8cc8	split_unknown	agree_descriptive	one binding ??_7CSalOpenAL?DVoice@@6B@ replaces two stand-in spellings; descriptive_names line
+012b8d48	split_unknown	agree_descriptive	one binding ??_7CSalOpenAL?DVoice@@6B@ replaces two stand-in spellings; descriptive_names line

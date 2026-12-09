@@ -1,0 +1,11 @@
+grade HEAD ns: 11 PASS, EXIT 0; HEAD strict: 9 PASS (the two stand-in ??_G rows 0x00C56830 / 0x00C568C0 fail strict headers at HEAD), EXIT 0
+grade new ns / strict: 11 PASS each, EXIT 0 (WARN STANDIN_LEAF on 0x00C564C0 / 0x00C56810 = catalog label, cured by relabel.tsv; WARN RELOC_NAME on the two ??_G = label of the ??1 rows, cured by relabel.tsv)
+after sandbox (tables + catalog + rows + headers): 11 PASS ns and strict, EXIT 0 (GRADE_after_*.txt)
+pk (worktree tables + run adds): 0 NEQ. Only non-EQ / non-NOADDR lines: ??3CCodaObjectBase NOREAD / ADDR_CONFLICT(EQ) 0x00C33100 on the funclet rows 0x01216270 / 0x01216290 (same lines at HEAD; the waived funclet artefact of nfb27_oal)
+relsym / gates.sh: no NEW NEQ line
+witness: control reproduced 5 of 5 table lines, 2 not graded (funclets); no derived line beyond PAIRS.tsv
+purity: all 11 genuine / genuine. passchk: all tests unchanged
+ppid: 13 landed includers of the three headers all `same`; 0 landed files define the three new macros; control: the two parents DIFF
+B rows regrade (read-only; sandbox root with the three headers at their landed paths): 6 of 6 PASS ns and strict (B 0x00C71E10 / 0x00C71E90 / 0x00C724F0; 0x00C4DE00, 0x00C71870, 0x00C4D9B0), EXIT 0
+land_check pre: stops only at "claim NFB28 is still claimed"; rest: PASS with REL=rename2 (the two rename2 lines are in T3_PULL.tsv)
+tracker sim: 13 moves = EXPECTED_MOVES.tsv

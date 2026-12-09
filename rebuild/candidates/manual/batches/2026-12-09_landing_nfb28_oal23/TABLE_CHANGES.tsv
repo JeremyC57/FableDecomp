@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??_7C3DAnimationUtil_Derived_012b8cc8@@6B@	012b8cc8	00c564c0	stand-in spelling of ??_7CSalOpenAL3DVoice@@6B@ (class named by vftable address)
+delete	??_7CDerived_00c56860@@6B@	012b8cc8	00c56860	stand-in spelling of ??_7CSalOpenAL3DVoice@@6B@ (second name on the address)
+delete	??_7C3DAnimationUtil_Derived_012b8d48@@6B@	012b8d48	00c56810	stand-in spelling of ??_7CSalOpenAL2DVoice@@6B@ (class named by vftable address)
+delete	??_7CDerived_00c56cd0@@6B@	012b8d48	00c56cd0	stand-in spelling of ??_7CSalOpenAL2DVoice@@6B@ (second name on the address)
+add	??_7CSalOpenAL3DVoice@@6B@	012b8cc8	00c56860	the vftable ?Create3DVoice@CSalOpenAL and ??0CSalOpenAL3DVoice store (20 slots; the CSalOpenALVoice table with Is3D overridden)
+add	??_7CSalOpenAL2DVoice@@6B@	012b8d48	00c56cd0	the vftable ?Create2DVoice@CSalOpenAL and ??0CSalOpenAL2DVoice store (20 slots; the CSalOpenALVoice table with GetBufferID overridden)
+add	??1CSalOpenAL3DVoice@@UAE@XZ	00c568e0	00c568c0	the implicit destructor the deleting destructor in slot 0 of 0x012B8CC8 calls
+add	??1CSalOpenAL2DVoice@@UAE@XZ	00c56850	00c56830	the implicit destructor the deleting destructor in slot 0 of 0x012B8D48 calls

@@ -1,0 +1,30 @@
+# read-only regrade of every landed includer of engine/CSalOpenAL.h / CSalOpenAL2DVoice.h / CSalOpenAL3DVoice.h outside the run (account B's 0x00C71E10, 0x00C71E90, 0x00C724F0; and 0x00C4DE00, 0x00C71870, 0x00C4D9B0) in a sandbox root whose three headers are the run's HEADERS (sb00c71e10   RELOCATION_MATCH PASS   EAXSet
+00c71e90   RELOCATION_MATCH PASS   EAXGet
+00c724f0   MATCH            PASS   GetBufferID
+0   RELOCATION_MATCH PASS   EAXSet
+00c71e90   RELOCATION_MATCH PASS   EAXGet
+00c724f0   MATCH            PASS   GetBufferID
+00c4de00   RELOCATION_MATCH PASS   MakeStereoBuffer
+00c71870   RELOCATION_MATCH PASS   Update
+00c4d9b0   RELOCATION_MATCH PASS   Destroy
+  00c71e10 RELOCATION_MATCH CSalOpenALVoice::?EAXSet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c71e90 RELOCATION_MATCH CSalOpenALVoice::?EAXGet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c724f0 MATCH CSalOpenALVoice::?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z
+  00c4de00 RELOCATION_MATCH CSalOpenALBuffer::?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ
+  00c71870 RELOCATION_MATCH CSalOpenALReverb::?Update@CSalOpenALReverb@@UAEXPBVCCodaEnvironment@@@Z
+  00c4d9b0 RELOCATION_MATCH CAudioBuffer::?Destroy@CAudioBuffer@@QAEXXZ
+EXIT 0
+## st
+00c71e10   RELOCATION_MATCH PASS   EAXSet
+00c71e90   RELOCATION_MATCH PASS   EAXGet
+00c724f0   MATCH            PASS   GetBufferID
+00c4de00   RELOCATION_MATCH PASS   MakeStereoBuffer
+00c71870   RELOCATION_MATCH PASS   Update
+00c4d9b0   RELOCATION_MATCH PASS   Destroy
+  00c71e10 RELOCATION_MATCH CSalOpenALVoice::?EAXSet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c71e90 RELOCATION_MATCH CSalOpenALVoice::?EAXGet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c724f0 MATCH CSalOpenALVoice::?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z
+  00c4de00 RELOCATION_MATCH CSalOpenALBuffer::?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ
+  00c71870 RELOCATION_MATCH CSalOpenALReverb::?Update@CSalOpenALReverb@@UAEXPBVCCodaEnvironment@@@Z
+  00c4d9b0 RELOCATION_MATCH CAudioBuffer::?Destroy@CAudioBuffer@@QAEXXZ
+EXIT 0

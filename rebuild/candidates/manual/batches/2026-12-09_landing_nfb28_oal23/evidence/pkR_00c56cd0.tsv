@@ -1,0 +1,9 @@
+# leaf ?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+EQ	EQ	00c564b0	b,c	pickany	5	5	n	n	??1CSalOpenALVoice@@UAE@XZ
+EQ	EQ	00c56810	o	pickany	18	18	n	n	??0CSalOpenAL2DVoice@@QAE@XZ
+EQ	EQ	00c56830	o	pickany	30	30	n	n	??_GCSalOpenAL2DVoice@@UAEPAXI@Z
+EQ	EQ	00c56850	a2,o	pickany	5	5	n	n	??1CSalOpenAL2DVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1751
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ

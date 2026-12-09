@@ -1,0 +1,190 @@
+0 00c568c0 SELF: None BIND: None
+1 00c72930 SELF: ['?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z'] BIND: None
+2 00c72620 SELF: None BIND: None
+3 00c72d00 SELF: None BIND: None
+4 00c3f430 SELF: ['?IsSoftware@CSalVoice@@UBE_NXZ'] BIND: None
+5 00c564e0 SELF: ['?Get@T@@QAE_NXZ'] BIND: None
+6 00c3f450 SELF: ['?IsCreated@CSalVoice@@UBE_NXZ'] BIND: None
+7 00c59720 SELF: ['?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z'] BIND: None
+8 00c72fe0 SELF: ['?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z'] BIND: None
+9 00c73050 SELF: ['?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z'] BIND: None
+10 00c59770 SELF: ['?Resume@CSalBaseVoice@@UAEI_J@Z'] BIND: None
+11 00c727b0 SELF: None BIND: None
+12 00c597b0 SELF: ['?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z'] BIND: None
+13 00c71e00 SELF: ['?Get@T@@QAEHXZ'] BIND: None
+14 00c72800 SELF: ['?Rewind@CAudioSource@@UAEXJ@Z'] BIND: None
+15 00c71e10 SELF: None BIND: None
+16 00c71e90 SELF: None BIND: None
+17 00c59860 SELF: ['?InitPlay@CSalBaseVoice@@MAEXXZ'] BIND: ['?InitPlay@CSalBaseVoice@@MAEXXZ<00c5a2a0>']
+18 00c59880 SELF: ['?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z'] BIND: ['?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z<00c5a2e0>']
+19 00c724f0 SELF: None BIND: None
+vt 012b8cc8 ['??_7C3DAnimationUtil_Derived_012b8cc8@@6B@<00c564c0>', '??_7CDerived_00c56860@@6B@<00c56860>']
+0 00c56830 SELF: None BIND: None
+1 00c72930 SELF: ['?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z'] BIND: None
+2 00c72620 SELF: None BIND: None
+3 00c72d00 SELF: None BIND: None
+4 00c3f430 SELF: ['?IsSoftware@CSalVoice@@UBE_NXZ'] BIND: None
+5 00c3f440 SELF: ['?Is3D@CSalVoice@@UBE_NXZ'] BIND: None
+6 00c3f450 SELF: ['?IsCreated@CSalVoice@@UBE_NXZ'] BIND: None
+7 00c59720 SELF: ['?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z'] BIND: None
+8 00c72fe0 SELF: ['?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z'] BIND: None
+9 00c73050 SELF: ['?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z'] BIND: None
+10 00c59770 SELF: ['?Resume@CSalBaseVoice@@UAEI_J@Z'] BIND: None
+11 00c727b0 SELF: None BIND: None
+12 00c597b0 SELF: ['?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z'] BIND: None
+13 00c71e00 SELF: ['?Get@T@@QAEHXZ'] BIND: None
+14 00c72800 SELF: ['?Rewind@CAudioSource@@UAEXJ@Z'] BIND: None
+15 00c71e10 SELF: None BIND: None
+16 00c71e90 SELF: None BIND: None
+17 00c59860 SELF: ['?InitPlay@CSalBaseVoice@@MAEXXZ'] BIND: ['?InitPlay@CSalBaseVoice@@MAEXXZ<00c5a2a0>']
+18 00c59880 SELF: ['?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z'] BIND: ['?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z<00c5a2e0>']
+19 00c73340 SELF: ['?GetSampleData@CAudioDeviceOpenAL@@UAEJPAUCAudioSample@@PAPAX@Z'] BIND: None
+vt 012b8d48 ['??_7C3DAnimationUtil_Derived_012b8d48@@6B@<00c56810>', '??_7CDerived_00c56cd0@@6B@<00c56cd0>']
+0 00c72910 SELF: ['??_GCSalOpenALVoice@@UAEPAXI@Z'] BIND: None
+1 00c72930 SELF: ['?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z'] BIND: None
+2 00c72620 SELF: None BIND: None
+3 00c72d00 SELF: None BIND: None
+4 00c3f430 SELF: ['?IsSoftware@CSalVoice@@UBE_NXZ'] BIND: None
+5 00c3f440 SELF: ['?Is3D@CSalVoice@@UBE_NXZ'] BIND: None
+6 00c3f450 SELF: ['?IsCreated@CSalVoice@@UBE_NXZ'] BIND: None
+7 00c59720 SELF: ['?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z'] BIND: None
+8 00c72fe0 SELF: ['?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z'] BIND: None
+9 00c73050 SELF: ['?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z'] BIND: None
+10 00c59770 SELF: ['?Resume@CSalBaseVoice@@UAEI_J@Z'] BIND: None
+11 00c727b0 SELF: None BIND: None
+12 00c597b0 SELF: ['?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z'] BIND: None
+13 00c71e00 SELF: ['?Get@T@@QAEHXZ'] BIND: None
+14 00c72800 SELF: ['?Rewind@CAudioSource@@UAEXJ@Z'] BIND: None
+15 00c71e10 SELF: None BIND: None
+16 00c71e90 SELF: None BIND: None
+17 00c59860 SELF: ['?InitPlay@CSalBaseVoice@@MAEXXZ'] BIND: ['?InitPlay@CSalBaseVoice@@MAEXXZ<00c5a2a0>']
+18 00c59880 SELF: ['?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z'] BIND: ['?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z<00c5a2e0>']
+19 00c724f0 SELF: None BIND: None
+vt 012bee40 ['??_7CSalOpenALVoice@@6B@<00c72600>']
+0 00c565d0 SELF: None BIND: None
+1 00c56a40 SELF: None BIND: None
+2 00c56490 SELF: None BIND: None
+3 00c56060 SELF: None BIND: None
+4 00c56cd0 SELF: ['?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ'] BIND: None
+5 00c56860 SELF: ['?Create_00c56860@@YAPAUCDerived_00c56860@@XZ'] BIND: None
+6 00c55f00 SELF: ['?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ'] BIND: None
+7 00c55d70 SELF: None BIND: None
+8 00c564f0 SELF: ['?SetEAXGlobalProperty@CAudioContext@@UAEJPBXKPAXK@Z'] BIND: None
+9 00c55f60 SELF: ['?GetEAXGlobalProperty@CAudioContext@@QAEJPBXKPAXK@Z'] BIND: None
+10 00c55fe0 SELF: ['?SuspendContext@CAudioContext@@QAEXXZ'] BIND: None
+11 00c56020 SELF: ['?ProcessContext@CAudioContext@@QAEXXZ'] BIND: None
+vt 012b8c18 ['??_7CParticleTypePair_00c55cd0@@6B@<00c55cd0>', '??_7CAudioContext@@6B@<00c56370>']
+== SalOpenAL.obj ??_7CCodaObjectBase@@6B@ slots=1
+   0 +00 ??_ECCodaObjectBase@@UAEPAXI@Z
+== SalOpenAL.obj ??_7CSalHw@@6B@ slots=12
+   0 +00 ??_ECSalHw@@UAEPAXI@Z
+   1 +04 __purecall
+   2 +08 __purecall
+   3 +0c __purecall
+   4 +10 __purecall
+   5 +14 __purecall
+   6 +18 __purecall
+   7 +1c __purecall
+   8 +20 __purecall
+   9 +24 __purecall
+  10 +28 ?ProcessStart@CSalHw@@UAEXXZ
+  11 +2c ?ProcessEnd@CSalHw@@UAEXXZ
+== SalOpenAL.obj ??_7CSalOpenAL@@6B@ slots=12
+   0 +00 ??_ECSalOpenAL@@UAEPAXI@Z
+   1 +04 ?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+   2 +08 ?Release@CSalOpenAL@@UAEXXZ
+   3 +0c ?SetCaps@CSalOpenAL@@UAEXXZ
+   4 +10 ?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ
+   5 +14 ?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ
+   6 +18 ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+   7 +1c ?SetHeadroom@CSalOpenAL@@UAEXH@Z
+   8 +20 ?EAXSet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z
+   9 +24 ?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z
+  10 +28 ?ProcessStart@CSalOpenAL@@UAEXXZ
+  11 +2c ?ProcessEnd@CSalOpenAL@@UAEXXZ
+== SalOpenAL.obj ??_7CSalBaseVoice@@6B@ slots=27
+   0 +00 ??_ECSalBaseVoice@@UAEPAXI@Z
+   1 +04 ?IsBuffer@CCodaObject@@UBE_NXZ
+   2 +08 ?IsContext@CCodaObject@@UBE_NXZ
+   3 +0c ?IsCreated@CSalBaseVoice@@UBE_NXZ
+   4 +10 ?IsEnvironment@CCodaObject@@UBE_NXZ
+   5 +14 ?IsEAX@CCodaObject@@UBE_NXZ
+   6 +18 ?IsListener@CCodaObject@@UBE_NXZ
+   7 +1c ?IsSource@CCodaObject@@UBE_NXZ
+   8 +20 ?IsReverb@CCodaObject@@UBE_NXZ
+   9 +24 ?IsVoice@CSalVoice@@UBE_NXZ
+  10 +28 ?Release@CSalBaseVoice@@UAEXXZ
+  11 +2c ?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z
+  12 +30 ?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z
+  13 +34 ?IsSoftware@CSalVoice@@UBE_NXZ
+  14 +38 ?Is3D@CSalVoice@@UBE_NXZ
+  15 +3c ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z
+  16 +40 __purecall
+  17 +44 __purecall
+  18 +48 ?Resume@CSalBaseVoice@@UAEI_J@Z
+  19 +4c __purecall
+  20 +50 ?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z
+  21 +54 __purecall
+  22 +58 __purecall
+  23 +5c ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+  24 +60 ?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+  25 +64 ?InitPlay@CSalBaseVoice@@MAEXXZ
+  26 +68 ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z
+== SalOpenAL.obj ??_7CSalOpenAL3DVoice@@6B@ slots=28
+   0 +00 ??_ECSalOpenAL3DVoice@@UAEPAXI@Z
+   1 +04 ?IsBuffer@CCodaObject@@UBE_NXZ
+   2 +08 ?IsContext@CCodaObject@@UBE_NXZ
+   3 +0c ?IsCreated@CSalBaseVoice@@UBE_NXZ
+   4 +10 ?IsEnvironment@CCodaObject@@UBE_NXZ
+   5 +14 ?IsEAX@CCodaObject@@UBE_NXZ
+   6 +18 ?IsListener@CCodaObject@@UBE_NXZ
+   7 +1c ?IsSource@CCodaObject@@UBE_NXZ
+   8 +20 ?IsReverb@CCodaObject@@UBE_NXZ
+   9 +24 ?IsVoice@CSalVoice@@UBE_NXZ
+  10 +28 ?Release@CSalOpenALVoice@@UAEXXZ
+  11 +2c ?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+  12 +30 ?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+  13 +34 ?IsSoftware@CSalVoice@@UBE_NXZ
+  14 +38 ?Is3D@CSalOpenAL3DVoice@@UBE_NXZ
+  15 +3c ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z
+  16 +40 ?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+  17 +44 ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+  18 +48 ?Resume@CSalBaseVoice@@UAEI_J@Z
+  19 +4c ?Stop@CSalOpenALVoice@@UAE_N_J@Z
+  20 +50 ?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z
+  21 +54 ?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
+  22 +58 ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z
+  23 +5c ?EAXSet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  24 +60 ?EAXGet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  25 +64 ?InitPlay@CSalBaseVoice@@MAEXXZ
+  26 +68 ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z
+  27 +6c ?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z
+== SalOpenAL.obj ??_7CSalOpenAL2DVoice@@6B@ slots=28
+   0 +00 ??_ECSalOpenAL2DVoice@@UAEPAXI@Z
+   1 +04 ?IsBuffer@CCodaObject@@UBE_NXZ
+   2 +08 ?IsContext@CCodaObject@@UBE_NXZ
+   3 +0c ?IsCreated@CSalBaseVoice@@UBE_NXZ
+   4 +10 ?IsEnvironment@CCodaObject@@UBE_NXZ
+   5 +14 ?IsEAX@CCodaObject@@UBE_NXZ
+   6 +18 ?IsListener@CCodaObject@@UBE_NXZ
+   7 +1c ?IsSource@CCodaObject@@UBE_NXZ
+   8 +20 ?IsReverb@CCodaObject@@UBE_NXZ
+   9 +24 ?IsVoice@CSalVoice@@UBE_NXZ
+  10 +28 ?Release@CSalOpenALVoice@@UAEXXZ
+  11 +2c ?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+  12 +30 ?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+  13 +34 ?IsSoftware@CSalVoice@@UBE_NXZ
+  14 +38 ?Is3D@CSalVoice@@UBE_NXZ
+  15 +3c ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z
+  16 +40 ?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+  17 +44 ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+  18 +48 ?Resume@CSalBaseVoice@@UAEI_J@Z
+  19 +4c ?Stop@CSalOpenALVoice@@UAE_N_J@Z
+  20 +50 ?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z
+  21 +54 ?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
+  22 +58 ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z
+  23 +5c ?EAXSet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  24 +60 ?EAXGet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+  25 +64 ?InitPlay@CSalBaseVoice@@MAEXXZ
+  26 +68 ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z
+  27 +6c ?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z

@@ -1,0 +1,12 @@
+address	verdict	old	new	reason
+00c56860	ACCEPT	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	self respelt (slot 5 of the CSalOpenAL vftable 0x012B8C18); natural /EHsc TU on engine/CSalOpenAL3DVoice.h + CSalOpenAL.h (new add-only opt-ins); T3 rename2 pulled; RELOCATION_MATCH PASS non-strict and strict
+01216270	ACCEPT	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	unwind funclet of 0x00C56860: source unchanged, follows the parent self; RELOCATION_MATCH PASS non-strict and strict
+00c564c0	ACCEPT	??0C3DAnimationUtil_Derived_012b8cc8@@QAE@XZ	??0CSalOpenAL3DVoice@@QAE@XZ	thin row of the 0x00C56860 TU (implicit constructor, SDK-identical COMDAT); /EHsc; RELOCATION_MATCH PASS non-strict and strict
+00c564e0	ACCEPT	?Get@T@@QAE_NXZ	?Is3D@CSalOpenAL3DVoice@@UBE_NXZ	thin row of the 0x00C56860 TU (inline virtual, SDK byte-identical); /EHsc; RELOCATION_MATCH PASS non-strict and strict
+00c568c0	ACCEPT	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSalOpenAL3DVoice@@UAEPAXI@Z	thin row of the 0x00C56860 TU (slot 0 of 0x012B8CC8); /EHsc; RELOCATION_MATCH PASS non-strict and strict
+00c568e0	ACCEPT	_Forward	??1CSalOpenAL3DVoice@@UAE@XZ	thin row of the 0x00C56860 TU (implicit destructor, R-NFB26-2); /EHsc; RELOCATION_MATCH PASS non-strict and strict
+00c56cd0	ACCEPT	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	self respelt (slot 4 of the CSalOpenAL vftable 0x012B8C18); natural /EHsc TU on engine/CSalOpenAL2DVoice.h + CSalOpenAL.h (new add-only opt-ins); T3 rename2 pulled; RELOCATION_MATCH PASS non-strict and strict
+01216290	ACCEPT	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ	unwind funclet of 0x00C56CD0: source unchanged, follows the parent self; RELOCATION_MATCH PASS non-strict and strict
+00c56810	ACCEPT	??0C3DAnimationUtil_Derived_012b8d48@@QAE@XZ	??0CSalOpenAL2DVoice@@QAE@XZ	thin row of the 0x00C56CD0 TU (implicit constructor, SDK-identical COMDAT); /EHsc; RELOCATION_MATCH PASS non-strict and strict
+00c56830	ACCEPT	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSalOpenAL2DVoice@@UAEPAXI@Z	thin row of the 0x00C56CD0 TU (slot 0 of 0x012B8D48); /EHsc; RELOCATION_MATCH PASS non-strict and strict
+00c56850	ACCEPT	_Forward	??1CSalOpenAL2DVoice@@UAE@XZ	thin row of the 0x00C56CD0 TU (implicit destructor, R-NFB26-2); /EHsc; RELOCATION_MATCH PASS non-strict and strict
