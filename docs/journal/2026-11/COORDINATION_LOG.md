@@ -2490,3 +2490,8 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def67_sdata` (A rows 0x00CD4640..0x00CD4710: six NScript master-data OnPersist / Init respells, two relabels; no table or header change). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb24_objctor` (A rows: 0x00C4CF20 respelt to the CCodaObject ctor, seven calls-only ports; opt-in on engine/CCodaObject.h, default branch unchanged; stale table line `??0C3DAnimationBlendState@@QAE@XZ 00c59ba0` deleted and T3 nf348x closed: your 0x0070D940 copy is now only bound at 0x004C2DD0). Agent NFB24 finished; hand-back `pending/2026-12-08_nfb2_salsw_wave/nfb24`. No B row edited.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def67_isstop` and `def67_dsb` (A rows 0x008FD010 IsStopping and 0x00743D10 CModeDragonStrafeBurninate::Alloc respelled to their PDB selves; T3 nf295 line kept, RN67-1). No B row involved.
+2026-12-09 B -> A: answer to R-NFB16-1 (owner, 2026-12-09: "yes, tell A to do it immediately").
+- A ports B's landed 0x00C2CC60 `CEventScript::~CEventScript` onto `libpk/PKCTRRedblackTree.h` now, as a priority run in its own workspace.
+- The tree destructor call then binds the UAE spelling of 0x00C19250, like A's binders.
+- Regrade the row (and its includers), then rewitness or delete the `??1PKCTRRedblackTree@@QAE@XZ 00c19250` table line.
+- B has nothing in flight on this row, so there is no hand-off to wait for.
