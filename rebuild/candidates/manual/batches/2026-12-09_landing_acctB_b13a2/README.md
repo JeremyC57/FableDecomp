@@ -28,3 +28,18 @@ Agent B13A (brief `pending/2026-12-09_b_authoring/BRIEF.md`), pool A orders 7, 9
 
 **Names.** NAME_FIXES.tsv (queued `acctB_b13a2`): 0x00C6DBA0 Process and 0x00C6DB60 Mix, CSalRenderPan SDK names.
 descriptive_names.tsv: 0x00C6DBA0, one-source:gamecoda-sdk.
+
+**Checks.**
+- Strict vland at landing: all four RELOCATION_MATCH PASS, no WARN.
+- Pick-any (pk_all on the lander's objects, catalog lengths):
+  - 0x00875FB0: 1 EQ, 2 NEQ.
+  - 0x00837220: 1 EQ.
+  - 0x009C3FB0: 3 EQ.
+  - 0x00C6DBA0: NOADDR only (no bound COMDAT; its Mix was compared by hand, 27 of 27 instructions).
+- 0x00875FB0's two NEQ copies are `?Cross@C3DVector` 0x00C25860 and the CEnginePrimitiveLine constructor 0x004C3090. Neither is leaf-bound;
+  both were bound at HEAD before this landing, and the baseline draft emitted differing copies too. They are debt (EXTRA_RULES pick-any
+  section), booked in T3_PORT_QUEUE as `acctB_b13a2`.
+- Includers, regraded from the catalog after landing: 72 rows, all pass (18 MATCH, 54 RELOCATION_MATCH).
+  - Every landed includer of CFileInstaller.h and CSalRenderPan.h.
+  - A seeded sample (seed 202612093) of 40 of the 14,953 rows that include C3DVector.h. The header has no `__LINE__` or assert text,
+    and its new opt-in is nested with the default branch unchanged. Sample: 0053ce32 00835bd0 00aa9a70 0121e160 00837b30 0082d0c0 0096ddb0 00638ee0 00727d00 0074db50 009c1ac0 0090f320 00948d40 006c5800 00914d80 0052eec0 0062e0b0 004df1c9 007234c0 00629210 006f57b0 0051df20 007795a0 006d0830 009eab10 008d16d0 006b0170 005aebfe 00953000 008bdaa0 007e9020 00956460 00890b00 0095ee40 00556540 0040d2a0 006dfa50 00875e60 00a01650 0079a820
