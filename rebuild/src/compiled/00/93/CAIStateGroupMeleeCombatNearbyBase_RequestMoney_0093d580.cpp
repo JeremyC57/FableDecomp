@@ -1,5 +1,8 @@
 // CAIStateGroup_MeleeCombatNearbyBase::RequestMoney() -- when the enemy is the living hero and its fine dialogue is allowed, show the fine for the creature's village's current crimes (with the hero's interface-4 amount), then yield the brain, refresh the best enemy and terminate unless still runnable
-// Leaf: ?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ
+// Leaf: ?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
+// Respell (agent DEF70, 2026-12-09, run ora2): was ?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ (public in the row-local model). Ego_r.pdb
+//   0x009616D0 and FableWin.pdb 0x02B8F360 spell it protected (IAEXXZ), the spelling its only binder 0x0093D720 binds from engine/
+//   CAIStateGroup_MeleeCombatNearbyBase.h. Access change only; bytes unchanged.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0093D580, length 408 bytes (+ int3 padding).
 // Callees: CAIStateGroupBase::GetPPlayerManager @ 0x008FCF90, CPlayerManager::GetMainPlayer @ 0x00449970,
@@ -83,7 +86,8 @@ class CAIStateGroupBase { public:
 
 struct CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase {
     CIntelligentPointer<CThing> PEnemy;             // +0x14
-    void RequestMoney();
+protected:
+    void RequestMoney();                            // protected in both PDBs (IAEXXZ)
 };
 
 void CAIStateGroup_MeleeCombatNearbyBase::RequestMoney()

@@ -6754,7 +6754,6 @@ __imp__UpdateWindow@4	01440384	009a64b0
 ?OnKicked@CThing@@QAEXXZ	00661ee0	008444a0
 ??0CBoast@@QAE@ABU0@@Z	004b73a0	004b1720
 ?g_hoverables@NUISystem@@3UCHoverableList@1@A	013b8ad4	0055bc30
-?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ	0093d580	0093d720
 ??0CBankFileAsyncData@@AAE@KKPAVCMovableResourceMemoryPool@@AAVCBankFileAsync@@@Z	009d5df0	009d6100
 ?GetAlignment@CBankFileAsync@@QBEKXZ	009cbb80	009d6100
 ?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z	009d5970	009d6100
@@ -13923,7 +13922,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00918ac0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00918b50
 ?IsTargetInLineOfSight@CAIStateGroup_NymphAttack@@QAE_NPAVCThing@@@Z	0091c220	0091c640
-?GetValidPositions@@YIXAAUCPositionVector@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	0074a5d0	0091d930
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00920990
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	009226b0
 ??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@J@Z	008440c0	00922ee0
@@ -13952,7 +13950,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_7?$CIntelligentPointer@$$CBVCThingTrackNode@@@@6B@	0125a894	0093cb20
 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	0093cb20
 ?PeekTrackStartNode@CThingTrackNode@@QBEPBV1@XZ	00836da0	0093cb20
-?PeekWorldMap@CAIStateGroupBase@@QAEPAVCWorldMap@@XZ	008fcff0	0093d720
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0093dcd0
 ?IsCreatureWithValidMeleeCombatSequence@CCombatPositionMethods@@QAE_NPAVCThingAICreature@@@Z	006e9450	0093dcd0
 ?HasPatroller@CTCVillage@@QAEJPAVCThing@@@Z	00658e90	0093edf0
@@ -42214,3 +42211,4 @@ _$E5	0122ae50	01224c00
 ??0CSalIIRFilter@@QAE@XZ	00c6bff0	00c555e0
 ?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	00c5c800	00c5cdc0
 ?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	00c5c880	00c5cdc0
+?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	0093d580	0093d720

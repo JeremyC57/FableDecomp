@@ -1,0 +1,32 @@
+addr       parity           behav  name
+0093d720   WARN SHARED_HEADER_AVAILABLE CRegionDef (engine/CRegionDef.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+0093d720   RELOCATION_MATCH PASS   OnReadyToAttack
+0091d930   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0091d930   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0091d930   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0091d930   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+0091d930   RELOCATION_MATCH PASS   IsInRangeOfHiddenPosition
+008fcff0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+008fcff0   MATCH            PASS   PeekWorldMap
+0093d580   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CTCTargetingAI (engine/CTCTargetingAI.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+0093d580   RELOCATION_MATCH PASS   RequestMoney
+
+WINS: 4
+  0093d720 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ
+  0091d930 RELOCATION_MATCH CAIStateGroup_EnemyCreatureBase::?IsInRangeOfHiddenPosition@CAIStateGroup_EnemyCreatureBase@@QAE_NPAVC3DVector@@_N@Z
+  008fcff0 MATCH CAIStateGroupBase::PeekWorldMap
+  0093d580 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ
+EXIT 0

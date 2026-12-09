@@ -1,0 +1,5 @@
+address	from	to	why
+0074a5d0	split_fixable	agree_pdb	its stand-in binder 0x0091D930 now binds the NCreatureHiding spelling (T3 nf308)
+008fcff0	split_fixable	agree_pdb	self respelt to the Ego_r / FableWin name; both made-up binders (0x0093D720, 0x0091D930) respelt (T3 nf290)
+0091d930	agree_unverified	agree_pdb	self respelt to the Ego_r / FableWin name (protected const, C3DVector&)
+0093d580	agree_unverified	agree_pdb	self and its only binder 0x0093D720 respelt protected (both PDBs)

@@ -1,0 +1,22 @@
+addr       parity           behav  name
+0093d720   RELOCATION_MATCH PASS   OnReadyToAttack
+0091d930   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0091d930   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0091d930   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0091d930   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+0091d930   HEADER_POLICY    -      IsInRangeOfHiddenPosition
+008fcff0   MATCH            PASS   PeekWorldMap
+0093d580   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CTCTargetingAI (engine/CTCTargetingAI.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093d580   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+0093d580   HEADER_POLICY    -      RequestMoney
+
+WINS: 2
+  0093d720 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ
+  008fcff0 MATCH CAIStateGroupBase::?PeekWorldMap@CAIStateGroupBase@@IBEABVCWorldMap@@XZ
+EXIT 0

@@ -1,0 +1,6 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF70/runs/ora2): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: 3 row(s) would be held
+      0093d720 T3 nf290
+      0091d930 T3 nf290
+      008fcff0 T3 nf290
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF70/lc/ora2/UNEXPECTED.txt

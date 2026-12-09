@@ -1,0 +1,12 @@
+NOTE 0093d720 T3 nf290 (released by this run: --release-t3)
+NOTE 0093d720 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+NOTE 0091d930 T3 nf290 (released by this run: --release-t3)
+NOTE 0091d930 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+NOTE 008fcff0 T3 nf290 (released by this run: --release-t3)
+NOTE 008fcff0 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+NOTE 0093d580 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+OK   holds(rows): no T3 line, live lock or open claim names any of the 4 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (4)
+OK   stale: orig/ equals HEAD (8 files); head/payload.json equals a fresh payload for all 4 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 4 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)

@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?PeekWorldMap@CAIStateGroupBase@@QAEPAVCWorldMap@@XZ	008fcff0	0093d720	the made-up binder spelling (public, CWorldMap*); its two binders 0x0093D720 and 0x0091D930 now bind the PDB spelling, already in the table (witness 0x00929650)
+delete	?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ	0093d580	0093d720	public in the old row-local model; its only binder now binds the protected spelling
+add	?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	0093d580	0093d720	Ego_r.pdb 0x009616D0 + FableWin.pdb 0x02B8F360 (protected); declared by engine/CAIStateGroup_MeleeCombatNearbyBase.h (_MOVE branch)
+delete	?GetValidPositions@@YIXAAUCPositionVector@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	0074a5d0	0091d930	the free stand-in over a CPositionVector stand-in; its only binder now binds NCreatureHiding::GetValidPositions over std::vector<C3DVector>, already in the table (witness 0x008BC1A0); T3 nf308
