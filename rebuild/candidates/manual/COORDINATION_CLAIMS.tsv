@@ -2158,3 +2158,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF62d run insn (RN62-1: request-queue vector chains onto std spellings over PKCStreamRequest / PKCRequest)	naming	done	landing batches/2026-12-09_landing_def62_insn
 2026-12-09	A	DEF62d run insn (RN62-1: request-queue vector chains onto std spellings over PKCStreamRequest / PKCRequest)	naming	released	landing reverted before commit: lander dup add x2, tracker 0 of 4 moves, pk gained copy_backward NEQ; sent back to DEF62
 2026-12-09	A	DEF62e runs insn (resend) + clothenum (RN62-1 request-queue chains; EClothingCoversArea enum opt-in rows)	naming	done	landing batches/2026-12-09_landing_def62_{insn,clothenum}
+2026-12-09	A	NFB20a run nfb20 (R-NFB20-1: CSoundEventManager slot 0 SetHeadroomBits + local-model binders; libpk/CSoundEventManager.h opt-in)	naming	done	landing batches/2026-12-09_landing_nfb20_nfb20
