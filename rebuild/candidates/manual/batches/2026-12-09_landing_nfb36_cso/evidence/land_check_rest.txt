@@ -1,0 +1,8 @@
+NOTE 00c56e60 named by this agent's own claim (NFB36 naming (agent in wt_BEH69: the Gam...)
+NOTE 00c572d0 named by this agent's own claim (NFB36 naming (agent in wt_BEH69: the Gam...)
+NOTE 00c572f0 named by this agent's own claim (NFB36 naming (agent in wt_BEH69: the Gam...)
+NOTE 00c5ed90 named by this agent's own claim (NFB36 naming (agent in wt_BEH69: the Gam...)
+NOTE 00c573c0 named by this agent's own claim (NFB36 naming (agent in wt_BEH69: the Gam...)
+FAIL holds(rows): 1 row(s) would be held
+      00c56e60 T3 nf404,nf404
+STOPPED

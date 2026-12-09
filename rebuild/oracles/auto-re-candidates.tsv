@@ -7954,7 +7954,7 @@ address	name	length	bytes
 00c56830	CSalOpenAL2DVoice::`scalar deleting destructor'	30	568bf1e818000000f644240801740956e82b5bfeff83c4048bc65ec20400
 00c568c0	CSalOpenAL3DVoice::`scalar deleting destructor'	30	568bf1e818000000f644240801740956e89b5afeff83c4048bc65ec20400
 00c56e40	CSalOutputDsReverb::`scalar deleting destructor'	30	568bf1e818fffffff644240801740956e81b55feff83c4048bc65ec20400
-00c572d0	CVtable_012b8dd0::vfunc_0	30	568bf1e888fbfffff644240801740956e88b50feff83c4048bc65ec20400
+00c572d0	CSalOutput::`scalar deleting destructor'	30	568bf1e888fbfffff644240801740956e88b50feff83c4048bc65ec20400
 00c573c0	CSalOutputDs::`scalar deleting destructor'	30	568bf1e848fffffff644240801740956e89b4ffeff83c4048bc65ec20400
 00c596c0	CSalVoice::`scalar deleting destructor'	30	568bf1e8e84dfefff644240801740956e89b2cfeff83c4048bc65ec20400
 00c5ec80	CVtable_012b9148::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e827fdf9ff83c4048bc65ec20400
@@ -13880,7 +13880,7 @@ address	name	length	bytes
 00c493e0	_global::SetMemberConst_00c493e0	7	c701ac802b01c3
 00c53ad0	_global::SetMemberConst_00c53ad0	7	c701c4892b01c3
 00c557f0	_global::SetMemberConst_00c557f0	7	c70168582b01c3
-00c56e60	_global::SetMemberConst_00c56e60	7	c70168582b01c3
+00c56e60	CSalOutput::~CSalOutput	7	c70168582b01c3
 00c57ef0	CMixBuffer::~CMixBuffer	7	c70168582b01c3
 00c592c0	CLimiter::~CLimiter	7	c701648f2b01c3
 00c60a20	CEAXBufferList::~CEAXBufferList	7	c70168582b01c3

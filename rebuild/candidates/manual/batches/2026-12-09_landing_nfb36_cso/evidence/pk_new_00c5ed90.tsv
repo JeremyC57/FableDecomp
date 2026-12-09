@@ -1,0 +1,24 @@
+# leaf ??0CSalOutputKS@@QAE@XZ  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	n	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSalFile@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSalEvent@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSalThread@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CSalMutex@@QAE@XZ
+EQ	EQ	00c5e3d0	b,c	pickany	27	27	n	n	?Close@CSalFile@@QAEXXZ
+EQ	EQ	00c5ebd0	c	pickany	33	33	n	n	??1CSalFile@@UAE@XZ
+EQ	EQ	00c5e130	b	pickany	26	26	n	n	?Close@CSalEvent@@QAEXXZ
+EQ	EQ	00c5e420	c	pickany	32	32	n	n	??1CSalEvent@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?Close@CSalThread@@QAEXXZ
+EQ	EQ	00c5e480	c	pickany	32	32	n	n	??1CSalThread@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CSalMutex@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSalKsPin@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+EQ	EQ	00c5ec80	c	pickany	30	30	n	n	??_GCSalKsPin@@UAEPAXI@Z
+EQ	EQ	00c5ec00	c	pickany	53	53	n	n	??_GCSalFile@@UAEPAXI@Z
+EQ	EQ	00c5e440	c	pickany	52	52	n	n	??_GCSalEvent@@UAEPAXI@Z
+EQ	EQ	00c5e4a0	c	pickany	52	52	n	n	??_GCSalThread@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??_GCSalMutex@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSalOutput@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalOutput@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalOutputKS@@UAEPAXI@Z

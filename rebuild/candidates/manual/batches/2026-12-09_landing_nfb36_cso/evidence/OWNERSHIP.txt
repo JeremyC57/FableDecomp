@@ -1,0 +1,12 @@
+# root /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_BEH69
+00c56e60: T3col23[nf404 nf404 ]
+00c572d0: clean
+00c572f0: clean
+00c5ed90: clean
+00c573c0: clean
+# root /home/user/FableDecomp
+00c56e60: T3col23[nf404 nf404 ]
+00c572d0: clean
+00c572f0: clean
+00c5ed90: clean
+00c573c0: clean

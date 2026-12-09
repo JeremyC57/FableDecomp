@@ -18,6 +18,9 @@
 #define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
 #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
 #define FABLE_RETAIL_CSALOUTPUTKS_KSPIN_DTOR_DECL_ONLY
+// FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY (NFB36 run cso, scaffolding, same reason): the CSalOutput vtable this TU references makes it
+//   emit ??_GCSalOutput; with ~CSalOutput declared only that copy is retail's 30-byte call form (0x00C572D0). The leaf is unchanged.
+#define FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY
 #include "engine/CSalOutputKS.h"
 
 CSalOutputKS::CSalOutputKS()

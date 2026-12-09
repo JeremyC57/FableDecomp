@@ -29919,3 +29919,5 @@ address	symbol	status	leaf_given
 00c573c0	??_GCSalOutputDs@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOutputDs@@UAEPAXI@Z
 0074e560	?CreateNewObject@CTCContainerRewardHero@@AAEPAVCThingObject@@JABVC3DVector@@0ABVCCharString@@@Z	RELOCATION_MATCH	?CreateNewObject@CTCContainerRewardHero@@AAEPAVCThingObject@@JABVC3DVector@@0ABVCCharString@@@Z
 00c880a0	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	RELOCATION_MATCH	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z
+00c56e60	??1CSalOutput@@UAE@XZ	RELOCATION_MATCH	??1CSalOutput@@UAE@XZ
+00c572d0	??_GCSalOutput@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOutput@@UAEPAXI@Z

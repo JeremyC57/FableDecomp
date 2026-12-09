@@ -172,6 +172,13 @@ inline CSalEvent::~CSalEvent(){Close();}
 inline void CSalThread::Close(){if(m_handle){CloseHandle(m_handle);m_handle=0;}}
 inline CSalThread::~CSalThread(){Close();}
 inline CSalMutex::~CSalMutex(){DeleteCriticalSection(&m_critSection);}
+// FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY (NFB36 run cso; add-only, default off; Fidelity: scaffolding, per TU, as KSPIN_DTOR_DECL_ONLY
+// above): leaves ~CSalOutput declared only, so a TU that stores the CSalOutput vtable emits ??_GCSalOutput in retail's 30-byte form (0x00C572D0,
+// vtable 0x012B8DD0 slot 0: `call ??1CSalOutput` 0x00C56E60) instead of the 31-byte expansion (the SDK 2.10 SalOutputDs.obj form).
+// Users: 0x00C572F0 (??0CSalOutputDs) and 0x00C5ED90 (??0CSalOutputKS), the two constructors that emit that ??_G, and the thin row 0x00C572D0.
+// 0x00C56E60 keeps the inline body (its pick-any ??1CSalOutput copy, 7 bytes).
+#ifndef FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY
 inline CSalOutput::~CSalOutput(){}
+#endif
 #endif
 #endif

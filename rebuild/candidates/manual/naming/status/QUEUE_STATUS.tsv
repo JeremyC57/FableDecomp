@@ -10031,7 +10031,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12499	land1122p26	00c4d910	?BufferData@CSalOpenAL@@QAEXIHPAXII@Z	closed	
 12500	land1122p26	00c4d960	?GetError@CSalOpenAL@@QAEHXZ	closed	
 12501	land1122p26	00c4dbe0	?CheckError@CSalOpenAL@@QAEHXZ	closed	
-12502	land1122p26	00c4de00	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	partial	?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ
+12502	land1122p26	00c4de00	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	closed	
 12503	land1122p26	00c59ba0	??0CSalBaseVoice@@QAE@XZ	closed	
 12504	land1122p26	00c74850	?Set_ShelfLfHf@CFloatFilterParams@@QAEXMMMMI@Z	closed	
 12505	land1122p26	00c76ab0	?Create@CFloatEcho@@QAEXIAAPAXPAHH@Z	closed	

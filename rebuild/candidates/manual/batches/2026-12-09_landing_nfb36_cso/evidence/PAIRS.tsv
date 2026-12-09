@@ -1,0 +1,14 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c56e60	2	dir32	??_7CCodaObjectBase@@6B@	012b5868	other_witness	no_self	vftable	split_unknown		leaf	-
+00c572d0	4	DISP32	??1CSalOutput@@UAE@XZ	00c56e60	same_witness	self	func	agree_descriptive	??1CSalOutput@@UAE@XZ	leaf	-
+00c572d0	17	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c572f0	6	dir32	??_7CSalOutputDs@@6B@	012b8df8	same_witness	self	vftable	agree_descriptive	??_7CSalOutputDs@@6B@	leaf	-
+00c573c0	4	DISP32	??1CSalOutputDs@@UAE@XZ	00c57310	other_witness	self	func	agree_descriptive	??1CSalOutputDs@@UAE@XZ	leaf	-
+00c573c0	17	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c5ed90	5	dir32	??_7CSalOutputKS@@6B@	012b914c	same_witness	self	vftable	agree_std	??_7CSalOutputKS@@6B@	leaf	-
+00c5ed90	12	dir32	??_7CSalFile@@6B@	012b90d4	same_witness	no_self	vftable	split_unknown		leaf	-
+00c5ed90	28	dir32	??_7CSalKsPin@@6B@	012b9148	same_witness	self	vftable	agree_std	??_7CSalKsPin@@6B@	leaf	-
+00c5ed90	36	dir32	??_7CSalEvent@@6B@	012b90e8	same_witness	self	vftable	agree_std	??_7CSalEvent@@6B@	leaf	-
+00c5ed90	51	dir32	??_7CSalThread@@6B@	012b90ec	same_witness	self	vftable	agree_std	??_7CSalThread@@6B@	leaf	-
+00c5ed90	62	dir32	??_7CSalMutex@@6B@	012b8fc8	same_witness	no_self	vftable	split_unknown		leaf	-
+00c5ed90	68	dir32	__imp__InitializeCriticalSection@4	0143fee4	other_witness	self	c	agree_std	__imp__InitializeCriticalSection@4	leaf	-

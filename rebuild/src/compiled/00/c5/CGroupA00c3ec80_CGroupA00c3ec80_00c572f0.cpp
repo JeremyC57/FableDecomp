@@ -10,7 +10,11 @@
 // copies of ??1CCodaObjectBase / ??_GCCodaObjectBase equal retail's (0x00C3C830 / 0x00C3C840) and ??1CSalOutput is defined, not an undefined external.
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 #define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
+// FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY (NFB36 run cso, scaffolding as KSPIN_DTOR_DECL_ONLY): ~CSalOutput declared only, so the
+//   ??_GCSalOutput this TU emits through the CSalOutput vtable is retail's 30-byte call form (0x00C572D0, row 0x00C572D0 includes this unit)
+//   instead of the 31-byte expansion; ??1CSalOutput is then an external (0x00C56E60). The leaf is the same 20 bytes either way.
 #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY
 #include "engine/CSalOutputDs.h"
 
 CSalOutputDs::CSalOutputDs()

@@ -1,0 +1,59 @@
+# NFB36 base check, run cso (2026-12-09T20:06:45Z): worktree wt_BEH69 v the main checkout's files (cmp, no git)
+same rebuild/include/engine/CSalOutputKS.h
+same rebuild/include/engine/CSalOutputDs.h
+same rebuild/include/engine/CCodaObjectBase.h
+same rebuild/src/compiled/00/c5/CBase_CBase_00c56e60.cpp
+same rebuild/tests/00/c5/CBase_CBase_00c56e60_test.cpp
+same rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c572d0.cpp
+same rebuild/tests/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c572d0_test.cpp
+same rebuild/src/compiled/00/c5/CGroupA00c3ec80_CGroupA00c3ec80_00c572f0.cpp
+same rebuild/tests/00/c5/CGroupA00c3ec80_CGroupA00c3ec80_00c572f0_test.cpp
+same rebuild/src/compiled/00/c5/CWound00c5eca0_CWound00c5eca0_00c5ed90.cpp
+same rebuild/tests/00/c5/CWound00c5eca0_CWound00c5eca0_00c5ed90_test.cpp
+same rebuild/src/compiled/00/c5/CDisplayManager_scalardeletingdestructor_00c573c0.cpp
+same rebuild/tests/00/c5/CDisplayManager_scalardeletingdestructor_00c573c0_test.cpp
+DIFF rebuild/oracles/reloc_bindings.tsv
+< ?Rebuild@CDeviceBuffer_00c3c7a0@@QAEJPBUSBufferDesc_00c3c7a0@@@Z	00c4e1b0	00c3c7a0
+< ?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ	00c4de00	00c4e1b0
+< ?ApplyHardware@CAudioSource@@QAEXPAVCAudioObject@@K@Z	00c880a0	00c72e00
+> ?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	00c880a0	00c72e00
+> ?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	00c4e1b0	00c3c7a0
+> ?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	00c4de00	00c4e1b0
+DIFF rebuild/oracles/self_symbols.tsv
+< 00c4e1b0	?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z	RELOCATION_MATCH	?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z
+> 00c4e1b0	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	RELOCATION_MATCH	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z
+> 00c880a0	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	RELOCATION_MATCH	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z
+DIFF rebuild/oracles/descriptive_names.tsv
+< 00c880a0	?ApplyHardware@CAudioSource@@QAEXPAVCAudioObject@@K@Z	style	libpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CAudioSource; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and r
+> 00c880a0	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release SalOpenAL3DVoice.obj defines ?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z with
+> 00c4e1b0	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release SalOpenALBuffer.obj defines ?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z (engine
+> 00c4de00	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release SalOpenALBuffer.obj defines ?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ; retail 0x00C4DE00 is called wher
+same rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv
+same rebuild/candidates/manual/UNMATCHED_ROWS.tsv
+DIFF rebuild/build_candidates.ps1
+< ﻿param(
+<     [string]$Configuration = 'Release',
+<     [switch]$Force,
+< 
+<     [string[]]$Address = @()
+< )
+< 
+< $ErrorActionPreference = 'Stop'
+< $rebuildRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+< $vcRoot = 'D:\Tools\vc71'
+< # Alternate 13.10.4035 QFE toolset (WinDDK 3790.1830). Entries tagged Compiler='qfe4035'
+< # (~11 retail objects RTM 3077 cannot reproduce) compile with this cl.exe; headers/libs stay
+< # RTM. Override with $env:VC71_QFE. See docs/pipeline/QFE4035_COMPILER_GATE.md.
+< $vcQfeRoot = if ($env:VC71_QFE) { $env:VC71_QFE } else { 'D:\Tools\vc71-qfe4035' }
+< # Genuine VS .NET 2003 toolset. Entries tagged Compiler='rtm-vs2003' (rows built on VC7.1's own Dinkumware headers: libpk) compile,
+< # test and link with its include + lib (SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1). D:\Tools\vc71 is that install, so
+< # the default is $vcRoot; override with $env:FABLE_VC71_VS2003 (verify_and_land.py reads the same variable).
+< $vcVs2003Root = if ($env:FABLE_VC71_VS2003) { $env:FABLE_VC71_VS2003 } else { $vcRoot }
+< $sourceRoot = Join-Path $rebuildRoot 'src\compiled'
+< $outDir = Join-Path $rebuildRoot "build\candidates-$Configuration"
+DIFF rebuild/manifest/functions.tsv
+< 00c4e1b0	SetData	CAudioSoundBuffer	unknown	undefined	0		0	yes	accepted									
+> 00c4e1b0	SetLocalDesc	CSalOpenALBuffer	unknown	undefined	0		0	yes	accepted									
+< 00c880a0	ApplyHardware	CAudioSource	unknown	undefined	0		0	yes	accepted									
+> 00c880a0	CalcParams	CSalOpenAL3DVoice	unknown	undefined	0		0	yes	accepted									
+# note: main has moved by the a3d and sld landings (tables, catalog, manifest lines of 00c880a0 / 00c4e1b0 / 00c4de00 / 00c72e00 / 00c3c7a0); no line of this run's rows or headers differs

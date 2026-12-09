@@ -56041,7 +56041,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c572d0'
-        Module = 'CVtable_012b8dd0'
+        Module = 'CSalOutput'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c572d0.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c572d0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c572d0_TEST PASS'
@@ -122489,7 +122489,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56e60'
-        Module = '_global'
+        Module = 'CSalOutput'
         Source = '00/c5/CBase_CBase_00c56e60.cpp'
         TestSource = '00/c5/CBase_CBase_00c56e60_test.cpp'
         PassPattern = 'PASS_00c56e60'

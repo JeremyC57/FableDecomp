@@ -1,0 +1,22 @@
+Base: wt_BEH69 = main b88be74589; no stack (the run touches none of a3d / sld's files or addresses). Header: engine/CSalOutputKS.h (B's header, no longer
+reserved), one add-only default-off guard FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY around `inline CSalOutput::~CSalOutput(){}` (HEADERS/).
+base check (BASE_CHECK.txt): the 5 row sources and tests, CSalOutputKS.h, CSalOutputDs.h, CCodaObjectBase.h, T3_PORT_QUEUE, UNMATCHED_ROWS byte-equal worktree v main;
+  main's tables / catalog / manifest moved only by the a3d and sld landings (other addresses)
+ownership (OWNERSHIP.txt; worktree and main): 00c56e60 in both nf404 T3 lines (resolved by T3_REWRITE.tsv); the other 4 clean
+census (x/cso_census, deleted after reading; 50 landed sources including the CSalOutput headers): the TUs that emit ??_GCSalOutput are 0x00C572F0 and 0x00C5ED90
+  (both in the run; 0x00C573C0 includes 0x00C572F0 and is in the run too); ??1CSalOutput copies come from 00c57310 00c572f0 00c5ed90 00c5eca0 (all 7 bytes, EQ once bound)
+SDK compare (sdkcmp2, CODAApi.lib Release SalOutputDs.obj): ??1CSalOutput v 0x00C56E60 7/7 bytes, 2/2 instructions, 0 differences; ??_GCSalOutput v 0x00C572D0 31 v 30 bytes, 3 structural (SDK expands the dtor)
+trials (x/cso_try; NOTES.md): thin row on the HEAD ctor TU 31 v 30 with and without /Ob1; /Ob0 matches the leaf but emits out-of-line ??0CSalOutput; dtor's own TU emits no ??_GCSalOutput
+qc (VC7.1 v oracle bytes; overlay = a symlink copy of rebuild/include with the run header, x/csohov, because the header includes its siblings by bare name): SAME x5
+grade HEAD ns/st: 5 PASS. grade new ns/st (overlay x/csohov): 5 RELOCATION_MATCH PASS, EXIT 0; WARN STANDIN_LEAF on 00c5ed90 (catalog label CWound_00c5eca0, as HEAD), WARN RELOC_NAME on 00c572d0 (??1CSalOutput -> 00c56e60 labelled SetMemberConst_00c56e60; relabel.tsv renames it)
+after sandbox (AFTER.txt; rows + header at landed paths, after tables + catalog): 5 RELOCATION_MATCH PASS ns and st. (The chain's first after pass used the bare HEADERS overlay and timed out in cl.exe; rerun with the sandbox's own include tree, x/redo.sh)
+pk (PK_MAIN_RUN.txt, new objects): no NEQ but 00c573c0's ??_GCSalOutput copy 31 v 30 -- that object includes the HEAD 0x00C572F0 source from the worktree, not the run's; in the after sandbox the copy is EQ
+pk landing form (tools/pkland.py, PKLAND.txt; after sandbox): OK, 0 findings; ??_GCSalOutput copies EQ at 0x00C572D0 from 00c572f0 / 00c5ed90 / 00c573c0 (PKLAND_new_*.tsv); 18 notes R524-1 (NOADDR pick-any ctor copies and the scaffolding Reference function)
+relsym (RELSYM.txt): 52 lines, all vftable-slot externals of the constructor TUs and ??_GCCodaObjectBase (a self, not a binding): the same class NFB35 ds3 reported (63 lines); ds3's ??_GCSalOutput line for 00c572f0 is gone; 0 vftables unbound
+witness (WITNESS_summary.txt, PAIRS.tsv): 8 of 8 table lines reproduced, incl. the add ??1CSalOutput 00c56e60 00c572d0; nothing more derived
+purity: genuine / genuine x5. passchk: tests unchanged (HEAD tests)
+ppid (logs/ppid.txt): 137 includers of engine/CSalOutputKS.h same with the macro off (0 landed files define it); control: 00c572d0 / 00c572f0 / 00c5ed90 DIFF (define it), 00c56e60 / 00c573c0 same
+includer regrade (B_ROWS_REGRADE.txt; 72 landed includers outside the run, sandbox with the header replaced): 59 RELOCATION_MATCH PASS + 13 MATCH PASS (their self_symbols status is MATCH), ns and st, EXIT 0
+land_check pre: stops at the open claim NFB36; rest: FAIL holds(rows) 00c56e60 T3 nf404,nf404 -- the gate T3_REWRITE.tsv resolves (both lines keep 0x00C5D570 / 0x00C5D5B0); the lander applies it first
+tracker sim (TRACKER_MOVES.txt): 00c56e60, 00c572d0 standin -> agree_descriptive (= EXPECTED_MOVES.tsv)
+worktree write check: find $W -newer x/W_MARK -type f: empty

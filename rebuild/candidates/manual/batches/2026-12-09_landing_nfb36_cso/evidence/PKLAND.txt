@@ -1,0 +1,19 @@
+note 00c56e60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	11	-	n	n	?Reference@CSalOutputDestructorReference@?A0x388bd5e0@@SAXPAVCSalOutput@@@Z
+note 00c572d0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+note 00c572d0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSalOutput@@QAE@XZ
+note 00c572f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+note 00c572f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSalOutput@@QAE@XZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSalFile@@QAE@XZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSalEvent@@QAE@XZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSalThread@@QAE@XZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CSalMutex@@QAE@XZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	26	-	n	n	?Close@CSalThread@@QAEXXZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CSalMutex@@UAE@XZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSalKsPin@@QAE@XZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	41	-	n	n	??_GCSalMutex@@UAEPAXI@Z
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSalOutput@@QAE@XZ
+note 00c5ed90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalOutputKS@@UAEPAXI@Z
+note 00c573c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+note 00c573c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSalOutput@@QAE@XZ
+OK pk_all --leaf: 0 finding(s)

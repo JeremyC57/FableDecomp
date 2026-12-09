@@ -47066,7 +47066,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c56d60	~CSalOutputDsReverb	CSalOutputDsReverb	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
 00c56d70	CreateReverbBuffer	CSalOutputDsReverb	unknown	undefined	0		0			discovered	gapscan							
 00c56e40	`scalar deleting destructor'	CSalOutputDsReverb	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40.cpp
-00c56e60	SetMemberConst_00c56e60	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CBase_CBase_00c56e60.cpp
+00c56e60	~CSalOutput	CSalOutput	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CBase_CBase_00c56e60.cpp
 00c56ec0	CWaveFormatExtensible	CWaveFormatExtensible	unknown	undefined	0		0	yes	accepted									
 00c56f70	Create	CSalOutputDs	unknown	undefined	0		0			discovered	gapscan							
 00c57010	Release	CSalOutputDs	__thiscall	void	1	CVolume *	1	yes	accepted									
@@ -47076,7 +47076,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c57110	FrameUnlock	CSalOutputDs	unknown	undefined	0		0			discovered	gapscan							
 00c57140	CreateDSBuffer	CSalOutputDs	unknown	undefined	0		0	yes	accepted									
 00c572c0	CreateReverbBuffer	CSalOutput	unknown	undefined	0		0			discovered	gapscan							
-00c572d0	vfunc_0	CVtable_012b8dd0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c572d0.cpp
+00c572d0	`scalar deleting destructor'	CSalOutput	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c572d0.cpp
 00c572f0	CSalOutputDs	CSalOutputDs	__thiscall	undefined	1	C3DGroup2 *	0	yes	accepted									
 00c57310	~CSalOutputDs	CSalOutputDs	__thiscall	void	1	CDisplayManager *	1	yes	accepted									
 00c57380	CreateBuffer	CSalOutputDs	unknown	undefined	0		0			discovered	gapscan							

@@ -1,0 +1,11 @@
+      2   00c56e60 RELOCATION_MATCH _global::??1CSalOutput@@UAE@XZ
+      2   00c572d0 RELOCATION_MATCH CVtable_012b8dd0::??_GCSalOutput@@UAEPAXI@Z
+      2   00c572f0 RELOCATION_MATCH CSalOutputDs::??0CSalOutputDs@@QAE@XZ
+      2   00c573c0 RELOCATION_MATCH CSalOutputDs::??_GCSalOutputDs@@UAEPAXI@Z
+      2   00c5ed90 RELOCATION_MATCH CWound_00c5eca0::??0CSalOutputKS@@QAE@XZ
+      2 00c56e60   RELOCATION_MATCH PASS   SetMemberConst_00c56e60
+      2 00c572d0   RELOCATION_MATCH PASS   vfunc_0
+      2 00c572f0   RELOCATION_MATCH PASS   CSalOutputDs
+      2 00c573c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+      2 00c5ed90   RELOCATION_MATCH PASS   CWound_00c5eca0
+      2 00c5ed90   WARN STANDIN_LEAF ??0CSalOutputKS@@QAE@XZ (catalog CWound_00c5eca0::CWound_00c5eca0; names another function)

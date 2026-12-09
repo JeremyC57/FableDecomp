@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c56e60   WARN STANDIN_LEAF ??1T@@QAE@XZ (catalog _global::SetMemberConst_00c56e60; generic placeholder)
+00c56e60   RELOCATION_MATCH PASS   SetMemberConst_00c56e60
+00c572d0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c572d0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c56e60@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c56e60 labelled '_global::SetMemberConst_00c56e60'
+00c572d0   WARN RELOC_NAME: ?free_engine@@YAXPAX@Z -> 00c3c370 labelled 'CodaFree'
+00c572d0   RELOCATION_MATCH PASS   vfunc_0
+00c572f0   RELOCATION_MATCH PASS   CSalOutputDs
+00c5ed90   WARN STANDIN_LEAF ??0CSalOutputKS@@QAE@XZ (catalog CWound_00c5eca0::CWound_00c5eca0; names another function)
+00c5ed90   RELOCATION_MATCH PASS   CWound_00c5eca0
+00c573c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00c56e60 RELOCATION_MATCH _global::??1T@@QAE@XZ
+  00c572d0 RELOCATION_MATCH CVtable_012b8dd0::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c572f0 RELOCATION_MATCH CSalOutputDs::??0CSalOutputDs@@QAE@XZ
+  00c5ed90 RELOCATION_MATCH CWound_00c5eca0::??0CSalOutputKS@@QAE@XZ
+  00c573c0 RELOCATION_MATCH CSalOutputDs::??_GCSalOutputDs@@UAEPAXI@Z
+EXIT 0
