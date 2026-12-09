@@ -10,9 +10,15 @@ Superseded inputs: `docs/journal/2026-09/{PLAN_pre-roadmap,BACKLOG_pre-roadmap,A
 - [x] 2026-12-08 Account A: tier 1 of the referenced queue is finished: all 530 `?Alloc` factories landed (BEH 311, DEF 219; plus 75 "other" rows), with 1,136 naming respells / ports along the way; agree_pdb 34,130. Journal `docs/journal/2026-12/2026-12-08_tier1_close_and_stop.md`.
 - [ ] 2026-12-08 Tier 1b: 71 of 183 rows unlanded (`pending/2026-12-06_alloc_factories/POOL_T1B.tsv`: quest scripts + 6 CWorld). Open naming lines `PRIORITY beh67` / `def57` (NAME_FIXES_QUEUE.tsv); held runs `held_beh66_uPS`, `held_def56_tb`.
 - [x] 2026-12-08 Account B b1208 hand-authoring (two Opus agents, pools A / B; a Fable agent for rows escalated at 50 grades): 70 rows matched and landed in 35 `batches/2026-12-08_landing_acctB_b12*` batches. Agents stopped by the owner; nothing relaunched. Journal `docs/journal/2026-12/2026-12-08_b1208_hand_authoring.md`.
+- [x] 2026-12-09 Account B B13 (closest rows, two Opus hand-authoring agents, not relaunched): 17 rows landed in `batches/2026-12-09_landing_acctB_b13*`. Journal `docs/journal/2026-12/2026-12-09_b13_hand_authoring.md`.
+- [ ] B13 leftovers (`pending/2026-12-09_b_authoring/escalated/`):
+  - escalated 0x00671600, 0x0070E2A0;
+  - blocked 0x00698170;
+  - held for object mode 0x00507070;
+  - open 0x00837570, 0x00C461E0.
 - [ ] Account B b1208 leftovers (`pending/2026-12-08_b_authoring/`, one folder per row with the best source, overlay and notes; STATUS_A / STATUS_B.tsv):
   - 21 working rows; near misses: 0x00507070 1432v1432, 0x00C0B570 435v435, 0x00BCEE20 351v351, 0x006BB390 259v265, 0x00C72D00 258v256.
-  - 0x00D886B0 is a landing candidate: b0 + `/d2inlT30` matches; it needs the shared-header class, a test and pick-any.
+  - 0x00D886B0 landed 2026-12-09 (`/d2inlT23`, batch `_acctB_b13a1b`).
   - Held for object mode: 0x00DDD430, 0x00CF4EC0, 0x00DA8BF0, 0x00DAADD0.
   - 0x00A7A0A0 needs evidence (advisor ruling 2026-12-08).
   - Done after the stop: 0x0082AFA0 and 0x00C298D0 landed once A's naming runs (NFB1 / NFB15) freed them.

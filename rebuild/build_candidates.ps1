@@ -412941,6 +412941,27 @@ $catalog = @(
         TestSource = '00/c6/CSalRenderPan_Process_00c6dba0_test.cpp'
         PassPattern = '00c6dba0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0084ba50'
+        Module = 'CThingSearchTools'
+        Source = '00/84/CThingSearchTools_GetAllTCsInRoughArea_0084ba50.cpp'
+        TestSource = '00/84/CThingSearchTools_GetAllTCsInRoughArea_0084ba50_test.cpp'
+        PassPattern = '0084ba50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0074a4e0'
+        Module = 'CTCCreatureGenerator'
+        Source = '00/74/CTCCreatureGenerator_DoNavCheck_0074a4e0.cpp'
+        TestSource = '00/74/CTCCreatureGenerator_DoNavCheck_0074a4e0_test.cpp'
+        PassPattern = '0074a4e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009c8c00'
+        Module = 'NGameText::CDataBank'
+        Source = '00/9c/NGameTextCDataBank_NotifyEntryAdded_009c8c00.cpp'
+        TestSource = '00/9c/NGameTextCDataBank_NotifyEntryAdded_009c8c00_test.cpp'
+        PassPattern = '009c8c00_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

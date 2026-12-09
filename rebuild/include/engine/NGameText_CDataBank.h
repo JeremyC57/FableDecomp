@@ -122,6 +122,12 @@ public:
     CIVCountedPointer<CTextEntry> PText;                                           // +0x00
     long NarratorIndex;                                                            // +0x04
     long GetNarratorIndex() const { return NarratorIndex; }
+#ifdef FABLE_RETAIL_NGAMETEXT_CDATABANK_NOTIFYENTRYADDED
+    // Opt-in (b1208 B13B run 2, row 0x009C8C00 CDataBank::NotifyEntryAdded): FableWin.pdb ??0CDataBankTextEntry@NGameText@@QAE@J@Z
+    // (FableWin 0x02F74390: CDataBankEntry base, PText default, then the narrator index), inline in retail (the row builds the
+    // {0, narrator} temporary in place before CArray<CDataBankTextEntry>::push_back 0x009CB740).
+    CDataBankTextEntry(long narrator_index) : NarratorIndex(narrator_index) { }
+#endif
     bool IsLoaded() const;                                                         // 0x009C7BE0
 #ifdef FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
     // Nested opt-in (p25N, row 0x009C9170): Ego_r.pdb 0x00B16820 / 0x00B17870 private const ?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z
@@ -236,12 +242,25 @@ public:
     unsigned char _pad_0x164[0x1e0 - 0x164];                                       // CResourceBank base and the bank state
 #endif
     CArray<CDataBankEntry*> Entries;                                               // +0x1E0
+#if defined(FABLE_RETAIL_NGAMETEXT_CDATABANK_NOTIFYENTRYADDED) && defined(FABLE_RETAIL_NGAMETEXT_GETPGROUPENTRY)
+    // Opt-in (b1208 B13B run 2, row 0x009C8C00): the two entry buffers with their Ego_r.pdb types (CArray<CDataBankTextEntry>
+    // +0x1EC, CArray<CDataBankGroupEntry> +0x1F8; the row calls their push_back COMDATs 0x009CB740 / 0x009CB790 on these
+    // addresses) and the protected override ?NotifyEntryAdded@CDataBank@NGameText@@MAEXKKABV?$CArray@D@@@Z (Ego_r.pdb, FableWin.pdb).
+    CArray<CDataBankTextEntry> TextEntryBuffer;                                    // +0x1EC
+    CArray<CDataBankGroupEntry> GroupEntryBuffer;                                  // +0x1F8
+#else
     unsigned char _pad_0x1ec[0x204 - 0x1ec];                                       // TextEntryBuffer / GroupEntryBuffer
+#endif
     CArray<CCharString> Narrators;                                                 // +0x204
     mutable unsigned long Seed;                                                    // +0x210
     const CDataBankGroupEntry* GetGroupInfo(unsigned long id) const { if (GetEntryDataType(id) == 1) return static_cast<const CDataBankGroupEntry*>(Entries[id]); return 0; }
     void BeginLoadingText(unsigned long textId) const;                             // 0x009C8630
     const CTextEntry* GetTextEntryFromGroup(unsigned long groupId, const CCharString& narrator, bool& found, long* lastId, bool allowPending) const;
+#if defined(FABLE_RETAIL_NGAMETEXT_CDATABANK_NOTIFYENTRYADDED) && defined(FABLE_RETAIL_NGAMETEXT_GETPGROUPENTRY)
+protected:
+    virtual void NotifyEntryAdded(unsigned long datatype, unsigned long index, const CArray<char>& info_buffer);
+public:
+#endif
 #else
 class CDataBank : public CBankFile {
 public:
