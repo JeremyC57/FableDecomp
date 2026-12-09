@@ -1,0 +1,6 @@
+00c5b7c0   WARN RELOC_NAME: ?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5b7c0   RELOCATION_MATCH PASS   Update
+00c724f0   MATCH            PASS   GetBufferID
+  00c5b7c0 RELOCATION_MATCH CSalSwBaseVoice::?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z
+  00c724f0 MATCH CSalOpenALVoice::?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z
+EXIT 0

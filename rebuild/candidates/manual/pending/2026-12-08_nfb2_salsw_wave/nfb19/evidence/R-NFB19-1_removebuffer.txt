@@ -1,0 +1,74 @@
+# R-NFB19-1: SDK 2.10 CodaBufferQueue.obj ?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z v retail 0x00C44270
+
+00000000 <?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z>:
+       0: 56                           	pushl	%esi
+       1: 8b f1                        	movl	%ecx, %esi
+       3: 8b 06                        	movl	(%esi), %eax
+       5: 57                           	pushl	%edi
+       6: 8b 7c 24 0c                  	movl	0xc(%esp), %edi
+       a: 8b 0c b8                     	movl	(%eax,%edi,4), %ecx
+       d: 85 c9                        	testl	%ecx, %ecx
+       f: 8d 04 b8                     	leal	(%eax,%edi,4), %eax
+      12: 75 07                        	jne	0x1b <?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z+0x1b>
+      14: 5f                           	popl	%edi
+      15: 32 c0                        	xorb	%al, %al
+      17: 5e                           	popl	%esi
+      18: c2 04 00                     	retl	$0x4
+      1b: 8b 08                        	movl	(%eax), %ecx
+      1d: 89 4e 14                     	movl	%ecx, 0x14(%esi)
+      20: 8b 08                        	movl	(%eax), %ecx
+      22: 83 c1 0c                     	addl	$0xc, %ecx
+      25: e8 00 00 00 00               	calll	0x2a <?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z+0x2a>
+			00000026:  IMAGE_REL_I386_REL32	?DecRefCount@CCodaRefCounter@@QAEXXZ
+      2a: 8b 16                        	movl	(%esi), %edx
+      2c: c7 04 ba 00 00 00 00         	movl	$0x0, (%edx,%edi,4)
+      33: 8b 46 04                     	movl	0x4(%esi), %eax
+      36: c7 04 f8 00 00 00 00         	movl	$0x0, (%eax,%edi,8)
+      3d: c7 44 f8 04 00 00 00 00      	movl	$0x0, 0x4(%eax,%edi,8)
+      45: 5f                           	popl	%edi
+      46: b0 01                        	movb	$0x1, %al
+      48: 5e                           	popl	%esi
+      49: c2 04 00                     	retl	$0x4
+# retail 0x00C44270 (73 bytes) and its callee 0x00C3C5F0
+  c44270:	56                   	push   %esi
+  c44271:	8b f1                	mov    %ecx,%esi
+  c44273:	8b 06                	mov    (%esi),%eax
+  c44275:	57                   	push   %edi
+  c44276:	8b 7c 24 0c          	mov    0xc(%esp),%edi
+  c4427a:	8b 0c b8             	mov    (%eax,%edi,4),%ecx
+  c4427d:	85 c9                	test   %ecx,%ecx
+  c4427f:	8d 04 b8             	lea    (%eax,%edi,4),%eax
+  c44282:	75 07                	jne    0xc4428b
+  c44284:	5f                   	pop    %edi
+  c44285:	32 c0                	xor    %al,%al
+  c44287:	5e                   	pop    %esi
+  c44288:	c2 04 00             	ret    $0x4
+  c4428b:	8b 08                	mov    (%eax),%ecx
+  c4428d:	89 4e 14             	mov    %ecx,0x14(%esi)
+  c44290:	8b 08                	mov    (%eax),%ecx
+  c44292:	e8 59 83 ff ff       	call   0xc3c5f0
+  c44297:	8b 16                	mov    (%esi),%edx
+  c44299:	c7 04 ba 00 00 00 00 	movl   $0x0,(%edx,%edi,4)
+  c442a0:	8b 46 04             	mov    0x4(%esi),%eax
+  c442a3:	c7 04 f8 00 00 00 00 	movl   $0x0,(%eax,%edi,8)
+  c442aa:	c7 44 f8 04 00 00 00 	movl   $0x0,0x4(%eax,%edi,8)
+  c442b1:	00 
+  c442b2:	5f                   	pop    %edi
+  c442b3:	b0 01                	mov    $0x1,%al
+  c442b5:	5e                   	pop    %esi
+  c442b6:	c2 04 00             	ret    $0x4
+  c442b9:	cc                   	int3
+  c442ba:	cc                   	int3
+  c442bb:	cc                   	int3
+  c442bc:	cc                   	int3
+  c442bd:	cc                   	int3
+  c442be:	cc                   	int3
+  c442bf:	cc                   	int3
+  c3c5f0:	8b 41 0c             	mov    0xc(%ecx),%eax
+  c3c5f3:	85 c0                	test   %eax,%eax
+  c3c5f5:	74 04                	je     0xc3c5fb
+  c3c5f7:	48                   	dec    %eax
+  c3c5f8:	89 41 0c             	mov    %eax,0xc(%ecx)
+  c3c5fb:	c3                   	ret
+  c3c5fc:	cc                   	int3
+  c3c5fd:	cc                   	int3

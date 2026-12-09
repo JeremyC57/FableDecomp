@@ -1,0 +1,21 @@
+# retail vftable 0x012B5C10: 19 slots; header spelling = the ??_7 of vtp.obj (engine/CSalVoice.h with FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER, PASS22 / ISEMPTY / UPDATE_PASS30 / CREATE_SW_PASS23); sdk = the spelling is defined in SDK 2.10 CODAApi.lib
+slot	retail target	header spelling	in SDK	landed self (self_symbols, else // Leaf:)	landed row
+0	00c3f470	??_ECSalBaseVoice@@UAEPAXI@Z	sdk	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f470.cpp
+1	00c596e0	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	sdk	?Initialise@CVtable_012B5C10@@UAEJPAVCAudioObject@@@Z	00/c5/CVtable012b5c10_Initialise_00c596e0.cpp
+2	00c59710	?Release@CSalBaseVoice@@UAEXXZ	sdk	?Stop@CCodaVoice@@UAEXXZ	00/c5/Clear_Clear_00c59710.cpp
+3	00c3f460	?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	sdk	?ClearField0C@CCodaVoice@@UAEJJ@Z	00/c3/CCodaVoice_ClearField0C_00c3f460.cpp
+4	00c3f430	?IsSoftware@CSalVoice@@UBE_NXZ	sdk	?Get@T@@QAE_NXZ	00/c3/gapscan_sub00c3f430_00c3f430.cpp
+5	00c3f440	?Is3D@CSalVoice@@UBE_NXZ	sdk	?Get@T@@QAE_NXZ	00/c3/gapscan_sub00c3f440_00c3f440.cpp
+6	00c3f450	?IsCreated@CSalBaseVoice@@UBE_NXZ	sdk	?Get@T@@QAE_NXZ	00/c3/gapscan_sub00c3f450_00c3f450.cpp
+7	00c59720	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z	sdk	?Play@CCodaVoice@@UAEJPAVCAudioObject@@@Z	00/c5/CCodaVoice_Play_00c59720.cpp
+8	00bfea08	?PlayQueue@CSalVoice@@UAEIPAVCCodaSource@@_J@Z	purecall	-	00/bf/global_purecall_00bfea08.cpp
+9	00bfea08	?Update@CSalVoice@@UAEIPAVCCodaSource@@_J@Z	purecall	-	00/bf/global_purecall_00bfea08.cpp
+10	00c59770	?Resume@CSalBaseVoice@@UAEI_J@Z	sdk	?CheckPosition@CCodaVoice@@UAEJ_J@Z	00/c5/CCodaVoice_CheckPosition_00c59770.cpp
+11	00bfea08	?Stop@CSalVoice@@UAE_N_J@Z	purecall	-	00/bf/global_purecall_00bfea08.cpp
+12	00c597b0	?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z	sdk	?SetPositionC@CCodaVoice@@UAEX_J@Z	00/c5/CCodaVoice_SetPositionC_00c597b0.cpp
+13	00bfea08	?GetPlayCursor@CSalVoice@@UBEIXZ	purecall	-	00/bf/global_purecall_00bfea08.cpp
+14	00bfea08	?SetPlayCursor@CSalVoice@@UAEXI@Z	purecall	-	00/bf/global_purecall_00bfea08.cpp
+15	00c597e0	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	sdk	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	00/c5/CCodaVoice_SetEAXProperty_00c597e0.cpp
+16	00c59820	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	sdk	?GetEAXProperty@CCodaVoice@@UAEJPBXKPAXK@Z	00/c5/CCodaVoice_GetEAXProperty_00c59820.cpp
+17	00c59860	?InitPlay@CSalBaseVoice@@MAEXXZ	sdk	?Reset@CCodaVoice@@UAEXXZ	00/c5/CDataInputStream_Close_00c59860.cpp
+18	00c59880	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	sdk	?AddExclusiveObserver@CObservable@@QAEXJJ@Z	00/c5/CObservable_AddExclusiveObserver_00c59880.cpp

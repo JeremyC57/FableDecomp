@@ -1,0 +1,80 @@
+# R-NFB4-4 probe: 0x00C3E4C0 as ??1CSalSwBuffer@@UAE@XZ (agent NFB19, 2026-12-09; VC7.1 RTM cl 13.10.3077 under Wine, include tree wt_BEH69 cbf7f3fdea; probe not graded through vland, no row written)
+## source
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#include "engine/CSalSwBuffer.h"
+CSalSwBuffer::~CSalSwBuffer() {}
+## retail 0x00C3E4C0 (7 bytes): c7 01 68 58 2b 01 c3 = mov dword ptr [ecx],012B5868h (??_7CCodaObjectBase@@6B@) ; ret
+## retail 0x00C3C830 (??1CCodaObjectBase@@UAE@XZ, landed self, RELOCATION_MATCH): the same 7 bytes (two unfolded copies in retail)
+## probe object, /O2 /Oy /W3 /EHsc /Gr /d2inlT1 /GR- (identical with plain /O2):
+Disassembly of section .text:
+00000000 <??1CCodaObjectBase@@UAE@XZ>:
+       0:      	movl	$0x0, (%ecx)
+			00000002:  IMAGE_REL_I386_DIR32	??_7CCodaObjectBase@@6B@
+       6:      	retl
+Disassembly of section .text:
+00000000 <??_GCCodaObjectBase@@UAEPAXI@Z>:
+       0:      	testb	$0x1, 0x4(%esp)
+       5:      	pushl	%esi
+       6:      	movl	%ecx, %esi
+       8:      	movl	$0x0, (%esi)
+			0000000a:  IMAGE_REL_I386_DIR32	??_7CCodaObjectBase@@6B@
+       e:      	je	0x19 <??_GCCodaObjectBase@@UAEPAXI@Z+0x19>
+      10:      	pushl	%esi
+      11:      	calll	0x16 <??_GCCodaObjectBase@@UAEPAXI@Z+0x16>
+			00000012:  IMAGE_REL_I386_REL32	_CodaFree
+      16:      	addl	$0x4, %esp
+      19:      	movl	%esi, %eax
+      1b:      	popl	%esi
+      1c:      	retl	$0x4
+Disassembly of section .text:
+00000000 <??1CSalSwBuffer@@UAE@XZ>:
+       0:      	movl	$0x0, (%ecx)
+			00000002:  IMAGE_REL_I386_DIR32	??_7CCodaObjectBase@@6B@
+       6:      	retl
+## symbols
+00000000 T ??1CCodaObjectBase@@UAE@XZ
+00000000 T ??1CSalSwBuffer@@UAE@XZ
+00000000 R ??_7CCodaObjectBase@@6B@
+         w ??_ECCodaObjectBase@@UAEPAXI@Z
+         U ??_GCCodaObjectBase@@UAEPAXI@Z
+00000000 T ??_GCCodaObjectBase@@UAEPAXI@Z
+         U _CodaFree
+## control: the same source WITHOUT the macro (x/probe_e4c0/nomacro.cpp, same flags): the out-of-line ~CCodaObjectBase is not expanded
+Disassembly of section .text:
+00000000 <??1CSalSwBuffer@@UAE@XZ>:
+       0:      	movl	$0x0, (%ecx)
+			00000002:  IMAGE_REL_I386_DIR32	??_7CSalSwBuffer@@6B@
+       6:      	jmp	0xb <??1CSalSwBuffer@@UAE@XZ+0xb>
+			00000007:  IMAGE_REL_I386_REL32	??1CCodaObjectBase@@UAE@XZ
+Disassembly of section .text:
+00000000 <??_GCSalSwBuffer@@UAEPAXI@Z>:
+       0:      	pushl	%esi
+       1:      	movl	%ecx, %esi
+       3:      	calll	0x8 <??_GCSalSwBuffer@@UAEPAXI@Z+0x8>
+			00000004:  IMAGE_REL_I386_REL32	??1CSalSwBuffer@@UAE@XZ
+       8:      	testb	$0x1, 0x8(%esp)
+       d:      	je	0x18 <??_GCSalSwBuffer@@UAEPAXI@Z+0x18>
+       f:      	pushl	%esi
+      10:      	calll	0x15 <??_GCSalSwBuffer@@UAEPAXI@Z+0x15>
+			00000011:  IMAGE_REL_I386_REL32	_CodaFree
+      15:      	addl	$0x4, %esp
+      18:      	movl	%esi, %eax
+      1a:      	popl	%esi
+      1b:      	retl	$0x4
+(stores ??_7CSalSwBuffer@@6B@ and tail-jumps to ??1CCodaObjectBase: 11 bytes, not retail's 7.) The object also emits ??_GCSalSwBuffer and ??_7CSalSwBuffer.
+## second source: GameCODA SDK 2.10 CODAApi.lib (x/sdk)
+??1CSalSwBuffer@@UAE@XZ is defined as a COMDAT (IMAGE_SCN_LNK_COMDAT) in SalPlatform.obj, SalSw3DVoice.obj and SalSwBaseVoice.obj. The body in
+SalPlatform.obj is `mov dword ptr [ecx], ??_7CCodaObjectBase@@6B@ ; ret`, the same 7 bytes as retail 0x00C3E4C0. So in the SDK ~CSalSwBuffer is an
+inline (header-defined) destructor emitted pick-any, and 0x00C3E4C0 is one such copy.
+## finding
+- The body reaches retail's bytes: ??1CSalSwBuffer is mov [ecx],??_7CCodaObjectBase@@6B@ ; ret. The CSalSwBuffer vptr store is dead and is eliminated.
+- It needs ~CCodaObjectBase defined inline in the TU (the NF404 opt-in FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR). With the out-of-line
+  declaration, the dtor would store CSalSwBuffer's vptr and call ??1CCodaObjectBase.
+- With the opt-in, the object also emits pick-any COMDATs: ??1CCodaObjectBase@@UAE@XZ, ??_GCCodaObjectBase@@UAEPAXI@Z and ??_7CCodaObjectBase@@6B@.
+  - ??1CCodaObjectBase@@UAE@XZ: its 7 bytes equal 0x00C3E4C0's as well as 0x00C3C830's. This is a second name whose bytes match this
+    address: the R-NFB4-4 stop condition.
+  - ??_GCCodaObjectBase@@UAEPAXI@Z: retail 0x00C3C840 has the same bytes; landed there as ??_GCVtable_012b5868@@UAEPAXI@Z.
+  - ??_7CCodaObjectBase@@6B@: 0x012B5868.
+- Per R-NFB4-4 the agent stops here and hands this back. 0x00C3E4C0 keeps ??1T@@QAE@XZ. No row, no binder port.
+  - Its referencers are 0x00C5D0C0 (??_GCSalSwBuffer) and the 6 funclets / thunks.
+  - Step 03 (statics + ctors, whose atexit thunks 0x0122AE40 / 0x0122AE50 jump here) therefore waits on this answer for those two thunks.

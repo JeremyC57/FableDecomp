@@ -1,0 +1,30 @@
+# retail vftable 0x012B8AE0: 28 slots; header spelling = EXPECTED (not probed): CSalSwVoice probe slots + the SDK override pattern; the 2D / 3D override declarations are not in the headers yet (H-NFB4-2); sdk = the spelling is defined in SDK 2.10 CODAApi.lib
+slot	retail target	header spelling	in SDK	landed self (self_symbols, else // Leaf:)	landed row
+0	00c3f0b0	??_ECSalSw3DVoice@@UAEPAXI@Z	sdk	??_ECUnprovenObject_00c3f0b0@@UAEPAXI@Z	00/c3/CUnprovenObject00c3f0b0_vectordeletingdestructor_00c3f0b0.cpp
+1	00c556e0	?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z	sdk	?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z	00/c5/CAudioSource_Setup_00c556e0.cpp
+2	00c5a1f0	?Release@CSalSwBaseVoice@@UAEXXZ	sdk	?Stop@CSoftwareVoice@@UAEXXZ	00/c5/CSoftwareVoice_Stop_00c5a1f0.cpp
+3	00c3f460	?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	sdk	?ClearField0C@CCodaVoice@@UAEJJ@Z	00/c3/CCodaVoice_ClearField0C_00c3f460.cpp
+4	00c3f500	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ	sdk	?Get@T@@QAE_NXZ	00/c3/gapscan_sub00c3f500_00c3f500.cpp
+5	00c551a0	?Is3D@CSalSw3DVoice@@UBE_NXZ	sdk	?Get@T@@QAE_NXZ	00/c5/gapscan_sub00c551a0_00c551a0.cpp
+6	00c3f450	?IsCreated@CSalBaseVoice@@UBE_NXZ	sdk	?Get@T@@QAE_NXZ	00/c3/gapscan_sub00c3f450_00c3f450.cpp
+7	00c59720	?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z	sdk	?Play@CCodaVoice@@UAEJPAVCAudioObject@@@Z	00/c5/CCodaVoice_Play_00c59720.cpp
+8	00c5b250	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	sdk	?StartSound@CSoftwareVoice@@UAEJPAVCAudioObject@@_J@Z	00/c5/CSoftwareVoice_StartSound_00c5b250.cpp
+9	00c5b7c0	?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	sdk	?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	00/c5/CSalSwBaseVoice_Update_00c5b7c0.cpp
+10	00c59770	?Resume@CSalBaseVoice@@UAEI_J@Z	sdk	?CheckPosition@CCodaVoice@@UAEJ_J@Z	00/c5/CCodaVoice_CheckPosition_00c59770.cpp
+11	00c5a210	?Stop@CSalSwBaseVoice@@UAE_N_J@Z	sdk	?SetPositionB@CSoftwareVoice@@UAE_NKK@Z	00/c5/CSoftwareVoice_SetPositionB_00c5a210.cpp
+12	00c597b0	?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z	sdk	?SetPositionC@CCodaVoice@@UAEX_J@Z	00/c5/CCodaVoice_SetPositionC_00c597b0.cpp
+13	00c3f510	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ	sdk	?GetDataSize@CVtable_012b5c60@@QAEJXZ	00/c3/CVtable012b5c60_GetDataSize_00c3f510.cpp
+14	00c5a250	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	sdk	?SeekBytes@CSoftwareVoice@@UAEXK@Z	00/c5/CSoftwareVoice_SeekBytes_00c5a250.cpp
+15	00c597e0	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	sdk	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	00/c5/CCodaVoice_SetEAXProperty_00c597e0.cpp
+16	00c59820	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	sdk	?GetEAXProperty@CCodaVoice@@UAEJPBXKPAXK@Z	00/c5/CCodaVoice_GetEAXProperty_00c59820.cpp
+17	00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	sdk	?Reset@CSoftwareVoice@@UAEXXZ	00/c5/CSoftwareVoice_Reset_00c5a2a0.cpp
+18	00c5a2e0	?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z	sdk	?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z	00/c5/CSoftwareVoice_SetBuffer_00c5a2e0.cpp
+19	00c3f550	?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ	sdk	?Get@T@@QAEHXZ	00/c3/gapscan_sub00c3f550_00c3f550.cpp
+20	00c3f560	?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ	sdk	?Get@T@@QAEHXZ	00/c3/gapscan_sub00c3f560_00c3f560.cpp
+21	00c3f570	?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ	sdk	?Get@T@@QAEHXZ	00/c3/gapscan_sub00c3f570_00c3f570.cpp
+22	00c551d0	?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	sdk	?Start@CAudioSource@@QAEKPAUCSoundDesc@@PAUCPlayParams@@@Z	00/c5/CAudioSource_Start_00c551d0.cpp
+23	00c5a5b0	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z	sdk	?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z	00/c5/CSoftwareVoice_ReadChannel_00c5a5b0.cpp
+24	00c54f30	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	sdk	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z	00/c5/CAudioSource_MixBlock_00c54f30.cpp
+25	00c551c0	?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	sdk	?Hook@T@@QAEXHHH@Z	00/c5/gapscan_sub00c551c0_00c551c0.cpp
+26	00c551b0	?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z	sdk	?Hook@T@@QAEXHHH@Z	00/c5/gapscan_sub00c551b0_00c551b0.cpp
+27	00c54c00	?StartRunOut@CSalSw3DVoice@@UAEX_J@Z	sdk	?StoreConstant_00c54c00@CClass_00c54c00@@QAEXJJ@Z	00/c5/unattributed_StoreConstant00c54c00_00c54c00.cpp

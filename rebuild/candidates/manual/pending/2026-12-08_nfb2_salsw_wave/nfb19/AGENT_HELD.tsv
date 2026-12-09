@@ -1,0 +1,2 @@
+address	name	reason	next step
+00c3e4c0	??1T@@QAE@XZ -> ??1CSalSwBuffer@@UAE@XZ	R-NFB19-2 ACCEPTED (inline pick-any dtor, NF404 opt-in); not reached in this agent: the closure is 0x00C3E4C0 + 7 referencers, 4 of them funclets that #include the voice ctor/dtor parents (step 03 territory)	next agent: run e4c0 (plan in stage/README.md)
