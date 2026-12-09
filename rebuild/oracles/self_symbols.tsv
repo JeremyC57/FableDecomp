@@ -5963,7 +5963,7 @@ address	symbol	status	leaf_given
 005cc512	?CTCInventoryWeapons_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 005cc530	?GFRoundFloatNear@@YIMMJ@Z	RELOCATION_MATCH	?GFRoundFloatNear@@YIMMJ@Z
 005cc5e8	?Get@T@@QAEHXZ	MATCH	sub_005cc5e8
-005cc6c0	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	RELOCATION_MATCH	TransferOut
+005cc6c0	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z
 005cc862	?GetFatnessAsString@CTCInventoryStats@NInventory@@QAE?AVCWideString@@M@Z	RELOCATION_MATCH	GetFatnessAsString
 005cc9ad	?GetCreatureGroupAsString@CTCInventoryStats@NInventory@@QAE?AVCWideString@@K@Z	RELOCATION_MATCH	GetCreatureGroupAsString
 005ccbbd	?GetHeroSexualityAsString@CTCInventoryStats@NInventory@@QAE?AVCWideString@@J@Z	RELOCATION_MATCH	GetHeroSexualityAsString
@@ -5982,7 +5982,7 @@ address	symbol	status	leaf_given
 005d66ba	?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	SetCreatureAsKilled
 005d7fab	?OnSerialise@CTCInventoryStats@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCInventoryStats
 005d8135	??_GCWideString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
-005d8185	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z	RELOCATION_MATCH	TransferOut
+005d8185	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z
 005d81b9	?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAHH@Z	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX
 005d8218	?Distance_005d8218@@YAJABUSIterator@@0@Z	RELOCATION_MATCH	Distance_005d8218
 005d82f3	??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z

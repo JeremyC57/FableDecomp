@@ -1,0 +1,5 @@
+# leaf ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetLengthSquared@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?TransferOut@?$CPersistTraits@J@@QBEXPAVCPersistContext@@PAVCCharString@@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CPersistTraits@VC2DVector@@@@QAE@XZ

@@ -33,7 +33,11 @@ public:
 //   ?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z, the spelling the landed 0x004FB990 / 0x004B5EE0 / 0x008304A0 bind), was a stand-in
 //   CCharString(unsigned __int64) constructor (same registers: hidden result in ecx, the value on the stack).
 CCharString __fastcall GFUHUGEToCharString(unsigned __int64 value);   // 0x0099F930
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value);   // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 // Literal (NF420, 2026-11-25): made-up data symbol(s) replaced by retail's pooled literal (/GF-merged ??_C@) at each use site:
 //   g_textOpenBracket_0122e028 (table ?g_textOpenBracket_0122e028@@3QBDB -> 0x0122E028) -> "("
 //   g_textComma_0122e024 (table ?g_textComma_0122e024@@3QBDB -> 0x0122E024) -> ","
@@ -54,7 +58,7 @@ template <> struct CPersistTraits<long> {
     FABLE_FORCEINLINE void TransferOut(CPersistContext& context, CCharString& out, const long* value) const
     {
         long copy = *value;
-        TransferOutLong(&context, &out, &copy);
+        CPersistTraitsSLONG::TransferOut(context, out, copy);
     }
 };
 template <> struct CPersistTraits<bool> {

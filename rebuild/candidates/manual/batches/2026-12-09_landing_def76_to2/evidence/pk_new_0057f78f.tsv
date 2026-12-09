@@ -1,0 +1,4 @@
+# leaf ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBVCHeroMarriageInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?TransferOut@?$CPersistTraits@_K@@QBEXAAVCPersistContext@@AAVCCharString@@PB_K@Z
+NEQ	NEQ	005cc6c0	c	pickany	30	31	n	n	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?TransferOut@?$CPersistTraits@_N@@QBEXAAVCPersistContext@@AAVCCharString@@PB_N@Z

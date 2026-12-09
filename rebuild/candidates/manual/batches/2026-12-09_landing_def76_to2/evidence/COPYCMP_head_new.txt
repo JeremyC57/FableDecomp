@@ -1,0 +1,27 @@
+## 0040fba0
+DIFF ?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: bytes equal (37 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+DIFF ?TransferOut@?$CPersistTraits@J@@QAEXPAVCPersistContext@@PAVCCharString@@PAJ@Z: bytes equal (31 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 4 head / 4 new sections, 2 differ
+## 0040fa20
+DIFF ?TransferOut@?$CPersistTraits@J@@QBEXPAVCPersistContext@@PAVCCharString@@PBJ@Z: bytes equal (31 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+DIFF ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z: bytes equal (287 b); relocations 18/18, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 9 head / 9 new sections, 2 differ
+## 004aa410
+DIFF ?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z: bytes equal (36 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
+## 004cbd30
+DIFF ?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z: bytes equal (31 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
+## 004cbe00
+DIFF ?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: bytes equal (31 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
+## 0057f78f
+DIFF ?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z: bytes equal (30 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+DIFF ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBVCHeroMarriageInfo@@@Z: bytes equal (178 b); relocations 18/18, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 9 head / 9 new sections, 2 differ
+## 005cc6c0
+DIFF ?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z: bytes equal (31 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
+## 005d8185
+DIFF ?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z: bytes equal (30 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ

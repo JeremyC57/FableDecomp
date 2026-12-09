@@ -42,7 +42,7 @@ public:
 //   ?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z, the spelling the landed 0x004FB990 / 0x004B5EE0 / 0x008304A0 bind), was a stand-in
 //   CCharString(unsigned __int64) constructor (same registers: hidden result in ecx, the value on the stack).
 CCharString __fastcall GFUHUGEToCharString(unsigned __int64 value);   // 0x0099F930
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value);   // 0x009E2560
+class CPersistTraitsSLONG { public: static void __fastcall TransferOut(CPersistContext& context, CCharString& out, const long& value); };   // 0x009E2560 (DEF76: the row binds the PDB spelling)
 
 template <class T> struct CPersistTraits;
 
@@ -57,7 +57,7 @@ template <> struct CPersistTraits<long> {
     FABLE_FORCEINLINE void TransferOut(CPersistContext& context, CCharString& out, const long* value) const
     {
         long copy = *value;
-        TransferOutLong(&context, &out, &copy);
+        CPersistTraitsSLONG::TransferOut(context, out, copy);
     }
 };
 template <> struct CPersistTraits<bool> {
@@ -81,8 +81,8 @@ CCharString::~CCharString() { }
 const CCharString& CCharString::operator+=(const char* text) { strcat((char*)m_pBlock, text); return *this; }
 const CCharString& CCharString::operator+=(const CCharString& other) { strcat((char*)m_pBlock, (const char*)other.m_pBlock); return *this; }
 CCharString __fastcall GFUHUGEToCharString(unsigned __int64 value) { CCharString r; sprintf(g_tmp, "%I64u", value); r.m_pBlock = (SBlock*)g_tmp; return r; }
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value)
-{ char b[16]; if (context != g_ctx) g_ctxOk = 0; sprintf(b, "%ld", *value); strcat((char*)out->m_pBlock, b); }
+void __fastcall CPersistTraitsSLONG::TransferOut(CPersistContext& context_, CCharString& out_, const long& value_)
+{ CPersistContext* context = &context_; CCharString* out = &out_; const long* value = &value_; char b[16]; if (context != g_ctx) g_ctxOk = 0; sprintf(b, "%ld", *value); strcat((char*)out->m_pBlock, b); }
 // Row-object externals this test does not model (generated): a call reaches a trap that prints FAIL and exits; a data
 // symbol reads a zeroed buffer.
 // (none)

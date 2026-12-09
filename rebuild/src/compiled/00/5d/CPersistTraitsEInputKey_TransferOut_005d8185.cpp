@@ -10,7 +10,11 @@
 class CPersistContext;
 class CCharString;
 enum EInputKey { INPUT_KEY_NULL = 0, INPUT_KEY_FORCE_DWORD = 0x7fffffff };
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value);   // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 
 template <class T> struct CPersistTraits {
     T DefaultVal;
@@ -20,5 +24,5 @@ template <class T> struct CPersistTraits {
 template <> void CPersistTraits<EInputKey>::TransferOut(CPersistContext& context, CCharString& out, const EInputKey* value) const
 {
     long copy = *value;
-    TransferOutLong(&context, &out, &copy);
+    CPersistTraitsSLONG::TransferOut(context, out, copy);
 }

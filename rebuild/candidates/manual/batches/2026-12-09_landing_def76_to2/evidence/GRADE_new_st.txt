@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0040fba0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0040fba0   HEADER_POLICY    -      TransferOut
+0040fa20   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0040fa20   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+0040fa20   HEADER_POLICY    -      TransferOut
+004aa410   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+004aa410   HEADER_POLICY    -      TransferOut
+004cbd30   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+004cbd30   HEADER_POLICY    -      TransferOut
+004cbe00   RELOCATION_MATCH PASS   TransferOut
+0057f78f   LEAF_MISMATCH(?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QBEXAAVC) PASS   TransferOut
+005cc6c0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+005cc6c0   HEADER_POLICY    -      TransferOut
+005d8185   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+005d8185   HEADER_POLICY    -      TransferOut
+
+WINS: 1
+  004cbe00 RELOCATION_MATCH CPersistContext_TransferableComponent<signed char>::?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+EXIT 0

@@ -7,12 +7,16 @@
 #define FABLE_RETAIL_TUTORIAL_CATEGORIES_PASS26
 #include "engine/ETutorialCategory.h"
 #include "engine/CPersistContext_TransferableVector.h"
-void __fastcall TransferOutLong(CPersistContext* context, CCharString* out, long* value);   // 0x009E2560 (HEAD stand-in spelling)
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 // HEAD's row-local long traits, kept unchanged (debt as at HEAD; engine/CPersistTraits.h declares no inline copy-and-forward writer):
 // the inline call's argument evaluation gives retail's index-before-first load order.
 template <class T> struct CPersistTraits {
     T DefaultVal;
-    void TransferOut(CPersistContext* context, CCharString* out, T* value) { T v = *value; TransferOutLong(context, out, &v); }
+    void TransferOut(CPersistContext* context, CCharString* out, T* value) { T v = *value; CPersistTraitsSLONG::TransferOut(*context, *out, v); }
 };
 template <class T>
 void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)

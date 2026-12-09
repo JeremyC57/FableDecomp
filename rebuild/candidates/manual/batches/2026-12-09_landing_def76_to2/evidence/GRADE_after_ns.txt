@@ -1,0 +1,27 @@
+addr       parity           behav  name
+0040fba0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0040fba0   RELOCATION_MATCH PASS   TransferOut
+0040fa20   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0040fa20   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+0040fa20   RELOCATION_MATCH PASS   TransferOut
+004aa410   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+004aa410   RELOCATION_MATCH PASS   TransferOut
+004cbd30   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+004cbd30   RELOCATION_MATCH PASS   TransferOut
+004cbe00   RELOCATION_MATCH PASS   TransferOut
+0057f78f   RELOCATION_MATCH PASS   TransferOut
+005cc6c0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+005cc6c0   RELOCATION_MATCH PASS   TransferOut
+005d8185   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+005d8185   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 8
+  0040fba0 RELOCATION_MATCH CPersistContext_TransferableVector<ETutorialCategory>::?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  0040fa20 RELOCATION_MATCH CPersistTraits<CActionInputControl>::?TransferOut@?$CPersistTraits@VCActionInputControl@@
+  004aa410 RELOCATION_MATCH CPersistContext_TransferableComponent<double>::TransferOut
+  004cbd30 RELOCATION_MATCH CPersistContext_TransferableComponent<short>::TransferOut
+  004cbe00 RELOCATION_MATCH CPersistContext_TransferableComponent<signed char>::?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  0057f78f RELOCATION_MATCH CPersistTraits<CHeroMarriageInfo>::?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@
+  005cc6c0 RELOCATION_MATCH CPersistTraits<long>::TransferOut
+  005d8185 RELOCATION_MATCH CPersistTraits<EInputKey>::TransferOut
+EXIT 0

@@ -12727,7 +12727,6 @@ target	status	tier	fix	klass	n_spellings	pdb_spelling	self_leaf	landed	catalog	s
 0143bb34	standin	T3	standin		1			n			?g_DefaultAllocator_0143bb34@@3VCDefaultAllocator_00c166f0@@A (00c16690)	
 0143bc14	standin	T3	standin		1			n			_s_audioActive_0143bc14 (00c3e760)	
 0143bcb0	standin	T3	standin		1			n			?g_scratchRing_0143bcb0@@3PAEA (00c556e0)	
-0143bea0	standin	T3	standin		1			n			?g_pfnEAXSet_0143bea0@@3P6AJPBXKKPAXK@ZA (00c71cf0)	
 0143e920	standin	T3	standin		1			n			?g_pointer_0143e920@@3UCCountedPointerStatic@@A (0122aeb0)	
 0143e964	standin	T3	standin		1			n			?g_pHeapList_0143e964@@3PAUCDynamicObjectHeapBase@@A (00f36c60)	
 01440190	standin	T3	standin		1			n			?__imp_free_01440190@@3P6AXPAX@ZA (00401356)	

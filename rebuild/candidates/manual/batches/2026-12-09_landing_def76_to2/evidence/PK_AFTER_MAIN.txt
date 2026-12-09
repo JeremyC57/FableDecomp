@@ -1,0 +1,9 @@
+0040fba0:       3 NOADDR 
+0040fa20:       4 NOADDR 
+004aa410: 
+004cbd30: 
+004cbe00: 
+0057f78f:       1 NEQ       2 NOADDR 
+   NEQ	005cc6c0	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z
+005cc6c0: 
+005d8185: 

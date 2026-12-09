@@ -1,0 +1,9 @@
+0040fba0 OK
+0040fa20 OK
+004aa410 OK
+004cbd30 OK
+004cbe00 OK
+0057f78f OK
+005cc6c0 OK
+005d8185 OK
+passchk: 0 bad
