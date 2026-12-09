@@ -2167,3 +2167,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF63a run steal (beh71 nb1: CExpression_StealScript family onto the header, NOMASTERBASE opt-in)	naming	done	landing batches/2026-12-09_landing_def63_steal
 2026-12-09	A	DEF63b run follow (beh71 nb1: CExpression_FollowScript family onto a new header)	naming	done	landing batches/2026-12-09_landing_def63_follow
 2026-12-09	A	NFB21a run ares (sndown sub-run 1: CAudioResources dtor / ??_G / SetHeadroomBits respells + binders)	naming	done	landing batches/2026-12-09_landing_nfb21_ares
+2026-12-09	A	DEF63c run wait (beh71 nb1: CExpression_WaitScript family onto a new header)	naming	done	landing batches/2026-12-09_landing_def63_wait
