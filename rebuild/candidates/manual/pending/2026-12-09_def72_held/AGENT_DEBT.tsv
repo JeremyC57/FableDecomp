@@ -1,0 +1,7 @@
+address	debt
+009f03b0	self ?RemoveSection@CCodeSectionManager@CodeSections@@QAEXVCCharString@@@Z sits on a made-up CodeSections namespace; Ego_r / FableWin put CCodeSectionManager at global scope. Needs a re-port off its row-local tree models onto engine/CCodeSectionManager.h (run ccsim added FABLE_RETAIL_CCODESECTIONMANAGER_REMOVESECTION, which declares the global spelling) and the six CodeSections@@ table lines (reloc_bindings 7867-7871, 19388) respelt.
+004a83a0	self ?VecDel@T@@QAEPAXI@Z (calls 0x00CB5B90 through a made-up Dtor) should be ??_GCScriptInfoManager@@QAEPAXI@Z now that 0x00CB5B90 is ??1CScriptInfoManager (run ccsim). Not examined beyond the call target.
+004a8380	same form for CAtmosProcess: likely ??_GCAtmosProcess@@QAEPAXI@Z (calls 0x006B1550 ??1CAtmosProcess, run ccatm). Not examined beyond the call target.
+007e2790 007e27f0	CTCFineDialogue has no shared header; 11 landed rows model it locally (run rqmny keeps two row-local declarations). A generated engine/CTCFineDialogue.h would let those rows drop the model.
+00cb5b90	inherited, not introduced: pk NEQ on the header inline vector<CCharString>::clear at 0x00485FE8 (HEAD has the same NEQ); owner row of that pick-any copy needs a look.
+0055e850 0055ea80 00840070 00563410 004a9b50 004ab300 004bb990 004bb9d0 004a9b70 004ab370 00cb5b90 00566150 009c1e70 0091d930 0093d580 0080f270	tests unchanged in every run: they still model the old row-local bodies / print-only checks (as F-DEF70-14).
