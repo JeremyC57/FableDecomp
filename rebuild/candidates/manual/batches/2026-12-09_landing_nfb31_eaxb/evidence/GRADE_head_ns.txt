@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c55940   RELOCATION_MATCH PASS   EAXGetGlobal
+00c56250   RELOCATION_MATCH PASS   EAXSetGlobal
+00c56590   RELOCATION_MATCH PASS   EAXSetListener
+
+WINS: 3
+  00c55940 RELOCATION_MATCH CAudioContext::EAXGetGlobal
+  00c56250 RELOCATION_MATCH CAudioContext::EAXSetGlobal
+  00c56590 RELOCATION_MATCH CAudioContext::?EAXSetListener@CAudioContext@@QAEJKPAXK@Z
+EXIT 0

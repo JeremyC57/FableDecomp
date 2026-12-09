@@ -24131,9 +24131,9 @@ address	symbol	status	leaf_given
 00c55680	?Initialize@CSalSw3DVoice@@AAE_NW4CHRTFMODE@@@Z	RELOCATION_MATCH	?Open@CAudioSource@@
 00c55800	?Hook@T@@QAEXXZ	MATCH	sub_00c55800
 00c55810	?Hook@T@@QAEXXZ	MATCH	sub_00c55810
-00c558a0	?EAXSet@CAudioContext@@QAEJPBXKKPAXK@Z	RELOCATION_MATCH	EAXSet
-00c558f0	?EAXGet@CAudioContext@@QAEJPBXKKPAXK@Z	RELOCATION_MATCH	EAXGet
-00c55940	?EAXGetGlobal@CAudioContext@@QAEJPBXKPAXK@Z	RELOCATION_MATCH	EAXGetGlobal
+00c558a0	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z	RELOCATION_MATCH	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+00c558f0	?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z	RELOCATION_MATCH	?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+00c55940	?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z	RELOCATION_MATCH	?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
 00c55980	?LoadEntryPoints@CAudioContext@@QAE_NXZ	RELOCATION_MATCH	?LoadEntryPoints@CAudioContext@@
 00c559c0	?DestroyContext@CAudioContext@@QAEXXZ	RELOCATION_MATCH	?DestroyContext@CAudioContext@@
 00c55a10	?IsDeviceExtensionPresent@CAudioContext@@QAE_NPBD@Z	RELOCATION_MATCH	?IsDeviceExtensionPresent@CAudioContext@@
@@ -24149,7 +24149,7 @@ address	symbol	status	leaf_given
 00c56020	?ProcessContext@CAudioContext@@QAEXXZ	RELOCATION_MATCH	ProcessContext
 00c560f0	?Listener3f@CSalOpenAL@@QAEXHMMM@Z	RELOCATION_MATCH	?Listener3f@CSalOpenAL@@QAEXHMMM@Z
 00c561f0	?IsExtensionPresent@CAudioContext@@QAE_NPBD@Z	RELOCATION_MATCH	?IsExtensionPresent@CAudioContext@@
-00c56250	?EAXSetGlobal@CAudioContext@@QAEJPBXKPAXK@Z	RELOCATION_MATCH	EAXSetGlobal
+00c56250	?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z	RELOCATION_MATCH	?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
 00c56290	?CloseDevice@CAudioContext@@QAEXXZ	RELOCATION_MATCH	CloseDevice
 00c562f0	?SupportsEAX3@CAudioContext@@QAE_NXZ	RELOCATION_MATCH	?SupportsEAX3@CAudioContext@@
 00c56420	?Release@CAudioContext@@QAEXXZ	RELOCATION_MATCH	?Release@CAudioContext@@
@@ -24368,7 +24368,7 @@ address	symbol	status	leaf_given
 00c72fe0	?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z	RELOCATION_MATCH	?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
 00c732f0	?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z	RELOCATION_MATCH	?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z
 00c73340	?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z	RELOCATION_MATCH	?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z
-00c73380	?EAXSetSource@CAudioContext@@QAEJKKPAXK@Z	RELOCATION_MATCH	EAXSetSource
+00c73380	?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z	RELOCATION_MATCH	?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z
 00c73632		LIBRARY_MISMATCH	waveOutGetNumDevs
 00c73638		LIBRARY_MISMATCH	waveOutClose
 00c7363e		LIBRARY_MISMATCH	waveOutUnprepareHeader
@@ -29861,3 +29861,4 @@ address	symbol	status	leaf_given
 00aa2110	?CalcBlendedBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z	RELOCATION_MATCH	?CalcBlendedBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z
 00b01900	?AddToBoundingSphere@CPSCRenderMesh@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z	RELOCATION_MATCH	?AddToBoundingSphere@CPSCRenderMesh@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
 00499d90	?StopProgress@CProgressDisplay@@UAEX_N0@Z	RELOCATION_MATCH	?StopProgress@CProgressDisplay@@UAEX_N0@Z
+00c56590	?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z	RELOCATION_MATCH	?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z

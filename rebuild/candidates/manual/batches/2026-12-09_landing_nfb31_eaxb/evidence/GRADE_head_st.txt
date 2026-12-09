@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c55940   LEAF_MISMATCH(?EAXGetGlobal@CAudioContext@@QAEJPBXKPAXK@Z) PASS   EAXGetGlobal
+00c56250   LEAF_MISMATCH(?EAXSetGlobal@CAudioContext@@QAEJPBXKPAXK@Z) PASS   EAXSetGlobal
+00c56590   RELOCATION_MATCH PASS   EAXSetListener
+
+WINS: 1
+  00c56590 RELOCATION_MATCH CAudioContext::?EAXSetListener@CAudioContext@@QAEJKPAXK@Z
+EXIT 0

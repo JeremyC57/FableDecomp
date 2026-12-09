@@ -47015,9 +47015,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c55800	sub_00c55800	_global	unknown	undefined	0		0			discovered	gapscan							
 00c55810	sub_00c55810	_global	unknown	undefined	0		0			discovered	gapscan							
 00c55820	vfunc_0	CVtable_012b8b50	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c55820.cpp
-00c558a0	EAXSet	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
-00c558f0	EAXGet	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
-00c55940	EAXGetGlobal	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
+00c558a0	EAXSet	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
+00c558f0	EAXGet	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
+00c55940	EAXGetGlobal	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c55980	LoadEntryPoints	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c559c0	DestroyContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c55a10	IsDeviceExtensionPresent	CAudioContext	unknown	undefined	0		0	yes	accepted									
@@ -47039,7 +47039,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c56150	DistanceModel	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c561a0	GetString	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c561f0	IsExtensionPresent	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56250	EAXSetGlobal	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
+00c56250	EAXSetGlobal	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c56290	CloseDevice	CAudioContext	__thiscall	void	1	CEngineWaterRenderer *	1	yes	accepted									
 00c562f0	SupportsEAX3	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56370	~CAudioContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
@@ -47049,7 +47049,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c564c0	CSalOpenAL3DVoice	CSalOpenAL3DVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c564e0	Is3D	CSalOpenAL3DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c564f0	SetEAXGlobalProperty	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56590	EAXSetListener	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
+00c56590	EAX3SetGlobal	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c565d0	vfunc_0	CVtable_012b8c18	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c565d0.cpp
 00c565f0	Initialise	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56810	CSalOpenAL2DVoice	CSalOpenAL2DVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
@@ -47658,7 +47658,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c73050	Update	CSalOpenALVoice	unknown	undefined	0		0	yes	accepted									
 00c732f0	GetStereoID	CSalOpenALBuffer	unknown	undefined	0		0	yes	accepted									
 00c73340	GetBufferID	CSalOpenAL2DVoice	unknown	undefined	0		0	yes	accepted									
-00c73380	EAXSetSource	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
+00c73380	EAX3SetSource	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c733d0	ApplySoftware	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c73632	waveOutGetNumDevs	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
 00c73638	waveOutClose	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							

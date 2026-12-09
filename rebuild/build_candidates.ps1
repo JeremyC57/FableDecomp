@@ -201728,28 +201728,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c558a0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_EAXSet_00c558a0.cpp'
         TestSource = '00/c5/CAudioContext_EAXSet_00c558a0_test.cpp'
         PassPattern = '00c558a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c558f0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_EAXGet_00c558f0.cpp'
         TestSource = '00/c5/CAudioContext_EAXGet_00c558f0_test.cpp'
         PassPattern = '00c558f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c55940'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_EAXGetGlobal_00c55940.cpp'
         TestSource = '00/c5/CAudioContext_EAXGetGlobal_00c55940_test.cpp'
         PassPattern = '00c55940_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c56250'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_EAXSetGlobal_00c56250.cpp'
         TestSource = '00/c5/CAudioContext_EAXSetGlobal_00c56250_test.cpp'
         PassPattern = '00c56250_TEST PASS'
@@ -201763,7 +201763,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56590'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_EAXSetListener_00c56590.cpp'
         TestSource = '00/c5/CAudioContext_EAXSetListener_00c56590_test.cpp'
         PassPattern = '00c56590_TEST PASS'
@@ -201777,7 +201777,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c73380'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c7/CAudioContext_EAXSetSource_00c73380.cpp'
         TestSource = '00/c7/CAudioContext_EAXSetSource_00c73380_test.cpp'
         PassPattern = '00c73380_TEST PASS'

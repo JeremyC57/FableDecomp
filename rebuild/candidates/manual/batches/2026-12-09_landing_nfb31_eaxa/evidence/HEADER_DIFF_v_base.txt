@@ -1,0 +1,28 @@
+168a169,173
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAXSET_OUTOFLINE
+> // Opt-in (NFB31 run eaxa, row 0x00C558A0; add-only, default off): EAXSet as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z). The inline is unchanged.
+>  int EAXSet(const GUID* guid,unsigned int property,unsigned int source,void* value,unsigned int size);
+> #else
+172a178
+> #endif
+174a181,185
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAXGET_OUTOFLINE
+> // Opt-in (NFB31 run eaxa, row 0x00C558F0; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_EAXGET for the slot): EAXGet as a
+> // declaration instead of the inline body below (SDK 2.10 SalOpenAL.obj ?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z). The inline is unchanged.
+>  int EAXGet(const GUID* guid,unsigned int property,unsigned int source,void* value,unsigned int size);
+> #else
+179a191,197
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE
+> // Opt-in (NFB31 run eaxa, row 0x00C73380; add-only, default off; not together with FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31,
+> // which defines the member inline): the declaration of SDK 2.10 SalOpenAL2DVoice.obj ?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z for the
+> // row that defines retail's out-of-line copy. The property set it passes is declared after the class under the same macro.
+>  int EAX3SetSource(unsigned int source, unsigned int property, void* value, unsigned int size);
+> #endif
+347a366,370
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE
+> #ifndef FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31
+> extern const GUID SAL_EAX30_BufferProperties;
+> #endif

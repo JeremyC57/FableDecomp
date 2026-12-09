@@ -9688,6 +9688,7 @@ address	set	witnessed_by_other_row	symbol
 01375732	egod	y	?EnableUnknownThreatDeedPostings@NGlobalConsole@@3_NA
 01375733	egod	y	?EnableUnknownThreatOpinionSources@NGlobalConsole@@3_NA
 0137573d	egod	y	?UseBodyReorientationYZ@NGlobalConsole@@3_NA
+01375740	egod	y	?GEnableTutorials@NGlobalConsole@@3_NA
 01375741	egod	y	?GEnableRegionLockingSaveSystem@NGlobalConsole@@3_NA
 01375748	egod	y	?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA
 0137574a	egod	y	?AllowCreatureActionRepulsion@NGlobalConsole@@3_NA
@@ -9711,6 +9712,8 @@ address	set	witnessed_by_other_row	symbol
 0138e060	egod	y	?gApplicationLanguage@@3GA
 0138e064	egod	y	?MemTrackingID@CCharString@@2JA
 013961e0	egod	y	?ClearColour@CXMVPlayer@@0VCRGBColour@@A
+013961e8	egod	y	?VIRTUAL_SCREEN_WIDTH@@3NA
+013961f0	egod	y	?VIRTUAL_SCREEN_HEIGHT@@3NA
 01396510	egod	y	?LibraryStateBlockFunctions@CRenderManager2D@@0PAPAVCStateBlockFunctionBase@@A
 01396c64	egod	y	?TextureLoadingPriority@@3JA
 01396da8	egod	y	?D3DTextureCoordWrapStageTable@CRenderStateManager@@0PAW4_D3DRENDERSTATETYPE@@A
@@ -9900,6 +9903,8 @@ address	set	witnessed_by_other_row	symbol
 013bd0c0	egod	y	?window_globals@@3Uwindow_data@@A
 013bd6e8	egod	y	?pConfig@@3PAVConfigDetection@@A
 013bd6f4	egod	y	?DontShowAgain@@3IA
+013c5a74	egod	y	?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA
+013c5a78	egod	y	?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA
 013c5a7c	egod	y	?UseFixedFunction@CStreamingFontBank@@1_NA
 013ca7dc	egod	y	?CompiledDefDirectory@CDefinitionManager@@1VCWideString@@A
 013ca7e9	egod	y	?SkipOnAnyButton@CXMVPlayer@@0_NA
@@ -9913,6 +9918,7 @@ address	set	witnessed_by_other_row	symbol
 013caa90	egod	y	?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
 013cb2f8	egod	y	?GInkeyBuffer@@3VCInkeyBuffer@@A
 013cb530	egod	y	?GFastArcCosTable@@3PAMA
+013cd550	egod	y	?GFastCosTable@@3PAMA
 013ce558	egod	y	?GFastOneOverSqrtTable@@3PAKA
 013ce758	egod	y	?GetWidthW@@3P6II_W@ZA
 013ce75c	egod	y	?Reserved@@3P6IIXZA

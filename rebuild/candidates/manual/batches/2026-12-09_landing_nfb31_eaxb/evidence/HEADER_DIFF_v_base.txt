@@ -1,0 +1,20 @@
+197a198,207
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAXGETGLOBAL_OUTOFLINE
+> // Opt-in (NFB31 run eaxb, row 0x00C55940; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_EAXGET, whose inline EAXGet the row
+> // expands): the declaration of SDK 2.10 SalOpenAL.obj ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z, the EAXGet twin of EAXSetGlobal.
+>  int EAXGetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size);
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAXSETGLOBAL_OUTOFLINE
+> // Opt-in (NFB31 run eaxb, row 0x00C56250; add-only, default off): EAXSetGlobal as a declaration instead of the inline body below, for
+> // the row that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z).
+>  int EAXSetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size);
+> #else
+198a209,214
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETGLOBAL_OUTOFLINE
+> // Opt-in (NFB31 run eaxb, row 0x00C56590; add-only, default off): EAX3SetGlobal as a declaration instead of the inline body below, for
+> // the row that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z).
+>  int EAX3SetGlobal(unsigned int property,void* value,unsigned int size);
+> #else
+199a216
+> #endif

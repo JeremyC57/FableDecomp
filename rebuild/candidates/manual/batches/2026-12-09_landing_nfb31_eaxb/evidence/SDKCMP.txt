@@ -1,0 +1,3 @@
+00c55940 ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z SalOpenAL.obj sdk_len 64 retail_len 64 insns 21/21 structural_diffs 0 layout_only_diffs 3 relocs 2
+00c56250 ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z SalOpenAL.obj sdk_len 64 retail_len 64 insns 21/21 structural_diffs 0 layout_only_diffs 3 relocs 2
+00c56590 ?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z SalOpenAL.obj sdk_len 64 retail_len 64 insns 20/20 structural_diffs 0 layout_only_diffs 3 relocs 3

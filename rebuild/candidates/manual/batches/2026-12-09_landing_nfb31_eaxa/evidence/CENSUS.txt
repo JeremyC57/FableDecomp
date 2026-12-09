@@ -1,0 +1,11 @@
+# census: reloc_bindings / reloc_alias_fixes / datum_witnesses lines that target a run row or carry one of the old spellings
+# (no line above = none)
+# reloc_bindings lines whose witness is a run row:
+?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	00c558a0
+?g_eaxSourcePropertySetGuid_012beea0@@3QBEB	012beea0	00c73380
+# (no line above = none)
+# census for the two rewitnessed lines: landed sources that spell them
+## g_eaxSourcePropertySetGuid_012beea0:
+rebuild/src/compiled/00/c5/CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70.cpp
+rebuild/src/compiled/00/c7/CAudioContext_EAXSetSource_00c73380.cpp
+## landed row sources with a member call GetProcAddress("...") on the row-local CAudioContext model (each emits ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z): 69 files declare the model; the new witness 0x00C4D960 is one of them (REWITNESS_CHECK.txt)

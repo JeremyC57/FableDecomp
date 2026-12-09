@@ -166,19 +166,54 @@ public:
   m_pSourceFv(source,param,values);
  }
 #endif
+#ifdef FABLE_RETAIL_CSALOPENAL_EAXSET_OUTOFLINE
+// Opt-in (NFB31 run eaxa, row 0x00C558A0; add-only, default off): EAXSet as a declaration instead of the inline body below, for the row
+// that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z). The inline is unchanged.
+ int EAXSet(const GUID* guid,unsigned int property,unsigned int source,void* value,unsigned int size);
+#else
  int EAXSet(const GUID* guid,unsigned int property,unsigned int source,void* value,unsigned int size){
   if(!m_pEAXSet)m_pEAXSet=(int(__cdecl*)(const GUID*,unsigned int,unsigned int,void*,unsigned int))ALGetProcAddress((unsigned char*)"EAXSet");
   return m_pEAXSet(guid,property,source,value,size);
  }
+#endif
 #ifdef FABLE_RETAIL_CSALOPENAL_EAXGET
  // Opt-in (b1208 run 18, row 0x00C71E90): the EAXGet twin of EAXSet (retail resolves "EAXGet" 0x012B8B88 into g_OpenAL+0xF4).
+#ifdef FABLE_RETAIL_CSALOPENAL_EAXGET_OUTOFLINE
+// Opt-in (NFB31 run eaxa, row 0x00C558F0; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_EAXGET for the slot): EAXGet as a
+// declaration instead of the inline body below (SDK 2.10 SalOpenAL.obj ?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z). The inline is unchanged.
+ int EAXGet(const GUID* guid,unsigned int property,unsigned int source,void* value,unsigned int size);
+#else
  int EAXGet(const GUID* guid,unsigned int property,unsigned int source,void* value,unsigned int size){
   if(!m_pEAXGet)m_pEAXGet=(int(__cdecl*)(const GUID*,unsigned int,unsigned int,void*,unsigned int))ALGetProcAddress((unsigned char*)"EAXGet");
   return m_pEAXGet(guid,property,source,value,size);
  }
 #endif
+#endif
+#ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE
+// Opt-in (NFB31 run eaxa, row 0x00C73380; add-only, default off; not together with FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31,
+// which defines the member inline): the declaration of SDK 2.10 SalOpenAL2DVoice.obj ?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z for the
+// row that defines retail's out-of-line copy. The property set it passes is declared after the class under the same macro.
+ int EAX3SetSource(unsigned int source, unsigned int property, void* value, unsigned int size);
+#endif
+#ifdef FABLE_RETAIL_CSALOPENAL_EAXGETGLOBAL_OUTOFLINE
+// Opt-in (NFB31 run eaxb, row 0x00C55940; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_EAXGET, whose inline EAXGet the row
+// expands): the declaration of SDK 2.10 SalOpenAL.obj ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z, the EAXGet twin of EAXSetGlobal.
+ int EAXGetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size);
+#endif
+#ifdef FABLE_RETAIL_CSALOPENAL_EAXSETGLOBAL_OUTOFLINE
+// Opt-in (NFB31 run eaxb, row 0x00C56250; add-only, default off): EAXSetGlobal as a declaration instead of the inline body below, for
+// the row that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z).
+ int EAXSetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size);
+#else
  int EAXSetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size){return EAXSet(guid,property,0,value,size);}
+#endif
+#ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETGLOBAL_OUTOFLINE
+// Opt-in (NFB31 run eaxb, row 0x00C56590; add-only, default off): EAX3SetGlobal as a declaration instead of the inline body below, for
+// the row that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z).
+ int EAX3SetGlobal(unsigned int property,void* value,unsigned int size);
+#else
  int EAX3SetGlobal(unsigned int property,void* value,unsigned int size){return EAXSetGlobal(&SAL_EAX30_ListenerProperties,property,value,size);}
+#endif
 private:
 #ifdef FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
  // Inferred: the retail buffer reaches the SDK-private Suspend and Resume bodies.
@@ -345,6 +380,11 @@ inline void* CSalOpenAL::ALGetProcAddress(unsigned char* name)
     }
     return m_pGetProcAddress(name);
 }
+#endif
+#ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE
+#ifndef FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31
+extern const GUID SAL_EAX30_BufferProperties;
+#endif
 #endif
 extern CSalOpenAL g_OpenAL;
 #endif

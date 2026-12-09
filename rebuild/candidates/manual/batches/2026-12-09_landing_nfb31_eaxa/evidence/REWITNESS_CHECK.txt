@@ -1,0 +1,6 @@
+CAudioContext_GetError_00c4d960.cpp
+00c4d960:          U ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z 
+0000001d IMAGE_REL_I386_REL32     ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z
+CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70.cpp
+00c56d70:          U ?g_eaxSourcePropertySetGuid_012beea0@@3QBEB 
+00000097 IMAGE_REL_I386_DIR32     ?g_eaxSourcePropertySetGuid_012beea0@@3QBEB

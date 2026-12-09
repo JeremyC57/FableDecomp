@@ -1,0 +1,9 @@
+      2   00c558a0 RELOCATION_MATCH CAudioContext::?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+      2   00c558f0 RELOCATION_MATCH CAudioContext::?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+      2   00c73380 RELOCATION_MATCH CAudioContext::?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z
+      2 00c558a0   RELOCATION_MATCH PASS   EAXSet
+      2 00c558a0   WARN STANDIN_LEAF ?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z (catalog CAudioContext::EAXSet; names another function)
+      2 00c558f0   RELOCATION_MATCH PASS   EAXGet
+      2 00c558f0   WARN STANDIN_LEAF ?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z (catalog CAudioContext::EAXGet; names another function)
+      2 00c73380   RELOCATION_MATCH PASS   EAXSetSource
+      2 00c73380   WARN STANDIN_LEAF ?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z (catalog CAudioContext::EAXSetSource; names another function)

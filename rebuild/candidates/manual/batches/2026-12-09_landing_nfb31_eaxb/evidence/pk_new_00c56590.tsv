@@ -1,0 +1,3 @@
+# leaf ?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c558a0   LEAF_MISMATCH(?EAXSet@CAudioContext@@QAEJPBXKKPAXK@Z) PASS   EAXSet
+00c558f0   LEAF_MISMATCH(?EAXGet@CAudioContext@@QAEJPBXKKPAXK@Z) PASS   EAXGet
+00c73380   LEAF_MISMATCH(?EAXSetSource@CAudioContext@@QAEJKKPAXK@Z) PASS   EAXSetSource
+
+WINS: 0
+EXIT 0

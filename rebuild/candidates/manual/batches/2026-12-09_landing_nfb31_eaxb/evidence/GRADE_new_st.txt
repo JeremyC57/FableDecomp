@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c55940   WARN STANDIN_LEAF ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z (catalog CAudioContext::EAXGetGlobal; names another function)
+00c55940   RELOCATION_MATCH PASS   EAXGetGlobal
+00c56250   WARN STANDIN_LEAF ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z (catalog CAudioContext::EAXSetGlobal; names another function)
+00c56250   RELOCATION_MATCH PASS   EAXSetGlobal
+00c56590   WARN STANDIN_LEAF ?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z (catalog CAudioContext::EAXSetListener; names another function)
+00c56590   RELOCATION_MATCH PASS   EAXSetListener
+
+WINS: 3
+  00c55940 RELOCATION_MATCH CAudioContext::?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
+  00c56250 RELOCATION_MATCH CAudioContext::?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
+  00c56590 RELOCATION_MATCH CAudioContext::?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z
+EXIT 0
