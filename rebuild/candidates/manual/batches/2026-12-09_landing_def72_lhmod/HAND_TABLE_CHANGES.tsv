@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??1LSocket@@QAE@XZ	008f9780	0090b080	witness move (2/2): landed row 0x0090B080 still binds this global stand-in spelling (census, evidence/CENSUS_only_binder.txt; it is the self of 0x008F9780, T3 nf308 LSocket family unit), so the line stays, witnessed by 0x0090B080

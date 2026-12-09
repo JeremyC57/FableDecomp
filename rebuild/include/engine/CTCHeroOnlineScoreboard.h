@@ -130,6 +130,11 @@ public:
     NUISystem::CComponent*                      PConnectingMessage1;    // +0x64
     bool IsScoreboardEmpty();                                       // 0x0055E7F0
     void DisplayErrorMessage(const CWideString& text);              // 0x0055EF00
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ABORTWITHMESSAGE
+    // DEF72 opt-in (2026-12-09, run lhmod; row 0x00563410): the row's own member, retail 0x00563410 (`ret 4`). The name is DESCRIPTIVE
+    // (rebuild/oracles/descriptive_names.tsv 00563410: in neither PDB; the spelling its landed caller 0x00564570 binds). Declaration only.
+    void AbortWithMessage(const CCharString& textSymbol);           // 0x00563410
+#endif
 private:
 #ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
     ENetworkSuccess ResetAndOpenHTTPAndPrepareRequest(const std::string&,const CCharString&,bool);

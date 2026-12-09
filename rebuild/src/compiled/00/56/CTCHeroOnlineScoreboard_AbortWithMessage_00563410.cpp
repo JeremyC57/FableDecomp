@@ -15,80 +15,43 @@
 // the scoreboard's download handlers (0x005645BB..0x0056480B) pass a CCharString symbol and destroy
 // it afterwards. The name is descriptive. Layout as 0x00562E70 (PHttp +0x0c, ScoreboardState
 // +0x50, TaskState +0x54).
+// Header port (agent DEF72, 2026-12-09, run lhmod; DEF71 DEBT 00840070 00563410): every row-local model is gone (CCharString / CWideString,
+//   CDataBank, CMainGameComponent, LHHttp2, the class and the made-up CHttpScopedPtr). PHttp is boost::scoped_ptr<LHNetworkLib::LHHttp2>
+//   (engine/CTCHeroOnlineScoreboard.h _NETWORK; boost/scoped_ptr.h _BOOL), so the safe-bool target 0x00564B80 is referenced as
+//   ?get@?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEPAVLHHttp2@LHNetworkLib@@XZ (the template's own spelling, the form of the landed
+//   0x009C1220 scoped_ptr<CRenderManager>::get; no PDB names this instance), was the made-up ?get@CHttpScopedPtr@@QBEPAVLHHttp2@LHNetworkLib@@XZ.
+//   The text bank is read through CMainGameComponent::GetTextBank() (FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK). The member is declared by
+//   the new add-only opt-in FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ABORTWITHMESSAGE. Self and bytes unchanged.
 // Shape: the engine-globals pointer is loaded first; the CWideString result is homed in the dead
 // `textSymbol` argument slot (`lea ecx,[esp+0Ch]` at the call, `[esp+4]` for its destructor); the
 // `if (PHttp)` is boost's safe bool (`neg ; sbb ; test edx,offset get` -- a single-inheritance
 // pointer to member), the held pointer is loaded once for both the test and `PHttp->Close()`.
 
-class CCharString { public:
-    void* m_pData;
-};
-
-class CWideString { public:
-    void* PStringData;
-    ~CWideString();                                                       // 0x0099B510
-};
-
-namespace NGameText {
-class CDataBank { public:
-    const CWideString GetTextBySymbol(const CCharString& symbol) const;              // 0x009C95E0
-};
-}
-using NGameText::CDataBank;
-
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char _pad[0x14];
-    CDataBank*    m_pTextBank;                                            // +0x14
-};
-
-
-#include "engine/LHNetworkTypes.h"                                        // LHNetworkLib::LH_RETURN
-namespace LHNetworkLib {
-
-class LHHttp2 { public:
-    LH_RETURN Close();                                                    // 0x00840070 ?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ (Ego_r.pdb 0x0084EB80 + FableWin.pdb 0x029E7710; was declared void: agent DEF71, run lhhttp)
-};
-
-} // namespace LHNetworkLib
-
-struct CHttpScopedPtr {                                                   // scoped_ptr<LHNetworkLib::LHHttp2>
-    LHNetworkLib::LHHttp2* px;
-    typedef LHNetworkLib::LHHttp2* (CHttpScopedPtr::*unspecified_bool_type)() const;
-    LHNetworkLib::LHHttp2* get() const { return px; }                    // 0x00564B80
-    operator unspecified_bool_type() const { return px == 0 ? 0 : &CHttpScopedPtr::get; }
-    LHNetworkLib::LHHttp2* operator->() const { return px; }
-};
-
-struct CComponent;
-
-class CTCHeroOnlineScoreboard { public:
-    virtual void v00();
-    void*          m_pThing;                                              // +0x04
-    long           m_8;                                                   // +0x08
-    CHttpScopedPtr PHttp;                                                 // +0x0c
-    unsigned char  _scoreboardData[0x40];                                 // +0x10 PictureCache .. DownloadedClanScoreboard
-    long           ScoreboardState;                                       // +0x50
-    long           TaskState;                                             // +0x54
-    CComponent*    PScoreboardScreen;                                     // +0x58
-    CComponent*    PClanMenuEntry;                                        // +0x5c
-    CComponent*    PConnectingMessage;                                    // +0x60
-    CComponent*    PConnectingMessage1;                                   // +0x64
-private:
-    void ClearScoreboard();                                               // 0x00562E10 ?ClearScoreboard@CTCHeroOnlineScoreboard@@AAEXXZ (Ego_r.pdb / FableWin.pdb: private)
-public:
-    void AbortWithMessage(const CCharString& textSymbol);
-public:
-    void DisplayErrorMessage(const CWideString&);   // 0x0055EF00
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLEARSCOREBOARD
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ABORTWITHMESSAGE
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_BOOL
+#define FABLE_RETAIL_LHHTTP2
+#define FABLE_RETAIL_LHHTTP2_DTOR
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+#include "fable_compiler.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/NGameText_CDataBank.h"
 
 void CTCHeroOnlineScoreboard::AbortWithMessage(const CCharString& textSymbol)
 {
-    CWideString text = CMainGameComponent::Get()->m_pTextBank->GetTextBySymbol(textSymbol);
+    CWideString text = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol(textSymbol);
     DisplayErrorMessage(text);
     ClearScoreboard();
     ScoreboardState = 0;

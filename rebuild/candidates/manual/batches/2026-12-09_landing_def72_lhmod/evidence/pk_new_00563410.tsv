@@ -1,0 +1,6 @@
+# leaf ?AbortWithMessage@CTCHeroOnlineScoreboard@@QAEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEPAVLHHttp2@LHNetworkLib@@XZ
+EQ	EQ	00564b80	a	pickany	3	-	y	y	?get@?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEPAVLHHttp2@LHNetworkLib@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??B?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEP801@BEPAVLHHttp2@LHNetworkLib@@XZXZ

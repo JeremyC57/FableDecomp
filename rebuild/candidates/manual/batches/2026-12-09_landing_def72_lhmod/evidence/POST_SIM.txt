@@ -1,0 +1,8 @@
+# land_check post pk checks simulated on run lhmod's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00840070 leaf-line OK
+00840070 note gained NOADDR reach n ??_GLSocket@LHNetworkLib@@QAEPAXI@Z
+00563410 leaf-line OK
+00563410 note gained NOADDR reach n ?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+00563410 note gained NOADDR reach n ??C?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEPAVLHHttp2@LHNetworkLib@@XZ
+00563410 note gained NOADDR reach n ??B?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEP801@BEPAVLHHttp2@LHNetworkLib@@XZXZ
+holds: 0

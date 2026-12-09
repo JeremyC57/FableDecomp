@@ -1,0 +1,4 @@
+00840070 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00840070 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00563410 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00563410 head vtgate2: GATE2 OK vtmi: GATE2 OK

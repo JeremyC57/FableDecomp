@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??1LSocket@@QAE@XZ	008f9780	00840070	witness move (1/2): row 0x00840070 now references ??1LSocket@LHNetworkLib@@QAE@XZ (both PDBs; already in the table, witness 0x0090AA40)
+delete	?get@CHttpScopedPtr@@QBEPAVLHHttp2@LHNetworkLib@@XZ	00564b80	00563410	the made-up scoped-pointer stand-in; only binder (census); row 0x00563410 now references the boost::scoped_ptr spelling
+add	?get@?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEPAVLHHttp2@LHNetworkLib@@XZ	00564b80	00563410	boost::scoped_ptr<LHNetworkLib::LHHttp2>::get at 0x00564B80 (the template's spelling, as the landed 0x009C1220 instance; no PDB names this instance; no self line), witnessed by row 0x00563410

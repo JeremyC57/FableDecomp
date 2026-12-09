@@ -1,0 +1,13 @@
+# only-binder census over landed sources (worktree rebuild/src/compiled at 0f5fed3ff6), agent DEF72 2026-12-09, run lhmod
+# method: tools/census2.py (VC7.1 compile with the catalog flags, llvm-nm) over the 71 landed sources that mention CHttpScopedPtr or the word LSocket
+# symbols: 0 = ?get@CHttpScopedPtr@@QBEPAVLHHttp2@LHNetworkLib@@XZ   1 = ??1LSocket@@QAE@XZ   2 = ?Close@LSocket@@QAE_NXZ   (D = defined in the object, U = undefined reference)
+00/56/CTCHeroOnlineScoreboard_AbortWithMessage_00563410.cpp	D:0	U:
+00/84/LHNetworkLibLHHttp2_Close_00840070.cpp	D:	U:1,2
+00/8f/LSocket_Close_008f8c70.cpp	D:2	U:
+00/8f/LSocket_LSocket_008f9780.cpp	D:1	U:2
+00/90/LSocketServer_RequestListener_0090b080.cpp	D:	U:1
+CENSUS_DONE 71
+## result:
+## 0: only the run row 0x00563410 carries it -> the table line (witness 00563410) is deleted.
+## 1: 0x0090B080 also binds ??1LSocket@@QAE@XZ -> the line is NOT deleted: its witness moves from 00840070 to 0090b080 (T3 nf308 LSocket family unit stays open).
+## 2: the line's witness is 008f9780 (not a run row): untouched.

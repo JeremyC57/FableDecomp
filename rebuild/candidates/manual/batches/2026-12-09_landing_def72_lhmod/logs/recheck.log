@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00563410   RELOCATION_MATCH PASS   AbortWithMessage
+00840070   RELOCATION_MATCH PASS   Close
+
+WINS: 2
+  00563410 RELOCATION_MATCH CTCHeroOnlineScoreboard::?AbortWithMessage@CTCHeroOnlineScoreboard@@QAEXABVCCharString@@@Z
+  00840070 RELOCATION_MATCH LHNetworkLib::LHHttp2::?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ

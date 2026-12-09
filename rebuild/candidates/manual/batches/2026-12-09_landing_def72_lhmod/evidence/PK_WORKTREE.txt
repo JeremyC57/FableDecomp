@@ -1,0 +1,8 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+00840070 new:       1 NOADDR  head:       1 NOADDR 
+  GAINED 00840070 ??_GLSocket@LHNetworkLib@@QAEPAXI@Z
+00563410 new:       1 EQ       4 NOADDR  head:       1 EQ       3 NOADDR 
+  GAINED 00563410 ??B?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEP801@BEPAVLHHttp2@LHNetworkLib@@XZXZ
+  GAINED 00563410 ??C?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEPAVLHHttp2@LHNetworkLib@@XZ
+  GAINED 00563410 ?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+  GAINED 00563410 ?get@?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEPAVLHHttp2@LHNetworkLib@@XZ

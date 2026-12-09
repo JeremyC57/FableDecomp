@@ -8001,7 +8001,6 @@ __imp__LoadLibraryW@4	0143fe38	00401fe0
 ??RCThingFilter_IsValidAttackTargetForCreature@?A0x9be6fef6@@QBE_NABUCThing@@@Z	007f6df0	007f7040
 ?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ	00810f10	008d4b50
 ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z	00810f60	0094e530
-??1LSocket@@QAE@XZ	008f9780	00840070
 ?Reset@LHHttp2@LHNetworkLib@@QAEXXZ	0083ff80	00840070
 ___WSAFDIsSet@8	00c003ec	008f8210
 __imp__select@20	0144055c	008f8210
@@ -12926,7 +12925,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@ABULHString@@ABVCCharString@@_N@Z	0055f710	00561450
 ?GetCachedClanLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	0055e850	00561980
 ?GetCachedMemberLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	0055ea80	005621b0
-?get@CHttpScopedPtr@@QBEPAVLHHttp2@LHNetworkLib@@XZ	00564b80	00563410
 ?FindInListRangeTagged@@YI?AUSListIterator@@U1@0ABQAVCWideString@@ABUSInputIteratorTag@@@Z	00567240	00567a40
 ?find@@YIPAVCCharString@@PAV1@0ABV1@@Z	004b9e20	0057598a
 ??$__uninitialized_copy@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z	005790c3	00579a4b
@@ -42207,3 +42205,5 @@ _$E5	0122ae50	01224c00
 ??1CSalOpenAL3DVoice@@UAE@XZ	00c568e0	00c568c0
 ??1CSalOpenAL2DVoice@@UAE@XZ	00c56850	00c56830
 ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	00c54ea0	00c54f30
+?get@?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEPAVLHHttp2@LHNetworkLib@@XZ	00564b80	00563410
+??1LSocket@@QAE@XZ	008f9780	0090b080
