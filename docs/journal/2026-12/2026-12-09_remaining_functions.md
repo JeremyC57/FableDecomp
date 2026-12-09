@@ -1,10 +1,19 @@
-# Remaining known functions: 199 (2026-12-09)
+# Remaining known functions: 203 (2026-12-09)
 
-All 58,640 known function starts minus the 58,441 counted as genuine C++ (dashboard, `tools/landed_metrics.py`).
+All known function starts not counted as genuine C++ (dashboard, `tools/landed_metrics.py`): 203 rows.
+
+**Function-list fix (2026-12-09, owner: "fix it").** Four rows were not functions and are out of the list:
+- 0x004199C0 was mid-instruction; the real start is 0x00419880 (1,051 bytes).
+- 0x00A43E30 was mid-instruction; the real start is 0x00A43DF0 (130 bytes).
+- 0x007FA26C was a jump target; the real start is 0x007FA230 (90 bytes).
+- 0x0132D470 is .rdata, not code.
+
+Eight real starts went in (`boundary-starts.tsv`): those three, plus 0x00419CA0, 0x00419D30, 0x00A43E80, 0x00A43ED0 and 0x00A43EE0, which had never been listed.
+They are in group 8 (no draft; their sizes are measured from the disassembly). For A to check: COORDINATION_LOG 2026-12-09 B->A.
 
 **Containment check.** No row lies inside a landed function: each address was tested against the extent of every one of the 58,410 landed
 rows (catalog length). Each address was also disassembled in retail `Fable.exe`, checked for an instruction boundary, preceding
-padding and direct `call` / `jmp` references. That found four rows that are not functions at all (group 9).
+padding and direct `call` / `jmp` references. Before the fix this found the four rows above that are not functions. After it, every row starts on an instruction boundary as a real function.
 
 **Closeness** is the best grade on record. Sources, newest first:
 - B13 final states;
@@ -28,9 +37,8 @@ padding and direct `call` / `jmp` references. That found four rows that are not 
 | 5. More than 10% off retail size | 16 | 14,940 |
 | 6. Draft does not compile at HEAD (SRC_FAIL at the 2026-12-09 regrade) | 3 | 19,420 |
 | 7. Draft on record, never graded (decode-only skeletons, or graded nowhere on record) | 11 | 10,278 |
-| 8. No draft on record | 3 | 44 |
-| 9. Not real functions (function-list errors; real starts given) | 4 | 821 |
-| **total** | **199** | **213,976** |
+| 8. No draft on record | 11 | 1,575 |
+| **total** | **203** | **214,686** |
 
 ## 0. Landed, bytes match, not counted: bakes a retail address (needs the address spelled as a symbol) (4)
 
@@ -264,19 +272,18 @@ padding and direct `call` / `jmp` references. That found four rows that are not 
 | 008e5880 | CTCPhysicsStandard::PerformStepBasedMovement | 1,210 |  |  |  | yes | draft is a decode-only skeleton from the 2026-10/11 hand runs, never graded on record (several of these x87-heavy bodies hit OBJDUMP_ERR in the 2026-11-11 Q4 regrade) |
 | 00605ce0 | CTCInventoryMap::UpdateVisitedRegions | 1,226 |  |  |  | yes | draft is a decode-only skeleton from the 2026-10/11 hand runs, never graded on record (several of these x87-heavy bodies hit OBJDUMP_ERR in the 2026-11-11 Q4 regrade) |
 
-## 8. No draft on record (3)
+## 8. No draft on record (11)
 
 | address | function | retail bytes | best grade | Δ bytes | hunks | draft | notes |
 |---|---|---:|---|---:|---:|---|---|
+| 00a43ed0 | FUN_00a43ed0 | 5 (est.) |  |  |  | none | added to the function list 2026-12-09 (real start; replaces a bogus row or was uncatalogued); never drafted |
 | 00797750 | FUN_00797750 | 11 |  |  |  | none | small helper added to the function list 2026-12-01 (unlisted start); never drafted |
 | 00797740 | FUN_00797740 | 14 |  |  |  | none | small helper added to the function list 2026-12-01 (unlisted start); never drafted |
 | 009322b0 | operator!=<CThingBuilding> | 19 |  |  |  | none | small helper added to the function list 2026-12-01 (unlisted start); never drafted |
-
-## 9. Not real functions (function-list errors; real starts given) (4)
-
-| address | function | retail bytes | best grade | Δ bytes | hunks | draft | notes |
-|---|---|---:|---|---:|---:|---|---|
-| 0132d470 | InvalidDecode_HaltStub | 0 (est.) |  |  |  | yes | not code: the address is in `.rdata` (0x0122D000..0x0137384C), not `.text`. |
-| 007fa26c | CTCActionUseBuyHouse::OnCreate | 30 |  |  |  | yes | not a function start: a `je` target inside 0x007FA230..0x007FA289 (90 bytes, not in the function list), which shares its epilogue. |
-| 00a43e30 | CVertexBufferWin32_SizeofElements | 60 |  |  |  | yes | not a function start: mid-instruction (inside `jmp 0xa43e36` at 0x00A43E2F). The real function is 0x00A43DF0..0x00A43E71 (130 bytes, not in the function list), flush after 0x00A43CD0's `ret 0xc`. |
-| 004199c0 | HeroAbility_StringToID | 731 |  |  |  | yes | not a function start: mid-instruction (inside `mov esi,0x122f264` at 0x004199BE). The real function is 0x00419880..0x00419C9A (1,051 bytes, not in the function list); a further unlisted 55-byte function follows at 0x00419CA0. |
+| 00a43ee0 | FUN_00a43ee0 | 49 (est.) |  |  |  | none | added to the function list 2026-12-09 (real start; replaces a bogus row or was uncatalogued); never drafted |
+| 00419ca0 | FUN_00419ca0 | 55 (est.) |  |  |  | none | added to the function list 2026-12-09 (real start; replaces a bogus row or was uncatalogued); never drafted |
+| 00a43e80 | FUN_00a43e80 | 69 (est.) |  |  |  | none | added to the function list 2026-12-09 (real start; replaces a bogus row or was uncatalogued); never drafted |
+| 00419d30 | FUN_00419d30 | 82 (est.) |  |  |  | none | added to the function list 2026-12-09 (real start; replaces a bogus row or was uncatalogued); never drafted |
+| 007fa230 | FUN_007fa230 | 90 (est.) |  |  |  | none | added to the function list 2026-12-09 (real start; replaces a bogus row or was uncatalogued); never drafted |
+| 00a43df0 | CVertexBufferWin32_SizeofElements | 130 (est.) |  |  |  | none | added to the function list 2026-12-09 (real start; replaces a bogus row or was uncatalogued); never drafted |
+| 00419880 | HeroAbility_StringToID | 1,051 (est.) |  |  |  | none | added to the function list 2026-12-09 (real start; replaces a bogus row or was uncatalogued); never drafted |

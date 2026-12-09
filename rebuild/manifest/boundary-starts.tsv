@@ -4,6 +4,9 @@ address	module	name	length	evidence
 00410d10	_global	FUN_00410d10	35	code 35 B; unreferenced destroy-range: calls 0x99B510 (string dtor) on each 4-B element ecx..edx, ret 4 (fastcall-shaped)
 00410d40	_global	FUN_00410d40	30	code 30 B; unreferenced memmove copy as 0x410CB0 with ret 4 (masked twin of landed _global::Std_Move_Backward 0x405BA0)
 00410d60	_global	FUN_00410d60	26	code 26 B; unreferenced copy_backward via memmove(dest-(last-first)), ret 4 (fastcall-shaped)
+00419880	_global	HeroAbility_StringToID	1051	Account B, 2026-12-09 (owner: fix the function list): real start of the HERO_ABILITY_* name -> id ladder (returns 1..0x11) the bogus row 0x004199C0 sat inside (0x004199C0 is mid-instruction in `mov esi,0x122f264` at 0x004199BE); int3 pad before, ret at 0x00419C9A; label carried from 0x004199C0 (hand Q4 note 2026-11-11 + B disassembly 2026-12-09); no direct call or pointer reference
+00419ca0	_global	FUN_00419ca0	55	Account B, 2026-12-09 (owner: fix the function list): uncatalogued: console-command wrapper after 0x00419880 (hand Q4 note 2026-11-11; B disassembly 2026-12-09): int3 pad before, ret at 0x00419CD6, next start the landed 0x00419CE0; no direct call or pointer reference
+00419d30	_global	FUN_00419d30	82	Account B, 2026-12-09 (owner: fix the function list): uncatalogued: console-command wrapper (same shape as the landed 0x00419CE0 NGlobalConsole::ConsoleActivateQuest, which ends with its ret at 0x00419D2F); int3 pad after, next start 0x00419D90; B disassembly 2026-12-09; no direct call or pointer reference
 0042e3ee	CNewFrontendGameComponent	Input	1441	code 1441 B; frame function (push ebp; mov ebp,esp; sub esp,84h) jumps to 0x42E98C; runs to ret at 0x42E98E = next manifest 0x42E98F (1441 B); no EH frame; caller CNewFrontendGameComponent::Run
 0043e430	CThingFilter_IsValid	operator()	5	code 5 B; 5-byte vcall thunk jmp [eax+4]
 0043e440	_global	FUN_0043e440	7	code 7 B; unreferenced getter of this+0x2EC
@@ -78,6 +81,7 @@ address	module	name	length	evidence
 007f7870	CTCActivationReceptorBase	FrameUpdate	192	code 174 B; oracle 192 B incl. jump table to 0x007F7930; code ret at +0xAD, 4-entry table to +0xC0
 007f7930	_global	FUN_007f7930	5	code 5 B; unreferenced: return this; ret 4
 007f7940	_global	FUN_007f7940	39	code 39 B; unreferenced remove_copy shape: copies 4-B elements ecx..edx != *[esp+8] to dest [esp+4] (fastcall-shaped)
+007fa230	_global	FUN_007fa230	90	Account B, 2026-12-09 (owner: fix the function list): real start of the STLport sort helper the bogus row 0x007FA26C (a `je` target that shares this function's epilogue) sat inside; int3 pad before, ret 38h at 0x007FA287; by shape std::__linear_insert<CThing**, CThing*, CThingCompare_BestForTargeting2> (unproven); hand Q1 note 2026-11-11 + B disassembly 2026-12-09
 007fc820	CTCKraken	SetPhase	180	code 162 B; oracle 180 B incl. jump table to 0x007FC8D4; code ends +0xA2, 4-entry table to +0xB4
 007fc8e0	CTCKraken	OnInitialActivate	230	code 230 B; RTTI vtable slot 6 of .?AVCTCKraken@@ (vt 0x1241B94); CTCBase slot 6 = OnInitialActivate (57 manifest names)
 00800b90	CPersistContext	Transfer<C2DVector>	204	code 184 B; oracle 204 B incl. jump table to 0x00800C5C; code ret 0xc at +0xB5, table to +0xCC; builds .?AV?$CPersistContext_TransferableComponent@VC2DVector@@ (vt 0x1272208) = PDB ??$Transfer@VC2DVector@@@CPersistContext@@...ABV1@@Z
@@ -108,6 +112,10 @@ address	module	name	length	evidence
 00a3e350	CSoundManagerLH	vfunc_7	41	code 41 B; RTTI vtable slot 7 of .?AVCSoundManagerLH@@ (vt 0x129D2C4)
 00a3e380	CSoundManagerLH	vfunc_8	30	code 30 B; RTTI vtable slot 8 of .?AVCSoundManagerLH@@ (vt 0x129D2C4)
 00a3e3c0	CSoundManagerLH	vfunc_50	24	code 24 B; RTTI vtable slot 50 of .?AVCSoundManagerLH@@ (vt 0x129D2C4)
+00a43df0	_global	CVertexBufferWin32_SizeofElements	130	Account B, 2026-12-09 (owner: fix the function list): real start of the size-summing loop (calls 0x00A43960 / 0x009D5620) the bogus row 0x00A43E30 sat inside (0x00A43E30 is the last byte of `jmp 0x00A43E36`); flush after 0x00A43CD0's `ret 0xc` (no pad), ret at 0x00A43E71; label carried from 0x00A43E30 (hand Q1 note 2026-11-11 + B disassembly 2026-12-09)
+00a43e80	_global	FUN_00a43e80	69	Account B, 2026-12-09 (owner: fix the function list): uncatalogued: scalar deleting destructor of a vector of 12-byte elements (element dtor 0x0099EAE0) (hand Q1 SPLITS.tsv 2026-11-11; B disassembly 2026-12-09); int3 pads both sides
+00a43ed0	_global	FUN_00a43ed0	5	Account B, 2026-12-09 (owner: fix the function list): uncatalogued: `jmp 0x00A43CD0` thunk (hand Q1 SPLITS.tsv 2026-11-11; B disassembly 2026-12-09); int3 pads both sides
+00a43ee0	_global	FUN_00a43ee0	49	Account B, 2026-12-09 (owner: fix the function list): uncatalogued: destructor of a vector of 12-byte elements (element dtor 0x0099EAE0) (hand Q1 SPLITS.tsv 2026-11-11; B disassembly 2026-12-09); int3 pads both sides, next start 0x00A43F20
 00a64360	CGenericVar	ReadFromParser	80	code 57 B; oracle 80 B incl. jump table to 0x00A643B0; ret 4 at +0x36, lea pad, 5-entry jump table to +0x50; cases tail-jump to ReadFromParserAs* bodies
 00a643b0	CMemoryAllocatorBase	FUN_00a643b0	24	code 24 B; unreferenced; copies this+0xC18/+0xC14 (PDB CMemoryAllocatorBase AlignmentShift/Alignment) to globals 0x13D28D8/0x13D28D4
 00a64420	CMemoryAreaChunk	SetPermanent	5	code 5 B; unreferenced: byte +0x1C = 1 (PDB CMemoryAreaChunk.Permanent)

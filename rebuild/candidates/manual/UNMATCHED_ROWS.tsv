@@ -1,6 +1,8 @@
 address	module	name	length_estimate	status	best_grade_on_record	grades_on_record	closest_version	catalogue
 004112a0	CPersistTraits<CSimVoice>	TransferIn	720	reserved (acctB B12B, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec1b/differ/004112a0.cpp	original
-004199c0	_global	HeroAbility_StringToID	976	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/004199c0.cpp	original
+00419880	_global	HeroAbility_StringToID	1051	parked (acctB 2026-12-09: real start added to the function list; replaces a bogus row or was uncatalogued; never drafted)		0		boundary
+00419ca0	_global	FUN_00419ca0	55	parked (acctB 2026-12-09: real start added to the function list; replaces a bogus row or was uncatalogued; never drafted)		0		boundary
+00419d30	_global	FUN_00419d30	82	parked (acctB 2026-12-09: real start added to the function list; replaces a bogus row or was uncatalogued; never drafted)		0		boundary
 00437d10	CPlayerGui	FormatStringForArea	736	reserved (acctB B12B, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec1b/differ/00437d10.cpp	original
 00446ef0	CGamePlayerInterface	SetControlScheme	1184	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/00446ef0.cpp	original
 004a1cb0	CWorld	CWorld::PreparePrimitivesForEngine	1344	reserved (acctB B12A, 2026-12-08; was: parked)	codex pass24 PARKED: The remaining differences are the cross-product loads, inverse translation term order and bounding-box copy scheduling.	13	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/004a1cb0/004a1cb0.cpp	original
@@ -54,7 +56,7 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 007e0f20	CTCAICreatureWillPowerIndicator	FrameUpdate	544	reserved (acctB B12B, 2026-12-08; was: parked)	codex pass24 PARKED: The presence field and fx_index receive distinct frame allocation near 0x007E0F2A.	15	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/007e0f20/007e0f20.cpp	original
 007f6200	CTCTargetingAI	UpdatePBestEnemyCreatureForAttack	1472	reserved (acctB B12B, 2026-12-08; was: parked)	codex pass24 PARKED: The old enemy and receiver occupy opposite frame words near 007F621C. The later component-selection paths retain additional differences.	14	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/007f6200/007f6200.cpp	original
 007f7ef0	_Find_if<CThing**,std	_Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>	464	reserved (acctB B12B, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-24_linux_hand471/differ/007f7ef0.cpp	original
-007fa26c	CTCActionUseBuyHouse	OnCreate	36	reserved (acctB B12B, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/007fa26c.cpp	original
+007fa230	_global	FUN_007fa230	90	parked (acctB 2026-12-09: real start added to the function list; replaces a bogus row or was uncatalogued; never drafted)		0		boundary
 007ff2f0	_global	CTCGraphicAppearance_InitDummyObjectsWithNames	688	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-24_linux_hand479/differ/007ff2f0.cpp	original
 00807c30	_global	std_remove_if_ByPredicate	752	reserved (acctB B12B, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-24_linux_hand479/differ/00807c30.cpp	original
 00807f20	_global	std_find_if_EnemyFilter	512	reserved (acctB B12B, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-24_linux_hand479/differ/00807f20.cpp	original
@@ -118,7 +120,10 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 00a36a80	C3DMeshObject	GetDummyObjectPositionAnimated	880	reserved (acctB B12A, 2026-12-08; was: parked)	codex pass24 PARKED: Equal length. Stack allocation and x87 scheduling after constructing the animated dummy differ.	25	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a36a80/00a36a80.cpp	original
 00a3a410	CWADBank	AddFile	960	reserved (acctB B12A, 2026-12-08; was: parked)	codex pass24 PARKED: The typed bank and stream hierarchy emit their original members. Counted allocation, creation and destruction order, and common exit scheduling still differ. The native inequality call and equal-timestamp skip are preserved.	26	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a3a410/00a3a410.cpp	original
 00a43cd0	_global	Vector_InsertRange_CDataBankTextEntry	352	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand528/differ/00a43cd0.cpp	original
-00a43e30	_global	CVertexBufferWin32_SizeofElements	240	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/00a43e30.cpp	original
+00a43df0	_global	CVertexBufferWin32_SizeofElements	130	parked (acctB 2026-12-09: real start added to the function list; replaces a bogus row or was uncatalogued; never drafted)		0		boundary
+00a43e80	_global	FUN_00a43e80	69	parked (acctB 2026-12-09: real start added to the function list; replaces a bogus row or was uncatalogued; never drafted)		0		boundary
+00a43ed0	_global	FUN_00a43ed0	5	parked (acctB 2026-12-09: real start added to the function list; replaces a bogus row or was uncatalogued; never drafted)		0		boundary
+00a43ee0	_global	FUN_00a43ee0	49	parked (acctB 2026-12-09: real start added to the function list; replaces a bogus row or was uncatalogued; never drafted)		0		boundary
 00a44420	_global	GFIsPointInTriangle	432	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/00a44420.cpp	original
 00a571a0	C2DLineF	GetPointOnLine	656	reserved (acctB B12B, 2026-12-08; was: parked)	codex pass24 PARKED: From 00A57210 the optional output tests and temporary x87 values differ. The public const leaf and optional output pointee types agree with both donors.	15	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a571a0/00a571a0.cpp	original
 00a64ef0	CMemoryAllocatorVariableSize	RemoveFromTree	368	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-20_linux_hand224/differ/00a64ef0.cpp	original
@@ -193,4 +198,3 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 01223f00	_gapscan	sub_01223f00	96	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand502/differ/01223f00.cpp	gapscan/boundary
 01223f60	_gapscan	sub_01223f60	96	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand502/differ/01223f60.cpp	gapscan/boundary
 0122a2f0	_global	DynamicInit_013bb6a4	16	reserved (acctB B12A, 2026-12-08; was: parked)		0	rebuild/candidates/manual/pending/2026-11-04_linux_hand767/differ/0122a2f0.cpp	original
-0132d470	_global	InvalidDecode_HaltStub	0	parked		0	rebuild/candidates/manual/pending/2026-11-04_linux_hand767/differ/0132d470.cpp	original

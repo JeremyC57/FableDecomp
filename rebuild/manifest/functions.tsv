@@ -582,7 +582,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004197a0	SetQuit	CMainGameComponent	__thiscall	void	1	CMainGameComponent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CMainGameComponent_SetQuit_004197a0.cpp
 004197b0	IsEditorActive	CMainGameComponent	__thiscall	bool	1	CMainGameComponent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CMainGameComponent_IsEditorActive_004197b0.cpp
 004197b3	`scalar_deleting_destructor'	CMainGameComponent	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CLandscapeBackgroundPatch_vectordeletingdestructor_004197b3.cpp
-004199c0	HeroAbility_StringToID	_global	unknown	undefined	0		0	unmeasured	accepted									
+00419880	HeroAbility_StringToID	_global	unknown	undefined	0		0			discovered	boundary							
+00419ca0	FUN_00419ca0	_global	unknown	undefined	0		0			discovered	boundary							
+00419d30	FUN_00419d30	_global	unknown	undefined	0		0			discovered	boundary							
 00419d90	Initialise	NGlobalConsole	__fastcall	void	0		1	yes	accepted									
 00419f50	CConsoleCommandParameters	CConsoleCommandParameters	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00419F50_global_Vector_FromRange.cpp				
 0041a060	GetLevelDir	NResourceDirectoryNames	__thiscall	CWideString	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CUserProfileManager_GetAutoSaveFileName_0041a060.cpp
@@ -23637,7 +23639,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f9ff0	__unguarded_partition<CThing **, CThing *, CThingCompare_BestForTargeting2>	std	unknown	undefined	0		0	yes	accepted									
 007fa0e0	__unguarded_linear_insert<CThing **, CThing *, CThingCompare_BestForTargeting2>	std	unknown	undefined	0		0	yes	accepted									
 007fa160	__push_heap<CThing**,int,CThing*,CThingCompare_BestForTargeting2>	std	__fastcall	void	5	CThing * *,int,int,CThing * *,CThingCompare_BestForTargeting2	1	yes	accepted									
-007fa26c	OnCreate	CTCActionUseBuyHouse	__thiscall	void	1	CTCActionUseBuyHouse *	1	yes	accepted									
+007fa230	FUN_007fa230	_global	unknown	undefined	0		0			discovered	boundary							
 007fa290	__unguarded_insertion_sort_aux	std	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 007fa320	__adjust_heap<CThing **, int, CThing *, CThingCompare_BestForTargeting2>	std	__fastcall	void	5	CThing * *,int,int,CThing * *,CThingCompare_BestForTargeting2	1	yes	accepted									
 007fa450	__insertion_sort	std	unknown	undefined	0		0	yes	accepted									
@@ -37017,7 +37019,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a43a00	__destroy_aux	std	__thiscall	void	3	vector<NGameText::CDataBankGroupEntry,std::allocator<NGameText::CDataBankGroupEntry>_> *,CDataBankGroupEntry *,CDataBankGroupEntry *	1	yes	accepted									
 00a43b20	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00a43cd0	Vector_InsertRange_CDataBankTextEntry	_global	unknown	undefined	0		0	yes	accepted									
-00a43e30	CVertexBufferWin32_SizeofElements	_global	unknown	undefined	0		0	unmeasured	accepted									
+00a43df0	CVertexBufferWin32_SizeofElements	_global	unknown	undefined	0		0			discovered	boundary							
+00a43e80	FUN_00a43e80	_global	unknown	undefined	0		0			discovered	boundary							
+00a43ed0	FUN_00a43ed0	_global	unknown	undefined	0		0			discovered	boundary							
+00a43ee0	FUN_00a43ee0	_global	unknown	undefined	0		0			discovered	boundary							
 00a43f20	resize	std::vector<CLipSyncDataBankEntry, std::allocator<CLipSyncDataBankEntry>>	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
 00a43f80	Destroy_StringRecordVector_00a43f80	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a43fd0	`scalar deleting destructor'	CLipSyncDataBank	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a4\CLandscapeBackgroundPatch_vectordeletingdestructor_00a43fd0.cpp
@@ -57855,7 +57860,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122aea0	dynamic atexit destructor for ScriptActiveStatuses	_global	__cdecl	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122aea0_0122aea0.cpp
 0122aeb0	Release_0143e920	_global	__fastcall	void	0		1	yes	accepted									
 0122aef0	CreateCRC	CFontBankStateBlock	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\CreateCRC_CreateCRC_0122aef0.cpp
-0132d470	InvalidDecode_HaltStub	_global	unknown	undefined	0		0	yes	review-low									
 009036f0	GFConvertScriptMoveTypeToAIMoveType	_global	__fastcall	EMovementType	1	EScriptEntityMoveType	1											
 00902556	CAIStateGroup_WanderAroundShops::Alloc	CAIStateGroup_WanderAroundShops	unknown	undefined	0		0			discovered	function_partition							
 0090259b	CAIStateGroup_SitInPub::Alloc	CAIStateGroup_SitInPub	unknown	undefined	0		0			discovered	function_partition							
