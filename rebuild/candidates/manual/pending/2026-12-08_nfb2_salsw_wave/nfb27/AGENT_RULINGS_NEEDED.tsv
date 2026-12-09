@@ -1,0 +1,5 @@
+id	question	my default
+RN-NFB27-1	basis of ?ProcessReverbMixMono / ?ProcessReverbMixMultichannel@CSalSw2DVoice (0x00C5C800 / 0x00C5C880, u2b): slot-position or one-source SDK	slot-position (SDK 2.10 fork; body differs) as staged
+RN-NFB27-2	0x00C72910 / 0x00C564B0 / vftable 0x012BEE40 (oal): compiler-generated members named from the class of 0x00C72600; DESCRIPTIVE line basis	slot-position as staged (the ctor itself is one-source:gamecoda-sdk)
+RN-NFB27-3	land the calls-only ports of 0x00C56860 / 0x00C56CD0 (run oal) while T3 rename2 still holds their selves?	yes: selves unchanged, only callee spellings; otherwise the three stand-in bindings to 0x00C72600 cannot be deleted and oal cannot land whole
+RN-NFB27-4	second add-only opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES in B's engine/CSalOpenALVoice.h (beyond the ctor opt-in of R-NFB27-1)	keep: needed for the factory TUs to compile (class otherwise abstract); ppid 6 same, B rows regraded PASS

@@ -1,0 +1,12 @@
+# ppid DIFF recheck (agent DEF70): each DIFF file preprocessed again against both trees with the include-tree path normalised (the only textual difference is __FILE__ inside header assert macros)
+same-after-path-normalisation rebuild/src/compiled/00/76/CTCEnemy_IsEnemyOf_0076cce0.cpp
+same-after-path-normalisation rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp
+same-after-path-normalisation rebuild/src/compiled/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_Initialise_0087d590.cpp
+same-after-path-normalisation rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_GetPNearCampfire_0093ab70.cpp
+same-after-path-normalisation rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_InitCreaturePosition_0093aa40.cpp
+same-after-path-normalisation rebuild/src/compiled/00/ab/C3DAnimationBuilder_BuildMeshAnimation_00ab2520.cpp
+same-after-path-normalisation rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
+same-after-path-normalisation rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
+same-after-path-normalisation rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+same-after-path-normalisation rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+same-after-path-normalisation rebuild/tests/00/76/CTCEnemy_IsEnemyOf_0076cce0_test.cpp

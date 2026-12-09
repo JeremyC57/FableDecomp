@@ -396,7 +396,7 @@ public:
 };
 
 #endif
-#if defined(FABLE_RETAIL_CCOUNTEDPOINTER_CFONTBANK_SHAREDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CFONTBANK_ASSIGN_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CONSTCFONTBANK_RELEASEDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CONSTCFONTBANK_SHAREDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CONSTCFONTBANK_CONVERTING_ASSIGN_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RELEASEDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RESET_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CONSTCFONTBANK_RESET_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CMESHDATABANK_RELEASEDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CMESHDATABANK_RESET_SIZE_BODY)
+#if defined(FABLE_RETAIL_CCOUNTEDPOINTER_CFONTBANK_SHAREDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CFONTBANK_ASSIGN_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CONSTCFONTBANK_RELEASEDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CONSTCFONTBANK_SHAREDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CONSTCFONTBANK_CONVERTING_ASSIGN_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RELEASEDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RESET_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CONSTCFONTBANK_RESET_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CMESHDATABANK_RELEASEDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CMESHDATABANK_RESET_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CTEXTURE_SHAREDATA_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CTEXTURE_ASSIGN_SIZE_BODY)
 // NF225 opt-ins (2026-11-22, q12562; rows 0x00494840 CFrontendGameComponent::InitGraphics, 0x0054ED90 NUISystem::CText::GetDataFromDef).
 // Fidelity: scaffolding, not retail. Those /O2 TUs expand every CCountedPointer<CFontBank> / <const CFontBank> member at the call
 // site (as retail does), and VC7.1 still emits each expanded inline as a pick-any COMDAT. Retail kept the out-of-line copies from the
@@ -479,6 +479,33 @@ __declspec(noinline)
 #endif
 #endif
 inline CCountedPointer<CFontBank>& CCountedPointer<CFontBank>::operator=(const CCountedPointer<CFontBank>& other)
+{
+    ShareData(other.Data, other.Info);
+    return *this;
+}
+#endif
+#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_CTEXTURE_SHAREDATA_SIZE_BODY
+// DEF70 opt-in (2026-12-09, run img; row 0x0055FC90 CTCHeroOnlineScoreboard::GetCachedImage), the same scaffolding as the CFONTBANK ones above
+// (Fidelity: scaffolding, not retail): ?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z = 0x0042913A (38 bytes,
+// calls ReleaseData 0x0041BB30; owner row 0x0042913A: optimize("s", on)). The default ShareData body. A row using it also defines
+// FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (the body of ReleaseData<CTexture> 0x0041BB30, an /O2 row, no pragma).
+class CTexture;
+template<> inline void CCountedPointer<CTexture>::ShareData(CTexture* data, CCPPointerInfo* info)
+{
+    if (Info != info) {
+        ReleaseData();
+        Data = data;
+        Info = info;
+        if (info)
+            ++info->RefCount;
+    }
+}
+#endif
+#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_CTEXTURE_ASSIGN_SIZE_BODY
+// DEF70 opt-in (2026-12-09, run img; row 0x0055FC90): ??4?$CCountedPointer@VCTexture@@@@QAEAAV0@ABV0@@Z = 0x00429A62 (23 bytes, calls ShareData
+// 0x0042913A; owner row 0x00429A62: optimize("s", on)). The default operator= body.
+class CTexture;
+template<> inline CCountedPointer<CTexture>& CCountedPointer<CTexture>::operator=(const CCountedPointer<CTexture>& other)
 {
     ShareData(other.Data, other.Info);
     return *this;

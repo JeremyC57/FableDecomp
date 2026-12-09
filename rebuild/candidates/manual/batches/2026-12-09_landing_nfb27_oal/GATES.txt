@@ -1,0 +1,6 @@
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb27c/lc_oal/REPORT_pre.md
+OK   lander: 9 landed, 0 held; multi-target lines 20 -> 20
+OK   tracker against base.json: exactly the 4 expected moves; agree_pdb 34349, agree_std 5647
+FAIL pk_all --leaf: 4 finding(s)
+OK   re-witness (slot reader, 9 rows): rows with a missing pair 0 of 9; control 8 of 8 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb27c/lc_w/REPORT_post.md

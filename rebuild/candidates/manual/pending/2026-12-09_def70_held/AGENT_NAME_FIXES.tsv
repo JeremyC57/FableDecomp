@@ -1,0 +1,6 @@
+address	landed	proposed	evidence	run
+00638540	?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z	?Init@CThingMapManager@NThingMap@@QAEXAAVCWorld@@J@Z	both PDB name sets spell the parameter AAVCWorld@@ (F-DEF70-2); not verified beyond the name lists	-
+0042913a	?ShareData@CCPtr@@QAEXPAXPAJ@Z	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z (or the family member the first-linked object gives)	run img: the header ShareData<CTexture> body under optimize("s") is byte-equal to 0x0042913A (38 bytes) and 0x00429A62 operator=<CTexture> calls it; the row comment says a folded family of 8	img
+0041a5b0	?GetSaveDir@@YI?AVCWideString@@XZ (binder 0055ea80)	?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	Ego_r.pdb 0x0042BE10 + FableWin.pdb 0x01913780; the spelling rows 0055e850 and (run img) 0055fc90 bind	-
+008fcf90	?M@C008fcf90@@QAEKXZ	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	the spelling binder 0x0093D580 binds (engine/CAIStateGroupBase.h comment cites Ego_r); T3 nf315 owns it	-
+005669c0	?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z	the spelling the table binds at this address (witness 00a6a540); run img: the header Reset<CTexture> body kept out of line is byte-equal (103 bytes)	img

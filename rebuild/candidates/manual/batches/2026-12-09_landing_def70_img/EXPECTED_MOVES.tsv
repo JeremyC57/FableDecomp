@@ -1,0 +1,4 @@
+address	from	to	why
+0055fc90	split_fixable	agree_pdb	self respelt to the Ego_r / FableWin name its binder 0x0055FEC0 already binds
+00566f00	split_unknown	agree_std	the made-up CPictureMap::find binder line replaced by the self spelling
+005698a0	split_fixable	agree_pdb	the made-up CPictureMap operator[] binder line replaced by the std::map spelling (T3 nf311)

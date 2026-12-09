@@ -1,0 +1,2 @@
+0055fc90 UNDEF not in PDB sets / bindings: ?DestroyTexture@@YIXPAX@Z
+relsym: 1 objects, 1 problems, 0 vftables unbound at the retail address

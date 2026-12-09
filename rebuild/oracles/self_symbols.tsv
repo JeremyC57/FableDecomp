@@ -4132,7 +4132,7 @@ address	symbol	status	leaf_given
 004fad50	?Destroy@Pair@@QAEXXZ	RELOCATION_MATCH	CRegisteredMusicEntry>_>
 004fae90	?Get@T@@QAEHXZ	MATCH	sub_004fae90
 004faee0	?GetDialogueVoice@CTCTalk@@QBE?AUCRetailCharString@@XZ	RELOCATION_MATCH	GetDialogueVoice
-004fb150	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
+004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	MATCH	?GetLoadedRegion@CWorldMap@@QBEJXZ
 004fb160	?AreaCoversOneLevel@CWorldMap@@QBE_NABVC2DBoxI@@@Z	MATCH	AreaCoversOneLevel
 004fb280	?DrawGetFrame@CWorldMap@@UBEJXZ	RELOCATION_MATCH	?DrawGetFrame@CWorldMap@@UBEJXZ
 004fb290	?DrawFindLastUnblockedGroundPositionAndReportCollision@CWorldMap@@UBE_NABVC3DVector@@0AAV2@@Z	RELOCATION_MATCH	DrawFindLastUnblockedGroundPositionAndReportCollision
@@ -5039,7 +5039,7 @@ address	symbol	status	leaf_given
 0055f140	?StdDecryptString@?A0x140eb055@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z	RELOCATION_MATCH	?StdDecryptString@
 0055f480	?CreateStringFromMyScores@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	RELOCATION_MATCH	?CreateStringFromMyScores@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ
 0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	RELOCATION_MATCH	UpdateTransaction
-0055fc90	?GetCachedImage@CTCHeroOnlineScoreboard@@QAE?AUCTexturePointer@@ABVCWideString@@J@Z	RELOCATION_MATCH	GetCachedImage
+0055fc90	?GetCachedImage@CTCHeroOnlineScoreboard@@AAE?AV?$CCountedPointer@VCTexture@@@@ABVCWideString@@J@Z	RELOCATION_MATCH	?GetCachedImage@CTCHeroOnlineScoreboard@@AAE?AV?$CCountedPointer@VCTexture@@@@ABVCWideString@@J@Z
 0055fec0	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ	RELOCATION_MATCH	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ
 00560920	?Explode@?A0x9adf8423@@YIHAAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@AAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z	RELOCATION_MATCH	?Explode@
 00560bb0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@
@@ -24153,12 +24153,12 @@ address	symbol	status	leaf_given
 00c56290	?CloseDevice@CAudioContext@@QAEXXZ	RELOCATION_MATCH	CloseDevice
 00c562f0	?SupportsEAX3@CAudioContext@@QAE_NXZ	RELOCATION_MATCH	?SupportsEAX3@CAudioContext@@
 00c56420	?Release@CAudioContext@@QAEXXZ	RELOCATION_MATCH	?Release@CAudioContext@@
-00c564c0	??0C3DAnimationUtil_Derived_012b8cc8@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil_Derived_012b8cc8@
+00c564c0	??0C3DAnimationUtil_Derived_012b8cc8@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil_Derived_012b8cc8@@QAE@XZ
 00c564e0	?Get@T@@QAE_NXZ	MATCH	sub_00c564e0
 00c564f0	?SetEAXGlobalProperty@CAudioContext@@UAEJPBXKPAXK@Z	RELOCATION_MATCH	SetEAXGlobalProperty
-00c56810	??0C3DAnimationUtil_Derived_012b8d48@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil_Derived_012b8d48@
-00c56860	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	RELOCATION_MATCH	Create_00c56860
-00c56cd0	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	RELOCATION_MATCH	Create_00c56cd0
+00c56810	??0C3DAnimationUtil_Derived_012b8d48@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil_Derived_012b8d48@@QAE@XZ
+00c56860	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	RELOCATION_MATCH	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ
+00c56cd0	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	RELOCATION_MATCH	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ
 00c56d30	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c56d50	?Get@T@@QAEHXZ	MATCH	sub_00c56d50
 00c56ec0	??0CWaveFormatExtensible@@QAE@KGG@Z	RELOCATION_MATCH	??0CWaveFormatExtensible@@
@@ -24358,7 +24358,7 @@ address	symbol	status	leaf_given
 00c71f10	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	RELOCATION_MATCH	?SetPitchProperties@CAudioSource
 00c71f80	?ComputePitchScale@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	RELOCATION_MATCH	?ComputePitchScale@CAudioSource
 00c72130	?StartLinearFade@CAudioSource@@QAEX_JM@Z	RELOCATION_MATCH	?StartLinearFade@CAudioSource
-00c72600	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@@QAE@XZ
+00c72600	??0CSalOpenALVoice@@QAE@XZ	RELOCATION_MATCH	??0CSalOpenALVoice@@QAE@XZ
 00c72800	?Rewind@CAudioSource@@UAEXJ@Z	RELOCATION_MATCH	?Rewind@CAudioSource@@
 00c72930	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z	RELOCATION_MATCH	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z
 00c72a40	?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z	RELOCATION_MATCH	?SetSourceProperty@CAudioSource@@
@@ -27289,8 +27289,8 @@ address	symbol	status	leaf_given
 01216230	?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	RELOCATION_MATCH	Unwind@01216230
 01216250	??1CAudioContext@@UAE@XZ	RELOCATION_MATCH	Unwind@01216250
 01216258	??1CAudioContext@@UAE@XZ	RELOCATION_MATCH	Unwind@01216258
-01216270	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	RELOCATION_MATCH	Unwind@01216270
-01216290	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	RELOCATION_MATCH	Unwind@01216290
+01216270	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ	RELOCATION_MATCH	?Create_00c56860@@YAPAUCDerived_00c56860@@XZ
+01216290	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ	RELOCATION_MATCH	?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ
 012162b0	??1CDisplayManager@@QAE@XZ	RELOCATION_MATCH	Unwind@012162b0
 012162d0	??1CActionParamCountedPointer_00c577b0@@QAE@XZ	RELOCATION_MATCH	Unwind@012162d0
 012162f0	??0CSalSwBaseVoice@@QAE@XZ	RELOCATION_MATCH	??0CSalSwBaseVoice@@QAE@XZ
@@ -29830,3 +29830,5 @@ address	symbol	status	leaf_given
 00c5cdc0	?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	RELOCATION_MATCH	?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
 0091d930	?IsInRangeOfHiddenPosition@CAIStateGroup_EnemyCreatureBase@@IBE_NAAVC3DVector@@_N@Z	RELOCATION_MATCH	?IsInRangeOfHiddenPosition@CAIStateGroup_EnemyCreatureBase@@IBE_NAAVC3DVector@@_N@Z
 0093d580	?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	RELOCATION_MATCH	?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
+00c564b0	??1CSalOpenALVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalOpenALVoice@@UAE@XZ
+00c72910	??_GCSalOpenALVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOpenALVoice@@UAEPAXI@Z

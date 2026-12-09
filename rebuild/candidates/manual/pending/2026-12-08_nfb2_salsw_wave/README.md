@@ -184,3 +184,10 @@ Hand-back in `nfb26/` (AGENT_NOTES.md, stage/README.md with the U2 resume steps)
 - R-NFB26-3: T3 nf445's header line stays, annotated: a row that defines FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER may name SetBuffer / Release through CSalVoice.h.
 - Landing rule learned: a header change that retires a macro a landed row still defines is installed after land_check pre (see the batch README).
 Successor: agent NFB27 (`BRIEF_NFB27.md`).
+
+## NFB27 (2026-12-09): unit U2 landed as `batches/2026-12-09_landing_nfb27_{u2a,u2b,oal}` (32 rows)
+Hand-back in `nfb27/`. Rulings (coordinator): R-NFB27-1 (add-only opt-in on a header carrying B's opt-ins, with includer proof and a log line),
+RN-NFB27-1 / -2 (slot-position basis for the ProcessReverbMix names and compiler-generated OpenAL members), RN-NFB27-3 (T3 rename2 lines of
+0x00C56860 / 0x00C56CD0 set aside for a calls-only port), RN-NFB27-4 (second opt-in accepted). pk waiver kinds for this family are listed in
+the u1 / u2a batch READMEs. 0x00C72600 is `??0CSalOpenALVoice`. Open: the OpenAL 2D / 3D class cut, 0x00C54F30, 0x00C5CA00 (no row), scope 3.
+Successor: agent NFB28 (`BRIEF_NFB28.md`).

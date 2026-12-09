@@ -47045,7 +47045,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c56370	~CAudioContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56420	Release	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56490	vfunc_2	CVtable_012b8c18	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00c56490.cpp
-00c564b0	TailJmp__CVtable_012B5C10_00c564b0	_global	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c564b0.cpp
+00c564b0	~CSalOpenALVoice	CSalOpenALVoice	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c564b0.cpp
 00c564c0	C3DAnimationUtil_Derived_012b8cc8	C3DAnimationUtil_Derived_012b8cc8	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c564e0	sub_00c564e0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c564f0	SetEAXGlobalProperty	CAudioContext	unknown	undefined	0		0	yes	accepted									
@@ -47643,11 +47643,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c72510	Sourcef	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c72560	SourcePause	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c725b0	SourceRewind	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c72600	CVtable_012bee40	CVtable_012bee40	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c72600	CSalOpenALVoice	CSalOpenALVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c72620	Stop	CAudioSource	unknown	undefined	0		0			discovered	gapscan							
 00c727b0	SetPositionB	CAudioSource	unknown	undefined	0		0			discovered	gapscan							
 00c72800	Rewind	CAudioSource	unknown	undefined	0		0			discovered	gapscan							
-00c72910	vfunc_0	CVtable_012bee40	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c72910.cpp
+00c72910	`scalar deleting destructor'	CSalOpenALVoice	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c72910.cpp
 00c72930	Initialise	CAudioSource	unknown	undefined	0		0			discovered	gapscan							
 00c72a40	SetSourceProperty	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72af0	InitializeProperties	CAudioSource	unknown	undefined	0		0	yes	accepted									

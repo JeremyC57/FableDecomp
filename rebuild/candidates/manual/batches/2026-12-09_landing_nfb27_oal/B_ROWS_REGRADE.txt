@@ -1,0 +1,11 @@
+# read-only regrade of account B's landed includers of engine/CSalOpenALVoice.h (0x00C71E10, 0x00C71E90, 0x00C724F0) with the run's header overlaid; HEAD sources unchanged
+## ns
+00c71e10   RELOCATION_MATCH PASS   EAXSet
+00c71e90   RELOCATION_MATCH PASS   EAXGet
+00c724f0   MATCH            PASS   GetBufferID
+EXIT 0
+## st
+00c71e10   RELOCATION_MATCH PASS   EAXSet
+00c71e90   RELOCATION_MATCH PASS   EAXGet
+00c724f0   MATCH            PASS   GetBufferID
+EXIT 0

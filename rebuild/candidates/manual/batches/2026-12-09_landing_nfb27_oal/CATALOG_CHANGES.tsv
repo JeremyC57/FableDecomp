@@ -1,0 +1,4 @@
+address	CompilerFlags	Compiler	Module	note
+00c72600	/O2 /Oy /W3 /EHsc	(unchanged)	(unchanged)	the ??0CSalOpenALVoice TU: /EHsc so the implicit destructor is emitted out of line and ??_G calls it (retail 0x00C72913 calls 0x00C564B0)
+00c72910	/O2 /Oy /W3 /EHsc	(unchanged)	(unchanged)	thin row of the ??0CSalOpenALVoice TU 0x00C72600
+00c564b0	/O2 /Oy /W3 /EHsc	(unchanged)	(unchanged)	thin row of the ??0CSalOpenALVoice TU 0x00C72600

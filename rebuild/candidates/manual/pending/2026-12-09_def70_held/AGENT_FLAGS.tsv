@@ -1,0 +1,16 @@
+id	address	flag
+F-DEF70-1	00638300	byte-equal (16 bytes) to SetGameMapInactive (Ego_r 0x00678E80 / FableWin 0x02220B90); no row added in run tmap (F-DEF69-6 now has evidence)
+F-DEF70-2	00638540	self ?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z v both PDBs AAVCWorld@@J (reference parameter): self respell open
+F-DEF70-3	00ad3940	F-DEF69-2 not examined
+F-DEF70-4	00639090	has a landed row but no self_symbols line
+F-DEF70-5	004fede0 004feec0	binders keep made-up ?Get@CEngineManager@@SIAAV1@XZ / SIAAU1, ?Find@@YIPAJ..., IsNavigationMapLoaded lines (T3 nf374 0x00436FB0 names binder 004fede0; set aside at the tmap landing)
+F-DEF70-6	00812790	two made-up find lines remain (witnesses 00812e20, 00812f70): other rows binders, untouched by run tag2
+F-DEF70-7	0085d370	still on a row-local model after run tmap (self respelt only)
+F-DEF70-8	01213a0b 01213a13 01213a1e 01213a29	funclet sources header comments still name the old parent label (run evfun was table-only)
+F-DEF70-9	00638180..00638340	the thing-map functions could become one Option S unit
+F-DEF70-10	006387f0	second call site 0x00638B1A not examined
+F-DEF70-11	008fcf90	self is still ?M@C008fcf90@@QAEKXZ (T3 nf315); witness of run ora2 lists the pair from 0x0093D580
+F-DEF70-12	0041a5b0	?GetSaveDir@@YI?AVCWideString@@XZ (made-up, free) is still bound here by witness 0055ea80; the address is NResourceDirectoryNames::GetScoreboardImageCacheDir (both PDBs). No shared header declares GetScoreboardImageCacheDir: rows 0055e850 and 0055fc90 declare it row-locally
+F-DEF70-13	0042913a	self is the stand-in ?ShareData@CCPtr@@QAEXPAXPAJ@Z (an 8-member folded family); run img binds/defines the address as ?ShareData@?$CCountedPointer@VCTexture@@@@... through a pick-any copy (bytes and relocation targets equal)
+F-DEF70-14	0091d930 0093d580	ported rows whose tests still model the old bodies / old signatures (tests unchanged, as F-DEF69-5); same for every run here
+F-DEF70-15	005669c0	self is still the stand-in ?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z; the table binds ?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z there and run img defines a byte-equal pick-any copy

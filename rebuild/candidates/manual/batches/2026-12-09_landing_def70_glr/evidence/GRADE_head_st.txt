@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004fb150   LEAF_MISMATCH(?DrawGetEnvironment@@YIHPBE@Z) PASS   GetLoadedRegion
+
+WINS: 0
+EXIT 0

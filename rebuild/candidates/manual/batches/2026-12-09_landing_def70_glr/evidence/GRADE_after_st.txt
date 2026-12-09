@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004fb150   MATCH            PASS   GetLoadedRegion
+
+WINS: 1
+  004fb150 MATCH CWorldMap::?GetLoadedRegion@CWorldMap@@QBEJXZ
+EXIT 0

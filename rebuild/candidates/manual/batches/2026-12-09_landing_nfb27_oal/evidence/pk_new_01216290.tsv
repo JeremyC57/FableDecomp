@@ -1,0 +1,10 @@
+# leaf ?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+NOREAD	ADDR_CONFLICT(EQ)	00c33100	c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOREAD	NOREAD	5f5f3100	a	pickany	5	-	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CSalOpenALVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDerived_00c56cd0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCDerived_00c56cd0@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDerived_00c56cd0@@UAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L756
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Create_00c56cd0@@YAPAUCDerived_00c56cd0@@XZ

@@ -1,0 +1,3 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentNFB27/runs/oal): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: claim NFB27 is still claimed (set it to done first)
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentNFB27/lc/oal/UNEXPECTED.txt

@@ -1,0 +1,3 @@
+id	rows	what	cost
+D-NFB27-2	0x00C3F760 / 0x00C3F970 (u2a)	do not define FABLE_RETAIL_CSALSW2D_IMPLICIT_DTOR (added by u2b); bytes unaffected (no dtor reference in those objects' graded bytes)	add the define when the rows are next touched
+D-NFB27-3	0x00C564C0 / 0x00C56810 / 0x00C56860 / 0x00C56CD0 (oal)	stand-in derived class names kept (calls-only port); their emitted stand-in vftables now carry CSalOpenALVoice slot names	ends with F-NFB27-1
