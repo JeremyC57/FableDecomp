@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00cd4640   MATCH            PASS   sub_00cd4640
+00cd4650   MATCH            PASS   sub_00cd4650
+00cd4680   MATCH            PASS   sub_00cd4680
+00cd4690   MATCH            PASS   sub_00cd4690
+00cd46c0   MATCH            PASS   sub_00cd46c0
+00cd46d0   MATCH            PASS   sub_00cd46d0
+00cd4700   MATCH            PASS   sub_00cd4700
+00cd4710   MATCH            PASS   sub_00cd4710
+
+WINS: 8
+  00cd4640 MATCH _gapscan::?OnPersist@CalextestData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd4650 MATCH _gapscan::?Init@CalextestData@NScript@@UAEXXZ
+  00cd4680 MATCH _gapscan::?OnPersist@CEmptyData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd4690 MATCH _gapscan::?Init@CEmptyData@NScript@@UAEXXZ
+  00cd46c0 MATCH _gapscan::?OnPersist@Cjoss_test_scriptsData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd46d0 MATCH _gapscan::?Init@Cjoss_test_scriptsData@NScript@@UAEXXZ
+  00cd4700 MATCH _gapscan::?OnPersist@CDanyalTestScriptsData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd4710 MATCH _gapscan::?Init@CDanyalTestScriptsData@NScript@@UAEXXZ
+EXIT 0

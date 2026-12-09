@@ -1,0 +1,9 @@
+address	from	to	why
+00cd4640	catalog_standin	agree_pdb	relabel only: catalog / manifest label gapscan sub_00cd4640 -> NScript::CalextestData::OnPersist (self already the FableWin spelling)
+00cd4650	catalog_standin	agree_pdb	relabel only: catalog / manifest label gapscan sub_00cd4650 -> NScript::CalextestData::Init (self already the FableWin spelling)
+00cd4680	standin	agree_pdb	self respell ?Hook@T@@ -> NScript::CEmptyData::OnPersist (FableWin, one PDB; vftable slot) + relabel
+00cd4690	standin	agree_pdb	self respell ?Hook@T@@ -> NScript::CEmptyData::Init (FableWin, one PDB; vftable slot) + relabel
+00cd46c0	standin	agree_pdb	self respell ?Hook@T@@ -> NScript::Cjoss_test_scriptsData::OnPersist (FableWin, one PDB; vftable slot) + relabel
+00cd46d0	standin	agree_pdb	self respell ?Hook@T@@ -> NScript::Cjoss_test_scriptsData::Init (FableWin, one PDB; vftable slot) + relabel
+00cd4700	standin	agree_pdb	self respell ?Hook@T@@ -> NScript::CDanyalTestScriptsData::OnPersist (FableWin, one PDB; vftable slot) + relabel
+00cd4710	standin	agree_pdb	self respell ?Hook@T@@ -> NScript::CDanyalTestScriptsData::Init (FableWin, one PDB; vftable slot) + relabel

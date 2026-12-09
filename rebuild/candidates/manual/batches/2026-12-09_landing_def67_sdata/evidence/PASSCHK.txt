@@ -1,0 +1,9 @@
+00cd4640 OK
+00cd4650 OK
+00cd4680 OK
+00cd4690 OK
+00cd46c0 OK
+00cd46d0 OK
+00cd4700 OK
+00cd4710 OK
+passchk: 0 bad

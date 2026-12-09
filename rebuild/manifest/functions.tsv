@@ -49206,17 +49206,17 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cd45e0	SThreeStrings_00cd45e0	SThreeStrings_00cd45e0	__thiscall	undefined	1	CPersistContextReadSection *	0	yes	accepted									
 00cd4600	Dtor_CCharStringBase_00cd4600	_global	__fastcall	void	2	allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00cd4600.cpp
 00cd4620	CalextestData	NScript::CalextestData	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00cd4640	sub_00cd4640	_global	unknown	undefined	0		0			discovered	gapscan							
-00cd4650	sub_00cd4650	_global	unknown	undefined	0		0			discovered	gapscan							
+00cd4640	OnPersist	NScript::CalextestData	unknown	undefined	0		0			discovered	gapscan							
+00cd4650	Init	NScript::CalextestData	unknown	undefined	0		0			discovered	gapscan							
 00cd4660	CEmptyData	NScript::CEmptyData	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00cd4680	sub_00cd4680	_global	unknown	undefined	0		0			discovered	gapscan							
-00cd4690	sub_00cd4690	_global	unknown	undefined	0		0			discovered	gapscan							
+00cd4680	OnPersist	NScript::CEmptyData	unknown	undefined	0		0			discovered	gapscan							
+00cd4690	Init	NScript::CEmptyData	unknown	undefined	0		0			discovered	gapscan							
 00cd46a0	Cjoss_test_scriptsData	NScript::Cjoss_test_scriptsData	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00cd46c0	sub_00cd46c0	_global	unknown	undefined	0		0			discovered	gapscan							
-00cd46d0	sub_00cd46d0	_global	unknown	undefined	0		0			discovered	gapscan							
+00cd46c0	OnPersist	NScript::Cjoss_test_scriptsData	unknown	undefined	0		0			discovered	gapscan							
+00cd46d0	Init	NScript::Cjoss_test_scriptsData	unknown	undefined	0		0			discovered	gapscan							
 00cd46e0	CDanyalTestScriptsData	NScript::CDanyalTestScriptsData	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00cd4700	sub_00cd4700	_global	unknown	undefined	0		0			discovered	gapscan							
-00cd4710	sub_00cd4710	_global	unknown	undefined	0		0			discovered	gapscan							
+00cd4700	OnPersist	NScript::CDanyalTestScriptsData	unknown	undefined	0		0			discovered	gapscan							
+00cd4710	Init	NScript::CDanyalTestScriptsData	unknown	undefined	0		0			discovered	gapscan							
 00cd49f0	ScalarDeletingDtor_00cd49f0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\CLandscapeBackgroundPatch_vectordeletingdestructor_00cd49f0.cpp
 00cd4a30	ScalarDeletingDtor_00cd4a30	_global	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\CEngineSubPrimitiveText_scalardeletingdestructor_00cd4a30.cpp
 00cd4a90	`scalar deleting destructor'	NScript::CalextestData	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\CLandscapeBackgroundPatch_vectordeletingdestructor_00cd4a90.cpp

@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00cd4640   MATCH            PASS   OnPersist
+00cd4650   MATCH            PASS   Init
+00cd4680   MATCH            PASS   OnPersist
+00cd4690   MATCH            PASS   Init
+00cd46c0   MATCH            PASS   OnPersist
+00cd46d0   MATCH            PASS   Init
+00cd4700   MATCH            PASS   OnPersist
+00cd4710   MATCH            PASS   Init
+
+WINS: 8
+  00cd4640 MATCH NScript::CalextestData::?OnPersist@CalextestData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd4650 MATCH NScript::CalextestData::?Init@CalextestData@NScript@@UAEXXZ
+  00cd4680 MATCH NScript::CEmptyData::?OnPersist@CEmptyData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd4690 MATCH NScript::CEmptyData::?Init@CEmptyData@NScript@@UAEXXZ
+  00cd46c0 MATCH NScript::Cjoss_test_scriptsData::?OnPersist@Cjoss_test_scriptsData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd46d0 MATCH NScript::Cjoss_test_scriptsData::?Init@Cjoss_test_scriptsData@NScript@@UAEXXZ
+  00cd4700 MATCH NScript::CDanyalTestScriptsData::?OnPersist@CDanyalTestScriptsData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd4710 MATCH NScript::CDanyalTestScriptsData::?Init@CDanyalTestScriptsData@NScript@@UAEXXZ

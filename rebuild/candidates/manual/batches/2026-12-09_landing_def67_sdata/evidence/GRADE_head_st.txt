@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00cd4640   MATCH            PASS   sub_00cd4640
+00cd4650   MATCH            PASS   sub_00cd4650
+  WARN leaf 'sub_00cd4680' matches no symbol in 00cd4680.obj; graded the largest function
+00cd4680   LEAF_MISMATCH(?Hook@T@@QAEXH@Z) PASS   sub_00cd4680
+  WARN leaf 'sub_00cd4690' matches no symbol in 00cd4690.obj; graded the largest function
+00cd4690   LEAF_MISMATCH(?Hook@T@@QAEXXZ) PASS   sub_00cd4690
+  WARN leaf 'sub_00cd46c0' matches no symbol in 00cd46c0.obj; graded the largest function
+00cd46c0   LEAF_MISMATCH(?Hook@T@@QAEXH@Z) PASS   sub_00cd46c0
+  WARN leaf 'sub_00cd46d0' matches no symbol in 00cd46d0.obj; graded the largest function
+00cd46d0   LEAF_MISMATCH(?Hook@T@@QAEXXZ) PASS   sub_00cd46d0
+  WARN leaf 'sub_00cd4700' matches no symbol in 00cd4700.obj; graded the largest function
+00cd4700   LEAF_MISMATCH(?Hook@T@@QAEXH@Z) PASS   sub_00cd4700
+  WARN leaf 'sub_00cd4710' matches no symbol in 00cd4710.obj; graded the largest function
+00cd4710   LEAF_MISMATCH(?Hook@T@@QAEXXZ) PASS   sub_00cd4710
+
+WINS: 2
+  00cd4640 MATCH _gapscan::?OnPersist@CalextestData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd4650 MATCH _gapscan::?Init@CalextestData@NScript@@UAEXXZ
+EXIT 0

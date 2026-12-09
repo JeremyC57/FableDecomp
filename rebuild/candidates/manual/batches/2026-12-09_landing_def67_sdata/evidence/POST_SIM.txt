@@ -1,0 +1,10 @@
+# land_check post pk checks simulated on run sdata's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00cd4640 leaf-line OK
+00cd4650 leaf-line OK
+00cd4680 leaf-line OK
+00cd4690 leaf-line OK
+00cd46c0 leaf-line OK
+00cd46d0 leaf-line OK
+00cd4700 leaf-line OK
+00cd4710 leaf-line OK
+holds: 0

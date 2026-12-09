@@ -107729,56 +107729,56 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd4640'
-        Module = '_gapscan'
+        Module = 'NScript::CalextestData'
         Source = '00/cd/gapscan_sub00cd4640_00cd4640.cpp'
         TestSource = '00/cd/gapscan_sub00cd4640_00cd4640_test.cpp'
         PassPattern = 'PASS_00cd4640'
     }
     [pscustomobject]@{
         Address = '00cd4650'
-        Module = '_gapscan'
+        Module = 'NScript::CalextestData'
         Source = '00/cd/gapscan_sub00cd4650_00cd4650.cpp'
         TestSource = '00/cd/gapscan_sub00cd4650_00cd4650_test.cpp'
         PassPattern = 'PASS_00cd4650'
     }
     [pscustomobject]@{
         Address = '00cd4680'
-        Module = '_gapscan'
+        Module = 'NScript::CEmptyData'
         Source = '00/cd/gapscan_sub00cd4680_00cd4680.cpp'
         TestSource = '00/cd/gapscan_sub00cd4680_00cd4680_test.cpp'
         PassPattern = 'PASS_00cd4680'
     }
     [pscustomobject]@{
         Address = '00cd4690'
-        Module = '_gapscan'
+        Module = 'NScript::CEmptyData'
         Source = '00/cd/gapscan_sub00cd4690_00cd4690.cpp'
         TestSource = '00/cd/gapscan_sub00cd4690_00cd4690_test.cpp'
         PassPattern = 'PASS_00cd4690'
     }
     [pscustomobject]@{
         Address = '00cd46c0'
-        Module = '_gapscan'
+        Module = 'NScript::Cjoss_test_scriptsData'
         Source = '00/cd/gapscan_sub00cd46c0_00cd46c0.cpp'
         TestSource = '00/cd/gapscan_sub00cd46c0_00cd46c0_test.cpp'
         PassPattern = 'PASS_00cd46c0'
     }
     [pscustomobject]@{
         Address = '00cd46d0'
-        Module = '_gapscan'
+        Module = 'NScript::Cjoss_test_scriptsData'
         Source = '00/cd/gapscan_sub00cd46d0_00cd46d0.cpp'
         TestSource = '00/cd/gapscan_sub00cd46d0_00cd46d0_test.cpp'
         PassPattern = 'PASS_00cd46d0'
     }
     [pscustomobject]@{
         Address = '00cd4700'
-        Module = '_gapscan'
+        Module = 'NScript::CDanyalTestScriptsData'
         Source = '00/cd/gapscan_sub00cd4700_00cd4700.cpp'
         TestSource = '00/cd/gapscan_sub00cd4700_00cd4700_test.cpp'
         PassPattern = 'PASS_00cd4700'
     }
     [pscustomobject]@{
         Address = '00cd4710'
-        Module = '_gapscan'
+        Module = 'NScript::CDanyalTestScriptsData'
         Source = '00/cd/gapscan_sub00cd4710_00cd4710.cpp'
         TestSource = '00/cd/gapscan_sub00cd4710_00cd4710_test.cpp'
         PassPattern = 'PASS_00cd4710'
