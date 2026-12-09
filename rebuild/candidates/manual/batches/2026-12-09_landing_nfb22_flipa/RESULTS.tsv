@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00c5af50	ACCEPT	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	binder port (R-NFB2-2): the stand-in global g_mixRing becomes the SDK private static CSalSwBaseVoice::m_ProcessBuffer through the CSalSwBuffer.h inline accessors; RELOCATION_MATCH PASS non-strict and strict
+00c5b480	ACCEPT	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	binder port (R-NFB2-2): g_mixRing / g_monoRing become CSalSwBaseVoice::m_ProcessBuffer / m_FormatBuffer; the 0x00C5B030 call keeps its landed CAudioRingBuffer* signature through a pointer cast; RELOCATION_MATCH PASS non-strict and strict

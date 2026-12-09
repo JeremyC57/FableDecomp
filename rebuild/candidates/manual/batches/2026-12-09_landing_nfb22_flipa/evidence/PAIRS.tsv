@@ -1,0 +1,36 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c5af50	2	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5af50	9	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5af50	18	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5af50	61	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5af50	84	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5af50	89	DISP32	?Add@CSalSwBuffer@@QAEXI@Z	00c5cf00	other_witness	self	func	agree_descriptive	?Add@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c5b480	89	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	364	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	397	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	402	DISP32	?Add@CSalSwBuffer@@QAEXI@Z	00c5cf00	other_witness	self	func	agree_descriptive	?Add@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c5b480	464	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	469	DISP32	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	00c5cfd0	same_witness	self	func	agree_descriptive	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	leaf	-
+00c5b480	485	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	490	DISP32	?Add@CSalSwBuffer@@QAEXI@Z	00c5cf00	other_witness	self	func	agree_descriptive	?Add@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c5b480	495	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	564	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	569	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	576	DISP32	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	00c5b030	same_witness	self	func	agree_descriptive	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	leaf	-
+00c5b480	584	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	591	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	597	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	610	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	626	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	632	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	646	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	671	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	676	DISP32	?Remove@CSalSwBuffer@@QAEXI@Z	00c5cf20	other_witness	self	func	agree_descriptive	?Remove@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c5b480	686	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	693	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	713	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	720	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	756	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	761	DISP32	?Invalidate@CSalSwBuffer@@QAEXXZ	00c5cea0	other_witness	self	func	agree_descriptive	?Invalidate@CSalSwBuffer@@QAEXXZ	leaf	-
+00c5b480	802	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+00c5b480	813	DISP32	?Add@CSalSwBuffer@@QAEXI@Z	00c5cf00	other_witness	self	func	agree_descriptive	?Add@CSalSwBuffer@@QAEXI@Z	leaf	-

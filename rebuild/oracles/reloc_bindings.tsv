@@ -37137,7 +37137,7 @@ __alldiv	00f3fc50	00c3fd20
 _DSPROPSETID_EAX30_BufferProperties	012b9428	00c51a20
 _DSPROPSETID_EAX30_ListenerProperties	012b9418	00c51a20
 ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z	00c51a20	00c51eb0
-?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5af50
+?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5a2a0
 ?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z	00c59bc0	00c5b250
 ?ScheduleSound@CSoftwareVoice@@QAEXPAVCAudioObject@@_J@Z	00c5acb0	00c5b250
 ?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	00c5b030	00c5b480

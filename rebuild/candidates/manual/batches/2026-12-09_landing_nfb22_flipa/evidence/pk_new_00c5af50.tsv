@@ -1,0 +1,3 @@
+# leaf ?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumObjects@CSalSwBuffer@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetWriteBuffer@CSalSwBuffer@@QBEPAXXZ

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5af50 -> 00c5a2a0	the ported 0x00C5AF50 now emits ?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A (bound, witness 01224c00); the unported 0x00C5A2A0 (and 0x00C5B1A0) still emit the stand-in g_mixRing until step 03 sub-run 2b, so the line moves to that out-of-run witness

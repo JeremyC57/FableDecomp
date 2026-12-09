@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c5af50   RELOCATION_MATCH PASS   ProcessSilence
+00c5b480   RELOCATION_MATCH PASS   ProcessSamples
+
+WINS: 2
+  00c5af50 RELOCATION_MATCH CSalSwBaseVoice::?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
+  00c5b480 RELOCATION_MATCH CSalSwBaseVoice::?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z
+EXIT 0
