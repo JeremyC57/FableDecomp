@@ -1,32 +1,19 @@
-// Behaviour test for CAudioRingBuffer::Flush (0x00C5CEA0): links the source object; the cursors and the queued count drop to 0,
-// the storage description (+0x04..+0x10) is kept.
-#include <cstdio>
-
-class CAudioRingBuffer {
-public:
-    virtual ~CAudioRingBuffer();
-    unsigned char* m_pData;
-    unsigned long  m_capacity;
-    unsigned long  m_frameBytes;
-    unsigned long  m_channels;
-    unsigned long  m_readPos;
-    unsigned long  m_writePos;
-    unsigned long  m_queued;
-    void Flush();
-};
-CAudioRingBuffer::~CAudioRingBuffer() { }
-
-int main()
-{
-    static unsigned char storage[16];
-    CAudioRingBuffer r;
-    r.m_pData = storage; r.m_capacity = 64; r.m_frameBytes = 4; r.m_channels = 2;
-    r.m_readPos = 7; r.m_writePos = 9; r.m_queued = 2;
-    r.Flush();
-    if (r.m_readPos == 0 && r.m_writePos == 0 && r.m_queued == 0 &&
-        r.m_pData == storage && r.m_capacity == 64 && r.m_frameBytes == 4 && r.m_channels == 2)
-        printf("INIT_B_OK\n");
-    else
-        printf("INIT_B_FAIL\n");
-    return 0;
+// Pass: INIT_B_OK
+// Production-linked: the member comes from the row object (a test-only link leaves it unresolved). The buffer is raw storage
+// laid out as engine/CSalSwBuffer.h (vptr, data, objects, object size, channels, read, write, valid); calls are non-virtual.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBuffer.h"
+#include <stdio.h>
+#include <string.h>
+static unsigned int raw[8];
+static CSalSwBuffer* B(unsigned objs,unsigned osz,unsigned ch,unsigned rd,unsigned wr,unsigned valid,void* data)
+{ memset(raw,0,sizeof raw); raw[1]=(unsigned)(size_t)data; raw[2]=objs; raw[3]=osz; raw[4]=ch; raw[5]=rd; raw[6]=wr; raw[7]=valid;
+  return reinterpret_cast<CSalSwBuffer*>(raw); }
+static int run();
+int main(){ if(!run()){ printf("INIT_B_FAIL\n"); return 1;} printf("INIT_B_OK\n"); return 0; }
+static int run(){
+    B(128,2,6,17,99,82,(void*)0x1234)->Invalidate();
+    return raw[5]==0 && raw[6]==0 && raw[7]==0 && raw[2]==128 && raw[3]==2 && raw[4]==6 && raw[1]==0x1234;
 }

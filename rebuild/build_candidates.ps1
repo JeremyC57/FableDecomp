@@ -32932,7 +32932,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5cea0'
-        Module = 'CAudioRingBuffer'
+        Module = 'CSalSwBuffer'
         Source = '00/c5/CVMurderTwistScript_CVMurderTwistScriptInitb_00c5cea0.cpp'
         TestSource = '00/c5/CVMurderTwistScript_CVMurderTwistScriptInitb_00c5cea0_test.cpp'
         PassPattern = 'INIT_B_OK'
@@ -307826,14 +307826,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5cf00'
-        Module = 'CAudioRingBuffer'
+        Module = 'CSalSwBuffer'
         Source = '00/c5/CAudioRingBuffer_CommitWrite_00c5cf00.cpp'
         TestSource = '00/c5/CAudioRingBuffer_CommitWrite_00c5cf00_test.cpp'
         PassPattern = '00c5cf00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5cf20'
-        Module = 'CAudioRingBuffer'
+        Module = 'CSalSwBuffer'
         Source = '00/c5/CAudioRingBuffer_CommitRead_00c5cf20.cpp'
         TestSource = '00/c5/CAudioRingBuffer_CommitRead_00c5cf20_test.cpp'
         PassPattern = '00c5cf20_TEST PASS'
@@ -307847,7 +307847,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5cfd0'
-        Module = 'CAudioRingBuffer'
+        Module = 'CSalSwBuffer'
         Source = '00/c5/CAudioRingBuffer_ClearChannel_00c5cfd0.cpp'
         TestSource = '00/c5/CAudioRingBuffer_ClearChannel_00c5cfd0_test.cpp'
         PassPattern = '00c5cfd0_TEST PASS'

@@ -1,5 +1,5 @@
 // CSoftwareVoice::Resample(CAudioRingBuffer* out, CAudioRingBuffer* in, unsigned long frames, unsigned long channel) -- linear-interpolating 20.12 fixed-point resampler: produce `frames` 16-bit samples into `channel` of the planar output ring at its write cursor from the mono input ring at its read cursor, stepping the phase by m_step; keep the fractional phase and consume the whole input frames passed over
-// Leaf: ?Resample@CSoftwareVoice@@
+// Leaf: ?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5B030, length 186 bytes (+ int3 padding); `ret 10h`.
 // Callee: CAudioRingBuffer::CommitRead @ 0x00C5CF20 on `in`. Caller: 0x00C5B6BF (the software voice mix path).
 // Label: the manifest's "Audio_InterpolateAndPlaySample" is close (propagated); descriptive names (GameCODA, no PDB).
@@ -13,6 +13,14 @@
 // +0x3C..+0x4C, the pitch envelope +0x74..+0x84 and the second pitch LFO +0x88..+0xB0. CSoftwareVoice (vtable 0x012B5C60,
 // 28 slots, ctor 0x00C5B1A0) adds the source ring +0xB4, two biquad filters +0xDC and the resampler +0x1E8/+0x1EC;
 // CSoftwareStreamVoice (vtable 0x012B5D70) overrides slot 22 (SetParameters).
+// Binder port (NFB19 bufdef, PRIORITY nfb6, R-NFB4-2): the calls to the buffer definers 0x00C5CF00 / 0x00C5CF20 / 0x00C5CFD0 / 0x00C5CEA0
+//   are spelt with their GameCODA SDK 2.10 selves on engine/CSalSwBuffer.h (Add / Remove / ZeroChannel / Invalidate), through a cast of the
+//   stand-in ring (same layout: vptr, data +4, objects +8, object size +0xC, channels +0x10, read +0x14, write +0x18, valid +0x1C). The
+//   self and every other callee / global keep their landed stand-in spellings until their own cut lands.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBuffer.h"
 long __cdecl SecondsToMixBlocks(float seconds);    // 0x00C59B00 (seconds -> mix blocks of the output rate, retail inline asm)
 
 struct SEnvelopeParams {                                // amplitude / pitch envelope description
@@ -72,8 +80,6 @@ public:
     unsigned long  m_writePos;                          // +0x18
     unsigned long  m_queued;                            // +0x1c
     void SetCapacity(unsigned long bytes, bool keepQueued);   // 0x00C5CE60
-    void CommitWrite(unsigned long frames);                   // 0x00C5CF00
-    void CommitRead(unsigned long frames);                    // 0x00C5CF20
     unsigned char* ReadPointer() const { return m_pData + m_readPos * m_frameBytes; }
 };
 extern CAudioRingBuffer g_mixRing;                      // 0x0143BF68 (the planar 16-bit mix ring)
@@ -178,5 +184,5 @@ void CSoftwareVoice::Resample(CAudioRingBuffer* out, CAudioRingBuffer* in, unsig
         dst[i] = (short)((src[index] * (0x1000 - frac) + src[index + 1] * frac) >> 12);
     }
     m_phase = pos & 0xfff;
-    in->CommitRead(pos >> 12);
+    reinterpret_cast<CSalSwBuffer*>(in)->Remove(pos >> 12);
 }

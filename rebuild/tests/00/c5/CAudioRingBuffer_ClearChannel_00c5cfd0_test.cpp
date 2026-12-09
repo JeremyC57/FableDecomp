@@ -1,41 +1,22 @@
-#include <cstdio>
-#include <cstring>
-struct CAudioRingBuffer {
-    unsigned char* m_pData;
-    unsigned int m_capacity, m_frameBytes, m_channels, m_readPos, m_writePos, m_queued;
-    void CopyChannel(unsigned int dstChannel, unsigned int srcChannel)
-    {
-        unsigned int stride = m_frameBytes * m_capacity;
-        std::memcpy(m_pData + dstChannel * stride, m_pData + srcChannel * stride, stride);
+// Production-linked: the member comes from the row object (a test-only link leaves it unresolved). The buffer is raw storage
+// laid out as engine/CSalSwBuffer.h (vptr, data, objects, object size, channels, read, write, valid); calls are non-virtual.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBuffer.h"
+#include <stdio.h>
+#include <string.h>
+static unsigned int raw[8];
+static CSalSwBuffer* B(unsigned objs,unsigned osz,unsigned ch,unsigned rd,unsigned wr,unsigned valid,void* data)
+{ memset(raw,0,sizeof raw); raw[1]=(unsigned)(size_t)data; raw[2]=objs; raw[3]=osz; raw[4]=ch; raw[5]=rd; raw[6]=wr; raw[7]=valid;
+  return reinterpret_cast<CSalSwBuffer*>(raw); }
+static int run();
+int main(){ if(!run()){ printf("00c5cfd0_TEST FAIL\n"); return 1;} printf("00c5cfd0_TEST PASS\n"); return 0; }
+static int run(){
+    unsigned char d[3*8*2]; int ok=1;
+    for(unsigned ch=0;ch<3;++ch) for(unsigned wr=0;wr<8;++wr) for(unsigned n=0;wr+n<=8;++n){
+        memset(d,0xAB,sizeof d); B(8,2,3,0,wr,0,d)->ZeroChannel(ch,n);
+        for(unsigned j=0;j<sizeof d;++j){ unsigned lo=(8*ch+wr)*2, hi=lo+n*2; unsigned char want=(j>=lo&&j<hi)?0:0xAB; if(d[j]!=want) ok=0; }
     }
-    void ClearChannel(unsigned int channel, unsigned int frames)
-    {
-        std::memset(m_pData + (m_capacity * channel + m_writePos) * m_frameBytes, 0, m_frameBytes * frames);
-    }
-    void CopyFrom(const CAudioRingBuffer* src, unsigned int frames)
-    {
-        const unsigned char* from = src->m_pData + src->m_readPos * src->m_frameBytes;
-        unsigned char* to = m_pData + m_writePos * m_frameBytes;
-        unsigned int fromStride = src->m_capacity * m_frameBytes;
-        unsigned int toStride = m_capacity * m_frameBytes;
-        unsigned int bytes = m_frameBytes * frames;
-        for (unsigned int c = 0; c < src->m_channels; ++c) {
-            std::memcpy(to, from, bytes);
-            from += fromStride;
-            to += toStride;
-        }
-    }
-};
-static short g_a[3 * 16], g_b[2 * 8];
-static void Setup(CAudioRingBuffer& r, short* data, unsigned int cap, unsigned int ch)
-{ std::memset(&r, 0, sizeof(r)); r.m_pData = (unsigned char*)data; r.m_capacity = cap; r.m_frameBytes = 2; r.m_channels = ch; }
-int main()
-{
-    CAudioRingBuffer r; Setup(r, g_a, 16, 3); r.m_writePos = 5;
-    for (int i = 0; i < 48; ++i) g_a[i] = 7;
-    r.ClearChannel(1, 4);                             // frames 5..8 of channel 1
-    int ok = g_a[16 + 4] == 7 && g_a[16 + 5] == 0 && g_a[16 + 8] == 0 && g_a[16 + 9] == 7 && g_a[5] == 7 && g_a[32 + 5] == 7;
-    if (!ok) { std::printf("00c5cfd0_TEST FAIL\n"); return 1; }
-    std::printf("00c5cfd0_TEST PASS\n");
-    return 0;
+    return ok;
 }

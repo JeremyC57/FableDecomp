@@ -1,0 +1,5 @@
+address	role	self today	target	change	code refs (kind:site>owner)	rdata refs	witness bindings (spelling<-witness)	B marks
+00c5cea0	buffer definer	?Flush@CAudioRingBuffer@@QAEXXZ	?Invalidate@CSalSwBuffer@@QAEXXZ	yes	call:00c5a2c1>00c5a2a0 jmp:00c5a2cc>00c5a2a0 call:00c5b778>00c5b480	-	?Flush@CAudioRingBuffer@@QAEXXZ<-00c5a2a0	-
+00c5cf00	buffer definer	?CommitWrite@CAudioRingBuffer@@QAEXK@Z	?Add@CSalSwBuffer@@QAEXI@Z	yes	call:00c5a689>00c5a5b0 call:00c5afa8>00c5af50 call:00c5b611>00c5b480 call:00c5b669>00c5b480 call:00c5b7ac>00c5b480	-	?CommitWrite@CAudioRingBuffer@@QAEXK@Z<-00c5a5b0	-
+00c5cf20	buffer definer	?CommitRead@CAudioRingBuffer@@QAEXK@Z	?Remove@CSalSwBuffer@@QAEXI@Z	yes	call:00c5500b>00c54f30 call:00c5a280>00c5a250 call:00c5a69f>00c5a5b0 call:00c5b0dd>00c5b030 call:00c5b158>00c5b0f0 call:00c5b723>00c5b480	-	?CommitRead@CAudioRingBuffer@@QAEXK@Z<-00c5b030	-
+00c5cfd0	buffer definer	?ClearChannel@CAudioRingBuffer@@QAEXKK@Z	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	yes	call:00c5b654>00c5b480	-	?ClearChannel@CAudioRingBuffer@@QAEXKK@Z<-00c5b480	-

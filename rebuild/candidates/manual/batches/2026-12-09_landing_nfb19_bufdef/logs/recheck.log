@@ -1,0 +1,28 @@
+addr       parity           behav  name
+00c54f30   RELOCATION_MATCH PASS   MixBlock
+00c5a250   RELOCATION_MATCH PASS   SeekBytes
+00c5a2a0   RELOCATION_MATCH PASS   Reset
+00c5a5b0   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5a5b0   RELOCATION_MATCH PASS   ReadChannel
+00c5af50   RELOCATION_MATCH PASS   ProcessSilence
+00c5b030   RELOCATION_MATCH PASS   Resample
+00c5b0f0   RELOCATION_MATCH PASS   RenderBlock
+00c5b480   RELOCATION_MATCH PASS   ProcessSamples
+00c5cea0   MATCH            PASS   Invalidate
+00c5cf00   MATCH            PASS   Add
+00c5cf20   MATCH            PASS   Remove
+00c5cfd0   MATCH            PASS   ZeroChannel
+
+WINS: 12
+  00c54f30 RELOCATION_MATCH CAudioSource::?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z
+  00c5a250 RELOCATION_MATCH CSoftwareVoice::?SeekBytes@CSoftwareVoice@@UAEXK@Z
+  00c5a2a0 RELOCATION_MATCH CSoftwareVoice::?Reset@CSoftwareVoice@@UAEXXZ
+  00c5a5b0 RELOCATION_MATCH CSoftwareVoice::?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z
+  00c5af50 RELOCATION_MATCH CSalSwBaseVoice::?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
+  00c5b030 RELOCATION_MATCH CSoftwareVoice::?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z
+  00c5b0f0 RELOCATION_MATCH CSoftwareVoice::?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z
+  00c5b480 RELOCATION_MATCH CSalSwBaseVoice::?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z
+  00c5cea0 MATCH CSalSwBuffer::?Invalidate@CSalSwBuffer@@QAEXXZ
+  00c5cf00 MATCH CSalSwBuffer::?Add@CSalSwBuffer@@QAEXI@Z
+  00c5cf20 MATCH CSalSwBuffer::?Remove@CSalSwBuffer@@QAEXI@Z
+  00c5cfd0 MATCH CSalSwBuffer::?ZeroChannel@CSalSwBuffer@@QAEXII@Z

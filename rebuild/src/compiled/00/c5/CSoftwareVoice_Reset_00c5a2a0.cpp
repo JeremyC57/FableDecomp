@@ -12,6 +12,14 @@
 // Callees: CCodaVoice::Reset 0x00C59860, CAudioRingBuffer::Flush 0x00C5CEA0 (read / write cursors and the queued count to 0;
 //   descriptive) on g_mixRing / g_monoRing.
 // Shape: one zero register for the three stores; the mono ring first, the mix ring as the tail call.
+// Binder port (NFB19 bufdef, PRIORITY nfb6, R-NFB4-2): the calls to the buffer definers 0x00C5CF00 / 0x00C5CF20 / 0x00C5CFD0 / 0x00C5CEA0
+//   are spelt with their GameCODA SDK 2.10 selves on engine/CSalSwBuffer.h (Add / Remove / ZeroChannel / Invalidate), through a cast of the
+//   stand-in ring (same layout: vptr, data +4, objects +8, object size +0xC, channels +0x10, read +0x14, write +0x18, valid +0x1C). The
+//   self and every other callee / global keep their landed stand-in spellings until their own cut lands.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBuffer.h"
 class CAudioRingBuffer {                                // vtable 0x012B8FC4, 0x20 bytes
 public:
     virtual ~CAudioRingBuffer();
@@ -22,7 +30,6 @@ public:
     unsigned long  m_readPos;                           // +0x14
     unsigned long  m_writePos;                          // +0x18
     unsigned long  m_queued;                            // +0x1c
-    void Flush();                                       // 0x00C5CEA0
 };
 
 extern CAudioRingBuffer g_monoRing;                     // 0x0143BF88 mono scratch ring
@@ -70,6 +77,6 @@ void CSoftwareVoice::Reset()
     m_phase = 0;
     m_1e4 = 0;
     m_d4 = 0;
-    g_monoRing.Flush();
-    g_mixRing.Flush();
+    reinterpret_cast<CSalSwBuffer&>(g_monoRing).Invalidate();
+    reinterpret_cast<CSalSwBuffer&>(g_mixRing).Invalidate();
 }

@@ -1,0 +1,6 @@
+# leaf ?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumValid@CSalSwBuffer@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetObjectSize@CSalSwBuffer@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetReadBuffer@CSalSwBuffer@@QBEPBXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReadPointer@CAudioRingBuffer@@QBEPAEXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?SourceFrames@SResampler@@QBEKK@Z

@@ -10045,7 +10045,6 @@ _StringCopyWorkerA@12	00c55750	00c56090
 ?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z	00c5ce60	00c5a3c0
 ?ExponentialDecayStep@@YAMMM@Z	00c59d80	00c5a480
 ?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	00c59e20	00c5a480
-?CommitRead@CAudioRingBuffer@@QAEXK@Z	00c5cf20	00c5b030
 ?SetModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	00c5a9d0	00c5bd00
 ?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	00c59c20	00c5bd00
 ?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	00c59fc0	00c5bd00
@@ -16766,7 +16765,6 @@ __imp__GetModuleHandleW@4	0143fea4	00cb0d80
 ?SourcePlay@CAudioContext@@QAEXK@Z	00c575f0	00c57d80
 ?UnqueueBuffer@COpenALVoice@@QAEXXZ	00c57c90	00c57d80
 ?SetBuffer@CCodaVoice@@UAEXPAVCSoundBuffer@@_N@Z	00c59880	00c5a2e0
-?CommitWrite@CAudioRingBuffer@@QAEXK@Z	00c5cf00	00c5a5b0
 ?g_monoRing@@3VCAudioRingBuffer@@A	0143bf88	00c5a5b0
 __imp__CreateSemaphoreW@16	0143fe54	00cabae0
 ??_7CQ_OrchardFarmRaidScript@NScript@@6B@	012daf78	00dcc040
@@ -20800,7 +20798,6 @@ _GVertexShaderConstantLayoutEmpty	013ca8a8	009da9f0
 ?ReadZlibCompressed@CDataInputStream@@UAEXPAXJ@Z	00996230	0047f58b
 ?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	004861df	0047f58b
 ?VerifySignatureCached@CFrontEndManager@NUISystem@@QAE_NABVCWideString@@@Z	005957d9	00597228
-?Flush@CAudioRingBuffer@@QAEXXZ	00c5cea0	00c5a2a0
 ?Reset@CCodaVoice@@UAEXXZ	00c59860	00c5a2a0
 ?IsAreaBlockedByLines@CNavQuadTree@@ABE_NABVC2DBoxF@@ABV?$vector@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@@Z	00a76f30	00a78e20
 ?_M_insert_overflow@?$vector@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@IAEXPAPBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@ABQBV32@ABU__true_type@2@I_N@Z	00a81590	00a78e20
@@ -37180,7 +37177,6 @@ _DSPROPSETID_EAX30_ListenerProperties	012b9418	00c51a20
 ?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5af50
 ?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z	00c59bc0	00c5b250
 ?ScheduleSound@CSoftwareVoice@@QAEXPAVCAudioObject@@_J@Z	00c5acb0	00c5b250
-?ClearChannel@CAudioRingBuffer@@QAEXKK@Z	00c5cfd0	00c5b480
 ?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	00c5b030	00c5b480
 ?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z	00c67c00	00c68510
 ?SetObstructionParameters@CEAXBuffer@@QAEJPBU_EAXOBSTRUCTIONPROPERTIES@@@Z	00c647b0	00c68510
@@ -42210,3 +42206,7 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ??$find@W4EOpinionAttitudeType@@@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@1@ABW4EOpinionAttitudeType@@@Z	00701fc0	007735d0
 ??$find@W4ETargetingType@@@?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETargetingType@@M@std@@@3@U?$less@W4ETargetingType@@@3@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Const_traits@U?$pair@$$CBW4ETargetingType@@M@std@@@2@@1@ABW4ETargetingType@@@Z	007f9830	008028d0
 ??1CSoundEventManager@@QAE@XZ	00c13470	00c09380
+?Invalidate@CSalSwBuffer@@QAEXXZ	00c5cea0	00c5a2a0
+?Add@CSalSwBuffer@@QAEXI@Z	00c5cf00	00c5a5b0
+?Remove@CSalSwBuffer@@QAEXI@Z	00c5cf20	00c54f30
+?ZeroChannel@CSalSwBuffer@@QAEXII@Z	00c5cfd0	00c5b480

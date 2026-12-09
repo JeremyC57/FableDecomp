@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?CommitWrite@CAudioRingBuffer@@QAEXK@Z	00c5cf00	00c5a5b0	the old self spelling of 00c5cf00; after the run no object emits it (witness 00c5a5b0 and every other caller are binder ports of the run, now spelling the new self)
+delete	?CommitRead@CAudioRingBuffer@@QAEXK@Z	00c5cf20	00c5b030	the old self spelling of 00c5cf20; after the run no object emits it (witness 00c5b030 and every other caller are binder ports of the run, now spelling the new self)
+delete	?ClearChannel@CAudioRingBuffer@@QAEXKK@Z	00c5cfd0	00c5b480	the old self spelling of 00c5cfd0; after the run no object emits it (witness 00c5b480 and every other caller are binder ports of the run, now spelling the new self)
+delete	?Flush@CAudioRingBuffer@@QAEXXZ	00c5cea0	00c5a2a0	the old self spelling of 00c5cea0; after the run no object emits it (witness 00c5a2a0 and every other caller are binder ports of the run, now spelling the new self)
+add	?Invalidate@CSalSwBuffer@@QAEXXZ	00c5cea0	00c5a2a0	the respelt binding: the new self spelling, witnessed by binder port 00c5a2a0 of this run (land_check witness derive, NF501: leaf relocation of a landed row); replaces the deleted old-self line
+add	?Add@CSalSwBuffer@@QAEXI@Z	00c5cf00	00c5a5b0	the respelt binding: the new self spelling, witnessed by binder port 00c5a5b0 of this run (land_check witness derive, NF501: leaf relocation of a landed row); replaces the deleted old-self line
+add	?Remove@CSalSwBuffer@@QAEXI@Z	00c5cf20	00c54f30	the respelt binding: the new self spelling, witnessed by binder port 00c54f30 of this run (land_check witness derive, NF501: leaf relocation of a landed row); replaces the deleted old-self line
+add	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	00c5cfd0	00c5b480	the respelt binding: the new self spelling, witnessed by binder port 00c5b480 of this run (land_check witness derive, NF501: leaf relocation of a landed row); replaces the deleted old-self line

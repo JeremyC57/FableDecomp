@@ -8,6 +8,14 @@
 // Name: descriptive (GameCODA, no PDB/RTTI; the manifest label `_gapscan::sub_00c5b0f0` is a placeholder). +0xD8 is the
 //   pointer the software voice's slot 1 0x00C5A1D0 clears; its +0x10 is read as a channel count (a ring's m_channels).
 // Shape: `channels == 1 ? 0 : i` is `dec ; neg ; sbb ; and`; the source ring's channel count is re-read every pass.
+// Binder port (NFB19 bufdef, PRIORITY nfb6, R-NFB4-2): the calls to the buffer definers 0x00C5CF00 / 0x00C5CF20 / 0x00C5CFD0 / 0x00C5CEA0
+//   are spelt with their GameCODA SDK 2.10 selves on engine/CSalSwBuffer.h (Add / Remove / ZeroChannel / Invalidate), through a cast of the
+//   stand-in ring (same layout: vptr, data +4, objects +8, object size +0xC, channels +0x10, read +0x14, write +0x18, valid +0x1C). The
+//   self and every other callee / global keep their landed stand-in spellings until their own cut lands.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBuffer.h"
 class CSoftwareMixer;
 struct CCodaSystem {
     unsigned char   _pad[0x17c];
@@ -25,7 +33,6 @@ public:
     unsigned long  m_readPos;                       // +0x14
     unsigned long  m_writePos;                      // +0x18
     unsigned long  m_queued;                        // +0x1c
-    void CommitRead(unsigned long frames);          // 0x00C5CF20
 };
 class CSoftwareVoice {                              // vtable 0x012B5C60 (ctor 0x00C5B1A0)
 public:
@@ -47,5 +54,5 @@ void CSoftwareVoice::RenderBlock(CAudioRingBuffer* ring, unsigned long channels,
         MixBlock(g_pCodaSystem->m_pMixer, ring, channels);
     for (unsigned long i = 0; i < m_pSource->m_channels; ++i)
         RenderChannel(ring, i, channels == 1 ? 0 : i);
-    ring->CommitRead(0x80);
+    reinterpret_cast<CSalSwBuffer*>(ring)->Remove(0x80);
 }

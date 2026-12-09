@@ -7,6 +7,14 @@
 // Name: descriptive (GameCODA, no PDB/RTTI; the manifest label `_gapscan::sub_00c5a250` is a placeholder).
 // Shape: the frame size is read into a local before Reset (retail keeps it in ebx across the call: Reset lives in
 //   another TU, so only a local survives); one zero register (ebp) for the pointer test and the two stores.
+// Binder port (NFB19 bufdef, PRIORITY nfb6, R-NFB4-2): the calls to the buffer definers 0x00C5CF00 / 0x00C5CF20 / 0x00C5CFD0 / 0x00C5CEA0
+//   are spelt with their GameCODA SDK 2.10 selves on engine/CSalSwBuffer.h (Add / Remove / ZeroChannel / Invalidate), through a cast of the
+//   stand-in ring (same layout: vptr, data +4, objects +8, object size +0xC, channels +0x10, read +0x14, write +0x18, valid +0x1C). The
+//   self and every other callee / global keep their landed stand-in spellings until their own cut lands.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBuffer.h"
 class CAudioRingBuffer {                            // vtable 0x012B8FC4 (the landed 0x00C5CE00.. rows)
 public:
     virtual ~CAudioRingBuffer();
@@ -18,7 +26,6 @@ public:
     unsigned long  m_writePos;                      // +0x18
     unsigned long  m_queued;                        // +0x1c
     void Reset();                                   // 0x00C5CEB0
-    void CommitRead(unsigned long frames);          // 0x00C5CF20
 };
 class CCodaVoice {                                  // vtable 0x012B5C10, 0xB4 bytes (ctor 0x00C59BA0)
 public:
@@ -54,7 +61,7 @@ void CSoftwareVoice::SeekBytes(unsigned long bytes)
     if (m_ring.m_pData) {
         unsigned long frameBytes = m_ring.m_frameBytes;
         m_ring.Reset();
-        m_ring.CommitRead(bytes / frameBytes);
+        reinterpret_cast<CSalSwBuffer&>(m_ring).Remove(bytes / frameBytes);
     }
     m_phase = 0;
     m_1e4 = 0;

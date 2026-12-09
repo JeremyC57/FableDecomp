@@ -14,6 +14,10 @@
 //   row 0x00C5AF50 (CSoftwareVoice_ClearMix_00c5af50.cpp) unchanged. Both respell to the SDK spellings with the wave (CLOSURE.tsv).
 // Shape (kept from the landed row): the channel start is `pData + writePos * frameBytes` (frame-bytes-then-cursor loads); each channel
 //   is an inline /Oi memset (`rep stosd` + `rep stosb`), the next channel `capacity` shorts on.
+// Binder port (NFB19 bufdef, PRIORITY nfb6, R-NFB4-2): the calls to the buffer definers 0x00C5CF00 / 0x00C5CF20 / 0x00C5CFD0 / 0x00C5CEA0
+//   are spelt with their GameCODA SDK 2.10 selves on engine/CSalSwBuffer.h (Add / Remove / ZeroChannel / Invalidate), through a cast of the
+//   stand-in ring (same layout: vptr, data +4, objects +8, object size +0xC, channels +0x10, read +0x14, write +0x18, valid +0x1C). The
+//   self and every other callee / global keep their landed stand-in spellings until their own cut lands.
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
@@ -32,8 +36,6 @@ public:
     unsigned long  m_writePos;                          // +0x18
     unsigned long  m_queued;                            // +0x1c
     void SetCapacity(unsigned long bytes, bool keepQueued);   // 0x00C5CE60
-    void CommitWrite(unsigned long frames);                   // 0x00C5CF00
-    void CommitRead(unsigned long frames);                    // 0x00C5CF20
     unsigned char* ReadPointer() const { return m_pData + m_readPos * m_frameBytes; }
 };
 extern CAudioRingBuffer g_mixRing;                      // 0x0143BF68 (the planar 16-bit mix ring)
@@ -45,6 +47,6 @@ void CSalSwBaseVoice::ProcessSilence(unsigned int nSamples)
         memset(psData, 0, nSamples * sizeof(short));
         psData += g_mixRing.m_capacity;
     }
-    g_mixRing.CommitWrite(nSamples);
+    reinterpret_cast<CSalSwBuffer&>(g_mixRing).Add(nSamples);
     m_uiSrcCount = 0;
 }

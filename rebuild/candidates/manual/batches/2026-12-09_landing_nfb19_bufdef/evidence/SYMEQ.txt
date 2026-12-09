@@ -1,0 +1,13 @@
+# symeq: ??_G / ??_E / ??1 symbols in new v HEAD objects (llvm-nm, lvw_new_ns / lvw_head_ns); gates.sh GAINED lines: none
+00c5cf00 new:  head: 
+00c5cf20 new:  head: 
+00c5cfd0 new:  head: 
+00c5cea0 new:  head: 
+00c54f30 new:  head: 
+00c5a250 new:  head: 
+00c5a2a0 new:  head: 
+00c5a5b0 new:  head: 
+00c5af50 new:  head: 
+00c5b030 new:  head: 
+00c5b0f0 new:  head: 
+00c5b480 new:  head: 

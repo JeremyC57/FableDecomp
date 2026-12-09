@@ -47202,12 +47202,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5ce00	Init	CAudioRingBuffer	__thiscall	undefined	9	CReactionMatch_SecondaryAxisCentredMRShifted *,EOpinionReactionType,EOpinion,float,float,float,float,float,float	0	yes	accepted									
 00c5ce40	Release	CSalSwBuffer	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CGameflowAssistanceScript_Init_00c5ce40.cpp
 00c5ce60	SetCapacity	CAudioRingBuffer	unknown	undefined	0		0	yes	accepted									
-00c5cea0	Flush	CAudioRingBuffer	__thiscall	void	1	CV_MurderTwistScript *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CVMurderTwistScript_CVMurderTwistScriptInitb_00c5cea0.cpp
+00c5cea0	Invalidate	CSalSwBuffer	__thiscall	void	1	CV_MurderTwistScript *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CVMurderTwistScript_CVMurderTwistScriptInitb_00c5cea0.cpp
 00c5ceb0	Reset	CAudioRingBuffer	__thiscall	undefined	3	CThingSearchTools *,CThingManager *,CWorldMap *	0	yes	accepted									
-00c5cf00	CommitWrite	CAudioRingBuffer	unknown	undefined	0		0	yes	accepted									
-00c5cf20	CommitRead	CAudioRingBuffer	unknown	undefined	0		0	yes	accepted									
+00c5cf00	Add	CSalSwBuffer	unknown	undefined	0		0	yes	accepted									
+00c5cf20	Remove	CSalSwBuffer	unknown	undefined	0		0	yes	accepted									
 00c5cf90	CopyChannel	CSalSwBuffer	unknown	undefined	0		0	yes	accepted									
-00c5cfd0	ClearChannel	CAudioRingBuffer	unknown	undefined	0		0	yes	accepted									
+00c5cfd0	ZeroChannel	CSalSwBuffer	unknown	undefined	0		0	yes	accepted									
 00c5d010	MoveFrom	CSalSwBuffer	unknown	undefined	0		0	yes	accepted									
 00c5d0a0	CAudioRingBuffer	CAudioRingBuffer	__thiscall	undefined	1	CSoundInit *	0	yes	accepted									
 00c5d0c0	vfunc_0	CVtable_012b8fc4	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5d0c0.cpp

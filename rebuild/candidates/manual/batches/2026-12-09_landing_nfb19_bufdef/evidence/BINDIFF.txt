@@ -1,0 +1,12 @@
+00c5cf00 text(insn+reloc kinds)=same bytes=same symbols: < ?CommitWrite@CAudioRingBuffer@@QAEXK@Z > ?Add@CSalSwBuffer@@QAEXI@Z 
+00c5cf20 text(insn+reloc kinds)=same bytes=same symbols: < ?CommitRead@CAudioRingBuffer@@QAEXK@Z > ?Remove@CSalSwBuffer@@QAEXI@Z 
+00c5cfd0 text(insn+reloc kinds)=same bytes=same symbols: < ?ClearChannel@CAudioRingBuffer@@QAEXKK@Z > ?ZeroChannel@CSalSwBuffer@@QAEXII@Z 
+00c5cea0 text(insn+reloc kinds)=same bytes=same symbols: < ?Flush@CAudioRingBuffer@@QAEXXZ > ?Invalidate@CSalSwBuffer@@QAEXXZ 
+00c54f30 text(insn+reloc kinds)=same bytes=same symbols: < ?CommitRead@CAudioRingBuffer@@QAEXK@Z > ?Remove@CSalSwBuffer@@QAEXI@Z 
+00c5a250 text(insn+reloc kinds)=same bytes=same symbols: < ?CommitRead@CAudioRingBuffer@@QAEXK@Z > ?Remove@CSalSwBuffer@@QAEXI@Z 
+00c5a2a0 text(insn+reloc kinds)=same bytes=same symbols: < ?Flush@CAudioRingBuffer@@QAEXXZ > ?Invalidate@CSalSwBuffer@@QAEXXZ 
+00c5a5b0 text(insn+reloc kinds)=same bytes=same symbols: < ?CommitRead@CAudioRingBuffer@@QAEXK@Z < ?CommitWrite@CAudioRingBuffer@@QAEXK@Z > ?Add@CSalSwBuffer@@QAEXI@Z > ?Remove@CSalSwBuffer@@QAEXI@Z 
+00c5af50 text(insn+reloc kinds)=same bytes=same symbols: < ?CommitWrite@CAudioRingBuffer@@QAEXK@Z > ?Add@CSalSwBuffer@@QAEXI@Z 
+00c5b030 text(insn+reloc kinds)=same bytes=same symbols: < ?CommitRead@CAudioRingBuffer@@QAEXK@Z > ?Remove@CSalSwBuffer@@QAEXI@Z 
+00c5b0f0 text(insn+reloc kinds)=same bytes=same symbols: < ?CommitRead@CAudioRingBuffer@@QAEXK@Z > ?Remove@CSalSwBuffer@@QAEXI@Z 
+00c5b480 text(insn+reloc kinds)=same bytes=same symbols: < ?ClearChannel@CAudioRingBuffer@@QAEXKK@Z < ?CommitRead@CAudioRingBuffer@@QAEXK@Z < ?CommitWrite@CAudioRingBuffer@@QAEXK@Z < ?Flush@CAudioRingBuffer@@QAEXXZ > ?Add@CSalSwBuffer@@QAEXI@Z > ?Invalidate@CSalSwBuffer@@QAEXXZ > ?Remove@CSalSwBuffer@@QAEXI@Z > ?ZeroChannel@CSalSwBuffer@@QAEXII@Z 

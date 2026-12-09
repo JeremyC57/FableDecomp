@@ -17,6 +17,10 @@
 //   through its landed CSoftwareVoice declaration), and the source is the landed stand-in CAudioObject (read hook +0xE4 / +0xE8). Every
 //   declaration below is copied unchanged from the landed row 0x00C5B480 (CSoftwareVoice_ProcessSampleBlock_00c5b480.cpp); they respell
 //   to the SDK spellings with the wave (CLOSURE.tsv).
+// Binder port (NFB19 bufdef, PRIORITY nfb6, R-NFB4-2): the calls to the buffer definers 0x00C5CF00 / 0x00C5CF20 / 0x00C5CFD0 / 0x00C5CEA0
+//   are spelt with their GameCODA SDK 2.10 selves on engine/CSalSwBuffer.h (Add / Remove / ZeroChannel / Invalidate), through a cast of the
+//   stand-in ring (same layout: vptr, data +4, objects +8, object size +0xC, channels +0x10, read +0x14, write +0x18, valid +0x1C). The
+//   self and every other callee / global keep their landed stand-in spellings until their own cut lands.
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
@@ -53,10 +57,6 @@ public:
     unsigned long  m_readPos;                           // +0x14
     unsigned long  m_writePos;                          // +0x18
     unsigned long  m_queued;                            // +0x1c
-    void Flush();                                       // 0x00C5CEA0
-    void CommitWrite(unsigned long frames);             // 0x00C5CF00
-    void CommitRead(unsigned long frames);              // 0x00C5CF20
-    void ClearChannel(unsigned long channel, unsigned long frames);   // 0x00C5CFD0
     unsigned char* ReadPointer() const { return m_pData + m_readPos * m_frameBytes; }
 };
 extern CAudioRingBuffer g_mixRing;                      // 0x0143BF68 planar 16-bit mix ring
@@ -112,14 +112,14 @@ unsigned int CSalSwBaseVoice::ProcessSamples(CCodaSource* pSource, bool playing,
     for (unsigned long channel = 0; channel < m_BufferDesc.nChannels; ++channel) {
         if (m_nHistorySamples) {
             memcpy(g_monoRing.m_pData, m_asHistory[channel], m_nHistorySamples * 2);
-            g_monoRing.CommitWrite(m_nHistorySamples);
+            reinterpret_cast<CSalSwBuffer&>(g_monoRing).Add(m_nHistorySamples);
         }
         if (needed > m_nHistorySamples) {
             if (playing)
                 ConvertFormat(m_PlayBuffer, data, needed - m_nHistorySamples, channel);
             else {
-                g_monoRing.ClearChannel(0, needed - m_nHistorySamples);
-                g_monoRing.CommitWrite(needed - m_nHistorySamples);
+                reinterpret_cast<CSalSwBuffer&>(g_monoRing).ZeroChannel(0, needed - m_nHistorySamples);
+                reinterpret_cast<CSalSwBuffer&>(g_monoRing).Add(needed - m_nHistorySamples);
             }
         }
         if (needed > g_monoRing.m_queued)
@@ -137,7 +137,7 @@ unsigned int CSalSwBaseVoice::ProcessSamples(CCodaSource* pSource, bool playing,
             if (frames > needed)
                 frames = needed;
             memcpy(dst, g_monoRing.ReadPointer(), g_monoRing.m_frameBytes * frames);
-            g_monoRing.CommitRead(frames);
+            reinterpret_cast<CSalSwBuffer&>(g_monoRing).Remove(frames);
         }
         unsigned long left = g_monoRing.m_queued;
         if (!g_monoRing.m_pData || left) {
@@ -145,10 +145,10 @@ unsigned int CSalSwBaseVoice::ProcessSamples(CCodaSource* pSource, bool playing,
                 memcpy(m_asHistory[channel], g_monoRing.ReadPointer(), left * 2);
                 carried = left;
             }
-            g_monoRing.Flush();
+            reinterpret_cast<CSalSwBuffer&>(g_monoRing).Invalidate();
         }
     }
     m_nHistorySamples = carried;
-    g_mixRing.CommitWrite(frames);
+    reinterpret_cast<CSalSwBuffer&>(g_mixRing).Add(frames);
     return frames;
 }

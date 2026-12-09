@@ -2432,3 +2432,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb17_sndsys` (13 A rows, R-NFB17-1: ~CSoundEventManager QAE; add-only opt-in FABLE_RETAIL_CSOUNDEVENTMANAGER_DTOR in libpk/CSoundEventManager.h, ppid 0 differ). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb17_less` (A row 0x00AD9120 onto stlport/fable_map.h; one V?$less table line deleted). No B row involved.
 2026-12-09 A->B: NFB17 released (23 A rows landed); leftovers PRIORITY nfb20 / nfb21. Next agent DEF62 takes the owner-free part of def62, then beh71 (no B rows).
+2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb19_bufdef` (12 A SalSw rows; 4 table lines respelt). Your 0x00C5B7C0 is not in the cut (it calls none of the four definers).

@@ -24199,7 +24199,7 @@ address	symbol	status	leaf_given
 00c5ab50	?UpdateModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	RELOCATION_MATCH	?UpdateModulation@CCodaVoice@@
 00c5af50	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	RELOCATION_MATCH	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
 00c5afc0	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	RELOCATION_MATCH	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
-00c5b030	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	RELOCATION_MATCH	?Resample@CSoftwareVoice@@
+00c5b030	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	RELOCATION_MATCH	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z
 00c5bd00	?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	RELOCATION_MATCH	?SetParameters@CSoftwareVoice@@
 00c5bef0	?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	CUnprovenMixKernel_00c5bef0
 00c5c0b0	?Pow10_00c5c0b0@@YAMM@Z	MATCH	?Pow10_00c5c0b0@@
@@ -24209,10 +24209,10 @@ address	symbol	status	leaf_given
 00c5c880	?Mix@CSoftwareStreamVoice@@QAEXPBFK@Z	RELOCATION_MATCH	?Mix@CSoftwareStreamVoice@@
 00c5c980	?SpeakerToChannelIndex@@YAJK@Z	RELOCATION_MATCH	?SpeakerToChannelIndex@@
 00c5ce60	?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z	MATCH	?SetCapacity@CAudioRingBuffer@@
-00c5cf00	?CommitWrite@CAudioRingBuffer@@QAEXK@Z	MATCH	?CommitWrite@CAudioRingBuffer@@
-00c5cf20	?CommitRead@CAudioRingBuffer@@QAEXK@Z	MATCH	?CommitRead@CAudioRingBuffer@@
+00c5cf00	?Add@CSalSwBuffer@@QAEXI@Z	MATCH	?Add@CSalSwBuffer@@QAEXI@Z
+00c5cf20	?Remove@CSalSwBuffer@@QAEXI@Z	MATCH	?Remove@CSalSwBuffer@@QAEXI@Z
 00c5cf90	?CopyChannel@CSalSwBuffer@@QAEXII@Z	MATCH	?CopyChannel@CAudioRingBuffer@@
-00c5cfd0	?ClearChannel@CAudioRingBuffer@@QAEXKK@Z	MATCH	?ClearChannel@CAudioRingBuffer@@
+00c5cfd0	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	MATCH	?ZeroChannel@CSalSwBuffer@@QAEXII@Z
 00c5d010	?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z	MATCH	?MoveFrom@CSalSwBuffer@@QAEXAAV1@I@Z
 00c5d1f0	?ScaleAccumulate16Ramp@Row00c5d1f0@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	ScaleAccumulate16Ramp
 00c5d370	?AddInt128Block@@YAXPBJPAJ@Z	MATCH	?AddInt128Block@@
@@ -29693,3 +29693,9 @@ address	symbol	status	leaf_given
 00c09810	??_GCSoundEventManager@@QAEPAXI@Z	RELOCATION_MATCH	??_GCSoundEventManager@@QAEPAXI@Z
 00c11d00	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	RELOCATION_MATCH	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z
 00c13470	??1CSoundEventManager@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventManager@@QAE@XZ
+00c54f30	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z	RELOCATION_MATCH	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z
+00c5a250	?SeekBytes@CSoftwareVoice@@UAEXK@Z	RELOCATION_MATCH	?SeekBytes@CSoftwareVoice@@UAEXK@Z
+00c5a2a0	?Reset@CSoftwareVoice@@UAEXXZ	RELOCATION_MATCH	?Reset@CSoftwareVoice@@UAEXXZ
+00c5a5b0	?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z	RELOCATION_MATCH	?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z
+00c5b0f0	?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z	RELOCATION_MATCH	?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z
+00c5cea0	?Invalidate@CSalSwBuffer@@QAEXXZ	MATCH	?Invalidate@CSalSwBuffer@@QAEXXZ

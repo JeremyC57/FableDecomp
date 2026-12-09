@@ -9,6 +9,14 @@
 // Shape: the write offset is `m_writePos * m_frameBytes` (the other order swaps the two loads, hidden by the relocation
 //   mask, caught by RELOC_IDENTITY); the 8-bit sample is read as `signed char` (retail `movsx`); the channel count is re-read through the const
 //   description each strided iteration (the 16-bit store may alias it); the mono 16-bit arm is the memcpy intrinsic.
+// Binder port (NFB19 bufdef, PRIORITY nfb6, R-NFB4-2): the calls to the buffer definers 0x00C5CF00 / 0x00C5CF20 / 0x00C5CFD0 / 0x00C5CEA0
+//   are spelt with their GameCODA SDK 2.10 selves on engine/CSalSwBuffer.h (Add / Remove / ZeroChannel / Invalidate), through a cast of the
+//   stand-in ring (same layout: vptr, data +4, objects +8, object size +0xC, channels +0x10, read +0x14, write +0x18, valid +0x1C). The
+//   self and every other callee / global keep their landed stand-in spellings until their own cut lands.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBuffer.h"
 #include <string.h>
 
 struct SBufferDesc {                                    // 7 words (see 0x00C5A2E0)
@@ -34,8 +42,6 @@ public:
     unsigned long  m_readPos;                           // +0x14
     unsigned long  m_writePos;                          // +0x18
     unsigned long  m_queued;                            // +0x1c
-    void CommitWrite(unsigned long frames);             // 0x00C5CF00
-    void CommitRead(unsigned long frames);              // 0x00C5CF20
 };
 extern CAudioRingBuffer g_monoRing;                     // 0x0143BF88 mono scratch ring
 
@@ -82,7 +88,7 @@ void CSoftwareVoice::ReadChannel(CAudioRingBuffer* source, const unsigned char* 
         break;
     }
     }
-    g_monoRing.CommitWrite(frames);
+    reinterpret_cast<CSalSwBuffer&>(g_monoRing).Add(frames);
     if (channel == desc->m_numChannels - 1)
-        source->CommitRead(frames);
+        reinterpret_cast<CSalSwBuffer*>(source)->Remove(frames);
 }

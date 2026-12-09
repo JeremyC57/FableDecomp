@@ -12,6 +12,14 @@
 // Shape: two `__declspec(align(16))` 0x100-byte blocks give the realigned ebp frame, and their short arrays the /GS
 //   cookie (64-float blocks compile the same body with no cookie, 221v245); the block copy is the implicit
 //   struct assignment (`rep movsd`, 0x40 dwords); the two effect arms tail-merge into one ApplyVolume call.
+// Binder port (NFB19 bufdef, PRIORITY nfb6, R-NFB4-2): the calls to the buffer definers 0x00C5CF00 / 0x00C5CF20 / 0x00C5CFD0 / 0x00C5CEA0
+//   are spelt with their GameCODA SDK 2.10 selves on engine/CSalSwBuffer.h (Add / Remove / ZeroChannel / Invalidate), through a cast of the
+//   stand-in ring (same layout: vptr, data +4, objects +8, object size +0xC, channels +0x10, read +0x14, write +0x18, valid +0x1C). The
+//   self and every other callee / global keep their landed stand-in spellings until their own cut lands.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBuffer.h"
 #include "engine/CSalIIRFilter.h"
 struct SAudioBlock {                               // one mix block: 0x80 16-bit frames (the SDK's short[128] buffers)
     short m_samples[0x80];
@@ -25,7 +33,6 @@ public:
     unsigned long  m_frameBytes;                   // +0x0c bytes per frame
     unsigned long  m_channels;                     // +0x10
     unsigned long  m_readPos;                      // +0x14 read cursor (frames)
-    void CommitRead(unsigned long frames);         // 0x00C5CF20
 };
 
 struct CVolumeScaler {                             // the master object's +0x17c member
@@ -87,5 +94,5 @@ void CAudioSource::MixBlock(CAudioRingBuffer* ring, void* context, bool effects)
     }
     m_filter.Process(block.m_samples);
     m_pStream->Write(&block, &g_pAudioMaster->m_pMixFormat->m_format);
-    ring->CommitRead(0x80);
+    reinterpret_cast<CSalSwBuffer*>(ring)->Remove(0x80);
 }

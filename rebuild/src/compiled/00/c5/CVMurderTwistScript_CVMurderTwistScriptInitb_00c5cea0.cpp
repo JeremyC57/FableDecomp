@@ -1,27 +1,19 @@
-// CAudioRingBuffer::Flush() -- empty the GameCODA ring: read and write cursors (+0x14, +0x18) and the queued count (+0x1C) to 0
-// Leaf: ?Flush@CAudioRingBuffer@@QAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5CEA0, 12 bytes, thiscall, plain `ret`.
-// Identity (landing 2026-11-03g, chunk 736 NAME_FIXES): CSoftwareVoice::Reset 0x00C5A2A0 calls it on the two shared scratch
-//   rings ?g_monoRing@@3VCAudioRingBuffer@@A (0x0143BF88) and ?g_mixRing@@3VCAudioRingBuffer@@A (0x0143BF68); the ring model
-//   is the landed CAudioRingBuffer (0x00C5CE00..0x00C5D0A0: read +0x14, write +0x18, queued +0x1C). Descriptive name (GameCODA
-//   has no PDB / RTTI): Clear (0x00C5CE40) and Reset (0x00C5CEB0) are the siblings' names. Was `NScript::CV_MurderTwistScript::
-//   Init_b` (a propagated quest-script label).
-class CAudioRingBuffer {                                // vtable 0x012B8FC4, 0x20 bytes
-public:
-    virtual ~CAudioRingBuffer();
-    unsigned char* m_pData;                             // +0x04
-    unsigned long  m_capacity;                          // +0x08 frames
-    unsigned long  m_frameBytes;                        // +0x0c
-    unsigned long  m_channels;                          // +0x10
-    unsigned long  m_readPos;                           // +0x14
-    unsigned long  m_writePos;                          // +0x18
-    unsigned long  m_queued;                            // +0x1c
-    void Flush();                                       // 0x00C5CEA0
-};
+// CSalSwBuffer::Invalidate() -- empty the buffer: read and write cursors and the valid count to 0
+// Leaf: ?Invalidate@CSalSwBuffer@@QAEXXZ
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5CEA0, 12 bytes, thiscall.
+// Name: GameCODA 2.10 SDK symbol ?Invalidate@CSalSwBuffer@@QAEXXZ (CODAApi.lib Release SalSwBuffer.obj; one source: descriptive_names basis one-source:gamecoda-sdk).
+//   Was the stand-in CAudioRingBuffer::Flush (file named CVMurderTwistScript_..., a propagated label) (NFB2 2026-12-08, staged for the CSalSwBuffer wave; CLOSURE.tsv pins it by SDK size and caller set).
+// Model: engine/CSalSwBuffer.h (the shared GameCODA buffer; m_pvBuffer +4, m_nObjects +8, m_cbObjectSize +0xC, m_nChannels +0x10,
+//   m_ReadCursor +0x14, m_WriteCursor +0x18, m_nValid +0x1C), existing opt-ins only.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBuffer.h"
 
-void CAudioRingBuffer::Flush()
+void CSalSwBuffer::Invalidate()
 {
-    m_readPos = 0;
-    m_writePos = 0;
-    m_queued = 0;
+    m_ReadCursor = 0;
+    m_WriteCursor = 0;
+    m_nValid = 0;
 }
