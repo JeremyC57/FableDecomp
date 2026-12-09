@@ -2211,3 +2211,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF66c run hover7 (0x008EBAE0 to the STLport __uninitialized_fill_n spelling, 0x008EBDD0 to CCountedPointer<CHoverAnim>::DeleteData)	naming	done	landing batches/2026-12-09_landing_def66_hover7
 2026-12-09	A	DEF66 naming (rest of PRIORITY beh71 from the ScriptedThingBase rows, then the rest of PRIORITY nfb21; brief BRIEF_DEF66.md)	naming	done	stb7 / hover6 / hover7 landed; rest in pending/2026-12-09_def66_held
 2026-12-09	A	DEF67 naming (UpdateHoverAnim, beh60..beh66 lines, then the rest of PRIORITY nfb21; brief BRIEF_DEF67.md)	naming	claimed	agent DEF67 in wt_T1B2
+2026-12-09	A	DEF67a run hover8 (0x008EA9F0 UpdateHoverAnim onto the shared headers)	naming	done	landing batches/2026-12-09_landing_def67_hover8
