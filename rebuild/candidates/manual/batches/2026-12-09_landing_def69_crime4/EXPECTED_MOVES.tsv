@@ -1,0 +1,6 @@
+address	from	to	why
+00638180	agree_unverified	agree_pdb	self respelt to the Ego_r / FableWin name
+0075dcf0	standin	agree_pdb	self respelt to the Ego_r / FableWin name
+00512da0	split_unknown	agree_std	the last three made-up binder lines (witnesses 00638180, 0075dcf0, 006381a0) deleted; needs crime3 landed (it deletes the 006bbe30 line; main has it)
+00638ee0	split_unknown	agree_std	the made-up binder line (witness 00638340) deleted
+00ad3940	standin	agree_unverified	side effect, row not touched: its self ?IsTurningBody@CTCLook@@QAE_NUArg@@@Z was shared with 0x0075DCF0 and is now at one address (still a propagated label: FLAG F-DEF69-2)

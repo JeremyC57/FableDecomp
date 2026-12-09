@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Sub_Compute@@YI_NPAUSub@@PAH11@Z	00512da0	00638180	the made-up / stand-in binder spelling; row 0x00638180 now references the STLport spelling (already bound at 0x00512DA0, witness 00514230)
+delete	?Compute@SubObj@@QAE_NPAULoc@@PAUArg@@@Z	00512da0	0075dcf0	the made-up / stand-in binder spelling; row 0x0075DCF0 now references the STLport spelling (already bound at 0x00512DA0, witness 00514230)
+delete	?insert_unique@CLongSet@@QAE?AUpair_iterator_bool@1@ABJ@Z	00512da0	006381a0	the made-up / stand-in binder spelling; row 0x006381A0 now references the STLport spelling (already bound at 0x00512DA0, witness 00514230)
+delete	?erase@CLongSet@@QAEXUiterator@1@0@Z	00638ee0	00638340	the made-up / stand-in binder spelling; row 0x00638340 now references the STLport spelling (already bound at 0x00638EE0, witness 00639590)

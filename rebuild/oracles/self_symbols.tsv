@@ -6735,7 +6735,7 @@ address	symbol	status	leaf_given
 00637e70	?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z	RELOCATION_MATCH	?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z
 00637f40	?IsToBePlacedInMapwho@CThingMapManager@NThingMap@@QBE_NABUCTCMapwho@2@ABVC3DVector@@@Z	RELOCATION_MATCH	?IsToBePlacedInMapwho@
 006380c0	?Clear@CThingMapManagerClearView@NThingMap@@QAEXXZ	RELOCATION_MATCH	Clear
-00638180	?CTCLook_IsTurningBody@@YI_NPAXHH@Z	RELOCATION_MATCH	IsTurningBody
+00638180	?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z	RELOCATION_MATCH	?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z
 006381a0	?AddGameMapWithArea@CThingMapManager@@QAEXJABVC2DBoxI@@@Z	RELOCATION_MATCH	?AddGameMapWithArea@CThingMapManager
 00638310	?AddGameMap@CThingMapManager_Methods@@QAEXJ@Z	RELOCATION_MATCH	AddGameMap
 00638340	?RemoveGameMap@CThingMapManager@@QAEXJ@Z	RELOCATION_MATCH	?RemoveGameMap@CThingMapManager
@@ -10294,7 +10294,7 @@ address	symbol	status	leaf_given
 0075d8f0	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ	RELOCATION_MATCH	IsLeafCriteriaMet
 0075daa0	?IsLeafCriteriaMet@CTCCameraPointBuilding@@UAE_NXZ	RELOCATION_MATCH	IsLeafCriteriaMet
 0075dc60	?GetActiveCameraPosition@CTCCameraPointTrack@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	?GetActiveCameraPosition@
-0075dcf0	?IsTurningBody@CTCLook@@QAE_NUArg@@@Z	RELOCATION_MATCH	IsTurningBody
+0075dcf0	?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z	RELOCATION_MATCH	?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z
 0075e270	?OnInitialActivate@CTCCameraPointScriptedSpline@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCCameraPointScriptedSpline
 0075e3f0	?EditUpdateResetSelected@CTCCameraPointScriptedSpline@@QAEXABVCCamera@@@Z	RELOCATION_MATCH	EditUpdateResetSelected
 0075e460	?InsertSample@CLipSyncDataBank_0075e460@@QAEXPBUSSampleSource_0075e460@@@Z	RELOCATION_MATCH	InsertSample

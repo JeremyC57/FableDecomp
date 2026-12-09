@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00638180   WARN STANDIN_LEAF ?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z (catalog CTCLook::IsTurningBody; names another function)
+00638180   RELOCATION_MATCH PASS   IsTurningBody
+0075dcf0   WARN STANDIN_LEAF ?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z (catalog CTCLook::IsTurningBody; names another function)
+0075dcf0   RELOCATION_MATCH PASS   IsTurningBody
+006381a0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+006381a0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+006381a0   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+006381a0   HEADER_POLICY    -      AddGameMapWithArea
+00638340   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00638340   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00638340   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00638340   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00638340   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+00638340   HEADER_POLICY    -      RemoveGameMap
+
+WINS: 2
+  00638180 RELOCATION_MATCH CTCLook::?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z
+  0075dcf0 RELOCATION_MATCH CTCLook::?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z
+EXIT 0

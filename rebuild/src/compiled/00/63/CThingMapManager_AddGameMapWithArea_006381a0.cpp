@@ -9,6 +9,10 @@
 //   trailing allocator, so it does not fit): vptr +0, PWorld +4, ThingMaps +0x08 (STLport vector, 12 bytes; 8-byte
 //   CThingMapInfo {PThingMap, RefCount}), ActiveThingMaps +0x14, ActiveGameMaps +0x20 (set<long>, 12 bytes), NoThings
 //   +0x2c, Dimensions {X +0x30, Y +0x34} -- retail indexes the cells as y * Dimensions.X + x.
+// nfb21 (DEF69, D-DEF64-6): the made-up CLongSet stand-in (insert_unique) replaced by std::set<long> on stlport/fable_map.h (Ego_r.pdb
+//   CThingMapManager::ActiveGameMaps is set<long>); the insert binds the STLport insert_unique spelling of 0x00512DA0. Self and bytes unchanged.
+#define FABLE_RETAIL_STLP_SET                      // STLport set insert(const value_type&)
+#include "stlport/fable_map.h"
 class C2DBoxI { public:
     long TLX, TLY, BRX, BRY;
     C2DBoxI(long tlx, long tly, long brx, long bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) {}
@@ -26,7 +30,6 @@ struct CThingMapInfo {
 };
 
 struct __true_type { __true_type() {} };
-inline void* operator new(unsigned int, void* where) { return where; }
 void* operator new(unsigned int size);
 
 struct CThingMapInfoPtrVector {                         // STLport vector<CThingMapInfo*>
@@ -69,25 +72,16 @@ struct CThingMapInfoVector {                            // STLport vector<CThing
     CThingMapInfo* _M_end_of_storage;
     CThingMapInfo& operator[](unsigned int i) { return _M_start[i]; }
 };
-struct CLongSet {                                       // STLport set<long>
-    struct iterator { void* _M_node; };
-    struct pair_iterator_bool { iterator first; bool second; };
-    void* _M_header;
-    void* _M_node_count;
-    void* _M_key_compare;
-    pair_iterator_bool insert_unique(const long& value);   // 0x00512DA0 (_Rb_tree::insert_unique)
-    pair_iterator_bool insert(long value) { return insert_unique(value); }
-};
-
 class CWorld;
 struct CThingMapManager {
     void*                   __vftable;                  // +0x00
     CWorld*                 PWorld;                     // +0x04
     CThingMapInfoVector     ThingMaps;                  // +0x08
     CThingMapInfoPtrVector  ActiveThingMaps;            // +0x14
-    CLongSet                ActiveGameMaps;             // +0x20
+    std::set<long>          ActiveGameMaps;             // +0x20
     long                    NoThings;                   // +0x2c
     C2DExtentsI             Dimensions;                 // +0x30
+    void SetGameMapActive(long game_map) { ActiveGameMaps.insert(game_map); }   // 0x00638180 (Ego_r / FableWin ?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z), expanded in line here
     void AddGameMapWithArea(long map, const C2DBoxI& area);
 };
 
@@ -103,5 +97,5 @@ void CThingMapManager::AddGameMapWithArea(long map, const C2DBoxI& area)
             ++info->RefCount;
         }
     }
-    ActiveGameMaps.insert(map);
+    SetGameMapActive(map);
 }

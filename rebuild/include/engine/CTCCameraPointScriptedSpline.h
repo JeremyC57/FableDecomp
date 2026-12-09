@@ -91,6 +91,11 @@ public:
     // and Ego_r 0x0076CB80 / FableWin 0x025CB000 ?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z
     // (public const; the thing by const reference). The retail size after +0xC0 is not proven: no sizeof assert.
     bool IsCombatSplineValidForAnimAndThing(long anim, const CThing& thing) const;   // 0x0075D8B0
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_ADDANIMINDEX
+    // Add-only opt-in (DEF69, row 0x0075DCF0): Ego_r.pdb 0x0076D630 / FableWin.pdb 0x025CAEB0
+    // ?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z (public; `ValidAnimList.insert(anim_index)`). Declaration only.
+    void AddAnimIndexToAvailableAnimList(long anim_index);                           // 0x0075DCF0
+#endif
     std::set<long> ValidAnimList;                            // +0xc0
 #endif
 };

@@ -13580,7 +13580,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00637f40	IsToBePlacedInMapwho	NThingMap::CThingMapManager	unknown	undefined	0		0	yes	accepted									
 00637fc0	PlaceThing	CThingMapManager	__thiscall	void	3	CThingMapManager *,CTCMapwho *,C3DVector *	1	yes	accepted									
 006380c0	Clear	NThingMap::CThingMapManager	__thiscall	void	1	CShaderResource *	1	yes	accepted									
-00638180	IsTurningBody	CTCLook	__thiscall	bool	1	CTCLook *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\63\CTCLook_IsTurningBody_00638180.cpp
+00638180	SetGameMapActive	NThingMap::CThingMapManager	__thiscall	bool	1	CTCLook *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\63\CTCLook_IsTurningBody_00638180.cpp
 006381a0	AddGameMapWithArea	CThingMapManager	__thiscall	void	3	CThingMapManager *,long,C2DBoxI *	1	yes	accepted									
 00638310	AddGameMap	CThingMapManager	__thiscall	void	2	CThingMapManager *,long	1	yes	accepted									
 00638340	RemoveGameMap	CThingMapManager	__thiscall	void	2	CThingMapManager *,long	1	yes	accepted									
@@ -20466,7 +20466,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0075db90	GetFixedDollyVector	CTCCameraPointFixedDolly	unknown	undefined	0		0	yes	accepted									
 0075dc00	Validate	CTCCameraPointTrack	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0075dc60	GetActiveCameraPosition	CTCCameraPointTrack	unknown	undefined	0		0	yes	accepted									
-0075dcf0	IsTurningBody	CTCLook	__thiscall	bool	1	CTCLook *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\CTCLook_IsTurningBody_0075dcf0.cpp
+0075dcf0	AddAnimIndexToAvailableAnimList	CTCCameraPointScriptedSpline	__thiscall	bool	1	CTCLook *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\CTCLook_IsTurningBody_0075dcf0.cpp
 0075dd10	CTCCameraPointScriptedSpline	CTCCameraPointScriptedSpline	__thiscall	undefined	2	CTCHeroRangedAttacks *,CThing *	0	yes	accepted									
 0075ddf0	UpdateSplines	CTCCameraPointScriptedSpline	__thiscall	void	1	CTCCameraPointScriptedSpline *	1	yes	accepted									
 0075e270	OnInitialActivate	CTCCameraPointScriptedSpline	__thiscall	void	1	CTCCameraPointScriptedSpline *	1	yes	accepted									

@@ -2528,3 +2528,4 @@ engine/CQ_HeroSoulsNostroScript.h (batches/2026-12-09_landing_acctB_b13a1b). Tha
 - Also landed today: b13a1 (5 rows; 3 RELOC_NAME on your LHHttp2 labels, see that batch's NAME_FIXES) and b13b1 (4 rows). Debts and
   name fixes are queued as acctB_b13a1 / b13a1b / b13b1.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def69_crime3` (A rows 0x00639590 / 0x00639250 / 0x0065C146 / 0x006BBE30 onto stlport/fable_map.h and engine/CGameTimeManager.h, headers unchanged; three made-up binder lines deleted, one STLport self line added). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def69_crime4` (A rows 0x00638180 -> CThingMapManager::SetGameMapActive and 0x0075DCF0 -> CTCCameraPointScriptedSpline::AddAnimIndexToAvailableAnimList, binder ports 0x006381A0 / 0x00638340; add-only opt-ins on engine/CThingMapManager.h and engine/CTCCameraPointScriptedSpline.h, includer proof in the record; four made-up binder lines deleted). No B row involved.

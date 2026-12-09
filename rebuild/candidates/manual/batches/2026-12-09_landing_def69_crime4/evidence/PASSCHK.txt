@@ -1,0 +1,5 @@
+00638180 OK
+0075dcf0 OK
+006381a0 OK
+00638340 OK
+passchk: 0 bad

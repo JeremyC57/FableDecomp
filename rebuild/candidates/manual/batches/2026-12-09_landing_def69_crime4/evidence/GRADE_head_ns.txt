@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00638180   WARN GENERIC_STRUCT module=CTCLook (use engine/CTCLook.h)
+00638180   WARN RELOC_NAME: ?Sub_Compute@@YI_NPAUSub@@PAH11@Z -> 00512da0 labelled 'std::_Rb_tree<long,long,std::_Identity<long >,std::less<long >,std::allocator<long > >::insert_unique'
+00638180   RELOCATION_MATCH PASS   IsTurningBody
+0075dcf0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+0075dcf0   WARN RELOC_NAME: ?Compute@SubObj@@QAE_NPAULoc@@PAUArg@@@Z -> 00512da0 labelled 'std::_Rb_tree<long,long,std::_Identity<long >,std::less<long >,std::allocator<long > >::insert_unique'
+0075dcf0   RELOCATION_MATCH PASS   IsTurningBody
+006381a0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+006381a0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+006381a0   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+006381a0   RELOCATION_MATCH PASS   AddGameMapWithArea
+00638340   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00638340   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00638340   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00638340   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00638340   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+00638340   RELOCATION_MATCH PASS   RemoveGameMap
+
+WINS: 4
+  00638180 RELOCATION_MATCH CTCLook::IsTurningBody
+  0075dcf0 RELOCATION_MATCH CTCLook::IsTurningBody
+  006381a0 RELOCATION_MATCH CThingMapManager::?AddGameMapWithArea@CThingMapManager
+  00638340 RELOCATION_MATCH CThingMapManager::?RemoveGameMap@CThingMapManager
+EXIT 0

@@ -18,6 +18,18 @@
 // Layout (retail): as 0x006381A0 -- ThingMaps +0x08, ActiveThingMaps +0x14, ActiveGameMaps +0x20 (STLport set<long>:
 //   header node pointer first; node left +8, right +0xc, value +0x10), Dimensions.X +0x30; the world map's game-map
 //   records (0x48 bytes, area box first) at +0x20.
+// nfb21 (DEF69, D-DEF64-6): the made-up CLongSet stand-in replaced by std::set<long> on stlport/fable_map.h (Ego_r.pdb CThingMapManager::ActiveGameMaps
+//   is set<long>); erase(const key_type&) is the header's STLport text, its erase(first, last) bound at 0x00638EE0. Self and bytes unchanged.
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_POSTINC
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DISTANCE   // STLport _tree.c text: distance(first, last), its count dead here
+#define FABLE_RETAIL_STLP_DISTANCE_INPUT_NOINLINE
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   // pick-any: _Rb_global<bool>::_M_increment 0x004292C0
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#include "stlport/fable_map.h"
 #include "fable_compiler.h"
 class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
 class C2DExtentsI { public: long X, Y; };
@@ -97,56 +109,16 @@ struct CThingMapInfoVector {
     CThingMapInfo* begin() { return _M_start; }
     CThingMapInfo& operator[](unsigned int i) { return *(begin() + i); }
 };
-struct CLongSet {                                       // STLport set<long>
-    struct _Node { long _M_color; _Node* _M_parent; _Node* _M_left; _Node* _M_right; long _M_value; };
-    struct iterator {
-        _Node* _M_node;
-        iterator(_Node* node) : _M_node(node) {}
-        iterator(const iterator& other) : _M_node(other._M_node) {}
-    };
-    _Node* _M_header;
-    unsigned int _M_node_count;
-    unsigned int _M_key_compare;
-    void erase(iterator first, iterator last);          // 0x00638EE0
-    struct iterator_pair {
-        iterator first, second;
-        iterator_pair(const iterator& a, const iterator& b) : first(a), second(b) {}
-    };
-    FABLE_FORCEINLINE iterator lower_bound(const long& key)
-    {
-        _Node* y = _M_header;
-        _Node* x = _M_header->_M_parent;
-        while (x)
-            if (!(x->_M_value < key)) { y = x; x = x->_M_left; } else x = x->_M_right;
-        return iterator(y);
-    }
-    FABLE_FORCEINLINE iterator upper_bound(const long& key)
-    {
-        _Node* y = _M_header;
-        _Node* x = _M_header->_M_parent;
-        while (x)
-            if (key < x->_M_value) { y = x; x = x->_M_left; } else x = x->_M_right;
-        return iterator(y);
-    }
-    FABLE_FORCEINLINE iterator_pair equal_range(const long& key)
-    {
-        return iterator_pair(lower_bound(key), upper_bound(key));
-    }
-    FABLE_FORCEINLINE void erase(const long& key)
-    {
-        iterator_pair range = equal_range(key);
-        erase(range.first, range.second);
-    }
-};
 
 struct CThingMapManager {
     void*                   __vftable;                  // +0x00
     CWorld*                 PWorld;                     // +0x04
     CThingMapInfoVector     ThingMaps;                  // +0x08
     CThingMapInfoPtrVector  ActiveThingMaps;            // +0x14
-    CLongSet                ActiveGameMaps;             // +0x20
+    std::set<long>          ActiveGameMaps;             // +0x20
     long                    NoThings;                   // +0x2c
     C2DExtentsI             Dimensions;                 // +0x30
+    void SetGameMapInactive(long game_map) { ActiveGameMaps.erase(game_map); }   // Ego_r / FableWin ?SetGameMapInactive@CThingMapManager@NThingMap@@IAEXJ@Z, expanded in line here
     void RemoveGameMap(long map);
 };
 
@@ -164,5 +136,5 @@ void CThingMapManager::RemoveGameMap(long map)
             }
         }
     }
-    ActiveGameMaps.erase(map);
+    SetGameMapInactive(map);
 }

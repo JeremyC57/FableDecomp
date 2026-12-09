@@ -1,23 +1,25 @@
-// CTCLook::IsTurningBody @ 0x0075dcf0
-// sub esp,8 ; lea eax,[esp+0xc]=&arg ; push eax ; lea edx,[esp+4]=&local ; push edx
-// add ecx,0xc0 ; call 0x512da0 (thiscall self=this+0xc0, caller-cleaned 2 stack args)
-// add esp,8 ; ret 4  -> 4-byte by-value arg, forwards helper(&local,&arg).
+// CTCCameraPointScriptedSpline::AddAnimIndexToAvailableAnimList(long anim_index) -- adds an animation index to the spline's ValidAnimList
+// Leaf: ?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0075DCF0, 30 bytes, `ret 4`.
+// Callee: set<long> tree insert_unique 0x00512DA0 on this+0xC0 (the pair<iterator,bool> result through a hidden pointer, discarded).
+// Identity (DEF69, PRIORITY nfb21 / D-DEF64-6): was the propagated label CTCLook::IsTurningBody (self ?IsTurningBody@CTCLook@@QAE_NUArg@@@Z, calling a
+//   made-up ?Compute@SubObj@@QAE_NPAULoc@@PAUArg@@@Z). Evidence: (1) +0xC0 is CTCCameraPointScriptedSpline::ValidAnimList, a set<long> (Ego_r.pdb
+//   layout; engine/CTCCameraPointScriptedSpline.h asserts the retail offset), and the neighbours 0x0075D8B0 IsCombatSplineValidForAnimAndThing and
+//   0x0075DDF0 UpdateSplines are the same class; (2) Ego_r.pdb 0x0076D630 and FableWin.pdb 0x025CAEB0 both carry
+//   ?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z, the class's only void(long) member (Ego_r order: just before RemoveAnimIndices / UpdateSplines).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_SET                      // STLport set insert(const value_type&)
+#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_ISCOMBATSPLINE
+#define FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_VALIDANIMLIST
+#define FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_ADDANIMINDEX
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CTCCameraPointScriptedSpline.h"
 
-struct Loc { int x; int y; };
-struct Arg { int v; };
-
-struct SubObj {
-    bool Compute(Loc* out, Arg* in);
-};
-
-class CTCLook { public:
-    char pad[0xc0];
-    SubObj sub;   // at +0xc0
-    bool IsTurningBody(Arg arg);
-};
-
-bool CTCLook::IsTurningBody(Arg arg)
+void CTCCameraPointScriptedSpline::AddAnimIndexToAvailableAnimList(long anim_index)
 {
-    Loc local;
-    return this->sub.Compute(&local, &arg);
+    ValidAnimList.insert(anim_index);
 }

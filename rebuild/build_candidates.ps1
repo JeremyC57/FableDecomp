@@ -1298,7 +1298,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00638180'
-        Module = 'CTCLook'
+        Module = 'NThingMap::CThingMapManager'
         Source = '00/63/CTCLook_IsTurningBody_00638180.cpp'
         TestSource = '00/63/CTCLook_IsTurningBody_00638180_test.cpp'
         PassPattern = 'CTCLook_00638180_TEST PASS'
@@ -62185,7 +62185,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075dcf0'
-        Module = 'CTCLook'
+        Module = 'CTCCameraPointScriptedSpline'
         Source = '00/75/CTCLook_IsTurningBody_0075dcf0.cpp'
         TestSource = '00/75/CTCLook_IsTurningBody_0075dcf0_test.cpp'
         PassPattern = 'BEHAVIOR_OK'

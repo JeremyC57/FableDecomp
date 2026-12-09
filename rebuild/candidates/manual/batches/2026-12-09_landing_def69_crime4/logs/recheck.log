@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00638180   RELOCATION_MATCH PASS   SetGameMapActive
+006381a0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+006381a0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+006381a0   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+006381a0   RELOCATION_MATCH PASS   AddGameMapWithArea
+00638340   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00638340   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00638340   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00638340   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00638340   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+00638340   RELOCATION_MATCH PASS   RemoveGameMap
+0075dcf0   RELOCATION_MATCH PASS   AddAnimIndexToAvailableAnimList
+
+WINS: 4
+  00638180 RELOCATION_MATCH NThingMap::CThingMapManager::?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z
+  006381a0 RELOCATION_MATCH CThingMapManager::?AddGameMapWithArea@CThingMapManager
+  00638340 RELOCATION_MATCH CThingMapManager::?RemoveGameMap@CThingMapManager
+  0075dcf0 RELOCATION_MATCH CTCCameraPointScriptedSpline::?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z

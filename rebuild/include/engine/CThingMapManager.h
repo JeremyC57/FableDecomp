@@ -45,6 +45,11 @@ protected:
     void GetThingLayerCellPositions(float radius,const C2DVector& pos,long layer,CMapCellPosInfoGroup& group) const;
     CThingMapCell& GetCell(const CThingMapInfo* info,long layer,const C2DCoordI& pos);
     void GetCellsForThingLayerCellPositions(CMapCellPosInfoGroup& group);
+#ifdef FABLE_RETAIL_CTHINGMAPMANAGER_SETGAMEMAPACTIVE
+    // Add-only opt-in (DEF69, row 0x00638180): Ego_r.pdb 0x00678AF0 / FableWin.pdb 0x02220B50
+    // ?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z (protected; `ActiveGameMaps.insert(game_map)`). Declaration only.
+    void SetGameMapActive(long game_map);                                // 0x00638180
+#endif
     void AddMapwhoNodeToCell(CThingMapCell& cell,CMapwhoNode& node) {
         CMapwhoNode* pfirst_node = cell.PFirstNode;
         node.PPrevious = 0;

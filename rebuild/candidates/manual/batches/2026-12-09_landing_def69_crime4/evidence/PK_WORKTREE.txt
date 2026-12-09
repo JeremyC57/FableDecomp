@@ -1,0 +1,35 @@
+relsym: 4 objects, 0 problems, 0 vftables unbound at the retail address
+00638180 new:       1 EQ       2 NOADDR  head: 
+  GAINED 00638180 ??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@1@@Z
+  GAINED 00638180 ??0?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@AB_N@Z
+  GAINED 00638180 ?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@2@ABJ@Z
+0075dcf0 new:       1 EQ       2 NOADDR  head: 
+  GAINED 0075dcf0 ??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@1@@Z
+  GAINED 0075dcf0 ??0?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@AB_N@Z
+  GAINED 0075dcf0 ?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@2@ABJ@Z
+006381a0 new:       2 EQ       1 NEQ       7 NOADDR  head:       1 EQ       1 NEQ       5 NOADDR 
+  GAINED 006381a0 ??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@1@@Z
+  GAINED 006381a0 ??0?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@AB_N@Z
+  GAINED 006381a0 ?SetGameMapActive@CThingMapManager@@QAEXJ@Z
+  GAINED 006381a0 ?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@2@ABJ@Z
+00638340 new:       9 EQ      30 NOADDR  head:       1 EQ      14 NOADDR 
+  GAINED 00638340 ??$_Destroy@J@std@@YAXPAJ@Z
+  GAINED 00638340 ??$__distance@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@0@0ABUinput_iterator_tag@0@@Z
+  GAINED 00638340 ??$distance@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@0@0@Z
+  GAINED 00638340 ??0?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@ABU01@@Z
+  GAINED 00638340 ??0?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z
+  GAINED 00638340 ??0?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@U12@@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@1@0@Z
+  GAINED 00638340 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  GAINED 00638340 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  GAINED 00638340 ??E?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE?AU01@H@Z
+  GAINED 00638340 ??E?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAEAAU01@XZ
+  GAINED 00638340 ??R?$_Identity@J@std@@QBEABJABJ@Z
+  GAINED 00638340 ??R?$less@J@std@@QBE_NABJ0@Z
+  GAINED 00638340 ?SetGameMapInactive@CThingMapManager@@QAEXJ@Z
+  GAINED 00638340 ?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z
+  GAINED 00638340 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+  GAINED 00638340 ?_M_root@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@IBEAAPAU?$_Rb_tree_node@J@2@XZ
+  GAINED 00638340 ?_S_key@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIABJPAU?$_Rb_tree_node@J@2@@Z
+  GAINED 00638340 ?_S_left@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAPAU?$_Rb_tree_node@J@2@PAU32@@Z
+  GAINED 00638340 ?_S_right@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAPAU?$_Rb_tree_node@J@2@PAU32@@Z
+  GAINED 00638340 ?_S_value@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAJPAU?$_Rb_tree_node@J@2@@Z

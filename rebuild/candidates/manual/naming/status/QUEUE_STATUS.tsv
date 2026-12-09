@@ -316,7 +316,7 @@ line	tag	address	correct_symbol	status	other_spellings
 318	528	00a39460	??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z	partial	??$copy@PBU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PBU10@0PAU10@@Z
 319	528	00a34b00	??$__introsort_loop@PAU?$pair@KVC3DHelperPoint@@@std@@U12@HV?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@00HV?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	partial	??$__introsort_loop@PAU?$pair@KVC3DHelperPoint@@@std@@U12@HV?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@ || ?IntrosortLoop_00a34b00@@YIXPAUSElement20@@00JUSCompare@@@Z
 320	528	00a34720	??$__final_insertion_sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	partial	?FinalInsertionSort_00a34720@@YIXPAUSElement20@@0USCompare@@@Z
-321	528	00a35150	??$sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	open	@callee@12
+321	528	00a35150	??$sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	partial	@callee@12
 322	528	00a351b0	??$sort@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	partial	?SortRecords@@YIXPAUCRecord38@@0UCRecordCompare@@@Z
 323	528	00a326d0	??1?$pair@KVC3DMeshVolume@@@std@@QAE@XZ	closed	
 324	528	00a35430	?resize@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEXIABU?$pair@KVC3DMeshVolume@@@2@@Z	partial	?resize@CMeshVolumeVector@@QAEXIABUSMeshVolumePair@@@Z
@@ -11314,3 +11314,4 @@ line	tag	address	correct_symbol	status	other_spellings
 14490	acctB_b13a1	008411d0	?HelperGetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@_N@Z	closed	
 14491	acctB_b13a1	00c6e8f0	?Process@CSalRenderDisable@@UAEXPBFAAY03PAH@Z	closed	
 14492	acctB_b13a1	00c6e8b0	?Mix@CSalRenderDisable@@CAXPBFIPBUFilterPan@@PAH@Z	no_binding	
+14493	acctB_b13b1	007c5080	?push_back@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	partial	?push_back@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@U?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
