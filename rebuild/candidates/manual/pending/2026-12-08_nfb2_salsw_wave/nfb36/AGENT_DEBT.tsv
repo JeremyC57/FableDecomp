@@ -1,0 +1,6 @@
+id	address	what	note
+D-NFB36-1	00c880a0 00c72e00 00c4e1b0 00c3c7a0	tests unchanged	the HEAD tests keep their standalone stand-in models (CAudioSource / CAudioSoundBuffer comments); not retyped
+D-NFB36-2	00c4dc40	stand-in binder spelling kept	0x00C4E1B0 still binds Create 0x00C4DC40 as ?Create@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z (row-local binder); SDK name ?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z; for the create unit (brief item 5)
+D-NFB36-3	00c56ec0 012b8ed4	not started	the 0x00C56EC0 respell (??0CWaveFormatExtensible@@QAE@KGG@Z -> SDK ??0CSalWaveFormatExtensible@@QAE@KGG@Z, binder 0x00C57140, its style descriptive line replaced) and the 0x012B8ED4 class cut (proposed CSalOutputOpenAL, style; RN-NFB35-3)
+D-NFB36-4	create unit (brief item 5)	not started	about 23 rows; also the 4 remaining ?g_AudioContext binders (F-NFB36-1) and the five ?GetProcAddress@CAudioContext binders (runs/a3d/evidence/CENSUS_GPA.txt)
+D-NFB36-5	tools	after2.sh overlay	after2.sh uses runs/<r>/HEADERS as FABLE_HDR_OVERLAY; for a header that includes siblings by bare name it must be given HOVX (sandbox include tree) -- done by hand in x/redo.sh for cso

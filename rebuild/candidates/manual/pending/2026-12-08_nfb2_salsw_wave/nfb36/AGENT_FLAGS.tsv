@@ -1,0 +1,3 @@
+id	address	flag	evidence	suggested
+F-NFB36-1	0143bdb0	the manifest labels 0x0143BDB0 g_AudioContext while landed rows bind ?g_OpenAL@@3VCSalOpenAL@@A and 4 rows still bind ?g_AudioContext@@3UCAudioContext@@A (00c56a40 00c3ec30 00c4d9b0 00c57460): two spellings at one address	runs/a3d/evidence/CENSUS_GPA.txt; WARN RELOC_NAME in every grade	the create unit respells the 4 binders; relabel 0x0143BDB0
+F-NFB36-2	00c572d0 00c5ed90 00c572f0	tools: an overlay of engine/CSalOutputKS.h alone does not compile (bare-name sibling includes); after2.sh with that overlay hung cl.exe until the allgates timeout	runs/cso/evidence/GATES.txt; x/redo.sh	after2.sh / grade: use the sandbox or a symlink include tree as overlay when a header includes siblings by bare name (GOTCHAS line)

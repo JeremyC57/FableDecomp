@@ -1,0 +1,3 @@
+id	question	default
+RN-NFB36-1	ob1: is /Ob1 on the three remaining CSalOutputDsReverb rows wanted when the leaves do not depend on it (unit fidelity only; follows RN-NFB35-6)?	land it with RN-NFB35-6; drop it if RN-NFB35-6 is rejected
+RN-NFB36-2	cso: the per-TU scaffolding opt-in FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY (as KSPIN_DTOR_DECL_ONLY) models a retail ~CSalOutput that was out of line where the SDK 2.10 header inlines it. Acceptable?	accept (same pattern as the landed KSPIN opt-in)

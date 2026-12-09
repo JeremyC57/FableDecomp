@@ -299,3 +299,18 @@ Finding worth a tool fix (F-NFB35-1): the landing pk stage compares copies by na
 Open: 0x00C880A0, the 0x00C4E1B0 class port, the 0x012B8ED4 class cut, leads `??1CSalOutput` = 0x00C56E60 and `??_GCSalOutput` likely
 0x00C572D0 (no table line yet), 0x00C56EC0's class is `CSalWaveFormatExtensible` in the SDK, the /Ob1 follow-up (D-NFB35-5), stand-in file
 names (D-NFB35-6). No successor started (one agent at a time, owner 2026-12-09); next brief `pending/2026-12-06_alloc_factories/BRIEF_NFB36.md`.
+
+## NFB36 (2026-12-09)
+
+Agent NFB36 (brief `pending/2026-12-06_alloc_factories/BRIEF_NFB36.md`, wt_BEH69) closed four runs; all four landed:
+a3d (0x00C880A0 -> `CSalOpenAL3DVoice::CalcParams`, SDK name; add-only opt-in `FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_SOURCE_FIRST` on
+engine/CSalOpenAL.h; the last `?GetProcAddress@CAudioContext` binding outside the create unit is gone), sld (0x00C4E1B0 ->
+`CSalOpenALBuffer::SetLocalDesc`, 0x00C4DE00 -> `MakeStereoBuffer`), cso (the CSalOutput destructor pair 0x00C56E60 / 0x00C572D0, add-only guard
+`FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY` on engine/CSalOutputKS.h, both nf404 T3 lines rewritten) and ob1 (/Ob1 on the unit's other
+three rows). Stage, notes and resume steps in `nfb36/` (`nfb36/stage/README.md`).
+Rulings (coordinator): RN-NFB36-1 accepted (ob1's /Ob1 follows RN-NFB35-6). RN-NFB36-2 accepted (cso's per-TU decl-only guard, the landed
+KSPIN_DTOR_DECL_ONLY pattern).
+Open: item 5, the OpenAL create / release / vftable unit (about 23 rows; A decides the CSalOpenAL layout from NFB33's SDK_SLOT_MEMBERS.tsv);
+D-NFB36-3 (0x00C56EC0 -> CSalWaveFormatExtensible, binder 0x00C57140; the 0x012B8ED4 class cut, CSalOutputOpenAL, style); F-NFB36-1
+(0x0143BDB0 carries two names: 4 rows still bind ?g_AudioContext, the rest g_OpenAL). Agent work paused by the owner after this run
+(2026-12-09); no successor started.

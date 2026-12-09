@@ -1,0 +1,5 @@
+run	address	from	to	why
+sld	00c4e1b0	split_unknown	agree_descriptive	self respelled to the SDK name ?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z; its caller 0x00C3C7A0 binds the same name (was ?Rebuild@CDeviceBuffer_00c3c7a0); DESCRIPTIVE_NAMES line one-source:gamecoda-sdk
+sld	00c4de00	split_unknown	agree_descriptive	its last other spelling ?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ (witness 0x00C4E1B0) becomes the landed self ?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ; new DESCRIPTIVE_NAMES line one-source:gamecoda-sdk
+cso	00c56e60	standin	agree_descriptive	self respelled ??1T@@QAE@XZ -> ??1CSalOutput@@UAE@XZ, bound by 0x00C572D0 (table add); DESCRIPTIVE_NAMES one-source:gamecoda-sdk
+cso	00c572d0	standin	agree_descriptive	self respelled (stand-in free function) -> ??_GCSalOutput@@UAEPAXI@Z; DESCRIPTIVE_NAMES slot-position
