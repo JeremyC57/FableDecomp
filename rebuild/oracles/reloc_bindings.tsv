@@ -5419,7 +5419,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??2IRenderer_00c3e640@@SAPAXI@Z	00c3c360	00c3e640
 ??0CGroupA_00c3ec80@@QAE@XZ	00c572f0	00c3ec80
 ??0CGroupB_00c3ec80@@QAE@XZ	00c56d30	00c3ec80
-?Allocate_00c3ec80@@YAPAXI@Z	00c3c360	00c3ec80
 ??0CGroupB_00c3ee10@@QAE@XZ	00c573e0	00c3ee10
 ?Allocate_00c3ee10@@YAPAXI@Z	00c3c360	00c3ee10
 ??0CLimiter@@QAE@XZ	00c59570	00c3efa0

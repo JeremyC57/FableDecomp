@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Allocate_00c3ec80@@YAPAXI@Z	00c3c360	00c3ec80	stand-in spelling of _CodaMalloc; its one binder (this row) now allocates through CCodaObjectBase::operator new (engine/CCodaObjectBase.h), which binds _CodaMalloc

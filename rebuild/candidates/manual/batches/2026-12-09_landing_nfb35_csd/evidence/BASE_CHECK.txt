@@ -1,0 +1,35 @@
+# NFB35 base check, run csd: worktree wt_BEH69 (main 005cac7000) v the main checkout's files (cmp, no git)
+same rebuild/include/engine/CSalPlatform.h
+same rebuild/include/engine/CSalOutputKS.h
+same rebuild/include/engine/CCodaObjectBase.h
+same rebuild/oracles/descriptive_names.tsv
+same rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv
+same rebuild/candidates/manual/UNMATCHED_ROWS.tsv
+DIFF rebuild/oracles/reloc_bindings.tsv
+< ?g_pfnEAXSet_0143bea0@@3P6AJPBXKKPAXK@ZA	0143bea0	00c71cf0
+< ?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00405a10
+DIFF rebuild/oracles/self_symbols.tsv
+< 005cc6c0	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	RELOCATION_MATCH	TransferOut
+> 005cc6c0	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z
+< 005d8185	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z	RELOCATION_MATCH	TransferOut
+> 005d8185	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@
+> 00c71820	?DisableReverb@CAudioContextEAX@@UAEXXZ	RELOCATION_MATCH	?DisableReverb@CAudioContextEAX@@UAEXXZ
+> 00c71cf0	??1CAudioContextEAX@@QAE@XZ	RELOCATION_MATCH	??1CAudioContextEAX@@QAE@XZ
+> 00755a30	?TransferOut@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@JJ@std@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersist
+DIFF rebuild/manifest/functions.tsv
+< 0062cbb0	CWorld::EATempWorldEventForWhateverYouWant	CWorld	unknown	undefined	0		0			discovered	function_partition							
+< 0062d190	CWorld::EAUseProjectileWeaponThirdPerson	CWorld	unknown	undefined	0		0			discovered	function_partition							
+< 00985a60	CAIStateGroup_OpinionReactionRoot::MarriageCommentUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
+< 00986830	CAIStateGroup_OpinionReactionRoot::BackAwayUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
+< 00d0fe80	NScript::CQ_BanditCampBossBattleScript::ProcessHostageCutscenes	NScript::CQ_BanditCampBossBattleScript	unknown	undefined	0		0			discovered	function_partition							
+< 00d109f0	NScript::CQ_BanditCampBossBattleScript::BanditKingMissionProcess	NScript::CQ_BanditCampBossBattleScript	unknown	undefined	0		0			discovered	function_partition							
+< 00d27d20	NScript::CQ_EndGameScript::DoTheCoolEffects	NScript::CQ_EndGameScript	unknown	undefined	0		0			discovered	function_partition							
+< 00d767f0	NScript::CQ_HangingTreeGoodScript::DoConversations	NScript::CQ_HangingTreeGoodScript	unknown	undefined	0		0			discovered	function_partition							
+< 00e200b0	NScript::CQR_EscortTraderScript::WatchForTraderDead	NScript::CQR_EscortTraderScript	unknown	undefined	0		0			discovered	function_partition							
+< 00e8d2d0	NScript::CV_GhostGrannyNecklaceScript::GhostGrannyHints	NScript::CV_GhostGrannyNecklaceScript	unknown	undefined	0		0			discovered	function_partition							
+< 00eea240	NScript::CExpression_FollowScript::FollowThread	NScript::CExpression_FollowScript	unknown	undefined	0		0			discovered	function_partition							
+same rebuild/src/compiled/00/c3/unattributed_CAnimationOwnerInitializeAnimationGroup00c3ec80_00c3ec80.cpp
+same rebuild/src/compiled/01/21/global_Unwind01215140_01215140.cpp
+same rebuild/src/compiled/01/21/global_Unwind0121514b_0121514b.cpp
+same rebuild/src/compiled/00/c3/CSalPlatform_CreateSw_00c3f9d0.cpp
+# reading: the differences are other landings in flight on main (run rvb of NFB34; DEF76 persist-traits rows; function_partition lines); none names a row, symbol or file of this run

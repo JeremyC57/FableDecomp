@@ -1,0 +1,6 @@
+         U ??0CGroupA_00c3ec80@@QAE@XZ
+         U ??0CGroupB_00c3ec80@@QAE@XZ
+         U _CodaFree
+         U _CodaMalloc
+         U ___CxxFrameHandler
+         U __except_list

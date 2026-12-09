@@ -1,0 +1,8 @@
+# leaf None  source_a=no  funclet row: leaf is a $L slice, source a unavailable
+NOADDR	NOADDR	-	-	pickany	5	-	?	?	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	c	pickany	5	5	?	?	??3CCodaObjectBase@@SAXPAX@Z
+EQ_AMBIG	EQ	00c3ec80	b,c	strong	388	388	?	?	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+EQ_AMBIG	NEQ	0121514b	c	strong	388	11	?	?	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+NOADDR	NOADDR	-	-	static	11	-	?	?	$L1698
+NOADDR	NOADDR	-	-	static	11	-	?	?	$L1699
+EQ	EQ	01215156	a2	static	10	-	?	?	__ehhandler$?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z

@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c3ec80   WARN RELOC_NAME: ??0CGroupB_00c3ec80@@QAE@XZ -> 00c56d30 labelled 'CVtable_012b8d98::CVtable_012b8d98'
+00c3ec80   WARN STANDIN_LEAF ?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z (catalog _global::CTCHeroStats_InitializeAnimationGroup; names another function)
+00c3ec80   RELOCATION_MATCH PASS   CTCHeroStats_InitializeAnimationGroup
+01215140   RELOCATION_MATCH PASS   Unwind@01215140
+0121514b   RELOCATION_MATCH PASS   Unwind@0121514b
+
+WINS: 3
+  00c3ec80 RELOCATION_MATCH _unattributed::?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+  01215140 RELOCATION_MATCH _global::Unwind@01215140
+  0121514b RELOCATION_MATCH _global::Unwind@0121514b
+EXIT 0

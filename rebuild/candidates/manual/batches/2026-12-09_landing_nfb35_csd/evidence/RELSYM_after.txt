@@ -1,0 +1,4 @@
+00c3ec80 NOOBJ
+01215140 NOOBJ
+0121514b NOOBJ
+relsym: 0 objects, 3 problems, 0 vftables unbound at the retail address

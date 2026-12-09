@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00c3ec80	ACCEPT	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	self respell (T3 rename2) + class port: `this` is engine/CSalPlatform.h (m_pOutputStream / m_pReverbOutputStream / m_pHw, CPLATFORMDESC pGuid / hWnd), allocation through CCodaObjectBase::operator new / delete; the two output classes stay named by address, now derived from CSalOutput; flags unchanged (/EHsc)
+01215140	ACCEPT	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	unwind funclet of 0x00C3EC80 (thin row: comment text; parent self)
+0121514b	ACCEPT	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	unwind funclet of 0x00C3EC80 (thin row: comment text; parent self)

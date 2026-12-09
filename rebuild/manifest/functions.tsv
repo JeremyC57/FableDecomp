@@ -46344,7 +46344,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3ec10	sub_00c3ec10	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c3ec20	CreateHardwareVoiceB	CCodaSystem	unknown	undefined	0		0			discovered	gapscan		chunk 900 split: vtable 0x012B5BC0 slot 5 (cell 0x012B5BD4)					
 00c3ec30	InitializeWithDefaults	CAnimationEnvironment	unknown	undefined	0		0	yes	accepted									
-00c3ec80	CTCHeroStats_InitializeAnimationGroup	_global	unknown	undefined	0		0	yes	accepted									
+00c3ec80	CreateSwDirectSound	CSalPlatform	unknown	undefined	0		0	yes	accepted									
 00c3ee10	CreateNavigationLayerAction	CTCHeroStats::CTCHeroStats	unknown	undefined	0		0	yes	accepted									
 00c3efa0	CLimitedMixBuffer	CLimitedMixBuffer	__thiscall	void	1	CArenaRoundDef *	1	yes	accepted									
 00c3f000	Reset	CLimitedMixBuffer	unknown	undefined	0		0			discovered	gapscan							

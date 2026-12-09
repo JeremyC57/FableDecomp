@@ -1,0 +1,25 @@
+Base: wt_BEH69 = main 005cac7000; no stack. No header changes (engine/CSalPlatform.h, engine/CSalOutputKS.h, engine/CCodaObjectBase.h used as they are).
+base check (BASE_CHECK.txt): the three row sources, the caller 0x00C3F9D0, the three headers, descriptive_names.tsv, T3_PORT_QUEUE.tsv, UNMATCHED_ROWS.tsv byte-equal to main; main's tables moved by landings in flight (rvb, DEF76), nothing of this run
+ownership (OWNERSHIP.txt; worktree and main; UNMATCHED / B pool / batches *acctB* *hand3c* *landB*): 00c3ec80 only T3 rename2 (the line this run resolves); 01215140, 0121514b, caller 00c3f9d0 clean
+name search: CreateSwDirectSound is in no PDB name set (egor / fablewin / egod), not in the FSE manifest, not in the retail strings, not in the SDK Release or Debug objects (SalPlatform.obj has CreateSw / CreateSwVoices / CreateHw only): descriptive, DESCRIPTIVE_NAMES line (style)
+bindings before (BINDINGS_before.txt): the row is the target of ?CreateSwDirectSound@CSalPlatform (witness 0x00C3F9D0) and the one witness of three stand-in lines (two constructors, kept; ?Allocate_00c3ec80, deleted)
+qc (QC.txt; VC7.1 compile v oracle bytes, relocation fields masked): SAME (388 bytes, 12 relocations). NEW_OBJECT_UNDEFINED.txt: the new object's undefined externals (no ?Free_00c3ec80 / ?Allocate_00c3ec80)
+grade HEAD ns: RELOCATION_MATCH PASS x3; HEAD strict: 00c3ec80 LEAF_MISMATCH (the HEAD row has no full Leaf line; known), funclets PASS; EXIT 0
+grade new ns / strict: RELOCATION_MATCH PASS x3, EXIT 0. WARN STANDIN_LEAF (the payload still carries the catalog label CTCHeroStats_InitializeAnimationGroup; relabel.tsv renames it), WARN RELOC_NAME on the kept ??0CGroupB_00c3ec80 (manifest label of 0x00C56D30)
+after sandbox (AFTER.txt; rows at their landed paths, after tables): RELOCATION_MATCH PASS x3 ns and strict, EXIT 0; the two funclet rows compile the new parent there
+pk (PK_MAIN_RUN.txt, pk_new_*.tsv): no NEQ; ??3CCodaObjectBase@@SAXPAX@Z EQ at 0x00C33100 (the address the row-local Free_00c3ec80 named); NOADDR for ??2CCodaObjectBase (expanded in line in retail), the $L labels and the ehhandler. The NOREAD line on the funclet objects is the HEAD parent's ??3CGroupA_00c3ec80 (those objects are built from the worktree parent in the non-sandbox pass)
+relsym (RELSYM.txt, new objects of the non-sandbox pass): 2 problems, both the undefined ?Free_00c3ec80@@YAXPAX@Z of the HEAD parent inside the two funclet objects (present at HEAD; gone with the new parent: NEW_OBJECT_UNDEFINED.txt). RELSYM_after.txt is empty of objects (the after work dir was already deleted): not rerun
+witness (sandbox; WITNESS_summary.txt, PAIRS.tsv): reproduced 2 of 2 table lines (the two constructor stand-ins); nothing derived; the deleted ?Allocate_00c3ec80 line has no binder left
+purity: genuine / genuine x3. passchk: tests unchanged (HEAD tests)
+land_check pre: stops only at the open claim. rest without release (land_check_rest_noREL.txt): the T3 rename2 hold on 00c3ec80; rest with REL=rename2 (land_check_rest.txt; the coordinator's --release-t3, backed by T3_PULL.tsv): PASS after the claim check
+tracker sim (TRACKER_MOVES.txt): 00c3ec80 split_unknown -> agree_descriptive; 01215140, 0121514b standin -> agree_std (= EXPECTED_MOVES.tsv)
+
+== Second hand-back (2026-12-09, after the landing stopped at pk_all --leaf: 7 findings) ==
+pk (landing form)   tools/pkland.py csd <after root>: FAIL, the landing's 7 findings reproduced character for character (PKLAND.txt).
+                    NOT fixable by a row change (by-name comparison on a renamed EH parent); judged with evidence in PK_LANDING_FINDINGS.md:
+                    __ehhandler$<new self> = HEAD's handler under the new name, EQ with retail 0x01215156 (pk --funclet a2, pk --addrs o,
+                    ehcmp sha1 equal in 6 objects); ??3CCodaObjectBase@@SAXPAX@Z = EQ at 0x00C33100 (pk --addrs / --funclet; symeq sha1
+                    equal in 3 objects); 0x5F5F3100 line is in HEAD's pk for the stand-in name too. Precedent: 2026-12-02_landing_wfm4_eax.
+                    This gate needs the coordinator's waiver; it is not waived by me.
+correction          the first hand-back's "pk no NEQ" read non-sandbox objects (funclet rows built on HEAD's parent) and had no gained-copy rule.
+rows                unchanged since the first hand-back (rows/, tables, EXPECTED_MOVES identical).

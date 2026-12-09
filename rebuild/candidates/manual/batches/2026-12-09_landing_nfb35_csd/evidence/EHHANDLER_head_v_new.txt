@@ -1,0 +1,6 @@
+b05dddcbce6d new  00c3ec80.obj movl	$0x0, %eax | IMAGE_REL_I386_DIR32	$T | jmp	0x20 <<EH>+0xa> | IMAGE_REL_I386_REL32	___CxxFrameHandler
+b05dddcbce6d HEAD 00c3ec80.obj movl	$0x0, %eax | IMAGE_REL_I386_DIR32	$T | jmp	0x20 <<EH>+0xa> | IMAGE_REL_I386_REL32	___CxxFrameHandler
+b05dddcbce6d new  01215140.obj movl	$0x0, %eax | IMAGE_REL_I386_DIR32	$T | jmp	0x20 <<EH>+0xa> | IMAGE_REL_I386_REL32	___CxxFrameHandler
+b05dddcbce6d HEAD 01215140.obj movl	$0x0, %eax | IMAGE_REL_I386_DIR32	$T | jmp	0x20 <<EH>+0xa> | IMAGE_REL_I386_REL32	___CxxFrameHandler
+b05dddcbce6d new  0121514b.obj movl	$0x0, %eax | IMAGE_REL_I386_DIR32	$T | jmp	0x20 <<EH>+0xa> | IMAGE_REL_I386_REL32	___CxxFrameHandler
+b05dddcbce6d HEAD 0121514b.obj movl	$0x0, %eax | IMAGE_REL_I386_DIR32	$T | jmp	0x20 <<EH>+0xa> | IMAGE_REL_I386_REL32	___CxxFrameHandler

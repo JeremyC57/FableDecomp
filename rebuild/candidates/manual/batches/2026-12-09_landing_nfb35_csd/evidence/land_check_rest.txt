@@ -1,0 +1,6 @@
+NOTE 00c3ec80 T3 rename2 (released by this run: --release-t3)
+OK   holds(rows): no T3 line, live lock or open claim names any of the 3 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (3)
+OK   stale: orig/ equals HEAD (6 files); head/payload.json equals a fresh payload for all 3 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 3 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)

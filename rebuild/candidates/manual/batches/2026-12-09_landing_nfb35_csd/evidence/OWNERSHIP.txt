@@ -1,0 +1,10 @@
+# root /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_BEH69
+00c3ec80: T3col23[rename2 ]
+01215140: clean
+0121514b: clean
+00c3f9d0: clean
+# root /home/user/FableDecomp
+00c3ec80: T3col23[rename2 ]
+01215140: clean
+0121514b: clean
+00c3f9d0: clean

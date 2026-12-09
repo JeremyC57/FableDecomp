@@ -1,0 +1,10 @@
+addr       parity           behav  name
+  WARN leaf 'CTCHeroStats_InitializeAnimationGroup' matches no symbol in 00c3ec80.obj; graded the largest function
+00c3ec80   LEAF_MISMATCH(?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBU) PASS   CTCHeroStats_InitializeAnimationGroup
+01215140   RELOCATION_MATCH PASS   Unwind@01215140
+0121514b   RELOCATION_MATCH PASS   Unwind@0121514b
+
+WINS: 2
+  01215140 RELOCATION_MATCH _global::Unwind@01215140
+  0121514b RELOCATION_MATCH _global::Unwind@0121514b
+EXIT 0

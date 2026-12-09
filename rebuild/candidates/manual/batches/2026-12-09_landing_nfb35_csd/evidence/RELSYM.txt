@@ -1,0 +1,3 @@
+01215140 UNDEF not in PDB sets / bindings: ?Free_00c3ec80@@YAXPAX@Z
+0121514b UNDEF not in PDB sets / bindings: ?Free_00c3ec80@@YAXPAX@Z
+relsym: 3 objects, 2 problems, 0 vftables unbound at the retail address

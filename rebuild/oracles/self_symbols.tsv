@@ -23843,7 +23843,7 @@ address	symbol	status	leaf_given
 00c3eba0	?HasPhysicsMesh@@YI_NPAUS@@@Z	MATCH	HasPhysicsMesh
 00c3ebb0	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ	RELOCATION_MATCH	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ
 00c3ec30	?InitializeWithDefaults@CAnimationEnvironment@@QAE_NJJ@Z	RELOCATION_MATCH	InitializeWithDefaults
-00c3ec80	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	RELOCATION_MATCH	CTCHeroStats_InitializeAnimationGroup
+00c3ec80	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	RELOCATION_MATCH	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
 00c3ee10	?CreateNavigationLayer@CAnimationOwner_00c3ee10@@QAE_NPBUSGroupDesc_00c3ee10@@@Z	RELOCATION_MATCH	CreateNavigationLayerAction
 00c3f110	?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z	RELOCATION_MATCH	SetRenderScale
 00c3f280	?GetFallbackSpeakerMode@CAudioOutput_00c3f280@@QAEJJ@Z	RELOCATION_MATCH	?GetFallbackSpeakerMode@CAudioOutput_00c3f280@@
@@ -27070,8 +27070,8 @@ address	symbol	status	leaf_given
 012150e9	??1CAudioPlatform@@UAE@XZ	RELOCATION_MATCH	Unwind@012150e9
 01215100	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	RELOCATION_MATCH	Unwind@01215100
 01215120	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ	RELOCATION_MATCH	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ
-01215140	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	RELOCATION_MATCH	Unwind@01215140
-0121514b	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	RELOCATION_MATCH	Unwind@0121514b
+01215140	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	RELOCATION_MATCH	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+0121514b	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	RELOCATION_MATCH	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
 01215160	?CreateNavigationLayer@CAnimationOwner_00c3ee10@@QAE_NPBUSGroupDesc_00c3ee10@@@Z	RELOCATION_MATCH	Unwind@01215160
 0121516b	?CreateNavigationLayer@CAnimationOwner_00c3ee10@@QAE_NPBUSGroupDesc_00c3ee10@@@Z	RELOCATION_MATCH	Unwind@0121516b
 01215180	??0CLimitedMixBuffer@@QAE@XZ	RELOCATION_MATCH	Unwind@01215180

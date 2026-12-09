@@ -197228,7 +197228,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3ec80'
-        Module = '_unattributed'
+        Module = 'CSalPlatform'
         Source = '00/c3/unattributed_CAnimationOwnerInitializeAnimationGroup00c3ec80_00c3ec80.cpp'
         TestSource = '00/c3/unattributed_CAnimationOwnerInitializeAnimationGroup00c3ec80_00c3ec80_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

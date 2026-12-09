@@ -1,0 +1,15 @@
+# symeq.py '??3CCodaObjectBase@@SAXPAX@Z' on the three new (after-sandbox) objects
+8368ab37ecb6 insns=1 00c3ec80.obj
+8368ab37ecb6 insns=1 01215140.obj
+8368ab37ecb6 insns=1 0121514b.obj
+# llvm-objdump -d -r of the copy (01215140.obj)
+00000000 <??3CCodaObjectBase@@SAXPAX@Z>:
+       0:      	jmp	0x5 <??3CCodaObjectBase@@SAXPAX@Z+0x5>
+			00000001:  IMAGE_REL_I386_REL32	_CodaFree
+# HEAD's objects: the same 5-byte copy under the stand-in class name
+65753fb5607f insns=1 00c3ec80.obj
+65753fb5607f insns=1 01215140.obj
+65753fb5607f insns=1 0121514b.obj
+00000000 <??3CGroupA_00c3ec80@@SAXPAX@Z>:
+       0:      	jmp	0x5 <??3CGroupA_00c3ec80@@SAXPAX@Z+0x5>
+			00000001:  IMAGE_REL_I386_REL32	?Free_00c3ec80@@YAXPAX@Z

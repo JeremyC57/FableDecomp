@@ -1,0 +1,12 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c3ec80	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ec80	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ec80	29	DISP32	_CodaMalloc	00c3c360	other_witness	self	c	split_unknown	_CodaMalloc	leaf	-
+00c3ec80	53	DISP32	??0CGroupA_00c3ec80@@QAE@XZ	00c572f0	same_witness	self	func	standin	??0CGroupA_00c3ec80@@QAE@XZ	leaf	-
+00c3ec80	90	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ec80	159	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ec80	184	DISP32	_CodaMalloc	00c3c360	other_witness	self	c	split_unknown	_CodaMalloc	leaf	-
+00c3ec80	210	DISP32	??0CGroupB_00c3ec80@@QAE@XZ	00c56d30	same_witness	other_spelling	func	split_fixable	??0C3DAnimationUtil@@QAE@XZ	leaf	-
+00c3ec80	270	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ec80	356	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ec80	378	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-

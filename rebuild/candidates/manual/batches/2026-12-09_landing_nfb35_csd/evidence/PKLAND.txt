@@ -1,0 +1,17 @@
+note 00c3ec80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+note 00c3ec80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1697
+note 00c3ec80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1698
+note 01215140: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+note 01215140: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1698
+note 01215140: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1699
+note 0121514b: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+note 0121514b: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1698
+note 0121514b: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1699
+FAIL pk_all --leaf: 7 finding(s)
+      00c3ec80: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+      01215140: gained copy, not EQ, at a table address (NF532-4): NOREAD	ADDR_CONFLICT(EQ)	00c33100	c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+      01215140: gained copy, not EQ, at a table address (NF532-4): NOREAD	NOREAD	5f5f3100	a	pickany	5	-	n	n	??3CCodaObjectBase@@SAXPAX@Z
+      01215140: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+      0121514b: gained copy, not EQ, at a table address (NF532-4): NOREAD	ADDR_CONFLICT(EQ)	00c33100	c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+      0121514b: gained copy, not EQ, at a table address (NF532-4): NOREAD	NOREAD	5f5f3100	a	pickany	5	-	n	n	??3CCodaObjectBase@@SAXPAX@Z
+      0121514b: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z

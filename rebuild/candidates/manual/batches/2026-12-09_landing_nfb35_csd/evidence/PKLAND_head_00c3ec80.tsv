@@ -1,0 +1,8 @@
+# leaf ?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CGroupA_00c3ec80@@SAPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??3CGroupA_00c3ec80@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CGroupB_00c3ec80@@SAPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??3CGroupB_00c3ec80@@SAXPAX@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L420
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L421
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z

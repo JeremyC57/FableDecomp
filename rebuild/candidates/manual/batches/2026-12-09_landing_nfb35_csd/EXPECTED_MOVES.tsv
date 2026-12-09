@@ -1,0 +1,4 @@
+address	from	to	why
+00c3ec80	split_unknown	agree_descriptive	self respelled to the spelling the caller 0x00C3F9D0 binds (one spelling for the address) + DESCRIPTIVE_NAMES line (style)
+01215140	standin	agree_std	unwind funclet: self follows the parent respell
+0121514b	standin	agree_std	unwind funclet: self follows the parent respell

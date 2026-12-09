@@ -1,0 +1,4 @@
+??0CGroupA_00c3ec80@@QAE@XZ	00c572f0	00c3ec80
+??0CGroupB_00c3ec80@@QAE@XZ	00c56d30	00c3ec80
+?Allocate_00c3ec80@@YAPAXI@Z	00c3c360	00c3ec80
+?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	00c3ec80	00c3f9d0
