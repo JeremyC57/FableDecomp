@@ -1,0 +1,38 @@
+# ppid: the 35 landed sources / tests that (transitively) include engine/CTCHeroOnlineScoreboard.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/55/CTCHeroOnlineScoreboardCActivity_GetScoreAsString_0055e6b0.cpp
+same rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ActivityEnumToCharString_0055e7c0.cpp
+same rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_GetCachedImage_0055fc90.cpp
+same rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp
+same rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_UpdateScoreForActivity_0055f3b0.cpp
+same rebuild/src/compiled/00/55/global_CryptoMatic_0055e2c0.cpp
+same rebuild/src/compiled/00/55/global_DecipherMorsel_0055e180.cpp
+same rebuild/src/compiled/00/55/global_EncipherMorsel_0055e040.cpp
+same rebuild/src/compiled/00/56/CPersistContext_TransferVector_00569f20.cpp
+same rebuild/src/compiled/00/56/CRetailTreelongkey_find_00566f50.cpp
+same rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_Close_00562e70.cpp
+same rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DisplayScoreboardGUI_00563920.cpp
+same rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadScoreboardForSelectedClan_00563480.cpp
+same rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_GetClassTypeName_0056a640.cpp
+same rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0.cpp
+same rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp
+same rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_ShowScoreboard_00563130.cpp
+same rebuild/src/compiled/00/56/global_Explode_00560920.cpp
+same rebuild/src/compiled/00/56/stdRbtree_Minsert_00567af0.cpp
+same rebuild/src/compiled/00/56/stdRbtree_find_00566fe0.cpp
+same rebuild/src/compiled/00/56/stdmap_operator_005692b0.cpp
+same rebuild/src/compiled/00/56/stdmaplongCCountedPointerCTexture_operator_005698a0.cpp
+same rebuild/src/compiled/00/58/CTCInventory_ClosePCInventory_00587847.cpp
+same rebuild/src/compiled/00/58/CTCInventory_ClosePCScoreboard_00584af6.cpp
+same rebuild/src/compiled/00/58/CTCInventory_DeleteMenuComponents_00587a41.cpp
+same rebuild/src/compiled/00/65/CTCVillage_ReportCrime_0065cb6b.cpp
+same rebuild/src/compiled/00/6a/CThingPlayerCreature_OnCollisionWithObject_006aca30.cpp
+same rebuild/src/compiled/00/6d/CTCWife_FrameUpdate_006d1e30.cpp
+same rebuild/src/compiled/00/7b/CTCGuard_FrameUpdate_007b3120.cpp
+same rebuild/src/compiled/00/7c/CTCHeroReceiveItems_GlobalUpdate_007cacb0.cpp
+same rebuild/src/compiled/00/7e/CTCDecapitation_Decapitate_007ef710.cpp
+same rebuild/src/compiled/00/92/CAIStateGroupMinionReactToPlayerInteraction_UpdateWaitingForConfirmation_0092ee10.cpp
+same rebuild/src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
+same rebuild/tests/00/56/stdmaplongCCountedPointerCTexture_operator_005698a0_test.cpp
+same rebuild/tests/00/65/CTCVillage_ReportCrime_0065cb6b_test.cpp
+control DIFF 0055e850.cpp
+control DIFF 0055ea80.cpp

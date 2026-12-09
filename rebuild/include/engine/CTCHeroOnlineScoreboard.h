@@ -146,6 +146,13 @@ private:
 #endif
     CCharString ActivityEnumToCharString(const EOnlineScoreboardActivity& activity);   // 0x0055E7C0
     CCountedPointer<CTexture> GetCachedImage(const CWideString& folder, long id);     // 0x0055FC90
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CACHEDLOGOS
+    // DEF72 opt-in (2026-12-09, run sbclan; rows 0x0055E850 / 0x0055EA80): Ego_r.pdb + FableWin.pdb (private)
+    // ?GetCachedClanLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ / ?GetCachedMemberLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ.
+    // Declarations only: no layout change.
+    CCharString GetCachedClanLogosAsString();                       // 0x0055E850
+    CCharString GetCachedMemberLogosAsString();                     // 0x0055EA80
+#endif
     void DisplayScoreboardGUI();
 #endif
 };

@@ -1,0 +1,35 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+0055e850 new:       4 EQ      12 NOADDR  head:       2 NOADDR 
+  GAINED 0055e850 ??0?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+  GAINED 0055e850 ??0?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+  GAINED 0055e850 ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+  GAINED 0055e850 ??9_List_iterator_base@std@@QBE_NABU01@@Z
+  GAINED 0055e850 ??C?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBEPAVCClanInfo@CTCHeroOnlineScoreboard@@XZ
+  GAINED 0055e850 ??D?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBEAAVCClanInfo@CTCHeroOnlineScoreboard@@XZ
+  GAINED 0055e850 ??E?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAEAAU01@XZ
+  GAINED 0055e850 ??E?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAEAAU01@XZ
+  GAINED 0055e850 ?GetLength@?$CBasicString@D@@QBEKXZ
+  GAINED 0055e850 ?GetLength@CCharString@@QBEJXZ
+  GAINED 0055e850 ?_M_incr@_List_iterator_base@std@@QAEXXZ
+  GAINED 0055e850 ?begin@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+  GAINED 0055e850 ?begin@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+  GAINED 0055e850 ?end@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+  GAINED 0055e850 ?end@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+  GAINED 0055e850 ?size@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBEIXZ
+0055ea80 new:       4 EQ      12 NOADDR  head:       2 NOADDR 
+  GAINED 0055ea80 ??0?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+  GAINED 0055ea80 ??0?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+  GAINED 0055ea80 ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+  GAINED 0055ea80 ??9_List_iterator_base@std@@QBE_NABU01@@Z
+  GAINED 0055ea80 ??C?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBEPAVCClanMember@CTCHeroOnlineScoreboard@@XZ
+  GAINED 0055ea80 ??D?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBEAAVCClanMember@CTCHeroOnlineScoreboard@@XZ
+  GAINED 0055ea80 ??E?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEAAU01@XZ
+  GAINED 0055ea80 ??E?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEAAU01@XZ
+  GAINED 0055ea80 ?GetLength@?$CBasicString@D@@QBEKXZ
+  GAINED 0055ea80 ?GetLength@CCharString@@QBEJXZ
+  GAINED 0055ea80 ?_M_incr@_List_iterator_base@std@@QAEXXZ
+  GAINED 0055ea80 ?begin@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+  GAINED 0055ea80 ?begin@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+  GAINED 0055ea80 ?end@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+  GAINED 0055ea80 ?end@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+  GAINED 0055ea80 ?size@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBEIXZ

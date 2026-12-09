@@ -1,0 +1,12 @@
+addr       parity           behav  name
+0055e850   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+0055e850   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0055e850   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0055e850   HEADER_POLICY    -      GetCachedClanLogosAsString
+0055ea80   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+0055ea80   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0055ea80   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0055ea80   HEADER_POLICY    -      GetCachedMemberLogosAsString
+
+WINS: 0
+EXIT 0

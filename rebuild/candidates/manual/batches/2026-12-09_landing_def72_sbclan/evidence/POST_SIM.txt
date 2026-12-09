@@ -1,0 +1,28 @@
+# land_check post pk checks simulated on run sbclan's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0055e850 leaf-line OK
+0055e850 note gained NOADDR reach n ?GetLength@?$CBasicString@D@@QBEKXZ
+0055e850 note gained NOADDR reach n ??E?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAEAAU01@XZ
+0055e850 note gained NOADDR reach n ??0?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+0055e850 note gained NOADDR reach n ??D?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBEAAVCClanInfo@CTCHeroOnlineScoreboard@@XZ
+0055e850 note gained NOADDR reach n ??E?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAEAAU01@XZ
+0055e850 note gained NOADDR reach n ??0?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+0055e850 note gained NOADDR reach n ?begin@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+0055e850 note gained NOADDR reach n ?end@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+0055e850 note gained NOADDR reach n ??C?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBEPAVCClanInfo@CTCHeroOnlineScoreboard@@XZ
+0055e850 note gained NOADDR reach n ?begin@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+0055e850 note gained NOADDR reach n ?end@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+0055e850 note gained NOADDR reach n ?size@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QBEIXZ
+0055ea80 leaf-line OK
+0055ea80 note gained NOADDR reach n ?GetLength@?$CBasicString@D@@QBEKXZ
+0055ea80 note gained NOADDR reach n ??E?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEAAU01@XZ
+0055ea80 note gained NOADDR reach n ??0?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+0055ea80 note gained NOADDR reach n ??D?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBEAAVCClanMember@CTCHeroOnlineScoreboard@@XZ
+0055ea80 note gained NOADDR reach n ??E?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEAAU01@XZ
+0055ea80 note gained NOADDR reach n ??0?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+0055ea80 note gained NOADDR reach n ?begin@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+0055ea80 note gained NOADDR reach n ?end@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+0055ea80 note gained NOADDR reach n ??C?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBEPAVCClanMember@CTCHeroOnlineScoreboard@@XZ
+0055ea80 note gained NOADDR reach n ?begin@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+0055ea80 note gained NOADDR reach n ?end@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBE?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Const_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@2@XZ
+0055ea80 note gained NOADDR reach n ?size@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QBEIXZ
+holds: 0

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0055e850   RELOCATION_MATCH PASS   GetCachedClanLogosAsString
+0055ea80   RELOCATION_MATCH PASS   GetCachedMemberLogosAsString
+
+WINS: 2
+  0055e850 RELOCATION_MATCH CTCHeroOnlineScoreboard::?GetCachedClanLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ
+  0055ea80 RELOCATION_MATCH CTCHeroOnlineScoreboard::?GetCachedMemberLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ
+EXIT 0
