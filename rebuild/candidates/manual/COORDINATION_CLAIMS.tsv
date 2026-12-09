@@ -2292,3 +2292,4 @@ date	account	item	kind	status	note
 2026-12-09	B	0x0074A4E0	author	done	B13B: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13b2)
 2026-12-09	B	0x009C8C00	author	done	B13B: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13b2)
 2026-12-09	B	0x00671600 / 0x0070E2A0 / 0x00698170	author	released	B13B run 2: two escalated, one blocked; agents stopped by the owner (UNMATCHED status has the state)
+2026-12-09	A	DEF70b run tmap (NThingMap CThingMapManager game-map unit: three self respells, the CThingMap ctor and a __find instance, two binder ports)	naming	done	landing batches/2026-12-09_landing_def70_tmap
