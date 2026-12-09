@@ -2321,3 +2321,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB29a runs stop spc pq (CSalOpenALVoice Stop, SetPlayCursor, PlayQueue)	naming	done	landing batches/2026-12-09_landing_nfb29_{stop,spc,pq}
 2026-12-09	A	NFB29b runs create release update (CSalOpenALVoice Create, Release, Update)	naming	done	landing batches/2026-12-09_landing_nfb29_{create,release,update}
 2026-12-09	A	DEF72b run lhmod (LHHttp2 Close and scoreboard AbortWithMessage ported onto shared headers)	naming	done	landing batches/2026-12-09_landing_def72_lhmod
+2026-12-09	A	DEF72c runs ccatm ccgst ccsim (three CCountedPointer DeleteData selves with their Reset rows, and the CScriptInfoManager destructor)	naming	done	landing batches/2026-12-09_landing_def72_{ccatm,ccgst,ccsim}
