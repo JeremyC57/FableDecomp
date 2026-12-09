@@ -1,0 +1,2 @@
+question	rows blocked	state
+R-NFB21-1: ~CSoundEventSet (0x00C22520) is QAE / non-polymorphic; the CSoundEventSet.h opt-in must be an alternate non-polymorphic body (beyond R-NFB20-2 (b)'s 'declarations')	00c13470 00c11d00 (run sndown)	ACCEPTED by main 2026-12-09 (list sub-object modelled as a member)

@@ -1,0 +1,2 @@
+id	address	debt
+D-NFB21-1	00c22520 (libpk/CSoundEventSet.h)	R-NFB21-1: the default branch of libpk/CSoundEventSet.h models the 0x012B3EC8 list as the BASE of CSoundEventSet, which is wrong (retail: a member at +0, non-polymorphic set); flipping the default is a later non-add-only change

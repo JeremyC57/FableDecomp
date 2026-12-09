@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+01224be0	ACCEPT	_$E1	_$E1	R-NFB2-2 static definer: the source is the SDK definitions `CSalSwBuffer CSalSwBaseVoice::m_FormatBuffer; ... ::m_ProcessBuffer;` (was a row-local CStatic_00c5d0a0 global); _$E1 = m_FormatBuffer's initializer (SDK SalSwBaseVoice.obj numbering); RELOCATION_MATCH PASS non-strict and strict (strict was LEAF_MISMATCH)
+0122ae40	ACCEPT	?GlobalMethodTailThunk_0122ae40@@YIXXZ	_$E2	m_FormatBuffer's atexit destructor thunk (mov ecx,&m_FormatBuffer ; jmp ??1CSalSwBuffer 0x00C3E4C0), the same source; RELOCATION_MATCH PASS non-strict and strict
+01224c00	ACCEPT	_$E1	_$E4	m_ProcessBuffer's initializer, the same source; RELOCATION_MATCH PASS non-strict and strict (strict was LEAF_MISMATCH)
+0122ae50	ACCEPT	?GlobalMethodTailThunk_0122ae50@@YIXXZ	_$E5	m_ProcessBuffer's atexit destructor thunk, the same source; RELOCATION_MATCH PASS non-strict and strict

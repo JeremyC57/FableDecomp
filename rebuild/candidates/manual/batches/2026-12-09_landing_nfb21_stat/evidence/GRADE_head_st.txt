@@ -1,0 +1,14 @@
+addr       parity           behav  name
+  WARN leaf 'g_CStatic_00c5d0a0_0143bf88' matches no symbol in 01224be0.obj; graded the largest function
+01224be0   LEAF_MISMATCH(_$E1) PASS   g_CStatic_00c5d0a0_0143bf88
+0122ae40   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae40@@YIXXZ (catalog _global::Static_CBase_on_0143bf88_0122ae40; address-only name)
+0122ae40   RELOCATION_MATCH PASS   Static_CBase_on_0143bf88_0122ae40
+  WARN leaf 'g_CStatic_00c5d0a0_0143bf68' matches no symbol in 01224c00.obj; graded the largest function
+01224c00   LEAF_MISMATCH(_$E1) PASS   g_CStatic_00c5d0a0_0143bf68
+0122ae50   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae50@@YIXXZ (catalog _global::Static_CBase_on_0143bf68_0122ae50; address-only name)
+0122ae50   RELOCATION_MATCH PASS   Static_CBase_on_0143bf68_0122ae50
+
+WINS: 2
+  0122ae40 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae40@@YIXXZ
+  0122ae50 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae50@@YIXXZ
+EXIT 0

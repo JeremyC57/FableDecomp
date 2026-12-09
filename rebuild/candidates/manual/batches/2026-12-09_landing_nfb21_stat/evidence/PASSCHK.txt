@@ -1,0 +1,4 @@
+01224be0 test unchanged (HEAD test), catalog '01224be0_TEST PASS'
+0122ae40 test unchanged (HEAD test), catalog 'AUTO_TINY_0122ae40_TEST PASS'
+01224c00 test unchanged (HEAD test), catalog '01224c00_TEST PASS'
+0122ae50 test unchanged (HEAD test), catalog 'AUTO_TINY_0122ae50_TEST PASS'

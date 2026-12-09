@@ -1,0 +1,25 @@
+# E8/E9 rel32 and absolute references in retail Fable.exe (tools/refs.py)
+01224beb imm .text 0122ae40  ctx a3ff68
+00c5a2c7 imm .text 0143bf68  ctx 0000b9
+00c5afa4 imm .text 0143bf68  ctx 0c51b9
+00c5b22c imm .text 0143bf68  ctx 4301b9
+00c5b6b9 imm .text 0143bf68  ctx 430168
+00c5b7a2 imm .text 0143bf68  ctx 2051b9
+00c5bb39 imm .text 0143bf68  ctx 0057b9
+00c5bbb2 imm .text 0143bf68  ctx 84c0bb
+01224c01 imm .text 0143bf68  ctx ccccb9
+0122ae51 imm .text 0143bf68  ctx ccccb9
+00c5a2ab imm .text 0143bf88  ctx 33c0b9
+00c5a685 imm .text 0143bf88  ctx 5e53b9
+00c5b210 imm .text 0143bf88  ctx 4301b9
+00c5b60d imm .text 0143bf88  ctx 0050b9
+00c5b650 imm .text 0143bf88  ctx 6a00b9
+00c5b665 imm .text 0143bf88  ctx c250b9
+00c5b6b4 imm .text 0143bf88  ctx 565068
+00c5b71f imm .text 0143bf88  ctx a452b9
+00c5b774 imm .text 0143bf88  ctx 2420b9
+01224be1 imm .text 0143bf88  ctx ccccb9
+0122ae41 imm .text 0143bf88  ctx ccccb9
+01224c0b imm .text 0122ae50  ctx a3ff68
+01374980 imm .data 01224be0  ctx 4b2201
+01374984 imm .data 01224c00  ctx 4b2201

@@ -1,0 +1,16 @@
+addr       parity           behav  name
+01224be0   WARN RELOC_NAME: ??0CSalSwBuffer@@QAE@XZ -> 00c5d0a0 labelled 'CAudioRingBuffer::CAudioRingBuffer'
+01224be0   WARN RELOC_CONFLICT: _$E2 -> 0122ae40 here, 01228930 in landed 01219f00
+01224be0   WARN RELOC_NAME: _$E2 -> 0122ae40 labelled '_global::`dynamic atexit destructor for 'CSalSwBaseVoice::m_FormatBuffer'''
+01224be0   RELOCATION_MATCH PASS   m_FormatBuffer''
+01224c00   WARN RELOC_NAME: ??0CSalSwBuffer@@QAE@XZ -> 00c5d0a0 labelled 'CAudioRingBuffer::CAudioRingBuffer'
+01224c00   WARN RELOC_NAME: _$E5 -> 0122ae50 labelled '_global::`dynamic atexit destructor for 'CSalSwBaseVoice::m_ProcessBuffer'''
+01224c00   RELOCATION_MATCH PASS   m_ProcessBuffer''
+0122ae40   RELOCATION_MATCH PASS   m_FormatBuffer''
+0122ae50   RELOCATION_MATCH PASS   m_ProcessBuffer''
+
+WINS: 4
+  01224be0 RELOCATION_MATCH _global::_$E1
+  01224c00 RELOCATION_MATCH _global::_$E4
+  0122ae40 RELOCATION_MATCH _global::_$E2
+  0122ae50 RELOCATION_MATCH _global::_$E5

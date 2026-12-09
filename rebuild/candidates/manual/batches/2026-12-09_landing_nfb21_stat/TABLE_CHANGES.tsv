@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??0CStatic_00c5d0a0@@QAE@XZ	00c5d0a0	01224be0	the old row-local stand-in class's ctor; the SDK definition calls ??0CSalSwBuffer@@QAE@XZ (FABLE_RETAIL_CSALSWBUFFER_STATIC_CTOR_PASS30)
+delete	?g_CStatic_00c5d0a0_0143bf88@@3UCStatic_00c5d0a0@@A	0143bf88	01224be0	the stand-in static; now CSalSwBaseVoice::m_FormatBuffer
+delete	?g_CStatic_00c5d0a0_0143bf68@@3UCStatic_00c5d0a0@@A	0143bf68	01224c00	the stand-in static; now CSalSwBaseVoice::m_ProcessBuffer
+add	??0CSalSwBuffer@@QAE@XZ	00c5d0a0	01224be0	the out-of-line CSalSwBuffer ctor the two initializers call (01224c00 calls it too; one line per (symbol, target)); 00c5d0a0 keeps its other binding ??0CAudioRingBuffer (witness 00c3f760, a later step-03 binder)
+add	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	01224be0	SDK protected static (SalSwBaseVoice.obj +0x20); the definer row emits it (0122ae40 too)
+add	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	01224c00	SDK private static (SalSwBaseVoice.obj +0); the definer row emits it (0122ae50 too); B's 0x00C5B7C0 already references this spelling unbound (F-NFB4-2), which this line binds
+add	_$E2	0122ae40	01224be0	m_FormatBuffer's atexit destructor thunk, pushed by _$E1 (static symbol; the other _$E2 lines target other addresses)
+add	_$E5	0122ae50	01224c00	m_ProcessBuffer's atexit destructor thunk, pushed by _$E4

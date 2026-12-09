@@ -1,18 +1,21 @@
-// dynamic initializer for CStatic_00c5d0a0 g_CStatic_00c5d0a0_0143bf68 @ 0x0143BF68 -- default-constructs it out of line, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224C00, oracle length 22 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov ecx, 0x143bf68 ; call 0xc5d0a0 ; push 0x122ae50 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_00c5d0a0
-// living at 0x0143BF68: it default-constructs it out of line and registers the
-// destructor thunk @ 0x0122AE50 (`mov ecx,offset object ; jmp CStatic_00c5d0a0::~CStatic_00c5d0a0`, already landed)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 36 bodies of this shape.
-struct CStatic_00c5d0a0 {
-    CStatic_00c5d0a0();                 // 0x00C5D0A0
-    ~CStatic_00c5d0a0();                // 0x00C3E4C0, reached through the atexit thunk
-};
+// Leaf: _$E4
+// CSalSwBaseVoice's two static scratch buffers (GameCODA SDK 2.10 SalSwBaseVoice.cpp): their definitions, which VC7.1 compiles into the
+// dynamic initializers and atexit destructor thunks of this translation unit.
+// Rows (one source, R-NFB2-2: the four static-storage rows become the SDK static definitions; names as the SDK object SalSwBaseVoice.obj):
+//   0x01224BE0 _$E1  m_FormatBuffer (0x0143BF88): ??0CSalSwBuffer (0x00C5D0A0) on it, then atexit(_$E2)
+//   0x0122AE40 _$E2  m_FormatBuffer's destructor thunk: mov ecx,&m_FormatBuffer ; jmp ??1CSalSwBuffer (0x00C3E4C0)
+//   0x01224C00 _$E4  m_ProcessBuffer (0x0143BF68): ??0CSalSwBuffer on it, then atexit(_$E5)
+//   0x0122AE50 _$E5  m_ProcessBuffer's destructor thunk
+// Definition order = the SDK object's initializer order (_$E1 m_FormatBuffer before _$E4 m_ProcessBuffer; _$S3 / _$S6 are the guard-less
+// atexit slots). The SDK build inlines ~CSalSwBuffer into _$E2 / _$E5; retail calls the out-of-line copy, which the default (non-inline)
+// header declaration reproduces. m_ProcessBuffer is private and m_FormatBuffer protected (SDK mangling `0` / `1`); a namespace-scope
+// definition of a static member is allowed whatever its access.
+// Was: a row-local CStatic_00c5d0a0 g_CStatic_00c5d0a0_0143bf68 / _0143bf88 (initializers) and AutoTinyThunkTarget casts (thunks).
+#define FABLE_RETAIL_CSALSWBUFFER_STATIC_CTOR_PASS30
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwBaseVoice.h"
 
-CStatic_00c5d0a0 g_CStatic_00c5d0a0_0143bf68;
+CSalSwBuffer CSalSwBaseVoice::m_FormatBuffer;
+CSalSwBuffer CSalSwBaseVoice::m_ProcessBuffer;

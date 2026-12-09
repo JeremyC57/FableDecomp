@@ -5970,8 +5970,6 @@ _rand	00bfeb16	00d2c530
 ?g_CStatic_00c3c8a0_0143bc00@@3UCStatic_00c3c8a0@@A	0143bc00	01224b80
 ??0CStatic_00c3d7d0@@QAE@XZ	00c3d7d0	01224ba0
 ?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A	0143bb58	01224ba0
-??0CStatic_00c5d0a0@@QAE@XZ	00c5d0a0	01224be0
-?g_CStatic_00c5d0a0_0143bf88@@3UCStatic_00c5d0a0@@A	0143bf88	01224be0
 ?g_scaled_0143e8c4@@3JA	0143e8c4	01224c30
 ?g_013ac74c@@3JA	013ac74c	01224c40
 ?g_scaled_0143e8c0@@3JA	0143e8c0	01224c40
@@ -37166,7 +37164,6 @@ _EAX_REVERB_EFFECT	012b94b8	00c68f90
 ??1CScriptGameResourceObjectMovieFull@@UAE@XZ	006e7b80	00d37530
 ?GetSquaredDistanceBetweenThings@@YIMABVCScriptThing@@0@Z	00cbe583	00d37530
 _COS_45	013bad6c	0121ee10
-?g_CStatic_00c5d0a0_0143bf68@@3UCStatic_00c5d0a0@@A	0143bf68	01224c00
 ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z	00c51a20	00c52980
 ?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ	00c3c4a0	00c3f510
 ?g_smallObjectLightCacheDiameter_0122dcdc@@3MB	0122dcdc	00b46b90
@@ -42205,3 +42202,8 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?SetHeadroomBits@CAudioResources@@QAEXI@Z	00c1bed0	00c10b30
 ??1CFader@@QAE@XZ	00c25e90	00c13470
 ??1CTimerHost@@QAE@XZ	00c25c20	00c13470
+??0CSalSwBuffer@@QAE@XZ	00c5d0a0	01224be0
+?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	01224be0
+?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	01224c00
+_$E2	0122ae40	01224be0
+_$E5	0122ae50	01224c00

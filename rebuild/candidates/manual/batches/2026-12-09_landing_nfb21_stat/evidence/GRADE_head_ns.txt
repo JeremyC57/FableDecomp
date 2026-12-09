@@ -1,0 +1,24 @@
+addr       parity           behav  name
+  WARN leaf 'g_CStatic_00c5d0a0_0143bf88' matches no symbol in 01224be0.obj; graded the largest function
+  WARN leaf 'g_CStatic_00c5d0a0_0143bf88' matches no symbol in 01224be0.obj; graded the largest function
+01224be0   WARN RELOC_NAME: ??0CStatic_00c5d0a0@@QAE@XZ -> 00c5d0a0 labelled 'CAudioRingBuffer::CAudioRingBuffer'
+01224be0   WARN RELOC_CONFLICT: _$E2 -> 0122ae40 here, 01228930 in landed 01219f00
+01224be0   WARN RELOC_NAME: _$E2 -> 0122ae40 labelled '_global::Static_CBase_on_0143bf88_0122ae40'
+01224be0   RELOCATION_MATCH PASS   g_CStatic_00c5d0a0_0143bf88
+0122ae40   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae40@@YIXXZ (catalog _global::Static_CBase_on_0143bf88_0122ae40; address-only name)
+0122ae40   RELOCATION_MATCH PASS   Static_CBase_on_0143bf88_0122ae40
+  WARN leaf 'g_CStatic_00c5d0a0_0143bf68' matches no symbol in 01224c00.obj; graded the largest function
+  WARN leaf 'g_CStatic_00c5d0a0_0143bf68' matches no symbol in 01224c00.obj; graded the largest function
+01224c00   WARN RELOC_NAME: ??0CStatic_00c5d0a0@@QAE@XZ -> 00c5d0a0 labelled 'CAudioRingBuffer::CAudioRingBuffer'
+01224c00   WARN RELOC_CONFLICT: _$E2 -> 0122ae50 here, 01228930 in landed 01219f00
+01224c00   WARN RELOC_NAME: _$E2 -> 0122ae50 labelled '_global::Static_CBase_on_0143bf68_0122ae50'
+01224c00   RELOCATION_MATCH PASS   g_CStatic_00c5d0a0_0143bf68
+0122ae50   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae50@@YIXXZ (catalog _global::Static_CBase_on_0143bf68_0122ae50; address-only name)
+0122ae50   RELOCATION_MATCH PASS   Static_CBase_on_0143bf68_0122ae50
+
+WINS: 4
+  01224be0 RELOCATION_MATCH _static_init::g_CStatic_00c5d0a0_0143bf88
+  0122ae40 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae40@@YIXXZ
+  01224c00 RELOCATION_MATCH _static_init::g_CStatic_00c5d0a0_0143bf68
+  0122ae50 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae50@@YIXXZ
+EXIT 0

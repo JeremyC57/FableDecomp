@@ -27555,8 +27555,8 @@ address	symbol	status	leaf_given
 01224b80	_$E1	RELOCATION_MATCH	g_CStatic_00c3c8a0_0143bc00
 01224ba0	_$E1	RELOCATION_MATCH	g_CStatic_00c3d7d0_0143bb58
 01224bc0	_$E1	RELOCATION_MATCH	`dynamic initializer for 'g_AudioContext''
-01224be0	_$E1	RELOCATION_MATCH	g_CStatic_00c5d0a0_0143bf88
-01224c00	_$E1	RELOCATION_MATCH	g_CStatic_00c5d0a0_0143bf68
+01224be0	_$E1	RELOCATION_MATCH	_$E1
+01224c00	_$E4	RELOCATION_MATCH	_$E4
 01224c30	_$E1	RELOCATION_MATCH	g_scaled_0143e8c4
 01224c40	_$E1	RELOCATION_MATCH	g_scaled_0143e8c0
 01224cd0	_$E1	RELOCATION_MATCH	g_CStatic_0122aeb0_0122aeb0
@@ -29714,8 +29714,8 @@ address	symbol	status	leaf_given
 00e7b970	?Main@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@EAEXXZ
 00c3e4c0	??1CSalSwBuffer@@UAE@XZ	RELOCATION_MATCH	??1CSalSwBuffer@@UAE@XZ
 00c5d0c0	?VecDel@T@@QAEPAXI@Z	RELOCATION_MATCH	?VecDel@T@@QAEPAXI@Z
-0122ae40	?GlobalMethodTailThunk_0122ae40@@YIXXZ	RELOCATION_MATCH	?GlobalMethodTailThunk_0122ae40@@YIXXZ
-0122ae50	?GlobalMethodTailThunk_0122ae50@@YIXXZ	RELOCATION_MATCH	?GlobalMethodTailThunk_0122ae50@@YIXXZ
+0122ae40	_$E2	RELOCATION_MATCH	_$E2
+0122ae50	_$E5	RELOCATION_MATCH	_$E5
 00eebdc0	??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
 00eebde0	?Init@CExpression_StealScript@NScript@@UAEXXZ	MATCH	?Init@CExpression_StealScript@NScript@@UAEXXZ
 00eec2d0	?RegisterMain@CExpression_StealScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CExpression_StealScript@NScript@@UAEXXZ

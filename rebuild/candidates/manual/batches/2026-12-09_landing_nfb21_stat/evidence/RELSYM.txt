@@ -1,0 +1,5 @@
+01224be0 UNDEF not in PDB sets / bindings: ??0CSalSwBuffer@@QAE@XZ
+0122ae40 UNDEF not in PDB sets / bindings: ??0CSalSwBuffer@@QAE@XZ
+01224c00 UNDEF not in PDB sets / bindings: ??0CSalSwBuffer@@QAE@XZ
+0122ae50 UNDEF not in PDB sets / bindings: ??0CSalSwBuffer@@QAE@XZ
+relsym: 4 objects, 4 problems, 0 vftables unbound at the retail address

@@ -1,0 +1,4 @@
+# leaf _$E1  source_a=yes  
+NOADDR	NOADDR	-	-	static	22	-	n	n	_$E4
+EQ	EQ	0122ae40	a	static	10	10	y	y	_$E2
+NOADDR	NOADDR	-	-	static	10	-	n	n	_$E5

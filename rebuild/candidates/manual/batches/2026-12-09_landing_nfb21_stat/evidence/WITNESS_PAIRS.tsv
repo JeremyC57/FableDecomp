@@ -1,0 +1,13 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+01224be0	1	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	same_witness	no_self	data	split_unknown		leaf	-
+01224be0	6	DISP32	??0CSalSwBuffer@@QAE@XZ	00c5d0a0	same_witness	other_spelling	func	split_unknown	??0CAudioRingBuffer@@QAE@XZ	leaf	-
+01224be0	11	dir32	_$E2	0122ae40	same_witness	e_thunk_symbol	c	standin	_$E2	leaf	-
+01224be0	16	DISP32	_atexit	004012bc	other_witness	other_spelling	c	split_fixable	_atexit_impl	leaf	-
+01224c00	1	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	same_witness	no_self	data	split_unknown		leaf	-
+01224c00	6	DISP32	??0CSalSwBuffer@@QAE@XZ	00c5d0a0	other_witness	other_spelling	func	split_unknown	??0CAudioRingBuffer@@QAE@XZ	leaf	-
+01224c00	11	dir32	_$E5	0122ae50	same_witness	e_thunk_symbol	c	agree_unverified	_$E5	leaf	-
+01224c00	16	DISP32	_atexit	004012bc	other_witness	other_spelling	c	split_fixable	_atexit_impl	leaf	-
+0122ae40	1	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	no_self	data	split_unknown		leaf	-
+0122ae40	6	DISP32	??1CSalSwBuffer@@UAE@XZ	00c3e4c0	other_witness	self	func	agree_descriptive	??1CSalSwBuffer@@UAE@XZ	leaf	-
+0122ae50	1	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	no_self	data	split_unknown		leaf	-
+0122ae50	6	DISP32	??1CSalSwBuffer@@UAE@XZ	00c3e4c0	other_witness	self	func	agree_descriptive	??1CSalSwBuffer@@UAE@XZ	leaf	-

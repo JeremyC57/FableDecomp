@@ -145173,14 +145173,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01224be0'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/22/staticinit_gCStatic00c5d0a00143bf88_01224be0.cpp'
         TestSource = '01/22/staticinit_gCStatic00c5d0a00143bf88_01224be0_test.cpp'
         PassPattern = '01224be0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01224c00'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/22/staticinit_gCStatic00c5d0a00143bf68_01224c00.cpp'
         TestSource = '01/22/staticinit_gCStatic00c5d0a00143bf68_01224c00_test.cpp'
         PassPattern = '01224c00_TEST PASS'

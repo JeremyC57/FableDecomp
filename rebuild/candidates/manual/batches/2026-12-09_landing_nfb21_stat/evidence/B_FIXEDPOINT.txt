@@ -1,0 +1,4 @@
+# B's 0x00C5B7C0 (acctB b12a2, untouched): HEAD object compiled read-only in a scratch run (main source == $W)
+grade: 00c5b7c0   RELOCATION_MATCH PASS   Update
+relsym at $W (before this run): 00c5b7c0 UNDEF not in PDB sets / bindings: ?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A (F-NFB4-2); this run's add binds exactly that symbol at 0143bf68 (witness 01224c00)
+pk_all main only:       1 EQ      27 NOADDR  ; with the run's adds: the same (no NEQ)

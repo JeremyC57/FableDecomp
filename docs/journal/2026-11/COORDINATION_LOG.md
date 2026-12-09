@@ -2465,3 +2465,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb21_c840` (A row 0x00C3C840 -> SDK ??_GCCodaObjectBase; T3 nf404 lines narrowed, nf432 hold done). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_hover2` (A rows 0x008EA9B0 / 0x008EAC30; add-only opt-in on the CModeHoverBase header). Agent DEF63 finished; held work in pending/2026-12-09_def63_held. No B row involved.
 2026-12-09 A: agent DEF64 starts (BRIEF_DEF64.md: nfb21, then the rest of beh71). No B row in scope.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb21_stat` (A rows 0x01224BE0 / 0x0122AE40 / 0x01224C00 / 0x0122AE50, the SDK static definitions). It adds the binding ?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A 0143bf68, which binds the reference B row 0x00C5B7C0 already emits (row untouched; pk on its object unchanged). Agent NFB21 finished.
