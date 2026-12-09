@@ -197,10 +197,22 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   `rebuild/candidates/manual/batches/2026-12-03_rename_pkchandlebasedmemorypool/`. Next on this class: the 21 pool-range addresses still
   split on older local stand-ins (`CHandleBasedMemoryPool_Methods`, `CStackOwner_00c287e0`, ...; queue line 1710), then land 0x00C298D0.
 
+## Account B, 2026-12-09: function-list fix (awaiting A's review)
+- **Removed 4 rows that are not functions:**
+  - 0x004199C0 and 0x00A43E30: mid-instruction;
+  - 0x007FA26C: a jump target inside another function;
+  - 0x0132D470: `.rdata`, not code.
+- **Added 8 real starts** (`boundary-starts.tsv` has the evidence): 0x00419880, 0x00419CA0, 0x00419D30, 0x00A43DF0, 0x00A43E80, 0x00A43ED0,
+  0x00A43EE0 and 0x007FA230.
+- **Counts.** 58,644 known functions, 203 left; the original catalog is now 49,564.
+- **Report.** Per-row closeness, drafts and sizes are in `docs/journal/2026-12/2026-12-09_remaining_functions.md`
+  (`pending/2026-12-09_b_authoring/REMAINING_FUNCTIONS.tsv`).
+- **Review.** A's check is requested in COORDINATION_LOG 2026-12-09 B->A ("REVIEW REQUEST").
+
 ## Owner ruling, 2026-12-09: the headline count is all known functions
 - **Ruling.** Progress is reported against all 58,640 known function starts, not the 49,568-row original analysis catalog. The
   catalog is a historical snapshot; the known count adds the gap-scan, boundary and partition functions found since.
-- **Current figure.** 58,441 of 58,640 landed as genuine C++ (99.66%), which leaves **199**:
+- **Current figure** (before the function-list fix above): 58,441 of 58,640 landed as genuine C++ (99.66%), which leaves **199**:
   - 163 catalog rows and 32 gap-scan / boundary rows are not landed (the 195 rows of UNMATCHED_ROWS);
   - 4 rows are landed, but as `baked_address`.
 - **Where it shows.** The README snapshot, its summary sentence and the COVERAGE.md headline row use this figure
