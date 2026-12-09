@@ -2131,3 +2131,4 @@ date	account	item	kind	status	note
 2026-12-09	A	BEH70b run scripts (BEH70: two script headers, 16 includer moves, the OnPersist file rename)	naming	done	agent BEH70 handed back run scripts; coordinator lands it
 2026-12-09	A	NFB16 naming (PRIORITY nfb16: erase pair, PKCTRRedblackTree family, long-key finds; brief BRIEF_NFB16.md)	naming	released	agent finished: erase / pkctr1-4 / longfind1 landed; held + rulings in pending/2026-12-09_nfb16_held, leftovers PRIORITY nfb17
 2026-12-09	A	BEH70c run scaff (BEH70: 6 scaffolding rows to Option S thin rows of their Alloc TUs; no table change)	naming	done	agent BEH70 handed back run scaff; coordinator lands it
+2026-12-09	A	BEH70 naming (PRIORITY beh70: hair, list, scripts, scaff; brief BRIEF_BEH70.md)	naming	released	agent finished: hair / list / scripts / scaff landed (34 rows); held in pending/2026-12-09_beh70_held, leftovers PRIORITY beh71

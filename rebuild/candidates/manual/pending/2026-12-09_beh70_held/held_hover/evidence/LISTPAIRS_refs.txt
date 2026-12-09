@@ -1,0 +1,25 @@
+# 25-byte list destructor groups (same clear target) with >= 2 members and >= 1 reference; refs = (kind, site)
+clear 0x0043F230
+   0x0043FCD0 
+   0x004406A0 call@0076D906 call@0076D90E
+clear 0x004B8050
+   0x004B8940 call@004E0086 call@004E0128 call@004E1267 call@004E143D call@004E144D call@004E185C call@004E74FE call@0065B644
+   0x004B96F0 call@006AF086 call@006D58FE call@0094491E call@00944930
+clear 0x00510D40
+   0x00512890 call@0065B6C4 call@0065C44E
+   0x005142E0 call@006D58F6 call@007BB636
+clear 0x005356A0
+   0x005357E0 call@0053B89A call@0053B8B2
+   0x00535950 
+clear 0x00669B50
+   0x00669DF0 
+   0x0066A1C0 call@00719CB6
+clear 0x006C2C00
+   0x006C2CE0 
+   0x006C2D20 call@006C2E96
+clear 0x0075F580
+   0x0075F6C0 call@00CDE1BF
+   0x0075F7A0 
+clear 0x00A17390
+   0x00A17510 
+   0x00A17570 call@00A175AE

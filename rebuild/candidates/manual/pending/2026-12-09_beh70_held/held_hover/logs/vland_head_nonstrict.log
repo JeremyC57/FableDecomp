@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00744040   RELOCATION_MATCH PASS   CModeHoverNormal
+00743250   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00743250   LEAF_MISMATCH(?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) PASS   StdList_Dtor_00743250
+00743b10   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00743b10   LEAF_MISMATCH(?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) PASS   StdList_Dtor_00743b10
+
+WINS: 1
+  00744040 RELOCATION_MATCH NCreatureMode::CModeHoverNormal::??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z

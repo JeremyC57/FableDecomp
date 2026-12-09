@@ -8,5 +8,8 @@
 //   the PDB constructor ??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z of the landed row 0x00EE94A0 (rebuild/src/compiled/00/ee/NScriptCExpressionFishScript_CExpression_FishScript_00ee94a0.cpp), its own source unchanged; its user-declared destructor dropped (retail expands the destructor into the ??_G). The constructor body is not part of this graded body.
 // Re-port (agent BEH68, run uCT; BEH67 DEBT, the uDC 0x00EE9480 form): was a copy of the class with its own strong out-of-line constructor (an
 //   LNK2005 pair with 0x00EE94A0). Now a thin row: VC7.1 emits ??_G as a pick-any COMDAT beside the vtable in a TU whose code stores the vptr, here the
-//   constructor row 0x00EE94A0 (its pick-any emitter), included below with no code of its own (Option S: one retail compiland, FableWin register_scripts.obj).
-#include "../src/compiled/00/ee/NScriptCExpressionFishScript_CExpression_FishScript_00ee94a0.cpp"
+//   (was) the constructor row (its pick-any emitter), included below with no code of its own; now the Alloc TU (below).
+// Re-port (agent BEH70, run scaff; BEH68 DEBT, PRIORITY beh69): a thin row of the Alloc 0x00EE9F00 TU, no scaffolding. That TU's own
+//   code (new + the in-class constructor, inlined) makes VC7.1 emit the class's scalar deleting destructor as a pick-any COMDAT beside the vtable, the copy
+//   retail kept here (pk of the Alloc object: EQ at this address). Option S (GOTCHAS 2026-11-24): link and census sets take one object per TU.
+#include "../src/compiled/00/ee/NScriptCExpressionFishScript_Alloc_00ee9f00.cpp"

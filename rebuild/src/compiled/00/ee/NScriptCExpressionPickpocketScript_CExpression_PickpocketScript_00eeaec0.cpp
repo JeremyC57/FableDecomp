@@ -6,25 +6,12 @@
 // Model: engine/CScriptBase.h; a global script has no master data (PDB ctor takes only the interface): Game +0x40.
 // Re-port (agent BEH68, run uCT; BEH67 DEBT, the uDC 0x00EE90F0 form): the strong out-of-line constructor becomes the pick-any copy of the
 //   class's in-class constructor, the one the Alloc 0x00EEB730 (row-local class; no engine header) inlines (same class model as that Alloc), emitted by a placement-new use under
-//   inline_depth(0) (`Fidelity: scaffolding`, as 0x00CDD2F0 / 0x00EE90F0). Retail kept the unreferenced out-of-line copy (/OPT:NOREF COMDAT); the
+//   inline_depth(0) (marked as scaffolding then, as 0x00CDD2F0 / 0x00EE90F0). Retail kept the unreferenced out-of-line copy (/OPT:NOREF COMDAT); the
 //   LNK2005 pairs with the Alloc's / ??_G's pick-any copies go.
 // Port (agent BEH70, run scripts; PRIORITY beh69 headers): the row-local NScript::CExpression_PickpocketScript -> the shared
 //   engine/CExpression_PickpocketScript.h, add-only opt-in FABLE_RETAIL_CEXPRESSION_PICKPOCKETSCRIPT_NOMASTERBASE (base CLevelScriptNoMasterBase in
 //   Ego_r.pdb and FableWin.pdb, the constructor in the class). Same bytes.
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
-#include "engine/CLevelScriptNoMasterBase.h"
-#define FABLE_RETAIL_CEXPRESSION_PICKPOCKETSCRIPT_NOMASTERBASE
-#include "engine/CExpression_PickpocketScript.h"
-#include <new>                                         // placement new (the scaffolding use below)
-
-namespace {
-// Fidelity: scaffolding, not retail (the NF535-1 / NF542 form, as 0x00CDD2F0 / 0x00EE90F0): this internal, never-called use makes VC7.1 emit the
-//   class's inline constructor as a pick-any COMDAT, the copy retail kept at 0x00EEAEC0.
-#pragma inline_depth(0)
-void EmitPickpocketScriptConstructor(void* where, CGameScriptInterfaceBase& game)
-{
-    new (where) NScript::CExpression_PickpocketScript(game);
-}
-#pragma inline_depth()
-}
+// Re-port (agent BEH70, run scaff; BEH68 DEBT, PRIORITY beh69): a thin row of the Alloc 0x00EEB730 TU, no scaffolding. That TU's own
+//   code (new + the in-class constructor, inlined) makes VC7.1 emit the class's constructor as a pick-any COMDAT beside the vtable, the copy
+//   retail kept here (pk of the Alloc object: EQ at this address). Option S (GOTCHAS 2026-11-24): link and census sets take one object per TU.
+#include "../src/compiled/00/ee/NScriptCExpressionPickpocketScript_Alloc_00eeb730.cpp"

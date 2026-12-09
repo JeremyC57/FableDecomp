@@ -1,0 +1,17 @@
+# 0x00739E20 ??1CModeBase@CTCCreatureModeManager@@UAE@XZ: does a row of retail's CModeBase unit (0x00739E20 .. 0x00739EE0) emit it naturally? HEAD objects (vland --recheck-landed, non-strict) of every landed row of the unit; columns: object, defines ??1CModeBase (T/W), references it (U)
+# grade: 00739e40   MATCH            PASS   AnimUpdate
+# grade: 00739e50   RELOCATION_MATCH PASS   GetAnimFilter
+# grade: 00739e60   MATCH            PASS   OnDeactivate
+# grade: 00739e70   RELOCATION_MATCH PASS   GetMovementSpeed
+# grade: 00739e80   MATCH            PASS   IsIdleMode
+# grade: 00739e90   MATCH            PASS   IsAllowingPlayerSpecialMovementMoves
+# grade: 00739ea0   MATCH            PASS   IsRemoveOnDeactivate
+# grade: 00739ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00739e40.obj 0 0
+00739e50.obj 0 0
+00739e60.obj 0 0
+00739e70.obj 0 0
+00739e80.obj 0 0
+00739e90.obj 0 0
+00739ea0.obj 0 0
+00739ee0.obj 0 0

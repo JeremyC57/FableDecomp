@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given
+00eecef0	??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eed090	??_GCGlobal_ToggleTimeDisplayScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_ToggleTimeDisplayScript@NScript@@UAEPAXI@Z
+00eeaec0	??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eeb760	??_GCExpression_PickpocketScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_PickpocketScript@NScript@@UAEPAXI@Z
+00ee94a0	??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00ee9f30	??_GCExpression_FishScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_FishScript@NScript@@UAEPAXI@Z

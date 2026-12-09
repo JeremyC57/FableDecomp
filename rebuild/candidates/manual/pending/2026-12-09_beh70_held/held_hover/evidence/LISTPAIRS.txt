@@ -1,0 +1,205 @@
+clear 0x0043F230: ?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@
+   0x0043FCD0 calls=0   abs=0  ??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE
+   0x004406A0 calls=2   abs=0  ??1list_T_004406a0@std@@QAE@XZ
+clear 0x0043FDF0: ?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@@std@@QAEXXZ
+   0x004405D0 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x00440CB0 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x0043FE40: ?clear@?$_List_base@VCWideString@@@std@@QAEXXZ
+   0x00440650 calls=0   abs=0  ??1list_T_00440650@std@@QAE@XZ
+   0x00440D40 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x00440730: -
+   0x00440E40 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x00441670 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x00440770: ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ
+   0x00440EC0 calls=0   abs=0  ??1list_T_00440ec0@std@@QAE@XZ
+   0x004422F0 calls=0   abs=0  ??1list_T_004422f0@std@@QAE@XZ
+clear 0x004407B0: ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@st
+   0x00440EE0 calls=0   abs=0  ??1list_T_00440ee0@std@@QAE@XZ
+   0x00442310 calls=0   abs=0  ??1list_T_00442310@std@@QAE@XZ
+clear 0x00441140: ?clear@CRetailList_CountedPointer@@QAEXXZ
+   0x00442330 calls=0   abs=0  ??1list_T_00442330@std@@QAE@XZ
+   0x00443290 calls=0   abs=0  ??1list_T_00443290@std@@QAE@XZ
+clear 0x004A9CF0: -
+   0x004AB610 calls=0   abs=0  ??1list_T_004ab610@std@@QAE@XZ
+   0x004AC250 calls=0   abs=0  ?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x004AC270: -
+   0x004ACA50 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x004AD5A0 calls=0   abs=0  ??1list_T_004ad5a0@std@@QAE@XZ
+clear 0x004B8050: ?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ
+   0x004B8940 calls=13  abs=0  -
+   0x004B96F0 calls=4   abs=0  ??1list_T_004b96f0@std@@QAE@XZ
+clear 0x004B8B70: -
+   0x004B99C0 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x004BA460 calls=0   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x004B8BB0: -
+   0x004B9A40 calls=0   abs=0  ??1list_T_004b9a40@std@@QAE@XZ
+   0x004BA4C0 calls=0   abs=0  ?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x004B8C00: ?clear@CRetailList_StringRecord@@QAEXXZ
+   0x004B9AF0 calls=0   abs=0  ??1list_T_004b9af0@std@@QAE@XZ
+   0x004BA590 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x004B8C50: ?clear@CRetailList_WideString@@QAEXXZ
+   0x004B9B60 calls=0   abs=0  ??1list_T_004b9b60@std@@QAE@XZ
+   0x004BA620 calls=0   abs=0  ??1list_T_004ba620@std@@QAE@XZ
+clear 0x004B9DA0: ?clear@CRetailList_CountedPointer@@QAEXXZ
+   0x004BA720 calls=0   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x004BAE00 calls=0   abs=0  ??1list_T_004bae00@std@@QAE@XZ
+clear 0x004BA810: -
+   0x004BAE90 calls=0   abs=0  ??1list_T_004bae90@std@@QAE@XZ
+   0x004BB140 calls=0   abs=0  ??1list_T_004bb140@std@@QAE@XZ
+clear 0x004C5690: -
+   0x004C5990 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x004C5C60 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x004CC370: -
+   0x004CC8B0 calls=0   abs=0  ??1list_T_004cc8b0@std@@QAE@XZ
+   0x004CCC30 calls=0   abs=0  ??1list_T_004ccc30@std@@QAE@XZ
+clear 0x00510D40: -
+   0x00512890 calls=2   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x005142E0 calls=2   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x005356A0: ?clear@CRetailList_CountedPointer@@QAEXXZ
+   0x005357E0 calls=2   abs=0  ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@st
+   0x00535950 calls=0   abs=0  ??1list_T_00535950@std@@QAE@XZ
+clear 0x00566DC0: ?Clear@CRetailList_00566dc0@@QAEXXZ
+   0x00567800 calls=0   abs=0  ??1list_T_00567800@std@@QAE@XZ
+   0x00567F80 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x00566E10: -
+   0x00567880 calls=0   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x00568010 calls=0   abs=0  ??1list_T_00568010@std@@QAE@XZ
+clear 0x0062E2B0: ?clear@CRetailList_CountedPointer@@QAEXXZ
+   0x0062E820 calls=0   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x0062E8E0 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x00669B50: -
+   0x00669DF0 calls=0   abs=0  ??1list_T_00669df0@std@@QAE@XZ
+   0x0066A1C0 calls=1   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x006C2C00: ?clear@?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLeve
+   0x006C2CE0 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x006C2D20 calls=1   abs=0  ?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x006C7670: -
+   0x006C7DC0 calls=0   abs=0  ?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x006C82E0 calls=0   abs=0  ??1list_T_006c82e0@std@@QAE@XZ
+clear 0x006E4B90: -
+   0x006E4D10 calls=0   abs=0  ??1list_T_006e4d10@std@@QAE@XZ
+   0x006E4E60 calls=0   abs=0  ??1list_T_006e4e60@std@@QAE@XZ
+clear 0x0070B8A0: ?Clear@CRetailList_0070b8a0@@QAEXXZ
+   0x0070B8F0 calls=0   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x0070B910 calls=0   abs=0  ?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x0070B990 calls=0   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x0070B9E0 calls=0   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x0070BA00: ?clear@CRetailList_ListOfNavigatorQueue@@QAEXXZ
+   0x0070BA50 calls=0   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x0070BA70 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x00719280: ?clear@CRetailList_CountedPointer@@QAEXXZ
+   0x007193A0 calls=0   abs=0  ??1list_T_007193a0@std@@QAE@XZ
+   0x007196B0 calls=0   abs=0  -
+clear 0x0072D4D0: -
+   0x0072D510 calls=0   abs=0  ??1list_T_0072d510@std@@QAE@XZ
+   0x0072D910 calls=0   abs=0  ??1list_T_0072d910@std@@QAE@XZ
+clear 0x0073E6A0: ?clear@CRetailList_CountedPointer@@QAEXXZ
+   0x00742260 calls=0   abs=0  ??1list_T_00742260@std@@QAE@XZ
+   0x00743220 calls=0   abs=0  ??1list_T_00743220@std@@QAE@XZ
+clear 0x00742290: ?clear@?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPoi
+   0x00743250 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x00743B10 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x0075F580: ?Clear@CRetailList_0075f580@@QAEXXZ
+   0x0075F6C0 calls=1   abs=0  ??1list_T_0075f6c0@std@@QAE@XZ
+   0x0075F7A0 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x007A3910: ?clear@CRetailList_CountedPointer@@QAEXXZ
+   0x007A3A50 calls=0   abs=0  ??1list_T_007a3a50@std@@QAE@XZ
+   0x007A3C80 calls=0   abs=0  ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x007C4E80: ?clear_CRetailList_007c4e80@CRetailList_007c4e80@@QAEXXZ
+   0x007C4F20 calls=0   abs=0  ??1list_T_007c4f20@std@@QAE@XZ
+   0x007C5010 calls=0   abs=0  ??1list_T_007c5010@std@@QAE@XZ
+clear 0x007CBB80: -
+   0x007CBC20 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x007CBC80 calls=0   abs=0  ??1list_T_007cbc80@std@@QAE@XZ
+clear 0x00824580: -
+   0x00824B60 calls=0   abs=0  ??1list_T_00824b60@std@@QAE@XZ
+   0x008254C0 calls=0   abs=0  ??1list_T_008254c0@std@@QAE@XZ
+clear 0x00834F90: -
+   0x00835120 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x00835390 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x00850280: ?clear@?$list@U?$pair@JU?$list@J@std@@@std@@@std@@QAEXXZ
+   0x008502F0 calls=0   abs=0  ??1list_T_008502f0@std@@QAE@XZ
+   0x00850310 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@H@Z
+clear 0x00882B80: -
+   0x008832A0 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+   0x00883C00 calls=0   abs=0  ??1list_T_00883c00@std@@QAE@XZ
+clear 0x00882C00: -
+   0x00883320 calls=0   abs=0  ??1list_T_00883320@std@@QAE@XZ
+   0x00883C80 calls=0   abs=0  ??1list_T_00883c80@std@@QAE@XZ
+clear 0x00882C40: -
+   0x00883360 calls=0   abs=0  ??1list_T_00883360@std@@QAE@XZ
+   0x00883CC0 calls=0   abs=0  ??1list_T_00883cc0@std@@QAE@XZ
+clear 0x008FBAB0: ?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ
+   0x008FBD80 calls=0   abs=0  ??1list_T_008fbd80@std@@QAE@XZ
+   0x008FBEA0 calls=0   abs=0  ??1list_T_008fbea0@std@@QAE@XZ
+clear 0x009AAE50: -
+   0x009AB750 calls=0   abs=0  ??1list_T_009ab750@std@@QAE@XZ
+   0x009AC2B0 calls=0   abs=0  ??1list_T_009ac2b0@std@@QAE@XZ
+clear 0x009BE060: ?clear@?$_List_base@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAEXXZ
+   0x009BE150 calls=0   abs=0  ??1list_T_009be150@std@@QAE@XZ
+   0x009BE190 calls=0   abs=0  ??1list_T_009be190@std@@QAE@XZ
+clear 0x009C6CC0: ?clear@CRetailList_CountedPointer@@QAEXXZ
+   0x009C6EC0 calls=0   abs=0  ??1list_T_009c6ec0@std@@QAE@XZ
+   0x009C7020 calls=0   abs=0  ??1list_T_009c7020@std@@QAE@XZ
+clear 0x009C71A0: ?clear@?$_List_base@VCActiveFile@CFileInstaller@@V?$allocator@VCActiveFile@CFileInstaller@@@std@@@std@@QAEXXZ
+   0x009C7580 calls=0   abs=0  ??1list_T_009c7580@std@@QAE@XZ
+   0x009C7760 calls=0   abs=0  ??1list_T_009c7760@std@@QAE@XZ
+clear 0x009D7DB0: -
+   0x009D7FA0 calls=0   abs=0  ??1list_T_009d7fa0@std@@QAE@XZ
+   0x009D80E0 calls=0   abs=0  ??1list_T_009d80e0@std@@QAE@XZ
+clear 0x009E4710: -
+   0x009E4830 calls=0   abs=0  ??1list_T_009e4830@std@@QAE@XZ
+   0x009E48F0 calls=0   abs=0  ??1list_T_009e48f0@std@@QAE@XZ
+clear 0x009EE7B0: ?clear_CRetailList_009ee7b0@CRetailList_009ee7b0@@QAEXXZ
+   0x009EEBB0 calls=0   abs=0  ??1list_T_009eebb0@std@@QAE@XZ
+   0x009EEF20 calls=0   abs=0  ??1list_T_009eef20@std@@QAE@XZ
+clear 0x009F89B0: ?clear@?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBank
+   0x009F8A90 calls=0   abs=0  ??1list_T_009f8a90@std@@QAE@XZ
+   0x009F8AD0 calls=0   abs=0  ??1list_T_009f8ad0@std@@QAE@XZ
+clear 0x009F9B30: ?Clear@CRetailList_009f9b30@@QAEXXZ
+   0x009F9B80 calls=0   abs=0  ??1list_T_009f9b80@std@@QAE@XZ
+   0x009F9C20 calls=0   abs=0  ??1list_T_009f9c20@std@@QAE@XZ
+clear 0x00A0A720: ?clear@?$_List_base@VCMeshDataBankInfo@CMeshBankManager@@V?$allocator@VCMeshDataBankInfo@CMeshBankManager@@@st
+   0x00A0A840 calls=0   abs=0  ??1list_T_00a0a840@std@@QAE@XZ
+   0x00A0A880 calls=0   abs=0  ??1list_T_00a0a880@std@@QAE@XZ
+clear 0x00A17390: ?clear@?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAEXXZ
+   0x00A17510 calls=0   abs=0  ??1list_T_00a17510@std@@QAE@XZ
+   0x00A17570 calls=1   abs=0  ??1list_T_00a17570@std@@QAE@XZ
+clear 0x00A53300: -
+   0x00A54130 calls=0   abs=0  ??1list_T_00a54130@std@@QAE@XZ
+   0x00A544C0 calls=0   abs=0  ??1list_T_00a544c0@std@@QAE@XZ
+clear 0x00A80A20: -
+   0x00A81470 calls=0   abs=0  ??1list_T_00a81470@std@@QAE@XZ
+   0x00A82230 calls=0   abs=0  ??1list_T_00a82230@std@@QAE@XZ
+clear 0x00A84110: -
+   0x00A84640 calls=0   abs=0  ??1list_T_00a84640@std@@QAE@XZ
+   0x00A84BE0 calls=0   abs=0  ??1list_T_00a84be0@std@@QAE@XZ
+clear 0x00AACC60: -
+   0x00AACD00 calls=0   abs=0  ??1list_T_00aacd00@std@@QAE@XZ
+   0x00AACD80 calls=0   abs=0  ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+clear 0x00ADC250: ?clear@?$_List_base@VCVertexGroupBlock@@@std@@QAEXXZ
+   0x00ADC830 calls=0   abs=0  ??1list_T_00adc830@std@@QAE@XZ
+   0x00ADC950 calls=0   abs=0  ??1list_T_00adc950@std@@QAE@XZ
+clear 0x00AEC840: -
+   0x00AEB970 calls=0   abs=0  ??1list_T_00aeb970@std@@QAE@XZ
+   0x00AEC910 calls=0   abs=0  ??1list_T_00aec910@std@@QAE@XZ
+   0x00AEC980 calls=0   abs=0  ??1list_T_00aec980@std@@QAE@XZ
+   0x00AEC9D0 calls=0   abs=0  ??1list_T_00aec9d0@std@@QAE@XZ
+clear 0x00B0F630: -
+   0x00B0F790 calls=0   abs=0  ??1list_T_00b0f790@std@@QAE@XZ
+   0x00B0F810 calls=0   abs=0  ??1list_T_00b0f810@std@@QAE@XZ
+clear 0x00B2EA90: -
+   0x00B2EBB0 calls=0   abs=0  ??1list_T_00b2ebb0@std@@QAE@XZ
+   0x00B2EC50 calls=0   abs=0  ??1list_T_00b2ec50@std@@QAE@XZ
+clear 0x00B3A760: -
+   0x00B3A850 calls=0   abs=0  ??1list_T_00b3a850@std@@QAE@XZ
+   0x00B3A8C0 calls=0   abs=0  ??1list_T_00b3a8c0@std@@QAE@XZ
+clear 0x00B836E0: ?Clear@CRetailList_00b836e0@@QAEXXZ
+   0x00B83820 calls=0   abs=0  ??1list_T_00b83820@std@@QAE@XZ
+   0x00B83950 calls=0   abs=0  ??1list_T_00b83950@std@@QAE@XZ
+clear 0x00CBB090: ?clear@CRetailList_CountedPointer@@QAEXXZ
+   0x00CBB680 calls=0   abs=0  ??1list_T_00cbb680@std@@QAE@XZ
+   0x00CBBD40 calls=0   abs=0  ??1list_T_00cbbd40@std@@QAE@XZ
+clear 0x00CD4DF0: -
+   0x00CDB530 calls=0   abs=0  ??1list_T_00cdb530@std@@QAE@XZ
+   0x00CDB730 calls=0   abs=0  ??1list_T_00cdb730@std@@QAE@XZ

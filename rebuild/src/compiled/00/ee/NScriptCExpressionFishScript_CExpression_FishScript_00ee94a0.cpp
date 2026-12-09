@@ -6,21 +6,9 @@
 // Model: engine/CScriptBase.h; a global script has no master data (PDB ctor takes only the interface): Game +0x40.
 // Re-port (agent BEH68, run uCT; BEH67 DEBT, the uDC 0x00EE90F0 form): the strong out-of-line constructor becomes the pick-any copy of the
 //   class's in-class constructor, the one the Alloc 0x00EE9F00 (engine/CExpression_FishScript.h, FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE) inlines (same class model as that Alloc), emitted by a placement-new use under
-//   inline_depth(0) (`Fidelity: scaffolding`, as 0x00CDD2F0 / 0x00EE90F0). Retail kept the unreferenced out-of-line copy (/OPT:NOREF COMDAT); the
+//   inline_depth(0) (marked as scaffolding then, as 0x00CDD2F0 / 0x00EE90F0). Retail kept the unreferenced out-of-line copy (/OPT:NOREF COMDAT); the
 //   LNK2005 pairs with the Alloc's / ??_G's pick-any copies go.
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
-#define FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE
-#include "engine/CExpression_FishScript.h"
-#include <new>                                         // placement new (the scaffolding use below)
-
-namespace {
-// Fidelity: scaffolding, not retail (the NF535-1 / NF542 form, as 0x00CDD2F0 / 0x00EE90F0): this internal, never-called use makes VC7.1 emit the
-//   class's inline constructor as a pick-any COMDAT, the copy retail kept at 0x00EE94A0.
-#pragma inline_depth(0)
-void EmitFishScriptConstructor(void* where, CGameScriptInterfaceBase& game)
-{
-    new (where) NScript::CExpression_FishScript(game);
-}
-#pragma inline_depth()
-}
+// Re-port (agent BEH70, run scaff; BEH68 DEBT, PRIORITY beh69): a thin row of the Alloc 0x00EE9F00 TU, no scaffolding. That TU's own
+//   code (new + the in-class constructor, inlined) makes VC7.1 emit the class's constructor as a pick-any COMDAT beside the vtable, the copy
+//   retail kept here (pk of the Alloc object: EQ at this address). Option S (GOTCHAS 2026-11-24): link and census sets take one object per TU.
+#include "../src/compiled/00/ee/NScriptCExpressionFishScript_Alloc_00ee9f00.cpp"
