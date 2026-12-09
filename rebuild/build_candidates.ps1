@@ -107258,7 +107258,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f450'
-        Module = '_gapscan'
+        Module = 'CSalBaseVoice'
         Source = '00/c3/gapscan_sub00c3f450_00c3f450.cpp'
         TestSource = '00/c3/gapscan_sub00c3f450_00c3f450_test.cpp'
         PassPattern = 'PASS_00c3f450'
@@ -349274,7 +349274,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f460'
-        Module = 'CCodaVoice'
+        Module = 'CSalBaseVoice'
         Source = '00/c3/CCodaVoice_ClearField0C_00c3f460.cpp'
         TestSource = '00/c3/CCodaVoice_ClearField0C_00c3f460_test.cpp'
         PassPattern = '00c3f460_TEST PASS'

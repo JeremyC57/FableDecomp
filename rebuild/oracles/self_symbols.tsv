@@ -23853,7 +23853,7 @@ address	symbol	status	leaf_given
 00c3f3d0	??1CVtable_012B5C10@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012B5C10@@UAE@XZ
 00c3f430	?IsSoftware@CSalVoice@@UBE_NXZ	MATCH	?IsSoftware@CSalVoice@@UBE_NXZ
 00c3f440	?Is3D@CSalVoice@@UBE_NXZ	MATCH	?Is3D@CSalVoice@@UBE_NXZ
-00c3f450	?Get@T@@QAE_NXZ	MATCH	sub_00c3f450
+00c3f450	?IsCreated@CSalBaseVoice@@UBE_NXZ	MATCH	?IsCreated@CSalBaseVoice@@UBE_NXZ
 00c3f490	??1CVtable_012b5c60@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012b5c60
 00c3f500	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ	MATCH	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ
 00c3f510	?GetDataSize@CVtable_012b5c60@@QAEJXZ	RELOCATION_MATCH	GetDataSize
@@ -29689,3 +29689,4 @@ address	symbol	status	leaf_given
 00c59770	?Resume@CSalBaseVoice@@UAEI_J@Z	MATCH	?Resume@CSalBaseVoice@@UAEI_J@Z
 00c597b0	?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z	MATCH	?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z
 00c5a210	?Stop@CSalSwBaseVoice@@UAE_N_J@Z	MATCH	?Stop@CSalSwBaseVoice@@UAE_N_J@Z
+00c3f460	?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	MATCH	?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z

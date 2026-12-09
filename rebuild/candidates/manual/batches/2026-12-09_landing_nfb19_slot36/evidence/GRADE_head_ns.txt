@@ -1,0 +1,10 @@
+addr       parity           behav  name
+  WARN leaf 'sub_00c3f450' matches no symbol in 00c3f450.obj; graded the largest function
+  WARN leaf 'sub_00c3f450' matches no symbol in 00c3f450.obj; graded the largest function
+00c3f450   MATCH            PASS   sub_00c3f450
+00c3f460   MATCH            PASS   ClearField0C
+
+WINS: 2
+  00c3f450 MATCH _gapscan::sub_00c3f450
+  00c3f460 MATCH CCodaVoice::?ClearField0C@CCodaVoice@@UAEJJ@Z
+EXIT 0

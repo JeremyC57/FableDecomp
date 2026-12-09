@@ -1,0 +1,3 @@
+address	from	to	why
+00c3f450	standin	agree_descriptive	self respelt from the gapscan stand-in to the R-NFB18-1 slot-position name (DESCRIPTIVE_NAMES.tsv slot-position line); relabel.tsv
+00c3f460	agree_unverified	agree_descriptive	self respelt from the descriptive stand-in to the R-NFB18-1 slot-position name (DESCRIPTIVE_NAMES.tsv slot-position line); relabel.tsv

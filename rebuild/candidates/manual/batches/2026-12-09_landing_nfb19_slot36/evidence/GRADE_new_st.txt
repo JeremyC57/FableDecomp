@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c3f450   MATCH            PASS   sub_00c3f450
+00c3f460   WARN STANDIN_LEAF ?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z (catalog CCodaVoice::ClearField0C; names another function)
+00c3f460   MATCH            PASS   ClearField0C
+
+WINS: 2
+  00c3f450 MATCH _gapscan::?IsCreated@CSalBaseVoice@@UBE_NXZ
+  00c3f460 MATCH CCodaVoice::?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z
+EXIT 0

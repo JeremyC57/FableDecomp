@@ -1,0 +1,1 @@
+# symeq: no ??_G / ??_E / ??1 symbol in any new or HEAD object of the run (llvm-nm over runwork lvw_new_ns / lvw_head_ns: 0 hits); nothing gained, nothing to compare.

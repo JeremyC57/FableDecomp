@@ -1,23 +1,22 @@
-// CCodaVoice::ClearField0C(long unused) -- slot 3 of the GameCODA voice base: zero the word at +0xc and succeed (0)
-// Leaf: ?ClearField0C@CCodaVoice@@UAEJJ@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3F460, 12 bytes, thiscall `ret 4`.
-// Identity: slot 3 of the CCodaVoice vtable 0x012B5C10 (landed ctor 0x00C59BA0) and of the derived voice tables 0x012B5C60,
-//   0x012B5CD0, 0x012B5D70, 0x012B8AE0, which inherit it. Descriptive (GameCODA: no PDB/RTTI): the word's role and the
-//   argument are not proven.
-// Shape: the store, then `xor eax,eax`.
-class CCodaVoice {                                      // vtable 0x012B5C10
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual long ClearField0C(long unused);             // slot 3
-    void* m_pPrev;                                      // +0x04
-    void* m_pNext;                                      // +0x08
-    long  m_0c;                                         // +0x0c
-};
+// CSalBaseVoice::SetBuffer -- retail: mov dword ptr [ecx+0Ch],0; xor eax,eax; ret 4
+// Leaf: ?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3F460, 12 bytes, thiscall `ret 4`. Vftable slot 3 of 0x012B5C10 / 0x012B5C60 / 0x012B5CD0 /
+//   0x012B5D70 / 0x012B8AE0 (the same entry in all five voice vftables; no code reference).
+// Name: best-evidence slot-position name (R-NFB18-1): slot 3 of the native voice vftables is CSalBaseVoice::SetBuffer in the GameCODA SDK 2.10
+//   slot pattern (retail order, R-NFB4-1), and every other slot of those tables matches the SDK's override pattern. The body differs from
+//   SDK 2.10 (the SDK returns 0; the native fork also clears m_pcBuffer at +0x0C), so the name rests on the slot position (descriptive_names
+//   basis `slot-position (SDK 2.10 fork; body differs)`). No PDB set names it. Was the stand-in ?ClearField0C@CCodaVoice@@UAEJJ@Z
+//   (NFB19 slot36, PRIORITY nfb6).
+// Model: engine/CSalBaseVoice.h (shared header, existing opt-ins only).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#include "engine/CSalBaseVoice.h"
 
-long CCodaVoice::ClearField0C(long unused)
+int CSalBaseVoice::SetBuffer(const CCodaSource *)
 {
-    m_0c = 0;
+    m_pcBuffer = 0;
     return 0;
 }

@@ -46353,8 +46353,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3f3d0	~CCodaVoice	CCodaVoice	__thiscall	void	1	CParticleEffect *	1	yes	accepted									
 00c3f430	IsSoftware	CSalVoice	unknown	undefined	0		0			discovered	gapscan							
 00c3f440	Is3D	CSalVoice	unknown	undefined	0		0			discovered	gapscan							
-00c3f450	sub_00c3f450	_global	unknown	undefined	0		0			discovered	gapscan							
-00c3f460	ClearField0C	CCodaVoice	unknown	undefined	0		0			discovered	gapscan							
+00c3f450	IsCreated	CSalBaseVoice	unknown	undefined	0		0			discovered	gapscan							
+00c3f460	SetBuffer	CSalBaseVoice	unknown	undefined	0		0			discovered	gapscan							
 00c3f470	vfunc_0	CVtable_012b5c10	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f470.cpp
 00c3f490	~CSoftwareVoice	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
 00c3f500	IsSoftware	CSalSwBaseVoice	unknown	undefined	0		0			discovered	gapscan							

@@ -1,0 +1,3 @@
+address	role	self today	target	change	code refs (kind:site>owner)	rdata refs	witness bindings (spelling<-witness)	B marks
+00c3f460	vtable slot 3 (all five voice vftables)	?ClearField0C@CCodaVoice@@UAEJJ@Z	?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	yes	-	012b5c1c 012b5c6c 012b5cdc 012b5d7c 012b8aec	-	-
+00c3f450	vtable slot 6 (all five)	?Get@T@@QAE_NXZ	?IsCreated@CSalBaseVoice@@UBE_NXZ	yes	-	012b5c28 012b5c78 012b5ce8 012b5d88 012b8af8 012b8ce0 012b8d60 012b8f90 012bee58	-	-
