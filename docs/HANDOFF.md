@@ -201,16 +201,22 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **Result.** 17 rows matched and landed in 5 batches (`batches/2026-12-09_landing_acctB_b13*`). Each batch passed strict
   headers, pk_all, the includer recheck and pick-any. As the owner asked, the agents were not relaunched after they finished.
   Journal: `docs/journal/2026-12/2026-12-09_b13_hand_authoring.md`.
-- **Where it left off.** Run folder `rebuild/candidates/manual/pending/2026-12-09_b_authoring/` (POOL9_A / POOL9_B, in closeness order; the
-  lane copy is `/opt/fable_lane/w22/b1208/STATUS9_*.tsv`).
+- **Where it left off.** Run folder `rebuild/candidates/manual/pending/2026-12-09_b_authoring/` (POOL9_A / POOL9_B, in closeness order;
+  STATUS9_A/B.tsv).
   - Escalated: 0x00671600, 0x0070E2A0 (for a Fable agent).
   - Blocked: 0x00698170 (scheduling).
   - Held for object mode: 0x00507070 (compile order).
   - Open, now parked with the claim released: 0x00837570 (697v697), 0x00C461E0 (162v163 `/Op`).
   - Notes for each row are in `escalated/`.
-- **Remaining.** `UNMATCHED_ROWS.tsv`: 194 `original` rows and 34 `gapscan/boundary` interior rows (catch blocks or tails inside
-  landed functions; they wait on the owner's bounds ruling). 184 of the `original` rows are still marked `reserved (acctB B12A/B12B)` from b1208.
-  Those reservations are B's leftovers, not active claims: A may take any of them after logging the takeover.
+- **Remaining.** On the dashboard, 49,369 of 49,568 original catalog functions are landed as genuine C++, which leaves 199.
+  - 194 of those 199 are not landed. They match the 194 `original` rows in `UNMATCHED_ROWS.tsv`: 163 real function starts, plus 31
+    interior rows (catch blocks or tails inside landed functions, waiting on the owner's bounds ruling).
+  - The other 5 are landed, but as `baked_address`, so they don't count as genuine.
+  - UNMATCHED_ROWS also has 34 `gapscan/boundary` rows: 32 real and 2 interior.
+  - Most open rows are still marked `reserved (acctB B12A/B12B)` from b1208. These are leftovers, not active claims; A may take any
+    of them after logging the takeover.
+- **Leftover sources.** Each unlanded B13 row has a folder in the run folder (best source in `differ/`, overlay `hdr/`, NOTES and
+  ESCALATE / BLOCKED / HELD), and `STATUS9_A/B.tsv` holds the final agent states.
 - **Next, if work resumes:** the remaining POOL9 rows in closeness order, then the b1208 near misses below.
 
 ## Account B, 2026-12-08 (b1208 hand-authoring, finished)

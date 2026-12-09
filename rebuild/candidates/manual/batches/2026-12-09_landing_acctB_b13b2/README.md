@@ -68,4 +68,5 @@ NAME_FIXES.tsv is queued in NAME_FIXES_QUEUE as `acctB_b13b2`:
   - The one exception is 0x007E2A60 CTCFineDialogue::GlobalUpdate, at DIFFER(707v707) with behaviour PASS.
   - It was already broken before this landing: it broke on 2026-11-13 (GOTCHAS 2026-11-19 / 2026-11-20, assert-typedef pinning) and is queued as
     regrade debt in T3_PORT_QUEUE (`nf388`).
-  - The new opt-in is add-only and undefined in that row, so this landing does not change it.
+  - It was DIFFER before (nf388) and is DIFFER after. It was not regraded on the before-tree. The new opt-in is add-only, is undefined in that
+    row, and pin_asserts found 0 assert names to pin.

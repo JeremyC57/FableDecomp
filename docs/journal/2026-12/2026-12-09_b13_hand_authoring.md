@@ -13,7 +13,7 @@ inside landed functions. When an agent finishes, do not relaunch it. Finish with
 - Mid-run correction (owner-approved), sent to B13B: toy compiles outside the grader are off-book. They count toward the
   50-grade budget, and every attempt goes through the grader.
 
-## Landed (17 rows, 6 batches)
+## Landed (17 rows, 5 batches)
 | batch | rows |
 |---|---|
 | `2026-12-09_landing_acctB_b13a1` | 0x00C52C40 CCpuInfo::GetCyrixModelName, 0x00A1BA10, 0x0089C910 (`/d2inlS11`), 0x008411D0 LHHttp2::HelperGetDocument, 0x00C6E8F0 CSalRenderDisable::Process |
@@ -42,9 +42,14 @@ every touched header (or a seeded 40-row sample for the huge ones), and pick-any
   - 0x00C461E0 DIFFER(162v163) `/Op`, 11 hunks: CAmbientCube::InterpolateLevel; retail mixes stock enregistered x87 corners with `/Op`-style memory homes, a hybrid no tried spelling gives (see `escalated/NOTES_00c461e0.md`).
 
 ## Count
-- Unmatched catalog rows after the run: see `COVERAGE.md`, from the dashboard run in the final commit.
-- `UNMATCHED_ROWS.tsv`: 228 rows = 194 `original` + 34 `gapscan/boundary`. The boundary rows are interior pieces (catch blocks /
-  tails) inside landed functions, waiting on an owner ruling about bounds.
+- On the dashboard, 49,369 of 49,568 original catalog functions are landed as genuine C++ (99.599%), which leaves **199**. Before B13, 211 original catalog rows were not landed; the 17 landings bring that to 194.
+  - 194 of the 199 are not landed: 163 real function starts plus 31 interior rows.
+  - The other 5 are landed as `baked_address`, so they don't count as genuine.
+- `UNMATCHED_ROWS.tsv` has 228 rows:
+  - 194 `original` (163 real, 31 interior);
+  - 34 `gapscan/boundary` (32 real, 2 interior).
+- The 33 interior rows sit inside landed functions and wait on the owner's bounds ruling.
+- Leftover sources for the six unlanded B13 rows are in the run folder, one folder per row.
 
 ## Gotchas recorded
 - A test for a `/MD` row must be self-contained (no static-runtime link). `$S/tools/recheck.py` must be synced from
