@@ -1,0 +1,15 @@
+Base: wt_BEH69 = main 1ba66c6999 (nfb33_buf landed); no stack; no header.
+base check (BASE_CHECK.txt): header, the row source and test, descriptive_names.tsv byte-equal to main; main's tables moved during the build by two def76 renderer landings (nothing of this run)
+ownership (OWNERSHIP.txt): ownchk prints ACCTB(b12b18) for 0x00C72AF0: a text mention in B's NOTES_00c71e10 / NOTES_00c71e90 ("... the chunk590 descriptive label / 0x00C72AF0 binding"), not a row B landed (not in any acctB rows.txt, not UNMATCHED, not in B's pool; text printed in the file)
+callers: one site, 0x00C72E24 in landed 0x00C72E00 (binds the unchanged self; does not move)
+census (GPA_STANDIN_CENSUS_compiled.txt): the row references the undefined ?GetProcAddress@CAudioContext before the run; after it it binds ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+qc (VC7.1 compile v oracle bytes, relocation fields masked): SAME (336 bytes, 14 relocations)
+grade HEAD ns / strict: RELOCATION_MATCH PASS, EXIT 0. grade new ns / strict: RELOCATION_MATCH PASS, EXIT 0; WARN RELOC_NAME g_OpenAL labelled g_AudioContext (known label)
+after sandbox (AFTER.txt): RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk: no NEQ; in-TU COMDAT SourceF EQ against the retail out-of-line copy 0x00C72510; NOADDR for GetALProcAddress
+relsym: 1 object, 0 problems
+witness (sandbox): first pass NOT_REPRODUCED ?g_AudioContext@@3UCAudioContext@@A -> 0143bdb0 (this row was the line's witness and stops emitting the spelling); rewitnessed to 0x00C57460 in HAND_TABLE_CHANGES (REWITNESS_CHECK.txt: 0x00C57460 compiled from its landed source has 3 DIR32 relocations against the symbol; 0x00C880A0 and 0x00C4D9B0 bind it too) and the stage rerun: control reproduced 1 of 1, nothing derived
+purity: genuine / genuine. passchk: test unchanged (HEAD test)
+land_check pre: stops only at the open claim; rest: PASS after the claim check (no-git shim)
+tracker sim (TRACKER_MOVES.txt): 0 moves
+ppid / includer regrade: not applicable (no header in the run)

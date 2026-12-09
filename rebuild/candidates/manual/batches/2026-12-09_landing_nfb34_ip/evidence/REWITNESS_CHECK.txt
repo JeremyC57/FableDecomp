@@ -1,0 +1,15 @@
+# NFB34 run ip: rewitness check (RN-NFB31-4 form): the landed sources below compiled unchanged with VC7.1 (tools/cc.sh, /O2 /Oy /W3 + the catalog flags), relocations read with llvm-objdump -r
+CVtable012b8ed4_Initialize_00c57460.cpp
+00c57460 CVtable012b8ed4_Initialize_00c57460.cpp: relocations against ?g_AudioContext@@3UCAudioContext@@A: 3; symbol:  U ?g_AudioContext@@3UCAudioContext@@A;
+00000001 IMAGE_REL_I386_DIR32     ?g_AudioContext@@3UCAudioContext@@A
+0000000c IMAGE_REL_I386_DIR32     ?g_AudioContext@@3UCAudioContext@@A
+CAudioSource_ApplyHardware_00c880a0.cpp
+Z:\tmp\claude-0\-home-user-FableDecomp\40effb6c-294b-5111-9a88-ca0c32f095ec\scratchpad\w23\wt_BEH69\rebuild\src\compiled\00\c8\CAudioSource_ApplyHardware_00c880a0.cpp(21) : warning C4164: 'log10' : intrinsic function not declared
+Z:\tmp\claude-0\-home-user-FableDecomp\40effb6c-294b-5111-9a88-ca0c32f095ec\scratchpad\w23\wt_BEH69\rebuild\src\compiled\00\c8\CAudioSource_ApplyHardware_00c880a0.cpp(21) : warning C4164: 'sqrt' : intrinsic function not declared
+00c880a0 CAudioSource_ApplyHardware_00c880a0.cpp: relocations against ?g_AudioContext@@3UCAudioContext@@A: 55; symbol:  U ?g_AudioContext@@3UCAudioContext@@A;
+000000a9 IMAGE_REL_I386_DIR32     ?g_AudioContext@@3UCAudioContext@@A
+000000ba IMAGE_REL_I386_DIR32     ?g_AudioContext@@3UCAudioContext@@A
+CAudioBuffer_Destroy_00c4d9b0.cpp
+00c4d9b0 CAudioBuffer_Destroy_00c4d9b0.cpp: relocations against ?g_AudioContext@@3UCAudioContext@@A: 48; symbol:  U ?g_AudioContext@@3UCAudioContext@@A;
+00000006 IMAGE_REL_I386_DIR32     ?g_AudioContext@@3UCAudioContext@@A
+00000010 IMAGE_REL_I386_DIR32     ?g_AudioContext@@3UCAudioContext@@A

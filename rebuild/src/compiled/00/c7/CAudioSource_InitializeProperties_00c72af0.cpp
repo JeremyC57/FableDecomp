@@ -15,26 +15,19 @@
 // Naming wave 17: the +0x50 slot is alSourcef (0x012BEE14 is "alSourcef"; landed CAudioContext::Sourcef 0x00C72510 agrees;
 //          alSourcei is +0x5C / 0x012B8E58), c675 -- was pfnSourcei / Sourcei (name-only).
 // Leaf: ?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
-typedef void (__cdecl* PFN_alSourcef)(unsigned long source, long param, float value);
-
-struct CAudioContext {
-    void*          __vftable;
-    void*          Module;                               // +0x04
-    unsigned char  _pad08[0x48];
-    PFN_alSourcef  pfnSourcef;                           // +0x50 (0x0143BE00)
-    unsigned char  _pad54[0xb0];
-    bool           UseALGetProcAddress;                  // +0x104 (0x0143BEB4)
-    void* GetProcAddress(const char* name);              // 0x00C4D740
-    void Sourcef(unsigned long source, long param, float value)
-    {
-        if (!pfnSourcef)
-            pfnSourcef = (PFN_alSourcef)(UseALGetProcAddress ? GetProcAddress("alSourcef")
-                                                             : ::GetProcAddress(Module, "alSourcef"));
-        pfnSourcef(source, param, value);
-    }
-};
-extern CAudioContext g_AudioContext;                     // 0x0143BDB0
+// Model (NFB34 run ip): the platform object is ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 through engine/CSalOpenAL.h (B's header, reached
+//          through engine/CSalOpenALVoice.h); the alSourcef resolver is the SDK header inline CSalOpenAL::SourceF (out of line at
+//          0x00C72510), expanded in line, on B's existing FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31 path (the only path with the
+//          inline body). The row-local stand-in binder CAudioContext / g_AudioContext named above is gone (it bound 0x00C4D740 as
+//          ?GetProcAddress@CAudioContext; the header binds ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z). No header change.
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#include "engine/CCodaSource.h"
+#include "engine/CSalOpenALVoice.h"
 #include "engine/CodaCaps.h"
 
 class CAudioObject { public:
@@ -101,6 +94,6 @@ unsigned long CAudioSource::InitializeProperties(CAudioObject* sound, const CAud
         else
             flags |= 0x4000;
     }
-    g_AudioContext.Sourcef(SourceId, 0x1021, 0.0f);
+    g_OpenAL.SourceF(SourceId, 0x1021, 0.0f);
     return flags;
 }

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	00c72af0 -> 00c57460	the witness 0x00C72AF0 stops emitting the stand-in spelling in this run; 0x00C57460 (unported, create / release unit) still binds it (evidence/REWITNESS_CHECK.txt)

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c72af0   RELOCATION_MATCH PASS   InitializeProperties
+
+WINS: 1
+  00c72af0 RELOCATION_MATCH CAudioSource::?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z
+EXIT 0

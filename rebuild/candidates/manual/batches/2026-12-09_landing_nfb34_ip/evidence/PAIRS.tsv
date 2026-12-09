@@ -1,0 +1,13 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c72af0	89	dir32	?g_SalCaps@@3U_CCAPS@@A	0139c988	other_witness	no_self	data	split_unknown		leaf	-
+00c72af0	96	DISP32	__ftol2	00bfea70	other_witness	self	c	agree_pdb	__ftol2	leaf	-
+00c72af0	162	DISP32	?SetPitchProperties@CAudioSource@@QAEXPBM_J@Z	00c71f10	same_witness	other_spelling	func	split_unknown	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	leaf	-
+00c72af0	187	dir32	?g_SalCaps@@3U_CCAPS@@A	0139c988	other_witness	no_self	data	split_unknown		leaf	-
+00c72af0	194	DISP32	__ftol2	00bfea70	other_witness	self	c	agree_pdb	__ftol2	leaf	-
+00c72af0	260	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72af0	272	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72af0	286	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72af0	291	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c72af0	298	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72af0	305	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c72af0	310	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-

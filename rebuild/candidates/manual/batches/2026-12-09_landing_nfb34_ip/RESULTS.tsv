@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c72af0	ACCEPT	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	caller port: the platform object through engine/CSalOpenAL.h (g_OpenAL; header inline SourceF expanded in line), the row-local stand-in platform model CAudioContext / g_AudioContext is gone; self unchanged; flags unchanged; RELOCATION_MATCH PASS non-strict and strict

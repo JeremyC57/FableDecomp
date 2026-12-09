@@ -24362,7 +24362,7 @@ address	symbol	status	leaf_given
 00c72800	?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z	RELOCATION_MATCH	?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z
 00c72930	?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z	RELOCATION_MATCH	?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
 00c72a40	?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z	RELOCATION_MATCH	?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z
-00c72af0	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	RELOCATION_MATCH	InitializeProperties
+00c72af0	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	RELOCATION_MATCH	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z
 00c72c40	?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z	RELOCATION_MATCH	?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z
 00c72e00	?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z	RELOCATION_MATCH	?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
 00c72fe0	?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z	RELOCATION_MATCH	?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z

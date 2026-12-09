@@ -36987,7 +36987,7 @@ _EAX_REVERB_EFFECT	012b94b8	00c68f90
 ?SetSlotProperty@CEAXListener@@QAEJKABU_EAXFXSLOTPROPERTIES@@@Z	00c689b0	00c68f90
 ?SetSlotLock@CEAXListener@@QAEJKJ@Z	00c67470	00c68f90
 ?SetPitchProperties@CAudioSource@@QAEXPBM_J@Z	00c71f10	00c72af0
-?g_AudioContext@@3UCAudioContext@@A	0143bdb0	00c72af0
+?g_AudioContext@@3UCAudioContext@@A	0143bdb0	00c57460
 ??1CScriptGameResourceObjectMovieFull@@UAE@XZ	006e7b80	00d37530
 ?GetSquaredDistanceBetweenThings@@YIMABVCScriptThing@@0@Z	00cbe583	00d37530
 _COS_45	013bad6c	0121ee10

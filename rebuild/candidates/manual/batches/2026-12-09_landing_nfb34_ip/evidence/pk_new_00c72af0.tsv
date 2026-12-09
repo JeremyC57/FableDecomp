@@ -1,0 +1,3 @@
+# leaf ?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+EQ	EQ	00c72510	c	pickany	70	70	n	n	?SourceF@CSalOpenAL@@QAEXIHM@Z

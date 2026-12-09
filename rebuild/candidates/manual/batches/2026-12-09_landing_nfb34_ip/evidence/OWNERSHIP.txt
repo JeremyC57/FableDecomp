@@ -1,0 +1,9 @@
+# ownership (tools/ownchk.sh on the worktree)
+00c72af0: ACCTB(2026-12-08_landing_acctB_b12b18 )
+00c57460: clean
+# the ACCTB hit on 0x00C72AF0, matching text (grep -rois in batches/*acctB*): a mention in B's notes for its rows 0x00C71E10 / 0x00C71E90, not a row B landed:
+batches/2026-12-08_landing_acctB_b12b18/NOTES_00c71e90.md:_OpenAL (0x00C71870 / 0x00C4DE00 bind it) vs the chunk590 descriptive label / 0x00C72AF0 binding; NAME_FIXES.tsv. Pick-any: emitted COMDATs EnumToCR
+batches/2026-12-08_landing_acctB_b12b18/NOTES_00c71e10.md:_OpenAL (0x00C71870 / 0x00C4DE00 bind it) vs the chunk590 descriptive label / 0x00C72AF0 binding; NAME_FIXES.tsv. Pick-any: emitted COMDATs EnumToCR
+# main checkout: UNMATCHED_ROWS.tsv hits 0; pending/2026-12-09_b_authoring files 0; rows.txt of acctB batches naming it: 0
+# callers (tools/callers.py 00c72af0):
+00c72e24 call 00c72af0
