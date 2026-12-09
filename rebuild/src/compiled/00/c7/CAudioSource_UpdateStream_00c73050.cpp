@@ -1,40 +1,51 @@
-// CAudioSource::UpdateStream(CAudioObject* sound, __int64 now) -- per-tick update of a streaming OpenAL source (vtable slot 9).
-// Leaf: ?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
+// CSalOpenALVoice::Update(CCodaSource* pSource, CREFTIME rtTime) -- per-tick update of a playing OpenAL voice (vftable slot 9).
+// Leaf: ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
 // Flags: /d2inlT145
-// Inline-budget: /d2inlT145 (smallest) -- retail expands CAudioContext::SourcePlay / GetSourcei / SourceUnqueueBuffers and both
-//   CAudioSource::IsPlaying sites inline (0x00C73080, 0x00C730FC, 0x00C7315F, 0x00C73220, 0x00C73295) but calls the out-of-line
-//   SourcePlay 0x00C575F0 at the last site (0x00C73283). T144 and below call CAudioSource::IsPlaying out of line (`mov ecx,esi ; call ;
-//   test al,al` at 0x00C73220: DIFFER(600v672); no flag / T100: 525v672); T270 and above also expand that last SourcePlay
-//   (DIFFER(720v672)). Tested window: T145..T250 match.
-// Inferred: named resolved address -- the SourceUnqueueBuffers resolver (the loop one; the smallest matching spelling) keep the resolved entry point in a named
-//   `void* proc` before the member store, and call through the member. Without it: DIFFER(672v672), 3 lines (the tail item in edi, retail
-//   edx at 0x00C731D2 / 0x00C731D5 / 0x00C731F4). Measured with the c2 colouring hook: the queue pointer's priority falls 23 -> 19 (sound
-//   28 -> 24), so queue is coloured after the tail / item temporaries, as retail. The bytes prove that shape, not the local's name or
-//   type (no PDB records these classes). The same body keeps the retail bytes of the out-of-line copies 0x00C575A0 / 0x00C576E0 /
-//   0x00C575F0 and of every landed inline user (0x00C57460, 0x00C57AF0, 0x00C57C90, 0x00C57D80, 0x00C72620, 0x00C72800, 0x00C72A40);
-//   a local function pointer called directly is contradicted by those out-of-line copies (`call [esi+68h]`: 69v70, 74v75).
-//   Uniform alternative: the proc in all three resolvers also matches (pending/2026-11-21_auth3/00c73050/00c73050.cpp).
-// Behaviour: re-apply the sound's properties; (re)start the AL source for sound types 1 / 0x10; when the position-B request is pending and
-//   due, clear it and return 8; for a sound with a buffer queue, unqueue every processed AL buffer (advancing the CircularQueue and
-//   reporting it), stop (m_current = 0, return 0) when the queue is empty, its tail item is null, or it wrapped on a non-looping sound,
-//   else track the tail item, queue the next buffer (0 when QueueNextBuffer fails) and restart a stalled source with buffers queued (2);
-//   a queueless sound returns 2 while its AL source plays, else stops (0).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73050, 672 bytes, thiscall, ret 0Ch (the 64-bit time by value).
-// Callees: CAudioSource::ApplySound 0x00C72E00, CAudioContext::GetProcAddress 0x00C4D740, GetProcAddress (IAT 0x0143FE44), the AL entry
-//   points cached in g_AudioContext 0x0143BDB0 (+0x68 alGetSourcei, +0x6C alSourcePlay, +0x90 alSourceUnqueueBuffers),
-//   CircularQueue::DequeueNext 0x00C44320, CAudioObject::ReportQueueInfo 0x00C432F0, CAudioSource::QueueNextBuffer 0x00C72C40 (landed),
-//   CAudioContext::SourcePlay 0x00C575F0 (landed, out of line), virtual slot 11 SetPositionB (+0x2C; 0x00C727B0 landed).
-// Identity: slot 9 of the OpenAL source vtables (slot 8 is the landed CAudioSource::Update 0x00C72FE0, which runs the same 0x00C72E00
-//   update). libpk / GameCODA OpenAL layer with no PDB / RTTI record (Ego_d, Ego_r: none): class, method and member names are
-//   descriptive and follow the landed CAudioSource / CAudioContext rows (catalogue label: Audio_PlaySourceAndProcessQueue, autoname-t5).
-// Layout: no shared header for CAudioSource / CAudioObject / CircularQueue / CAudioContext; local models as every landed CAudioSource row.
-// Shape: `(unsigned char)(m_requests >> 7) & 1` is retail's `shr eax,7 ; test al,1` (0x00C730C1; without the cast DIFFER(669v672)).
-// Binder port (NFB19 queue, PRIORITY nfb6, R-NFB4-2): the calls to the queue / source definers 0x00C44320 / 0x00C35D10 / 0x00C432F0 are
-//   spelt with their GameCODA SDK 2.10 selves (CCodaBufferQueue::Advance / GetPlayBuffer on engine/CCodaBufferQueue.h, CCodaSource::QueueCallback
-//   on engine/CCodaSource.h), through a cast of the stand-in queue / sound (the same objects: queue = source +0x54). The self and every
-//   other callee keep their landed stand-in spellings until their own cut lands.
+// Inline-budget: /d2inlT145 (smallest) -- retail expands the platform's SourcePlay / GetSourcei / SourceUnqueueBuffers and both
+//   is-playing tests inline (0x00C73080, 0x00C730FC, 0x00C7315F, 0x00C73220, 0x00C73295) but calls the out-of-line SourcePlay 0x00C575F0
+//   at the last site (0x00C73283). Window measured on the landed row: T145..T250 match (T144 and below: the is-playing test out of line,
+//   600 v 672; T270 and above: the last SourcePlay expanded, 720 v 672).
+// Inferred: named resolved address -- the SourceUnqueueBuffers resolver keeps the resolved entry point in a named `void* proc` before
+//   the member store (kept verbatim from the landed row; without it DIFFER(672v672), 3 lines of register colouring).
+// Behaviour: recalculate the parameters; (re)start the AL source for source types 1 / 0x10; when a stop is pending (m_ffParams bit 0x80)
+//   and due (m_rtStop <= rtTime), Stop(0) and return 8; for a source with a buffer queue, unqueue every processed AL buffer (advancing
+//   the queue and running the source's queue callback), stop (m_pcBuffer = 0, return 0) when the queue is empty, its play buffer is
+//   null, or it wrapped on a non-looping source, else track the play buffer, queue the next buffer (0 when that fails) and restart a
+//   stalled AL source with buffers queued (2); a queueless source returns 2 while its AL source plays, else stops (0).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C73050, 672 bytes, thiscall, ret 0Ch (the 64-bit time by value). Slot 9 of the OpenAL voice
+//   vftables 0x012BEE40 (??_7CSalOpenALVoice), 0x012B8CC8 (??_7CSalOpenAL3DVoice) and 0x012B8D48 (??_7CSalOpenAL2DVoice).
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z: the same
+//   instruction sequence as retail (672 bytes both, 225 / 225 instructions, 0 structural differences, 9 layout-only differences:
+//   member and vftable displacements; R-NFB23-1), at the Update slot of the SDK's ??_7CSalOpenALVoice. No PDB set names it. (The
+//   "672 v 729 bytes, 22 structural" figure in NFB28's notes was a measuring error: no int3 padding follows this row, so the compare
+//   ran on into 0x00C732F0; F-NFB29-1.) Was the stand-in ?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z on a row-local voice
+//   class (NFB29 run update).
+// Callees: virtual Stop (slot 11, 0x00C727B0); ?Advance@CCodaBufferQueue@@QAEIXZ 0x00C44320 and ?QueueCallback@CCodaSource@@QAEXXZ
+//   0x00C432F0 (SDK selves, NFB19); the platform object 0x0143BDB0 under its landed stand-in spellings through the row-local
+//   CAudioContext model (GetProcAddress 0x00C4D740, SourcePlay 0x00C575F0; ends with the platform class cut F-NFB28-1); and the two
+//   non-virtual members of this voice class still landed under stand-in spellings, through the row-local binder CAudioSource:
+//   ?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z 0x00C72E00 and ?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z
+//   0x00C72C40 (D-NFB29-1; the SDK body calls CalcParams and UpdateQueue at these two sites). No callee spelling changes in this run.
+// Shape: `(unsigned char)(m_ffParams >> 7) & 1` is retail's `shr eax,7 ; test al,1` (0x00C730C1; without the cast DIFFER(669v672)).
+// Model: engine/CSalOpenALVoice.h for the self (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES; m_pcBuffer +0x0C, m_rtStop
+//   +0x18, m_ffParams +0x2C, m_uiVoice +0x58, m_nQueued +0x60). The source and its queue keep the landed row-local layouts
+//   (CAudioObject / CircularQueue: the stand-in parameter types of the two binder callees).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
 #define FABLE_RETAIL_CCODABUFFERQUEUE_GETPLAYBUFFER
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES
+#define FABLE_RETAIL_CSALOPENALVOICE_CTOR
+#define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
+#include "engine/CSalOpenALVoice.h"
 #include "engine/CCodaSource.h"
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
 typedef void (__cdecl* PFN_alSourcePlay)(unsigned long source);
@@ -96,72 +107,56 @@ public:
     bool IsLooping() const { return (m_flags >> 8) & 1; }
 };
 
-class CAudioSource {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07();
-    virtual long Update(CAudioObject* sound, __int64 now);                 // slot 8: 0x00C72FE0
-    virtual long UpdateStream(CAudioObject* sound, __int64 now);           // slot 9: 0x00C73050
-    virtual long CheckPosition(__int64 position);                          // slot 10: 0x00C59770
-    virtual bool SetPositionB(unsigned long low, unsigned long high);     // slot 11: 0x00C727B0
-    unsigned char  _pad08[4];
-    CSoundBuffer*  m_current;                           // +0x0c
-    __int64        m_endPosition;                       // +0x10
-    __int64        m_positionB;                         // +0x18
-    __int64        m_positionC;                         // +0x20
-    unsigned long  m_flags;                             // +0x28
-    unsigned long  m_requests;                          // +0x2c (bit 7: position B pending)
-    unsigned char  _pad30[0x28];
-    unsigned long  SourceId;                            // +0x58
-    unsigned long  m_next;                              // +0x5c
-    unsigned long  m_queued;                            // +0x60
+struct CAudioSource {                               // binder only: the landed stand-in spellings of two members of this voice class
     void ApplySound(CAudioObject* sound, __int64 now);                    // 0x00C72E00
     long QueueNextBuffer(CircularQueue* queue, __int64 now, bool force);  // 0x00C72C40
-    bool IsPlaying()
-    {
-        long state;
-        g_AudioContext.GetSourcei(SourceId, 0x1010 /* AL_SOURCE_STATE */, &state);
-        return state == 0x1012 /* AL_PLAYING */;
-    }
 };
 
-long CAudioSource::UpdateStream(CAudioObject* sound, __int64 now)
+static inline bool IsPlaying(unsigned long source)
 {
-    ApplySound(sound, now);
+    long state;
+    g_AudioContext.GetSourcei(source, 0x1010 /* AL_SOURCE_STATE */, &state);
+    return state == 0x1012 /* AL_PLAYING */;
+}
+
+unsigned int CSalOpenALVoice::Update(CCodaSource* pSource, CREFTIME rtTime)
+{
+    CAudioObject* sound = reinterpret_cast<CAudioObject*>(pSource);
+    reinterpret_cast<CAudioSource*>(this)->ApplySound(sound, rtTime);
     CircularQueue* queue = &sound->m_queue;
     unsigned long type = sound->m_flags & 0x7f;
     if (type == 1 || type == 0x10)
-        g_AudioContext.SourcePlay(SourceId);
-    if ((unsigned char)(m_requests >> 7) & 1 && m_positionB <= now) {
-        SetPositionB(0, 0);
+        g_AudioContext.SourcePlay(m_uiVoice);
+    if ((unsigned char)(m_ffParams >> 7) & 1 && m_rtStop <= rtTime) {
+        Stop(0);
         return 8;
     }
     if (queue->m_capacity) {
         long processed;
-        g_AudioContext.GetSourcei(SourceId, 0x1016 /* AL_BUFFERS_PROCESSED */, &processed);
+        g_AudioContext.GetSourcei(m_uiVoice, 0x1016 /* AL_BUFFERS_PROCESSED */, &processed);
         if (processed != 0) {
             for (; processed > 0; --processed) {
-                --m_queued;
+                --m_nQueued;
                 unsigned long buffer;
-                g_AudioContext.SourceUnqueueBuffers(SourceId, 1, &buffer);
+                g_AudioContext.SourceUnqueueBuffers(m_uiVoice, 1, &buffer);
                 reinterpret_cast<CCodaBufferQueue*>(queue)->Advance();
-                reinterpret_cast<CCodaSource*>(sound)->QueueCallback();
+                pSource->QueueCallback();
             }
             if (queue->IsEmpty() || queue->m_items[queue->m_tail] == 0 || (queue->m_tail == 0 && !sound->IsLooping())) {
-                m_current = 0;
+                m_pcBuffer = 0;
                 return 0;
             }
-            m_current = queue->m_capacity ? queue->m_items[queue->m_tail] : 0;
+            m_pcBuffer = queue->m_capacity ? reinterpret_cast<const CSalBuffer*>(queue->m_items[queue->m_tail]) : 0;
         }
-        if (QueueNextBuffer(queue, now, sound->IsLooping()) != 0)
+        if (reinterpret_cast<CAudioSource*>(this)->QueueNextBuffer(queue, rtTime, sound->IsLooping()) != 0)
             return 0;
-        if (!IsPlaying() && m_queued > 0)
-            g_AudioContext.SourcePlay(SourceId);
+        if (!IsPlaying(m_uiVoice) && m_nQueued > 0)
+            g_AudioContext.SourcePlay(m_uiVoice);
         return 2;
     } else {
-        if (IsPlaying())
+        if (IsPlaying(m_uiVoice))
             return 2;
     }
-    m_current = 0;
+    m_pcBuffer = 0;
     return 0;
 }

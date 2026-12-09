@@ -1,0 +1,3 @@
+      2   00c72620 RELOCATION_MATCH CAudioSource::?Release@CSalOpenALVoice@@UAEXXZ
+      2 00c72620   RELOCATION_MATCH PASS   Stop
+      2 00c72620   WARN STANDIN_LEAF ?Release@CSalOpenALVoice@@UAEXXZ (catalog CAudioSource::Stop; names another function)

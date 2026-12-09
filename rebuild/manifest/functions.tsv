@@ -47644,18 +47644,18 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c72560	SourcePause	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c725b0	SourceRewind	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c72600	CSalOpenALVoice	CSalOpenALVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c72620	Stop	CAudioSource	unknown	undefined	0		0			discovered	gapscan							
+00c72620	Release	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c727b0	Stop	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c72800	SetPlayCursor	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c72910	`scalar deleting destructor'	CSalOpenALVoice	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c72910.cpp
-00c72930	Initialise	CAudioSource	unknown	undefined	0		0			discovered	gapscan							
+00c72930	Create	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c72a40	SetSourceProperty	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72af0	InitializeProperties	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72c40	QueueNextBuffer	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72d00	sub_00c72d00	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c72e00	ApplySound	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72fe0	PlayQueue	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
-00c73050	Audio_PlaySourceAndProcessQueue	_global	unknown	undefined	0		0	yes	accepted									
+00c73050	Update	CSalOpenALVoice	unknown	undefined	0		0	yes	accepted									
 00c732f0	GetStereoID	CSalOpenALBuffer	unknown	undefined	0		0	yes	accepted									
 00c73340	GetBufferID	CSalOpenAL2DVoice	unknown	undefined	0		0	yes	accepted									
 00c73380	EAXSetSource	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									

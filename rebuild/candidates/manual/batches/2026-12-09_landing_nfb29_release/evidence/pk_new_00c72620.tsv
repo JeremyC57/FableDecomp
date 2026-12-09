@@ -1,0 +1,7 @@
+# leaf ?Release@CSalOpenALVoice@@UAEXXZ  source_a=yes  
+EQ	EQ	00c4d790	b,c	pickany	50	50	n	n	?Suspend@CAudioContext@@QAEXXZ
+EQ	EQ	00c4d7d0	b,c	pickany	50	50	n	n	?Process@CAudioContext@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	?DeleteSources@CAudioContext@@QAEXJPBK@Z
+EQ	EQ	00c57550	b	pickany	70	70	n	n	?Sourcei@CAudioContext@@QAEXKJJ@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?GetSourcei@CAudioContext@@QAEXKJPAJ@Z
+EQ	EQ	00c57640	b	pickany	75	75	n	n	?SourceStop@CAudioContext@@QAEXK@Z

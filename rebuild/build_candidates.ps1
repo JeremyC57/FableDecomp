@@ -364748,7 +364748,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c72930'
-        Module = 'CAudioSource'
+        Module = 'CSalOpenALVoice'
         Source = '00/c7/CAudioSource_Initialise_00c72930.cpp'
         TestSource = '00/c7/CAudioSource_Initialise_00c72930_test.cpp'
         PassPattern = '00c72930_TEST PASS'
@@ -368121,7 +368121,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c72620'
-        Module = 'CAudioSource'
+        Module = 'CSalOpenALVoice'
         Source = '00/c7/CAudioSource_Stop_00c72620.cpp'
         TestSource = '00/c7/CAudioSource_Stop_00c72620_test.cpp'
         PassPattern = '00c72620_TEST PASS'
@@ -402360,7 +402360,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c73050'
-        Module = 'CAudioSource'
+        Module = 'CSalOpenALVoice'
         Source = '00/c7/CAudioSource_UpdateStream_00c73050.cpp'
         TestSource = '00/c7/CAudioSource_UpdateStream_00c73050_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /d2inlT145'

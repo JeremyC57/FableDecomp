@@ -1,21 +1,35 @@
-// CAudioSource::Initialise(CAudioSound* sound) -- the OpenAL source set-up: run the voice base's Initialise, then clear the AL error state and, with the global context suspended (restored only if it was running), generate this source's AL name; returns the context's translated AL error
-// Leaf: ?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C72930, 259 bytes, thiscall, `ret 4`. Slot 1 of the three OpenAL source vtables
-//   0x012B8CC8 / 0x012B8D48 / 0x012BEE40 (xrefs 0x012B8CCC, 0x012B8D4C, 0x012BEE44; slot 8 is the landed CAudioSource::Update
-//   0x00C72FE0), which override slot 1 0x00C596E0 of the voice base vtable 0x012B5C10.
-// Callees: the base slot 1 0x00C596E0 (direct call: clears +0x0c/+0x2c and takes the sound's +0xf4 word into +0x50, returns 0),
-//   on the global CAudioContext 0x0143BDB0: GetProcAddress 0x00C4D740 / GetProcAddress (IAT 0x0143FE44) for "alGetError",
-//   "alcSuspendContext", "alGenSources", "alcProcessContext", the resolved cdecl entry points, CheckError 0x00C4DBE0.
-// Name: descriptive (libpk/OpenAL layer: no PDB or RTTI). The class keeps the landed CAudioSource name of its slot 8 and
-//   the base keeps its landed CVtable_012B5C10 name; "Initialise" for slot 1 (base: reset the voice state from the sound).
-// Shape: the context's inline GetError (result dropped), Suspend and Process (the landed out-of-line copies 0x00C4D790 /
-//   0x00C4D7D0: alc entry points come only from the DLL export table) and a GenSources wrapper in the al pattern
-//   (alGetProcAddress when UseALGetProcAddress is set); the previous Suspended flag lives in bl across the calls.
-// NFB24 run createp (binder port, SalSw wave): the base slot-1 call 0x00C596E0 now spells ?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z
-//   (respelt in the same run; engine/CSalBaseVoice.h replaces the row-local CVtable_012B5C10 base). Self and the OpenAL context model
-//   are unchanged (this row's own respell to the OpenAL voice class is separate naming debt).
+// CSalOpenALVoice::Create(const CCodaSource* pcSource) -- the OpenAL voice set-up: run CSalBaseVoice::Create, then clear the AL error state and, with the global context suspended (restored only if it was running), generate this voice's AL source name into m_uiVoice; returns the platform's translated AL error
+// Leaf: ?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C72930, 259 bytes, thiscall, `ret 4`. Slot 1 of the OpenAL voice vftables 0x012BEE40
+//   (??_7CSalOpenALVoice), 0x012B8CC8 (??_7CSalOpenAL3DVoice) and 0x012B8D48 (??_7CSalOpenAL2DVoice), overriding
+//   ?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z 0x00C596E0.
+// Name: slot-position (SDK 2.10 fork; body differs). GameCODA SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj defines
+//   ?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z, the override at the Create slot of the SDK's ??_7CSalOpenALVoice, but its body
+//   is not retail's (154 v 259 bytes, 41 structural differences: retail suspends the context around alGenSources and resolves the
+//   entry points in line). The name is the slot's (R-NFB26-1). No PDB set names it. Was the stand-in
+//   ?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z on a row-local voice class (NFB29 run create).
+// Callees: ?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z 0x00C596E0 (direct call); on the global OpenAL platform object 0x0143BDB0:
+//   GetProcAddress 0x00C4D740 / the GetProcAddress import for "alGetError", "alcSuspendContext", "alGenSources", "alcProcessContext",
+//   the resolved cdecl entry points, CheckError 0x00C4DBE0. The platform object keeps its landed stand-in spellings through the
+//   row-local model below, verbatim from the landed row (the platform class cut, F-NFB28-1, is a separate run; this row's callee
+//   spellings are unchanged by this run).
+// Shape: the platform's inline GetError (result dropped), Suspend and Process and a GenSources wrapper; the previous Suspended flag
+//   lives in bl across the calls.
+// Model: engine/CSalOpenALVoice.h (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES declares the member; m_uiVoice +0x58).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
-#include "engine/CSalBaseVoice.h"
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES
+#define FABLE_RETAIL_CSALOPENALVOICE_CTOR
+#define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
+#include "engine/CSalOpenALVoice.h"
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
 
 typedef void* (__cdecl* PFN_alcOpenDevice)(const char* deviceName);
@@ -124,22 +138,15 @@ struct CAudioContext {
 };
 extern CAudioContext g_AudioContext;                     // 0x0143BDB0
 
-class CAudioObject;                                      // the sound a source plays (landed CAudioSource rows)
-
-struct CAudioSource : CSalBaseVoice {                    // the OpenAL source (vtables 0x012B8CC8 / 0x012B8D48 / 0x012BEE40); base 0x58 bytes
-    unsigned long  SourceId;                             // +0x58 the AL source name
-    virtual long Initialise(CAudioObject* sound);         // slot 1 (0x00C72930), the landed stand-in spelling of this row
-};
-
-long CAudioSource::Initialise(CAudioObject* sound)
+int CSalOpenALVoice::Create(const CCodaSource* pcSource)
 {
-    long result = CSalBaseVoice::Create(reinterpret_cast<const CCodaSource*>(sound));
+    int result = CSalBaseVoice::Create(pcSource);
     if (result < 0)
         return result;
     g_AudioContext.GetError();
     bool wasSuspended = g_AudioContext.Suspended;
     g_AudioContext.Suspend();
-    g_AudioContext.GenSources(1, &SourceId);
+    g_AudioContext.GenSources(1, reinterpret_cast<unsigned long*>(&m_uiVoice));
     if (!wasSuspended)
         g_AudioContext.Process();
     return g_AudioContext.CheckError();

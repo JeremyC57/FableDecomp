@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c72930   WARN STANDIN_LEAF ?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z (catalog CAudioSource::Initialise; names another function)
+00c72930   RELOCATION_MATCH PASS   Initialise
+
+WINS: 1
+  00c72930 RELOCATION_MATCH CAudioSource::?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+EXIT 0

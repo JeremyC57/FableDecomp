@@ -1,0 +1,10 @@
+   layout: sdk mov edi, dword ptr [esi + 0x50]          retail mov edi, dword ptr [esi + 0x58]
+   layout: sdk call dword ptr [eax + 0x4c]              retail call dword ptr [eax + 0x2c]
+   layout: sdk mov edi, dword ptr [esi + 0x50]          retail mov edi, dword ptr [esi + 0x58]
+   layout: sdk mov edx, dword ptr [esi + 0x58]          retail mov edx, dword ptr [esi + 0x60]
+   layout: sdk mov edi, dword ptr [esi + 0x50]          retail mov edi, dword ptr [esi + 0x58]
+   layout: sdk mov dword ptr [esi + 0x58], edx          retail mov dword ptr [esi + 0x60], edx
+   layout: sdk mov edi, dword ptr [esi + 0x50]          retail mov edi, dword ptr [esi + 0x58]
+   layout: sdk mov eax, dword ptr [esi + 0x58]          retail mov eax, dword ptr [esi + 0x60]
+   layout: sdk mov edx, dword ptr [esi + 0x50]          retail mov edx, dword ptr [esi + 0x58]
+00c73050 ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z SalOpenALVoice.obj sdk_len 672 retail_len 672 insns 225/225 structural_diffs 0 layout_only_diffs 9 relocs 45

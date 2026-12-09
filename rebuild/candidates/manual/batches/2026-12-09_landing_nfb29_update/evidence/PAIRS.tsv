@@ -1,0 +1,41 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c73050	25	DISP32	?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	00c72e00	other_witness	self	func	agree_descriptive	?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	leaf	-
+00c73050	49	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	61	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	75	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	80	DISP32	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	other_witness	self	func	split_unknown	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	leaf	-
+00c73050	88	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	95	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c73050	100	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	173	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	188	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	202	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	207	DISP32	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	other_witness	self	func	split_unknown	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	leaf	-
+00c73050	215	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	222	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c73050	227	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	272	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	281	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	295	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	300	DISP32	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	other_witness	self	func	split_unknown	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	leaf	-
+00c73050	307	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	314	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c73050	319	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	339	DISP32	?Advance@CCodaBufferQueue@@QAEIXZ	00c44320	other_witness	self	func	agree_descriptive	?Advance@CCodaBufferQueue@@QAEIXZ	leaf	-
+00c73050	346	DISP32	?QueueCallback@CCodaSource@@QAEXXZ	00c432f0	other_witness	self	func	agree_descriptive	?QueueCallback@CCodaSource@@QAEXXZ	leaf	-
+00c73050	452	DISP32	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	00c72c40	other_witness	self	func	agree_descriptive	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	leaf	-
+00c73050	465	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	477	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	491	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	496	DISP32	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	other_witness	self	func	split_unknown	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	leaf	-
+00c73050	504	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	511	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c73050	516	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	559	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	564	DISP32	?SourcePlay@CAudioContext@@QAEXK@Z	00c575f0	other_witness	self	func	agree_unverified	?SourcePlay@CAudioContext@@QAEXK@Z	leaf	-
+00c73050	586	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	600	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	605	DISP32	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	other_witness	self	func	split_unknown	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	leaf	-
+00c73050	612	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c73050	619	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c73050	624	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-

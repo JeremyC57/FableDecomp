@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c72930   RELOCATION_MATCH PASS   Create
+
+WINS: 1
+  00c72930 RELOCATION_MATCH CSalOpenALVoice::?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c72930	ACCEPT	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z	?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z	self respelt onto engine/CSalOpenALVoice.h (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES; slot 1 override, SDK body differs); RELOCATION_MATCH PASS non-strict and strict; callee spellings unchanged

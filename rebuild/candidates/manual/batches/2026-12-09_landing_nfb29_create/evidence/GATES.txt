@@ -1,0 +1,9 @@
+grade HEAD / new, ns + strict: RELOCATION_MATCH PASS each, EXIT 0
+after sandbox: RELOCATION_MATCH PASS ns and strict, EXIT 0 (the STANDIN_LEAF warning there is the catalog label, cleared by relabel.tsv)
+pk: 4 EQ pick-any inlines, the same set as HEAD; no NEQ, nothing gained; relsym 0 problems
+witness: 0 rows with a missing pair, 0 add lines (callee / datum bindings unchanged)
+purity genuine / genuine; test unchanged (standalone HEAD test; catalog '00c72930_TEST PASS')
+land_check pre: stops only at the open claim; rest PASS (no T3 line)
+tracker sim: no move (0x00C72930 agree_descriptive before and after: the style line is replaced by a slot-position line)
+no header change (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES), so no ppid and no B regrade
+ownership (main checkout and wt_BEH69, 2026-12-09): 0x00C72930 is in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, batches/*acctB*/rows.txt, naming/T3_PORT_QUEUE.tsv

@@ -1,0 +1,54 @@
+   - sdk    push edi
+   + retail push esi
+   - sdk    mov edi, ecx
+   + retail mov esi, ecx
+   layout: sdk jl 0x96                                  retail jl 0xff
+   - sdk    push esi
+   - sdk    mov esi, dword ptr [0]
+   + retail push edi
+   + retail mov edi, dword ptr [0x143fe44]
+   - sdk    call esi
+   + retail call edi
+   + retail push ebx
+   + retail mov bl, byte ptr [0x143bf60]
+   + retail jne 0x72
+   + retail mov edx, dword ptr [0x143bdb4]
+   + retail push 0x12b8790
+   + retail push edx
+   + retail call edi
+   + retail mov dword ptr [0x143bdcc], eax
+   + retail mov ecx, dword ptr [0x143beb0]
+   + retail push ecx
+   + retail call eax
+   + retail mov eax, dword ptr [0x143bdf4]
+   + retail add esp, 4
+   + retail test eax, eax
+   + retail mov byte ptr [0x143bf60], 1
+   layout: sdk jne 0x80                                 retail jne 0xb6
+   layout: sdk je 0x72                                  retail je 0xa8
+   layout: sdk jmp 0x7b                                 retail jmp 0xb1
+   - sdk    call esi
+   + retail call edi
+   - sdk    add edi, 0x50
+   - sdk    push edi
+   + retail add esi, 0x58
+   + retail push esi
+   + retail test bl, bl
+   + retail pop ebx
+   + retail jne 0xf4
+   + retail mov eax, dword ptr [0x143bdd0]
+   + retail test eax, eax
+   + retail jne 0xe1
+   + retail mov eax, dword ptr [0x143bdb4]
+   + retail push 0x12b87a4
+   + retail push eax
+   + retail call edi
+   + retail mov dword ptr [0x143bdd0], eax
+   + retail mov ecx, dword ptr [0x143beb0]
+   + retail push ecx
+   + retail call eax
+   + retail add esp, 4
+   + retail mov byte ptr [0x143bf60], 0
+   + retail pop edi
+   - sdk    pop edi
+00c72930 ?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z SalOpenALVoice.obj sdk_len 154 retail_len 259 insns 48/79 structural_diffs 41 layout_only_diffs 4 relocs 18

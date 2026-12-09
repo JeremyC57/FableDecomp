@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c73050   WARN STANDIN_LEAF ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z (catalog CAudioSource::UpdateStream; names another function)
+00c73050   RELOCATION_MATCH PASS   UpdateStream
+
+WINS: 1
+  00c73050 RELOCATION_MATCH CAudioSource::?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+EXIT 0

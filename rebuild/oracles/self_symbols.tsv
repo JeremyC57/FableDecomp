@@ -24360,7 +24360,7 @@ address	symbol	status	leaf_given
 00c72130	?StartLinearFade@CAudioSource@@QAEX_JM@Z	RELOCATION_MATCH	?StartLinearFade@CAudioSource
 00c72600	??0CSalOpenALVoice@@QAE@XZ	RELOCATION_MATCH	??0CSalOpenALVoice@@QAE@XZ
 00c72800	?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z	RELOCATION_MATCH	?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z
-00c72930	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z	RELOCATION_MATCH	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z
+00c72930	?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z	RELOCATION_MATCH	?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
 00c72a40	?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z	RELOCATION_MATCH	?SetSourceProperty@CAudioSource@@
 00c72af0	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	RELOCATION_MATCH	InitializeProperties
 00c72c40	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	RELOCATION_MATCH	?QueueNextBuffer@CAudioSource
@@ -29700,7 +29700,7 @@ address	symbol	status	leaf_given
 00c432f0	?QueueCallback@CCodaSource@@QAEXXZ	RELOCATION_MATCH	?QueueCallback@CCodaSource@@QAEXXZ
 00c43a10	?Update@CAudioObject@@QAEX_J@Z	RELOCATION_MATCH	?Update@CAudioObject@@QAEX_J@Z
 00c44320	?Advance@CCodaBufferQueue@@QAEIXZ	RELOCATION_MATCH	?Advance@CCodaBufferQueue@@QAEIXZ
-00c73050	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
+00c73050	?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z	RELOCATION_MATCH	?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
 0085d6c0	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z	MATCH	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
 005b1afd	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	RELOCATION_MATCH	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
 00c5a2e0	?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z	RELOCATION_MATCH	?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z
@@ -29842,3 +29842,4 @@ address	symbol	status	leaf_given
 0084b6e0	?_M_insert_overflow@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEXPAPAVCTCPerceiveThing@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEXPAPAVCTCPerceiveThing@@ABQAV3@ABU__true_type@2@I_N@Z
 009ca950	?_M_insert_overflow@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXPAPAVCDataBankEntry@NGameText@@ABQAV34@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXPAPAVCDataBankEntry@NGameText@@ABQAV34@ABU__true_type@2@I_N@Z
 00c727b0	?Stop@CSalOpenALVoice@@UAE_N_J@Z	RELOCATION_MATCH	?Stop@CSalOpenALVoice@@UAE_N_J@Z
+00c72620	?Release@CSalOpenALVoice@@UAEXXZ	RELOCATION_MATCH	?Release@CSalOpenALVoice@@UAEXXZ
