@@ -1,0 +1,25 @@
+# ?GEnableTutorials@NGlobalConsole@@3_NA
+  Ego_r.publics.txt:   7547832 | S_PUB32 [size = 56] `?GEnableTutorials@NGlobalConsole@@3_NA`
+  FableWin.publics.txt:   20656496 | S_PUB32 [size = 56] `?GEnableTutorials@NGlobalConsole@@3_NA`
+  egod_carved_names.tsv: ?GEnableTutorials@NGlobalConsole@@3_NA	PUB32	1
+  sets: 3
+# ?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA
+  Ego_r.publics.txt:   14260964 | S_PUB32 [size = 72] `?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA`
+  FableWin.publics.txt:   42149428 | S_PUB32 [size = 72] `?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA`
+  egod_carved_names.tsv: ?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	PUB32	1
+  sets: 3
+# ?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA
+  Ego_r.publics.txt:   14261036 | S_PUB32 [size = 72] `?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA`
+  FableWin.publics.txt:   42149500 | S_PUB32 [size = 72] `?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA`
+  egod_carved_names.tsv: ?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	PUB32	1
+  sets: 3
+# ?GFastCosTable@@3PAMA
+  Ego_r.publics.txt:   12824460 | S_PUB32 [size = 36] `?GFastCosTable@@3PAMA`
+  FableWin.publics.txt:   36976628 | S_PUB32 [size = 36] `?GFastCosTable@@3PAMA`
+  egod_carved_names.tsv: ?GFastCosTable@@3PAMA	PUB32	1
+  sets: 3
+# ?GFastArcCosTable@@3PAMA
+  Ego_r.publics.txt:   13839024 | S_PUB32 [size = 40] `?GFastArcCosTable@@3PAMA`
+  FableWin.publics.txt:   40606520 | S_PUB32 [size = 40] `?GFastArcCosTable@@3PAMA`
+  egod_carved_names.tsv: ?GFastArcCosTable@@3PAMA	PUB32	1
+  sets: 3

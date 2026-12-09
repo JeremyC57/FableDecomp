@@ -1,0 +1,11 @@
+0069e980:       7 NOADDR 
+0048f50c:       1 EQ       2 NOADDR 
+00499d90:       2 EQ      27 NOADDR 
+009ead60:       1 EQ       6 NOADDR 
+009e2330:       2 EQ 
+009e22c0:       2 EQ 
+009e20f0:       3 NOADDR 
+009e1f50:       2 NOADDR 
+009e2240:       1 EQ       1 NEQ       1 NOADDR 
+   NEQ	009e1dd0	?GFAYToVY@@YIMM@Z
+009e1e70:       2 EQ 

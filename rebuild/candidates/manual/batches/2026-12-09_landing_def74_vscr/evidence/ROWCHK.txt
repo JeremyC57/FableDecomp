@@ -1,0 +1,20 @@
+0069e980 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[2026-11-20	A	q4411,q6321,q6405,q6457,q6500,q6530,q6532,q6928,q6931,q6932	naming	done	round 10 agent NF200 (landed nf200, 15 rows) (remaining queue, next 50 in q]
+0048f50c UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[nf310	0x00A0CCD0 ] claim=[2026-12-01	A	wfn1 pool 1: screened one-binder closures (15 binders: 0x00476505 0x0047EEE4 0x0048F50C 0x00497F80 0x004ADF40 0x004C7CA0 0x004D4C88 0x004DA4FA 0x00]
+00499d90 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[2026-11-20	A	q4132,q4286,q4287,q4293,q4297,q4298,q4300,q4301,q4591,q4592,q4593,q4603,q6166,q6169,q6174,q6213,q11726,q11728,q11729,q11795,q11867,q11868	naming	do]
+009ead60 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+009e2330 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+009e22c0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+009e20f0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+009e1f50 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+009e2240 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+009e1e70 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+0069e980 Bclaim=0 Bbatch=0 srcB=0
+0048f50c Bclaim=0 Bbatch=0 srcB=0
+00499d90 Bclaim=0 Bbatch=0 srcB=0
+009ead60 Bclaim=0 Bbatch=0 srcB=0
+009e2330 Bclaim=0 Bbatch=0 srcB=0
+009e22c0 Bclaim=0 Bbatch=0 srcB=0
+009e20f0 Bclaim=0 Bbatch=0 srcB=0
+009e1f50 Bclaim=0 Bbatch=0 srcB=0
+009e2240 Bclaim=0 Bbatch=0 srcB=0
+009e1e70 Bclaim=0 Bbatch=0 srcB=0

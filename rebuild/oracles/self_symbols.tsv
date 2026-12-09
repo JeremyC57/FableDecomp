@@ -17550,7 +17550,7 @@ address	symbol	status	leaf_given
 009a59a0	?SetExclusiveMode@CSystemManager@@QAE_N_N@Z	RELOCATION_MATCH	SetExclusiveMode
 009a5a30	?CSystemManager_SetHasInputFocus@@YIXPAVCSystemManager@@H_N@Z	RELOCATION_MATCH	SetHasInputFocus
 009a5a50	?ActivateWindow@CSystemManager@@CIXPAV1@_N@Z	RELOCATION_MATCH	ActivateWindow
-009a60d0	?Uninitialise@CSystemManager@@QAEXXZ	RELOCATION_MATCH	Uninitialise
+009a60d0	?Uninitialise@CSystemManager@@QAEXXZ	RELOCATION_MATCH	?Uninitialise@CSystemManager@@QAEXXZ
 009a6370	?UpdateActive@CSystemManager@@QAEXXZ	RELOCATION_MATCH	UpdateActive
 009a6460	?Update@CSystemManager@@QAE?AW4ESystemReturn@@XZ	RELOCATION_MATCH	Update
 009a64b0	?InitWindow@CSystemManager@@AAE_NJJ@Z	RELOCATION_MATCH	?InitWindow@CSystemManager@@AAE_NJJ@Z
@@ -29855,3 +29855,9 @@ address	symbol	status	leaf_given
 00c88050	?SourceFv@CSalOpenAL@@QAEXIHPAM@Z	RELOCATION_MATCH	?SourceFv@CSalOpenAL@@QAEXIHPAM@Z
 00c56150	?DistanceModel@CSalOpenAL@@QAEXH@Z	RELOCATION_MATCH	?DistanceModel@CSalOpenAL@@QAEXH@Z
 00c561a0	?GetString@CSalOpenAL@@QAEPAEH@Z	RELOCATION_MATCH	?GetString@CSalOpenAL@@QAEPAEH@Z
+00a9f540	?CalcMeshTransformations@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@PBVC3DVector@@ABVC3DMesh2@@PAVCMatrix4x4@@K_N@Z	RELOCATION_MATCH	?CalcMeshTransformations@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@PBVC3DVector@@ABVC3DMesh2@@PAVCMatrix4x4@@K_N@Z
+00aa0090	?CalcBlendedMeshTransformations@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MPBVC3DVector@@ABVC3DMesh2@@PAVCMatrix4x4@@K_N@Z	RELOCATION_MATCH	?CalcBlendedMeshTransformations@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MPBVC3DVector@@ABVC3DMesh2@@PAVCMatrix4x4@@K_N@Z
+00aa0fa0	?CalcBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@ABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z	RELOCATION_MATCH	?CalcBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@ABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z
+00aa2110	?CalcBlendedBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z	RELOCATION_MATCH	?CalcBlendedBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z
+00b01900	?AddToBoundingSphere@CPSCRenderMesh@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z	RELOCATION_MATCH	?AddToBoundingSphere@CPSCRenderMesh@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
+00499d90	?StopProgress@CProgressDisplay@@UAEX_N0@Z	RELOCATION_MATCH	?StopProgress@CProgressDisplay@@UAEX_N0@Z

@@ -1,0 +1,14 @@
+0040bb30 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[2026-12-01	A	wfh2 header-port workflow: F571-2 (CDriveManager.h, 0x00407040), F571-5 (CInventoryDef.h, 0x004554AA), F568-1 (CTCCombat.h _BODY route, 0x00734320 ]
+009a60d0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00aa0090 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00aa0fa0 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00aa2110 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00a9f540 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00b01900 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+0040bb30 Bclaim=0 Bbatch=0 srcB=0
+009a60d0 Bclaim=0 Bbatch=0 srcB=0
+00aa0090 Bclaim=0 Bbatch=0 srcB=0
+00aa0fa0 Bclaim=0 Bbatch=0 srcB=0
+00aa2110 Bclaim=0 Bbatch=0 srcB=0
+00a9f540 Bclaim=0 Bbatch=0 srcB=0
+00b01900 Bclaim=0 Bbatch=0 srcB=0

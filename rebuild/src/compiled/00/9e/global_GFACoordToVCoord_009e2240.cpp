@@ -41,8 +41,8 @@ public:
 };
 
 CSystemManager* __fastcall GFGetSystemManager();       // 0x009A4EC0
-extern double g_VirtualWidth;                          // 0x013961E8 (65536.0)
-extern double g_VirtualHeight;                         // 0x013961F0 (65536.0)
+extern double VIRTUAL_SCREEN_WIDTH;                          // 0x013961E8 (65536.0)
+extern double VIRTUAL_SCREEN_HEIGHT;                         // 0x013961F0 (65536.0)
 
 inline float ScaleToVirtual(double virtualSize, float x, const C2DExtentsI& size)
 {
@@ -52,13 +52,13 @@ inline float ScaleToVirtual(double virtualSize, float x, const C2DExtentsI& size
 inline float __fastcall GFAXToVX(float x)
 {
     CDisplayManager* display = GFGetSystemManager()->m_pDisplayManager;
-    return ScaleToVirtual(g_VirtualWidth, x, display->GetRenderTargetDimensions());
+    return ScaleToVirtual(VIRTUAL_SCREEN_WIDTH, x, display->GetRenderTargetDimensions());
 }
 
 inline float __fastcall GFAYToVY(float y)
 {
     CSystemManager* system = GFGetSystemManager();
-    y *= (float)g_VirtualHeight;
+    y *= (float)VIRTUAL_SCREEN_HEIGHT;
     CDisplayManager* display = system->m_pDisplayManager;
     return y / display->GetRenderTargetDimensions().Y;
 }

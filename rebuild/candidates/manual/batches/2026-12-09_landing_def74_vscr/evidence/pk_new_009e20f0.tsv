@@ -1,0 +1,4 @@
+# leaf ?GFABoxToVBox@@YIXABVC2DBoxI@@AAV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?ScaleToVirtual@@YAJNJABVC2DExtentsI@@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?GFAXToVX@@YIJJ@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?GFAYToVY@@YIJJ@Z

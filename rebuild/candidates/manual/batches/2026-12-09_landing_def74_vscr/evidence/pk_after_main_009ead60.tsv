@@ -1,0 +1,8 @@
+# leaf ?DrawHistoryScrollBar@CConsole@@AAEXABVC2DBoxF@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@CHistoryList@@QBEPAUNode@1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CHistoryList@@QBEPAUNode@1@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CHistoryList@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Distance@@YAHPAUNode@CHistoryList@@0@Z
+EQ	EQ	004038c0	b	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z

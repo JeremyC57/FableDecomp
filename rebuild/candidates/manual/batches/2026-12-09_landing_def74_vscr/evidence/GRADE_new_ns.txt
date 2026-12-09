@@ -1,0 +1,92 @@
+addr       parity           behav  name
+0069e980   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineInterpolationInfo (engine/CEngineInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+0069e980   WARN RELOC_NAME: ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A -> 013b8384 labelled 'PRenderManager'
+0069e980   WARN RELOC_NAME: ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ -> 00640020 labelled 'CViewBase::GetDisplayEngine'
+0069e980   WARN RELOC_NAME: ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ -> 00640000 labelled 'CViewBase::GetDisplayEngine'
+0069e980   WARN RELOC_NAME: ?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> 00438000 labelled '_global::Forward_Draw_via0x238_00438000'
+0069e980   RELOCATION_MATCH PASS   vfunc_3
+0048f50c   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0048f50c   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+0048f50c   WARN SHARED_HEADER_AVAILABLE C2DExtentsF (engine/C2DExtentsF.h)
+0048f50c   WARN SHARED_HEADER_AVAILABLE CFontBank (engine/CFontBank.h)
+0048f50c   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+0048f50c   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0048f50c   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0048f50c   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0048f50c   RELOCATION_MATCH PASS   FormatTextForVWindow
+00499d90   RELOCATION_MATCH PASS   StopProgress
+009ead60   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+009ead60   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+009ead60   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+009ead60   WARN SHARED_HEADER_AVAILABLE CRenderManager2D (engine/CRenderManager2D.h)
+009ead60   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009ead60   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009ead60   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009ead60   RELOCATION_MATCH PASS   DrawHistoryScrollBar
+009e2330   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e2330   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+009e2330   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e2330   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e2330   RELOCATION_MATCH PASS   GFVCoordToACoord
+009e22c0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e22c0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+009e22c0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e22c0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e22c0   RELOCATION_MATCH PASS   GFVCoordToACoord
+009e20f0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e20f0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+009e20f0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e20f0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e20f0   RELOCATION_MATCH PASS   GFABoxToVBox
+009e1f50   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e1f50   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+009e1f50   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e1f50   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e1f50   RELOCATION_MATCH PASS   GFVBoxToABox
+009e2240   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e2240   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+009e2240   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e2240   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e2240   RELOCATION_MATCH PASS   GFACoordToVCoord
+009e1e70   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e1e70   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+009e1e70   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e1e70   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e1e70   RELOCATION_MATCH PASS   GFVBoxToABox
+
+WINS: 10
+  0069e980 RELOCATION_MATCH NDisplayView::CView3DBase::?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z
+  0048f50c RELOCATION_MATCH CSubtitleRenderer::?FormatTextForVWindow@CSubtitleRenderer@@ABEXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z
+  00499d90 RELOCATION_MATCH CProgressDisplay::?StopProgress@CProgressDisplay@@UAEX_N0@Z
+  009ead60 RELOCATION_MATCH CConsole::?DrawHistoryScrollBar@CConsole@@AAEXABVC2DBoxF@@@Z
+  009e2330 RELOCATION_MATCH _global::?GFVCoordToACoord@
+  009e22c0 RELOCATION_MATCH _global::?GFVCoordToACoord@
+  009e20f0 RELOCATION_MATCH _global::?GFABoxToVBox@
+  009e1f50 RELOCATION_MATCH _global::?GFVBoxToABox@
+  009e2240 RELOCATION_MATCH _global::?GFACoordToVCoord@
+  009e1e70 RELOCATION_MATCH _global::?GFVBoxToABox@
+EXIT 0

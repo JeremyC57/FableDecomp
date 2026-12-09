@@ -1,0 +1,10 @@
+# leaf ?Uninitialise@CSystemManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@UCSystemObject@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@VCDriveManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@VCDebugManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@VCInputManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@VCDisplayManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@VCGraphicBankManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@VCMeshBankManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@VCFontManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@VCProfileManager@@@@QAEXXZ

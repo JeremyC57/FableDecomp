@@ -25,8 +25,8 @@ class CSystemManager { public:
 CSystemManager* __fastcall GFGetSystemManager();        // 0x009A4EC0
 extern double g_virtualPixelScaleX;                     // 0x013CA800
 extern double g_virtualPixelScaleY;                     // 0x013CA808
-extern double g_virtualScreenWidth;                     // 0x013961E8
-extern double g_virtualScreenHeight;                    // 0x013961F0
+extern double VIRTUAL_SCREEN_WIDTH;                     // 0x013961E8
+extern double VIRTUAL_SCREEN_HEIGHT;                    // 0x013961F0
 
 struct CHistoryList {
     struct Node { Node* Next; Node* Prev; };
@@ -68,8 +68,8 @@ void CConsole::DrawHistoryScrollBar(const C2DBoxF& window)
     float bottomOffset = g_virtualPixelScaleY * -2.0;
     float barWidth = g_virtualPixelScaleX * 3.0;
     C2DVector arrowOffset(-(g_virtualPixelScaleX * 2.0 + barWidth), 3000.0f);
-    float arrowHeight = g_virtualScreenHeight * 0.015f;
-    float arrowWidth = g_virtualScreenWidth * 0.02f;
+    float arrowHeight = VIRTUAL_SCREEN_HEIGHT * 0.015f;
+    float arrowWidth = VIRTUAL_SCREEN_WIDTH * 0.02f;
     float right = arrowOffset.X + window.BRX - 3000.0f;
     C2DVector up[3];
     float middle = right - arrowWidth * 0.5f;

@@ -1,0 +1,6 @@
+00aa0090 UNDEF not in PDB sets / bindings: ?g_ArcCosTable@@3PAMA
+00aa0fa0 UNDEF not in PDB sets / bindings: ?g_ArcCosTable@@3PAMA
+00aa2110 UNDEF not in PDB sets / bindings: ?g_ArcCosTable@@3PAMA
+00a9f540 UNDEF not in PDB sets / bindings: ?g_ArcCosTable@@3PAMA
+00b01900 UNDEF not in PDB sets / bindings: ?g_ArcCosTable@@3PAMA
+relsym: 7 objects, 5 problems, 0 vftables unbound at the retail address

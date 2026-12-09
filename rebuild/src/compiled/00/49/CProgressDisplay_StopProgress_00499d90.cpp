@@ -48,8 +48,8 @@
 #include "engine/CProgressDisplay.h"
 
 CSystemManager* __fastcall GFGetSystemManager();      // 0x009A4EC0
-extern double g_ProgressScreenWidth;                   // 0x013961E8
-extern double g_ProgressScreenHeight;                  // 0x013961F0
+extern double VIRTUAL_SCREEN_WIDTH;                   // 0x013961E8
+extern double VIRTUAL_SCREEN_HEIGHT;                  // 0x013961F0
 extern bool   g_ProgressDisplayEnabled;                // 0x01375445
 extern bool   g_ProgressDisplaySuppressed;             // 0x013B89D3
 extern bool   g_ProgressBlackScreenA;                  // 0x013B89C1
@@ -68,7 +68,7 @@ void CProgressDisplay::StopProgress(bool showStoppingText, bool clearScreen)
                     bool wasRendering = display->IsRendering();
                     if (!wasRendering)
                         display->BeginRender();
-                    C2DBoxF box(0.0f, 0.0f, (float)g_ProgressScreenWidth, (float)g_ProgressScreenHeight);
+                    C2DBoxF box(0.0f, 0.0f, (float)VIRTUAL_SCREEN_WIDTH, (float)VIRTUAL_SCREEN_HEIGHT);
                     renderer->Draw2DBox(box, CRGBColour(0, 0, 0, 0xff), 0);
                     renderer->Render2DDrawList(true);
                     display->EndRender();

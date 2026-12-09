@@ -40,19 +40,19 @@ public:
 };
 
 CSystemManager* __fastcall GFGetSystemManager();       // 0x009A4EC0
-extern double g_VirtualWidth;                          // 0x013961E8 (65536.0)
-extern double g_VirtualHeight;                         // 0x013961F0 (65536.0)
+extern double VIRTUAL_SCREEN_WIDTH;                          // 0x013961E8 (65536.0)
+extern double VIRTUAL_SCREEN_HEIGHT;                         // 0x013961F0 (65536.0)
 
 inline long __fastcall GFVXToAX(long x)
 {
     CDisplayManager* display = GFGetSystemManager()->m_pDisplayManager;
-    return (long)((float)x * display->GetRenderTargetDimensions().X / g_VirtualWidth);
+    return (long)((float)x * display->GetRenderTargetDimensions().X / VIRTUAL_SCREEN_WIDTH);
 }
 
 inline long __fastcall GFVYToAY(long y)
 {
     CDisplayManager* display = GFGetSystemManager()->m_pDisplayManager;
-    return (long)((float)y * display->GetRenderTargetDimensions().Y / g_VirtualHeight);
+    return (long)((float)y * display->GetRenderTargetDimensions().Y / VIRTUAL_SCREEN_HEIGHT);
 }
 
 void __fastcall GFVBoxToABox(const C2DBoxI& v, C2DBoxI& a)

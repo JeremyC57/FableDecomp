@@ -1,0 +1,8 @@
+relsym: 7 objects, 0 problems, 0 vftables unbound at the retail address
+0040bb30 new:       6 NOADDR  head:       6 NOADDR 
+009a60d0 new:       9 NOADDR  head:       9 NOADDR 
+00aa0090 new:       3 EQ      47 NOADDR  head:       3 EQ      47 NOADDR 
+00aa0fa0 new:       6 EQ       3 NEQ      86 NOADDR  head:       6 EQ       3 NEQ      86 NOADDR 
+00aa2110 new:       6 EQ       3 NEQ      88 NOADDR  head:       6 EQ       3 NEQ      88 NOADDR 
+00a9f540 new:       3 EQ      45 NOADDR  head:       3 EQ      45 NOADDR 
+00b01900 new:      12 EQ      56 NOADDR  head:      12 EQ      56 NOADDR 

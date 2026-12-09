@@ -32,7 +32,7 @@ public:
 
 float __fastcall GFAXToVX(float);                           // 0x009E1DA0
 float __fastcall GFAYToVY(float y);                                    // 0x009E1DD0 ?GFAYToVY@@YIMM@Z (Ego_r + FableWin; NF285, was the __stdcall stand-in GFAYToVY_009e1dd0)
-extern double g_VirtualScreenWidth;                          // 0x013961E8
+extern double VIRTUAL_SCREEN_WIDTH;                          // 0x013961E8
 
 class CFontBank {
 public:
@@ -115,7 +115,7 @@ void CSubtitleRenderer::FormatTextForVWindow(const C2DBoxF& box, const CFontBank
     const CPlayerGuiDef* def = (&CPlayerGui::PeekGuiDef());
     GFLimit(maxWidth, GFAXToVX(def->TextBoxMinWidth) * scale, GFAXToVX(def->TextBoxMaxWidth) * scale);
     outBox = box;
-    outBox.TLX = (float)((g_VirtualScreenWidth - maxWidth) * 0.5);
+    outBox.TLX = (float)((VIRTUAL_SCREEN_WIDTH - maxWidth) * 0.5);
     outBox.BRX = outBox.TLX + maxWidth;
     outBox.TLY = outBox.BRY - font.GetVFontMaxHeight() * lines;
 }

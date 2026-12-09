@@ -1,0 +1,13 @@
+# land_check post pk checks simulated on run vscr's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0069e980 leaf-line OK
+0048f50c leaf-line OK
+00499d90 leaf-line OK
+009ead60 leaf-line OK
+009e2330 leaf-line OK
+009e22c0 leaf-line OK
+009e20f0 leaf-line OK
+009e1f50 leaf-line OK
+009e2240 leaf-line OK
+009e2240 debt reach-only NEQ also in HEAD 009e1dd0
+009e1e70 leaf-line OK
+holds: 0

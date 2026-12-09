@@ -9,8 +9,8 @@
 //   `from` operand kept on the FPU stack, `fsub st(1) ; fadd st(1)`), the animation info is a named local (PeekAnimation is called
 //   before GetAnimation's arguments are pushed), and full weight is `fabsf(alpha - 1.0f) < 0.0001f` (`fsub ; fabs ; fcomp`).
 // Helper bodies (shared with the twin 0x00A9F540, one text for both rows; FableWin /Od sizes from /opt/fable_lane/tools/fwsize.py):
-//   GFFastSin names the two table values and steps the index in two statements (`i -= 256; i &= 0x3ff; float a = g_CosTable[i];
-//   float b = g_CosTable[i + 1];`): VC7.1 /Od 35i/120b v FableWin ?GFFastSin@@YIMM@Z 37i/121b, and the same naming on the sibling
+//   GFFastSin names the two table values and steps the index in two statements (`i -= 256; i &= 0x3ff; float a = GFastCosTable[i];
+//   float b = GFastCosTable[i + 1];`): VC7.1 /Od 35i/120b v FableWin ?GFFastSin@@YIMM@Z 37i/121b, and the same naming on the sibling
 //   GFFastCos (landed 0x00A14840) gives 32i/108b v FableWin 34i/109b -- the same +2i/+1b residual on both, and Sin - Cos = 3i/12b in
 //   both builds (PROVEN-by-size relative to the sibling); release bytes unchanged (landed out-of-line GFFastSin 0x00A147E0 still
 //   RELOCATION_MATCH with this body). This body supplies the IL that puts the expanded BlendWith's q.Y/q.Z/q.W products in retail's
@@ -78,8 +78,8 @@
 #include "engine/C3DAnimationManager.h"
 #include "engine/GFFloatToLongNear.h"
 #include "engine/GFGetInterpolatedValue.h"
-extern float g_ArcCosTable[1026];       // 0x013CB530
-extern float g_CosTable[1025];          // 0x013CD550
+extern float GFastArcCosTable[1026];       // 0x013CB530
+extern float GFastCosTable[1025];          // 0x013CD550
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 extern "C" double __cdecl fabs(double);
@@ -95,8 +95,8 @@ FABLE_FORCEINLINE float __fastcall GFFastArcCos(float cosine)
     cosine = (cosine + 1.0f) * 512.5f;
     long i = GFFloatToLongNear(cosine - 0.5f);
     float frac = cosine - (float)i;
-    float a = g_ArcCosTable[i];
-    float b = g_ArcCosTable[i + 1];
+    float a = GFastArcCosTable[i];
+    float b = GFastArcCosTable[i + 1];
     return ((1.0f - frac) * a + frac * b) * 0.15915494f;
 }
 // FableWin ?GFFastSin@@YIMM@Z 37i/121b (this text 35i/120b at /Od; GFFastCos sibling the same +2i/+1b): named table values.
@@ -107,8 +107,8 @@ FABLE_FORCEINLINE float __fastcall GFFastSin(float angle)
     float frac = angle - (float)i;
     i -= 256;
     i &= 0x3ff;
-    float a = g_CosTable[i];
-    float b = g_CosTable[i + 1];
+    float a = GFastCosTable[i];
+    float b = GFastCosTable[i + 1];
     return (1.0f - frac) * a + frac * b;
 }
 FABLE_FORCEINLINE void CQuaternion::SetSlerpFromIdentity(const CQuaternion& q, float t)

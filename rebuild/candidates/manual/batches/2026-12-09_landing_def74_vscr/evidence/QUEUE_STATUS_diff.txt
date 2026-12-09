@@ -1,0 +1,10 @@
+# QUEUE_STATUS.tsv lines whose status changed (main tracker, before -> after run vscr): line tag address correct_symbol before -> after
+2461	codex50	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial -> closed
+2462	codex50	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial -> closed
+2551	c649	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial -> closed
+2552	c649	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial -> closed
+7426	land1011aq	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial -> closed
+7427	land1011aq	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial -> closed
+11712	landB1120b6	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial -> closed
+11713	landB1120b6	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial -> closed
+# queue lines naming the run's targets that stay not closed:

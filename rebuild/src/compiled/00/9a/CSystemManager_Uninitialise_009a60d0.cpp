@@ -68,8 +68,10 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITI
 extern CCountedPointer<CDriveManager> g_DriveManager;   // 0x013CAA28
 extern SRegisteredEntry* g_RegisteredEntries;          // 0x0138E074
 extern unsigned long g_RegisteredEntryCount;           // 0x0129AB30
-extern void* g_RegisteredEntryCursor;                  // 0x013C5A74
-extern void* g_RegisteredEntryLast;                    // 0x013C5A78
+namespace NStreamingFontBankGlobals {
+extern unsigned long g_HeadPendingLoadedGlyphs;        // 0x013C5A74
+extern unsigned long g_TailPendingLoadedGlyphs;        // 0x013C5A78
+}
 extern CScratchBuffer g_ScratchBuffer;                 // 0x013CB498
 extern unsigned char g_SystemInitialiseCount;          // 0x013CA608
 
@@ -118,8 +120,8 @@ void CSystemManager::Uninitialise()
             entry.Object.Release();
             entry.Flags = 0;
         }
-        g_RegisteredEntryCursor = 0;
-        g_RegisteredEntryLast = 0;
+        NStreamingFontBankGlobals::g_HeadPendingLoadedGlyphs = 0;
+        NStreamingFontBankGlobals::g_TailPendingLoadedGlyphs = 0;
         PExtraManager.Release();
         PGraphicBankManager.Release();
         if (PDisplayManager.Data)

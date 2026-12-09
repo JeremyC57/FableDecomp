@@ -6,7 +6,7 @@
 // CHitParameters::IsDivineWrathStrike is propagated), CUserProfileManager::GiveTutorialForCategory
 // 0x0040B790; the global tutorial switch byte 0x01375740.
 //
-// Retail bytes:  mov al,[g_tutorialsEnabled] ; test al,al ; push esi ; mov esi,ecx ; je X ;
+// Retail bytes:  mov al,[NGlobalConsole::GEnableTutorials] ; test al,al ; push esi ; mov esi,ecx ; je X ;
 //   mov al,[esi+0xc] ; test al,al ; je A ; mov al,[esi+0xd7] ; jmp B ; A: mov al,[esi+0x17] ;
 //   B: test al,al ; je X ; mov eax,[esi+0xa8] ; mov edx,[esi+0x98] ; cmp eax,edx ;
 //   lea ecx,[esi+0x98] ; je X ; push edi ; mov edi,[edx] ; call queue::pop ; push edi ;
@@ -29,7 +29,7 @@
 #include "stlport/fable_deque.h"
 enum ETutorialCategory { TUTORIAL_CATEGORY_NONE = 0 };
 
-extern bool g_tutorialsEnabled;                   // 0x01375740
+namespace NGlobalConsole { extern bool GEnableTutorials; }   // 0x01375740
 
 class CUserProfileManager {
 public:
@@ -51,7 +51,7 @@ public:
 
 void CUserProfileManager::ProcessPendingTutorials()
 {
-    if (g_tutorialsEnabled && IsTutorialSystemEnabled() && !PendingTutorialCategories.empty())
+    if (NGlobalConsole::GEnableTutorials && IsTutorialSystemEnabled() && !PendingTutorialCategories.empty())
     {
         ETutorialCategory category = PendingTutorialCategories.front();
         PendingTutorialCategories.pop();

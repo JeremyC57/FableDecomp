@@ -1,0 +1,4 @@
+# leaf ?GFACoordToVCoord@@YIXABVC2DCoordI@@AAV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ScaleToVirtual@@YAMNMABVC2DExtentsI@@@Z
+EQ	EQ	009e1da0	b	pickany	40	40	n	n	?GFAXToVX@@YIMM@Z
+NEQ	NEQ	009e1dd0	b	pickany	49	49	n	n	?GFAYToVY@@YIMM@Z

@@ -1,0 +1,10 @@
+# ?VIRTUAL_SCREEN_WIDTH@@3NA
+  Ego_r.publics.txt:   7114256 | S_PUB32 [size = 44] `?VIRTUAL_SCREEN_WIDTH@@3NA`
+  FableWin.publics.txt:   18929604 | S_PUB32 [size = 44] `?VIRTUAL_SCREEN_WIDTH@@3NA`
+  egod_carved_names.tsv: ?VIRTUAL_SCREEN_WIDTH@@3NA	PUB32	1
+  sets: 3
+# ?VIRTUAL_SCREEN_HEIGHT@@3NA
+  Ego_r.publics.txt:   7114212 | S_PUB32 [size = 44] `?VIRTUAL_SCREEN_HEIGHT@@3NA`
+  FableWin.publics.txt:   18929648 | S_PUB32 [size = 44] `?VIRTUAL_SCREEN_HEIGHT@@3NA`
+  egod_carved_names.tsv: ?VIRTUAL_SCREEN_HEIGHT@@3NA	PUB32	1
+  sets: 3

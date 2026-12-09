@@ -94,16 +94,16 @@
 #include "engine/GFFastFloatToLong.h"
 #include "engine/GFFloatToLongCeil.h"
 #include "engine/GFPackFloat.h"
-extern float g_ArcCosTable[1026];       // 0x013CB530
-extern float g_CosTable[1025];          // 0x013CD550
+extern float GFastArcCosTable[1026];       // 0x013CB530
+extern float GFastCosTable[1025];          // 0x013CD550
 // The landed 0x00AA0090 texts of the inline helpers SetSlerpFromIdentity expands (GFFastArcCos / GFFastSin) and its own body.
 FABLE_FORCEINLINE float __fastcall GFFastArcCos(float cosine)
 {
     cosine = (cosine + 1.0f) * 512.5f;
     long i = GFFloatToLongNear(cosine - 0.5f);
     float frac = cosine - (float)i;
-    float a = g_ArcCosTable[i];
-    float b = g_ArcCosTable[i + 1];
+    float a = GFastArcCosTable[i];
+    float b = GFastArcCosTable[i + 1];
     return ((1.0f - frac) * a + frac * b) * 0.15915494f;
 }
 FABLE_FORCEINLINE float __fastcall GFFastSin(float angle)
@@ -113,8 +113,8 @@ FABLE_FORCEINLINE float __fastcall GFFastSin(float angle)
     float frac = angle - (float)i;
     i -= 256;
     i &= 0x3ff;
-    float a = g_CosTable[i];
-    float b = g_CosTable[i + 1];
+    float a = GFastCosTable[i];
+    float b = GFastCosTable[i + 1];
     return (1.0f - frac) * a + frac * b;
 }
 FABLE_FORCEINLINE void CQuaternion::SetSlerpFromIdentity(const CQuaternion& q, float t)

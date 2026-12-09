@@ -2895,7 +2895,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?Dispatch@Obj@@QAEHPAURange@@@Z	008abed0	00894370
 ?GetThing1@@YIHXZ	006e7510	00894370
 ?GetThing2@@YIHPAX@Z	006e7530	00894370
-?g_tutorialsEnabled@@3_NA	01375740	0040bb30
 ?Activate@CTCTrap_Retail@@QAEXXZ	00787c07	00895130
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008953a0
 ??RCOpenDoor@@QBEXPAVCThing@@@Z	008ad530	00895db0
@@ -3701,8 +3700,6 @@ __imp__MoveWindow@24	01440334	009be490
 ?g_texFormatTable@@3PAIA	0129ba40	009be8f0
 ?g_virtualPixelScaleX@@3NA	013ca800	009be980
 ?g_virtualPixelScaleY@@3NA	013ca808	009be980
-?g_virtualScreenHeight@@3NA	013961f0	009ead60
-?g_virtualScreenWidth@@3NA	013961e8	009ead60
 _floor	00bfeb8a	009be980
 __imp__GetWindowRect@8	01440308	009bed10
 ?EndRender@CRenderManagerCore@@QAEXXZ	00a0b520	009bef50
@@ -9201,8 +9198,6 @@ __imp__RegSetValueExA@24	0143fbf4	0099dc50
 _g_HasPerformanceCounter	013caa00	009e1bc0
 _g_PerformanceFrequency	013caa08	009e1bc0
 _g_TimerInitialised	013caa10	009e1bc0
-?g_VirtualWidth@@3NA	013961e8	009e1e70
-?g_VirtualHeight@@3NA	013961f0	009e1e70
 ??$__linear_insert@PAU?$pair@VCCharString@@K@std@@U12@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@0U10@V?$CKeyPairCompareLess@VCCharString@@K@@@Z	009b5990	009b69e0
 ??$__make_heap@PAVCWideString@@U?$less@VCWideString@@@std@@V1@H@std@@YIXPAVCWideString@@0U?$less@VCWideString@@@0@0PAH@Z	009b3bb0	009b6a40
 ??$sort_heap@PAVCWideString@@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@0U?$less@VCWideString@@@0@@Z	009b5a80	009b6a40
@@ -29355,7 +29350,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?GFFinishPartialSlerp@NVectorMath@@YAXPAVCQuaternion@@KPBV2@K1KK@Z	00a5c2b0	00a9eb90
 ?g_BlendAnimationsCycles@@3_KA	013d2d88	00a9eb90
 ?g_BlendAnimationsKeyframes@@3_KA	013d2d90	00a9eb90
-?g_CosTable@@3PAMA	013cd550	00a9f540
 ?GFClear4DVectors@NVectorMath@@YAXPAVC4DVector@@KABV2@@Z	00a5c300	00ae0e60
 ?GetGroupVectorBuffer@CParticleProgram@@CIPAVC4DVector@@K@Z	00ae05a0	00ae0e60
 ?SetGameCamera@CEngineCamera@@QAEXPBVCCamera@@@Z	00b2fbf0	00b23b50
@@ -32419,7 +32413,6 @@ _kRadiansPerHz	012bed78	00c6c000
 ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z	00a0ccd0	0048f50c
 ?WordWrapText@CSubtitleRenderer@@ABE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z	0048dc8b	0048f50c
 ?WordWrap_SetCallback@@YIXP6II_W@ZP6IIXZ@Z	00a0fd90	0048f50c
-?g_VirtualScreenWidth@@3NA	013961e8	0048f50c
 ?PWordWrapFont@CSubtitleRenderer@@0PBVCFontBank@@B	013b87ac	0048f50c
 ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader1@@@@SIXPAX@Z	0050d230	00512c70
 ??1CCompressorZlib@@UAE@XZ	00a3acc0	0051f480
@@ -33455,8 +33448,6 @@ _time	00bfed22	008405f0
 ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A	013caa28	009a60d0
 ?g_RegisteredEntries@@3PAUSRegisteredEntry@@A	0138e074	009a60d0
 ?g_RegisteredEntryCount@@3KA	0129ab30	009a60d0
-?g_RegisteredEntryCursor@@3PAXA	013c5a74	009a60d0
-?g_RegisteredEntryLast@@3PAXA	013c5a78	009a60d0
 ?g_SystemInitialiseCount@@3EA	013ca608	009a60d0
 __imp__DestroyWindow@4	01440340	009a60d0
 ??1CRenderStateManager@@UAE@XZ	00a044b0	00a0b590
@@ -34194,8 +34185,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?DrawRetailDisplay@CProgressDisplay@@AAEXABVCCharString@@M_N@Z	00498490	00499880
 ?IsRendering@CRenderManagerCore@@QAE_NXZ	00a0aa60	00499880
 ?SetAWindow@CRenderManagerCore@@QAEXABVC2DBoxI@@@Z	00a0aa90	00499880
-?g_ProgressScreenHeight@@3NA	013961f0	00499d90
-?g_ProgressScreenWidth@@3NA	013961e8	00499d90
 ?g_bProgressDisplayEnabled@@3_NA	01375445	00499c50
 ?g_bProgressDisplaySuppressed@@3_NA	013b89d3	00499c50
 ?g_formatCursor@@3PAHA	0129ba48	009e3620
@@ -36822,8 +36811,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ?SetVWindowForDeprecatedDrawInterface@CPlayerGui@@QAEXABVC2DBoxF@@@Z	004375f0	0069e980
 ?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@QAEXABVCCamera@@@Z	0069e870	0069e980
 ?g_BettingHudEnabled_013bae1d@@3EA	013bae1d	0069e980
-?g_DeprecatedScreenHeight_013961f0@@3NA	013961f0	0069e980
-?g_DeprecatedScreenWidth_013961e8@@3NA	013961e8	0069e980
 ?g_RenderFrame_013b7d70@@3KA	013b7d70	0069e980
 ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A	013b8384	0069e980
 ?g_RenderThrottleEnabled_013b860c@@3EA	013b860c	0069e980

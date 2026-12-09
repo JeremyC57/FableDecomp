@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0040bb30   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0040bb30   RELOCATION_MATCH PASS   ProcessPendingTutorials
+009a60d0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CDeviceResetCallback (engine/CDeviceResetCallback.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CMeshBankManager (engine/CMeshBankManager.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009a60d0   RELOCATION_MATCH PASS   Uninitialise
+00a9f540   RELOCATION_MATCH PASS   CalcMeshTransformations
+00aa0090   RELOCATION_MATCH PASS   CalcBlendedMeshTransformations
+00aa0fa0   RELOCATION_MATCH PASS   CalcBoneTransformation
+00aa2110   RELOCATION_MATCH PASS   CalcBlendedBoneTransformation
+00b01900   RELOCATION_MATCH PASS   AddToBoundingSphere
+
+WINS: 7
+  0040bb30 RELOCATION_MATCH CUserProfileManager::?ProcessPendingTutorials@CUserProfileManager@@QAEXXZ
+  009a60d0 RELOCATION_MATCH CSystemManager::Uninitialise
+  00a9f540 RELOCATION_MATCH C3DAnimationManager::?CalcMeshTransformations@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@PBVC3DVector@@ABVC3DMesh2@@PAVCMatrix4x4@@K_N@Z
+  00aa0090 RELOCATION_MATCH C3DAnimationManager::?CalcBlendedMeshTransformations@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MPBVC3DVector@@ABVC3DMesh2@@PAVCMatrix4x4@@K_N@Z
+  00aa0fa0 RELOCATION_MATCH C3DAnimationManager::?CalcBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@ABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z
+  00aa2110 RELOCATION_MATCH C3DAnimationManager::?CalcBlendedBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z
+  00b01900 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::?AddToBoundingSphere@CPSCRenderMesh@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z

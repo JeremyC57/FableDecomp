@@ -1,0 +1,15 @@
+# land_check post pk checks simulated on run glob1's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0040bb30 leaf-line OK
+009a60d0 leaf-line OK
+00aa0090 leaf-line OK
+00aa0fa0 leaf-line OK
+00aa0fa0 debt reach-only NEQ also in HEAD 0046496f
+00aa0fa0 leafref NEQ (RN564-2: in run tables False) 00464ace ?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+00aa0fa0 leafref NEQ (RN564-2: in run tables False) 00464931 ?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z
+00aa2110 leaf-line OK
+00aa2110 debt reach-only NEQ also in HEAD 0046496f
+00aa2110 leafref NEQ (RN564-2: in run tables False) 00464ace ?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+00aa2110 leafref NEQ (RN564-2: in run tables False) 00464931 ?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z
+00a9f540 leaf-line OK
+00b01900 leaf-line OK
+holds: 0

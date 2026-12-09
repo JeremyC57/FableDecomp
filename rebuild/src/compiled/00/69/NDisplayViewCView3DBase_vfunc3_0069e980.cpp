@@ -192,8 +192,8 @@ extern unsigned long g_RenderFrame_013b7d70;
 class CInputManager { public: unsigned char StateBeforeLoading[0x38]; bool Loading; };
 extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputManager@@3PAVCInputManager@@A
 extern CRenderManagerCore* g_RenderManagerCore_013b8384;
-extern double g_DeprecatedScreenWidth_013961e8;
-extern double g_DeprecatedScreenHeight_013961f0;
+extern double VIRTUAL_SCREEN_WIDTH;
+extern double VIRTUAL_SCREEN_HEIGHT;
 extern unsigned char g_BettingHudEnabled_013bae1d;
 
 void NDisplayView::CView3DBase::Render(const CInterpolationInfo& interpolation,bool finalPass)
@@ -225,8 +225,8 @@ void NDisplayView::CView3DBase::Render(const CInterpolationInfo& interpolation,b
     if(CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().IsOpen()) {
         C2DBoxF fullWindow;
         fullWindow.Left=0.0f;fullWindow.Top=0.0f;
-        fullWindow.Right=(float)g_DeprecatedScreenWidth_013961e8;
-        fullWindow.Bottom=(float)g_DeprecatedScreenHeight_013961f0;
+        fullWindow.Right=(float)VIRTUAL_SCREEN_WIDTH;
+        fullWindow.Bottom=(float)VIRTUAL_SCREEN_HEIGHT;
         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SetVWindowForDeprecatedDrawInterface(fullWindow);
         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().DrawPreparePrimitivesForEngine(guiPrepare);
         CPlayer& player=CMainGameComponent::Get()->PPlayerManager->GetMainPlayer();

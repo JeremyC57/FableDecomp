@@ -1,0 +1,62 @@
+worktree	g_DeprecatedScreenWidth_013961e8	code: 1	comment-only: 0
+    code  src/compiled/00/69/NDisplayViewCView3DBase_vfunc3_0069e980.cpp  [run row]
+worktree	g_VirtualScreenWidth	code: 1	comment-only: 1
+    code  src/compiled/00/48/CSubtitleRenderer_FormatTextForVWindow_0048f50c.cpp  [run row]
+    comment  src/compiled/00/9b/CDisplayManager_GetVVisibleTelevisionScreenArea_009bece0.cpp
+worktree	g_ProgressScreenWidth	code: 1	comment-only: 1
+    code  src/compiled/00/49/CProgressDisplay_StopProgress_00499d90.cpp  [run row]
+    comment  src/compiled/00/49/CProgressDisplay_RenderProgress_00499880.cpp
+worktree	g_virtualScreenWidth	code: 1	comment-only: 1
+    code  src/compiled/00/9e/CConsole_DrawHistoryScrollBar_009ead60.cpp  [run row]
+    comment  src/compiled/00/9b/CDisplayManager_InitVirtualPixels_009be980.cpp
+worktree	g_VirtualWidth	code: 6	comment-only: 0
+    code  src/compiled/00/9e/global_GFABoxToVBox_009e20f0.cpp  [run row]
+    code  src/compiled/00/9e/global_GFACoordToVCoord_009e2240.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVBoxToABox_009e1e70.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVBoxToABox_009e1f50.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVCoordToACoord_009e22c0.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVCoordToACoord_009e2330.cpp  [run row]
+worktree	g_DeprecatedScreenHeight_013961f0	code: 1	comment-only: 0
+    code  src/compiled/00/69/NDisplayViewCView3DBase_vfunc3_0069e980.cpp  [run row]
+worktree	g_ProgressScreenHeight	code: 1	comment-only: 0
+    code  src/compiled/00/49/CProgressDisplay_StopProgress_00499d90.cpp  [run row]
+worktree	g_virtualScreenHeight	code: 1	comment-only: 0
+    code  src/compiled/00/9e/CConsole_DrawHistoryScrollBar_009ead60.cpp  [run row]
+worktree	g_VirtualHeight	code: 6	comment-only: 0
+    code  src/compiled/00/9e/global_GFABoxToVBox_009e20f0.cpp  [run row]
+    code  src/compiled/00/9e/global_GFACoordToVCoord_009e2240.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVBoxToABox_009e1e70.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVBoxToABox_009e1f50.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVCoordToACoord_009e22c0.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVCoordToACoord_009e2330.cpp  [run row]
+main	g_DeprecatedScreenWidth_013961e8	code: 1	comment-only: 0
+    code  src/compiled/00/69/NDisplayViewCView3DBase_vfunc3_0069e980.cpp  [run row]
+main	g_VirtualScreenWidth	code: 1	comment-only: 1
+    code  src/compiled/00/48/CSubtitleRenderer_FormatTextForVWindow_0048f50c.cpp  [run row]
+    comment  src/compiled/00/9b/CDisplayManager_GetVVisibleTelevisionScreenArea_009bece0.cpp
+main	g_ProgressScreenWidth	code: 1	comment-only: 1
+    code  src/compiled/00/49/CProgressDisplay_StopProgress_00499d90.cpp  [run row]
+    comment  src/compiled/00/49/CProgressDisplay_RenderProgress_00499880.cpp
+main	g_virtualScreenWidth	code: 1	comment-only: 1
+    code  src/compiled/00/9e/CConsole_DrawHistoryScrollBar_009ead60.cpp  [run row]
+    comment  src/compiled/00/9b/CDisplayManager_InitVirtualPixels_009be980.cpp
+main	g_VirtualWidth	code: 6	comment-only: 0
+    code  src/compiled/00/9e/global_GFABoxToVBox_009e20f0.cpp  [run row]
+    code  src/compiled/00/9e/global_GFACoordToVCoord_009e2240.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVBoxToABox_009e1e70.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVBoxToABox_009e1f50.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVCoordToACoord_009e22c0.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVCoordToACoord_009e2330.cpp  [run row]
+main	g_DeprecatedScreenHeight_013961f0	code: 1	comment-only: 0
+    code  src/compiled/00/69/NDisplayViewCView3DBase_vfunc3_0069e980.cpp  [run row]
+main	g_ProgressScreenHeight	code: 1	comment-only: 0
+    code  src/compiled/00/49/CProgressDisplay_StopProgress_00499d90.cpp  [run row]
+main	g_virtualScreenHeight	code: 1	comment-only: 0
+    code  src/compiled/00/9e/CConsole_DrawHistoryScrollBar_009ead60.cpp  [run row]
+main	g_VirtualHeight	code: 6	comment-only: 0
+    code  src/compiled/00/9e/global_GFABoxToVBox_009e20f0.cpp  [run row]
+    code  src/compiled/00/9e/global_GFACoordToVCoord_009e2240.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVBoxToABox_009e1e70.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVBoxToABox_009e1f50.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVCoordToACoord_009e22c0.cpp  [run row]
+    code  src/compiled/00/9e/global_GFVCoordToACoord_009e2330.cpp  [run row]

@@ -1,0 +1,4 @@
+# leaf ?FormatTextForVWindow@CSubtitleRenderer@@ABEXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetVFontMaxHeight@CFontBank@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CWStringParser@@UAE@XZ
+EQ	EQ	0048dae0	a,b	pickany	40	40	y	y	??$GFLimit@MMM@@YIXAAMABM1@Z

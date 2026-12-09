@@ -1,0 +1,7 @@
+# leaf ?ProcessPendingTutorials@CUserProfileManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?IsTutorialSystemEnabled@CUserProfileManager@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$_Deque_iterator@W4ETutorialCategory@@U?$_Nonconst_traits@W4ETutorialCategory@@@std@@@std@@QBEAAW4ETutorialCategory@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEAAW4ETutorialCategory@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEAAW4ETutorialCategory@@XZ

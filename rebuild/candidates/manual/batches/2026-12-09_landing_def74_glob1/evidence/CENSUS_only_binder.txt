@@ -1,0 +1,60 @@
+worktree	g_tutorialsEnabled	code: 1	comment-only: 1
+    code  src/compiled/00/40/CUserProfileManager_ProcessPendingTutorials_0040bb30.cpp  [run row]
+    comment  src/compiled/00/89/CGameScriptInterface_MsgIsTutorialClickedPast_008943c0.cpp
+worktree	g_RegisteredEntryCursor	code: 1	comment-only: 0
+    code  src/compiled/00/9a/CSystemManager_Uninitialise_009a60d0.cpp  [run row]
+worktree	g_RegisteredEntryLast	code: 1	comment-only: 0
+    code  src/compiled/00/9a/CSystemManager_Uninitialise_009a60d0.cpp  [run row]
+worktree	g_CosTable	code: 5	comment-only: 1
+    code  src/compiled/00/a9/C3DAnimationManager_CalcMeshTransformations_00a9f540.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBlendedBoneTransformation_00aa2110.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBlendedMeshTransformations_00aa0090.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBoneTransformation_00aa0fa0.cpp  [run row]
+    code  src/compiled/00/b0/NParticleEngineCPSCRenderMesh_AddToBoundingSphere_00b01900.cpp  [run row]
+    comment  src/compiled/00/a4/C3DAnimation2_CalcLocalBoneTransformationRelative_00a4d920.cpp
+worktree	g_cosTable	code: 0	comment-only: 0
+worktree	g_ArcCosTable	code: 12	comment-only: 2
+    code  src/compiled/00/a2/CQuaternion_SetSlerp_00a22590.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/a9/C3DAnimationManager_BlendAnimations_00a9eb90.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/a9/C3DAnimationManager_CalcMeshTransformations_00a9f540.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBlendedBoneTransformation_00aa2110.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBlendedMeshTransformations_00aa0090.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBoneTransformation_00aa0fa0.cpp  [run row]
+    code  src/compiled/00/aa/C3DKeyframe_BlendWith_00aa3c50.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/aa/CQuaternion_CalculateSlerpWeights_00aa3390.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/aa/CQuaternion_SetSlerpFromIdentity_00aa3560.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b0/NParticleEngineCPSCRenderMesh_AddToBoundingSphere_00b01900.cpp  [run row]
+    code  src/compiled/00/b0/NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b0/NParticleEngineCParticle_GetInterpolatedOrientation_00b05620.cpp  [NOT A RUN ROW]
+    comment  src/compiled/00/a2/global_GFFastArcCos_00a22530.cpp
+    comment  src/compiled/00/a4/C3DAnimation2_CalcLocalBoneTransformationRelative_00a4d920.cpp
+main	g_tutorialsEnabled	code: 1	comment-only: 1
+    code  src/compiled/00/40/CUserProfileManager_ProcessPendingTutorials_0040bb30.cpp  [run row]
+    comment  src/compiled/00/89/CGameScriptInterface_MsgIsTutorialClickedPast_008943c0.cpp
+main	g_RegisteredEntryCursor	code: 1	comment-only: 0
+    code  src/compiled/00/9a/CSystemManager_Uninitialise_009a60d0.cpp  [run row]
+main	g_RegisteredEntryLast	code: 1	comment-only: 0
+    code  src/compiled/00/9a/CSystemManager_Uninitialise_009a60d0.cpp  [run row]
+main	g_CosTable	code: 5	comment-only: 1
+    code  src/compiled/00/a9/C3DAnimationManager_CalcMeshTransformations_00a9f540.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBlendedBoneTransformation_00aa2110.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBlendedMeshTransformations_00aa0090.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBoneTransformation_00aa0fa0.cpp  [run row]
+    code  src/compiled/00/b0/NParticleEngineCPSCRenderMesh_AddToBoundingSphere_00b01900.cpp  [run row]
+    comment  src/compiled/00/a4/C3DAnimation2_CalcLocalBoneTransformationRelative_00a4d920.cpp
+main	g_cosTable	code: 0	comment-only: 0
+main	g_ArcCosTable	code: 12	comment-only: 2
+    code  src/compiled/00/a2/CQuaternion_SetSlerp_00a22590.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/a9/C3DAnimationManager_BlendAnimations_00a9eb90.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/a9/C3DAnimationManager_CalcMeshTransformations_00a9f540.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBlendedBoneTransformation_00aa2110.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBlendedMeshTransformations_00aa0090.cpp  [run row]
+    code  src/compiled/00/aa/C3DAnimationManager_CalcBoneTransformation_00aa0fa0.cpp  [run row]
+    code  src/compiled/00/aa/C3DKeyframe_BlendWith_00aa3c50.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/aa/CQuaternion_CalculateSlerpWeights_00aa3390.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/aa/CQuaternion_SetSlerpFromIdentity_00aa3560.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b0/NParticleEngineCPSCRenderMesh_AddToBoundingSphere_00b01900.cpp  [run row]
+    code  src/compiled/00/b0/NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b0/NParticleEngineCParticle_GetInterpolatedOrientation_00b05620.cpp  [NOT A RUN ROW]
+    comment  src/compiled/00/a2/global_GFFastArcCos_00a22530.cpp
+    comment  src/compiled/00/a4/C3DAnimation2_CalcLocalBoneTransformationRelative_00a4d920.cpp

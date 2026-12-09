@@ -1,0 +1,7 @@
+# QUEUE_STATUS.tsv lines whose status changed (main tracker, before -> after run glob1): line tag address correct_symbol before -> after
+8888	land1011cr	013cd550	?GFastCosTable@@3PAMA	partial -> closed
+11700	landB1120b17	013cd550	?GFastCosTable@@3PAMA	partial -> closed
+13882	p29	01375740	?GEnableTutorials@NGlobalConsole@@3_NA	partial -> closed
+14412	acctB_b12b10	013c5a74	?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	partial -> closed
+14413	acctB_b12b10	013c5a78	?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	partial -> closed
+# queue lines naming the run's targets that stay not closed:
