@@ -2231,3 +2231,5 @@ date	account	item	kind	status	note
 2026-12-09	B	0x00507070	author	claimed	B13B run 1 (pending/2026-12-09_b_authoring)
 2026-12-09	B	0x00920200	author	claimed	B13B run 1 (pending/2026-12-09_b_authoring)
 2026-12-09	B	0x007C5110	author	claimed	B13B run 1 (pending/2026-12-09_b_authoring)
+2026-12-09	A	DEF67 naming (UpdateHoverAnim, beh60..beh66 lines, then the rest of PRIORITY nfb21; brief BRIEF_DEF67.md)	naming	released	agent DEF67 finished: hover8 sdata isstop dsb mtd landed; hand-back pending/2026-12-09_def67_held
+2026-12-09	A	DEF68 naming (staged MicroThread rows 0x009D8630 0x009D85F0, open beh lines, then the rest of PRIORITY nfb21; brief BRIEF_DEF68.md)	naming	claimed	agent DEF68 in wt_T1B2

@@ -9244,7 +9244,6 @@ __imp__RegSetValueExA@24	0143fbf4	0099dc50
 ?g_pStackEnd@MicroThread@@3PAEA	013ca8a4	009d86b0
 ?g_pStackTop@MicroThread@@3PAEA	013ca8a0	009d86b0
 ?g_stackSize@MicroThread@@3KA	013ca89c	009d86b0
-??$_M_range_insert@PAE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAE00ABUforward_iterator_tag@1@@Z	009b3630	009d8710
 ??_7MicroThreadDetails@MicroThread@@6B@	0129b938	009d8710
 ?DummyExceptionBlock@MicroThread@@3UCDummyExceptionBlock@1@A	0139650c	009d8710
 ?MicroThreadReturn@MicroThread@@YIXXZ	009d8690	009d8710
@@ -42200,3 +42199,5 @@ _$E5	0122ae50	01224c00
 ?push_back@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z	008ebf90	008ea9f0
 ??0CCodaObject@@QAE@XZ	00c4cf20	00c3c590
 ??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@@Z	00743990	00743d10
+??$_M_range_insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABUforward_iterator_tag@1@@Z	009b3630	009d8710
+??1MicroThreadDetails@MicroThread@@UAE@XZ	009d88d0	009d88b0

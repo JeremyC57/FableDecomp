@@ -1,0 +1,20 @@
+relsym: 2 objects, 1 problems, 0 vftables unbound at the retail address
+009d8710 new:      15 NOADDR  head:      13 NOADDR 
+  GAINED 009d8710 ??$_M_insert_dispatch@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABU__false_type@1@@Z
+  GAINED 009d8710 ??$insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+  GAINED 009d8710 ??1MicroThreadInfo@MicroThread@@MAE@XZ
+  GAINED 009d8710 ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ
+009d88b0 new:       1 EQ      12 NOADDR  head: 
+  GAINED 009d88b0 ??$_M_insert_dispatch@PAE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAE00ABU__false_type@1@@Z
+  GAINED 009d88b0 ??$insert@PAE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAE00@Z
+  GAINED 009d88b0 ??0?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+  GAINED 009d88b0 ??0MicroThreadDetails@MicroThread@@QAE@XZ
+  GAINED 009d88b0 ??0MicroThreadInfo@MicroThread@@QAE@XZ
+  GAINED 009d88b0 ??0__false_type@std@@QAE@XZ
+  GAINED 009d88b0 ??0bidirectional_iterator_tag@std@@QAE@XZ
+  GAINED 009d88b0 ??0forward_iterator_tag@std@@QAE@XZ
+  GAINED 009d88b0 ??0input_iterator_tag@std@@QAE@XZ
+  GAINED 009d88b0 ??0random_access_iterator_tag@std@@QAE@XZ
+  GAINED 009d88b0 ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+  GAINED 009d88b0 ?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@P6AXPAX@Z0@Z
+  GAINED 009d88b0 ?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ

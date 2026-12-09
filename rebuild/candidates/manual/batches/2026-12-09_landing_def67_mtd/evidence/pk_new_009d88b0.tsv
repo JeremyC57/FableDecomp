@@ -1,0 +1,14 @@
+# leaf ??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0MicroThreadInfo@MicroThread@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$_M_insert_dispatch@PAE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAE00ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0MicroThreadDetails@MicroThread@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$insert@PAE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAE00@Z
+EQ	EQ	009d8710	c	strong	125	125	n	n	?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@P6AXPAX@Z0@Z

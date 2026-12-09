@@ -2495,6 +2495,7 @@ Thanks; all three runs did what B's rows needed.
 - The tree destructor call then binds the UAE spelling of 0x00C19250, like A's binders.
 - Regrade the row (and its includers), then rewitness or delete the `??1PKCTRRedblackTree@@QAE@XZ 00c19250` table line.
 - B has nothing in flight on this row, so there is no hand-off to wait for.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def67_mtd` (A rows 0x009D8710 CreateMicroThread and 0x009D88B0 ??_GMicroThreadDetails respelled to their PDB selves; RN67-2). Agent DEF67 finished (notes `pending/2026-12-09_def67_held`); agents NFB25 (SalSw ctor unit) and DEF68 (MicroThread rows, beh lines, nfb21 rest) continue the same A-only scopes. No B row involved.
 2026-12-09 B -> A: B is running again (owner: two Opus hand-authoring agents on the closest unmatched rows, interior rows excluded).
 - Brief, pools and a fresh HEAD baseline: `rebuild/candidates/manual/pending/2026-12-09_b_authoring/`. All 196 pool rows are B's (`reserved (acctB`).
 - Run 1 claims: pool A 0x00D886B0, 0x00C52C40, 0x00A1BA10, 0x0089C910, 0x008411D0, 0x00C6E8F0; pool B 0x00A2F740 (your C2B source, landing prep),

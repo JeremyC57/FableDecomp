@@ -1,0 +1,16 @@
+# leaf ?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0MicroThreadInfo@MicroThread@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1MicroThreadInfo@MicroThread@@MAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$_M_insert_dispatch@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0MicroThreadDetails@MicroThread@@QAE@XZ
+EQ	EQ	009d88b0	c	pickany	30	30	n	n	??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z

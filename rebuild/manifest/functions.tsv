@@ -34780,7 +34780,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009d8710	CreateMicroThread	MicroThread	__fastcall	MicroThreadInfo *	2	_func_void_void_ptr *,void *	1	yes	accepted									
 009d87f0	SwitchToMicroThread	MicroThread	__fastcall	bool	1	MicroThreadInfo *	1	yes	accepted									
 009d8890	MicroThreadStackSize	MicroThread::MicroThreadDetails	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-009d88b0	`scalar_deleting_destructor'	MicroThread::MicroThreadDetails	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9d\CLandscapeBackgroundPatch_vectordeletingdestructor_009d88b0.cpp
+009d88b0	`scalar deleting destructor'	MicroThread::MicroThreadDetails	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9d\CLandscapeBackgroundPatch_vectordeletingdestructor_009d88b0.cpp
 009d88d0	~MicroThreadDetails	MicroThread::MicroThreadDetails	__thiscall	void	1	CSystemRegistry *	1	yes	accepted									
 009d8960	operator=	CSharedObjectHandle_009d8960	__thiscall	CEngineGraphic *	1	CTCInventoryItem *	1	yes	accepted									
 009d8ad0	CScopedShadersEnable	CScopedShadersEnable	unknown	undefined	0		0	yes	accepted									

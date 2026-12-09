@@ -1,4 +1,7 @@
 // MicroThread::CreateMicroThread(void (*)(void*), void*) -- allocate a MicroThreadDetails whose saved stack image is the initial frame MicroThreadSleep will pop: SEH chain head, four zero registers, the entry point as return address, MicroThreadReturn as the entry's return address, then the entry argument
+// Leaf: ?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z
+// Run mtd also: the frame image is passed as const unsigned char*, so the callee reference is 0x009B3630's landed self
+//   ??$_M_range_insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABUforward_iterator_tag@1@@Z (was the PAE instantiation, another spelling).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D8710, length 125 bytes.
 // PDB (FableWin): ?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z -- __fastcall, entry in ecx,
 // argument in edx, returns the new MicroThreadInfo*.
@@ -13,6 +16,10 @@
 // below the 0x20-byte image (`lea eax,[esp+0Fh]`, pushed first); the image's zero words reuse the null-test zero.
 // Portable build (FABLE_PORTABLE, engine/MicroThreadSleep.h): the new thread's Stack holds its own context and stack instead of
 // retail's fabricated register frame; the matching build is unchanged.
+// Run mtd4 (agent DEF67, 2026-12-09): MicroThreadInfo's MarkAsDead and destructor are given their inline bodies, so this unit emits the two
+//   COMDATs its vftables name with retail's bytes: ?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ (0x009D8630, `mov byte ptr [ecx+4],1 ; ret`) and
+//   ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z (0x009D85F0, which stores the vptr 0x0129B928 inline, no destructor call). Before, the out-of-line
+//   declarations made this unit's ??_GMicroThreadInfo call an undefined ??1 (not retail's bytes). CreateMicroThread's own bytes are unchanged.
 #include "engine/MicroThreadSleep.h"
 extern void* __cdecl operator new(unsigned int size);   // 0x00BFEA1A
 
@@ -60,10 +67,10 @@ namespace MicroThread
     {
     public:
         MicroThreadInfo() : Dead(false) { }
-        virtual void MarkAsDead();                          // slot 0, 0x009D8630
+        virtual void MarkAsDead() { Dead = true; }          // slot 0, 0x009D8630 (COMDAT of this unit; row 0x009D8630)
         virtual unsigned int MicroThreadStackSize() const = 0;
     protected:
-        virtual ~MicroThreadInfo();
+        virtual ~MicroThreadInfo() { }                      // inline: ??_GMicroThreadInfo 0x009D85F0 stores the vptr itself (row 0x009D85F0)
     public:
         bool Dead;                                          // +0x04
     };
@@ -91,7 +98,7 @@ namespace MicroThread
         void* Argument;                         // the entry's argument
     };
 
-    MicroThreadInfo* __fastcall CreateMicroThread(void (*entry)(void*), void* argument)
+    MicroThreadInfo* __fastcall CreateMicroThread(void (* const entry)(void*), void* const argument)
     {
         MicroThreadDetails* details = new MicroThreadDetails;
 #ifdef FABLE_PORTABLE
@@ -109,7 +116,7 @@ namespace MicroThread
         frame.Entry = entry;
         frame.Return = MicroThreadReturn;
         frame.Argument = argument;
-        details->Stack.insert(details->Stack.begin(), (unsigned char*)&frame, (unsigned char*)(&frame + 1));
+        details->Stack.insert(details->Stack.begin(), (const unsigned char*)&frame, (const unsigned char*)(&frame + 1));
         return details;
 #endif
     }

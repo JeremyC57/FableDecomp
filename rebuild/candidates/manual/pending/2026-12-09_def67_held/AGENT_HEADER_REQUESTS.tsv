@@ -1,0 +1,4 @@
+header	opt_in	state	needed_by	notes
+engine/CAnimSet.h	FABLE_RETAIL_CANIMSET_ISLOOPING	delivered and landed with run hover8 (add-only; ppid same)	008ea9f0	bool IsLooping() const { return Looping; }
+engine/CAnimateThing.h	(DEF66 requests)	withdrawn	008ea9f0	PeekMainAnim().IsLooping() / .IsFinished() suffice
+engine/CAIStateGroup_MeleeCombatNearbyBase.h	(proposed) protected OnReadyToAttack opt-in	not written	0093d720	see DEBT 0093d720
