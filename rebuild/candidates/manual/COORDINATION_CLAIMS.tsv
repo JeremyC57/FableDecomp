@@ -2144,3 +2144,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB19a run slot36 (NFB19: R-NFB18-1 slot names for 0x00C3F450 / 0x00C3F460)	naming	done	agent NFB19 handed back run slot36; coordinator lands it
 2026-12-09	A	NFB17c run sndsys (NFB17, R-NFB17-1: ~CSoundEventManager non-virtual; 13 rows, one add-only opt-in)	naming	done	agent NFB17 handed back run sndsys; coordinator lands it
 2026-12-09	A	NFB17d run less (NFB17, F-NFB16-3: one binder onto stlport/fable_map.h, U?$less spelling)	naming	done	agent NFB17 handed back run less; coordinator lands it
+2026-12-09	A	NFB17 naming (PRIORITY nfb17: longfind binders, ~CSoundSystem / ~CSoundEventManager, the set<long> dtor copies; brief BRIEF_NFB17.md)	naming	released	agent finished: longfind2 / setdtor / sndsys / less landed (23 rows); held in pending/2026-12-09_nfb17_held, leftovers PRIORITY nfb20 / nfb21

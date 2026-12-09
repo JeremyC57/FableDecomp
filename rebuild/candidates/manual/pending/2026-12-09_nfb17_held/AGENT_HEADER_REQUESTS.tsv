@@ -1,0 +1,2 @@
+header	what	why	rows
+libpk/CSoundEventManager.h	add-only opt-in FABLE_RETAIL_CSOUNDEVENTMANAGER_DTOR: declares the non-virtual ~CSoundEventManager() (0x00C13470) in both branches (run sndsys HEADERS/, ppid 45 same / control 2 DIFF)	R-NFB17-1 (accepted): the destructor is not virtual; F-NFB16-8 binder port	00c09380 00c09810

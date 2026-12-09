@@ -1,0 +1,2 @@
+address	source	why_held	evidence
+00519f50	(landed row unchanged; setdtor)	F-NFB16-1: no own name provable. Its world_map TU body is a 66-byte ~set/~_Rb_tree-shaped dtor but the name must differ from ~set<long> (0x004AC8A0), ~_Rb_tree<long> (0x004AC140) and ~CMapDesc; no PDB obj map places it. Keeps ??1CRetailTree_erase004a9cb0@@QAE@XZ (now unique to it)	runs/setdtor/README.md
