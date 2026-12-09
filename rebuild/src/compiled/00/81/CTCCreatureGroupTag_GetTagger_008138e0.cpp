@@ -1,5 +1,8 @@
 // CTCCreatureGroupTag::GetTagger() -- the tagger's thing when a tagger UID is set and its map entry is still active, else null
-// Leaf: ?GetTagger@CTCCreatureGroupTag@@QAEPAVCThing@@XZ
+// Leaf: ?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ
+// Respell (agent DEF68, 2026-12-09, run tagger; queue line 566 / PRIORITY beh61): was ?GetTagger@CTCCreatureGroupTag@@QAEPAVCThing@@XZ. Ego_r.pdb
+//   (tc_creature_group_tag.obj 0x00811510, 64 bytes) and FableWin.pdb (0x026C3B70) S_GPROC32 records give the const member returning
+//   const CThingAICreature*. The member map's find keeps its landed non-const binder spelling (through a const_cast); bytes unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008138E0, length 50 bytes. 14 callers in the minion kid group-tag AI state
 // (0x00934107..0x009348DA; the landed IsStillValid 0x00934100 calls it as "CheckValid").
 // Callees: the Members map find @ 0x00812790, CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (tail jump).
@@ -35,7 +38,7 @@ struct CGroupMemberMap {                    // STLport map<unsigned __int64, CGr
     unsigned long NodeCount;                // +0x04
     unsigned long _compare;                 // +0x08
     SGroupMemberNode* find(const unsigned __int64& key);   // 0x00812790
-    SGroupMemberNode* end() { return Header; }
+    SGroupMemberNode* end() const { return Header; }
 };
 
 class CTCCreatureGroup { public:
@@ -54,6 +57,7 @@ class CTCCreatureGroup { public:
 
 long GetWorldFrame();                       // 0x0049D870 (returns the global frame counter @ 0x013B89BC)
 
+class CThingAICreature;
 class CTCCreatureGroupTag : public CTCCreatureGroup { public:
     unsigned __int64 TaggerUID;             // +0x28
     unsigned long TaggedFrame;              // +0x30
@@ -61,15 +65,15 @@ class CTCCreatureGroupTag : public CTCCreatureGroup { public:
     bool SetTagger(const CThing* tagger);
     bool RemoveMember(const CThing* member);
     bool DeactivateMember(const CThing* member);
-    CThing* GetTagger();
+    const CThingAICreature* GetTagger() const;
 };
 
-CThing* CTCCreatureGroupTag::GetTagger()
+const CThingAICreature* CTCCreatureGroupTag::GetTagger() const
 {
     if (TaggerUID > 0) {
-        SGroupMemberNode* it = Members.find(TaggerUID);
+        SGroupMemberNode* it = const_cast<CGroupMemberMap&>(Members).find(TaggerUID);
         if (it != Members.end() && it->Value.IsActive)
-            return it->Value.PMember.Get();
+            return (const CThingAICreature*)it->Value.PMember.Get();
     }
     return 0;
 }

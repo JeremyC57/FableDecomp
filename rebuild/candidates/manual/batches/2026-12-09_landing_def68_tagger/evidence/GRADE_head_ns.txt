@@ -1,0 +1,20 @@
+addr       parity           behav  name
+008138e0   WARN SHARED_HEADER_AVAILABLE CGroupMemberData (engine/CGroupMemberData.h)
+008138e0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+008138e0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupTag (engine/CTCCreatureGroupTag.h)
+008138e0   RELOCATION_MATCH PASS   GetTagger
+00934100   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupTag (engine/CTCCreatureGroupTag.h)
+00934100   WARN RELOC_NAME: ?CheckValid@CTCCreatureGroupTag@@QAEHXZ -> 008138e0 labelled 'CTCCreatureGroupTag::GetTagger'
+00934100   RELOCATION_MATCH PASS   IsStillValid
+00934120   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00934120   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00934120   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00934120   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupTag (engine/CTCCreatureGroupTag.h)
+00934120   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionKidGroupTag (engine/CAIStateGroup_MinionKidGroupTag.h)
+00934120   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 3
+  008138e0 RELOCATION_MATCH CTCCreatureGroupTag::?GetTagger@CTCCreatureGroupTag@@QAEPAVCThing@@XZ
+  00934100 RELOCATION_MATCH CAIStateGroup_MinionKidGroupTag::?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ
+  00934120 RELOCATION_MATCH CAIStateGroup_MinionKidGroupTag::?OnActivate@CAIStateGroup_MinionKidGroupTag@@UAEXXZ
+EXIT 0

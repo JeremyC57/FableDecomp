@@ -1,0 +1,6 @@
+# land_check post pk checks simulated on run tagger's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+008138e0 leaf-line OK
+008138e0 note gained NOADDR reach n ?end@CGroupMemberMap@@QBEPAUSGroupMemberNode@@XZ
+00934100 leaf-line OK
+00934120 leaf-line OK
+holds: 0

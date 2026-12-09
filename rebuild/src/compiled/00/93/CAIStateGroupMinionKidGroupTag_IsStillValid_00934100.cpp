@@ -14,11 +14,12 @@
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_ONREPLACE
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_VIRTUAL_MODEL
 #include "engine/CAIStateGroup_MinionKidGroupTag.h"
+class CThingAICreature;
 class CTCCreatureGroupTag { public:
-    int CheckValid();    // __thiscall @ 0x8138e0, ecx=this
+    const CThingAICreature* GetTagger() const;   // 0x008138E0 Ego_r / FableWin ?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ (agent DEF68, run tagger: was the made-up int CheckValid())
 };
 
 bool CAIStateGroup_MinionKidGroupTag::IsStillValid() const
 {
-    return PTCGroupTag && PTCGroupTag->CheckValid();
+    return PTCGroupTag && PTCGroupTag->GetTagger();
 }

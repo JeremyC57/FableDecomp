@@ -1,0 +1,2 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c26240	18	DISP32	?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z	00c28380	other_witness	self	func	agree_unverified	?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z	leaf	-

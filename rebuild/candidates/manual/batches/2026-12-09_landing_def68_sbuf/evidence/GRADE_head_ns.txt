@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c26240   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00c26240   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+  WARN leaf '??RCAnimFilterOfGroup@' matches no symbol in 00c26240.obj; graded the largest function
+  WARN leaf '??RCAnimFilterOfGroup@' matches no symbol in 00c26240.obj; graded the largest function
+00c26240   WARN RELOC_NAME: ?Compute@SubObjectAt360@@QAEHH@Z -> 00c28380 labelled 'PKCHandleBasedMemoryPool::GetPointerFromHandle'
+00c26240   WARN STANDIN_LEAF ?Call@CAnimFilterOfGroup@@QAEHPAVCAnimationEntry@@@Z (catalog CAnimFilterOfGroup::operator(); names another function)
+00c26240   RELOCATION_MATCH PASS   operator()
+
+WINS: 1
+  00c26240 RELOCATION_MATCH CAnimFilterOfGroup::??RCAnimFilterOfGroup@
+EXIT 0

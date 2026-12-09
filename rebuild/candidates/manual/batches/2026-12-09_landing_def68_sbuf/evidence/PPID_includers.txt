@@ -1,0 +1,6 @@
+# ppid: the 4 landed sources / tests that (transitively) include libpk/CStreamBuffer.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/c1/CScriptModuleTimer_DispatchTimes_00c1d950.cpp
+same rebuild/src/compiled/00/c1/CScriptModuleTimer_UpdateState_00c1d8c0.cpp
+same rebuild/src/compiled/00/c1/CSoundSample_LoadData_00c1ea60.cpp
+same rebuild/src/compiled/00/c2/CStreamBuffer_GetPoolData_00c26260.cpp
+control DIFF 00c26240.cpp

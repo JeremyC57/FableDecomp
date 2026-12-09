@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Compute@SubObjectAt360@@QAEHH@Z	00c28380	00c26240	the invented placeholder binder spelling; row 0x00C26240 now references ?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z (already bound at 0x00C28380, witness 00c26090)

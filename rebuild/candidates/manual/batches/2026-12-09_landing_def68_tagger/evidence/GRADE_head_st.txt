@@ -1,0 +1,16 @@
+addr       parity           behav  name
+008138e0   WARN SHARED_HEADER_AVAILABLE CGroupMemberData (engine/CGroupMemberData.h)
+008138e0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+008138e0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupTag (engine/CTCCreatureGroupTag.h)
+008138e0   HEADER_POLICY    -      GetTagger
+00934100   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupTag (engine/CTCCreatureGroupTag.h)
+00934100   HEADER_POLICY    -      IsStillValid
+00934120   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00934120   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00934120   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00934120   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupTag (engine/CTCCreatureGroupTag.h)
+00934120   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionKidGroupTag (engine/CAIStateGroup_MinionKidGroupTag.h)
+00934120   HEADER_POLICY    -      OnActivate
+
+WINS: 0
+EXIT 0

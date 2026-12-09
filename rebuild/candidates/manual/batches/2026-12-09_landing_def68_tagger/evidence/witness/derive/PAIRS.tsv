@@ -1,0 +1,9 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+008138e0	23	DISP32	?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z	00812790	other_witness	other_spelling	func	split_unknown	?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$	leaf	-
+008138e0	43	DISP32	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	other_witness	self	func	split_fixable	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	leaf	-
+00934100	8	DISP32	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ	008138e0	other_witness	self	func	agree_pdb	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ	leaf	-
+00934120	39	DISP32	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	other_witness	self	func	agree_std	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEP	leaf	-
+00934120	71	DISP32	?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z	0073a8a0	other_witness	self	func	split_fixable	?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z	leaf	-
+00934120	88	DISP32	?AddMode@CTCCreatureModeManager@@QAE_NK@Z	0073ae10	other_witness	self	func	agree_pdb	?AddMode@CTCCreatureModeManager@@QAE_NK@Z	leaf	-
+00934120	124	DISP32	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ	008138e0	other_witness	self	func	agree_pdb	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ	leaf	-
+00934120	143	DISP32	?SetTagger@CTCCreatureGroupTag@@QAE_NPBVCThingAICreature@@@Z	008137b0	other_witness	self	func	agree_pdb	?SetTagger@CTCCreatureGroupTag@@QAE_NPBVCThingAICreature@@@Z	leaf	-

@@ -49445,7 +49445,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26240'
-        Module = 'CAnimFilterOfGroup'
+        Module = 'CStreamBuffer'
         Source = '00/c2/CAnimFilterOfGroup_operator_00c26240.cpp'
         TestSource = '00/c2/CAnimFilterOfGroup_operator_00c26240_test.cpp'
         PassPattern = 'FILTEROFGROUP_OP_OK'

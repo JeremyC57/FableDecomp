@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?CheckValid@CTCCreatureGroupTag@@QAEHXZ	008138e0	00934100	the made-up binder spelling; row 0x00934100 now references the PDB spelling (the new self of 0x008138E0, already bound, witness 00934870)
+delete	?GetTagger@CTCCreatureGroupTag@@QAEPAVCThing@@XZ	008138e0	00934120	the old non-const spelling; row 0x00934120 now references the PDB spelling (the new self of 0x008138E0, already bound, witness 00934870)

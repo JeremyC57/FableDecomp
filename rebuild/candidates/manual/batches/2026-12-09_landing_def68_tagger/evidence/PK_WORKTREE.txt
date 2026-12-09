@@ -1,0 +1,5 @@
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+008138e0 new:       2 NOADDR  head:       2 NOADDR 
+  GAINED 008138e0 ?end@CGroupMemberMap@@QBEPAUSGroupMemberNode@@XZ
+00934100 new:  head: 
+00934120 new:       3 EQ       9 NOADDR  head:       3 EQ       9 NOADDR 

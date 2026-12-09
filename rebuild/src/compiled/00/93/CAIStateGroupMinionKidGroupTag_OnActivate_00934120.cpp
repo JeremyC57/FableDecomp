@@ -91,7 +91,7 @@ class CTCCreatureGroupTag { public:
     virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v30();
     virtual void AddPlayer(CThing* creature);   // slot 31 (+0x7c)
-    CThing* GetTagger();                        // 0x008138E0
+    const CThingAICreature* GetTagger() const;  // 0x008138E0 Ego_r / FableWin ?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ (agent DEF68, run tagger: was CThing* GetTagger())
     bool SetTagger(const CThingAICreature* tagger);   // 0x008137B0 Ego_r / FableWin ?SetTagger@CTCCreatureGroupTag@@QAE_NPBVCThingAICreature@@@Z
 };
 

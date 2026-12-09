@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c26240	?GetData@CStreamBuffer@@QAEJPAUCSoundEventManager@@@Z	style	libpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CStreamBuffer; the name the landed caller 0x00C271F0 (CPhysicalPlayer::Play) already binds; sibling of 0x00C26260 GetPoolData (same body plus the +0x08 offset); absent from Ego_r/FableWin/Ego_d name sets and the FSE manifest (grep 2026-12-09)

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c26240   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00c26240   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00c26240   HEADER_POLICY    -      operator()
+
+WINS: 0
+EXIT 0

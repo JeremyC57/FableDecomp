@@ -1,0 +1,3 @@
+# leaf ?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CGroupMemberMap@@QBEPAUSGroupMemberNode@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

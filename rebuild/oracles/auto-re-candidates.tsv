@@ -7013,7 +7013,7 @@ address	name	length	bytes
 00c0ffc0	PKCProtectionInstance::PKCProtectionInstance	29	568bf18b4c2408890ee862c80000ff15fcfd43018946048bc65ec20400
 00c162a0	std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	8	83c104e918050000
 00c16580	CVtable_012b2ab0::CVtable_012b2ab0	29	568bf18b4e0885c9c706b02a2b01740b8b01ff10c74608000000005ec3
-00c26240	CAnimFilterOfGroup::operator()	29	568bf18b46048b4c24085081c160030000e82a2100000346085ec20400
+00c26240	CStreamBuffer::GetData	29	568bf18b46048b4c24085081c160030000e82a2100000346085ec20400
 00c2baf0	CInstanceRegistry::DestroyInstance	29	568b74240885f674108bcee8a0c2000056e8b62efdff83c4045ec20400
 00c438f0	CBankFile::SetBankUpdateStatus	29	8b4424048981f00000008b495085c974098b1189442404ff6238c20400
 00c5a1d0	CSalSwBaseVoice::Create	29	33c0c781e8010000001000008981ec0100008981d8000000e9f3f4ffff

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c26240   WARN STANDIN_LEAF ?GetData@CStreamBuffer@@QAEJPAUCSoundEventManager@@@Z (catalog CAnimFilterOfGroup::operator(); names another function)
+00c26240   RELOCATION_MATCH PASS   operator()
+
+WINS: 1
+  00c26240 RELOCATION_MATCH CAnimFilterOfGroup::?GetData@CStreamBuffer@@QAEJPAUCSoundEventManager@@@Z
+EXIT 0

@@ -23172,7 +23172,7 @@ address	symbol	status	leaf_given
 00c25f00	?GetOutput@CFader@@QBEMXZ	RELOCATION_MATCH	GetOutput
 00c25f40	?Update@CFader@@QAEXXZ	RELOCATION_MATCH	Update@CFader
 00c26060	??1CLifetimeRef_00c26060@@QAE@XZ	RELOCATION_MATCH	??1CLifetimeRef_00c26060@
-00c26240	?Call@CAnimFilterOfGroup@@QAEHPAVCAnimationEntry@@@Z	RELOCATION_MATCH	??RCAnimFilterOfGroup@
+00c26240	?GetData@CStreamBuffer@@QAEJPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?GetData@CStreamBuffer@@QAEJPAUCSoundEventManager@@@Z
 00c26280	?DrawGetEnvironment@CWorld@@QAEHI@Z	MATCH	DrawGetEnvironment
 00c262a0	??0CSoundFormat_00c262a0@@QAE@XZ	MATCH	??0CStreamBuffer@
 00c262e0	?Attach@CStreamBuffer@@QAEXPAUCPanel@@PAUCSoundSample@@JJ@Z	RELOCATION_MATCH	Attach
@@ -29813,3 +29813,5 @@ address	symbol	status	leaf_given
 00c33100	??3CCodaObjectBase@@SAXPAX@Z	RELOCATION_MATCH	??3CCodaObjectBase@@SAXPAX@Z
 00902392	?Alloc@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@SIPAVCAIStateGroupBase@@XZ
 00902db9	?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ
+008138e0	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ	RELOCATION_MATCH	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ
+00934120	?OnActivate@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CAIStateGroup_MinionKidGroupTag@@UAEXXZ

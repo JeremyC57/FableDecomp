@@ -1,44 +1,38 @@
+// Behaviour model of CStreamBuffer::GetData 0x00C26240 (agent DEF68, run sbuf): the pool pointer of the buffer's handle plus the offset at +0x08.
+// Pass: FILTEROFGROUP_OP_OK
 #include <cstdio>
 
-struct SubObjectAt360 {
-    int base;
-    int Compute(int a) { return base + a; }
+struct Pool {
+    char* areas[4];
+    void* GetPointerFromHandle(long handle) { return areas[handle]; }
 };
 
-class CAnimationEntry { public:
+struct Manager {
     char pad[0x360];
-    SubObjectAt360 sub;
+    Pool m_pool;                              // +0x360
 };
 
-class CAnimFilterOfGroup { public:
-    int m0;
-    int m4;
-    int GroupCRC;
-    bool Call(CAnimationEntry* entry)
-    {
-        return (bool)(entry->sub.Compute(this->m4) + this->GroupCRC);
-    }
+struct StreamBuffer {
+    void* m_pSample;                          // +0x00
+    long m_handle;                            // +0x04
+    long m_dataSize;                          // +0x08
+    long GetData(Manager* manager) { return (long)manager->m_pool.GetPointerFromHandle(m_handle) + m_dataSize; }
 };
 
 int main()
 {
-    CAnimationEntry e;
-    e.sub.base = 10;
-
-    CAnimFilterOfGroup f;
-    f.m0 = 0;
-    f.m4 = 5;   // Compute -> 10+5 = 15
-    f.GroupCRC = -15; // 15 + (-15) = 0 -> false
-
-    bool r1 = f.Call(&e);
-
-    f.GroupCRC = -14; // 15 + (-14) = 1 -> true
-    bool r2 = f.Call(&e);
-
-    if (r1 == false && r2 == true) {
+    static char area[64];
+    Manager m;
+    m.m_pool.areas[0] = 0; m.m_pool.areas[1] = 0; m.m_pool.areas[2] = area; m.m_pool.areas[3] = 0;
+    StreamBuffer b;
+    b.m_pSample = 0; b.m_handle = 2; b.m_dataSize = 0;
+    long r1 = b.GetData(&m);
+    b.m_dataSize = 44;
+    long r2 = b.GetData(&m);
+    if (r1 == (long)area && r2 == (long)(area + 44)) {
         printf("FILTEROFGROUP_OP_OK\n");
         return 0;
     }
-    printf("FAIL r1=%d r2=%d\n", (int)r1, (int)r2);
+    printf("FAIL\n");
     return 1;
 }

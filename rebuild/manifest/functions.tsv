@@ -45056,7 +45056,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c26010	CFader	CFader	unknown	undefined	0		0	yes	accepted									
 00c26060	~CLifetimeRef_00c26060	CLifetimeRef_00c26060	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c26090	FinishLoading	CStreamBuffer	unknown	undefined	0		0	yes	accepted									
-00c26240	operator()	CAnimFilterOfGroup	__thiscall	bool	2	CAnimFilterOfGroup *,CAnimationEntry *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CAnimFilterOfGroup_operator_00c26240.cpp
+00c26240	GetData	CStreamBuffer	__thiscall	bool	2	CAnimFilterOfGroup *,CAnimationEntry *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CAnimFilterOfGroup_operator_00c26240.cpp
 00c26260	Catch@0040d959	_global	unknown	undefined	0		0	yes	accepted									
 00c26280	DrawGetEnvironment	CWorld	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CWorld_DrawGetEnvironment_00c26280.cpp
 00c262a0	CStreamBuffer	CStreamBuffer	__thiscall	undefined	1	CAnimationSet *	0	yes	accepted									

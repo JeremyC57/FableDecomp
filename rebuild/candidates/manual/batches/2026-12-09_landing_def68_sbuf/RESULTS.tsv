@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c26240	ACCEPT	?Call@CAnimFilterOfGroup@@QAEHPAVCAnimationEntry@@@Z	?GetData@CStreamBuffer@@QAEJPAUCSoundEventManager@@@Z	self respell + re-port (PRIORITY beh60 line 0x00C26240): the propagated ?Call@CAnimFilterOfGroup@@QAEHPAVCAnimationEntry@@@Z is the libpk ?GetData@CStreamBuffer@@QAEJPAUCSoundEventManager@@@Z (descriptive; the spelling the landed caller 0x00C271F0 binds) on libpk/CStreamBuffer.h (add-only opt-in) and libpk/CSoundEventManager.h; the callee 0x00C28380 is bound by its landed self (was ?Compute@SubObjectAt360@@QAEHH@Z)

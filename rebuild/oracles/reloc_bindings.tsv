@@ -3487,7 +3487,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?MoveToCuriosityProximity@CAIStateGroup_MinionCuriosity@@AAE_NM@Z	00933a40	00933b30
 ??_7CCreatureAction_CallSpouseHome@@6B@	0129203c	00933d50
 ??_7CCreatureAction_KickCreature@@6B@	0129215c	00934000
-?CheckValid@CTCCreatureGroupTag@@QAEHXZ	008138e0	00934100
 ?GoToWell@CAIStateGroup_MinionPutOutFires@@AAE_NXZ	00935c40	00936020
 ?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z	009385f0	009387c0
 ??_7CIntelligentPointerTask@@6B@	0125a8a4	00940240
@@ -5073,7 +5072,6 @@ _Flush_00c336a0	00c336a0	00c1c110
 ??_7CVtable_012b3f58@@6B@	012b3f58	00c25370
 ?g_vtbl_c25a20@@3HA	012b3fa0	00c25a20
 ?GetBlock@SEventKey@@QBEPAUSEventBlock@@XZ	00c25c60	00c25ce0
-?Compute@SubObjectAt360@@QAEHH@Z	00c28380	00c26240
 ?IsActive@CPooledResource@@QAEJXZ	00c265a0	00c265b0
 ??0CWorker_00c26c10@@QAE@PAUCLink_012b4018@@@Z	00c26c10	00c26a30
 ??_7CLink_012b4018@@6B@	012b4018	00c26a30
@@ -26249,7 +26247,6 @@ __imp__GetFileSizeEx@8	0143fd5c	009c4440
 ?DeleteData@?$CCountedPointer@VCScriptThing@@@@SIXPAX@Z	007044b0	007045f0
 ?IsActiveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00812f70	008137b0
 ?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z	008cffe0	008d0250
-?GetTagger@CTCCreatureGroupTag@@QAEPAVCThing@@XZ	008138e0	00934120
 ??0CCreatureAction_FillTankardFromJug@@QAE@PAVCThingAICreature@@@Z	00842a80	00967b40
 ??0CCreatureAction_PutDownJug@@QAE@PAVCThingAICreature@@@Z	00842af0	00967b40
 ?IsServingPointValid@CAIStateGroup_TavernServer@@QAE_NXZ	00967250	00967b40
