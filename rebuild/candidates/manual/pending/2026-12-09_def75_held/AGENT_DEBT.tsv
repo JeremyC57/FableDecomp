@@ -1,0 +1,5 @@
+address	debt
+005d94b0	D-DEF75-1: the CTCInventoryItem static-API rows (005d9630 005d96a0 005d9730 005d97f0 005d9830 005d9870 005d98b0 005d98f0 005d9930 005d9970 005d9c60) keep row-local CTCInventoryItem / CDefPointer models and made-up statics (s_CachedThingDef / s_CachedItemDef: three table spellings at 0x013B8C14 besides the PDB MostRecentThingDef); the port onto engine/CTCInventoryItem.h (FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF, form of 0x005D96F0) is open.
+00859a20	D-DEF75-2: the ten FinishAction rows of run fina keep row-local CCombatActionBase models with `v00` stand-in virtuals; five emit short stand-in vtable COMDATs (now three slots; T3 nf459 family). The port onto a real CCombatActionBase / CCreatureActionBase header is open.
+01436e24	D-DEF75-3: ghidra_out/labels_chunks718_725_2026-11-03.tsv line 287 still labels 0x01436E24 `g_pEngineEnvironmentDef`: RELOC_NAME warning in every binder (runs/envdef/LABEL_FIXES.tsv).
+00b92450	D-DEF75-4: rows 00b92450 / 00b936e0 keep the derived view struct CEnginePrimitiveOcclusionManagerMethods (now reached by static_cast from the PDB-typed pointer); its members belong on engine/CEnginePrimitiveOcclusionManager.h.

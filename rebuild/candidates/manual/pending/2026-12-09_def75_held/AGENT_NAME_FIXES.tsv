@@ -1,0 +1,5 @@
+address	landed	proposed	evidence	run
+005d94b0	?CacheDef@CTCInventoryItem@@SI_NJ@Z in rows 005d97f0 / 005d98b0 (table line, witness 005d97f0)	?CacheDef@CTCInventoryItem@@CI_NJ@Z	Ego_r.pdb + FableWin.pdb S_PUB32; runs/cdef/evidence/CENSUS_compile.txt	held (HELD.tsv: T3 nf303 on both rows)
+01436e24	?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B in B's row 00b53f60	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	Ego_r.pdb + FableWin.pdb + Ego_d set (runs/envdef/evidence/PDB_names.txt)	B's row (asked of B, RN74-2)
+01436e1c	g_pDisplayManager_01436e1c (rows 00bea110 00b2cb40 00b5af80 00b5a160), g_pEngineDisplay (00b99d90), g_buyHost_b86a10 (00b86a10)	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	both PDBs + Ego_d set (runs/envdef/evidence/PDB_names.txt)	not done (00b54e30 done in envdef)
+01436e8c	g_pEngineEnvironment (00b77e20), g_pEngineState_01436e8c (00b63010), header-default g_pEngineWorldMap (00beab40 00be6880 00b439c0 00b41770 00b43720 00b43870)	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	both PDBs (header opt-in citation; table witness 00b484b0)	not done (00b54890 / 00b54e30 done in envdef)
