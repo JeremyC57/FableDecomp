@@ -1,0 +1,13 @@
+# leaf ??1PKCWorkerQueue_00c14630@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?size@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?begin@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@PAUPKCRequest@@@std@@QAEXPAPAUPKCRequest@@I@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?insert@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@ABQAU3@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_Tidy@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??1?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L521
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L522
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L523
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L524
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCWorkerQueue_00c14630@@QAE@XZ

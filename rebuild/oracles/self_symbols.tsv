@@ -23193,12 +23193,12 @@ address	symbol	status	leaf_given
 00c26a30	??0CVtable_012b401c@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b401c@
 00c26b20	?ProcessNextRequest@PKCWorkerThread@@UAEJXZ	RELOCATION_MATCH	?ProcessNextRequest@
 00c26bc0	?erase@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE?AV?$_Ptrit@PAUPKCRequest@@@2@V32@@Z	RELOCATION_MATCH	?erase@?$vector@
-00c26cd0	?PostMessage@CMailboxQueue_00c26cd0@@QAEXPAUCMailboxMessage_00c26cd0@@@Z	RELOCATION_MATCH	PostMessage
+00c26cd0	?PostMessage@CMailboxQueue_00c26cd0@@QAEXPAUCMailboxMessage_00c26cd0@@@Z	RELOCATION_MATCH	?PostMessage@CMailboxQueue_00c26cd0@@QAEXPAUCMailboxMessage_00c26cd0@@@Z
 00c26de0	?EquipItem@CItemManager_00c26de0@@QAEXPAUCItem_00c26de0@@@Z	RELOCATION_MATCH	UIControl_EquipItem
 00c26e90	??0CVtable_012b4030@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b4030@
 00c26f80	?ProcessNextRequest@PKCStreamWorkerThread@@UAEJXZ	RELOCATION_MATCH	?ProcessNextRequest@
 00c27020	?erase@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE?AV?$_Ptrit@PAUPKCStreamRequest@@@2@V32@@Z	RELOCATION_MATCH	?erase@?$vector@
-00c27130	?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z	RELOCATION_MATCH	PostMessage
+00c27130	?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z	RELOCATION_MATCH	?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z
 00c271d0	??1T@@QAE@XZ	RELOCATION_MATCH	??1SEntry_00c23e00@
 00c27540	_Forward	RELOCATION_MATCH	_Forward
 00c27550	?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z	RELOCATION_MATCH	?SetPosition@CCodaPlayback@@
@@ -29706,3 +29706,9 @@ address	symbol	status	leaf_given
 0085d6c0	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z	MATCH	??$fill@PAVCThingMapCell@NThingMap@@V12@@std@@YIXPAVCThingMapCell@NThingMap@@0ABV12@@Z
 005b1afd	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	RELOCATION_MATCH	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
 00c5a2e0	?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z	RELOCATION_MATCH	?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z
+00c13a80	??$fill@PAUPKCStreamRequest@@@std@@YIXPAPAUPKCStreamRequest@@0ABQAU1@@Z	MATCH	??$fill@PAUPKCStreamRequest@@@std@@YIXPAPAUPKCStreamRequest@@0ABQAU1@@Z
+00c13aa0	??$fill@PAUPKCRequest@@@std@@YIXPAPAUPKCRequest@@0ABQAU1@@Z	MATCH	??$fill@PAUPKCRequest@@@std@@YIXPAPAUPKCRequest@@0ABQAU1@@Z
+00c14080	?_Insert_n@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEXPAPAUPKCStreamRequest@@IABQAU3@@Z	RELOCATION_MATCH	?_Insert_n@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEXPAPAUPKCStreamRequest@@IABQAU3@@Z
+00c14270	?_Insert_n@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXPAPAUPKCRequest@@IABQAU3@@Z	RELOCATION_MATCH	?_Insert_n@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXPAPAUPKCRequest@@IABQAU3@@Z
+00da6240	?Main@CM_Minion@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CM_Minion@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+00e7b970	?Main@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@EAEXXZ

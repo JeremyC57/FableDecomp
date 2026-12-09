@@ -4,6 +4,9 @@
 // Native00E7B970 length198. String verified through NUL; script definition field598.
 // Naming wave 35: identity reg 00e7b58d "M_FishermanWaspSpawn" in 00e7b4e0; Alloc 00e7b890; vtable 012ea0d0 slot 1; PDB ?Main@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CM_FishermanWaspSpawn::Main (wave3/labels_alloc.tsv); PDB ?Main@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CM_FishermanWaspSpawn@@UAEXXZ`; this source now defines the PDB member (outer stand-in CV_FishermanScript moved into NScript); same bytes.
+// DEF62 clothenum (2026-12-09): EClothingCoversArea with its PDB enumerators (Ego_r / FableWin / Ego_d) from
+//   engine/fable_nscript_forward.h (via CScriptThing.h); was the row-local placeholder `{ ClothingAreaUnspecified=0 }`.
+#define FABLE_RETAIL_ECLOTHINGCOVERSAREA_ENUM
 #define CScriptThing CScriptThingDonor
 #include "engine/CScriptThing.h"
 #undef CScriptThing
@@ -16,7 +19,6 @@ class CThing;
 typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;
 namespace std {template<class T>class allocator;template<class T,class A>class list;template<class T,class A>class vector;template<class T,class U>struct pair;}
 enum EScriptAIPriority { ScriptPriorityUnspecified=0 };
-enum EClothingCoversArea { ClothingAreaUnspecified=0 };
 enum EHeroAbility { HeroAbilityUnspecified=0 };
 #ifdef _MSC_VER
 typedef unsigned __int64 ScriptUID;

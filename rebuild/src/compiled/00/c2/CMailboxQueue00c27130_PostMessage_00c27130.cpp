@@ -1,4 +1,7 @@
 // CMailboxQueue_00c27130::PostMessage(CMailboxMessage_00c27130* message) -- under the scoped queue lock append the message to the pending vector at +0x18, then release the queue's semaphore at +0x28
+// DEF62 insn (2026-12-09, RN62-1): the local VC6-style vector template is now std::vector<PKCStreamRequest*> with its out-of-line
+//   _Insert_n (0x00C14080), the one spelling that address has; the element base was the made-up CMailboxMessageBase_00c27130. The parameter type
+//   and this self are unchanged (FLAGS: the self / Push binder split of this address stays).
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C2A150 ?Release@PKCSemaphore@@QAEXXZ (was ?Release@CSemaphore@@QAEXXZ)
@@ -22,29 +25,33 @@ struct CMailboxQueue_00c27130;
 
 #include "libpk/PKCSemaphore.h"
 
-struct CMailboxMessageBase_00c27130 {
+struct PKCStreamRequest {                          // the queue element (was CMailboxMessageBase_00c27130)
     long m_id;
 };
 
-struct CMailboxMessage_00c27130 : CMailboxMessageBase_00c27130 {
+struct CMailboxMessage_00c27130 : PKCStreamRequest {
 };
 
-template <class T>
-struct CRetailVectorVC6 {                   // VC6 Dinkumware vector: allocator word, _First, _Last, _End
+namespace std {
+template <class T> class allocator;
+template <class T, class A = allocator<T> >
+class vector {                              // Dinkumware vector: allocator word, _First, _Last, _End
+public:
     unsigned char m_allocator[4];
     T* _First;
     T* _Last;
     T* _End;
-    void insert(T* position, unsigned int count, const T& x);   // 0x00C14080
+    void _Insert_n(T* position, unsigned int count, const T& x);   // 0x00C14080
     T* begin() { return _First; }
     T* end() { return _Last; }
-    T* insert(T* position, const T& x) { unsigned int off = position - begin(); insert(position, 1, x); return begin() + off; }
+    T* insert(T* position, const T& x) { unsigned int off = position - begin(); _Insert_n(position, 1, x); return begin() + off; }
     void push_back(const T& x) { insert(end(), x); }
 };
+}
 
 struct CMailboxQueue_00c27130 {
     unsigned char _pad[0x18];
-    CRetailVectorVC6<CMailboxMessageBase_00c27130*> m_pending;   // +0x18
+    std::vector<PKCStreamRequest*> m_pending;   // +0x18
     PKCSemaphore m_semaphore;                  // +0x28
     void PostMessage(CMailboxMessage_00c27130* message);
 };

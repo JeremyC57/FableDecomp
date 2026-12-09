@@ -5129,7 +5129,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7052	land1011v	00660c53	??$RemoveThingFromTask@VCVillageTaskPickCrops@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z	closed	
 7053	land1011v	00660cce	??$RemoveThingFromTask@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z	closed	
 7054	land1011v	00660d49	??$RemoveThingFromTask@VCVillageTaskCarryCrate@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z	closed	
-7055	land1011v	00668b60	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	partial	??0?$CIntelligentPointer@ || ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z
+7055	land1011v	00668b60	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	partial	??0?$CIntelligentPointer@
 7056	land1011v	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	closed	
 7057	land1011v	00686d20	?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ	closed	
 7058	land1011v	006a4d00	?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	closed	
@@ -5960,7 +5960,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7944	land1011bu	00661f70	?IsChild@CThingCreatureBase@@QBE_NXZ	closed	
 7945	land1011bu	006622a0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	closed	
 7946	land1011bu	006644f0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	closed	
-7947	land1011bu	00668b60	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	partial	??0?$CIntelligentPointer@ || ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z
+7947	land1011bu	00668b60	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	partial	??0?$CIntelligentPointer@
 7948	land1011bu	00669d30	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	closed	
 7949	land1011bu	0066bd00	?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z	closed	
 7950	land1011bu	00681a70	?ClearAllKnownDeeds@CTCCreatureOpinionOfHero@@AAEXXZ	closed	

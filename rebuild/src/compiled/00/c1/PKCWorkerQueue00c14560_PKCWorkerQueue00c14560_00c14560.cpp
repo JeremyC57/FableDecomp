@@ -1,5 +1,8 @@
 // PKCWorkerQueue_00c14560::~PKCWorkerQueue_00c14560() -- worker-queue destructor: under its own critical section it appends a null (quit) request to the request vector and releases the semaphore once, then joins the worker thread and deletes it; the compiler then destroys the semaphore, the vector and the critical section
 // Leaf: ??1PKCWorkerQueue_00c14560@
+// DEF62 insn (2026-12-09, RN62-1 best-guess rule): element respelt to the landed descriptive libpk name PKCStreamRequest, the element
+//   of this queue chain (_Insert_n 0x00C14080): its worker thread pops vector<PKCStreamRequest*> (PKCStreamWorkerThread::ProcessNextRequest 0x00C26F80, erase 0x00C27020; ctor 0x00C27070) and 0x00C26EC0 PostRequest pushes a PKCStreamRequest* through 0x00C27130.
+//   The queue ctor hands this +0x18 vector to that thread at +0x1c. No PDB / RTTI / string names it (descriptive_names.tsv).
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C2A150 ?Release@PKCSemaphore@@QAEXXZ (was ?Release@PKCSemaphore_00c14560@@QAEXXZ)
@@ -38,7 +41,7 @@ struct PKCThread_00c14560 {                        // polymorphic worker thread
     void Join();                               // 0x00C2A2A0
 };
 
-struct PKCRequest_00c14560;
+struct PKCStreamRequest;
 
 namespace std {
 template<class _Ty> class allocator {
@@ -77,7 +80,7 @@ class PKCWorkerQueue_00c14560 {
 public:
     ~PKCWorkerQueue_00c14560();
     PKCCriticalSection_00c14560              m_section;     // +0x00
-    std::vector<PKCRequest_00c14560*>        m_requests;    // +0x18
+    std::vector<PKCStreamRequest*>        m_requests;    // +0x18
     PKCSemaphore                    m_semaphore;   // +0x28
     PKCThread_00c14560*                      m_pThread;     // +0x2c
 };

@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00da6240   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00da6240   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00da6240   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da6240   RELOCATION_MATCH PASS   Main
+00e7b970   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e7b970   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e7b970   WARN SHARED_HEADER_AVAILABLE CV_FishermanScript (engine/CV_FishermanScript.h)
+00e7b970   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00da6240 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CM_Minion::?Main@CM_Minion@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00e7b970 RELOCATION_MATCH NScript::CV_FishermanScript::CM_FishermanWaspSpawn::?Main@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@EAEXXZ
+EXIT 0

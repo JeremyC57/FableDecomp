@@ -1,0 +1,3 @@
+00c14080 UNDEF not in PDB sets / bindings: ?_Xlen@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEXXZ
+00c14270 UNDEF not in PDB sets / bindings: ?_Xlen@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXXZ
+relsym: 8 objects, 2 problems, 0 vftables unbound at the retail address

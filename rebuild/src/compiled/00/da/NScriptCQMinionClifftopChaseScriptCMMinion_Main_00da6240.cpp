@@ -5,6 +5,9 @@
 // All declared virtuals are native signatures and ordering, including reversed overloads.
 // Naming wave 35: identity reg 00da3aa0 "M_Minion" in 00da34b0; Alloc 00da6170; vtable 012d760c slot 1; PDB ?Main@CM_Minion@CQ_MinionClifftopChaseScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CM_Minion::Main (wave3/labels_alloc.tsv); PDB ?Main@CM_Minion@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CM_Minion@@UAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+// DEF62 clothenum (2026-12-09): EClothingCoversArea with its PDB enumerators (Ego_r / FableWin / Ego_d) from
+//   engine/fable_nscript_forward.h (via CScriptThing.h); was the row-local placeholder `{ ClothingAreaUnspecified=0 }`.
+#define FABLE_RETAIL_ECLOTHINGCOVERSAREA_ENUM
 #define CScriptThing CScriptThingDonor
 #include "engine/CScriptThing.h"
 #undef CScriptThing
@@ -17,7 +20,6 @@ class CThing; class CRGBColour;
 typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;
 namespace std {template<class T>class allocator;template<class T,class A>class list;template<class T,class A>class vector;template<class T,class U>struct pair;}
 enum EScriptAIPriority { ScriptPriorityUnspecified=0 };
-enum EClothingCoversArea { ClothingAreaUnspecified=0 };
 enum EHeroAbility { HeroAbilityUnspecified=0 };
 #ifdef _MSC_VER
 typedef unsigned __int64 ScriptUID;

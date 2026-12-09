@@ -63331,7 +63331,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c13a80'
-        Module = '_global'
+        Module = 'std'
         Source = '00/c1/global_fillENavigatorTypeENavigatorType_00c13a80.cpp'
         TestSource = '00/c1/global_fillENavigatorTypeENavigatorType_00c13a80_test.cpp'
         PassPattern = 'FILL_OK'
@@ -90671,7 +90671,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c13aa0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/c1/global_fillENavigatorTypeENavigatorType_00c13aa0.cpp'
         TestSource = '00/c1/global_fillENavigatorTypeENavigatorType_00c13aa0_test.cpp'
         PassPattern = 'PASS_00c13aa0'
@@ -359707,14 +359707,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14080'
-        Module = 'std::vector'
+        Module = 'std::vector<PKCStreamRequest *, std::allocator<PKCStreamRequest *>>'
         Source = '00/c1/stdvector_Insertn_00c14080.cpp'
         TestSource = '00/c1/stdvector_Insertn_00c14080_test.cpp'
         PassPattern = '00c14080_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c14270'
-        Module = 'std::vector'
+        Module = 'std::vector<PKCRequest *, std::allocator<PKCRequest *>>'
         Source = '00/c1/stdvector_Insertn_00c14270.cpp'
         TestSource = '00/c1/stdvector_Insertn_00c14270_test.cpp'
         PassPattern = '00c14270_TEST PASS'

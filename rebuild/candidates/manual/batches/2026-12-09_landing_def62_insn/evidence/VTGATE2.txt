@@ -1,0 +1,16 @@
+00c13a80 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00c13a80 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00c13aa0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00c13aa0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00c14080 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00c14080 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00c14270 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00c14270 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00c14560 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00c14560 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00c14630 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00c14630 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00c27130 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00c27130 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00c26cd0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00c26cd0 head vtgate2: GATE2 OK vtmi: GATE2 OK

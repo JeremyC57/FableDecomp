@@ -44132,8 +44132,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c13840	_Xlen	std::vector	unknown	undefined	0		0	yes	accepted									
 00c138f0	_Xlen	std::vector	unknown	undefined	0		0	yes	accepted									
 00c13a00	CCardPositionsDef_00c13a00	_unattributed	__thiscall	undefined	3	CDrawQuickAccessIconsPC *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
-00c13a80	Fill_Elem0x4_00c13a80	_global	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\global_fillENavigatorTypeENavigatorType_00c13a80.cpp
-00c13aa0	Fill_Elem0x4_00c13aa0	_global	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\global_fillENavigatorTypeENavigatorType_00c13aa0.cpp
+00c13a80	fill	std	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\global_fillENavigatorTypeENavigatorType_00c13a80.cpp
+00c13aa0	fill	std	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\global_fillENavigatorTypeENavigatorType_00c13aa0.cpp
 00c13d20	CVtable_012b2644	CVtable_012b2644	unknown	undefined	0		0			discovered	gapscan							
 00c13d40	copy_backward	std	__fastcall	EWeaponClass *	4	EWeaponClass *,EWeaponClass *,EWeaponClass *,_Scalar_ptr_iterator_tag	1	yes	accepted									
 00c13d70	copy_backward	std	__fastcall	EWeaponClass *	4	EWeaponClass *,EWeaponClass *,EWeaponClass *,_Scalar_ptr_iterator_tag	1	yes	accepted									
@@ -44145,8 +44145,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c13ff0	_Ufill	std::vector<CUnprovenFillWord_00C13FF0, std::allocator<CUnprovenFillWord_00C13FF0>>	__thiscall	float *	4	vector<float,std::allocator<float>_> *,float *,uint,float *	1	yes	accepted									
 00c14020	~CBuffer_00c14020	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c14050	~CBuffer_00c14050	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c14080	_Insert_n	std::vector<CUnprovenQueueRequestOne *, std::allocator<CUnprovenQueueRequestOne *>>	unknown	undefined	0		0	yes	accepted									
-00c14270	_Insert_n	std::vector<CUnprovenQueueRequestTwo *, std::allocator<CUnprovenQueueRequestTwo *>>	unknown	undefined	0		0	yes	accepted									
+00c14080	_Insert_n	std::vector<PKCStreamRequest *, std::allocator<PKCStreamRequest *>>	unknown	undefined	0		0	yes	accepted									
+00c14270	_Insert_n	std::vector<PKCRequest *, std::allocator<PKCRequest *>>	unknown	undefined	0		0	yes	accepted									
 00c14460	~CBuffer_00c14460	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c14490	~CBuffer_00c14490	CBuffer_00c14490	unknown	undefined	0		0	yes	accepted									
 00c14560	~PKCWorkerQueue_00c14560	PKCWorkerQueue_00c14560	unknown	undefined	0		0	yes	accepted									

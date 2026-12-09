@@ -1,0 +1,8 @@
+00c13a80	??$fill@PAUPKCStreamRequest@@@std@@YIXPAPAUPKCStreamRequest@@0ABQAU1@@Z
+00c13aa0	??$fill@PAUPKCRequest@@@std@@YIXPAPAUPKCRequest@@0ABQAU1@@Z
+00c14080	?_Insert_n@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEXPAPAUPKCStreamRequest@@IABQAU3@@Z
+00c14270	?_Insert_n@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXPAPAUPKCRequest@@IABQAU3@@Z
+00c14560	??1PKCWorkerQueue_00c14560@@QAE@XZ
+00c14630	??1PKCWorkerQueue_00c14630@@QAE@XZ
+00c27130	?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z
+00c26cd0	?PostMessage@CMailboxQueue_00c26cd0@@QAEXPAUCMailboxMessage_00c26cd0@@@Z

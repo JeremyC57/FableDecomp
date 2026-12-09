@@ -1,0 +1,13 @@
+# leaf ?_Insert_n@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEXPAPAUPKCStreamRequest@@IABQAU3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?size@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?capacity@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QBEIXZ
+EQ	EQ	00c13fc0	a	pickany	42	42	y	y	?_Ufill@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@IABQAU3@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?allocate@?$allocator@PAUPKCStreamRequest@@@std@@QAEPAPAUPKCStreamRequest@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@PAUPKCStreamRequest@@@std@@QAEXPAPAUPKCStreamRequest@@I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$allocator@PAUPKCStreamRequest@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$copy@PAUPKCStreamRequest@@@std@@YAPAPAUPKCStreamRequest@@PAPAU1@00@Z
+EQ	EQ	00c13a80	a	pickany	31	31	y	y	??$fill@PAUPKCStreamRequest@@@std@@YIXPAPAUPKCStreamRequest@@0ABQAU1@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Copy_backward@PAPAUPKCStreamRequest@@PAPAU1@@std@@YAPAPAUPKCStreamRequest@@PAPAU1@00U_Scalar_ptr_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QBEIXZ
+EQ	EQ	00c13ec0	a	pickany	43	43	y	y	?_Ucopy@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@00@Z
+EQ	EQ	00c13d40	a	pickany	33	33	y	y	??$copy_backward@PAPAUPKCStreamRequest@@PAPAU1@@std@@YIPAPAUPKCStreamRequest@@PAPAU1@00@Z

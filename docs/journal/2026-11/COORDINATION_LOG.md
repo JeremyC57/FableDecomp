@@ -2443,3 +2443,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A: agent NFB19 finished (5 runs landed); its stage is filed in pending/2026-12-08_nfb2_salsw_wave/nfb19/. Agent NFB20 starts (BRIEF_NFB20.md: nfb20 + F-NFB17-2, then the SalSw wave). No B row in scope.
 2026-12-09 A: def62_insn landing attempt reverted before commit (2 dup adds, tracker 0/4 moves, pk gained NEQ copy_backward 0x00C13D40 / 0x00C13D70); back to DEF62. No B row involved.
 2026-12-09 A: ruling R-NFB20-1 (A agent NFB20): 0x00C10B30 = ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z (LHA::CEngine slot 0 in Ego_r + FableWin TPI; style line as sibling slots); add-only opt-in FABLE_RETAIL_CSOUNDEVENTMANAGER_SETHEADROOMBITS. pending/2026-12-09_nfb17_held/README.md.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def62_insn` (A rows: request-queue chains, 8) and `..._def62_clothenum` (A rows 0x00DA6240 / 0x00E7B970). No B row involved.

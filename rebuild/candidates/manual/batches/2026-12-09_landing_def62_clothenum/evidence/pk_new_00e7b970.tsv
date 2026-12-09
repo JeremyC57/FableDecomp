@@ -1,0 +1,4 @@
+# leaf ?Main@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@EAEXXZ  source_a=yes  
+NEQ	NEQ	00415dd0	b,c	pickany	17	25	n	n	??BCDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
