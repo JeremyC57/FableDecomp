@@ -1,0 +1,5 @@
+# land_check post pk checks simulated on run lhopen's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0083fb20 leaf-line OK
+0083fb20 debt reach-only NEQ also in HEAD 00567400
+0083fb20 leafref NEQ (RN564-2: in run tables False) 00569140 ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z
+holds: 0

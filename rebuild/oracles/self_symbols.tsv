@@ -12480,10 +12480,10 @@ address	symbol	status	leaf_given
 0083eb00	?ResetDocumentParts@LHHttp2@LHNetworkLib@@QAEXXZ	RELOCATION_MATCH	ResetDocumentParts
 0083eb90	?ResetDocumentRecv@LHHttp2@LHNetworkLib@@QAEXXZ	RELOCATION_MATCH	ResetDocumentRecv
 0083ecf0	?toUpperCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	RELOCATION_MATCH	?toUpperCase@LHNetworkLib
-0083f640	?GetLocationPort@@YIGPAUS@@@Z	RELOCATION_MATCH	GetLocationPort
+0083f640	?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ	RELOCATION_MATCH	?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ
 0083f980	?ResetRequest@LHHttp2@LHNetworkLib@@QAEXXZ	RELOCATION_MATCH	ResetRequest
 0083fce0	?GetHeaderString@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	RELOCATION_MATCH	?GetHeaderString@LHHttpHeaders@LHNetworkLib@@
-00840070	?Close@LHHttp2@LHNetworkLib@@QAEJXZ	RELOCATION_MATCH	Close
+00840070	?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ	RELOCATION_MATCH	?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
 00841640	??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@std@@@std@@@std@@YIPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@std@@@0@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find_if@
 00841790	?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z	RELOCATION_MATCH	?find@?$basic_string@
 00841900	??$__find_if@PBDU?$_Not_within_traits@V?$char_traits@D@std@@@std@@@std@@YIPBDPBD0U?$_Not_within_traits@V?$char_traits@D@std@@@0@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@PBDU?$_Not_within_traits@
@@ -29837,3 +29837,5 @@ address	symbol	status	leaf_given
 00c56850	??1CSalOpenAL2DVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalOpenAL2DVoice@@UAE@XZ
 00c568c0	??_GCSalOpenAL3DVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOpenAL3DVoice@@UAEPAXI@Z
 00c568e0	??1CSalOpenAL3DVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalOpenAL3DVoice@@UAE@XZ
+00563410	?AbortWithMessage@CTCHeroOnlineScoreboard@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	?AbortWithMessage@CTCHeroOnlineScoreboard@@QAEXABVCCharString@@@Z
+0083fb20	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	RELOCATION_MATCH	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z

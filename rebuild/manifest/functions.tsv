@@ -24970,7 +24970,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0083f8b0	SendRawData	LHNetworkLib::LHHttp2	unknown	undefined	0		0	yes	accepted									
 0083f980	ResetRequest	LHNetworkLib::LHHttp2	__thiscall	void	1	LHHttp2 *	1	yes	accepted									
 0083f9b0	Open	LHNetworkLib::LHHttp2	unknown	undefined	0		0	yes	accepted									
-0083fb20	SetConnectionDetails	LHNetworkLib::LHHttp2	unknown	undefined	0		0	yes	accepted									
+0083fb20	Open	LHNetworkLib::LHHttp2	unknown	undefined	0		0	yes	accepted									
 0083fb60	Reset	LHNetworkLib::LHHttpHeaderStatus	unknown	undefined	0		0	yes	accepted									
 0083fbc0	Reset	LHNetworkLib::LHHttpHeaders	__thiscall	void	2	CCountedPointer<NUISystem::CList> *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 0083fc00	AddHeader	LHNetworkLib::LHHttpHeaders	unknown	undefined	0		0	yes	accepted									

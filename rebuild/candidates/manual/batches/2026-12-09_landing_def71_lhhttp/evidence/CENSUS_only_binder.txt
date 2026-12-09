@@ -1,0 +1,22 @@
+# only-binder census over landed sources (worktree rebuild/src/compiled + rebuild/include), agent DEF71 2026-12-09, for the delete of
+#   ?Close@LHHttp2@LHNetworkLib@@QAEXXZ -> 00840070 (witness 00563410)
+## sources naming LHHttp2 and declaring/calling Close():
+include/engine/CTCHeroOnlineScoreboard.h: 66:    void Close();                                                    // 0x00562E70|
+include/engine/LHHttp2.h: 104:    LH_RETURN Close();                                                   // 0x00840070|126:    // retail 0x0083FB20 tail-calls Open() 0x0083F9B0). Close() (Ego_r + FableWin LH_RETURN, 0x00840070) u|131:    LH_RETURN Close();                                                   // 0x00840070|
+include/engine/LSocket.h: 65:    bool Close();|
+src/compiled/00/56/CTCHeroOnlineScoreboard_AbortWithMessage_00563410.cpp: 11://          CTCHeroOnlineScoreboard::ClearScoreboard() @ 0x00562E10, LHNetworkLib::LHHttp2::Close()|21:// pointer to member), the held pointer is loaded once for both the test and `PHttp->Close()`.|53:    void Close();                                                         // 0x00840070|96:        PHttp->Close();|
+src/compiled/00/56/CTCHeroOnlineScoreboard_Close_00562e70.cpp: 40:void CTCHeroOnlineScoreboard::Close()|
+src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadLogosForThisClansMembers_005621b0.cpp: 106:    virtual void Close();                           // 0x0099A920 (slot 2)|114:    ~CDiskFileWin32() { Close(); }|
+src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadMyClansLogos_00561980.cpp: 107:    virtual void Close();                           // 0x0099A920 (slot 2)|115:    ~CDiskFileWin32() { Close(); }|
+src/compiled/00/83/LHNetworkLibLHHttp2_Reset_0083ff80.cpp: 4:// Identity: Ego_r.pdb ?Reset@LHHttp2@LHNetworkLib@@QAEXXZ, between Open(const string&, unsigned short) and |
+src/compiled/00/84/LHNetworkLibLHHttp2_Close_00840070.cpp: 1:// LHNetworkLib::LHHttp2::Close() -- closes and deletes the host socket, clears the pointer, resets the conn|11:    bool Close();                                  // 0x008F8C70|55:    long Close();|58:long LHHttp2::Close()|61:        Host->Close();|
+src/compiled/00/84/LHNetworkLibLHHttp2_HelperGetDocument_008411d0.cpp: 67:                Close();|
+src/compiled/00/84/LHNetworkLibLHHttp2_LHHttp2_008410d0.cpp: 13:// Shape: `{ Close(); Reset(); }` with Close inline (the socket block, then its own Reset call); the member|36:inline LH_RETURN LHHttp2::Close()|39:        Host->Close();|49:    Close();|
+## result: only 0x00563410 declares LHNetworkLib::LHHttp2::Close as void (0x005621B0 / 0x00561980 name CDiskFileWin32::Close; 0x00562E70 is CTCHeroOnlineScoreboard::Close;
+##   0x008410D0 and 0x008411D0 use the header LH_RETURN Close).
+## reloc_bindings lines with target 00840070 / 0083fb20 / 0083f640:
+?Close@LHHttp2@LHNetworkLib@@QAEXXZ	00840070	00563410
+?SetConnectionDetails@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	0083fb20	0055f710
+?SetConnectionDetails@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	0083fb20	0055f710
+?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ	00840070	008411d0
+?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	0083fb20	008411d0

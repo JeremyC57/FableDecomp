@@ -47,10 +47,11 @@ private: public:
 };
 
 
+#include "engine/LHNetworkTypes.h"                                        // LHNetworkLib::LH_RETURN
 namespace LHNetworkLib {
 
 class LHHttp2 { public:
-    void Close();                                                         // 0x00840070
+    LH_RETURN Close();                                                    // 0x00840070 ?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ (Ego_r.pdb 0x0084EB80 + FableWin.pdb 0x029E7710; was declared void: agent DEF71, run lhhttp)
 };
 
 } // namespace LHNetworkLib

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00840070   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+00840070   WARN SHARED_HEADER_AVAILABLE LHHttp2 (engine/LHHttp2.h)
+00840070   RELOCATION_MATCH PASS   Close
+00563410   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00563410   WARN SHARED_HEADER_AVAILABLE LHHttp2 (engine/LHHttp2.h)
+00563410   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+00563410   RELOCATION_MATCH PASS   AbortWithMessage
+0083f640   RELOCATION_MATCH PASS   GetLocationPort
+
+WINS: 3
+  00840070 RELOCATION_MATCH LHNetworkLib::LHHttp2::?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+  00563410 RELOCATION_MATCH CTCHeroOnlineScoreboard::?AbortWithMessage@CTCHeroOnlineScoreboard@@QAEXABVCCharString@@@Z
+  0083f640 RELOCATION_MATCH LHHttpHeaderStatus::?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ
+EXIT 0

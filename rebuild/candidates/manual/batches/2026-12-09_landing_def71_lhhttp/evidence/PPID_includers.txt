@@ -1,0 +1,9 @@
+# ppid: the 5 landed sources / tests that (transitively) include engine/LHHttpHeaderStatus.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp
+same rebuild/src/compiled/00/83/LHNetworkLibLHHttpHeaderStatus_GetLocationHost_0083f5c0.cpp
+same rebuild/src/compiled/00/83/LHNetworkLibLHHttpHeaderStatus_GetLocationURI_0083f600.cpp
+same rebuild/src/compiled/00/83/LHNetworkLibLHHttpHeaderStatus_Reset_0083fb60.cpp
+same rebuild/src/compiled/00/84/LHNetworkLibLHHttp2_HelperGetDocument_008411d0.cpp
+control same 00563410.cpp
+control DIFF 0083f640.cpp
+control same 00840070.cpp

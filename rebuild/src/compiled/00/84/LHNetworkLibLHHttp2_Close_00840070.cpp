@@ -1,5 +1,7 @@
 // LHNetworkLib::LHHttp2::Close() -- closes and deletes the host socket, clears the pointer, resets the connection state; returns LH_RETURN 0
-// Leaf: Close
+// Leaf: ?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+// Respell (agent DEF71, 2026-12-09, run lhhttp; queue line acctB_b13a1 0x00840070): the self was ?Close@LHHttp2@LHNetworkLib@@QAEJXZ (a `long` return in the
+//   row-local model); Ego_r.pdb 0x0084EB80 + FableWin.pdb 0x029E7710 return LH_RETURN (engine/LHNetworkTypes.h). Bytes unchanged; the class model stays row-local.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00840070, 55 bytes (+ int3 padding). Ego_r.pdb ?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ.
 // Callees: LSocket::Close @ 0x008F8C70, LSocket::~LSocket @ 0x008F9780 (landed; manifest "CWound::Kill" is propagated),
 // operator delete @ 0x00BFE9BC, LHHttp2::Reset @ 0x0083FF80 (manifest "LHHttp2_Clear"; it deletes Host and empties the
@@ -7,6 +9,7 @@
 // Layout: Host is +0 in both the PDB and retail; the rest of the retail model as GetDocumentSize 0x0083EA70.
 // Shape: `delete Host` re-reads the member after the Close call (null test + destructor + operator delete), the clear sits
 // inside the outer if; the edi push is shrink-wrapped into that block.
+#include "engine/LHNetworkTypes.h"
 struct LSocket {                                   // global, as the landed ~LSocket 0x008F9780 binds it
     bool Close();                                  // 0x008F8C70
     ~LSocket();                                    // 0x008F9780
@@ -52,10 +55,10 @@ class LHHttp2 { public:                                   // retail offsets (Ego
     unsigned long       DocumentEstimatedLength;   // +0x894
     unsigned long       DocumentLength;            // +0x898
     void Reset();                                  // 0x0083FF80
-    long Close();
+    LH_RETURN Close();
 };
 
-long LHHttp2::Close()
+LH_RETURN LHHttp2::Close()
 {
     if (Host) {
         Host->Close();
@@ -63,7 +66,7 @@ long LHHttp2::Close()
         Host = 0;
     }
     Reset();
-    return 0;
+    return (LH_RETURN)0;
 }
 
 }

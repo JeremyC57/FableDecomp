@@ -1,0 +1,5 @@
+# leaf ?AbortWithMessage@CTCHeroOnlineScoreboard@@QAEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+EQ	EQ	00564b80	a,b	pickany	3	-	y	y	?get@CHttpScopedPtr@@QBEPAVLHHttp2@LHNetworkLib@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??BCHttpScopedPtr@@QBEP80@BEPAVLHHttp2@LHNetworkLib@@XZXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCHttpScopedPtr@@QBEPAVLHHttp2@LHNetworkLib@@XZ

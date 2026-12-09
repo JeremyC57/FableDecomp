@@ -1236,7 +1236,6 @@ __stricmp	00bfeba8	004fb880
 ?StartGameRendering@CTCInventory@@QAEXXZ	00581c1e	0055d770
 @__security_check_cookie@4	00bfe9f9	0055d770
 ___security_cookie	0139c8a8	0055d770
-?Close@LHHttp2@LHNetworkLib@@QAEXXZ	00840070	00563410
 _abort	00bfeaec	00565360
 _puts	00bfeaf2	00565360
 ?FreeTree_CTreeOwner_00566110@CTreeOwner_00566110@@QAEXPAUSNode@@@Z	00566110	00566110

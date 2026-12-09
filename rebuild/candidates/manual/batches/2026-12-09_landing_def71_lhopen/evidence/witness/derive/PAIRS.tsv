@@ -1,0 +1,3 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0083fb20	27	DISP32	??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z	00569140	other_witness	self	func	agree_std	??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z	leaf	-
+0083fb20	43	DISP32	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ	0083f9b0	same_witness	self	func	agree_pdb	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ	leaf	-

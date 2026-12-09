@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00840070   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+00840070   WARN SHARED_HEADER_AVAILABLE LHHttp2 (engine/LHHttp2.h)
+00840070   HEADER_POLICY    -      Close
+00563410   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00563410   WARN SHARED_HEADER_AVAILABLE LHHttp2 (engine/LHHttp2.h)
+00563410   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+00563410   HEADER_POLICY    -      AbortWithMessage
+0083f640   WARN SHARED_HEADER_AVAILABLE LHHttpHeaderStatus (engine/LHHttpHeaderStatus.h)
+0083f640   WARN GENERIC_STRUCT module=LHHttpHeaderStatus (use engine/LHHttpHeaderStatus.h)
+0083f640   HEADER_POLICY    -      GetLocationPort
+
+WINS: 0
+EXIT 0

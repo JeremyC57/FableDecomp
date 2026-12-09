@@ -1,0 +1,3 @@
+address	from	to	why
+0083f640	agree_unverified	agree_pdb	self respelt to the Ego_r / FableWin member name (was a free stand-in)
+00840070	split_fixable	agree_pdb	self respelt LH_RETURN (both PDBs); the void binder line deleted, binder 0x00563410 respelt

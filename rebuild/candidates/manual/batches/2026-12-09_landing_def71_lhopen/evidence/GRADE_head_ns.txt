@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0083fb20   RELOCATION_MATCH PASS   SetConnectionDetails
+
+WINS: 1
+  0083fb20 RELOCATION_MATCH LHNetworkLib::LHHttp2::?SetConnectionDetails@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
+EXIT 0

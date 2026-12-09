@@ -1,0 +1,15 @@
+# B row regrade, read-only (agent DEF71, 2026-12-09, run lhhttp): B row 0x008411D0 LHHttp2::HelperGetDocument (batch 2026-12-09_landing_acctB_b13a1) emits a pick-any copy of
+#   ?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ (inline body under FABLE_RETAIL_LHHTTPHEADERSTATUS_GETLOCATIONPORT). Run lhhttp gives that symbol an address (self 0x0083F640).
+## HEAD grade of 0x008411D0 (non-strict, worktree, no overlay):
+008411d0   RELOCATION_MATCH PASS   HelperGetDocument
+  008411d0 RELOCATION_MATCH LHNetworkLib::LHHttp2::?HelperGetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@_N@Z
+EXIT 0
+## llvm-nm of its object:
+         U ?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+00000000 T ?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ
+         U ?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
+## pk_all of that object against the AFTER tables (worktree + run lhhttp), non-NOADDR lines:
+# leaf ?HelperGetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@_N@Z  source_a=yes  
+EQ	EQ	0083f640	c	pickany	14	14	n	n	?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ
+EQ	EQ	00568440	a,b	pickany	65	65	y	y	??0?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDABV?$allocator@D@1@@Z
+## result: the B copy is EQ at 0083f640; with the run header its preprocessed text is unchanged (PPID_includers.txt: same).

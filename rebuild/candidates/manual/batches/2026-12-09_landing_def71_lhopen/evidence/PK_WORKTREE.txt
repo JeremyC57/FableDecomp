@@ -1,0 +1,5 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+0083fb20 new:       1 EQ       2 NEQ      21 NOADDR  head:       1 EQ      21 NOADDR       2 NOREAD       1 SELF 
+  NEW NEQ 0083fb20 ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z
+  NEW NEQ 0083fb20 ??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+  GAINED 0083fb20 ??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z

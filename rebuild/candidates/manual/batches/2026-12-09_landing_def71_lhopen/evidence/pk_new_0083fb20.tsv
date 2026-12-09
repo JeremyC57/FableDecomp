@@ -1,0 +1,25 @@
+# leaf ?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?_Destroy@std@@YAXPAD0@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	y	?uninitialized_copy@std@@YAPADPBD0PAD@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?assign@?$char_traits@D@std@@SAXAADABD@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@D@std@@QAEXPADI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?_M_null@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@SADXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?capacity@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?_M_construct_null@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPAD@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@D@std@@QAEPADIPBX@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$_String_base@DV?$allocator@D@std@@@std@@QBEIXZ
+EQ	EQ	00565a30	b	pickany	18	18	n	y	?_M_throw_length_error@?$_String_base@DV?$allocator@D@std@@@std@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_deallocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ
+NEQ	NEQ	00567400	b	pickany	252	281	n	y	??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$_M_append_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PAD0@Z
+NEQ	NEQ	00569140	a,b	pickany	78	104	y	y	??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$assign@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PAD0@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??4?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z

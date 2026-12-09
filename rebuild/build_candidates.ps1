@@ -33514,7 +33514,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0083f640'
-        Module = 'LHHttpHeaderStatus'
+        Module = 'LHNetworkLib::LHHttpHeaderStatus'
         Source = '00/83/LHHttpHeaderStatus_GetLocationPort_0083f640.cpp'
         TestSource = '00/83/LHHttpHeaderStatus_GetLocationPort_0083f640_test.cpp'
         PassPattern = '0083f640_TEST PASS'

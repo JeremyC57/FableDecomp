@@ -1,0 +1,13 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00563410	6	dir32	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	other_witness	no_self	data	split_fixable		leaf	-
+00563410	23	DISP32	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	009c95e0	other_witness	self	func	agree_pdb	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	leaf	-
+00563410	35	DISP32	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z	0055ef00	other_witness	self	func	agree_pdb	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z	leaf	-
+00563410	42	DISP32	?ClearScoreboard@CTCHeroOnlineScoreboard@@AAEXXZ	00562e10	other_witness	self	func	agree_pdb	?ClearScoreboard@CTCHeroOnlineScoreboard@@AAEXXZ	leaf	-
+00563410	57	dir32	?get@CHttpScopedPtr@@QBEPAVLHHttp2@LHNetworkLib@@XZ	00564b80	same_witness	self	func	agree_unverified	?get@CHttpScopedPtr@@QBEPAVLHHttp2@LHNetworkLib@@XZ	leaf	-
+00563410	79	DISP32	?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ	00840070	other_witness	self	func	agree_pdb	?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ	leaf	-
+00563410	88	DISP32	??1CWideString@@QAE@XZ	0099b510	other_witness	self	func	split_fixable	??1CWideString@@QAE@XZ	leaf	-
+0083f640	4	DISP32	?ParseLocationData@LHHttpHeaderStatus@LHNetworkLib@@QAEXXZ	0083f420	other_witness	self	func	agree_pdb	?ParseLocationData@LHHttpHeaderStatus@LHNetworkLib@@QAEXXZ	leaf	-
+00840070	11	DISP32	?Close@LSocket@@QAE_NXZ	008f8c70	other_witness	self	func	split_fixable	?Close@LSocket@@QAE_NXZ	leaf	-
+00840070	24	DISP32	??1LSocket@@QAE@XZ	008f9780	same_witness	self	func	split_fixable	??1LSocket@@QAE@XZ	leaf	-
+00840070	30	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00840070	47	DISP32	?Reset@LHHttp2@LHNetworkLib@@QAEXXZ	0083ff80	same_witness	self	func	agree_pdb	?Reset@LHHttp2@LHNetworkLib@@QAEXXZ	leaf	-

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Close@LHHttp2@LHNetworkLib@@QAEXXZ	00840070	00563410	the void spelling of a row-local model; its only binder 0x00563410 now binds the LH_RETURN spelling (already in the table, witness 0x008411D0); census evidence/CENSUS_only_binder.txt
