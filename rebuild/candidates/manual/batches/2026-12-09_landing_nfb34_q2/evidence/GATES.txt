@@ -1,0 +1,16 @@
+Base: wt_BEH69 = main 1ba66c6999 (nfb33_buf landed); no stack; no header.
+base check (BASE_CHECK.txt): header, the three row sources and tests, descriptive_names.tsv byte-equal to main; main's reloc_bindings.tsv / self_symbols.tsv moved during the build by two def76 renderer landings (nothing of this run)
+ownership (OWNERSHIP.txt): three rows clean (not UNMATCHED, not B pool, no acctB batch, no T3 line)
+callers: 0x00C57B60 and 0x00C57C90 are called only from landed 0x00C57D80 (selves unchanged, so it does not move); 0x00C57AF0 is a vftable slot
+census (GPA_STANDIN_CENSUS_compiled.txt, compile level, 84 landed sources that mention CAudioContext): before the run these three rows reference the undefined ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z; after it none does (relsym / PAIRS: they bind ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z through the header inline GetALProcAddress)
+qc (VC7.1 compile v oracle bytes, relocation fields masked): 3 SAME (109 / 292 / 193 bytes; 8 / 24 / 15 relocations)
+grade HEAD ns: 3 RELOCATION_MATCH PASS, EXIT 0. HEAD strict: EXIT 0, 2 RELOCATION_MATCH + 0x00C57C90 LEAF_MISMATCH (truncated `// Leaf:` line at HEAD; cured by this run's full leaf)
+grade new ns / strict (no header overlay): 3 RELOCATION_MATCH PASS each, EXIT 0; WARN RELOC_NAME g_OpenAL labelled g_AudioContext on all three (the known label of 0x0143BDB0, as run buf)
+after sandbox (AFTER.txt): 3 RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk (pk_new_*.tsv, PK_MAIN_RUN.txt): no NEQ. In-TU COMDATs of the header inlines are EQ against the retail out-of-line copies: GetSourceI (0x00C575A0), GetError (0x00C4D960), BufferData (0x00C4D910), SourceQueueBuffers (0x00C57690), SourceUnqueueBuffers (0x00C576E0); NOADDR only for GetALProcAddress (no retail address)
+relsym: 3 objects, 0 problems
+witness (sandbox): 3 rows RELOCATION_MATCH; the rows witness no table line (table_lines 0); nothing derived
+purity: genuine / genuine for all three. passchk: tests unchanged (HEAD tests)
+land_check pre: stops only at the open claim; rest: PASS after the claim check (no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt): 0 moves
+ppid / includer regrade: not applicable (no header in the run)

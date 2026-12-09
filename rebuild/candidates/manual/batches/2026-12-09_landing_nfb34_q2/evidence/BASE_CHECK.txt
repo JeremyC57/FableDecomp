@@ -1,0 +1,25 @@
+# base check (files of the main checkout v the worktree wt_BEH69 = main 1ba66c6999; no git)
+same rebuild/include/engine/CSalOpenAL.h
+same rebuild/include/engine/CSalOpenALVoice.h
+DIFF rebuild/oracles/reloc_bindings.tsv (5 lines)
+DIFF rebuild/oracles/self_symbols.tsv (4 lines)
+same rebuild/oracles/descriptive_names.tsv
+DIFF rebuild/manifest/functions.tsv (11 lines)
+same rebuild/src/compiled/00/c5/CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70.cpp
+same rebuild/tests/00/c5/CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70_test.cpp
+same rebuild/src/compiled/00/c5/CVtable012b8ed4_IsChunkReady_00c57af0.cpp
+same rebuild/tests/00/c5/CVtable012b8ed4_IsChunkReady_00c57af0_test.cpp
+same rebuild/src/compiled/00/c5/CVtable012b8ed4_QueueChunk_00c57b60.cpp
+same rebuild/tests/00/c5/CVtable012b8ed4_QueueChunk_00c57b60_test.cpp
+same rebuild/src/compiled/00/c5/COpenALVoice_UnqueueBuffer_00c57c90.cpp
+same rebuild/tests/00/c5/COpenALVoice_UnqueueBuffer_00c57c90_test.cpp
+same rebuild/src/compiled/00/c7/CAudioContextEAX_DisableReverb_00c71820.cpp
+same rebuild/tests/00/c7/CAudioContextEAX_DisableReverb_00c71820_test.cpp
+same rebuild/src/compiled/00/c7/CAudioContextEAX_CAudioContextEAXdtor_00c71cf0.cpp
+same rebuild/tests/00/c7/CAudioContextEAX_CAudioContextEAXdtor_00c71cf0_test.cpp
+same rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp
+same rebuild/tests/00/c7/CAudioSource_Stop_00c72620_test.cpp
+# reading of the DIFF lines: functions.tsv = the worktree's 11 manifest_extra lines (as F-NFB33-6). reloc_bindings.tsv / self_symbols.tsv were
+# byte-equal at my first check and moved while I built: main landed batches/2026-12-09_landing_def76_dm and _wm (renderer rows 0x00B2CB40,
+# 0x00B5A160, 0x00BEA110 and five g_pDisplayManager / g_pEngine* table lines). Nothing of the scope-1 runs: none of their rows, symbols or
+# targets is in the differing lines. The gates were run on the worktree (pre-def76 tables), not rerun on the moved main.

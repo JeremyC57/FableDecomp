@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c57af0   RELOCATION_MATCH PASS   IsChunkReady
+00c57b60   RELOCATION_MATCH PASS   QueueChunk
+00c57c90   LEAF_MISMATCH(?UnqueueBuffer@COpenALVoice@@QAEXXZ) PASS   UnqueueBuffer
+
+WINS: 2
+  00c57af0 RELOCATION_MATCH CVtable_012b8ed4::?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ
+  00c57b60 RELOCATION_MATCH CVtable_012b8ed4::?QueueChunk@CVtable_012b8ed4@@QAEXXZ
+EXIT 0

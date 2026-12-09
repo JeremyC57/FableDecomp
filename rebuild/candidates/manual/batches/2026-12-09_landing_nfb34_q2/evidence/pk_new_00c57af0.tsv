@@ -1,0 +1,3 @@
+# leaf ?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+EQ	EQ	00c575a0	c	pickany	70	70	n	n	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z

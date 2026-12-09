@@ -1,5 +1,5 @@
 // COpenALVoice::UnqueueBuffer() -- clear the OpenAL error state, unqueue the oldest processed buffer of the voice's source through the global OpenAL wrapper, then advance the buffer ring's read index (wrap at the buffer count) and drop the queued count
-// Leaf: ?UnqueueBuffer@COpenALVoice@@
+// Leaf: ?UnqueueBuffer@COpenALVoice@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C57C90, length 193 bytes (+ int3 padding); `ret`, returns nothing.
 // Callees (all through the global OpenAL wrapper g_AudioContext @ 0x0143BDB0, inlined accessors): alGetError (entry
 // point +0xE0 = 0x0143BE90, "alGetError" @ 0x012B87E8) and alSourceUnqueueBuffers (+0x90 = 0x0143BE40,
@@ -20,46 +20,23 @@
 //   (batches/2026-11-21_landing_auth3; AUTH3 measured this text on 0x00C57C90: pending/2026-11-21_auth3/00c73050/cons/), so the TU has one
 //   spelling of CAudioContext::SourceUnqueueBuffers. The bytes do not tell it from the HEAD ternary here (same grade); 0x00C73050's do.
 //   The other resolvers stay on the ternary.
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
-
-typedef long (__cdecl* PFN_alGetError)();
-typedef void (__cdecl* PFN_alSourceUnqueueBuffers)(unsigned long source, long count, unsigned long* buffers);
-
-// Retail OpenAL wrapper (no RTTI; the global instance at 0x0143BDB0, the landed CAudioContext rows' layout): the
-// OpenAL32.dll / wrap_oal.dll module at +4, the lazily resolved entry points, and the flag at +0x104 that routes
-// resolution through alGetProcAddress instead of the DLL export table.
-struct CAudioContext {
-    void* __vftable;                                     // +0x00
-    void* Module;                                        // +0x04
-    unsigned char _pad0[0x88];
-    PFN_alSourceUnqueueBuffers pfnSourceUnqueueBuffers;  // +0x90
-    unsigned char _pad1[0x4c];
-    PFN_alGetError pfnGetError;                          // +0xe0
-    unsigned char _pad2[0x20];
-    bool UseALGetProcAddress;                            // +0x104
-    void* GetProcAddress(const char* name);              // 0x00C4D740 (resolve through alGetProcAddress)
-    long GetError()
-    {
-        if (!pfnGetError)
-            pfnGetError = (PFN_alGetError)(UseALGetProcAddress ? GetProcAddress("alGetError")
-                                                               : ::GetProcAddress(Module, "alGetError"));
-        return pfnGetError();
-    }
-    void SourceUnqueueBuffers(unsigned long source, long count, unsigned long* buffers)
-    {
-        if (!pfnSourceUnqueueBuffers) {
-            void* proc = UseALGetProcAddress ? GetProcAddress("alSourceUnqueueBuffers") : ::GetProcAddress(Module, "alSourceUnqueueBuffers");
-            pfnSourceUnqueueBuffers = (PFN_alSourceUnqueueBuffers)proc;
-        }
-        pfnSourceUnqueueBuffers(source, count, buffers);
-    }
-};
-extern CAudioContext g_AudioContext;                     // 0x0143BDB0
+// Model (NFB34 run q2): the platform object is ?g_OpenAL@@3VCSalOpenAL@@A through engine/CSalOpenAL.h (B's header, reached through
+//   engine/CSalOpenALVoice.h, RN-NFB30-1); GetError and SourceUnqueueBuffers are its SDK header inlines, expanded in line. The
+//   row-local stand-in binder CAudioContext / g_AudioContext named above is gone (it bound 0x00C4D740 as ?GetProcAddress@CAudioContext;
+//   the header binds ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z). Existing opt-ins only; no header change. The buffer-name fields went
+//   from unsigned long to unsigned int to match the header members (same bytes).
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
+#include "engine/CSalOpenALVoice.h"
 
 struct COpenALVoice {
     unsigned char  _pad0[0x604];
-    unsigned long* m_pBuffers;                           // +0x604 AL buffer names of the streaming ring
-    unsigned long  m_source;                             // +0x608 AL source name
+    unsigned int*  m_pBuffers;                           // +0x604 AL buffer names of the streaming ring
+    unsigned int   m_source;                             // +0x608 AL source name
     unsigned char  _pad1[0xc];
     unsigned long  m_numBuffers;                         // +0x618
     long           m_queued;                             // +0x61c
@@ -70,8 +47,8 @@ struct COpenALVoice {
 
 void COpenALVoice::UnqueueBuffer()
 {
-    g_AudioContext.GetError();
-    g_AudioContext.SourceUnqueueBuffers(m_source, 1, &m_pBuffers[m_readIndex]);
+    g_OpenAL.GetError();
+    g_OpenAL.SourceUnqueueBuffers(m_source, 1, &m_pBuffers[m_readIndex]);
     if (++m_readIndex == m_numBuffers)
         m_readIndex = 0;
     --m_queued;

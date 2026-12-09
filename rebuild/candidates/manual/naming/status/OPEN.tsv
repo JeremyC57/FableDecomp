@@ -6287,7 +6287,6 @@ target	status	tier	fix	klass	n_spellings	pdb_spelling	self_leaf	landed	catalog	s
 012b5ad8	split_unknown	T3			2			n			?k_defaultAudioConfig@@3USAudioConfig@@B (00c4d1f0) || ?k_defaults_012b5ad8@@3USRecord_00c4d340@@B (00c4d340)	
 012b8dc0	split_unknown	T3			2			n			?KSDATAFORMAT_SUBTYPE_PCM@@3UGUID@@B (00c56ec0) || __GUID_00000001_0000_0010_8000_00aa00389b71 (00c5e650)	
 012b90d8	split_unknown	T3			2			n			?KSPROPSETID_Connection@@3UGUID@@B (00c5ead0) || __GUID_1d58c920_ac9b_11cf_a5d6_28db04c10000 (00c5e0c0)	
-012beea0	split_unknown	T3			2			n			?SAL_EAX30_BufferProperties@@3U_GUID@@B (00c880a0) || ?g_eaxSourcePropertySetGuid_012beea0@@3QBEB (00c56d70)	
 013692f8	split_unknown	T3			4			n			__TI1?AUCCreateDeviceFailed@@ (009c0e50) || __TI1?AUCD3DFailure@@ (009bfb30) || __TI1?AUCFibreException@@ (00a44740) || __TI2?AVCGenericException@@ (00501d30)	
 01369380	split_unknown	T3			3			n			__TI1?AVCBBBFileException@@ (009e90c0) || __TI2?AUCBBBFileException@@ (0099abf0) || __TI2?AVCBBBFileException@@ (0099aa90)	
 01375445	split_unknown	T3			2			n			?g_ProgressDisplayEnabled@@3_NA (00499d90) || ?g_bProgressDisplayEnabled@@3_NA (00499c50)	

@@ -1,0 +1,6 @@
+# ownership (tools/ownchk.sh on the worktree; main's UNMATCHED_ROWS.tsv and pending/2026-12-09_b_authoring grepped too: 0 hits)
+00c57af0: clean
+00c57b60: clean
+00c57c90: clean
+00c57d80: clean
+# callers (tools/callers.py): 0x00C57B60 <- 0x00C57DFE, 0x00C57C90 <- 0x00C57DE6 (both in landed 0x00C57D80, which binds the two unchanged selves); 0x00C57AF0: vftable slot only

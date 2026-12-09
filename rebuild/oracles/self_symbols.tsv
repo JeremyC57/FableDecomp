@@ -24174,7 +24174,7 @@ address	symbol	status	leaf_given
 00c57730	?GetEnumValue@CSalOpenAL@@QAEHPAE@Z	RELOCATION_MATCH	?GetEnumValue@CSalOpenAL@@QAEHPAE@Z
 00c57780	??0CVtable_012b8ed4@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b8ed4@
 00c577b0	??1CActionParamCountedPointer_00c577b0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b8ed4@
-00c57c90	?UnqueueBuffer@COpenALVoice@@QAEXXZ	RELOCATION_MATCH	?UnqueueBuffer@COpenALVoice@@
+00c57c90	?UnqueueBuffer@COpenALVoice@@QAEXXZ	RELOCATION_MATCH	?UnqueueBuffer@COpenALVoice@@QAEXXZ
 00c58210	?MixMono16Ramped@CMixBuffer@@QAEXPBFPBG0@Z	MATCH	?MixMono16Ramped@CMixBuffer@@
 00c58270	?MixStereoFloat@CMixBuffer@@QAEXPBM@Z	MATCH	?MixStereoFloat@CMixBuffer@@
 00c582f0	?MixStereo32@CMixBuffer@@QAEXPBJ@Z	MATCH	?MixStereo32@CMixBuffer@@
@@ -29903,3 +29903,5 @@ address	symbol	status	leaf_given
 0057f95e	?CPersistContext_TransferableComponent_TransferOut@@YIXPAUCPersistContext_TransferableComponent@@HPAVCPersistContext@@PAVCCharString@@@Z	RELOCATION_MATCH	?CPersistContext_TransferableComponent_TransferOut@@YIXPAUCPersistContext_TransferableComponent@@HPAVCPersistContext@@PAVCCharString@@@Z
 00685860	?TransferOut@?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 00c56d70	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z	RELOCATION_MATCH	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z
+00c57af0	?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ	RELOCATION_MATCH	?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ
+00c57b60	?QueueChunk@CVtable_012b8ed4@@QAEXXZ	RELOCATION_MATCH	?QueueChunk@CVtable_012b8ed4@@QAEXXZ
