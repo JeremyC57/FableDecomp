@@ -1,0 +1,4 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF77/runs/tm3): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: 1 row(s) would be held
+      00475026 T3 nf291,nf291
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF77/lc/tm3/UNEXPECTED.txt

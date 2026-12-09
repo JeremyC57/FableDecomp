@@ -1,0 +1,10 @@
+00463334 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[2026-11-20	A	q3966,q4077,q4221,q4262,q4367,q4382,q4383,q4396,q4520,q4531,q4532,q4655,q4801,q4959,q5229,q5231,q5232	naming	done	round 10 agent NF180 (persist tra]
+00475026 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[nf291	0x0043151d	entry 41: binder(s) opened: PDB line witnessed by 0x00431493 (its HEAD object binds the PDB spelling: NF289 evidence/objbind_set1.tsv). Live st
+nf291	0x004314c8	entry 42: binder(s) opened: PDB lines witnessed by 0x00431493 and the self row. Live stand-in 0x00475026: free __fastcall TransferMapOut_004314] T3any=[nf291	0x0043151d nf291	0x004314c8 ] claim=[]
+0047550f UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[2026-11-20	A	q6437,q6442,q6448,q6451,q6458,q6537,q6538,q11737,q11751,q11764,q11773,q11774,q11797	naming	done	round 10 agent NF201 (landed nf201, 17 rows) (remai]
+00463334 Bclaim=0 Bbatch=0 srcB=0
+00475026 Bclaim=0 Bbatch=0 srcB=0
+0047550f Bclaim=0 Bbatch=0 srcB=0
+00463334 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+00475026 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+0047550f Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 

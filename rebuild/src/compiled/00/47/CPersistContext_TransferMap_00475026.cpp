@@ -16,11 +16,15 @@
 //   0x01235404 / 0x012353E0 / 0x012353C0.
 // Shape (RST2 advisor): every switch case ends in `return` (not `break`), so the function-scope key traits' destructor is
 //   referenced once per exit and its slot outranks the conditional-temp flag ([ebp-8], as retail); the binary cases are
-//   mode 2 = TransferMapIn(PLoadStream) and mode 3 = TransferMapOut(PSaveStream) (the parked source had them swapped,
+//   mode 2 = GFSerialiseMapBinaryIn(PLoadStream) and mode 3 = GFSerialiseMapBinaryOut(PSaveStream) (the parked source had them swapped,
 //   which the masked jump-target diff hid).
 // NF136 (2026-11-20, q5199 / q5220): the free stand-in declaration TransferInLong_009e2590(CPersistContext*, CStringParser*, long*) (0x009E2590) replaced by the shared
 //   engine/CPersistTraits.h CPersistTraitsSLONG (partial mode FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY): the static __fastcall Ego_r.pdb / FableWin.pdb
 //   ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z (the landed self spelling of 0x009E2590).
+// Callee (DEF77, as DEF56 did in the sibling 0x00463334): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind
+//   ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z, witness 0x00595222); called through stlport/fable_map.h
+//   (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up, untabled ?_M_increment@@YAPAUSMapNode@@PAU1@@Z. Bytes unchanged.
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
 #include "fable_compiler.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -88,8 +92,10 @@ template <class T> struct CPersistTraits {
     void TransferOut(CPersistContext& context, CCharString& out, const T& value); // 0x0040E630 for CCharString
 };
 #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
 #include "engine/CPersistTraits.h"
-void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong_009e2560`; bytes unchanged.
 
 struct SMapNode {                                      // STLport _Rb_tree_node<pair<const CCharString, long> >
     long        _M_color;                              // +0x00
@@ -99,7 +105,7 @@ struct SMapNode {                                      // STLport _Rb_tree_node<
     CCharString first;                                 // +0x10
     long        second;                                // +0x14
 };
-SMapNode* __cdecl _M_increment(SMapNode* node);        // 0x004292C0
+#include "stlport/fable_map.h"
 struct CStringLongPair {
     CCharString first;
     long        second;
@@ -118,8 +124,16 @@ struct CStringLongMap {                                // STLport map<CCharStrin
 };
 class CMemoryDataInputStream;
 class CDataOutputStream;
-void __fastcall TransferMapOut_004314c8(CDataOutputStream* stream, CStringLongMap& map);      // 0x004314C8
-void __fastcall TransferMapIn_0043151d(CMemoryDataInputStream* stream, CStringLongMap& map);   // 0x0043151D
+// Naming (DEF77, T3 nf291 entries 41 / 42): the binary map writer 0x004314C8 and reader 0x0043151D under their Ego_r.pdb + FableWin.pdb spellings
+//   ??$GFSerialiseMapBinaryOut@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
+//   ??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
+//   (the declarations of engine/CPersistContext.h and of the landed witness 0x00431493; __fastcall: stream ecx, map edx). Were the free stand-ins
+//   TransferMapOut_004314c8(CDataOutputStream*, CStringLongMap&) / TransferMapIn_0043151d(CMemoryDataInputStream*, CStringLongMap&); bytes unchanged.
+//   The row keeps its local map model CStringLongMap (its erase / insert / clear callees are still model spellings): the two calls pass it as
+//   the std::map it models (reference cast, no code).
+typedef std::map<CCharString, long, std::less<CCharString>, std::allocator<std::pair<const CCharString, long> > > CStringLongStdMap;
+template <class V, class K, class C> void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& is, std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);          // 0x0043151D for <long, CCharString, less>
+template <class V, class K, class C> void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& os, const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);   // 0x004314C8
 
 class CDefinitionManager;
 class CSymbolMap;
@@ -151,21 +165,21 @@ void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const l
     CPersistTraits<CCharString> keyTraits;
     switch (Mode) {
     case 1:
-        for (SMapNode* it = map._M_header->_M_left; it != map._M_header; it = _M_increment(it)) {
+        for (SMapNode* it = map._M_header->_M_left; it != map._M_header; it = (SMapNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)it)) {
             *PStringToSaveTo += name;
             *PStringToSaveTo += "[";
             keyTraits.TransferOut(*this, *PStringToSaveTo, it->first);
             *PStringToSaveTo += "] ";
             long value = it->second;
-            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+            CPersistTraitsSLONG::TransferOut(*this, *PStringToSaveTo, value);
             *PStringToSaveTo += ";\r\n";
         }
         return;
     case 2:
-        TransferMapIn_0043151d(PLoadStream, map);
+        GFSerialiseMapBinaryIn(*PLoadStream, reinterpret_cast<CStringLongStdMap&>(map));
         return;
     case 3:
-        TransferMapOut_004314c8(PSaveStream, map);
+        GFSerialiseMapBinaryOut(*PSaveStream, reinterpret_cast<const CStringLongStdMap&>(map));
         return;
     case 4:
         map.clear();

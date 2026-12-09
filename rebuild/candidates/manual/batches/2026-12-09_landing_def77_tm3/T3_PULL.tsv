@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf291	0x004314c8	entry 42: binder(s) opened: PDB lines witnessed by 0x00431493 and the self row. Live stand-in 0x00475026: free __fastcall TransferMapOut_004314c8(CDataOutputStream*, CStringLongMap&). A respell needs the real class / parameter types (a new or renamed local model, or a port onto the shared header): T	NF291 skipped-port

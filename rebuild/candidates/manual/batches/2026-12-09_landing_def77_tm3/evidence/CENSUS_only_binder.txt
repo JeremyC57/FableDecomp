@@ -1,0 +1,72 @@
+# identifier grep, worktree and main (rebuild/src rebuild/include rebuild/tests): TransferOutLong_009e2560|TransferMapIn_0043151d|TransferMapOut_004314c8 (code and comment positions)
+## /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_T1B2
+rebuild/src/compiled/00/46/CPersistContext_TransferMap_00463334.cpp:99:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/src/compiled/00/46/CPersistContext_TransferMap_00463334.cpp:167:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:92:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:121:void __fastcall TransferMapOut_004314c8(CDataOutputStream* stream, CStringLongMap& map);      // 0x004314C8
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:122:void __fastcall TransferMapIn_0043151d(CMemoryDataInputStream* stream, CStringLongMap& map);   // 0x0043151D
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:160:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:165:        TransferMapIn_0043151d(PLoadStream, map);
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:168:        TransferMapOut_004314c8(PSaveStream, map);
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_0047550f.cpp:92:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_0047550f.cpp:161:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/tests/00/46/CPersistContext_TransferMap_00463334_test.cpp:71:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/tests/00/46/CPersistContext_TransferMap_00463334_test.cpp:138:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/tests/00/46/CPersistContext_TransferMap_00463334_test.cpp:208:void __fastcall TransferOutLong_009e2560(CPersistContext*, CCharString* out, long* value) { char b[32]; sprintf(b, "%ld", *value); *out += b; }
+rebuild/tests/00/47/CPersistContext_TransferMap_0047550f_test.cpp:71:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/tests/00/47/CPersistContext_TransferMap_0047550f_test.cpp:140:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/tests/00/47/CPersistContext_TransferMap_0047550f_test.cpp:211:void __fastcall TransferOutLong_009e2560(CPersistContext*, CCharString* out, long* value) { char b[32]; sprintf(b, "%ld", *value); *out += b; }
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:71:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:100:void __fastcall TransferMapOut_004314c8(CDataOutputStream* stream, CStringLongMap& map);      // 0x004314C8
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:101:void __fastcall TransferMapIn_0043151d(CMemoryDataInputStream* stream, CStringLongMap& map);   // 0x0043151D
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:139:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:144:        TransferMapIn_0043151d(PLoadStream, map);
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:147:        TransferMapOut_004314c8(PSaveStream, map);
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:209:void __fastcall TransferOutLong_009e2560(CPersistContext*, CCharString* out, long* value) { char b[32]; sprintf(b, "%ld", *value); *out += b; }
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:216:void __fastcall TransferMapOut_004314c8(CDataOutputStream* stream, CStringLongMap&) { ++g_out; g_stream = stream; }
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:217:void __fastcall TransferMapIn_0043151d(CMemoryDataInputStream* stream, CStringLongMap&) { ++g_in; g_stream = stream; }
+## /home/user/FableDecomp
+rebuild/src/compiled/00/46/CPersistContext_TransferMap_00463334.cpp:99:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/src/compiled/00/46/CPersistContext_TransferMap_00463334.cpp:167:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:92:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:121:void __fastcall TransferMapOut_004314c8(CDataOutputStream* stream, CStringLongMap& map);      // 0x004314C8
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:122:void __fastcall TransferMapIn_0043151d(CMemoryDataInputStream* stream, CStringLongMap& map);   // 0x0043151D
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:160:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:165:        TransferMapIn_0043151d(PLoadStream, map);
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp:168:        TransferMapOut_004314c8(PSaveStream, map);
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_0047550f.cpp:92:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/src/compiled/00/47/CPersistContext_TransferMap_0047550f.cpp:161:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/tests/00/46/CPersistContext_TransferMap_00463334_test.cpp:71:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/tests/00/46/CPersistContext_TransferMap_00463334_test.cpp:138:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/tests/00/46/CPersistContext_TransferMap_00463334_test.cpp:208:void __fastcall TransferOutLong_009e2560(CPersistContext*, CCharString* out, long* value) { char b[32]; sprintf(b, "%ld", *value); *out += b; }
+rebuild/tests/00/47/CPersistContext_TransferMap_0047550f_test.cpp:71:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/tests/00/47/CPersistContext_TransferMap_0047550f_test.cpp:140:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/tests/00/47/CPersistContext_TransferMap_0047550f_test.cpp:211:void __fastcall TransferOutLong_009e2560(CPersistContext*, CCharString* out, long* value) { char b[32]; sprintf(b, "%ld", *value); *out += b; }
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:71:void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:100:void __fastcall TransferMapOut_004314c8(CDataOutputStream* stream, CStringLongMap& map);      // 0x004314C8
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:101:void __fastcall TransferMapIn_0043151d(CMemoryDataInputStream* stream, CStringLongMap& map);   // 0x0043151D
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:139:            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:144:        TransferMapIn_0043151d(PLoadStream, map);
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:147:        TransferMapOut_004314c8(PSaveStream, map);
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:209:void __fastcall TransferOutLong_009e2560(CPersistContext*, CCharString* out, long* value) { char b[32]; sprintf(b, "%ld", *value); *out += b; }
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:216:void __fastcall TransferMapOut_004314c8(CDataOutputStream* stream, CStringLongMap&) { ++g_out; g_stream = stream; }
+rebuild/tests/00/47/CPersistContext_TransferMap_00475026_test.cpp:217:void __fastcall TransferMapIn_0043151d(CMemoryDataInputStream* stream, CStringLongMap&) { ++g_in; g_stream = stream; }
+## reloc_bindings lines at the three targets, worktree then main
+?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00405a10
+?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z	009e2560	004aa340
+?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	009e2560	00566360
+??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	0043151d	00431493
+??$GFSerialiseMapBinaryOut@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	004314c8	00431493
+?TransferMapIn_0043151d@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z	0043151d	00475026
+?TransferMapOut_004314c8@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z	004314c8	00475026
+?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00463334
+--
+?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00405a10
+?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z	009e2560	004aa340
+?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	009e2560	00566360
+??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	0043151d	00431493
+??$GFSerialiseMapBinaryOut@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	004314c8	00431493
+?TransferMapIn_0043151d@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z	0043151d	00475026
+?TransferMapOut_004314c8@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z	004314c8	00475026
+?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00463334
+--

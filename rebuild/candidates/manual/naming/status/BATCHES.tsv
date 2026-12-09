@@ -213,6 +213,7 @@ T1	signature	CThingCreatureBase	3	4	engine/CThingCreatureBase.h	00662550 00664d4
 T1	signature	CViewport	3	1		01249a30 01249a38 01249a5c
 T1	signature	CZoomingComponent	3	1		01247d98 01247da0 01247dc4
 T1	signature	CBankFileAsyncData	2	1	engine/CBankFileAsyncData.h	0129b8a0 0129b8b4
+T1	signature	CDisplayManager	2	3	engine/CDisplayManager.h	009bf5e0 009bf7e0
 T1	signature	CDraggableInto	2	1		0124b2a8 0124b2b0
 T1	signature	CEnginePrimitiveManagerOcclusionBase	2	3	engine/CEnginePrimitiveManagerOcclusionBase.h	00b90270 00b903d0
 T1	signature	CManager	2	2	engine/CManager.h	0041db84 0066e9e9
@@ -247,7 +248,6 @@ T1	signature	CCreatureAction_UnsheatheItemFromInventory	1	1	engine/CCreatureActi
 T1	signature	CDataBank	1	1		0129b528
 T1	signature	CDefinitionManager	1	1	engine/CDefinitionManager.h	009adae0
 T1	signature	CDiskFileWin32	1	1	engine/CDiskFileWin32.h	0099a6a0
-T1	signature	CDisplayManager	1	2	engine/CDisplayManager.h	009bf7e0
 T1	signature	CDrawQuestInfo	1	1		0064a3ed
 T1	signature	CDriveManager	1	1	engine/CDriveManager.h	009e4da0
 T1	signature	CEngineInternalPrimitiveOcclusionBase	1	1	engine/CEngineInternalPrimitiveOcclusionBase.h	00b9c660
@@ -323,11 +323,11 @@ T1	other	list	15	18		00463871 004ba390 004c3460 00517720 00519420 0055c4c0 00579
 T1	other	CCharString	11	122		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
 T1	other	map	9	13		004df86c 005692b0 005bbbf3 0062ee80 006f33a0 00721640 008267c0 00a96e40 00cd3d2e
 T1	other	CTCGraphicAppearance	8	12		004bd200 004bd390 004bde90 004be490 004be4e0 004c08c0 004c12d0 013b8a04
-T1	other	NEngineInternal	8	18	engine/NEngineInternal.h	01436e18 01436e1c 01436e24 01436e48 01436e74 01436e84 01436e88 01436ea8
 T1	other	sort_heap	8	8		00497570 00594b8d 007590c0 0081c7d0 0086c890 009b5af0 00a81d90 00a81e80
 T1	other	CAIStateGroupBase	7	13	engine/CAIStateGroupBase.h	008fcf40 008fcfa0 008fd010 0097d6f0 0097e200 0097e380 0097f870
 T1	other	CTCInventoryBase	7	11		005bc499 005bc65b 005bc68e 005bd273 005bd4ea 005bfa8e 005bff07
 T1	other	FindMostRecentMessage	7	13		008abed0 008d46d0 0090e090 00910cf0 0091a5b0 00934e50 00939c60
+T1	other	NEngineInternal	7	17	engine/NEngineInternal.h	01436e18 01436e24 01436e48 01436e74 01436e84 01436e88 01436ea8
 T1	other	fill	7	7		00527c10 00819320 0085d680 0086d9d0 009d1bb0 00a6b000 00a95b00
 T1	other	CBasicString	6	8		00411570 004115a0 009a0080 009a0300 009a0460 009a0590
 T1	other	CCreatureActionBase	6	8	engine/CCreatureActionBase.h	006924b0 00692620 00692950 00693030 00693ef0 013ba8b4
@@ -363,7 +363,6 @@ T1	other	CBaseObject	3	3	engine/CBaseObject.h	0099a380 0099a3b0 0099a430
 T1	other	CChangingStateComponent	3	4		0052c730 0052ccf0 0052cf40
 T1	other	CCombatActionBase	3	5	engine/CCombatActionBase.h	008571c0 00857520 00859ef0
 T1	other	CDefString	3	6	engine/CDefString.h	0044fc00 004b7980 005fa740
-T1	other	CDisplayManager	3	5	engine/CDisplayManager.h	004df84e 009bef80 009bf5e0
 T1	other	CEngineComponent	3	5	engine/CEngineComponent.h	00b59710 00b59750 012a2544
 T1	other	CEngineInternalPrimitiveBase	3	10	engine/CEngineInternalPrimitiveBase.h	00b8fd40 00b8ff00 0143b8e0
 T1	other	CKeyRedefiner	3	2		0124ad90 0124ad98 0124adbc
@@ -392,6 +391,7 @@ T1	other	CCylinder	2	2		00a593f0 00a59fd0
 T1	other	CDecal	2	1	engine/CDecal.h	00af7c10 00af8ad0
 T1	other	CDefClassBase	2	4	engine/CDefClassBase.h	0042d9e0 00431f10
 T1	other	CDiskFileWin32	2	1	engine/CDiskFileWin32.h	0099a920 0122d06c
+T1	other	CDisplayManager	2	3	engine/CDisplayManager.h	004df84e 009bef80
 T1	other	CDrawAbilityButtonsPC	2	2		00657ba0 00657c80
 T1	other	CEngineDynamic3DResourceManager	2	3		00bf32b0 012a69dc
 T1	other	CEngineLandscapeMap	2	1		00bdc020 00bdc180
@@ -5323,7 +5323,6 @@ T3	shared name (6 addresses)	CTCInventoryItem	6	6	engine/CTCInventoryItem.h	0052
 T3	shared name (6 addresses)	DestPair	6	6		004c34a0 004c4110 005e0160 005e0c00 009b20b0 009b3550
 T3	shared name (5 addresses)	CPersistContext_TransferableVector	5	5	engine/CPersistContext_TransferableVector.h	0049b860 006c9de0 006d4aa0 007b5310 00f349b0
 T3	shared name (2 addresses)	pair	4	4		004cbb80 00788da3 0080def0 0080df20
-T3	shared name (3 addresses)	CAIStateGroup_BuyFromSeller	3	3	engine/CAIStateGroup_BuyFromSeller.h	0047cfee 006bf7b0 00b86a10
 T3	shared name (3 addresses)	CIVCountedPointer	3	3	engine/CIVCountedPointer.h	0042fc66 00655230 00cd23da
 T3	shared name (3 addresses)	CModeDragonRearUp	3	3		008d69d0 008d69f0 008d6aa0
 T3	shared name (3 addresses)	CRetailList_node0xc	3	3		00bdae60 00bdae80 00bdaea0
@@ -5335,6 +5334,7 @@ T3	shared name (3 addresses)	CRetailTree_erase00bd8a10	3	3		00bd9010 00bd90c0 00
 T3	shared name (3 addresses)	CTCActionUseBuyHouse	3	3		004dc83e 0072e7f0 007b2a90
 T3	shared name (3 addresses)	LTextTreeWalkThrough	3	3		00579dce 00593795 005b1e23
 T3	shared name (3 addresses)	Tree	3	3		0042a20a 004da4c2 0059ad64
+T3	shared name (2 addresses)	CAIStateGroup_BuyFromSeller	2	2	engine/CAIStateGroup_BuyFromSeller.h	0047cfee 006bf7b0
 T3	shared name (2 addresses)	CClickable	2	2		0055ad30 00c102b0
 T3	shared name (2 addresses)	CConsoleCommand	2	2		006bbee0 009efff0
 T3	shared name (2 addresses)	CDualArrayRecord	2	2		007f3de0 0090ba20

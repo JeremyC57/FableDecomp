@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00463334   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00463334   HEADER_POLICY    -      TransferMap
+00475026   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00475026   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00475026   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00475026   HEADER_POLICY    -      TransferMap
+0047550f   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+0047550f   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0047550f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0047550f   HEADER_POLICY    -      TransferMap
+
+WINS: 0
+EXIT 0

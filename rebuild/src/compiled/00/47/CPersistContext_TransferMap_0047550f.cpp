@@ -21,6 +21,10 @@
 // NF136 (2026-11-20, q5199 / q5220): the free stand-in declaration TransferInLong_009e2590(CPersistContext*, CStringParser*, long*) (0x009E2590) replaced by the shared
 //   engine/CPersistTraits.h CPersistTraitsSLONG (partial mode FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY): the static __fastcall Ego_r.pdb / FableWin.pdb
 //   ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z (the landed self spelling of 0x009E2590).
+// Callee (DEF77, as DEF56 did in the sibling 0x00463334): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind
+//   ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z, witness 0x00595222); called through stlport/fable_map.h
+//   (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up, untabled ?_M_increment@@YAPAUSMapNode@@PAU1@@Z. Bytes unchanged.
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
 #include "fable_compiler.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -88,8 +92,10 @@ template <class T> struct CPersistTraits {
     void TransferOut(CPersistContext& context, CCharString& out, const T& value); // 0x0040E630 for CCharString
 };
 #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
 #include "engine/CPersistTraits.h"
-void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong_009e2560`; bytes unchanged.
 
 struct SMapNode {                                      // STLport _Rb_tree_node<pair<const CCharString, long> >
     long        _M_color;                              // +0x00
@@ -99,7 +105,7 @@ struct SMapNode {                                      // STLport _Rb_tree_node<
     CCharString first;                                 // +0x10
     long        second;                                // +0x14
 };
-SMapNode* __cdecl _M_increment(SMapNode* node);        // 0x004292C0
+#include "stlport/fable_map.h"
 struct CStringLongPair {
     CCharString first;
     long        second;
@@ -152,13 +158,13 @@ void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const l
     CPersistTraits<CCharString> keyTraits;
     switch (Mode) {
     case 1:
-        for (SMapNode* it = map._M_header->_M_left; it != map._M_header; it = _M_increment(it)) {
+        for (SMapNode* it = map._M_header->_M_left; it != map._M_header; it = (SMapNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)it)) {
             *PStringToSaveTo += name;
             *PStringToSaveTo += "[";
             keyTraits.TransferOut(*this, *PStringToSaveTo, it->first);
             *PStringToSaveTo += "] ";
             long value = it->second;
-            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+            CPersistTraitsSLONG::TransferOut(*this, *PStringToSaveTo, value);
             *PStringToSaveTo += ";\r\n";
         }
         return;

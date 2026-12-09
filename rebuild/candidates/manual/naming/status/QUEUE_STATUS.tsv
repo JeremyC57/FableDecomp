@@ -6879,7 +6879,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8886	land1011cr	013b8388	?GPInputManager@@3PAVCInputManager@@A	partial	?PInputManager@@3PAVCInputManager@@A
 8887	land1011cr	013bca20	?NoStrings@CWideString@@1JA	closed	
 8888	land1011cr	013cd550	?GFastCosTable@@3PAMA	closed	
-8889	land1011cr	01436e1c	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	partial	?g_buyHost_b86a10@@3PAUCBuyHost@@A
+8889	land1011cr	01436e1c	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	closed	
 8890	land1011cr	01436e9c	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	closed	
 8891	land1011cr	0143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	partial	?g_ZeroVector@@3VC3DVector@@A
 8892	land1011cr	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	partial	?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A || ?g_pScriptTimerManager@@3PAUCTimerManager@@A
@@ -9284,7 +9284,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11512	land1119nf99	00c69fb0	?ProcessReflections@CFloatReverbDspEngine@@AAEXPAPAMIPAM@Z	closed	
 11513	land1119nf99	00c6a080	?ProcessShortReverbInputBuffer@CFloatReverbDspEngine@@AAEXIPAM@Z	closed	
 11514	land1119nf99	00c6a200	?ProcessLongReverb@CFloatReverbDspEngine@@AAEXPAPAMI@Z	closed	
-11515	land1119nf98	009bf5e0	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	partial	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ || ?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z
+11515	land1119nf98	009bf5e0	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	partial	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ
 11516	land1119nf98	00942270	??RCIsVeryCloseMotionlessCreature@@QBE_NABVCThingCreatureBase@@@Z	closed	
 11517	land1119nf98	0074dbb0	??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z	closed	
 11518	land1119nf98	006a7400	??RCThingFilter_IsLyingDown@@QBE_NABVCThing@@@Z	partial	_Cons_val_pair_morph_c@4

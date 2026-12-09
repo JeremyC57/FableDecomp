@@ -1,0 +1,1 @@
+mainchk tm3 17:11: 3 rows equal to main, 0 differ

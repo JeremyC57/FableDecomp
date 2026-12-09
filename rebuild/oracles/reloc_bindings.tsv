@@ -33441,8 +33441,6 @@ __imp__CoUninitialize@0	01440648	00a3bc20
 ?ModifyHealthOverTime@CThingPhysical@@QAEXMJ@Z	006a6290	0057c4f1
 ?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z	005812ae	0057c4f1
 ?SetTimeOfDay@CGameTimeManager@@QAEXM@Z	006bb810	0057c4f1
-?TransferMapIn_0043151d@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z	0043151d	00475026
-?TransferMapOut_004314c8@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z	004314c8	00475026
 ?erase@CStringLongMap@@QAEKABVCCharString@@@Z	0047536c	00475026
 ?insert@CStringLongMap@@QAE?AUCStringLongInsertResult@@ABUCStringLongPair@@@Z	00431606	00475026
 ?TransferMapIn_00475aa6@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z	00475aa6	0047550f
@@ -36740,7 +36738,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ?SetAsFoundItem@CPersistContext@@QAEXXZ	009bab40	00463334
 ?TransferMapIn_00463732@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z	00463732	00463334
 ?TransferMapOut_0046367a@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z	0046367a	00463334
-?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00463334
 ?clear@CStringLongMap@@QAEXXZ	0043027a	00463334
 ?insert_equal@CStringLongMap@@QAE?AUCStringLongIterator@@ABUCStringLongPair@@@Z	004636cf	00463334
 ?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@J@Z	00820b80	004fe510

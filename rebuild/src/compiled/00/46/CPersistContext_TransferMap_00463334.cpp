@@ -95,8 +95,10 @@ template <class T> struct CPersistTraits {
     void TransferOut(CPersistContext& context, CCharString& out, const T& value); // 0x0040E630 for CCharString
 };
 #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
 #include "engine/CPersistTraits.h"
-void __fastcall TransferOutLong_009e2560(CPersistContext* context, CCharString* out, long* value);       // 0x009E2560
+// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+//   the value pushed by reference). Was the free stand-in `TransferOutLong_009e2560`; bytes unchanged.
 
 struct SMapNode {                                      // STLport _Rb_tree_node<pair<const CCharString, long> >
     long        _M_color;                              // +0x00
@@ -164,7 +166,7 @@ void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const l
             keyTraits.TransferOut(*this, *PStringToSaveTo, it->first);
             *PStringToSaveTo += "] ";
             long value = it->second;
-            TransferOutLong_009e2560(this, PStringToSaveTo, &value);
+            CPersistTraitsSLONG::TransferOut(*this, *PStringToSaveTo, value);
             *PStringToSaveTo += ";\r\n";
         }
         return;

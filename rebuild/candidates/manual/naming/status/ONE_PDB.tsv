@@ -9944,6 +9944,7 @@ address	set	witnessed_by_other_row	symbol
 013d2e1c	egod	y	?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A
 013d2e24	egod	y	?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A
 01436e14	egod	y	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
+01436e1c	egod	y	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A
 01436e28	egod	y	?GPDefinitionManager@NEngineInternal@@3PBVCDefinitionManager@@B
 01436e38	egod	y	?GPScreenEffectDisplacementRenderer@NEngineInternal@@3PAVCEngineScreenEffectDisplacementRenderer@@A
 01436e3c	egod	y	?GPScreenEffectOutlineGlow@NEngineInternal@@3PAVCEngineScreenEffectOutlineGlow@@A

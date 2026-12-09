@@ -1,0 +1,9 @@
+## 00463334
+DIFF ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z: bytes equal (838 b); relocations 61/61, same offsets+types: True; symbol substitutions: [('?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 18 head / 18 new sections, 1 differ
+## 00475026
+DIFF ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z: bytes equal (838 b); relocations 61/61, same offsets+types: True; symbol substitutions: [('?TransferMapIn_0043151d@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z', '??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z'), ('?TransferMapOut_004314c8@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z', '??$GFSerialiseMapBinaryOut@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair
+copycmp: 15 head / 15 new sections, 1 differ
+## 0047550f
+DIFF ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z: bytes equal (850 b); relocations 62/62, same offsets+types: True; symbol substitutions: [('?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z'), ('?_M_increment@@YAPAUSMapNode@@PAU1@@Z', '?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z')]
+copycmp: 15 head / 15 new sections, 1 differ

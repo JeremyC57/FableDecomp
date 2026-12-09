@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00463334   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00463334   WARN RELOC_NAME: ?clear@CStringLongMap@@QAEXXZ -> 0043027a labelled 'CTCCarryable::OnKill'
+00463334   WARN RELOC_NAME: ?TransferMapOut_0046367a@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z -> 0046367a labelled 'GFSerialiseMultiMapBinaryOut<long, CCharString, std::less<CCharString>>'
+00463334   WARN RELOC_NAME: ?TransferMapIn_00463732@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z -> 00463732 labelled '_global::GFSerialiseMultiMapBinaryIn'
+00463334   RELOCATION_MATCH PASS   TransferMap
+00475026   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00475026   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00475026   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00475026   WARN RELOC_NAME: ?clear@CStringLongMap@@QAEXXZ -> 0043027a labelled 'CTCCarryable::OnKill'
+00475026   RELOCATION_MATCH PASS   TransferMap
+0047550f   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+0047550f   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0047550f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0047550f   WARN RELOC_NAME: ?find_00475861@CStringLongMap@@QAEPAUSMapNode@@ABVCCharString@@@Z -> 00475861 labelled 'std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::_M_find'
+0047550f   WARN RELOC_NAME: ?insert_004758e3@CStringLongMap@@QAE?AUCStringLongInsertResult@@ABUCStringLongPair@@@Z -> 004758e3 labelled 'std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::less<CCharString>>::insert_unique'
+0047550f   WARN RELOC_NAME: ?TransferMapOut_00475a51@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z -> 00475a51 labelled 'GFSerialiseMapBinaryOut<EGameAction, CCharString, std::less<CCharString>>'
+0047550f   WARN RELOC_NAME: ?TransferMapIn_00475aa6@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z -> 00475aa6 labelled '_global::GFSerialiseMapBinaryIn'
+0047550f   RELOCATION_MATCH PASS   TransferMap
+
+WINS: 3
+  00463334 RELOCATION_MATCH CPersistContext::?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z
+  00475026 RELOCATION_MATCH CPersistContext::TransferMap
+  0047550f RELOCATION_MATCH CPersistContext::TransferMap
+EXIT 0

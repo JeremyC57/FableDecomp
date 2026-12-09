@@ -1,0 +1,9 @@
+# land_check post pk checks simulated on run tm3's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00463334 leaf-line OK
+00463334 debt reach-only NEQ also in HEAD 004115a0
+00463334 debt reach-only NEQ also in HEAD 0042bef2
+00475026 leaf-line OK
+00475026 debt reach-only NEQ also in HEAD 004115a0
+0047550f leaf-line OK
+0047550f debt reach-only NEQ also in HEAD 004115a0
+holds: 0

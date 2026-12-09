@@ -1,0 +1,59 @@
+## strict new v head:
+identical
+## after:
+3
+## gates2 (worktree tables):
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+00463334 new:       2 NEQ       6 NOADDR  head:       2 NEQ       6 NOADDR 
+00475026 new:       1 NEQ       4 NOADDR  head:       1 NEQ       4 NOADDR 
+0047550f new:       1 NEQ       4 NOADDR  head:       1 NEQ       4 NOADDR 
+## relsym after:
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+relsym HEAD: relsym: 3 objects, 2 problems, 0 vftables unbound at the retail address
+## rest:
+tm3: ppcheck 3 same / 0 DIFF
+00463334 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00463334 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00475026 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00475026 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0047550f new vtgate2: GATE2 OK vtmi: GATE2 OK
+0047550f head vtgate2: GATE2 OK vtmi: GATE2 OK
+## crawl/purity.py classify, HEAD (orig/) / new (rows/): 00463334 genuine/genuine 00475026 genuine/genuine 0047550f genuine/genuine
+## pkam (main tables + run):
+00463334:       2 NEQ       6 NOADDR 
+   NEQ	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z
+   NEQ	0042bef2	?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$C
+00475026:       1 NEQ       4 NOADDR 
+   NEQ	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z
+0047550f:       1 NEQ       4 NOADDR 
+   NEQ	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z
+passchk: 0 bad
+## land_check:
+LC_DONE
+FAIL holds: 1 row(s) would be held
+      00475026 T3 nf291,nf291
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF77/lc/tm3/UNEXPECTED.txt
+OK   stale: HEAD graded into headwd/ and pk_all run on all 3 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)
+## postsim:
+00463334 debt reach-only NEQ also in HEAD 0042bef2
+00475026 leaf-line OK
+00475026 debt reach-only NEQ also in HEAD 004115a0
+0047550f leaf-line OK
+0047550f debt reach-only NEQ also in HEAD 004115a0
+holds: 0
+## tracker (main, fresh before):
+004314c8	split_fixable	agree_pdb
+## witness:
+{'reproduced': 15, 'reproduced_leaf': 15, 'table_lines': 15}
+rows by grade: {'RELOCATION_MATCH': 3}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'other_spelling', 'func')	5
+  ('other_witness', 'self', 'func')	119
+  ('same_witness', 'other_spelling', 'func')	12
+  ('same_witness', 'self', 'func')	3
+R499-2 other-spelling pairs by (table, target status):
+  ('other_witness', 'split_fixable')	4
+PAIRS.tsv
+summary.txt
+ALLGATES_DONE
