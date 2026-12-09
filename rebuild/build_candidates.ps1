@@ -34368,9 +34368,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f630'
-        Module = 'CVtable_012b5868'
+        Module = 'CSalSw2DVoice'
         Source = '00/c3/vectorbool_Dtor_00c3f630.cpp'
         TestSource = '00/c3/vectorbool_Dtor_00c3f630_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3f630_TEST PASS'
     }
     [pscustomobject]@{
@@ -307810,14 +307811,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5c800'
-        Module = 'CSoftwareStreamVoice'
+        Module = 'CSalSw2DVoice'
         Source = '00/c5/CSoftwareStreamVoice_MixMono_00c5c800.cpp'
         TestSource = '00/c5/CSoftwareStreamVoice_MixMono_00c5c800_test.cpp'
         PassPattern = '00c5c800_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5c880'
-        Module = 'CSoftwareStreamVoice'
+        Module = 'CSalSw2DVoice'
         Source = '00/c5/CSoftwareStreamVoice_Mix_00c5c880.cpp'
         TestSource = '00/c5/CSoftwareStreamVoice_Mix_00c5c880_test.cpp'
         PassPattern = '00c5c880_TEST PASS'
@@ -341687,7 +341688,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f6b0'
-        Module = 'CUnprovenObject_00c3f6b0'
+        Module = 'CSalSw2DVoice'
         Source = '00/c3/CUnprovenObject00c3f6b0_vectordeletingdestructor_00c3f6b0.cpp'
         TestSource = '00/c3/CUnprovenObject00c3f6b0_vectordeletingdestructor_00c3f6b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -349793,7 +349794,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5cdc0'
-        Module = 'CSoftwareStreamVoice'
+        Module = 'CSalSw2DVoice'
         Source = '00/c5/CSoftwareStreamVoice_MixBlock_00c5cdc0.cpp'
         TestSource = '00/c5/CSoftwareStreamVoice_MixBlock_00c5cdc0_test.cpp'
         PassPattern = '00c5cdc0_TEST PASS'

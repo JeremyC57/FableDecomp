@@ -1,0 +1,13 @@
+# ownchk.sh, run nfb27 u2b rows then named targets
+00c3f630: clean
+00c3f6b0: clean
+00c5cdc0: clean
+00c5c800: clean
+00c5c880: clean
+00c5ca00: clean
+00c6ac60: clean
+00c6ac90: clean
+00c6acc0: clean
+00c6ad10: UNMATCHED BPOOL
+00c3f800: clean
+00c3f490: clean

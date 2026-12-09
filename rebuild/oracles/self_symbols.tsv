@@ -24205,8 +24205,8 @@ address	symbol	status	leaf_given
 00c5c0b0	?Pow10_00c5c0b0@@YAMM@Z	MATCH	?Pow10_00c5c0b0@@
 00c5c290	?InitPlay@CSalSw2DVoice@@MAEXXZ	RELOCATION_MATCH	?InitPlay@CSalSw2DVoice@@MAEXXZ
 00c5c2d0	?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	RELOCATION_MATCH	?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
-00c5c800	?MixMono@CSoftwareStreamVoice@@QAEXPBF@Z	RELOCATION_MATCH	?MixMono@CSoftwareStreamVoice@@
-00c5c880	?Mix@CSoftwareStreamVoice@@QAEXPBFK@Z	RELOCATION_MATCH	?Mix@CSoftwareStreamVoice@@
+00c5c800	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	RELOCATION_MATCH	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z
+00c5c880	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	RELOCATION_MATCH	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z
 00c5c980	?SpeakerToChannelIndex@@YAJK@Z	RELOCATION_MATCH	?SpeakerToChannelIndex@@
 00c5ce60	?SetSize@CSalSwBuffer@@QAEXI_N@Z	MATCH	?SetSize@CSalSwBuffer@@QAEXI_N@Z
 00c5cf00	?Add@CSalSwBuffer@@QAEXI@Z	MATCH	?Add@CSalSwBuffer@@QAEXI@Z
@@ -29827,3 +29827,6 @@ address	symbol	status	leaf_given
 00c5d0a0	??0CSalSwBuffer@@QAE@XZ	RELOCATION_MATCH	??0CSalSwBuffer@@QAE@XZ
 00c6b9a0	??0CSalSwFilter@@QAE@XZ	MATCH	??0CSalSwFilter@@QAE@XZ
 00c6bff0	??0CSalIIRFilter@@QAE@XZ	MATCH	??0CSalIIRFilter@@QAE@XZ
+00c3f630	??1CSalSw2DVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalSw2DVoice@@UAE@XZ
+00c3f6b0	??_ECSalSw2DVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_ECSalSw2DVoice@@UAEPAXI@Z
+00c5cdc0	?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	RELOCATION_MATCH	?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z

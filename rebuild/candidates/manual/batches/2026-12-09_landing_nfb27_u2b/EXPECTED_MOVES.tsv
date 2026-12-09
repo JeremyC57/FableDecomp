@@ -1,0 +1,4 @@
+address	from	to	why
+00c3f630	split_unknown	agree_descriptive	self respelt to the name reloc_bindings already binds, with a descriptive_names line
+00c3f6b0	standin	agree_std	self is the compiler-generated ??_E of the respelt class (tracker sim)
+012b5d70	-	agree_descriptive	as run u2a (first name); this run closes slots 0 and 25, slot 26 stays open

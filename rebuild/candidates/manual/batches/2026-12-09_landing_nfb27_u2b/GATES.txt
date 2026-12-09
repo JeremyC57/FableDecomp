@@ -1,0 +1,6 @@
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb27b/lc_u2b/REPORT_pre.md
+OK   lander: 5 landed, 0 held; multi-target lines 20 -> 20
+OK   tracker against base.json: exactly the 2 expected moves; agree_pdb 34344, agree_std 5647
+OK   pk_all --leaf on all 5 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 5 rows): rows with a missing pair 0 of 5; control 7 of 7 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb27b/lc_u2b/REPORT_post.md

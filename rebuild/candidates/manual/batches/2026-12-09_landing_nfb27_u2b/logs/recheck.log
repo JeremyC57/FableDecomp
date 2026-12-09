@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00c3f630   RELOCATION_MATCH PASS   ~CSalSw2DVoice
+00c3f6b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00c5c800   WARN RELOC_NAME: ?MixMonoRamped@CSoftwareMixer@@QAEXPBFGF@Z -> 00c6ac90 labelled 'CSoundMixer::MixBlockRamped'
+00c5c800   WARN RELOC_NAME: ?MixMono@CSoftwareMixer@@QAEXPBFG@Z -> 00c6ac60 labelled 'CSampleScaler_00c6ac60::Scale'
+00c5c800   RELOCATION_MATCH PASS   ProcessReverbMixMono
+00c5c880   RELOCATION_MATCH PASS   ProcessReverbMixMultichannel
+00c5cdc0   RELOCATION_MATCH PASS   MixReverbInput
+
+WINS: 5
+  00c3f630 RELOCATION_MATCH CSalSw2DVoice::??1CSalSw2DVoice@@UAE@XZ
+  00c3f6b0 RELOCATION_MATCH CSalSw2DVoice::??_ECSalSw2DVoice@@UAEPAXI@Z
+  00c5c800 RELOCATION_MATCH CSalSw2DVoice::?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z
+  00c5c880 RELOCATION_MATCH CSalSw2DVoice::?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z
+  00c5cdc0 RELOCATION_MATCH CSalSw2DVoice::?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
