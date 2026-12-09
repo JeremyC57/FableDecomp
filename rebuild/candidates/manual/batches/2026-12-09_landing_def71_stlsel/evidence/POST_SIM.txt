@@ -1,0 +1,24 @@
+# land_check post pk checks simulated on run stlsel's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0084b6e0 leaf-line OK
+0084b6e0 note gained NOADDR reach n ??0__true_type@std@@QAE@XZ
+0084b6e0 note gained NOADDR reach n ?size@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QBEIXZ
+0084b6e0 note gained NOADDR reach n ?_M_set@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEXPAPAVCTCPerceiveThing@@00@Z
+0084b6e0 note gained NOADDR reach n ?allocate@?$allocator@PAVCTCPerceiveThing@@@std@@QAEPAPAVCTCPerceiveThing@@IPBX@Z
+0084b6e0 note gained NOADDR reach n ?deallocate@?$allocator@PAVCTCPerceiveThing@@@std@@QAEXPAPAVCTCPerceiveThing@@I@Z
+0084b6e0 note gained NOADDR reach n ??$fill_n@PAPAVCTCPerceiveThing@@IPAV1@@std@@YAPAPAVCTCPerceiveThing@@PAPAV1@IABQAV1@@Z
+0084b6e0 note gained NOADDR reach n ??$__destroy_aux@PAPAVCTCPerceiveThing@@@std@@YAXPAPAVCTCPerceiveThing@@0ABU__true_type@0@@Z
+0084b6e0 note gained NOADDR reach n ??$__destroy@PAPAVCTCPerceiveThing@@PAV1@@std@@YAXPAPAVCTCPerceiveThing@@00@Z
+0084b6e0 note gained NOADDR reach n ??$_Destroy@PAPAVCTCPerceiveThing@@@std@@YAXPAPAVCTCPerceiveThing@@0@Z
+0084b6e0 note gained NOADDR reach n ?_M_clear@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEXXZ
+009ca950 leaf-line OK
+009ca950 note gained NOADDR reach n ??0__true_type@std@@QAE@XZ
+009ca950 note gained NOADDR reach n ?size@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QBEIXZ
+009ca950 note gained NOADDR reach n ?_M_set@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXPAPAVCDataBankEntry@NGameText@@00@Z
+009ca950 note gained NOADDR reach n ?allocate@?$allocator@PAVCDataBankEntry@NGameText@@@std@@QAEPAPAVCDataBankEntry@NGameText@@IPBX@Z
+009ca950 note gained NOADDR reach n ?deallocate@?$allocator@PAVCDataBankEntry@NGameText@@@std@@QAEXPAPAVCDataBankEntry@NGameText@@I@Z
+009ca950 note gained NOADDR reach n ??$fill_n@PAPAVCDataBankEntry@NGameText@@IPAV12@@std@@YAPAPAVCDataBankEntry@NGameText@@PAPAV12@IABQAV12@@Z
+009ca950 note gained NOADDR reach n ??$__destroy_aux@PAPAVCDataBankEntry@NGameText@@@std@@YAXPAPAVCDataBankEntry@NGameText@@0ABU__true_type@0@@Z
+009ca950 note gained NOADDR reach n ??$__destroy@PAPAVCDataBankEntry@NGameText@@PAV12@@std@@YAXPAPAVCDataBankEntry@NGameText@@00@Z
+009ca950 note gained NOADDR reach n ??$_Destroy@PAPAVCDataBankEntry@NGameText@@@std@@YAXPAPAVCDataBankEntry@NGameText@@0@Z
+009ca950 note gained NOADDR reach n ?_M_clear@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXXZ
+holds: 0

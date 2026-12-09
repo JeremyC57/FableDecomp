@@ -9701,8 +9701,8 @@ line	tag	address	correct_symbol	status	other_spellings
 12009	land1120nf164	00696340	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@1@ABVCCharString@@@Z	closed	
 12010	land1120nf164	00696900	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@2@@Z	closed	
 12011	land1120nf164	0121e030	?RegisteredActionEvents@CCreatureActionBase@@0V?$map@...	open	_$E1
-12013	land1120nf165	00c54f30	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	open	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z
-12014	land1120nf165	00c54ea0	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	open	?ApplyVolume@CAudioSource@@ || ?ApplyVolume@CAudioSource@@QAEXPAX@Z
+12013	land1120nf165	00c54f30	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	closed	
+12014	land1120nf165	00c54ea0	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	closed	
 12015	land1120nf165	00c5cf20	?Remove@CSalSwBuffer@@QAEXI@Z	closed	
 12016	land1120nf165	00c68f90	?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z	open	?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
 12017	land1120nf165	00c51eb0	?SetEAX4FXSlot@CCodaEAX@@AAEHIIPAXIPAUEAXSOURCE_tag@@@Z	open	?SetFXSlotProperty@CEAXManager@@QAEJKKPAXKPAUCEAXVoice@@@Z
@@ -10031,7 +10031,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12499	land1122p26	00c4d910	?BufferData@CSalOpenAL@@QAEXIHPAXII@Z	open	?BufferData@CAudioContext@@ || ?BufferData@CAudioContext@@QAEXKJPBXJJ@Z
 12500	land1122p26	00c4d960	?GetError@CSalOpenAL@@QAEHXZ	open	?GetError@CAudioContext@@ || ?GetError@CAudioContext@@QAEJXZ
 12501	land1122p26	00c4dbe0	?CheckError@CSalOpenAL@@QAEHXZ	open	?CheckError@CAudioContext@@ || ?CheckError@CAudioContext@@QAEJXZ
-12502	land1122p26	00c4de00	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	partial	?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ || ?MakeStereo@CSampleData@@QAEJXZ
+12502	land1122p26	00c4de00	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	partial	?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ
 12503	land1122p26	00c59ba0	??0CSalBaseVoice@@QAE@XZ	closed	
 12504	land1122p26	00c74850	?Set_ShelfLfHf@CFloatFilterParams@@QAEXMMMMI@Z	closed	
 12505	land1122p26	00c76ab0	?Create@CFloatEcho@@QAEXIAAPAXPAHH@Z	closed	

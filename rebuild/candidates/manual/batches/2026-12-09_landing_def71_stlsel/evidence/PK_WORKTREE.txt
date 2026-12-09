@@ -1,0 +1,23 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+0084b6e0 new:      12 NOADDR  head:       8 NOADDR 
+  GAINED 0084b6e0 ??$_Destroy@PAPAVCTCPerceiveThing@@@std@@YAXPAPAVCTCPerceiveThing@@0@Z
+  GAINED 0084b6e0 ??$__destroy@PAPAVCTCPerceiveThing@@PAV1@@std@@YAXPAPAVCTCPerceiveThing@@00@Z
+  GAINED 0084b6e0 ??$__destroy_aux@PAPAVCTCPerceiveThing@@@std@@YAXPAPAVCTCPerceiveThing@@0ABU__true_type@0@@Z
+  GAINED 0084b6e0 ??$fill_n@PAPAVCTCPerceiveThing@@IPAV1@@std@@YAPAPAVCTCPerceiveThing@@PAPAV1@IABQAV1@@Z
+  GAINED 0084b6e0 ??0__true_type@std@@QAE@XZ
+  GAINED 0084b6e0 ?_M_clear@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEXXZ
+  GAINED 0084b6e0 ?_M_set@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEXPAPAVCTCPerceiveThing@@00@Z
+  GAINED 0084b6e0 ?allocate@?$allocator@PAVCTCPerceiveThing@@@std@@QAEPAPAVCTCPerceiveThing@@IPBX@Z
+  GAINED 0084b6e0 ?deallocate@?$allocator@PAVCTCPerceiveThing@@@std@@QAEXPAPAVCTCPerceiveThing@@I@Z
+  GAINED 0084b6e0 ?size@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QBEIXZ
+009ca950 new:      12 NOADDR  head:       8 NOADDR 
+  GAINED 009ca950 ??$_Destroy@PAPAVCDataBankEntry@NGameText@@@std@@YAXPAPAVCDataBankEntry@NGameText@@0@Z
+  GAINED 009ca950 ??$__destroy@PAPAVCDataBankEntry@NGameText@@PAV12@@std@@YAXPAPAVCDataBankEntry@NGameText@@00@Z
+  GAINED 009ca950 ??$__destroy_aux@PAPAVCDataBankEntry@NGameText@@@std@@YAXPAPAVCDataBankEntry@NGameText@@0ABU__true_type@0@@Z
+  GAINED 009ca950 ??$fill_n@PAPAVCDataBankEntry@NGameText@@IPAV12@@std@@YAPAPAVCDataBankEntry@NGameText@@PAPAV12@IABQAV12@@Z
+  GAINED 009ca950 ??0__true_type@std@@QAE@XZ
+  GAINED 009ca950 ?_M_clear@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXXZ
+  GAINED 009ca950 ?_M_set@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXPAPAVCDataBankEntry@NGameText@@00@Z
+  GAINED 009ca950 ?allocate@?$allocator@PAVCDataBankEntry@NGameText@@@std@@QAEPAPAVCDataBankEntry@NGameText@@IPBX@Z
+  GAINED 009ca950 ?deallocate@?$allocator@PAVCDataBankEntry@NGameText@@@std@@QAEXPAPAVCDataBankEntry@NGameText@@I@Z
+  GAINED 009ca950 ?size@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QBEIXZ

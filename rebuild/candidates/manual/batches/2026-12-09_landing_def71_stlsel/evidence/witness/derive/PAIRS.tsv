@@ -1,0 +1,9 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0084b6e0	54	DISP32	_malloc	00bfea0e	other_witness	self	c	agree_std	_malloc	leaf	-
+0084b6e0	105	DISP32	_memmove	00bfeae6	other_witness	self	c	agree_std	_memmove	leaf	-
+0084b6e0	161	DISP32	_memmove	00bfeae6	other_witness	self	c	agree_std	_memmove	leaf	-
+0084b6e0	182	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+009ca950	54	DISP32	_malloc	00bfea0e	other_witness	self	c	agree_std	_malloc	leaf	-
+009ca950	105	DISP32	_memmove	00bfeae6	other_witness	self	c	agree_std	_memmove	leaf	-
+009ca950	161	DISP32	_memmove	00bfeae6	other_witness	self	c	agree_std	_memmove	leaf	-
+009ca950	182	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-

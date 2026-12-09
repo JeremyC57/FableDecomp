@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0084b6e0   RELOCATION_MATCH PASS   _M_insert_overflow
+009ca950   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 2
+  0084b6e0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEXPAPAVCTCPerceiveThing@@ABQAV3@ABU__true_type@2@I_N@Z
+  009ca950 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXPAPAVCDataBankEntry@NGameText@@ABQAV34@ABU__true_type@2@I_N@Z
+EXIT 0
