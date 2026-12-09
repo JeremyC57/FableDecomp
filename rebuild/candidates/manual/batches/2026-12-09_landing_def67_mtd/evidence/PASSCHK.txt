@@ -1,0 +1,3 @@
+009d8710 OK
+009d88b0 OK
+passchk: 0 bad

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009d8710   LEAF_MISMATCH(?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@P6AXP) PASS   CreateMicroThread
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 009d88b0.obj; graded the largest function
+009d88b0   LEAF_MISMATCH(?MicroThreadDetails_scalar_deleting_destructor@@YIPAXPAUMicr) PASS   `scalar_deleting_destructor'
+
+WINS: 0
+EXIT 0

@@ -18049,9 +18049,9 @@ address	symbol	status	leaf_given
 009d8630	?vfunc_0@CClass_009d8630@@UAEXXZ	MATCH	vfunc_0
 009d8640	?DeleteData@@YIXPAUIDataHolder@@@Z	MATCH	DeleteData
 009d86b0	?SetStack@MicroThread@@YIXPAEK@Z	RELOCATION_MATCH	SetStack
-009d8710	?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@P6AXPAX@Z0@Z	RELOCATION_MATCH	CreateMicroThread
+009d8710	?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z	RELOCATION_MATCH	?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z
 009d8890	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ	RELOCATION_MATCH	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ
-009d88b0	?MicroThreadDetails_scalar_deleting_destructor@@YIPAXPAUMicroThreadDetails@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009d88b0	??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z	RELOCATION_MATCH	??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z
 009d8c10	??0CUnattributed_009d8c10@@QAE@XZ	RELOCATION_MATCH	InitWideStringAndCountedPointerAt14
 009d8c30	?CompareQuickDrawTriDepth@@YAHPBX0@Z	MATCH	?CompareQuickDrawTriDepth@
 009d8cb0	?CompareTriangleAverageDepth@@YAHPBX0@Z	RELOCATION_MATCH	?CompareTriangleAverageDepth@

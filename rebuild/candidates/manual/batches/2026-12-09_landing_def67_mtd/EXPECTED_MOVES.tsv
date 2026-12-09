@@ -1,0 +1,4 @@
+address	from	to	why
+009b3630	split_unknown	agree_std	the PAE instantiation binder line (witness 009d8710) is deleted; the binder now carries the landed self spelling
+009d8710	split_unknown	split_fixable	self respelt to the Ego_r / FableWin spelling (const parameters); the made-up global-namespace binder line of 00a44740 stays
+009d88b0	agree_unverified	agree_pdb	self respelt from the made-up free stand-in to ??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z

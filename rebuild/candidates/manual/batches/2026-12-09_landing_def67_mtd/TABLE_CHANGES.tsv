@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??$_M_range_insert@PAE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAE00ABUforward_iterator_tag@1@@Z	009b3630	009d8710	another instantiation (unsigned char* arguments); row 0x009D8710 now passes const unsigned char* and references the self of 0x009B3630
+add	??$_M_range_insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABUforward_iterator_tag@1@@Z	009b3630	009d8710	the STLport spelling at 0x009B3630 (its landed self), witnessed by row 0x009D8710
+add	??1MicroThreadDetails@MicroThread@@UAE@XZ	009d88d0	009d88b0	the PDB destructor spelling at 0x009D88D0 (its landed self), witnessed by the leaf relocation of row 0x009D88B0 (NF501 derive line)

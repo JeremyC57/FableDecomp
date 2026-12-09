@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009d8710   RELOCATION_MATCH PASS   CreateMicroThread
+009d88b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  009d8710 RELOCATION_MATCH MicroThread::?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z
+  009d88b0 RELOCATION_MATCH MicroThread::MicroThreadDetails::??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z

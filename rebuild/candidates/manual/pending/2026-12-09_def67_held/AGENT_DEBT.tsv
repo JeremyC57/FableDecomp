@@ -1,0 +1,7 @@
+address	debt
+0093c4e0	binder still names the made-up ?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ at 008fd010 (T3 nf295 stays); needs engine/CAIStateGroup_StealthSeekEnemy.h to derive from CAIStateGroupBase (flat-header change)
+0094feb0	binder still names the made-up ?IsStopping@DragonMethods@@QAE_NXZ at 008fd010; same class-model need
+00a44740	binder names the made-up global-namespace ?CreateMicroThread@@YIPAUMicroThreadInfo@@P6AXPAX@Z0@Z at 009d8710; keeps 009d8710 split_fixable after run mtd
+009d8630	self ?vfunc_0@CClass_009d8630@@UAEXXZ is MicroThreadInfo::MarkAsDead; staged/mtdb (ungraded, needs mtd landed)
+009d85f0	self ??_GMicroThreadInfo@@UAEPAXI@Z should be ??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z; staged/mtdb (ungraded, needs mtd landed); binding ??_7MicroThreadInfo@@6B@ 0129b928 witness 009d85f0 goes with it
+0093d720	OnReadyToAttack self UAEXXZ -> PDB MAEXXZ not started; engine/CAIStateGroup_MeleeCombatNearbyBase.h R1_DECLS branch declares it public; plan: add-only opt-in macro making it protected, defined by the four R1_DECLS includers 00902392 00902db9 0090236e 008ff9a0 in the same run

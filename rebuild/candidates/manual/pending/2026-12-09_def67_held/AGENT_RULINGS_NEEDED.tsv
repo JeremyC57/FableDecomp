@@ -1,0 +1,3 @@
+id	question	options
+RN67-1	isstop: may the self-only respell of 008fd010 land although T3 nf295 names the address?	ANSWERED by coordinator 2026-12-09: yes, line set aside and restored, not pulled
+RN67-2	mtd: may it land with vtgate2 BAD lines that HEAD already has on 009d8710 (stand-in selves at 009d8630 / 009d85f0)?	A: land mtd, then gate staged mtdb on the moved worktree. B: one four-row run; the 'new' grade of the two staged thin rows fails against the worktree source (seen: DIFFER 30v31 and a leaf WARN), the 'after' path compiles against the same-run source and may pass (not tried)

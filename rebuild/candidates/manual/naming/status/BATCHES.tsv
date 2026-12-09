@@ -324,9 +324,9 @@ T1	other	list	15	18		00463871 004ba390 004c3460 00517720 00519420 0055c4c0 00579
 T1	other	CCharString	11	123		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
 T1	other	NEngineInternal	10	25	engine/NEngineInternal.h	01436e18 01436e1c 01436e24 01436e48 01436e58 01436e74 01436e84 01436e88 01436e8c 01436ea8
 T1	other	map	10	14		004df86c 005692b0 005698a0 005bbbf3 0062ee80 006f33a0 00721640 008267c0 00a96e40 00cd3d2e
+T1	other	CAIStateGroupBase	8	15	engine/CAIStateGroupBase.h	008fcf40 008fcfa0 008fd010 0097d6f0 0097e200 0097e380 0097f870 00c3f760
 T1	other	CTCGraphicAppearance	8	12		004bd200 004bd390 004bde90 004be490 004be4e0 004c08c0 004c12d0 013b8a04
 T1	other	sort_heap	8	8		00497570 00594b8d 007590c0 0081c7d0 0086c890 009b5af0 00a81d90 00a81e80
-T1	other	CAIStateGroupBase	7	14	engine/CAIStateGroupBase.h	008fcf40 008fcfa0 0097d6f0 0097e200 0097e380 0097f870 00c3f760
 T1	other	CTCInventoryBase	7	11		005bc499 005bc65b 005bc68e 005bd273 005bd4ea 005bfa8e 005bff07
 T1	other	FindMostRecentMessage	7	13		008abed0 008d46d0 0090e090 00910cf0 0091a5b0 00934e50 00939c60
 T1	other	fill	7	7		00527c10 00819320 0085d680 0086d9d0 009d1bb0 00a6b000 00a95b00
@@ -588,7 +588,6 @@ T1	other	CMessageClearPrimitives	1	1		01239a8c
 T1	other	CMessageOnMeshReplaced	1	1		0126cb54
 T1	other	CMessageOnPickup	1	1		012554e0
 T1	other	CMiniMapDisplay	1	2	engine/CMiniMapDisplay.h	0082b7c0
-T1	other	CModeDragonStrafeBurninate	1	1		00743990
 T1	other	CModeKnockedDown	1	1		01267e78
 T1	other	CModeSitBase	1	1		008d7ca0
 T1	other	CModeSitFloor	1	1		01267bbc
@@ -1270,7 +1269,6 @@ T3	other	CEnvironmentSpellEffectInterpolator	6	7	engine/CEnvironmentSpellEffectI
 T3	other	CTCWeapon	6	9	engine/CTCWeapon.h	004d3c91 005da540 005da5a0 005da7f0 005daa00 005dad10
 T3	other	CWorld	6	7	engine/CWorld.h	0049c9b0 0049d9b0 0049dbd0 0049e7c0 004a08d0 004ae8d0
 T3	other	GFSerialiseVectorBinaryOut	6	6		0046486f 00465820 00468ee2 00469728 00475dc7 004e85dc
-T3	other	CAIStateGroupBase	5	22	engine/CAIStateGroupBase.h	008fcf90 008fcff0 008fd010 008fd0a0 008fd1b0
 T3	other	CBankFile	5	14	engine/CBankFile.h	009cbb90 009cc190 009cc1d0 009ce360 009cea70
 T3	other	CDataInputStream	5	10	engine/CDataInputStream.h	00993c10 00994c80 009950f0 00995770 009964e0
 T3	other	CQuestManager	5	6	engine/CQuestManager.h	004af280 004af6d0 004b02f0 004b0540 004b14f0
@@ -1278,6 +1276,7 @@ T3	other	CScriptBase	5	21	engine/CScriptBase.h	00cb7900 00cb7920 00cb7940 00cb7d
 T3	other	CTCInventoryAbilities	5	6	engine/CTCInventoryAbilities.h	0041c965 0041c972 0041c994 005ede7f 005edeeb
 T3	other	CTCPerceiveThing	5	7	engine/CTCPerceiveThing.h	00661600 00744830 007449b0 007449e0 00744d00
 T3	other	TransferVector	5	5		0049b8d0 006192f0 00619710 006197d0 00619890
+T3	other	CAIStateGroupBase	4	19	engine/CAIStateGroupBase.h	008fcf90 008fcff0 008fd0a0 008fd1b0
 T3	other	CAnimateThing	4	6	engine/CAnimateThing.h	0070d100 0070d8c0 0070d8e0 0070d900
 T3	other	CCharString	4	4		00403a00 00403a10 0099e500 0099f390
 T3	other	CDefinitionManager	4	5	engine/CDefinitionManager.h	009acca0 009ad2e0 009ad9e0 009ada10
@@ -1528,7 +1527,6 @@ T3	other	CModeCheering	1	1		00742590
 T3	other	CModeCook	1	1		00742630
 T3	other	CModeDragonFireBeam	1	1		0073a540
 T3	other	CModeDragonHover	1	1		00742fa0
-T3	other	CModeDragonStrafeBurninate	1	1		00743d10
 T3	other	CModeDrunk	1	1		00742ba0
 T3	other	CModeEatingAtTable	1	1		00742b20
 T3	other	CModeKnockedDown	1	1		00742a40

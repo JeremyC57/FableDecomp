@@ -1,0 +1,3 @@
+address	symbol	reason	notes
+009d8630	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	stacks on run mtd (thin row includes the new 009d8710 source)	staged/mtdb/rows; not graded
+009d85f0	??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z	stacks on run mtd	staged/mtdb/rows; not graded

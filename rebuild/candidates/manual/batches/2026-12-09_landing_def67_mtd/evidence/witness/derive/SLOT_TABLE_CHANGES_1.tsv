@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_EMicroThreadInfo@MicroThread@@MAEPAXI@Z	009d85f0	009d8710	HP26 slot witness: ??_7MicroThreadInfo@MicroThread@@6B@ slot 2 emitted by landed row 009d8710 (other_spelling; target agree_std)
+add	?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ	009d8630	009d8710	HP26 slot witness: ??_7MicroThreadDetails@MicroThread@@6B@ slot 0 emitted by landed row 009d8710 (other_spelling; target standin)
+add	??_EMicroThreadDetails@MicroThread@@UAEPAXI@Z	009d88b0	009d8710	HP26 slot witness: ??_7MicroThreadDetails@MicroThread@@6B@ slot 2 emitted by landed row 009d8710 (self; target agree_pdb)

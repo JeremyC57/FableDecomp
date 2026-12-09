@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009d8710   RELOCATION_MATCH PASS   CreateMicroThread
+009d88b0   WARN STANDIN_LEAF ??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z (catalog MicroThread::MicroThreadDetails::`scalar_deleting_destructor'; names another function)
+009d88b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  009d8710 RELOCATION_MATCH MicroThread::?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z
+  009d88b0 RELOCATION_MATCH MicroThread::MicroThreadDetails::??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z
+EXIT 0

@@ -1,0 +1,5 @@
+id	address	flag
+F-DEF67-1	009d8710,009d88b0	run mtd: vtgate2 / vtmi BAD on both new objects; same BAD lines on the HEAD 009d8710 object (slot targets 009d8630 and 009d85f0 carry stand-in selves). Cleared by staged mtdb, not by mtd
+F-DEF67-2	008fd010	run isstop: land_check rest stops on T3 nf295 by design (RN67-1); postsim not run for this run
+F-DEF67-3	009d88b0	run mtd: the thin row object carries a second strong CreateMicroThread copy (uJB precedent); before landing it is the old P-spelt copy from the worktree source, after landing the Q-spelt one
+F-DEF67-4	005b33f4	run hover8 (landed): CAnimInit ctor copy NEQ took the NF532-4 identity waiver (symeq d31c11b6c493)
