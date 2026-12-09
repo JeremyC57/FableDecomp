@@ -2155,3 +2155,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF62c run bind668 (CIntelligentPointer ctor binder ports, R-NFB11-3; T3 nf303 retired)	naming	done	landing batches/2026-12-09_landing_def62_bind668
 2026-12-09	A	NFB19 naming (PRIORITY nfb6: the SalSw wave after NFB18, slot36 first; brief BRIEF_NFB19.md)	naming	released	agent NFB19 finished: 5 runs landed (slot36 / bufdef / queue / setplay / rmbuf); stage filed in pending/2026-12-08_nfb2_salsw_wave/nfb19/; rest of the wave goes to NFB20
 2026-12-09	A	NFB20 naming (PRIORITY nfb20 then the rest of PRIORITY nfb6; brief BRIEF_NFB20.md)	naming	claimed	agent NFB20 in wt_BEH69
+2026-12-09	A	DEF62d run insn (RN62-1: request-queue vector chains onto std spellings over PKCStreamRequest / PKCRequest)	naming	done	landing batches/2026-12-09_landing_def62_insn
