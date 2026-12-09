@@ -1,0 +1,8 @@
+# retail references to 0x00C3E4C0: absolute dwords anywhere, and E8/E9 rel32 in executable sections
+.text rel32 0xe8 at 0xc5d0c3
+.text rel32 0xe9 at 0x1215211
+.text rel32 0xe9 at 0x1216171
+.text rel32 0xe9 at 0x1216201
+.text rel32 0xe9 at 0x1216301
+.text rel32 0xe9 at 0x122ae45
+.text rel32 0xe9 at 0x122ae55

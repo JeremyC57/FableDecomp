@@ -1,0 +1,8 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c3e4c0	2	dir32	??_7CCodaObjectBase@@6B@	012b5868	other_witness	no_self	vftable	split_unknown		leaf	-
+00c5d0c0	4	DISP32	??1CSalSwBuffer@@UAE@XZ	00c3e4c0	same_witness	self	func	agree_descriptive	??1CSalSwBuffer@@UAE@XZ	leaf	-
+00c5d0c0	17	DISP32	?AudioFree@@YAXPAX@Z	00c3c370	other_witness	other_spelling	func	split_unknown	_CodaFree	leaf	-
+0122ae40	1	dir32	?g_AutoTinyThunkObject_0143bf88@@3UAutoTinyThunkTarget@@A	0143bf88	missing	no_self	data	split_unknown		leaf	-
+0122ae40	6	DISP32	??1CSalSwBuffer@@UAE@XZ	00c3e4c0	other_witness	self	func	agree_descriptive	??1CSalSwBuffer@@UAE@XZ	leaf	-
+0122ae50	1	dir32	?g_AutoTinyThunkObject_0143bf68@@3UAutoTinyThunkTarget@@A	0143bf68	missing	no_self	data	split_unknown		leaf	-
+0122ae50	6	DISP32	??1CSalSwBuffer@@UAE@XZ	00c3e4c0	other_witness	self	func	agree_descriptive	??1CSalSwBuffer@@UAE@XZ	leaf	-

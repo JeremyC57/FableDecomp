@@ -42206,3 +42206,4 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?_Ucopy@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@00@Z	00c13ef0	00c14270
 ?_Ufill@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@IABQAU3@@Z	00c13ff0	00c14270
 ?_Xlen@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXXZ	00c138f0	00c14270
+??1CSalSwBuffer@@UAE@XZ	00c3e4c0	00c5d0c0

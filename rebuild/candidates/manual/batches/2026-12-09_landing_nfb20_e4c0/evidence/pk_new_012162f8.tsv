@@ -1,0 +1,10 @@
+# leaf ??0CSoftwareVoice@@QAE@XZ  source_a=yes  
+NOREAD	NOREAD	b0c3e4c0	a	pickany	5	-	n	n	??1CAudioRingBuffer@@UAE@XZ
+EQ	EQ	004038c0	b	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L405
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L406
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoftwareVoice@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSoftwareVoice@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	79	-	n	n	??1CSoftwareVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L432
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CSoftwareVoice@@UAE@XZ

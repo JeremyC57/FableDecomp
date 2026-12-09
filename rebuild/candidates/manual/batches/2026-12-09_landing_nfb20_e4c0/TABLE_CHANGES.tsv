@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??1CSalSwBuffer@@UAE@XZ	00c3e4c0	00c5d0c0	R-NFB19-2: the new self of 0x00C3E4C0, referenced by the binders 0x00C5D0C0 / 0x0122AE40 / 0x0122AE50 (derive NF501 witness; one line per (symbol, target))

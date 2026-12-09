@@ -1,0 +1,14 @@
+00c3e4c0 UNDEF not in PDB sets / bindings: ??_GCCodaObjectBase@@UAEPAXI@Z
+0122ae40 UNDEF not in PDB sets / bindings: ?g_AutoTinyThunkObject_0143bf88@@3UAutoTinyThunkTarget@@A
+0122ae50 UNDEF not in PDB sets / bindings: ?g_AutoTinyThunkObject_0143bf68@@3UAutoTinyThunkTarget@@A
+01215208 UNDEF not in PDB sets / bindings: ??_GCVtable_012b5868@@UAEPAXI@Z
+01215208 UNDEF not in PDB sets / bindings: ??_GCVtable_012b5c60@@UAEPAXI@Z
+01215208 UNDEF not in PDB sets / bindings: ?v01@CVtable_012B5C10@@UAEXXZ
+01216168 UNDEF not in PDB sets / bindings: ?v00@CTreeNodeBase_00c55130@@UAEXXZ
+01216168 UNDEF not in PDB sets / bindings: ?v00@CTreeNodeSlot_00c55130@@UAEXXZ
+012161f8 UNDEF not in PDB sets / bindings: ??1CAudioRingBuffer@@QAE@XZ
+012161f8 UNDEF not in PDB sets / bindings: ??1CSoftwareVoice@@QAE@XZ
+012161f8 UNDEF not in PDB sets / bindings: ?v00@CSoftwareVoice@@UAEXXZ
+012162f8 UNDEF not in PDB sets / bindings: ??1CCodaVoice@@UAE@XZ
+012162f8 UNDEF not in PDB sets / bindings: ??_GCSoftwareVoice@@UAEPAXI@Z
+relsym: 8 objects, 13 problems, 0 vftables unbound at the retail address

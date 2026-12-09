@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00c3e4c0   RELOCATION_MATCH PASS   SetMemberConst_00c3e4c0
+00c5d0c0   WARN RELOC_NAME: ??1CSalSwBuffer@@UAE@XZ -> 00c3e4c0 labelled '_global::SetMemberConst_00c3e4c0'
+00c5d0c0   WARN RELOC_NAME: ?AudioFree@@YAXPAX@Z -> 00c3c370 labelled 'CodaFree'
+00c5d0c0   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b8fc4::vfunc_0; generic placeholder)
+00c5d0c0   RELOCATION_MATCH PASS   vfunc_0
+0122ae40   WARN RELOC_NAME: ??1CSalSwBuffer@@UAE@XZ -> 00c3e4c0 labelled '_global::SetMemberConst_00c3e4c0'
+0122ae40   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae40@@YIXXZ (catalog _global::Static_CBase_on_0143bf88_0122ae40; address-only name)
+0122ae40   RELOCATION_MATCH PASS   Static_CBase_on_0143bf88_0122ae40
+0122ae50   WARN RELOC_NAME: ??1CSalSwBuffer@@UAE@XZ -> 00c3e4c0 labelled '_global::SetMemberConst_00c3e4c0'
+0122ae50   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae50@@YIXXZ (catalog _global::Static_CBase_on_0143bf68_0122ae50; address-only name)
+0122ae50   RELOCATION_MATCH PASS   Static_CBase_on_0143bf68_0122ae50
+01215208   RELOCATION_MATCH PASS   Unwind@01215208
+01216168   RELOCATION_MATCH PASS   Unwind@01216168
+012161f8   RELOCATION_MATCH PASS   Unwind@012161f8
+012162f8   RELOCATION_MATCH PASS   Unwind@012162f8
+
+WINS: 8
+  00c3e4c0 RELOCATION_MATCH _global::??1CSalSwBuffer@@UAE@XZ
+  00c5d0c0 RELOCATION_MATCH CVtable_012b8fc4::?VecDel@T@@QAEPAXI@Z
+  0122ae40 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae40@@YIXXZ
+  0122ae50 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae50@@YIXXZ
+  01215208 RELOCATION_MATCH _global::Unwind@01215208
+  01216168 RELOCATION_MATCH _global::Unwind@01216168
+  012161f8 RELOCATION_MATCH _global::Unwind@012161f8
+  012162f8 RELOCATION_MATCH _global::Unwind@012162f8
+EXIT 0

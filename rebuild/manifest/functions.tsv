@@ -46317,7 +46317,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3e3c0	SetMemberConst_00c3e3c0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c3e3c0.cpp
 00c3e3e0	vfunc_0	CVtable_012b5ba0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e3e0.cpp
 00c3e4b0	TailJmp__CVtable_012B8778_00c3e4b0	_global	__thiscall	void	1	CTCWeapon *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCWeapon_FrameUpdate_00c3e4b0.cpp
-00c3e4c0	SetMemberConst_00c3e4c0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c3e4c0.cpp
+00c3e4c0	~CSalSwBuffer	CSalSwBuffer	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c3e4c0.cpp
 00c3e4f0	vfunc_0	CVtable_012b5bb0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e4f0.cpp
 00c3e510	SetMemberConst_00c3e510	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c3e510.cpp
 00c3e520	CTeleportState_00c3e520	CTeleportState_00c3e520	__thiscall	undefined	1	CDataInputStream *	0	yes	accepted									

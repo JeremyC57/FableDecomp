@@ -2447,3 +2447,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A: ruling R-NFB20-2 (A agent NFB20): CSoundEventManager.h owns CSoundEventManager (struct), CSoundSystem.h owns CSoundSystem; 0x00C09380 parked as PRIORITY nfb22; add-only opt-ins to libpk CSoundEventSet / CFader / CAudioResources / CSoundEventManager approved; 0x00C1C230 / 0x00C1BED0 respells allowed in-unit.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb20_nfb20` (A rows 0x00C10B30 SetHeadroomBits + 12 binder/funclet rows; libpk/CSoundEventManager.h add-only opt-in). No B row involved.
 2026-12-09 A: agent DEF62 finished (5 runs landed; held in pending/2026-12-09_def62_held). Agent DEF63 starts (BRIEF_DEF63.md: rest of beh71, then nfb21). No B row in scope.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb20_e4c0` (A rows 0x00C3E4C0 -> SDK ??1CSalSwBuffer + 3 binders + 4 regraded unwinds). No B row involved.

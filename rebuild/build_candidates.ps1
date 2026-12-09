@@ -122306,7 +122306,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3e4c0'
-        Module = '_global'
+        Module = 'CSalSwBuffer'
         Source = '00/c3/CBase_CBase_00c3e4c0.cpp'
         TestSource = '00/c3/CBase_CBase_00c3e4c0_test.cpp'
         PassPattern = 'PASS_00c3e4c0'

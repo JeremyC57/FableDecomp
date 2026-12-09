@@ -13856,7 +13856,7 @@ address	name	length	bytes
 00c3bb40	CAudioBankTableReader::CAudioBankTableReader	11	8bc18b4c24048908c20400
 00c3c830	CCodaObjectBase::~CCodaObjectBase	7	c70168582b01c3
 00c3e3c0	_global::SetMemberConst_00c3e3c0	7	c70168582b01c3
-00c3e4c0	_global::SetMemberConst_00c3e4c0	7	c70168582b01c3
+00c3e4c0	CSalSwBuffer::~CSalSwBuffer	7	c70168582b01c3
 00c3e510	_global::SetMemberConst_00c3e510	7	c70168582b01c3
 00c3f620	CMap_UnwindDestructor	5	e96bfeffff
 00c42a60	CPlaybackEntry::CPlaybackEntry	13	8bc133c98908894804894808c3

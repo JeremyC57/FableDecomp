@@ -1,0 +1,31 @@
+# symeq (tools/cmpsym.py: raw bytes, relocated dwords masked) of the 0x00C3E4C0 object's emitted functions v retail
+## ??_GCCodaObjectBase@@UAEPAXI@Z v 00c3c840 (31 bytes): len ours 31 retail 31 relocs 2 EQ
+## ??1CCodaObjectBase@@UAE@XZ v 00c3c830 (7 bytes): len ours 7 retail 7 relocs 1 EQ
+## ??1CSalSwBuffer@@UAE@XZ v 00c3e4c0 (7 bytes): len ours 7 retail 7 relocs 1 EQ
+## objdump
+/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentNFB20/runwork/e4c0_work/lvw_new_ns/00/c3/00c3e4c0/00c3e4c0.obj:	file format coff-i386
+Disassembly of section .text:
+00000000 <??1CCodaObjectBase@@UAE@XZ>:
+       0: c7 01 00 00 00 00            	movl	$0x0, (%ecx)
+			00000002:  IMAGE_REL_I386_DIR32	??_7CCodaObjectBase@@6B@
+       6: c3                           	retl
+Disassembly of section .text:
+00000000 <??_GCCodaObjectBase@@UAEPAXI@Z>:
+       0: f6 44 24 04 01               	testb	$0x1, 0x4(%esp)
+       5: 56                           	pushl	%esi
+       6: 8b f1                        	movl	%ecx, %esi
+       8: c7 06 00 00 00 00            	movl	$0x0, (%esi)
+			0000000a:  IMAGE_REL_I386_DIR32	??_7CCodaObjectBase@@6B@
+       e: 74 09                        	je	0x19 <??_GCCodaObjectBase@@UAEPAXI@Z+0x19>
+      10: 56                           	pushl	%esi
+      11: e8 00 00 00 00               	calll	0x16 <??_GCCodaObjectBase@@UAEPAXI@Z+0x16>
+			00000012:  IMAGE_REL_I386_REL32	_CodaFree
+      16: 83 c4 04                     	addl	$0x4, %esp
+      19: 8b c6                        	movl	%esi, %eax
+      1b: 5e                           	popl	%esi
+      1c: c2 04 00                     	retl	$0x4
+Disassembly of section .text:
+00000000 <??1CSalSwBuffer@@UAE@XZ>:
+       0: c7 01 00 00 00 00            	movl	$0x0, (%ecx)
+			00000002:  IMAGE_REL_I386_DIR32	??_7CCodaObjectBase@@6B@
+       6: c3                           	retl

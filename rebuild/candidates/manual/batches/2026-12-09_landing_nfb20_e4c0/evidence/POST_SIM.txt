@@ -1,0 +1,11 @@
+# land_check post pk checks simulated on run e4c0's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00c3e4c0 leaf-line OK
+00c3e4c0 note gained NOADDR reach n ??_GCCodaObjectBase@@UAEPAXI@Z
+00c5d0c0 leaf-line OK
+0122ae40 leaf-line OK
+0122ae50 leaf-line OK
+01215208 leaf-line OK
+01216168 leaf-line OK
+012161f8 leaf-line OK
+012162f8 leaf-line OK
+holds: 0
