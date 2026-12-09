@@ -23581,7 +23581,7 @@ address	symbol	status	leaf_given
 00c35b30	_New_c35af0@8	RELOCATION_MATCH	operator_new
 00c35c30	?ForwardIfStateMask217@@YGXPAUCStateObject@@JJ@Z	RELOCATION_MATCH	ForwardIfStateMask217
 00c35c50	?DispatchNavigationUpdate_00c35c50@@YGXPAUCNavigation_00c35c50@@PAX1@Z	RELOCATION_MATCH	DispatchNavigationUpdate_00c35c50
-00c35d10	?GetCurrentEntry@CEntryTable_00c35d10@@QBEPAUCEntry_00c35d10@@XZ	MATCH	GetCurrentEntry
+00c35d10	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ	MATCH	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ
 00c35d50	?Uninitialise@@YGXPAUCMarkedBufferOwner_00c43810@@@Z	RELOCATION_MATCH	Uninitialise
 00c35ea0	?fn_00c35ea0@@YIHPAUOV@@@Z	MATCH	IsOverrideableByActionOfSamePriority
 00c35ec0	?AudioSystem_SetOutputFlags@@YGXK@Z	RELOCATION_MATCH	AudioSystem_SetOutputFlags
@@ -29699,3 +29699,7 @@ address	symbol	status	leaf_given
 00c5a5b0	?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z	RELOCATION_MATCH	?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z
 00c5b0f0	?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z	RELOCATION_MATCH	?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z
 00c5cea0	?Invalidate@CSalSwBuffer@@QAEXXZ	MATCH	?Invalidate@CSalSwBuffer@@QAEXXZ
+00c432f0	?QueueCallback@CCodaSource@@QAEXXZ	RELOCATION_MATCH	?QueueCallback@CCodaSource@@QAEXXZ
+00c43a10	?Update@CAudioObject@@QAEX_J@Z	RELOCATION_MATCH	?Update@CAudioObject@@QAEX_J@Z
+00c44320	?Advance@CCodaBufferQueue@@QAEIXZ	RELOCATION_MATCH	?Advance@CCodaBufferQueue@@QAEIXZ
+00c73050	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z

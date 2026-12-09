@@ -16,6 +16,13 @@
 //   the new or the old flags, or a virtual object, asks slot 9. The 0x200 store and its callback use the stored register.
 //   The stop test is `capacity != 0 && !IsEmpty()` with IsEmpty an inline `capacity != 0 && stats[0] == 0` (retail tests
 //   the capacity twice: `je skip ; je do ; cmp [esi+6Ch],0 ; je skip`).
+// Binder port (NFB19 queue, PRIORITY nfb6, R-NFB4-2): the calls to the queue / source definers 0x00C44320 / 0x00C35D10 / 0x00C432F0 are
+//   spelt with their GameCODA SDK 2.10 selves (CCodaBufferQueue::Advance / GetPlayBuffer on engine/CCodaBufferQueue.h, CCodaSource::QueueCallback
+//   on engine/CCodaSource.h), through a cast of the stand-in queue / sound (the same objects: queue = source +0x54). The self and every
+//   other callee keep their landed stand-in spellings until their own cut lands.
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODABUFFERQUEUE_GETPLAYBUFFER
+#include "engine/CCodaSource.h"
 class CSoundBuffer;
 class CAudioObject;
 
@@ -68,7 +75,6 @@ public:
     bool IsVirtual() const { return (m_flags >> 9) & 1; }
     void SetState(unsigned long state);             // 0x00C43570
     void FlushQueue();                              // 0x00C437C0
-    void ReportQueueInfo();                         // 0x00C432F0
     void Update(__int64 time);
 };
 
@@ -96,7 +102,7 @@ void CAudioObject::Update(__int64 time)
         }
         if (flags == 0 && m_queue.m_capacity != 0 && !m_queue.IsEmpty()) {
             FlushQueue();
-            ReportQueueInfo();
+            reinterpret_cast<CCodaSource*>(this)->QueueCallback();
         }
     }
     m_dirtyFlags = 0;

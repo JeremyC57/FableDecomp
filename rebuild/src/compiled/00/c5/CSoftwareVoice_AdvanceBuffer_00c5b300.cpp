@@ -14,12 +14,18 @@
 //   stand-in CircularQueue (DequeueNext 0x00C44320, GetCurrentEntry 0x00C35D10) and the buffer the stand-in CSoundBuffer (GetDesc
 //   0x00C3C4A0). These declarations are copied unchanged from the landed row 0x00C5B300 (CSoftwareVoice_AdvanceBuffer_00c5b300.cpp);
 //   they respell to the SDK spellings (CCodaSource / CCodaBufferQueue / CSalBuffer) with the wave (CLOSURE.tsv).
+// Binder port (NFB19 queue, PRIORITY nfb6, R-NFB4-2): the calls to the queue / source definers 0x00C44320 / 0x00C35D10 / 0x00C432F0 are
+//   spelt with their GameCODA SDK 2.10 selves (CCodaBufferQueue::Advance / GetPlayBuffer on engine/CCodaBufferQueue.h, CCodaSource::QueueCallback
+//   on engine/CCodaSource.h), through a cast of the stand-in queue / sound (the same objects: queue = source +0x54). The self and every
+//   other callee keep their landed stand-in spellings until their own cut lands.
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSW3D_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CCODABUFFERQUEUE_GETPLAYBUFFER
 #include "engine/CSalSwBaseVoice.h"
+#include "engine/CCodaSource.h"                     // binder port: CCodaSource::QueueCallback / CCodaBufferQueue (engine/CCodaBufferQueue.h)
 
 class CSoundBuffer;
 struct SBufferDesc {
@@ -45,8 +51,6 @@ public:
     CSoundBuffer*     m_lastItem;                       // +0x14
     unsigned long     m_stats[3];                       // +0x18
     bool IsEmpty() const { return m_capacity != 0 && m_stats[0] == 0; }
-    unsigned long DequeueNext();                        // 0x00C44320
-    CSoundBuffer* GetCurrentEntry() const;              // 0x00C35D10
 };
 class CAudioObject {                                    // landed stand-in of CCodaSource
 public:
@@ -56,7 +60,6 @@ public:
     CircularQueue  m_queue;                             // +0x54
     CSoundBuffer*  m_pBuffer;                           // +0x78
     bool IsLooping() const { return (m_flags >> 8) & 1; }
-    void ReportQueueInfo();                             // 0x00C432F0
 };
 
 void CSalSwBaseVoice::SetNextPlayBuffer(CCodaSource* pSource)
@@ -81,11 +84,11 @@ void CSalSwBaseVoice::SetNextPlayBuffer(CCodaSource* pSource)
         SetPlayBuffer(*reinterpret_cast<const CSalBuffer*>(entry), (sound->m_flags >> 8) & 1);
         return;
     }
-    queue.DequeueNext();
-    sound->ReportQueueInfo();
+    reinterpret_cast<CCodaBufferQueue&>(queue).Advance();
+    reinterpret_cast<CCodaSource*>(sound)->QueueCallback();
     if (!queue.IsEmpty() && queue.m_items[queue.m_tail] != 0 && (queue.m_tail != 0 || sound->IsLooping())) {
         m_rtBufferPlay = queue.m_times[queue.m_tail];
-        SetPlayBuffer(*reinterpret_cast<const CSalBuffer*>(queue.GetCurrentEntry()), (sound->m_flags >> 8) & 1);
+        SetPlayBuffer(*reinterpret_cast<CCodaBufferQueue&>(queue).GetPlayBuffer(), (sound->m_flags >> 8) & 1);
         return;
     }
     m_PlayBuffer.Release();

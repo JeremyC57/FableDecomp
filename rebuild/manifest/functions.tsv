@@ -45861,7 +45861,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c35c50	DispatchNavigationUpdate_00c35c50	_global	__thiscall	void	1	CEngineLandscapePatch *	1	yes	accepted									
 00c35ca0	CODA_IsSourcePlaying	_global	__thiscall	bool	1	CEngine *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CEngine_Is3DSceneRenderingEnabled_00c35ca0.cpp
 00c35cc0	CODA_GetSourcePosition	_global	__thiscall	CCharString *	1	CAIBrain *	1	yes	accepted									
-00c35d10	GetCurrentEntry	CEntryTable_00c35d10	__thiscall	ulong	1	CResource *	1	yes	accepted									
+00c35d10	GetPlayBuffer	CCodaBufferQueue	__thiscall	ulong	1	CResource *	1	yes	accepted									
 00c35d50	Uninitialise	_global	__thiscall	void	1	CRenderTarget *	1	yes	accepted									
 00c35dd0	CDrawAutoPickups_ShouldRender	_global	unknown	undefined	0		0	yes	accepted									
 00c35e30	CODA_SourceSetPlayCursor	_global	unknown	undefined	0		0	yes	accepted									
@@ -46484,7 +46484,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c430e0	SetEightFloatParams	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
 00c431a0	SetVectorParam	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
 00c43230	SetFourFloatParams	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
-00c432f0	ReportMark	CMarkedBufferOwner_00c43810	__thiscall	void	1	CGuiWindow *	1	yes	accepted									
+00c432f0	QueueCallback	CCodaSource	__thiscall	void	1	CGuiWindow *	1	yes	accepted									
 00c43330	SetStateCallback	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
 00c43350	SetUnprovenPairE4	CAudioObject	unknown	undefined	0		0			discovered	gapscan							
 00c43370	StopVoice	CAudioObject	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c43370.cpp
@@ -46518,7 +46518,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c442c0	GetItem	CircularQueue	__thiscall	CANavQuadTreeNode * *	2	CSmallVector<CANavQuadTreeNode_const*,8> *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CSmallVectorCANavQuadTreeNode_CSmallVectorNavNodeindexb_00c442c0.cpp
 00c442d0	GetTime	CircularQueue	__thiscall	CEditMap *	2	CEditWorldMap *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CEditWorldMap_GetEditMap_00c442d0.cpp
 00c442f0	GetMark	CMarkedBuffer_00c44550	__thiscall	C3DVector	1	CTCPhysicsRigidBody *	1	yes	accepted									
-00c44320	DequeueNext	CircularQueue	unknown	undefined	0		0	yes	accepted									
+00c44320	Advance	CCodaBufferQueue	unknown	undefined	0		0	yes	accepted									
 00c44360	Allocate	CEventDataBuffer	unknown	undefined	0		0	yes	accepted									
 00c443d0	ClearMarkedItems	CMarkedItemTable_00c443d0	unknown	undefined	0		0	yes	accepted									
 00c44430	GetItemAtIndex	CircularQueue	unknown	undefined	0		0	yes	accepted									

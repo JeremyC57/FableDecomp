@@ -1,0 +1,6 @@
+00c44320 text(insn+reloc kinds)=same bytes=same symbols: > ?Advance@CCodaBufferQueue@@QAEIXZ < ?DequeueNext@CircularQueue@@QAEKXZ 
+00c35d10 text(insn+reloc kinds)=DIFF bytes=DIFF symbols: < ?GetCurrentEntry@CEntryTable_00c35d10@@QBEPAUCEntry_00c35d10@@XZ > ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ > ?GetSize@CCodaBufferQueue@@QBEIXZ > ?IsCreated@CCodaBufferQueue@@QBE_NXZ 
+00c432f0 text(insn+reloc kinds)=same bytes=same symbols: < ?ReportQueueInfo@CAudioObject@@QAEXXZ > ?QueueCallback@CCodaSource@@QAEXXZ 
+00c5b300 text(insn+reloc kinds)=same bytes=same symbols: < ?DequeueNext@CircularQueue@@QAEKXZ < ?GetCurrentEntry@CircularQueue@@QBEPAVCSoundBuffer@@XZ > ?Advance@CCodaBufferQueue@@QAEIXZ > ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ > ?QueueCallback@CCodaSource@@QAEXXZ < ?ReportQueueInfo@CAudioObject@@QAEXXZ 
+00c73050 text(insn+reloc kinds)=same bytes=same symbols: > ?Advance@CCodaBufferQueue@@QAEIXZ < ?DequeueNext@CircularQueue@@QAEKXZ > ?QueueCallback@CCodaSource@@QAEXXZ < ?ReportQueueInfo@CAudioObject@@QAEXXZ 
+00c43a10 text(insn+reloc kinds)=same bytes=same symbols: < ?ReportQueueInfo@CAudioObject@@QAEXXZ > ?QueueCallback@CCodaSource@@QAEXXZ 

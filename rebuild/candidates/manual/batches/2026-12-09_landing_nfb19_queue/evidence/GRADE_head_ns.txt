@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00c44320   RELOCATION_MATCH PASS   DequeueNext
+00c35d10   MATCH            PASS   GetCurrentEntry
+00c432f0   RELOCATION_MATCH PASS   ReportQueueInfo
+00c5b300   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5b300   RELOCATION_MATCH PASS   SetNextPlayBuffer
+00c73050   RELOCATION_MATCH PASS   UpdateStream
+00c43a10   RELOCATION_MATCH PASS   Update
+
+WINS: 6
+  00c44320 RELOCATION_MATCH CircularQueue::?DequeueNext@CircularQueue@@QAEKXZ
+  00c35d10 MATCH CEntryTable_00c35d10::GetCurrentEntry
+  00c432f0 RELOCATION_MATCH CAudioObject::?ReportQueueInfo@CAudioObject@@QAEXXZ
+  00c5b300 RELOCATION_MATCH CSalSwBaseVoice::?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z
+  00c73050 RELOCATION_MATCH CAudioSource::?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
+  00c43a10 RELOCATION_MATCH CAudioObject::?Update@CAudioObject@@QAEX_J@Z
+EXIT 0

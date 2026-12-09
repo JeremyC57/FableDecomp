@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00c35d10   MATCH            PASS   GetPlayBuffer
+00c432f0   RELOCATION_MATCH PASS   QueueCallback
+00c43a10   RELOCATION_MATCH PASS   Update
+00c44320   RELOCATION_MATCH PASS   Advance
+00c5b300   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5b300   RELOCATION_MATCH PASS   SetNextPlayBuffer
+00c73050   RELOCATION_MATCH PASS   UpdateStream
+
+WINS: 6
+  00c35d10 MATCH CCodaBufferQueue::?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ
+  00c432f0 RELOCATION_MATCH CCodaSource::?QueueCallback@CCodaSource@@QAEXXZ
+  00c43a10 RELOCATION_MATCH CAudioObject::?Update@CAudioObject@@QAEX_J@Z
+  00c44320 RELOCATION_MATCH CCodaBufferQueue::?Advance@CCodaBufferQueue@@QAEIXZ
+  00c5b300 RELOCATION_MATCH CSalSwBaseVoice::?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z
+  00c73050 RELOCATION_MATCH CAudioSource::?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z

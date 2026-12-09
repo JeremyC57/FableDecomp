@@ -203658,7 +203658,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c432f0'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_ReportQueueInfo_00c432f0.cpp'
         TestSource = '00/c4/CAudioObject_ReportQueueInfo_00c432f0_test.cpp'
         PassPattern = '00c432f0_TEST PASS'
@@ -209393,7 +209393,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c35d10'
-        Module = 'CEntryTable_00c35d10'
+        Module = 'CCodaBufferQueue'
         Source = '00/c3/CEntryTable00c35d10_GetCurrentEntry_00c35d10.cpp'
         TestSource = '00/c3/CEntryTable00c35d10_GetCurrentEntry_00c35d10_test.cpp'
         PassPattern = '00c35d10_TEST PASS'
@@ -306784,7 +306784,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c44320'
-        Module = 'CircularQueue'
+        Module = 'CCodaBufferQueue'
         Source = '00/c4/CircularQueue_DequeueNext_00c44320.cpp'
         TestSource = '00/c4/CircularQueue_DequeueNext_00c44320_test.cpp'
         PassPattern = '00c44320_TEST PASS'

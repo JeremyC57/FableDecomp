@@ -1,0 +1,7 @@
+# symeq: ??_G / ??_E / ??1 symbols in new v HEAD objects; gates.sh GAINED: 00c35d10 ?GetSize@CCodaBufferQueue@@QBEIXZ / ?IsCreated@CCodaBufferQueue@@QBE_NXZ (NOADDR pick-any COMDATs of the header inlines the definition uses; no retail table address, not bound)
+00c44320 new:  head: 
+00c35d10 new:  head: 
+00c432f0 new:  head: 
+00c5b300 new:  head: 
+00c73050 new:  head: 
+00c43a10 new:  head: 

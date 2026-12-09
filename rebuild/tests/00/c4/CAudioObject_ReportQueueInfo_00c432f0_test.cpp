@@ -1,5 +1,10 @@
-// Behaviour test for 0x00C432F0 CAudioObject::ReportQueueInfo (NF217, 2026-11-21, q12379): links the row object; the queue's GetInfo
-//   0x00C442F0 is stubbed (fills five words), the callback records its arguments. No callback set: nothing is called.
+// Pass: 00c432f0_TEST PASS
+// Behaviour test for 0x00C432F0 CCodaSource::QueueCallback (was CAudioObject::ReportQueueInfo, NF217; respelt NFB19 queue): links the row
+//   object; the queue's GetInfo 0x00C442F0 (landed stand-in spelling) is stubbed (fills five words), the callback records its arguments. The
+//   source is the landed CAudioObject layout (callback +0xD4, data +0xD8, queue +0x54) viewed as engine/CCodaSource.h; QueueCallback is a
+//   qualified non-virtual call. No callback set: nothing is called.
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CCodaSource.h"
 #include <cstdio>
 #include <cstring>
 struct SQueueInfo {                                 // 20 bytes, filled by CircularQueue::GetInfo 0x00C442F0
@@ -38,7 +43,6 @@ public:
     unsigned char  m_pad78[0xd4 - 0x78];
     TQueueCallback m_pfnQueueCallback;              // +0xd4
     void*          m_pQueueContext;                 // +0xd8
-    void ReportQueueInfo();
 };
 
 static int g_infoCalls = 0;
@@ -59,10 +63,10 @@ int main()
     std::memset(&o, 0, sizeof(o));
     int context = 0;
     o.m_queue.m_capacity = 8; o.m_queue.m_tail = 3; o.m_pQueueContext = &context;
-    o.ReportQueueInfo();
+    reinterpret_cast<CCodaSource*>(&o)->QueueCallback();
     if (g_calls != 0 || g_infoCalls != 0) { std::printf("00c432f0_TEST FAIL\n"); return 1; }
     o.m_pfnQueueCallback = OnQueue;
-    o.ReportQueueInfo();
+    reinterpret_cast<CCodaSource*>(&o)->QueueCallback();
     if (g_calls != 1 || g_infoCalls != 1 || g_object != &o || g_context != &context || g_info.m_capacity != 8 || g_info.m_tail != 3) {
         std::printf("00c432f0_TEST FAIL\n"); return 1;
     }

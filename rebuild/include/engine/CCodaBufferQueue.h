@@ -10,7 +10,14 @@ public:
  bool IsReady() const { return m_ppBuffer[m_nPlay] != 0; }
  CREFTIME GetPlayTime() const { return m_pPlayTime[m_nPlay]; }
 #ifndef FABLE_RETAIL_CCODASOURCE_EAX
+#ifdef FABLE_RETAIL_CCODABUFFERQUEUE_GETPLAYBUFFER
+ // Retail opt-in (NFB19 queue, row 0x00C35D10): retail has an out-of-line copy of the SDK 2.10 inline (CODAApi.lib Release CodaSource.obj
+ // COMDAT ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ, 19 bytes, byte-identical), called by CSalSwBaseVoice::SetNextPlayBuffer
+ // (0x00C5B40A). The row defines it with the inline's body; its includers call it out of line.
+ CSalBuffer* GetPlayBuffer() const;
+#else
  CSalBuffer* GetPlayBuffer() const { return IsCreated() ? m_ppBuffer[m_nPlay] : 0; }
+#endif
 #endif
 #endif
 #ifdef FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31

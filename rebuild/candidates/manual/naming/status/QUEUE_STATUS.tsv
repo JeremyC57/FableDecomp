@@ -9703,7 +9703,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12011	land1120nf164	0121e030	?RegisteredActionEvents@CCreatureActionBase@@0V?$map@...	open	_$E1
 12013	land1120nf165	00c54f30	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	open	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z
 12014	land1120nf165	00c54ea0	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	open	?ApplyVolume@CAudioSource@@ || ?ApplyVolume@CAudioSource@@QAEXPAX@Z
-12015	land1120nf165	00c5cf20	?Remove@CSalSwBuffer@@QAEXI@Z	open	?CommitRead@CAudioRingBuffer@@ || ?CommitRead@CAudioRingBuffer@@QAEXK@Z
+12015	land1120nf165	00c5cf20	?Remove@CSalSwBuffer@@QAEXI@Z	closed	
 12016	land1120nf165	00c68f90	?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z	open	?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
 12017	land1120nf165	00c51eb0	?SetEAX4FXSlot@CCodaEAX@@AAEHIIPAXIPAUEAXSOURCE_tag@@@Z	open	?SetFXSlotProperty@CEAXManager@@QAEJKKPAXKPAUCEAXVoice@@@Z
 12018	land1120nf165	00c51a20	?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z	partial	?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z || ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z

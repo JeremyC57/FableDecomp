@@ -1,0 +1,2 @@
+address	from	to	why
+00c35d10	split_unknown	agree_descriptive	self respelt from the address-named stand-in to the GameCODA SDK 2.10 spelling (DESCRIPTIVE_NAMES.tsv one-source:gamecoda-sdk line); its second (binding) spelling ?GetCurrentEntry@CircularQueue@@... is deleted; relabel.tsv

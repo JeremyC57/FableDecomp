@@ -29,6 +29,13 @@
 //   descriptive and follow the landed CAudioSource / CAudioContext rows (catalogue label: Audio_PlaySourceAndProcessQueue, autoname-t5).
 // Layout: no shared header for CAudioSource / CAudioObject / CircularQueue / CAudioContext; local models as every landed CAudioSource row.
 // Shape: `(unsigned char)(m_requests >> 7) & 1` is retail's `shr eax,7 ; test al,1` (0x00C730C1; without the cast DIFFER(669v672)).
+// Binder port (NFB19 queue, PRIORITY nfb6, R-NFB4-2): the calls to the queue / source definers 0x00C44320 / 0x00C35D10 / 0x00C432F0 are
+//   spelt with their GameCODA SDK 2.10 selves (CCodaBufferQueue::Advance / GetPlayBuffer on engine/CCodaBufferQueue.h, CCodaSource::QueueCallback
+//   on engine/CCodaSource.h), through a cast of the stand-in queue / sound (the same objects: queue = source +0x54). The self and every
+//   other callee keep their landed stand-in spellings until their own cut lands.
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODABUFFERQUEUE_GETPLAYBUFFER
+#include "engine/CCodaSource.h"
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
 typedef void (__cdecl* PFN_alSourcePlay)(unsigned long source);
 typedef void (__cdecl* PFN_alGetSourcei)(unsigned long source, long param, long* value);
@@ -79,7 +86,6 @@ public:
     CSoundBuffer*     m_lastItem;                       // +0x14
     unsigned long     m_stats[3];                       // +0x18
     bool IsEmpty() const { return m_capacity != 0 && m_stats[0] == 0; }
-    unsigned long DequeueNext();                        // 0x00C44320
 };
 class CAudioObject {
 public:
@@ -88,7 +94,6 @@ public:
     unsigned char  _pad14[0x54 - 0x14];
     CircularQueue  m_queue;                             // +0x54
     bool IsLooping() const { return (m_flags >> 8) & 1; }
-    void ReportQueueInfo();                             // 0x00C432F0
 };
 
 class CAudioSource {
@@ -139,8 +144,8 @@ long CAudioSource::UpdateStream(CAudioObject* sound, __int64 now)
                 --m_queued;
                 unsigned long buffer;
                 g_AudioContext.SourceUnqueueBuffers(SourceId, 1, &buffer);
-                queue->DequeueNext();
-                sound->ReportQueueInfo();
+                reinterpret_cast<CCodaBufferQueue*>(queue)->Advance();
+                reinterpret_cast<CCodaSource*>(sound)->QueueCallback();
             }
             if (queue->IsEmpty() || queue->m_items[queue->m_tail] == 0 || (queue->m_tail == 0 && !sound->IsLooping())) {
                 m_current = 0;

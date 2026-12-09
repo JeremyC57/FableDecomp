@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?DequeueNext@CircularQueue@@QAEKXZ	00c44320	00c5b300	the old self spelling of 00c44320; after the run no object emits it (its callers 00c5b300 / 00c73050 are binder ports of the run)
+delete	?GetCurrentEntry@CircularQueue@@QBEPAVCSoundBuffer@@XZ	00c35d10	00c5b300	a second (stand-in) spelling of 00c35d10 next to its self ?GetCurrentEntry@CEntryTable_00c35d10@@...; its only emitter 00c5b300 is a binder port of the run
+delete	?ReportQueueInfo@CAudioObject@@QAEXXZ	00c432f0	00c43a10	the old self spelling of 00c432f0; after the run no object emits it (its callers 00c43a10 / 00c5b300 / 00c73050 are binder ports of the run)
+add	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ	00c35d10	00c5b300	the respelt binding: the new self spelling, witnessed by binder port 00c5b300 of this run (land_check witness derive, NF501: leaf relocation of a landed row); replaces the deleted old line
+add	?QueueCallback@CCodaSource@@QAEXXZ	00c432f0	00c43a10	the respelt binding: the new self spelling, witnessed by binder port 00c43a10 of this run (land_check witness derive, NF501: leaf relocation of a landed row); replaces the deleted old line
+add	?Advance@CCodaBufferQueue@@QAEIXZ	00c44320	00c5b300	the respelt binding: the new self spelling, witnessed by binder port 00c5b300 of this run (land_check witness derive, NF501: leaf relocation of a landed row); replaces the deleted old line
