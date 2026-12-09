@@ -2135,3 +2135,6 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB18 naming (PRIORITY nfb6: the SalSw wave, R-NFB4-1..4, 0x00C5ACB0, g_OpenAL family; brief BRIEF_NFB18.md)	naming	claimed	agent NFB18 in wt_BEH69
 2026-12-09	A	NFB17 naming (PRIORITY nfb17: longfind2 binders, 0x00C09380, 0x004AC8A0 / 0x00519F50; brief BRIEF_NFB17.md)	naming	claimed	agent NFB17 in wt_T1B2
 2026-12-09	A	NFB17a run longfind2 (NFB17: 6 long-key find binders onto the STLport member-template finds; 4 table respells)	naming	done	agent NFB17 handed back run longfind2; coordinator lands it
+2026-12-09	A	NFB17 naming (PRIORITY nfb17: longfind2 binders, 0x00C09380, 0x004AC8A0 / 0x00519F50; brief BRIEF_NFB17.md)	naming	released	superseded by the next line (same agent, same scope; the old item text named a row that run setdtor lands)
+2026-12-09	A	NFB17 naming (PRIORITY nfb17: longfind binders, ~CSoundSystem / ~CSoundEventManager, the set<long> dtor copies; brief BRIEF_NFB17.md)	naming	claimed	agent NFB17 in wt_T1B2
+2026-12-09	A	NFB17b run setdtor (NFB17: 0x004AC8A0 self to the FableWin set<long> destructor)	naming	done	agent NFB17 handed back run setdtor; coordinator lands it
