@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00eea430   WARN SHARED_HEADER_AVAILABLE CExpression_WaitScript (engine/CExpression_WaitScript.h)
+00eea430   HEADER_POLICY    -      CExpression_WaitScript
+00eea450   WARN SHARED_HEADER_AVAILABLE CExpression_WaitScript (engine/CExpression_WaitScript.h)
+00eea450   HEADER_POLICY    -      Init
+00eea680   WARN SHARED_HEADER_AVAILABLE CExpression_WaitScript (engine/CExpression_WaitScript.h)
+00eea680   HEADER_POLICY    -      RegisterMain
+00eea710   WARN SHARED_HEADER_AVAILABLE CExpression_WaitScript (engine/CExpression_WaitScript.h)
+00eea710   HEADER_POLICY    -      SuspendableProcess
+00eea720   WARN SHARED_HEADER_AVAILABLE CExpression_WaitScript (engine/CExpression_WaitScript.h)
+00eea720   HEADER_POLICY    -      `scalar deleting destructor'
+00eea740   WARN SHARED_HEADER_AVAILABLE CExpression_WaitScript (engine/CExpression_WaitScript.h)
+00eea740   HEADER_POLICY    -      Alloc
+00eea770   WARN SHARED_HEADER_AVAILABLE CExpression_WaitScript (engine/CExpression_WaitScript.h)
+00eea770   HEADER_POLICY    -      `scalar deleting destructor'
+
+WINS: 0
+EXIT 0

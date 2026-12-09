@@ -1,0 +1,27 @@
+00eea430 after: ??_7CExpression_WaitScript@NScript@@6B@ retail vftable not found
+00eea430 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eea430 after: GATE2 BAD
+00eea430 head: ??_7CExpression_WaitScript@NScript@@6B@ retail vftable not found
+00eea430 head: GATE2 BAD
+00eea450 after: GATE2 OK
+00eea450 head: GATE2 OK
+00eea680 after: ??_7?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@6B@ retail vftable not found
+00eea680 after: GATE2 BAD
+00eea680 head: ??_7?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@6B@ retail vftable not found
+00eea680 head: GATE2 BAD
+00eea710 after: GATE2 OK
+00eea710 head: GATE2 OK
+00eea720 after: ??_7?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@6B@ retail vftable not found
+00eea720 after: GATE2 BAD
+00eea720 head: ??_7?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@6B@ retail vftable not found
+00eea720 head: GATE2 BAD
+00eea740 after: ??_7CExpression_WaitScript@NScript@@6B@ retail vftable not found
+00eea740 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eea740 after: GATE2 BAD
+00eea740 head: ??_7CExpression_WaitScript@NScript@@6B@ retail vftable not found
+00eea740 head: GATE2 BAD
+00eea770 after: ??_7CExpression_WaitScript@NScript@@6B@ retail vftable not found
+00eea770 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eea770 after: GATE2 BAD
+00eea770 head: ??_7CExpression_WaitScript@NScript@@6B@ retail vftable not found
+00eea770 head: GATE2 BAD

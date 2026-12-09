@@ -1,0 +1,7 @@
+00eea430	??0CExpression_WaitScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eea450	?Init@CExpression_WaitScript@NScript@@UAEXXZ
+00eea680	?RegisterMain@CExpression_WaitScript@NScript@@UAEXXZ
+00eea710	?SuspendableProcess@?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEXXZ
+00eea720	??_G?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEPAXI@Z
+00eea740	?Alloc@CExpression_WaitScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eea770	??_GCExpression_WaitScript@NScript@@UAEPAXI@Z

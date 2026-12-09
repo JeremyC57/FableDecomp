@@ -29729,3 +29729,9 @@ address	symbol	status	leaf_given
 00eea3c0	??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z
 00eea410	??_GCExpression_FollowScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_FollowScript@NScript@@UAEPAXI@Z
 00c135b0	??_GCAudioResources@@QAEPAXI@Z	RELOCATION_MATCH	??_GCAudioResources@@QAEPAXI@Z
+00eea430	??0CExpression_WaitScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_WaitScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eea450	?Init@CExpression_WaitScript@NScript@@UAEXXZ	MATCH	?Init@CExpression_WaitScript@NScript@@UAEXXZ
+00eea680	?RegisterMain@CExpression_WaitScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CExpression_WaitScript@NScript@@UAEXXZ
+00eea710	?SuspendableProcess@?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEXXZ
+00eea720	??_G?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEPAXI@Z
+00eea770	??_GCExpression_WaitScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_WaitScript@NScript@@UAEPAXI@Z

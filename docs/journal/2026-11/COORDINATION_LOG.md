@@ -2453,3 +2453,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A: ruling R-NFB21-1 (A agent NFB21): ~CSoundEventSet 0x00C22520 is QAE / non-polymorphic (retail bodies); add-only default-off FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE body in libpk/CSoundEventSet.h with the 0x012B3EC8 list as a member at +0 (opaque only as fallback); the default branch modelling it as a base is debt.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_follow` (A rows: CExpression_FollowScript family, 7; new header engine/CExpression_FollowScript.h). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb21_ares` (A rows: CAudioResources respells + binders, 9; libpk/CAudioResources.h add-only opt-ins). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_wait` (A rows: CExpression_WaitScript family, 7; new header engine/CExpression_WaitScript.h). No B row involved.

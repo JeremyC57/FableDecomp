@@ -1,0 +1,6 @@
+# leaf ?Alloc@CExpression_WaitScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00cdd2f0	c	pickany	27	27	n	n	??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CLevelScriptNoMasterBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CExpression_WaitScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00cdd310	c	pickany	30	30	n	n	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCExpression_WaitScript@NScript@@UAEPAXI@Z
