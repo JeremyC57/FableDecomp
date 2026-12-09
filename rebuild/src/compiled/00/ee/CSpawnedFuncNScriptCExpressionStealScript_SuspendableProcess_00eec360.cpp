@@ -8,6 +8,9 @@
 //   Was a stand-in (old file CSpawnedFuncNScriptCQRansomVictimChiefsHouseScript_SuspendableProcess_00eec360.cpp, Leaf SuspendableProcess).
 // Shape: engine/CSpawnedFunc.h's in-class slot 4 body, emitted out of line by an explicit instantiation of the member; T is
 //   complete with single inheritance, so Func is the 4-byte member pointer (`mov ecx,PClass ; call Func`).
+// Port (agent DEF63, run steal; PRIORITY beh71 nb1, the BEH70 run scripts form): the row-local NScript::CExpression_StealScript -> the shared
+//   engine/CExpression_StealScript.h, add-only opt-in FABLE_RETAIL_CEXPRESSION_STEALSCRIPT_NOMASTERBASE (base CLevelScriptNoMasterBase, the first
+//   LF_BCLASS in Ego_r.pdb and FableWin.pdb; the constructor in the class). Same bytes.
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT
@@ -15,8 +18,7 @@
 #include "engine/CScriptThing.h"
 #include "engine/CScriptBase.h"
 #include "engine/CSpawnedFunc.h"
-namespace NScript {
-class CExpression_StealScript : public CScriptBase { };
-}
+#define FABLE_RETAIL_CEXPRESSION_STEALSCRIPT_NOMASTERBASE
+#include "engine/CExpression_StealScript.h"
 
 template void CSpawnedFunc<NScript::CExpression_StealScript>::SuspendableProcess();

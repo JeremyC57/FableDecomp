@@ -8,6 +8,9 @@
 //   Was a free __fastcall stand-in (catalog CVtable_012f5714::`scalar deleting destructor').
 // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
 //   wave 29 CSpawnedFunc1 precedent 0x00CE6C10). The implicit ~CSpawnedFunc is expanded into it, the implicit ~CSpawnedFuncBase called out of line.
+// Port (agent DEF63, run steal; PRIORITY beh71 nb1, the BEH70 run scripts form): the row-local NScript::CExpression_StealScript -> the shared
+//   engine/CExpression_StealScript.h, add-only opt-in FABLE_RETAIL_CEXPRESSION_STEALSCRIPT_NOMASTERBASE (base CLevelScriptNoMasterBase, the first
+//   LF_BCLASS in Ego_r.pdb and FableWin.pdb; the constructor in the class). Same bytes.
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT
@@ -15,9 +18,8 @@
 #include "engine/CScriptThing.h"
 #include "engine/CScriptBase.h"
 #include "engine/CSpawnedFunc.h"
-namespace NScript {
-class CExpression_StealScript : public CScriptBase { };
-}
+#define FABLE_RETAIL_CEXPRESSION_STEALSCRIPT_NOMASTERBASE
+#include "engine/CExpression_StealScript.h"
 
 CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CExpression_StealScript* pclass, void (NScript::CExpression_StealScript::*func)())
 {

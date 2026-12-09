@@ -1,0 +1,11 @@
+# ppid: the 2 landed sources / tests that (transitively) include engine/CExpression_StealScript.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/ee/NScriptCExpressionStealScript_Alloc_00eec390.cpp
+same rebuild/src/compiled/00/ee/NScriptCExpressionStealScript_Main_00eebdf0.cpp
+control same 00eebdc0.cpp
+control DIFF 00eebde0.cpp
+control DIFF 00eebdf0.cpp
+control DIFF 00eec2d0.cpp
+control DIFF 00eec360.cpp
+control DIFF 00eec370.cpp
+control DIFF 00eec390.cpp
+control same 00eec3c0.cpp

@@ -1,0 +1,41 @@
+00eebdc0 after: ??_7CExpression_StealScript@NScript@@6B@ retail vftable not found
+00eebdc0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eebdc0 after: GATE2 BAD
+00eebde0 after: GATE2 OK
+00eebdf0 after: ??_7CIsThingConscious@NScript@@6B@ retail vftable not found
+00eebdf0 after: ??_7CPredicateBase@NScript@@6B@ retail vftable not found
+00eebdf0 after: 00eebdf0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+00eebdf0 after:   0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00eebdf0 after: 00eebdf0.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 OK notes 0
+00eebdf0 after:   0 OK 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00eebdf0 after: GATE2 BAD
+00eec2d0 after: ??_7?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@6B@ retail vftable not found
+00eec2d0 after: GATE2 BAD
+00eec360 after: GATE2 OK
+00eec370 after: ??_7?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@6B@ retail vftable not found
+00eec370 after: GATE2 BAD
+00eec390 after: ??_7CExpression_StealScript@NScript@@6B@ retail vftable not found
+00eec390 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eec390 after: GATE2 BAD
+00eec3c0 after: ??_7CExpression_StealScript@NScript@@6B@ retail vftable not found
+00eec3c0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eec3c0 after: GATE2 BAD
+00eebdc0 head: ??_7CExpression_StealScript@NScript@@6B@ retail vftable not found
+00eebdc0 head: GATE2 BAD
+00eebde0 head: GATE2 OK
+00eebdf0 head: ??_7CIsThingConscious@NScript@@6B@ retail vftable not found
+00eebdf0 head: ??_7CPredicateBase@NScript@@6B@ retail vftable not found
+00eebdf0 head: 00eebdf0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+00eebdf0 head:   0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00eebdf0 head: 00eebdf0.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 OK notes 0
+00eebdf0 head:   0 OK 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00eebdf0 head: GATE2 BAD
+00eec2d0 head: ??_7?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@6B@ retail vftable not found
+00eec2d0 head: GATE2 BAD
+00eec360 head: GATE2 OK
+00eec370 head: ??_7?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@6B@ retail vftable not found
+00eec370 head: GATE2 BAD
+00eec390 head: ??_7CExpression_StealScript@NScript@@6B@ retail vftable not found
+00eec390 head: GATE2 BAD
+00eec3c0 head: ??_7CExpression_StealScript@NScript@@6B@ retail vftable not found
+00eec3c0 head: GATE2 BAD

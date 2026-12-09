@@ -1,0 +1,7 @@
+00eebdc0	??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eebde0	?Init@CExpression_StealScript@NScript@@UAEXXZ
+00eec2d0	?RegisterMain@CExpression_StealScript@NScript@@UAEXXZ
+00eec360	?SuspendableProcess@?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEXXZ
+00eec370	??_G?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEPAXI@Z
+00eec390	?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eec3c0	??_GCExpression_StealScript@NScript@@UAEPAXI@Z

@@ -29716,3 +29716,9 @@ address	symbol	status	leaf_given
 00c5d0c0	?VecDel@T@@QAEPAXI@Z	RELOCATION_MATCH	?VecDel@T@@QAEPAXI@Z
 0122ae40	?GlobalMethodTailThunk_0122ae40@@YIXXZ	RELOCATION_MATCH	?GlobalMethodTailThunk_0122ae40@@YIXXZ
 0122ae50	?GlobalMethodTailThunk_0122ae50@@YIXXZ	RELOCATION_MATCH	?GlobalMethodTailThunk_0122ae50@@YIXXZ
+00eebdc0	??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eebde0	?Init@CExpression_StealScript@NScript@@UAEXXZ	MATCH	?Init@CExpression_StealScript@NScript@@UAEXXZ
+00eec2d0	?RegisterMain@CExpression_StealScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CExpression_StealScript@NScript@@UAEXXZ
+00eec360	?SuspendableProcess@?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEXXZ
+00eec370	??_G?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEPAXI@Z
+00eec3c0	??_GCExpression_StealScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_StealScript@NScript@@UAEPAXI@Z

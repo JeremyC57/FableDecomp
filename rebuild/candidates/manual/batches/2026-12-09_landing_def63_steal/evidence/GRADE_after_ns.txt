@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00eebdc0   RELOCATION_MATCH PASS   CExpression_StealScript
+00eebde0   MATCH            PASS   Init
+00eebdf0   RELOCATION_MATCH PASS   Main
+00eec2d0   RELOCATION_MATCH PASS   RegisterMain
+00eec360   MATCH            PASS   SuspendableProcess
+00eec370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eec390   RELOCATION_MATCH PASS   Alloc
+00eec3c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00eebdc0 RELOCATION_MATCH NScript::CExpression_StealScript::??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00eebde0 MATCH NScript::CExpression_StealScript::?Init@CExpression_StealScript@NScript@@UAEXXZ
+  00eebdf0 RELOCATION_MATCH NScript::CExpression_StealScript::?Main@CExpression_StealScript@NScript@@UAEXXZ
+  00eec2d0 RELOCATION_MATCH NScript::CExpression_StealScript::?RegisterMain@CExpression_StealScript@NScript@@UAEXXZ
+  00eec360 MATCH CSpawnedFunc<NScript::CExpression_StealScript>::?SuspendableProcess@?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEXXZ
+  00eec370 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_StealScript>::??_G?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEPAXI@Z
+  00eec390 RELOCATION_MATCH NScript::CExpression_StealScript::?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eec3c0 RELOCATION_MATCH NScript::CExpression_StealScript::??_GCExpression_StealScript@NScript@@UAEPAXI@Z
+EXIT 0

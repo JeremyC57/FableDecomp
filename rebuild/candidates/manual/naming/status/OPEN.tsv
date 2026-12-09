@@ -18110,7 +18110,6 @@ target	status	tier	fix	klass	n_spellings	pdb_spelling	self_leaf	landed	catalog	s
 00c3e380	standin	T3	standin	T	1		?VecDel@T@@QAEPAXI@Z	y	CVtable_012b5b80::vfunc_0	00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp	?VecDel@T@@QAEPAXI@Z (self)	
 00c3e3c0	standin	T3	standin	T	1		??1T@@QAE@XZ	y	_global::SetMemberConst_00c3e3c0	00/c3/CBase_CBase_00c3e3c0.cpp	??1T@@QAE@XZ (self)	
 00c3e3e0	standin	T3	standin	T	1		?VecDel@T@@QAEPAXI@Z	y	CVtable_012b5ba0::vfunc_0	00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e3e0.cpp	?VecDel@T@@QAEPAXI@Z (self)	
-00c3e4c0	standin	T3	standin	T	1		??1T@@QAE@XZ	y	_global::SetMemberConst_00c3e4c0	00/c3/CBase_CBase_00c3e4c0.cpp	??1T@@QAE@XZ (self)	
 00c3e510	standin	T3	standin	T	1		??1T@@QAE@XZ	y	_global::SetMemberConst_00c3e510	00/c3/CBase_CBase_00c3e510.cpp	??1T@@QAE@XZ (self)	
 00c3f090	standin	T3	standin	T	1		?VecDel@T@@QAEPAXI@Z	y	CVtable_012b5be0::vfunc_0	00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp	?VecDel@T@@QAEPAXI@Z (self)	
 00c3f5a0	standin	T3	standin	T	1		?VecDel@T@@QAEPAXI@Z	y	CVtable_012b5c60::vfunc_0	00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f5a0.cpp	?VecDel@T@@QAEPAXI@Z (self)	

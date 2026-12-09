@@ -6,16 +6,9 @@
 //   Was:  (catalog stand-in CVtable_012f5700, Leaf `vector_deleting_destructor').
 // Shape: the deleting destructor is emitted with the vtable, i.e. in the TU that constructs the object (wave 33 ctor): the class model and
 //   the PDB constructor ??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z of the landed row 0x00EEBDC0 (rebuild/src/compiled/00/ee/NScriptCExpressionStealScript_CExpression_StealScript_00eebdc0.cpp), its own source unchanged; its user-declared destructor dropped (retail expands the destructor into the ??_G). The constructor body is not part of this graded body.
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
-class CGameScriptInterfaceBase;
-namespace NScript {
-class CExpression_StealScript : public CScriptBase {
-public:
-    CExpression_StealScript(CGameScriptInterfaceBase& game);
-    CGameScriptInterfaceBase* Game;         // +0x40
-};
-CExpression_StealScript::CExpression_StealScript(CGameScriptInterfaceBase& game) : Game(&game)
-{
-}
-}
+// Re-port (agent DEF63, run steal; PRIORITY beh71 nb1, the BEH70 run scaff form): a thin row of the Alloc 0x00EEC390 TU. That TU's own code
+//   (new + the in-class constructor of engine/CExpression_StealScript.h's NOMASTERBASE opt-in, inlined) makes VC7.1 emit the class's scalar deleting destructor as a
+//   pick-any COMDAT beside the vtable, the copy retail kept here (pk of the Alloc object: EQ at this address). The row's own class copy (and, in the
+//   constructor row, its user-declared virtual destructor, which neither PDB has: Ego_r / FableWin mark ~CExpression_StealScript compiler-generated)
+//   goes. Option S (GOTCHAS 2026-11-24): link and census sets take one object per TU.
+#include "../src/compiled/00/ee/NScriptCExpressionStealScript_Alloc_00eec390.cpp"

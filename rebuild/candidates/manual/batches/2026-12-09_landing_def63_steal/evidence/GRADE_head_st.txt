@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00eebdc0   WARN SHARED_HEADER_AVAILABLE CExpression_StealScript (engine/CExpression_StealScript.h)
+00eebdc0   HEADER_POLICY    -      CExpression_StealScript
+00eebde0   WARN SHARED_HEADER_AVAILABLE CExpression_StealScript (engine/CExpression_StealScript.h)
+00eebde0   HEADER_POLICY    -      Init
+00eebdf0   RELOCATION_MATCH PASS   Main
+00eec2d0   WARN SHARED_HEADER_AVAILABLE CExpression_StealScript (engine/CExpression_StealScript.h)
+00eec2d0   HEADER_POLICY    -      RegisterMain
+00eec360   WARN SHARED_HEADER_AVAILABLE CExpression_StealScript (engine/CExpression_StealScript.h)
+00eec360   HEADER_POLICY    -      SuspendableProcess
+00eec370   WARN SHARED_HEADER_AVAILABLE CExpression_StealScript (engine/CExpression_StealScript.h)
+00eec370   HEADER_POLICY    -      `scalar deleting destructor'
+00eec390   RELOCATION_MATCH PASS   Alloc
+00eec3c0   WARN SHARED_HEADER_AVAILABLE CExpression_StealScript (engine/CExpression_StealScript.h)
+00eec3c0   HEADER_POLICY    -      `scalar deleting destructor'
+
+WINS: 2
+  00eebdf0 RELOCATION_MATCH NScript::CExpression_StealScript::?Main@CExpression_StealScript@NScript@@UAEXXZ
+  00eec390 RELOCATION_MATCH NScript::CExpression_StealScript::?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+EXIT 0

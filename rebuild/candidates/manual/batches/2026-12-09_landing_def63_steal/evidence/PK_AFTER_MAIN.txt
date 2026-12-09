@@ -1,0 +1,12 @@
+00eebdc0:       4 EQ       1 NOADDR 
+00eebde0: 
+00eebdf0:       6 EQ       2 NEQ       8 NOADDR 
+   NEQ	004ab130	?IsAlive@CScriptThing@@UBE_NXZ
+   NEQ	00ef7ab0	??1CIsThingConscious@NScript@@UAE@XZ
+00eec2d0:       4 EQ       1 NEQ       1 NOADDR 
+   NEQ	00cdd4c0	??1CSpawnedFuncBase@@UAE@XZ
+00eec360: 
+00eec370:       2 EQ       1 NEQ       2 NOADDR 
+   NEQ	00cdd4c0	??1CSpawnedFuncBase@@UAE@XZ
+00eec390:       4 EQ       1 NOADDR 
+00eec3c0:       4 EQ       1 NOADDR 

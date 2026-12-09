@@ -1,0 +1,8 @@
+00eebdc0 DIFF section count 4 v 5; section .rdata / .rdata differs (bytes True, relocs False, chars True); section .text / .text differs (bytes False, relocs False, chars True); symbols differ: [('??1CExpression_StealScript@NScript@@UAE@XZ', '0', 0, 2), ('??1CScriptBase@@UAE@XZ', '0', 0, 2), ('??2@YAPAXI@Z', '0', 0, 2), ('?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2), ('?Init@CExpression_StealScript@NScript@@UAEXXZ', '0', 0, 2), ('?Init@CScriptBase@@MAEXXZ', '0', 0, 2)] 
+00eebde0 EQUAL 2 sections, 1 symbols 
+00eebdf0 EQUAL 26 sections, 49 symbols 
+00eec2d0 EQUAL 11 sections, 24 symbols 
+00eec360 EQUAL 2 sections, 1 symbols 
+00eec370 EQUAL 8 sections, 19 symbols 
+00eec390 DIFF section count 5 v 9; section .text / .text differs (bytes True, relocs False, chars True); section .rdata / .rdata differs (bytes True, relocs False, chars True); section .text / .text differs (bytes False, relocs False, chars True); section .text / .text differs (bytes False, relocs False, chars True) 
+00eec3c0 DIFF section count 4 v 5; section .rdata / .rdata differs (bytes True, relocs False, chars True); section .text / .text differs (bytes False, relocs False, chars True); symbols differ: [('??2@YAPAXI@Z', '0', 0, 2), ('?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2), ('?Init@CExpression_StealScript@NScript@@UAEXXZ', '0', 0, 2), ('?Init@CScriptBase@@MAEXXZ', '0', 0, 2), ('?Main@CExpression_StealScript@NScript@@UAEXXZ', '0', 0, 2), ('?Main@CScriptBase@@MAEXXZ', '0', 0, 2)] 

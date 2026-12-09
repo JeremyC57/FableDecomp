@@ -18,6 +18,24 @@
 #include "engine/CScriptBase.h"
 class CGameScriptInterfaceBase;
 class CScriptDataBase;
+#ifdef FABLE_RETAIL_CEXPRESSION_STEALSCRIPT_NOMASTERBASE
+// Add-only opt-in (agent DEF63, 2026-12-09, run steal; PRIORITY beh71 nb1, the BEH70 run scripts form of
+// FABLE_RETAIL_CEXPRESSION_PICKPOCKETSCRIPT_NOMASTERBASE): the class as both PDBs declare it, on CLevelScriptNoMasterBase (the first LF_BCLASS of
+// NScript::CExpression_StealScript in Ego_r.pdb and FableWin.pdb; Game +0x40 is the base's member), the constructor in the class as the Alloc
+// 0x00EEC390 inlines it (a row that inlines it needs FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE; its out-of-line copy 0x00EEBDC0 is
+// pick-any). Same layout (asserted below). The default path is unchanged.
+#include "engine/CLevelScriptNoMasterBase.h"
+namespace NScript {
+class CExpression_StealScript : public CLevelScriptNoMasterBase {
+public:
+    CExpression_StealScript(CGameScriptInterfaceBase& game) : CLevelScriptNoMasterBase(game) {}   // out-of-line copy 0x00EEBDC0
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00EEC390
+    virtual void RegisterMain();                                         // 0x00EEC2D0 (slot 1)
+    virtual void Main();                                                 // 0x00EEBDF0 (slot 2)
+    virtual void Init();                                                 // 0x00EEBDE0 (slot 3)
+};
+}
+#else
 namespace NScript {
 class CExpression_StealScript : public CScriptBase {
 public:
@@ -29,7 +47,8 @@ public:
     CGameScriptInterfaceBase* Game;                                      // +0x40
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CExpression_StealScript) == 0x44);
+#endif
+FABLE_STATIC_ASSERT_AT(32, sizeof(NScript::CExpression_StealScript) == 0x44);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CEXPRESSION_STEALSCRIPT_H
