@@ -2319,3 +2319,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF72 naming (agent in wt_T1B2: DEF71 leftovers, re-ports, then the next queue lines; brief BRIEF_DEF72.md)	naming	claimed	agent DEF72 in wt_T1B2
 2026-12-09	A	DEF72a run sbclan (two CTCHeroOnlineScoreboard cached-logo rows ported onto the shared header)	naming	done	landing batches/2026-12-09_landing_def72_sbclan
 2026-12-09	A	NFB29a runs stop spc pq (CSalOpenALVoice Stop, SetPlayCursor, PlayQueue)	naming	done	landing batches/2026-12-09_landing_nfb29_{stop,spc,pq}
+2026-12-09	A	NFB29b runs create release update (CSalOpenALVoice Create, Release, Update)	naming	done	landing batches/2026-12-09_landing_nfb29_{create,release,update}
