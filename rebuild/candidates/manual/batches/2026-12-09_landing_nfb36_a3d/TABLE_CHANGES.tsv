@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?ApplyHardware@CAudioSource@@QAEXPAVCAudioObject@@K@Z	00c880a0	00c72e00	stand-in self spelling of 0x00C880A0; its only binder 0x00C72E00 is in this run and now binds the SDK name
+add	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	00c880a0	00c72e00	the new self as its one caller 0x00C72E00 (in this run) binds it

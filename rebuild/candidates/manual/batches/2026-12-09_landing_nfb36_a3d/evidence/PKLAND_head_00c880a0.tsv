@@ -1,0 +1,8 @@
+# leaf ?ApplyHardware@CAudioSource@@QAEXPAVCAudioObject@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+EQ	EQ	00c4d740	a,b	pickany	78	78	y	y	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z
+EQ	EQ	00c40f50	c	pickany	64	64	n	n	?AmplitudeToMillibels@@YAJM@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?EAXSet@CAudioContext@@QAEJPBU_GUID@@KKPAXK@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?Sourcef@CAudioContext@@QAEXKJM@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?Sourcefv@CAudioContext@@QAEXKJPBM@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?GetError@CAudioContext@@QAEJXZ

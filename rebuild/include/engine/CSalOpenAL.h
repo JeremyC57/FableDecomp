@@ -236,9 +236,19 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31
  float GetHeadroomGain() const { return m_fHeadroomGain; }
+#ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_SOURCE_FIRST
+// Opt-in (NFB36 run a3d, row 0x00C880A0; add-only, default off; needs FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31): the inline
+// EAX3SetSource with retail's parameter order (source, property), the order of the out-of-line copy 0x00C73380 (SDK 2.10 SalOpenAL2DVoice.obj
+// ?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z, the same instruction sequence) and of FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE above. The
+// body is the same; a TU that expands the member emits its COMDAT, which then equals retail 0x00C73380. The line below #else is unchanged.
+ int EAX3SetSource(unsigned int source, unsigned int property, void* value, unsigned int size) {
+  return EAXSet(&SAL_EAX30_BufferProperties, property, source, value, size);
+ }
+#else
  int EAX3SetSource(unsigned int property, unsigned int source, void* value, unsigned int size) {
   return EAXSet(&SAL_EAX30_BufferProperties, property, source, value, size);
  }
+#endif
  void SourceFv(unsigned int source, int param, float* values) {
   if (!m_pSourceFv) m_pSourceFv = (void (__cdecl*)(unsigned int,int,float*))GetALProcAddress("alSourcefv");
   m_pSourceFv(source,param,values);

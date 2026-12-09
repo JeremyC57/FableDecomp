@@ -1,0 +1,5 @@
+# leaf ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUpdateFlags@CSalOpenAL@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetOpenAL@CSalOpenALVoice@@IBEAAVCSalOpenAL@@XZ
+EQ	EQ	00c57550	b,c	pickany	70	70	n	n	?SourceI@CSalOpenAL@@QAEXIHH@Z

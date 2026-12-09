@@ -6,11 +6,12 @@
 //   same instruction sequence as retail (475 bytes both, 179 / 179 instructions, 0 structural differences, 4 layout-only differences;
 //   compared over the catalog length), and the SDK bodies of PlayQueue and Update call it at the two retail call sites. No PDB set names
 //   it. Was the stand-in ?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z on a row-local voice model (NFB30 run calc).
-// Callees: six members still landed under stand-in spellings, bound through the row-local binder CAudioSource so that their spellings
-//   do not change in this run (the SDK relocations at the same sites name them, a one-source lead, F-NFB30-1): InitializeProperties
-//   0x00C72AF0 (SDK InitParams), StartExponentialFade 0x00C720C0 (CalcLevelEnvDecay), UpdateGain 0x00C72200 (CalcLevelEnvelope),
-//   SetPitchProperties 0x00C71F10 (UpdatePitchLFO), ComputePitchScale 0x00C71F80 (CalcPitchLFO), ApplyHardware 0x00C880A0
-//   (CSalOpenAL3DVoice::CalcParams), ApplySoftware 0x00C733D0 (CSalOpenAL2DVoice::CalcParams). The source keeps the landed row-local
+// Callees: the 3D branch calls CSalOpenAL3DVoice::CalcParams 0x00C880A0 (engine/CSalOpenAL3DVoice.h; SDK name, NFB36 run a3d, was the
+//   stand-in ?ApplyHardware@CAudioSource). Five members still landed under stand-in spellings, bound through the row-local binder
+//   CAudioSource so that their spellings do not change in this run (the SDK relocations at the same sites name them, a one-source lead,
+//   F-NFB30-1): InitializeProperties 0x00C72AF0 (SDK InitParams), StartExponentialFade 0x00C720C0 (CalcLevelEnvDecay), UpdateGain
+//   0x00C72200 (CalcLevelEnvelope), SetPitchProperties 0x00C71F10 (UpdatePitchLFO), ComputePitchScale 0x00C71F80 (CalcPitchLFO),
+//   ApplySoftware 0x00C733D0 (CSalOpenAL2DVoice::CalcParams). The source keeps the landed row-local
 //   layout CAudioObject (the stand-in parameter type of those callees); the platform object is B's engine/CSalOpenAL.h model
 //   (g_OpenAL 0x0143BDB0, GetUpdateFlags +0x108, the inline SourceI resolver of alSourcei +0x5C; AL_LOOPING = 0x1007), which replaces
 //   the row-local stand-in CAudioContext / g_AudioContext of the landed row. Bit tests are (unsigned char)(x >> N) & 1 (retail
@@ -36,6 +37,7 @@
 #define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
 #include "engine/CCodaSource.h"
 #include "engine/CSalOpenALVoice.h"
+#include "engine/CSalOpenAL3DVoice.h"
 struct CAudioMaster {
     unsigned char  _pad00[0x54];
     long           PendingUpdate;                        // +0x54
@@ -70,7 +72,6 @@ struct CAudioSource {                                    // binder only: the lan
     void StartExponentialFade(__int64 now, float duration);                           // 0x00C720C0
     bool UpdateGain(const CFadeParams* fade, bool restart, __int64 now);              // 0x00C72200
     unsigned long InitializeProperties(CAudioObject* sound, const CAudioSourceProperties* props, __int64 now);   // 0x00C72AF0
-    void ApplyHardware(CAudioObject* stream, unsigned long flags);                    // 0x00C880A0
     void ApplySoftware(CAudioObject* sample, unsigned long flags);                    // 0x00C733D0
 };
 
@@ -115,8 +116,8 @@ void CSalOpenALVoice::CalcParams(const CCodaSource* pcSource, CREFTIME rtTime)
     }
     if (flags || g_pAudioMaster->PendingUpdate) {
         if (Is3D()) {
-            CAudioObject* stream = sound->IsStreamed() ? sound : 0;
-            pThis->ApplyHardware(stream, flags);
+            const CCoda3DSource* stream = sound->IsStreamed() ? (const CCoda3DSource*)sound : 0;
+            static_cast<CSalOpenAL3DVoice*>(this)->CalcParams(stream, flags);
         } else {
             CAudioObject* sample = sound->IsStreamed() ? 0 : sound;
             pThis->ApplySoftware(sample, flags);

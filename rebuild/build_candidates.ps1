@@ -386933,7 +386933,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c880a0'
-        Module = 'CAudioSource'
+        Module = 'CSalOpenAL3DVoice'
         Source = '00/c8/CAudioSource_ApplyHardware_00c880a0.cpp'
         TestSource = '00/c8/CAudioSource_ApplyHardware_00c880a0_test.cpp'
         PassPattern = '00c880a0_TEST PASS'

@@ -1,0 +1,20 @@
+# leaf ?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	_log10f
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	static	13	-	n	n	?sal_round@@YAHM@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParams@CCodaSource@@QBEABUCODASOURCE@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCaps@CCodaSource@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetHeadroomGain@CSalOpenAL@@QBEMXZ
+EQ	EQ	00c4d740	a,a2,b,c	pickany	78	78	y	y	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetOpenAL@CSalOpenALVoice@@IBEAAVCSalOpenAL@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Get3DParams@CCoda3DSource@@QBEABUCODA3DSOURCE@@XZ
+EQ	EQ	00c558a0	c	pickany	67	67	n	n	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+EQ	EQ	00c56250	c	pickany	64	64	n	n	?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
+EQ	EQ	00c56590	c	pickany	64	64	n	n	?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+EQ	EQ	00c4d960	b,c	pickany	67	67	n	n	?GetError@CSalOpenAL@@QAEHXZ
+EQ	EQ	00c72510	c	pickany	70	70	n	n	?SourceF@CSalOpenAL@@QAEXIHM@Z
+EQ	EQ	00c73380	c	pickany	67	67	n	n	?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z
+EQ	EQ	00c88050	c	pickany	70	70	n	n	?SourceFv@CSalOpenAL@@QAEXIHPAM@Z

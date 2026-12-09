@@ -1,0 +1,10 @@
+00/c5/CAudioContext_IsExtensionPresent_00c561f0.cpp	D:	U:0
+00/c5/CAudioContext_LoadEntryPoints_00c55980.cpp	D:	U:0
+00/c5/CAudioContext_Open_00c56a40.cpp	D:	U:1
+00/c5/CAudioContext_SupportsEAX3_00c562f0.cpp	D:	U:0
+00/c3/CAnimationEnvironment_InitializeWithDefaults_00c3ec30.cpp	D:	U:1
+00/c4/CAudioBuffer_Destroy_00c4d9b0.cpp	D:	U:0,1
+00/c5/CAudioContext_InitialiseListener_00c568f0.cpp	D:	U:0
+00/c5/CVtable012b8ed4_Initialize_00c57460.cpp	D:	U:1
+00/c7/CAudioSource_ApplySound_00c72e00.cpp	D:	U:2
+CENSUS_DONE 30

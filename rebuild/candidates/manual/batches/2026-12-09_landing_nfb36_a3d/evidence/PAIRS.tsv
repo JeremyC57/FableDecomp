@@ -1,0 +1,90 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c72e00	37	DISP32	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	00c72af0	same_witness	self	func	agree_descriptive	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	leaf	-
+00c72e00	53	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72e00	104	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72e00	113	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72e00	127	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72e00	132	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c72e00	140	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72e00	147	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c72e00	152	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72e00	259	DISP32	?StartExponentialFade@CAudioSource@@QAEX_JM@Z	00c720c0	same_witness	self	func	agree_descriptive	?StartExponentialFade@CAudioSource@@QAEX_JM@Z	leaf	-
+00c72e00	298	DISP32	?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z	00c72200	same_witness	self	func	agree_unverified	?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z	leaf	-
+00c72e00	333	DISP32	?SetPitchProperties@CAudioSource@@QAEXPBM_J@Z	00c71f10	other_witness	other_spelling	func	split_unknown	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	leaf	-
+00c72e00	354	DISP32	?ComputePitchScale@CAudioSource@@QAEXPBM_J@Z	00c71f80	same_witness	other_spelling	func	split_unknown	?ComputePitchScale@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	leaf	-
+00c72e00	367	dir32	?g_pAudioMaster@@3PAUCAudioMaster@@A	0143bc2c	other_witness	no_self	data	split_unknown		leaf	-
+00c72e00	411	DISP32	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	00c880a0	same_witness	self	func	agree_descriptive	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	leaf	-
+00c72e00	452	DISP32	?ApplySoftware@CAudioSource@@QAEXPAVCAudioObject@@K@Z	00c733d0	same_witness	self	func	agree_unverified	?ApplySoftware@CAudioSource@@QAEXPAVCAudioObject@@K@Z	leaf	-
+00c880a0	169	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	186	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	191	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	196	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	211	dir32	?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	same_witness	self	data	agree_unverified	?SAL_EAX30_BufferProperties@@3U_GUID@@B	leaf	-
+00c880a0	225	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	242	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	247	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	252	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	269	dir32	?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	same_witness	self	data	agree_unverified	?SAL_EAX30_BufferProperties@@3U_GUID@@B	leaf	-
+00c880a0	276	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	293	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	298	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	303	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	321	dir32	?SAL_EAX30_ListenerProperties@@3U_GUID@@B	012bee90	other_witness	self	data	agree_descriptive	?SAL_EAX30_ListenerProperties@@3U_GUID@@B	leaf	-
+00c880a0	345	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	370	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	375	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	380	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	397	dir32	?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	same_witness	self	data	agree_unverified	?SAL_EAX30_BufferProperties@@3U_GUID@@B	leaf	-
+00c880a0	404	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	424	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	429	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	434	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	451	dir32	?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	same_witness	self	data	agree_unverified	?SAL_EAX30_BufferProperties@@3U_GUID@@B	leaf	-
+00c880a0	458	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	478	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	483	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	488	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	503	dir32	?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	same_witness	self	data	agree_unverified	?SAL_EAX30_BufferProperties@@3U_GUID@@B	leaf	-
+00c880a0	510	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	527	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	532	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	537	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	555	dir32	?SAL_EAX30_ListenerProperties@@3U_GUID@@B	012bee90	other_witness	self	data	agree_descriptive	?SAL_EAX30_ListenerProperties@@3U_GUID@@B	leaf	-
+00c880a0	574	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c880a0	608	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	638	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	650	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	664	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	669	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	677	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	685	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	720	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	729	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	743	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	748	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	756	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	764	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	808	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	820	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	829	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	838	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	852	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	859	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	876	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	894	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	907	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	925	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	937	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	946	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	955	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	969	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	976	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	993	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	1011	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	1024	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	1230	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	1242	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	1256	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	1261	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c880a0	1269	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c880a0	1277	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-

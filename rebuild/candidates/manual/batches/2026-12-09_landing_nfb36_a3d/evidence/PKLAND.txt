@@ -1,0 +1,11 @@
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	11	-	n	n	_log10f
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	13	-	n	n	?sal_round@@YAHM@Z
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParams@CCodaSource@@QBEABUCODASOURCE@@XZ
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCaps@CCodaSource@@QBEIXZ
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetHeadroomGain@CSalOpenAL@@QBEMXZ
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetOpenAL@CSalOpenALVoice@@IBEAAVCSalOpenAL@@XZ
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Get3DParams@CCoda3DSource@@QBEABUCODA3DSOURCE@@XZ
+note 00c880a0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+OK pk_all --leaf: 0 finding(s)

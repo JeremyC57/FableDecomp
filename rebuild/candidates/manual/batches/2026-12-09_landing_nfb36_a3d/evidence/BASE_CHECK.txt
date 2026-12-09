@@ -1,0 +1,17 @@
+# NFB36 base check, run a3d (2026-12-09T19:42:22Z): worktree wt_BEH69 v the main checkout's files (cmp, no git)
+same rebuild/include/engine/CSalOpenAL.h
+same rebuild/include/engine/CSalOpenAL3DVoice.h
+same rebuild/include/engine/CSalOpenALVoice.h
+same rebuild/include/engine/CSalBaseVoice.h
+same rebuild/include/engine/CCoda3DSource.h
+same rebuild/include/engine/CCodaSource.h
+same rebuild/include/engine/SalMath.h
+same rebuild/src/compiled/00/c8/CAudioSource_ApplyHardware_00c880a0.cpp
+same rebuild/src/compiled/00/c7/CAudioSource_ApplySound_00c72e00.cpp
+same rebuild/oracles/reloc_bindings.tsv
+same rebuild/oracles/self_symbols.tsv
+same rebuild/oracles/descriptive_names.tsv
+same rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv
+same rebuild/candidates/manual/UNMATCHED_ROWS.tsv
+same rebuild/build_candidates.ps1 (line endings only: CRLF in the worktree)
+same rebuild/manifest/functions.tsv

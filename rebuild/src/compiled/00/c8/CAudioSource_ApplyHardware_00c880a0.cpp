@@ -1,32 +1,51 @@
-// CAudioSource::ApplyHardware(CAudioObject* stream, unsigned long flags) -- push a 3D sound's changed properties to its hardware OpenAL source: the EAX 3.0 direct level (the source's direct offset plus the distance x cone attenuation in millibels, clamped to [-10000, 1000]), direct HF and the listener HF reference, the room / room HF levels with a zero room-rolloff, the AL gain (sound x source gain, x the attenuation for caps bit 0x2000, x the context's master gain, at most 1), the AL pitch (retried at 80% while OpenAL rejects it as AL_INVALID_VALUE) and the AL position (z negated; only the direction without caps bit 0x2000), each only when its dirty bits are set
-// Leaf: ?ApplyHardware@CAudioSource@@QAEXPAVCAudioObject@@K@Z
+// CSalOpenAL3DVoice::CalcParams(const CCoda3DSource* pcSource, unsigned int ffUpdate) -- GameCODA OpenAL 3D voice: push a 3D source's changed parameters to its hardware OpenAL source: the EAX 3.0 direct level (the source's direct level plus the cone x distance gain in millibels, clamped to [-10000, 1000]), direct HF and the listener HF reference, the environment (room) levels with a zero room-rolloff, the AL gain (source gain x level envelope, x cone and distance gain for caps bit 0x2000, x the platform headroom gain, at most 1), the AL pitch (retried at 80% while OpenAL rejects it as AL_INVALID_VALUE) and the AL position (z negated; only the direction without caps bit 0x2000), each only when its update bits are set
+// Leaf: ?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C880A0, 1307 bytes (one function, `ret 8` at 0x00C885B8; the landed COggVorbisStream
-// Retail-asm: 0x00C88103 `fld dword ptr [esp+10h]` + 0x00C88107 `fistp dword ptr [esp+14h]` -- the inline libpk FtoL rounding of AmplitudeToMillibels (libpk/FtoL.h)
 // ctor 0x00C885C0 follows the 0xCC pad), thiscall.
-// Identity: the landed caller CAudioSource::ApplySound 0x00C72E00 binds this name (hardware path: `IsHardware()` source,
-// the sound when its slot-1 test holds); descriptive libpk/OpenAL name (no PDB/RTTI). The sound is the 3D audio object (landed
-// class CLibpkObject1D8; members past +0xFC are read here only); slot 1 of the audio object is Is3D (CAudioObject::Open
-// 0x00C42DD0 and this chunk's ApplyVoiceBufferProperties 0x00C4EA30; ApplySound spells it IsStreamed).
-// Callees: the OpenAL wrapper g_AudioContext 0x0143BDB0 (landed CAudioContext model): EAXSet resolved through
-// CAudioContext::GetProcAddress 0x00C4D740 into +0xF0 (as the landed EAXSet 0x00C558A0 / DisableReverb 0x00C71820), alSourcef
-// +0x50 / alGetError +0xE0 / alSourcefv +0x54 resolved on first use through alGetProcAddress or the DLL export table
-// (GetProcAddress IAT 0x0143FE44), the master gain float +0xF8 (0x0143BEA8). GUIDs: 0x012BEEA0 {A8FA6881-B476-11D3-BDB9-
-// 00C0F02DDF87} = DSPROPSETID_EAX30_BufferProperties (the SAL module's copy, next to the landed SAL_EAX30_ListenerProperties
-// 0x012BEE90). Constants 0.0f 0x0122DEDC, 1.0f 0x0122DED8, 2000.0f 0x012A2AD4, 0.8f 0x01254DA8.
-// Shape: the context's entry-point wrappers are inline, CAudioContext::GetProcAddress has its landed body in the TU and VC7.1
-// expands it only inside the pitch retry loop (as retail); AmplitudeToMillibels (landed out of line at 0x00C40F50, a separate
-// TU) is expanded here with its zero test first. The pitch retry computes the next pitch after alGetError (retail schedules
-// the multiply ahead of the call); the length is x*x + (y*y + z*z) (retail adds y*y + z*z first).
-#include "libpk/FtoL.h"
-#pragma intrinsic(log10, sqrt)
-extern "C" double __cdecl log10(double x);
-extern "C" double __cdecl sqrt(double x);
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
-
-struct _GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
-extern const _GUID SAL_EAX30_ListenerProperties;   // 0x012BEE90
-extern const _GUID SAL_EAX30_BufferProperties;     // 0x012BEEA0
-
+// Retail-asm: 0x00C88103 `fld dword ptr [esp+10h]` + 0x00C88107 `fistp dword ptr [esp+14h]` -- the inline FtoL rounding of
+//   sal_gainToLevel (GameCODA sal_round; engine/SalMath.h on the shared libpk/FtoL.h)
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release SalOpenAL3DVoice.obj ?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z:
+//   the same instruction sequence as retail (sdkcmp2 bounded to the row length: 1307 / 1307 bytes, 378 / 378 instructions, 0 structural
+//   differences, 8 layout-only differences); the landed caller CSalOpenALVoice::CalcParams 0x00C72E00 (SDK SalOpenALVoice.obj) calls it
+//   at the SDK's site (the 3D branch). No PDB set names it. Was the stand-in ?ApplyHardware@CAudioSource@@QAEXPAVCAudioObject@@K@Z on
+//   row-local CAudioSource / CAudioObject / CLibpkObject1D8 models and the row-local platform stand-in CAudioContext / g_AudioContext
+//   (it bound 0x00C4D740 as ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z and 0x0143BDB0 as ?g_AudioContext@@3UCAudioContext@@A).
+// Callees and statement order: the CODAApiDbg.lib object's call relocations (GetParams, Get3DParams, GetOpenAL, GetCaps,
+//   sal_gainToLevel, EAX3SetSource / EAX3SetGlobal, GetError after each EAX call (Dbg asserts, compiled out), GetHeadroomGain, SourceF,
+//   SourceFv). The platform object is engine/CSalOpenAL.h's g_OpenAL 0x0143BDB0 (B's DIMENSION_PARAMS_PASS31 branch, with this run's
+//   add-only FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_SOURCE_FIRST: EAX3SetSource(source, property, ...) as retail's out-of-line copy 0x00C73380,
+//   so the COMDAT this TU emits equals it; the inline
+//   ALGetProcAddress 0x00C4D740 body (VC7.1 expands it only inside the pitch retry loop, as retail), EAX3SetSource, SourceFv,
+//   GetHeadroomGain +0xF8; SourceF +0x50 / SourceFv +0x54 / GetError +0xE0 / EAXSet +0xF0 resolved on first use, GetProcAddress IAT
+//   0x0143FE44). GUIDs ?SAL_EAX30_BufferProperties@@3U_GUID@@B 0x012BEEA0 (this row is its table witness) and
+//   ?SAL_EAX30_ListenerProperties@@3U_GUID@@B 0x012BEE90. Constants 0.0f 0x0122DEDC, 1.0f 0x0122DED8, 2000.0f 0x012A2AD4, 0.8f 0x01254DA8.
+// Model: `this` engine/CSalOpenAL3DVoice.h (m_fLevelEnvGain +0x30, m_fPitchLFOPitch +0x3C, m_uiVoice +0x58); the source
+//   engine/CCoda3DSource.h (m_ffCaps +0x0C, m_Params.fGain +0x18 / fPitch +0x20, m_3D at +0xFC: vPosition, fDistanceGain +0x130,
+//   fConeGain +0x134, fDoppler +0x138, iDirect / iDirectHF / uiDirectHFReference +0x13C..+0x144, iEnvFx / iEnvFxHF /
+//   uiEnvFxHFReference +0x148..+0x150).
+// Shape (kept from the landed row): the pitch retry computes the next pitch after GetError (retail schedules the multiply ahead of the
+//   call); the squared length is x*x + (y*y + z*z) (retail adds y*y + z*z first). Local names are mine (the Dbg object has no S_ records).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_SOURCE_FIRST
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
+#include "engine/SalMath.h"          // sal_round (libpk/FtoL.h), log10f
+#include "engine/CCodaSource.h"
+#include "engine/CSalOpenAL3DVoice.h"
+#include "engine/CCoda3DSource.h"
+#pragma intrinsic(sqrt)
 
 // OpenAL / EAX 3.0 ids (al.h, eax.h).
 #define AL_PITCH                                0x1003
@@ -40,191 +59,90 @@ extern const _GUID SAL_EAX30_BufferProperties;     // 0x012BEEA0
 #define DSPROPERTY_EAXBUFFER_ROOMROLLOFFFACTOR  20
 #define DSPROPERTY_EAXLISTENER_HFREFERENCE      22
 
-typedef void* (__cdecl* PFN_alGetProcAddress)(const char* name);
-typedef void (__cdecl* PFN_alSourcef)(unsigned long source, long param, float value);
-typedef void (__cdecl* PFN_alSourcefv)(unsigned long source, long param, const float* values);
-typedef long (__cdecl* PFN_alGetError)();
-typedef long (__cdecl* PFN_EAXSet)(const _GUID* propertySetGuid, unsigned long property, unsigned long source, void* value, unsigned long size);
-
-struct CAudioContext {
-    void*                __vftable;
-    void*                Module;                    // +0x04
-    unsigned char        _pad08[0x48];
-    PFN_alSourcef        pfnSourcef;                // +0x50
-    PFN_alSourcefv       pfnSourcefv;               // +0x54
-    unsigned char        _pad58[0x88];
-    PFN_alGetError       pfnGetError;               // +0xe0
-    void*                pfnIsExtensionPresent;     // +0xe4
-    PFN_alGetProcAddress pfnGetProcAddress;         // +0xe8
-    void*                pfnGetEnumValue;           // +0xec
-    PFN_EAXSet           pfnEAXSet;                 // +0xf0
-    void*                pfnEAXGet;                 // +0xf4
-    float                MasterGain;                // +0xf8
-    void*                Device;                    // +0xfc
-    void*                Context;                   // +0x100
-    bool                 UseALGetProcAddress;       // +0x104
-    void* GetProcAddress(const char* name);         // 0x00C4D740
-    long EAXSet(const _GUID* propertySetGuid, unsigned long property, unsigned long source, void* value, unsigned long size)
-    {
-        if (!pfnEAXSet)
-            pfnEAXSet = (PFN_EAXSet)GetProcAddress("EAXSet");
-        return pfnEAXSet(propertySetGuid, property, source, value, size);
-    }
-    void Sourcef(unsigned long source, long param, float value)
-    {
-        if (!pfnSourcef)
-            pfnSourcef = (PFN_alSourcef)(UseALGetProcAddress ? GetProcAddress("alSourcef") : ::GetProcAddress(Module, "alSourcef"));
-        pfnSourcef(source, param, value);
-    }
-    void Sourcefv(unsigned long source, long param, const float* values)
-    {
-        if (!pfnSourcefv)
-            pfnSourcefv = (PFN_alSourcefv)(UseALGetProcAddress ? GetProcAddress("alSourcefv") : ::GetProcAddress(Module, "alSourcefv"));
-        pfnSourcefv(source, param, values);
-    }
-    long GetError()
-    {
-        if (!pfnGetError)
-            pfnGetError = (PFN_alGetError)(UseALGetProcAddress ? GetProcAddress("alGetError") : ::GetProcAddress(Module, "alGetError"));
-        return pfnGetError();
-    }
-};
-extern CAudioContext g_AudioContext;                // 0x0143BDB0
-
-inline void* CAudioContext::GetProcAddress(const char* name)
+void CSalOpenAL3DVoice::CalcParams(const CCoda3DSource* pcSource, unsigned int ffUpdate)
 {
-    if (!pfnGetProcAddress) {
-        pfnGetProcAddress = (PFN_alGetProcAddress)::GetProcAddress(Module, "alGetProcAddress");
-        if (UseALGetProcAddress)
-            pfnGetProcAddress = (PFN_alGetProcAddress)pfnGetProcAddress("alGetProcAddress");
-    }
-    return pfnGetProcAddress(name);
-}
-
-inline long AmplitudeToMillibels(float amplitude)
-{
-    long result;
-    if (amplitude == 0.0f)
-        result = -10000;
-    else {
-        result = FtoL((float)log10(amplitude) * 2000.0f);
-        if (result < -10000)
-            result = -10000;
-    }
-    return result;
-}
-
-class CAudioObject {
-public:
-    virtual void v00();
-    virtual bool Is3D() const;
-    unsigned char  _pad04[8];
-    unsigned long  m_caps;                          // +0x0c (bit 0x2000: attenuate through the AL gain)
-    unsigned long  m_flags;                         // +0x10
-    long           m_14;                            // +0x14
-    float          m_gain;                          // +0x18
-    long           m_volume;                        // +0x1c
-    float          m_pitch;                         // +0x20
-};
-class CLibpkObject1D8 : public CAudioObject {
-public:
-    unsigned char  _pad24[0xfc - 0x24];
-    float          m_position[3];                   // +0xfc
-    unsigned char  _pad108[0x130 - 0x108];
-    float          m_coneGain;                      // +0x130 linear attenuation factors of the 3D model
-    float          m_distanceGain;                  // +0x134
-    float          m_dopplerPitch;                  // +0x138 pitch factor
-    long           m_directOffset;                  // +0x13c mB added to the attenuation
-    long           m_directHF;                      // +0x140 mB
-    float          m_directHFReference;             // +0x144 Hz (EAX listener HF reference)
-    long           m_room;                          // +0x148 mB
-    long           m_roomHF;                        // +0x14c mB
-    float          m_roomHFReference;               // +0x150 Hz
-};
-
-struct CAudioSource {
-    virtual void v00();
-    unsigned char  _pad04[0x2c];
-    float          m_gain;                          // +0x30
-    unsigned char  _pad34[8];
-    float          m_pitch;                         // +0x3c
-    unsigned char  _pad40[0x18];
-    unsigned long  SourceId;                        // +0x58
-    void ApplyHardware(CAudioObject* stream, unsigned long flags);
-};
-
-void CAudioSource::ApplyHardware(CAudioObject* stream, unsigned long flags)
-{
-    CLibpkObject1D8* object = static_cast<CLibpkObject1D8*>(stream);
-    // EAX direct path: on an EAX change (0x400000), or a volume change of a sound without caps bit 0x2000 (whose attenuation
-    // then goes into the direct level instead of the AL gain).
-    if ((flags & 0x400000) || ((flags & 0xa48002) && !(object->m_caps & 0x2000))) {
-        long direct = object->m_directOffset + AmplitudeToMillibels(object->m_distanceGain * object->m_coneGain);
-        if (direct > 1000)
-            direct = 1000;
-        else if (direct < -10000)
-            direct = -10000;
-        g_AudioContext.EAXSet(&SAL_EAX30_BufferProperties, DSPROPERTY_EAXBUFFER_DIRECT, SourceId, &direct, 4);
-        if (flags & 0x400000) {
-            g_AudioContext.EAXSet(&SAL_EAX30_BufferProperties, DSPROPERTY_EAXBUFFER_DIRECTHF, SourceId, &object->m_directHF, 4);
-            g_AudioContext.EAXSet(&SAL_EAX30_ListenerProperties, DSPROPERTY_EAXLISTENER_HFREFERENCE, 0, &object->m_directHFReference, 4);
+    const CODASOURCE& params = pcSource->GetParams();
+    const CODA3DSOURCE& params3D = pcSource->Get3DParams();
+    // EAX direct path: on an EAX change (0x400000), or a gain change of a source without caps bit 0x2000 (whose cone and distance
+    // gain then go into the direct level instead of the AL gain).
+    if ((ffUpdate & 0x400000) || ((ffUpdate & 0xa48002) && !(pcSource->GetCaps() & 0x2000))) {
+        // sal_gainToLevel (SalMath.h; VC7.1 expands the file static here, retail 0x00C880D2..0x00C8811C) spelled out on sal_round, so
+        // that the row names the retail-asm helper it runs (crawl/purity.py does not follow a helper reached through another function).
+        float fGain = params3D.fConeGain * params3D.fDistanceGain;
+        int iLevel;
+        if (fGain == 0.0f)
+            iLevel = -10000;
+        else {
+            iLevel = sal_round(log10f(fGain) * 2000.0f);
+            if (iLevel < -10000)
+                iLevel = -10000;
+        }
+        int iDirect = params3D.iDirect + iLevel;
+        if (iDirect > 1000)
+            iDirect = 1000;
+        else if (iDirect < -10000)
+            iDirect = -10000;
+        GetOpenAL().EAX3SetSource(m_uiVoice, DSPROPERTY_EAXBUFFER_DIRECT, &iDirect, 4);
+        if (ffUpdate & 0x400000) {
+            GetOpenAL().EAX3SetSource(m_uiVoice, DSPROPERTY_EAXBUFFER_DIRECTHF, (void*)&params3D.iDirectHF, 4);
+            GetOpenAL().EAX3SetGlobal(DSPROPERTY_EAXLISTENER_HFREFERENCE, (void*)&params3D.uiDirectHFReference, 4);
         }
     }
-    // Room path.
-    if (flags & 0x1000000) {
-        float zero = 0.0f;
-        g_AudioContext.EAXSet(&SAL_EAX30_BufferProperties, DSPROPERTY_EAXBUFFER_ROOM, SourceId, &object->m_room, 4);
-        g_AudioContext.EAXSet(&SAL_EAX30_BufferProperties, DSPROPERTY_EAXBUFFER_ROOMHF, SourceId, &object->m_roomHF, 4);
-        g_AudioContext.EAXSet(&SAL_EAX30_BufferProperties, DSPROPERTY_EAXBUFFER_ROOMROLLOFFFACTOR, SourceId, &zero, 4);
-        g_AudioContext.EAXSet(&SAL_EAX30_ListenerProperties, DSPROPERTY_EAXLISTENER_HFREFERENCE, 0, &object->m_roomHFReference, 4);
+    // Environment (room) path.
+    if (ffUpdate & 0x1000000) {
+        float fRolloff = 0.0f;
+        GetOpenAL().EAX3SetSource(m_uiVoice, DSPROPERTY_EAXBUFFER_ROOM, (void*)&params3D.iEnvFx, 4);
+        GetOpenAL().EAX3SetSource(m_uiVoice, DSPROPERTY_EAXBUFFER_ROOMHF, (void*)&params3D.iEnvFxHF, 4);
+        GetOpenAL().EAX3SetSource(m_uiVoice, DSPROPERTY_EAXBUFFER_ROOMROLLOFFFACTOR, &fRolloff, 4);
+        GetOpenAL().EAX3SetGlobal(DSPROPERTY_EAXLISTENER_HFREFERENCE, (void*)&params3D.uiEnvFxHFReference, 4);
     }
     // AL gain.
-    if (flags & 0xa4800a) {
-        float gain = object->m_gain * m_gain;
-        if (object->m_caps & 0x2000)
+    if (ffUpdate & 0xa4800a) {
+        float fGain = params.fGain * m_fLevelEnvGain;
+        if (pcSource->GetCaps() & 0x2000)
         {
-            gain *= object->m_distanceGain;
-            gain *= object->m_coneGain;
+            fGain *= params3D.fConeGain;
+            fGain *= params3D.fDistanceGain;
         }
-        gain *= g_AudioContext.MasterGain;
-        if (gain > 1.0f)
-            gain = 1.0f;
-        g_AudioContext.Sourcef(SourceId, AL_GAIN, gain);
+        fGain *= GetOpenAL().GetHeadroomGain();
+        if (fGain > 1.0f)
+            fGain = 1.0f;
+        GetOpenAL().SourceF(m_uiVoice, AL_GAIN, fGain);
     }
     // AL pitch: clear the error state, then lower the pitch until OpenAL accepts it.
-    if (flags & 0x10024) {
-        g_AudioContext.GetError();
-        float pitch = object->m_dopplerPitch * object->m_pitch * m_pitch;
-        long error;
+    if (ffUpdate & 0x10024) {
+        GetOpenAL().GetError();
+        float fPitch = params3D.fDoppler * params.fPitch * m_fPitchLFOPitch;
+        int err;
         do {
-            if (!(pitch > 0.0f))
+            if (!(fPitch > 0.0f))
                 break;
-            g_AudioContext.Sourcef(SourceId, AL_PITCH, pitch);
-            error = g_AudioContext.GetError();
-            pitch *= 0.8f;
-        } while (error == AL_INVALID_VALUE);
+            GetOpenAL().SourceF(m_uiVoice, AL_PITCH, fPitch);
+            err = GetOpenAL().GetError();
+            fPitch *= 0.8f;
+        } while (err == AL_INVALID_VALUE);
     }
     // AL position (z negated); without caps bit 0x2000 only the direction is kept (normalised; straight up when zero).
-    if (flags & 0x8000) {
-        float position[3];
-        position[0] = object->m_position[0];
-        position[1] = object->m_position[1];
-        position[2] = -object->m_position[2];
-        if (!(object->m_caps & 0x2000)) {
-            float lengthSquared = object->m_position[0] * object->m_position[0]
-                                + (object->m_position[1] * object->m_position[1] + object->m_position[2] * object->m_position[2]);
-            if (lengthSquared != 0.0f) {
-                float length = (float)sqrt(lengthSquared);
-                if (length != 0.0f) {
-                    float scale = 1.0f / length;
-                    position[0] *= scale;
-                    position[1] *= scale;
-                    position[2] *= scale;
+    if (ffUpdate & 0x8000) {
+        float vPosition[3];
+        vPosition[0] = params3D.vPosition.x;
+        vPosition[1] = params3D.vPosition.y;
+        vPosition[2] = -params3D.vPosition.z;
+        if (!(pcSource->GetCaps() & 0x2000)) {
+            float fLengthSquared = params3D.vPosition.x * params3D.vPosition.x
+                                 + (params3D.vPosition.y * params3D.vPosition.y + params3D.vPosition.z * params3D.vPosition.z);
+            if (fLengthSquared != 0.0f) {
+                float fLength = (float)sqrt(fLengthSquared);
+                if (fLength != 0.0f) {
+                    float fScale = 1.0f / fLength;
+                    vPosition[0] *= fScale;
+                    vPosition[1] *= fScale;
+                    vPosition[2] *= fScale;
                 } else
-                    position[1] = 1.0f;
+                    vPosition[1] = 1.0f;
             } else
-                position[1] = 1.0f;
+                vPosition[1] = 1.0f;
         }
-        g_AudioContext.Sourcefv(SourceId, AL_POSITION, position);
+        GetOpenAL().SourceFv(m_uiVoice, AL_POSITION, vPosition);
     }
 }

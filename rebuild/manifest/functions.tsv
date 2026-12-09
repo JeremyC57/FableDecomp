@@ -47821,7 +47821,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c87ff4	mixerClose	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
 00c87ffa	mixerSetControlDetails	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
 00c88050	SourceFv	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c880a0	ApplyHardware	CAudioSource	unknown	undefined	0		0	yes	accepted									
+00c880a0	CalcParams	CSalOpenAL3DVoice	unknown	undefined	0		0	yes	accepted									
 00c885c0	~COggVorbisStream	COggVorbisStream	__thiscall	void	1	CAInputProcess *	1	yes	accepted									
 00c88620	GetLength	COggVorbisStream	unknown	undefined	0		0			discovered	gapscan							
 00c88640	Seek	COggVorbisStream	unknown	undefined	0		0			discovered	gapscan							

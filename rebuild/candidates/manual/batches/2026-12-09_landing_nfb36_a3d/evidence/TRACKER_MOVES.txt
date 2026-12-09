@@ -1,0 +1,1 @@
+# tracker sim (tools/trkrun3.sh: rows, header, tables, descriptive file and relabel applied v the worktree): no status move. 0x00C880A0 stays agree_descriptive (style line -> one-source:gamecoda-sdk line); 0x00C72E00 unchanged.

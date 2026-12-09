@@ -1,0 +1,19 @@
+Base: wt_BEH69 = main b88be74589; no stack. Header: engine/CSalOpenAL.h (B's header, no longer reserved), one add-only default-off block (FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_SOURCE_FIRST), HEADERS/.
+base check (BASE_CHECK.txt): the 2 row sources, CSalOpenAL.h, CSalOpenAL3DVoice.h, CSalOpenALVoice.h, CSalBaseVoice.h, CCoda3DSource.h, CCodaSource.h, SalMath.h, reloc_bindings / self_symbols / descriptive_names, T3_PORT_QUEUE, UNMATCHED_ROWS, functions.tsv: byte-equal worktree v main (build_candidates.ps1: CRLF only)
+ownership (OWNERSHIP.txt; worktree and main): 00c880a0 clean; 00c72e00 in batch 2026-12-08_landing_acctB_b12b11 (B has stopped; listed, not reserved)
+census (CENSUS_GPA.txt): after the run 0x00C880A0 binds neither ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z nor ?g_AudioContext@@3UCAudioContext@@A; remaining binders of ?GetProcAddress@CAudioContext are all in the create unit (00c561f0 00c55980 00c562f0 00c4d9b0 00c568f0)
+SDK compare (sdkcmp2, CODAApi.lib Release SalOpenAL3DVoice.obj ?CalcParams@CSalOpenAL3DVoice, bounded to 1307 bytes): 378 / 378 instructions, 0 structural, 8 layout-only differences
+qc (VC7.1 v oracle bytes, header overlay): 00c880a0 SAME (99 relocations), 00c72e00 SAME (17 relocations)
+grade HEAD ns/st: 2 RELOCATION_MATCH PASS. grade new ns/st (overlay): 2 RELOCATION_MATCH PASS, EXIT 0; WARN STANDIN_LEAF on 00c880a0 (payload carries the old catalog label; relabel.tsv renames it), WARN RELOC_NAME g_OpenAL -> 0143bdb0 'g_AudioContext' (HEAD label, as HEAD 00c72e00)
+after sandbox (AFTER.txt; rows + header at landed paths, after tables): 2 RELOCATION_MATCH PASS ns and st, EXIT 0
+pk (PK_MAIN_RUN.txt): 00c880a0 8 EQ / 11 NOADDR, 00c72e00 1 EQ / 3 NOADDR; no NEQ
+pk landing form (tools/pkland.py, PKLAND.txt): OK, 0 findings; 10 notes R524-1 (NOADDR gained copies, leafref n / reach n: _log10f, _sqrtf, sqrt, sal_round static, GetParams, GetCaps, GetHeadroomGain, GetOpenAL, Get3DParams, GetALProcAddress). First pass (PKLAND_first_pass.txt): 1 finding, gained ?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z NEQ at 0x00C73380 (B's inline has (property, source), retail (source, property)); fixed by the header macro
+relsym (RELSYM.txt): 0 problems
+witness (WITNESS_summary.txt, PAIRS.tsv): 7 of 7 table lines with a run witness reproduced; nothing derived
+purity (PURITY.txt): 00c880a0 retail_asm / retail_asm (sal_round via libpk/FtoL.h, as HEAD); 00c72e00 genuine / genuine
+passchk (PASSCHK.txt): tests unchanged (HEAD tests)
+ppid (logs/ppid.txt): 71 includers of engine/CSalOpenAL.h same with the macro off (0 landed files define it); control: 00c880a0 DIFF, 00c72e00 same
+includer regrade (B_ROWS_REGRADE.txt; read-only vland --recheck-landed of the 67 landed includers outside the run, sandbox with the header replaced): 65 RELOCATION_MATCH PASS + 00c71e00 / 00c724f0 MATCH PASS (00c71e00 self_symbols status MATCH; both preprocess same per ppid, so the grade is the HEAD one), ns and st, EXIT 0
+land_check pre: stops only at the open claim NFB36; rest: PASS after the claim check
+tracker sim (TRACKER_MOVES.txt): no move (EXPECTED_MOVES.tsv header only)
+worktree write check: find $W -newer x/W_MARK -type f: empty
