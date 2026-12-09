@@ -1,0 +1,5 @@
+address	run	reason
+0x009F0E30	-	scope 3 not started (context budget): second spelling at 0x009F0D90 and row 0x009F1560's Erase stand-ins untouched
+0x009F1560	-	T3 nf374 target; held unless a run resolves nf374; not started
+0x0070A570	-	scope 4 re-port not started (context budget); mind T3 nf311 on 0x006CB010
+qcand.py	-	scope 4 candidates not started (context budget)

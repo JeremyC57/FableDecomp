@@ -1,0 +1,4 @@
+id	run	flag
+F-DEF78-1	gsm	pick-any scaffolding: explicit specialization in an optimize("",on) island to make the 0x0040FE60 COMDAT copy EQ (R46-1 form of 0x00A96E40, reversed direction); needs reviewer acceptance
+F-DEF78-2	all	ppid (ppid.sh) reports path-only DIFFs: the symlink include copy changes __FILE__ in assert strings (engine/GFDebugPDynamicCast.h etc.); tools/ppidnorm.sh rechecks DIFF lines with the include root normalised
+F-DEF78-3	bsr	0x0047CFEE name is one PDB (FableWin only); used as proven per the 2026-11-30 rule

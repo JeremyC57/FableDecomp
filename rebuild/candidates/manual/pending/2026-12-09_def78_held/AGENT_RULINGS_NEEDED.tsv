@@ -1,0 +1,3 @@
+id	question
+R-DEF78-1	Accept the gsm pick-any island (F-DEF78-1)? If not, 0x0043151D's self port can only land with a hold waiver on the 0x0040FE60 copy, or after the long-traits reader becomes non-visible again (the pre-port HEAD form).
+R-DEF78-2	Should ppid compare normalised preprocessor output (include root path stripped) so __FILE__-only DIFFs stop appearing? And is a __LINE__-only shift in a fixture's abort code (gsm) acceptable for an add-only opt-in?

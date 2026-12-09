@@ -1,0 +1,6 @@
+item	note
+gsm-pickany-island	row 0x0043151D carries an explicit specialization of CPersistTraits<long>::TransferBinaryIn under #pragma optimize("", on) solely so its COMDAT copy of 0x0040FE60 is byte-EQ (R524-1); scaffolding, not retail (F-DEF78-1)
+gsm-fixture-line-shift	the 6 lines added to stlport/fable_containers.h std::pair move __stl_throw_out_of_range 2404 -> 2410; tests 0x0064AE80 / 0x0064E978 define abort() as fixtureAbort(__LINE__) and so report a different abort code on that failure path
+bsr-0074e560-strict	0x0074E560 still models CWorld / CTCBase / CThingObject / CTCSolidToThing / CTCContainerRewardHero / CTCPhysicsBase locally (strict SHARED_HEADER_AVAILABLE at HEAD and after); a shared-header port is future work
+bsr-ctclifetimer-header	no engine/CTCLifeTimer.h; 0x007E5950 and 0x0074E560 each model CTCLifeTimer locally (Ego_r: CTCBase + FramesLeft +0x0C, FadeOutBeforeKill +0x10, PerformOnDie +0x11, sizeof 20)
+bsr-setasstarting-neq-copy	0x004A3740's TU emits an unreferenced 12-byte NEQ copy of ?SetAsStarting3DRendering@CWorld@@QAEXXZ (GetFrame inlined as the static Frame read); unreachable, 9 other copies EQ
