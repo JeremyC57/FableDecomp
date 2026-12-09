@@ -1,0 +1,8 @@
+008ec1a0 OK
+008ec070 OK
+008eba90 OK
+008ebf30 OK
+008ebf90 OK
+008ebe90 OK
+0073d630 OK
+passchk: 0 bad

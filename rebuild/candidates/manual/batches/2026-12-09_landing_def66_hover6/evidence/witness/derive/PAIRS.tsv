@@ -1,0 +1,17 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0073d630	31	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+008eba90	24	DISP32	??0CCharString@@QAE@ABV0@@Z	0099ec30	other_witness	self	func	split_fixable	??0CCharString@@QAE@ABV0@@Z	leaf	-
+008ebe90	16	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+008ebe90	38	dir32	?DeleteData@?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@SIXPAX@Z	008ebdd0	same_witness	other_spelling	func	split_fixable	?DeleteObject@SCountedNamedRecord_008ebdd0@@SIXPAU1@@Z	leaf	-
+008ebf30	44	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+008ebf30	67	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+008ebf90	7	DISP32	_malloc	00bfea0e	other_witness	self	c	agree_std	_malloc	leaf	-
+008ec070	69	DISP32	_malloc	00bfea0e	other_witness	self	c	agree_std	_malloc	leaf	-
+008ec070	109	DISP32	??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@00ABU__false_type@0@@Z	008eba90	same_witness	self	func	agree_std	??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreat	leaf	-
+008ec070	132	DISP32	??0CCharString@@QAE@ABV0@@Z	0099ec30	other_witness	self	func	split_fixable	??0CCharString@@QAE@ABV0@@Z	leaf	-
+008ec070	190	DISP32	??$__uninitialized_fill_n@PAVCHoverState@CModeHoverBase@NCreatureMode@@IV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@IABV123@ABU__false_type@0@@Z	008ebae0	same_witness	other_spelling	func	split_unknown	??$__uninitialized_fill_n@PAUCHoverState@NCreatureMode@@IU12@@std@@YIPAUCHoverState@NCreatureMode@@PAU12@IABU12@ABU__fal	leaf	-
+008ec070	216	DISP32	??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@00ABU__false_type@0@@Z	008eba90	same_witness	self	func	agree_std	??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreat	leaf	-
+008ec070	234	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+008ec070	253	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+008ec1a0	25	DISP32	??0CCharString@@QAE@ABV0@@Z	0099ec30	other_witness	self	func	split_fixable	??0CCharString@@QAE@ABV0@@Z	leaf	-
+008ec1a0	91	DISP32	?_M_insert_overflow@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@IAEXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV345@ABU__false_type@2@I_N@Z	008ec070	same_witness	self	func	agree_std	?_M_insert_overflow@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatu	leaf	-

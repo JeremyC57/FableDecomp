@@ -1,0 +1,19 @@
+# leaf ?_M_insert_overflow@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@IAEXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV345@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@IAEXPAVCHoverState@CModeHoverBase@NCreatureMode@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@QAEPAVCHoverState@CModeHoverBase@NCreatureMode@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@QAEXPAVCHoverState@CModeHoverBase@NCreatureMode@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0CHoverState@CModeHoverBase@NCreatureMode@@QAE@ABV012@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CHoverState@CModeHoverBase@NCreatureMode@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$_Construct@VCHoverState@CModeHoverBase@NCreatureMode@@V123@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV123@@Z
+EQ	EQ	008ebae0	a,b	pickany	76	76	y	y	??$__uninitialized_fill_n@PAVCHoverState@CModeHoverBase@NCreatureMode@@IV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@IABV123@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCHoverState@CModeHoverBase@NCreatureMode@@QAEPAXI@Z
+EQ	EQ	008eba90	a,b,c	pickany	80	80	y	y	??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVCHoverState@CModeHoverBase@NCreatureMode@@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy@PAVCHoverState@CModeHoverBase@NCreatureMode@@V123@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@00@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@PAVCHoverState@CModeHoverBase@NCreatureMode@@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?_M_clear@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@IAEXXZ

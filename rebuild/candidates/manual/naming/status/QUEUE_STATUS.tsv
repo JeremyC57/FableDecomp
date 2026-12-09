@@ -1141,7 +1141,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1156	586	0143bafc	?g_soundLock@@3VPKCCriticalSection@@A	closed	
 1157	586	00c0ffc0	??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z	closed	
 1158	586	00c0ffe0	??1PKCProtectionInstance@@QAE@XZ	closed	
-1159	586	00c596e0	?Initialise@CVtable_012B5C10@@UAEJPAUCAudioSound@@@Z	open	?Initialise@CVtable_012B5C10@@UAEJPAVCAudioObject@@@Z
+1159	586	00c596e0	?Initialise@CVtable_012B5C10@@UAEJPAUCAudioSound@@@Z	open	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z
 1160	586	00c62a20	??1C16BitSamplePtr@@QAE@XZ	partial	?M@C00c62a20@@QAEXXZ
 1161	586	00c62a30	?Advance@C16BitSamplePtr@@QAEXJ@Z	closed	
 1162	586	00c73660	?DetectWindowsVersion@@YAXXZ	closed	

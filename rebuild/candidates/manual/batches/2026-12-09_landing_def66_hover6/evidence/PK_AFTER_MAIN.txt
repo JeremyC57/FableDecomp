@@ -1,0 +1,8 @@
+008ec1a0:       1 EQ       3 NOADDR 
+008ec070:       3 EQ      15 NOADDR 
+008eba90:       1 EQ       2 NOADDR 
+008ebf30:       2 EQ       4 NOADDR 
+008ebf90:       2 EQ       6 NOADDR 
+008ebe90:       1 NEQ       1 NOADDR 
+   NEQ	008ebdd0	?DeleteData@?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@SIXPAX@Z
+0073d630:       1 NOADDR 

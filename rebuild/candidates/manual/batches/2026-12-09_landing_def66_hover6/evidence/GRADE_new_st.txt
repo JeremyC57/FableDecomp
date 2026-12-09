@@ -1,0 +1,18 @@
+addr       parity           behav  name
+008ec1a0   RELOCATION_MATCH PASS   push_back
+008ec070   RELOCATION_MATCH PASS   _M_insert_overflow
+008eba90   RELOCATION_MATCH PASS   __uninitialized_copy
+008ebf30   RELOCATION_MATCH PASS   erase
+008ebf90   RELOCATION_MATCH PASS   push_back
+008ebe90   RELOCATION_MATCH PASS   CCountedPointer
+0073d630   RELOCATION_MATCH PASS   ~CCountedPointer
+
+WINS: 7
+  008ec1a0 RELOCATION_MATCH std::vector::?push_back@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@QAEXABVCHoverState@CModeHoverBase@NCreatureMode@@@Z
+  008ec070 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@IAEXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV345@ABU__false_type@2@I_N@Z
+  008eba90 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@00ABU__false_type@0@@Z
+  008ebf30 RELOCATION_MATCH std::list::?erase@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@U32@@Z
+  008ebf90 RELOCATION_MATCH std::list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>>::?push_back@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+  008ebe90 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>::??0?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@PAVCHoverAnim@CModeHoverBase@NCreatureMode@@@Z
+  0073d630 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>::??1?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@XZ
+EXIT 0

@@ -1,5 +1,5 @@
 // std::__uninitialized_copy(CHoverState*, CHoverState*, CHoverState*, const __false_type&) -- copy-construct the range [first, last) into raw storage at result and return the end of the copies
-// Leaf: __uninitialized_copy
+// Leaf: ??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@00ABU__false_type@0@@Z
 // Retail 0x008EBA90, 0x50 bytes, __fastcall (first in ecx, last in edx, result and the empty tag by reference on the
 //   stack, `ret 8`), returns the end of the copies in eax. Manifest label "_Copy_backward<CExplosionRing*,...>" is
 //   propagated and wrong: retail CExplosionRing is 16 bytes with no string, while this element is 0x18 bytes starting
@@ -11,52 +11,22 @@
 //   ++cur) _Construct(&*cur, *first)`: the placement new keeps VC's `test edi,edi` null test, CHoverState's implicit
 //   copy is memberwise (CCharString declares a copy ctor): the string call, the 12-byte CRadialArea through `lea`
 //   (eax/ecx) and the two words.
-inline void* operator new(unsigned int, void* __p) { return __p; }
+// Header port (DEF66, 2026-12-09, PRIORITY beh71 rest): the row-local class models are replaced by engine/NCreatureMode_CModeHoverBase.h and the STLport headers.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 
-class CCharString {
-public:
-    void* PStringData;                          // +0x00
-    CCharString(const CCharString& other);      // 0x0099EC30
-};
-
-class CRadialArea {                             // 12 bytes
-public:
-    float ThetaLow;                             // +0x00
-    float ThetaHigh;                            // +0x04
-    float RadHigh;                              // +0x08
-};
-
-enum EMovementType { MOVEMENT_TYPE_NONE };
-
-namespace NCreatureMode {
-class CModeHoverBase {
-public:
-    class CHoverState {                         // 24 bytes (Ego_r.pdb)
-    public:
-        CCharString   AnimName;                 // +0x00
-        CRadialArea   Area;                     // +0x04
-        EMovementType MovementType;             // +0x10
-        float         MovementSpeed;            // +0x14
-    };
-};
-}
-
-namespace std {
-struct __false_type { __false_type() {} };
-
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-template <class _InputIter, class _ForwardIter>
-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
-                                             const __false_type&)
-{
-    _ForwardIter __cur = __result;
-    for ( ; __first != __last; ++__first, ++__cur)
-        _Construct(&*__cur, *__first);
-    return __cur;
-}
-
-template NCreatureMode::CModeHoverBase::CHoverState* __fastcall
-__uninitialized_copy(NCreatureMode::CModeHoverBase::CHoverState*, NCreatureMode::CModeHoverBase::CHoverState*,
-                     NCreatureMode::CModeHoverBase::CHoverState*, const __false_type&);
-}
+template NCreatureMode::CModeHoverBase::CHoverState* __fastcall std::__uninitialized_copy<NCreatureMode::CModeHoverBase::CHoverState*, NCreatureMode::CModeHoverBase::CHoverState*>(NCreatureMode::CModeHoverBase::CHoverState*, NCreatureMode::CModeHoverBase::CHoverState*, NCreatureMode::CModeHoverBase::CHoverState*, const std::__false_type&);

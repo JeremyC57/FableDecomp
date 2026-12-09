@@ -12,67 +12,24 @@
 //   destructor form: test Info, decrement, at zero DeleteFunc(Data) and delete Info, then null Data and Info).
 // Layout: STLport list node {next +0, prev +4, CCountedPointer<T> {Data +8, Info +0xC}}; CCPPointerInfo {RefCount, DeleteFunc,
 //   Data} (Ego_r.pdb, 12 bytes).
-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+// Header port (DEF66, 2026-12-09, PRIORITY beh71 rest): the row-local class models are replaced by engine/NCreatureMode_CModeHoverBase.h and the STLport headers.
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_ERASE_NOINLINE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 
-namespace NCreatureMode { class CModeHoverBase { public: class CHoverAnim; }; }
-#include "engine/CCountedPointer.h"
-
-namespace std {
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-struct _List_node_base {
-    _List_node_base* _M_next;                              // +0x0
-    _List_node_base* _M_prev;                              // +0x4
-};
-template <class _Tp> struct _List_node : public _List_node_base {
-    _Tp _M_data;                                           // +0x8
-};
-struct _List_iterator_base {
-    _List_node_base* _M_node;
-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
-    _List_iterator_base() { }
-};
-template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp* pointer; typedef _Tp& reference; };
-template <class _Tp, class _Traits>
-struct _List_iterator : public _List_iterator_base {
-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-    typedef _List_node<_Tp> _Node;
-    _List_iterator(_Node* __x) : _List_iterator_base(__x) { }
-    _List_iterator() { }
-    _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) { }
-};
-template <class _Tp, class _Alloc>
-class _List_base {
-public:
-    typedef _List_node<_Tp> _Node;
-    typedef _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _AllocProxy;
-    _AllocProxy _M_node;                                   // +0x0: the sentinel node
-};
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class list : public _List_base<_Tp, _Alloc> {
-public:
-    typedef _List_node<_Tp> _Node;
-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-    iterator erase(iterator __position)
-    {
-        _List_node_base* __next_node = __position._M_node->_M_next;
-        _List_node_base* __prev_node = __position._M_node->_M_prev;
-        _Node* __n = (_Node*)__position._M_node;
-        __prev_node->_M_next = __next_node;
-        __next_node->_M_prev = __prev_node;
-        _Destroy(&__n->_M_data);
-        this->_M_node.deallocate(__n, 1);
-        return iterator((_Node*)__next_node);
-    }
-};
-template list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> >::iterator list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> >::erase(iterator);
-}   // namespace std
+typedef std::list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > CHoverAnimQueue;
+template CHoverAnimQueue::iterator CHoverAnimQueue::erase(CHoverAnimQueue::iterator);

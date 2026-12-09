@@ -14,32 +14,22 @@
 //   CModeHoverBase / CRadialArea / CHoverState have no shared header: modelled with the nesting and base of the landed 0x008EACB0
 //   (CModeHoverBase on the shared CTCCreatureModeManager::CModeBase; only the nested classes declared). Was the stand-in
 //   CHoverModeEntryVector::push_back(const SHoverModeEntry&) with row-local CCharString / C3DVector / __false_type / vector models.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CTCBASE
+// Header port (DEF66, 2026-12-09, PRIORITY beh71 rest): the row-local class models are replaced by engine/NCreatureMode_CModeHoverBase.h and the STLport headers.
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
 #include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "engine/EMovementType.h"
 #include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
 #include "engine/CTCCreatureModeManager.h"
-
-namespace NCreatureMode {
-class CModeHoverBase : public CTCCreatureModeManager::CModeBase {
-public:
-    class CRadialArea {
-    public:
-        float ThetaLow;                                     // +0x00
-        float ThetaHigh;                                    // +0x04
-        float RadHigh;                                      // +0x08
-    };
-    class CHoverState {
-    public:
-        CCharString   AnimName;                             // +0x00
-        CRadialArea   Area;                                 // +0x04
-        EMovementType MovementType;                         // +0x10
-        float         MovementSpeed;                        // +0x14
-    };
-};
-}
+#include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 
 template void std::vector<NCreatureMode::CModeHoverBase::CHoverState, std::allocator<NCreatureMode::CModeHoverBase::CHoverState> >::push_back(const NCreatureMode::CModeHoverBase::CHoverState&);

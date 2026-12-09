@@ -1,0 +1,17 @@
+relsym: 7 objects, 0 problems, 0 vftables unbound at the retail address
+008ec1a0 new:       1 EQ       3 NOADDR  head:       1 EQ       3 NOADDR 
+008ec070 new:       3 EQ      15 NOADDR  head:       2 EQ       1 NEQ      14 NOADDR 
+  GAINED 008ec070 ??$_Construct@VCHoverState@CModeHoverBase@NCreatureMode@@V123@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV123@@Z
+  GAINED 008ec070 ??$_Destroy@PAVCHoverState@CModeHoverBase@NCreatureMode@@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@0@Z
+  GAINED 008ec070 ??$__destroy@PAVCHoverState@CModeHoverBase@NCreatureMode@@V123@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@00@Z
+  GAINED 008ec070 ?allocate@?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@QAEPAVCHoverState@CModeHoverBase@NCreatureMode@@IPBX@Z
+008eba90 new:       1 EQ       2 NOADDR  head:       1 EQ       2 NOADDR 
+008ebf30 new:       2 EQ       4 NOADDR  head:       2 EQ       4 NOADDR 
+  GAINED 008ebf30 ??0?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+008ebf90 new:       2 EQ       6 NOADDR  head:       1 EQ       5 NOADDR 
+  GAINED 008ebf90 ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+  GAINED 008ebf90 ?_M_create_node@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@2@ABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+  GAINED 008ebf90 ?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@2@IPBX@Z
+  GAINED 008ebf90 ?insert@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@U32@ABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+008ebe90 new:       1 NEQ       1 NOADDR  head:       1 NEQ       1 NOADDR 
+0073d630 new:       1 NOADDR  head:       1 NOADDR 

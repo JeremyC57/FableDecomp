@@ -1,0 +1,18 @@
+# land_check post pk checks simulated on run hover6's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+008ec1a0 leaf-line OK
+008ec070 leaf-line OK
+008ec070 note gained NOADDR reach n ?allocate@?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@QAEPAVCHoverState@CModeHoverBase@NCreatureMode@@IPBX@Z
+008ec070 note gained NOADDR reach n ??$_Construct@VCHoverState@CModeHoverBase@NCreatureMode@@V123@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV123@@Z
+008ec070 note gained NOADDR reach n ??$__destroy@PAVCHoverState@CModeHoverBase@NCreatureMode@@V123@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@00@Z
+008ec070 note gained NOADDR reach n ??$_Destroy@PAVCHoverState@CModeHoverBase@NCreatureMode@@@std@@YAXPAVCHoverState@CModeHoverBase@NCreatureMode@@0@Z
+008eba90 leaf-line OK
+008ebf30 leaf-line OK
+008ebf30 note gained NOADDR reach n ??0?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+008ebf90 leaf-line OK
+008ebf90 note gained NOADDR reach n ?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@2@IPBX@Z
+008ebf90 note gained NOADDR reach n ?_M_create_node@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@2@ABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+008ebf90 note gained NOADDR reach n ?insert@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@U32@ABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+008ebe90 leaf-line OK
+008ebe90 leafref NEQ (RN564-2: in run tables False) 008ebdd0 ?DeleteData@?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@SIXPAX@Z
+0073d630 leaf-line OK
+holds: 0
