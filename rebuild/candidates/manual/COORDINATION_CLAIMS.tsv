@@ -2217,3 +2217,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB24 naming (rest of PRIORITY nfb6 toward the ctor unit; brief BRIEF_NFB24.md)	naming	released	agent NFB24 finished: initp createp initq objctor landed; ctor unit held, hand-back pending/2026-12-08_nfb2_salsw_wave/nfb24
 2026-12-09	A	NFB25 naming (SalSw ctor unit: 0x00C596A0, 0x00C33100, then the Release / dtor / ctor rows around 0x00C5B1A0; brief BRIEF_NFB25.md)	naming	claimed	agent NFB25 in wt_BEH69
 2026-12-09	A	DEF67c runs isstop dsb (0x008FD010 IsStopping self respell; 0x00743D10 CModeDragonStrafeBurninate Alloc respell)	naming	done	landing batches/2026-12-09_landing_def67_{isstop,dsb}
+2026-12-09	A	DEF67d run mtd (0x009D8710 CreateMicroThread and 0x009D88B0 MicroThreadDetails scalar deleting destructor respells)	naming	done	landing batches/2026-12-09_landing_def67_mtd
