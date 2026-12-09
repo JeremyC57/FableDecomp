@@ -18,3 +18,19 @@ header's `AddToWorld(void*)`.
   0x00C10A90 / 0x00C10D40 / 0x00C12E50.
 - Header: libpk/CSoundEventManager.h gets the add-only opt-in FABLE_RETAIL_CSOUNDEVENTMANAGER_SETHEADROOMBITS, which swaps the slot-0
   declaration in the polymorphic branch (the PLAYEVENT pattern). The default is unchanged, and ppid must show every includer is identical.
+
+## Ruling R-NFB20-2 (coordinator, 2026-12-09; agent NFB20, F-NFB17-2)
+(a) **Which header owns which class:**
+- libpk/CSoundEventManager.h owns CSoundEventManager, keyed `struct` as the landed selves mangle it (U).
+- libpk/CSoundSystem.h owns CSoundSystem. Its duplicate `class CSoundEventManager` and its member-less CSoundSystem (no virtual dtor) cannot be
+  fixed add-only.
+- So 0x00C09380 stays parked, and the CSoundSystem.h unification is queued as a unit of its own (`PRIORITY nfb22`).
+
+(b) **Approved: add-only, default-off opt-ins, each with a ppid proof:**
+- declarations in libpk/CSoundEventSet.h (ctor 0x00C222D0, dtor 0x00C22520), libpk/CFader.h (ctor 0x00C26010, dtor 0x00C25E90) and
+  libpk/CAudioResources.h;
+- the new +0x7B8 layout branch for 0x00C13470 / 0x00C11D00, in libpk/CSoundEventManager.h.
+
+**Respells:** 0x00C1C230 (`??1CTripleResource_00c1c230@@QAE@XZ`) -> `??1CAudioResources@@QAE@XZ`, and 0x00C1BED0 -> SetHeadroomBits (F-NFB20-1). Both
+may join the same unit if every landed caller and every table witness is inside it. Use the exact PDB spelling where one exists, else a descriptive
+line with its basis.
