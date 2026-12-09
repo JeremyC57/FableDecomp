@@ -2138,3 +2138,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB17 naming (PRIORITY nfb17: longfind2 binders, 0x00C09380, 0x004AC8A0 / 0x00519F50; brief BRIEF_NFB17.md)	naming	released	superseded by the next line (same agent, same scope; the old item text named a row that run setdtor lands)
 2026-12-09	A	NFB17 naming (PRIORITY nfb17: longfind binders, ~CSoundSystem / ~CSoundEventManager, the set<long> dtor copies; brief BRIEF_NFB17.md)	naming	claimed	agent NFB17 in wt_T1B2
 2026-12-09	A	NFB17b run setdtor (NFB17: 0x004AC8A0 self to the FableWin set<long> destructor)	naming	done	agent NFB17 handed back run setdtor; coordinator lands it
+2026-12-09	A	NFB18a run slotleaf (NFB18: 16 SalSw leaf slot selves to GameCODA SDK spellings; two add-only opt-ins)	naming	done	agent NFB18 handed back run slotleaf; coordinator lands it
