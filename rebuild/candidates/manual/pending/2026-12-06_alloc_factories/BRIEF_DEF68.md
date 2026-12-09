@@ -13,6 +13,12 @@ unchanged, with these differences.
   aside), RN67-2 (a vtgate2 BAD inherited from HEAD does not block; say which lines are inherited).
 
 ## Scope, in order (one run each; hand each back by message as soon as it passes its gates)
+0. **Owner priority (2026-12-09, R-NFB16-1 answered: "yes, tell A to do it immediately"; COORDINATION_LOG and claim line `0x00C2CC60 granted`):**
+   run evdtor: port B's landed 0x00C2CC60 `CEventScript::~CEventScript` (batch `_landing_acctB_b12b16`) onto `libpk/PKCTRRedblackTree.h`, so its
+   tree destructor call binds the UAE spelling of 0x00C19250 like A's binders (see `pending/2026-12-09_nfb16_held/` and
+   `batches/2026-12-08_landing_nfb16_pkctr2`). Self unchanged, bytes unchanged; regrade the row and every landed source that includes it;
+   then the table line `??1PKCTRRedblackTree@@QAE@XZ 00c19250` is deleted (HAND_TABLE_CHANGES if its witness is outside the run) or
+   rewitnessed. This is the one B row you may port; nothing else of B's.
 1. Run mtdb: 0x009D8630 (`?MarkAsDead@MicroThreadInfo@MicroThread@@UAEXXZ`) and 0x009D85F0 (`??_GMicroThreadInfo@MicroThread@@MAEPAXI@Z`)
    from staged/mtdb, graded and gated for real, with their table lines, relabels and the derived slot lines of the mtd record
    (`batches/2026-12-09_landing_def67_mtd/DERIVED_NOT_APPLIED.tsv`; leave the `??_E` alias line out and say so). vtgate2 should then read OK.
