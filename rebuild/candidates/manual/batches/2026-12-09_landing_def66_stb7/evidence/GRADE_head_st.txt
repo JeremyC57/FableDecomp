@@ -1,0 +1,29 @@
+addr       parity           behav  name
+007e72e0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e72e0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e72e0   HEADER_POLICY    -      FireProjectileWeaponAtTarget
+007e7370   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7370   HEADER_POLICY    -      WaitWhilePerformingTasks
+007e7380   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7380   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7380   HEADER_POLICY    -      Speak
+007e73a0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e73a0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e73a0   HEADER_POLICY    -      AskHeroQuestion
+007e73b0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e73b0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e73b0   HEADER_POLICY    -      Converse
+007e7470   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7470   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7470   HEADER_POLICY    -      WaitForEntityToFinishPerformingTasks
+007e7480   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7480   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7480   HEADER_POLICY    -      Wait
+007e7520   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+007e7520   HEADER_POLICY    -      `scalar_deleting_destructor'
+006e7bd0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+006e7bd0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+006e7bd0   HEADER_POLICY    -      `scalar_deleting_destructor'
+
+WINS: 0
+EXIT 0

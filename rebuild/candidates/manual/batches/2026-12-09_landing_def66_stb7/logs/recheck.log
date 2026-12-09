@@ -1,0 +1,21 @@
+addr       parity           behav  name
+006e7bd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007e72e0   MATCH            PASS   FireProjectileWeaponAtTarget
+007e7370   MATCH            PASS   WaitWhilePerformingTasks
+007e7380   MATCH            PASS   Speak
+007e73a0   MATCH            PASS   AskHeroQuestion
+007e73b0   MATCH            PASS   Converse
+007e7470   MATCH            PASS   WaitForEntityToFinishPerformingTasks
+007e7480   MATCH            PASS   Wait
+007e7520   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  006e7bd0 RELOCATION_MATCH CScriptGameResourceObjectMovieBase::??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+  007e72e0 MATCH CScriptGameResourceObjectScriptedThingBase::?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  007e7370 MATCH CScriptGameResourceObjectScriptedThingBase::?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+  007e7380 MATCH CScriptGameResourceObjectScriptedThingBase::?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z
+  007e73a0 MATCH CScriptGameResourceObjectScriptedThingBase::?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z
+  007e73b0 MATCH CScriptGameResourceObjectScriptedThingBase::?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z
+  007e7470 MATCH CScriptGameResourceObjectScriptedThingBase::?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z
+  007e7480 MATCH CScriptGameResourceObjectScriptedThingBase::?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z
+  007e7520 RELOCATION_MATCH CScriptGameResourceObjectScriptedThingBase::??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z

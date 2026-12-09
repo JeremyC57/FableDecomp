@@ -2089,7 +2089,6 @@ nf324	0x0074DCC0	port	0074dcc0 skipped-port ?IsKnockdownStrike@CCreatureAction_U
 nf324	0x0074DCD0	port	0074dcd0 skipped-port ?IsBlockable@CCreatureAction_UndeadRiseUp@@UBE_NXZ triage (header): model: engine/CCreatureAction_UndeadRiseUp.h does not declare IsBlockable (add-only opt-in)
 nf324	0x0074DCF0	port	0074dcf0 skipped-port ?WaitForMeshToLoad@CCreatureAction_UndeadRiseUp@@MBE_NXZ triage (header): model: engine/CCreatureAction_UndeadRiseUp.h does not declare WaitForMeshToLoad (add-only opt-in)
 nf324	0x007E72C0	port	007e72c0 skipped-port ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ work/exp_b4pre SKIP: precheck: new source fails clang where HEAD passes: /home/user/FableDecomp/rebuild/include/engine/CScriptGameResourceObjectSc
-nf324	0x007E7370	port	007e7370 skipped-port ?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ triage (-): this: the body uses thing typed `Outer*` (another class)
 nf324	0x007F0630	port	007f0630 skipped-port ?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ triage (header): model: engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h does not 
 nf324	0x008263E0	port	008263e0 skipped-port ?GetPosition@CCachedFile@@UBEJXZ triage (-): this: the body uses file typed `const unsigned char*` (another class)
 nf324	0x00826400	port	00826400 skipped-port ?GetPathname@CCachedFile@@UBE?AVCWideString@@XZ triage (-): params: __fastcall self has 3 parameters, the member none

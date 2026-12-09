@@ -1,3 +1,18 @@
-struct Inner { virtual void d0();virtual void d1();virtual void d2();virtual void d3();virtual void d4();virtual void d5();virtual void d6();virtual void d7();virtual void d8();virtual void d9();virtual void d10();virtual void d11();virtual void d12();virtual void d13();virtual void d14();virtual void d15();virtual void d16();virtual void d17();virtual void d18();virtual void d19();virtual void d20();virtual void d21();virtual void d22();virtual void d23();virtual void d24();virtual void d25();virtual void d26();virtual void d27(); virtual void V(int thing); };
-struct S { char pad[8]; Inner* f8; void WaitForEntityToFinishPerformingTasks(int thing); };
-void S::WaitForEntityToFinishPerformingTasks(int thing){ Inner* p = this->f8; if(p) p->V(thing); }
+// CScriptGameResourceObjectScriptedThingBase::WaitForEntityToFinishPerformingTasks -- vtable slot 28: forward to the implementation (PImp) when there is one
+// Leaf: ?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E7470: the family's slot forwarder, a null-checked tail call through slot 28 (`jmp [eax+0x70]`) of the implementation PImp.Data.
+// Name (DEF66, 2026-12-09, PRIORITY beh71): Ego_r.pdb + FableWin.pdb ?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z, slot 28 of vtable 0x0127094C
+//   (engine/CScriptGameResourceObjectScriptedThingBase.h declares it so; the script Main rows' vftable emits this spelling). Was ?WaitForEntityToFinishPerformingTasks@S@@QAEXH@Z over an `Inner` vtable view on a
+//   row-local class model.
+// Layout: the shared retail header (FABLE_RETAIL_BASE_OBJECT): PImp CCountedPointer<CScriptGameResourceObjectScriptedThingBase> +0x08 (the recipe of the landed slot rows
+//   0x007E72D0 SummonerLightningOrbAttackTarget / 0x007E72F0 MoveToPosition / 0x007E7390 Speak).
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+
+void CScriptGameResourceObjectScriptedThingBase::WaitForEntityToFinishPerformingTasks(const CScriptGameResourceObjectScriptedThingBase& entity)
+{
+    CScriptGameResourceObjectScriptedThingBase* imp = PImp.Get();
+    if (imp)
+        imp->WaitForEntityToFinishPerformingTasks(entity);
+}

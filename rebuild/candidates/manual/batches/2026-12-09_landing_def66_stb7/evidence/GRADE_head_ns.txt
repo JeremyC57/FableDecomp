@@ -1,0 +1,45 @@
+addr       parity           behav  name
+007e72e0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e72e0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e72e0   WARN STANDIN_LEAF ?FireProjectileWeaponAtTarget@S@@QAEXH@Z (catalog CScriptGameResourceObjectScriptedThingBase::FireProjectileWeaponAtTarget; generic placeholder)
+007e72e0   MATCH            PASS   FireProjectileWeaponAtTarget
+007e7370   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7370   MATCH            PASS   WaitWhilePerformingTasks
+007e7380   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7380   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7380   MATCH            PASS   Speak
+007e73a0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e73a0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e73a0   WARN STANDIN_LEAF ?AskHeroQuestion@S@@QAEXHHHHHHH@Z (catalog CScriptGameResourceObjectScriptedThingBase::AskHeroQuestion; generic placeholder)
+007e73a0   MATCH            PASS   AskHeroQuestion
+007e73b0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e73b0   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e73b0   WARN STANDIN_LEAF ?Converse@S@@QAEXHH@Z (catalog CScriptGameResourceObjectScriptedThingBase::Converse; generic placeholder)
+007e73b0   MATCH            PASS   Converse
+007e7470   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7470   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7470   WARN STANDIN_LEAF ?WaitForEntityToFinishPerformingTasks@S@@QAEXH@Z (catalog CScriptGameResourceObjectScriptedThingBase::WaitForEntityToFinishPerformingTasks; generic placeholder)
+007e7470   MATCH            PASS   WaitForEntityToFinishPerformingTasks
+007e7480   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7480   WARN GENERIC_STRUCT module=CScriptGameResourceObjectScriptedThingBase (use engine/CScriptGameResourceObjectScriptedThingBase.h)
+007e7480   WARN STANDIN_LEAF ?Wait@S@@QAEXH@Z (catalog CScriptGameResourceObjectScriptedThingBase::Wait; generic placeholder)
+007e7480   MATCH            PASS   Wait
+007e7520   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+007e7520   WARN STANDIN_LEAF ??_GCScriptGameResourceObjectScriptedThingBaseRetail@@QAEPAXI@Z (catalog CScriptGameResourceObjectScriptedThingBase::`scalar_deleting_destructor'; names another function)
+007e7520   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006e7bd0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+006e7bd0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+006e7bd0   WARN STANDIN_LEAF ??_GCScriptGameResourceObjectMovieBase@@QAEPAXI@Z (catalog CScriptGameResourceObjectMovieBase::`scalar_deleting_destructor'; names another function)
+006e7bd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 9
+  007e72e0 MATCH CScriptGameResourceObjectScriptedThingBase::FireProjectileWeaponAtTarget
+  007e7370 MATCH CScriptGameResourceObjectScriptedThingBase::?CScriptGameResourceObjectScriptedThingBase_WaitWhilePerformingTasks@@YIXPAUOuter@@@Z
+  007e7380 MATCH CScriptGameResourceObjectScriptedThingBase::Speak
+  007e73a0 MATCH CScriptGameResourceObjectScriptedThingBase::AskHeroQuestion
+  007e73b0 MATCH CScriptGameResourceObjectScriptedThingBase::Converse
+  007e7470 MATCH CScriptGameResourceObjectScriptedThingBase::WaitForEntityToFinishPerformingTasks
+  007e7480 MATCH CScriptGameResourceObjectScriptedThingBase::Wait
+  007e7520 RELOCATION_MATCH CScriptGameResourceObjectScriptedThingBase::??_GCScriptGameResourceObjectScriptedThingBase
+  006e7bd0 RELOCATION_MATCH CScriptGameResourceObjectMovieBase::??_GCScriptGameResourceObjectMovieBase
+EXIT 0

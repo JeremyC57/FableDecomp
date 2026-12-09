@@ -1,0 +1,10 @@
+address	slot	vftable	slot_dword_in_exe	row_bytes	jmp_disp	symbol	egor	fablewin	egod_pdb	egod_carved	labels_rtti_port	labels_rtti_port_dtors
+007e72e0	3	0127094c	007e72e0	8b490885c974058b01ff600cc20400cc	0x0C	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	True	True	False	False	True	False
+007e7370	11	0127094c	007e7370	8b490885c974058b01ff602cc3cccccc	0x2C	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	True	True	False	False	True	False
+007e7380	14	0127094c	007e7380	8b490885c974058b01ff6038c21800cc	0x38	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	True	True	False	False	True	False
+007e73a0	15	0127094c	007e73a0	8b490885c974058b01ff603cc21c00cc	0x3C	?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z	True	True	False	False	True	False
+007e73b0	16	0127094c	007e73b0	8b490885c974058b01ff6040c20800cc	0x40	?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	True	True	False	False	True	False
+007e7470	28	0127094c	007e7470	8b490885c974058b01ff6070c20400cc	0x70	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z	True	True	False	False	True	False
+007e7480	29	0127094c	007e7480	8b490885c974058b01ff6074c20400cc	0x74	?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	True	True	False	False	True	False
+007e7520	0	0127094c	007e7520	568bf18b460c85c0741cff088b460c83		??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	False	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	False	??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	False	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+006e7bd0	0	01260ef4	006e7bd0	568bf18b460c85c0741cff088b460c83		??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z	False	False	False	??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z

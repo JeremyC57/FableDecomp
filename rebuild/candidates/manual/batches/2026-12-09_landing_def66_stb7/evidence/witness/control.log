@@ -1,0 +1,11 @@
+REPRODUCED_SLOT 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z 006e7bd0
+REPRODUCED_SLOT 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 007e7520
+REPRODUCED_SLOT 007e7520 ?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z 007e73a0
+REPRODUCED_SLOT 007e7520 ?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z 007e73b0
+REPRODUCED_SLOT 007e7520 ?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z 007e72e0
+REPRODUCED_SLOT 007e7520 ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z 007e7380
+REPRODUCED_SLOT 007e7520 ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ 007e72c0
+REPRODUCED_SLOT 007e7520 ?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z 007e7480
+REPRODUCED_SLOT 007e7520 ?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z 007e7470
+REPRODUCED_SLOT 007e7520 ?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ 007e7370
+{'reproduced': 10, 'reproduced_slot': 10, 'table_lines': 10}

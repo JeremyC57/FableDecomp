@@ -17,3 +17,8 @@ Agent DEF65 (`pending/2026-12-06_alloc_factories/BRIEF_DEF65.md`). Resume point 
   - the nfb21 rest (0x00639590, 0x0065C146, 0x0065C2D0, 0x0065CE56, the out-of-run made-up lines; `pending/2026-12-09_def64_held`);
   - 0x0055FC90, 0x0070A570, 0x00519F50.
 - Flag F-DEF65-9: whether `??_E` at 0x006E7BD0 / 0x007E7520 is the alias of the `??_G` body was not checked.
+
+## After DEF66 run stb7 (2026-12-09)
+The seven rows and both deleting destructors landed (`batches/2026-12-09_landing_def66_stb7`), with RN65-2's ten slot lines. Standing ruling
+**RN66-1** is in that record: the short `??_G` copies of ScriptedThingBase / MovieBase in OUTOFLINE_DTOR rows are T3 symeq debt, and a port
+that gains one takes the identity waiver without a new ruling.

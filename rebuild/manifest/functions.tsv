@@ -17612,7 +17612,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006e7b40	CScriptThing	CScriptThing	__thiscall	undefined	1	CCarriedReadableDef *	0	yes	accepted									
 006e7b60	CScriptGameResourceObjectMovieBase	CScriptGameResourceObjectMovieBase	__thiscall	undefined	1	CCarriedReadableDef *	0	yes	accepted									
 006e7b80	~CScriptGameResourceObjectMovieBase	CScriptGameResourceObjectMovieBase	__thiscall	void	1	CScriptGameResourceObjectMovieBase *	1	yes	accepted									
-006e7bd0	`scalar_deleting_destructor'	CScriptGameResourceObjectMovieBase	__thiscall	void *	2	CScriptGameResourceObjectMovieBase *,uint	1	yes	accepted									
+006e7bd0	`scalar deleting destructor'	CScriptGameResourceObjectMovieBase	__thiscall	void *	2	CScriptGameResourceObjectMovieBase *,uint	1	yes	accepted									
 006e7c40	find	std::_Rb_tree<long, std::pair<long const, long>, std::_Select1st<std::pair<long const, long>>, std::less<long>, std::allocator<std::pair<long const, long>>>	unknown	undefined	0		0	yes	accepted									
 006e7c90	`scalar deleting destructor'	CScriptGameResourceObjectMovie	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6e\CLandscapeBackgroundPatch_vectordeletingdestructor_006e7c90.cpp
 006e7d20	TraceMessage	CGameScriptInterface	__thiscall	void	2	CGameScriptInterface *,CCharString const &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6e\CGameScriptInterface_TraceMessage_006e7d20.cpp
@@ -23232,7 +23232,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007e7480	Wait	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	2	CScriptGameResourceObjectScriptedThingBase *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_Wait_007e7480.cpp
 007e7490	GetScriptThing	CScriptGameResourceObjectScriptedThingBase	__thiscall	CScriptThing	1	CScriptGameResourceObjectScriptedThingBase *	1	yes	accepted									
 007e74d0	~CScriptGameResourceObjectScriptedThingBase	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	1	CScriptGameResourceObjectMovieBase *	1	yes	accepted									
-007e7520	`scalar_deleting_destructor'	CScriptGameResourceObjectScriptedThingBase	__thiscall	void *	2	CScriptGameResourceObjectMovieBase *,uint	1	yes	accepted									
+007e7520	`scalar deleting destructor'	CScriptGameResourceObjectScriptedThingBase	__thiscall	void *	2	CScriptGameResourceObjectMovieBase *,uint	1	yes	accepted									
 007e7580	GetText	CTCFireheartMinigame	__thiscall	CWideString	2	CTCBetting *,ulong	1	yes	accepted									
 007e7640	CTCFireheartMinigame	CTCFireheartMinigame	__thiscall	undefined	2	CTCFireheartMinigame *,CThing *	0	yes	accepted									
 007e76b0	FrameUpdate	CTCFireheartMinigame	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

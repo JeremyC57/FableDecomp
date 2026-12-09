@@ -2209,7 +2209,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2581	c653	005ed860	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	partial	?FindThingsWithScriptName@CThingScriptNameSearch_Retail@@QAEXABVCCharString@@AAU?$vector@PAUCThing_Retail@@@@@Z || ?GetAllWithScriptName@ThingSearchMethods@@QBEXABUHasScriptName@@AAUThingVector@@@Z || GetAllThings
 2582	c653	004c1060	?GetFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	closed	
 2583	c653	00c59b00	?SecondsToMixBlocks@@YAJM@Z	partial	?TimeToFrames@CSalBaseVoice@@KAHM@Z
-2584	c653	00c5a9d0	?SetModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	partial	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z
+2584	c653	00c5a9d0	?SetModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	open	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z
 2585	c653	006b1410	?GetFacingVector@CTCPhysicsBase@@UBE?AVC3DVector@@XZ	closed	
 2586	c653	0075cd30	?GetStartPos@CTCCameraPointScripted@@QBE?AVC3DVector@@PBV2@PBVCRightHandedSet@@@Z	partial	GetStartPos
 2587	c653	0075ccb0	?GetLookDirection@CTCCameraPointScripted@@QBE?AVC3DVector@@PBVCRightHandedSet@@@Z	closed	
@@ -5184,7 +5184,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7107	land1011v	00c21e20	?FindInChildThenSelf@CSoundEventSet@@QAEPAVCSoundEvent@@J@Z	partial	?Find@CObservable@@QAEPAUCObserver@@PAX@Z || ?Find@CObservable_00c11330@@QAEPAUCObserver_00c11330@@PAX@Z || ?Find@CObservable_00c114b0@@QAEPAUCObserver_00c114b0@@PAX@Z || ?Find@CObservable_00c11650@@QAEPAUCObserver_00c11650@@PAX@Z || ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z || FindInChildThenSelf
 7110	land1011v	00c3d090	?SetError@CCodaContext@@QAEXH@Z	partial	?SetError@CAudioSystem@@QAEXJ@Z
 7112	land1011v	00c59b00	?TimeToFrames@CSalBaseVoice@@KAHM@Z	partial	?SecondsToMixBlocks@@YAJM@Z
-7113	land1011v	00c5a9d0	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	partial	?SetModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z
+7113	land1011v	00c5a9d0	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	closed	
 7114	land1011v	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 7115	land1011v	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 7116	land1011v	0139c988	?g_SalCaps@@3U_CCAPS@@A	partial	?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A || ?g_audioConfig@@3USAudioConfig@@A || ?g_defaults_0139c988@@3USBlock160@@A || ?g_record_0139c988@@3USRecord_00c4d340@@A || ?g_voiceCaps@@3PAUSVoiceCaps@@A

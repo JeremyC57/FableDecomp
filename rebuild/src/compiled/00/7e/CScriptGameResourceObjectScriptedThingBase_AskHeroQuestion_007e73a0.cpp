@@ -1,3 +1,18 @@
-struct Inner { virtual void d0();virtual void d1();virtual void d2();virtual void d3();virtual void d4();virtual void d5();virtual void d6();virtual void d7();virtual void d8();virtual void d9();virtual void d10();virtual void d11();virtual void d12();virtual void d13();virtual void d14(); virtual void V(int scriptThing,int a1,int a2,int a3,int a4,int a5,int a6); };
-struct S { char pad[8]; Inner* f8; void AskHeroQuestion(int scriptThing,int a1,int a2,int a3,int a4,int a5,int a6); };
-void S::AskHeroQuestion(int scriptThing,int a1,int a2,int a3,int a4,int a5,int a6){ Inner* p = this->f8; if(p) p->V(scriptThing,a1,a2,a3,a4,a5,a6); }
+// CScriptGameResourceObjectScriptedThingBase::AskHeroQuestion -- vtable slot 15: forward to the implementation (PImp) when there is one
+// Leaf: ?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E73A0: the family's slot forwarder, a null-checked tail call through slot 15 (`jmp [eax+0x3C]`) of the implementation PImp.Data.
+// Name (DEF66, 2026-12-09, PRIORITY beh71): Ego_r.pdb + FableWin.pdb ?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z, slot 15 of vtable 0x0127094C
+//   (engine/CScriptGameResourceObjectScriptedThingBase.h declares it so; the script Main rows' vftable emits this spelling). Was ?AskHeroQuestion@S@@QAEXHHHHHHH@Z over an `Inner` vtable view on a
+//   row-local class model.
+// Layout: the shared retail header (FABLE_RETAIL_BASE_OBJECT): PImp CCountedPointer<CScriptGameResourceObjectScriptedThingBase> +0x08 (the recipe of the landed slot rows
+//   0x007E72D0 SummonerLightningOrbAttackTarget / 0x007E72F0 MoveToPosition / 0x007E7390 Speak).
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+
+void CScriptGameResourceObjectScriptedThingBase::AskHeroQuestion(const CScriptThing& asker, const char* question, const CCharString& first_answer, const CCharString& second_answer, const CCharString& third_answer, bool first_flag, bool second_flag)
+{
+    CScriptGameResourceObjectScriptedThingBase* imp = PImp.Get();
+    if (imp)
+        imp->AskHeroQuestion(asker, question, first_answer, second_answer, third_answer, first_flag, second_flag);
+}

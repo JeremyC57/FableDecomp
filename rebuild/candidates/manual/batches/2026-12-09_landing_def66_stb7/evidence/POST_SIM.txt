@@ -1,0 +1,23 @@
+# land_check post pk checks simulated on run stb7's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+007e72e0 leaf-line OK
+007e72e0 note gained NOADDR reach n ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7370 leaf-line OK
+007e7370 note gained NOADDR reach n ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7380 leaf-line OK
+007e7380 note gained NOADDR reach n ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e73a0 leaf-line OK
+007e73a0 note gained NOADDR reach n ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e73b0 leaf-line OK
+007e73b0 note gained NOADDR reach n ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7470 leaf-line OK
+007e7470 note gained NOADDR reach n ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7480 leaf-line OK
+007e7480 note gained NOADDR reach n ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7520 leaf-line OK
+007e7520 note gained NOADDR reach n ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+007e7520 note gained NOADDR reach n ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+007e7520 note gained NOADDR reach n ?ReferenceScriptedThingHandleCtor@?A0xe9aaacca@@YAXXZ
+006e7bd0 leaf-line OK
+006e7bd0 note gained NOADDR reach n ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+006e7bd0 note gained NOADDR reach n ?ReferenceMovieHandleCtor@?A0x0663df52@@YAXXZ
+holds: 0

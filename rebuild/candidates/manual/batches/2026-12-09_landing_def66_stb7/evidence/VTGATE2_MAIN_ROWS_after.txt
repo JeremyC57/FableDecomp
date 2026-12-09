@@ -1,0 +1,5 @@
+# vtgate2 / vtmi of landed script Main objects (HEAD sources, unchanged) against the after-tables root (x/after_stb7/root) and against the worktree tables
+00eea7c0 tables=after: vtgate2 2 BAD slot lines, GATE2 BAD; vtmi GATE2 BAD
+00eea7c0 tables=worktree: vtgate2 9 BAD slot lines, GATE2 BAD; vtmi GATE2 BAD
+00eea460 tables=after: vtgate2 4 BAD slot lines, GATE2 BAD; vtmi GATE2 BAD
+00eea460 tables=worktree: vtgate2 11 BAD slot lines, GATE2 BAD; vtmi GATE2 BAD

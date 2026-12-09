@@ -1,0 +1,12 @@
+REPRODUCED_SLOT 007e7520 ?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ 007e7370
+{'reproduced': 10, 'reproduced_slot': 10, 'table_lines': 10}
+rows by grade: {'RELOCATION_MATCH': 2, 'MATCH': 7}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'no_self', 'vftable')	2
+  ('other_witness', 'self', 'func')	6
+R499-2 other-spelling pairs by (table, target status):
+rows with >= 1 missing pair: 0 of 9
+add lines: 0 in 0 files
+slots (HP26): vftables by resolution {'single_line': 4}
+PAIRS.tsv
+summary.txt

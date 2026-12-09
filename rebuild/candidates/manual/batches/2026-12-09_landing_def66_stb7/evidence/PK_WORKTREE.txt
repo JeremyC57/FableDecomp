@@ -1,0 +1,32 @@
+relsym: 9 objects, 0 problems, 0 vftables unbound at the retail address
+007e72e0 new:       1 NOADDR  head: 
+  GAINED 007e72e0 ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7370 new:       1 NOADDR  head: 
+  GAINED 007e7370 ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7380 new:       1 NOADDR  head: 
+  GAINED 007e7380 ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e73a0 new:       1 NOADDR  head: 
+  GAINED 007e73a0 ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e73b0 new:       1 NOADDR  head: 
+  GAINED 007e73b0 ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7470 new:       1 NOADDR  head: 
+  GAINED 007e7470 ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7480 new:       1 NOADDR  head: 
+  GAINED 007e7480 ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+007e7520 new:       6 EQ       4 NOADDR  head:       1 EQ       4 NOADDR 
+  GAINED 007e7520 ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+  GAINED 007e7520 ??0CScriptGameResourceObjectBase@@QAE@XZ
+  GAINED 007e7520 ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+  GAINED 007e7520 ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+  GAINED 007e7520 ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+  GAINED 007e7520 ??_H@YGXPAXIHP6EPAX0@Z@Z
+  GAINED 007e7520 ??_I@YGXPAXIHP6EX0@Z@Z
+  GAINED 007e7520 ?ReferenceScriptedThingHandleCtor@?A0xe9aaacca@@YAXXZ
+006e7bd0 new:       7 EQ       3 NOADDR  head:       2 EQ       3 NOADDR 
+  GAINED 006e7bd0 ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+  GAINED 006e7bd0 ??0CScriptGameResourceObjectBase@@QAE@XZ
+  GAINED 006e7bd0 ??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+  GAINED 006e7bd0 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+  GAINED 006e7bd0 ??_H@YGXPAXIHP6EPAX0@Z@Z
+  GAINED 006e7bd0 ??_I@YGXPAXIHP6EX0@Z@Z
+  GAINED 006e7bd0 ?ReferenceMovieHandleCtor@?A0x0663df52@@YAXXZ

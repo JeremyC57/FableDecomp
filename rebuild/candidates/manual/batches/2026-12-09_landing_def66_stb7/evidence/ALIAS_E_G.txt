@@ -1,0 +1,8 @@
+# F-DEF65-9: ??_E in the vftable slot is the compiler's weak alias of the ??_G body (COFF weak externals of the new row objects; llvm-readobj --symbols)
+## 007e7520.obj
+weak external ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z -> default ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z | search Library | storage WeakExternal
+weak external ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z -> default ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z | search Library | storage WeakExternal
+## 006e7bd0.obj
+weak external ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z -> default ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z | search Library | storage WeakExternal
+weak external ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z -> default ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z | search Library | storage WeakExternal
+# retail: the slot-0 dwords of 0x0127094C / 0x01260EF4 are 0x007E7520 / 0x006E7BD0 (NAME_PROOF.tsv); both bodies test only bit 0 of the flag (scalar form, 87 bytes; no vector form at either address)
