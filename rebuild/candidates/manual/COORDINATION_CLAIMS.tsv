@@ -2378,3 +2378,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB34 naming (agent in wt_BEH69: the GameCODA output classes and the OpenAL leftovers; brief BRIEF_NFB34.md)	naming	released	finished: 5 runs / 8 rows landed; hand-back pending/2026-12-08_nfb2_salsw_wave/nfb34
 2026-12-09	A	NFB35 naming (agent in wt_BEH69: the DS output cut and the OpenAL leftovers; brief BRIEF_NFB35.md)	naming	claimed	agent work, landed run by run
 2026-12-09	A	DEF77a run cbb (0x00B86A10 re-identified as CEngineScreenEffectDisplacementRenderer CaptureBackBuffer)	naming	done	landing batches/2026-12-09_landing_def77_cbb
+2026-12-09	A	NFB35a run csd (T3 rename2: 0x00C3EC80 becomes CSalPlatform CreateSwDirectSound)	naming	done	landing batches/2026-12-09_landing_nfb35_csd
