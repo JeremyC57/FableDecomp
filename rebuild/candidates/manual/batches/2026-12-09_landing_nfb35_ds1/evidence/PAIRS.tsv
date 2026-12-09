@@ -1,0 +1,14 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c53260	23	dir32	__imp__CoInitializeEx@8	0144063c	same_witness	self	c	agree_std	__imp__CoInitializeEx@8	leaf	-
+00c53260	48	dir32	_IID_IDirectSound	012ac644	other_witness	self	c	agree_descriptive	_IID_IDirectSound	leaf	-
+00c53260	57	dir32	_CLSID_DirectSound	012ac6d4	other_witness	self	c	agree_descriptive	_CLSID_DirectSound	leaf	-
+00c53260	63	dir32	__imp__CoCreateInstance@20	01440640	other_witness	self	c	agree_std	__imp__CoCreateInstance@20	leaf	-
+00c53260	98	dir32	__imp__CoUninitialize@0	01440648	other_witness	self	c	agree_std	__imp__CoUninitialize@0	leaf	-
+00c53260	142	dir32	__imp__CoUninitialize@0	01440648	other_witness	self	c	agree_std	__imp__CoUninitialize@0	leaf	-
+00c56f70	23	dir32	__imp__CoInitializeEx@8	0144063c	other_witness	self	c	agree_std	__imp__CoInitializeEx@8	leaf	-
+00c56f70	41	dir32	_IID_IDirectSound	012ac644	same_witness	self	c	agree_descriptive	_IID_IDirectSound	leaf	-
+00c56f70	50	dir32	_CLSID_DirectSound	012ac6d4	same_witness	self	c	agree_descriptive	_CLSID_DirectSound	leaf	-
+00c56f70	56	dir32	__imp__CoCreateInstance@20	01440640	other_witness	self	c	agree_std	__imp__CoCreateInstance@20	leaf	-
+00c56f70	91	dir32	__imp__CoUninitialize@0	01440648	other_witness	self	c	agree_std	__imp__CoUninitialize@0	leaf	-
+00c56f70	134	dir32	__imp__CoUninitialize@0	01440648	other_witness	self	c	agree_std	__imp__CoUninitialize@0	leaf	-
+00c57010	23	dir32	__imp__CoUninitialize@0	01440648	other_witness	self	c	agree_std	__imp__CoUninitialize@0	leaf	-

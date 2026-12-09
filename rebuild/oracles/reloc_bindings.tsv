@@ -9912,8 +9912,6 @@ __imp__ceil	014400f4	00c46900
 ?SetProperty@CHardwareEAX@@QAEJPBXKPAXK@Z	00c3eb60	00c52980
 ?g_listenerStateFactory@@3UCListenerStateFactory@@A	0143bb58	00c52980
 ?g_pHardwareEAX@@3PAUCHardwareEAX@@A	0143bb5c	00c52980
-?CLSID_DirectSound@@3UGUID@@B	012ac6d4	00c53260
-?IID_IDirectSound@@3UGUID@@B	012ac644	00c53260
 __imp__CoInitializeEx@8	0144063c	00c53260
 _salFrameIntToFloatInplace	00c6b5d0	00c546e0
 ?UpdateProgress@CStreamProgressMonitor@@QAE_NPAX_N0J@Z	00c6af50	00c546e0
@@ -42160,3 +42158,5 @@ _$E5	0122ae50	01224c00
 ?SourceI@CSalOpenAL@@QAEXIHH@Z	00c57550	00c57800
 ?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z	009f0d90	009f0240
 ?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA	013caa64	009f0240
+_CLSID_DirectSound	012ac6d4	00c56f70
+_IID_IDirectSound	012ac644	00c56f70

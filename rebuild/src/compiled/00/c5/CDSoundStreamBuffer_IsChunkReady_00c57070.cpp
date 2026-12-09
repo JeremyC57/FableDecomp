@@ -1,42 +1,28 @@
-// CDSoundStreamBuffer::IsChunkReady() -- ask the DirectSound buffer for its play cursor and report whether at least one chunk (+0x14) has been played since the stream's cursor (+0xc), wrapping round the buffer size (+0x10)
-// Leaf: ?IsChunkReady@CDSoundStreamBuffer@@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C57070, length 86 bytes (+ int3 padding); slot 8 of the vtable 0x012B8D90
-// (also slot 8 of the derived table 0x012B8DF0 at 0x012B8E10).
-// Callees: IDirectSoundBuffer::GetCurrentPosition (COM slot 4, `call [ecx+10h]`, `this` pushed). Any failure HRESULT -> false.
-// Model: the DirectSound streaming buffer of the libpk audio driver (buffer +4, as in the landed ReleaseBuffer
-// 0x00C57040, which clears it and +0x10). No PDB/RTTI: the names are descriptive; the catalog label
-// "Stream_CheckBytesAvailable" is descriptive too.
-// Shape: `return avail >= chunk;` gives `sbb eax,eax ; inc eax`; retail's byte `sbb al,al ; inc al` comes from the
-// if/return-false form (a named bool or `?: true : false` give the same bytes). VC tail-duplicates the compare per arm.
-struct IDirectSoundBuffer {                        // COM: __stdcall, `this` pushed
-    virtual long __stdcall QueryInterface(const void* iid, void** object);   // slot 0
-    virtual unsigned long __stdcall AddRef();                                // slot 1
-    virtual unsigned long __stdcall Release();                               // slot 2
-    virtual long __stdcall GetCaps(void* caps);                              // slot 3
-    virtual long __stdcall GetCurrentPosition(unsigned long* play, unsigned long* write);   // slot 4 (+0x10)
-};
+// CSalOutputDs::FrameIsReady() -- ask the DirectSound buffer for its play cursor and report whether at least one frame (m_outputFrameSize, +0x14) has been played
+// since the output offset (m_outputOffset, +0x0C), wrapping round the buffer size (m_outputBufferSize, +0x10). Retail slot 6 of 0x012B8DF8 / 0x012B8D98.
+// Leaf: ?FrameIsReady@CSalOutputDs@@UAE_NXZ
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C57070, 86 bytes, thiscall `ret`.
+// Name: one source, the SDK. GameCODA SDK 2.10 CODAApi.lib Release/SalOutputDs.obj defines ?FrameIsReady@CSalOutputDs@@UAE_NXZ: 86 / 86 bytes, 40 / 40 instructions, 0 structural, 5 displacement-only
+//   (NFB34 bounded compare; evidence/DS_LAYOUT_DIFFS.txt). GameCODA is in no Fable PDB. The class is the one whose vftable 0x012B8DF8 holds this slot;
+//   the SDK's ??0CSalOutputDs (20 / 20 bytes) is the body that stores that table (0x00C572F0). Was ?IsChunkReady@CDSoundStreamBuffer@@QAE_NXZ (descriptive).
+// Model (NFB35 run ds1): engine/CSalOutputDs.h (new; CSalOutput from engine/CSalOutputKS.h with the retail-only slot 4). Retail member order: m_pDsBuffer +4,
+//   m_pDs +8, m_outputOffset +0xC, m_outputBufferSize +0x10, m_outputFrameSize +0x14 (the SDK 2.10 CodeView has m_pDsBuffer last).
+// Shape: retail's byte `sbb al,al ; inc al` comes from the if / return-false form; any failure HRESULT of GetCurrentPosition gives false. Local names are mine.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#include "engine/CSalOutputDs.h"
 
-struct CDSoundStreamBuffer {
-    void*               __vftable;                 // +0x00 (vtable 0x012B8D90)
-    IDirectSoundBuffer* m_pBuffer;                 // +0x04
-    long                m_8;                       // +0x08
-    unsigned long       m_cursor;                  // +0x0c (byte offset consumed so far)
-    unsigned long       m_bufferBytes;             // +0x10
-    unsigned long       m_chunkBytes;              // +0x14
-    bool IsChunkReady();                           // vtable slot 8
-};
-
-bool CDSoundStreamBuffer::IsChunkReady()
+bool CSalOutputDs::FrameIsReady()
 {
-    unsigned long play, write;
-    if (m_pBuffer->GetCurrentPosition(&play, &write) != 0)
+    DWORD play, write;
+    if (m_pDsBuffer->GetCurrentPosition(&play, &write) != 0)
         return false;
-    unsigned long played;
-    if (m_cursor <= play)
-        played = play - m_cursor;
+    unsigned int available;
+    if (m_outputOffset <= play)
+        available = play - m_outputOffset;
     else
-        played = m_bufferBytes - m_cursor + play;
-    if (played < m_chunkBytes)
+        available = m_outputBufferSize - m_outputOffset + play;
+    if (available < m_outputFrameSize)
         return false;
     return true;
 }

@@ -1,0 +1,40 @@
+# NFB35 base check, run ds1: worktree wt_BEH69 (main 005cac7000) v the main checkout's files (cmp, no git)
+same rebuild/include/engine/CSalOutputKS.h
+same rebuild/include/engine/KernelStreaming.h
+same rebuild/include/engine/DSound3D.h
+same rebuild/include/engine/EAX40.h
+same rebuild/include/rebuild_abi.h
+same rebuild/oracles/descriptive_names.tsv
+same rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv
+same rebuild/candidates/manual/UNMATCHED_ROWS.tsv
+same rebuild/src/compiled/00/c5/CDSoundStreamBuffer_OpenDevice_00c56f70.cpp
+same rebuild/src/compiled/00/c5/CSoundDevice00c57010_ReleaseVolume_00c57010.cpp
+same rebuild/src/compiled/00/c5/CSoundBufferOwner00c57040_ReleaseBuffer_00c57040.cpp
+same rebuild/src/compiled/00/c5/CDSoundStreamBuffer_IsChunkReady_00c57070.cpp
+same rebuild/src/compiled/00/c5/CDSoundStreamBuffer_LockChunk_00c570d0.cpp
+same rebuild/src/compiled/00/c5/CDSoundStreamBuffer_UnlockChunk_00c57110.cpp
+same rebuild/src/compiled/00/c5/gapscan_sub00c56d50_00c56d50.cpp
+same rebuild/src/compiled/00/c5/CDirectSoundDevice_Initialise_00c53260.cpp
+## reloc_bindings.tsv lines that differ (worktree < > main)
+< ?g_pfnEAXSet_0143bea0@@3P6AJPBXKKPAXK@ZA	0143bea0	00c71cf0
+< ?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00405a10
+< ?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z	009e2560	004aa340
+< ?g_AudioContext@@3UCAudioContext@@A	0143bdb0	00c72af0
+> ?g_AudioContext@@3UCAudioContext@@A	0143bdb0	00c57460
+## self_symbols.tsv lines that differ (worktree < > main)
+< 005cc6c0	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	RELOCATION_MATCH	TransferOut
+> 005cc6c0	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistConte
+< 005d8185	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z	RELOCATION_MATCH	TransferOut
+> 005d8185	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits
+< 007b41a0	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	TransferOut
+> 007b41a0	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext
+< 00c72af0	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	RELOCATION_MATCH	InitializeProperties
+> 00c72af0	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	RELOCATION_MATCH	?InitializeProperties@CAudioSource@@QAEKPAV
+< 00cdcc00	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	TransferOut_CTransferableLong_009e2560
+> 00cdcc00	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext
+< 00cdcf60	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	TransferOut_CTransferableLong_009e2560
+> 00cdcf60	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext
+> 00c71820	?DisableReverb@CAudioContextEAX@@UAEXXZ	RELOCATION_MATCH	?DisableReverb@CAudioContextEAX@@UAEXXZ
+> 00c71cf0	??1CAudioContextEAX@@QAE@XZ	RELOCATION_MATCH	??1CAudioContextEAX@@QAE@XZ
+> 00755a30	?TransferOut@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@JJ@std@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersist
+# reading: the table differences are other landings in flight on main (NFB34 rvb / rel / ip, DEF76); none names a row, symbol or datum of this run

@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00c56f70   RELOCATION_MATCH PASS   OpenDevice
+00c57010   LEAF_MISMATCH(?ReleaseVolume@CSoundDevice_00c57010@@QAEXXZ) PASS   ReleaseVolume
+00c57040   LEAF_MISMATCH(?ReleaseBuffer@CSoundBufferOwner_00c57040@@QAEXXZ) PASS   ReleaseBuffer
+00c57070   LEAF_MISMATCH(?IsChunkReady@CDSoundStreamBuffer@@QAE_NXZ) PASS   IsChunkReady
+00c570d0   MATCH            PASS   LockChunk
+00c57110   MATCH            PASS   UnlockChunk
+  WARN leaf 'sub_00c56d50' matches no symbol in 00c56d50.obj; graded the largest function
+00c56d50   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c56d50
+00c53260   LEAF_MISMATCH(?Initialise@CDirectSoundDevice@@UAE_NPBUGUID@@PAX_N@Z) PASS   Initialise
+
+WINS: 3
+  00c56f70 RELOCATION_MATCH CDSoundStreamBuffer::?OpenDevice@CDSoundStreamBuffer@@UAE_NPBUGUID@@PAX_N@Z
+  00c570d0 MATCH CDSoundStreamBuffer::?LockChunk@CDSoundStreamBuffer@@UAEPAXXZ
+  00c57110 MATCH CDSoundStreamBuffer::?UnlockChunk@CDSoundStreamBuffer@@UAEXPAX@Z
+EXIT 0

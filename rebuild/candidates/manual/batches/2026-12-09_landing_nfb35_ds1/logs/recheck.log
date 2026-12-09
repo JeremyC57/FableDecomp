@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c53260   RELOCATION_MATCH PASS   Initialise
+00c56d50   MATCH            PASS   GetMinBufferSamples
+00c56f70   RELOCATION_MATCH PASS   Create
+00c57010   RELOCATION_MATCH PASS   Release
+00c57040   MATCH            PASS   ReleaseBuffer
+00c57070   MATCH            PASS   FrameIsReady
+00c570d0   MATCH            PASS   FrameLock
+00c57110   MATCH            PASS   FrameUnlock
+
+WINS: 8
+  00c53260 RELOCATION_MATCH CDirectSoundDevice::?Initialise@CDirectSoundDevice@@UAE_NPBUGUID@@PAX_N@Z
+  00c56d50 MATCH CSalOutputDs::?GetMinBufferSamples@CSalOutputDs@@UBEIXZ
+  00c56f70 RELOCATION_MATCH CSalOutputDs::?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+  00c57010 RELOCATION_MATCH CSalOutputDs::?Release@CSalOutputDs@@UAEXXZ
+  00c57040 MATCH CSalOutputDs::?ReleaseBuffer@CSalOutputDs@@UAEXXZ
+  00c57070 MATCH CSalOutputDs::?FrameIsReady@CSalOutputDs@@UAE_NXZ
+  00c570d0 MATCH CSalOutputDs::?FrameLock@CSalOutputDs@@UAEPAXXZ
+  00c57110 MATCH CSalOutputDs::?FrameUnlock@CSalOutputDs@@UAEXPAX@Z

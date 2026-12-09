@@ -1,0 +1,2 @@
+# ls: cannot access '/home/user/FableDecomp/rebuild/include/engine/CSalOutputDs.h': No such file or directory
+# ls: cannot access '/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_BEH69/rebuild/include/engine/CSalOutputDs.h': No such file or directory

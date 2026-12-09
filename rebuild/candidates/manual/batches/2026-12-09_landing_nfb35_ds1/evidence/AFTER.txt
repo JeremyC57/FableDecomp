@@ -1,0 +1,22 @@
+      2   00c53260 RELOCATION_MATCH CDirectSoundDevice::?Initialise@CDirectSoundDevice@@UAE_NPBUGUID@@PAX_N@Z
+      2   00c56d50 MATCH _gapscan::?GetMinBufferSamples@CSalOutputDs@@UBEIXZ
+      2   00c56f70 RELOCATION_MATCH CDSoundStreamBuffer::?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+      2   00c57010 RELOCATION_MATCH CSoundDevice_00c57010::?Release@CSalOutputDs@@UAEXXZ
+      2   00c57040 MATCH CSoundBufferOwner_00c57040::?ReleaseBuffer@CSalOutputDs@@UAEXXZ
+      2   00c57070 MATCH CDSoundStreamBuffer::?FrameIsReady@CSalOutputDs@@UAE_NXZ
+      2   00c570d0 MATCH CDSoundStreamBuffer::?FrameLock@CSalOutputDs@@UAEPAXXZ
+      2   00c57110 MATCH CDSoundStreamBuffer::?FrameUnlock@CSalOutputDs@@UAEXPAX@Z
+      2 00c53260   RELOCATION_MATCH PASS   Initialise
+      2 00c56d50   MATCH            PASS   sub_00c56d50
+      2 00c56f70   RELOCATION_MATCH PASS   OpenDevice
+      2 00c56f70   WARN STANDIN_LEAF ?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z (catalog CDSoundStreamBuffer::OpenDevice; names another function)
+      2 00c57010   RELOCATION_MATCH PASS   ReleaseVolume
+      2 00c57010   WARN STANDIN_LEAF ?Release@CSalOutputDs@@UAEXXZ (catalog CSoundDevice_00c57010::ReleaseVolume; names another function)
+      2 00c57040   MATCH            PASS   ReleaseBuffer
+      2 00c57040   WARN STANDIN_LEAF ?ReleaseBuffer@CSalOutputDs@@UAEXXZ (catalog CSoundBufferOwner_00c57040::ReleaseBuffer; names another function)
+      2 00c57070   MATCH            PASS   IsChunkReady
+      2 00c57070   WARN STANDIN_LEAF ?FrameIsReady@CSalOutputDs@@UAE_NXZ (catalog CDSoundStreamBuffer::IsChunkReady; names another function)
+      2 00c570d0   MATCH            PASS   LockChunk
+      2 00c570d0   WARN STANDIN_LEAF ?FrameLock@CSalOutputDs@@UAEPAXXZ (catalog CDSoundStreamBuffer::LockChunk; names another function)
+      2 00c57110   MATCH            PASS   UnlockChunk
+      2 00c57110   WARN STANDIN_LEAF ?FrameUnlock@CSalOutputDs@@UAEXPAX@Z (catalog CDSoundStreamBuffer::UnlockChunk; names another function)

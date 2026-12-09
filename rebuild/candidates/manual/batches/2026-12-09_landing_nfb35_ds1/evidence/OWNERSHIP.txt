@@ -1,0 +1,18 @@
+# root /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_BEH69
+00c56f70: clean
+00c57010: clean
+00c57040: clean
+00c57070: clean
+00c570d0: clean
+00c57110: clean
+00c56d50: clean
+00c53260: clean
+# root /home/user/FableDecomp
+00c56f70: clean
+00c57010: clean
+00c57040: clean
+00c57070: clean
+00c570d0: clean
+00c57110: clean
+00c56d50: clean
+00c53260: clean

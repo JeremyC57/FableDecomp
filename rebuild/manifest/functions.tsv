@@ -47062,18 +47062,18 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c56a40	sub_00c56a40	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c56cd0	Create2DVoice	CSalOpenAL	__fastcall	CScriptDataBase *	0		1	yes	accepted									
 00c56d30	CVtable_012b8d98	CVtable_012b8d98	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c56d50	sub_00c56d50	_global	unknown	undefined	0		0			discovered	gapscan							
+00c56d50	GetMinBufferSamples	CSalOutputDs	unknown	undefined	0		0			discovered	gapscan							
 00c56d60	~CVtable_012b8d98	CVtable_012b8d98	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
 00c56d70	CreateLoopingBuffer	CDSoundStreamBuffer	unknown	undefined	0		0			discovered	gapscan							
 00c56e40	vfunc_0	CVtable_012b8d98	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40.cpp
 00c56e60	SetMemberConst_00c56e60	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CBase_CBase_00c56e60.cpp
 00c56ec0	CWaveFormatExtensible	CWaveFormatExtensible	unknown	undefined	0		0	yes	accepted									
-00c56f70	OpenDevice	CDSoundStreamBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c57010	ReleaseVolume	CSoundDevice_00c57010	__thiscall	void	1	CVolume *	1	yes	accepted									
-00c57040	ReleaseBuffer	CSoundBufferOwner_00c57040	__thiscall	void	1	CJoystickDX *	1	yes	accepted									
-00c57070	IsChunkReady	CDSoundStreamBuffer	unknown	undefined	0		0	yes	accepted									
-00c570d0	LockChunk	CDSoundStreamBuffer	unknown	undefined	0		0			discovered	gapscan							
-00c57110	UnlockChunk	CDSoundStreamBuffer	unknown	undefined	0		0			discovered	gapscan							
+00c56f70	Create	CSalOutputDs	unknown	undefined	0		0			discovered	gapscan							
+00c57010	Release	CSalOutputDs	__thiscall	void	1	CVolume *	1	yes	accepted									
+00c57040	ReleaseBuffer	CSalOutputDs	__thiscall	void	1	CJoystickDX *	1	yes	accepted									
+00c57070	FrameIsReady	CSalOutputDs	unknown	undefined	0		0	yes	accepted									
+00c570d0	FrameLock	CSalOutputDs	unknown	undefined	0		0			discovered	gapscan							
+00c57110	FrameUnlock	CSalOutputDs	unknown	undefined	0		0			discovered	gapscan							
 00c57140	CreateBuffer	CDSoundStreamBuffer	unknown	undefined	0		0	yes	accepted									
 00c572c0	sub_00c572c0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c572d0	vfunc_0	CVtable_012b8dd0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c572d0.cpp

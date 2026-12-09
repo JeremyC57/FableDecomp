@@ -1,0 +1,17 @@
+Base: wt_BEH69 = main 005cac7000; no stack. Header: NEW file engine/CSalOutputDs.h (HEADERS/); no existing header changed (engine/CSalOutputKS.h included as it is).
+base check (BASE_CHECK.txt): the 8 row sources, engine/CSalOutputKS.h, KernelStreaming.h, DSound3D.h, EAX40.h, rebuild_abi.h, descriptive_names.tsv, T3_PORT_QUEUE.tsv, UNMATCHED_ROWS.tsv byte-equal to main; main's tables moved by landings in flight (NFB34 rvb / rel / ip, DEF76), nothing of this run. HEADER_NEW_CHECK.txt: no engine/CSalOutputDs.h and no mention of CSalOutputDs under rebuild/include on the worktree or on main
+ownership (OWNERSHIP.txt; worktree and main; UNMATCHED / B pool / batches *acctB* *hand3c* *landB* / T3): all 8 rows clean
+SDK compare (DS_LAYOUT_DIFFS.txt, DS_OUTPUT_CLASS_LEADS.tsv, SDK_CSALOUTPUT_DS_MEMBERS.txt; NFB33 / NFB34 figures): six bodies instruction-identical to the SDK's but for the member displacements, GetMinBufferSamples byte-identical. SLOT_REFERENCES.txt: 0x00C56D50 is referenced only as slot 9 of 0x012B8DF8 and 0x012B8D98
+qc (QC.txt; VC7.1 compile v oracle bytes, relocation fields masked, header overlay HEADERS/): SAME x8. The same header also compiles the 10 rows of runs ds2 and ds3 to SAME (their QC files)
+grade HEAD ns: 8 PASS (RELOCATION_MATCH x3, MATCH x5); HEAD strict: LEAF_MISMATCH on 00c56d50, 00c57010, 00c57040, 00c57070 (HEAD rows without a full Leaf line; known). EXIT 0
+grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): 8 PASS each (RELOCATION_MATCH x3: 00c56f70, 00c57010, 00c53260; MATCH x5), EXIT 0. WARN STANDIN_LEAF x6 (the payload carries the old catalog labels; relabel.tsv renames them)
+after sandbox (AFTER.txt; rows and the header at their landed paths, after tables): 8 PASS ns and strict, EXIT 0
+pk (PK_MAIN_RUN.txt): no NEQ; no in-TU COMDAT in the seven class rows; one NOADDR static in 00c53260 (as HEAD)
+relsym (RELSYM.txt): 4 problems, all the two C-linkage spellings _CLSID_DirectSound / _IID_IDirectSound on 00c56f70 and 00c53260: relsym reads the worktree table; TABLE_CHANGES adds both lines (after tables: the witness stage reproduces them)
+witness (sandbox; WITNESS_summary.txt, PAIRS.tsv): 3 of 3 table lines reproduced (the two added GUID lines with witness 00c56f70, __imp__CoInitializeEx@8 with witness 00c53260); nothing more derived. First pass, before 0x00C53260 joined the run: WITNESS_derived_first_pass.tsv proposed the two adds
+purity: genuine / genuine x8. passchk: tests unchanged (HEAD tests)
+ppid (logs/ppid.txt): 0 landed sources or tests include the new header; control: the 7 class rows DIFF. includer regrade (B_ROWS_REGRADE.txt): no includer outside the run (the tool exits 1 on an empty list)
+land_check pre: stops only at the open claim; rest: PASS after the claim check
+tracker sim (TRACKER_MOVES.txt): 00c56d50, 00c57010, 00c57040 standin -> agree_descriptive (= EXPECTED_MOVES.tsv); the other rows and the two data keep their state
+
+pk (landing form)   tools/pkland.py ds1 (land_check stage_pk gained-copy rule on HEAD v after-sandbox objects, coordinator command line): OK, 0 findings, 0 notes (PKLAND.txt, PKLAND_*.tsv). Added 2026-12-09 after the csd landing stop.

@@ -107420,7 +107420,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56d50'
-        Module = '_gapscan'
+        Module = 'CSalOutputDs'
         Source = '00/c5/gapscan_sub00c56d50_00c56d50.cpp'
         TestSource = '00/c5/gapscan_sub00c56d50_00c56d50_test.cpp'
         PassPattern = 'PASS_00c56d50'
@@ -205186,7 +205186,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57040'
-        Module = 'CSoundBufferOwner_00c57040'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CSoundBufferOwner00c57040_ReleaseBuffer_00c57040.cpp'
         TestSource = '00/c5/CSoundBufferOwner00c57040_ReleaseBuffer_00c57040_test.cpp'
         PassPattern = '00c57040_TEST PASS'
@@ -220869,7 +220869,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57010'
-        Module = 'CSoundDevice_00c57010'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CSoundDevice00c57010_ReleaseVolume_00c57010.cpp'
         TestSource = '00/c5/CSoundDevice00c57010_ReleaseVolume_00c57010_test.cpp'
         PassPattern = '00c57010_TEST PASS'
@@ -307222,7 +307222,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57070'
-        Module = 'CDSoundStreamBuffer'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CDSoundStreamBuffer_IsChunkReady_00c57070.cpp'
         TestSource = '00/c5/CDSoundStreamBuffer_IsChunkReady_00c57070_test.cpp'
         PassPattern = '00c57070_TEST PASS'
@@ -349432,14 +349432,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c570d0'
-        Module = 'CDSoundStreamBuffer'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CDSoundStreamBuffer_LockChunk_00c570d0.cpp'
         TestSource = '00/c5/CDSoundStreamBuffer_LockChunk_00c570d0_test.cpp'
         PassPattern = '00c570d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c57110'
-        Module = 'CDSoundStreamBuffer'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CDSoundStreamBuffer_UnlockChunk_00c57110.cpp'
         TestSource = '00/c5/CDSoundStreamBuffer_UnlockChunk_00c57110_test.cpp'
         PassPattern = '00c57110_TEST PASS'
@@ -351877,7 +351877,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56f70'
-        Module = 'CDSoundStreamBuffer'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CDSoundStreamBuffer_OpenDevice_00c56f70.cpp'
         TestSource = '00/c5/CDSoundStreamBuffer_OpenDevice_00c56f70_test.cpp'
         PassPattern = '00c56f70_TEST PASS'

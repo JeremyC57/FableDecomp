@@ -1,5 +1,6 @@
 // CDirectSoundDevice::Initialise(const GUID* device, void* window, bool multithreaded) -- start COM, create and initialise the DirectSound object for the device, take priority cooperation for the window, then read the speaker configuration; any failure releases what was created and returns false
-// Leaf: ?Initialise@CDirectSoundDevice@@
+// Leaf: ?Initialise@CDirectSoundDevice@@UAE_NPBUGUID@@PAX_N@Z
+// Flags: none
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C53260, length 171 bytes (+ int3 padding); `ret 0Ch`; slot 1 of the vtable
 // 0x012B5BB0 (slot 0 the deleting destructor 0x00C3E4F0, slot 2 the landed Uninitialise 0x00C53310, slot 3 the speaker
 // configuration reader 0x00C53340).
@@ -23,8 +24,10 @@ struct GUID {
     unsigned short Data3;
     unsigned char  Data4[8];
 };
-extern const GUID CLSID_DirectSound;               // 0x012AC6D4 {47D4D946-62E8-11CF-93BC-444553540000}
-extern const GUID IID_IDirectSound;                // 0x012AC644 {279AFA83-4981-11CE-A521-0020AF0BE560}
+// dsound.h declares both with C linkage (the GameCODA SDK objects bind _CLSID_DirectSound / _IID_IDirectSound). NFB35 run ds1: were C++-linkage
+//   externs (?CLSID_DirectSound@@3UGUID@@B / ?IID_IDirectSound@@3UGUID@@B, stand-in spellings whose one binder was this row).
+extern "C" const GUID CLSID_DirectSound;           // 0x012AC6D4 {47D4D946-62E8-11CF-93BC-444553540000}
+extern "C" const GUID IID_IDirectSound;            // 0x012AC644 {279AFA83-4981-11CE-A521-0020AF0BE560}
 
 struct IDirectSound {                              // COM: __stdcall, `this` pushed
     virtual long __stdcall QueryInterface(const GUID& iid, void** object);               // slot 0

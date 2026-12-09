@@ -3455,10 +3455,10 @@ line	tag	address	correct_symbol	status	other_spellings
 3943	c711	00e827a0	?SetCompletedThisClub@CV_FisticuffsClubScript@NScript@@QAEXXZ	closed	
 3944	c711	009c4420	?BeginDecompressionThread@CFileInstaller@@KAXPAX@Z	closed	
 3945	c711	009c4230	?DecompressionThreadMain@CFileInstaller@@IAEXXZ	closed	
-3947	c711	009f0240	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	partial	?GetSectionDesc@CCodeSectionManager@@QAEAAUCSectionDesc@@K@Z || ?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z
-3948	c711	013caa54	?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	partial	?s_empty@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4U3@A
-3949	c711	013caa64	?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA	open	?$S1@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4IA
-3950	c711	009f0d90	?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z	partial	?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z || ?find@CSectionMap@@QAE?AUiterator@1@ABK@Z
+3947	c711	009f0240	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	closed	
+3948	c711	013caa54	?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	closed	
+3949	c711	013caa64	?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA	closed	
+3950	c711	009f0d90	?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z	partial	?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z
 3951	c711	0090aa10	?CloseSocket@LSocketServer@LHNetworkLib@@QAEXPAVLSocket@2@@Z	partial	?CloseSocket@LSocketServer@@QAEXPAVLSocket@@@Z
 3952	c711	0090b8e0	?remove@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEXABQAVLSocket@LHNetworkLib@@@Z	partial	?remove@?$list@PAVLSocket@@@@QAEXABQAVLSocket@@@Z || ?remove@?$list@PAVLSocket@@V?$allocator@PAVLSocket@@@std@@@std@@QAEXABQAVLSocket@@@Z
 3953	c711	008f8c70	?Close@LSocket@LHNetworkLib@@QAE_NXZ	partial	?Close@LSocket@@QAE_NXZ
@@ -3469,7 +3469,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3958	c711	0090b8e0	?remove@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEXABQAVLSocket@LHNetworkLib@@@Z	partial	?remove@?$list@PAVLSocket@@@@QAEXABQAVLSocket@@@Z || ?remove@?$list@PAVLSocket@@V?$allocator@PAVLSocket@@@std@@@std@@QAEXABQAVLSocket@@@Z
 3959	c711	0090aa10	?CloseSocket@LSocketServer@LHNetworkLib@@QAEXPAVLSocket@2@@Z	partial	?CloseSocket@LSocketServer@@QAEXPAVLSocket@@@Z
 3960	c711	0099eb40	?MakeOwnCopyOfDataOrEmptyString@CCharString@@IAEXXZ	closed	
-3961	c711	013caa54	?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	partial	?s_empty@?4??GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z@4U3@A
+3961	c711	013caa54	?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	closed	
 3962	c711	007e3420	??1CTCFlashOnHit@@UAE@XZ	closed	
 3963	c711	0086d570	??$uninitialized_fill_n@...	open	??$uninitialized_fill_n@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@IV1@@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@IABV1@@Z || ?UninitFill@@YIPAUElement_0086e4b0@@PAU1@IABU1@@Z
 3965	c709	0049d8c0	?EventIsWorldEvent@CWorld@@QBE_NPBVCGameEvent@@@Z	closed	

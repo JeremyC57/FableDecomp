@@ -1,0 +1,5 @@
+00c56f70 UNDEF not in PDB sets / bindings: _CLSID_DirectSound
+00c56f70 UNDEF not in PDB sets / bindings: _IID_IDirectSound
+00c53260 UNDEF not in PDB sets / bindings: _CLSID_DirectSound
+00c53260 UNDEF not in PDB sets / bindings: _IID_IDirectSound
+relsym: 8 objects, 4 problems, 0 vftables unbound at the retail address

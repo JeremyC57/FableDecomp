@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	_IID_IDirectSound	012ac644	00c56f70	NF501 witness: leaf relocation of landed row 00c56f70 (c, other_spelling; target agree_descriptive)
+add	_CLSID_DirectSound	012ac6d4	00c56f70	NF501 witness: leaf relocation of landed row 00c56f70 (c, other_spelling; target agree_descriptive)

@@ -1,70 +1,39 @@
-// CDSoundStreamBuffer::OpenDevice(const GUID* device, void* window, bool multithreaded) -- bring up DirectSound for the stream buffer: CoInitializeEx (multithreaded or apartment), CoCreateInstance(CLSID_DirectSound) into +0x08, Initialize(device) and SetCooperativeLevel(window, DSSCL_PRIORITY); any failure releases what was made, CoUninitializes, clears +0x08 and returns false
-// Leaf: ?OpenDevice@CDSoundStreamBuffer@@UAE_NPBUGUID@@PAX_N@Z
+// CSalOutputDs::Create(pGuid, hWnd, bMultiThreaded) -- bring up DirectSound for the output: CoInitializeEx (multithreaded or apartment; S_OK and S_FALSE accepted),
+// CoCreateInstance(CLSID_DirectSound, IID_IDirectSound) into m_pDs (+0x08), IDirectSound::Initialize(pGuid) and SetCooperativeLevel(hWnd, DSSCL_PRIORITY);
+// any failure releases what was made, calls CoUninitialize and clears m_pDs. Slot 1 of the vftables 0x012B8DF8 / 0x012B8D98.
+// Leaf: ?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+// Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C56F70, 156 bytes, thiscall `ret 0Ch`.
-// Identity (descriptive method name; GameCODA has no PDB or RTTI): slot 3 of the stream-buffer vtables 0x012B8D90 /
-//   0x012B8DF0 (references 0x012B8D9C / 0x012B8DFC), the class of the landed IsChunkReady 0x00C57070 / LockChunk 0x00C570D0
-//   and of ReleaseVolume 0x00C57010 (slot 4), which undoes exactly this (Release the +0x08 device, CoUninitialize, clear).
-//   GUIDs: CLSID_DirectSound 0x012AC6D4 and IID_IDirectSound 0x012AC644 (bound spellings). Catalog gapscan name is a placeholder.
-// Callees: ole32 CoInitializeEx / CoCreateInstance / CoUninitialize (IAT 0x0144063C / 0x01440640 / 0x01440648);
-//   IDirectSound::Initialize (slot 10) / SetCooperativeLevel (slot 6) / Release (slot 2).
-// Shape: `multithreaded ? 0 : 2` is `setne ; dec ; and 2`; CoInitializeEx accepts S_OK and S_FALSE; the CoCreateInstance and
-//   SetCooperativeLevel failures share one CoUninitialize tail, the Initialize failure keeps its own copy.
-struct GUID {
-    unsigned long  Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char  Data4[8];
-};
-extern const GUID CLSID_DirectSound;               // 0x012AC6D4
-extern const GUID IID_IDirectSound;                // 0x012AC644
+// Name: one source, the SDK. GameCODA SDK 2.10 CODAApi.lib Release/SalOutputDs.obj defines ?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z: 156 / 156 bytes, 61 / 61 instructions, 0 structural differences, 3 displacement-only (m_pDs: SDK +4, retail +8)
+//   (NFB34 bounded compare; evidence/DS_LAYOUT_DIFFS.txt). GameCODA is in no Fable PDB. The class is the one whose vftable 0x012B8DF8 holds this slot;
+//   the SDK's ??0CSalOutputDs (20 / 20 bytes) is the body that stores that table (0x00C572F0). Was ?OpenDevice@CDSoundStreamBuffer@@UAE_NPBUGUID@@PAX_N@Z (descriptive).
+// Model (NFB35 run ds1): engine/CSalOutputDs.h (new; CSalOutput from engine/CSalOutputKS.h with the retail-only slot 4). Retail member order: m_pDsBuffer +4,
+//   m_pDs +8, m_outputOffset +0xC, m_outputBufferSize +0x10, m_outputFrameSize +0x14 (the SDK 2.10 CodeView has m_pDsBuffer last).
+// Shape: `bMultiThreaded ? 0 : 2` is `setne ; dec ; and 2`; the CoCreateInstance and SetCooperativeLevel failures share one CoUninitialize tail.
+// The GUIDs are the C-linkage dsound.h data _CLSID_DirectSound 0x012AC6D4 / _IID_IDirectSound 0x012AC644 (the SDK object's spellings); the parameter names are mine.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#include "engine/CSalOutputDs.h"
 
-extern "C" __declspec(dllimport) long __stdcall CoInitializeEx(void* reserved, unsigned long coInit);
-extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(const GUID& clsid, void* outer, unsigned long context,
-                                                                 const GUID& iid, void** object);
-extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
-
-struct IDirectSound {                              // COM: __stdcall, `this` pushed
-    virtual long __stdcall QueryInterface(const GUID& iid, void** object);   // slot 0
-    virtual unsigned long __stdcall AddRef();                                // slot 1
-    virtual unsigned long __stdcall Release();                               // slot 2
-    virtual long __stdcall CreateSoundBuffer(const void* desc, void** buffer, void* outer);   // slot 3
-    virtual long __stdcall GetCaps(void* caps);                              // slot 4
-    virtual long __stdcall DuplicateSoundBuffer(void* original, void** duplicate);   // slot 5
-    virtual long __stdcall SetCooperativeLevel(void* window, unsigned long level);    // slot 6
-    virtual long __stdcall Compact();                                        // slot 7
-    virtual long __stdcall GetSpeakerConfig(unsigned long* config);          // slot 8
-    virtual long __stdcall SetSpeakerConfig(unsigned long config);           // slot 9
-    virtual long __stdcall Initialize(const GUID* device);                   // slot 10
-};
-
-class CDSoundStreamBuffer {                        // vtable 0x012B8D90
-public:
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual bool OpenDevice(const GUID* device, void* window, bool multithreaded);   // slot 3
-    void*         m_pBuffer;                       // +0x04
-    IDirectSound* m_pDevice;                       // +0x08
-};
-
-bool CDSoundStreamBuffer::OpenDevice(const GUID* device, void* window, bool multithreaded)
+bool CSalOutputDs::Create(const GUID* pGuid, HWND hWnd, bool bMultiThreaded)
 {
-    long hr = CoInitializeEx(0, multithreaded ? 0 : 2);
+    long hr = CoInitializeEx(0, bMultiThreaded ? COINIT_MULTITHREADED : COINIT_APARTMENTTHREADED);
     if (hr != 0 && hr != 1)
         return false;
-    if (CoCreateInstance(CLSID_DirectSound, 0, 1, IID_IDirectSound, (void**)&m_pDevice) != 0) {
+    if (CoCreateInstance(CLSID_DirectSound, 0, CLSCTX_INPROC_SERVER, IID_IDirectSound, (void**)&m_pDs) != 0) {
         CoUninitialize();
-        m_pDevice = 0;
+        m_pDs = 0;
         return false;
     }
-    if (m_pDevice->Initialize(device) < 0) {
-        m_pDevice->Release();
+    if (m_pDs->Initialize(pGuid) < 0) {
+        m_pDs->Release();
         CoUninitialize();
-        m_pDevice = 0;
+        m_pDs = 0;
         return false;
     }
-    if (m_pDevice->SetCooperativeLevel(window, 2) < 0) {
-        m_pDevice->Release();
+    if (m_pDs->SetCooperativeLevel(hWnd, DSSCL_PRIORITY) < 0) {
+        m_pDs->Release();
         CoUninitialize();
-        m_pDevice = 0;
+        m_pDs = 0;
         return false;
     }
     return true;
