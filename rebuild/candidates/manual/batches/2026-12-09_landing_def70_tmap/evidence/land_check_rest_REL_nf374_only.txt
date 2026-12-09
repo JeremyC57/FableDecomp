@@ -1,0 +1,11 @@
+NOTE 006381a0 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+NOTE 00638340 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+NOTE 00638310 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+NOTE 004fede0 T3 nf374 (released by this run: --release-t3)
+NOTE 004fede0 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+NOTE 004feec0 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+NOTE 0085d370 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+NOTE 006387f0 named by this agent's own claim (DEF70 naming (agent in wt_T1B2: DEF69 le...)
+FAIL holds(rows): 1 row(s) would be held
+      00638310 T3 nf378
+STOPPED

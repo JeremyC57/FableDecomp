@@ -1,0 +1,26 @@
+00c5b1a0:       5 EQ       3 NOADDR 
+012162f0:       5 EQ       3 NOADDR 
+012162f8:       4 EQ       3 NOADDR       2 NOREAD 
+   NOREAD	ADDR_CONFLICT(EQ)	00c3e4c0	b,c	pickany	7	7	n	n	??1CSalSwBuffer@@UAE@XZ
+   NOREAD	NOREAD	b0c3e4c0	a	pickany	7	-	n	n	??1CSalSwBuffer@@UAE@XZ
+00c6b9a0: 
+00c5d0a0:       3 EQ       1 NOADDR 
+00c5d0c0:       3 EQ       1 NOADDR 
+00c3f760:       6 EQ       3 NOADDR 
+01215220:       7 EQ       3 NOADDR 
+00c3f600:       7 EQ       2 NOADDR 
+00c3f640:       7 EQ       2 NOADDR 
+00c3f970:       1 EQ       3 NOADDR 
+01215260:       3 NOADDR       2 NOREAD 
+   NOREAD	ADDR_CONFLICT(EQ)	00c33100	c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+   NOREAD	NOREAD	5f5f3100	a	pickany	5	-	n	n	??3CCodaObjectBase@@SAXPAX@Z
+00c555e0:       6 EQ       4 NOADDR 
+012161f0:       7 EQ       4 NOADDR 
+012161f8:       5 EQ       4 NOADDR       2 NOREAD 
+   NOREAD	ADDR_CONFLICT(EQ)	00c3e4c0	b,c	pickany	7	7	n	n	??1CSalSwBuffer@@UAE@XZ
+   NOREAD	NOREAD	b0c3e4c0	a	pickany	7	-	n	n	??1CSalSwBuffer@@UAE@XZ
+00c6bff0: 
+00c3ebb0:       1 EQ       3 NOADDR 
+01215120:       3 NOADDR       2 NOREAD 
+   NOREAD	ADDR_CONFLICT(EQ)	00c33100	c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+   NOREAD	NOREAD	5f5f3100	a	pickany	5	-	n	n	??3CCodaObjectBase@@SAXPAX@Z

@@ -108,9 +108,12 @@ class CEngineManager { public:
 class CThingManager { public:
     void OnLevelUnload(long map, bool b);                    // 0x00525D90
 };
-struct CThingMapManager {
-    void RemoveGameMap(long map);                            // 0x00638340
-};
+// Binder port (DEF70, run tmap): the manager is the shared NThingMap::CThingMapManager (was a row-local global struct of the same name), so the
+//   call binds ?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z (Ego_r.pdb 0x00678F40 / FableWin.pdb 0x0221FF20). Bytes unchanged.
+#define FABLE_RETAIL_CTHINGMAPMANAGER
+#define FABLE_RETAIL_CTHINGMAPMANAGER_GAMEMAPS
+#include "engine/CThingMapManager.h"                         // RemoveGameMap 0x00638340
+using NThingMap::CThingMapManager;
 class CNavigatorManager { public:
     bool IsNavigationMapLoaded(long map) const;              // 0x00A14E80
     void RemoveNavigationMap(long map);                      // 0x00A155D0

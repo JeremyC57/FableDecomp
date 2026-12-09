@@ -1,26 +1,15 @@
-// C3DAnimationUtil::C3DAnimationUtil() -- base CBase_00c5b1a0() then this class's vtable
-// Leaf: ??0C3DAnimationUtil@
-// Vendor naming wave V1 (one address, one name): 0x00C5B1A0 ??0CSoftwareVoice@@QAE@XZ (was ??0CBase_00c5b1a0@@QAE@XZ)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F600, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CBase_00c5b1a0::CBase_00c5b1a0 ; mov dword ptr [esi],offset C3DAnimationUtil::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x00C5B1A0 runs, then the compiler stores this class's vtable (0x012B5CD0
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
-// bodies of this shape.
-struct CSoftwareVoice {
-    virtual void v00();
-    CSoftwareVoice();                           // 0x00C5B1A0
-};
-
-struct C3DAnimationUtil : CSoftwareVoice {
-    virtual void v00();                    // this class has its own vtable
-    C3DAnimationUtil();
-};
-
-C3DAnimationUtil::C3DAnimationUtil()
-    : CSoftwareVoice()
-{
-}
+// CSalSwVoice::CSalSwVoice() -- the implicit default constructor of CSalSwVoice: the CSalSwBaseVoice constructor (0x00C5B1A0), then the
+//   class's vftable 0x012B5CD0
+// Leaf: ??0CSalSwVoice@@QAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F600, 18 bytes:
+//   push esi ; mov esi,ecx ; call ??0CSalSwBaseVoice (0x00C5B1A0) ; mov dword ptr [esi],offset ??_7CSalSwVoice@@6B@ ; mov eax,esi ; pop esi ; ret
+// Retail references: none (no call, jump or data word names 0x00C3F600: the kept out-of-line copy of an inline member whose users,
+//   ??0CSalSw2DVoice 0x00C3F760 and ??0CSalSw3DVoice 0x00C555E0, expand it).
+// Name: one-source (GameCODA SDK 2.10). CODAApi.lib Release SalPlatform.obj / SalSw3DVoice.obj carry ??0CSalSwVoice@@QAE@XZ as an
+//   18-byte COMDAT of the same 7 instructions (sdkcmp2: 0 structural, 0 layout differences; relocations ??0CSalSwBaseVoice,
+//   ??_7CSalSwVoice@@6B@). No PDB set names it. Was the propagated stand-in ??0C3DAnimationUtil@@QAE@XZ (T3 nf370, released by
+//   R-NFB25-4; NFB27 run u2a).
+// An implicit member has no source of its own: VC7.1 emits it in every translation unit that constructs a class derived from
+//   CSalSwVoice; this row takes it from the translation unit of ??0CSalSw2DVoice 0x00C3F760, included below.
+#include "../src/compiled/00/c3/CAIStateGroupBase_CAIStateGroupBase_00c3f760.cpp"

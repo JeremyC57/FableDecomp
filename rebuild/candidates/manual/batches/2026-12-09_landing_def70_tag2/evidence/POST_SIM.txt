@@ -1,0 +1,26 @@
+# land_check post pk checks simulated on run tag2's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+008138e0 leaf-line OK
+008138e0 note gained NOADDR reach n ?GetPointer@?$CIntelligentPointer@$$CBVCThingAICreature@@@@ABEPBVCThingAICreature@@XZ
+008138e0 note gained NOADDR reach n ??D?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBEABU?$pair@$$CB_KVCGroupMemberData@@@1@XZ
+008138e0 note gained NOADDR reach n ??0?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+008138e0 note gained NOADDR reach n ?_M_root@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@XZ
+008138e0 note gained NOADDR reach n ?_S_left@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU32@@Z
+008138e0 note gained NOADDR reach n ?_S_right@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU32@@Z
+008138e0 note gained NOADDR reach n ?_S_value@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAU?$pair@$$CB_KVCGroupMemberData@@@2@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@Z
+008138e0 note gained NOADDR reach n ??R?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@QBEAB_KABU?$pair@$$CB_KVCGroupMemberData@@@1@@Z
+008138e0 note gained NOADDR reach n ?Get@?$CIntelligentPointer@$$CBVCThingAICreature@@@@QBEPBVCThingAICreature@@XZ
+008138e0 note gained NOADDR reach n ??C?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBEPBU?$pair@$$CB_KVCGroupMemberData@@@1@XZ
+008138e0 note gained NOADDR reach n ?end@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@XZ
+008138e0 note gained NOADDR reach n ?_S_key@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAB_KPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@Z
+008138e0 note gained NOADDR reach n ?end@?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@XZ
+008138e0 note gained NOADDR reach n ??$find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@1@AB_K@Z
+008138e0 note gained NOADDR reach n ?find@?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@AB_K@Z
+00934100 leaf-line OK
+00934120 leaf-line OK
+00934120 note gained NOADDR reach n ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+00934120 note gained NOADDR reach n ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+00934120 note gained NOADDR reach n ?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ
+00934120 note gained NOADDR reach n ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCCreatureModeManager@@@@YIPAVCTCCreatureModeManager@@PAVCTCBase@@PAV0@@Z
+00934120 note gained NOADDR reach n ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00934120 note gained NOADDR reach n ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+holds: 0

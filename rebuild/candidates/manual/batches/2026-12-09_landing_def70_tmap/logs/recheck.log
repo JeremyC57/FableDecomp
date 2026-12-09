@@ -1,0 +1,36 @@
+addr       parity           behav  name
+004fede0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004fede0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+004fede0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+004fede0   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+004fede0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004fede0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+004fede0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004fede0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fede0   RELOCATION_MATCH PASS   UnloadLevel
+004feec0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004feec0   RELOCATION_MATCH PASS   UnloadRegion
+006381a0   RELOCATION_MATCH PASS   AddGameMapWithArea
+00638310   RELOCATION_MATCH PASS   AddGameMap
+00638340   RELOCATION_MATCH PASS   RemoveGameMap
+006387f0   MATCH            PASS   CThingMapInfo*>
+0085d370   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0085d370   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0085d370   RELOCATION_MATCH PASS   CThingMap
+
+WINS: 7
+  004fede0 RELOCATION_MATCH CWorldMap::?UnloadLevel@CWorldMap@@IAEXJ@Z
+  004feec0 RELOCATION_MATCH CWorldMap::?UnloadRegion@CWorldMap@@IAEXJ_N@Z
+  006381a0 RELOCATION_MATCH NThingMap::CThingMapManager::?AddGameMapWithArea@CThingMapManager@NThingMap@@IAEXJABVC2DBoxI@@@Z
+  00638310 RELOCATION_MATCH NThingMap::CThingMapManager::?AddGameMap@CThingMapManager@NThingMap@@QAEXJ@Z
+  00638340 RELOCATION_MATCH NThingMap::CThingMapManager::?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z
+  006387f0 MATCH std::??$__find@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YIPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@0ABQAV123@ABUrandom_access_iterator_tag@0@@Z
+  0085d370 RELOCATION_MATCH NThingMap::CThingMap::??0CThingMap@NThingMap@@QAE@AAVCThingMapManager@1@ABVC2DBoxI@@@Z

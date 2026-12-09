@@ -1,0 +1,4 @@
+# leaf ?AddGameMap@CThingMapManager@NThingMap@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QBEPBVCMapInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCMapInfo@@@@QBEABVCMapInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?GetMapBox@CWorldMap@@QBEABVC2DBoxI@@J@Z

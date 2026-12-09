@@ -63,6 +63,11 @@ public:
 #ifdef FABLE_RETAIL_CSALSW_UPDATE_PASS30
 void ProcessLP(short*,unsigned int);
 #endif
+#ifdef FABLE_RETAIL_CSALSWFILTER_CTOR
+ // Retail opt-in (NFB27 run u2a, row 0x00C6B9A0): SDK 2.10 CODAApi.lib Release SalSwFilter.obj public ??0CSalSwFilter@@QAE@XZ (37 bytes,
+ // byte-identical to retail); ??0CSalSwBaseVoice 0x00C5B1A0 runs it over m_Filter[2].
+ CSalSwFilter();
+#endif
  void ProcessEQ(short*,unsigned int);
 };
 #endif

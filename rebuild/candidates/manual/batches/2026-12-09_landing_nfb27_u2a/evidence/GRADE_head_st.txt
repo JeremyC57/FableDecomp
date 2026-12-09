@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00c5b1a0   RELOCATION_MATCH PASS   CSoftwareVoice
+012162f0   RELOCATION_MATCH PASS   Unwind@012162f0
+012162f8   RELOCATION_MATCH PASS   Unwind@012162f8
+00c6b9a0   MATCH            PASS   CStateVariableFilter
+00c5d0a0   WARN SHARED_HEADER_AVAILABLE CCodaObjectBase (engine/CCodaObjectBase.h)
+00c5d0a0   HEADER_POLICY    -      CAudioRingBuffer
+00c5d0c0   WARN RELOC_NAME: ?AudioFree@@YAXPAX@Z -> 00c3c370 labelled 'CodaFree'
+00c5d0c0   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b8fc4::vfunc_0; generic placeholder)
+00c5d0c0   RELOCATION_MATCH PASS   vfunc_0
+00c3f760   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00c3f760   HEADER_POLICY    -      CVtable_012b5d70
+01215220   RELOCATION_MATCH PASS   Unwind@01215220
+00c3f600   LEAF_MISMATCH(??0C3DAnimationUtil@@QAE@XZ) PASS   C3DAnimationUtil
+00c3f640   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c3f640   HEADER_POLICY    -      vfunc_0
+00c3f970   LEAF_MISMATCH(?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_0) PASS   Create_CAIStateGroupBase_00c3f970
+01215260   RELOCATION_MATCH PASS   Unwind@01215260
+  WARN leaf '??1CBossDef@' matches no symbol in 00c555e0.obj; graded the largest function
+00c555e0   LEAF_MISMATCH(??0CLandscapeBackgroundTreeNode_00c555e0@@QAE@XZ) PASS   ~CBossDef
+012161f0   RELOCATION_MATCH PASS   Unwind@012161f0
+012161f8   RELOCATION_MATCH PASS   Unwind@012161f8
+00c6bff0   MATCH            PASS   CTreePointer_00c555e0
+00c3ebb0   LEAF_MISMATCH(?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c) PASS   Create_CObject_00c3ebb0_00c3ebb0
+01215120   RELOCATION_MATCH PASS   Unwind@01215120
+
+WINS: 11
+  00c5b1a0 RELOCATION_MATCH CSoftwareVoice::??0CSoftwareVoice@@QAE@XZ
+  012162f0 RELOCATION_MATCH _global::Unwind@012162f0
+  012162f8 RELOCATION_MATCH _global::Unwind@012162f8
+  00c6b9a0 MATCH CStateVariableFilter::??0CStateVariableFilter@@QAE@XZ
+  00c5d0c0 RELOCATION_MATCH CVtable_012b8fc4::?VecDel@T@@QAEPAXI@Z
+  01215220 RELOCATION_MATCH _global::Unwind@01215220
+  01215260 RELOCATION_MATCH _global::Unwind@01215260
+  012161f0 RELOCATION_MATCH _global::Unwind@012161f0
+  012161f8 RELOCATION_MATCH _global::Unwind@012161f8
+  00c6bff0 MATCH CTreePointer_00c555e0::??0CTreePointer_00c555e0@@QAE@XZ
+  01215120 RELOCATION_MATCH _global::Unwind@01215120
+EXIT 0

@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+delete	??0CSoftwareVoice@@QAE@XZ	00c5b1a0	00c3f600	stand-in spelling of ??0CSalSwBaseVoice; the row (now ??0CSalSwVoice) calls the real name
+delete	??_7CSoftwareVoice@@6B@	012b5c60	00c5b1a0	stand-in spelling of ??_7CSalSwBaseVoice@@6B@ (bound, witness 00c3f490); ends D-NFB26-3 for 0x012B5C60
+delete	??0CStateVariableFilter@@QAE@XZ	00c6b9a0	00c5b1a0	stand-in spelling of ??0CSalSwFilter
+delete	?g_monoRing@@3VCAudioRingBuffer@@A	0143bf88	00c5b1a0	stand-in spelling of ?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A (bound, witness 01224be0)
+delete	?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5b1a0	stand-in spelling of ?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A (bound, witness 01224c00)
+delete	?g_monoRingData@@3PAEA	0143cbc0	00c5b1a0	stand-in spelling of ?m_asFormatBuffer@CSalSwBaseVoice@@0PAFA
+delete	?g_mixRingData@@3PAEA	0143c5c0	00c5b1a0	stand-in spelling of ?m_asProcessBuffer@CSalSwBaseVoice@@0PAFA
+delete	??_7CAudioRingBuffer@@6B@	012b8fc4	00c5d0a0	stand-in spelling of ??_7CSalSwBuffer@@6B@
+delete	??0CAudioRingBuffer@@QAE@XZ	00c5d0a0	00c3f760	stand-in spelling of ??0CSalSwBuffer (bound, witness 01224be0)
+delete	??0CAIStateGroupBase_00c3f970@@QAE@XZ	00c3f760	00c3f970	stand-in spelling of ??0CSalSw2DVoice (bound, witness 00c3f800)
+delete	??2CAIStateGroupBase_00c3f970@@SAPAXI@Z	00c3c360	00c3f970	stand-in class operator new; the row now calls _CodaMalloc through the inline CCodaObjectBase operator new
+delete	??0CObject_00c3ebb0_00c3ebb0@@QAE@XZ	00c555e0	00c3ebb0	stand-in spelling of ??0CSalSw3DVoice (bound, witness 00c3f800)
+delete	??2CObject_00c3ebb0_00c3ebb0@@SAPAXI@Z	00c3c360	00c3ebb0	stand-in class operator new; the row now calls _CodaMalloc through the inline CCodaObjectBase operator new
+delete	??0CTreePointer_00c555e0@@QAE@XZ	00c6bff0	00c555e0	stand-in spelling of ??0CSalIIRFilter
+delete	??_7CLandscapeBackgroundTreeNode_00c555e0@@6B@	012b8ae0	00c555e0	stand-in spelling of ??_7CSalSw3DVoice@@6B@ (bound, witness 00c55130); ends D-NFB26-3 for 0x012B8AE0
+add	??0CSalSwBaseVoice@@QAE@XZ	00c5b1a0	00c3f760	the base-constructor call of ??0CSalSw2DVoice (also 0x00C3F600, 0x00C555E0)
+add	??0CSalSwFilter@@QAE@XZ	00c6b9a0	00c5b1a0	the m_Filter[2] loop of ??0CSalSwBaseVoice
+add	?m_asFormatBuffer@CSalSwBaseVoice@@0PAFA	0143cbc0	00c5b1a0	the array ??0CSalSwBaseVoice hands to m_FormatBuffer.Create (SDK relocation of the same name)
+add	?m_asProcessBuffer@CSalSwBaseVoice@@0PAFA	0143c5c0	00c5b1a0	the array ??0CSalSwBaseVoice hands to m_ProcessBuffer.Create (SDK relocation of the same name)
+add	??_7CSalSwBuffer@@6B@	012b8fc4	00c5d0a0	the vftable ??0CSalSwBuffer stores (1 slot: ??_GCSalSwBuffer 0x00C5D0C0)
+add	??_7CSalSwVoice@@6B@	012b5cd0	00c3f600	the vftable ??0CSalSwVoice stores (28 slots, each relocation equal to the landed self / Leaf of the retail slot target)
+add	??1CSalSwVoice@@UAE@XZ	00c3f620	00c3f640	the destructor call of ??_GCSalSwVoice
+add	??_7CSalSw2DVoice@@6B@	012b5d70	00c3f760	the vftable ??0CSalSw2DVoice stores. 28 slots; slots 0 / 25 / 26 spell ??_ECSalSw2DVoice, ?MixReverbInput@CSalSw2DVoice, ?MixChannel@CSalSw2DVoice where 0x00C3F6B0 / 0x00C5CDC0 are landed under stand-in selves and 0x00C5CA00 is not a landed row (D-NFB27-1, the 2D cut)
+add	??0CSalIIRFilter@@QAE@XZ	00c6bff0	00c555e0	the two filter-member constructor calls of ??0CSalSw3DVoice

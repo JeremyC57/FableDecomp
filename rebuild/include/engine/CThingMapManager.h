@@ -50,6 +50,13 @@ protected:
     // ?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z (protected; `ActiveGameMaps.insert(game_map)`). Declaration only.
     void SetGameMapActive(long game_map);                                // 0x00638180
 #endif
+#ifdef FABLE_RETAIL_CTHINGMAPMANAGER_GAMEMAPS
+    // Add-only opt-in (DEF70, rows 0x006381A0 / 0x00638340): Ego_r.pdb 0x00678D00 / FableWin.pdb 0x0221F850
+    // ?AddGameMapWithArea@CThingMapManager@NThingMap@@IAEXJABVC2DBoxI@@@Z and Ego_r.pdb 0x00678E80 / FableWin.pdb 0x02220B90
+    // ?SetGameMapInactive@CThingMapManager@NThingMap@@IAEXJ@Z (both protected). Declarations only.
+    void AddGameMapWithArea(long game_map, const C2DBoxI& area);         // 0x006381A0
+    void SetGameMapInactive(long game_map);
+#endif
     void AddMapwhoNodeToCell(CThingMapCell& cell,CMapwhoNode& node) {
         CMapwhoNode* pfirst_node = cell.PFirstNode;
         node.PPrevious = 0;
@@ -80,6 +87,14 @@ public:
 #endif
 #ifdef FABLE_RETAIL_LEVEL_LOADER_OBJECT_LOAD_PASS29
     void AddGameMap(long);
+#endif
+#ifdef FABLE_RETAIL_CTHINGMAPMANAGER_GAMEMAPS
+    // Add-only opt-in (DEF70): Ego_r.pdb 0x00678F40 / FableWin.pdb 0x0221FF20 ?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z and, where the
+    // PASS29 declaration above is not requested, Ego_r.pdb 0x00678F10 / FableWin.pdb 0x0221F600 ?AddGameMap@CThingMapManager@NThingMap@@QAEXJ@Z.
+    void RemoveGameMap(long game_map);                                   // 0x00638340
+#ifndef FABLE_RETAIL_LEVEL_LOADER_OBJECT_LOAD_PASS29
+    void AddGameMap(long game_map);                                      // 0x00638310
+#endif
 #endif
     bool IsToBePlacedInMapwho(const CTCMapwho&, const C3DVector&) const; // 0x00637F40
     void PlaceThing(CTCMapwho&, const C3DVector&);                       // 0x00637FC0

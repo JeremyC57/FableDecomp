@@ -1,0 +1,6 @@
+# leaf ?UnloadLevel@CWorldMap@@IAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CIteratorTag@@QAE@XZ
+EQ	EQ	0050e540	a,b	strong	112	112	y	y	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Erase@CLongArray@@QAEPAJPAJ@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Clear@?$CCountedPointer@VCMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCMapInfo@@@@QAEAAVCMapInfo@@I@Z

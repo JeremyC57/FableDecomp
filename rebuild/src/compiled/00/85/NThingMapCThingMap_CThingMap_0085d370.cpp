@@ -1,5 +1,9 @@
 // NThingMap::CThingMap::CThingMap(CThingMapManager* manager, const C2DBoxI& area) -- empty level-info and cell vectors, the manager and area stored, NoThings 0, then InitMapwhoLevels() and Clear()
-// Leaf: ??0CThingMap
+// Leaf: ??0CThingMap@NThingMap@@QAE@AAVCThingMapManager@1@ABVC2DBoxI@@@Z
+// Naming (DEF70, run tmap): the self was ??0CThingMap@NThingMap@@QAE@PAVCThingMapManager@1@ABUC2DBoxI@1@@Z (manager by pointer, a row-local
+//   struct NThingMap::C2DBoxI). Ego_r.pdb 0x00853B90 and FableWin.pdb 0x029D8D20 both carry ??0CThingMap@NThingMap@@QAE@AAVCThingMapManager@1@ABVC2DBoxI@@@Z
+//   (manager by reference, the global class C2DBoxI), which is also what engine/NThingMap_CThingMap.h declares and the caller 0x006381A0 binds.
+//   Declaration-only change; bytes unchanged. The row keeps its row-local layout model (a full port onto the header is debt).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0085D370, length 91 bytes.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 (stores vtable 0x0129A7C4),
 // CThingMap::InitMapwhoLevels @ 0x0085D180, CThingMap::Clear @ 0x0085CEC0. Own vtable 0x01276B00.
@@ -10,12 +14,10 @@
 // ecx zero register; the area is copied dword by dword through edx -- C2DBoxI has a memberwise
 // user copy constructor (the implicit POD copy goes through `lea edx,[esi+20h]` and edi); both
 // calls in the body.
-namespace NThingMap {
-struct C2DBoxI {
+class C2DBoxI { public:
     long X0, Y0, X1, Y1;
     C2DBoxI(const C2DBoxI& other) : X0(other.X0), Y0(other.Y0), X1(other.X1), Y1(other.Y1) { }
 };
-}   // the retail root is file scope
 class CBaseClassNonCopyable {
 protected:
     CBaseClassNonCopyable();                       // 0x0099A2F0 ??0CBaseClassNonCopyable@@IAE@XZ (protected)
@@ -37,13 +39,13 @@ class CThingMap : public CBaseClassNonCopyable { public:
     CRetailVector< CRetailVector<CThingMapCell> > Cells;             // +0x14
     C2DBoxI                                       Area;              // +0x20
     long                                          NoThings;          // +0x30
-    CThingMap(CThingMapManager* manager, const C2DBoxI& area);
+    CThingMap(CThingMapManager& manager, const C2DBoxI& area);
     protected: void InitMapwhoLevels(); public:                       // 0x0085D180
     void Clear();                                  // 0x0085CEC0
 };
 
-CThingMap::CThingMap(CThingMapManager* manager, const C2DBoxI& area)
-    : MapwhoLevelInfo(), Manager(manager), Cells(), Area(area), NoThings(0)
+CThingMap::CThingMap(CThingMapManager& manager, const C2DBoxI& area)
+    : MapwhoLevelInfo(), Manager(&manager), Cells(), Area(area), NoThings(0)
 {
     InitMapwhoLevels();
     Clear();

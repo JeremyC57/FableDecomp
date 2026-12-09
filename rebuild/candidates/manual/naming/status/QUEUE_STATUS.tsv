@@ -2155,7 +2155,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2506	c646	006f90b0	?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ	partial	?GetAnimManager@@YIPAUCAnimManager_Calls@@XZ || ?GetAnimManager@@YIPAVCManager@NAnimationEvents@@XZ || ?GetAnimManager_006f90b0@@YIPAUCAnimManager_Calls@@XZ || _GetActionRegistrar || _GetGlobal
 2507	c646	006f9b20	?GetEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	closed	
 2508	c646	004c7aa0	?GetWorld@CThing@@IAEAAVCWorld@@XZ	closed	
-2509	c646	009c8c00	?NotifyEntryAdded@CDataBank@NGameText@@MAEXKKABV?$CArray@D@@@Z	no_binding	
+2509	c646	009c8c00	?NotifyEntryAdded@CDataBank@NGameText@@MAEXKKABV?$CArray@D@@@Z	closed	
 2510	c646	009e1e40	?GFVYToAY@@YIMM@Z	closed	
 2511	c646	0099b800	??4CWideString@@QAEABV0@PB_W@Z	open	??4CWideString@@QAEABV0@PBG@Z
 2518	c647	0049d870	?GetFrame@CWorld@@SIJXZ	closed	
@@ -11315,3 +11315,8 @@ line	tag	address	correct_symbol	status	other_spellings
 14491	acctB_b13a1	00c6e8f0	?Process@CSalRenderDisable@@UAEXPBFAAY03PAH@Z	closed	
 14492	acctB_b13a1	00c6e8b0	?Mix@CSalRenderDisable@@CAXPBFIPBUFilterPan@@PAH@Z	no_binding	
 14493	acctB_b13b1	007c5080	?push_back@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	partial	?push_back@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@U?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+14494	acctB_b13a2	00c6dba0	?Process@CSalRenderPan@@UAEXPBFAAY03PAH@Z	closed	
+14495	acctB_b13a2	00c6db60	?Mix@CSalRenderPan@@CAXPBFIPBUFilterPan@@PAH@Z	no_binding	
+14496	acctB_b13b2	0084b6e0	?_M_insert_overflow@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEXPAPAVCTCPerceiveThing@@ABQAV3@ABU__true_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@PAVCUnprovenElement_0084b6e0@@V?$allocator@PAVCUnprovenElement_0084b6e0@@@std@@@std@@IAEX
+14497	acctB_b13b2	009c8c00	?NotifyEntryAdded@CDataBank@NGameText@@MAEXKKABV?$CArray@D@@@Z	closed	
+14498	acctB_b13b2	009ca950	?_M_insert_overflow@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXPAPAVCDataBankEntry@NGameText@@ABQAV34@ABU__true_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@PAVCUnprovenElement_009ca950@@V?$allocator@PAVCUnprovenElement_009ca950@@@std@@@std@@IAEX

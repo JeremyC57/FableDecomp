@@ -1,0 +1,24 @@
+address	from	to	why
+00c3f600	agree_pdb	agree_descriptive	was counted agree_pdb on the propagated C3DAnimationUtil label (T3 nf370); now the SDK name with a descriptive_names line
+00c3f640	standin	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c3f760	split_fixable	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c555e0	split_unknown	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c5b1a0	agree_unverified	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c5d0a0	split_unknown	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c5d0c0	standin	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c6b9a0	agree_unverified	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c6bff0	standin	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+01215220	agree_pdb	agree_std	was counted agree_pdb on the propagated CAIStateGroupBase label of its parent (T3 nf334); funclet of ??0CSalSw2DVoice
+012161f0	standin	agree_std	self agrees with the std/funclet form after the parent respell
+012161f8	standin	agree_std	self agrees with the std/funclet form after the parent respell
+012162f0	agree_unverified	agree_std	self agrees with the std/funclet form after the parent respell
+012162f8	agree_unverified	agree_std	self agrees with the std/funclet form after the parent respell
+012b5c60	split_unknown	agree_descriptive	the stand-in second name ??_7CSoftwareVoice@@6B@ is gone: one name (D-NFB26-3 closed)
+012b5cd0	-	agree_descriptive	vftable bound as ??_7CSalSwVoice@@6B@ (first name)
+012b5d70	-	agree_descriptive	vftable bound as ??_7CSalSw2DVoice@@6B@ (first name; slots 0 / 25 / 26 open, D-NFB27-1)
+012b8ae0	split_unknown	agree_descriptive	the stand-in second name ??_7CLandscapeBackgroundTreeNode_00c555e0@@6B@ is gone: one name (D-NFB26-3 closed; slot 24 still open, F-NFB26-2)
+012b8fc4	agree_std	agree_descriptive	vftable respelt ??_7CAudioRingBuffer -> ??_7CSalSwBuffer@@6B@ with a descriptive_names line
+0143bf68	split_unknown	agree_descriptive	stand-in second name ?g_mixRing gone; descriptive_names line for ?m_ProcessBuffer@CSalSwBaseVoice
+0143bf88	split_unknown	agree_descriptive	stand-in second name ?g_monoRing gone; descriptive_names line for ?m_FormatBuffer@CSalSwBaseVoice
+0143c5c0	agree_unverified	agree_descriptive	datum respelt to ?m_asProcessBuffer@CSalSwBaseVoice@@0PAFA with a descriptive_names line
+0143cbc0	agree_unverified	agree_descriptive	datum respelt to ?m_asFormatBuffer@CSalSwBaseVoice@@0PAFA with a descriptive_names line
