@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00ee9f50   WARN SHARED_HEADER_AVAILABLE CExpression_FollowScript (engine/CExpression_FollowScript.h)
+00ee9f50   RELOCATION_MATCH PASS   CExpression_FollowScript
+00ee9f70   WARN SHARED_HEADER_AVAILABLE CExpression_FollowScript (engine/CExpression_FollowScript.h)
+00ee9f70   MATCH            PASS   Init
+00ee9f80   WARN SHARED_HEADER_AVAILABLE CExpression_FollowScript (engine/CExpression_FollowScript.h)
+00ee9f80   RELOCATION_MATCH PASS   RegisterMain
+00eea010   WARN SHARED_HEADER_AVAILABLE CExpression_FollowScript (engine/CExpression_FollowScript.h)
+00eea010   MATCH            PASS   SuspendableProcess
+00eea3c0   WARN SHARED_HEADER_AVAILABLE CExpression_FollowScript (engine/CExpression_FollowScript.h)
+00eea3c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eea3e0   WARN SHARED_HEADER_AVAILABLE CExpression_FollowScript (engine/CExpression_FollowScript.h)
+00eea3e0   RELOCATION_MATCH PASS   Alloc
+00eea410   WARN SHARED_HEADER_AVAILABLE CExpression_FollowScript (engine/CExpression_FollowScript.h)
+00eea410   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00ee9f50 RELOCATION_MATCH NScript::CExpression_FollowScript::??0CExpression_FollowScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00ee9f70 MATCH NScript::CExpression_FollowScript::?Init@CExpression_FollowScript@NScript@@UAEXXZ
+  00ee9f80 RELOCATION_MATCH NScript::CExpression_FollowScript::?RegisterMain@CExpression_FollowScript@NScript@@UAEXXZ
+  00eea010 MATCH CSpawnedFunc<NScript::CExpression_FollowScript>::?SuspendableProcess@?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEXXZ
+  00eea3c0 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_FollowScript>::??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z
+  00eea3e0 RELOCATION_MATCH NScript::CExpression_FollowScript::?Alloc@CExpression_FollowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eea410 RELOCATION_MATCH NScript::CExpression_FollowScript::??_GCExpression_FollowScript@NScript@@UAEPAXI@Z
+EXIT 0

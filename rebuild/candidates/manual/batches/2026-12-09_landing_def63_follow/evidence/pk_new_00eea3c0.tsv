@@ -1,0 +1,6 @@
+# leaf ??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NEQ	NEQ	00cdd4c0	a,b	pickany	76	35	y	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@QAE@ABVCCharString@@KPAVCExpression_FollowScript@NScript@@P823@AEXXZ@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?SuspendableProcess@?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEXXZ
+NOADDR	NOADDR	-	-	strong	62	-	n	n	?MakeOne@@YAPAVCSpawnedFuncBase@@ABVCCharString@@KPAVCExpression_FollowScript@NScript@@P834@AEXXZ@Z

@@ -1,0 +1,9 @@
+00ee9f50:       4 EQ       1 NOADDR 
+00ee9f70: 
+00ee9f80:       4 EQ       1 NEQ       1 NOADDR 
+   NEQ	00cdd4c0	??1CSpawnedFuncBase@@UAE@XZ
+00eea010: 
+00eea3c0:       2 EQ       1 NEQ       2 NOADDR 
+   NEQ	00cdd4c0	??1CSpawnedFuncBase@@UAE@XZ
+00eea3e0:       4 EQ       1 NOADDR 
+00eea410:       4 EQ       1 NOADDR 

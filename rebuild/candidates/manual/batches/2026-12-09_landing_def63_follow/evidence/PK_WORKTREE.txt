@@ -1,0 +1,19 @@
+relsym: 7 objects, 0 problems, 0 vftables unbound at the retail address
+00ee9f50 new:       3 EQ       2 NOADDR  head:       1 NOADDR 
+  GAINED 00ee9f50 ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  GAINED 00ee9f50 ??1CLevelScriptNoMasterBase@@UAE@XZ
+  GAINED 00ee9f50 ??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+  GAINED 00ee9f50 ?Alloc@CExpression_FollowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ee9f70 new:  head: 
+00ee9f80 new:       2 EQ       1 NEQ       3 NOADDR  head:       2 EQ       1 NEQ       3 NOADDR 
+00eea010 new:  head: 
+00eea3c0 new:       1 EQ       1 NEQ       3 NOADDR  head:       1 EQ       1 NEQ       3 NOADDR 
+00eea3e0 new:       2 EQ       3 NOADDR  head:       2 NOADDR 
+  GAINED 00eea3e0 ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  GAINED 00eea3e0 ??1CLevelScriptNoMasterBase@@UAE@XZ
+  GAINED 00eea3e0 ??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+00eea410 new:       3 EQ       2 NOADDR  head:       1 NOADDR 
+  GAINED 00eea410 ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  GAINED 00eea410 ??1CLevelScriptNoMasterBase@@UAE@XZ
+  GAINED 00eea410 ??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+  GAINED 00eea410 ?Alloc@CExpression_FollowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

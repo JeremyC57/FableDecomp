@@ -18,6 +18,8 @@
 // Shape: the new-expression's CCharString temporary is conditional (built only when new succeeded), so VC7.1 keeps a flag
 //   in ebx and destroys the temporary at the end only if bit 0 is set; the region name is the CCharString built by the inline
 //   SpawnFunction helper after the new-expression (arguments of AddSpawnedFunction would otherwise build it first).
+// Port (agent DEF63, run follow; PRIORITY beh71 nb1, the BEH70 run scripts form): the row-local NScript::CExpression_FollowScript -> the NEW shared
+//   engine/CExpression_FollowScript.h (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb; the constructor in the class). Same bytes.
 class CCharString {
 public:
     void* PStringData;
@@ -36,13 +38,8 @@ class CPersistContext;
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
+#include "engine/CExpression_FollowScript.h"
 namespace NScript {
-class CExpression_FollowScript : public CScriptBase {
-public:
-    virtual void RegisterMain();
-    virtual void Main();
-};
 void CExpression_FollowScript::RegisterMain()
 {
     AddSpawnedFunction(new CSpawnedFunc<CExpression_FollowScript>("Main", 0, this, &CExpression_FollowScript::Main), CCharString(""));

@@ -8,6 +8,8 @@
 //   Was a free __fastcall stand-in (catalog CVtable_012f55cc::`scalar deleting destructor').
 // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
 //   wave 29 CSpawnedFunc1 precedent 0x00CE6C10). The implicit ~CSpawnedFunc is expanded into it, the implicit ~CSpawnedFuncBase called out of line.
+// Port (agent DEF63, run follow; PRIORITY beh71 nb1, the BEH70 run scripts form): the row-local NScript::CExpression_FollowScript -> the NEW shared
+//   engine/CExpression_FollowScript.h (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb; the constructor in the class). Same bytes.
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT
@@ -15,9 +17,7 @@
 #include "engine/CScriptThing.h"
 #include "engine/CScriptBase.h"
 #include "engine/CSpawnedFunc.h"
-namespace NScript {
-class CExpression_FollowScript : public CScriptBase { };
-}
+#include "engine/CExpression_FollowScript.h"
 
 CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CExpression_FollowScript* pclass, void (NScript::CExpression_FollowScript::*func)())
 {

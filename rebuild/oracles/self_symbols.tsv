@@ -29722,3 +29722,9 @@ address	symbol	status	leaf_given
 00eec360	?SuspendableProcess@?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEXXZ
 00eec370	??_G?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEPAXI@Z
 00eec3c0	??_GCExpression_StealScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_StealScript@NScript@@UAEPAXI@Z
+00ee9f50	??0CExpression_FollowScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_FollowScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00ee9f70	?Init@CExpression_FollowScript@NScript@@UAEXXZ	MATCH	?Init@CExpression_FollowScript@NScript@@UAEXXZ
+00ee9f80	?RegisterMain@CExpression_FollowScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CExpression_FollowScript@NScript@@UAEXXZ
+00eea010	?SuspendableProcess@?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEXXZ
+00eea3c0	??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z
+00eea410	??_GCExpression_FollowScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_FollowScript@NScript@@UAEPAXI@Z

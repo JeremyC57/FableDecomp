@@ -1,0 +1,8 @@
+# ppid: the 0 landed sources / tests that (transitively) include engine/CExpression_FollowScript.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+control same 00ee9f50.cpp
+control DIFF 00ee9f70.cpp
+control DIFF 00ee9f80.cpp
+control DIFF 00eea010.cpp
+control DIFF 00eea3c0.cpp
+control DIFF 00eea3e0.cpp
+control same 00eea410.cpp
