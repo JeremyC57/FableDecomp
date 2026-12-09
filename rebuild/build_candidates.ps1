@@ -412913,6 +412913,55 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /d2inlT23'
         PassPattern = '00d886b0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00875fb0'
+        Module = 'NCameraModes'
+        Source = '00/87/NCameraModes_DrawSquare_00875fb0.cpp'
+        TestSource = '00/87/NCameraModes_DrawSquare_00875fb0_test.cpp'
+        PassPattern = '00875fb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00837220'
+        Module = 'CThingTrackNode'
+        Source = '00/83/CThingTrackNode_UpdateFacingDirection_00837220.cpp'
+        TestSource = '00/83/CThingTrackNode_UpdateFacingDirection_00837220_test.cpp'
+        PassPattern = '00837220_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009c3fb0'
+        Module = 'CFileInstaller'
+        Source = '00/9c/CFileInstaller_ProcessActiveFileForWrite_009c3fb0.cpp'
+        TestSource = '00/9c/CFileInstaller_ProcessActiveFileForWrite_009c3fb0_test.cpp'
+        PassPattern = '009c3fb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c6dba0'
+        Module = 'CSalRenderPan'
+        Source = '00/c6/CSalRenderPan_Process_00c6dba0.cpp'
+        TestSource = '00/c6/CSalRenderPan_Process_00c6dba0_test.cpp'
+        PassPattern = '00c6dba0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0084ba50'
+        Module = 'CThingSearchTools'
+        Source = '00/84/CThingSearchTools_GetAllTCsInRoughArea_0084ba50.cpp'
+        TestSource = '00/84/CThingSearchTools_GetAllTCsInRoughArea_0084ba50_test.cpp'
+        PassPattern = '0084ba50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0074a4e0'
+        Module = 'CTCCreatureGenerator'
+        Source = '00/74/CTCCreatureGenerator_DoNavCheck_0074a4e0.cpp'
+        TestSource = '00/74/CTCCreatureGenerator_DoNavCheck_0074a4e0_test.cpp'
+        PassPattern = '0074a4e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009c8c00'
+        Module = 'NGameText::CDataBank'
+        Source = '00/9c/NGameTextCDataBank_NotifyEntryAdded_009c8c00.cpp'
+        TestSource = '00/9c/NGameTextCDataBank_NotifyEntryAdded_009c8c00_test.cpp'
+        PassPattern = '009c8c00_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

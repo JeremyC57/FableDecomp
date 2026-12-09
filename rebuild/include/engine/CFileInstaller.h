@@ -137,7 +137,16 @@ public:
  CBufferChunk* PBufferChunk;
  _OVERLAPPED OverlappedInfo;
  CFileInstaller* PFileInstaller;
+ #ifdef FABLE_RETAIL_CFILEINSTALLER_CACTIVEWRITE_CTOR
+ // Lane opt-in (B13A, row 0x009C3FB0 CFileInstaller::ProcessActiveFileForWrite): FableWin.pdb (one PDB set)
+ // ??0CActiveWrite@CFileInstaller@@QAE@PAV1@AAVCActiveFile@1@PAVCBufferChunk@1@@Z (FableWin 0x030495B0: +0 = &file, +4 = chunk,
+ // +0x1C = installer, `ret 0Ch`), inline in retail: the row stores the three members under operator new's null test
+ // (0x009C3FEA [eax+4] chunk, 0x009C3FED [eax] file, 0x009C3FEF [eax+1Ch] this). Same declaration, body visible.
+ CActiveWrite(CFileInstaller* pinstaller,CActiveFile& file,CBufferChunk* pchunk)
+  : PActiveFile(&file),PBufferChunk(pchunk),PFileInstaller(pinstaller) { }
+ #else
  CActiveWrite(CFileInstaller*,CActiveFile&,CBufferChunk*);
+ #endif
 };
 
 public:

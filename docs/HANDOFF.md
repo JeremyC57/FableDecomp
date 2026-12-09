@@ -197,6 +197,28 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   `rebuild/candidates/manual/batches/2026-12-03_rename_pkchandlebasedmemorypool/`. Next on this class: the 21 pool-range addresses still
   split on older local stand-ins (`CHandleBasedMemoryPool_Methods`, `CStackOwner_00c287e0`, ...; queue line 1710), then land 0x00C298D0.
 
+## Account B, 2026-12-09 (B13 closest-rows hand-authoring, finished; resume here)
+- **Result.** 17 rows matched and landed in 5 batches (`batches/2026-12-09_landing_acctB_b13*`). Each batch passed strict
+  headers, pk_all, the includer recheck and pick-any. As the owner asked, the agents were not relaunched after they finished.
+  Journal: `docs/journal/2026-12/2026-12-09_b13_hand_authoring.md`.
+- **Where it left off.** Run folder `rebuild/candidates/manual/pending/2026-12-09_b_authoring/` (POOL9_A / POOL9_B, in closeness order;
+  STATUS9_A/B.tsv).
+  - Escalated: 0x00671600, 0x0070E2A0 (for a Fable agent).
+  - Blocked: 0x00698170 (scheduling).
+  - Held for object mode: 0x00507070 (compile order).
+  - Open, now parked with the claim released: 0x00837570 (697v697), 0x00C461E0 (162v163 `/Op`).
+  - Notes for each row are in `escalated/`.
+- **Remaining.** On the dashboard, 49,369 of 49,568 original catalog functions are landed as genuine C++, which leaves 199.
+  - 194 of those 199 are not landed. They match the 194 `original` rows in `UNMATCHED_ROWS.tsv`: 163 real function starts, plus 31
+    interior rows (catch blocks or tails inside landed functions, waiting on the owner's bounds ruling).
+  - The other 5 are landed, but as `baked_address`, so they don't count as genuine.
+  - UNMATCHED_ROWS also has 34 `gapscan/boundary` rows: 32 real and 2 interior.
+  - Most open rows are still marked `reserved (acctB B12A/B12B)` from b1208. These are leftovers, not active claims; A may take any
+    of them after logging the takeover.
+- **Leftover sources.** Each unlanded B13 row has a folder in the run folder (best source in `differ/`, overlay `hdr/`, NOTES and
+  ESCALATE / BLOCKED / HELD), and `STATUS9_A/B.tsv` holds the final agent states.
+- **Next, if work resumes:** the remaining POOL9 rows in closeness order, then the b1208 near misses below.
+
 ## Account B, 2026-12-08 (b1208 hand-authoring, finished)
 - **Result.** 70 rows matched and landed in 35 `batches/2026-12-08_landing_acctB_b12*` batches. The owner stopped the agents after the last
   runs.
@@ -204,7 +226,7 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **Leftovers.** One folder per row (best source, overlay, notes) in `rebuild/candidates/manual/pending/2026-12-08_b_authoring/`, with last
   states in STATUS_A / STATUS_B.tsv.
 - **Next, if work resumes:**
-  - land 0x00D886B0 (b0 + `/d2inlT30`; it needs the shared-header class, a test and pick-any);
+  - 0x00D886B0 landed 2026-12-09 (`_acctB_b13a1b`);
   - continue the near misses listed in ROADMAP;
   - the object-mode holds (0x00DDD430, 0x00CF4EC0, 0x00DA8BF0, 0x00DAADD0) wait for that build mode.
 - **Rulings.** EXTRA_RULES "2026-12-08 advisor decisions" covers compile-order scaffolding and 0x00A7A0A0.

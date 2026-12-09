@@ -387,7 +387,14 @@ public:
 #if defined(FABLE_RETAIL_C3DVECTOR_CROSSWITHUP) && !defined(FABLE_RETAIL_C3DVECTOR_ANGLE_BODIES)
     // Retail opt-in (row 0x00959BF0): FableWin.pdb ?CrossWithUp@C3DVector@@QBE?AV1@XZ (debug copy 0x01FA1780), the same body as the
     // FABLE_RETAIL_C3DVECTOR_ANGLE_BODIES copy; expanded in CAIStateGroup_HoverWander::Update (fchs of X, Z = 0.0f).
+#ifdef FABLE_RETAIL_C3DVECTOR_CROSSWITHUP_NEG_PAREN
+    // Lane opt-in (B13A run 2, row 0x00837220 CThingTrackNode::UpdateFacingDirection): the negated X as a bracketed unit. Same
+    // instructions; its no-code PAREN tuple moves VC7.1's 81-tuple scheduling-region cut one tuple earlier so `mov edx,17Ch`
+    // (the third Normalise's exponent constant) issues before `fmul [0x0122DEDC]` (0x008373EC) as retail. Body only.
+    FABLE_VECTOR_INLINE C3DVector CrossWithUp() const {return C3DVector(Y,(-X),0.0f);}
+#else
     FABLE_VECTOR_INLINE C3DVector CrossWithUp() const {return C3DVector(Y,-X,0.0f);}
+#endif
 #endif
 #ifdef FABLE_RETAIL_C3DVECTOR_GETSCALED
     // Retail opt-in (wf3, row 0x00A89740 C3DMesh2::GetHelperPointPositionAnimated): FableWin.pdb ?GetScaled@C3DVector@@QBE?BV1@ABV1@@Z

@@ -42210,6 +42210,12 @@ _$E5	0122ae50	01224c00
 ?Release@CSalSwBaseVoice@@UAEXXZ	00c5a1f0	00c3f490
 ??1CSalSwBaseVoice@@UAE@XZ	00c3f490	00c55130
 ??_7CSalSw3DVoice@@6B@	012b8ae0	00c55130
+?OnFileWriteCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z	009c3820	009c3fb0
+?MixFadeIn@CSalRenderPan@@CAXPBFPBUFilterPan@@PAH@Z	00c6da40	00c6dba0
+?MixFadeOut@CSalRenderPan@@CAXPBFPBUFilterPan@@PAH@Z	00c6dad0	00c6dba0
+?_M_insert_overflow@?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEXPAPAVCTCPerceiveThing@@ABQAV3@ABU__true_type@2@I_N@Z	0084b6e0	0084ba50
+?push_back@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@QAEXABVCDataBankGroupEntry@NGameText@@@Z	009cb790	009c8c00
+?push_back@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@QAEXABVCDataBankTextEntry@NGameText@@@Z	009cb740	009c8c00
 ?AddGameMapWithArea@CThingMapManager@NThingMap@@IAEXJABVC2DBoxI@@@Z	006381a0	00638310
 ?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z	00638340	004fede0
 ?_M_insert_overflow@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@IAEXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@ABQAV345@ABU__true_type@2@I_N@Z	00639090	006381a0
