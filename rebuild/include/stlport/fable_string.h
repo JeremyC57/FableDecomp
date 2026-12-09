@@ -350,6 +350,10 @@ private:
     void _M_construct_null(C* p) { *p=C(); }
     void _M_terminate_string() { _M_construct_null(this->_M_finish); }
 #endif
+#ifdef FABLE_RETAIL_STLP_STRING_CSTR_CTOR_TAGGED
+    // B13A opt-in (row 0x008411D0): the tagged range initialise is out of line in retail (<const char*> 0x005672D0, landed); declaration only.
+    template<class I> void _M_range_initialize(I f,I l,const forward_iterator_tag&);
+#else
     template<class I> void _M_range_initialize(I f,I l,const forward_iterator_tag&) {
 #ifdef FABLE_RETAIL_STLP_STRING_SCOREBOARD
         difference_type n=distance(f,l);
@@ -359,6 +363,7 @@ private:
         this->_M_allocate_block(n+1);
         this->_M_finish=uninitialized_copy(f,l,this->_M_start);_M_terminate_string();
     }
+#endif
     template<class I> void _M_range_initialize(I f,I l) {
 #ifdef FABLE_RETAIL_STLP_STRING_SCOREBOARD
         _M_range_initialize(f,l,typename iterator_traits<I>::iterator_category());
@@ -380,7 +385,15 @@ template<class C,class T,class A> basic_string<C,T,A>::basic_string():_Base(allo
     this->_M_start=this->_M_end_of_storage.allocate(8);this->_M_finish=this->_M_start;
     this->_M_end_of_storage._M_data=this->_M_start+8;_M_terminate_string();
 }
-#ifndef FABLE_RETAIL_STLP_STRING_CSTR_CTOR_DECL_ONLY
+#if defined(FABLE_RETAIL_STLP_STRING_CSTR_CTOR_TAGGED)
+// B13A opt-in (row 0x008411D0 LHHttp2::HelperGetDocument): the body of 0x00568440 as the landed row has it (STLport 4.6 _string.h:
+// _String_base(a), then _M_range_initialize(s, s + length(s), forward_iterator_tag()) out of line), visible in the TU and still called
+// out of line: c2 then knows the constructor never keeps its allocator's address, so the caller's empty allocator temporary shares a
+// frame byte (retail 0x00841306 / 0x00841342 [esp+0Fh]).
+template<class C,class T,class A> basic_string<C,T,A>::basic_string(const C* s,const A& a):_Base(a) {
+    _M_range_initialize(s,s+T::length(s),forward_iterator_tag());
+}
+#elif !defined(FABLE_RETAIL_STLP_STRING_CSTR_CTOR_DECL_ONLY)
 // (NF193 opt-in, 2026-11-20: FABLE_RETAIL_STLP_STRING_CSTR_CTOR_DECL_ONLY leaves basic_string(const C*, const A&) declared but not
 // defined in the TU, for a row whose retail TU calls ??0?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDABV?$allocator@D@1@@Z
 // (0x00568440) out of line: the row then emits no pick-any copy of the constructor's _M_range_initialize<const char*> (0x005672D0), whose
@@ -410,7 +423,12 @@ operator==(const basic_string<C,T,A>& x,const basic_string<C,T,A>& y) {
 template<class C,class T,class A> inline bool FABLE_SCOREBOARD_STLP_CALL operator==(const basic_string<C,T,A>& s,const C* c) {
     size_t n=T::length(c);return s.size()==n&&T::compare(s.data(),c,n)==0;
 }
+#ifdef FABLE_RETAIL_STLP_STRING_NE_CSTR_OUTOFLINE
+// B13A opt-in (row 0x008411D0): retail calls operator!=(const string&, const char*) out of line (0x00566EA0, cdecl). Declaration only.
+template<class C,class T,class A> bool __cdecl operator!=(const basic_string<C,T,A>& s,const C* c);
+#else
 template<class C,class T,class A> inline bool FABLE_SCOREBOARD_STLP_CALL operator!=(const basic_string<C,T,A>& s,const C* c) { return !(s==c); }
+#endif
 template<class C,class T,class A> basic_string<C,T,A> operator+(const C*,const basic_string<C,T,A>&);
 template<class C,class T,class A> basic_string<C,T,A> operator+(const basic_string<C,T,A>&,const C*);
 typedef basic_string<char> string;

@@ -2258,3 +2258,8 @@ date	account	item	kind	status	note
 2026-12-09	B	0x009C3FB0	author	claimed	B13A run 2 (pending/2026-12-09_b_authoring)
 2026-12-09	B	0x00C6DBA0	author	claimed	B13A run 2 (pending/2026-12-09_b_authoring)
 2026-12-09	B	0x00C461E0	author	claimed	B13A run 2 (pending/2026-12-09_b_authoring)
+2026-12-09	B	0x00C52C40	author	done	B13A: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13a1)
+2026-12-09	B	0x00A1BA10	author	done	B13A: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13a1)
+2026-12-09	B	0x0089C910	author	done	B13A: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13a1)
+2026-12-09	B	0x008411D0	author	done	B13A: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13a1)
+2026-12-09	B	0x00C6E8F0	author	done	B13A: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13a1)

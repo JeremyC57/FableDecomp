@@ -412834,6 +412834,42 @@ $catalog = @(
         Compiler = 'rtm-vs2003'
         PassPattern = '00c298d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c52c40'
+        Module = 'CCpuInfo'
+        Source = '00/c5/CCpuInfo_GetCyrixModelName_00c52c40.cpp'
+        TestSource = '00/c5/CCpuInfo_GetCyrixModelName_00c52c40_test.cpp'
+        PassPattern = '00c52c40_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a1ba10'
+        Module = 'CNavigatorAStar'
+        Source = '00/a1/CNavigatorAStar_GetRandomNavigablePos_00a1ba10.cpp'
+        TestSource = '00/a1/CNavigatorAStar_GetRandomNavigablePos_00a1ba10_test.cpp'
+        PassPattern = '00a1ba10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0089c910'
+        Module = 'CGameScriptInterface'
+        Source = '00/89/CGameScriptInterface_CanThingBeSensedByOtherThing_0089c910.cpp'
+        TestSource = '00/89/CGameScriptInterface_CanThingBeSensedByOtherThing_0089c910_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS11'
+        PassPattern = '0089c910_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008411d0'
+        Module = 'LHNetworkLib::LHHttp2'
+        Source = '00/84/LHNetworkLibLHHttp2_HelperGetDocument_008411d0.cpp'
+        TestSource = '00/84/LHNetworkLibLHHttp2_HelperGetDocument_008411d0_test.cpp'
+        PassPattern = '008411d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c6e8f0'
+        Module = 'CSalRenderDisable'
+        Source = '00/c6/CSalRenderDisable_Process_00c6e8f0.cpp'
+        TestSource = '00/c6/CSalRenderDisable_Process_00c6e8f0_test.cpp'
+        PassPattern = '00c6e8f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

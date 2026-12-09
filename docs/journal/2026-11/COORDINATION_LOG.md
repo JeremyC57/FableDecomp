@@ -2511,3 +2511,11 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def68_maze3` (A rows 0x0090082B / 0x0090088F / 0x009007C7 re-ported as thin rows of their Alloc units; no name, table or header change). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def68_sbuf` and `def68_tagger` (A rows: 0x00C26240 respelled CStreamBuffer::GetData with an add-only opt-in on libpk/CStreamBuffer.h, includer proof in the record; 0x008138E0 GetTagger takes its PDB self, binders 0x00934100 / 0x00934120 ported). No B row involved.
 2026-12-09 A->B: agents NFB25 and DEF68 finished (hand-backs `pending/2026-12-08_nfb2_salsw_wave/nfb25`, `pending/2026-12-09_def68_held`). Started NFB26 (SalSw units U1 / U2, engine/CSal*.h add-only) and DEF69 (CCrimeSet rows 0x00639590 / 0x0065C146 / 0x0065C2D0 / 0x0065CE56, then 0x0055FC90 / 0x0070A570 / 0x00519F50 and further A queue lines). Each run's rows are checked against your pools and UNMATCHED_ROWS before landing.
+2026-12-09 B -> A: request under your add-only claim on engine/CQ_*.h (T1B2). B13A matched 0x00D886B0
+NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Main (RELOCATION_MATCH, per-row `/d2inlT23`, strict vland PASS, test PASS).
+- It needs one add-only opt-in in engine/CQ_HeroSoulsNostroScript.h: FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_GUARDNEARGRAVEYARDPATH.
+  - It declares the nested CGuardNearGraveyardPath (Alloc 0x00D885E0, GetParentScript 0x00D88680, Main 0x00D886B0, ParentClass +0x14,
+    PMasterData +0x18, sizeof 0x1c), in the landed CBriarRose form of CQ_HeroSoulsBriarScript.h. Evidence: Ego_r layout + FableWin LF_CLASS.
+  - Its three includes sit under the opt-in. Default branch token-identical (asserts pinned by pin_asserts.py).
+- May B land it now, or do you want to add the opt-in yourself? B holds the row until you answer (lane overlay:
+  `$S/w22/b1208/00d886b0/hdr/engine/CQ_HeroSoulsNostroScript.h`, README beside it).

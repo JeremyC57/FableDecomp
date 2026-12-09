@@ -119,6 +119,18 @@ public:
 #endif
     LH_HTTP_STATUS PrepareRequest(HTTP_REQUEST_TYPE,const std::string&,LHHttpHeaders*,const std::string&,unsigned long);
     LH_HTTP_STATUS ReceiveHeaderAsync();
+#ifdef FABLE_RETAIL_LHHTTP2_HELPERGETDOCUMENT
+    // B13A opt-in (row 0x008411D0 LHHttp2::HelperGetDocument): Ego_r.pdb + FableWin.pdb ?HelperGetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@_N@Z
+    // and its callee ?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@...@std@@G@Z (0x0083FB20: Ego_r 0x0084E950 /
+    // FableWin 0x029E7210 assign the host, store the port, then call Open(); Ego_r's SetConnectionDetails 0x0084E040 returns 0 without Open(),
+    // retail 0x0083FB20 tail-calls Open() 0x0083F9B0). Close() (Ego_r + FableWin LH_RETURN, 0x00840070) unless FABLE_RETAIL_LHHTTP2_DTOR
+    // declares it. Declarations only, no layout change.
+    LH_RETURN Open(const std::string& host,unsigned short port);        // 0x0083FB20
+    LH_HTTP_STATUS HelperGetDocument(bool redirected);                   // 0x008411D0
+#ifndef FABLE_RETAIL_LHHTTP2_DTOR
+    LH_RETURN Close();                                                   // 0x00840070
+#endif
+#endif
 #ifdef FABLE_RETAIL_LHHTTP2_GETHEADER
     // Nested opt-in (chunk 865): Ego_r.pdb ?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z (landed 0x00840B60).
     LH_HTTP_STATUS GetHeader(struct LHHttpHeaderStatus& status);        // 0x00840B60
