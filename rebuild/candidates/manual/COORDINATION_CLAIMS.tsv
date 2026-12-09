@@ -2403,3 +2403,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF78 naming (agent in wt_T1B2: the naming queue, continued; brief BRIEF_DEF78.md)	naming	released	finished: 3 runs / 6 rows landed; hand-back pending/2026-12-09_def78_held
 2026-12-09	A	NFB36 naming (agent in wt_BEH69: the GameCODA sound rows, continued; brief BRIEF_NFB36.md)	naming	claimed	agent work, landed run by run
 2026-12-09	A	NFB36a run a3d (0x00C880A0 to its SDK name CSalOpenAL3DVoice::CalcParams)	naming	done	landing batches/2026-12-09_landing_nfb36_a3d
+2026-12-09	A	NFB36b run sld (0x00C4E1B0 class port onto CSalOpenALBuffer::SetLocalDesc)	naming	done	landing batches/2026-12-09_landing_nfb36_sld
