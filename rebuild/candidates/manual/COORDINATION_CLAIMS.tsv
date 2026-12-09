@@ -2199,3 +2199,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB23a runs swleaf bvleaf (SalSw steps 04-05: 0x00C5B0F0 0x00C5A6B0 0x00C5B250 0x00C59720 0x00C59820; descriptive line for 0x00C5ACB0)	naming	done	landing batches/2026-12-09_landing_nfb23_{swleaf,bvleaf}
 2026-12-09	A	NFB23b run bufsz (0x00C5CEB0 0x00C5A250 0x00C5CE60 0x00C5A3C0: CSalSwBuffer Validate / SetSize, UpdatePlayBuffer)	naming	done	landing batches/2026-12-09_landing_nfb23_bufsz
 2026-12-09	A	NFB23c run create (0x00C5CE00 0x00C556E0 0x00C5A2E0 0x00C5C290 0x00C5B1A0: CSalSwBuffer Create, SetPlayBuffer, InitPlay@CSalSw2DVoice)	naming	done	landing batches/2026-12-09_landing_nfb23_create
+2026-12-09	A	DEF65d runs hover4 hover5 (CModeHoverBase rows 0x008EA3F0 0x008EBB50 0x008EBC90 0x008EACB0 onto engine/NCreatureMode_CModeHoverBase.h)	naming	done	landing batches/2026-12-09_landing_def65_{hover4,hover5}
