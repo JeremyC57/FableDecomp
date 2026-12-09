@@ -2329,3 +2329,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF72f runs rqmny nymp2 (RequestMoney and CTCNymph::PickNewTargetPos ported onto shared headers)	naming	done	landing batches/2026-12-09_landing_def72_{rqmny,nymp2}
 2026-12-09	A	DEF72 naming (agent in wt_T1B2: DEF71 leftovers, re-ports, then the next queue lines; brief BRIEF_DEF72.md)	naming	released	agent finished; nine runs handed back and landed
 2026-12-09	A	DEF73 naming (agent in wt_T1B2: DEF72 flagged name fixes, 0x0070A570, then the next queue lines; brief BRIEF_DEF73.md)	naming	claimed	agent DEF73 in wt_T1B2
+2026-12-09	A	NFB30a run calc (CSalOpenALVoice CalcParams and UpdateQueue, callers PlayQueue and Update ported)	naming	done	landing batches/2026-12-09_landing_nfb30_calc
