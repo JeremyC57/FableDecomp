@@ -1,0 +1,26 @@
+# only-binder census over landed sources (worktree rebuild/src/compiled + rebuild/tests + rebuild/include), agent DEF71 2026-12-09, for the delete of
+#   ?GetValidPositions@@YIXAAUCPositionVector@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z -> 0074a5d0
+## sources naming CPositionVector (any use):
+src/compiled/00/80/CTCNymph_PickNewTargetPos_0080f270.cpp
+src/compiled/00/91/CAIStateGroupEnemyCreatureBase_IsInRangeOfHiddenPosition_0091d930.cpp
+## sources naming GetValidPositions, with NCreatureHiding count / CPositionVector count:
+include/engine/CCombatAction_StrikeResponseJackOfBladesIntoRush_GetValidRushPosition.h NCreatureHiding=2 CPositionVector=0
+include/engine/NCreatureHiding.h NCreatureHiding=1 CPositionVector=0
+src/compiled/00/74/CTCCreatureGenerator_InitialiseCreatureGenerator_0074b770.cpp NCreatureHiding=4 CPositionVector=0
+src/compiled/00/74/NCreatureHiding_GetValidPositions_0074a5d0.cpp NCreatureHiding=3 CPositionVector=0
+src/compiled/00/80/CTCNymph_PickNewTargetPos_0080f270.cpp NCreatureHiding=1 CPositionVector=6
+src/compiled/00/8a/CGameScriptInterface_EntityWillTeleportToArea_008a93a0.cpp NCreatureHiding=2 CPositionVector=0
+src/compiled/00/8b/CCreatureActionCastWillRaiseDeadSpell_PerformAction_008bc1a0.cpp NCreatureHiding=4 CPositionVector=0
+src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_GetValidRushPosition_008c1600.cpp NCreatureHiding=2 CPositionVector=0
+src/compiled/00/8c/CCreatureActionScorpionSummon_CreateBabies_008c4fd0.cpp NCreatureHiding=3 CPositionVector=0
+src/compiled/00/8d/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_OnActivate_008d7630.cpp NCreatureHiding=4 CPositionVector=0
+src/compiled/00/91/CAIStateGroupEnemyCreatureBase_IsInRangeOfHiddenPosition_0091d930.cpp NCreatureHiding=3 CPositionVector=1
+src/compiled/00/92/CAIStateGroupCreatureSeekEnemyUnderground_Update_00920a00.cpp NCreatureHiding=2 CPositionVector=0
+src/compiled/00/95/CAIStateGroupMazeTeleport_Update_00954f40.cpp NCreatureHiding=3 CPositionVector=0
+src/compiled/00/95/CAIStateGroupMazeTutorialBattleTeleport_Update_00956060.cpp NCreatureHiding=3 CPositionVector=0
+src/compiled/00/96/CAIStateGroupWhisperPotionCombat_GetValidJumpPosition_0096a3c0.cpp NCreatureHiding=2 CPositionVector=0
+src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp NCreatureHiding=3 CPositionVector=0
+src/compiled/00/97/CAIStateGroupJackOfBladesStage1_GetRushToPosForLunge_00971ed0.cpp NCreatureHiding=2 CPositionVector=0
+## reloc_bindings lines with target 0074a5d0:
+?GetValidPositions@NCreatureHiding@@YIXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	0074a5d0	008bc1a0
+?GetValidPositions@@YIXAAUCPositionVector@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	0074a5d0	0080f270

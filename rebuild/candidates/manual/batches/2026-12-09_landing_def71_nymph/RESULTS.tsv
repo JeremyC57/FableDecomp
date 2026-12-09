@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0080f270	ACCEPT	?PickNewTargetPos@CTCNymph@@IAEXXZ	?PickNewTargetPos@CTCNymph@@IAEXXZ	parameter port (T3 nf308 line 0x0074A5D0): the valid-position list is std::vector<C3DVector> passed to NCreatureHiding::GetValidPositions through engine/NCreatureHiding.h (Ego_r.pdb 0x0075C940 / FableWin.pdb 0x025127E0), was a free GetValidPositions over the row-local CPositionVector stand-in; self and bytes unchanged; class models stay row-local

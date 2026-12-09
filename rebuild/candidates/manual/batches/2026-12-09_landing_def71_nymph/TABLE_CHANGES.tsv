@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetValidPositions@@YIXAAUCPositionVector@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	0074a5d0	0080f270	the free stand-in spelling; its last binder 0x0080F270 now binds NCreatureHiding::GetValidPositions (already in the table, witness 0x008BC1A0); census evidence/CENSUS_only_binder.txt: no other landed source names CPositionVector

@@ -1,0 +1,18 @@
+addr       parity           behav  name
+0080f270   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CSpecialEffectsDef (engine/CSpecialEffectsDef.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CNymphDef (engine/CNymphDef.h)
+0080f270   WARN SHARED_HEADER_AVAILABLE CTCNymph (engine/CTCNymph.h)
+0080f270   RELOCATION_MATCH PASS   PickNewTargetPos
+
+WINS: 1
+  0080f270 RELOCATION_MATCH CTCNymph::?PickNewTargetPos@CTCNymph@@IAEXXZ

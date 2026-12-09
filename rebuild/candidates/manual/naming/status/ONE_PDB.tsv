@@ -1565,6 +1565,7 @@ address	set	witnessed_by_other_row	symbol
 005663b0	fablewin	y	?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ
 00567eb0	fablewin	n	??0?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@MU?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@std@@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@4@@std@@QAE@XZ
 00569220	fablewin	n	??0?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@3@@std@@QAE@XZ
+005698a0	fablewin	y	??A?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@3@@std@@QAEAAV?$CCountedPointer@VCTexture@@@@ABJ@Z
 0056a580	fablewin	n	??0?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE@XZ
 0056a660	fablewin	n	?HasFrameUpdate@CTCHeroOnlineScoreboard@@UBE_NXZ
 0056a670	fablewin	n	?IsComponentSerialisable@CTCHeroOnlineScoreboard@@UBE_NXZ

@@ -1,0 +1,2 @@
+address	from	to	why
+0074a5d0	split_fixable	agree_pdb	the last stand-in binder (0x0080F270) now binds NCreatureHiding::GetValidPositions; the stand-in table line is deleted (T3 nf308)

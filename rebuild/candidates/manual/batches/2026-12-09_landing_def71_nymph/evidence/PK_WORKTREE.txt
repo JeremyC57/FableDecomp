@@ -1,0 +1,20 @@
+relsym: 1 objects, 2 problems, 0 vftables unbound at the retail address
+0080f270 new:       1 EQ      25 NOADDR  head:      11 NOADDR 
+  GAINED 0080f270 ??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z
+  GAINED 0080f270 ??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z
+  GAINED 0080f270 ??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z
+  GAINED 0080f270 ??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z
+  GAINED 0080f270 ??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z
+  GAINED 0080f270 ??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z
+  GAINED 0080f270 ??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z
+  GAINED 0080f270 ??0?$allocator@VC3DVector@@@std@@QAE@XZ
+  GAINED 0080f270 ??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z
+  GAINED 0080f270 ??0__false_type@std@@QAE@XZ
+  GAINED 0080f270 ??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+  GAINED 0080f270 ??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+  GAINED 0080f270 ??1?$allocator@VC3DVector@@@std@@QAE@XZ
+  GAINED 0080f270 ??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+  GAINED 0080f270 ??A?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAVC3DVector@@I@Z
+  GAINED 0080f270 ?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+  GAINED 0080f270 ?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z
+  GAINED 0080f270 ?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ

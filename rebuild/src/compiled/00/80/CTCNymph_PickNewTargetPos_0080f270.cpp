@@ -11,6 +11,10 @@
 // Shape: the effect position is a ternary of two GetPos calls (VC merges the call); the def pointer is a named local
 //   so it is held in edi across the GetWorld call; the search tools are a named reference; the first positions.size() is
 //   written twice (no named count) so the inlined random range keeps its zero test as retail.
+// Parameter port (agent DEF71, 2026-12-09, run nymph; T3 nf308 line 0x0074A5D0): the valid-position list is std::vector<C3DVector>
+//   passed to NCreatureHiding::GetValidPositions (engine/NCreatureHiding.h), the Ego_r.pdb 0x0075C940 / FableWin.pdb 0x025127E0 spelling
+//   that 0x008BC1A0 and 0x0091D930 bind; it was a free GetValidPositions over the row-local CPositionVector stand-in. Self and bytes
+//   unchanged. CPositionVector stays as the model of CCardinalSpline::ControlPoints (class models still row-local).
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
 #include "fable_compiler.h"
 #include <stdlib.h>
@@ -217,8 +221,7 @@ struct CPositionVector {                                    // STLport vector<C3
     unsigned long size() const { return _M_finish - _M_start; }
     C3DVector& operator[](unsigned long n) { return *(_M_start + n); }
 };
-void __fastcall GetValidPositions(CPositionVector& positions, const CWorldMap& map, const CThingSearchTools& search,
-                                  const C3DVector& pos, float radius, bool flag, const CTCShapeManager* shapes);   // 0x0074A5D0
+#include "engine/NCreatureHiding.h"                          // NCreatureHiding::GetValidPositions 0x0074A5D0 (__fastcall)
 class CCardinalSpline { public:                                    // retail 0x14 bytes
     CPositionVector ControlPoints;
     float Tension;
@@ -298,11 +301,11 @@ class CTCNymph : public CTCBaseFrame { public:
 void CTCNymph::PickNewTargetPos()
 {
     C3DVector effectPos = PEffect.IsAlive() ? ((CThing*)PEffect.GetPItem())->GetPos() : ParentThing->GetPos();
-    CPositionVector positions;
+    std::vector<C3DVector> positions;
     C3DVector targetPos = PTarget.IsAlive() ? ((CThing*)PTarget.GetPItem())->GetPos() : PointToFlyAround;
     const CNymphDef* def = PDef;
     const CThingSearchTools& search = *GetWorld().PThingSearchTools;
-    GetValidPositions(positions, GetWorldMap(), search, targetPos, def->CircleRange, false, 0);
+    NCreatureHiding::GetValidPositions(positions, GetWorldMap(), search, targetPos, def->CircleRange, false, 0);
     C3DVector point = HasSpline ? FlightSpline.ControlPoints[3] : effectPos;
     FlightSpline.ControlPoints[0] = point;
     FlightSpline.ControlPoints[1] = effectPos;

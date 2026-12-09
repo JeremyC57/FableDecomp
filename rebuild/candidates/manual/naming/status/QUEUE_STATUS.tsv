@@ -9203,7 +9203,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11425	land1119hand4fb1	00b6dfd0	?GetIceForegroundColbuffShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	closed	
 11426	land1119hand4fb3	005384dd	?AddActionOnSelected@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	closed	
 11427	land1119hand4fb3	00535140	??0?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@1@@Z	closed	
-11428	land1119hand4fb4	005698a0	??A?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@3@@std@@QAEAAV?$CCountedPointer@VCTexture@@@@ABJ@Z	partial	??ACPictureMap@@QAEAAUCTexturePointer@@ABJ@Z
+11428	land1119hand4fb4	005698a0	??A?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@3@@std@@QAEAAV?$CCountedPointer@VCTexture@@@@ABJ@Z	closed	
 11429	land1119hand4fb4	004c5b90	??A?$map@PAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@5@@std@@QAEAAUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@ABQAX@Z	closed	
 11430	land1119hand3a	008f5b50	?GetLineOutFromClosestPointOnFiniteLineToPoint@NPhysicsHelpers@@YI?AVC3DVector@@ABV2@00@Z	closed	
 11431	land1119hand3a	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
@@ -10359,7 +10359,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13192	land1122nf282	00403e40	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z	partial	?Reset@CCountedPointer_CIPhysicsFacesSegmentBase_const@@QAEXPAX@Z
 13193	land1122nf282	00413520	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	closed	
 13194	land1122nf282	0041956c	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z	partial	??0CCountedPointer_00419086@@QAE@PAX@Z
-13195	land1122nf282	005669c0	?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z	partial	?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z || ?Reset@CTexturePointer@@QAEXPAVCTexture@@@Z
+13195	land1122nf282	005669c0	?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z	partial	?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z
 13196	land1122nf282	004366b0	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z	closed	
 13197	land1122nf282	004441a0	?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z	closed	
 13198	land1122nf282	00444210	?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z	closed	

@@ -1,0 +1,20 @@
+# land_check post pk checks simulated on run nymph's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0080f270 leaf-line OK
+0080f270 note gained NOADDR reach n ??0__false_type@std@@QAE@XZ
+0080f270 note gained NOADDR reach n ?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ
+0080f270 note gained NOADDR reach n ??0?$allocator@VC3DVector@@@std@@QAE@XZ
+0080f270 note gained NOADDR reach n ??1?$allocator@VC3DVector@@@std@@QAE@XZ
+0080f270 note gained NOADDR reach n ?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+0080f270 note gained NOADDR reach n ??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+0080f270 note gained NOADDR reach n ?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z
+0080f270 note gained NOADDR reach n ??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z
+0080f270 note gained NOADDR reach n ??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z
+0080f270 note gained NOADDR reach n ??A?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAVC3DVector@@I@Z
+0080f270 note gained NOADDR reach n ??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+0080f270 note gained NOADDR reach n ??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z
+0080f270 note gained NOADDR reach n ??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z
+0080f270 note gained NOADDR reach n ??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z
+0080f270 note gained NOADDR reach n ??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z
+0080f270 note gained NOADDR reach n ??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z
+0080f270 note gained NOADDR reach n ??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z
+holds: 0
