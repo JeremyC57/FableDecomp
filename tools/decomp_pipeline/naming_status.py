@@ -782,10 +782,11 @@ def main():
             if not m or not sym.startswith("?"):
                 qs["untracked"] += 1; continue
             t = m.group(1).lower()
-            sp = set(by.get(t, {})) | ({leaf[t]} if leaf.get(t) else set())
-            st = "closed" if sp == {sym} else ("partial" if sym in sp else ("open" if sp else "no_binding"))
+            # the row's own name is the resolved self symbol, not the raw Leaf text (RN75-2); ??_E reads as ??_G as everywhere else here
+            sp = {norm(x) for x in list(by.get(t, {})) + [leaf.get(t) and (rec.get(t, {}).get("self_leaf") or leaf[t])] if x}
+            st = "closed" if sp == {norm(sym)} else ("partial" if norm(sym) in sp else ("open" if sp else "no_binding"))
             qs[st] += 1
-            o.write("\t".join([str(i), f[0], t, sym, st, " || ".join(sorted(sp - {sym}))[:400]]) + "\n")
+            o.write("\t".join([str(i), f[0], t, sym, st, " || ".join(sorted(sp - {norm(sym)}))[:400]]) + "\n")
 
     c = collections.Counter(status.values())
     tiers = collections.Counter(r["tier"] for r in rec.values() if r["tier"])
