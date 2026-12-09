@@ -1,0 +1,2 @@
+address	source	why_held	evidence
+00698840	(landed row unchanged)	T3 nf300 names the row (self + three binders on the stand-in CDefPointer_CCameraModeDef); a find-only port would be held by lcrest and the unit is larger than a binder port	DEBT D-DEF64-1; runs/lf3b/README.md

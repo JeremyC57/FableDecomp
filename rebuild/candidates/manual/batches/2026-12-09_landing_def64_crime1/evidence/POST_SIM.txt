@@ -1,0 +1,19 @@
+# land_check post pk checks simulated on run crime1's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00638d70 leaf-line OK
+00638d70 note gained NOADDR reach n ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+00638d70 note gained NOADDR reach n ??$_Destroy@J@std@@YAXPAJ@Z
+0065a7a9 leaf-line OK
+0065a7a9 debt reach-only NEQ also in HEAD 004118c0
+0065a7a9 note gained NOADDR reach n ??D?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QBEABJXZ
+0065a7a9 note gained NOADDR reach n ??E?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ
+0065a7a9 note gained NOADDR reach n ?size@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBEIXZ
+0065a7a9 note gained NOADDR reach n ??0?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@ABU01@@Z
+0065a7a9 note gained NOADDR reach n ??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z
+0065a7a9 note gained NOADDR reach n ?erase@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@@Z
+0065a7a9 note gained NOADDR reach n ?size@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBEIXZ
+0065a7a9 note gained NOADDR reach n ?begin@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+0065a7a9 note gained NOADDR reach n ?end@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+0065a7a9 leafref NEQ (RN564-2: in run tables False) 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0065a7a9 note gained NOADDR reach n ?begin@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+0065a7a9 note gained NOADDR reach n ?end@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+holds: 0

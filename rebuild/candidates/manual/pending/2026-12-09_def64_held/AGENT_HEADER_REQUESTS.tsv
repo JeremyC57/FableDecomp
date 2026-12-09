@@ -1,0 +1,2 @@
+header	what	why	rows
+engine/CScriptConversationManager.h	add-only opt-in FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_ISCONVERSATIONACTIVE: declares bool IsConversationActive(long) const (0x006E5660) (run lf3c HEADERS/, ppid 8 same / control 1 DIFF + 1 same)	the self respell of 0x006E5660 onto the shared header	006e5660

@@ -6741,7 +6741,7 @@ address	symbol	status	leaf_given
 00638340	?RemoveGameMap@CThingMapManager@@QAEXJ@Z	RELOCATION_MATCH	?RemoveGameMap@CThingMapManager
 00638540	?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z	RELOCATION_MATCH	?Init@CThingMapManager
 006387f0	?Find_006387f0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_006387f0
-00638d70	?Remove_00638d70@CRemovalTable_00638d70@@QAEXPAX@Z	RELOCATION_MATCH	Remove_00638d70
+00638d70	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z
 00638e50	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00639050	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	MATCH	erase
 00639250	?equal_range@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@J@std@@U12@@2@ABJ@Z	MATCH	?equal_range@

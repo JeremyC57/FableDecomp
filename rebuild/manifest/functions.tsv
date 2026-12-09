@@ -13593,7 +13593,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00638bb0	__copy_backward_ptrs<NThingMap::CThingMapManager::CThingMapInfo *, NThingMap::CThingMapManager::CThingMapInfo *>	std	__fastcall	pair<float,EConversationAttitude> *	3	pair<float,enum_EConversationAttitude> *,pair<float,enum_EConversationAttitude> *,pair<float,enum_EConversationAttitude> *	1	yes	accepted									
 00638be0	uninitialized_fill_n<NThingMap::CThingMapManager::CThingMapInfo*,unsigned int,NThingMap::CThingMapManager::CThingMapInfo>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00638c30	__distance<std::_Rb_tree_iterator<long, std::_Nonconst_traits<long> > >	std	unknown	undefined	0		0	yes	accepted									
-00638d70	Remove_00638d70	_unattributed	unknown	undefined	0		0	yes	accepted									
+00638d70	erase	std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
 00638e50	RbTree_Clear_00638e50	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\63\CTCCarryable_OnKill_00638e50.cpp
 00638ee0	erase	std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long>>	unknown	undefined	0		0	yes	accepted									
 00639050	erase	CRetailVector_pod8	unknown	undefined	0		0	yes	accepted									

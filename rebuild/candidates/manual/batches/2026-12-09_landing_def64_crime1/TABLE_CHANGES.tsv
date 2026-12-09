@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?erase@CCrimeSet@@QAEXUSCrimeIterator@@@Z	00638d70	0065a7a9	the made-up CCrimeSet binder spelling; row 0x0065A7A9 now erases from std::set<long> and references the STLport tree erase(iterator), the new self of 0x00638D70
+add	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z	00638d70	0065a7a9	the new self spelling of 0x00638D70 (this run), witnessed by row 0x0065A7A9

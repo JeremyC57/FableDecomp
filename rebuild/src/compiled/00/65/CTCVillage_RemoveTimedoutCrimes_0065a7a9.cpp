@@ -24,6 +24,11 @@
 class CTCBase;
 
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_STLP_SET                      // nfb21 (DEF64): STLport set begin() / end() / size()
+#define FABLE_RETAIL_STLP_TREE_ERASE               // the tree erase(iterator), declared only (0x00638D70)
+#define FABLE_RETAIL_UI_SET_ERASE_POSITION_PASS30  // STLport _set.h erase(iterator): `_M_t.erase((_Rep_iterator&)pos)`
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29    // _Rb_global<bool>::_M_increment declared only (0x004292C0)
+#include "stlport/fable_map.h"
 #include "engine/CVectorMap.h"
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
@@ -55,36 +60,9 @@ class COpinionDeed { public:
 class CTCHeroOpinionDeedLog { public: COpinionDeed const* GetDeedFromHandle(long a0) const; private:   // 0x006C58F0
 };
 
-struct SNode {                                  // STLport _Rb_tree_node<long>
-    long   _M_color;
-    SNode* _M_parent;
-    SNode* _M_left;
-    SNode* _M_right;
-    long   _M_value_field;                      // +0x10
-};
-SNode* __cdecl Successor(SNode* node);          // 0x004292C0
-
-struct SCrimeIterator {                         // STLport set<long>::iterator
-    SNode* _M_node;
-    SCrimeIterator(SNode* node) : _M_node(node) { }
-    SCrimeIterator(const SCrimeIterator& other) : _M_node(other._M_node) { }
-    long operator*() const { return _M_node->_M_value_field; }
-    SCrimeIterator& operator++() { _M_node = Successor(_M_node); return *this; }
-    bool operator!=(const SCrimeIterator& other) const { return _M_node != other._M_node; }
-};
-struct CCrimeSet {                              // retail STLport set<long>, 12 bytes
-    SNode*        _M_header;                    // +0x00
-    unsigned long _M_node_count;                // +0x04
-    unsigned long _M_key_compare;               // +0x08 (empty less<long>, padded)
-    SCrimeIterator begin() const { return SCrimeIterator(_M_header->_M_left); }
-    SCrimeIterator end() const { return SCrimeIterator(_M_header); }
-    unsigned long size() const { return _M_node_count; }
-    void erase(SCrimeIterator position);        // 0x00638D70
-};
-
 class CTCVillage { public:
     unsigned char _pad_0x00[0x64];
-    CCrimeSet     PlayersCrimes;                // +0x64
+    std::set<long> PlayersCrimes;               // +0x64 (retail STLport set<long>, 12 bytes)
     unsigned char _pad_0x70[0xc];
     bool          IsEnemyBecauseOfCrime;        // +0x7c
     void RemoveTimedoutCrimes();
@@ -96,11 +74,11 @@ void CTCVillage::RemoveTimedoutCrimes()
     if (hero) {
         CTCHeroOpinionDeedLog* log;
         hero->GetTC(TCI_HERO_OPINION_DEED_LOG, &log);
-        CCrimeSet* crimes = &PlayersCrimes;
-        SCrimeIterator end = crimes->end();
-        SCrimeIterator it = crimes->begin();
-        SCrimeIterator next = it;
-        while (it != end) {
+        std::set<long>* crimes = &PlayersCrimes;
+        std::set<long>::iterator end = crimes->end();
+        std::set<long>::iterator it = crimes->begin();
+        std::set<long>::iterator next = it;
+        while (it._M_node != end._M_node) {     // the node words compared in place: this size-optimised TU must not emit its own operator!= copy (retail keeps the /O2 one, 0x0041C830)
             ++next;
             if (!((COpinionDeed*)log->GetDeedFromHandle(*it)))
                 crimes->erase(it);

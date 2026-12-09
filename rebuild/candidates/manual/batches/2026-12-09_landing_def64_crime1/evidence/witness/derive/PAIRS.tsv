@@ -1,0 +1,11 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00638d70	23	DISP32	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z	0042a34e	other_witness	self	func	split_unknown	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z	leaf	-
+00638d70	36	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+0065a7a9	7	dir32	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	other_witness	no_self	data	split_fixable		leaf	-
+0065a7a9	23	DISP32	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	0049d9d0	other_witness	self	func	agree_pdb	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	leaf	-
+0065a7a9	30	DISP32	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	other_witness	self	func	agree_pdb	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	leaf	-
+0065a7a9	48	DISP32	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	other_witness	self	func	agree_pdb	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	leaf	-
+0065a7a9	69	DISP32	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	other_witness	self	func	agree_std	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEP	leaf	-
+0065a7a9	111	DISP32	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	004292c0	other_witness	self	func	agree_descriptive	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	leaf	-
+0065a7a9	126	DISP32	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	006c58f0	other_witness	self	func	agree_pdb	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	leaf	-
+0065a7a9	142	DISP32	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z	00638d70	same_witness	self	func	agree_std	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits	leaf	-

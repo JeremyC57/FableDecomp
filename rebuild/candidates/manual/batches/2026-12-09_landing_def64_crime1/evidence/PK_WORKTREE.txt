@@ -1,0 +1,16 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+00638d70 new:       2 NOADDR  head: 
+  GAINED 00638d70 ??$_Destroy@J@std@@YAXPAJ@Z
+  GAINED 00638d70 ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+0065a7a9 new:       2 NEQ      15 NOADDR  head:       2 NEQ      12 NOADDR 
+  GAINED 0065a7a9 ??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z
+  GAINED 0065a7a9 ??0?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@ABU01@@Z
+  GAINED 0065a7a9 ??D?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QBEABJXZ
+  GAINED 0065a7a9 ??E?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ
+  GAINED 0065a7a9 ?begin@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065a7a9 ?begin@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065a7a9 ?end@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065a7a9 ?end@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+  GAINED 0065a7a9 ?erase@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@@Z
+  GAINED 0065a7a9 ?size@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBEIXZ
+  GAINED 0065a7a9 ?size@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBEIXZ

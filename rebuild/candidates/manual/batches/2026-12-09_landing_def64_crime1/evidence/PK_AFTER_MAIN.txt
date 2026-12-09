@@ -1,0 +1,4 @@
+00638d70:       2 NOADDR 
+0065a7a9:       2 NEQ      15 NOADDR 
+   NEQ	004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   NEQ	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType

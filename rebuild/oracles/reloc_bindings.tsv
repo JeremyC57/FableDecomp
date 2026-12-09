@@ -6297,7 +6297,6 @@ _s_oneOver360	01238e00	00878ce0
 ??0CEngineInternalPrimitiveMorphInfo@@QAE@XZ	00baa250	00bd9940
 ??_7CEngineInternalPrimitiveMorphedAnimatedMesh@@6B@	012a7c04	00bd9940
 ?AddDefaultHandle_005ed940@CHandleVector@@QAEXXZ	005ed940	005ec7c0
-?erase@CCrimeSet@@QAEXUSCrimeIterator@@@Z	00638d70	0065a7a9
 ?Trigger@CTCTrapBase@@IAEXXZ	00788229	007887be
 ?g_bCheckVillageMembers_013b86d8@@3_NA	013b86d8	007ee5a0
 ?EndRound@CTCTavernGame@@QAEXXZ	005e9aa0	008f1720
@@ -42202,3 +42201,4 @@ _$E5	0122ae50	01224c00
 ??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Const_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@1@ABJ@Z	006e69e0	006e5660
 ??$find@W4EQuakeLength@@@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@1@ABW4EQuakeLength@@@Z	007f1ff0	007f1b70
 ??$find@W4EQuakeStrength@@@?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@1@ABW4EQuakeStrength@@@Z	007f1fa0	007f1b70
+?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z	00638d70	0065a7a9

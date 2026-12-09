@@ -1,0 +1,3 @@
+00638d70 OK
+0065a7a9 OK
+passchk: 0 bad

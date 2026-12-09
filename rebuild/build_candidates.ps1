@@ -159996,7 +159996,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00638d70'
-        Module = '_unattributed'
+        Module = 'std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >'
         Source = '00/63/unattributed_Remove00638d70_00638d70.cpp'
         TestSource = '00/63/unattributed_Remove00638d70_00638d70_test.cpp'
         PassPattern = '00638d70_TEST PASS'

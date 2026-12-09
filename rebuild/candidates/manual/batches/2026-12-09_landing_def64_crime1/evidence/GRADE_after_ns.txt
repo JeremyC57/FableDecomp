@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00638d70   RELOCATION_MATCH PASS   Remove_00638d70
+0065a7a9   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065a7a9   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065a7a9   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065a7a9   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0065a7a9   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+0065a7a9   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0065a7a9   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065a7a9   RELOCATION_MATCH PASS   RemoveTimedoutCrimes
+
+WINS: 2
+  00638d70 RELOCATION_MATCH _unattributed::?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z
+  0065a7a9 RELOCATION_MATCH CTCVillage::RemoveTimedoutCrimes
+EXIT 0

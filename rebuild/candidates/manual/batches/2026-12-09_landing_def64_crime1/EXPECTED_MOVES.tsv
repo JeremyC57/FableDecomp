@@ -1,0 +1,2 @@
+address	from	to	why
+00638d70	split_unknown	agree_std	the made-up self and its one made-up binder line (0x0065A7A9, CCrimeSet::erase) both take the STLport _Rb_tree<long,...>::erase(iterator) spelling
