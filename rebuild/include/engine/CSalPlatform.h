@@ -49,6 +49,12 @@ public:
  // Retail opt-in (hand4c w24, row 0x00C54C10): SDK 2.10 CodeView public ?GetReverb@CSalPlatform@@QBEPAVCSalBaseReverb@@XZ (+0x17c).
  CSalBaseReverb* GetReverb()const{return m_pReverb;}
 #endif
+#ifdef FABLE_RETAIL_CSALPLATFORM_GETSWOUTPUTCHANNELS
+ // Opt-in (row 0x00C6E8F0, B13A): the SDK inline public accessor ?GetSWOutputChannels@CSalPlatform@@QBEIXZ (GameCODA 2.10 CODAApiDbg.lib
+ // Debug/SalRenderDisable.obj CodeView and its out-of-line debug COMDAT); retail reads m_nSWOutputChannels (+0x1BC) through g_pSal inline
+ // (0x00C6E937 `mov ecx,[0x0143BC2C] ; mov eax,[ecx+1BCh]`). Declaration with inline body only: no layout change.
+ unsigned int GetSWOutputChannels()const{return m_nSWOutputChannels;}
+#endif
 private:
 #ifdef FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
  // SDK private CreateSwVoices; native00c3f800/caller00c3fca9 proves bool in this fork.

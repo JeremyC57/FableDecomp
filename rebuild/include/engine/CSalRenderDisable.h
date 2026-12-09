@@ -43,6 +43,13 @@ private:
  static void MixFadeIn(const short*,const FilterPan*,int*);                     // 0x00C6E790
  static void MixFadeOut(const short*,const FilterPan*,int*);                    // 0x00C6E820
 #endif
+#ifdef FABLE_RETAIL_CSALRENDERDISABLE_MIX
+ // Opt-in (row 0x00C6E8F0, B13A): the SDK private static CSalRenderDisable::Mix, GameCODA 2.10 CODAApi.lib Release/SalRenderDisable.obj
+ // ?Mix@CSalRenderDisable@@CAXPBFIPBUFilterPan@@PAH@Z (CodeView private static record in CODAApiDbg.lib Debug/SalRenderDisable.obj); retail
+ // keeps the out-of-line copy at 0x00C6E8B0 (between MixFadeOut 0x00C6E820 and Process 0x00C6E8F0, the SDK object order) and expands it in
+ // Process. __cdecl static. Declaration only: no layout change.
+ static void Mix(const short*,unsigned int,const FilterPan*,int*);              // 0x00C6E8B0
+#endif
 protected:
  ParamsDisable m_paramsA;             // +0x28
  ParamsDisable m_paramsB;             // +0x2C

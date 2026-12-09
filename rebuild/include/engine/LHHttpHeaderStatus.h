@@ -23,6 +23,11 @@ struct LHHttpHeaderStatus {
     void ParseLocationData();                                // 0x0083F420
     std::string GetLocationHost();                           // 0x0083F5C0
     std::string GetLocationURI();                            // 0x0083F600
+#ifdef FABLE_RETAIL_LHHTTPHEADERSTATUS_GETLOCATIONPORT
+    // B13A opt-in (row 0x008411D0 LHHttp2::HelperGetDocument): Ego_r.pdb + FableWin.pdb ?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ
+    // (out-of-line copy 0x0083F640: ParseLocationData, then hsPort), expanded in retail at 0x008412E2..0x008412E7. Inline body.
+    unsigned short GetLocationPort() { ParseLocationData(); return hsPort; }
+#endif
 #ifdef FABLE_RETAIL_LHHTTPHEADERSTATUS_RESET
     // NF123 opt-in (row 0x0083FB60, q4193): Ego_r.pdb ?Reset@LHHttpHeaderStatus@LHNetworkLib@@QAEXXZ. Declaration only.
     void Reset();                                            // 0x0083FB60
