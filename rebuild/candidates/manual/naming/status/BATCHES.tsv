@@ -1037,6 +1037,7 @@ T3	signature	CBlendedParticleEffectSet	1	1		0046944c
 T3	signature	CBrainOutput	1	1		0093e760
 T3	signature	CChunkedFileSuperChunk	1	1	engine/CChunkedFileSuperChunk.h	00aa8360
 T3	signature	CClassFactory	1	1	engine/CClassFactory.h	00a37360
+T3	signature	CCodeSectionManager	1	2	engine/CCodeSectionManager.h	009f0240
 T3	signature	CCombatActionBase	1	2	engine/CCombatActionBase.h	00857f30
 T3	signature	CCombatAction_GenericResponseToDrain	1	1	engine/CCombatAction_GenericResponseToDrain.h	0066a690
 T3	signature	CCombatAction_GenericResponseToExplosion	1	1	engine/CCombatAction_GenericResponseToExplosion.h	0066a5b0
@@ -3958,7 +3959,6 @@ T3	-	CBlurredAttitudesDefVector	2	3		0067cb20 0067cc50
 T3	-	CBountyHuntActivationChecker	2	3		00e7f7f0 00e7fb80
 T3	-	CCmdQueue	2	9		00cae170 00caf750
 T3	-	CCodaPlayback	2	4		00c276b0 00c27af0
-T3	-	CCodeSectionManager	2	4	engine/CCodeSectionManager.h	009f0240 009f03b0
 T3	-	CCombatRenderer	2	3		00c3f110 00c3f710
 T3	-	CCompressorZlib_Retail	2	3		00a3a7f0 00a3a8c0
 T3	-	CCreatureActionBase	2	5	engine/CCreatureActionBase.h	00693dc0 013ba8c8

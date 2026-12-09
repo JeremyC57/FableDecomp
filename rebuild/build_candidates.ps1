@@ -191907,7 +191907,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c576e0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_SourceUnqueueBuffers_00c576e0.cpp'
         TestSource = '00/c5/CAudioContext_SourceUnqueueBuffers_00c576e0_test.cpp'
         PassPattern = '00c576e0_TEST PASS'
@@ -341836,7 +341836,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c575a0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_GetSourcei_00c575a0.cpp'
         TestSource = '00/c5/CAudioContext_GetSourcei_00c575a0_test.cpp'
         PassPattern = '00c575a0_TEST PASS'
@@ -358340,7 +358340,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c725b0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c7/CAudioContext_SourceRewind_00c725b0.cpp'
         TestSource = '00/c7/CAudioContext_SourceRewind_00c725b0_test.cpp'
         PassPattern = '00c725b0_TEST PASS'

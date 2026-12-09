@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c575a0   RELOCATION_MATCH PASS   GetSourceI
+00c576e0   RELOCATION_MATCH PASS   SourceUnqueueBuffers
+00c725b0   RELOCATION_MATCH PASS   SourceRewind
+
+WINS: 3
+  00c575a0 RELOCATION_MATCH CSalOpenAL::?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z
+  00c576e0 RELOCATION_MATCH CSalOpenAL::?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+  00c725b0 RELOCATION_MATCH CSalOpenAL::?SourceRewind@CSalOpenAL@@QAEXI@Z

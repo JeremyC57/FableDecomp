@@ -1,68 +1,32 @@
-// CAudioContext::SourceUnqueueBuffers(unsigned long source, long count, unsigned long* buffers) -- resolves
-// alSourceUnqueueBuffers on first use (through alGetProcAddress when so configured, else from the DLL export table)
-// and forwards the three arguments.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C576E0, length 79 bytes.
-// Callees: CAudioContext::GetProcAddress 0x00C4D740, GetProcAddress (IAT 0x0143FE44), the resolved entry point (cdecl);
-//          "alSourceUnqueueBuffers" @ 0x012B8EAC is pushed once before the branch.
-// Inferred: named resolved address (NF217, 2026-11-21, q12380) -- the SourceUnqueueBuffers resolver keeps the resolved entry point in a
-//   named `void* proc` before the member store and calls through the member, the one spelling of landed 0x00C73050 CAudioSource::UpdateStream
-//   (batches/2026-11-21_landing_auth3; AUTH3 measured this text on 0x00C576E0: pending/2026-11-21_auth3/00c73050/cons/), so the TU has one
-//   spelling of CAudioContext::SourceUnqueueBuffers. The bytes do not tell it from the HEAD ternary here (same grade); 0x00C73050's do.
-//   The other resolvers stay on the ternary.
-// One definition (NF218, 2026-11-21, q12386): the member is `inline` and emitted pick-any through the anonymous-namespace address helper
-//   below (nf86 / nf88), as 0x00C57C90 / 0x00C73050 emit it; it was a strong definition (1 LNK4006 against those copies).
-struct CAudioContext;
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
+// CSalOpenAL::SourceUnqueueBuffers(unsigned int source, unsigned int count, unsigned int* buffers) -- alSourceUnqueueBuffers on a source: resolve and cache the OpenAL entry point on first use (through alGetProcAddress when the platform runs on the router, else GetProcAddress on the OpenAL module), then forward the three arguments
+// Leaf: ?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C576E0, 79 bytes, thiscall, ret 0Ch. No retail call site (raw E8 / E9 scan): the caller
+//   0x00C73050 (?Update@CSalOpenALVoice) expands the SDK header inline; this is the out-of-line copy the compiler also emitted.
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj ?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z (an SDK
+//   header inline emitted there as a COMDAT): the same instruction sequence as retail over the row length (79 bytes both, 25 / 25
+//   instructions, 0 structural differences, 1 layout-only difference: m_bRouter +0x100 v +0x104). The SDK member SourceQueueBuffers is
+//   the same shape; what tells this row from it is the string it pushes, "alSourceUnqueueBuffers" 0x012B8EAC, and the slot it caches
+//   into, +0x90. No PDB set names it. Was the stand-in ?SourceUnqueueBuffers@CAudioContext@@QAEXKJPAK@Z on a row-local platform model
+//   (NFB31 run ool3); the NF217 / NF218 shape notes of that row (named `void* proc`, pick-any emission through an address helper) are
+//   void: the header spelling is the one the caller 0x00C73050 expands since NFB30 run play.
+// Callees: ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740 (was the stand-in ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z here) and
+//   kernel32 GetProcAddress (IAT 0x0143FE44), both through the header's private inline GetALProcAddress.
+// Model: engine/CSalOpenAL.h (B's header; opt-in FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES of NFB30 run play names the entry-point slot,
+//   FABLE_RETAIL_CSALOPENAL_SOURCE_OUTOFLINE of NFB31 run ool3 turns the header inline into a declaration for this row), reached through
+//   engine/CSalOpenALVoice.h (RN-NFB30-1: the SDK emits this inline from SalOpenALVoice.obj, and a direct include of engine/CSalOpenAL.h
+//   cannot be graded through a header overlay).
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_OUTOFLINE
+#include "engine/CSalOpenALVoice.h"
 
-typedef void* (__cdecl* PFN_alGetProcAddress)(const char* name);
-typedef void (__cdecl* PFN_alcProcessContext)(void* context);
-typedef void (__cdecl* PFN_alListener3f)(long param, float v1, float v2, float v3);
-typedef void (__cdecl* PFN_alSourceUnqueueBuffers)(unsigned long source, long count, unsigned long* buffers);
-typedef long (__cdecl* PFN_alGetEnumValue)(const char* name);
-
-// Retail OpenAL wrapper: the DLL module handle at +4, lazily resolved entry points, the device context at +0x100 and
-// the flag at +0x104 that routes resolution through alGetProcAddress instead of the DLL export table.
-struct CAudioContext {
-    void* __vftable;
-    void* Module;                                        // +4
-    unsigned char _pad0[0x18];
-    PFN_alcProcessContext pfnProcessContext;             // +0x20
-    unsigned char _pad1[0x6c];
-    PFN_alSourceUnqueueBuffers pfnSourceUnqueueBuffers;  // +0x90
-    unsigned char _pad2[4];
-    PFN_alListener3f pfnListener3f;                      // +0x98
-    unsigned char _pad3[0x4c];
-    PFN_alGetProcAddress pfnGetProcAddress;              // +0xe8
-    PFN_alGetEnumValue pfnGetEnumValue;                  // +0xec
-    unsigned char _pad4[0x10];
-    void* Context;                                       // +0x100
-    bool UseALGetProcAddress;                            // +0x104
-    unsigned char _pad5[3];
-    long PendingUpdates;                                 // +0x108
-    unsigned char _pad6[0xa4];
-    bool ContextDirty;                                   // +0x1b0
-    void* GetProcAddress(const char* name);              // 0x00C4D740
-    void ProcessContext();                               // 0x00C56020
-    void Listener3f(long param, float v1, float v2, float v3);                      // 0x00C560F0
-    void SourceUnqueueBuffers(unsigned long source, long count, unsigned long* buffers);   // 0x00C576E0
-    long GetEnumValue(const char* name);                 // 0x00C57730
-};
-
-inline void CAudioContext::SourceUnqueueBuffers(unsigned long source, long count, unsigned long* buffers)
+void CSalOpenAL::SourceUnqueueBuffers(unsigned int source, unsigned int count, unsigned int* buffers)
 {
-    if (!pfnSourceUnqueueBuffers) {
-        void* proc = UseALGetProcAddress ? GetProcAddress("alSourceUnqueueBuffers") : ::GetProcAddress(Module, "alSourceUnqueueBuffers");
-        pfnSourceUnqueueBuffers = (PFN_alSourceUnqueueBuffers)proc;
-    }
-    pfnSourceUnqueueBuffers(source, count, buffers);
-}
-
-namespace {
-// Fidelity: scaffolding, not retail: takes the address of the inline SourceUnqueueBuffers so this object emits it out of line as a
-// pick-any COMDAT, the same selection as the copies landed 0x00C57C90 / 0x00C73050 emit from their in-class definitions (one definition
-// at link; GOTCHAS landing nf86 / nf88). Internal to this TU; never called.
-void (CAudioContext::* ReferenceSourceUnqueueBuffers())(unsigned long, long, unsigned long*)
-{
-    return &CAudioContext::SourceUnqueueBuffers;
-}
+    if (!m_pSourceUnqueueBuffers)
+        m_pSourceUnqueueBuffers = (void (__cdecl*)(unsigned int, unsigned int, unsigned int*))GetALProcAddress("alSourceUnqueueBuffers");
+    m_pSourceUnqueueBuffers(source, count, buffers);
 }

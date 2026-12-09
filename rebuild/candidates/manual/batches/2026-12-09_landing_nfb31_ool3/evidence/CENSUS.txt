@@ -1,0 +1,14 @@
+# census: landed sources / oracles naming the three stand-in spellings (symbol or Class::Member text) outside the run rows
+# reloc_bindings lines targeting 00c575a0 / 00c725b0 / 00c576e0:
+# landed sources that reference the stand-in member names with these addresses:
+rebuild/src/compiled/00/c5/CAudioContext_Listener3f_00c560f0.cpp
+rebuild/src/compiled/00/c5/CVtable012b8ed4_IsChunkReady_00c57af0.cpp
+rebuild/src/compiled/00/c5/CAudioContext_SourceQueueBuffers_00c57690.cpp
+rebuild/src/compiled/00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0.cpp
+rebuild/src/compiled/00/c5/CAudioContext_SourceUnqueueBuffers_00c576e0.cpp
+rebuild/src/compiled/00/c5/CAudioContext_ProcessContext_00c56020.cpp
+rebuild/src/compiled/00/c5/CAudioContext_GetEnumValue_00c57730.cpp
+rebuild/src/compiled/00/c5/CVtable012b8ed4_Initialize_00c57460.cpp
+rebuild/src/compiled/00/c4/CAudioContext_GetProcAddress_00c4d740.cpp
+rebuild/src/compiled/00/c4/CAudioContext_BufferData_00c4d910.cpp
+rebuild/src/compiled/00/c7/CAudioSource_SetSourceProperty_00c72a40.cpp

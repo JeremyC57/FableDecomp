@@ -24170,7 +24170,7 @@ address	symbol	status	leaf_given
 00c573e0	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c57400	?Get@T@@QAEHXZ	MATCH	sub_00c57400
 00c57690	?SourceQueueBuffers@CAudioContext@@QAEXKJPBK@Z	RELOCATION_MATCH	?SourceQueueBuffers@CAudioContext@@
-00c576e0	?SourceUnqueueBuffers@CAudioContext@@QAEXKJPAK@Z	RELOCATION_MATCH	SourceUnqueueBuffers
+00c576e0	?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z	RELOCATION_MATCH	?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
 00c57730	?GetEnumValue@CAudioContext@@QAEJPBD@Z	RELOCATION_MATCH	GetEnumValue
 00c57780	??0CVtable_012b8ed4@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b8ed4@
 00c577b0	??1CActionParamCountedPointer_00c577b0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b8ed4@
@@ -29848,3 +29848,5 @@ address	symbol	status	leaf_given
 00c57d80	?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z	RELOCATION_MATCH	?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z
 004a8380	??_GCAtmosProcess@@QAEPAXI@Z	RELOCATION_MATCH	??_GCAtmosProcess@@QAEPAXI@Z
 004a83a0	??_GCScriptInfoManager@@QAEPAXI@Z	RELOCATION_MATCH	??_GCScriptInfoManager@@QAEPAXI@Z
+00c575a0	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z	RELOCATION_MATCH	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z
+00c725b0	?SourceRewind@CSalOpenAL@@QAEXI@Z	RELOCATION_MATCH	?SourceRewind@CSalOpenAL@@QAEXI@Z

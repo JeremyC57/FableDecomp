@@ -47091,11 +47091,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c574b0	GenSources	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c57500	DeleteSources	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c57550	Sourcei	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c575a0	GetSourcei	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c575a0	GetSourceI	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c575f0	SourcePlay	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57640	SourceStop	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c57690	SourceQueueBuffers	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c576e0	SourceUnqueueBuffers	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c576e0	SourceUnqueueBuffers	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57730	GetEnumValue	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c57780	CVtable_012b8ed4	CVtable_012b8ed4	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted									
 00c577b0	~CVtable_012b8ed4	CVtable_012b8ed4	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
@@ -47642,7 +47642,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c724f0	FUN_00c724f0	_global	unknown	undefined	0		0			discovered	boundary							
 00c72510	Sourcef	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c72560	SourcePause	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c725b0	SourceRewind	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c725b0	SourceRewind	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c72600	CSalOpenALVoice	CSalOpenALVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c72620	Release	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c727b0	Stop	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							

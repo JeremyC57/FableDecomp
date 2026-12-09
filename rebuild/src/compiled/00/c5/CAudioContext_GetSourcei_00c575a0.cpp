@@ -1,124 +1,30 @@
-// CAudioContext::GetSourcei(unsigned long source, long param, long* value) -- resolve alGetSourcei on first use and call it
-// Leaf: ?GetSourcei@CAudioContext@@QAEXKJPAJ@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00c575a0, 70 bytes, thiscall, `ret 0Ch`.
-// Identity (probable): it resolves "alGetSourcei" (0x012B8E64) into +0x68 -- the slot the landed CAudioContext model leaves named pfnGetSourcei -- and calls it with its two arguments; caller none found (unbound); CAudioContext is the landed descriptive name of the OpenAL wrapper (no RTTI).
-// Callees: CAudioContext::GetProcAddress 0x00C4D740 or GetProcAddress (IAT 0x0143FE44) with "alGetSourcei" @ 0x012B8E64 (pushed
-//   once before the branch), the resolved entry point (cdecl, `add esp,0Ch`).
-// Shape (family L133 = the landed SourceQueueBuffers 0x00C57690).
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
-extern "C" __declspec(dllimport) int __stdcall FreeLibrary(void* module);                           // IAT 0x0143FE3C
+// CSalOpenAL::GetSourceI(unsigned int source, int param, int* value) -- alGetSourcei on a source: resolve and cache the OpenAL entry point on first use (through alGetProcAddress when the platform runs on the router, else GetProcAddress on the OpenAL module), then forward the three arguments
+// Leaf: ?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C575A0, 70 bytes, thiscall, ret 0Ch. No retail call site (raw E8 / E9 scan): the callers
+//   expand the SDK header inline (0x00C57D80, 0x00C72800, 0x00C73050); this is the out-of-line copy the compiler also emitted.
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj ?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z (an SDK header inline
+//   emitted there as a COMDAT): the same instruction sequence as retail over the row length (70 bytes both, 25 / 25 instructions,
+//   0 structural differences, 1 layout-only difference: m_bRouter +0x100 v +0x104). The SDK siblings SourceI / SourceF / SourceFv are
+//   the same shape; what tells this row from them is the string it pushes, "alGetSourcei" 0x012B8E64, and the slot it caches into,
+//   +0x68. No PDB set names it. Was the stand-in ?GetSourcei@CAudioContext@@QAEXKJPAJ@Z on a row-local platform model (NFB31 run ool3).
+// Callees: ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740 (was the stand-in ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z here) and
+//   kernel32 GetProcAddress (IAT 0x0143FE44), both through the header's private inline GetALProcAddress.
+// Model: engine/CSalOpenAL.h (B's header; opt-in FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES of NFB30 run play names the entry-point slot,
+//   FABLE_RETAIL_CSALOPENAL_SOURCE_OUTOFLINE of NFB31 run ool3 turns the header inline into a declaration for this row), reached through
+//   engine/CSalOpenALVoice.h (RN-NFB30-1: the SDK emits this inline from SalOpenALVoice.obj, and a direct include of engine/CSalOpenAL.h
+//   cannot be graded through a header overlay).
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_OUTOFLINE
+#include "engine/CSalOpenALVoice.h"
 
-typedef void* (__cdecl* PFN_alcOpenDevice)(const char* deviceName);
-typedef void* (__cdecl* PFN_alcCreateContext)(void* device, const long* attributes);
-typedef unsigned char (__cdecl* PFN_alcMakeContextCurrent)(void* context);
-typedef void (__cdecl* PFN_alcCloseDevice)(void* device);
-typedef void (__cdecl* PFN_alcDestroyContext)(void* context);
-typedef void (__cdecl* PFN_alcSuspendContext)(void* context);
-typedef void (__cdecl* PFN_alcProcessContext)(void* context);
-typedef unsigned char (__cdecl* PFN_alcIsExtensionPresent)(void* device, const char* name);
-typedef const char* (__cdecl* PFN_alcGetString)(void* device, long param);
-typedef void (__cdecl* PFN_alBufferData)(unsigned long buffer, long format, const void* data, long size, long frequency);
-typedef void (__cdecl* PFN_alGenBuffers)(long count, unsigned long* buffers);
-typedef void (__cdecl* PFN_alDeleteBuffers)(long count, const unsigned long* buffers);
-typedef void (__cdecl* PFN_alGenSources)(long count, unsigned long* sources);
-typedef void (__cdecl* PFN_alDeleteSources)(long count, const unsigned long* sources);
-typedef void (__cdecl* PFN_alSourcei)(unsigned long source, long param, long value);
-typedef void (__cdecl* PFN_alGetSourcei)(unsigned long source, long param, long* value);
-typedef void (__cdecl* PFN_alSourcef)(unsigned long source, long param, float value);
-typedef void (__cdecl* PFN_alSourcefv)(unsigned long source, long param, const float* values);
-typedef void (__cdecl* PFN_alSourceQueueBuffers)(unsigned long source, long count, const unsigned long* buffers);
-typedef const char* (__cdecl* PFN_alGetString)(long param);
-typedef long (__cdecl* PFN_alGetError)();
-typedef unsigned char (__cdecl* PFN_alIsExtensionPresent)(const char* name);
-typedef void* (__cdecl* PFN_alGetProcAddress)(const char* name);
-typedef long (__cdecl* PFN_EAXGet)(const void* propertySetGuid, unsigned long property, unsigned long source, void* value, unsigned long size);
-
-enum {
-    AL_NO_ERROR = 0,
-    AL_INVALID_NAME = 0xA001,
-    AL_INVALID_ENUM = 0xA002,
-    AL_INVALID_VALUE = 0xA003,
-    AL_INVALID_OPERATION = 0xA004,
-    AL_OUT_OF_MEMORY = 0xA005,
-    AL_VENDOR = 0xB001
-};
-
-enum EAudioResult {
-    AUDIO_OK = 0,
-    AUDIO_INVALID_ARGUMENT = -3,
-    AUDIO_OUT_OF_MEMORY = -5,
-    AUDIO_FAILED = -9
-};
-
-// Retail OpenAL wrapper (no RTTI; vtable 0x012B8C18, the global instance at 0x0143BDB0): the OpenAL32.dll /
-// wrap_oal.dll module at +4, the lazily resolved alc entry points (+8..+0x28, always from the DLL export table) and
-// al / EAX entry points (+0x2c..+0xf4, through alGetProcAddress when +0x104 is set), the device +0xfc, the context
-// +0x100, the suspended flag +0x1b0 and the reference count +0x1b4. Offsets of the named entry points come from the
-// name strings pushed before each store (0x012B8790.. 0x012B8EAC); the landed CAudioContext rows use the same layout.
-struct CAudioContext {
-    void*                     __vftable;                 // +0x00
-    void*                     Module;                    // +0x04
-    PFN_alcOpenDevice         pfnOpenDevice;             // +0x08
-    PFN_alcCreateContext      pfnCreateContext;          // +0x0c
-    PFN_alcMakeContextCurrent pfnMakeContextCurrent;     // +0x10
-    PFN_alcCloseDevice        pfnCloseDevice;            // +0x14
-    PFN_alcDestroyContext     pfnDestroyContext;         // +0x18
-    PFN_alcSuspendContext     pfnSuspendContext;         // +0x1c
-    PFN_alcProcessContext     pfnProcessContext;         // +0x20
-    PFN_alcIsExtensionPresent pfnIsDeviceExtensionPresent;   // +0x24
-    PFN_alcGetString          pfnGetDeviceString;        // +0x28
-    PFN_alGenBuffers          pfnGenBuffers;             // +0x2c
-    PFN_alDeleteBuffers       pfnDeleteBuffers;          // +0x30
-    void*                     pfnOther_34;               // +0x34 (unnamed entry point)
-    PFN_alBufferData          pfnBufferData;             // +0x38
-    void*                     pfnOther_3c[2];            // +0x3c..+0x40 (unnamed entry points)
-    PFN_alGenSources          pfnGenSources;             // +0x44
-    PFN_alDeleteSources       pfnDeleteSources;          // +0x48
-    void*                     pfnOther_4c;               // +0x4c
-    PFN_alSourcef             pfnSourcef;                // +0x50
-    PFN_alSourcefv            pfnSourcefv;               // +0x54
-    void*                     pfnOther_58;               // +0x58
-    PFN_alSourcei             pfnSourcei;                // +0x5c
-    void*                     pfnOther_60[2];            // +0x60..+0x64
-    PFN_alGetSourcei          pfnGetSourcei;             // +0x68
-    void*                     pfnSourcePlay;             // +0x6c
-    void*                     pfnOther_70[3];            // +0x70..+0x78
-    void*                     pfnSourceStop;             // +0x7c
-    void*                     pfnOther_80[3];            // +0x80..+0x88
-    PFN_alSourceQueueBuffers  pfnSourceQueueBuffers;     // +0x8c
-    void*                     pfnSourceUnqueueBuffers;   // +0x90
-    void*                     pfnOther_94;               // +0x94
-    void*                     pfnListener3f;             // +0x98
-    void*                     pfnOther_9c[13];           // +0x9c..+0xcc
-    PFN_alGetString           pfnGetString;              // +0xd0
-    void*                     pfnDistanceModel;          // +0xd4
-    void*                     pfnOther_d8[2];            // +0xd8..+0xdc
-    PFN_alGetError            pfnGetError;               // +0xe0
-    PFN_alIsExtensionPresent  pfnIsExtensionPresent;     // +0xe4
-    PFN_alGetProcAddress      pfnGetProcAddress;         // +0xe8
-    void*                     pfnGetEnumValue;           // +0xec
-    void*                     pfnEAXSet;                 // +0xf0
-    PFN_EAXGet                pfnEAXGet;                 // +0xf4
-    void*                     m_reserved_f8;             // +0xf8
-    void*                     Device;                    // +0xfc
-    void*                     Context;                   // +0x100
-    bool                      UseALGetProcAddress;       // +0x104
-    unsigned char             _pad105[3];
-    long                      PendingUpdates;            // +0x108
-    bool                      m_10c;                     // +0x10c
-    unsigned char             _pad10d[0x9f];
-    const char*               DeviceName;                // +0x1ac
-    bool                      Suspended;                 // +0x1b0
-    unsigned char             _pad1b1[3];
-    long                      RefCount;                  // +0x1b4
-    void* GetProcAddress(const char* name);                       // 0x00C4D740 (resolve through alGetProcAddress)
-    void GetSourcei(unsigned long source, long param, long* value);
-};
-
-void CAudioContext::GetSourcei(unsigned long source, long param, long* value)
+void CSalOpenAL::GetSourceI(unsigned int source, int param, int* value)
 {
-    if (!pfnGetSourcei)
-        pfnGetSourcei = (PFN_alGetSourcei)(UseALGetProcAddress ? GetProcAddress("alGetSourcei")
-                                                    : ::GetProcAddress(Module, "alGetSourcei"));
-    pfnGetSourcei(source, param, value);
+    if (!m_pGetSourceI)
+        m_pGetSourceI = (void (__cdecl*)(unsigned int, int, int*))GetALProcAddress("alGetSourcei");
+    m_pGetSourceI(source, param, value);
 }

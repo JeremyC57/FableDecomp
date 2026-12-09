@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c575a0   RELOCATION_MATCH PASS   GetSourcei
+00c725b0   RELOCATION_MATCH PASS   SourceRewind
+00c576e0   LEAF_MISMATCH(?SourceUnqueueBuffers@CAudioContext@@QAEXKJPAK@Z) PASS   SourceUnqueueBuffers
+
+WINS: 2
+  00c575a0 RELOCATION_MATCH CAudioContext::?GetSourcei@CAudioContext@@QAEXKJPAJ@Z
+  00c725b0 RELOCATION_MATCH CAudioContext::?SourceRewind@CAudioContext@@QAEXK@Z
+EXIT 0

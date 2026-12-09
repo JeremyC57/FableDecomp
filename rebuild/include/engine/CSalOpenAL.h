@@ -61,6 +61,15 @@ public:
 // inlines those callers expand in line, under their SDK 2.10 names (?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z, ?SourceRewind@CSalOpenAL@@QAEXI@Z,
 // ?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z). Retail's out-of-line copies (0x00C575A0, 0x00C725B0, 0x00C576E0) are separate rows,
 // still under stand-in selves.
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_OUTOFLINE
+// Opt-in (NFB31 run ool3, rows 0x00C575A0 / 0x00C725B0 / 0x00C576E0; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES,
+// which lays out the three entry-point slots): the three members as declarations instead of the SDK inline bodies below, for the rows
+// that define retail's out-of-line copies (the SDK emits the same inlines as COMDATs in SalOpenALVoice.obj). The inline bodies below are
+// unchanged and stay the default under FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES.
+ void GetSourceI(unsigned int source, int param, int* value);
+ void SourceRewind(unsigned int source);
+ void SourceUnqueueBuffers(unsigned int source, unsigned int count, unsigned int* buffers);
+#else
  void GetSourceI(unsigned int source, int param, int* value) {
   if (!m_pGetSourceI)
    m_pGetSourceI = (void (__cdecl*)(unsigned int, int, int*))GetALProcAddress("alGetSourcei");
@@ -76,6 +85,7 @@ public:
    m_pSourceUnqueueBuffers = (void (__cdecl*)(unsigned int, unsigned int, unsigned int*))GetALProcAddress("alSourceUnqueueBuffers");
   m_pSourceUnqueueBuffers(source, count, buffers);
  }
+#endif
 #endif
 #endif
 #ifdef FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26

@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c575a0   WARN STANDIN_LEAF ?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z (catalog CAudioContext::GetSourcei; names another function)
+00c575a0   RELOCATION_MATCH PASS   GetSourcei
+00c725b0   WARN STANDIN_LEAF ?SourceRewind@CSalOpenAL@@QAEXI@Z (catalog CAudioContext::SourceRewind; names another function)
+00c725b0   RELOCATION_MATCH PASS   SourceRewind
+00c576e0   WARN STANDIN_LEAF ?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z (catalog CAudioContext::SourceUnqueueBuffers; names another function)
+00c576e0   RELOCATION_MATCH PASS   SourceUnqueueBuffers
+
+WINS: 3
+  00c575a0 RELOCATION_MATCH CAudioContext::?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z
+  00c725b0 RELOCATION_MATCH CAudioContext::?SourceRewind@CSalOpenAL@@QAEXI@Z
+  00c576e0 RELOCATION_MATCH CAudioContext::?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+EXIT 0
