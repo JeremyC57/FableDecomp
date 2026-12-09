@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c55a10   RELOCATION_MATCH PASS   IsDeviceExtensionPresent
+00c55a60   RELOCATION_MATCH PASS   GetDeviceString
+
+WINS: 2
+  00c55a10 RELOCATION_MATCH CAudioContext::?IsDeviceExtensionPresent@CAudioContext@@
+  00c55a60 RELOCATION_MATCH CAudioContext::?GetDeviceString@CAudioContext@@
+EXIT 0

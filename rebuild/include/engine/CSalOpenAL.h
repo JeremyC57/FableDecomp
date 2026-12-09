@@ -219,6 +219,14 @@ private:
  // Inferred: the retail buffer reaches the SDK-private Suspend and Resume bodies.
  // Friendship tests that access path while keeping the SDK private API private.
  friend class CSalOpenALBuffer;
+#ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+// Opt-in (NFB31 run alc2, rows 0x00C55A10 / 0x00C55A60; add-only, default off; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26; the device
+// slot is laid out only where FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31 and FABLE_RETAIL_CSALOPENAL_EAXGET are off): the
+// SDK-private ?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z and ?GetALCString@CSalOpenAL@@AAEPAEH@Z (SDK 2.10 SalOpenAL.obj), their
+// entry-point slots +0x24 / +0x28 and the device handle +0xFC they pass. Declarations only: the rows define them.
+ bool IsALCExtensionPresent(const char* name);
+ unsigned char* GetALCString(int param);
+#endif
  void* GetALProcAddress(const char* function_name) {
   if (m_bRouter)
    return ALGetProcAddress((unsigned char*)function_name);
@@ -242,7 +250,12 @@ private:
  unsigned char Opaque008[0x14];
  void (__cdecl* m_pSuspendContext)(void*);
  void (__cdecl* m_pProcessContext)(void*);
+#ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+ unsigned char (__cdecl* m_pIsALCExtensionPresent)(void*, const char*);   // +0x24 "alcIsExtensionPresent"
+ unsigned char* (__cdecl* m_pGetALCString)(void*, int);                    // +0x28 "alcGetString"
+#else
  unsigned char Opaque024[8];
+#endif
  void (__cdecl* m_pGenBuffers)(unsigned int, unsigned int*);
  void (__cdecl* m_pDeleteBuffers)(unsigned int, unsigned int*);
  unsigned char Opaque034[4];
@@ -336,7 +349,12 @@ private:
  int (__cdecl* m_pEAXGet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
  unsigned char Opaque0f8[8];
 #else
+#ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+ unsigned char Opaque0f4[8];
+ void* m_pDevice;   // +0xFC: the alc device handle (the argument of alcIsExtensionPresent / alcGetString)
+#else
  unsigned char Opaque0f4[0x0c];
+#endif
 #endif
 #endif
  void* m_pContext;

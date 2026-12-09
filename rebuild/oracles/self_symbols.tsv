@@ -24136,8 +24136,8 @@ address	symbol	status	leaf_given
 00c55940	?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z	RELOCATION_MATCH	?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
 00c55980	?LoadEntryPoints@CAudioContext@@QAE_NXZ	RELOCATION_MATCH	?LoadEntryPoints@CAudioContext@@
 00c559c0	?DestroyContext@CAudioContext@@QAEXXZ	RELOCATION_MATCH	?DestroyContext@CAudioContext@@
-00c55a10	?IsDeviceExtensionPresent@CAudioContext@@QAE_NPBD@Z	RELOCATION_MATCH	?IsDeviceExtensionPresent@CAudioContext@@
-00c55a60	?GetDeviceString@CAudioContext@@QAEPBDJ@Z	RELOCATION_MATCH	?GetDeviceString@CAudioContext@@
+00c55a10	?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z	RELOCATION_MATCH	?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z
+00c55a60	?GetALCString@CSalOpenAL@@AAEPAEH@Z	RELOCATION_MATCH	?GetALCString@CSalOpenAL@@AAEPAEH@Z
 00c55aa0	?OpenDevice@CAudioContext@@QAE_NPBD@Z	RELOCATION_MATCH	?OpenDevice@CAudioContext@@
 00c55b00	?CreateContext@CAudioContext@@QAE_NXZ	RELOCATION_MATCH	?CreateContext@CAudioContext@@
 00c55b70	?Reset@CAudioContext@@QAEX_N@Z	MATCH	Reset

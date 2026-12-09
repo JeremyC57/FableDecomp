@@ -1,0 +1,2 @@
+00c55a10 ?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z SalOpenAL.obj sdk_len 67 retail_len 67 insns 27/27 structural_diffs 0 layout_only_diffs 1 relocs 2
+00c55a60 ?GetALCString@CSalOpenAL@@AAEPAEH@Z SalOpenAL.obj sdk_len 50 retail_len 50 insns 18/18 structural_diffs 0 layout_only_diffs 1 relocs 2

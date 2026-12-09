@@ -1,0 +1,23 @@
+221a222,229
+> #ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+> // Opt-in (NFB31 run alc2, rows 0x00C55A10 / 0x00C55A60; add-only, default off; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26; the device
+> // slot is laid out only where FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31 and FABLE_RETAIL_CSALOPENAL_EAXGET are off): the
+> // SDK-private ?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z and ?GetALCString@CSalOpenAL@@AAEPAEH@Z (SDK 2.10 SalOpenAL.obj), their
+> // entry-point slots +0x24 / +0x28 and the device handle +0xFC they pass. Declarations only: the rows define them.
+>  bool IsALCExtensionPresent(const char* name);
+>  unsigned char* GetALCString(int param);
+> #endif
+244a253,256
+> #ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+>  unsigned char (__cdecl* m_pIsALCExtensionPresent)(void*, const char*);   // +0x24 "alcIsExtensionPresent"
+>  unsigned char* (__cdecl* m_pGetALCString)(void*, int);                    // +0x28 "alcGetString"
+> #else
+245a258
+> #endif
+338a352,355
+> #ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+>  unsigned char Opaque0f4[8];
+>  void* m_pDevice;   // +0xFC: the alc device handle (the argument of alcIsExtensionPresent / alcGetString)
+> #else
+339a357
+> #endif

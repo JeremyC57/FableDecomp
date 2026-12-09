@@ -1,0 +1,16 @@
+Base: wt_BEH69 (main af5aa756af), stacked in every sandbox on runs ool3, src3, lst3, eaxa, eaxb.
+ownership (OWNERSHIP.txt): the two rows are in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, any batches/*acctB*/ file, T3_PORT_QUEUE.tsv columns 2-3
+sdk compare (SDKCMP.txt, bounded to the row length): 0 structural, 1 layout-only on each
+callers (CALLERS.txt): no E8 / E9 site and no absolute reference to either address
+census (CENSUS.txt): no table line targets the rows, names the old spellings or has a run row as witness
+grade HEAD ns: 2 PASS, EXIT 0; HEAD strict: LEAF_MISMATCH on both (bare payload leaves), PASS behaviour
+grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): 2 RELOCATION_MATCH PASS each, EXIT 0; WARN STANDIN_LEAF = the catalog label, cured by relabel.tsv
+after sandbox (stack + this run at the landed paths): 2 RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk (PK_MAIN_RUN.txt): no symbol lines for either row (they call only the import and the cached entry point); no NEQ
+relsym: 2 objects, 0 problems
+witness (stacked sandbox, all 17 rows of the six runs): 17 rows RELOCATION_MATCH; control reproduced the stack's one table line (eaxb's ?SAL_EAX30_ListenerProperties); PAIRS.tsv has no pair for these two rows that needs a table line
+purity: genuine / genuine. passchk: tests unchanged (HEAD tests; catalog '<addr>_TEST PASS')
+ppid (logs/ppid.txt, this run's header v the worktree tree): 24 landed includers `same`; 0 landed files define FABLE_RETAIL_CSALOPENAL_ALC_QUERIES; control: the two run rows DIFF
+includer regrade, read-only (B_ROWS_REGRADE.txt; sandbox root, this run's cumulative header at the landed path, no overlay): 21 of 21 PASS ns and strict, EXIT 0
+land_check pre: stops only at the open claim; rest: holds, results, stale OK, PASS after the claim check (through the no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt; the six runs applied in order): 0 moves

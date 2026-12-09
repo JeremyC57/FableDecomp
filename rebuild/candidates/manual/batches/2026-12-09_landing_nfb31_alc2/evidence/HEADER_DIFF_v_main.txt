@@ -1,0 +1,124 @@
+63a64,72
+> #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_OUTOFLINE
+> // Opt-in (NFB31 run ool3, rows 0x00C575A0 / 0x00C725B0 / 0x00C576E0; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES,
+> // which lays out the three entry-point slots): the three members as declarations instead of the SDK inline bodies below, for the rows
+> // that define retail's out-of-line copies (the SDK emits the same inlines as COMDATs in SalOpenALVoice.obj). The inline bodies below are
+> // unchanged and stay the default under FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES.
+>  void GetSourceI(unsigned int source, int param, int* value);
+>  void SourceRewind(unsigned int source);
+>  void SourceUnqueueBuffers(unsigned int source, unsigned int count, unsigned int* buffers);
+> #else
+80a90,110
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PARAMS
+> // Opt-in (NFB31 run src3, rows 0x00C57500 / 0x00C72510 / 0x00C88050; add-only, default off; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+> // and FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31, and is laid out only where FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31 is off:
+> // that macro and FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31 define SourceF / SourceFv inline, so do not define them together):
+> // SDK 2.10 CODAApi.lib Release public ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z (SalOpenALVoice.obj), ?SourceF@CSalOpenAL@@QAEXIHM@Z
+> // (SalOpenAL2DVoice.obj) and ?SourceFv@CSalOpenAL@@QAEXIHPAM@Z (SalOpenAL3DVoice.obj), SDK header inlines whose out-of-line retail
+> // copies are 0x00C57500 / 0x00C72510 / 0x00C88050. Declarations only: the rows define them.
+>  void DeleteSources(unsigned int count, unsigned int* sources);
+>  void SourceF(unsigned int source, int param, float value);
+>  void SourceFv(unsigned int source, int param, float* values);
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_LISTENER_API
+> // Opt-in (NFB31 run lst3, rows 0x00C560F0 / 0x00C56150 / 0x00C561A0; add-only, default off; needs
+> // FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES, in whose layout branch the three entry-point slots are named): SDK 2.10 CODAApi.lib Release
+> // SalOpenAL.obj public ?Listener3f@CSalOpenAL@@QAEXHMMM@Z, ?DistanceModel@CSalOpenAL@@QAEXH@Z and ?GetString@CSalOpenAL@@QAEPAEH@Z,
+> // SDK header inlines whose out-of-line retail copies are 0x00C560F0 / 0x00C56150 / 0x00C561A0. Declarations only: the rows define them.
+>  void Listener3f(int param, float value1, float value2, float value3);
+>  void DistanceModel(int model);
+>  unsigned char* GetString(int param);
+> #endif
+138a169,173
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAXSET_OUTOFLINE
+> // Opt-in (NFB31 run eaxa, row 0x00C558A0; add-only, default off): EAXSet as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z). The inline is unchanged.
+>  int EAXSet(const GUID* guid,unsigned int property,unsigned int source,void* value,unsigned int size);
+> #else
+142a178
+> #endif
+144a181,185
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAXGET_OUTOFLINE
+> // Opt-in (NFB31 run eaxa, row 0x00C558F0; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_EAXGET for the slot): EAXGet as a
+> // declaration instead of the inline body below (SDK 2.10 SalOpenAL.obj ?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z). The inline is unchanged.
+>  int EAXGet(const GUID* guid,unsigned int property,unsigned int source,void* value,unsigned int size);
+> #else
+149a191,207
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE
+> // Opt-in (NFB31 run eaxa, row 0x00C73380; add-only, default off; not together with FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31,
+> // which defines the member inline): the declaration of SDK 2.10 SalOpenAL2DVoice.obj ?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z for the
+> // row that defines retail's out-of-line copy. The property set it passes is declared after the class under the same macro.
+>  int EAX3SetSource(unsigned int source, unsigned int property, void* value, unsigned int size);
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAXGETGLOBAL_OUTOFLINE
+> // Opt-in (NFB31 run eaxb, row 0x00C55940; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_EAXGET, whose inline EAXGet the row
+> // expands): the declaration of SDK 2.10 SalOpenAL.obj ?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z, the EAXGet twin of EAXSetGlobal.
+>  int EAXGetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size);
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAXSETGLOBAL_OUTOFLINE
+> // Opt-in (NFB31 run eaxb, row 0x00C56250; add-only, default off): EAXSetGlobal as a declaration instead of the inline body below, for
+> // the row that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z).
+>  int EAXSetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size);
+> #else
+150a209,214
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETGLOBAL_OUTOFLINE
+> // Opt-in (NFB31 run eaxb, row 0x00C56590; add-only, default off): EAX3SetGlobal as a declaration instead of the inline body below, for
+> // the row that defines retail's out-of-line copy (SDK 2.10 SalOpenAL.obj ?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z).
+>  int EAX3SetGlobal(unsigned int property,void* value,unsigned int size);
+> #else
+151a216
+> #endif
+156a222,229
+> #ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+> // Opt-in (NFB31 run alc2, rows 0x00C55A10 / 0x00C55A60; add-only, default off; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26; the device
+> // slot is laid out only where FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31 and FABLE_RETAIL_CSALOPENAL_EAXGET are off): the
+> // SDK-private ?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z and ?GetALCString@CSalOpenAL@@AAEPAEH@Z (SDK 2.10 SalOpenAL.obj), their
+> // entry-point slots +0x24 / +0x28 and the device handle +0xFC they pass. Declarations only: the rows define them.
+>  bool IsALCExtensionPresent(const char* name);
+>  unsigned char* GetALCString(int param);
+> #endif
+179a253,256
+> #ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+>  unsigned char (__cdecl* m_pIsALCExtensionPresent)(void*, const char*);   // +0x24 "alcIsExtensionPresent"
+>  unsigned char* (__cdecl* m_pGetALCString)(void*, int);                    // +0x28 "alcGetString"
+> #else
+180a258
+> #endif
+195a274,281
+> #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PARAMS
+>  unsigned char Opaque03c[0x0c];
+>  void (__cdecl* m_pDeleteSources)(unsigned int, unsigned int*);   // +0x48 "alDeleteSources"
+>  unsigned char Opaque04c[4];
+>  void (__cdecl* m_pSourceF)(unsigned int, int, float);            // +0x50 "alSourcef"
+>  void (__cdecl* m_pSourceFv)(unsigned int, int, float*);          // +0x54 "alSourcefv"
+>  unsigned char Opaque058[4];
+> #else
+197a284
+> #endif
+226a314,321
+> #ifdef FABLE_RETAIL_CSALOPENAL_LISTENER_API
+>  unsigned char Opaque094[4];
+>  void (__cdecl* m_pListener3f)(int, float, float, float);   // +0x98 "alListener3f"
+>  unsigned char Opaque09c[0x34];
+>  unsigned char* (__cdecl* m_pGetString)(int);                // +0xD0 "alGetString"
+>  void (__cdecl* m_pDistanceModel)(int);                      // +0xD4 "alDistanceModel"
+>  unsigned char Opaque0d8[8];
+> #else
+227a323
+> #endif
+255a352,355
+> #ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+>  unsigned char Opaque0f4[8];
+>  void* m_pDevice;   // +0xFC: the alc device handle (the argument of alcIsExtensionPresent / alcGetString)
+> #else
+258a359
+> #endif
+299a401,405
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE
+> #ifndef FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31
+> extern const GUID SAL_EAX30_BufferProperties;
+> #endif

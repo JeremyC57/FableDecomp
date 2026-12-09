@@ -47020,8 +47020,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c55940	EAXGetGlobal	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c55980	LoadEntryPoints	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c559c0	DestroyContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c55a10	IsDeviceExtensionPresent	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c55a60	GetDeviceString	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c55a10	IsALCExtensionPresent	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c55a60	GetALCString	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c55aa0	OpenDevice	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c55b00	CreateContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c55b70	Reset	CAudioContext	__thiscall	void	1	CScreenEffectPriorityStack *	1	yes	accepted									

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c55a10   RELOCATION_MATCH PASS   IsALCExtensionPresent
+00c55a60   RELOCATION_MATCH PASS   GetALCString
+
+WINS: 2
+  00c55a10 RELOCATION_MATCH CSalOpenAL::?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z
+  00c55a60 RELOCATION_MATCH CSalOpenAL::?GetALCString@CSalOpenAL@@AAEPAEH@Z

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c55a10   LEAF_MISMATCH(?IsDeviceExtensionPresent@CAudioContext@@QAE_NPBD@Z) PASS   IsDeviceExtensionPresent
+00c55a60   LEAF_MISMATCH(?GetDeviceString@CAudioContext@@QAEPBDJ@Z) PASS   GetDeviceString
+
+WINS: 0
+EXIT 0

@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00c55a10	ACCEPT	?IsDeviceExtensionPresent@CAudioContext@@QAE_NPBD@Z	?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z	self respelt onto engine/CSalOpenAL.h (opt-in FABLE_RETAIL_CSALOPENAL_ALC_QUERIES; SDK instruction sequence; SDK-private member); no retail caller; RELOCATION_MATCH PASS non-strict and strict
+00c55a60	ACCEPT	?GetDeviceString@CAudioContext@@QAEPBDJ@Z	?GetALCString@CSalOpenAL@@AAEPAEH@Z	self respelt onto engine/CSalOpenAL.h (opt-in FABLE_RETAIL_CSALOPENAL_ALC_QUERIES; SDK instruction sequence; SDK-private member); no retail caller; RELOCATION_MATCH PASS non-strict and strict

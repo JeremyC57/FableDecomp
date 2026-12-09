@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c55a10   WARN STANDIN_LEAF ?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z (catalog CAudioContext::IsDeviceExtensionPresent; names another function)
+00c55a10   RELOCATION_MATCH PASS   IsDeviceExtensionPresent
+00c55a60   WARN STANDIN_LEAF ?GetALCString@CSalOpenAL@@AAEPAEH@Z (catalog CAudioContext::GetDeviceString; names another function)
+00c55a60   RELOCATION_MATCH PASS   GetDeviceString
+
+WINS: 2
+  00c55a10 RELOCATION_MATCH CAudioContext::?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z
+  00c55a60 RELOCATION_MATCH CAudioContext::?GetALCString@CSalOpenAL@@AAEPAEH@Z
+EXIT 0

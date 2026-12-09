@@ -307145,14 +307145,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55a10'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_IsDeviceExtensionPresent_00c55a10.cpp'
         TestSource = '00/c5/CAudioContext_IsDeviceExtensionPresent_00c55a10_test.cpp'
         PassPattern = '00c55a10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c55a60'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_GetDeviceString_00c55a60.cpp'
         TestSource = '00/c5/CAudioContext_GetDeviceString_00c55a60_test.cpp'
         PassPattern = '00c55a60_TEST PASS'
