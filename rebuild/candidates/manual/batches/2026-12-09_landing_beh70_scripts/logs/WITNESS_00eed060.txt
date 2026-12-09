@@ -1,0 +1,20 @@
+== HEAD v landed 0x00EED060: disassembly + relocations
+CODE-SAME
+RELOC-SAME
+== landed .rdata relocations
+
+RELOCATION RECORDS FOR [.rdata]:
+OFFSET   TYPE                     VALUE
+00000000 IMAGE_REL_I386_DIR32     ??_ECLevelScriptNoMasterBase@@UAEPAXI@Z
+00000004 IMAGE_REL_I386_DIR32     ?RegisterMain@CScriptBase@@MAEXXZ
+00000008 IMAGE_REL_I386_DIR32     ?Main@CScriptBase@@MAEXXZ
+0000000c IMAGE_REL_I386_DIR32     ?Init@CScriptBase@@MAEXXZ
+00000010 IMAGE_REL_I386_DIR32     ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z
+
+RELOCATION RECORDS FOR [.rdata]:
+OFFSET   TYPE                     VALUE
+00000000 IMAGE_REL_I386_DIR32     ??_ECGlobal_ToggleTimeDisplayScript@NScript@@UAEPAXI@Z
+00000004 IMAGE_REL_I386_DIR32     ?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+00000008 IMAGE_REL_I386_DIR32     ?Main@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+0000000c IMAGE_REL_I386_DIR32     ?Init@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+00000010 IMAGE_REL_I386_DIR32     ?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z

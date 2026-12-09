@@ -18,6 +18,9 @@
 // Shape: the new-expression's CCharString temporary is conditional (built only when new succeeded), so VC7.1 keeps a flag
 //   in ebx and destroys the temporary at the end only if bit 0 is set; the region name is the CCharString built by the inline
 //   SpawnFunction helper after the new-expression (arguments of AddSpawnedFunction would otherwise build it first).
+// Port (agent BEH70, run scripts; PRIORITY beh69 headers): the row-local NScript::CExpression_PickpocketScript -> the shared
+//   engine/CExpression_PickpocketScript.h, add-only opt-in FABLE_RETAIL_CEXPRESSION_PICKPOCKETSCRIPT_NOMASTERBASE (base CLevelScriptNoMasterBase in
+//   Ego_r.pdb and FableWin.pdb, the constructor in the class). Same bytes.
 class CCharString {
 public:
     void* PStringData;
@@ -36,13 +39,9 @@ class CPersistContext;
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
+#define FABLE_RETAIL_CEXPRESSION_PICKPOCKETSCRIPT_NOMASTERBASE
+#include "engine/CExpression_PickpocketScript.h"
 namespace NScript {
-class CExpression_PickpocketScript : public CScriptBase {
-public:
-    virtual void RegisterMain();
-    virtual void Main();
-};
 void CExpression_PickpocketScript::RegisterMain()
 {
     AddSpawnedFunction(new CSpawnedFunc<CExpression_PickpocketScript>("Main", 0, this, &CExpression_PickpocketScript::Main), CCharString(""));

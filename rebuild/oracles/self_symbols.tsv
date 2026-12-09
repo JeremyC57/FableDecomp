@@ -29673,3 +29673,12 @@ address	symbol	status	leaf_given
 00c22520	??1CSoundEventSet@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventSet@@QAE@XZ
 00c2a9b0	??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ	RELOCATION_MATCH	??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ
 00893c00	?MsgOnHeroHairTypeChanged@CGameScriptInterface@@UBE_NW4EClothingCoversArea@@AAVCCharString@@@Z	RELOCATION_MATCH	?MsgOnHeroHairTypeChanged@CGameScriptInterface@@UBE_NW4EClothingCoversArea@@AAVCCharString@@@Z
+00eeaee0	?Init@CExpression_PickpocketScript@NScript@@UAEXXZ	MATCH	?Init@CExpression_PickpocketScript@NScript@@UAEXXZ
+00eeb670	?RegisterMain@CExpression_PickpocketScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CExpression_PickpocketScript@NScript@@UAEXXZ
+00eeb700	?SuspendableProcess@?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@UAEXXZ
+00eeb710	??_G?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@UAEPAXI@Z
+00eecf10	?Init@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ	MATCH	?Init@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+00eecf20	?Main@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+00eecf70	?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+00eed000	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEXXZ
+00eed010	??_G?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEPAXI@Z

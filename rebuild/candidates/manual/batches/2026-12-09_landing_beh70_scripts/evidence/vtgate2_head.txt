@@ -1,0 +1,17 @@
+??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+??_7?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@6B@ retail vftable not found
+??_7?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@6B@ retail vftable not found
+??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+??_7CExpression_PickpocketScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+??_7?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@6B@ retail vftable not found
+??_7?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@6B@ retail vftable not found
+??_7CExpression_PickpocketScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+??_7CExpression_PickpocketScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+GATE2 BAD

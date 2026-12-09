@@ -18,6 +18,9 @@
 // Shape: the new-expression's CCharString temporary is conditional (built only when new succeeded), so VC7.1 keeps a flag
 //   in ebx and destroys the temporary at the end only if bit 0 is set; the region name is the CCharString built by the inline
 //   SpawnFunction helper after the new-expression (arguments of AddSpawnedFunction would otherwise build it first).
+// Port (agent BEH70, run scripts; PRIORITY beh69 headers): the row-local NScript::CGlobal_ToggleTimeDisplayScript -> the new shared
+//   engine/CGlobal_ToggleTimeDisplayScript.h (base CLevelScriptNoMasterBase in Ego_r.pdb and FableWin.pdb; Game +0x40, TimeDisplayActive +0x44,
+//   sizeof 0x48). Same bytes.
 class CCharString {
 public:
     void* PStringData;
@@ -36,13 +39,8 @@ class CPersistContext;
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
+#include "engine/CGlobal_ToggleTimeDisplayScript.h"
 namespace NScript {
-class CGlobal_ToggleTimeDisplayScript : public CScriptBase {
-public:
-    virtual void RegisterMain();
-    virtual void Main();
-};
 void CGlobal_ToggleTimeDisplayScript::RegisterMain()
 {
     AddSpawnedFunction(new CSpawnedFunc<CGlobal_ToggleTimeDisplayScript>("Main", 0, this, &CGlobal_ToggleTimeDisplayScript::Main), CCharString(""));

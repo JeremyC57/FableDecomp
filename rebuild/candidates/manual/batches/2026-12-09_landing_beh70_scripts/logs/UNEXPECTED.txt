@@ -1,0 +1,13 @@
+post: 00eecef0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	32	-	n	n	?EmitToggleTimeDisplayScriptConstructor@?A0xcea1ad7e@@YAXPAXAAVCGameScriptInterfaceBase@@@Z
+post: 00eed090: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	32	-	n	n	?EmitToggleTimeDisplayScriptConstructor@?A0x7bbf1174@@YAXPAXAAVCGameScriptInterfaceBase@@@Z
+post: 00eeaec0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	32	-	n	n	?EmitPickpocketScriptConstructor@?A0xcde21cca@@YAXPAXAAVCGameScriptInterfaceBase@@@Z
+post: 00eeb760: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	32	-	n	n	?EmitPickpocketScriptConstructor@?A0x542cb6fa@@YAXPAXAAVCGameScriptInterfaceBase@@@Z
+post: 00eecf70: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00cdd4c0	a2,b	pickany	76	35	n	n	??1CSpawnedFuncBase@@UAE@XZ
+post: 00eed010: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	00cdd4c0	a,b	pickany	76	35	y	y	??1CSpawnedFuncBase@@UAE@XZ
+post: 00eeb670: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00cdd4c0	a2,b	pickany	76	35	n	n	??1CSpawnedFuncBase@@UAE@XZ
+post: 00eeb710: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	00cdd4c0	a,b	pickany	76	35	y	y	??1CSpawnedFuncBase@@UAE@XZ
+post: re-witness control: 4 table line(s) of the rows NOT_REPRODUCED
+  NOT_REPRODUCED 00eed060 ?Init@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ 00eecf10
+  NOT_REPRODUCED 00eed060 ?Main@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ 00eecf20
+  NOT_REPRODUCED 00eed060 ?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z 00eed030
+  NOT_REPRODUCED 00eed060 ?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ 00eecf70

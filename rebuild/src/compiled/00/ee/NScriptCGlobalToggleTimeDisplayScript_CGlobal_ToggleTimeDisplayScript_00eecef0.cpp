@@ -9,23 +9,13 @@
 //   the Alloc 0x00EED060 inlines: the same row-local class (no engine header models it; HEADER_REQUESTS.tsv) on engine/CLevelScriptNoMasterBase.h
 //   (CTOR_INLINE), emitted by a placement-new use under inline_depth(0) (`Fidelity: scaffolding`, as 0x00CDD2F0 / 0x00EE90F0). Retail kept the
 //   unreferenced out-of-line copy (/OPT:NOREF COMDAT); the LNK2005 pairs with the Alloc's / ??_G's pick-any copies go.
+// Port (agent BEH70, run scripts; PRIORITY beh69 headers): the row-local NScript::CGlobal_ToggleTimeDisplayScript -> the new shared
+//   engine/CGlobal_ToggleTimeDisplayScript.h (base CLevelScriptNoMasterBase in Ego_r.pdb and FableWin.pdb; Game +0x40, TimeDisplayActive +0x44,
+//   sizeof 0x48). Same bytes.
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
 #include "engine/CLevelScriptNoMasterBase.h"
-class CScriptDataBase;
-class CPersistContext;
-namespace NScript {
-class CGlobal_ToggleTimeDisplayScript : public CLevelScriptNoMasterBase {
-public:
-    CGlobal_ToggleTimeDisplayScript(CGameScriptInterfaceBase& game) : CLevelScriptNoMasterBase(game) {}
-    virtual void RegisterMain();
-    virtual void Main();
-    virtual void Init();
-    virtual void OnPersist(CPersistContext&);
-    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);
-    bool TimeDisplayActive;                                              // +0x44
-};
-}
+#include "engine/CGlobal_ToggleTimeDisplayScript.h"
 #include <new>                                         // placement new (the scaffolding use below)
 
 namespace {

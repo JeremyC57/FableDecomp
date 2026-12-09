@@ -1,0 +1,18 @@
+# ppid: the 1 landed sources / tests that (transitively) include engine/CExpression_PickpocketScript.h engine/CGlobal_ToggleTimeDisplayScript.h, clang -E -P against the worktree include tree v a symlink copy with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/ee/NScriptCExpressionPickpocketScript_Main_00eeaef0.cpp
+control DIFF 00eeaec0.cpp
+control DIFF 00eeaee0.cpp
+control DIFF 00eeb670.cpp
+control DIFF 00eeb700.cpp
+control DIFF 00eeb710.cpp
+control DIFF 00eeb730.cpp
+control same 00eeb760.cpp
+control DIFF 00eecef0.cpp
+control DIFF 00eecf10.cpp
+control DIFF 00eecf20.cpp
+control DIFF 00eecf70.cpp
+control DIFF 00eed000.cpp
+control DIFF 00eed010.cpp
+control DIFF 00eed030.cpp
+control DIFF 00eed060.cpp
+control same 00eed090.cpp

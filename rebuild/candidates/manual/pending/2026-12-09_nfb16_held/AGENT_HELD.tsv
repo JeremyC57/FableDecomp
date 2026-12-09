@@ -1,0 +1,2 @@
+address	source	why_held	evidence
+0x00C46860	00/c4/CRegionMap_CRegionMap_00c46860.cpp (pkctr4)	H-NFB16-1 binder port blocked: the row defines template PKCTRList<T> on a local CPKList (vtable 0x012B1AB0) with an embedded tree +8; libpk/PKCTRRedblackTree.h includes libpk/PKCTRList.h (PKCTRList<T> on CTypedListBase, no embedded tree) -> redefinition. Needs a port onto the header list (root vtable spelling CPKList -> CTypedListBase; a concrete derived list for the embedded tree); keeps calling ??1PKCTRRedblackTree@@QAE@XZ until then	runs/pkctr4/README.md

@@ -1,0 +1,7 @@
+# B's landed includer 0x00EEAEF0 (NOT edited: its worktree source, default path of engine/CExpression_PickpocketScript.h), regraded with the run HEADERS: vland --recheck-landed
+  00eeaef0   RELOCATION_MATCH PASS   Main
+  00eeaef0   RELOCATION_MATCH PASS   Main
+  00eeaef0   RELOCATION_MATCH PASS   Main
+  00eeaef0   RELOCATION_MATCH PASS   Main
+objeq HEAD v new, non-strict: EQUAL 42 sections, 144 symbols
+objeq HEAD v new, strict: EQUAL 42 sections, 144 symbols

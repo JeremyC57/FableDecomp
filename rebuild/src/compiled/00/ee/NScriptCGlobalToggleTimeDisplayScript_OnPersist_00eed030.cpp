@@ -9,25 +9,17 @@
 //   pad-modelled local struct with its own CPersistContext stand-in. Now the script class on the shared engine/CLevelScriptNoMasterBase.h
 //   (the same row-local class model as the Alloc 0x00EED060; no engine header models CGlobal_ToggleTimeDisplayScript yet) and the shared
 //   engine/CPersistContext.h. Same bytes.
+// Port (agent BEH70, run scripts; PRIORITY beh69 headers): the row-local NScript::CGlobal_ToggleTimeDisplayScript -> the new shared
+//   engine/CGlobal_ToggleTimeDisplayScript.h (base CLevelScriptNoMasterBase in Ego_r.pdb and FableWin.pdb; Game +0x40, TimeDisplayActive +0x44,
+//   sizeof 0x48). Same bytes.
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
 #include "engine/CLevelScriptNoMasterBase.h"
 #include "engine/CPersistContext.h"
-class CScriptDataBase;
+#include "engine/CGlobal_ToggleTimeDisplayScript.h"
 namespace NScript {
-class CGlobal_ToggleTimeDisplayScript : public CLevelScriptNoMasterBase {
-public:
-    CGlobal_ToggleTimeDisplayScript(CGameScriptInterfaceBase& game) : CLevelScriptNoMasterBase(game) {}
-    virtual void RegisterMain();
-    virtual void Main();
-    virtual void Init();
-    virtual void OnPersist(CPersistContext&);
-    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);
-    bool TimeDisplayActive;                                              // +0x44
-};
 void CGlobal_ToggleTimeDisplayScript::OnPersist(CPersistContext& context)
 {
     context.Transfer("TimeDisplayActive", TimeDisplayActive, false);
 }
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CGlobal_ToggleTimeDisplayScript) == 0x48);

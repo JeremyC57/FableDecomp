@@ -1,0 +1,19 @@
+pre scripts
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/beh70b/lc_scripts/REPORT_pre.md
+rename ok
+total 64396 {'agree_unverified': 3348, 'agree_std': 5609, 'a
+ok
+land scripts
+OK   lander: 16 landed, 0 held; multi-target lines 21 -> 21
+1
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34304, agree_std 5609
+== scripts
+OK   pk_all --leaf on all 16 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 4 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 16 rows): rows with a missing pair 0 of 16; control 4 of 8 table lines reproduced (0 through a slot), 4 not
+FAIL re-witness control: 4 table line(s) of the rows NOT_REPRODUCED
+      NOT_REPRODUCED 00eed060 ?Init@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ 00eecf10
+      NOT_REPRODUCED 00eed060 ?Main@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ 00eecf20
+      NOT_REPRODUCED 00eed060 ?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z 00eed030
+      NOT_REPRODUCED 00eed060 ?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ 00eecf70
+PAIRS.tsv summary.txt 
+DONE

@@ -8,6 +8,9 @@
 //   Was a free __fastcall stand-in (catalog CVtable_012f57b4::`scalar deleting destructor').
 // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
 //   wave 29 CSpawnedFunc1 precedent 0x00CE6C10). The implicit ~CSpawnedFunc is expanded into it, the implicit ~CSpawnedFuncBase called out of line.
+// Port (agent BEH70, run scripts; PRIORITY beh69 headers): the row-local NScript::CGlobal_ToggleTimeDisplayScript -> the new shared
+//   engine/CGlobal_ToggleTimeDisplayScript.h (base CLevelScriptNoMasterBase in Ego_r.pdb and FableWin.pdb; Game +0x40, TimeDisplayActive +0x44,
+//   sizeof 0x48). Same bytes.
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT
@@ -15,9 +18,7 @@
 #include "engine/CScriptThing.h"
 #include "engine/CScriptBase.h"
 #include "engine/CSpawnedFunc.h"
-namespace NScript {
-class CGlobal_ToggleTimeDisplayScript : public CScriptBase { };
-}
+#include "engine/CGlobal_ToggleTimeDisplayScript.h"
 
 CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGlobal_ToggleTimeDisplayScript* pclass, void (NScript::CGlobal_ToggleTimeDisplayScript::*func)())
 {

@@ -1,0 +1,22 @@
+# objeq.py: each row's object, HEAD (worktree sources, no overlay) v new (run rows + run HEADERS + thin overlay), non-strict compile; non-debug sections + external symbols
+00eecef0 DIFF symbols differ: [('?EmitToggleTimeDisplayScriptConstructor@?A0x186b9266@@YAXPAXAAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2), ('?EmitToggleTimeDisplayScriptConstructor@?A0x865b2151@@YAXPAXAAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2)] 
+00eecf10 EQUAL 2 sections, 1 symbols 
+00eecf20 EQUAL 2 sections, 2 symbols 
+00eecf70 EQUAL 11 sections, 24 symbols 
+00eed000 EQUAL 2 sections, 1 symbols 
+00eed010 EQUAL 8 sections, 19 symbols 
+00eed030 EQUAL 3 sections, 3 symbols 
+00eed060 EQUAL 9 sections, 24 symbols 
+00eed090 DIFF symbols differ: [('?EmitToggleTimeDisplayScriptConstructor@?A0x33459d5b@@YAXPAXAAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2), ('?EmitToggleTimeDisplayScriptConstructor@?A0xad752e6c@@YAXPAXAAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2)] 
+00eeaec0 DIFF symbols differ: [('?EmitPickpocketScriptConstructor@?A0x1b2823d2@@YAXPAXAAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2), ('?EmitPickpocketScriptConstructor@?A0x851890e5@@YAXPAXAAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2)] 
+00eeaee0 EQUAL 2 sections, 1 symbols 
+00eeb670 EQUAL 11 sections, 24 symbols 
+00eeb700 EQUAL 2 sections, 1 symbols 
+00eeb710 EQUAL 8 sections, 19 symbols 
+00eeb730 EQUAL 9 sections, 23 symbols 
+00eeb760 DIFF symbols differ: [('?EmitPickpocketScriptConstructor@?A0x1cd63ad5@@YAXPAXAAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2), ('?EmitPickpocketScriptConstructor@?A0x82e689e2@@YAXPAXAAVCGameScriptInterfaceBase@@@Z', '.text', 0, 2)] 
+# anonymous-namespace hash normalised (OBJEQ_NORM_ANON=1: ?A0x<8 hex> -> ?A0x<tu>; the scaffolding helper's per-TU name, GOTCHAS nf86) for the 4 rows whose only raw difference is that name
+00eecef0 EQUAL 10 sections, 24 symbols 
+00eed090 EQUAL 10 sections, 24 symbols 
+00eeaec0 EQUAL 10 sections, 23 symbols 
+00eeb760 EQUAL 10 sections, 23 symbols 

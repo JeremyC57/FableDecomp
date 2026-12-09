@@ -8,21 +8,14 @@
 //   class's in-class constructor, the one the Alloc 0x00EEB730 (row-local class; no engine header) inlines (same class model as that Alloc), emitted by a placement-new use under
 //   inline_depth(0) (`Fidelity: scaffolding`, as 0x00CDD2F0 / 0x00EE90F0). Retail kept the unreferenced out-of-line copy (/OPT:NOREF COMDAT); the
 //   LNK2005 pairs with the Alloc's / ??_G's pick-any copies go.
+// Port (agent BEH70, run scripts; PRIORITY beh69 headers): the row-local NScript::CExpression_PickpocketScript -> the shared
+//   engine/CExpression_PickpocketScript.h, add-only opt-in FABLE_RETAIL_CEXPRESSION_PICKPOCKETSCRIPT_NOMASTERBASE (base CLevelScriptNoMasterBase in
+//   Ego_r.pdb and FableWin.pdb, the constructor in the class). Same bytes.
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
 #include "engine/CLevelScriptNoMasterBase.h"
-class CScriptDataBase;
-namespace NScript {
-class CExpression_PickpocketScript : public CLevelScriptNoMasterBase {
-public:
-    CExpression_PickpocketScript(CGameScriptInterfaceBase& game) : CLevelScriptNoMasterBase(game) {}
-    virtual void RegisterMain();
-    virtual void Main();
-    virtual void Init();
-    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);
-};
-}
-FABLE_STATIC_ASSERT(sizeof(NScript::CExpression_PickpocketScript) == 0x44);
+#define FABLE_RETAIL_CEXPRESSION_PICKPOCKETSCRIPT_NOMASTERBASE
+#include "engine/CExpression_PickpocketScript.h"
 #include <new>                                         // placement new (the scaffolding use below)
 
 namespace {

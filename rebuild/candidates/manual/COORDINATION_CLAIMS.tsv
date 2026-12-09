@@ -2129,3 +2129,4 @@ date	account	item	kind	status	note
 2026-12-08	A	BEH70a run list (BEH70: GetSeat onto list<CThingObject*>, PTarget binder, 2 rows)	naming	done	agent BEH70 handed back run list; coordinator lands it
 2026-12-08	A	NFB16t run longfind1 (NFB16, F-NFB15-2: 14 long-key find selves to their STLport member-template spellings)	naming	done	agent NFB16 handed back run longfind1; coordinator lands it
 2026-12-09	A	BEH70b run scripts (BEH70: two script headers, 16 includer moves, the OnPersist file rename)	naming	done	agent BEH70 handed back run scripts; coordinator lands it
+2026-12-09	A	NFB16 naming (PRIORITY nfb16: erase pair, PKCTRRedblackTree family, long-key finds; brief BRIEF_NFB16.md)	naming	released	agent finished: erase / pkctr1-4 / longfind1 landed; held + rulings in pending/2026-12-09_nfb16_held, leftovers PRIORITY nfb17

@@ -1,0 +1,99 @@
+# llvm-pdbutil dump -types (4 KB repack) of Ego_r.pdb and FableWin.pdb: the first LF_BCLASS of each class's field list
+== Ego_r NScript::CGlobal_ToggleTimeDisplayScript (field list 0x1102A)
+             - LF_BCLASS
+               type = 0xDCB4, offset = 0, attrs = public
+             - LF_METHOD [name = `CGlobal_ToggleTimeDisplayScript`, # overloads = 2, overload list = 0x11022]
+             - LF_ONEMETHOD [name = `Alloc`]
+               type = 0x11023, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `StatGetClassName`]
+               type = 0x11024, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `StatGetMasterScriptDataAlloc`]
+               type = 0x11025, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `RegisterMain`]
+               type = 0xF70C, vftable offset = -1, attrs = public virtual
+             - LF_MEMBER [name = `TimeDisplayActive`, Type = 0x0030 (bool), offset = 88, attrs = public]
+             - LF_ONEMETHOD [name = `OnPersist`]
+               type = 0x11026, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `Init`]
+               type = 0xF70C, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `Main`]
+               type = 0xF70C, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `~CGlobal_ToggleTimeDisplayScript`]
+               type = 0xF70C, vftable offset = -1, attrs = public virtual compiler-generated
+             - LF_ONEMETHOD [name = `operator=`]
+               type = 0x11028, vftable offset = -1, attrs = public compiler-generated
+             - LF_ONEMETHOD [name = `__vecDelDtor`]
+               type = 0x11029, vftable offset = 0, attrs = public intro virtual compiler-generated
+    0xDCB4 | LF_CLASS [size = 76] `CLevelScriptNoMasterBase`
+== Ego_r NScript::CExpression_PickpocketScript (field list 0x121FE)
+             - LF_BCLASS
+               type = 0xDCB4, offset = 0, attrs = public
+             - LF_METHOD [name = `CExpression_PickpocketScript`, # overloads = 2, overload list = 0x121F7]
+             - LF_ONEMETHOD [name = `Alloc`]
+               type = 0x121F8, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `StatGetClassName`]
+               type = 0x121F9, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `StatGetMasterScriptDataAlloc`]
+               type = 0x121FA, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `RegisterMain`]
+               type = 0xF884, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `Init`]
+               type = 0xF884, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `Main`]
+               type = 0xF884, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `~CExpression_PickpocketScript`]
+               type = 0xF884, vftable offset = -1, attrs = public virtual compiler-generated
+             - LF_ONEMETHOD [name = `operator=`]
+               type = 0x121FC, vftable offset = -1, attrs = public compiler-generated
+             - LF_ONEMETHOD [name = `__vecDelDtor`]
+               type = 0x121FD, vftable offset = 0, attrs = public intro virtual compiler-generated
+    0xDCB4 | LF_CLASS [size = 76] `CLevelScriptNoMasterBase`
+== FableWin NScript::CGlobal_ToggleTimeDisplayScript (field list 0x111E4)
+             - LF_BCLASS
+               type = 0xDBD9, offset = 0, attrs = public
+             - LF_METHOD [name = `CGlobal_ToggleTimeDisplayScript`, # overloads = 2, overload list = 0x111DC]
+             - LF_ONEMETHOD [name = `Alloc`]
+               type = 0x111DD, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `StatGetClassName`]
+               type = 0x111DE, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `StatGetMasterScriptDataAlloc`]
+               type = 0x111DF, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `RegisterMain`]
+               type = 0xF8C3, vftable offset = -1, attrs = public virtual
+             - LF_MEMBER [name = `TimeDisplayActive`, Type = 0x0030 (bool), offset = 104, attrs = public]
+             - LF_ONEMETHOD [name = `OnPersist`]
+               type = 0x111E0, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `Init`]
+               type = 0xF8C3, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `Main`]
+               type = 0xF8C3, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `~CGlobal_ToggleTimeDisplayScript`]
+               type = 0xF8C3, vftable offset = -1, attrs = public virtual compiler-generated
+             - LF_ONEMETHOD [name = `operator=`]
+               type = 0x111E2, vftable offset = -1, attrs = public compiler-generated
+             - LF_ONEMETHOD [name = `__vecDelDtor`]
+               type = 0x111E3, vftable offset = 0, attrs = public intro virtual compiler-generated
+    0xDBD9 | LF_CLASS [size = 76] `CLevelScriptNoMasterBase`
+== FableWin NScript::CExpression_PickpocketScript (field list 0x123B8)
+             - LF_BCLASS
+               type = 0xDBD9, offset = 0, attrs = public
+             - LF_METHOD [name = `CExpression_PickpocketScript`, # overloads = 2, overload list = 0x123B1]
+             - LF_ONEMETHOD [name = `Alloc`]
+               type = 0x123B2, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `StatGetClassName`]
+               type = 0x123B3, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `StatGetMasterScriptDataAlloc`]
+               type = 0x123B4, vftable offset = -1, attrs = public static
+             - LF_ONEMETHOD [name = `RegisterMain`]
+               type = 0xFA3B, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `Init`]
+               type = 0xFA3B, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `Main`]
+               type = 0xFA3B, vftable offset = -1, attrs = public virtual
+             - LF_ONEMETHOD [name = `~CExpression_PickpocketScript`]
+               type = 0xFA3B, vftable offset = -1, attrs = public virtual compiler-generated
+             - LF_ONEMETHOD [name = `operator=`]
+               type = 0x123B6, vftable offset = -1, attrs = public compiler-generated
+             - LF_ONEMETHOD [name = `__vecDelDtor`]
+               type = 0x123B7, vftable offset = 0, attrs = public intro virtual compiler-generated
+    0xDBD9 | LF_CLASS [size = 76] `CLevelScriptNoMasterBase`

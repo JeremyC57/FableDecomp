@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00eeaec0   RELOCATION_MATCH PASS   CExpression_PickpocketScript
+00eeaee0   MATCH            PASS   Init
+00eeb670   RELOCATION_MATCH PASS   RegisterMain
+00eeb700   MATCH            PASS   SuspendableProcess
+00eeb710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeb730   RELOCATION_MATCH PASS   Alloc
+00eeb760   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eecef0   RELOCATION_MATCH PASS   CGlobal_ToggleTimeDisplayScript
+00eecf10   MATCH            PASS   Init
+00eecf20   RELOCATION_MATCH PASS   Main
+00eecf70   RELOCATION_MATCH PASS   RegisterMain
+00eed000   MATCH            PASS   SuspendableProcess
+00eed010   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eed030   RELOCATION_MATCH PASS   OnPersist
+00eed060   RELOCATION_MATCH PASS   Alloc
+00eed090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 16
+  00eeaec0 RELOCATION_MATCH NScript::CExpression_PickpocketScript::??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00eeaee0 MATCH NScript::CExpression_PickpocketScript::?Init@CExpression_PickpocketScript@NScript@@UAEXXZ
+  00eeb670 RELOCATION_MATCH NScript::CExpression_PickpocketScript::?RegisterMain@CExpression_PickpocketScript@NScript@@UAEXXZ
+  00eeb700 MATCH CSpawnedFunc<NScript::CExpression_PickpocketScript>::?SuspendableProcess@?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@UAEXXZ
+  00eeb710 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_PickpocketScript>::??_G?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@UAEPAXI@Z
+  00eeb730 RELOCATION_MATCH NScript::CExpression_PickpocketScript::?Alloc@CExpression_PickpocketScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eeb760 RELOCATION_MATCH NScript::CExpression_PickpocketScript::??_GCExpression_PickpocketScript@NScript@@UAEPAXI@Z
+  00eecef0 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00eecf10 MATCH NScript::CGlobal_ToggleTimeDisplayScript::?Init@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+  00eecf20 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::?Main@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+  00eecf70 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+  00eed000 MATCH CSpawnedFunc<NScript::CGlobal_ToggleTimeDisplayScript>::?SuspendableProcess@?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEXXZ
+  00eed010 RELOCATION_MATCH CSpawnedFunc<NScript::CGlobal_ToggleTimeDisplayScript>::??_G?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEPAXI@Z
+  00eed030 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00eed060 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::?Alloc@CGlobal_ToggleTimeDisplayScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eed090 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::??_GCGlobal_ToggleTimeDisplayScript@NScript@@UAEPAXI@Z

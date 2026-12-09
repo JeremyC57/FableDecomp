@@ -1,0 +1,7 @@
+# The two Option-S thin rows (0x00EED090 / 0x00EEB760 include their owner TU by ../src/compiled/...). New-side grading adds work/scripts/thin/include to FABLE_HDR_OVERLAY, with thin/src/compiled/<owner Source> = the run's rows/<owner>.cpp, so the new compile reads the PORTED owner (not the worktree's). clang -E line markers (new side):
+== 00eed090
+"$A/runs/scripts/HEADERS/engine/CGlobal_ToggleTimeDisplayScript.h"
+"$A/work/scripts/thin/include/../src/compiled/00/ee/NScriptCGlobalToggleTimeDisplayScript_CGlobal_ToggleTimeDisplayScript_00eecef0.cpp"
+== 00eeb760
+"$A/runs/scripts/HEADERS/engine/CExpression_PickpocketScript.h"
+"$A/work/scripts/thin/include/../src/compiled/00/ee/NScriptCExpressionPickpocketScript_CExpression_PickpocketScript_00eeaec0.cpp"
