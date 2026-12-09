@@ -47,9 +47,14 @@ public:
 protected:
     virtual bool IsRunnable();                                          // slot 11 0x0093D270 ?IsRunnable@CAIStateGroup_MeleeCombatNearbyBase@@MAE_NXZ
     virtual bool IsStillRunnable(bool) const;                           // slot 14 0x0093D800 ?IsStillRunnable@CAIStateGroup_MeleeCombatNearbyBase@@MBE_N_N@Z
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBYBASE_R1_ONREADYTOATTACK_PROTECTED   // agent DEF68 (run ora, row 0x0093D720): add-only opt-in. Ego_r + FableWin spell the slot protected
+protected:                                                              //   (?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ); the default keeps the public declaration below.
+    virtual void OnReadyToAttack();                                     // slot 15 0x0093D720 ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ
+#else
 public:
     virtual void OnReadyToAttack();                                     // slot 15 0x0093D720 ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ
 protected:
+#endif
 #endif
 protected:
     CIntelligentPointer<CThingCreatureBase> PEnemy;                    // +0x14

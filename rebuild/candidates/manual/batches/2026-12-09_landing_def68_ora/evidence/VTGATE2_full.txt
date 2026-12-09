@@ -1,0 +1,23 @@
+# vtgate2 with the run's SELF_SYMBOLS (VTG_EXTRA), HEAD object v new object, the three Alloc rows: outputs identical (diff empty).
+# The BAD is one inherited line per object: '??_7CAIStateGroup_MeleeCombatNearbyBase@@6B@ retail vftable ambiguous 0128b954,01449880' (RN67-2).
+## 00902392 new
+00902392.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00902392.obj ??_7CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@6B@ retail 0128b9e4 slots 16 OK notes 0
+  0 OK 008ff9d6 ??_ECAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z ??_G bytes EQ (28)
+??_7CAIStateGroup_MeleeCombatNearbyBase@@6B@ retail vftable ambiguous 0128b954,01449880
+GATE2 BAD
+## 00902db9 new
+00902db9.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00902db9.obj ??_7CAIStateGroup_MeleeCombatNearby@@6B@ retail 0128d05c slots 16 OK notes 0
+  0 OK 00902352 ??_ECAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z ??_G bytes EQ (28)
+??_7CAIStateGroup_MeleeCombatNearbyBase@@6B@ retail vftable ambiguous 0128b954,01449880
+GATE2 BAD
+## 0090236e new
+0090236e.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+0090236e.obj ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ retail 0128b99c slots 16 OK notes 0
+  0 OK 008ff9a4 ??_ECAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z ??_G bytes EQ (28)
+??_7CAIStateGroup_MeleeCombatNearbyBase@@6B@ retail vftable ambiguous 0128b954,01449880
+GATE2 BAD

@@ -1,0 +1,25 @@
+# ppid: the 19 landed sources / tests that (transitively) include engine/CAIStateGroup_MeleeCombatNearbyBase.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_GetStateGroupType_008ff9a0.cpp
+same rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_GetStateGroupType_008ff9d2.cpp
+same rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby_GetName_008fd8c4.cpp
+same rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby2_Alloc_0090236e.cpp
+same rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_Alloc_00902392.cpp
+same rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_Alloc_00902db9.cpp
+same rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_GetStateGroupType_0090234e.cpp
+same rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearby2_Update_0093e5e0.cpp
+same rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_IsStillRunnable_0093dc10.cpp
+same rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_Update_0093e2d0.cpp
+same rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearbyBase_IsRunnable_0093d270.cpp
+same rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearbyBase_IsTimingCritical_0093d170.cpp
+same rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearbyBase_UpdateCurrentAction_0093d140.cpp
+same rebuild/src/compiled/00/96/CAIStateGroupMeleeCombatNearby_IsEnemyCreatureInCombatPosition_0096e700.cpp
+same rebuild/src/compiled/00/96/CAIStateGroupMeleeCombatNearby_IsEnemyCreatureNearCombatPosition_0096e830.cpp
+same rebuild/src/compiled/00/96/CAIStateGroupMeleeCombatNearby_MoveToEnemyCreatureCombatPosition_0096ec10.cpp
+same rebuild/src/compiled/00/96/CAIStateGroupMeleeCombatNearby_Update_0096ee90.cpp
+same rebuild/src/compiled/01/21/CAIBrain_dynamicinitializerforStateGroupInfoobjectsymbolE_0121f86f.cpp
+same rebuild/tests/00/96/CAIStateGroupMeleeCombatNearby_IsEnemyCreatureInCombatPosition_0096e700_test.cpp
+control DIFF 008ff9a0.cpp
+control DIFF 0090236e.cpp
+control DIFF 00902392.cpp
+control DIFF 00902db9.cpp
+control same 0093d720.cpp

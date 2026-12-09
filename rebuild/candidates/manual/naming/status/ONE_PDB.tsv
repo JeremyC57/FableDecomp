@@ -8636,6 +8636,7 @@ address	set	witnessed_by_other_row	symbol
 0129b880	egod	y	??_7CBankFileAsyncEntry@@6B@
 0129b8c4	egod	y	??_7CLoadingMemoryFailureHandler@@6B@
 0129b8d4	egod	y	??_7CBankFileAsync@@6B@
+0129b928	egod	y	??_7MicroThreadInfo@MicroThread@@6B@
 0129b938	egod	y	??_7MicroThreadDetails@MicroThread@@6B@
 0129b9b0	egod	y	??_7CVertexShaderConstantLayoutEmpty@@6B@
 0129b9ec	egod	y	??_7CRenderManager2D@@6B@

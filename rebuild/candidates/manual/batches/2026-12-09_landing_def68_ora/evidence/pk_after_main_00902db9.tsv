@@ -1,0 +1,10 @@
+# leaf ?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+EQ	EQ	008ff94e	a,b	pickany	36	36	y	y	??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CAIStateGroup_MeleeCombatNearbyBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z

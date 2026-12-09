@@ -1,0 +1,10 @@
+0093d720 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0093d720 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00902392 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00902392 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00902db9 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00902db9 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0090236e new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0090236e head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+008ff9a0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+008ff9a0 head vtgate2: GATE2 OK vtmi: GATE2 OK

@@ -1,0 +1,7 @@
+# land_check post pk checks simulated on run ora's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0093d720 leaf-line OK
+00902392 leaf-line OK
+00902db9 leaf-line OK
+0090236e leaf-line OK
+008ff9a0 leaf-line OK
+holds: 0

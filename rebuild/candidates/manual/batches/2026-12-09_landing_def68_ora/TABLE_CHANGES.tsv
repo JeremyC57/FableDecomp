@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ	0093d720	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 15 emitted by row 0x0090236E (the new self of 0x0093D720; derive line of this run)

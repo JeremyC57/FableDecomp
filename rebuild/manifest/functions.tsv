@@ -31347,7 +31347,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0091cc90	Initialise	CAIStateGroup_MinionReactToNoise	__thiscall	void	6	CAIStateGroup_MinionReactToNoise *,CAIBrain &,CThingAICreature &,long,EScriptAIPriority,CCharString const &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\91\CAIStateGroupMinionReactToNoise_Initialise_0091cc90.cpp
 0091ccb0	OnReplace	CAIStateGroup_MinionReactToNoise	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\91\CCombatSequence_OnReplace_0091ccb0.cpp
 0091ccc0	Update	CAIStateGroup_MinionReactToNoise	__thiscall	void	1	CAIStateGroup_MinionReactToNoise *	1	yes	accepted									
-0091cdc0	IsRunnable	CAIStateGroupMinionReactToNoiseMethods	__thiscall	bool	1	CAIStateGroup_MinionReactToNoise *	1	yes	accepted									
+0091cdc0	IsRunnable	CAIStateGroup_MinionReactToNoise	__thiscall	bool	1	CAIStateGroup_MinionReactToNoise *	1	yes	accepted									
 0091cf40	OnActivate	CAIStateGroup_MinionReactToNoise	__thiscall	void	1	CAIStateGroup_MinionReactToNoise *	1	yes	accepted									
 0091cfa0	Cleanup	CAIStateGroup_MinionReactToNoise	__thiscall	void	1	CAIStateGroup_MinionReactToNoise *	1	yes	accepted									
 0091d0a0	GetEvent<NEntityEvents::CEventApologyReceived, NEntityEvents::CEventFilter_None>	CTCEntityEvents	__thiscall	bool	3	CTCEntityEvents *,CEventHitBy * *,CEventFilter_None *	1	yes	accepted									

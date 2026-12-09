@@ -1,4 +1,8 @@
 // CAIStateGroup_MeleeCombatNearbyBase::OnReadyToAttack() -- in combat mode 3, when the current region forbids fighting, ask for money and terminate unless the group may continue
+// Leaf: ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ
+// Respell (agent DEF68, 2026-12-09, run ora; PRIORITY beh8 / beh62 line 0x0093D720): was ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ (public in
+//   the row-local model). Ego_r.pdb (ai_state_group_melee_combat_nearby_base.obj 0x009618B0, 135 bytes) and FableWin.pdb (0x02B8F700) S_GPROC32 records
+//   spell it protected virtual. Access change only; bytes unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0093D720, length 128 bytes. Vtable slot 15 of
 // CAIStateGroup_MeleeCombatNearbyBase (0x0128B954).
 // Callees: the creature's virtual slot 48 (+0xc0, a mode query), CAIStateGroupBase::PeekWorldMap @ 0x008FCFF0 (x2),
@@ -72,7 +76,8 @@ class CAIStateGroupBase { public:
 
 struct CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase {
     void RequestMoney();                        // 0x0093D580
-    virtual void OnReadyToAttack();
+protected:
+    virtual void OnReadyToAttack();             // protected in both PDBs (MAEXXZ)
 };
 
 void CAIStateGroup_MeleeCombatNearbyBase::OnReadyToAttack()

@@ -273316,7 +273316,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0091cdc0'
-        Module = 'CAIStateGroupMinionReactToNoiseMethods'
+        Module = 'CAIStateGroup_MinionReactToNoise'
         Source = '00/91/CAIStateGroupMinionReactToNoiseMethods_IsRunnable_0091cdc0.cpp'
         TestSource = '00/91/CAIStateGroupMinionReactToNoiseMethods_IsRunnable_0091cdc0_test.cpp'
         PassPattern = '0091cdc0_TEST PASS'

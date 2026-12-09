@@ -1,0 +1,8 @@
+REPRODUCED_SLOT 0090236e ?Cleanup@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ 0093e240
+REPRODUCED_SLOT 0090236e ?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ 008ff9a0
+REPRODUCED_SLOT 0090236e ?IsRunnable@CAIStateGroup_MeleeCombatNearbyBase@@MAE_NXZ 0093d270
+REPRODUCED_SLOT 0090236e ?IsStillRunnable@CAIStateGroup_MeleeCombatNearby2@@MBE_N_N@Z 0093db10
+REPRODUCED_SLOT 0090236e ?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ 0093d170
+REPRODUCED_SLOT 0090236e ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ 0093d720
+REPRODUCED_SLOT 0090236e ?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ 0093e5e0
+{'table_lines': 9, 'reproduced': 9, 'reproduced_slot': 7, 'reproduced_leaf': 2}

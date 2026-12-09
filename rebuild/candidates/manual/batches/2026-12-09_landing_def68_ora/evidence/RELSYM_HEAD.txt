@@ -1,0 +1,4 @@
+00902392 UNDEF not in PDB sets / bindings: ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ
+00902db9 UNDEF not in PDB sets / bindings: ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ
+0090236e UNDEF not in PDB sets / bindings: ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ
+relsym: 5 objects, 3 problems, 0 vftables unbound at the retail address

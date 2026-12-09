@@ -712,7 +712,6 @@ T1	other	GetPTarget	1	1		006af520
 T1	other	ICustomProcessInterface	1	1		01278000
 T1	other	IsAppropriateEntryExisting	1	1		00738f90
 T1	other	MicroThread	1	1		009d8710
-T1	other	MicroThreadInfo	1	1		0129b928
 T1	other	NBankFileManager	1	4		013ca79c
 T1	other	NCameraModes	1	1		00874f80
 T1	other	NCreatureHiding	1	1	engine/NCreatureHiding.h	0074a5d0
@@ -2369,7 +2368,6 @@ T3	standin	CClass_008f8160	1	1		008f8160
 T3	standin	CClass_00990180	1	1		00990180
 T3	standin	CClass_009a9930	1	1		009a9930
 T3	standin	CClass_009aa240	1	1		009aa240
-T3	standin	CClass_009d8630	1	1		009d8630
 T3	standin	CClass_00a23fc0	1	1		00a23fc0
 T3	standin	CClass_00a23ff0	1	1		00a23ff0
 T3	standin	CClass_00a35f70	1	1		00a35f70

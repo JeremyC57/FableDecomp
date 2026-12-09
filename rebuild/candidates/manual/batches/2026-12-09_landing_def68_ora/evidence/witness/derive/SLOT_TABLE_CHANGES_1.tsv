@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+add	??_ECAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z	008ff972	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearbyBase@@6B@ slot 0 emitted by landed row 0090236e (other_spelling; target rtti_identified)
+add	??_ECAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z	008ff9a4	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 0 emitted by landed row 0090236e (other_spelling; target rtti_identified)
+add	?GetStateGroupType@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MBE?AW4EAIStateGroupType@@XZ	008ff9d2	00902392	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@6B@ slot 8 emitted by landed row 00902392 (self; target agree_pdb)
+add	??_ECAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z	008ff9d6	00902392	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@6B@ slot 0 emitted by landed row 00902392 (other_spelling; target rtti_identified)
+add	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby@@MBE?AW4EAIStateGroupType@@XZ	0090234e	00902db9	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby@@6B@ slot 8 emitted by landed row 00902db9 (self; target agree_pdb)
+add	??_ECAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z	00902352	00902db9	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby@@6B@ slot 0 emitted by landed row 00902db9 (other_spelling; target rtti_identified)
+add	?IsStillRunnable@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MBE_N_N@Z	0093dc10	00902392	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@6B@ slot 14 emitted by landed row 00902392 (self; target agree_pdb)
+add	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ	0093e2d0	00902392	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@6B@ slot 12 emitted by landed row 00902392 (self; target agree_pdb)
+add	?Cleanup@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ	0093e560	00902392	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@6B@ slot 9 emitted by landed row 00902392 (self; target agree_pdb)
+add	?Cleanup@CAIStateGroup_MeleeCombatNearby@@MAEXXZ	0096edb0	00902db9	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby@@6B@ slot 9 emitted by landed row 00902db9 (self; target agree_pdb)
+add	?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ	0096ee90	00902db9	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby@@6B@ slot 12 emitted by landed row 00902db9 (self; target agree_pdb)

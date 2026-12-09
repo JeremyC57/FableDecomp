@@ -16596,7 +16596,7 @@ address	symbol	status	leaf_given
 0093d030	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
 0093d140	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	RELOCATION_MATCH	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
 0093d170	?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ	MATCH	?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ
-0093d720	?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ	RELOCATION_MATCH	OnReadyToAttack
+0093d720	?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ	RELOCATION_MATCH	?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ
 0093db70	?GetProximityToBeConsideredNearToEnemyCreature@CAIStateGroup_MeleeCombatNearby2@@ABEMXZ	RELOCATION_MATCH	?GetProximityToBeConsideredNearToEnemyCreature@CAIStateGroup_MeleeCombatNearby2@@ABEMXZ
 0093dbd0	?IsEnemyCreatureNearCombatPosition@CAIStateGroup_MeleeCombatNearby2@@ABE_NXZ	RELOCATION_MATCH	?IsEnemyCreatureNearCombatPosition@CAIStateGroup_MeleeCombatNearby2@@ABE_NXZ
 0093dde0	?AttackEnemy@CAIStateGroup_MeleeCombatNearby2@@AAEXXZ	RELOCATION_MATCH	?AttackEnemy@CAIStateGroup_MeleeCombatNearby2@@AAEXXZ
@@ -29811,3 +29811,5 @@ address	symbol	status	leaf_given
 00c3e4b0	??1CSalVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalVoice@@UAE@XZ
 00c596c0	??_GCSalVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalVoice@@UAEPAXI@Z
 00c33100	??3CCodaObjectBase@@SAXPAX@Z	RELOCATION_MATCH	??3CCodaObjectBase@@SAXPAX@Z
+00902392	?Alloc@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@SIPAVCAIStateGroupBase@@XZ
+00902db9	?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ

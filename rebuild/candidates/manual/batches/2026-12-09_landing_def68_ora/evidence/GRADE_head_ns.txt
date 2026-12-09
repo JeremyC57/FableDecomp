@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0093d720   WARN SHARED_HEADER_AVAILABLE CRegionDef (engine/CRegionDef.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093d720   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+0093d720   RELOCATION_MATCH PASS   OnReadyToAttack
+00902392   RELOCATION_MATCH PASS   Alloc
+00902db9   RELOCATION_MATCH PASS   Alloc
+0090236e   RELOCATION_MATCH PASS   Alloc
+008ff9a0   MATCH            PASS   GetStateGroupType
+
+WINS: 5
+  0093d720 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::OnReadyToAttack
+  00902392 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::?Alloc@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@SIPAVCAIStateGroupBase@@XZ
+  00902db9 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby::?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ
+  0090236e RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby2::?Alloc@CAIStateGroup_MeleeCombatNearby2@@SIPAVCAIStateGroupBase@@XZ
+  008ff9a0 MATCH CAIStateGroup_MeleeCombatNearby2::?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ
+EXIT 0
