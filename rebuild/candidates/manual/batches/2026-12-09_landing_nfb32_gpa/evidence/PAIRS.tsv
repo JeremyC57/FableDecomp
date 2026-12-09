@@ -1,0 +1,2 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c4d740	24	dir32	__imp__GetProcAddress@8	0143fe44	same_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-

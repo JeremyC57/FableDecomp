@@ -1,0 +1,3 @@
+      2   00c56060 RELOCATION_MATCH CAudioContext::?SetCaps@CSalOpenAL@@UAEXXZ
+      2 00c56060   RELOCATION_MATCH PASS   SetDefaultSpeakerConfig
+      2 00c56060   WARN STANDIN_LEAF ?SetCaps@CSalOpenAL@@UAEXXZ (catalog CAudioContext::SetDefaultSpeakerConfig; names another function)

@@ -55,6 +55,13 @@ public:
  void SourcePlay(unsigned int source);
 #endif
  void SourcePause(unsigned int source);
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_STOP
+// Opt-in (NFB32 run stop, rows 0x00C57640 / 0x00C579C0; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES, in whose
+// layout branch the entry-point slot +0x7C is named): SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj public
+// ?SourceStop@CSalOpenAL@@QAEXI@Z (75 bytes, the same instruction sequence as retail 0x00C57640; inline in the SDK header, out of line in
+// retail, called once from 0x00C579C0). Declaration only: row 0x00C57640 defines it.
+ void SourceStop(unsigned int source);
+#endif
 #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
 // Opt-in (NFB30 run play, rows 0x00C57D80 / 0x00C72800 / 0x00C73050; add-only, default off; needs
 // FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE and is laid out only when FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31 is off): the SDK header
@@ -95,7 +102,18 @@ public:
 // SDK 2.10 CODAApi.lib Release public ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z (SalOpenALVoice.obj), ?SourceF@CSalOpenAL@@QAEXIHM@Z
 // (SalOpenAL2DVoice.obj) and ?SourceFv@CSalOpenAL@@QAEXIHPAM@Z (SalOpenAL3DVoice.obj), SDK header inlines whose out-of-line retail
 // copies are 0x00C57500 / 0x00C72510 / 0x00C88050. Declarations only: the rows define them.
+#ifdef FABLE_RETAIL_CSALOPENAL_DELETESOURCES_INLINE
+// Opt-in (NFB32 run stop, row 0x00C579C0; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_SOURCE_PARAMS): the SDK header's inline
+// body of DeleteSources, for the TU that expands it in line (0x00C579C0 does). Without this macro DeleteSources is a
+// declaration and row 0x00C57500 defines retail's out-of-line copy.
+ void DeleteSources(unsigned int count, unsigned int* sources) {
+  if (!m_pDeleteSources)
+   m_pDeleteSources = (void (__cdecl*)(unsigned int, unsigned int*))GetALProcAddress("alDeleteSources");
+  m_pDeleteSources(count, sources);
+ }
+#else
  void DeleteSources(unsigned int count, unsigned int* sources);
+#endif
  void SourceF(unsigned int source, int param, float value);
  void SourceFv(unsigned int source, int param, float* values);
 #endif
@@ -307,7 +325,13 @@ private:
  unsigned char Opaque070[4];
  void (__cdecl* m_pSourcePause)(unsigned int);  // +0x74 "alSourcePause"
 #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_STOP
+ unsigned char Opaque078[4];
+ void (__cdecl* m_pSourceStop)(unsigned int);   // +0x7C "alSourceStop"
+ unsigned char Opaque080[4];
+#else
  unsigned char Opaque078[0x0c];
+#endif
  void (__cdecl* m_pSourceRewind)(unsigned int); // +0x84 "alSourceRewind"
  unsigned char Opaque088[8];
  void (__cdecl* m_pSourceUnqueueBuffers)(unsigned int, unsigned int, unsigned int*);   // +0x90 "alSourceUnqueueBuffers"

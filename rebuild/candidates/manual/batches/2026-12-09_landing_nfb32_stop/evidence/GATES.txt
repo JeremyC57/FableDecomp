@@ -1,0 +1,18 @@
+Base: wt_BEH69 = main 314484b834 (all six nfb31 runs landed); no stack.
+base check (files of the main checkout, no git): engine/CSalOpenAL.h and the two row sources byte-equal between the worktree and main at build time
+ownership (OWNERSHIP.txt, NFB31's fixed ownchk.sh): both rows in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, any batches/*acctB*/ file, T3_PORT_QUEUE.tsv columns 2-3
+sdk compare (SDKCMP.txt, bounded to the row length 75): 0x00C57640 v ?SourceStop@CSalOpenAL@@QAEXI@Z: 27 / 27 instructions, 0 structural, 1 layout-only
+callers (CALLERS.txt): one E8 site of 0x00C57640 (0x00C579E8, in 0x00C579C0); 0x00C579C0 has no call site, 2 absolute references (vftable slots)
+census (CENSUS.txt): one table line targets / is witnessed by the run rows (?SourceStop@CAudioContext -> 00c57640, witness 00c579c0); no other landed row calls an out-of-line SourceStop
+qc (VC7.1 compile v oracle bytes, relocation fields masked): 2 SAME
+grade HEAD ns: 2 PASS, EXIT 0 (WARN SHARED_HEADER_AVAILABLE CCodaObjectBase on 0x00C579C0, cured by this run)
+grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): 2 RELOCATION_MATCH PASS each, EXIT 0; WARN STANDIN_LEAF on 0x00C57640 = the catalog label, cured by relabel.tsv; WARN RELOC_NAME g_OpenAL labelled g_AudioContext on 0x00C579C0 (the known label of 0x0143BDB0, as in NFB30 / NFB31's caller ports)
+after sandbox (this run at the landed paths, tables applied): 2 RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk (PK_MAIN_RUN.txt, pk_new_*.tsv): 0x00C579C0: EQ ??3CCodaObjectBase@@SAXPAX@Z, EQ ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z (retail 0x00C57500); NOADDR for the header inlines GetALProcAddress / DeleteBuffers / SourceI (no table line under these spellings); 0x00C57640: NOADDR GetALProcAddress; no NEQ
+relsym: 2 objects, 0 problems
+witness (sandbox): 2 rows RELOCATION_MATCH; control reproduced the run's one table line (?SourceStop@CSalOpenAL@@QAEXI@Z -> 00c57640, witness 00c579c0); PAIRS.tsv: the other_spelling pairs are ?ALGetProcAddress@CSalOpenAL v the stand-in ?GetProcAddress@CAudioContext at 0x00C4D740 (both tabled; run gpa respells that self)
+purity: genuine / genuine. passchk: tests unchanged (HEAD tests; catalog '<addr>_TEST PASS')
+ppid (logs/ppid.txt, this run's header v the worktree tree): 41 landed includers (sources + tests) `same`; 0 landed files define FABLE_RETAIL_CSALOPENAL_SOURCE_STOP; control: the two run rows DIFF
+includer regrade, read-only (B_ROWS_REGRADE.txt; sandbox root, this run's header at the landed path, no overlay): 38 of 38 landed row includers PASS ns and strict, EXIT 0
+land_check pre: stops only at the open claim; rest: holds, results, stale OK, PASS after the claim check (through the no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt): 0 moves

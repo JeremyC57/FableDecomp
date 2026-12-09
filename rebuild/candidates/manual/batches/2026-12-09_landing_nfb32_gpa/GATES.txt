@@ -1,0 +1,16 @@
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb32a/lc_stop/REPORT_pre.md
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb32a/lc_gpa/REPORT_pre.md
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb32a/lc_caps/REPORT_pre.md
+OK   lander: 2 landed, 0 held; multi-target lines 20 -> 20
+OK   lander: 1 landed, 0 held; multi-target lines 20 -> 20
+OK   lander: 1 landed, 0 held; multi-target lines 20 -> 20
+FAIL tracker: 3 moves, 3 unexpected, 3 missing
+OK   pk_all --leaf on all 2 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 2 rows): rows with a missing pair 0 of 2; control 1 of 1 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb32a/lc_stop/REPORT_post.md
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 1 of 1 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb32a/lc_gpa/REPORT_post.md
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb32a/lc_caps/REPORT_post.md

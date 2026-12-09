@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c56060	ACCEPT	?SetDefaultSpeakerConfig@CAudioContext@@UAEXXZ	?SetCaps@CSalOpenAL@@UAEXXZ	self respelt onto engine/CSalOpenAL.h (virtual declared by opt-in FABLE_RETAIL_CSALOPENAL_CREATE_VOICE; SDK-identical body); the six address-named globals become fields of g_SalCaps (engine/CodaCaps.h); no header change; RELOCATION_MATCH PASS non-strict and strict

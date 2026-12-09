@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?g_speakerWord_0139c994@@3JA	0139c994	00c56060	stand-in spelling of a field of ?g_SalCaps@@3U_CCAPS@@A 0x0139C988 (census: 0x00C56060 is the only landed source that names it)
+delete	?g_speakerWord_0139c9ac@@3JA	0139c9ac	00c56060	stand-in spelling of a field of ?g_SalCaps@@3U_CCAPS@@A 0x0139C988 (census: 0x00C56060 is the only landed source that names it)
+delete	?g_speakerWord_0139ca00@@3JA	0139ca00	00c56060	stand-in spelling of a field of ?g_SalCaps@@3U_CCAPS@@A 0x0139C988 (census: 0x00C56060 is the only landed source that names it)

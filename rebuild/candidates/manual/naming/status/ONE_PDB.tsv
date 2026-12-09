@@ -9871,6 +9871,7 @@ address	set	witnessed_by_other_row	symbol
 013bada0	egod	y	?WeaponTrailAlphaAddedToConsole@CTCWeaponTrail@@0_NA
 013bade0	egod	y	?OPINION_SOURCE_DEF_NAME@NFire@@3ABVCCharString@@B
 013bae04	egod	y	?AccuracyOverride@CTCHeroRangedAttacks@@0MA
+013bae24	egod	y	?CountBetMoneyDown@CTCAIScratchpad@@2_NA
 013bae70	egod	y	?DrunkennessDeltaPerFrameOfDrinking@CTCDrunkenness@@0MB
 013bae80	egod	y	?MostRecentFishWeight@CTCFish@@2MA
 013bae94	egod	y	?SymbolStrings@CTCOracleMinigame@@0QBVCCharString@@B
@@ -9935,6 +9936,7 @@ address	set	witnessed_by_other_row	symbol
 013d27ec	egod	y	?InflateStream@CCompressorZlib@@0Uz_stream_s@@A
 013d2824	egod	y	?InflateInitialised@CCompressorZlib@@0_NA
 013d2838	egod	y	?PActiveProcess@CASuspendableProcess@@1PAV1@A
+013d28e8	egod	y	?ReuseBusyTextures@CTextureManager@@0_NA
 013d2d70	egod	y	?ClothMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A
 013d2e10	egod	y	?RandomSeed@NParticleEngine@@3KA
 013d2e14	egod	y	?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A

@@ -1,0 +1,14 @@
+# census (worktree = main 314484b834): reloc_bindings lines that target the row or are witnessed by it
+16554:?g_speakerWord_0139c994@@3JA	0139c994	00c56060
+16555:?g_speakerWord_0139c9ac@@3JA	0139c9ac	00c56060
+16556:?g_speakerWord_0139ca00@@3JA	0139ca00	00c56060
+# landed sources that name one of the six stand-in globals of the HEAD row:
+rebuild/src/compiled/00/c5/CAudioContext_SetDefaultSpeakerConfig_00c56060.cpp
+# the record: 
+23912:?g_SalCaps@@3U_CCAPS@@A	0139c988	00c3db80
+# other spellings bound inside the record's range at the six field addresses (other rows' debt, not touched):
+9882:?g_speakerCount@@3JA	0139ca04	00c448d0
+9883:?g_speakerMask@@3KA	0139ca08	00c448d0
+16554:?g_speakerWord_0139c994@@3JA	0139c994	00c56060
+16555:?g_speakerWord_0139c9ac@@3JA	0139c9ac	00c56060
+16556:?g_speakerWord_0139ca00@@3JA	0139ca00	00c56060

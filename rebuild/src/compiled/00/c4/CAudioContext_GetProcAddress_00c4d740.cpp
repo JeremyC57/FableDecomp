@@ -1,53 +1,29 @@
-// CAudioContext::GetProcAddress(const char* name) -- resolves an OpenAL entry point: on first use the DLL's
-// alGetProcAddress export is fetched (and, when the context is configured to go through it, re-resolved via itself),
-// then the requested name is looked up through it.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D740, length 76 bytes.
-// Callees: GetProcAddress (IAT 0x0143FE44, "alGetProcAddress" @ 0x012B877C), the resolved alGetProcAddress (cdecl).
-// The flag byte at +0x104 is read before the first store (`mov cl ; test cl ; mov [esi+0E8h],eax ; je`); the second
-// resolution calls the value just fetched (`call eax`) and overwrites the member.
-struct CAudioContext;
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
+// CSalOpenAL::ALGetProcAddress(unsigned char* name) -- resolve an OpenAL entry point through alGetProcAddress: on first use fetch the module's alGetProcAddress export (and, when the platform routes through it, re-resolve it through itself), then look the requested name up
+// Leaf: ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D740, 78 bytes, thiscall, ret 4.
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z (an SDK header inline emitted as a
+//   COMDAT in SalOpenAL.obj and five more objects): the same instruction sequence as retail over the row length (evidence SDKCMP.txt);
+//   the SDK callers' relocations name the same symbol at the matching retail call sites (landed 0x00C71870, queue line dec1103). It is
+//   the only SDK member that pushes "alGetProcAddress" 0x012B877C and caches into the resolver slot +0xE8. No PDB set names it. Was the
+//   stand-in ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z on a row-local platform model (NFB32 run gpa); landed rows already bind the
+//   address under this spelling (reloc_bindings witness 0x00C71870), the stand-in line stays for the unported callers.
+// Callees: kernel32 GetProcAddress (IAT 0x0143FE44) on the module handle +4, then the resolved alGetProcAddress (cdecl).
+// Shape: the router flag +0x104 is read before the first store (`mov cl ; test cl ; mov [esi+0E8h],eax ; je`); the second resolution
+//   calls the value just fetched (`call eax`) and overwrites the member.
+// Model: engine/CSalOpenAL.h (B's header, unchanged: it declares the member and defines it inline only under
+//   FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31, which this row leaves off), reached through engine/CSalOpenALVoice.h (RN-NFB30-1).
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#include "engine/CSalOpenALVoice.h"
 
-typedef void* (__cdecl* PFN_alGetProcAddress)(const char* name);
-typedef void (__cdecl* PFN_alcProcessContext)(void* context);
-typedef void (__cdecl* PFN_alListener3f)(long param, float v1, float v2, float v3);
-typedef void (__cdecl* PFN_alSourceUnqueueBuffers)(unsigned long source, long count, unsigned long* buffers);
-typedef long (__cdecl* PFN_alGetEnumValue)(const char* name);
-
-// Retail OpenAL wrapper: the DLL module handle at +4, lazily resolved entry points, the device context at +0x100 and
-// the flag at +0x104 that routes resolution through alGetProcAddress instead of the DLL export table.
-struct CAudioContext {
-    void* __vftable;
-    void* Module;                                        // +4
-    unsigned char _pad0[0x18];
-    PFN_alcProcessContext pfnProcessContext;             // +0x20
-    unsigned char _pad1[0x6c];
-    PFN_alSourceUnqueueBuffers pfnSourceUnqueueBuffers;  // +0x90
-    unsigned char _pad2[4];
-    PFN_alListener3f pfnListener3f;                      // +0x98
-    unsigned char _pad3[0x4c];
-    PFN_alGetProcAddress pfnGetProcAddress;              // +0xe8
-    PFN_alGetEnumValue pfnGetEnumValue;                  // +0xec
-    unsigned char _pad4[0x10];
-    void* Context;                                       // +0x100
-    bool UseALGetProcAddress;                            // +0x104
-    unsigned char _pad5[3];
-    long PendingUpdates;                                 // +0x108
-    unsigned char _pad6[0xa4];
-    bool ContextDirty;                                   // +0x1b0
-    void* GetProcAddress(const char* name);              // 0x00C4D740
-    void ProcessContext();                               // 0x00C56020
-    void Listener3f(long param, float v1, float v2, float v3);                      // 0x00C560F0
-    void SourceUnqueueBuffers(unsigned long source, long count, unsigned long* buffers);   // 0x00C576E0
-    long GetEnumValue(const char* name);                 // 0x00C57730
-};
-
-void* CAudioContext::GetProcAddress(const char* name)
+void* CSalOpenAL::ALGetProcAddress(unsigned char* name)
 {
-    if (!pfnGetProcAddress) {
-        pfnGetProcAddress = (PFN_alGetProcAddress)::GetProcAddress(Module, "alGetProcAddress");
-        if (UseALGetProcAddress)
-            pfnGetProcAddress = (PFN_alGetProcAddress)pfnGetProcAddress("alGetProcAddress");
+    if (!m_pGetProcAddress) {
+        m_pGetProcAddress = (void* (__cdecl*)(unsigned char*))::GetProcAddress(m_hModule, "alGetProcAddress");
+        if (m_bRouter)
+            m_pGetProcAddress = (void* (__cdecl*)(unsigned char*))m_pGetProcAddress((unsigned char*)"alGetProcAddress");
     }
-    return pfnGetProcAddress(name);
+    return m_pGetProcAddress(name);
 }

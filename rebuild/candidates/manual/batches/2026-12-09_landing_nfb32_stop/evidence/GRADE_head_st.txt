@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c57640   RELOCATION_MATCH PASS   SourceStop
+00c579c0   WARN SHARED_HEADER_AVAILABLE CCodaObjectBase (engine/CCodaObjectBase.h)
+00c579c0   HEADER_POLICY    -      ReleaseBuffer
+
+WINS: 1
+  00c57640 RELOCATION_MATCH CAudioContext::?SourceStop@CAudioContext@@QAEXK@Z
+EXIT 0

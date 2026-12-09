@@ -1,0 +1,16 @@
+Base: wt_BEH69 = main 314484b834; no stack; no header change.
+ownership (OWNERSHIP.txt): not in UNMATCHED_ROWS.tsv, not in pending/2026-12-09_b_authoring/, no T3 line. The fixed ownchk.sh reports ACCTB(b12b18): that is a mention only (NAME_FIXES / NOTES of rows 0x00C71E10 / 0x00C71E90 cite the address as the platform's resolver); the row was landed in 2026-10 (oldest batch naming it: 2026-10-14_linux_eh19), before the account split
+sdk compare (SDKCMP.txt, bounded to the catalog length 78): 23 / 23 instructions, 0 structural, 5 layout-only (slot and flag displacements)
+callers (CALLERS.txt): 119 E8 / E9 sites; no caller is touched by this run
+census (CENSUS.txt): two table lines target the row (the stand-in, witness 0x00C4D960; the SDK spelling, witness 0x00C71870); neither changes
+qc (VC7.1 compile v oracle bytes): SAME
+grade HEAD ns: PASS, EXIT 0
+grade new ns / strict (worktree headers, no overlay): RELOCATION_MATCH PASS, EXIT 0; WARN STANDIN_LEAF = the catalog label, cured by relabel.tsv
+after sandbox (the row at its landed path, tables applied): RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk: no symbol lines (the row calls only the import and the cached entry point); no NEQ
+relsym: 1 object, 0 problems
+witness (sandbox): 1 row RELOCATION_MATCH; control reproduced the one table line the row witnesses (__imp__GetProcAddress@8 -> 0143fe44)
+purity: genuine / genuine. passchk: test unchanged (HEAD test; catalog '00c4d740_TEST PASS')
+ppid / includer regrade: not applicable (no header change)
+land_check pre: stops only at the open claim; rest: holds, results, stale OK, PASS after the claim check (through the no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt): 0 moves

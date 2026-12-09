@@ -1,0 +1,9 @@
+00c4d740: ACCTB(2026-12-08_landing_acctB_b12b18 )
+# the ACCTB hit is a mention, not a landing: the only acctB batch files that name the address are NAME_FIXES_00c71e10.tsv / NAME_FIXES_00c71e90.tsv / NOTES / HEADERS notes of batch b12b18 (rows 0x00C71E10 / 0x00C71E90), which cite it as the resolver of the platform object:
+batches/2026-12-08_landing_acctB_b12b18/NAME_FIXES_00c71e10.tsv:/ 0x00C4DE00; the object is the CSalOpenAL whose resolver 0x00C4D740 (?ALGetProcAddress@CSalOpenAL) and +0xF
+batches/2026-12-08_landing_acctB_b12b18/NAME_FIXES_00c71e90.tsv:/ 0x00C4DE00; the object is the CSalOpenAL whose resolver 0x00C4D740 (?ALGetProcAddress@CSalOpenAL) and +0xF
+# the row itself was landed by (batch dirs whose files name it, oldest first):
+2026-10-14_linux_eh19
+2026-10-14_linux_hand13
+2026-10-14_linux_hand38
+# not in UNMATCHED_ROWS.tsv, not in pending/2026-12-09_b_authoring

@@ -1,0 +1,1 @@
+# no E8 / E9 site; absolute occurrences of 00c56060 in the image: 1 (file offset 0xeb8c24)

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c4d740   RELOCATION_MATCH PASS   ALGetProcAddress
+
+WINS: 1
+  00c4d740 RELOCATION_MATCH CSalOpenAL::?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z

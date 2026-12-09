@@ -16550,9 +16550,6 @@ __imp__DebugBreak@0	0143fe64	00c16750
 ?Initialise@CDecodedStream@@QAE_NXZ	00c54510	00c547a0
 ?Initialize@CSalSw3DVoice@@AAE_NW4CHRTFMODE@@@Z	00c55680	00c556e0
 ?g_scratchRing_0143bcb0@@3PAEA	0143bcb0	00c556e0
-?g_speakerWord_0139c994@@3JA	0139c994	00c56060
-?g_speakerWord_0139c9ac@@3JA	0139c9ac	00c56060
-?g_speakerWord_0139ca00@@3JA	0139ca00	00c56060
 @ov_pcm_seek@12	00c8b490	00c88640
 @ov_pcm_seek_page@12	00c8ae90	00c88640
 @ov_pcm_tell@4	00c8b9b0	00c88640
@@ -18198,7 +18195,6 @@ __imp__GetSystemInfo@4	0143fe4c	00caa290
 ?_M_insert_overflow@?$vector@VCSequenceInfo@N3DAnimationBuilder@@V?$allocator@VCSequenceInfo@N3DAnimationBuilder@@@std@@@std@@IAEXPAVCSequenceInfo@N3DAnimationBuilder@@ABV34@ABU__false_type@2@I_N@Z	00ab2ce0	00ab2e40
 ?_M_clear@?$vector@VCTVertexWaterBackground@@V?$allocator@VCTVertexWaterBackground@@@std@@@std@@IAEXXZ	00b800f0	00b7ffc0
 ??6CString@@QAIAAV0@K@Z	00c0df10	00c4c080
-?SourceStop@CAudioContext@@QAEXK@Z	00c57640	00c579c0
 ?EncodeSample@CImaAdpcmCodec@@CIHHPAHH@Z	00c5f2d0	00c5f3b0
 ?m_asNextStep@CImaAdpcmCodec@@0QBFB	012b91a0	00c5f3b0
 ?m_asStep@CImaAdpcmCodec@@0QBFB	012b91c0	00c5f3b0
@@ -42186,3 +42182,4 @@ _$E5	0122ae50	01224c00
 ??0CVsyncCallbackTimer@@QAE@XZ	009f70e0	009c0e50
 ?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90
 ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	009f03b0
+?SourceStop@CSalOpenAL@@QAEXI@Z	00c57640	00c579c0

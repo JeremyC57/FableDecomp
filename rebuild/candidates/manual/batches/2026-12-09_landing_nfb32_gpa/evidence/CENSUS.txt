@@ -1,0 +1,4 @@
+# census (worktree = main 314484b834): reloc_bindings lines that target the row
+5575:?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	00c4d960
+20164:?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	00c71870
+# the stand-in line (witness 0x00C4D960, an unported caller) stays: 50-odd landed rows still bind the stand-in spelling; the SDK spelling is already tabled (witness 0x00C71870). No table change. descriptive_names: no line for 00c4d740 before this run

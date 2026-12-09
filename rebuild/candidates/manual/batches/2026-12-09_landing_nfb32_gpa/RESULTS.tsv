@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c4d740	ACCEPT	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	self respelt onto engine/CSalOpenAL.h (no header change: B's header declares the member; SDK instruction sequence); the address keeps its second, stand-in table spelling for the unported callers (stated debt); RELOCATION_MATCH PASS non-strict and strict

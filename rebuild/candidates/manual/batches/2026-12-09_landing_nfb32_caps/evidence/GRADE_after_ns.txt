@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c56060   WARN STANDIN_LEAF ?SetCaps@CSalOpenAL@@UAEXXZ (catalog CAudioContext::SetDefaultSpeakerConfig; names another function)
+00c56060   RELOCATION_MATCH PASS   SetDefaultSpeakerConfig
+
+WINS: 1
+  00c56060 RELOCATION_MATCH CAudioContext::?SetCaps@CSalOpenAL@@UAEXXZ
+EXIT 0

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c56060   RELOCATION_MATCH PASS   SetDefaultSpeakerConfig
+
+WINS: 1
+  00c56060 RELOCATION_MATCH CAudioContext::?SetDefaultSpeakerConfig@CAudioContext@@UAEXXZ
+EXIT 0

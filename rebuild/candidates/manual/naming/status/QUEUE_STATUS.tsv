@@ -5472,7 +5472,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7430	land1011aq	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 7431	land1011aq	013bae1d	?BettingActive@CTCAIScratchpad@@2_NA	partial	?g_BettingHudEnabled_013bae1d@@3EA || ?g_bBettingInputEnabled@@3_NA
 7432	land1011aq	013bae20	?BettingAmount@CTCAIScratchpad@@2JA	partial	?g_bettingAmount@@3HA || ?g_bettingAmount@@3JA
-7433	land1011aq	013bae24	?CountBetMoneyDown@CTCAIScratchpad@@2_NA	partial	?g_countBetMoneyDown@@3EA || ?g_countBetMoneyDown@@3_NA
+7433	land1011aq	013bae24	?CountBetMoneyDown@CTCAIScratchpad@@2_NA	closed	
 7434	land1011aq	013ce558	?GFastOneOverSqrtTable@@3PAKA	closed	
 7435	land1011aq	013d28d4	?CurrentAlignment@CMemoryAllocatorBase@@1KA	partial	?g_AllocatorAlignment@@3KA || ?g_CurrentAlignment@@3KA || ?g_LastAllocatorUsage_013d28d4@@3JA || ?g_LastAllocatorUsage_013d28d4@@3KA
 7436	land1011aq	013d28d8	?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA	partial	?g_AllocatorAlignmentShift@@3KA || ?g_CurrentAlignmentShift@@3KA || ?g_LastAllocatorChunkCounter_013d28d8@@3JA || ?g_LastAllocatorChunkCounter_013d28d8@@3KA || ?g_LastAllocatorChunkCounter_013d28d8@@3PAUCMemoryAreaChunk@@A
@@ -9292,7 +9292,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11521	land1119h3c2831	0063f4b0	??$ForEachInRoughArea@VCThingPhysical@@V?$CFilter_Bind2@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@VCThingFindNavigationLayerAt@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@ABVCThingFindNavigationLayerAt@@@Z	closed	
 11522	land1119h3c2831	0063f7c0	??R	open	??$ForEachInRoughArea@VCThingPhysical@@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@VCThingFindNavigationLayerAt@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@ABVCThingFindNavigationLayerAt@@@Z
 11523	land1119h3c2831	00b52990	?UpdateBoxPositions@CEngineWeatherRenderer@@AAEXXZ	closed	
-11524	land1119h3c2831	013d28e8	?ReuseBusyTextures@CTextureManager@@0_NA	partial	?g_bStealPendingTextures@@3_NA
+11524	land1119h3c2831	013d28e8	?ReuseBusyTextures@CTextureManager@@0_NA	closed	
 11525	land1119nf101	005da920	?GetMissileLoadCarrySlot@CTCWeapon@@QBEJXZ	closed	
 11526	land1119nf100	005bc450	?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z	partial	?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z
 11527	land1119p989b3	00c40f50	?sal_gainToLevel@@YAHM@Z	partial	?AmplitudeToMillibels@@

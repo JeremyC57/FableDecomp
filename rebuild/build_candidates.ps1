@@ -191886,7 +191886,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4d740'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c4/CAudioContext_GetProcAddress_00c4d740.cpp'
         TestSource = '00/c4/CAudioContext_GetProcAddress_00c4d740_test.cpp'
         PassPattern = '00c4d740_TEST PASS'
@@ -349425,7 +349425,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56060'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_SetDefaultSpeakerConfig_00c56060.cpp'
         TestSource = '00/c5/CAudioContext_SetDefaultSpeakerConfig_00c56060_test.cpp'
         PassPattern = '00c56060_TEST PASS'
@@ -358354,7 +358354,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57640'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_SourceStop_00c57640.cpp'
         TestSource = '00/c5/CAudioContext_SourceStop_00c57640_test.cpp'
         PassPattern = '00c57640_TEST PASS'

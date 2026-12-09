@@ -1,0 +1,7 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c56060	6	dir32	?g_SalCaps@@3U_CCAPS@@A	0139c988	other_witness	no_self	data	split_unknown		leaf	-
+00c56060	11	dir32	?g_SalCaps@@3U_CCAPS@@A	0139c988	other_witness	no_self	data	split_unknown		leaf	-
+00c56060	18	dir32	?g_SalCaps@@3U_CCAPS@@A	0139c988	other_witness	no_self	data	split_unknown		leaf	-
+00c56060	24	dir32	?g_SalCaps@@3U_CCAPS@@A	0139c988	other_witness	no_self	data	split_unknown		leaf	-
+00c56060	33	dir32	?g_SalCaps@@3U_CCAPS@@A	0139c988	other_witness	no_self	data	split_unknown		leaf	-
+00c56060	39	dir32	?g_SalCaps@@3U_CCAPS@@A	0139c988	other_witness	no_self	data	split_unknown		leaf	-

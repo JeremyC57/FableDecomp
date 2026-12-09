@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c4d740   LEAF_MISMATCH(?GetProcAddress@CAudioContext@@QAEPAXPBD@Z) PASS   GetProcAddress
+
+WINS: 0
+EXIT 0

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c4d740   RELOCATION_MATCH PASS   GetProcAddress
+
+WINS: 1
+  00c4d740 RELOCATION_MATCH CAudioContext::GetProcAddress
+EXIT 0

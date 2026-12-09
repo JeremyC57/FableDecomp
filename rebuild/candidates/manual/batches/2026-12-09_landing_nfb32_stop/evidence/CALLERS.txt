@@ -1,0 +1,2 @@
+00c579e8 call 00c57640
+# raw scan: E8 / E9 rel32 sites listed above; absolute 32-bit occurrences in the image: 00c57640 0, 00c579c0 2

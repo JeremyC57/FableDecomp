@@ -24078,7 +24078,7 @@ address	symbol	status	leaf_given
 00c4d4b0	?ApplySlotB@CRenderLayerWin32@@QAEJJJ@Z	RELOCATION_MATCH	ApplySlotB
 00c4d520	?AcquireVoiceA@CAudioPlatform@@QAEJPAUCSoundDesc@@PAPAUCPooledVoice@@@Z	RELOCATION_MATCH	?AcquireVoiceA@CAudioPlatform@@
 00c4d5f0	?AcquireVoiceB@CAudioPlatform@@QAEJPAUCSoundDesc@@PAPAUCPooledVoice@@@Z	RELOCATION_MATCH	?AcquireVoiceB@CAudioPlatform@@
-00c4d740	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	RELOCATION_MATCH	GetProcAddress
+00c4d740	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	RELOCATION_MATCH	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
 00c4d790	?Suspend@CAudioContext@@QAEXXZ	RELOCATION_MATCH	?Suspend@CAudioContext@@
 00c4d7d0	?Process@CAudioContext@@QAEXXZ	RELOCATION_MATCH	?Process@CAudioContext@@
 00c4d850	??0CSentinelPair_00c4d850@@QAE@XZ	MATCH	??0CSentinelPair_00c4d850@
@@ -29869,3 +29869,6 @@ address	symbol	status	leaf_given
 00aa3560	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	RELOCATION_MATCH	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z
 00aa3c50	?BlendWith@C3DKeyframe@@QAEXABV1@M@Z	RELOCATION_MATCH	?BlendWith@C3DKeyframe@@QAEXABV1@M@Z
 00b05620	?GetInterpolatedOrientation@CParticle@NParticleEngine@@QBE?AVCQuaternion@@M@Z	RELOCATION_MATCH	?GetInterpolatedOrientation@CParticle@NParticleEngine@@QBE?AVCQuaternion@@M@Z
+00c57640	?SourceStop@CSalOpenAL@@QAEXI@Z	RELOCATION_MATCH	?SourceStop@CSalOpenAL@@QAEXI@Z
+00c579c0	?ReleaseBuffer@CVtable_012b8ed4@@UAEXXZ	RELOCATION_MATCH	?ReleaseBuffer@CVtable_012b8ed4@@UAEXXZ
+00c56060	?SetCaps@CSalOpenAL@@UAEXXZ	RELOCATION_MATCH	?SetCaps@CSalOpenAL@@UAEXXZ

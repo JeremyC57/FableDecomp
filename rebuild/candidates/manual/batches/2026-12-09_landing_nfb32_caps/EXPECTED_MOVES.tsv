@@ -1,0 +1,4 @@
+address	from	to	why
+0139c994	standin	-	the stand-in table line of an interior field of g_SalCaps 0x0139C988 is deleted (the row now relocates to ?g_SalCaps@@3U_CCAPS@@A)
+0139c9ac	standin	-	the stand-in table line of an interior field of g_SalCaps 0x0139C988 is deleted (the row now relocates to ?g_SalCaps@@3U_CCAPS@@A)
+0139ca00	standin	-	the stand-in table line of an interior field of g_SalCaps 0x0139C988 is deleted (the row now relocates to ?g_SalCaps@@3U_CCAPS@@A)

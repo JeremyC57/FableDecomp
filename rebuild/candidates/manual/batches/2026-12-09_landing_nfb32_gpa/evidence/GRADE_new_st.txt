@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c4d740   WARN STANDIN_LEAF ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z (catalog CAudioContext::GetProcAddress; names another function)
+00c4d740   RELOCATION_MATCH PASS   GetProcAddress
+
+WINS: 1
+  00c4d740 RELOCATION_MATCH CAudioContext::?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+EXIT 0

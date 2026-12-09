@@ -1,0 +1,3 @@
+      2   00c4d740 RELOCATION_MATCH CAudioContext::?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+      2 00c4d740   RELOCATION_MATCH PASS   GetProcAddress
+      2 00c4d740   WARN STANDIN_LEAF ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z (catalog CAudioContext::GetProcAddress; names another function)

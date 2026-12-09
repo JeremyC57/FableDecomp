@@ -46892,7 +46892,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4d4b0	ApplySlotB	CRenderLayerWin32	__thiscall	bool	2	CShaderConstantRange *,CShaderConstantRange *	1	yes	accepted									
 00c4d520	AcquireVoiceA	CAudioPlatform	unknown	undefined	0		0	yes	accepted									
 00c4d5f0	AcquireVoiceB	CAudioPlatform	unknown	undefined	0		0	yes	accepted									
-00c4d740	GetProcAddress	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c4d740	ALGetProcAddress	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c4d790	Suspend	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c4d7d0	Process	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c4d850	CSentinelPair_00c4d850	CSentinelPair_00c4d850	__thiscall	undefined	1	C3DDummyObject *	0	yes	accepted									
@@ -47033,7 +47033,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c55f60	GetEAXGlobalProperty	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c55fe0	SuspendContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56020	ProcessContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56060	SetDefaultSpeakerConfig	CAudioContext	unknown	undefined	0		0			discovered	gapscan							
+00c56060	SetCaps	CSalOpenAL	unknown	undefined	0		0			discovered	gapscan							
 00c56090	StringCatWorkerA	_global	unknown	undefined	0		0	yes	accepted									
 00c560f0	Listener3f	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56150	DistanceModel	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
@@ -47093,7 +47093,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c57550	Sourcei	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c575a0	GetSourceI	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c575f0	SourcePlay	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c57640	SourceStop	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c57640	SourceStop	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57690	SourceQueueBuffers	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c576e0	SourceUnqueueBuffers	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57730	GetEnumValue	CAudioContext	unknown	undefined	0		0	yes	accepted									

@@ -1,0 +1,16 @@
+Base: wt_BEH69 = main 314484b834; no stack; no header change.
+ownership (OWNERSHIP.txt, fixed ownchk.sh): clean (not in UNMATCHED_ROWS.tsv, B's pool, any acctB batch file, T3 columns 2-3)
+sdk compare + relocations (SDKCMP.txt, bounded to 48): 9 / 9 instructions, 0 structural, 0 layout-only; six SDK relocations, all to ?g_SalCaps@@3U_CCAPS@@A at +0x0C / +0x24 / +0x78 / +0x7C / +0x80 / +0x94 = retail 0x0139C994 / C9AC / CA00 / CA04 / CA08 / CA1C from 0x0139C988
+callers (CALLERS.txt): no E8 / E9 site; one absolute reference (slot 3 of vftable 0x012B8C18)
+census (CENSUS.txt): three table lines are witnessed by the row (?g_speakerWord_0139c994 / _0139c9ac / _0139ca00), no other landed source names them: deleted. The other three stand-in globals of the HEAD row had no table line. ?g_SalCaps@@3U_CCAPS@@A -> 0139c988 is already tabled (witness 0x00C3DB80)
+qc (VC7.1 compile v oracle bytes): SAME, 6 relocations, all ?g_SalCaps@@3U_CCAPS@@A
+grade HEAD ns: PASS, EXIT 0
+grade new ns / strict (worktree headers, no overlay): RELOCATION_MATCH PASS, EXIT 0; WARN STANDIN_LEAF = the catalog label, cured by relabel.tsv
+after sandbox (the row at its landed path, tables applied): RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk: no symbol lines; no NEQ
+relsym: 1 object, 0 problems
+witness (sandbox): 1 row RELOCATION_MATCH; the row witnesses no table line after the run (control: 0 lines); PAIRS.tsv: six pairs, all g_SalCaps (other_witness), no missing pair, no add line
+purity: genuine / genuine. passchk: test unchanged (HEAD test; catalog '00c56060_TEST PASS')
+ppid / includer regrade: not applicable (no header change)
+land_check pre: stops only at the open claim; rest: holds, results, stale OK, PASS after the claim check (through the no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt): 3 moves, all data addresses, standin -> - (the three deleted lines); listed in EXPECTED_MOVES.tsv. The row itself does not move

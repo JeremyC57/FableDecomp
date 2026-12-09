@@ -1,0 +1,11 @@
+00c56060 ?SetCaps@CSalOpenAL@@UAEXXZ SalOpenAL.obj sdk_len 48 retail_len 48 insns 9/9 structural_diffs 0 layout_only_diffs 0 relocs 6
+## SalOpenAL.obj ?SetCaps@CSalOpenAL@@UAEXXZ 48
+  0000 mov eax, 3                         
+  0005 mov dword ptr [0xc], eax           ?g_SalCaps@@3U_CCAPS@@A
+  000a mov dword ptr [0x24], eax          ?g_SalCaps@@3U_CCAPS@@A
+  000f xor eax, eax                       
+  0011 mov dword ptr [0x78], eax          ?g_SalCaps@@3U_CCAPS@@A
+  0016 mov dword ptr [0x7c], 2            ?g_SalCaps@@3U_CCAPS@@A
+  0020 mov dword ptr [0x80], eax          ?g_SalCaps@@3U_CCAPS@@A
+  0025 mov dword ptr [0x94], 1            ?g_SalCaps@@3U_CCAPS@@A
+  002f ret                                

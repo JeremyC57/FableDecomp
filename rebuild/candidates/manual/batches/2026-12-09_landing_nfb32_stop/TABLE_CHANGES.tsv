@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SourceStop@CAudioContext@@QAEXK@Z	00c57640	00c579c0	stand-in spelling of ?SourceStop@CSalOpenAL@@QAEXI@Z (census: the only landed row that binds it is 0x00C579C0, in this run)
+add	?SourceStop@CSalOpenAL@@QAEXI@Z	00c57640	00c579c0	called at 0x00C579E8 (the one retail call site)

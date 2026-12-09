@@ -1,0 +1,6 @@
+   layout: sdk mov eax, dword ptr [esi + 0xe4]          retail mov eax, dword ptr [esi + 0xe8]
+   layout: sdk mov cl, byte ptr [esi + 0x100]           retail mov cl, byte ptr [esi + 0x104]
+   layout: sdk mov dword ptr [esi + 0xe4], eax          retail mov dword ptr [esi + 0xe8], eax
+   layout: sdk mov dword ptr [esi + 0xe4], eax          retail mov dword ptr [esi + 0xe8], eax
+   layout: sdk call dword ptr [esi + 0xe4]              retail call dword ptr [esi + 0xe8]
+00c4d740 ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z SalOpenAL.obj sdk_len 78 retail_len 78 insns 23/23 structural_diffs 0 layout_only_diffs 5 relocs 3

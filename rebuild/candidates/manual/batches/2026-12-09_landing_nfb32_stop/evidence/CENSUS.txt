@@ -1,0 +1,42 @@
+# census before the table delete (worktree = main 314484b834): reloc_bindings lines that target a run row, carry the old spelling or have a run row as witness
+18202:?SourceStop@CAudioContext@@QAEXK@Z	00c57640	00c579c0
+# every landed source or test line that declares or calls a SourceStop member (rebuild/src, rebuild/tests)
+rebuild/src/compiled/00/c5/CAudioContext_SourceStop_00c57640.cpp:1:// CAudioContext::SourceStop(unsigned long value) -- Resolve and cache the OpenAL entry point before forwarding the argument.
+rebuild/src/compiled/00/c5/CAudioContext_SourceStop_00c57640.cpp:2:// Leaf: ?SourceStop@CAudioContext@@QAEXK@Z
+rebuild/src/compiled/00/c5/CAudioContext_SourceStop_00c57640.cpp:3:// Identity: own literal alSourceStop and function slot0x7c; actual helper00c4d740 and kernel GetProcAddress0143fe44. OpenAL API identity proven, wrapper
+rebuild/src/compiled/00/c5/CAudioContext_SourceStop_00c57640.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char Unmodeled70[4];So
+rebuild/src/compiled/00/c5/CAudioContext_SourceStop_00c57640.cpp:15:void CAudioContext::SourceStop(unsigned long value){if(!pfnSourceStop){if(UseALGetProcAddress)pfnSourceStop=(SourceFunction)GetProcAddress("alSourceStop
+rebuild/src/compiled/00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0.cpp:11:// Callees: CAudioContext::SourceStop 0x00C57640 (out of line), the inline CAudioContext::Sourcei / DeleteSources /
+rebuild/src/compiled/00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0.cpp:16:// Shape: the three wrappers are inline members of the context (the entry point stays in eax for the call); SourceStop is
+rebuild/src/compiled/00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0.cpp:38:    void SourceStop(unsigned long source);          // 0x00C57640
+rebuild/src/compiled/00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0.cpp:94:        g_AudioContext.SourceStop(m_source);
+rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:11:// Callees (all on the global OpenAL platform object 0x0143BDB0, inline lazy resolvers): alGetSourcei (+0x68), alSourceStop (+0x7C),
+rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:53:typedef void (__cdecl* PFN_alSourceStop)(unsigned long source);
+rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:163:    void SourceStop(unsigned long source)
+rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:165:        if (!pfnSourceStop)
+rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:166:            pfnSourceStop = (PFN_alSourceStop)(UseALGetProcAddress ? GetProcAddress("alSourceStop")
+rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:167:                                                                   : ::GetProcAddress(Module, "alSourceStop"));
+rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:168:        pfnSourceStop(source);
+rebuild/src/compiled/00/c7/CAudioSource_Stop_00c72620.cpp:182:        context.SourceStop(m_uiVoice);
+rebuild/src/compiled/00/c7/CAudioSource_SetSourceProperty_00c72a40.cpp:22:typedef void (__cdecl* PFN_alSourceStop)(unsigned long source);
+rebuild/src/compiled/00/c7/CAudioSource_SetSourceProperty_00c72a40.cpp:66:    void SourceStop(unsigned long source)
+rebuild/src/compiled/00/c7/CAudioSource_SetSourceProperty_00c72a40.cpp:68:        if (!pfnSourceStop)
+rebuild/src/compiled/00/c7/CAudioSource_SetSourceProperty_00c72a40.cpp:69:            pfnSourceStop = (PFN_alSourceStop)(UseALGetProcAddress ? GetProcAddress("alSourceStop")
+rebuild/src/compiled/00/c7/CAudioSource_SetSourceProperty_00c72a40.cpp:70:                                                              : ::GetProcAddress(Module, "alSourceStop"));
+rebuild/src/compiled/00/c7/CAudioSource_SetSourceProperty_00c72a40.cpp:71:        pfnSourceStop(source);
+rebuild/tests/00/c5/CAudioContext_SourceStop_00c57640_test.cpp:4:// CAudioContext::SourceStop(unsigned long value) -- Resolve and cache the OpenAL entry point before forwarding the argument.
+rebuild/tests/00/c5/CAudioContext_SourceStop_00c57640_test.cpp:5:// Leaf: ?SourceStop@CAudioContext@@QAEXK@Z
+rebuild/tests/00/c5/CAudioContext_SourceStop_00c57640_test.cpp:6:// Identity: own literal alSourceStop and function slot0x7c; actual helper00c4d740 and kernel GetProcAddress0143fe44. OpenAL API identity proven, wrapper c
+rebuild/tests/00/c5/CAudioContext_SourceStop_00c57640_test.cpp:18:void CAudioContext::SourceStop(unsigned long value){if(!pfnSourceStop){if(UseALGetProcAddress)pfnSourceStop=(SourceFunction)GetProcAddress("alSourceStop")
+rebuild/tests/00/c5/CAudioContext_SourceStop_00c57640_test.cpp:21:extern "C" void* __stdcall GetProcAddress(void* m,const char* name){++directResolves;if(m!=module||strcmp(name,"alSourceStop"))++errors;return (void*)&Tar
+rebuild/tests/00/c5/CAudioContext_SourceStop_00c57640_test.cpp:22:void* CAudioContext::GetProcAddress(const char* name){++alResolves;if(this!=owner||strcmp(name,"alSourceStop"))++errors;return (void*)&Target;}
+rebuild/tests/00/c5/CAudioContext_SourceStop_00c57640_test.cpp:23:int main(){CAudioContext context;owner=&context;int token;module=&token;context.Module=module;context.pfnSourceStop=0;context.UseALGetProcAddress=false;co
+rebuild/tests/00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0_test.cpp:35:    void SourceStop(unsigned int) { Log("stop"); }
+rebuild/tests/00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0_test.cpp:68:            g_AudioContext.SourceStop(m_source);
+rebuild/tests/00/c7/CAudioSource_Stop_00c72620_test.cpp:6:typedef void (*PFN_alSourceStop)(unsigned int);
+rebuild/tests/00/c7/CAudioSource_Stop_00c72620_test.cpp:14:static void SourceStopImpl(unsigned int) { ++g_stops; g_log[g_logLen++] = 's'; }
+rebuild/tests/00/c7/CAudioSource_Stop_00c72620_test.cpp:21:    PFN_alGetSourcei pfnGetSourcei; PFN_alSourceStop pfnSourceStop; PFN_alSourcei pfnSourcei;
+rebuild/tests/00/c7/CAudioSource_Stop_00c72620_test.cpp:25:    void SourceStop(unsigned int s) { pfnSourceStop(s); }
+rebuild/tests/00/c7/CAudioSource_Stop_00c72620_test.cpp:31:static CAudioContext g_AudioContext = { GetSourceiImpl, SourceStopImpl, SourceiImpl, DeleteSourcesImpl, SuspendImpl, ProcessImpl, 0, false };
+rebuild/tests/00/c7/CAudioSource_Stop_00c72620_test.cpp:42:            context.SourceStop(SourceId);
+# result: the only landed row that calls an out-of-line SourceStop is 0x00C579C0 (0x00C72620 / 0x00C72A40 expand a row-local inline); the one table line is deleted and re-added under the SDK spelling

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c57640   WARN STANDIN_LEAF ?SourceStop@CSalOpenAL@@QAEXI@Z (catalog CAudioContext::SourceStop; names another function)
+00c57640   RELOCATION_MATCH PASS   SourceStop
+00c579c0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c579c0   RELOCATION_MATCH PASS   ReleaseBuffer
+
+WINS: 2
+  00c57640 RELOCATION_MATCH CAudioContext::?SourceStop@CSalOpenAL@@QAEXI@Z
+  00c579c0 RELOCATION_MATCH CVtable_012b8ed4::?ReleaseBuffer@CVtable_012b8ed4@@UAEXXZ
+EXIT 0

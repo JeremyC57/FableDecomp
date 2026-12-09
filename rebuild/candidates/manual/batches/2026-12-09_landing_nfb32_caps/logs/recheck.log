@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c56060   RELOCATION_MATCH PASS   SetCaps
+
+WINS: 1
+  00c56060 RELOCATION_MATCH CSalOpenAL::?SetCaps@CSalOpenAL@@UAEXXZ
