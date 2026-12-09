@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00c44270   WARN STANDIN_LEAF ?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z (catalog CircularQueue::DequeueItem; names another function)
+00c44270   RELOCATION_MATCH PASS   DequeueItem
+00c44320   WARN RELOC_NAME: ?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z -> 00c44270 labelled 'CircularQueue::DequeueItem'
+00c44320   WARN STANDIN_LEAF ?Advance@CCodaBufferQueue@@QAEIXZ (catalog CircularQueue::DequeueNext; names another function)
+00c44320   RELOCATION_MATCH PASS   DequeueNext
+
+WINS: 2
+  00c44270 RELOCATION_MATCH CircularQueue::?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
+  00c44320 RELOCATION_MATCH CircularQueue::?Advance@CCodaBufferQueue@@QAEIXZ
+EXIT 0

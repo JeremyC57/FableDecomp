@@ -1,0 +1,3 @@
+# symeq: ??_G / ??_E / ??1 in new v HEAD objects: none; pk_all nothing gained
+00c44270 new defined: ?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z  undefined: ?Release@CReferenceLease@@QAEXXZ 
+00c44320 new defined: ?Advance@CCodaBufferQueue@@QAEIXZ  undefined: ?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z 

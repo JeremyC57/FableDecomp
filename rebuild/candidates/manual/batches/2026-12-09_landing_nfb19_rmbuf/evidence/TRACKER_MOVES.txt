@@ -1,0 +1,5 @@
+# tracker: queue alone v queue+rmbuf applied on cbf7f3fdea (= HEAD 4c87f8351c for these rows): identical move lists, so rmbuf adds no status move (00c44270 stays agree_descriptive)
+## queue alone
+00c35d10	split_unknown	agree_descriptive
+## queue + rmbuf
+00c35d10	split_unknown	agree_descriptive

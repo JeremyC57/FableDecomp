@@ -2437,3 +2437,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def62_vec` (4 A STLport vector rows over CThingMapCell, /Gr catalog flags; 4 table lines respelt). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def62_iterp2` (A row 0x005B1AFD pragma placement; same bytes). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb19_setplay` (A rows 0x00C59880 self -> SDK SetPlayBuffer, binder 0x00C5A2E0). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb19_rmbuf` (A rows 0x00C44270 -> SDK RemoveBuffer, Advance 0x00C44320; engine/CCodaBufferQueue.h add-only opt-in). Also deleted the stale reloc_bindings line `?Release@CItem@@QAEXXZ 00c3c5f0 00c44270` (no emitter; F-NFB19-1). No B row involved.

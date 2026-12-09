@@ -23903,7 +23903,7 @@ address	symbol	status	leaf_given
 00c43fd0	?OnVisibilityChange@CDrawAutoPickups@@QAEJ_N@Z	RELOCATION_MATCH	OnVisibilityChange
 00c44170	?Close@CMarkedBufferOwner@@UAEXXZ	RELOCATION_MATCH	Destructor_Extended
 00c44250	??0CCoverMember_00c42d60@@QAE@XZ	MATCH	??0CDisplayEngineInit@
-00c44270	?DequeueItem@CircularQueue@@QAE_NK@Z	RELOCATION_MATCH	DequeueItem
+00c44270	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	RELOCATION_MATCH	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
 00c443d0	?ClearMarkedItems@CMarkedItemTable_00c443d0@@QAEXXZ	RELOCATION_MATCH	ClearMarkedItems
 00c44430	?GetItemAtIndex@CircularQueue@@QAE_NK@Z	MATCH	GetItemAtIndex
 00c44580	??0CAIStateGroup_Derived_00c44580@@QAE@XZ	RELOCATION_MATCH	??0CEnvironmentCombatAction@

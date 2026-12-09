@@ -8065,7 +8065,6 @@ __imp__LoadLibraryW@4	0143fe38	00401fe0
 ?IsTalking@CTCTalk@@QBE_NXZ	006e28a0	008af780
 ?CanSaySpeech@CombatDialogueManager@@QBE_NAAVCThingCreatureBase@@K@Z	008af6e0	008afc40
 ??_7Coin@@6B@	01288238	008eff40
-?Release@CItem@@QAEXXZ	00c3c5f0	00c44270
 ?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatLevel@@VCOldFileFormatLevel3@@@@SIXPAX@Z	00519510	0051a240
 ??RCThingFilter_IsValidAttackTargetForCreature@?A0x9be6fef6@@QBE_NABUCThing@@@Z	007f6df0	007f7040
 ?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ	00810f10	008d4b50
@@ -9963,7 +9962,6 @@ __imp__strncmp	01440138	00c2ecd0
 ?Release@CSoundBuffer@@QAEXXZ	00c3c5f0	00c43e20
 ?ReleaseQueue@CAudioObject@@QAEXXZ	00c43810	00c43e20
 ?Reset@CAudioObject@@QAEXXZ	00c436c0	00c43e20
-?DequeueItem@CircularQueue@@QAE_NK@Z	00c44270	00c44320
 ?g_speakerCount@@3JA	0139ca04	00c448d0
 ?g_speakerMask@@3KA	0139ca08	00c448d0
 ?Allocate@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d520	00c449c0
@@ -42210,3 +42208,4 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ??$__uninitialized_copy@PAVCThingMapCell@NThingMap@@PAV12@@std@@YIPAVCThingMapCell@NThingMap@@PAV12@00ABU__false_type@0@@Z	0085dbd0	0085e6c0
 ?_M_insert_overflow@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IAEXPAVCThingMapCell@NThingMap@@ABV34@ABU__false_type@2@I_N@Z	0085e2f0	0085e6c0
 ?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	00c59880	00c5a2e0
+?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	00c44270	00c44320

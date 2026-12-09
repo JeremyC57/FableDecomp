@@ -25,6 +25,11 @@ public:
  CSalBuffer& GetBuffer(unsigned int index) const;
  CREFTIME GetBufferTime(unsigned int index) const;
 #endif
+#ifdef FABLE_RETAIL_CCODABUFFERQUEUE_REMOVEBUFFER
+ // Retail opt-in (NFB19 rmbuf, row 0x00C44270): SDK 2.10 CodaBufferQueue.obj public ?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
+ // (R-NFB19-1: best-evidence name; the native fork releases the slot's buffer through 0x00C3C5F0).
+ bool RemoveBuffer(unsigned int);
+#endif
  unsigned int GetSize()const{return m_nBuffers;}
  bool IsCreated()const{return GetSize()!=0;}
  bool IsEmpty()const{return IsCreated() && m_Format.ffFormat==0;}

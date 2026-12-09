@@ -46514,7 +46514,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c44100	sub_00c44100	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c44170	Destructor_Extended	CExclusiveAssert::CExclusiveAssert	unknown	undefined	0		0	yes	accepted									
 00c44250	CDisplayEngineInit	CDisplayEngineInit	__thiscall	undefined	1	CDisplayEngineInit *	0	yes	accepted									
-00c44270	DequeueItem	CircularQueue	unknown	undefined	0		0	yes	accepted									
+00c44270	RemoveBuffer	CCodaBufferQueue	unknown	undefined	0		0	yes	accepted									
 00c442c0	GetItem	CircularQueue	__thiscall	CANavQuadTreeNode * *	2	CSmallVector<CANavQuadTreeNode_const*,8> *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CSmallVectorCANavQuadTreeNode_CSmallVectorNavNodeindexb_00c442c0.cpp
 00c442d0	GetTime	CircularQueue	__thiscall	CEditMap *	2	CEditWorldMap *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CEditWorldMap_GetEditMap_00c442d0.cpp
 00c442f0	GetMark	CMarkedBuffer_00c44550	__thiscall	C3DVector	1	CTCPhysicsRigidBody *	1	yes	accepted									

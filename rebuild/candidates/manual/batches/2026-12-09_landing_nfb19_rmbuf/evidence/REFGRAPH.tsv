@@ -1,0 +1,2 @@
+address	role	self today	target	change	code refs (kind:site>owner)	rdata refs	witness bindings (spelling<-witness)	B marks
+00c44270	queue callee (Advance port)	?DequeueItem@CircularQueue@@QAE_NK@Z	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	yes	call:00c35a6c>00c35a10 call:00c44331>00c44320	-	?DequeueItem@CircularQueue@@QAE_NK@Z<-00c44320	-

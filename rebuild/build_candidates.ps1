@@ -279280,7 +279280,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c44270'
-        Module = 'CircularQueue'
+        Module = 'CCodaBufferQueue'
         Source = '00/c4/CircularQueue_DequeueItem_00c44270.cpp'
         TestSource = '00/c4/CircularQueue_DequeueItem_00c44270_test.cpp'
         PassPattern = '00c44270_TEST PASS'

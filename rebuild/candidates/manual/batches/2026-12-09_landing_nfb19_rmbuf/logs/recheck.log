@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c44270   RELOCATION_MATCH PASS   RemoveBuffer
+00c44320   RELOCATION_MATCH PASS   Advance
+
+WINS: 2
+  00c44270 RELOCATION_MATCH CCodaBufferQueue::?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
+  00c44320 RELOCATION_MATCH CCodaBufferQueue::?Advance@CCodaBufferQueue@@QAEIXZ

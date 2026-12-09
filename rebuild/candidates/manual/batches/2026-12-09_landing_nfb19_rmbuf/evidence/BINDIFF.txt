@@ -1,0 +1,2 @@
+00c44270 text(insn+reloc kinds)=same bytes=same symbols: < ?DequeueItem@CircularQueue@@QAE_NK@Z > ?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z 
+00c44320 text(insn+reloc kinds)=same bytes=same symbols: < ?DequeueItem@CircularQueue@@QAE_NK@Z < ?DequeueNext@CircularQueue@@QAEKXZ > ?Advance@CCodaBufferQueue@@QAEIXZ > ?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z 

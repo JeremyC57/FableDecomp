@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c44270   RELOCATION_MATCH PASS   DequeueItem
+00c44320   RELOCATION_MATCH PASS   DequeueNext
+
+WINS: 2
+  00c44270 RELOCATION_MATCH CircularQueue::DequeueItem
+  00c44320 RELOCATION_MATCH CircularQueue::?DequeueNext@CircularQueue@@QAEKXZ
+EXIT 0

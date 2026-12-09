@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c44270   LEAF_MISMATCH(?DequeueItem@CircularQueue@@QAE_NK@Z) PASS   DequeueItem
+00c44320   RELOCATION_MATCH PASS   DequeueNext
+
+WINS: 1
+  00c44320 RELOCATION_MATCH CircularQueue::?DequeueNext@CircularQueue@@QAEKXZ
+EXIT 0
