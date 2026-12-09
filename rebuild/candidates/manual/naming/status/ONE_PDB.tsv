@@ -94,6 +94,7 @@ address	set	witnessed_by_other_row	symbol
 00428928	fablewin	y	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@ABV0@@Z
 00428ae7	fablewin	y	?DeleteData@?$CCountedPointer@VCMeshDataBank@@@@SIXPAX@Z
 00428b10	fablewin	y	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+0042913a	fablewin	y	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z
 00429160	fablewin	y	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ
 0042918c	fablewin	y	?ReleaseData@?$CCountedPointer@VCMeshDataBank@@@@QAEXXZ
 004291b8	fablewin	y	?ShareData@?$CCountedPointer@VCMeshDataBank@@@@QAEXPAVCMeshDataBank@@PAVCCPPointerInfo@@@Z

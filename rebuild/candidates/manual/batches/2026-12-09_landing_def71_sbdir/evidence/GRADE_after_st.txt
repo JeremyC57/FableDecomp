@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0055ea80   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+0055ea80   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0055ea80   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0055ea80   HEADER_POLICY    -      GetCachedMemberLogosAsString
+0055fc90   WARN RELOC_NAME: ??A?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@3@@std@@QAEAAV?$CCountedPointer@VCTexture@@@@ABJ@Z -> 005698a0 labelled '_global::RBTree_SearchOrCreate'
+0055fc90   RELOCATION_MATCH PASS   GetCachedImage
+
+WINS: 1
+  0055fc90 RELOCATION_MATCH CTCHeroOnlineScoreboard::?GetCachedImage@CTCHeroOnlineScoreboard@@AAE?AV?$CCountedPointer@VCTexture@@@@ABVCWideString@@J@Z
+EXIT 0

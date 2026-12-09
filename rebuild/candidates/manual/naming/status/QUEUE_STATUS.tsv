@@ -10359,7 +10359,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13192	land1122nf282	00403e40	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z	partial	?Reset@CCountedPointer_CIPhysicsFacesSegmentBase_const@@QAEXPAX@Z
 13193	land1122nf282	00413520	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	closed	
 13194	land1122nf282	0041956c	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z	partial	??0CCountedPointer_00419086@@QAE@PAX@Z
-13195	land1122nf282	005669c0	?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z	partial	?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z
+13195	land1122nf282	005669c0	?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z	closed	
 13196	land1122nf282	004366b0	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z	closed	
 13197	land1122nf282	004441a0	?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z	closed	
 13198	land1122nf282	00444210	?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z	closed	
@@ -10414,7 +10414,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13247	land1122nf282	00ac3ff0	?Reset@?$CCountedPointer@VCParticleProgram@@@@QAEXPAVCParticleProgram@@@Z	closed	
 13248	land1122nf282	00ad65a0	?Reset@?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@QAEXPAVCVertexPairContraction@QuadricOptimiserInternals@@@Z	open	?Reset@CCountedPointer_00ad5ed0@@QAEXPAX@Z
 13249	land1122nf282	00ae93e0	?Reset@?$CCountedPointer@VCParticleDataBank@NParticleEngine@@@@QAEXPAVCParticleDataBank@NParticleEngine@@@Z	closed	
-13250	land1122nf282	0041bd80	?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z	partial	OnDie
+13250	land1122nf282	0041bd80	?DeleteData@?$CCountedPointer@VCTexture@@@@SIXPAX@Z	closed	
 13251	land1122nf282	00a8cb70	?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z	closed	
 13252	land1122nf282	0067f650	?DeleteData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@SIXPAX@Z	partial	DeleteData
 13253	land1122nf282	00a110d0	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	partial	DeleteData

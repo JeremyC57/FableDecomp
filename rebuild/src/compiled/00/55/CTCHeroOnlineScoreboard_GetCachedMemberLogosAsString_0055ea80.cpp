@@ -5,7 +5,7 @@
 // wchar_t[260] name). Ego_r.pdb `?GetCachedMemberLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ`
 // (the manifest labels this row GetCachedClanLogosAsString, propagated from the 0x0055E850 twin; it walks ClanMembers).
 // Callees: CCharString() 0x0099E4B0, GFIntToCharString 0x0099F830 (__fastcall hidden result), CCharString::operator+=
-// (const CCharString&) 0x0099F0A0 / (const char*) 0x0099F100, ~CCharString 0x0099EAE0, GetSaveDir 0x0041A5B0 (__fastcall
+// (const CCharString&) 0x0099F0A0 / (const char*) 0x0099F100, ~CCharString 0x0099EAE0, GetScoreboardImageCacheDir 0x0041A5B0 (__fastcall
 // hidden CWideString result), operator+(const CWideString&, const wchar_t*) 0x0099BF30, ~CWideString 0x0099B510,
 // CCharString::ToWideString 0x0099E480, CWideString::operator+= 0x0099B8D0 / 0x0099B940, CCharString(const char*, long)
 // 0x0099EBF0, CAFile::StartFileScan 0x00999760, CWideString(const wchar_t*) 0x0099B6B0, CWideString::GetLength 0x0099B220,
@@ -50,7 +50,10 @@ private: public:
 };
 CWideString __fastcall operator+(const CWideString& left, const wchar16* right);   // 0x0099BF30
 CCharString __fastcall GFIntToCharString(long value);                              // 0x0099F830
-CWideString __fastcall GetSaveDir();                                               // 0x0041A5B0
+// Naming (agent DEF71, 2026-12-09, run sbdir; F-DEF70-12, T3 nf303 line 0x0041A5B0): 0x0041A5B0 is ?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ
+//   (Ego_r.pdb 0x0042BE10 + FableWin.pdb 0x01913780; the spelling the twin 0x0055E850 binds); was a free made-up GetSaveDir (the real
+//   NResourceDirectoryNames::GetSaveDir is 0x0041A540). Declared here, as the twin does, because this row models CWideString locally. Bytes unchanged.
+namespace NResourceDirectoryNames { CWideString __fastcall GetScoreboardImageCacheDir(); }   // 0x0041A5B0
 
 struct CFindFileData {
     wchar16       FileName[260];
@@ -109,7 +112,7 @@ CCharString CTCHeroOnlineScoreboard::GetCachedMemberLogosAsString()
     for (SListNode<CClanMember>* it = ClanMembers._M_node->_M_next; it != ClanMembers._M_node; it = it->_M_next) {
         result += GFIntToCharString(it->_M_data.ID);
         result += "\r\n";
-        CWideString path = GetSaveDir() + (const wchar16*)L"MemberData\\";
+        CWideString path = NResourceDirectoryNames::GetScoreboardImageCacheDir() + (const wchar16*)L"MemberData\\";
         path += GFIntToCharString(it->_M_data.ID).ToWideString();
         path += (const wchar16*)L"\\logo.*";
         CCharString extension("0", -1);

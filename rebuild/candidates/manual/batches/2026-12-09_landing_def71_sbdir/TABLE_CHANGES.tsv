@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetSaveDir@@YI?AVCWideString@@XZ	0041a5b0	0055ea80	witness move (1/2): row 0x0055EA80 no longer binds the free stand-in (it binds NResourceDirectoryNames::GetScoreboardImageCacheDir, already in the table, witness 0x0055E850)

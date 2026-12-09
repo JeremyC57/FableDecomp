@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetSaveDir@@YI?AVCWideString@@XZ	0041a5b0	00561980	witness move (2/2): landed rows 0x00561980 and 0x005621B0 still bind this stand-in spelling (census, evidence/CENSUS_only_binder.txt; both are held on T3 nf373), so the line stays, witnessed by 0x00561980; T3 nf303 0x0041A5B0 stays open

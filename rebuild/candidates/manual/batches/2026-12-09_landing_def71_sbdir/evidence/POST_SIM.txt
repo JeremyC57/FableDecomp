@@ -1,0 +1,4 @@
+# land_check post pk checks simulated on run sbdir's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0055ea80 leaf-line OK
+0055fc90 leaf-line OK
+holds: 0

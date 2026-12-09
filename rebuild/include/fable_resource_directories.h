@@ -38,4 +38,10 @@ namespace NResourceDirectoryNames
     // ?GetBoneConfigDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ, out of line at 0x0041A290 (landed; L"Data\\Bones\\").
     CWideString FABLE_FASTCALL GetBoneConfigDir();                       // 0x0041A290
 #endif
+#ifdef FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_SCOREBOARDIMAGECACHEDIR
+    // DEF71 opt-in (2026-12-09, run sbdir; row 0x0055FC90 CTCHeroOnlineScoreboard::GetCachedImage): Ego_r.pdb 0x0042BE10 + FableWin.pdb 0x01913780
+    // ?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ, out of line at 0x0041A5B0 (landed; rows on a row-local CWideString
+    // model, 0x0055E850 / 0x0055EA80, declare it themselves).
+    CWideString FABLE_FASTCALL GetScoreboardImageCacheDir();             // 0x0041A5B0
+#endif
 }

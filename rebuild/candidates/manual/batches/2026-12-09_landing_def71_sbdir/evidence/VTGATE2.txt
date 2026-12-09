@@ -1,0 +1,4 @@
+0055ea80 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0055ea80 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0055fc90 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0055fc90 head vtgate2: GATE2 OK vtmi: GATE2 OK

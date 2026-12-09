@@ -1,0 +1,3 @@
+# leaf ?GetCachedMemberLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$CList@VCClanMember@CTCHeroOnlineScoreboard@@@@QBEKXZ

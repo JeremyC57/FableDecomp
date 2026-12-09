@@ -1,0 +1,3 @@
+0055ea80 OK
+0055fc90 OK
+passchk: 0 bad

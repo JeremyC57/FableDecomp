@@ -53,9 +53,10 @@
 #include "engine/CSurface.h"
 #include "engine/CTexture.h"
 #include "engine/CTCHeroOnlineScoreboard.h"
-// 0x0041A5B0: Ego_r.pdb 0x0042BE10 + FableWin.pdb 0x01913780 ?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ (the spelling the landed
-//   0x0055E850 binds; no shared header declares it yet).
-namespace NResourceDirectoryNames { CWideString FABLE_FASTCALL GetScoreboardImageCacheDir(); }
+// 0x0041A5B0: Ego_r.pdb 0x0042BE10 + FableWin.pdb 0x01913780 ?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ, declared by
+//   fable_resource_directories.h under FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_SCOREBOARDIMAGECACHEDIR (agent DEF71, 2026-12-09, run sbdir; was a row-local declaration).
+#define FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_SCOREBOARDIMAGECACHEDIR
+#include "fable_resource_directories.h"
 
 CCountedPointer<CTexture> CTCHeroOnlineScoreboard::GetCachedImage(const CWideString& folder, long id)
 {

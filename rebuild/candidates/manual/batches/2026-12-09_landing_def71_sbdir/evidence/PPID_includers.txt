@@ -1,0 +1,35 @@
+# ppid: the 32 landed sources / tests that (transitively) include fable_resource_directories.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/41/CMainGameComponent_PostInit_00416953.cpp
+same rebuild/src/compiled/00/41/NUISystemCSprite_Initialise_0041a8d0.cpp
+same rebuild/src/compiled/00/42/CNewFrontendGameComponent_Draw_0042df9e.cpp
+same rebuild/src/compiled/00/42/CNewFrontendGameComponent_Init2_0042e98f.cpp
+same rebuild/src/compiled/00/42/CNewFrontendGameComponent_Run_0042ec7c.cpp
+same rebuild/src/compiled/00/42/CNewFrontendGameComponent_Update_0042dc94.cpp
+same rebuild/src/compiled/00/49/CFrontendGameComponent_GetProfileNames_004959e0.cpp
+same rebuild/src/compiled/00/49/CWorld_ConvertWorldToLevelWADPath_0049d610.cpp
+same rebuild/src/compiled/00/49/CWorld_ConvertWorldToQuestPath_0049d770.cpp
+same rebuild/src/compiled/00/4a/CWorld_AutoLoadRegionLeaving_004a34f0.cpp
+same rebuild/src/compiled/00/4a/CWorld_AutoLoadRespawn_004a5e90.cpp
+same rebuild/src/compiled/00/4a/CWorld_LoadGameStateInternal_004a21f0.cpp
+same rebuild/src/compiled/00/59/CFrontEndManager_CanStartAttractMode_00595a03.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_AddRegionAndTimeInfo_00597228.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_BuildComponents_00598a1c.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005954ad.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_ChangeStateFirstTime_005952c3.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CloseVirtualKeyboard_00594fa9.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_ConstructFileDescription_00595cc1.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_DeactivateAllEditBoxes_005952d8.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetProfileNames_005955ab.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetSavedGameNames_00597df7.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GotoNextScreen_00596763.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableSavedGamesForProfile_00598463.cpp
+same rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_00599e3f.cpp
+same rebuild/src/compiled/00/6c/CSkeletalMorphResourceManager_GetMorphTarget_006c3620.cpp
+same rebuild/src/compiled/00/6c/CSkeletalMorphResourceManager_PreloadBoneConfigs_006c37d0.cpp
+same rebuild/tests/00/41/NUISystemCSprite_Initialise_0041a8d0_test.cpp
+same rebuild/tests/00/54/NUISystemCViewport_Initialise_0054e640_test.cpp
+same rebuild/tests/00/59/NUISystemCFrontEndManager_ChangeStateFirstTime_005952c3_test.cpp
+control same 0055ea80.cpp
+control DIFF 0055fc90.cpp
