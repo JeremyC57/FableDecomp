@@ -1,0 +1,4 @@
+00743dd0 head v new: EQUAL 3 sections, 3 symbols
+00743dd0 after v new(Alloc if thin): EQUAL 3 sections, 3 symbols
+00743df0 head v new: EQUAL 3 sections, 3 symbols
+00743df0 after v new(Alloc if thin): EQUAL 3 sections, 3 symbols

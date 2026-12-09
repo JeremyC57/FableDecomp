@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00743dd0	ACCEPT	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	PRIORITY beh71 (run hover1): the row-local NCreatureMode::CModeHoverBase model -> the shared engine/NCreatureMode_CModeHoverBase.h, the 0x00744160 macro set; object EQUAL HEAD
+00743df0	ACCEPT	?GetEffectHelperPointName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	?GetEffectHelperPointName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	PRIORITY beh71 (run hover1): the row-local NCreatureMode::CModeHoverBase model -> the shared engine/NCreatureMode_CModeHoverBase.h, the 0x00744160 macro set; object EQUAL HEAD

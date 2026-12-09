@@ -7,24 +7,20 @@
 // Ego_r.pdb members HoverStates (vector) +0x1c, CurrentName, PCurrentState, CurrentMovementType, AnimQueue (list), PParticleEffect,
 // size 0x4c; retail is 0x40 (the derived Filter at +0x40, `lea eax,[ecx+40h]`): the STLport vector / list are smaller in retail
 // (opaque here).
+// Port (agent DEF63, run hover1; PRIORITY beh71, the landing_beh68_uTD DEBT "~21 row-local CModeHoverBase models"): the row-local
+//   NCreatureMode::CModeHoverBase -> the shared engine/NCreatureMode_CModeHoverBase.h (slot 15, protected const virtual, as declared there),
+//   with the 0x00744160 macro set the header needs (CCHARSTRING .. CMODEBASE_VIRTUALS, CINTELLIGENTPOINTER, C3DVECTOR). Same bytes.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CMODEBASE_VIRTUALS
 #include "fable_string.h"
-#include "engine/CThing.h"
-#include "engine/CTCCreatureModeManager.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 namespace NCreatureMode {
-class CModeHoverBase : public CTCCreatureModeManager::CModeBase {
-public:
-    CModeHoverBase(CThing& thing);
-protected:
-    virtual CCharString GetEffectHelperPointName() const;
-    unsigned char HoverStatesToPParticleEffect[0x24];                    // +0x1c HoverStates..PParticleEffect (opaque)
-};
 CCharString CModeHoverBase::GetEffectHelperPointName() const
 {
     return CCharString("");

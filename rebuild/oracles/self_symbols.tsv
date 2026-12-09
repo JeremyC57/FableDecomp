@@ -29760,3 +29760,4 @@ address	symbol	status	leaf_given
 00eec860	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEXXZ
 00eec870	??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z
 00eeced0	??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z
+00743df0	?GetEffectHelperPointName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetEffectHelperPointName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
