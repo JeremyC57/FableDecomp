@@ -2142,3 +2142,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB18 naming (PRIORITY nfb6: the SalSw wave, R-NFB4-1..4, 0x00C5ACB0, g_OpenAL family; brief BRIEF_NFB18.md)	naming	released	agent finished: slotleaf landed (16 rows); stage + rulings in pending/2026-12-08_nfb2_salsw_wave/nfb18, R-NFB18-1 ruled; wave stays PRIORITY nfb6
 2026-12-09	A	NFB19 naming (PRIORITY nfb6: the SalSw wave after NFB18, slot36 first; brief BRIEF_NFB19.md)	naming	claimed	agent NFB19 in wt_BEH69
 2026-12-09	A	NFB19a run slot36 (NFB19: R-NFB18-1 slot names for 0x00C3F450 / 0x00C3F460)	naming	done	agent NFB19 handed back run slot36; coordinator lands it
+2026-12-09	A	NFB17c run sndsys (NFB17, R-NFB17-1: ~CSoundEventManager non-virtual; 13 rows, one add-only opt-in)	naming	done	agent NFB17 handed back run sndsys; coordinator lands it
