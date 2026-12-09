@@ -1,0 +1,5 @@
+header	request	why
+libpk/CSoundEventSet.h [DECIDED R-NFB20-2: approved, add-only default-off; not yet built, stage/SNDOWN_PLAN.txt]	add-only opt-in: CSoundEventSet(float,float,float) (0x00C222D0) and ~CSoundEventSet() (0x00C22520), declarations only	F-NFB17-2: 0x00C11D00 / 0x00C13470 onto shared headers (R-NFB20-2)
+libpk/CFader.h [DECIDED R-NFB20-2: approved, add-only default-off; not yet built, stage/SNDOWN_PLAN.txt]	add-only opt-in: CFader(float timeStep) (0x00C26010) and ~CFader() (0x00C25E90), declarations only	F-NFB17-2 (R-NFB20-2)
+libpk/CAudioResources.h [DECIDED R-NFB20-2: approved, add-only default-off; not yet built, stage/SNDOWN_PLAN.txt]	add-only opt-in: ~CAudioResources() (0x00C1C230, today ??1CTripleResource_00c1c230@@QAE@XZ) and SetHeadroomBits(unsigned int) (0x00C1BED0, today ?Add@CTarget_00c10b30@@QAEXPAX@Z, F-NFB20-1)	F-NFB17-2 (R-NFB20-2), F-NFB20-1
+libpk/CSoundSystem.h [DECIDED R-NFB20-2: parked, PRIORITY nfb22]	resolve the duplicate CSoundEventManager / the CSoundSystem layout + virtual destructor	R-NFB20-2 (a): 0x00C09380

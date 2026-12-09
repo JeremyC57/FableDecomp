@@ -1,0 +1,4 @@
+address	name	reason	next step
+00c09380	F-NFB17-2: local CSoundSystem / CAudioParamBlock model	parked by main as PRIORITY nfb22 (R-NFB20-2 (a)): CSoundSystem.h duplicate class + missing layout / dtor are not add-only	nfb22
+00c13470 00c11d00 (+funclets, 00c1c230, 00c135b0, 00c1bed0, 00c10b30)	F-NFB17-2 unit "sndown" (R-NFB20-2 (b), approved)	not built: the closure grew to ~18 rows (pick-any ??_G 0x00C135B0 / 0x00C13590, ~CFader / ~CSoundEventSet bindings) and the ~CSoundEventSet virtual-ness question is open	next agent: stage/SNDOWN_PLAN.txt, stacked on HEAD >= bb6f7891e7
+00c3c840, step 03-06, 00c5acb0, g_OpenAL, slot 19	SalSw wave remainder	not reached	stage/README.md

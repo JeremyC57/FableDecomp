@@ -2162,3 +2162,5 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF62 naming (owner-free part of PRIORITY def62, then PRIORITY beh71; brief BRIEF_DEF62.md)	naming	released	agent DEF62 finished: vec / iterp2 / bind668 / insn / clothenum landed; 2 clothenum rows held on T3 nf328 (pending/2026-12-09_def62_held)
 2026-12-09	A	DEF63 naming (rest of PRIORITY beh71, then PRIORITY nfb21; brief BRIEF_DEF63.md)	naming	claimed	agent DEF63 in wt_T1B2
 2026-12-09	A	NFB20b run e4c0 (R-NFB19-2: SDK inline dtor CSalSwBuffer + 3 binders, 4 unwinds regraded)	naming	done	landing batches/2026-12-09_landing_nfb20_e4c0
+2026-12-09	A	NFB20 naming (PRIORITY nfb20 then the rest of PRIORITY nfb6; brief BRIEF_NFB20.md)	naming	released	agent NFB20 finished: nfb20 + e4c0 landed (21 rows); sndown unit and the wave steps 03-06 go to NFB21 (stage in pending/2026-12-08_nfb2_salsw_wave/nfb20/)
+2026-12-09	A	NFB21 naming (sndown unit F-NFB17-2 / R-NFB20-2 (b), then the rest of PRIORITY nfb6; brief BRIEF_NFB21.md)	naming	claimed	agent NFB21 in wt_BEH69

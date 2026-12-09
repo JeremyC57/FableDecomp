@@ -1,0 +1,25 @@
+# Unit "sndown" (R-NFB20-2 (b)): 0x00C13470 / 0x00C11D00 onto libpk headers, stacked on nfb20 (HEAD bb6f7891e7). NOT BUILT (agent NFB20 context); closure map, read-only.
+Retail references (E8/E9 rel32 + abs dwords, Fable.exe scan):
+  0x00C1C230 (~CAudioResources: vptr store 0x012B3290 = CAudioResources vtable; frees +10/+0C/+08)  <- 0x00C134F5 (in 0x00C13470), 0x00C135B3 (in 0x00C135B0)
+  0x00C1BED0 (CAudioResources slot-0 headroom forwarder)                 <- 0x00C10B6C (in 0x00C10B30) only
+  0x00C22520 (~CSoundEventSet, EH-framed)                                <- 0x00C13565 (13470), funclets 0x01211634 (11D00) / 0x01211810 (13470)
+  0x00C25E90 (~CFader; binding ??1CMember7D8_00c13470@@QAE@XZ <- 13470) <- 0x00C13555 (13470), funclets 0x01211642 (11D00) / 0x0121181E (13470)
+  0x00C25C20 (~CTimerHost; self ?Close@CTimerHost_00c25c20@@QAEXXZ; binding ??1CPartA_00c13470@@QAE@XZ <- 13470) <- 0x00C134D5 (13470), 0x00C13593 (in 0x00C13590)
+  0x00C13590 = pick-any ??_GCTimerHost (stand-in self, calls ?CLandscapeBackgroundPatch_dtor_00c25c20), 0x00C135B0 = pick-any ??_GCAudioResources (stand-in ?VecDel@T@@ calling ?Dtor_00c1c230@T@@):
+     both unreferenced, the copies `delete` of a non-virtual-dtor class emits (0x00C09810 precedent: genuine ??_G...QAEPAXI@Z).
+Minimal closed cut for the header port:
+  rows 00c13470 + 0121180a/15/23, 00c11d00 + 0121162e/39/47/52/5d/68, 00c1c230 (-> ??1CAudioResources@@QAE@XZ), 00c135b0 (-> ??_GCAudioResources@@QAEPAXI@Z),
+  00c1bed0 (-> ?SetHeadroomBits@CAudioResources@@QAEXI@Z, style line) + its witness 00c10b30 (+01211452; Resources->SetHeadroomBits(bits));
+  optional (if +0x7C4 is typed CTimerHost in the header branch): 00c25c20 (-> ??1CTimerHost@@QAE@XZ) + 00c13590 (-> ??_GCTimerHost@@QAEPAXI@Z); otherwise keep the timer
+  as an opaque pointer in the header branch and delete it through 13470's local stand-in (bindings unchanged).
+Table lines that move: ??1CTripleResource_00c1c230 00c1c230 00c13470; ?Add@CTarget_00c10b30 00c1bed0 00c10b30; ??1CMember7D8_00c13470 00c25e90 00c13470 (-> ??1CFader@@QAE@XZ);
+  (opt) ??1CPartA_00c13470 00c25c20 00c13470.
+Header opt-ins (approved, add-only, default off): CAudioResources.h (~CAudioResources, SetHeadroomBits), CFader.h (CFader(float) 0x00C26010, ~CFader 0x00C25E90),
+  CSoundEventSet.h (CSoundEventSet(float,float,float) 0x00C222D0, ~CSoundEventSet 0x00C22520), CSoundEventManager.h (new branch: +04 owner, +08/+14/+20 C3DVector,
+  +7B4/+7B8 helpers, +7BC Resources, +7C0 gain, +7C4 timer, +7C8/+7CC, +7D0/+7D4, +7D8 CFader, +828.. state).
+OPEN before building: (1) CSoundEventSet derives PKCTRList<CPooledResource>, whose root has a virtual destructor (PKCTRList.h slot 14), so a declared
+  ~CSoundEventSet() is virtual (??1CSoundEventSet@@UAE@XZ) while the landed self / binding is QAE: check vtable 0x012B3EC8 for a ??_G slot and the dtor body for a
+  vptr store before choosing (may need a ruling). (2) 0x00C11D00 can't include libpk/CSoundSystem.h (duplicate CSoundEventManager, class key V; parked nfb22), so its
+  CSoundSystem stays local and its strict stays HEADER_POLICY until nfb22. (3) C3DVector's 3-float ctor must schedule like CVec3 (coffeq gate).
+Scan facts for (1): 0x00C22520 has exactly three references (E8 0x00C13565 in 13470, E9 funclets 0x01211634 / 0x01211810), none from a deleting destructor;
+  slot 4 of the CSoundEventSet vtable 0x012B3EC8 is 0x00C25640 (slots 0..21 dumped: c24d10 c24d40 c24d60 c24d80 c25640 c23550 ...); whether 0x00C25640 is a ??_G is unchecked.
