@@ -1,0 +1,17 @@
+Base: wt_BEH69 = main 314484b834, stacked in every sandbox on run stop (header only).
+ownership (OWNERSHIP.txt, fixed ownchk.sh): the three rows clean
+sdk compare (SDKCMP.txt, bounded to the row lengths 40 / 50 / 60): SetHeadroom 10 / 10 instructions, 0 structural, 2 layout-only; ProcessStart SDK 16 v retail 17 instructions, 1 structural (retail's extra store of the suspended flag), 1 layout-only; ProcessEnd 17 v 18, 1 structural (the same flag), 2 layout-only
+callers (CALLERS.txt): no E8 / E9 site; one absolute reference each = slots 7 / 10 / 11 of vftable 0x012B8C18 (slot dump in the file)
+census (CENSUS.txt): no table line targets the rows, names the old spellings or has a run row as witness
+qc (VC7.1 compile v oracle bytes): 3 SAME
+grade HEAD ns: 3 PASS, EXIT 0
+grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): 3 RELOCATION_MATCH PASS each, EXIT 0; WARN STANDIN_LEAF = the catalog labels, cured by relabel.tsv
+after sandbox (stop + this run at the landed paths): 3 RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk: NOADDR for B's header inlines ?Suspend@CSalOpenAL@@AAEXXZ (in 0x00C55FE0) and ?Resume@CSalOpenAL@@AAEXXZ (in 0x00C56020): no table line under those spellings; no NEQ
+relsym: 3 objects, 0 problems
+witness (stacked sandbox, the 5 rows of stop + vs1): 5 rows RELOCATION_MATCH; control reproduced the stack's one table line (stop's ?SourceStop@CSalOpenAL); no missing pair, no add line for these rows
+purity: genuine / genuine on all three. passchk: tests unchanged (HEAD tests; catalog '<addr>_TEST PASS')
+ppid (logs/ppid.txt, this run's header v the worktree tree): 41 landed includers `same`; 0 landed files define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS; control: the three run rows DIFF
+includer regrade, read-only (B_ROWS_REGRADE.txt; sandbox root, this run's cumulative header at the landed path, no overlay): 38 of 38 PASS ns and strict, EXIT 0
+land_check pre: stops only at the open claim; rest: holds, results, stale OK, PASS after the claim check (through the no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt; stop then vs1 applied): 0 moves

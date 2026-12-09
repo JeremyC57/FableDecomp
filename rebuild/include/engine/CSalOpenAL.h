@@ -35,6 +35,19 @@ public:
  virtual void SetCaps();
  virtual class CSalVoice* Create2DVoice();
  virtual class CSalVoice* Create3DVoice();
+#ifdef FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+// Opt-in (NFB32 run vs1, rows 0x00C55D70 / 0x00C55FE0 / 0x00C56020; add-only, declarations only, default off; needs
+// FABLE_RETAIL_CSALOPENAL_CREATE_VOICE): the remaining six virtuals, in the order of SDK 2.10 CODAApi.lib Release SalOpenAL.obj
+// ??_7CSalOpenAL@@6B@ (slots 6..11: CreateReverb, SetHeadroom, EAXSet, EAXGet, ProcessStart, ProcessEnd). Retail vftable 0x012B8C18
+// holds 0x00C55F00 / 0x00C55D70 / 0x00C564F0 / 0x00C55F60 / 0x00C55FE0 / 0x00C56020 there. The gain SetHeadroom stores (+0xF8) is
+// named below where FABLE_RETAIL_CSALOPENAL_ALC_QUERIES lays the device slot out (define both for row 0x00C55D70).
+ virtual class CSalBaseReverb* CreateReverb();
+ virtual void SetHeadroom(int headroom);
+ virtual int EAXSet(const GUID* guid, int property, void* value, int size);
+ virtual int EAXGet(const GUID* guid, int property, void* value, int size);
+ virtual void ProcessStart();
+ virtual void ProcessEnd();
+#endif
 #endif
  void* ALGetProcAddress(unsigned char*);
 #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
@@ -374,7 +387,12 @@ private:
  unsigned char Opaque0f8[8];
 #else
 #ifdef FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+#ifdef FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+ unsigned char Opaque0f4[4];
+ float m_fHeadroomGain;   // +0xF8: 2^-headroom (SetHeadroom); the name B's DIMENSION_PARAMS_PASS31 branch gives this slot
+#else
  unsigned char Opaque0f4[8];
+#endif
  void* m_pDevice;   // +0xFC: the alc device handle (the argument of alcIsExtensionPresent / alcGetString)
 #else
  unsigned char Opaque0f4[0x0c];

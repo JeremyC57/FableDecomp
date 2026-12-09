@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c55d70   RELOCATION_MATCH PASS   SetHeadroom
+00c55fe0   RELOCATION_MATCH PASS   ProcessStart
+00c56020   RELOCATION_MATCH PASS   ProcessEnd
+
+WINS: 3
+  00c55d70 RELOCATION_MATCH CSalOpenAL::?SetHeadroom@CSalOpenAL@@UAEXH@Z
+  00c55fe0 RELOCATION_MATCH CSalOpenAL::?ProcessStart@CSalOpenAL@@UAEXXZ
+  00c56020 RELOCATION_MATCH CSalOpenAL::?ProcessEnd@CSalOpenAL@@UAEXXZ

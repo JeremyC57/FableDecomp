@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c55d70   RELOCATION_MATCH PASS   SetDistanceExponent
+00c55fe0   LEAF_MISMATCH(?SuspendContext@CAudioContext@@QAEXXZ) PASS   SuspendContext
+00c56020   LEAF_MISMATCH(?ProcessContext@CAudioContext@@QAEXXZ) PASS   ProcessContext
+
+WINS: 1
+  00c55d70 RELOCATION_MATCH CAudioContext::?SetDistanceExponent@CAudioContext@@UAEXJ@Z
+EXIT 0

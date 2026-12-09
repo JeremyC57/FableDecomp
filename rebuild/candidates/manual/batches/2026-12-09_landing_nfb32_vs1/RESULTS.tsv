@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00c55d70	ACCEPT	?SetDistanceExponent@CAudioContext@@UAEXJ@Z	?SetHeadroom@CSalOpenAL@@UAEXH@Z	self respelt onto engine/CSalOpenAL.h (virtual declared by opt-in FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS); no retail caller (vftable slot only); RELOCATION_MATCH PASS non-strict and strict
+00c55fe0	ACCEPT	?SuspendContext@CAudioContext@@QAEXXZ	?ProcessStart@CSalOpenAL@@UAEXXZ	self respelt onto engine/CSalOpenAL.h (virtual declared by opt-in FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS); no retail caller (vftable slot only); RELOCATION_MATCH PASS non-strict and strict
+00c56020	ACCEPT	?ProcessContext@CAudioContext@@QAEXXZ	?ProcessEnd@CSalOpenAL@@UAEXXZ	self respelt onto engine/CSalOpenAL.h (virtual declared by opt-in FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS); no retail caller (vftable slot only); RELOCATION_MATCH PASS non-strict and strict

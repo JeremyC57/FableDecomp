@@ -1,29 +1,27 @@
-// CAudioContext::SetDistanceExponent(long exponent) -- slot 7 of libpk's OpenAL context: select model 2 (+0x108) and store the factor 2^-exponent (+0xF8)
-// Leaf: ?SetDistanceExponent@CAudioContext@@UAEXJ@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C55D70, 40 bytes, thiscall `ret 4`.
-// Identity: slot 7 of the CAudioContext vtable 0x012B8C18 (the landed destructor 0x00C56370 stores it; slot 0 the scalar
-//   deleting destructor 0x00C565D0). Descriptive (libpk, no PDB/RTTI): the method name and the two fields' roles are
-//   inferred. Constant 0x01244480 = 2.0 (double); pow is the /Oi intrinsic (`call _CIpow`, 0x00BFEB40).
-// Shape: both pow operands are loaded before the constant store; `-(double)exponent` is `fild ; fchs`.
+// CSalOpenAL::SetHeadroom(int headroom) -- slot 7 of the OpenAL platform: flag the gain update (m_ffUpdate = 2) and store the headroom gain 2^-headroom
+// Leaf: ?SetHeadroom@CSalOpenAL@@UAEXH@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C55D70, 40 bytes, thiscall `ret 4`. No call site; its one absolute reference is slot 7 of
+//   vftable 0x012B8C18.
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release SalOpenAL.obj ?SetHeadroom@CSalOpenAL@@UAEXH@Z: the same instruction sequence
+//   as retail over the row length (40 bytes both, 10 / 10 instructions, 0 structural differences, 2 layout-only: the two member
+//   displacements, +0x108 / +0xF8 in retail), and slot 7 of the SDK ??_7CSalOpenAL@@6B@. No PDB set names it. Was the stand-in
+//   ?SetDistanceExponent@CAudioContext@@UAEXJ@Z on a row-local model (NFB32 run vs1).
+// Callees: pow as the /Oi intrinsic (`call __CIpow` 0x00BFEB40); constant 0x01244480 = 2.0 (double).
+// Shape: both pow operands are loaded before the constant store; `-(double)headroom` is `fild ; fchs`.
+// Model: engine/CSalOpenAL.h (B's header; opt-in FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS of NFB32 run vs1 declares the virtual and, with
+//   FABLE_RETAIL_CSALOPENAL_ALC_QUERIES, names m_fHeadroomGain +0xF8), reached through engine/CSalOpenALVoice.h (RN-NFB30-1).
 #include <math.h>
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+#define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+#define FABLE_RETAIL_CSALOPENAL_ALC_QUERIES
+#include "engine/CSalOpenALVoice.h"
 
-struct CAudioContext {                          // vtable 0x012B8C18
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void SetDistanceExponent(long exponent);    // slot 7
-    unsigned char _pad04[0xf8 - 4];
-    float m_distanceFactor;                     // +0xf8
-    unsigned char _padFC[0x108 - 0xfc];
-    long m_distanceModel;                       // +0x108
-};
-
-void CAudioContext::SetDistanceExponent(long exponent)
+void CSalOpenAL::SetHeadroom(int headroom)
 {
-    m_distanceModel = 2;
-    m_distanceFactor = (float)pow(2.0, -(double)exponent);
+    m_ffUpdate = 2;
+    m_fHeadroomGain = (float)pow(2.0, -(double)headroom);
 }

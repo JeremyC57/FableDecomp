@@ -47027,12 +47027,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c55b70	Reset	CAudioContext	__thiscall	void	1	CScreenEffectPriorityStack *	1	yes	accepted									
 00c55c80	Reset	CScreenEffectOwner_00c55c80	__thiscall	void	1	CMemoryFile *	1	yes	accepted									
 00c55cd0	pair<NParticleEngine::EPSCType,NParticleEngine::pair<NParticleEngine::EPSCType,NParticleEngine::CComponentInstance>	_global	__thiscall	undefined	1	pair<NParticleEngine::EPSCType,NParticleEngine::CComponentInstance> *	0	yes	accepted									
-00c55d70	SetDistanceExponent	CAudioContext	unknown	undefined	0		0			discovered	gapscan							
+00c55d70	SetHeadroom	CSalOpenAL	unknown	undefined	0		0			discovered	gapscan							
 00c55da0	GetPreferredDeviceName	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c55f00	Create_C3DAnimationUtil_00c55f00	_global	unknown	undefined	0		0	yes	accepted									
 00c55f60	GetEAXGlobalProperty	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c55fe0	SuspendContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56020	ProcessContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c55fe0	ProcessStart	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c56020	ProcessEnd	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56060	SetCaps	CSalOpenAL	unknown	undefined	0		0			discovered	gapscan							
 00c56090	StringCatWorkerA	_global	unknown	undefined	0		0	yes	accepted									
 00c560f0	Listener3f	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
