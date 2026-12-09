@@ -2176,3 +2176,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF63h run hover1 (beh71: two CModeHoverBase rows onto the shared header)	naming	done	landing batches/2026-12-09_landing_def63_hover1
 2026-12-09	A	NFB21c run timer (CTimerHost dtor / ??_G respells, 13470 binder)	naming	done	landing batches/2026-12-09_landing_nfb21_timer
 2026-12-09	A	DEF63i run watch (beh71 nb1: CGlobal_WatchForHeroDeathScript family with Main onto a new header)	naming	done	landing batches/2026-12-09_landing_def63_watch
+2026-12-09	A	NFB21d run c840 (??_GCCodaObjectBase SDK self; T3 nf404 / nf432 lines for it released)	naming	done	landing batches/2026-12-09_landing_nfb21_c840

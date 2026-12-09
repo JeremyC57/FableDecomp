@@ -1187,7 +1187,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1202	589	00c1ae50	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	closed	
 1203	589	00c1b130	?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z	closed	
 1204	589	00c25a20	??0PKCTimerManager@@QAE@MJPAUPKCTimerTarget@@@Z	partial	?OnPost@C@@QAEPAU1@HHH@Z
-1205	589	00c25c20	??1CTimerHost@@QAE@XZ	open	??1CPartA_00c13470@@QAE@XZ
+1205	589	00c25c20	??1CTimerHost@@QAE@XZ	closed	
 1206	589	00c25a50	?InitiateShutdown@PKCTimerManager@@QAEXXZ	partial	InitiateShutdown
 1207	589	00b8ec90	??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z	closed	
 1208	589	00c355e0	?	open	??0CWorkerThread_00c355e0@@QAE@PAXPBUSThreadParams_00c355e0@@@Z

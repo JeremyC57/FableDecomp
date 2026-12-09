@@ -1,0 +1,7 @@
+# leaf ?RegisterMain@CGlobal_WatchForHeroDeathScript@NScript@@UAEXXZ  source_a=yes  
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+EQ	EQ	00cdd440	a,b	pickany	5	-	y	y	??_9@$B7AE
+NEQ	NEQ	00cdd4c0	a2,b	pickany	76	35	n	n	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@QAE@ABVCCharString@@KPAVCGlobal_WatchForHeroDeathScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00ee8f40	c	pickany	15	15	n	n	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEXXZ
+EQ	EQ	00ee9080	c	pickany	30	30	n	n	??_G?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEPAXI@Z

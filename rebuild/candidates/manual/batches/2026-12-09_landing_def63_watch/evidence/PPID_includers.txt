@@ -1,0 +1,9 @@
+# ppid: the 0 landed sources / tests that (transitively) include engine/CGlobal_WatchForHeroDeathScript.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+control same 00ee8e80.cpp
+control DIFF 00ee8ea0.cpp
+control DIFF 00ee8eb0.cpp
+control DIFF 00ee8f40.cpp
+control DIFF 00ee8f50.cpp
+control DIFF 00ee9080.cpp
+control DIFF 00ee90a0.cpp
+control same 00ee90d0.cpp

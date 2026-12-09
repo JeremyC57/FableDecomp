@@ -1,0 +1,16 @@
+00ee8e80 after vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee8e80 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee8ea0 after vtgate2: GATE2 OK vtmi: GATE2 OK
+00ee8ea0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00ee8eb0 after vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee8eb0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee8f40 after vtgate2: GATE2 OK vtmi: GATE2 OK
+00ee8f40 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00ee8f50 after vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee8f50 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee9080 after vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee9080 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee90a0 after vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee90a0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee90d0 after vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00ee90d0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD

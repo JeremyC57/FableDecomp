@@ -1,0 +1,28 @@
+addr       parity           behav  name
+00ee8e80   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8e80   RELOCATION_MATCH PASS   CGlobal_WatchForHeroDeathScript
+00ee8ea0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8ea0   MATCH            PASS   Init
+00ee8eb0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8eb0   RELOCATION_MATCH PASS   RegisterMain
+00ee8f40   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8f40   MATCH            PASS   SuspendableProcess
+00ee8f50   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8f50   RELOCATION_MATCH PASS   Main
+00ee9080   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee9080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ee90a0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee90a0   RELOCATION_MATCH PASS   Alloc
+00ee90d0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee90d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00ee8e80 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::??0CGlobal_WatchForHeroDeathScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00ee8ea0 MATCH NScript::CGlobal_WatchForHeroDeathScript::?Init@CGlobal_WatchForHeroDeathScript@NScript@@UAEXXZ
+  00ee8eb0 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::?RegisterMain@CGlobal_WatchForHeroDeathScript@NScript@@UAEXXZ
+  00ee8f40 MATCH CSpawnedFunc<NScript::CGlobal_WatchForHeroDeathScript>::?SuspendableProcess@?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEXXZ
+  00ee8f50 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::?Main@CGlobal_WatchForHeroDeathScript@NScript@@UAEXXZ
+  00ee9080 RELOCATION_MATCH CSpawnedFunc<NScript::CGlobal_WatchForHeroDeathScript>::??_G?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEPAXI@Z
+  00ee90a0 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::?Alloc@CGlobal_WatchForHeroDeathScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ee90d0 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::??_GCGlobal_WatchForHeroDeathScript@NScript@@UAEPAXI@Z
+EXIT 0

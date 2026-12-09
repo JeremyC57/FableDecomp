@@ -2461,3 +2461,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_openchest` (A rows: CGlobal_OpenChestScript family, 7; new header). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_hover1` (A rows 0x00743DD0 / 0x00743DF0 onto the shared CModeHoverBase header). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb21_timer` (A rows: CTimerHost dtor 0x00C25C20, ??_G 0x00C13590, binder 0x00C13470, 3 funclets). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_watch` (A rows: CGlobal_WatchForHeroDeathScript family, 8; new header). No B row involved.

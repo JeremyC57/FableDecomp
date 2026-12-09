@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00ee8e80   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8e80   HEADER_POLICY    -      CGlobal_WatchForHeroDeathScript
+00ee8ea0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8ea0   HEADER_POLICY    -      Init
+00ee8eb0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8eb0   HEADER_POLICY    -      RegisterMain
+00ee8f40   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8f40   HEADER_POLICY    -      SuspendableProcess
+00ee8f50   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee8f50   HEADER_POLICY    -      Main
+00ee9080   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee9080   HEADER_POLICY    -      `scalar deleting destructor'
+00ee90a0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee90a0   HEADER_POLICY    -      Alloc
+00ee90d0   WARN SHARED_HEADER_AVAILABLE CGlobal_WatchForHeroDeathScript (engine/CGlobal_WatchForHeroDeathScript.h)
+00ee90d0   HEADER_POLICY    -      `scalar deleting destructor'
+
+WINS: 0
+EXIT 0

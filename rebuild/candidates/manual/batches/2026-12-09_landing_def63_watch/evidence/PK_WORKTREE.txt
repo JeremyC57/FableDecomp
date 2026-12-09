@@ -1,0 +1,20 @@
+relsym: 8 objects, 0 problems, 0 vftables unbound at the retail address
+00ee8e80 new:       3 EQ       2 NOADDR  head:       1 NOADDR 
+  GAINED 00ee8e80 ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  GAINED 00ee8e80 ??1CLevelScriptNoMasterBase@@UAE@XZ
+  GAINED 00ee8e80 ??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+  GAINED 00ee8e80 ?Alloc@CGlobal_WatchForHeroDeathScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ee8ea0 new:  head: 
+00ee8eb0 new:       2 EQ       1 NEQ       3 NOADDR  head:       2 EQ       1 NEQ       3 NOADDR 
+00ee8f40 new:  head: 
+00ee8f50 new:       1 EQ       1 NEQ       3 NOADDR  head:       1 EQ       1 NEQ       3 NOADDR 
+00ee9080 new:       1 EQ       1 NEQ       3 NOADDR  head:       1 EQ       1 NEQ       3 NOADDR 
+00ee90a0 new:       2 EQ       3 NOADDR  head:       2 NOADDR 
+  GAINED 00ee90a0 ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  GAINED 00ee90a0 ??1CLevelScriptNoMasterBase@@UAE@XZ
+  GAINED 00ee90a0 ??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+00ee90d0 new:       3 EQ       2 NOADDR  head:       1 NOADDR 
+  GAINED 00ee90d0 ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  GAINED 00ee90d0 ??1CLevelScriptNoMasterBase@@UAE@XZ
+  GAINED 00ee90d0 ??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+  GAINED 00ee90d0 ?Alloc@CGlobal_WatchForHeroDeathScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

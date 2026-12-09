@@ -1,0 +1,31 @@
+00ee8e80 after: ??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ retail vftable not found
+00ee8e80 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00ee8e80 after: GATE2 BAD
+00ee8e80 head: ??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ retail vftable not found
+00ee8e80 head: GATE2 BAD
+00ee8ea0 after: GATE2 OK
+00ee8ea0 head: GATE2 OK
+00ee8eb0 after: ??_7?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@6B@ retail vftable not found
+00ee8eb0 after: GATE2 BAD
+00ee8eb0 head: ??_7?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@6B@ retail vftable not found
+00ee8eb0 head: GATE2 BAD
+00ee8f40 after: GATE2 OK
+00ee8f40 head: GATE2 OK
+00ee8f50 after: ??_7?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@6B@ retail vftable not found
+00ee8f50 after: GATE2 BAD
+00ee8f50 head: ??_7?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@6B@ retail vftable not found
+00ee8f50 head: GATE2 BAD
+00ee9080 after: ??_7?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@6B@ retail vftable not found
+00ee9080 after: GATE2 BAD
+00ee9080 head: ??_7?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@6B@ retail vftable not found
+00ee9080 head: GATE2 BAD
+00ee90a0 after: ??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ retail vftable not found
+00ee90a0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00ee90a0 after: GATE2 BAD
+00ee90a0 head: ??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ retail vftable not found
+00ee90a0 head: GATE2 BAD
+00ee90d0 after: ??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ retail vftable not found
+00ee90d0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00ee90d0 after: GATE2 BAD
+00ee90d0 head: ??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ retail vftable not found
+00ee90d0 head: GATE2 BAD
