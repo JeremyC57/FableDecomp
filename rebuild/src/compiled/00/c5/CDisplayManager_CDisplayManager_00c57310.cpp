@@ -1,38 +1,21 @@
-// CDisplayManager::~CDisplayManager() -- EH-framed destructor: own vtable (0x012B8DF8), its own virtual slot 5 through the constant vtable slot, the COM device at +8 released, a no-argument import called and the pointer cleared when present, then the inline base destructor restores the base vtable (0x012B5868)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C57310, oracle length 97 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov dword ptr [esp+10h],0 ; call dword ptr [vtable+14h] ; mov eax,[esi+8] ; test eax,eax ; je skip ; mov ecx,[eax] ; push eax ; call [ecx+8] ; call [__imp__CoUninitialize@0] ; mov dword ptr [esi+8],0 ; skip: mov ecx,[esp+8] ; mov dword ptr [esi],offset base vtable ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
-// The virtual call stays virtual through an inline helper and resolves to the constant vtable
-// slot; the device is a COM-style interface (`__stdcall` slot 2 = Release with `this` pushed). EH
-// state 0 covers the body. The manifest label (`DestroyDevice`) names the inlined helper; the
-// class is the one whose vtable is stored.
-#include "fable_compiler.h"
-extern "C" __declspec(dllimport) void __stdcall CoUninitialize();   // IAT 0x01440648 = ole32.dll!CoUninitialize
-struct IUnknown_00c57310 {                 // COM-style: `this` is pushed as the first stack argument
-    virtual long __stdcall QueryInterface();
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();   // slot 2
-};
+// CSalOutputDs::~CSalOutputDs() -- EH-framed destructor: own vftable (0x012B8DF8), Release() expanded in line (ReleaseBuffer through the constant vftable slot
+// +0x14, the IDirectSound at m_pDs released, CoUninitialize, the pointer cleared), then the inline base destructors restore ??_7CCodaObjectBase (0x012B5868).
+// Leaf: ??1CSalOutputDs@@UAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C57310, 97 bytes, built under /EHsc (EH state 0 covers the body; unwind funclet row 0x012162B0).
+// Name: the destructor of the class whose vftable it stores (0x012B8DF8 = ??_7CSalOutputDs@@6B@, the table ??0CSalOutputDs 0x00C572F0 stores). GameCODA SDK
+//   2.10 SalOutputDs.obj defines ??1CSalOutputDs@@UAE@XZ as 49 bytes without an EH frame (11 structural differences): slot-position / stored-vftable basis.
+//   Was ??1CDisplayManager@@QAE@XZ (a stand-in: the real ??1CDisplayManager@@UAE@XZ is 0x009C01C0).
+// Model (NFB35 run ds3): engine/CSalOutputDs.h; the source is `Release();`, as the SDK's 49-byte body is. Retail expands Release in line, so its definition
+//   must be in this translation unit: the Release row 0x00C57010 is included below (the SDK's SalOutputDs.cpp holds both). The base destructors are the
+//   inline bodies of engine/CSalOutputKS.h (FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS) and engine/CCodaObjectBase.h (FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR).
+//   The HEAD row needed a force-inline helper to keep the virtual call; the natural form does not.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#include "../src/compiled/00/c5/CSoundDevice00c57010_ReleaseVolume_00c57010.cpp"
 
-struct CDisplayManagerBase_00c57310 {      // vtable 0x012B5868
-    virtual void v00();
-    ~CDisplayManagerBase_00c57310() { }
-};
-
-class CDisplayManager : public CDisplayManagerBase_00c57310 { public:   // vtable 0x012B8DF8
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void ReleaseResources();       // slot 5
-    FABLE_FORCEINLINE void DoReleaseResources() { ReleaseResources(); }
-    unsigned char _pad[4];
-    IUnknown_00c57310* m_pDevice;          // +8
-    ~CDisplayManager();
-};
-
-CDisplayManager::~CDisplayManager()
+CSalOutputDs::~CSalOutputDs()
 {
-    DoReleaseResources();
-    if (m_pDevice) {
-        m_pDevice->Release();
-        CoUninitialize();
-        m_pDevice = 0;
-    }
+    Release();
 }

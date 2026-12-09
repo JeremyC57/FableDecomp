@@ -1,27 +1,19 @@
-// CVtable_012b8d98::~CVtable_012b8d98() -- empty virtual destructor of the GameCODA class with vtable 0x012B8D98: own vtable, then the base CVtable_012b8df8 destructor (tail jump)
-// Leaf: ??1CVtable_012b8d98@@UAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C56D60, 11 bytes: `mov dword ptr [ecx],offset vtable 0x012B8D98 ; jmp 0x00C57310`.
-// Identity: a destructor is named by the vtable it stores first. 0x012B8D98 has no complete-object locator (no-RTTI
-//   GameCODA module, no PDB), so the class is named by its vtable as its landed constructor 0x00C56D30 is (CVtable_<va>, the
-//   catalog's ??_7 convention). That constructor calls the base constructor 0x00C572F0 first, and the base destructor
-//   0x00C57310 (CVtable_012b8df8, named by its own stored vtable) is the jump target here.
-//   The base destructor ends by restoring the GameCODA root vtable 0x012B5868 (CCodaObjectBase, owner decision D3), and the
-//   class's deleting destructor 0x00C56E40 frees through CodaFree 0x00C3C370, so the hierarchy roots at CCodaObjectBase.
-//   The catalog label "CChunkedFileChunk::~CChunkedFileChunk" is propagated across this byte-twin shape and is wrong.
-// Shape: an empty user destructor of a derived polymorphic class stores its own vtable and tail-jumps to the out-of-line
-//   base destructor.
-#include "engine/CCodaObjectBase.h"   // CCodaObjectBase (vtable 0x012B5868), CodaMalloc / CodaFree
+// CSalOutputDsReverb::~CSalOutputDsReverb() -- empty destructor: own vftable 0x012B8D98, then the base destructor ??1CSalOutputDs 0x00C57310 (tail jump).
+// Leaf: ??1CSalOutputDsReverb@@UAE@XZ
+// Flags: /Ob1
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C56D60, 11 bytes: `mov dword ptr [ecx],offset ??_7CSalOutputDsReverb@@6B@ ; jmp ??1CSalOutputDs`.
+// Name: one source, the SDK. GameCODA SDK 2.10 SalOutputDsReverb.obj defines ??1CSalOutputDsReverb@@UAE@XZ: 11 / 11 bytes, 2 / 2 instructions. Was
+//   ??1CVtable_012b8d98@@UAE@XZ (named by vftable; no self_symbols line at HEAD).
+// Flags: /Ob1 is for this TU's pick-any copy of ??_GCSalOutputDsReverb, not for the leaf (the leaf is the same 11 bytes with and without it).
+//   Retail's scalar deleting destructor 0x00C56E40 CALLS this destructor (`56 8B F1 E8 <??1> F6 44 24 08 01 ...`, 30 bytes) and sits at the end of
+//   this class's block of functions (0x00C56D30 constructor, 0x00C56D50 inline GetMinBufferSamples, 0x00C56D60, 0x00C56D70, 0x00C56E40), i.e. it
+//   came from the translation unit that defines this destructor. Under /Ob2 (the /O2 default) that unit expands the destructor into ??_G (36 bytes:
+//   tested with the destructor alone and with constructor-then-destructor order; GameCODA SDK 2.10's own SalOutputDsReverb.obj has that 36-byte
+//   form); under /Ob1 it emits retail's 30-byte call form. So the retail unit did not auto-inline, and /Ob1 is the flag that says so.
+// Model (NFB35 run ds3): engine/CSalOutputDs.h.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#include "engine/CSalOutputDs.h"
 
-class CVtable_012b8df8 : public CCodaObjectBase {
-public:
-    virtual ~CVtable_012b8df8();                  // 0x00C57310
-};
-
-class CVtable_012b8d98 : public CVtable_012b8df8 {
-public:
-    virtual ~CVtable_012b8d98();
-};
-
-CVtable_012b8d98::~CVtable_012b8d98()
+CSalOutputDsReverb::~CSalOutputDsReverb()
 {
 }

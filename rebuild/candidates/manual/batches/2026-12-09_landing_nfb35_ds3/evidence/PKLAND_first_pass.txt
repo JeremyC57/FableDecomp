@@ -1,0 +1,8 @@
+# tools/pkland.py ds3, first full pass (before the constructor rows got the inline-destructor macros and 0x00C56D60 got /Ob1); copied from the pass output
+FAIL pk_all --leaf: 6 finding(s)
+      00c572f0: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	00c3c840	c	pickany	30	31	n	n	??_GCCodaObjectBase@@UAEPAXI@Z
+      00c57310: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalOutputDs@@UAE@XZ
+      00c573c0: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	00c3c840	c	pickany	30	31	n	n	??_GCCodaObjectBase@@UAEPAXI@Z
+      00c56d60: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	00c56e40	c	pickany	36	30	n	n	??_GCSalOutputDsReverb@@UAEPAXI@Z
+      012162b0: gained copy, not EQ, at a table address (NF532-4): NOREAD	NOREAD	9cc56e60	a	pickany	7	-	n	n	??1CSalOutput@@UAE@XZ
+      012162b0: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalOutputDs@@UAE@XZ

@@ -1,0 +1,11 @@
+address	from	to	why
+00c572f0	standin	agree_descriptive	self ??0CSalOutputDs@@QAE@XZ (one-source:gamecoda-sdk line)
+00c57310	split_unknown	agree_descriptive	self ??1CSalOutputDs@@UAE@XZ (slot-position line); the stand-in binding ??1CVtable_012b8df8 is deleted
+00c573c0	agree_unverified	agree_descriptive	self ??_GCSalOutputDs@@UAEPAXI@Z (slot-position line)
+00c56d30	split_fixable	agree_descriptive	self ??0CSalOutputDsReverb@@QAE@XZ (one-source:gamecoda-sdk line); T3 nf372
+00c56d60	standin	agree_descriptive	self ??1CSalOutputDsReverb@@UAE@XZ (one-source:gamecoda-sdk line)
+00c56e40	standin	agree_descriptive	self ??_GCSalOutputDsReverb@@UAEPAXI@Z (slot-position line)
+00c572c0	standin	agree_descriptive	self ?CreateReverbBuffer@CSalOutput@@UAE_NI@Z (style line); T3 nf404
+012162b0	agree_unverified	agree_std	unwind funclet of 0x00C57310: parent self
+012b8df8	split_fixable	agree_descriptive	vftable ??_7CSalOutputDs@@6B@ (three stand-in spellings deleted, one added)
+012b8d98	standin	agree_descriptive	vftable ??_7CSalOutputDsReverb@@6B@

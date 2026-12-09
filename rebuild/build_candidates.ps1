@@ -56034,7 +56034,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56e40'
-        Module = 'CVtable_012b8d98'
+        Module = 'CSalOutputDsReverb'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c56e40_TEST PASS'
@@ -56048,7 +56048,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c573c0'
-        Module = 'CVtable_012b8df8'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CDisplayManager_scalardeletingdestructor_00c573c0.cpp'
         TestSource = '00/c5/CDisplayManager_scalardeletingdestructor_00c573c0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c573c0_TEST PASS'
@@ -107427,7 +107427,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c572c0'
-        Module = '_gapscan'
+        Module = 'CSalOutput'
         Source = '00/c5/gapscan_sub00c572c0_00c572c0.cpp'
         TestSource = '00/c5/gapscan_sub00c572c0_00c572c0_test.cpp'
         PassPattern = 'PASS_00c572c0'
@@ -133997,7 +133997,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56d30'
-        Module = 'CVtable_012b8d98'
+        Module = 'CSalOutputDsReverb'
         Source = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c56d30.cpp'
         TestSource = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c56d30_test.cpp'
         PassPattern = '00c56d30_TEST PASS'
@@ -186866,7 +186866,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57310'
-        Module = 'CDisplayManager'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CDisplayManager_CDisplayManager_00c57310.cpp'
         TestSource = '00/c5/CDisplayManager_CDisplayManager_00c57310_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -341808,7 +341808,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c572f0'
-        Module = 'CGroupA_00c3ec80'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CGroupA00c3ec80_CGroupA00c3ec80_00c572f0.cpp'
         TestSource = '00/c5/CGroupA00c3ec80_CGroupA00c3ec80_00c572f0_test.cpp'
         PassPattern = '00c572f0_TEST PASS'
@@ -380552,9 +380552,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56d60'
-        Module = 'CVtable_012b8d98'
+        Module = 'CSalOutputDsReverb'
         Source = '00/c5/CVtable012b8d98_CVtable012b8d98_00c56d60.cpp'
         TestSource = '00/c5/CVtable012b8d98_CVtable012b8d98_00c56d60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Ob1'
         PassPattern = '00c56d60_TEST PASS'
     }
     [pscustomobject]@{

@@ -1955,7 +1955,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2240	c631	005693b0	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z	partial	?Assign@CRetailString@@QAEAAU1@PBD0@Z || ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z || ?assign@basic_string@std@@QAEAAV12@PBD0@Z
 2241	c631	0099e4b0	??0CCharString@@QAE@XZ	partial	??0CCharString@N006d41f0@@QAE@XZ || ?HelperReset@C3DAnimationBlendState@@QAEXXZ || ?Init@SubInit@@QAEXXZ || ?Release@SubB@@QAE_JXZ
 2245	c631	00c59c60	?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	partial	?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z
-2246	c631	00c56d70	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z	closed	
+2246	c631	00c56d70	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z	open	?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z
 2247	c632	0128b0b0	??_7?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@6B@	partial	??_7CIntelligentPointerCrate@@6B@
 2248	c632	0125a8a4	??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@	partial	??_7CIntelligentPointerTask@@6B@
 2249	c632	00659efc	?RemoveThingFromTask@CTCVillage@@QAEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@@Z	partial	?RemoveThingFromTask@CTCVillage@@QAEXUCIntelligentPointerTask@@PAVCThing@@@Z

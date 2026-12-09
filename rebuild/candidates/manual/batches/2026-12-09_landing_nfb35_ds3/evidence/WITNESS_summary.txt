@@ -1,0 +1,11 @@
+{'reproduced': 12, 'reproduced_leaf': 12, 'table_lines': 12, 'not_graded': 3}
+rows by grade: {'RELOCATION_MATCH': 13, 'MATCH': 6, 'SKIP_FUNCLET': 3}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'no_self', 'vftable')	1
+  ('other_witness', 'self', 'c')	30
+  ('other_witness', 'self', 'data')	1
+  ('other_witness', 'self', 'func')	3
+  ('other_witness', 'self', 'vftable')	3
+  ('same_witness', 'self', 'c')	4
+PAIRS.tsv
+summary.txt

@@ -1,0 +1,2 @@
+address	CompilerFlags	Compiler	Module	note
+00c56d60	/O2 /Oy /W3 /Ob1	(unchanged)	(unchanged)	was no CompilerFlags. /Ob1 makes this TU emit ??_GCSalOutputDsReverb in retail's 30-byte call form (EQ at 0x00C56E40) instead of the 36-byte form with the destructor expanded (a gained NEQ copy at a table address, NF532-4); the leaf is the same 11 bytes either way. Must be applied before the lander runs (GOTCHAS: the recheck compiles with the catalog flags)

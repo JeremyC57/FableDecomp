@@ -1,0 +1,5 @@
+# leaf ??1CDisplayManager@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CDisplayManagerBase_00c57310@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?DoReleaseResources@CDisplayManager@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L345
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CDisplayManager@@QAE@XZ

@@ -1,0 +1,8 @@
+# leaf ??1CSalOutputDs@@UAE@XZ  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	n	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSalOutput@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	36	-	n	n	?Release@CSalOutputDs@@UAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1727
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalOutputDs@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalOutputDs@@UAEPAXI@Z

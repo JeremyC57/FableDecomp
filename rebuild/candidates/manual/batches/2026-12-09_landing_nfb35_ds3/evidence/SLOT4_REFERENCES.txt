@@ -1,0 +1,12 @@
+# NFB35: every 4-byte aligned occurrence of a pointer to 0x00C572C0 / 0x00C56D50 in the retail image (raw scan, all sections), and E8/E9 sites
+# column 3 = the vftable the slot belongs to if the body is slot 4 (pointer address - 0x10) resp. slot 9 (- 0x24); column 4 = spellings tabled at that vftable address
+00c572c0	012b8de0 (.rdata)	vftable 012b8dd0 slot 4	(no table line)
+00c572c0	012b8e08 (.rdata)	vftable 012b8df8 slot 4	??_7CDisplayManager@@6B@ || ??_7CGroupA_00c3ec80@@6B@
+00c572c0	012b8ee4 (.rdata)	vftable 012b8ed4 slot 4	??_7CVtable_012b8ed4@@6B@ || ??_7CActionParamCountedPointer_00c577b0@@6B@
+00c572c0	012b8fdc (.rdata)	vftable 012b8fcc slot 4	??_7CLockedHandler_00c5d750@@6B@ || ??_7CCreatureAction_SummonerFlameSlice@@6B@
+00c572c0	012b915c (.rdata)	vftable 012b914c slot 4	??_7CSalOutputKS@@6B@
+00c572c0	012b9184 (.rdata)	vftable 012b9174 slot 4	??_7CVtable_012b9174@@6B@ || ??_7CActionParamCountedPointer_00c5eef0@@6B@
+00c572c0	rel32 sites: 0
+00c56d50	012b8dbc (.rdata)	vftable 012b8d98 slot 9	??_7CVtable_012b8d98@@6B@
+00c56d50	012b8e1c (.rdata)	vftable 012b8df8 slot 9	??_7CDisplayManager@@6B@ || ??_7CGroupA_00c3ec80@@6B@
+00c56d50	rel32 sites: 0

@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00c572f0   RELOCATION_MATCH PASS   CGroupA_00c3ec80
+00c57310   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00c57310   HEADER_POLICY    -      ~CVtable_012b8df8
+012162b0   RELOCATION_MATCH PASS   Unwind@012162b0
+00c573c0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00c573c0   HEADER_POLICY    -      vfunc_0
+00c56d30   WARN SHARED_HEADER_AVAILABLE C3DGroup2 (engine/C3DGroup2.h)
+00c56d30   HEADER_POLICY    -      CVtable_012b8d98
+00c56d60   RELOCATION_MATCH PASS   ~CVtable_012b8d98
+00c56e40   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c56e40   HEADER_POLICY    -      vfunc_0
+  WARN leaf 'sub_00c572c0' matches no symbol in 00c572c0.obj; graded the largest function
+00c572c0   LEAF_MISMATCH(?Get@T@@QAE_NH@Z) PASS   sub_00c572c0
+00c3ec80   WARN RELOC_NAME: ??0CGroupB_00c3ec80@@QAE@XZ -> 00c56d30 labelled 'CVtable_012b8d98::CVtable_012b8d98'
+00c3ec80   RELOCATION_MATCH PASS   CreateSwDirectSound
+01215140   RELOCATION_MATCH PASS   Unwind@01215140
+0121514b   RELOCATION_MATCH PASS   Unwind@0121514b
+
+WINS: 6
+  00c572f0 RELOCATION_MATCH CGroupA_00c3ec80::??0CGroupA_00c3ec80@@QAE@XZ
+  012162b0 RELOCATION_MATCH _global::Unwind@012162b0
+  00c56d60 RELOCATION_MATCH CVtable_012b8d98::??1CVtable_012b8d98@@UAE@XZ
+  00c3ec80 RELOCATION_MATCH _unattributed::?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+  01215140 RELOCATION_MATCH _global::Unwind@01215140
+  0121514b RELOCATION_MATCH _global::Unwind@0121514b
+EXIT 0

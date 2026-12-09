@@ -5417,8 +5417,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?Cleanup@CScriptDefinitionManager@@QAEXXZ	00c4d1f0	00c3e580
 ??0IRenderer_00c3e640@@QAE@XZ	00c54090	00c3e640
 ??2IRenderer_00c3e640@@SAPAXI@Z	00c3c360	00c3e640
-??0CGroupA_00c3ec80@@QAE@XZ	00c572f0	00c3ec80
-??0CGroupB_00c3ec80@@QAE@XZ	00c56d30	00c3ec80
 ??0CGroupB_00c3ee10@@QAE@XZ	00c573e0	00c3ee10
 ?Allocate_00c3ee10@@YAPAXI@Z	00c3c360	00c3ee10
 ??0CLimiter@@QAE@XZ	00c59570	00c3efa0
@@ -5574,8 +5572,6 @@ __imp__GetProcAddress@8	0143fe44	00c4d740
 __imp__FreeLibrary@4	0143fe3c	00c56370
 ?Sub_Cleanup@@YIXPAUSub@@@Z	00c715d0	00c56490
 ?T_Base@@YIXPAUT@@@Z	00c56420	00c56490
-??_7CDisplayManager@@6B@	012b8df8	00c57310
-??_7CDisplayManagerBase_00c57310@@6B@	012b5868	00c57310
 ??_7CVtable_012b8ed4@@6B@	012b8ed4	00c57780
 ??_7CActionParamBase_00c577b0@@6B@	012b5868	00c577b0
 ??_7CActionParamCountedPointer_00c577b0@@6B@	012b8ed4	00c577b0
@@ -16059,7 +16055,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??0CVtable_012b7e50@@QAE@PAX@Z	00c46ff0	00c47210
 ??0CVtable_012b7e58@@QAE@PAX@Z	00c47010	00c47260
 ??0CVtable_012b7e60@@QAE@PAX@Z	00c47030	00c472b0
-??_7CGroupA_00c3ec80@@6B@	012b8df8	00c572f0
 ??$__final_insertion_sort@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@0V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z	00cbc2b0	00cbd370
 ??$__introsort_loop@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@U12@HV?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@00HV?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z	00cbca50	00cbd370
 ??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@	012ca5e0	00d16460
@@ -20235,8 +20230,6 @@ __imp__CreateEventA@16	0143fec4	00c5e650
 ??_7CVtable_012b33a4@@6B@	012b33a4	00c1e080
 ?Close@CVtable_012b4f9c@@UAEXXZ	00c426e0	00c34780
 ??1CCodaObject@@UAE@XZ	00c4cf40	00c3c5c0
-??1CVtable_012b8df8@@UAE@XZ	00c57310	00c56d60
-??_7CVtable_012b8d98@@6B@	012b8d98	00c56d60
 ??1CVtable_012b8ed4@@UAE@XZ	00c577b0	00c57410
 ??_7CVtable_012b8e20@@6B@	012b8e20	00c57410
 ??1CSalRender@@UAE@XZ	00c6e630	00c6cac0
@@ -42159,3 +42152,9 @@ _$E5	0122ae50	01224c00
 _CLSID_DirectSound	012ac6d4	00c56f70
 _IID_IDirectSound	012ac644	00c56f70
 ?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	00c57140	00c56d70
+??_7CSalOutputDs@@6B@	012b8df8	00c572f0
+??_7CSalOutputDsReverb@@6B@	012b8d98	00c56d30
+??0CSalOutputDs@@QAE@XZ	00c572f0	00c3ec80
+??0CSalOutputDsReverb@@QAE@XZ	00c56d30	00c3ec80
+??1CSalOutputDs@@UAE@XZ	00c57310	00c56d60
+??1CSalOutputDsReverb@@UAE@XZ	00c56d60	00c56e40

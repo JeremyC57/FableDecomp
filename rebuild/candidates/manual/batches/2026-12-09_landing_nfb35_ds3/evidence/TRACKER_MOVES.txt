@@ -1,0 +1,16 @@
+00c3ec80	split_unknown	agree_descriptive
+00c56d30	split_fixable	agree_descriptive
+00c56d50	standin	agree_descriptive
+00c56d60	standin	agree_descriptive
+00c56e40	standin	agree_descriptive
+00c57010	standin	agree_descriptive
+00c57040	standin	agree_descriptive
+00c572c0	standin	agree_descriptive
+00c572f0	standin	agree_descriptive
+00c57310	split_unknown	agree_descriptive
+00c573c0	agree_unverified	agree_descriptive
+01215140	standin	agree_std
+0121514b	standin	agree_std
+012162b0	agree_unverified	agree_std
+012b8d98	standin	agree_descriptive
+012b8df8	split_fixable	agree_descriptive

@@ -1,0 +1,3 @@
+source	address	unit	reason
+nf372	0x00C56D30	identity	resolved by run ds3: self ??0C3DAnimationUtil@@QAE@XZ -> ??0CSalOutputDsReverb@@QAE@XZ (GameCODA SDK 2.10 SalOutputDsReverb.obj, 18 / 18 bytes, 0 structural differences); its binder 0x00C3EC80 (CSalPlatform::CreateSwDirectSound) binds the new spelling
+nf404	0x00C572C0	candidate	resolved by run ds3: self ?Get@T@@QAE_NH@Z -> ?CreateReverbBuffer@CSalOutput@@UAE_NI@Z (descriptive, DESCRIPTIVE_NAMES style line). The second source the line asked for: the reference census (evidence/SLOT4_REFERENCES.txt) finds the body only as slot 4 of six CSalOutput-family vftables, no slot 14 and no other class family

@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00c3ec80   RELOCATION_MATCH PASS   CreateSwDirectSound
+00c56d30   RELOCATION_MATCH PASS   CSalOutputDsReverb
+00c56d60   RELOCATION_MATCH PASS   ~CSalOutputDsReverb
+00c56e40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c572c0   MATCH            PASS   CreateReverbBuffer
+00c572f0   RELOCATION_MATCH PASS   CSalOutputDs
+00c57310   RELOCATION_MATCH PASS   ~CSalOutputDs
+00c573c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01215140   RELOCATION_MATCH PASS   Unwind@01215140
+0121514b   RELOCATION_MATCH PASS   Unwind@0121514b
+012162b0   RELOCATION_MATCH PASS   Unwind@012162b0
+
+WINS: 11
+  00c3ec80 RELOCATION_MATCH CSalPlatform::?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+  00c56d30 RELOCATION_MATCH CSalOutputDsReverb::??0CSalOutputDsReverb@@QAE@XZ
+  00c56d60 RELOCATION_MATCH CSalOutputDsReverb::??1CSalOutputDsReverb@@UAE@XZ
+  00c56e40 RELOCATION_MATCH CSalOutputDsReverb::??_GCSalOutputDsReverb@@UAEPAXI@Z
+  00c572c0 MATCH CSalOutput::?CreateReverbBuffer@CSalOutput@@UAE_NI@Z
+  00c572f0 RELOCATION_MATCH CSalOutputDs::??0CSalOutputDs@@QAE@XZ
+  00c57310 RELOCATION_MATCH CSalOutputDs::??1CSalOutputDs@@UAE@XZ
+  00c573c0 RELOCATION_MATCH CSalOutputDs::??_GCSalOutputDs@@UAEPAXI@Z
+  01215140 RELOCATION_MATCH _global::Unwind@01215140
+  0121514b RELOCATION_MATCH _global::Unwind@0121514b
+  012162b0 RELOCATION_MATCH _global::Unwind@012162b0

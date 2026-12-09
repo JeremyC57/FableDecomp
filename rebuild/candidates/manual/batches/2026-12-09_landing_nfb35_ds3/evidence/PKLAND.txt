@@ -1,0 +1,21 @@
+note 00c572f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSalOutput@@UAE@XZ
+note 00c572f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+note 00c572f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSalOutput@@QAE@XZ
+note 00c572f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCSalOutput@@UAEPAXI@Z
+note 00c57310: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSalOutput@@UAE@XZ
+note 00c57310: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1727
+note 00c573c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSalOutput@@UAE@XZ
+note 00c573c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+note 00c573c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSalOutput@@QAE@XZ
+note 00c573c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCSalOutput@@UAEPAXI@Z
+note 012162b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1728
+note 00c3ec80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1983
+note 00c3ec80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1984
+note 01215140: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1984
+note 01215140: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1985
+note 0121514b: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1984
+note 0121514b: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1985
+FAIL pk_all --leaf: 3 finding(s)
+      00c57310: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalOutputDs@@UAE@XZ
+      012162b0: gained copy, not EQ, at a table address (NF532-4): NOREAD	NOREAD	9cc56e60	a	pickany	7	-	n	n	??1CSalOutput@@UAE@XZ
+      012162b0: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalOutputDs@@UAE@XZ

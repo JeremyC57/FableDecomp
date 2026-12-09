@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??0CSalOutputDsReverb@@QAE@XZ	00c56d30	00c3ec80	NF501 witness: leaf relocation of landed row 00c3ec80 (func, self; target agree_descriptive)
+add	??1CSalOutputDsReverb@@UAE@XZ	00c56d60	00c56e40	NF501 witness: leaf relocation of landed row 00c56e40 (func, self; target agree_descriptive)
+add	??0CSalOutputDs@@QAE@XZ	00c572f0	00c3ec80	NF501 witness: leaf relocation of landed row 00c3ec80 (func, self; target agree_descriptive)
+add	??1CSalOutputDs@@UAE@XZ	00c57310	00c56d60	NF501 witness: leaf relocation of landed row 00c56d60 (func, self; target agree_descriptive)

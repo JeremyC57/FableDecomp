@@ -1,0 +1,40 @@
+run ds3 gates (NFB35, 2026-12-09; REL=nf372,nf404,rename2 x/stack.sh ds3 - csd ds1 ds2; third pass, rows final)
+
+Base: gated in a sandbox of wt_BEH69 (main 005cac7000) + runs csd, ds1, ds2. Those three have since LANDED on main
+      (batches 2026-12-09_landing_nfb35_csd / _ds1 / _ds2), so the sandbox is main's state for this run:
+      BASE_CHECK.txt + the checks below, all by file compare on the main checkout (no git):
+      - the 11 orig/ sources = main's landed files, byte for byte (the three 0x00C3EC80 files are csd's rows);
+      - HEADERS/engine/CSalOutputDs.h = main's landed header, byte for byte (nothing to add at landing);
+      - every TABLE_CHANGES delete line is present in main's reloc_bindings.tsv, every add line is absent;
+      - T3 nf372 (0x00C56D30) and nf404 (0x00C572C0) are still in main's queue; rename2 is gone (csd);
+      - head/payload.json was rebuilt with recheck.py on the main checkout (read-only): it differs from the sandbox payload only in
+        0x00C3EC80's catalog module (_unattributed -> CSalPlatform, csd's relabel).
+      NOT re-run on main: the grades and the gate chain (my tools point at the worktree). The coordinator's pre does that.
+ownership (OWNERSHIP.txt; worktree and main): all 11 rows clean of UNMATCHED / B pool / B batches; T3 nf372 on 00c56d30 and nf404 on 00c572c0
+      (both resolved by this run, T3_PULL.tsv).
+qc (QC.txt; VC7.1 compile v oracle bytes): SAME x7 for the rows edited in the last pass (00c572f0 00c57310 00c573c0 00c56d30 00c56d60 00c56e40 00c572c0).
+grade HEAD (the tree as csd + ds1 + ds2 leave it; GRADE_head_*.txt) ns and strict: 11 PASS (RELOCATION_MATCH x10, MATCH 00c572c0), EXIT 0
+grade new = after sandbox (GRADE_new_*.txt = GRADE_after_*.txt; rows and header at their landed paths, after tables, catalog flags from
+      CATALOG_CHANGES.tsv) ns and strict: 11 PASS (RELOCATION_MATCH x10, MATCH 00c572c0), EXIT 0. WARN STANDIN_LEAF lines are the catalog
+      labels relabel.tsv replaces.
+relsym on the after objects with the after tables (RELSYM_after.txt): 6 lines, all two names: ??_GCCodaObjectBase@@UAEPAXI@Z (the landed self of
+      0x00C3C840; relsym reads PDB sets and reloc_bindings only, and the name is a self, not a binding; pk reads the copies EQ there) and
+      ??_GCSalOutput@@UAEPAXI@Z (the pick-any copy every TU that emits B's ??_7CSalOutput carries; no table line; retail slot 0 of 0x012B8DD0 is
+      0x00C572D0). 0 vftables unbound. RELSYM.txt (the chain's own call) reads the WORKTREE table and is not meaningful for this run.
+pk (PK_MAIN_RUN.txt, pk_new_*.tsv; with the prior runs' names as --addrs): no NEQ.
+pk, landing form (PKLAND.txt, PKLAND_new_*.tsv, PKLAND_head_*.tsv): FAIL, 3 findings, all by-name artefacts of the renamed EH destructor
+      0x00C57310 and its funclet row; judged with evidence in PK_LANDING_FINDINGS.md (handler EQ at retail 0x012162B8, ??1CSalOutput EQ at
+      retail 0x00C56E60, both by pk --addrs and --funclet). Same kind the coordinator waived for csd. This gate is not waived by me.
+      Two real NEQ findings of the first pass were fixed in the rows (PKLAND_first_pass.txt -> now EQ).
+witness (sandbox; WITNESS_summary.txt, PAIRS.tsv): 12 of 12 table lines reproduced; nothing more derived (first pass derived four adds,
+      WITNESS_derived_first_pass.tsv, now in TABLE_CHANGES.tsv). The three funclet rows are not graded by this stage (SKIP_FUNCLET).
+tracker sim (TRACKER_MOVES.txt: worktree -> worktree + csd + ds1 + ds2 + ds3, 16 moves): 10 are this run's = EXPECTED_MOVES.tsv; the other 6
+      are csd's (00c3ec80, 01215140, 0121514b) and ds1's (00c56d50, 00c57010, 00c57040), already made on main. From-states were measured on
+      the worktree, not on main.
+purity (PURITY.txt): genuine / genuine x11. passchk (PASSCHK.txt): tests unchanged, catalog pass patterns unchanged.
+ppid (logs/ppid.txt) / includer regrade: the header is unchanged by this run. ROW_INCLUDERS.txt: on main the only files that #include a row
+      file of this run are the three funclet rows, all in the run.
+land_check pre (land_check_pre.txt): stops at the open claim. rest (land_check_rest.txt, with the three T3 releases): holds OK, results OK, then
+      FAIL stale for the three 0x00C3EC80 files, because the worktree HEAD still has the pre-csd files; orig/ equals MAIN's files (above),
+      so the stale stage passes on main. The stages after it did not run in land_check; my chain ran their equivalents (above).
+catalog: CATALOG_CHANGES.tsv one line: 0x00C56D60 CompilerFlags '/O2 /Oy /W3 /Ob1' (apply before the lander runs). relabel.tsv 7 lines.

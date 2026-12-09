@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+delete	??0CGroupA_00c3ec80@@QAE@XZ	00c572f0	00c3ec80	stand-in constructor spelling; its one binder (0x00C3EC80, in this run) now binds ??0CSalOutputDs@@QAE@XZ
+delete	??0CGroupB_00c3ec80@@QAE@XZ	00c56d30	00c3ec80	stand-in constructor spelling; its one binder (0x00C3EC80, in this run) now binds ??0CSalOutputDsReverb@@QAE@XZ
+delete	??_7CGroupA_00c3ec80@@6B@	012b8df8	00c572f0	stand-in vftable spelling; the witness (in this run) now emits ??_7CSalOutputDs@@6B@
+delete	??_7CDisplayManager@@6B@	012b8df8	00c57310	stand-in vftable spelling (not the real CDisplayManager table); the witness (in this run) now emits ??_7CSalOutputDs@@6B@
+delete	??_7CDisplayManagerBase_00c57310@@6B@	012b5868	00c57310	stand-in spelling of ??_7CCodaObjectBase@@6B@; the witness (in this run) now binds ??_7CCodaObjectBase@@6B@
+delete	??1CVtable_012b8df8@@UAE@XZ	00c57310	00c56d60	stand-in destructor spelling; its one binder (0x00C56D60, in this run) now binds the new self ??1CSalOutputDs@@UAE@XZ
+delete	??_7CVtable_012b8d98@@6B@	012b8d98	00c56d60	stand-in vftable spelling; the witness (in this run) now emits ??_7CSalOutputDsReverb@@6B@
+add	??_7CSalOutputDs@@6B@	012b8df8	00c572f0	the vftable the constructor stores (leaf relocation)
+add	??_7CSalOutputDsReverb@@6B@	012b8d98	00c56d30	the vftable the constructor stores (leaf relocation)
+add	??0CSalOutputDs@@QAE@XZ	00c572f0	00c3ec80	the constructor the binder calls (leaf relocation of 0x00C3EC80; witness stage derived line)
+add	??0CSalOutputDsReverb@@QAE@XZ	00c56d30	00c3ec80	the constructor the binder calls (leaf relocation of 0x00C3EC80; witness stage derived line)
+add	??1CSalOutputDs@@UAE@XZ	00c57310	00c56d60	the base destructor the derived destructor calls (leaf relocation of 0x00C56D60; witness stage derived line)
+add	??1CSalOutputDsReverb@@UAE@XZ	00c56d60	00c56e40	the destructor the scalar deleting destructor calls (leaf relocation of 0x00C56E40; witness stage derived line)

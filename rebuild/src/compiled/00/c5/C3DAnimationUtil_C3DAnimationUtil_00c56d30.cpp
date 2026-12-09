@@ -1,25 +1,18 @@
-// C3DAnimationUtil::C3DAnimationUtil() -- base C3DGroup2() then this class's vtable
-// Leaf: ??0C3DAnimationUtil@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C56D30, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call C3DGroup2::C3DGroup2 ; mov dword ptr [esi],offset C3DAnimationUtil::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x00C572F0 runs, then the compiler stores this class's vtable (0x012B8D98
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
-// bodies of this shape.
-namespace N_00c572f0 { struct C3DGroup2 {
-    virtual void v00();
-    C3DGroup2();                           // 0x00C572F0
-}; } using N_00c572f0::C3DGroup2;
+// CSalOutputDsReverb::CSalOutputDsReverb() -- the base constructor ??0CSalOutputDs (0x00C572F0), then this class's vftable 0x012B8D98.
+// Leaf: ??0CSalOutputDsReverb@@QAE@XZ
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C56D30, 18 bytes. Caller: CSalPlatform::CreateSwDirectSound 0x00C3EC80 (the reverb output stream).
+// Name: one source, the SDK. GameCODA SDK 2.10 CODAApi.lib Release/SalOutputDsReverb.obj defines ??0CSalOutputDsReverb@@QAE@XZ: 18 / 18 bytes, 7 / 7
+//   instructions, 0 structural differences; it calls ??0CSalOutputDs, as retail calls 0x00C572F0. Resolves T3 nf372 (identity). Was ??0C3DAnimationUtil@@QAE@XZ
+//   (a propagated label; Ego_r's C3DAnimationUtil is not this class).
+// Model (NFB35 run ds3): engine/CSalOutputDs.h. This translation unit also emits ??_7CSalOutputDsReverb@@6B@ and ??_GCSalOutputDsReverb@@UAEPAXI@Z (row 0x00C56E40).
+// The two inline-member opt-ins of account B's headers (as row 0x00C57310 has them): the base destructors are inline, so this TU's pick-any
+// copies of ??1CCodaObjectBase / ??_GCCodaObjectBase equal retail's (0x00C3C830 / 0x00C3C840) and ??1CSalOutput is defined, not an undefined external.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#include "engine/CSalOutputDs.h"
 
-struct C3DAnimationUtil : C3DGroup2 {
-    virtual void v00();                    // this class has its own vtable
-    C3DAnimationUtil();
-};
-
-C3DAnimationUtil::C3DAnimationUtil()
-    : C3DGroup2()
+CSalOutputDsReverb::CSalOutputDsReverb()
 {
 }

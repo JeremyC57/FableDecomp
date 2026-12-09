@@ -1,0 +1,7 @@
+00c572f0 UNDEF not in PDB sets / bindings: ??_GCCodaObjectBase@@UAEPAXI@Z
+00c572f0 UNDEF not in PDB sets / bindings: ??_GCSalOutput@@UAEPAXI@Z
+00c57310 UNDEF not in PDB sets / bindings: ??_GCCodaObjectBase@@UAEPAXI@Z
+012162b0 UNDEF not in PDB sets / bindings: ??_GCCodaObjectBase@@UAEPAXI@Z
+00c573c0 UNDEF not in PDB sets / bindings: ??_GCCodaObjectBase@@UAEPAXI@Z
+00c573c0 UNDEF not in PDB sets / bindings: ??_GCSalOutput@@UAEPAXI@Z
+relsym: 11 objects, 6 problems, 0 vftables unbound at the retail address

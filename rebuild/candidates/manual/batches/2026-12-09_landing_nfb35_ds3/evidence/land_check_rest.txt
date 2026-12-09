@@ -1,0 +1,20 @@
+NOTE 00c572f0 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 00c57310 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 012162b0 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 00c573c0 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 00c56d30 T3 nf372 (released by this run: --release-t3)
+NOTE 00c56d30 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 00c56d60 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 00c56e40 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 00c572c0 T3 nf404 (released by this run: --release-t3)
+NOTE 00c572c0 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 00c3ec80 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 01215140 named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+NOTE 0121514b named by this agent's own claim (NFB35 naming (agent in wt_BEH69: the DS ...)
+OK   holds(rows): no T3 line, live lock or open claim names any of the 11 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (11)
+FAIL stale: 3 of 22 orig files
+      00c3ec80: orig differs from HEAD rebuild/src/compiled/00/c3/unattributed_CAnimationOwnerInitializeAnimationGroup00c3ec80_00c3ec80.cpp
+      01215140: orig differs from HEAD rebuild/src/compiled/01/21/global_Unwind01215140_01215140.cpp
+      0121514b: orig differs from HEAD rebuild/src/compiled/01/21/global_Unwind0121514b_0121514b.cpp
+STOPPED

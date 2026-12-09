@@ -1,0 +1,51 @@
+# base check ds3 (2026-12-09): worktree /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_BEH69 v main /home/user/FableDecomp, byte compare (cmp), no git
+same rebuild/src/compiled/00/c5/CGroupA00c3ec80_CGroupA00c3ec80_00c572f0.cpp
+same rebuild/src/compiled/00/c5/CDisplayManager_CDisplayManager_00c57310.cpp
+same rebuild/src/compiled/01/21/global_Unwind012162b0_012162b0.cpp
+same rebuild/src/compiled/00/c5/CDisplayManager_scalardeletingdestructor_00c573c0.cpp
+same rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c56d30.cpp
+same rebuild/src/compiled/00/c5/CVtable012b8d98_CVtable012b8d98_00c56d60.cpp
+same rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40.cpp
+same rebuild/src/compiled/00/c5/gapscan_sub00c572c0_00c572c0.cpp
+DIFFERS rebuild/src/compiled/00/c3/unattributed_CAnimationOwnerInitializeAnimationGroup00c3ec80_00c3ec80.cpp
+DIFFERS rebuild/src/compiled/01/21/global_Unwind01215140_01215140.cpp
+DIFFERS rebuild/src/compiled/01/21/global_Unwind0121514b_0121514b.cpp
+same rebuild/include/engine/CSalOutputKS.h
+same rebuild/include/engine/CSalPlatform.h
+same rebuild/include/engine/CCodaObjectBase.h
+same rebuild/include/engine/DSound3D.h
+same rebuild/include/engine/EAX40.h
+same rebuild/include/rebuild_abi.h
+DIFFERS rebuild/oracles/descriptive_names.tsv (main moved; lines of this run's addresses compared below)
+DIFFERS rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv (main moved; lines of this run's addresses compared below)
+same rebuild/candidates/manual/UNMATCHED_ROWS.tsv
+DIFFERS rebuild/oracles/reloc_bindings.tsv (main moved; lines of this run's addresses compared below)
+DIFFERS rebuild/oracles/self_symbols.tsv (main moved; lines of this run's addresses compared below)
+LINES DIFFER 00c572f0 rebuild/oracles/descriptive_names.tsv: 0a1,8
+> 00c56f70	?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release/SalOutputDs.obj defines ?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z; against retail 0x00C56F70: 156 / 156 bytes, 61 / 61 instructions, 0 structural differences (3 displacement-only: retail member order); slot 1 of 0x012B8DF8 / 0x012B8D98. Class: the SDK's ??0CSalOutputDs (20 / 20 bytes) is retail 0x00C572F0, which stores the vftable 0x012B8DF8 holding this slot; CodeView of CODAApiDbg.lib names the members. GameCODA is in no Fable PDB set (Ego_r / FableWin / Ego_d), FSE manifest or retail string. NFB35 run ds1; was ?OpenDevice@CDSoundStreamBuffer@@UAE_NPBUGUID@@PAX_N@Z.
+> 00c57010	?Release@CSalOutputDs@@UAEXXZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release/SalOutputDs.obj defines ?Release@CSalOutputDs@@UAEXXZ; against retail 0x00C57010: 36 / 36 bytes, 14 / 14 instructions, 0 structural (3 displacement-only); slot 2. Class: the SDK's ??0CSalOutputDs (20 / 20 bytes) is retail 0x00C572F0, which stores the vftable 0x012B8DF8 holding this slot; CodeView of CODAApiDbg.lib names the members. GameCODA is in no Fable PDB set (Ego_r / FableWin / Ego_d), FSE manifest or retail string. NFB35 run ds1; was ?ReleaseVolume@CSoundDevice_00c57010@@QAEXXZ.
+LINES DIFFER 00c56d30 rebuild/oracles/descriptive_names.tsv: 0a1
+> 00c56d70	?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z	style	No original name: slot 4 of the CSalOutput family is retail-only (absent from GameCODA SDK 2.10; in no Fable PDB set, FSE manifest or retail string). Method name: the descriptive slot name engine/CSalOutputKS.h already declares on CSalOutput (`virtual bool CreateReverbBuffer(unsigned int)`, account B, PASS23), kept so the override and the base slot have one name. Class: slot 4 of the vftable 0x012B8D98 (the only reference to this body, 0x012B8DA8), the table the SDK-identical ??0CSalOutputDsReverb 0x00C56D30 (18 / 18 bytes) stores. It says what the body does: creates the reverb send's DirectSound buffer (3D off, direct path muted through the EAX 3.0 buffer property set) and starts it; the SDK's CSalOutputDsReverb does the same in its CreateBuffer override (257 bytes, 33 structural differences). NFB35 run ds2; was ?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z.
+LINES DIFFER 00c3ec80 rebuild/oracles/reloc_bindings.tsv: 3d2
+< ?Allocate_00c3ec80@@YAPAXI@Z	00c3c360	00c3ec80
+LINES DIFFER 00c3ec80 rebuild/oracles/self_symbols.tsv: 1,3c1
+< 00c3ec80	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	RELOCATION_MATCH	CTCHeroStats_InitializeAnimationGroup
+< 01215140	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	RELOCATION_MATCH	Unwind@01215140
+LINES DIFFER 00c3ec80 rebuild/oracles/descriptive_names.tsv: 0a1
+> 00c3ec80	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	style	No original name found: the GameCODA 2.10 SDK CODAApi.lib / CODAApiDbg.lib SalPlatform.obj have no such member (CSalPlatform::CreateSw builds the outputs in line there), and Ego_r / FableWin / Ego_d name sets do not carry the vendor library. Class from the caller: the landed ?CreateSw@CSalPlatform 0x00C3F9D0 calls it on its own `this` for params->SWOutputDevice 2 and 0, and the body writes m_pOutputStream (+0x180) / m_pReverbOutputStream (+0x184) and tests m_pHw (+0x1D4) of engine/CSalPlatform.h. The spelling is the one engine/CSalPlatform.h already declares (marked descriptive there) and reloc_bindings.tsv already binds to this address (witness 0x00C3F9D0): one address, one name. It says what the function does: creates the DirectSound software output(s) (the two classes it constructs are the SDK CSalOutputDs / CSalOutputDsReverb bodies). NFB35 run csd; was ?InitializeAnimationGroup@CAnimationOwner_00c3ec80 (propagated label).
+LINES DIFFER 00c3ec80 rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv: 2d1
+< rename2	0x00C3EC80	self respell	rename2 measured  ->  (no object (head ('RELOCATION_MATCH', 'PASS'), new ('NOT_GRADED', '-')))
+LINES DIFFER 01215140 rebuild/oracles/self_symbols.tsv: 1c1
+< 01215140	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	RELOCATION_MATCH	Unwind@01215140
+---
+LINES DIFFER 0121514b rebuild/oracles/self_symbols.tsv: 1c1
+< 0121514b	?InitializeAnimationGroup@CAnimationOwner_00c3ec80@@QAE_NPBUSGroupDesc_00c3ec80@@@Z	RELOCATION_MATCH	Unwind@0121514b
+---
+LINES DIFFER 012b8df8 rebuild/oracles/descriptive_names.tsv: 0a1,8
+> 00c56f70	?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release/SalOutputDs.obj defines ?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z; against retail 0x00C56F70: 156 / 156 bytes, 61 / 61 instructions, 0 structural differences (3 displacement-only: retail member order); slot 1 of 0x012B8DF8 / 0x012B8D98. Class: the SDK's ??0CSalOutputDs (20 / 20 bytes) is retail 0x00C572F0, which stores the vftable 0x012B8DF8 holding this slot; CodeView of CODAApiDbg.lib names the members. GameCODA is in no Fable PDB set (Ego_r / FableWin / Ego_d), FSE manifest or retail string. NFB35 run ds1; was ?OpenDevice@CDSoundStreamBuffer@@UAE_NPBUGUID@@PAX_N@Z.
+> 00c57010	?Release@CSalOutputDs@@UAEXXZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release/SalOutputDs.obj defines ?Release@CSalOutputDs@@UAEXXZ; against retail 0x00C57010: 36 / 36 bytes, 14 / 14 instructions, 0 structural (3 displacement-only); slot 2. Class: the SDK's ??0CSalOutputDs (20 / 20 bytes) is retail 0x00C572F0, which stores the vftable 0x012B8DF8 holding this slot; CodeView of CODAApiDbg.lib names the members. GameCODA is in no Fable PDB set (Ego_r / FableWin / Ego_d), FSE manifest or retail string. NFB35 run ds1; was ?ReleaseVolume@CSoundDevice_00c57010@@QAEXXZ.
+LINES DIFFER 012b8d98 rebuild/oracles/descriptive_names.tsv: 0a1,2
+> 00c56f70	?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release/SalOutputDs.obj defines ?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z; against retail 0x00C56F70: 156 / 156 bytes, 61 / 61 instructions, 0 structural differences (3 displacement-only: retail member order); slot 1 of 0x012B8DF8 / 0x012B8D98. Class: the SDK's ??0CSalOutputDs (20 / 20 bytes) is retail 0x00C572F0, which stores the vftable 0x012B8DF8 holding this slot; CodeView of CODAApiDbg.lib names the members. GameCODA is in no Fable PDB set (Ego_r / FableWin / Ego_d), FSE manifest or retail string. NFB35 run ds1; was ?OpenDevice@CDSoundStreamBuffer@@UAE_NPBUGUID@@PAX_N@Z.
+> 00c56d70	?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z	style	No original name: slot 4 of the CSalOutput family is retail-only (absent from GameCODA SDK 2.10; in no Fable PDB set, FSE manifest or retail string). Method name: the descriptive slot name engine/CSalOutputKS.h already declares on CSalOutput (`virtual bool CreateReverbBuffer(unsigned int)`, account B, PASS23), kept so the override and the base slot have one name. Class: slot 4 of the vftable 0x012B8D98 (the only reference to this body, 0x012B8DA8), the table the SDK-identical ??0CSalOutputDsReverb 0x00C56D30 (18 / 18 bytes) stores. It says what the body does: creates the reverb send's DirectSound buffer (3D off, direct path muted through the EAX 3.0 buffer property set) and starts it; the SDK's CSalOutputDsReverb does the same in its CreateBuffer override (257 bytes, 33 structural differences). NFB35 run ds2; was ?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z.
+end
+main has header? /home/user/FableDecomp/rebuild/include/engine/CSalOutputDs.h

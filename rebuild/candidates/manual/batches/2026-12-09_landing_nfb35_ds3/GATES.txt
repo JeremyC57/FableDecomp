@@ -1,0 +1,10 @@
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb35d/lc_ds3/REPORT_pre.md
+OK   lander: 11 landed, 0 held; multi-target lines 20 -> 20
+OK   tracker against base.json: exactly the 10 expected moves; agree_pdb 34400, agree_std 5655
+FAIL pk_all --leaf: 3 finding(s)
+      00c57310: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalOutputDs@@UAE@XZ
+      012162b0: gained copy, not EQ, at a table address (NF532-4): NOREAD	NOREAD	9cc56e60	a	pickany	7	-	n	n	??1CSalOutput@@UAE@XZ
+      012162b0: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalOutputDs@@UAE@XZ
+== witness (run alone after the waived pk stop)
+OK   re-witness (slot reader, 11 rows): rows with a missing pair 0 of 11; control 6 of 6 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb35d/lc_ds3/REPORT_post.md
