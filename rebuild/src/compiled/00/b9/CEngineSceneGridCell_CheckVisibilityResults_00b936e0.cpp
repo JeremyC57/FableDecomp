@@ -52,10 +52,11 @@ class CEnginePrimitiveOcclusionManager { public:unsigned char Header[12];unsigne
 struct CEnginePrimitiveOcclusionManagerMethods:CEnginePrimitiveOcclusionManager {
  FABLE_FORCEINLINE bool IsVisible(CEnginePrimitiveOcclusionInfo* info){if(IsPrimitiveOccluded(*info))return false;return true;}   // FableWin.pdb inline IsPrimitiveOccluded
 };
-extern CEnginePrimitiveOcclusionManagerMethods* g_pPrimitiveOcclusionManager; //01436e58
+namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager* GPPrimitiveOcclusionManager; }   // 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (Ego_r.pdb + FableWin.pdb)
+// The row's CEnginePrimitiveOcclusionManagerMethods view (extra member declarations, no data) is reached by a static_cast of the PDB-typed pointer.
 class CEngineSceneGridCell { public:CEngineSceneGridCell* Parent;CEngineInternalPrimitiveBase* FirstPrimitive;float BoundingBox[6],DrawDistance;CEnginePrimitiveHandle GroupPrimitiveHandle[2];long LocalCount;unsigned long TotalCount,RenderMask,OccludedLayers;unsigned char Flags,OccludedFrames,PreloadFrames;void DeleteOcclusionGroup(long layer,bool reset);private:bool CheckVisibilityResults(EEngineOcclusionLayer layer,unsigned long,unsigned long,bool force);public:};
 struct CNativeOcclusionGroup {CNativeOcclusionBase Base;CEngineSceneGridCell* GridCell;void* Grid;unsigned long GridX,GridY,FramesRendered;};
-static FABLE_FORCEINLINE bool IsLayerVisible(CNativeOcclusionBase* p,long layer){if(layer!=-1){CEnginePrimitiveOcclusionInfo* info=p->OcclusionInfo[layer];if(info && g_pPrimitiveOcclusionManager->IsVisible(info))return true;}return false;}
+static FABLE_FORCEINLINE bool IsLayerVisible(CNativeOcclusionBase* p,long layer){if(layer!=-1){CEnginePrimitiveOcclusionInfo* info=p->OcclusionInfo[layer];if(info && static_cast<CEnginePrimitiveOcclusionManagerMethods*>(NEngineInternal::GPPrimitiveOcclusionManager)->IsVisible(info))return true;}return false;}
 bool CEngineSceneGridCell::CheckVisibilityResults(EEngineOcclusionLayer layer,unsigned long,unsigned long,bool force){
  bool visible=false;
  for(CEngineInternalPrimitiveBase* p=FirstPrimitive;p;){

@@ -1,0 +1,6 @@
+00babf70 OK
+00b9a4a0 OK
+00b91140 OK
+00b92450 OK
+00b936e0 OK
+passchk: 0 bad

@@ -1,0 +1,17 @@
+## 00babf70
+DIFF ?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@JAAVCEngineSubPrimitiveChain@@@Z: bytes equal (381 b); relocations 11/11, same offsets+types: True; symbol substitutions: [('?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A', '?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A')]
+copycmp: 9 head / 9 new sections, 1 differ
+## 00b9a4a0
+DIFF ?IsOccluded@CEngineInternalPrimitiveOcclusionBase@@QAE_NW4EEngineOcclusionLayer@@@Z: bytes equal (64 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A', '?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A')]
+DIFF ?RenderPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z: bytes equal (1674 b); relocations 39/39, same offsets+types: True; symbol substitutions: [('?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A', '?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A')]
+copycmp: 65 head / 65 new sections, 2 differ
+## 00b91140
+DIFF ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAVCEngineInternalPrimitiveOcclusionBase@@@Z: bytes equal (510 b); relocations 17/17, same offsets+types: True; symbol substitutions: [('?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A', '?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A')]
+copycmp: 9 head / 9 new sections, 1 differ
+## 00b92450
+DIFF ?DeleteOcclusionGroup@CEngineSceneGridCell@@QAEXJ_N@Z: bytes equal (172 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A', '?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A')]
+copycmp: 6 head / 6 new sections, 1 differ
+## 00b936e0
+DIFF .text#0: bytes equal (40 b); relocations 2/2, same offsets+types: True; symbol substitutions: [('?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A', '?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A')]
+DIFF ?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z: bytes equal (181 b); relocations 4/4, same offsets+types: True; symbol substitutions: [('?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A', '?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A')]
+copycmp: 5 head / 5 new sections, 2 differ

@@ -31,14 +31,15 @@ struct CPrimitiveVirtuals {
 class CEnginePrimitiveOcclusionManager { public:unsigned char Header[12];unsigned long PrimitiveOccludeDelay;};
 #endif
 struct CEnginePrimitiveOcclusionManagerMethods:CEnginePrimitiveOcclusionManager {void Reset(CEnginePrimitiveOcclusionInfo*);}; //00b2fa40
-extern CEnginePrimitiveOcclusionManagerMethods* g_pPrimitiveOcclusionManager; //01436e58
+namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager* GPPrimitiveOcclusionManager; }   // 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (Ego_r.pdb + FableWin.pdb)
+// The row's CEnginePrimitiveOcclusionManagerMethods view (extra member declarations, no data) is reached by a static_cast of the PDB-typed pointer.
 class CEngineSceneGridCell { public:CEngineSceneGridCell* Parent;CEngineInternalPrimitiveBase* FirstPrimitive;float BoundingBox[6],DrawDistance;CEnginePrimitiveHandle GroupPrimitiveHandle[2];long LocalCount;unsigned long TotalCount,RenderMask,OccludedLayers;unsigned char Flags,OccludedFrames,PreloadFrames;void DeleteOcclusionGroup(long layer,bool reset);};
 void CEngineSceneGridCell::DeleteOcclusionGroup(long layer,bool reset){
  unsigned long mask;OccludedLayers=OccludedLayers&~(mask=1UL<<(layer+1));GroupPrimitiveHandle[layer].Clear();
  if(reset){for(CEngineInternalPrimitiveBase* p=FirstPrimitive;p;p=p->NextPrimitive){
   if(reinterpret_cast<CPersistentPrimitiveMethods*>(p)->Type!=0x29){
    CNativeOcclusionBase* occ=reinterpret_cast<CPrimitiveVirtuals*>(p)->GetAsOcclusionPrimitive();
-   if(occ && (p->OcclusionLayerBitMask&mask) && layer!=-1){CEnginePrimitiveOcclusionInfo* info=occ->OcclusionInfo[layer];if(info)g_pPrimitiveOcclusionManager->Reset(info);}
+   if(occ && (p->OcclusionLayerBitMask&mask) && layer!=-1){CEnginePrimitiveOcclusionInfo* info=occ->OcclusionInfo[layer];if(info)static_cast<CEnginePrimitiveOcclusionManagerMethods*>(NEngineInternal::GPPrimitiveOcclusionManager)->Reset(info);}
   }
  }}
 }

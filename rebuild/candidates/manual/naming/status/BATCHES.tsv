@@ -2,7 +2,6 @@ tier	fix	klass	n_targets	n_rows_touched	header	targets
 T1	access	(none)	2	1		013bacb4 013bacb8
 T1	access	CBankFile	1	1	engine/CBankFile.h	009d0880
 T1	access	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d5200
-T1	access	CCombatActionBase	1	1	engine/CCombatActionBase.h	00859a20
 T1	access	CDiskFileWin32	1	1	engine/CDiskFileWin32.h	0099aa90
 T1	access	CDrawQuestInfo	1	1		0064a37b
 T1	access	CEnginePrimitiveManager	1	1	engine/CEnginePrimitiveManager.h	00bacda0
@@ -6625,12 +6624,8 @@ T3	emit ?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	CCreatureAbili
 T3	emit ??_GCCreatureAbilityDef@@UAEPAXI@Z	CCreatureAbilityDef	1	1		00459407
 T3	emit ?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingGetHit	1	1	engine/CCreatureAction_BanditKingGetHit.h	006f8830
 T3	emit ?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ	CCreatureAction_BanditKingLunge	1	1	engine/CCreatureAction_BanditKingLunge.h	008c8180
-T3	emit ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ	CCreatureAction_BanditKingStuck	1	1	engine/CCreatureAction_BanditKingStuck.h	008c8f70
-T3	emit ?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ	CCreatureAction_BanditKingStuckGetHit	1	1		008c91e0
 T3	emit ?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingUnstuck	1	1	engine/CCreatureAction_BanditKingUnstuck.h	008c98e0
 T3	emit ?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ	CCreatureAction_BanditKingUnstuck_Methods	1	1		008c9610
-T3	emit ?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ	CCreatureAction_BattleChargeImpact	1	1	engine/CCreatureAction_BattleChargeImpact.h	008cd820
-T3	emit ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ	CCreatureAction_BattleChargeMiss	1	1	engine/CCreatureAction_BattleChargeMiss.h	008cda30
 T3	emit ??_ECCreatureAction_BlockBroken@@UAEPAXI@Z	CCreatureAction_BlockBroken	1	1	engine/CCreatureAction_BlockBroken.h	00739cc0
 T3	emit ?IsToFaceTargetAtStart@CCreatureAction_BlockRespond@@UBE_NXZ	CCreatureAction_BlockRespond_Methods	1	1		00855d50
 T3	emit ?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BriarRoseConcentrateOutof	1	1		008c3d60
@@ -6642,7 +6637,6 @@ T3	emit ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase
 T3	emit ?Clone@CCreatureAction_DragonFireBlastLeft@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_DragonFireBlastLeft	1	1	engine/CCreatureAction_DragonFireBlastLeft.h	00953d30
 T3	emit ?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ	CCreatureAction_DragonFlight	1	1	engine/CCreatureAction_DragonFlight.h	008f2e00
 T3	emit ?IsToFaceTarget@CCreatureAction_DragonFlight@@UBE_NXZ	CCreatureAction_DragonFlight_Methods	1	1		008f55f0
-T3	emit ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ	CCreatureAction_DragonTakeOffIntoFlying	1	1	engine/CCreatureAction_DragonTakeOffIntoFlying.h	008f47e0
 T3	emit ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ	CCreatureAction_GenericAimProjectileWeapon_Methods	1	1		008bedc0
 T3	emit ?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_GetUpFromSitting	1	1	engine/CCreatureAction_GetUpFromSitting.h	00860290
 T3	emit ?Clone@CCreatureAction_HobbeSpellcasterFire@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_HobbeSpellcasterFire	1	1		006f88e0
@@ -6667,7 +6661,6 @@ T3	emit ?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ	CCreatureAc
 T3	emit ?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_RemoveFoodFromTable	1	1		00923bb0
 T3	emit ?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ	CCreatureAction_RiseUp	1	1	engine/CCreatureAction_RiseUp.h	0074db70
 T3	emit ?Clone@CCreatureAction_RockTrollShakeAndExplode@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_RockTrollShakeAndExplode	1	1		008c7e00
-T3	emit ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ	CCreatureAction_ScorpionCharge	1	1	engine/CCreatureAction_ScorpionCharge.h	008c55b0
 T3	emit ?Initialise@CCreatureAction_ScorpionRecover@@UAEXXZ	CCreatureAction_ScorpionRecover_Methods	1	1		008c3ee0
 T3	emit ?PerformAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ	CCreatureAction_ScorpionTailPlunge	1	1		008c4810
 T3	RTTI names ??_ECCreatureAction_SendMessage@@UAEPAXI@Z	CCreatureAction_SendMessage	1	1		00982550
@@ -6681,13 +6674,9 @@ T3	emit ?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ	CCreatureAction_Sn
 T3	emit ?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath@@UBEJXZ	CCreatureAction_StabbedToDeath_Methods	1	1		0087fe60
 T3	emit ?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_StartEatingAtTable	1	1		0096d4d0
 T3	emit ?PerformAction@CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEXXZ	CCreatureAction_SummonerLightningOrbOutOfGroundSmash	1	1		008cb500
-T3	emit ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ	CCreatureAction_TentacleRise	1	1	engine/CCreatureAction_TentacleRise.h	008cf610
-T3	emit ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ	CCreatureAction_TentacleStrikeInto	1	1	engine/CCreatureAction_TentacleStrikeInto.h	008cf700
 T3	emit ?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ	CCreatureAction_TrollGroundPound	1	1	engine/CCreatureAction_TrollGroundPound.h	008c6b20
 T3	emit ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	CCreatureAction_TrollThrowProjectile	1	1	engine/CCreatureAction_TrollThrowProjectile.h	008c67a0
-T3	emit ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ	CCreatureAction_UndeadReturnToEarth	1	1	engine/CCreatureAction_UndeadReturnToEarth.h	008ec700
 T3	emit ?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	0074df80
-T3	emit ?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	008ec470
 T3	emit ?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatur	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	1	1	engine/CCreatureAction_UnsheatheItemFromInventoryWithHasteAction.h	006a0ef0
 T3	emit ?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ	CCreatureAction_WhisperSommersaultBackward	1	1		008c0620
 T3	emit ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultBackward@@UBE_NXZ	CCreatureAction_WhisperSommersaultBackward	1	1		0096bff0

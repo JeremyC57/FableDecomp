@@ -37,7 +37,7 @@ public:
     long GetOccludedFrames(CEnginePrimitiveOcclusionInfo& info);   // 0x00B2FAC0
     FABLE_FORCEINLINE bool IsRecentlyVisible(CEnginePrimitiveOcclusionInfo* info) { return GetOccludedFrames(*info) <= MaxOccludedFrames; }
 };
-extern CEnginePrimitiveOcclusionManager* g_pPrimitiveOcclusionManager;   // 0x01436E58
+namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager* GPPrimitiveOcclusionManager; }   // 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (Ego_r.pdb + FableWin.pdb)
 
 template <class T> class CIVCountedPointer {
 public:
@@ -162,7 +162,7 @@ ERendered CEnginePrimitiveManagerRepeatedZSprites::RenderPrimitive(CEngineIntern
             if (occlusion != -1) {
                 CEnginePrimitiveOcclusionInfo* info = primitive.OcclusionInfo[occlusion].Object;
                 if (info) {
-                    if (g_pPrimitiveOcclusionManager->IsRecentlyVisible(info))
+                    if (NEngineInternal::GPPrimitiveOcclusionManager->IsRecentlyVisible(info))
                         goto queue;
                 }
             }

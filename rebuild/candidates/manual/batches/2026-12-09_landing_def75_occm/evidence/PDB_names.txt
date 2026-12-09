@@ -1,0 +1,5 @@
+# ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A
+  Ego_r.publics.txt:   12683836 | S_PUB32 [size = 100] `?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A`
+  FableWin.publics.txt:   36497720 | S_PUB32 [size = 100] `?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A`
+  egod_carved_names.tsv: ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A	PUB32	1
+  sets: 3

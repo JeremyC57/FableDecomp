@@ -1,0 +1,14 @@
+00/b2/CEngine_SetVideoOptions_00b24690.cpp	D:	U:2
+00/b2/CEngine_ChangeCameraAngle_00b23a50.cpp	D:	U:2
+00/b2/CEngine_LoadNewScene_00b277a0.cpp	D:	U:2
+00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderPrimitive_00babf70.cpp	D:	U:1
+00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140.cpp	D:	U:2
+00/b2/CEngine_Initialise_00b26360.cpp	D:	U:2
+00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_RenderPrimitive_00b9a4a0.cpp	D:	U:1
+00/b9/CEngineSceneGridCell_DeleteOcclusionGroup_00b92450.cpp	D:	U:0
+00/b9/CEngineSceneGridCell_CreateOcclusionGroup_00b92300.cpp	D:	U:2
+00/b9/CEngineSceneGridCell_CheckVisibilityResults_00b936e0.cpp	D:	U:0
+00/b9/CEnginePrimitiveManagerOcclusionBase_RenderBoundingBox_00b91140.cpp	D:	U:1
+00/b9/CEngineSceneGrid_RenderCellClippedAndCheckVisibility_00b92950.cpp	D:	U:2
+00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_RenderPrimitive_00bd71b0.cpp	D:	U:2
+CENSUS_DONE 31

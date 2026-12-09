@@ -4543,7 +4543,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?RemoveFromList@CEngineInternalPrimitiveBase@@QAEXXZ	00b8fe60	00b8ff70
 ?InvalidateBoundingBoxAndDrawDistance@CEngineSceneGrid@@QAEXKK_N@Z	00b91ca0	00b91ca0
 ?EnumeratePrimitives@CEngineSceneGrid@@QAEXKKPAUCEnginePrimitiveEnumerator@@@Z	00b92250	00b92250
-?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A	01436e58	00b92450
 ?g_preloadFrameRange_0139ac68@@3KA	0139ac68	00b935c0
 ?g_randomSeed_0143b950@@3UCRandomSeed@@A	0143b950	00b935c0
 ?Erase@CBoneConfigTree@@QAEXPAUSRbTreeNodeBase@@@Z	00b95ee0	00b93df0
@@ -36954,7 +36953,6 @@ _output_nav_data	013d277d	00a16050
 ?g_pEngineDef_01436e20@@3PBVCEngineDef@@B	01436e20	00b26360
 ?g_pEngineInputManager_01436e10@@3PAVCInputManager@@A	01436e10	00b26360
 ?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A	01436e68	00b26360
-?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A	01436e58	00b91140
 ??$__uninitialized_copy@PAVCCamera@@PAV1@@std@@YIPAVCCamera@@PAV1@00ABU__false_type@0@@Z	00b28ed0	00b29840
 ??$__uninitialized_fill_n@PAVCCamera@@IV1@@std@@YIPAVCCamera@@PAV1@IABV1@ABU__false_type@0@@Z	00b28f60	00b29840
 ?GetLightsInSphere@CEngineLightingManager@@QAEPAVCEngineLocalLightArray@@ABVC3DBoundingSphere@@JABVCEnginePrimitiveThemeChannelDesc@@@Z	00b45fb0	00b46b90

@@ -1,0 +1,10 @@
+# land_check post pk checks simulated on run occm's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00babf70 leaf-line OK
+00babf70 leafref NEQ (RN564-2: in run tables False) 00bac720 ?_M_insert_overflow@?$CVector@PAVCEngineInternalPrimitiveBase@@@@QAEXPAPAVCEngineInternalPrimitiveBase@@ABQAV2@ABU__true_type@@I_N@Z
+00b9a4a0 leaf-line OK
+00b9a4a0 debt reach-only NEQ also in HEAD 00b9c2e0
+00b91140 leaf-line OK
+00b91140 leafref NEQ (RN564-2: in run tables False) 00464ace ??$_M_insert_overflow@USScalarTag@@@CHandleVector@@QAEXPAKABKABUSScalarTag@@K_N@Z
+00b92450 leaf-line OK
+00b936e0 leaf-line OK
+holds: 0

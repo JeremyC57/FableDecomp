@@ -1,0 +1,9 @@
+# leaf ?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@JAAVCEngineSubPrimitiveChain@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CEnginePrimitiveOcclusionInfo@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?IsRecentlyVisible@CEnginePrimitiveOcclusionManager@@QAE_NPAVCEnginePrimitiveOcclusionInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NEQ	NEQ	00bac720	a,b	strong	23	216	y	y	?_M_insert_overflow@?$CVector@PAVCEngineInternalPrimitiveBase@@@@QAEXPAPAVCEngineInternalPrimitiveBase@@ABQAV2@ABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Assign@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$CVector@PAVCEngineInternalPrimitiveBase@@@@QAEXABQAVCEngineInternalPrimitiveBase@@@Z

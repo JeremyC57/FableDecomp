@@ -21637,7 +21637,7 @@ address	symbol	status	leaf_given
 00b91f50	?PreloadPrimitives@CEngineSceneGrid@@QAE_NKKABVCEngineCamera@@K@Z	RELOCATION_MATCH	?PreloadPrimitives@CEngineSceneGrid@@QAE_NKKABVCEngineCamera@@K@Z
 00b92070	?PreloadPrimitives@CEngineSceneGrid@@QAE_NKKABVCShadowClipVolume@@ABVC3DVector@@K@Z	RELOCATION_MATCH	PreloadPrimitives
 00b92250	?EnumeratePrimitives@CEngineSceneGrid@@QAEXKKPAUCEnginePrimitiveEnumerator@@@Z	RELOCATION_MATCH	EnumeratePrimitives
-00b92450	?DeleteOcclusionGroup@CEngineSceneGridCell@@QAEXJ_N@Z	RELOCATION_MATCH	DeleteOcclusionGroup
+00b92450	?DeleteOcclusionGroup@CEngineSceneGridCell@@QAEXJ_N@Z	RELOCATION_MATCH	?DeleteOcclusionGroup@CEngineSceneGridCell@@QAEXJ_N@Z
 00b92660	?RenderCellClippedShadowBuffer@CEngineSceneGrid@@QAEXKKW4EEngineRenderLayer@@ABVCShadowClipVolume@@_NAAVCEngineSceneRenderStats@@@Z	RELOCATION_MATCH	RenderCellClippedShadowBuffer
 00b92c20	?RenderCellAll@CEngineSceneGrid@@QAEXKKW4EEngineRenderLayer@@AAVCEngineSceneRenderStats@@@Z	RELOCATION_MATCH	RenderCellAll
 00b92d10	?GetCellBoundingBox@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@KK@Z	RELOCATION_MATCH	GetCellBoundingBox
@@ -29889,3 +29889,4 @@ address	symbol	status	leaf_given
 005d9930	?IsTrophy@CTCInventoryItem@@SI_NJ@Z	RELOCATION_MATCH	?IsTrophy@CTCInventoryItem@@SI_NJ@Z
 005d9970	?IsBook@CTCInventoryItem@@SI_NJ@Z	RELOCATION_MATCH	?IsBook@CTCInventoryItem@@SI_NJ@Z
 005d9c60	?IsClothing@CTCInventoryItem@@SI_NJ@Z	RELOCATION_MATCH	?IsClothing@CTCInventoryItem@@SI_NJ@Z
+00b9a4a0	?RenderPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	RELOCATION_MATCH	?RenderPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z

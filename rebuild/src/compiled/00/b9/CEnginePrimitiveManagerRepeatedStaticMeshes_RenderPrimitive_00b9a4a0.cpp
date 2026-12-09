@@ -103,7 +103,7 @@
 #include "engine/CEngineLightingManager.h"
 
 extern bool GEnableSIMD;                                              // 0x013D2880
-extern CEnginePrimitiveOcclusionManager*   g_pPrimitiveOcclusionManager;   // 0x01436E58
+namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager* GPPrimitiveOcclusionManager; }   // 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (Ego_r.pdb + FableWin.pdb)
 namespace NEngineInternal { extern CEngineShadowRenderer* GPShadowRenderer; }        // 0x01436E60
 extern CEngineSubPrimitiveRenderer*        g_pEngineSubPrimitiveRenderer;  // 0x01436E74
 namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData; } // 0x01436E78
@@ -153,7 +153,7 @@ FABLE_FORCEINLINE bool CEngineInternalPrimitiveOcclusionBase::IsOccluded(EEngine
 {
     if (EnginePrimitiveFlags & 0x4000)
         return false;
-    return !HasOcclusionInfo(layer) || g_pPrimitiveOcclusionManager->IsPrimitiveOccluded(GetOcclusionInfo(layer));
+    return !HasOcclusionInfo(layer) || NEngineInternal::GPPrimitiveOcclusionManager->IsPrimitiveOccluded(GetOcclusionInfo(layer));
 }
 FABLE_FORCEINLINE float C3DBoundingBox::CalcShortestDistanceToPointSquared(const C3DVector& point) const
 {

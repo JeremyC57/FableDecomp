@@ -84,7 +84,7 @@ class CEnginePrimitiveOcclusionManager { public:
     void CheckVisibilityResult(CEnginePrimitiveOcclusionInfo& info);   // 0x00B2F8E0
     void SetVisible(CEnginePrimitiveOcclusionInfo& info);              // 0x00B2FA40
 };
-extern CEnginePrimitiveOcclusionManager* g_pPrimitiveOcclusionManager;   // 0x01436E58
+namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager* GPPrimitiveOcclusionManager; }   // 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (Ego_r.pdb + FableWin.pdb)
 
 struct COccluderEntry {
     unsigned long PixelCount;
@@ -163,12 +163,12 @@ void CEnginePrimitiveManagerOcclusionBase::RenderBoundingBox(CEngineInternalPrim
         primitive->RenderWithoutOcclusion(layer);
         return;
     }
-    g_pPrimitiveOcclusionManager->CheckVisibilityResult(*info);
+    NEngineInternal::GPPrimitiveOcclusionManager->CheckVisibilityResult(*info);
     CMatrix3x4 box;
     if (info->OcclusionTestHandles.empty()) {
         primitive->GetWorldBoundingBox(box);
         if (IsClippedByNearPlane(box)) {
-            g_pPrimitiveOcclusionManager->SetVisible(*info);
+            NEngineInternal::GPPrimitiveOcclusionManager->SetVisible(*info);
             return;
         }
         unsigned long handle = NEngineInternal::GPOcclusionManager->AllocateOccluderHandle();

@@ -1,0 +1,8 @@
+00babf70:       1 NEQ       7 NOADDR 
+   NEQ	00bac720	?_M_insert_overflow@?$CVector@PAVCEngineInternalPrimitiveBase@@@@QAEXPAPAVCEngineInternalPrimitiveBase@@ABQAV2@ABU__true_type@@I_N@Z
+00b9a4a0:       6 EQ       1 NEQ      54 NOADDR 
+   NEQ	00b9c2e0	?ClipBoundingBox@CShadowClipVolume@@QBE_NABVC3DBoundingBox@@@Z
+00b91140:       1 EQ       1 NEQ       6 NOADDR 
+   NEQ	00464ace	??$_M_insert_overflow@USScalarTag@@@CHandleVector@@QAEXPAKABKABUSScalarTag@@K_N@Z
+00b92450:       1 EQ       4 NOADDR 
+00b936e0:       4 NOADDR 

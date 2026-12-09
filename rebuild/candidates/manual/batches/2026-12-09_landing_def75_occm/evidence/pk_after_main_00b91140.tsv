@@ -1,0 +1,9 @@
+# leaf ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAVCEngineInternalPrimitiveOcclusionBase@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?__copy_trivial@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CHandleVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@CHandleVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?AllocateOccluderHandle@CEngineOcclusionManager@@QAEKXZ
+NEQ	NEQ	00464ace	a,b	pickany	208	188	y	y	??$_M_insert_overflow@USScalarTag@@@CHandleVector@@QAEXPAKABKABUSScalarTag@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@CHandleVector@@QAEXABK@Z

@@ -1,0 +1,2 @@
+00babf70 UNDEF not in PDB sets / bindings: ?GrowPrimitiveList@@YAXPAPAVCEngineInternalPrimitiveBase@@PAV1@@Z
+relsym: 5 objects, 1 problems, 0 vftables unbound at the retail address
