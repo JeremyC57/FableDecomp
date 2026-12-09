@@ -38,6 +38,13 @@ public:
 protected:
  virtual unsigned int InitParams(const CCodaSource *,const CODASOURCE &);
 #endif
+#ifdef FABLE_RETAIL_CSALSW3D_REVERBMIX
+ // Retail opt-in (NFB28 run mix3d, rows 0x00C54F30 Mix, 0x00C54EA0; needs PASS23; add-only, declaration only): the SDK 2.10 CODAApi.lib
+ // Release SalSw3DVoice.obj private member ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z (native 0x00C54EA0): the one call of the SDK Mix
+ // COMDAT between its two CSalIIRFilter::Process calls, where retail 0x00C54FD2 calls it. Parameter name descriptive.
+private:
+ void ProcessReverbMix(const short* psSamples);
+#endif
 private:
  // SDK names and native ctor00c555e0: frame1f0, render220, filters224/230.
  CSalSwBuffer m_FrameBuffer;

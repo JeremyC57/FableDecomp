@@ -1,0 +1,7 @@
+grade HEAD / new, ns + strict: 1 PASS each, EXIT 0 (new: MATCH)
+after sandbox: 1 PASS ns and strict, EXIT 0
+pk: no symbol besides the leaf; relsym 0 problems
+witness: no table line (the row binds nothing); purity genuine / genuine; test unchanged
+land_check pre: stops only at the open claim; rest PASS (no T3 line)
+tracker sim: 0x00C71E00 standin -> agree_descriptive
+no header change (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES), so no ppid and no B regrade

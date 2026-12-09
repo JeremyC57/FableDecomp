@@ -1,0 +1,15 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c54ea0	1	dir32	?g_pAudioMaster@@3PAUCAudioMaster@@A	0143bc2c	other_witness	no_self	data	split_unknown		leaf	-
+00c54ea0	71	dir32	?g_pAudioMaster@@3PAUCAudioMaster@@A	0143bc2c	other_witness	no_self	data	split_unknown		leaf	-
+00c54ea0	83	DISP32	?Ramp@CVolumeScaler@@QAEXPAXGJ@Z	00c6ac90	same_witness	other_spelling	func	split_unknown	?MixBlockRamped@CSoundMixer@@QAEXPBFFF@Z	leaf	-
+00c54ea0	121	DISP32	?Scale@CVolumeScaler@@QAEXPAXG@Z	00c6ac60	same_witness	other_spelling	func	split_unknown	?Scale@CSampleScaler_00c6ac60@@QAEXPAXG@Z	leaf	-
+00c54f30	13	dir32	___security_cookie	0139c8a8	other_witness	self	c	agree_unverified	___security_cookie	leaf	-
+00c54f30	63	dir32	?g_pAudioMaster@@3PAUCAudioMaster@@A	0143bc2c	other_witness	no_self	data	split_unknown		leaf	-
+00c54f30	97	DISP32	?Process@CSalIIRFilter@@QAEXPAFPBF@Z	00c6c530	same_witness	self	func	agree_descriptive	?Process@CSalIIRFilter@@QAEXPAFPBF@Z	leaf	-
+00c54f30	111	dir32	?g_pEAXManager@@3PAVCEAXManager@@A	0143bb70	same_witness	no_self	data	split_unknown		leaf	-
+00c54f30	148	DISP32	?Process@CSalIIRFilter@@QAEXPAFPBF@Z	00c6c530	same_witness	self	func	agree_descriptive	?Process@CSalIIRFilter@@QAEXPAFPBF@Z	leaf	-
+00c54f30	163	DISP32	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	00c54ea0	same_witness	self	func	agree_descriptive	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	leaf	-
+00c54f30	179	DISP32	?Process@CSalIIRFilter@@QAEXPAF@Z	00c6c0f0	same_witness	self	func	agree_descriptive	?Process@CSalIIRFilter@@QAEXPAF@Z	leaf	-
+00c54f30	184	dir32	?g_pAudioMaster@@3PAUCAudioMaster@@A	0143bc2c	other_witness	no_self	data	split_unknown		leaf	-
+00c54f30	220	DISP32	?Remove@CSalSwBuffer@@QAEXI@Z	00c5cf20	same_witness	self	func	agree_descriptive	?Remove@CSalSwBuffer@@QAEXI@Z	leaf	-
+00c54f30	232	DISP32	@__security_check_cookie@4	00bfe9f9	other_witness	self	c	agree_pdb	@__security_check_cookie@4	leaf	-

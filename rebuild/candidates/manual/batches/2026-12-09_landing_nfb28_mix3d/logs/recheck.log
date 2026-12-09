@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c54ea0   RELOCATION_MATCH PASS   ProcessReverbMix
+00c54f30   RELOCATION_MATCH PASS   Mix
+
+WINS: 2
+  00c54ea0 RELOCATION_MATCH CSalSw3DVoice::?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z
+  00c54f30 RELOCATION_MATCH CSalSw3DVoice::?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z

@@ -1,0 +1,13 @@
+00c564c0	standin	agree_descriptive
+00c564e0	standin	agree_descriptive
+00c56810	standin	agree_descriptive
+00c56830	standin	agree_descriptive
+00c56850	standin	agree_descriptive
+00c56860	standin	agree_descriptive
+00c568c0	standin	agree_descriptive
+00c568e0	standin	agree_descriptive
+00c56cd0	standin	agree_descriptive
+01216270	standin	agree_std
+01216290	standin	agree_std
+012b8cc8	split_unknown	agree_descriptive
+012b8d48	split_unknown	agree_descriptive

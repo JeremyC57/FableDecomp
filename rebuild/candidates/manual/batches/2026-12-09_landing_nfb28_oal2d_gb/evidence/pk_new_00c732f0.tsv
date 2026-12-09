@@ -1,0 +1,3 @@
+# leaf ?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetOpenALBuffer@CSalBuffer@@QAEAAVCSalOpenALBuffer@@XZ
+NOADDR	NOADDR	-	-	strong	62	-	n	n	?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z

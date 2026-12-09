@@ -24114,7 +24114,7 @@ address	symbol	status	leaf_given
 00c54a80	?Pow10_00c54a80@@YAMM@Z	MATCH	?Pow10_00c54a80@@
 00c54bd0	?Reset@CVoice_00c54bd0@@QAEXXZ	RELOCATION_MATCH	Reset
 00c54c00	?StartRunOut@CSalSw3DVoice@@UAEX_J@Z	MATCH	?StartRunOut@CSalSw3DVoice@@UAEX_J@Z
-00c54ea0	?ApplyVolume@CAudioSource@@QAEXPAX@Z	RELOCATION_MATCH	?ApplyVolume@CAudioSource@@
+00c54ea0	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	RELOCATION_MATCH	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z
 00c55070	??0CSalRenderPanDelaySSE2@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c55090	??0CSalRenderPanSSE2@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c550b0	??0CSalRenderDisableSSE2@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
@@ -24354,7 +24354,7 @@ address	symbol	status	leaf_given
 00c716cc		LIBRARY_MISMATCH	waveOutMessage
 00c71730	?SetFlagReturnZero_00c71730@CClass_00c71730@@QAEJJ@Z	MATCH	SetFlagReturnZero_00c71730
 00c71740	?Hook@T@@QAEXXZ	MATCH	sub_00c71740
-00c71e00	?Get@T@@QAEHXZ	MATCH	sub_00c71e00
+00c71e00	?GetPlayCursor@CSalOpenALVoice@@UBEIXZ	MATCH	?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
 00c71f10	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	RELOCATION_MATCH	?SetPitchProperties@CAudioSource
 00c71f80	?ComputePitchScale@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	RELOCATION_MATCH	?ComputePitchScale@CAudioSource
 00c72130	?StartLinearFade@CAudioSource@@QAEX_JM@Z	RELOCATION_MATCH	?StartLinearFade@CAudioSource
@@ -24366,8 +24366,8 @@ address	symbol	status	leaf_given
 00c72c40	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	RELOCATION_MATCH	?QueueNextBuffer@CAudioSource
 00c72e00	?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?ApplySound@CAudioSource@@
 00c72fe0	?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
-00c732f0	?GetPlaybackData@CSampleData@@QAEJPAPAX@Z	RELOCATION_MATCH	?GetPlaybackData@CSampleData
-00c73340	?GetSampleData@CAudioDeviceOpenAL@@UAEJPAUCAudioSample@@PAPAX@Z	RELOCATION_MATCH	?GetSampleData@CAudioDeviceOpenAL
+00c732f0	?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z	RELOCATION_MATCH	?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z
+00c73340	?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z	RELOCATION_MATCH	?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z
 00c73380	?EAXSetSource@CAudioContext@@QAEJKKPAXK@Z	RELOCATION_MATCH	EAXSetSource
 00c73632		LIBRARY_MISMATCH	waveOutGetNumDevs
 00c73638		LIBRARY_MISMATCH	waveOutClose
@@ -29691,7 +29691,7 @@ address	symbol	status	leaf_given
 00c09810	??_GCSoundEventManager@@QAEPAXI@Z	RELOCATION_MATCH	??_GCSoundEventManager@@QAEPAXI@Z
 00c11d00	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	RELOCATION_MATCH	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z
 00c13470	??1CSoundEventManager@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventManager@@QAE@XZ
-00c54f30	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z	RELOCATION_MATCH	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z
+00c54f30	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	RELOCATION_MATCH	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z
 00c5a250	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z	RELOCATION_MATCH	?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z
 00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	RELOCATION_MATCH	?InitPlay@CSalSwBaseVoice@@MAEXXZ
 00c5a5b0	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z	RELOCATION_MATCH	?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z

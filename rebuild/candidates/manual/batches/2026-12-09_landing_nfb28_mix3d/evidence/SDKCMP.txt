@@ -1,0 +1,2 @@
+00c54ea0 ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z SalSw3DVoice.obj sdk_len 129 retail_len 129 insns 41/37 structural_diffs 29 layout_only_diffs 4 relocs 2
+00c54f30 ?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z SalSw3DVoice.obj sdk_len 177 retail_len 245 insns 58/74 structural_diffs 19 layout_only_diffs 8 relocs 6

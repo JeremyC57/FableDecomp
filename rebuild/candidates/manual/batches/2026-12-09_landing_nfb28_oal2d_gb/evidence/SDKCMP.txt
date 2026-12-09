@@ -1,0 +1,2 @@
+00c73340 ?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z SalOpenAL2DVoice.obj sdk_len 62 retail_len 62 insns 23/23 structural_diffs 0 layout_only_diffs 0 relocs 1
+00c732f0 ?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z SalOpenAL2DVoice.obj sdk_len 57 retail_len 57 insns 22/22 structural_diffs 0 layout_only_diffs 0 relocs 1

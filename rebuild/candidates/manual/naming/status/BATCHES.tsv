@@ -1235,7 +1235,6 @@ T3	signature	GFReadVectorMapMemDump	1	1		0086deb0
 T3	signature	GFSerialiseMapBinaryIn	1	1		006dba50
 T3	signature	GetDefaultVal	1	1		0040e1e0
 T3	signature	IsThingInTaskList	1	1		0065ff5e
-T3	signature	LHHttp2	1	2	engine/LHHttp2.h	00840070
 T3	signature	NSpeechGainManager	1	2	engine/NSpeechGainManager.h	006e2b70
 T3	signature	NVectorMath	1	1	engine/NVectorMath.h	00a5c300
 T3	signature	TransferVector	1	1		007b5470

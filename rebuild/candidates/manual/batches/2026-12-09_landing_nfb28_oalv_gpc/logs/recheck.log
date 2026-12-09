@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c71e00   MATCH            PASS   GetPlayCursor
+
+WINS: 1
+  00c71e00 MATCH CSalOpenALVoice::?GetPlayCursor@CSalOpenALVoice@@UBEIXZ

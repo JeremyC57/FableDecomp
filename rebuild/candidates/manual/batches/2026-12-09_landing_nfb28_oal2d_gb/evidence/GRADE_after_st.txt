@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c73340   WARN STANDIN_LEAF ?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z (catalog CAudioDeviceOpenAL::GetSampleData; names another function)
+00c73340   RELOCATION_MATCH PASS   GetSampleData
+00c732f0   WARN STANDIN_LEAF ?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z (catalog CSampleData::GetPlaybackData; names another function)
+00c732f0   RELOCATION_MATCH PASS   GetPlaybackData
+
+WINS: 2
+  00c73340 RELOCATION_MATCH CAudioDeviceOpenAL::?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z
+  00c732f0 RELOCATION_MATCH CSampleData::?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z
+EXIT 0

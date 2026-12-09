@@ -46979,8 +46979,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c54bd0	Reset	CAssistanceOwner_00c54bd0	__thiscall	void	1	CMemoryDataOutputStream *	1	yes	accepted									
 00c54c00	StartRunOut	CSalSw3DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c54c10	ApplyParameters	CAudioSource	unknown	undefined	0		0	yes	accepted									
-00c54ea0	ApplyVolume	CAudioSource	unknown	undefined	0		0	yes	accepted									
-00c54f30	MixBlock	CAudioSource	unknown	undefined	0		0	yes	accepted									
+00c54ea0	ProcessReverbMix	CSalSw3DVoice	unknown	undefined	0		0	yes	accepted									
+00c54f30	Mix	CSalSw3DVoice	unknown	undefined	0		0	yes	accepted									
 00c55030	Reset	CAudioSource	__thiscall	void	1	CGameScriptInterface *	1	yes	accepted									
 00c55070	CSalRenderPanDelaySSE2	CSalRenderPanDelaySSE2	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c55090	CSalRenderPanSSE2	CSalRenderPanSSE2	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
@@ -47631,7 +47631,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c71870	Update	CSalOpenALReverb	unknown	undefined	0		0			discovered	gapscan							
 00c71cd0	vfunc_0	CVtable_012bedf4	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp
 00c71cf0	~CAudioContextEAX	CAudioContextEAX	unknown	undefined	0		0	yes	accepted									
-00c71e00	sub_00c71e00	_global	unknown	undefined	0		0			discovered	gapscan							
+00c71e00	GetPlayCursor	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c71e10	sub_00c71e10	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c71e90	sub_00c71e90	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c71f10	SetPitchProperties	CAudioSource	unknown	undefined	0		0	yes	accepted									
@@ -47656,8 +47656,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c72e00	ApplySound	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72fe0	Update	CAudioSource	unknown	undefined	0		0			discovered	gapscan							
 00c73050	Audio_PlaySourceAndProcessQueue	_global	unknown	undefined	0		0	yes	accepted									
-00c732f0	GetPlaybackData	CSampleData	unknown	undefined	0		0	yes	accepted									
-00c73340	GetSampleData	CAudioDeviceOpenAL	unknown	undefined	0		0	yes	accepted									
+00c732f0	GetStereoID	CSalOpenALBuffer	unknown	undefined	0		0	yes	accepted									
+00c73340	GetBufferID	CSalOpenAL2DVoice	unknown	undefined	0		0	yes	accepted									
 00c73380	EAXSetSource	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c733d0	ApplySoftware	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c73632	waveOutGetNumDevs	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							

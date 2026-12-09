@@ -1,28 +1,29 @@
-// CAudioSource::ApplyVolume(void* dest) -- scale the mixed block at dest by the voice volume through the master's scaler: ramp from the current to the target volume (1/128 of the difference per step) when a ramp is pending, else the constant volume
-// Leaf: ?ApplyVolume@CAudioSource@@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C54EA0, length 129 bytes (+ int3 padding); `ret 4`.
-// Callees: the master scaler's Ramp 0x00C6AC90 / Scale 0x00C6AC60 (thiscall on g_pAudioMaster->m_pScaler).
-// Caller: the voice mixer 0x00C54F30 (slot 12, 0x00C54FD2). The catalog label "CAudioSource_OnKill" is propagated
-// (CTCCarryable::OnKill); the class keeps the catalog's descriptive name.
+// CSalSw3DVoice::ProcessReverbMix(const short* psSamples) -- mixes the samples into the reverb input through the platform mixer with the
+//   environment gain; a pending gain update (m_bUpdateEnvironmentGain) is applied as a 128-step ramp from m_gainEnvironment to
+//   m_gainEnvironmentNew
+// Leaf: ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C54EA0, length 129 bytes (+ int3 padding); `ret 4`. Only caller: ?Mix@CSalSw3DVoice
+//   0x00C54F30 (0x00C54FD2).
+// Name: best-evidence, slot-position (SDK 2.10 fork; body differs). The one call of ?Mix@CSalSw3DVoice between its two
+//   CSalIIRFilter::Process calls: the SDK 2.10 SalSw3DVoice.obj Mix COMDAT has the relocation ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z at
+//   that call (after ?Process@CSalIIRFilter@@QAEXPAFPBF@Z, before ?Process@CSalIIRFilter@@QAEXPAF@Z), with the processed frame as its one
+//   argument, as retail 0x00C54FC8..0x00C54FD2. The SDK body of the callee has the same length (129 bytes) but differs structurally (the
+//   native fork mixes through its own mixer kernels), so the name rests on the call position; the 2D twin 0x00C5C800 is landed the same
+//   way (?ProcessReverbMixMono@CSalSw2DVoice). No PDB set names it. Was the libpk-style stand-in ?ApplyVolume@CAudioSource@@QAEXPAX@Z
+//   (NFB28 run mix3d).
+// Members (engine/CSalSw3DVoice.h): m_gainEnvironment +0x23C, m_gainEnvironmentNew +0x23E, m_bUpdateEnvironmentGain +0x240.
+// Callees (stand-in spellings unchanged, as the landed rows spell them): the master scaler's Ramp 0x00C6AC90 / Scale 0x00C6AC60 (thiscall
+//   on g_pAudioMaster->m_pScaler, 0x0143BC2C +0x17C; the 2D twin spells them CSoftwareMixer::MixMonoRamped / MixMono: flag F-NFB28-3).
 // Shape: the scaler is re-read for the ramp call after the flag store (the byte store may alias the global chain); the
 // signed `/ 128` is `cdq ; and edx,7Fh ; add ; sar 7`; the 16-bit volume is loaded once into cx for both the difference
 // and the push.
-// The libpk software mixer voice (vtable 0x012B8B10 region; no PDB/RTTI, names descriptive): the decoded stream +0x220
-// (polymorphic, slot 1 = Rewind), the left / right gains +0x218 / +0x21c, two ramped 3-vector records +0xdc / +0x100 (the
-// landed SBodyRecord_00c55030 / Reset 0x00C6B720), the packed 16-bit volume +0x23c, its ramp target +0x23e and the
-// ramp flag +0x240. The landed 0x00C55030 (CBodyOwner_00c55030::Reset) is this class's Reset.
-struct SRampedVector {                             // 0x24 bytes: current, rest, rate
-    float m_current[3];
-    float m_rest[3];
-    float m_rate[3];
-    void Reset();                                  // 0x00C6B720
-};
-
-struct CDecodedStream {
-    virtual void v00();
-    virtual void Rewind();                         // slot 1 (+0x04)
-};
-
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALSW3D_SLOT_OVERRIDES
+#define FABLE_RETAIL_CSALSW3D_REVERBMIX
+#include "engine/CSalSw3DVoice.h"
 struct CVolumeScaler {                             // the master object's +0x17c member
     void Ramp(void* dest, unsigned short volume, long step);   // 0x00C6AC90
     void Scale(void* dest, unsigned short volume);             // 0x00C6AC60 (landed CSampleScaler_00c6ac60::Scale)
@@ -34,53 +35,15 @@ struct CAudioMaster {                              // the global master object 0
 };
 extern CAudioMaster* g_pAudioMaster;               // 0x0143BC2C
 
-struct CSoundDesc {                                // the sound description handed to Start
-    virtual void v00();
-    virtual void AddRef();                         // slot 1 (+0x04)
-    unsigned char _pad4[8];
-    unsigned long m_flags;                         // +0x0c (0x800000: keeps its own gains)
-};
-
-struct CPlayParams {
-    unsigned char _pad[0x10];
-    long          m_loopStart;                     // +0x10
-    long          m_loopCount;                     // +0x14
-};
-
-struct CStreamHandle {
-    void Prime();                                  // 0x00C6E660 (landed CRenderCall_00c6e660::Call)
-};
-
-struct CAudioSource {
-    void*           __vftable;                     // +0x00
-    unsigned char   _pad4[0xd8];
-    SRampedVector   m_rampA;                       // +0xdc
-    SRampedVector   m_rampB;                       // +0x100
-    unsigned char   _pad124[0xec];
-    long            m_210;                         // +0x210
-    long            m_214;                         // +0x214
-    float           m_gainLeft;                    // +0x218
-    float           m_gainRight;                   // +0x21c
-    CDecodedStream* m_pStream;                     // +0x220
-    unsigned char   _pad224[8];
-    long            m_22c;                         // +0x22c
-    unsigned char   _pad230[8];
-    long            m_238;                         // +0x238
-    unsigned short  m_volume;                      // +0x23c
-    unsigned short  m_targetVolume;                // +0x23e
-    bool            m_ramping;                     // +0x240
-    void ApplyVolume(void* dest);
-};
-
-void CAudioSource::ApplyVolume(void* dest)
+void CSalSw3DVoice::ProcessReverbMix(const short* psSamples)
 {
     if (!g_pAudioMaster->m_pScaler)
         return;
-    if (m_ramping) {
-        m_ramping = false;
-        g_pAudioMaster->m_pScaler->Ramp(dest, m_volume, (m_targetVolume - m_volume) / 128);
-        m_volume = m_targetVolume;
+    if (m_bUpdateEnvironmentGain) {
+        m_bUpdateEnvironmentGain = false;
+        g_pAudioMaster->m_pScaler->Ramp((void*)psSamples, m_gainEnvironment, (m_gainEnvironmentNew - m_gainEnvironment) / 128);
+        m_gainEnvironment = m_gainEnvironmentNew;
     } else {
-        g_pAudioMaster->m_pScaler->Scale(dest, m_volume);
+        g_pAudioMaster->m_pScaler->Scale((void*)psSamples, m_gainEnvironment);
     }
 }

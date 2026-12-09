@@ -1,0 +1,3 @@
+00c73340 UNDEF not in PDB sets / bindings: ?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ
+00c732f0 UNDEF not in PDB sets / bindings: ?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ
+relsym: 2 objects, 2 problems, 0 vftables unbound at the retail address

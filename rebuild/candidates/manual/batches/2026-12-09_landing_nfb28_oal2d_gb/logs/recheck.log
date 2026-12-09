@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c732f0   RELOCATION_MATCH PASS   GetStereoID
+00c73340   RELOCATION_MATCH PASS   GetBufferID
+
+WINS: 2
+  00c732f0 RELOCATION_MATCH CSalOpenALBuffer::?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z
+  00c73340 RELOCATION_MATCH CSalOpenAL2DVoice::?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z

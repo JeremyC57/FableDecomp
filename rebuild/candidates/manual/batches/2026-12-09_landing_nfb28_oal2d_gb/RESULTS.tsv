@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00c73340	ACCEPT	?GetSampleData@CAudioDeviceOpenAL@@UAEJPAUCAudioSample@@PAPAX@Z	?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z	self respelt onto engine/CSalOpenAL2DVoice.h (SDK-identical body; inline GetOpenALBuffer / GetStereoID through new add-only opt-ins); RELOCATION_MATCH PASS non-strict and strict
+00c732f0	ACCEPT	?GetPlaybackData@CSampleData@@QAEJPAPAX@Z	?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z	thin row of the 0x00C73340 TU (the inline member's COMDAT, SDK-identical); RELOCATION_MATCH PASS non-strict and strict

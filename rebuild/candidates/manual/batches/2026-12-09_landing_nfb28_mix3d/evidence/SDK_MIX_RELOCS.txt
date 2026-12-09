@@ -1,0 +1,11 @@
+			00000033:  IMAGE_REL_I386_DIR32	?g_pSal@@3PAVCSalPlatform@@A
+      54: e8 00 00 00 00               	calll	0x59 <?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z+0x59>
+			00000055:  IMAGE_REL_I386_REL32	?Process@CSalIIRFilter@@QAEXPAFPBF@Z
+      6a: e8 00 00 00 00               	calll	0x6f <?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z+0x6f>
+			0000006b:  IMAGE_REL_I386_REL32	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z
+      7a: e8 00 00 00 00               	calll	0x7f <?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z+0x7f>
+			0000007b:  IMAGE_REL_I386_REL32	?Process@CSalIIRFilter@@QAEXPAF@Z
+			00000080:  IMAGE_REL_I386_DIR32	?g_pSal@@3PAVCSalPlatform@@A
+      98: ff 52 08                     	calll	*0x8(%edx)
+      a3: e8 00 00 00 00               	calll	0xa8 <?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z+0xa8>
+			000000a4:  IMAGE_REL_I386_REL32	?Remove@CSalSwBuffer@@QAEXI@Z

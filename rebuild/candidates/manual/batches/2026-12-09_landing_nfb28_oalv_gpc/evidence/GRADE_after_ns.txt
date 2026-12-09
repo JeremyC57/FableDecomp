@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c71e00   MATCH            PASS   sub_00c71e00
+
+WINS: 1
+  00c71e00 MATCH _gapscan::?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
+EXIT 0

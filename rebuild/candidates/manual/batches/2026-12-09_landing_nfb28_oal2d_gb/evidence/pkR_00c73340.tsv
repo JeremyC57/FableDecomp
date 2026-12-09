@@ -1,0 +1,3 @@
+# leaf ?GetBufferID@CSalOpenAL2DVoice@@MAEHAAVCSalBuffer@@AAI@Z  source_a=yes  
+EQ	EQ	00c732f0	o	pickany	57	57	n	n	?GetStereoID@CSalOpenALBuffer@@QAEHAAI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetOpenALBuffer@CSalBuffer@@QAEAAVCSalOpenALBuffer@@XZ

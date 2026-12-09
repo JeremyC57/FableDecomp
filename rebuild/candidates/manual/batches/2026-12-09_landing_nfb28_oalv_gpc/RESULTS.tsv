@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c71e00	ACCEPT	?Get@T@@QAEHXZ	?GetPlayCursor@CSalOpenALVoice@@UBEIXZ	self respelt onto engine/CSalOpenALVoice.h (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES; SDK byte-identical); MATCH PASS non-strict and strict

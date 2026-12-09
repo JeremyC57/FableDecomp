@@ -1,0 +1,7 @@
+00c72930 ?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z SalOpenALVoice.obj sdk_len 154 retail_len 259 insns 48/79 structural_diffs 41 layout_only_diffs 4 relocs 18
+00c72620 ?Release@CSalOpenALVoice@@UAEXXZ SalOpenALVoice.obj sdk_len 232 retail_len 385 insns 82/124 structural_diffs 67 layout_only_diffs 4 relocs 23
+00c72fe0 ?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z SalOpenALVoice.obj sdk_len 108 retail_len 108 insns 50/50 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c73050 ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z SalOpenALVoice.obj sdk_len 672 retail_len 729 insns 225/247 structural_diffs 22 layout_only_diffs 9 relocs 45
+00c727b0 ?Stop@CSalOpenALVoice@@UAE_N_J@Z SalOpenALVoice.obj sdk_len 65 retail_len 65 insns 20/20 structural_diffs 0 layout_only_diffs 1 relocs 2
+00c71e00 ?GetPlayCursor@CSalOpenALVoice@@UBEIXZ SalOpenALVoice.obj sdk_len 3 retail_len 3 insns 2/2 BYTE-IDENTICAL
+00c72800 ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z SalOpenALVoice.obj sdk_len 179 retail_len 179 insns 58/58 structural_diffs 0 layout_only_diffs 3 relocs 17

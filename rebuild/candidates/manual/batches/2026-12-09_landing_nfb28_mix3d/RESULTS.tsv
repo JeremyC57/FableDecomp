@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00c54f30	ACCEPT	?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	self respelt onto engine/CSalSw3DVoice.h (slot 24 of 0x012B8AE0; members m_pRender / m_filterDirect / m_filterEnvironment; calls ProcessReverbMix); /GS; RELOCATION_MATCH PASS non-strict and strict
+00c54ea0	ACCEPT	?ApplyVolume@CAudioSource@@QAEXPAX@Z	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	self respelt onto engine/CSalSw3DVoice.h (the SDK Mix COMDAT's call position; new add-only opt-in); RELOCATION_MATCH PASS non-strict and strict

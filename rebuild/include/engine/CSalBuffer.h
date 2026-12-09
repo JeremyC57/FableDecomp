@@ -27,6 +27,14 @@ public:
     int Use();
 private:
 #endif
+#ifdef FABLE_RETAIL_CSALBUFFER_GETOPENALBUFFER
+// Opt-in (NFB28 run oal2d_gb, row 0x00C73340; add-only): SDK 2.10 CODAApi.lib Release SalOpenAL2DVoice.obj COMDAT
+// ?GetOpenALBuffer@CSalBuffer@@QAEAAVCSalOpenALBuffer@@XZ (lea eax,[ecx+30h] ; ret), inlined by ?GetBufferID@CSalOpenAL2DVoice
+// (retail 0x00C7334B add esi,30h).
+public:
+    CSalOpenALBuffer& GetOpenALBuffer() { return m_OALBuffer; }
+private:
+#endif
     CSalOpenALBuffer m_OALBuffer;
 };
 #endif

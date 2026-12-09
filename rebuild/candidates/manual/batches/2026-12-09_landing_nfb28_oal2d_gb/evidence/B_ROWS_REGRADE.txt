@@ -1,0 +1,15 @@
+# read-only regrade of account B's 0x00C71E10, 0x00C71E90, 0x00C724F0, 0x00C5B7C0 and of 0x00C4DE00 (the callee) in a sandbox root whose headers are runs oal23 + oal2d_gb HEADERS at their landed paths; HEAD sources unchanged
+## ns
+00c71e10   RELOCATION_MATCH PASS   EAXSet
+00c71e90   RELOCATION_MATCH PASS   EAXGet
+00c724f0   MATCH            PASS   GetBufferID
+00c5b7c0   RELOCATION_MATCH PASS   Update
+00c4de00   RELOCATION_MATCH PASS   MakeStereoBuffer
+EXIT 0
+## st
+00c71e10   RELOCATION_MATCH PASS   EAXSet
+00c71e90   RELOCATION_MATCH PASS   EAXGet
+00c724f0   MATCH            PASS   GetBufferID
+00c5b7c0   RELOCATION_MATCH PASS   Update
+00c4de00   RELOCATION_MATCH PASS   MakeStereoBuffer
+EXIT 0

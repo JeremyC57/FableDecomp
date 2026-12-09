@@ -107512,7 +107512,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c71e00'
-        Module = '_gapscan'
+        Module = 'CSalOpenALVoice'
         Source = '00/c7/gapscan_sub00c71e00_00c71e00.cpp'
         TestSource = '00/c7/gapscan_sub00c71e00_00c71e00_test.cpp'
         PassPattern = 'PASS_00c71e00'
@@ -307103,7 +307103,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c54ea0'
-        Module = 'CAudioSource'
+        Module = 'CSalSw3DVoice'
         Source = '00/c5/CAudioSource_ApplyVolume_00c54ea0.cpp'
         TestSource = '00/c5/CAudioSource_ApplyVolume_00c54ea0_test.cpp'
         PassPattern = '00c54ea0_TEST PASS'
@@ -308290,14 +308290,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c732f0'
-        Module = 'CSampleData'
+        Module = 'CSalOpenALBuffer'
         Source = '00/c7/CSampleData_GetPlaybackData_00c732f0.cpp'
         TestSource = '00/c7/CSampleData_GetPlaybackData_00c732f0_test.cpp'
         PassPattern = '00c732f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c73340'
-        Module = 'CAudioDeviceOpenAL'
+        Module = 'CSalOpenAL2DVoice'
         Source = '00/c7/CAudioDeviceOpenAL_GetSampleData_00c73340.cpp'
         TestSource = '00/c7/CAudioDeviceOpenAL_GetSampleData_00c73340_test.cpp'
         PassPattern = '00c73340_TEST PASS'
@@ -351869,7 +351869,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c54f30'
-        Module = 'CAudioSource'
+        Module = 'CSalSw3DVoice'
         Source = '00/c5/CAudioSource_MixBlock_00c54f30.cpp'
         TestSource = '00/c5/CAudioSource_MixBlock_00c54f30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'

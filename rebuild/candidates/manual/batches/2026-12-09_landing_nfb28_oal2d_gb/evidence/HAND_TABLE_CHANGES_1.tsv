@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	00c4de00	00c732f0	NF501 witness: leaf relocation of landed row 00c732f0 (func, self; target split_unknown)

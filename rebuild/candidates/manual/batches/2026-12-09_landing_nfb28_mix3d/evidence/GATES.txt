@@ -1,0 +1,11 @@
+grade HEAD ns / strict: 2 PASS each, EXIT 0
+grade new ns / strict: 2 PASS each, EXIT 0 (WARN STANDIN_LEAF / RELOC_NAME = catalog labels, cured by relabel.tsv)
+after sandbox (tables + rows + header): 2 PASS ns and strict, EXIT 0
+pk (worktree tables + run adds): 0 NEQ, 0 conflicts; 0x00C54F30 1 NOADDR (?GetReadBuffer@CSalSwBuffer@@QBEPBXXZ, header inline)
+relsym: 2 objects, 0 problems
+witness: control reproduced 7 of 7 table lines
+purity: genuine / genuine. passchk: tests unchanged
+ppid: 39 landed includers of engine/CSalSw3DVoice.h all `same`; 0 landed files define FABLE_RETAIL_CSALSW3D_REVERBMIX; control: both rows DIFF
+B rows: engine/CSalSw3DVoice.h is A's header (engine/CSalSw*.h); ppid covers every landed includer, so no B regrade was run
+land_check pre: stops only at "claim NFB28 is still claimed"; rest: PASS (no T3 line)
+tracker sim: no move (both rows agree_descriptive before and after: libpk-style line -> slot-position line); EXPECTED_MOVES.tsv is header-only

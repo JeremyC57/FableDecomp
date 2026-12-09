@@ -10009,7 +10009,6 @@ _decode_packed_entry_number@8	00c96320	00c96700
 ?GetItemAtIndex@CircularQueue@@QAE_NK@Z	00c44430	00c72c40
 ?GetTime@CircularQueue@@QAE_JK@Z	00c442d0	00c72c40
 ?SourceQueueBuffers@CAudioContext@@QAEXKJPBK@Z	00c57690	00c72c40
-?MakeStereo@CSampleData@@QAEJXZ	00c4de00	00c732f0
 ?CreateSharedOps@@YA_NXZ	00c74360	00c74420
 ?s_refCount@CDspObject@@2JA	0143cce0	00c74360
 ?MixerAlloc@@YAPAXK@Z	00c3c360	00c775e0
@@ -34075,7 +34074,6 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?GetStreamBlockTail@@YIJPAVCStreamBlockReader@@JJ@Z	00c1e990	00c1e9f0
 ?ReleaseOwnedMemory@@YAXPAX@Z	00c3c370	00c44170
 ?gRegistrationContext@@3PAUCRegistrationContext@@A	0143bb70	00c44170
-?ApplyVolume@CAudioSource@@QAEXPAX@Z	00c54ea0	00c54f30
 ?Process@CSalIIRFilter@@QAEXPAF@Z	00c6c0f0	00c54f30
 ?Process@CSalIIRFilter@@QAEXPAFPBF@Z	00c6c530	00c54f30
 ?g_pEAXManager@@3PAVCEAXManager@@A	0143bb70	00c54f30
@@ -42208,3 +42206,4 @@ _$E5	0122ae50	01224c00
 ??_7CSalOpenAL2DVoice@@6B@	012b8d48	00c56cd0
 ??1CSalOpenAL3DVoice@@UAE@XZ	00c568e0	00c568c0
 ??1CSalOpenAL2DVoice@@UAE@XZ	00c56850	00c56830
+?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	00c54ea0	00c54f30

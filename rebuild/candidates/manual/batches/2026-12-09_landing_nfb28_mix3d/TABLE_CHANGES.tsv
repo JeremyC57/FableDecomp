@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?ApplyVolume@CAudioSource@@QAEXPAX@Z	00c54ea0	00c54f30	stand-in spelling of ?ProcessReverbMix@CSalSw3DVoice; its only caller now calls the real name
+add	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	00c54ea0	00c54f30	the one call of ?Mix@CSalSw3DVoice between its two CSalIIRFilter::Process calls (0x00C54FD2)

@@ -11309,8 +11309,8 @@ line	tag	address	correct_symbol	status	other_spellings
 14470	acctB_b12b19	00615220	?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ	closed	
 14472	acctB_b12b19	00c5e220	?dsEnumDevices@@YGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	closed	
 14487	acctB_b13a1	0083fb20	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	partial	?SetConnectionDetails@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
-14488	acctB_b13a1	00840070	?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ	partial	?Close@LHHttp2@LHNetworkLib@@QAEXXZ || Close
-14489	acctB_b13a1	0083f640	?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ	no_binding	
+14488	acctB_b13a1	00840070	?Close@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ	closed	
+14489	acctB_b13a1	0083f640	?GetLocationPort@LHHttpHeaderStatus@LHNetworkLib@@QAEGXZ	closed	
 14490	acctB_b13a1	008411d0	?HelperGetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@_N@Z	closed	
 14491	acctB_b13a1	00c6e8f0	?Process@CSalRenderDisable@@UAEXPBFAAY03PAH@Z	closed	
 14492	acctB_b13a1	00c6e8b0	?Mix@CSalRenderDisable@@CAXPBFIPBUFilterPan@@PAH@Z	no_binding	

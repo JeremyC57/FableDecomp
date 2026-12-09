@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?MakeStereo@CSampleData@@QAEJXZ	00c4de00	00c732f0	stand-in spelling of the landed self ?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ; both users (0x00C732F0, 0x00C73340) now call the real name

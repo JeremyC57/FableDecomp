@@ -1,38 +1,37 @@
-// CAudioSource::MixBlock(CAudioRingBuffer* ring, void* context, bool effects) -- mix one 0x100-byte block of the voice: copy the block at the ring's read cursor to an aligned frame buffer; with effects, run the +0x230 processor into a second buffer and apply the voice volume to it (always when the master's scaler exists and is enabled, else only under EAX version 1); then run the +0x224 processor on the block, write it to the decoded stream with the master's mix format, and commit 0x80 frames read
-// Leaf: ?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z
+// CSalSw3DVoice::Mix(CSalSwBuffer& rBuffer, unsigned int, bool bReverb) -- mix one 128-sample block of the 3D software voice: copy the block
+//   at the buffer's read cursor to an aligned frame; with reverb, run the environment filter into a second frame and feed it to the reverb
+//   mix (always when the platform has a mixer object and it is enabled, else only under EAX version 1); then run the direct filter on the
+//   block, hand it to the renderer with the platform mixer's mix buffers, and remove 0x80 samples from the buffer
+// Leaf: ?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C54F30, 245 bytes, thiscall `ret 0Ch`, ebp frame realigned to 16 with the /GS
-//   cookie (__security_cookie 0x0139C8A8, check 0x00BFE9F9).
-// Identity (descriptive; GameCODA/libpk have no PDB or RTTI): slot 12 of the software mixer voice vtable (0x012B8B40),
-//   the "voice mixer" the landed CAudioSource::ApplyVolume 0x00C54EA0 names as its only caller (call 0x00C54FD2). The
-//   catalog's `AudioBuffer_ApplyGainFilter` is a propagated description. The second argument is never read.
-// Callees: CAudioSource::ApplyVolume 0x00C54EA0, the +0x230 / +0x224 CSalIIRFilter members (GameCODA 2.10 SDK names,
-//   engine/CSalIIRFilter.h): Process(short*, const short*) 0x00C6C530 and Process(short*) 0x00C6C0F0, the stream's slot 2, CAudioRingBuffer::CommitRead 0x00C5CF20; globals g_pAudioMaster
-//   0x0143BC2C (scaler +0x17C, mix format +0x58) and g_pEAXManager 0x0143BB70 (EAX version +0xE8), as the landed rows spell them.
+//   cookie (__security_cookie 0x0139C8A8, check 0x00BFE9F9). Only retail reference: slot 24 of ??_7CSalSw3DVoice@@6B@ 0x012B8AE0 (0x012B8B40).
+// Name: best-evidence, slot-position (SDK 2.10 fork; body differs). Slot 24 of the CSalSw3DVoice vftable is the Mix slot (0x00C5ACB0-family
+//   order of engine/CSalSwBaseVoice.h; SDK ??_7CSalSw3DVoice holds ?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z there). The SDK 2.10
+//   SalSw3DVoice.obj COMDAT is the same function without the fork's additions (177 v 245 bytes, sdkcmp2 19 structural differences): the
+//   same aligned frames and `rep movsd` block copy, ?Process@CSalIIRFilter@@QAEXPAFPBF@Z on the second filter, the ProcessReverbMix call,
+//   ?Process@CSalIIRFilter@@QAEXPAF@Z on the first filter, the renderer's slot 2 with the mixer's buffers, ?Remove@CSalSwBuffer@@QAEXI@Z
+//   with 0x80. Retail adds the /GS cookie and the `else if` arm on the EAX version. No PDB set names it. Was the libpk-style stand-in
+//   ?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z (NFB28 run mix3d).
+// Members (engine/CSalSw3DVoice.h): m_pRender +0x220 (CSalRender, slot 2 = Process(const short*, int*(&)[4])), m_filterDirect +0x224,
+//   m_filterEnvironment +0x230. The buffer read is the header's inline CSalSwBuffer::GetReadBuffer.
+// Callees: ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z 0x00C54EA0 (was ?ApplyVolume@CAudioSource), the two CSalIIRFilter::Process bodies
+//   0x00C6C530 / 0x00C6C0F0, ?Remove@CSalSwBuffer 0x00C5CF20. Unchanged stand-in spellings (their own cuts): the globals g_pAudioMaster
+//   0x0143BC2C (= the SDK's g_pSal: mixer object +0x17C, CSalMixer +0x58 whose +4 is the mix-buffer array) and g_pEAXManager 0x0143BB70
+//   (EAX version +0xE8), as the landed rows spell them.
 // Shape: two `__declspec(align(16))` 0x100-byte blocks give the realigned ebp frame, and their short arrays the /GS
 //   cookie (64-float blocks compile the same body with no cookie, 221v245); the block copy is the implicit
-//   struct assignment (`rep movsd`, 0x40 dwords); the two effect arms tail-merge into one ApplyVolume call.
-// Binder port (NFB19 bufdef, PRIORITY nfb6, R-NFB4-2): the calls to the buffer definers 0x00C5CF00 / 0x00C5CF20 / 0x00C5CFD0 / 0x00C5CEA0
-//   are spelt with their GameCODA SDK 2.10 selves on engine/CSalSwBuffer.h (Add / Remove / ZeroChannel / Invalidate), through a cast of the
-//   stand-in ring (same layout: vptr, data +4, objects +8, object size +0xC, channels +0x10, read +0x14, write +0x18, valid +0x1C). The
-//   self and every other callee / global keep their landed stand-in spellings until their own cut lands.
+//   struct assignment (`rep movsd`, 0x40 dwords); the two reverb arms tail-merge into one ProcessReverbMix call.
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
-#include "engine/CSalSwBuffer.h"
-#include "engine/CSalIIRFilter.h"
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALSW3D_SLOT_OVERRIDES
+#define FABLE_RETAIL_CSALSW3D_REVERBMIX
+#include "engine/CSalSw3DVoice.h"
+#include "engine/CSalRender.h"
 struct SAudioBlock {                               // one mix block: 0x80 16-bit frames (the SDK's short[128] buffers)
     short m_samples[0x80];
-};
-
-class CAudioRingBuffer {                           // vtable 0x012B8FC4, 0x20 bytes (landed ctor 0x00C5D0A0)
-public:
-    virtual void v00();
-    unsigned char* m_pData;                        // +0x04 sample memory
-    unsigned long  m_capacity;                     // +0x08 frames
-    unsigned long  m_frameBytes;                   // +0x0c bytes per frame
-    unsigned long  m_channels;                     // +0x10
-    unsigned long  m_readPos;                      // +0x14 read cursor (frames)
 };
 
 struct CVolumeScaler {                             // the master object's +0x17c member
@@ -42,7 +41,7 @@ struct CVolumeScaler {                             // the master object's +0x17c
 
 struct SMixFormat {
     long m_0;
-    long m_format;                                 // +0x04
+    int* m_mixBufs[4];                             // +0x04 (the SDK's CSalMixer::GetMixBufs array)
 };
 
 struct CAudioMaster {                              // the global master object 0x0143BC2C
@@ -60,39 +59,23 @@ public:
 };
 extern CEAXManager* g_pEAXManager;                 // 0x0143BB70
 
-struct CDecodedStream {
-    virtual void v00();
-    virtual void Rewind();                         // slot 1 (+0x04)
-    virtual void Write(SAudioBlock* block, long* format);   // slot 2 (+0x08)
-};
-
-struct CAudioSource {
-    void*                 __vftable;               // +0x00
-    unsigned char         _pad4[0x21c];
-    CDecodedStream*       m_pStream;               // +0x220
-    CSalIIRFilter         m_filter;                // +0x224 (12 bytes)
-    CSalIIRFilter         m_effect;                // +0x230
-    void ApplyVolume(void* dest);                  // 0x00C54EA0
-    void MixBlock(CAudioRingBuffer* ring, void* context, bool effects);
-};
-
-void CAudioSource::MixBlock(CAudioRingBuffer* ring, void* context, bool effects)
+void CSalSw3DVoice::Mix(CSalSwBuffer& rBuffer, unsigned int, bool bReverb)
 {
     __declspec(align(16)) SAudioBlock block;
     __declspec(align(16)) SAudioBlock processed;
-    block = *(SAudioBlock*)(ring->m_readPos * ring->m_frameBytes + ring->m_pData);
-    if (effects) {
+    block = *(const SAudioBlock*)rBuffer.GetReadBuffer();
+    if (bReverb) {
         CVolumeScaler* scaler = g_pAudioMaster->m_pScaler;
         if (scaler) {
-            m_effect.Process(processed.m_samples, block.m_samples);
+            m_filterEnvironment.Process(processed.m_samples, block.m_samples);
             if (scaler->m_bEnabled)
-                ApplyVolume(&processed);
+                ProcessReverbMix(processed.m_samples);
         } else if (g_pEAXManager && g_pEAXManager->m_version == 1) {
-            m_effect.Process(processed.m_samples, block.m_samples);
-            ApplyVolume(&processed);
+            m_filterEnvironment.Process(processed.m_samples, block.m_samples);
+            ProcessReverbMix(processed.m_samples);
         }
     }
-    m_filter.Process(block.m_samples);
-    m_pStream->Write(&block, &g_pAudioMaster->m_pMixFormat->m_format);
-    reinterpret_cast<CSalSwBuffer*>(ring)->Remove(0x80);
+    m_filterDirect.Process(block.m_samples);
+    m_pRender->Process(block.m_samples, g_pAudioMaster->m_pMixFormat->m_mixBufs);
+    rBuffer.Remove(0x80);
 }
