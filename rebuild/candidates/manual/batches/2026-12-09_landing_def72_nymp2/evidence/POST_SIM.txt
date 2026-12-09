@@ -1,0 +1,16 @@
+# land_check post pk checks simulated on run nymp2's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0080f270 leaf-line OK
+0080f270 note gained NOADDR reach n ?IsDead@CThing@@QBE_NXZ
+0080f270 note gained NOADDR reach n ?PeekThingSearchTools@CWorld@@QBEABVCThingSearchTools@@XZ
+0080f270 note gained NOADDR reach n ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0080f270 note gained NOADDR reach n ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+0080f270 note gained NOADDR reach n ??A?$CArray@VC3DVector@@@@QAEAAVC3DVector@@I@Z
+0080f270 note gained NOADDR reach n ??A?$CArray@VC3DVector@@@@QBEABVC3DVector@@I@Z
+0080f270 note gained NOADDR reach n ?Get@?$CDefPointer@$$CBVCNymphDef@@@@QBEPBVCNymphDef@@XZ
+0080f270 note gained NOADDR reach n ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0080f270 note gained NOADDR reach n ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+0080f270 note gained NOADDR reach n ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+0080f270 note gained NOADDR reach n ??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z
+0080f270 note gained NOADDR reach n ?GetControlPoint@CCardinalSpline@@QBEABVC3DVector@@J@Z
+0080f270 note gained NOADDR reach n ?SetControlPoint@CCardinalSpline@@QAEXJABVC3DVector@@@Z
+holds: 0

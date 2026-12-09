@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0080f270	ACCEPT	?PickNewTargetPos@CTCNymph@@IAEXXZ	?PickNewTargetPos@CTCNymph@@IAEXXZ	header port (brief scope 3): every row-local class model and same-TU stand-in body is replaced by the shared engine headers (engine/CTCNymph.h with the new add-only declaration-only opt-in FABLE_RETAIL_CTCNYMPH_PICKNEWTARGETPOS, CCardinalSpline.h, CWorld.h, CWorldMap.h, CThing.h, ThingAlive.h IS_THING_ALIVE, GFRandom.h GFRandom, NCreatureHiding.h); self and bytes unchanged

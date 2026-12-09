@@ -1,0 +1,18 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+0080f270 new:       4 EQ      31 NOADDR  head:       1 EQ      25 NOADDR 
+  GAINED 0080f270 ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+  GAINED 0080f270 ??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z
+  GAINED 0080f270 ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+  GAINED 0080f270 ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+  GAINED 0080f270 ??A?$CArray@VC3DVector@@@@QAEAAVC3DVector@@I@Z
+  GAINED 0080f270 ??A?$CArray@VC3DVector@@@@QBEABVC3DVector@@I@Z
+  GAINED 0080f270 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+  GAINED 0080f270 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+  GAINED 0080f270 ?GFRandom@@YIKKPAK@Z
+  GAINED 0080f270 ?Get@?$CDefPointer@$$CBVCNymphDef@@@@QBEPBVCNymphDef@@XZ
+  GAINED 0080f270 ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+  GAINED 0080f270 ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+  GAINED 0080f270 ?GetControlPoint@CCardinalSpline@@QBEABVC3DVector@@J@Z
+  GAINED 0080f270 ?IsDead@CThing@@QBE_NXZ
+  GAINED 0080f270 ?PeekThingSearchTools@CWorld@@QBEABVCThingSearchTools@@XZ
+  GAINED 0080f270 ?SetControlPoint@CCardinalSpline@@QAEXJABVC3DVector@@@Z

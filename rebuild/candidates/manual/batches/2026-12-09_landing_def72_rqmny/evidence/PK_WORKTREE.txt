@@ -1,0 +1,6 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+0093d580 new:       3 EQ      17 NOADDR  head:       3 EQ      15 NOADDR 
+  GAINED 0093d580 ??$GetTC@VCTCHeroStats@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroStats@@@Z
+  GAINED 0093d580 ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+  GAINED 0093d580 ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+  GAINED 0093d580 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ

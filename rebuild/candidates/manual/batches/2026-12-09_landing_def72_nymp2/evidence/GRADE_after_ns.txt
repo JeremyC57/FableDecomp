@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0080f270   RELOCATION_MATCH PASS   PickNewTargetPos
+
+WINS: 1
+  0080f270 RELOCATION_MATCH CTCNymph::?PickNewTargetPos@CTCNymph@@IAEXXZ
+EXIT 0

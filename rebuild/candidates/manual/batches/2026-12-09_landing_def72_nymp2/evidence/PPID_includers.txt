@@ -1,0 +1,7 @@
+# ppid: the 5 landed sources / tests that (transitively) include engine/CTCNymph.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/4e/CTCNymph_GetClassTypeName_004e338c.cpp
+same rebuild/src/compiled/00/78/CTCDivineWrath_FrameUpdate_0078fd60.cpp
+same rebuild/src/compiled/00/79/CTCUnholyPower_FrameUpdate_00795300.cpp
+same rebuild/src/compiled/00/91/CAIStateGroupNymphAttack_Update_0091c6a0.cpp
+same rebuild/tests/00/91/CAIStateGroupNymphAttack_Update_0091c6a0_test.cpp
+control DIFF 0080f270.cpp

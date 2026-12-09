@@ -27,6 +27,13 @@ public:
     void SetIsReadyToSummon(bool ready) { ReadyToSummon = ready; }
     const CNymphDef& GetNymphDef() const { return *PDef; }
     void ClearReadyToAttackFlags();
+#ifdef FABLE_RETAIL_CTCNYMPH_PICKNEWTARGETPOS
+    // Opt-in (agent DEF72, 2026-12-09, row 0x0080F270): declarations only, no layout change, non-virtual. Ego_r.pdb + FableWin.pdb
+    // ?PickNewTargetPos@CTCNymph@@IAEXXZ (0x0080F270) and ?GetRandomFlightHeight@CTCNymph@@IAEMXZ (0x0080F130), both protected.
+protected:
+    float GetRandomFlightHeight();                                       // 0x0080F130
+    void PickNewTargetPos();                                             // 0x0080F270
+#endif
 private:
     CDefPointer<const CNymphDef> PDef;
     C3DVector PointToFlyAround;

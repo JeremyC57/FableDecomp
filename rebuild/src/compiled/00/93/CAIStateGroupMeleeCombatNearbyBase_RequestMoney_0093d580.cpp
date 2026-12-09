@@ -15,79 +15,59 @@
 // Shape: the fine dialogue, interface-4 and targeting lookups are the out-parameter GetInterface (component kept in eax;
 // the fine dialogue's out word in the frame), the villager lookup is HasTC + the ternary GetTC; the callee-saved pushes
 // of edi (hero map) and ebp (fine amount) sink into the branches that need them.
-// Layout: engine/CAIStateGroup_MeleeCombatNearbyBase.h flattens the base; local model with its PEnemy (+0x14).
-class CTCBase;
-
+// Header port (agent DEF72, 2026-12-09, run rqmny): the row-local CAIBrain / CAIStateGroupBase / CAIStateGroup_MeleeCombatNearbyBase / CPlayer /
+//   CThingPlayerCreature / CTCVillage / CTCVillageMember / CTCTargetingAI / CTCHeroInterface4 models are gone; the row is on the shared engine headers
+//   (the _MOVE branch of engine/CAIStateGroup_MeleeCombatNearbyBase.h, which already declares the protected RequestMoney; the hero's interface 4 is
+//   CTCHeroStats, its +0x3C is Money, Ego_r.pdb). CTCFineDialogue has no shared header: its two declarations stay row-local. Self and bytes unchanged.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThingPlayerCreature : public CThing { };
-
-class CBaseObject;
-class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
+#define FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY_MOVE
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_FINEAMOUNT
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_BRIBE
+#define FABLE_RETAIL_UPDATE_NEAREST_INTERESTING
+#define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
 #include "engine/CIntelligentPointer.h"
-
-
-class CPlayer { public:
-    CThingPlayerCreature* GetPControlledCreature() const;                     // 0x00487DC0
-};
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
-//   GetMainPlayerNumber 0x00449700).
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_MeleeCombatNearbyBase.h"
+#include "engine/CPlayer.h"
 #include "engine/CPlayerManager.h"
+#include "engine/CTCVillage.h"
+#include "engine/CTCVillageMember.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CTargetingDef.h"
+#include "engine/CTCTargetingAI.h"
 
-class CTCVillage { public:
-    long GetFineAmountForCurrentCrimes();       // 0x0065A41C
-};
-struct CTCVillager;
-class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
-
-class CTCFineDialogue { public:                        // interface 0xF3
+class CTCFineDialogue { public:                        // interface 0xF3 (TCI_FINE_DIALOGUE); no shared header
     bool IsAllowed();                           // 0x007E2790
     void Show(long fine, long amount, CTCVillage* village);     // 0x007E27F0
-};
-struct CTCHeroInterface4 {                      // interface 4 on the hero
-    unsigned char _pad[0x3c];
-    long m_amount;                              // +0x3c
-};
-class CTCTargetingAI { public:                         // interface 8
-    void UpdatePBestEnemyCreatureForAttack(bool force);     // 0x007F6200
-};
-
-class CAIBrain { public:
-    virtual void v00(); virtual void v01();
-    virtual bool SuspendSuspendableProcess();                       // slot 2 (+0x08) 0x00A44840 ?SuspendSuspendableProcess@CSuspendableProcessMicrothread@@UAE_NXZ (Ego_r.pdb + FableWin.pdb, inherited; was the stand-in Yield; name-fix 2026-11-12)
-    unsigned char _pad[0x14];
-    CThing* PCreature;                          // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();               // slot 0
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13();
-    virtual bool IsStillRunnable(bool checkEnemy);  // slot 14 (+0x38)
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    protected:
-    CPlayerManager& GetPlayerManager() const;        // 0x008FCF90
-    public:
-    void Terminate();                           // 0x008FCF40
-};
-
-struct CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase {
-    CIntelligentPointer<CThing> PEnemy;             // +0x14
-protected:
-    void RequestMoney();                            // protected in both PDBs (IAEXXZ)
 };
 
 void CAIStateGroup_MeleeCombatNearbyBase::RequestMoney()
@@ -96,21 +76,21 @@ void CAIStateGroup_MeleeCombatNearbyBase::RequestMoney()
     CTCFineDialogue* fine;
     if (hero != 0 && !hero->IsDead() && hero == PEnemy.Get() && hero->GetTC(TCI_FINE_DIALOGUE, &fine)) {
         if (fine->IsAllowed()) {
-            CThing* creature = PBrain->PCreature;
+            CThing* creature = &GetCreature();
             if (creature->HasTC(TCI_VILLAGE_MEMBER)) {
-                CTCVillager* villager = ((CTCVillager*)&creature->GetTC(TCI_VILLAGE_MEMBER));
-                if (((CTCVillageMember*)villager)->GetPVillage() != 0) {
-                    CTCVillage* village = ((CTCVillageMember*)villager)->GetPVillage();
+                CTCVillageMember* villager = ((CTCVillageMember*)&creature->GetTC(TCI_VILLAGE_MEMBER));
+                if (villager->GetPVillage() != 0) {
+                    CTCVillage* village = villager->GetPVillage();
                     long amount = village->GetFineAmountForCurrentCrimes();
                     if (amount > 0) {
                         long heroAmount = 0;
-                        CTCHeroInterface4* tc4;
+                        CTCHeroStats* tc4;
                         if (hero->GetTC(TCI_HERO_STATS, &tc4))
-                            heroAmount = tc4->m_amount;
+                            heroAmount = tc4->Money;
                         fine->Show(amount, heroAmount, village);
                         PBrain->SuspendSuspendableProcess();
                         CTCTargetingAI* targeting;
-                        if (PBrain->PCreature->GetTC(TCI_TARGETING, &targeting))
+                        if (GetCreature().GetTC(TCI_TARGETING, &targeting))
                             targeting->UpdatePBestEnemyCreatureForAttack(true);
                         if (!IsStillRunnable(true))
                             Terminate();

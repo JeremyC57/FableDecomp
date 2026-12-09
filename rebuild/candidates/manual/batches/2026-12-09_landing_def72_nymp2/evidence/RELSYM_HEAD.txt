@@ -1,0 +1,3 @@
+0080f270 UNDEF not in PDB sets / bindings: ?LookUpSubDef@@YAPBVCDefClassBase@@PBV1@@Z
+0080f270 UNDEF not in PDB sets / bindings: ?Lookup_CSpecialEffectsDef_GetEffectFromString@@YAJPBXABVCCharString@@@Z
+relsym: 1 objects, 2 problems, 0 vftables unbound at the retail address

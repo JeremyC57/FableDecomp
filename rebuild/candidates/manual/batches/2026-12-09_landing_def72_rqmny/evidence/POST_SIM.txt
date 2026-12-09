@@ -1,0 +1,7 @@
+# land_check post pk checks simulated on run rqmny's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+0093d580 leaf-line OK
+0093d580 note gained NOADDR reach n ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+0093d580 note gained NOADDR reach n ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+0093d580 note gained NOADDR reach n ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+0093d580 note gained NOADDR reach n ??$GetTC@VCTCHeroStats@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroStats@@@Z
+holds: 0

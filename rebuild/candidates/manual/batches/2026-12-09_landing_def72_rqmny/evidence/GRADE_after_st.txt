@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0093d580   RELOCATION_MATCH PASS   RequestMoney
+
+WINS: 1
+  0093d580 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
+EXIT 0
