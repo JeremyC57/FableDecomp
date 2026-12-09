@@ -45,7 +45,7 @@ def replace_landed_sentence(text: str, count_pct: str, total: int, bytes_pct: st
     """Keep the prose landed-coverage sentence in step with the dashboard table."""
     updated, count = re.subn(
         r"(Landed byte-matching C\+\+ covers \*\*)\d+(?:\.\d+)?%(\*\* of the )\d{1,3}(?:,\d{3})*"
-        r"(-function catalog by count\nand \*\*)\d+(?:\.\d+)?%(\*\* of retail function bytes)",
+        r"( known functions by count\nand \*\*)\d+(?:\.\d+)?%(\*\* of retail function bytes)",
         rf"\g<1>{count_pct}\g<2>{total:,}\g<3>{bytes_pct}\g<4>",
         text,
         count=1,
@@ -91,6 +91,9 @@ def main() -> int:
     # landed_*); status.json / retail-parity.json are the old Windows pipeline's snapshot.
     landed = int(coverage["landed_genuine_original"])
     landed_total = int(coverage["landed_original_functions"])
+    # Headline (owner 2026-12-09): all known functions, not the historical original catalog.
+    known_landed = int(coverage["landed_genuine_known"])
+    known_total = int(coverage["landed_known_functions"])
     landed_bytes = int(coverage["landed_matched_bytes_genuine"])
     bytes_total = landed_bytes + int(coverage["landed_unlanded_bytes_estimate"])
     gfmain_calls = read_tsv(root / "rebuild" / "integration" / "gfmain_calls.tsv")
@@ -119,10 +122,11 @@ def main() -> int:
         return f"{int(sp.get('landed_genuine', 0)):,} / {int(sp.get('known', 0)):,} ({percentage(int(sp.get('landed_genuine', 0)), int(sp.get('known', 0)), 2)})"
 
     snapshot_values = {
-        "Catalogued retail functions": f"**{total:,}**",
+        "Known retail functions": f"**{known_total:,}**",
         "Landed byte-matching C++ (genuine)": (
-            f"**{landed:,} · {percentage(landed, landed_total, 2)}**"
+            f"**{known_landed:,} · {percentage(known_landed, known_total, 2)}**"
         ),
+        "Known functions left": f"**{known_total - known_landed:,}**",
         "Retail function bytes reproduced": (
             f"**{landed_bytes:,} · {percentage(landed_bytes, bytes_total, 2)}**"
         ),
@@ -147,12 +151,14 @@ def main() -> int:
         "Landed rows (VC7.1 MATCH or RELOCATION_MATCH **and** behaviour-gated)": (
             f"**{int(coverage['landed_catalog_rows']):,}**"
         ),
-        "Landed byte-matching genuine C++, original catalog": (
-            f"**{landed:,}** ({percentage(landed, landed_total, 2)})"
-        ),
+        # Headline = all known functions (owner 2026-12-09): the original analysis catalog is a historical snapshot that
+        # misses the gap-scan, boundary and partition functions found since; it stays as a secondary row.
         f"Landed byte-matching genuine C++, all {int(coverage['landed_known_functions']):,} known functions": (
-            f"{int(coverage['landed_genuine_known']):,} "
+            f"**{int(coverage['landed_genuine_known']):,}** "
             f"({percentage(int(coverage['landed_genuine_known']), int(coverage['landed_known_functions']), 2)})"
+        ),
+        "Landed byte-matching genuine C++, original catalog": (
+            f"{landed:,} ({percentage(landed, landed_total, 2)})"
         ),
         "Retail function bytes reproduced by genuine C++": (
             f"{landed_bytes:,} ({percentage(landed_bytes, bytes_total, 2)})"
@@ -231,9 +237,9 @@ def main() -> int:
     if count != 1:
         raise RuntimeError("canonical refresh date sentence not found")
 
-    count_pct = percentage(landed, landed_total, 2)
+    count_pct = percentage(known_landed, known_total, 2)
     bytes_pct = percentage(landed_bytes, bytes_total, 2)
-    text = replace_landed_sentence(text, count_pct, landed_total, bytes_pct)
+    text = replace_landed_sentence(text, count_pct, known_total, bytes_pct)
     text, count = re.subn(
         r"(The )\d+(?:\.\d+)?%( figure is intentionally the strict,)",
         rf"\g<1>{count_pct}\g<2>",
