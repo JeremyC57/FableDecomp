@@ -1,0 +1,20 @@
+# NFB32: SDK 2.10 SalOpenAL.obj name leads for the create / release unit (sdkcmp2.py, UNBOUNDED: rerun each with RLEN=<catalog length> before use; retail_len of the non-identical rows is not reliable)
+00c55980 ?CheckDLL@CSalOpenAL@@AAE_NXZ SalOpenAL.obj sdk_len 53 retail_len 53 insns 20/20 structural_diffs 0 layout_only_diffs 1 relocs 4
+00c559c0 ?DestroyContext@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 63 retail_len 71 insns 20/23 structural_diffs 3 layout_only_diffs 5 relocs 2
+00c55aa0 ?OpenDevice@CSalOpenAL@@AAE_NPBD@Z SalOpenAL.obj sdk_len 82 retail_len 82 insns 33/33 structural_diffs 0 layout_only_diffs 2 relocs 2
+00c55b00 ?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ SalOpenAL.obj sdk_len 107 retail_len 107 insns 45/45 structural_diffs 0 layout_only_diffs 2 relocs 3
+00c55b70 ?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z SalOpenAL.obj sdk_len 262 retail_len 268 insns 57/58 structural_diffs 1 layout_only_diffs 2 relocs 0
+00c55c80 ?ClearFunctionPointers@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 59 retail_len 65 insns 19/20 structural_diffs 1 layout_only_diffs 3 relocs 1
+00c55da0 ?FindDefaultAudioDevice@CSalOpenAL@@AAEPADPA_N@Z SalOpenAL.obj sdk_len 392 retail_len 348 insns 164/136 structural_diffs 138 layout_only_diffs 12 relocs 6
+00c561f0 ?IsExtensionPresent@CSalOpenAL@@QAE_NPBD@Z SalOpenAL.obj sdk_len 86 retail_len 86 insns 30/30 structural_diffs 0 layout_only_diffs 4 relocs 3
+00c56290 ?CloseDevice@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 82 retail_len 82 insns 24/24 structural_diffs 0 layout_only_diffs 4 relocs 3
+00c562f0 ?IsCreativeHW@CSalOpenAL@@AAE_NXZ SalOpenAL.obj sdk_len 126 retail_len 126 insns 46/46 structural_diffs 0 layout_only_diffs 1 relocs 7
+00c568f0 ?InitializeParameters@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 334 retail_len 334 insns 97/97 structural_diffs 0 layout_only_diffs 9 relocs 13
+00c565f0 ?LoadDLL@CSalOpenAL@@QAEX_N@Z SalOpenAL.obj sdk_len 240 retail_len 498 insns 71/151 structural_diffs 104 layout_only_diffs 18 relocs 14
+00c56a40 ?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z SalOpenAL.obj sdk_len 367 retail_len 739 insns 112/222 structural_diffs 156 layout_only_diffs 23 relocs 18
+00c56490 ?Release@CSalOpenAL@@UAEXXZ SalOpenAL.obj sdk_len 11 retail_len 22 insns 2/7 structural_diffs 6 layout_only_diffs 0 relocs 1
+00c565d0 ??_GCSalOpenAL@@UAEPAXI@Z SalOpenAL.obj sdk_len 30 retail_len 30 insns 11/11 structural_diffs 0 layout_only_diffs 0 relocs 2
+00c55cd0 ??0CSalOpenAL@@QAE@XZ SalOpenAL.obj sdk_len 91 retail_len 147 insns 28/41 structural_diffs 15 layout_only_diffs 5 relocs 3
+00c56370 ??1CSalOpenAL@@UAE@XZ SalOpenAL.obj sdk_len 114 retail_len 175 insns 32/47 structural_diffs 16 layout_only_diffs 7 relocs 7
+00c55f00 ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ SalOpenAL.obj sdk_len 27 retail_len 89 insns 9/24 structural_diffs 16 layout_only_diffs 2 relocs 2
+# 0x00C56420 (called by 0x00C4D9B0 and slot 2 0x00C56490): no SDK member left for it (fork-added inner release); 0x00C55850 = out-of-line ?EAXErrorToCRESULT@CSalOpenAL@@QAEHH@Z, BYTE-IDENTICAL to the SDK COMDAT, not in the manifest

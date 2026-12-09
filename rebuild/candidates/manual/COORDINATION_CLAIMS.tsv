@@ -2353,3 +2353,5 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB32a runs stop gpa caps (CSalOpenAL SourceStop and its caller, ALGetProcAddress, SetCaps)	naming	done	landing batches/2026-12-09_landing_nfb32_{stop,gpa,caps}
 2026-12-09	A	NFB32b run vs1 (CSalOpenAL SetHeadroom, ProcessStart, ProcessEnd)	naming	done	landing batches/2026-12-09_landing_nfb32_vs1
 2026-12-09	A	NFB32c run vs2 (CSalOpenAL virtual EAXSet and EAXGet)	naming	done	landing batches/2026-12-09_landing_nfb32_vs2
+2026-12-09	A	NFB32 naming (agent in wt_BEH69: the CSalOpenAL platform class cut, continued; brief BRIEF_NFB32.md)	naming	released	finished: 5 runs / 9 rows landed; hand-back pending/2026-12-08_nfb2_salsw_wave/nfb32
+2026-12-09	A	NFB33 naming (agent in wt_BEH69: the CSalOpenAL buffer and error unit; brief BRIEF_NFB33.md)	naming	claimed	agent work, landed run by run

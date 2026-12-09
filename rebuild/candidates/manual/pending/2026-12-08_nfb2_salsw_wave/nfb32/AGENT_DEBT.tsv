@@ -1,0 +1,5 @@
+id	rows	what	cost
+D-NFB32-1	0x00C4D740	run gpa respells the self to ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z; the stand-in table line ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z (witness 0x00C4D960) stays for the unported callers, so the address keeps two tabled spellings (it had both before the run too)	ends when the last caller on the row-local model is ported (buffer / error unit + create / release unit)
+D-NFB32-2	the tests of all 9 run rows	the standalone HEAD tests are unchanged and still spell their local model CAudioContext (as D-NFB31-2)	cosmetic; a test rewrite per row if wanted
+D-NFB32-3	0x00C579C0	keeps the stand-in class CVtable_012b8ed4 and the landed free spelling _CodaFree (0x00C3C370 has eleven tabled spellings)	the streaming-buffer class cut / a 0x00C3C370 respell pass
+D-NFB31-1, D-NFB30-1, D-NFB30-2, D-NFB30-3, D-NFB29-2 (carried)	as in nfb31/AGENT_DEBT.tsv	unchanged by this session	see nfb31/AGENT_DEBT.tsv

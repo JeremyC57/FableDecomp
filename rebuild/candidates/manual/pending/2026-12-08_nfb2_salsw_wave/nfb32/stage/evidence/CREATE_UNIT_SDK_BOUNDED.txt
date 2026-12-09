@@ -1,0 +1,19 @@
+# NFB32: bounded SDK compares for the create / release unit; RLEN = the length the landed source comment states (check against the oracle before use)
+RLEN=53 00c55980 ?CheckDLL@CSalOpenAL@@AAE_NXZ SalOpenAL.obj sdk_len 53 retail_len 53 insns 20/20 structural_diffs 0 layout_only_diffs 1 relocs 4
+RLEN=71 00c559c0 ?DestroyContext@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 63 retail_len 71 insns 20/23 structural_diffs 3 layout_only_diffs 5 relocs 2
+RLEN=82 00c55aa0 ?OpenDevice@CSalOpenAL@@AAE_NPBD@Z SalOpenAL.obj sdk_len 82 retail_len 82 insns 33/33 structural_diffs 0 layout_only_diffs 2 relocs 2
+RLEN=107 00c55b00 ?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ SalOpenAL.obj sdk_len 107 retail_len 107 insns 45/45 structural_diffs 0 layout_only_diffs 2 relocs 3
+RLEN=268 00c55b70 ?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z SalOpenAL.obj sdk_len 262 retail_len 268 insns 57/58 structural_diffs 1 layout_only_diffs 2 relocs 0
+RLEN=80 00c55c80 ?ClearFunctionPointers@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 59 retail_len 65 insns 19/20 structural_diffs 1 layout_only_diffs 3 relocs 1
+RLEN=348 00c55da0 ?FindDefaultAudioDevice@CSalOpenAL@@AAEPADPA_N@Z SalOpenAL.obj sdk_len 392 retail_len 348 insns 164/136 structural_diffs 138 layout_only_diffs 12 relocs 6
+RLEN=86 00c561f0 ?IsExtensionPresent@CSalOpenAL@@QAE_NPBD@Z SalOpenAL.obj sdk_len 86 retail_len 86 insns 30/30 structural_diffs 0 layout_only_diffs 4 relocs 3
+RLEN=82 00c56290 ?CloseDevice@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 82 retail_len 82 insns 24/24 structural_diffs 0 layout_only_diffs 4 relocs 3
+RLEN=126 00c562f0 ?IsCreativeHW@CSalOpenAL@@AAE_NXZ SalOpenAL.obj sdk_len 126 retail_len 126 insns 46/46 structural_diffs 0 layout_only_diffs 1 relocs 7
+RLEN=334 00c568f0 ?InitializeParameters@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 334 retail_len 334 insns 97/97 structural_diffs 0 layout_only_diffs 9 relocs 13
+RLEN=535 00c565f0 ?LoadDLL@CSalOpenAL@@QAEX_N@Z SalOpenAL.obj sdk_len 240 retail_len 498 insns 71/151 structural_diffs 104 layout_only_diffs 18 relocs 14
+RLEN=656 00c56a40 ?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z SalOpenAL.obj sdk_len 367 retail_len 656 insns 112/197 structural_diffs 131 layout_only_diffs 23 relocs 18
+00c56490 ?Release@CSalOpenAL@@UAEXXZ no length in the source comment
+00c565d0 ??_GCSalOpenAL@@UAEPAXI@Z no length in the source comment
+RLEN=147 00c55cd0 ??0CSalOpenAL@@QAE@XZ SalOpenAL.obj sdk_len 91 retail_len 147 insns 28/41 structural_diffs 15 layout_only_diffs 5 relocs 3
+RLEN=177 00c56370 ??1CSalOpenAL@@UAE@XZ SalOpenAL.obj sdk_len 114 retail_len 175 insns 32/47 structural_diffs 16 layout_only_diffs 7 relocs 7
+RLEN=89 00c55f00 ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ SalOpenAL.obj sdk_len 27 retail_len 89 insns 9/24 structural_diffs 16 layout_only_diffs 2 relocs 2

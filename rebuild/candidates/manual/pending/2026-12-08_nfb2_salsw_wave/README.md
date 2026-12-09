@@ -234,3 +234,19 @@ Corrections: F-NFB31-2 the agents' inherited ownership check was vacuous on its 
 (the agent's corrected text is kept as AGENT_GATES.txt in those two batch records).
 Open: SourceStop pair, 0x00C4D740 self, SetCaps, the virtual slots and vftable 0x012B8C18, the buffer / error unit (about 17 rows, one run),
 the create / release unit, 0x012B8D98, 0x00C4E1B0, scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB32.md`.
+
+## NFB32 (2026-12-09)
+Five runs, 9 rows, all landed: `batches/2026-12-09_landing_nfb32_{stop,gpa,caps,vs1,vs2}` (SourceStop and its caller, ALGetProcAddress, SetCaps,
+SetHeadroom / ProcessStart / ProcessEnd, the virtual EAXSet / EAXGet). Hand-back in `nfb32/` (stage/README.md resume steps; stage/evidence has
+SLOT_MAP.txt and the create-unit SDK compares). Four default-off macros on engine/CSalOpenAL.h, none wrapping a line B wrote.
+Rulings (coordinator): RN-NFB32-1..3 answered at landing (mention-only ownership; slot-position names for ProcessStart / ProcessEnd; two macros
+in run stop). RN-NFB32-4: the 27 unresolved entry-point slots take the SDK's member names if the SDK debug library's CodeView lists them
+(research first; basis one-source:gamecoda-sdk), else offset-named pointers listed as descriptive; the one-macro layout that wraps B's opaque
+lines is the same question as RN-NFB31-2 and waits on B. RN-NFB32-5: the friend-line form (add-only, under the unit's macro) until B says
+which class 0x00C4D9B0 belongs to.
+Findings: F-NFB32-1 retail 0x00C55850 (SDK-identical `CSalOpenAL::EAXErrorToCRESULT`, 70 bytes, no call site) has no manifest row; F-NFB32-2
+g_SalCaps 0x0139C988 is bound under six spellings and interior fields under others; F-NFB32-3 0x012B8D98 is not CSalOpenALReverb.
+Not checked: run gpa relabelled a row with 119 call sites and no caller binding the stand-in spelling was regraded afterwards (the table
+line they bind is unchanged).
+Open: the create / release / vftable unit (about 23 rows; waits on B for the layout), the buffer / error unit (about 17 rows, one run),
+0x012B8D98 / 0x00C56E40 / 0x00C56D60, 0x00C4E1B0, scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB33.md`.
