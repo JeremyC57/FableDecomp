@@ -2372,3 +2372,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF76to2 run to2 (naming queue: CPersistTraitsSLONG TransferOut binders)	naming	done	landing batches/2026-12-09_landing_def76_to2
 2026-12-09	A	DEF76to3 run to3 (naming queue: CPersistTraitsSLONG TransferOut binders)	naming	done	landing batches/2026-12-09_landing_def76_to3
 2026-12-09	A	NFB34d run ip (0x00C72AF0 off the stand-in GetProcAddress binder)	naming	done	landing batches/2026-12-09_landing_nfb34_ip
+2026-12-09	A	DEF76to4 run to4 (naming queue: CPersistTraitsSLONG TransferOut binders, part 4)	naming	done	landing batches/2026-12-09_landing_def76_to4
