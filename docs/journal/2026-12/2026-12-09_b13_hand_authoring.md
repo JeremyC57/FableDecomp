@@ -67,3 +67,10 @@ every touched header (or a seeded 40-row sample for the huge ones), and pick-any
 - **Count after the ruling.** 49,401 of 49,568 original catalog functions are landed as genuine C++, which leaves **167**:
   - 163 not landed, matching the 163 `original` rows in UNMATCHED_ROWS;
   - 4 `baked_address` rows. 0x009F5DE9 was the fifth; it now counts through its genuine parent.
+
+## Headline switched to all known functions (owner)
+The owner pointed out that the original catalog is outdated and asked to report against all known functions.
+- The README snapshot and COVERAGE.md headline now use 58,441 / 58,640 (99.66%), which leaves **199**:
+  - 195 not landed (163 catalog rows, 32 gap-scan / boundary rows);
+  - 4 `baked_address` rows.
+- The original-catalog figure (167 left) stays as a secondary line.

@@ -197,6 +197,17 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   `rebuild/candidates/manual/batches/2026-12-03_rename_pkchandlebasedmemorypool/`. Next on this class: the 21 pool-range addresses still
   split on older local stand-ins (`CHandleBasedMemoryPool_Methods`, `CStackOwner_00c287e0`, ...; queue line 1710), then land 0x00C298D0.
 
+## Owner ruling, 2026-12-09: the headline count is all known functions
+- **Ruling.** Progress is reported against all 58,640 known function starts, not the 49,568-row original analysis catalog. The
+  catalog is a historical snapshot; the known count adds the gap-scan, boundary and partition functions found since.
+- **Current figure.** 58,441 of 58,640 landed as genuine C++ (99.66%), which leaves **199**:
+  - 163 catalog rows and 32 gap-scan / boundary rows are not landed (the 195 rows of UNMATCHED_ROWS);
+  - 4 rows are landed, but as `baked_address`.
+- **Where it shows.** The README snapshot, its summary sentence and the COVERAGE.md headline row use this figure
+  (`tools/update_readme_progress.py`, `tools/write_decomp_dashboard.py`). The original-catalog row stays as a secondary line.
+- **Still missing from the known count.** At least 35 small helpers that are in no manifest (gaps after 0x00564D50 and 0x00A46530;
+  `pending/2026-12-04_interior_rows/README.md`).
+
 ## Owner ruling, 2026-12-09: interior rows (grade `interior_of_parent`)
 - **Change.** The 33 rows inside landed parents, plus the two former stand-in catch tails (0x009F5DE9, 0x00A446F4), now count once,
   through their parent, while the parent is genuine.
