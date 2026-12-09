@@ -1,0 +1,10 @@
+      2   00c3e4b0 RELOCATION_MATCH _global::??1CSalVoice@@UAE@XZ
+      2   00c3f450 MATCH CSalBaseVoice::?IsCreated@CSalVoice@@UBE_NXZ
+      2   00c596a0 RELOCATION_MATCH CVtable_012b8f78::??0CSalVoice@@QAE@XZ
+      2   00c596c0 RELOCATION_MATCH CVtable_012b8f78::??_GCSalVoice@@UAEPAXI@Z
+      2 00c3e4b0   RELOCATION_MATCH PASS   TailJmp__CVtable_012B8778_00c3e4b0
+      2 00c3f450   MATCH            PASS   IsCreated
+      2 00c3f450   WARN STANDIN_LEAF ?IsCreated@CSalVoice@@UBE_NXZ (catalog CSalBaseVoice::IsCreated; names another function)
+      2 00c596a0   RELOCATION_MATCH PASS   C3DAnimationUtil
+      2 00c596a0   WARN STANDIN_LEAF ??0CSalVoice@@QAE@XZ (catalog C3DAnimationUtil::C3DAnimationUtil; names another function)
+      2 00c596c0   RELOCATION_MATCH PASS   vfunc_0

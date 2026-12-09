@@ -1,0 +1,9 @@
+# leaf ??3CCodaObjectBase@@SAXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CListenerState@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCListenerState@@UAEPAXI@Z
+EQ	EQ	00c3d090	b	pickany	35	35	n	n	?SetError@CAudioSystem@@QAEXJ@Z
+EQ_AMBIG	EQ	00c3dde0	c	strong	291	291	n	n	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+EQ_AMBIG	NEQ	01215040	c	strong	291	11	n	n	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L427
+EQ	EQ	0121504b	a2	static	10	-	n	n	__ehhandler$?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c33100	ACCEPT	_Forward	??3CCodaObjectBase@@SAXPAX@Z	thin row of the 0x00C3DDE0 TU (#include), which emits the out-of-line copy of the inline CCodaObjectBase::operator delete; SDK ApiGlobal.obj COMDAT of the same 5 bytes; flags gain /EHsc; RELOCATION_MATCH PASS non-strict and strict

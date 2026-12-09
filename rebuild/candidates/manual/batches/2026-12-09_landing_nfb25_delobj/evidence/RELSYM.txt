@@ -1,0 +1,3 @@
+00c33100 UNDEF not in PDB sets / bindings: ??_GCListenerState@@UAEPAXI@Z
+00c33100 UNDEF not in PDB sets / bindings: ?g_lastError_0143bb48@@3JA
+relsym: 1 objects, 2 problems, 0 vftables unbound at the retail address

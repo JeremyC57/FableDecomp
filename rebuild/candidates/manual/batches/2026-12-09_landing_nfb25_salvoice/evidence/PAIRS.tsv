@@ -1,0 +1,6 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c3e4b0	1	DISP32	??1CCodaObject@@UAE@XZ	00c4cf40	other_witness	self	func	split_unknown	??1CCodaObject@@UAE@XZ	leaf	-
+00c596a0	4	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	other_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c596a0	10	dir32	??_7CSalVoice@@6B@	012b8f78	same_witness	self	vftable	agree_descriptive	??_7CSalVoice@@6B@	leaf	-
+00c596c0	4	DISP32	??1CSalVoice@@UAE@XZ	00c3e4b0	same_witness	self	func	agree_descriptive	??1CSalVoice@@UAE@XZ	leaf	-
+00c596c0	17	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-

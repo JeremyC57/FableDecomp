@@ -1,0 +1,25 @@
+00c596a0 ??0CSalVoice@@QAE@XZ SalBaseVoice.obj sdk_len 18 retail_len 18 insns 7/7 structural_diffs 0 layout_only_diffs 0 relocs 2
+00c3e4b0 ??1CSalVoice@@UAE@XZ SalBaseVoice.obj sdk_len 5 retail_len 5 insns 1/1 structural_diffs 0 layout_only_diffs 0 relocs 1
+00c596c0 ??_GCSalVoice@@UAEPAXI@Z SalBaseVoice.obj sdk_len 30 retail_len 30 insns 11/11 structural_diffs 0 layout_only_diffs 0 relocs 2
+## SalBaseVoice.obj ??0CSalVoice@@QAE@XZ 18
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 call 8                             ??0CCodaObject@@QAE@XZ
+  0008 mov dword ptr [esi], 0             ??_7CSalVoice@@6B@
+  000e mov eax, esi                       
+  0010 pop esi                            
+  0011 ret                                
+## SalBaseVoice.obj ??1CSalVoice@@UAE@XZ 5
+  0000 jmp 5                              ??1CCodaObject@@UAE@XZ
+## SalBaseVoice.obj ??_GCSalVoice@@UAEPAXI@Z 30
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 call 8                             ??1CCodaObject@@UAE@XZ
+  0008 test byte ptr [esp + 8], 1         
+  000d je 0x18                            
+  000f push esi                           
+  0010 call 0x15                          _CodaFree
+  0015 add esp, 4                         
+  0018 mov eax, esi                       
+  001a pop esi                            
+  001b ret 4                              

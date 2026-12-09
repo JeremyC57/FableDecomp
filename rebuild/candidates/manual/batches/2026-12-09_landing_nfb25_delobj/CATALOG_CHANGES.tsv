@@ -1,0 +1,2 @@
+address	CompilerFlags	Compiler	Module	note
+00c33100	/O2 /Oy /W3 /EHsc	(unchanged)	(unchanged)	thin row of the 0x00C3DDE0 TU, whose entry is '/O2 /Oy /W3 /EHsc'; was no CompilerFlags. Without /EHsc that TU has no unwind funclet and emits no out-of-line operator delete

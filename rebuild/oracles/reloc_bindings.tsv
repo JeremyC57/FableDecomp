@@ -42201,3 +42201,5 @@ _$E5	0122ae50	01224c00
 ??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@@Z	00743990	00743d10
 ??$_M_range_insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABUforward_iterator_tag@1@@Z	009b3630	009d8710
 ??1MicroThreadDetails@MicroThread@@UAE@XZ	009d88d0	009d88b0
+??_7CSalVoice@@6B@	012b8f78	00c596a0
+??1CSalVoice@@UAE@XZ	00c3e4b0	00c596c0

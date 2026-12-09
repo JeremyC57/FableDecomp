@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??_7CSalVoice@@6B@	012b8f78	00c596a0	the vftable ??0CSalVoice stores (17 slots; emitted by the row TU: slot 0 ??_ECSalVoice, __purecall in 1-3 and 7-16, IsSoftware / Is3D / IsCreated in 4-6, all equal to retail)
+add	??1CSalVoice@@UAE@XZ	00c3e4b0	00c596c0	the call in ??_GCSalVoice

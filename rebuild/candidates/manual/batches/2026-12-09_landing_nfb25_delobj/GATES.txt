@@ -1,0 +1,19 @@
+FAIL pk_all --leaf: 2 finding(s)
+      00c33100: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	00c3dde0	c	strong	291	291	n	n	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+      00c33100: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	01215040	c	strong	291	11	n	n	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+
+DONE
+NOTE re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb25a/lc_w/REPORT_post.md
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb25a/lc_salvoice/REPORT_pre.md
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb25a/lc_delobj/REPORT_pre.md
+OK   lander: 4 landed, 0 held; multi-target lines 21 -> 21
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+OK   tracker against base.json: exactly the 5 expected moves; agree_pdb 34328, agree_std 5634
+OK   pk_all --leaf on all 4 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 4 rows): rows with a missing pair 0 of 4; control 2 of 2 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb25a/lc_salvoice/REPORT_post.md
+FAIL pk_all --leaf: 2 finding(s)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb25a/lc_w/REPORT_post.md

@@ -1,0 +1,6 @@
+# pk_all of the HEAD object of row 0x00C3DDE0 (the emitter; its funclet row is 0x01215040), leaf ?CreateListenerState@CAudioSystem@@...: status, address, symbol
+## against wt_BEH69 (HEAD tables):
+NOADDR - ??3CCodaObjectBase@@SAXPAX@Z   (and NOADDR ??2CCodaObjectBase@@SAPAXI@Z, ??0CListenerState, ??_GCListenerState; EQ 00c3d090 ?SetError@CAudioSystem@@QAEXJ@Z)
+## against the after sandbox of run delobj (self_symbols line only, no reloc_bindings line):
+EQ 00c33100 ??3CCodaObjectBase@@SAXPAX@Z   (the others unchanged)
+# so the self_symbols line alone binds the funclets' callee; no table line is needed (F-NFB24-10 asked for one)

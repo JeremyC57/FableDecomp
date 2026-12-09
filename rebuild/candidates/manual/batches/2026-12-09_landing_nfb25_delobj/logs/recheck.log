@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c33100   RELOCATION_MATCH PASS   operator delete
+
+WINS: 1
+  00c33100 RELOCATION_MATCH CCodaObjectBase::??3CCodaObjectBase@@SAXPAX@Z

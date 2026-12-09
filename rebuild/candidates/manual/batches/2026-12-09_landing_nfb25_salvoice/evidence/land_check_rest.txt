@@ -1,0 +1,10 @@
+NOTE 00c596a0 T3 nf370 (released by this run: --release-t3)
+NOTE 00c596a0 named by this agent's own claim (NFB25 naming (SalSw ctor unit: 0x00C596A...)
+NOTE 00c3e4b0 named by this agent's own claim (NFB25 naming (SalSw ctor unit: 0x00C596A...)
+NOTE 00c596c0 named by this agent's own claim (NFB25 naming (SalSw ctor unit: 0x00C596A...)
+NOTE 00c3f450 named by this agent's own claim (NFB25 naming (SalSw ctor unit: 0x00C596A...)
+OK   holds(rows): no T3 line, live lock or open claim names any of the 4 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (4)
+OK   stale: orig/ equals HEAD (8 files); head/payload.json equals a fresh payload for all 4 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 4 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)

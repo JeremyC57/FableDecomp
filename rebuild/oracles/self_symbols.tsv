@@ -23853,7 +23853,7 @@ address	symbol	status	leaf_given
 00c3f3d0	??1CVtable_012B5C10@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012B5C10@@UAE@XZ
 00c3f430	?IsSoftware@CSalVoice@@UBE_NXZ	MATCH	?IsSoftware@CSalVoice@@UBE_NXZ
 00c3f440	?Is3D@CSalVoice@@UBE_NXZ	MATCH	?Is3D@CSalVoice@@UBE_NXZ
-00c3f450	?IsCreated@CSalBaseVoice@@UBE_NXZ	MATCH	?IsCreated@CSalBaseVoice@@UBE_NXZ
+00c3f450	?IsCreated@CSalVoice@@UBE_NXZ	MATCH	?IsCreated@CSalVoice@@UBE_NXZ
 00c3f490	??1CVtable_012b5c60@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012b5c60
 00c3f500	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ	MATCH	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ
 00c3f510	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ	RELOCATION_MATCH	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ
@@ -24186,7 +24186,7 @@ address	symbol	status	leaf_given
 00c592f0	?UpdateEnvelope@CLimiter@@QAEXXZ	RELOCATION_MATCH	?UpdateEnvelope@CLimiter@@
 00c59570	??0CLimiter@@QAE@XZ	RELOCATION_MATCH	??0CLimiter@@
 00c595a0	??_GCVtable_012b8f64@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00c596a0	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
+00c596a0	??0CSalVoice@@QAE@XZ	RELOCATION_MATCH	??0CSalVoice@@QAE@XZ
 00c59880	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z	MATCH	?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z
 00c59890	?UpdateVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	RELOCATION_MATCH	?UpdateVibrato@CCodaVoice@@
 00c59960	?ComputePanGains@@YAXMPAM0@Z	RELOCATION_MATCH	?ComputePanGains@@
@@ -29808,3 +29808,6 @@ address	symbol	status	leaf_given
 00c3dde0	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	RELOCATION_MATCH	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
 00c4cf20	??0CCodaObject@@QAE@XZ	RELOCATION_MATCH	??0CCodaObject@@QAE@XZ
 00c59ba0	??0CCodaVoice@@QAE@XZ	RELOCATION_MATCH	??0CCodaVoice@@QAE@XZ
+00c3e4b0	??1CSalVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalVoice@@UAE@XZ
+00c596c0	??_GCSalVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalVoice@@UAEPAXI@Z
+00c33100	??3CCodaObjectBase@@SAXPAX@Z	RELOCATION_MATCH	??3CCodaObjectBase@@SAXPAX@Z

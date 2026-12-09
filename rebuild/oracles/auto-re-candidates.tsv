@@ -7956,7 +7956,7 @@ address	name	length	bytes
 00c56e40	CVtable_012b8d98::vfunc_0	30	568bf1e818fffffff644240801740956e81b55feff83c4048bc65ec20400
 00c572d0	CVtable_012b8dd0::vfunc_0	30	568bf1e888fbfffff644240801740956e88b50feff83c4048bc65ec20400
 00c573c0	CVtable_012b8df8::vfunc_0	30	568bf1e848fffffff644240801740956e89b4ffeff83c4048bc65ec20400
-00c596c0	CVtable_012b8f78::vfunc_0	30	568bf1e8e84dfefff644240801740956e89b2cfeff83c4048bc65ec20400
+00c596c0	CSalVoice::`scalar deleting destructor'	30	568bf1e8e84dfefff644240801740956e89b2cfeff83c4048bc65ec20400
 00c5ec80	CVtable_012b9148::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e827fdf9ff83c4048bc65ec20400
 00c60a00	CEAXBufferList::`scalar deleting destructor'	30	568bf1e818000000f644240801740956e85bb9fdff83c4048bc65ec20400
 00c60ad0	CEAXListener::`scalar deleting destructor'	30	568bf1e858fefffff644240801740956e88bb8fdff83c4048bc65ec20400
@@ -10884,14 +10884,14 @@ address	name	length	bytes
 00c168a0	_global::TailJmp_GetNextRegionOnRouteTo_00c168a0	5	e93bffffff
 00c27540	_global::TailJmp__Cons_val_std__allocator_std__pair_EHero_00c27540	5	e99bfcffff
 00c2da10	CGameScriptThing::GetPThingUniqueID	5	e92bd00000
-00c33100	_global::TailJmp_InformOfEvent_00c33100	5	e96b920000
+00c33100	CCodaObjectBase::operator delete	5	e96b920000
 00c33110	_global::TailJmp_InformOfEvent_00c33110	5	e95b920000
 00c36480	NTCScriptedControl::CActionSummonerLightningAttackTarget::OnActivate	5	e90bffffff
 00c3a9d0	std::_Dest_val<std::allocator<NScript::CQ_BountyHuntScript::TeleportData>,NScript::CQ_BountyHuntScript::TeleportData>	5	e99b080100
 00c3aa30	CLiOnHeAdSegmentReader::GetCount	5	e9fbff0000
 00c3cf30	CircularQueue::~CircularQueue	5	e91b760000
 00c3d0d0	_global::TailJmp__CAIStateGroup_CreatureUseCoverBase_00c3d0d0	5	e96bfeffff
-00c3e4b0	_global::TailJmp__CVtable_012B8778_00c3e4b0	5	e98bea0000
+00c3e4b0	CSalVoice::~CSalVoice	5	e98bea0000
 00c3f680	_global::TailJmp__CParticleSet_00c3f030_00c3f680	5	e9abf9ffff
 00c3f7f0	_global::TailJmp__CParticleSet_00c3f030_00c3f7f0	5	e93bf8ffff
 00c466b0	_global::TailJmp_operator___00c466b0	5	e90b070000
@@ -16244,7 +16244,7 @@ address	name	length	bytes
 00c3e370	sub_00c3e370	3	33c0c3
 00c3f430	CSalVoice::IsSoftware	3	32c0c3
 00c3f440	CSalVoice::Is3D	3	32c0c3
-00c3f450	CSalBaseVoice::IsCreated	3	32c0c3
+00c3f450	CSalVoice::IsCreated	3	32c0c3
 00c3f500	CSalSwBaseVoice::IsSoftware	3	b001c3
 00c3f550	CSalSwBaseVoice::GetPlatformObjectSize	6	b801000000c3
 00c3f560	CSalSwBaseVoice::GetPlatformBufferLoopStart	3	33c0c3
@@ -19115,7 +19115,7 @@ address	name	length	bytes
 00c56810	C3DAnimationUtil_Derived_012b8d48::C3DAnimationUtil_Derived_012b8d48	18	568bf1e8e8bd0100c706488d2b018bc65ec3
 00c56d30	CVtable_012b8d98::CVtable_012b8d98	18	568bf1e8b8050000c706988d2b018bc65ec3
 00c573e0	CVtable_012b8e20::CVtable_012b8e20	18	568bf1e898030000c706208e2b018bc65ec3
-00c596a0	C3DAnimationUtil::C3DAnimationUtil	18	568bf1e87838ffffc706788f2b018bc65ec3
+00c596a0	CSalVoice::CSalVoice	18	568bf1e87838ffffc706788f2b018bc65ec3
 00c69660	CDspGain::CDspGain	18	568bf1e8b8ad0000c70678952b018bc65ec3
 00c69720	CReverbDelay::CReverbDelay	18	568bf1e8f8ac0000c7067c952b018bc65ec3
 00c697a0	CReverbPreDelay::CReverbPreDelay	18	568bf1e878ac0000c70680952b018bc65ec3

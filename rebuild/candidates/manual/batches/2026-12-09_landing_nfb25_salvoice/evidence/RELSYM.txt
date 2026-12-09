@@ -1,0 +1,7 @@
+00c596a0 UNDEF not in PDB sets / bindings: ?Is3D@CSalVoice@@UBE_NXZ
+00c596a0 UNDEF not in PDB sets / bindings: ?IsSoftware@CSalVoice@@UBE_NXZ
+00c3e4b0 UNDEF not in PDB sets / bindings: ?Is3D@CSalVoice@@UBE_NXZ
+00c3e4b0 UNDEF not in PDB sets / bindings: ?IsSoftware@CSalVoice@@UBE_NXZ
+00c596c0 UNDEF not in PDB sets / bindings: ?Is3D@CSalVoice@@UBE_NXZ
+00c596c0 UNDEF not in PDB sets / bindings: ?IsSoftware@CSalVoice@@UBE_NXZ
+relsym: 4 objects, 6 problems, 0 vftables unbound at the retail address

@@ -1,0 +1,2 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c33100	1	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-

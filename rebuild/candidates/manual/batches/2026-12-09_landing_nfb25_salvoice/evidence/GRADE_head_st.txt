@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c596a0   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00c596a0   HEADER_POLICY    -      C3DAnimationUtil
+00c3e4b0   WARN RELOC_NAME: _ForwardTarget_00c4cf40 -> 00c4cf40 labelled 'CCodaObject::~CCodaObject'
+00c3e4b0   RELOCATION_MATCH PASS   TailJmp__CVtable_012B8778_00c3e4b0
+00c596c0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c596c0   HEADER_POLICY    -      vfunc_0
+00c3f450   MATCH            PASS   IsCreated
+
+WINS: 2
+  00c3e4b0 RELOCATION_MATCH _global::_Forward
+  00c3f450 MATCH CSalBaseVoice::?IsCreated@CSalBaseVoice@@UBE_NXZ
+EXIT 0

@@ -1,0 +1,5 @@
+00c33100 ??3CCodaObjectBase@@SAXPAX@Z ApiGlobal.obj sdk_len 5 retail_len 5 insns 1/1 structural_diffs 0 layout_only_diffs 0 relocs 1
+00c33110 ??_VCCodaObjectBase@@SAXPAX@Z ApiGlobal.obj sdk_len 5 retail_len 5 insns 1/1 structural_diffs 0 layout_only_diffs 0 relocs 1
+00c330f0 ??2CCodaObjectBase@@SAPAXI@Z CodaContext.obj sdk_len 5 retail_len 5 insns 1/1 structural_diffs 0 layout_only_diffs 0 relocs 1
+## ApiGlobal.obj ??3CCodaObjectBase@@SAXPAX@Z 5
+  0000 jmp 5                              _CodaFree

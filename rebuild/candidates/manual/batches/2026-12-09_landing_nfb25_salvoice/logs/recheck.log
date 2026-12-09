@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00c3e4b0   RELOCATION_MATCH PASS   ~CSalVoice
+00c3f450   MATCH            PASS   IsCreated
+00c596a0   RELOCATION_MATCH PASS   CSalVoice
+00c596c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00c3e4b0 RELOCATION_MATCH CSalVoice::??1CSalVoice@@UAE@XZ
+  00c3f450 MATCH CSalVoice::?IsCreated@CSalVoice@@UBE_NXZ
+  00c596a0 RELOCATION_MATCH CSalVoice::??0CSalVoice@@QAE@XZ
+  00c596c0 RELOCATION_MATCH CSalVoice::??_GCSalVoice@@UAEPAXI@Z

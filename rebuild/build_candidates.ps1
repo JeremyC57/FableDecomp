@@ -56050,9 +56050,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c596c0'
-        Module = 'CVtable_012b8f78'
+        Module = 'CSalVoice'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c596c0.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c596c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c596c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -76563,9 +76564,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c33100'
-        Module = '_global'
+        Module = 'CCodaObjectBase'
         Source = '00/c3/CTCHeroStats_InformOfEvent_00c33100.cpp'
         TestSource = '00/c3/CTCHeroStats_InformOfEvent_00c33100_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c33100'
     }
     [pscustomobject]@{
@@ -76612,9 +76614,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3e4b0'
-        Module = '_global'
+        Module = 'CSalVoice'
         Source = '00/c3/CTCWeapon_FrameUpdate_00c3e4b0.cpp'
         TestSource = '00/c3/CTCWeapon_FrameUpdate_00c3e4b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3e4b0'
     }
     [pscustomobject]@{
@@ -107259,7 +107262,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f450'
-        Module = 'CSalBaseVoice'
+        Module = 'CSalVoice'
         Source = '00/c3/gapscan_sub00c3f450_00c3f450.cpp'
         TestSource = '00/c3/gapscan_sub00c3f450_00c3f450_test.cpp'
         PassPattern = 'PASS_00c3f450'
@@ -134007,9 +134010,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c596a0'
-        Module = 'CVtable_012b8f78'
+        Module = 'CSalVoice'
         Source = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c596a0.cpp'
         TestSource = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c596a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c596a0_TEST PASS'
     }
     [pscustomobject]@{

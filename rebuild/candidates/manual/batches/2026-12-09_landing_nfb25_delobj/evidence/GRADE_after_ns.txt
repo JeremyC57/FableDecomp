@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c33100   RELOCATION_MATCH PASS   TailJmp_InformOfEvent_00c33100
+
+WINS: 1
+  00c33100 RELOCATION_MATCH _global::??3CCodaObjectBase@@SAXPAX@Z
+EXIT 0

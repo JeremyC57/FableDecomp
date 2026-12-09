@@ -1,0 +1,2 @@
+      2   00c33100 RELOCATION_MATCH _global::??3CCodaObjectBase@@SAXPAX@Z
+      2 00c33100   RELOCATION_MATCH PASS   TailJmp_InformOfEvent_00c33100
