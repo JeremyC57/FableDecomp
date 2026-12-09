@@ -2240,3 +2240,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB11 runs tree6140 fillnav def58it (+ nfb9b) (PRIORITY nfb11 / def61 / nfb9b: A naming leftovers)	naming	released	agent finished earlier (stale claim closed 2026-12-09; B asked for the header claim)
 2026-12-09	A	NFB12 naming (PRIORITY nfb12: B leftovers acctB_b12b13 lines 3-4 + NFB11 open items; then def61, nfb9b)	naming	released	agent finished earlier (stale claim closed 2026-12-09; B asked for the header claim)
 2026-12-09	A	BEH70 naming (PRIORITY beh70: hair enum, list binders, rest of beh69; brief BRIEF_BEH70.md)	naming	released	agent finished earlier (stale claim closed 2026-12-09; B asked for the header claim)
+2026-12-09	A	NFB25a runs salvoice delobj (0x00C596A0 0x00C3E4B0 0x00C596C0 0x00C3F450 CSalVoice ctor / dtor / IsCreated; 0x00C33100 CCodaObjectBase operator delete)	naming	done	landing batches/2026-12-09_landing_nfb25_{salvoice,delobj}
