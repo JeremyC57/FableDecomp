@@ -1,0 +1,62 @@
+# ppid: the 47 landed sources / tests that (transitively) include libpk/CSoundEventManager.h, clang -E -P against the worktree include tree v a symlink copy with the overlay headers swapped in; positive control = the run rows
+# macro grep: 0 landed files define FABLE_RETAIL_CSOUNDEVENTMANAGER_SETHEADROOMBITS
+same rebuild/src/compiled/00/c0/CSoundEventManager_scalardeletingdestructor_00c09810.cpp
+same rebuild/src/compiled/00/c0/CSoundSystem_CSoundSystem_00c09380.cpp
+same rebuild/src/compiled/00/c1/CAudioResources_UpdateSourcePositions_00c1c460.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_CheckExisting_00c11230.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_EnableHRTFHemisphereMirroring_00c10a90.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_GetFaderOutput_00c11700.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_SetEventPosition_00c11520.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_SetOutputConfig_00c10d40.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField10_00c12460.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField18_00c120a0.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_StopEventsWithField24_00c12520.cpp
+same rebuild/src/compiled/00/c1/CSoundEventManager_UpdatePlaybacks_00c11f50.cpp
+same rebuild/src/compiled/00/c1/global_BuildViewMatrix_00c1bf00.cpp
+same rebuild/src/compiled/00/c1/global_TransformHelperPoint_00c1c3f0.cpp
+same rebuild/src/compiled/00/c1/global_TransformPointThroughMirroredFrame_00c1c330.cpp
+same rebuild/src/compiled/00/c2/CBase_CBase_00c26550.cpp
+same rebuild/src/compiled/00/c2/CNavigationTask012b3fdc_CNavigationTask012b3fdc_00c266e0.cpp
+same rebuild/src/compiled/00/c2/CPhysicalPlayer_UpdateManagerTime_00c271e0.cpp
+same rebuild/src/compiled/00/c2/CPooledResource_Activate_00c26560.cpp
+same rebuild/src/compiled/00/c2/CPooledResource_Deactivate_00c26580.cpp
+same rebuild/src/compiled/00/c2/CPooledResource_GetBlockCount_00c26520.cpp
+same rebuild/src/compiled/00/c2/CPooledResource_GetFirstBlock_00c26500.cpp
+same rebuild/src/compiled/00/c2/CPooledResource_Release_00c265b0.cpp
+same rebuild/src/compiled/00/c2/CStreamBuffer_GetPoolData_00c26260.cpp
+same rebuild/tests/00/c1/CAudioResources_CAudioResources_00c1c700_test.cpp
+same rebuild/tests/00/c1/CAudioResources_SetHeadphones_00c1c620_test.cpp
+same rebuild/tests/00/c1/CAudioResources_UpdateSourcePositions_00c1c460_test.cpp
+same rebuild/tests/00/c1/CAudioResources_Update_00c1c6a0_test.cpp
+same rebuild/tests/00/c1/CSoundEventManager_CheckExisting_00c11230_test.cpp
+same rebuild/tests/00/c1/CSoundEventManager_EnableHRTFHemisphereMirroring_00c10a90_test.cpp
+same rebuild/tests/00/c1/CSoundEventManager_PlayEvent_00c12e50_test.cpp
+same rebuild/tests/00/c1/CSoundEventManager_SetEventPosition_00c11520_test.cpp
+same rebuild/tests/00/c1/CSoundEventManager_SetOutputConfig_00c10d40_test.cpp
+same rebuild/tests/00/c1/global_BuildViewMatrix_00c1bf00_test.cpp
+same rebuild/tests/00/c1/global_TransformHelperPoint_00c1c3f0_test.cpp
+same rebuild/tests/00/c1/global_TransformPointThroughMirroredFrame_00c1c330_test.cpp
+same rebuild/tests/00/c2/CBase_CBase_00c26550_test.cpp
+same rebuild/tests/00/c2/CNavigationTask012b3fdc_CNavigationTask012b3fdc_00c266e0_test.cpp
+same rebuild/tests/00/c2/CPooledResource_Activate_00c26560_test.cpp
+same rebuild/tests/00/c2/CPooledResource_GetBlockCount_00c26520_test.cpp
+same rebuild/tests/00/c2/CPooledResource_GetFirstBlock_00c26500_test.cpp
+same rebuild/tests/00/c2/CPooledResource_Release_00c265b0_test.cpp
+same rebuild/tests/01/21/global_Unwind012114f4_012114f4_test.cpp
+same rebuild/tests/01/21/global_Unwind0121154e_0121154e_test.cpp
+same rebuild/tests/01/21/global_Unwind012117a5_012117a5_test.cpp
+same rebuild/tests/01/21/global_Unwind012117ad_012117ad_test.cpp
+control DIFF 00c10b30.cpp
+control same 00c11d00.cpp
+control same 00c13470.cpp
+control same 01211452.cpp
+control same 0121162e.cpp
+control same 01211639.cpp
+control same 01211647.cpp
+control same 01211652.cpp
+control same 0121165d.cpp
+control same 01211668.cpp
+control same 0121180a.cpp
+control same 01211815.cpp
+control same 01211823.cpp

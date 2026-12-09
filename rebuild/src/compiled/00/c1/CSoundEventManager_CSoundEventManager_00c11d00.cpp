@@ -59,7 +59,7 @@ public:
 };
 
 struct CSoundEventManager {                                 // vtable 0x012B2748
-    virtual void AddToWorld(void* entry);                   // slot 0 (0x00C10B30), libpk/CSoundEventManager.h spelling
+    virtual void SetHeadroomBits(unsigned int bits);  // slot 0 (0x00C10B30), LHA::CEngine slot 0 (R-NFB20-1)
     ~CSoundEventManager();                                  // 0x00C13470, not virtual (R-NFB17-1, run sndsys)
     CSoundSystem*  Owner;                                    // +0x04
     CVec3         Position;                                 // +0x08 (0,0,0)

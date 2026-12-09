@@ -1,0 +1,2 @@
+# retail references to 0x00C10B30: absolute dwords anywhere, and E8/E9 rel32 in executable sections
+.rdata abs dword at 0x12b2748

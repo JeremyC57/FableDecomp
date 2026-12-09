@@ -1,0 +1,9 @@
+# after sandbox (x/after_nfb20, rows at landed paths + after tables): pk_all on the after objects
+## 00c10b30
+# leaf ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1764
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+## 01211452
+# leaf ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1765
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetHeadroomBits@CSoundEventManager@@UAEXI@Z

@@ -44060,7 +44060,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c10a30	CPKVoiceParams	CPKVoiceParams	__thiscall	undefined	1	CScriptModuleBase *	0	yes	accepted									
 00c10a90	SetMode_00c10a90	_unattributed	__thiscall	void	1	CSimplePointBase *	1	yes	accepted									
 00c10b00	SetMember888	CUnprovenPKInterface_012B2748	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
-00c10b30	Add_00c10b30	_unattributed	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
+00c10b30	SetHeadroomBits	CSoundEventManager	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
 00c10ba0	GetSelected_00c10ba0	_unattributed	__thiscall	void	2	CEditControlCentre *,bool	1	yes	accepted									
 00c10c10	Find_00c10c10	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c10c80	sub_00c10c80	_global	unknown	undefined	0		0			discovered	gapscan							

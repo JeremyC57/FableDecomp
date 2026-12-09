@@ -1,0 +1,17 @@
+# land_check post pk checks simulated on run nfb20's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00c10b30 leaf-line OK
+00c10b30 note gained NOADDR reach n $L1764
+00c10b30 R524-1 (ehhandler rename-only, EHHANDLER.txt) NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+01211452 leaf-line BAD: # leaf ?Add@CEditControlCentre_00c10b30@@QAEXPAX@Z  source_a=yes  
+00c13470 leaf-line OK
+0121180a leaf-line OK
+01211815 leaf-line OK
+01211823 leaf-line OK
+00c11d00 leaf-line OK
+0121162e leaf-line OK
+01211639 leaf-line OK
+01211647 leaf-line OK
+01211652 leaf-line OK
+0121165d leaf-line OK
+01211668 leaf-line OK
+holds: 0

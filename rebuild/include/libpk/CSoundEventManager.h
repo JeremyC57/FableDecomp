@@ -41,7 +41,13 @@ class CSoundEvent;
 // First15native virtual entries012B2748..012B2780; later unused entries omitted.
 // Slots +08 and +24 match the LHA::CEngine interface in both original PDBs.
 struct CSoundEventManager {
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_SETHEADROOMBITS
+ // R-NFB20-1 opt-in (run nfb20, row 0x00C10B30): slot 0 is LHA::CEngine::SetHeadroomBits(unsigned int), vftable offset 0 in Ego_r
+ // TPI 0x62cc0 and FableWin TPI 0x70bec; retail CSoundManagerLH::SetHeadroomBits 0x00A3E330 reaches it through CSystem::GetEngine.
+ virtual void SetHeadroomBits(unsigned int);                          // 0x00C10B30
+#else
  virtual void AddToWorld(void*);
+#endif
  virtual void SetMember888(long);
  virtual void EnableHRTFHemisphereMirroring(bool);
  virtual void SetMember7cc(long);

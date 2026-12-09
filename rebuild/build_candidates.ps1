@@ -187035,7 +187035,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10b30'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_Add00c10b30_00c10b30.cpp'
         TestSource = '00/c1/unattributed_Add00c10b30_00c10b30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

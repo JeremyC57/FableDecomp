@@ -1,0 +1,17 @@
+0121180a UNDEF not in PDB sets / bindings: ?AddToWorld@CSoundEventManager@@UAEXPAX@Z
+01211815 UNDEF not in PDB sets / bindings: ?AddToWorld@CSoundEventManager@@UAEXPAX@Z
+01211823 UNDEF not in PDB sets / bindings: ?AddToWorld@CSoundEventManager@@UAEXPAX@Z
+00c11d00 UNDEF not in PDB sets / bindings: ??1CFader@@QAE@XZ
+0121162e UNDEF not in PDB sets / bindings: ??1CFader@@QAE@XZ
+0121162e UNDEF not in PDB sets / bindings: ?AddToWorld@CSoundEventManager@@UAEXPAX@Z
+01211639 UNDEF not in PDB sets / bindings: ??1CFader@@QAE@XZ
+01211639 UNDEF not in PDB sets / bindings: ?AddToWorld@CSoundEventManager@@UAEXPAX@Z
+01211647 UNDEF not in PDB sets / bindings: ??1CFader@@QAE@XZ
+01211647 UNDEF not in PDB sets / bindings: ?AddToWorld@CSoundEventManager@@UAEXPAX@Z
+01211652 UNDEF not in PDB sets / bindings: ??1CFader@@QAE@XZ
+01211652 UNDEF not in PDB sets / bindings: ?AddToWorld@CSoundEventManager@@UAEXPAX@Z
+0121165d UNDEF not in PDB sets / bindings: ??1CFader@@QAE@XZ
+0121165d UNDEF not in PDB sets / bindings: ?AddToWorld@CSoundEventManager@@UAEXPAX@Z
+01211668 UNDEF not in PDB sets / bindings: ??1CFader@@QAE@XZ
+01211668 UNDEF not in PDB sets / bindings: ?AddToWorld@CSoundEventManager@@UAEXPAX@Z
+relsym: 13 objects, 16 problems, 0 vftables unbound at the retail address

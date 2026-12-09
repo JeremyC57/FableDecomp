@@ -22653,7 +22653,7 @@ address	symbol	status	leaf_given
 00c108e0	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	RELOCATION_MATCH	??0CCardPositionsDef@
 00c10940	??1CCardPositionsDef_00c10940@@UAE@XZ	RELOCATION_MATCH	??1CCardPositionsDef@
 00c10a90	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z	RELOCATION_MATCH	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z
-00c10b30	?Add@CEditControlCentre_00c10b30@@QAEXPAX@Z	RELOCATION_MATCH	Add_00c10b30
+00c10b30	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z	RELOCATION_MATCH	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
 00c10ba0	?GetSelected@CEditControlCentre_00c10ba0@@QAEPAXXZ	RELOCATION_MATCH	GetSelected_00c10ba0
 00c10c10	?Find@CEditControlCentre_00c10c10@@QAEPAXPAX@Z	RELOCATION_MATCH	Find_00c10c10
 00c10c80	?Set@T@@QAEXH@Z	MATCH	sub_00c10c80
@@ -26294,7 +26294,7 @@ address	symbol	status	leaf_given
 01211400	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	RELOCATION_MATCH	Unwind@01211400
 01211420	??1CCardPositionsDef_00c10940@@UAE@XZ	RELOCATION_MATCH	Unwind@01211420
 01211440	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z	RELOCATION_MATCH	Unwind@01211440
-01211452	?Add@CEditControlCentre_00c10b30@@QAEXPAX@Z	RELOCATION_MATCH	Unwind@01211452
+01211452	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z	RELOCATION_MATCH	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
 01211464	?GetSelected@CEditControlCentre_00c10ba0@@QAEPAXXZ	RELOCATION_MATCH	Unwind@01211464
 01211476	?Find@CEditControlCentre_00c10c10@@QAEPAXPAX@Z	RELOCATION_MATCH	Unwind@01211476
 01211488	?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z	RELOCATION_MATCH	Unwind@01211488
