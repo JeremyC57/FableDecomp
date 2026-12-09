@@ -1,6 +1,6 @@
 # Full-decompilation coverage dashboard
 
-Generated: `2026-12-09T10:55:09+00:00`
+Generated: `2026-12-09T11:02:42+00:00`
 
 ## Landed reconstruction (live)
 
@@ -8,8 +8,8 @@ From `rebuild/oracles/auto-re-candidates.tsv` and `rebuild/build_candidates.ps1`
 
 | Measure | Landed | Denominator | Coverage | Meaning |
 |---|---:|---:|---:|---|
-| Original catalog functions landed, genuine C++ | 49,401 | 49,568 | 99.663% | Byte-matching C++ (no hand-written asm bake; `retail_asm` and `toolchain_library` rows included) for the original analysis catalog |
-| All known functions landed, genuine C++ | 58,441 | 58,640 | 99.661% | Adds the gap-scan and boundary functions found later |
+| **All known functions landed, genuine C++** (headline) | 58,441 | 58,640 | 99.661% | The headline figure (owner 2026-12-09): every known function start, i.e. the original catalog plus the gap-scan, boundary and partition functions found later; interior rows count through their parent |
+| Original catalog functions landed, genuine C++ | 49,401 | 49,568 | 99.663% | Byte-matching C++ (no hand-written asm bake; `retail_asm` and `toolchain_library` rows included) for the original analysis catalog (a historical snapshot that misses functions found later; kept for comparison) |
 | Retail function bytes reproduced, genuine C++ | 9,900,961 | 10,120,337 | 97.832% | Landed row lengths over landed + unlanded (unlanded sized to the next function start, capped at 64 KB) |
 | Retail `.text` bytes reproduced, genuine C++ | 9,900,961 | 14,858,408 | 66.635% | Against the whole `.text` section (includes padding and inline data) |
 | Landed rows using retail inline asm (grade `retail_asm`) | 353 | 58,410 | — | Counted as genuine: the original used asm (docs/pipeline/ASM_RULES.md); retail itself ran the asm (owner rule 2026-10-24) |
@@ -33,7 +33,7 @@ Every known function is placed by `docs/pipeline/LIBRARY_MAP.tsv` (its `category
 | Third-party vendor code | 817 | 818 | 99.878% | 184,137 | 99.878% |
 | VC7.1 toolchain (CRT, import thunks) | 443 | 443 | 100.000% | 6,374 | 100.000% |
 
-## Analysis and pipeline snapshot (`rebuild/manifest/status.json`, 2026-11-11)
+## Analysis and pipeline snapshot (`rebuild/manifest/status.json`, 2026-11-10)
 
 Written by `tools/bootstrap_rebuild_tree.py` (the Windows pipeline). The Linux lane does not refresh it, so the compile, parity and match rows below stop at that date; use the live table above for landing progress.
 
@@ -65,7 +65,7 @@ Written by `tools/bootstrap_rebuild_tree.py` (the Windows pipeline). The Linux l
 
 ## Interpretation
 
-The reverse-engineering database is near complete. Landed byte-matching C++ covers 99.663% of the original catalog by function count but 97.832% by function bytes: the functions left are the large ones. Auto-RE output is deliberately not counted as reconstructed source until it compiles.
+The reverse-engineering database is near complete. Landed byte-matching C++ covers 99.661% of all known functions by count (199 left) but 97.832% by function bytes: the functions left are the large ones. Auto-RE output is deliberately not counted as reconstructed source until it compiles.
 
 The clean-decompile sweep predates later function discovery, so its denominator is 49,082 while the current catalog contains 49,568 functions. The dashboard does not silently extrapolate the missing 486 measurements.
 
