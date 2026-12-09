@@ -1,0 +1,5 @@
+006e5660 UNDEF not in PDB sets / bindings: ??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Const_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@1@ABJ@Z
+007f1b70 UNDEF not in PDB sets / bindings: ?LookupResource@NFactory007f1b70@@YIPAUCThingBaseDef@1@PBD@Z
+007f1b70 UNDEF not in PDB sets / bindings: ?ResolveDefinition@NFactory007f1b70@@YI_NPAUCThingBaseDef@1@AAPAUCRumbleDef@1@@Z
+007f1b70 UNDEF not in PDB sets / bindings: ?StringInstances@NFactory007f1b70@@3HA
+relsym: 2 objects, 4 problems, 0 vftables unbound at the retail address

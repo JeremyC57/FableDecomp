@@ -1,24 +1,19 @@
-// CRetailTree_longkey_006e5660::Contains(long) -- true when the key is in the tree (find() != end())
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E5660, length 48 bytes.
-// Callees: CRetailTree_longkey::find(const long&) @ 0x006E69E0 (iterator by value through a hidden pointer, key by reference).
-// Shape: the one-word frame holds the returned iterator; the comparison against end() reads the head node at +0 of the
-// tree, which is the object itself here (`mov esi,ecx`); the key is taken by value (its argument slot's address is what find() receives), the iterator is a named local re-read from its frame slot, the head node is read after the call, and the long result is `xor eax,eax ; cmp ; setne al` (an inline operator!= gives `movzx`). The manifest
-// label "CDisplayManager::CopyBackBufferToTexture" is propagated across the three Contains bodies (0x007394C0 at
-// +0x20, 0x0079DD80 at +0x48); the class is named by shape and address.
-struct CRetailTree_longkey_006e5660 {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; long key; };
-    struct iterator {
-        node* current;
-        iterator(node* n) : current(n) { }
-    };
-    node* head;
-    unsigned long size;
-    iterator find(const long& key);                // 0x006E69E0
-    long Contains(long key);
-};
+// CScriptConversationManager::IsConversationActive(long) const -- true when the conversation index is in the Conversations map (find() != end())
+// Leaf: ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E5660, length 48 bytes, `ret 4`.
+// Name (DEF64, PRIORITY nfb21 / D-NFB17-1): Ego_r.pdb + FableWin.pdb ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z; the landed
+//   caller 0x008907D0 (CGameScriptInterface::IsConversationActive, a tail call on the world's conversation manager) already binds that
+//   spelling here. Was the made-up ?Contains@CRetailTree_longkey_006e5660@@QAEJJ@Z (a class named by shape and address).
+// Callees: the STLport const member-template find of map<long, CScriptConversation> @ 0x006E69E0 (iterator through a hidden pointer, key by
+//   reference); FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE, declaration only.
+// Shape: the one-word frame holds the returned iterator; end() reads the header node pointer at +0 of the manager (Conversations is its first
+//   member, `mov esi,ecx`); the key's argument slot is what find receives.
+#define FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_ISCONVERSATIONACTIVE
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE
+#include "engine/CScriptConversationManager.h"
 
-long CRetailTree_longkey_006e5660::Contains(long key)
+bool CScriptConversationManager::IsConversationActive(long conversation) const
 {
-    iterator it = find(key);
-    return it.current != head;
+    std::map<long, CScriptConversation>::const_iterator it = Conversations.find(conversation);
+    return it != Conversations.end();
 }

@@ -26,6 +26,11 @@ public:
     // ?RemoveConversation@CScriptConversationManager@@QAEXJ_N@Z, out of line in retail at 0x006E5990 (the row's tail jump). Declaration only.
     void RemoveConversation(long conversation, bool remove_now);               // 0x006E5990
 #endif
+#ifdef FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_ISCONVERSATIONACTIVE
+    // Per-TU opt-in (DEF64, PRIORITY nfb21; row 0x006E5660 self, caller 0x008907D0): Ego_r.pdb + FableWin.pdb
+    // ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z (`Conversations.find(index) != Conversations.end()`). Declaration only.
+    bool IsConversationActive(long conversation) const;                        // 0x006E5660
+#endif
 private:
     std::map<long, CScriptConversation> Conversations;                         // +0x00
     long NextConversationIndex;                                                // +0x0C

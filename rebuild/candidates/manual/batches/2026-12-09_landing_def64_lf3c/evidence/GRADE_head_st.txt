@@ -1,0 +1,9 @@
+addr       parity           behav  name
+006e5660   LEAF_MISMATCH(?Contains@CRetailTree_longkey_006e5660@@QAEJJ@Z) PASS   Contains
+007f1b70   WARN SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h)
+007f1b70   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+007f1b70   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007f1b70   HEADER_POLICY    -      Create
+
+WINS: 0
+EXIT 0

@@ -2470,3 +2470,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def64_lf3a` (A binder rows 0x004CE4E0 / 0x006C58F0 / 0x00701940 / 0x007F98E0 / 0x00802890). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb22_flipa` (A rows 0x00C5AF50 / 0x00C5B480 onto the SDK statics). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def64_lf3b` (A binder rows 0x00698F50 / 0x00801A50 / 0x005FB8F0 / 0x0052DA20; nf298 T3 line for 0x0052DA20 removed as resolved). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def64_lf3c` (A rows 0x006E5660 respelled to CScriptConversationManager::IsConversationActive, 0x007F1B70 binder port; add-only opt-in on engine/CScriptConversationManager.h). No B row involved.

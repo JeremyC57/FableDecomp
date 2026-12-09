@@ -1,0 +1,6 @@
+006e5660:       1 EQ       4 NOADDR 
+007f1b70:       3 EQ       4 NEQ      30 NOADDR 
+   NEQ	0099ebf0	??0CCharString@NFactory007f1b70@@QAE@PBDH@Z
+   NEQ	0099eae0	??1CCharString@NFactory007f1b70@@QAE@XZ
+   NEQ	007f1ee0	?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z
+   NEQ	00528760	?GetDef@CGameDefinitionManager@NFactory007f1b70@@QAEXABUCCharString@2@AAPAUCThingBaseDef@2@@Z

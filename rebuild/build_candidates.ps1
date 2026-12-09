@@ -199309,7 +199309,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e5660'
-        Module = 'CRetailTree_longkey_006e5660'
+        Module = 'CScriptConversationManager'
         Source = '00/6e/CRetailTreelongkey006e5660_Contains_006e5660.cpp'
         TestSource = '00/6e/CRetailTreelongkey006e5660_Contains_006e5660_test.cpp'
         PassPattern = '006e5660_TEST PASS'

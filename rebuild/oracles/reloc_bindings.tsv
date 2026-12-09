@@ -1975,7 +1975,6 @@ _JR_Helper@8	00687d50	006a40b0
 ??_7CTCTalk@@6B@	0125ffec	006e27e0
 ?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ	0073a6e0	006e3180
 @ResolveSpeaker@4	00a01b50	006e55b0
-?find@CRetailTree_longkey_006e5660@@QAE?AUiterator@1@ABJ@Z	006e69e0	006e5660
 ??1CValue_004ae0e0@@QAE@XZ	004ae0e0	006e6e50
 ?Insert@CRetailTree_006e6f70@@QAEPAUSIterator@N_006e6650@@PAU23@PAUSNode@@1ABUSValue@@1@Z	006e6ea0	006e6f70
 ??_7CScriptGameResourceObjectBase@@6B@	0126008c	006e70a0
@@ -24599,8 +24598,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ??0CCreatureAction_AlertToPlayer@@QAE@PAVCThingAICreature@@@Z	007ecfd0	007ed0a0
 ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z	0099ebf0	007f1b70
 ??1CCharString@NFactory007f1b70@@QAE@XZ	0099eae0	007f1b70
-?Find@?$Tree@W4EQuakeLength@@@NFactory007f1b70@@QAEXAAPAUNode@2@ABW4EQuakeLength@@@Z	007f1ff0	007f1b70
-?Find@?$Tree@W4EQuakeStrength@@@NFactory007f1b70@@QAEXAAPAUNode@2@ABW4EQuakeStrength@@@Z	007f1fa0	007f1b70
 ?GetDef@CGameDefinitionManager@NFactory007f1b70@@QAEXABUCCharString@2@AAPAUCThingBaseDef@2@@Z	00528760	007f1b70
 ?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ	0044c6b0	007f1b70
 ?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z	007f1ee0	007f1b70
@@ -42202,3 +42199,6 @@ _$E5	0122ae50	01224c00
 ??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@1@ABJ@Z	00615870	005fb8f0
 ??$find@W4EEvent@NUISystem@@@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QBE?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@1@ABW4EEvent@NUISystem@@@Z	0052df20	0052da20
 ?insert_unique@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Nonconst_traits@W4EEvent@NUISystem@@@std@@@std@@_N@2@ABW4EEvent@NUISystem@@@Z	0052e230	0052da20
+??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Const_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@1@ABJ@Z	006e69e0	006e5660
+??$find@W4EQuakeLength@@@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@1@ABW4EQuakeLength@@@Z	007f1ff0	007f1b70
+??$find@W4EQuakeStrength@@@?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@1@ABW4EQuakeStrength@@@Z	007f1fa0	007f1b70

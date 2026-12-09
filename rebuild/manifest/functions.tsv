@@ -17544,7 +17544,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006e55b0	GetCurrentSpeaker	CScriptConversation	__thiscall	CThing *	1	CScriptConversation *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6e\CScriptConversation_GetCurrentSpeaker_006e55b0.cpp
 006e55d0	GetCurrentListener	CScriptConversation	unknown	undefined	0		0	yes	accepted									
 006e5600	IsValid	CScriptConversation	__thiscall	bool	1	CScriptConversation *	1	yes	accepted									
-006e5660	Contains	CRetailTree_longkey_006e5660	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted									
+006e5660	IsConversationActive	CScriptConversationManager	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted									
 006e5690	OnCleanup	CScriptConversation	__thiscall	void	2	CScriptConversation *,bool	1	yes	accepted									
 006e5790	AddPersonToConversation	CScriptConversation	unknown	undefined	0		0	yes	accepted									
 006e5800	AddPersonToConversation	CScriptConversationManager	__thiscall	void	3	CScriptConversationManager *,long,CThing *	1	yes	accepted									

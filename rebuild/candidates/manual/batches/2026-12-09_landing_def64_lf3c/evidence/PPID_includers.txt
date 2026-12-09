@@ -1,0 +1,11 @@
+# ppid: the 8 landed sources / tests that (transitively) include engine/CScriptConversationManager.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/4a/CWorld_Init_004a6e30.cpp
+same rebuild/src/compiled/00/6e/CScriptConversationManager_AddLineToConversation_006e5950.cpp
+same rebuild/src/compiled/00/6e/CScriptConversation_FrameUpdate_006e5a00.cpp
+same rebuild/src/compiled/00/89/CGameScriptInterface_AddLineToConversation_00890750.cpp
+same rebuild/src/compiled/00/89/CGameScriptInterface_RemoveConversation_008907c0.cpp
+same rebuild/tests/00/6e/CScriptConversation_FrameUpdate_006e5a00_test.cpp
+same rebuild/tests/00/89/CGameScriptInterface_AddLineToConversation_00890750_test.cpp
+same rebuild/tests/00/89/CGameScriptInterface_RemoveConversation_008907c0_test.cpp
+control DIFF 006e5660.cpp
+control same 007f1b70.cpp

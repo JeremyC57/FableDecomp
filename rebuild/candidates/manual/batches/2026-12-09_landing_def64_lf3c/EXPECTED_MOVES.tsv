@@ -1,0 +1,5 @@
+address	from	to	why
+006e5660	split_fixable	agree_pdb	the self takes the PDB spelling its caller 0x008907D0 already binds (was the made-up CRetailTree_longkey_006e5660::Contains)
+006e69e0	split_unknown	agree_std	its one binder line (0x006E5660, made-up CRetailTree_longkey_006e5660::find) is replaced by the member-template self spelling
+007f1fa0	split_unknown	agree_std	its one binder line (0x007F1B70, stand-in NFactory007f1b70::Tree<EQuakeStrength>::Find) is replaced by the member-template self spelling
+007f1ff0	split_unknown	agree_std	its one binder line (0x007F1B70, stand-in NFactory007f1b70::Tree<EQuakeLength>::Find) is replaced by the member-template self spelling

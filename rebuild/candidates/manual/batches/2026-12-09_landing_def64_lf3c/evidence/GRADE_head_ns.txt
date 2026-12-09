@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006e5660   RELOCATION_MATCH PASS   Contains
+007f1b70   WARN SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h)
+007f1b70   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+007f1b70   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007f1b70   RELOCATION_MATCH PASS   Create
+
+WINS: 2
+  006e5660 RELOCATION_MATCH CRetailTree_longkey_006e5660::Contains
+  007f1b70 RELOCATION_MATCH CTCDRumble::?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z
+EXIT 0

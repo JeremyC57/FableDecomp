@@ -1,0 +1,4 @@
+007f1b70 UNDEF not in PDB sets / bindings: ?LookupResource@NFactory007f1b70@@YIPAUCThingBaseDef@1@PBD@Z
+007f1b70 UNDEF not in PDB sets / bindings: ?ResolveDefinition@NFactory007f1b70@@YI_NPAUCThingBaseDef@1@AAPAUCRumbleDef@1@@Z
+007f1b70 UNDEF not in PDB sets / bindings: ?StringInstances@NFactory007f1b70@@3HA
+relsym: 2 objects, 3 problems, 0 vftables unbound at the retail address

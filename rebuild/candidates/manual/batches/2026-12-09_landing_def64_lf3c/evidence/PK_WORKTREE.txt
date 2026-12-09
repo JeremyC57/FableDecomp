@@ -1,0 +1,28 @@
+relsym: 2 objects, 4 problems, 0 vftables unbound at the retail address
+006e5660 new:       1 EQ       4 NOADDR  head: 
+  GAINED 006e5660 ??0?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Const_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJVCScriptConversation@@@std@@@1@@Z
+  GAINED 006e5660 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  GAINED 006e5660 ?end@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Const_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@XZ
+  GAINED 006e5660 ?end@?$map@JVCScriptConversation@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Const_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@XZ
+  GAINED 006e5660 ?find@?$map@JVCScriptConversation@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Const_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@ABJ@Z
+007f1b70 new:       3 EQ       4 NEQ      30 NOADDR  head:       6 NEQ       2 NOADDR 
+  GAINED 007f1b70 ??$GetValue@W4EQuakeLength@@@NFactory007f1b70@@YI_NABV?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@ABW4EQuakeLength@@AAM@Z
+  GAINED 007f1b70 ??$GetValue@W4EQuakeStrength@@@NFactory007f1b70@@YI_NABV?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@ABW4EQuakeStrength@@AAM@Z
+  GAINED 007f1b70 ??$_M_find@W4EQuakeLength@@@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@ABW4EQuakeLength@@@Z
+  GAINED 007f1b70 ??$_M_find@W4EQuakeStrength@@@?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@ABW4EQuakeStrength@@@Z
+  GAINED 007f1b70 ??$find@W4EQuakeLength@@@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@1@ABW4EQuakeLength@@@Z
+  GAINED 007f1b70 ??$find@W4EQuakeStrength@@@?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@1@ABW4EQuakeStrength@@@Z
+  GAINED 007f1b70 ??0?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+  GAINED 007f1b70 ??0?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+  GAINED 007f1b70 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  GAINED 007f1b70 ??C?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QBEPBU?$pair@$$CBW4EQuakeLength@@M@1@XZ
+  GAINED 007f1b70 ??C?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QBEPBU?$pair@$$CBW4EQuakeStrength@@M@1@XZ
+  GAINED 007f1b70 ??D?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QBEABU?$pair@$$CBW4EQuakeLength@@M@1@XZ
+  GAINED 007f1b70 ??D?$_Rb_tree_iterator@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QBEABU?$pair@$$CBW4EQuakeStrength@@M@1@XZ
+  GAINED 007f1b70 ??R?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@std@@QBEABW4EQuakeLength@@ABU?$pair@$$CBW4EQuakeLength@@M@1@@Z
+  GAINED 007f1b70 ??R?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@std@@QBEABW4EQuakeStrength@@ABU?$pair@$$CBW4EQuakeStrength@@M@1@@Z
+  GAINED 007f1b70 ??R?$less@W4EQuakeLength@@@std@@QBE_NABW4EQuakeLength@@0@Z
+  GAINED 007f1b70 ??R?$less@W4EQuakeStrength@@@std@@QBE_NABW4EQuakeStrength@@0@Z
+  GAINED 007f1b70 ?_M_root@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@XZ
+  GAINED 007f1b70 ?_M_root@?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@XZ
+  GAINED 007f1b70 ?_S_key@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@KIABW4EQuakeLength@@PAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@Z

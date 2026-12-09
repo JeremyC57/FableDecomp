@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006e5660   WARN STANDIN_LEAF ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z (catalog CRetailTree_longkey_006e5660::Contains; names another function)
+006e5660   RELOCATION_MATCH PASS   Contains
+007f1b70   WARN SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h)
+007f1b70   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+007f1b70   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007f1b70   HEADER_POLICY    -      Create
+
+WINS: 1
+  006e5660 RELOCATION_MATCH CRetailTree_longkey_006e5660::?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z
+EXIT 0

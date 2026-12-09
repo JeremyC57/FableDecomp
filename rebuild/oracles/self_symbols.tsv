@@ -8764,7 +8764,7 @@ address	symbol	status	leaf_given
 006e5390	?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z
 006e55d0	?GetCurrentListener@CScriptConversation@@AAEPAVCThing@@XZ	RELOCATION_MATCH	?GetCurrentListener@CScriptConversation@@AAEPAVCThing@@XZ
 006e5600	?IsValid@CScriptConversation@@ABE_NXZ	RELOCATION_MATCH	?IsValid@CScriptConversation@@ABE_NXZ
-006e5660	?Contains@CRetailTree_longkey_006e5660@@QAEJJ@Z	RELOCATION_MATCH	Contains
+006e5660	?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z	RELOCATION_MATCH	?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z
 006e5690	?OnCleanup@CScriptConversationRetail@@QAEX_N@Z	RELOCATION_MATCH	OnCleanup
 006e5790	?AddPersonToConversation@CScriptConversation@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	AddPersonToConversation
 006e5800	?AddPersonToConversation@CScriptConversationManager@@QAEXJAAVCThing@@@Z	RELOCATION_MATCH	?AddPersonToConversation@CScriptConversationManager
@@ -29773,3 +29773,4 @@ address	symbol	status	leaf_given
 006c58f0	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	RELOCATION_MATCH	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
 00802890	?GetTargetingRange@@YIMABVCTargetingDef@@W4ETargetingType@@@Z	RELOCATION_MATCH	?GetTargetingRange@@YI
 0052da20	?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z
+007f1b70	?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z	RELOCATION_MATCH	?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z
