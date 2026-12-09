@@ -1,0 +1,17 @@
+      2   00c3f630 RELOCATION_MATCH CVtable_012b5868::??1CSalSw2DVoice@@UAE@XZ
+      2   00c3f6b0 RELOCATION_MATCH CUnprovenObject_00c3f6b0::??_ECSalSw2DVoice@@UAEPAXI@Z
+      2   00c5c800 RELOCATION_MATCH CSoftwareStreamVoice::?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z
+      2   00c5c880 RELOCATION_MATCH CSoftwareStreamVoice::?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z
+      2   00c5cdc0 RELOCATION_MATCH CSoftwareStreamVoice::?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
+      2 00c3f630   RELOCATION_MATCH PASS   ~CVtable_012b5868
+      2 00c3f630   WARN STANDIN_LEAF ??1CSalSw2DVoice@@UAE@XZ (catalog CVtable_012b5868::~CVtable_012b5868; names another function)
+      2 00c3f6b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+      2 00c3f6b0   WARN STANDIN_LEAF ??_ECSalSw2DVoice@@UAEPAXI@Z (catalog CUnprovenObject_00c3f6b0::`vector deleting destructor'; names another function)
+      2 00c5c800   RELOCATION_MATCH PASS   MixMono
+      2 00c5c800   WARN RELOC_NAME: ?MixMono@CSoftwareMixer@@QAEXPBFG@Z -> 00c6ac60 labelled 'CSampleScaler_00c6ac60::Scale'
+      2 00c5c800   WARN RELOC_NAME: ?MixMonoRamped@CSoftwareMixer@@QAEXPBFGF@Z -> 00c6ac90 labelled 'CSoundMixer::MixBlockRamped'
+      2 00c5c800   WARN STANDIN_LEAF ?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z (catalog CSoftwareStreamVoice::MixMono; names another function)
+      2 00c5c880   RELOCATION_MATCH PASS   Mix
+      2 00c5c880   WARN STANDIN_LEAF ?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z (catalog CSoftwareStreamVoice::Mix; names another function)
+      2 00c5cdc0   RELOCATION_MATCH PASS   MixBlock
+      2 00c5cdc0   WARN STANDIN_LEAF ?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z (catalog CSoftwareStreamVoice::MixBlock; names another function)

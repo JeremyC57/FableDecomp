@@ -16104,7 +16104,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??_7CUnprovenBase_00c3a520@@6B@	012b54c4	00c3a520
 ??1CUnprovenObject_00c3d8b0@@UAE@XZ	00c3d0d0	00c3d8b0
 ??1CUnprovenObject_00c3d910@@UAE@XZ	00c3d0e0	00c3d910
-??1CUnprovenObject_00c3f6b0@@UAE@XZ	00c3f630	00c3f6b0
 ??0CVtable_012b7bbc@@QAE@PAX@Z	00c44da0	00c44e30
 ??0CVtable_012b7e50@@QAE@PAX@Z	00c46ff0	00c47210
 ??0CVtable_012b7e58@@QAE@PAX@Z	00c47010	00c47260
@@ -16597,8 +16596,6 @@ _AMGetWideString@8	00cb0940	00ca84b0
 ?CreateBuffer@CDSoundStreamBuffer@@QAE_NKK_N@Z	00c57140	00c57380
 ?Initialize@CAudioContext@@QAE_N_N@Z	00c565f0	00c57460
 ?Process@CLimiter@@QAEXPAFKPBJJ@Z	00c593c0	00c591c0
-?Mix@CSoftwareStreamVoice@@QAEXPBFK@Z	00c5c880	00c5cdc0
-?MixMono@CSoftwareStreamVoice@@QAEXPBF@Z	00c5c800	00c5cdc0
 ?AddFloat128BlockSSE2@@YAXPBMPAJ@Z	00c5d2e0	00c5d490
 __imp__waveOutGetNumDevs@0	01440498	00c5d5f0
 ?ReceiveObject@PKRACMasterObject@@QAEX_N@Z	00c4c7a0	00c62c30
@@ -42215,3 +42212,5 @@ _$E5	0122ae50	01224c00
 ??1CSalSwVoice@@UAE@XZ	00c3f620	00c3f640
 ??_7CSalSw2DVoice@@6B@	012b5d70	00c3f760
 ??0CSalIIRFilter@@QAE@XZ	00c6bff0	00c555e0
+?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	00c5c800	00c5cdc0
+?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	00c5c880	00c5cdc0

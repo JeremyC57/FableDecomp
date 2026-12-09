@@ -24,7 +24,6 @@ symbol	target
 ??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	006d4d10
 ??0?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@ABV01@@Z	00711cb0
 ??0?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@ABV01@@Z	00711d70
-??0C3DAnimationUtil@@QAE@XZ	00c3f600
 ??0C3DAnimationUtil@@QAE@XZ	00c3f660
 ??0C3DAnimationUtil@@QAE@XZ	00c3f7b0
 ??0CEnginePrimitiveHandle@@QAE@XZ	0041be50

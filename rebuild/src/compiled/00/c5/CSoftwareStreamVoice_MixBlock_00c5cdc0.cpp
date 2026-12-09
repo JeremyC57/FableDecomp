@@ -1,41 +1,38 @@
-// CSoftwareStreamVoice::MixBlock(CSoftwareMixer* mixer, CAudioRingBuffer* ring, unsigned long channels) -- vtable slot 25 of the GameCODA software stream voice: hand the block at the ring's read cursor to the software mixer, through MixMono for one channel, else Mix with the channel count
-// Leaf: ?MixBlock@CSoftwareStreamVoice@@UAEXPAVCSoftwareMixer@@PAVCAudioRingBuffer@@K@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5CDC0, 56 bytes (+ int3 padding), thiscall `ret 0Ch` (the mixer
-//   argument is unused: the callees fetch g_pCodaSystem->m_pMixer themselves); slot 25 of the stream voice vtable
-//   0x012B5D70 (CSoftwareVoice's slot 25 0x00C3F580 is an empty `ret 0Ch`).
-// Callees: CSoftwareStreamVoice::MixMono @ 0x00C5C800 / Mix @ 0x00C5C880 (landed; their headers name this row as the
-//   "slot-25 mix entry"). Caller: CSoftwareVoice slot 24 0x00C5B0F0 passes (g_pCodaSystem->m_pMixer, ring, channels).
-// Name: descriptive (GameCODA, no PDB/RTTI; the manifest label `_gapscan::sub_00c5cdc0` is a placeholder).
-// Shape: the read pointer `pData + readPos * frameBytes` is an inline ring accessor, computed in each arm.
-class CSoftwareMixer;
-class CAudioRingBuffer {                            // vtable 0x012B8FC4 (the landed 0x00C5CE00.. rows)
-public:
-    virtual ~CAudioRingBuffer();
-    unsigned char* m_pData;                         // +0x04
-    unsigned long  m_capacity;                      // +0x08 frames
-    unsigned long  m_frameBytes;                    // +0x0c
-    unsigned long  m_channels;                      // +0x10
-    unsigned long  m_readPos;                       // +0x14
-    unsigned long  m_writePos;                      // +0x18
-    unsigned long  m_queued;                        // +0x1c
-    unsigned char* ReadPointer() const { return m_pData + m_readPos * m_frameBytes; }
-};
-class CSoftwareStreamVoice {                        // vtable 0x012B5D70 (only the slots this row needs)
-public:
-    virtual void v00();
-    virtual void MixBlock(CSoftwareMixer* mixer, CAudioRingBuffer* ring, unsigned long channels);   // slot 25 (index not modelled)
-    unsigned char  _pad04[0x244];
-    bool           m_gainRampPending;               // +0x248
-    unsigned short m_gain;                          // +0x24a
-    unsigned short m_targetGain;                    // +0x24c
-    void MixMono(const short* src);                 // 0x00C5C800
-    void Mix(const short* src, unsigned long channels);   // 0x00C5C880
-};
+// CSalSw2DVoice::MixReverbInput(CSalReverb*, CSalSwBuffer& rBuffer, unsigned int nChannels) -- slot 25 of the 2D voice vftable
+//   0x012B5D70: feeds the buffer's read position to the reverb mix, mono (ProcessReverbMixMono) or multichannel
+// Leaf: ?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5CDC0, 56 bytes, thiscall, ret 0Ch.
+// Callees: ?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z 0x00C5C800, ?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z 0x00C5C880.
+// Name: one-source (GameCODA SDK 2.10). CODAApi.lib Release SalSw2DVoice.obj defines the symbol as a 56-byte COMDAT of the same 18
+//   instructions (sdkcmp2: 0 structural, 0 layout differences outside its two relocations), and the address is slot 25 of the vftable
+//   ??0CSalSw2DVoice stores (the slot of CSalSwBaseVoice::MixReverbInput). No PDB set names it. Was the descriptive stand-in
+//   ?MixBlock@CSoftwareStreamVoice@@UAEXPAVCSoftwareMixer@@PAVCAudioRingBuffer@@K@Z (NFB27 run u2b).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#define FABLE_RETAIL_CSALSWBUFFER_INLINE_DTOR
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
+#define FABLE_RETAIL_CSALSWVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CSALSW2D_INITPLAY
+#define FABLE_RETAIL_CSALSW2D_CREATE
+#define FABLE_RETAIL_CSALSW2D_INITPARAMS
+#define FABLE_RETAIL_CSALSW2D_SLOT_OVERRIDES
+#define FABLE_RETAIL_CSALSW2D_REVERBMIX
+#include "engine/CSalSw2DVoice.h"
 
-void CSoftwareStreamVoice::MixBlock(CSoftwareMixer* mixer, CAudioRingBuffer* ring, unsigned long channels)
+void CSalSw2DVoice::MixReverbInput(CSalReverb* pReverb, CSalSwBuffer& rBuffer, unsigned int nChannels)
 {
-    if (channels == 1)
-        MixMono((const short*)ring->ReadPointer());
+    if (nChannels == 1)
+        ProcessReverbMixMono((const short*)rBuffer.GetReadBuffer());
     else
-        Mix((const short*)ring->ReadPointer(), channels);
+        ProcessReverbMixMultichannel((const short*)rBuffer.GetReadBuffer(), nChannels);
 }

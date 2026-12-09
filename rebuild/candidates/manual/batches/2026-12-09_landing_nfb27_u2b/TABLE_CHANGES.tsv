@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??1CUnprovenObject_00c3f6b0@@UAE@XZ	00c3f630	00c3f6b0	stand-in spelling of ??1CSalSw2DVoice (bound, witness 00c3f800)
+delete	?MixMono@CSoftwareStreamVoice@@QAEXPBF@Z	00c5c800	00c5cdc0	stand-in spelling of ?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z
+delete	?Mix@CSoftwareStreamVoice@@QAEXPBFK@Z	00c5c880	00c5cdc0	stand-in spelling of ?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z
+add	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	00c5c800	00c5cdc0	the first call of MixReverbInput (SDK relocation of the same name)
+add	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	00c5c880	00c5cdc0	the second call of MixReverbInput (SDK relocation of the same name)

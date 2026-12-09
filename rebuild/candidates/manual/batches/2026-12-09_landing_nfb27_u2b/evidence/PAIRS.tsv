@@ -1,0 +1,64 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c3ebb0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ebb0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ebb0	28	DISP32	_CodaMalloc	00c3c360	other_witness	self	c	split_unknown	_CodaMalloc	leaf	-
+00c3ebb0	53	DISP32	??0CSalSw3DVoice@@QAE@XZ	00c555e0	other_witness	self	func	agree_unverified	??0CSalSw3DVoice@@QAE@XZ	leaf	-
+00c3ebb0	64	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ebb0	81	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f600	4	DISP32	??0CSalSwBaseVoice@@QAE@XZ	00c5b1a0	other_witness	self	func	agree_unverified	??0CSalSwBaseVoice@@QAE@XZ	leaf	-
+00c3f600	10	dir32	??_7CSalSwVoice@@6B@	012b5cd0	same_witness	self	vftable	agree_std	??_7CSalSwVoice@@6B@	leaf	-
+00c3f630	6	dir32	??_7CCodaObjectBase@@6B@	012b5868	other_witness	no_self	vftable	split_unknown		leaf	-
+00c3f630	11	DISP32	??1CSalSwBaseVoice@@UAE@XZ	00c3f490	other_witness	self	func	agree_descriptive	??1CSalSwBaseVoice@@UAE@XZ	leaf	-
+00c3f640	4	DISP32	??1CSalSwVoice@@UAE@XZ	00c3f620	same_witness	self	func	agree_descriptive	??1CSalSwVoice@@UAE@XZ	leaf	-
+00c3f640	17	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c3f6b0	18	dir32	??1CSalSw2DVoice@@UAE@XZ	00c3f630	other_witness	self	func	agree_descriptive	??1CSalSw2DVoice@@UAE@XZ	leaf	-
+00c3f6b0	33	DISP32	??_M@YGXPAXIHP6EX0@Z@Z	00bfeed8	other_witness	other_spelling	func	split_fixable	___ehvec_dtor@16	leaf	-
+00c3f6b0	44	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c3f6b0	62	DISP32	??1CSalSw2DVoice@@UAE@XZ	00c3f630	other_witness	self	func	agree_descriptive	??1CSalSw2DVoice@@UAE@XZ	leaf	-
+00c3f6b0	73	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c3f760	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f760	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f760	30	DISP32	??0CSalSwBaseVoice@@QAE@XZ	00c5b1a0	same_witness	self	func	agree_unverified	??0CSalSwBaseVoice@@QAE@XZ	leaf	-
+00c3f760	50	dir32	??_7CSalSw2DVoice@@6B@	012b5d70	same_witness	self	vftable	agree_descriptive	??_7CSalSw2DVoice@@6B@	leaf	-
+00c3f760	55	DISP32	??0CSalSwBuffer@@QAE@XZ	00c5d0a0	other_witness	self	func	agree_unverified	??0CSalSwBuffer@@QAE@XZ	leaf	-
+00c3f760	69	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f970	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f970	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f970	28	DISP32	_CodaMalloc	00c3c360	other_witness	self	c	split_unknown	_CodaMalloc	leaf	-
+00c3f970	53	DISP32	??0CSalSw2DVoice@@QAE@XZ	00c3f760	other_witness	self	func	agree_unverified	??0CSalSw2DVoice@@QAE@XZ	leaf	-
+00c3f970	64	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f970	81	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c555e0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c555e0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c555e0	30	DISP32	??0CSalSwBaseVoice@@QAE@XZ	00c5b1a0	other_witness	self	func	agree_unverified	??0CSalSwBaseVoice@@QAE@XZ	leaf	-
+00c555e0	50	dir32	??_7CSalSw3DVoice@@6B@	012b8ae0	other_witness	self	vftable	agree_descriptive	??_7CSalSw3DVoice@@6B@	leaf	-
+00c555e0	55	DISP32	??0CSalSwBuffer@@QAE@XZ	00c5d0a0	other_witness	self	func	agree_unverified	??0CSalSwBuffer@@QAE@XZ	leaf	-
+00c555e0	71	DISP32	??0CSalIIRFilter@@QAE@XZ	00c6bff0	same_witness	self	func	agree_unverified	??0CSalIIRFilter@@QAE@XZ	leaf	-
+00c555e0	82	DISP32	??0CSalIIRFilter@@QAE@XZ	00c6bff0	same_witness	self	func	agree_unverified	??0CSalIIRFilter@@QAE@XZ	leaf	-
+00c555e0	106	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c5b1a0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c5b1a0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c5b1a0	32	DISP32	??0CSalBaseVoice@@QAE@XZ	00c59ba0	other_witness	self	func	agree_descriptive	??0CSalBaseVoice@@QAE@XZ	leaf	-
+00c5b1a0	52	dir32	??_7CSalSwBaseVoice@@6B@	012b5c60	other_witness	self	vftable	agree_descriptive	??_7CSalSwBaseVoice@@6B@	leaf	-
+00c5b1a0	57	DISP32	??0CSalSwBuffer@@QAE@XZ	00c5d0a0	other_witness	self	func	agree_unverified	??0CSalSwBuffer@@QAE@XZ	leaf	-
+00c5b1a0	83	DISP32	??0CSalSwFilter@@QAE@XZ	00c6b9a0	same_witness	self	func	agree_unverified	??0CSalSwFilter@@QAE@XZ	leaf	-
+00c5b1a0	107	dir32	?m_asFormatBuffer@CSalSwBaseVoice@@0PAFA	0143cbc0	same_witness	self	data	agree_unverified	?m_asFormatBuffer@CSalSwBaseVoice@@0PAFA	leaf	-
+00c5b1a0	112	dir32	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	0143bf88	other_witness	self	data	agree_unverified	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	leaf	-
+00c5b1a0	117	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	other_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-
+00c5b1a0	135	dir32	?m_asProcessBuffer@CSalSwBaseVoice@@0PAFA	0143c5c0	same_witness	self	data	agree_unverified	?m_asProcessBuffer@CSalSwBaseVoice@@0PAFA	leaf	-
+00c5b1a0	140	dir32	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	0143bf68	other_witness	self	data	agree_unverified	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A	leaf	-
+00c5b1a0	145	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	other_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-
+00c5b1a0	161	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c5c800	56	dir32	?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	same_witness	no_self	data	split_unknown		leaf	-
+00c5c800	68	DISP32	?MixMonoRamped@CSoftwareMixer@@QAEXPBFGF@Z	00c6ac90	same_witness	other_spelling	func	split_unknown	?MixBlockRamped@CSoundMixer@@QAEXPBFFF@Z	leaf	-
+00c5c800	96	dir32	?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	same_witness	no_self	data	split_unknown		leaf	-
+00c5c800	118	DISP32	?MixMono@CSoftwareMixer@@QAEXPBFG@Z	00c6ac60	same_witness	other_spelling	func	split_unknown	?Scale@CSampleScaler_00c6ac60@@QAEXPAXG@Z	leaf	-
+00c5c880	60	dir32	?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	other_witness	no_self	data	split_unknown		leaf	-
+00c5c880	73	DISP32	?MixRamped@CSoftwareMixer@@QAEXPBFKGF@Z	00c6ad10	same_witness	self	func	agree_unverified	?MixRamped@CSoftwareMixer@@QAEXPBFKGF@Z	leaf	-
+00c5c880	115	dir32	?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	other_witness	no_self	data	split_unknown		leaf	-
+00c5c880	128	DISP32	?Mix@CSoftwareMixer@@QAEXPBFKG@Z	00c6acc0	same_witness	other_spelling	func	split_unknown	?MixBlocks@CSoundMixer@@QAEXPBEKG@Z	leaf	-
+00c5cdc0	25	DISP32	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	00c5c800	same_witness	self	func	agree_descriptive	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	leaf	-
+00c5cdc0	49	DISP32	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	00c5c880	same_witness	self	func	agree_descriptive	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	leaf	-
+00c5d0a0	6	dir32	??_7CSalSwBuffer@@6B@	012b8fc4	same_witness	self	vftable	agree_std	??_7CSalSwBuffer@@6B@	leaf	-
+00c5d0c0	4	DISP32	??1CSalSwBuffer@@UAE@XZ	00c3e4c0	same_witness	self	func	agree_descriptive	??1CSalSwBuffer@@UAE@XZ	leaf	-
+00c5d0c0	17	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-

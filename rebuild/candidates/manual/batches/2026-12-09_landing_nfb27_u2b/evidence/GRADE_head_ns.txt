@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00c3f630   WARN RELOC_NAME: ?vb_helper_00c3f490@@YIXPAX@Z -> 00c3f490 labelled 'CSalSwBaseVoice::~CSalSwBaseVoice'
+00c3f630   WARN STANDIN_LEAF ?Dtor@@YIXPAX@Z (catalog CVtable_012b5868::~CVtable_012b5868; free function lacks its class)
+00c3f630   RELOCATION_MATCH PASS   ~CVtable_012b5868
+00c3f6b0   WARN RELOC_NAME: ??1CUnprovenObject_00c3f6b0@@UAE@XZ -> 00c3f630 labelled 'CVtable_012b5868::~CVtable_012b5868'
+00c3f6b0   WARN RELOC_NAME: ?AudioFree@@YAXPAX@Z -> 00c3c370 labelled 'CodaFree'
+00c3f6b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00c5cdc0   RELOCATION_MATCH PASS   MixBlock
+00c5c800   WARN RELOC_NAME: ?MixMonoRamped@CSoftwareMixer@@QAEXPBFGF@Z -> 00c6ac90 labelled 'CSoundMixer::MixBlockRamped'
+00c5c800   WARN RELOC_NAME: ?MixMono@CSoftwareMixer@@QAEXPBFG@Z -> 00c6ac60 labelled 'CSampleScaler_00c6ac60::Scale'
+00c5c800   RELOCATION_MATCH PASS   MixMono
+00c5c880   RELOCATION_MATCH PASS   Mix
+
+WINS: 5
+  00c3f630 RELOCATION_MATCH CVtable_012b5868::?Dtor@@YIXPAX@Z
+  00c3f6b0 RELOCATION_MATCH CUnprovenObject_00c3f6b0::??_ECUnprovenObject_00c3f6b0@@UAEPAXI@Z
+  00c5cdc0 RELOCATION_MATCH CSoftwareStreamVoice::?MixBlock@CSoftwareStreamVoice@@UAEXPAVCSoftwareMixer@@PAVCAudioRingBuffer@@K@Z
+  00c5c800 RELOCATION_MATCH CSoftwareStreamVoice::?MixMono@CSoftwareStreamVoice@@
+  00c5c880 RELOCATION_MATCH CSoftwareStreamVoice::?Mix@CSoftwareStreamVoice@@
+EXIT 0
