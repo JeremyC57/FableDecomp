@@ -1,0 +1,27 @@
+00eeb780 after: ??_7CExpression_PicklockScript@NScript@@6B@ retail vftable not found
+00eeb780 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eeb780 after: GATE2 BAD
+00eeb780 head: ??_7CExpression_PicklockScript@NScript@@6B@ retail vftable not found
+00eeb780 head: GATE2 BAD
+00eeb7a0 after: GATE2 OK
+00eeb7a0 head: GATE2 OK
+00eebcb0 after: ??_7?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@6B@ retail vftable not found
+00eebcb0 after: GATE2 BAD
+00eebcb0 head: ??_7?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@6B@ retail vftable not found
+00eebcb0 head: GATE2 BAD
+00eebd40 after: GATE2 OK
+00eebd40 head: GATE2 OK
+00eebd50 after: ??_7?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@6B@ retail vftable not found
+00eebd50 after: GATE2 BAD
+00eebd50 head: ??_7?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@6B@ retail vftable not found
+00eebd50 head: GATE2 BAD
+00eebd70 after: ??_7CExpression_PicklockScript@NScript@@6B@ retail vftable not found
+00eebd70 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eebd70 after: GATE2 BAD
+00eebd70 head: ??_7CExpression_PicklockScript@NScript@@6B@ retail vftable not found
+00eebd70 head: GATE2 BAD
+00eebda0 after: ??_7CExpression_PicklockScript@NScript@@6B@ retail vftable not found
+00eebda0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eebda0 after: GATE2 BAD
+00eebda0 head: ??_7CExpression_PicklockScript@NScript@@6B@ retail vftable not found
+00eebda0 head: GATE2 BAD

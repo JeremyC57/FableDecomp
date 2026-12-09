@@ -1,0 +1,7 @@
+00eeb780	??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eeb7a0	?Init@CExpression_PicklockScript@NScript@@UAEXXZ
+00eebcb0	?RegisterMain@CExpression_PicklockScript@NScript@@UAEXXZ
+00eebd40	?SuspendableProcess@?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEXXZ
+00eebd50	??_G?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEPAXI@Z
+00eebd70	?Alloc@CExpression_PicklockScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eebda0	??_GCExpression_PicklockScript@NScript@@UAEPAXI@Z

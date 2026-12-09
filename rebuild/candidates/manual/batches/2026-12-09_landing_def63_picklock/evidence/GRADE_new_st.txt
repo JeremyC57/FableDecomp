@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00eeb780   RELOCATION_MATCH PASS   CExpression_PicklockScript
+00eeb7a0   MATCH            PASS   Init
+00eebcb0   RELOCATION_MATCH PASS   RegisterMain
+00eebd40   MATCH            PASS   SuspendableProcess
+00eebd50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eebd70   RELOCATION_MATCH PASS   Alloc
+00eebda0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00eeb780 RELOCATION_MATCH NScript::CExpression_PicklockScript::??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00eeb7a0 MATCH NScript::CExpression_PicklockScript::?Init@CExpression_PicklockScript@NScript@@UAEXXZ
+  00eebcb0 RELOCATION_MATCH NScript::CExpression_PicklockScript::?RegisterMain@CExpression_PicklockScript@NScript@@UAEXXZ
+  00eebd40 MATCH CSpawnedFunc<NScript::CExpression_PicklockScript>::?SuspendableProcess@?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEXXZ
+  00eebd50 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_PicklockScript>::??_G?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEPAXI@Z
+  00eebd70 RELOCATION_MATCH NScript::CExpression_PicklockScript::?Alloc@CExpression_PicklockScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eebda0 RELOCATION_MATCH NScript::CExpression_PicklockScript::??_GCExpression_PicklockScript@NScript@@UAEPAXI@Z
+EXIT 0

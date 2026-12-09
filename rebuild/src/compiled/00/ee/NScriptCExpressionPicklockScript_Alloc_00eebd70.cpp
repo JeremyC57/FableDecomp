@@ -11,26 +11,18 @@
 //   landed out-of-line row 0x00CDD2F0, RULINGS_NEEDED.) Ctor ??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z (FableWin), defined out of
 //   line here as in its compiland (Option S, R48-1: the landed ctor row and ??_G row define it the same way), inlined by /O2 (/Ob2) as retail; slots 1-3 the landed RegisterMain / Main / Init rows (Ego_r + FableWin ?..@CExpression_PicklockScript@NScript@@UAEXXZ); no
 //   user destructor (slot 0 the implicit scalar deleting destructor, ~CScriptBase inlined as retail's ??_G).
+// Port (agent DEF63, run picklock; PRIORITY beh71 nb1, the BEH70 run scripts + scaff form): the row-local class -> the NEW shared engine/CExpression_PicklockScript.h
+//   (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb; Game +0x40 is the base's member), the constructor in the
+//   class, with FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE (R57-2). The row's own out-of-line constructor definition goes: this TU's code
+//   (new + the in-class constructor, inlined) makes VC7.1 emit the constructor 0x00EEB780 and the scalar deleting destructor 0x00EEBDA0 as
+//   pick-any COMDATs beside the vtable (pk: EQ at both addresses); those two rows are thin rows of this TU (Option S). Same code bytes.
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
+#define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
+#include "engine/CLevelScriptNoMasterBase.h"
+#include "engine/CExpression_PicklockScript.h"
 namespace NScript {
-class CExpression_PicklockScript : public CScriptBase {
-public:
-    CExpression_PicklockScript(CGameScriptInterfaceBase& game);
-    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);
-    virtual void RegisterMain();                                         // slot 1  0x00EEBCB0
-    virtual void Main();                                                 // slot 2  0x00EEB7B0
-    virtual void Init();                                                 // slot 3  0x00EEB7A0
-    CGameScriptInterfaceBase* Game;                                      // +0x40
-};
-CExpression_PicklockScript::CExpression_PicklockScript(CGameScriptInterfaceBase& game) : Game(&game)
-{
-}
 CScriptBase* FABLE_FASTCALL CExpression_PicklockScript::Alloc(CScriptDataBase*, CGameScriptInterfaceBase& game)
 {
     return new CExpression_PicklockScript(game);
 }
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CExpression_PicklockScript) == 0x44);

@@ -29741,3 +29741,9 @@ address	symbol	status	leaf_given
 00eeae40	?SuspendableProcess@?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEXXZ
 00eeae50	??_G?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEPAXI@Z
 00eeaea0	??_GCExpression_DigScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_DigScript@NScript@@UAEPAXI@Z
+00eeb780	??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eeb7a0	?Init@CExpression_PicklockScript@NScript@@UAEXXZ	MATCH	?Init@CExpression_PicklockScript@NScript@@UAEXXZ
+00eebcb0	?RegisterMain@CExpression_PicklockScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CExpression_PicklockScript@NScript@@UAEXXZ
+00eebd40	?SuspendableProcess@?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEXXZ
+00eebd50	??_G?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEPAXI@Z
+00eebda0	??_GCExpression_PicklockScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_PicklockScript@NScript@@UAEPAXI@Z

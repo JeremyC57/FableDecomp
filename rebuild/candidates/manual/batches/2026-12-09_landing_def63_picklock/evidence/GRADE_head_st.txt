@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00eeb780   WARN SHARED_HEADER_AVAILABLE CExpression_PicklockScript (engine/CExpression_PicklockScript.h)
+00eeb780   HEADER_POLICY    -      CExpression_PicklockScript
+00eeb7a0   WARN SHARED_HEADER_AVAILABLE CExpression_PicklockScript (engine/CExpression_PicklockScript.h)
+00eeb7a0   HEADER_POLICY    -      Init
+00eebcb0   WARN SHARED_HEADER_AVAILABLE CExpression_PicklockScript (engine/CExpression_PicklockScript.h)
+00eebcb0   HEADER_POLICY    -      RegisterMain
+00eebd40   WARN SHARED_HEADER_AVAILABLE CExpression_PicklockScript (engine/CExpression_PicklockScript.h)
+00eebd40   HEADER_POLICY    -      SuspendableProcess
+00eebd50   WARN SHARED_HEADER_AVAILABLE CExpression_PicklockScript (engine/CExpression_PicklockScript.h)
+00eebd50   HEADER_POLICY    -      `scalar deleting destructor'
+00eebd70   WARN SHARED_HEADER_AVAILABLE CExpression_PicklockScript (engine/CExpression_PicklockScript.h)
+00eebd70   HEADER_POLICY    -      Alloc
+00eebda0   WARN SHARED_HEADER_AVAILABLE CExpression_PicklockScript (engine/CExpression_PicklockScript.h)
+00eebda0   HEADER_POLICY    -      `scalar deleting destructor'
+
+WINS: 0
+EXIT 0
