@@ -69198,7 +69198,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25e90'
-        Module = '_global'
+        Module = 'CFader'
         Source = '00/c2/E2_E2_00c25e90.cpp'
         TestSource = '00/c2/E2_E2_00c25e90_test.cpp'
         PassPattern = 'OK_00c25e90'

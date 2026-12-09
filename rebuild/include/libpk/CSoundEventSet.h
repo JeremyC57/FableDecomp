@@ -26,6 +26,37 @@ class CSoundEvent;
 struct CSoundEventManager;
 // Native C22100's receiver is manager+2c and its pool is receiver+334.
 // Native C26560 dispatches Add at receiver slot9; same genuine shared list protocol.
+#ifdef FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
+// R-NFB21-1 opt-in (run sndown, rows 0x00C13470 / 0x00C11D00): retail's set is a NON-polymorphic aggregate whose first MEMBER is the
+// comparator list (vtable 0x012B3EC8), not a class derived from it:
+//   - ~CSoundEventSet 0x00C22520 has no vptr store at entry; its only [this] stores are the tail pair 0x012B3EC8 / 0x012B1AB0 around the
+//     +8 tree destructor, the inlined teardown of the first sub-object, after the members at +0x30..+0x334;
+//   - the ctor 0x00C222D0 stores only 0x012B3EC8;
+//   - slot 4 of 0x012B3EC8 is the list's own ??_G 0x00C25640, which calls only the 0x30-byte list destructor 0x00C25280.
+// So the set's ctor / dtor are QAE (??0CSoundEventSet@@QAE@MMM@Z, ??1CSoundEventSet@@QAE@XZ, the landed spellings). The default branch
+// below models the list as a base instead (debt: flipping it is a later, non-add-only change). Declarations only; the list class keeps
+// its landed stand-in name (??_7CVtable_012b3ec8@@6B@, ??1CVtable_012b3ec8 0x00C25280).
+#include "rebuild_abi.h"
+#include <stddef.h>
+struct CVtable_012b3ec8:public PKCTRList<CPooledResource> {   // 0x30 bytes, vtable 0x012B3EC8
+ virtual int IsEqual(const void*,const void*)const;            // slot 0 (0x00C24D10)
+ virtual int IsLess(const void*,const void*)const;             // slot 1 (0x00C24D40)
+ virtual int IsKeyEqual(const void*,const void*)const;         // slot 2 (0x00C24D60)
+ virtual int IsKeyLess(const void*,const void*)const;          // slot 3 (0x00C24D80)
+ unsigned char Tree[0x28];                                     // +0x08 PKCTRRedblackTree (dtor 0x00C19250; class only under the pass23 macro)
+};
+struct CSoundEventSet {
+ CVtable_012b3ec8 List;                                        // +0x000
+ unsigned char Unrecovered30[0x334-0x30];                      // parameter blocks, bank arrays, resources (0x00C22520 member teardown)
+ PKCHandleBasedMemoryPool Pool;                                // +0x334 (manager +0x360)
+ CSoundEventSet(float,float,float);                            // 0x00C222D0
+ ~CSoundEventSet();                                            // 0x00C22520 (not virtual)
+};
+FABLE_STATIC_ASSERT(sizeof(CVtable_012b3ec8)==0x30);
+FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,List)==0);
+FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,Pool)==0x334);
+FABLE_STATIC_ASSERT(sizeof(CSoundEventSet)==0x784);
+#else
 struct CSoundEventSet:public PKCTRList<CPooledResource> {
  CSoundEventSet();
  virtual int IsEqual(const void*,const void*)const;
@@ -65,4 +96,5 @@ struct CSoundEventSet:public PKCTRList<CPooledResource> {
  CSoundEvent* FindInChildThenSelf(long);
 #endif
 };
+#endif // FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
 #endif

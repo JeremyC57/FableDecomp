@@ -29753,3 +29753,4 @@ address	symbol	status	leaf_given
 00eec720	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEXXZ
 00eec730	??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z
 00eec780	??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z
+00c25e90	??1CFader@@QAE@XZ	MATCH	??1CFader@@QAE@XZ

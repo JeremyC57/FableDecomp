@@ -1,0 +1,9 @@
+# gained deleting destructors of 0x00C13470 (renamed pick-any COMDATs; no retail copy: pk NOADDR), objdump identity hash
+## ??_GCVtable_012b401c@@QAEPAXI@Z
+9dd95f043e66 insns=11 00c13470.obj
+## ??_GCVtable_012b4030@@QAEPAXI@Z
+25132aa44d95 insns=11 00c13470.obj
+## ??_GCAudioResources@@QAEPAXI@Z
+50ff195ab0c5 insns=11 00c13470.obj
+## ??_GCAudioResources v retail 0x00C135B0 (cmpsym)
+len ours 30 retail 30 relocs 2 EQ

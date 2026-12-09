@@ -45048,7 +45048,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c25e20	SetFadeInTime	CFader	unknown	undefined	0		0	yes	accepted									
 00c25e50	SetFadeOutTime	CFader	unknown	undefined	0		0	yes	accepted									
 00c25e80	SetMaxRate	CFader	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\AddExclusiveObserver_AddExclusiveObserver_00c25e80.cpp
-00c25e90	Nop_ret0_00c25e90	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\E2_E2_00c25e90.cpp
+00c25e90	~CFader	CFader	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\E2_E2_00c25e90.cpp
 00c25ea0	FadeOut	CFader	unknown	undefined	0		0	yes	accepted									
 00c25f00	GetOutput	CFader	unknown	undefined	0		0	yes	accepted									
 00c25f40	Update	CFader	unknown	undefined	0		0	yes	accepted									

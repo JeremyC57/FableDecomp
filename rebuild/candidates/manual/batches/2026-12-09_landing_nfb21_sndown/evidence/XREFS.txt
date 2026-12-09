@@ -1,0 +1,10 @@
+# E8/E9 rel32 and absolute references in retail Fable.exe (tools/refs.py)
+00c09418 call 00c13470
+00c09657 call 00c11d00
+00c09813 call 00c13470
+00c13555 call 00c25e90
+00c13565 call 00c22520
+01211634 jmp 00c22520
+01211642 jmp 00c25e90
+01211810 jmp 00c22520
+0121181e jmp 00c25e90

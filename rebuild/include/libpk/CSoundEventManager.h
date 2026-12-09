@@ -15,6 +15,55 @@
 #include "libpk/CSoundEventList.h"
 class CSoundSample;
 #endif
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
+// R-NFB20-2 (b) layout branch (run sndown, rows 0x00C11D00 ctor / 0x00C13470 dtor): the members those two rows construct and destroy,
+// at the offsets of the retail stores. The includer also defines FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE (the +0x2C set's QAE ctor / dtor,
+// R-NFB21-1), FABLE_RETAIL_CFADER_CTOR_DTOR (the +0x7D8 fader) and, to destroy the +0x7BC resources, FABLE_RETAIL_CAUDIORESOURCES_DTOR.
+// Only slot 0 of the 37-slot table 0x012B2748 is declared (later slots: F-NFB20-2); the owner, helper and timer classes are
+// forward-declared, each row completes the ones it uses. Descriptive member names (libpk has no PDB or RTTI).
+#include "libpk/CSoundEventSet.h"
+#include "libpk/CFader.h"
+#include "libpk/CAudioResources.h"
+#include "engine/C3DVector.h"
+struct CSoundSystem;                                     // the owner (libpk/CSoundSystem.h; nfb22)
+struct CSteeringWorldEntry;
+struct CVtable_012b4030;                                 // +0x7B4 helper: ctor 0x00C26E90, implicit dtor (worker queue +0xC, 0x00C14560)
+struct CVtable_012b401c;                                 // +0x7B8 helper: ctor 0x00C26A30, implicit dtor (worker queue +0xC, 0x00C14630)
+class CTimerHost;                                        // +0x7C4: ctor 0x00C25B10 (0x18 bytes), dtor 0x00C25C20
+struct CSoundEventManager {                              // vtable 0x012B2748
+ virtual void SetHeadroomBits(unsigned int);             // slot 0 (0x00C10B30), LHA::CEngine slot 0 (R-NFB20-1)
+ CSoundEventManager(CSoundSystem*,float,float,float,float,float,CSteeringWorldEntry*);   // 0x00C11D00
+ ~CSoundEventManager();                                  // 0x00C13470 (not virtual, R-NFB17-1)
+ void Shutdown();                                        // 0x00C123B0 (landed spelling; table slot 19)
+ CSoundSystem* Owner;                                    // +0x004 (rate float at its +0x70)
+ C3DVector ListenerPosition;                             // +0x008 (0,0,0)
+ C3DVector ListenerFront;                                // +0x014 (0,1,0)
+ C3DVector ListenerTop;                                  // +0x020 (0,0,1)
+ CSoundEventSet m_events;                                // +0x02C
+ unsigned char Unrecovered7b0[4];                        // +0x7B0 (not stored by the ctor)
+ CVtable_012b4030* HelperA;                              // +0x7B4
+ CVtable_012b401c* HelperB;                              // +0x7B8
+ CAudioResources* Resources;                             // +0x7BC, constructed in 00C11D00
+ float Gain;                                             // +0x7C0 (1.0)
+ CTimerHost* Timer;                                      // +0x7C4 (50 Hz, the resources as its target)
+ long Member7c8;                                         // +0x7C8
+ long Member7cc;                                         // +0x7CC
+ float Width;                                            // +0x7D0
+ float Height;                                           // +0x7D4
+ CFader m_fader;                                         // +0x7D8 (1000 / owner rate)
+ bool Flag828;                                           // +0x828
+ long State[21];                                         // +0x82C
+ long Member880;                                         // +0x880
+ bool Member884;                                         // +0x884
+ bool HemisphereMirroringEnabled;                        // +0x885
+ long Member888;                                         // +0x888 (500)
+ long m_nextId;                                          // +0x88C
+};
+FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_events)==0x2c);
+FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,HelperA)==0x7b4);
+FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_fader)==0x7d8);
+FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
+#else
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
 #include "libpk/CSoundEventSet.h"
 #if defined(FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23) || defined(FABLE_RETAIL_STREAMED_TYPED_MANAGER_PASS23)
@@ -172,4 +221,5 @@ FABLE_STATIC_ASSERT_AT(24, offsetof(CSoundEventManager,m_7b0)==0x7b0);
 FABLE_STATIC_ASSERT_AT(25, offsetof(CSoundEventManager,m_fader)==0x7d8);
 #endif
 #endif // STREAMED_PASS23
+#endif // FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
 #endif

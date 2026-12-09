@@ -9832,7 +9832,7 @@ address	name	length	bytes
 00c1be20	_global::Nop_ret0_00c1be20	1	c3
 00c1c210	_global::Nop_ret4_00c1c210	3	c20400
 00c25ca0	CSampleRef::~CSampleRef	1	c3
-00c25e90	_global::Nop_ret0_00c25e90	1	c3
+00c25e90	CFader::~CFader	1	c3
 00c26400	CStreamBuffer::~CStreamBuffer	1	c3
 00c333e0	_global::Nop_ret4_00c333e0	3	c20400
 00c38350	_global::Nop_ret0_00c38350	1	c3
