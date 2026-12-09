@@ -1,0 +1,14 @@
+# land_check post pk checks simulated on run hover3's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00743e20 leaf-line OK
+007440d0 leaf-line OK
+00744250 leaf-line OK
+008ea500 leaf-line OK
+008ea8a0 leaf-line OK
+008ea8a0 note gained NOADDR reach n ??0forward_iterator_tag@std@@QAE@XZ
+008ea8a0 note gained NOADDR reach n ??0bidirectional_iterator_tag@std@@QAE@XZ
+008ea8a0 note gained NOADDR reach n ??0random_access_iterator_tag@std@@QAE@XZ
+008ea930 leaf-line OK
+008ea930 note gained NOADDR reach n ??0forward_iterator_tag@std@@QAE@XZ
+008ea930 note gained NOADDR reach n ??0bidirectional_iterator_tag@std@@QAE@XZ
+008ea930 note gained NOADDR reach n ??0random_access_iterator_tag@std@@QAE@XZ
+holds: 0

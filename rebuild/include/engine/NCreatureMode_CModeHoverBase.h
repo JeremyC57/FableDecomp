@@ -23,6 +23,9 @@ public:
         float ThetaLow;                                                  // +0x00
         float ThetaHigh;                                                 // +0x04
         float RadHigh;                                                   // +0x08
+#ifdef FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES
+        bool IsPosInArea(const C2DVector& pos, bool checkRadius) const;  // 0x008EA3F0
+#endif
     };
     class CHoverState {                                                  // 0x18 bytes
     public:
@@ -32,6 +35,28 @@ public:
         float         MovementSpeed;                                     // +0x14
     };
     class CHoverAnim;
+#ifdef FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES
+    // DEF65 hover3: add-only, default-off opt-in. The two hover-state predicates std::find_if takes by value in GetMovementSpeed 0x008EA8A0 / GetBestHoverState
+    // 0x008EA930 (Ego_r / FableWin ??$_Find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@...; retail's STLport
+    // instances are __find_if 0x008EBB50 / 0x008EBC90), built in the argument slot as {C2DVector, EMovementType} (12 bytes) and {C2DVector} (8 bytes);
+    // operator() is declared only (the __find_if rows hold its inline body). Member names are descriptive (no PDB field list holds them). Also
+    // CRadialArea::IsPosInArea above (Ego_r 0x009108C0 / FableWin QBE_NABVC2DVector@@_N@Z) and the private GetBestHoverState below
+    // (Ego_r 0x00910E50 ?GetBestHoverState@CModeHoverBase@NCreatureMode@@ABEPBVCHoverState@12@ABVC3DVector@@0@Z). Needs std::unary_function (stlport/fable_containers.h) and
+    // a complete C2DVector: the includer includes engine/C2DVector.h first (an #include block here changes clang -E -P's blank lines for four includers).
+    class CIsValidHoverStateForMovementType : public std::unary_function<CHoverState, bool> {
+    public:
+        C2DVector     MvDir;                                             // +0x00
+        EMovementType Type;                                              // +0x08
+        CIsValidHoverStateForMovementType(const C2DVector& direction, EMovementType type) : MvDir(direction), Type(type) { }
+        bool operator()(const CHoverState& state) const;
+    };
+    class CIsValidHoverStateForVelocity : public std::unary_function<CHoverState, bool> {
+    public:
+        C2DVector Vel;                                                   // +0x00
+        CIsValidHoverStateForVelocity(const C2DVector& velocity) : Vel(velocity) { }
+        bool operator()(const CHoverState& state) const;
+    };
+#endif
     CModeHoverBase(CThing& thing);                                       // 0x008EAC40
     virtual void AnimUpdate(CAnimateThing& animation);                   // slot 2, 0x008EAC30
     virtual void OnActivate();                                           // slot 5, 0x008EACB0
@@ -46,6 +71,13 @@ private:
 #ifdef FABLE_RETAIL_CMODEHOVERBASE_UPDATEHOVERANIM
     void UpdateHoverAnim();                                              // 0x008EA9F0 (opt-in: see the header comment)
 #endif
+#ifdef FABLE_RETAIL_CMODEHOVERBASE_INITIALISEMOVEMENTSPEEDS
+    // DEF65 hover3: add-only, default-off opt-in: Ego_r / FableWin ?InitialiseMovementSpeeds@CModeHoverBase@NCreatureMode@@AAEXXZ (private, non-virtual).
+    void InitialiseMovementSpeeds();                                     // 0x008EA500
+#endif
+#ifdef FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES
+    const CHoverState* GetBestHoverState(const C3DVector& direction, const C3DVector& facing) const;   // 0x008EA930
+#endif
     std::vector<CHoverState>                    HoverStates;             // +0x1C
     CCharString                                 CurrentName;             // +0x28
     CHoverState*                                PCurrentState;           // +0x2C
@@ -53,7 +85,10 @@ private:
     std::list<CCountedPointer<CHoverAnim> >     AnimQueue;               // +0x34
     CIntelligentPointer<CThing>                 PParticleEffect;         // +0x38
 };
-FABLE_STATIC_ASSERT(sizeof(CModeHoverBase::CHoverState) == 0x18);
-FABLE_STATIC_ASSERT(sizeof(CModeHoverBase) == 0x40);
+FABLE_STATIC_ASSERT_AT(56, sizeof(CModeHoverBase::CHoverState) == 0x18);
+FABLE_STATIC_ASSERT_AT(57, sizeof(CModeHoverBase) == 0x40);
 }
+// DEF65 hover3: the two asserts are pinned (FABLE_STATIC_ASSERT_AT 56 / 57). The comment lines DEF63 joined above stay joined: wrapping them changes
+//   clang -E -P's blank-line output for four includers (the ppid proof), though no token. New add-only, default-off opt-ins, described at their blocks:
+//   FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES and FABLE_RETAIL_CMODEHOVERBASE_INITIALISEMOVEMENTSPEEDS.
 #endif

@@ -2,57 +2,32 @@
 // Leaf: ?GetBestHoverState@CModeHoverBase@NCreatureMode@@ABEPBVCHoverState@12@ABVC3DVector@@0@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Flags:
+// Re-port (agent DEF65, run hover3; PRIORITY beh71): the row-local CModeBase / CModeHoverBase / C2DVector / STLport models replaced by the shared
+//   engine/NCreatureMode_CModeHoverBase.h (add-only opt-in FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES: the nested predicates, GetBestHoverState),
+//   engine/C2DVector.h and stlport/fable_algorithm.h (find_if; the random-access __find_if declared only). Same bytes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS
+#define FABLE_RETAIL_CMODEHOVERBASE_HOVERSTATE_PREDICATES
 #include "rebuild_abi.h"
-#pragma pack(push,1)
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "stlport/fable_algorithm.h"
 #include "engine/C3DVector.h"
-#pragma pack(pop)
-class C2DVector {
-public:
-    float X,Y;
-    C2DVector(float x,float y):X(x),Y(y) { }
-    C2DVector(const C2DVector& v):X(v.X),Y(v.Y) { }
-};
-namespace std {
-struct input_iterator_tag { };struct forward_iterator_tag:public input_iterator_tag { };struct bidirectional_iterator_tag:public forward_iterator_tag { };struct random_access_iterator_tag:public bidirectional_iterator_tag { };
-template<class T>class allocator { };
-template<class V,class T,class A>class _STLP_alloc_proxy:public A { public:V _M_data; };
-template<class T,class A>class _Vector_base { protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage; };
-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {
-public:const T* begin()const { return this->_M_start; }const T* end()const { return this->_M_finish; }
-};
-template<class T,class R>struct unary_function { typedef T argument_type;typedef R result_type; };
-template<class I,class P>I __fastcall __find_if(I,I,P,const random_access_iterator_tag&);
-template<class I,class P>inline I __fastcall find_if(I first,I last,P pred) { return __find_if(first,last,pred,random_access_iterator_tag()); }
-}
-class CTCCreatureModeManager {
-public:
-    class CModeBase {
-    public:
-        virtual ~CModeBase();
-        // Layout: original parent, weapon filter, removal countdown and active state are unread.
-        unsigned char unobservedModeState[24];
-    };
-};
+#include "engine/C2DVector.h"
+#include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 namespace NCreatureMode {
-class CModeHoverBase:public CTCCreatureModeManager::CModeBase {
-public:
-    class CHoverState {
-    public:
-        // Layout: original animation string, radial area, movement enum and speed are unread by this leaf.
-        unsigned char unobservedHoverState[24];
-    };
-    class CIsValidHoverStateForVelocity:public std::unary_function<CHoverState,bool> {
-    public:
-        C2DVector Vel;
-        CIsValidHoverStateForVelocity(const C2DVector& v):Vel(v) { }
-        bool operator()(const CHoverState&)const;
-    };
-    std::vector<CHoverState> HoverStates;
-    // Layout: CurrentName, PCurrentState, CurrentMovementType, AnimQueue and PParticleEffect are unread.
-    unsigned char unobservedHoverTail[24];
-private:
-    const CHoverState* GetBestHoverState(const C3DVector&,const C3DVector&)const;
-};
 const CModeHoverBase::CHoverState* CModeHoverBase::GetBestHoverState(const C3DVector& direction,const C3DVector& facing)const {
     C3DVector side(facing.Y,-facing.X,0.0f);
     C2DVector velocity(side.Dot(direction),facing.Dot(direction));
@@ -60,6 +35,3 @@ const CModeHoverBase::CHoverState* CModeHoverBase::GetBestHoverState(const C3DVe
     return found==HoverStates.end()?0:found;
 }
 }
-FABLE_STATIC_ASSERT(sizeof(CTCCreatureModeManager::CModeBase)==28);
-FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeHoverBase::CHoverState)==24);
-FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeHoverBase)==64);

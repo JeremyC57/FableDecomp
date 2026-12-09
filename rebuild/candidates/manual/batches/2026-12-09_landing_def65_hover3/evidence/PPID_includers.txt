@@ -1,0 +1,15 @@
+# ppid: the 8 landed sources / tests that (transitively) include engine/NCreatureMode_CModeHoverBase.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/74/CModeHoverNormal_CModeHoverNormal_00744040.cpp
+same rebuild/src/compiled/00/74/CRetailListCountedPointer_clear_00742290.cpp
+same rebuild/src/compiled/00/74/NCreatureModeCModeBase_GetEffectName_00743dd0.cpp
+same rebuild/src/compiled/00/74/NCreatureModeCModeHoverBase_GetEffectHelperPointName_00743df0.cpp
+same rebuild/src/compiled/00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp
+same rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBase_AnimUpdate_008eac30.cpp
+same rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBase_CModeHoverBase_008eac40.cpp
+same rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBase_OnDeactivate_008ea9b0.cpp
+control same 00743e20.cpp
+control same 007440d0.cpp
+control same 00744250.cpp
+control DIFF 008ea500.cpp
+control DIFF 008ea8a0.cpp
+control DIFF 008ea930.cpp

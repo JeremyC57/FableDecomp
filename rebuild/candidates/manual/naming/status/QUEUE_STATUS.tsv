@@ -483,7 +483,7 @@ line	tag	address	correct_symbol	status	other_spellings
 488	534	0099a380	??0CBaseObject@@IAE@XZ	partial	??0CVillageTask@@QAE@XZ
 489	534	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	partial	?CopyBase@CScriptGameResourceObjectScriptedThingBase@Row00e80d60@@QAEXABU12@@Z
 490	534	0099a430	??1CBaseObject@@MAE@XZ	partial	??1CBaseObjectDtor@@UAE@XZ
-491	534	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ || ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+491	534	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
 492	534	004aa840	??1CScriptThing@@UAE@XZ	partial	??1CScriptThing@@QAE@XZ || ??1CScriptThingCopy@@UAE@XZ || ??1CScriptThingParam@@UAE@XZ || ??1CScriptThingRuntime@@UAE@XZ || ??1ScriptMethods@@UAE@XZ || ??1ScriptThingCopy@@QAE@XZ
 493	534	00ab3640	?DeleteData@?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@SIXPAX@Z	closed	
 494	534	00ab15f0	?FindChildIndex@CBoneInfo@C3DAnimationBuilder@@QBEJABVCCharString@@@Z	closed	
@@ -1101,7 +1101,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1112	582	00704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	partial	??4?$CCountedPointer@UCScriptThingImp@@@@QAEAAV0@ABV0@@Z || ??4CCountedPointer@@QAEAAU0@ABU0@@Z
 1113	582	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	partial	?IsWithinDistance@@YI_NABUScriptMethods@@ABVCScriptThing@@M@Z
 1114	582	012c2fe8	??_7CIsThingConscious@NScript@@6B@	partial	??_7CIsThing@NScript@@6B@ || ??_7CIsThingConscious@@6B@ || ??_7CIsThingPredicate@@6B@
-1115	582	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ || ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+1115	582	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
 1116	582	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	partial	??1CMovieImpPointer@@QAE@XZ || ??1CResourcePImp@@QAE@XZ
 1117	582	009aace0	?clear@?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ	partial	?clear@CCutsceneArgMap@@QAEXXZ || ?clear@CCutsceneArgMap@Row00e80d60@@QAEXXZ || OnKill
 1118	mig3	00431f60	??4CDefRootBase@@QAEAAU0@ABU0@@Z	open	??4CResource@@QAEAAV0@ABV0@@Z
@@ -1114,7 +1114,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1125	583	004cff70	?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ	open	OnKill
 1126	583	004cffb0	??1?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@XZ	open	?ReleaseFirstMember_004cffb0@CFirstMemberOwner_004cffb0@
 1127	583	004d0740	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	no_binding	
-1129	583	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ || ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+1129	583	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
 1130	583	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	partial	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
 1131	mig4	004585bd	??1CAggregate_004585bd@@QAE@XZ	open	??1CArmourDef@@UAE@XZ
 1132	584	00e0e040	?ActivateNextLamp@CQ_UndeadRisingScript@NScript@@QAEXXZ	closed	
@@ -1133,7 +1133,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1145	mig5	006e7510	?GetCurrentWorldFrameForMessages@CGameScriptInterface@@QBEJXZ	open	?GetA@@YIPAXPBX@Z || ?GetFrameForMessages_006e7510@CGameScriptInterface_Methods@@QBEJXZ || ?GetMinWorldFrameForMessages@CGameScriptInterface@@IBEJXZ || ?GetThing1@@YIHXZ || @Gsi_A@4
 1146	mig5	006e7530	?GetMaxWorldFrameForMessages@CGameScriptInterface@@QBEJXZ	open	?GetB@@YIPAXPBX@Z || ?GetMaxWorldFrameForMessages@CGameScriptInterface@@IBEJXZ || ?GetMaxWorldFrameForMessages@CGameScriptInterface_Methods@@QBEJXZ || ?GetThing2@@YIHPAX@Z || @Gsi_B@4
 1147	mig5	00cd23b9	?IsScripting@CScriptGameResourceObjectScriptedThingBase@@QAE_NXZ	open	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
-1149	mig5	007e74d0	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	partial	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ || ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+1149	mig5	007e74d0	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	partial	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
 1150	mig5	007e72a0	?Construct@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ,	open	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ || ?Construct@CScriptedThingStorage@@QAEXXZ
 1152	mig5	00449970	?GetPlayer@CPlayerManager_Retail@@QAEPAUCPlayer@@XZ	open	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
 1153	mig5	008ac970	?Destroy@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ	open	??1?$vector@VCScriptThing@@@@QAE@XZ || ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ || ??1CScriptThingVector@@QAE@XZ
@@ -3172,8 +3172,8 @@ line	tag	address	correct_symbol	status	other_spellings
 3655	c696	00686830	??1CTCBase@@UAE@XZ	partial	??1CBase_00686830@@QAE@XZ || ??1CTCBase@@QAE@XZ || ?Dtor@CTCBandit@@QAEXXZ
 3656	c696	00cdd4c0	??1CSpawnedFuncBase@@UAE@XZ	closed	
 3658	c697	004c3200	??1C3DMeshObject@@UAE@XZ	closed	
-3659	c697	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ || ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
-3660	c697	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	partial	??1CScriptGameResourceObjectMovieBase@@QAE@XZ || ??1CScriptGameResourceObjectMovieFull@@UAE@XZ || ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ || ?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ
+3659	c697	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+3660	c697	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	partial	??1CScriptGameResourceObjectMovieFull@@UAE@XZ || ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ || ?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ
 3661	c697	00723f90	??1CTCPhysicsStandard@@UAE@XZ	closed	
 3662	c697	004c2e90	??1C3DAnimationInterpolator@@UAE@XZ	partial	??1C3DAnimationInterpolator@@QAE@XZ
 3663	c697	00569d30	??1LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ	closed	
@@ -6816,7 +6816,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8817	land1011cr	006a1440	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	partial	?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ
 8818	land1011cr	006ae5c0	??$GetTCDriver@VCTCDExperienceOrb@@@CThing@@QAE_NPAPAVCTCDExperienceOrb@@@Z	partial	GetTCDriver
 8819	land1011cr	006e0880	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	closed	
-8820	land1011cr	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	partial	??1CScriptGameResourceObjectMovieBase@@QAE@XZ || ??1CScriptGameResourceObjectMovieFull@@UAE@XZ || ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ || ?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ
+8820	land1011cr	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	partial	??1CScriptGameResourceObjectMovieFull@@UAE@XZ || ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ || ?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ
 8821	land1011cr	0071aab0	?SetEmoteIcon@CTCEmoteIcon@@QAEXW4EEmotePriority@1@JMME@Z	closed	
 8822	land1011cr	007398b0	?push_back@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	partial	?push_back@CPtrVector@@QAEXABUCIntelligentPointerConstThing@@@Z || ?push_back@CThingPointerVector@@QAEXABUCIntelligentPointer@@@Z || ?push_back@CThingPtrVector@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
 8823	land1011cr	007512c0	??$GetTCDriver@VCTCDExplosion@@@CThing@@QAE_NPAPAVCTCDExplosion@@@Z	closed	
@@ -6832,7 +6832,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8833	land1011cr	007e72f0	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z	closed	
 8834	land1011cr	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	partial	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
 8835	land1011cr	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	closed	
-8836	land1011cr	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ || ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+8836	land1011cr	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
 8837	land1011cr	0080c460	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z	partial	?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z || ?CreateThing@@YIPAVCThing@@JPBVC3DVector@@@Z
 8838	land1011cr	0080cbf0	?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z	partial	?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z
 8839	land1011cr	00811830	??0CEventHitBySpecialAbility@NEntityEvents@@QAE@ABVCHitParameters@@W4EHeroAbility@@@Z	closed	

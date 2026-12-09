@@ -8,26 +8,40 @@
 //   Constructor ??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z (Ego_r 0x00756C70 + FableWin 0x024C04B0; user-declared public), the row 0x00744040 as
 //   respelt by run uHN (agent BEH64).
 // Model (the 0x007426F0 Alloc form): CModeHoverNormal has no shared header; it derives from its RTTI direct base (rtti_bases.tsv
-//   .?AVCModeHoverNormal@NCreatureMode@@ : NCreatureMode::CModeHoverBase@0 : CTCCreatureModeManager::CModeBase); CModeHoverBase has no header either and is
-//   declared here on the containers-free view of engine/CTCCreatureModeManager.h (FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS) with its ctor only.
-//   Declared: the ctor, the GetType override (CModeBase slot 1 is pure) and Alloc; own members opaque. No cast: CModeBase is at offset 0.
-// Unit (agent BEH64): lands with or after the ctor respell of row 0x00744040 in run uHN, which until then defines the old spelling.
-#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+//   .?AVCModeHoverNormal@NCreatureMode@@ : NCreatureMode::CModeHoverBase@0 : CTCCreatureModeManager::CModeBase).
+//   Declared as the landed constructor row 0x00744040 declares it, plus Alloc (sizeof 0x4C: Filter +0x40). No cast: CModeBase is at offset 0.
+// Re-port (agent DEF65, run hover3; PRIORITY beh71): the row-local CModeHoverBase (ctor + opaque members on the containers-free CModeBase view) replaced
+//   by the shared engine/NCreatureMode_CModeHoverBase.h. Same bytes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CANIMFILTER
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
 #include "engine/CTCCreatureModeManager.h"
+#include "engine/CAnimFilterOfGroup.h"
+#include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 namespace NCreatureMode {
-class CModeHoverBase : public CTCCreatureModeManager::CModeBase {
-public:
-    CModeHoverBase(CThing& thing);                                       // 0x008EAC40
-private:
-    unsigned char Members[0x40 - sizeof(CTCCreatureModeManager::CModeBase)];
-};
-class CModeHoverNormal : public CModeHoverBase {
+class CModeHoverNormal : public CModeHoverBase {                         // the landed 0x00744040 declaration
 public:
     CModeHoverNormal(CThing& thing);                                     // 0x00744040
-    virtual unsigned long GetType() const;
-    static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& thing);
+    virtual unsigned long GetType() const;                               // 0x007440C0
+    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x007440D0
+    static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& thing);   // 0x00744250
+protected:
+    virtual CCharString GetAnimPrefix() const;                           // 0x007440E0
+    virtual EAnimUpdateMode GetAnimUpdateType() const;                   // 0x00744100
+    virtual CCharString GetEffectName() const;                           // 0x00744110
 private:
-    unsigned char Members[0x4C - 0x40];                                  // sizeof(CModeHoverNormal) = 0x4C
+    CAnimFilterOfGroup Filter;                                           // +0x40
 };
 CTCCreatureModeManager::CModeBase* __fastcall CModeHoverNormal::Alloc(CThing& thing)
 {

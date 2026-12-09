@@ -1,0 +1,38 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00744250	6	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00744250	21	DISP32	??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z	00744040	same_witness	self	func	agree_pdb	??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z	leaf	-
+008ea500	16	DISP32	?GetWorld@CModeBase@CTCCreatureModeManager@@QBEAAVCWorld@@XZ	0073a680	other_witness	self	func	agree_pdb	?GetWorld@CModeBase@CTCCreatureModeManager@@QBEAAVCWorld@@XZ	leaf	-
+008ea500	54	DISP32	??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600	other_witness	self	func	agree_pdb	??H@YI?AVCCharString@@ABV0@PBD@Z	leaf	-
+008ea500	63	DISP32	?GetMovementSpeedFromAnimation@NCreatureMode@@YIMABVCCharString@@ABVCThingCreatureBase@@ABVCMeshDataBank@@@Z	00861c90	other_witness	self	func	agree_pdb	?GetMovementSpeedFromAnimation@NCreatureMode@@YIMABVCCharString@@ABVCThingCreatureBase@@ABVCMeshDataBank@@@Z	leaf	-
+008ea500	76	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+008ea500	95	DISP32	??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600	other_witness	self	func	agree_pdb	??H@YI?AVCCharString@@ABV0@PBD@Z	leaf	-
+008ea500	104	DISP32	?GetMovementSpeedFromAnimation@NCreatureMode@@YIMABVCCharString@@ABVCThingCreatureBase@@ABVCMeshDataBank@@@Z	00861c90	other_witness	self	func	agree_pdb	?GetMovementSpeedFromAnimation@NCreatureMode@@YIMABVCCharString@@ABVCThingCreatureBase@@ABVCMeshDataBank@@@Z	leaf	-
+008ea500	117	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+008ea500	136	DISP32	??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600	other_witness	self	func	agree_pdb	??H@YI?AVCCharString@@ABV0@PBD@Z	leaf	-
+008ea500	145	DISP32	?GetMovementSpeedFromAnimation@NCreatureMode@@YIMABVCCharString@@ABVCThingCreatureBase@@ABVCMeshDataBank@@@Z	00861c90	other_witness	self	func	agree_pdb	?GetMovementSpeedFromAnimation@NCreatureMode@@YIMABVCCharString@@ABVCThingCreatureBase@@ABVCMeshDataBank@@@Z	leaf	-
+008ea500	158	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+008ea500	165	DISP32	?GetDefHoverSlowSpeed@CThingCreatureBase@@QBEMXZ	006620e0	same_witness	self	func	agree_pdb	?GetDefHoverSlowSpeed@CThingCreatureBase@@QBEMXZ	leaf	-
+008ea500	176	DISP32	?GetDefHoverMediumSpeed@CThingCreatureBase@@QBEMXZ	006620f0	same_witness	self	func	agree_pdb	?GetDefHoverMediumSpeed@CThingCreatureBase@@QBEMXZ	leaf	-
+008ea500	187	DISP32	?GetDefHoverFastSpeed@CThingCreatureBase@@QBEMXZ	00662100	same_witness	self	func	agree_pdb	?GetDefHoverFastSpeed@CThingCreatureBase@@QBEMXZ	leaf	-
+008ea500	201	dir32	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	other_witness	self	data	agree_pdb	?DELTA_NOTIONAL_ZERO@@3MB	leaf	-
+008ea500	218	dir32	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	other_witness	self	data	agree_pdb	?DELTA_NOTIONAL_ZERO@@3MB	leaf	-
+008ea500	257	dir32	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	other_witness	self	data	agree_pdb	?DELTA_NOTIONAL_ZERO@@3MB	leaf	-
+008ea500	274	dir32	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	other_witness	self	data	agree_pdb	?DELTA_NOTIONAL_ZERO@@3MB	leaf	-
+008ea500	313	dir32	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	other_witness	self	data	agree_pdb	?DELTA_NOTIONAL_ZERO@@3MB	leaf	-
+008ea500	330	dir32	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	other_witness	self	data	agree_pdb	?DELTA_NOTIONAL_ZERO@@3MB	leaf	-
+008ea500	404	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+008ea500	445	dir32	?NullChar@CCharString@@1DB	0129aaf4	other_witness	no_self	data	split_fixable		leaf	-
+008ea500	458	dir32	?NullChar@CCharString@@1DB	0129aaf4	other_witness	no_self	data	split_fixable		leaf	-
+008ea500	532	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+008ea500	561	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+008ea500	602	dir32	?NullChar@CCharString@@1DB	0129aaf4	other_witness	no_self	data	split_fixable		leaf	-
+008ea500	615	dir32	?NullChar@CCharString@@1DB	0129aaf4	other_witness	no_self	data	split_fixable		leaf	-
+008ea500	689	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+008ea500	718	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+008ea500	759	dir32	?NullChar@CCharString@@1DB	0129aaf4	other_witness	no_self	data	split_fixable		leaf	-
+008ea500	772	dir32	?NullChar@CCharString@@1DB	0129aaf4	other_witness	no_self	data	split_fixable		leaf	-
+008ea500	848	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+008ea500	874	DISP32	?GetMovementSpeedFromAnimation@NCreatureMode@@YIMABVCCharString@@ABVCThingCreatureBase@@ABVCMeshDataBank@@@Z	00861c90	other_witness	self	func	agree_pdb	?GetMovementSpeedFromAnimation@NCreatureMode@@YIMABVCCharString@@ABVCThingCreatureBase@@ABVCMeshDataBank@@@Z	leaf	-
+008ea500	912	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+008ea8a0	105	DISP32	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForMovementType@23@ABUrandom_access_iterator_tag@0@@Z	008ebb50	same_witness	self	func	agree_std	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@C	leaf	-
+008ea930	97	DISP32	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForVelocity@23@ABUrandom_access_iterator_tag@0@@Z	008ebc90	same_witness	self	func	agree_std	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CMode	leaf	-

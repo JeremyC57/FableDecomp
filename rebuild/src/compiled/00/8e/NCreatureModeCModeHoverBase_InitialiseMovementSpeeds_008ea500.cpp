@@ -20,7 +20,11 @@
 //   (VIRTUALS: GetWorld), engine/CThingCreatureBase.h (overlay opt-in FABLE_RETAIL_CTHINGCREATUREBASE_GETDEFHOVERSPEEDS: Ego_r + FableWin
 //   GetDefHover{Slow,Medium,Fast}Speed), engine/CWorld.h (FLAT_GETMESHBANK), fable_string.h (ENDSWITH); 0x00861C90 takes its Ego_r / FableWin
 //   NCreatureMode::GetMovementSpeedFromAnimation spelling. Own leaf QAE -> AAE (private in both PDBs). RELOCATION_MATCH in one form.
+// Re-port (agent DEF65, run hover3; PRIORITY beh71): the row-local CModeHoverBase replaced by the shared engine/NCreatureMode_CModeHoverBase.h
+//   (add-only opt-in FABLE_RETAIL_CMODEHOVERBASE_INITIALISEMOVEMENTSPEEDS declares the private member). Same bytes.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODEHOVERBASE_INITIALISEMOVEMENTSPEEDS
 #define FABLE_RETAIL_CCHARSTRING_ENDSWITH
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
@@ -40,45 +44,16 @@
 #include "engine/CWorld.h"
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CIntelligentPointer.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 
 CCharString __fastcall operator+(const CCharString& left, const char* right);          // 0x0099F600
 extern const float DELTA_NOTIONAL_ZERO;                                                // 0x0129BA3C (1e-4f)
 class CMeshDataBank;
-enum EAnimUpdateMode;
 
 namespace NCreatureMode {
 float __fastcall GetMovementSpeedFromAnimation(const CCharString& anim_name, const CThingCreatureBase& creature, const CMeshDataBank& bank);   // 0x00861C90
-
-class CModeHoverBase : public CTCCreatureModeManager::CModeBase {
-public:
-    class CRadialArea {
-    public:
-        float ThetaLow;                                                                // +0x00
-        float ThetaHigh;                                                               // +0x04
-        float RadHigh;                                                                 // +0x08
-    };
-    class CHoverState {
-    public:
-        CCharString   AnimName;                                                        // +0x00
-        CRadialArea   Area;                                                            // +0x04
-        EMovementType MovementType;                                                    // +0x10
-        float         MovementSpeed;                                                   // +0x14
-    };
-    virtual void OnActivate();
-protected:
-    virtual CCharString GetAnimPrefix() const = 0;                                     // slot 12 (+0x30)
-    virtual EAnimUpdateMode GetAnimUpdateType() const = 0;                             // slot 13 (+0x34)
-    virtual CCharString GetEffectName() const;                                         // slot 14 (+0x38)
-    virtual CCharString GetEffectHelperPointName() const;                              // slot 15 (+0x3c)
-private:
-    void InitialiseMovementSpeeds();                                                   // 0x008EA500
-    std::vector<CHoverState> HoverStates;                                              // +0x1c
-    CCharString CurrentName;                                                           // +0x28
-    const CHoverState* PCurrentState;                                                  // +0x2c
-    long CurrentMovementType;                                                          // +0x30
-    std::list<void*> AnimQueue;                                                        // +0x34 list<CCountedPointer<CHoverAnim> >
-    CIntelligentPointer<CThing> PParticleEffect;                                       // +0x38
-};
 
 void CModeHoverBase::InitialiseMovementSpeeds()
 {

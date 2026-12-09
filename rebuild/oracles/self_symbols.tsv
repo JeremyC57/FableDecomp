@@ -29781,3 +29781,8 @@ address	symbol	status	leaf_given
 00eeb7b0	?Main@CExpression_PicklockScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CExpression_PicklockScript@NScript@@UAEXXZ
 00eec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
 00eec890	?Main@CGlobal_OpenChestScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CGlobal_OpenChestScript@NScript@@UAEXXZ
+00743e20	?GetAnimFilter@CModeWalkInAllDirections@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	MATCH	?GetAnimFilter@CModeWalkInAllDirections@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+007440d0	?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	MATCH	?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+008ea500	?InitialiseMovementSpeeds@CModeHoverBase@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	?InitialiseMovementSpeeds@CModeHoverBase@NCreatureMode@@AAEXXZ
+008ea8a0	?GetMovementSpeed@CModeHoverBase@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z	RELOCATION_MATCH	?GetMovementSpeed@CModeHoverBase@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z
+008ea930	?GetBestHoverState@CModeHoverBase@NCreatureMode@@ABEPBVCHoverState@12@ABVC3DVector@@0@Z	RELOCATION_MATCH	?GetBestHoverState@CModeHoverBase@NCreatureMode@@ABEPBVCHoverState@12@ABVC3DVector@@0@Z

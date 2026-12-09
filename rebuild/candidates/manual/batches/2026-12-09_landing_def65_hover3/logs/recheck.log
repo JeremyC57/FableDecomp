@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00743e20   MATCH            PASS   GetAnimFilter
+007440d0   MATCH            PASS   GetAnimFilter
+00744250   RELOCATION_MATCH PASS   Alloc
+008ea500   RELOCATION_MATCH PASS   InitialiseMovementSpeeds
+008ea8a0   RELOCATION_MATCH PASS   GetMovementSpeed
+008ea930   RELOCATION_MATCH PASS   GetBestHoverState
+
+WINS: 6
+  00743e20 MATCH NCreatureMode::CModeWalkInAllDirections::?GetAnimFilter@CModeWalkInAllDirections@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+  007440d0 MATCH NCreatureMode::CModeHoverNormal::?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+  00744250 RELOCATION_MATCH NCreatureMode::CModeHoverNormal::?Alloc@CModeHoverNormal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  008ea500 RELOCATION_MATCH NCreatureMode::CModeHoverBase::?InitialiseMovementSpeeds@CModeHoverBase@NCreatureMode@@AAEXXZ
+  008ea8a0 RELOCATION_MATCH NCreatureMode::CModeHoverBase::?GetMovementSpeed@CModeHoverBase@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z
+  008ea930 RELOCATION_MATCH NCreatureMode::CModeHoverBase::?GetBestHoverState@CModeHoverBase@NCreatureMode@@ABEPBVCHoverState@12@ABVC3DVector@@0@Z

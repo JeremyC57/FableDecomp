@@ -1,0 +1,13 @@
+relsym: 6 objects, 0 problems, 0 vftables unbound at the retail address
+00743e20 new:  head: 
+007440d0 new:  head: 
+00744250 new:  head: 
+008ea500 new:       2 EQ       6 NOADDR  head:       2 EQ       6 NOADDR 
+008ea8a0 new:      12 NOADDR  head:       9 NOADDR 
+  GAINED 008ea8a0 ??0bidirectional_iterator_tag@std@@QAE@XZ
+  GAINED 008ea8a0 ??0forward_iterator_tag@std@@QAE@XZ
+  GAINED 008ea8a0 ??0random_access_iterator_tag@std@@QAE@XZ
+008ea930 new:      12 NOADDR  head:       9 NOADDR 
+  GAINED 008ea930 ??0bidirectional_iterator_tag@std@@QAE@XZ
+  GAINED 008ea930 ??0forward_iterator_tag@std@@QAE@XZ
+  GAINED 008ea930 ??0random_access_iterator_tag@std@@QAE@XZ
