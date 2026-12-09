@@ -1,0 +1,3 @@
+00b2cb40 UNDEF not in PDB sets / bindings: ??_GCShaderBase@@UAEPAXI@Z
+00b99d90 UNDEF not in PDB sets / bindings: ??_GCShaderBase@@UAEPAXI@Z
+relsym: 4 objects, 2 problems, 0 vftables unbound at the retail address

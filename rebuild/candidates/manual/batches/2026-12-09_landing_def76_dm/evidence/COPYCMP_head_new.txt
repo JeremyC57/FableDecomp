@@ -1,0 +1,12 @@
+## 00bea110
+DIFF ?UpdateConstants@CEngineWaterSettings@@QAEXABVCEngineComponentRenderParams@@@Z: bytes equal (1607 b); relocations 17/17, same offsets+types: True; symbol substitutions: [('?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A', '?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A')]
+copycmp: 25 head / 25 new sections, 1 differ
+## 00b2cb40
+DIFF ??0CEngineSurfaceCompositionManager@@QAE@XZ: bytes equal (1637 b); relocations 67/67, same offsets+types: True; symbol substitutions: [('?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A', '?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A')]
+copycmp: 89 head / 89 new sections, 1 differ
+## 00b5a160
+DIFF ?UpdateUVs@CEngineScreenEffectColourFilter_UpdateUVs@@QAEXXZ: bytes equal (108 b); relocations 5/5, same offsets+types: True; symbol substitutions: [('?g_pDisplayManager_01436e1c@@3PAUCDisplayManager_01436e1c@@A', '?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A')]
+copycmp: 3 head / 3 new sections, 1 differ
+## 00b99d90
+DIFF ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z: bytes equal (1805 b); relocations 101/101, same offsets+types: True; symbol substitutions: [('?g_pEngineDisplay@@3PAUCEngineDisplay@@A', '?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A')]
+copycmp: 37 head / 37 new sections, 1 differ

@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00b77e20   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00b77e20   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b77e20   WARN SHARED_HEADER_AVAILABLE CPreTransposedBoneMatrix (engine/CPreTransposedBoneMatrix.h)
+00b77e20   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00b77e20   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+00b77e20   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00b77e20   WARN SHARED_HEADER_AVAILABLE CWaterPatchMesh (engine/CWaterPatchMesh.h)
+00b77e20   WARN SHARED_HEADER_AVAILABLE CEngineWaterRenderer (engine/CEngineWaterRenderer.h)
+00b77e20   HEADER_POLICY    -      RenderSeaNonReflectiveForeground
+00b63010   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+00b63010   HEADER_POLICY    -      RenderBaseBand
+
+WINS: 0
+EXIT 0

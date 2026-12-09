@@ -1,0 +1,35 @@
+# identifier grep (word match), rebuild/src + rebuild/include, worktree and main: files naming each old identifier
+## g_pEngineEnvironment in wt_T1B2
+rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaNonReflectiveForeground_00b77e20.cpp
+## g_pEngineEnvironment in FableDecomp
+rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaNonReflectiveForeground_00b77e20.cpp
+## g_pEngineState_01436e8c in wt_T1B2
+rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_LoadNewScene_00b599c0.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ComputeGlowColor_00b5f8c0.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CaptureEnvironmentParameters_00b5bd70.cpp
+rebuild/src/compiled/00/b6/CEngineSkyRenderer_RenderBaseBand_00b63010.cpp
+## g_pEngineState_01436e8c in FableDecomp
+rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_LoadNewScene_00b599c0.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ComputeGlowColor_00b5f8c0.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CaptureEnvironmentParameters_00b5bd70.cpp
+rebuild/src/compiled/00/b6/CEngineSkyRenderer_RenderBaseBand_00b63010.cpp
+## CEngineEnvironmentManagerView in wt_T1B2
+rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaNonReflectiveForeground_00b77e20.cpp
+## CEngineEnvironmentManagerView in FableDecomp
+rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaNonReflectiveForeground_00b77e20.cpp
+## SEngineState_01436e8c in wt_T1B2
+rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_LoadNewScene_00b599c0.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ComputeGlowColor_00b5f8c0.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CaptureEnvironmentParameters_00b5bd70.cpp
+rebuild/src/compiled/00/b5/CEngineWeatherRenderer_WorldFrameUpdate_00b52b30.cpp
+rebuild/src/compiled/00/b6/CEngineSkyRenderer_RenderBaseBand_00b63010.cpp
+rebuild/src/compiled/00/b8/CEngineSimulationManager_PausedWorldFrameUpdate_00b80840.cpp
+rebuild/src/compiled/00/b8/CEngineSimulationManager_WorldFrameUpdate_00b80790.cpp
+## SEngineState_01436e8c in FableDecomp
+rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_LoadNewScene_00b599c0.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ComputeGlowColor_00b5f8c0.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CaptureEnvironmentParameters_00b5bd70.cpp
+rebuild/src/compiled/00/b5/CEngineWeatherRenderer_WorldFrameUpdate_00b52b30.cpp
+rebuild/src/compiled/00/b6/CEngineSkyRenderer_RenderBaseBand_00b63010.cpp
+rebuild/src/compiled/00/b8/CEngineSimulationManager_PausedWorldFrameUpdate_00b80840.cpp
+rebuild/src/compiled/00/b8/CEngineSimulationManager_WorldFrameUpdate_00b80790.cpp

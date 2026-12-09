@@ -1,0 +1,6 @@
+## 00b77e20
+DIFF ?RenderSeaNonReflectiveForeground@CEngineWaterRenderer@@AAEXM@Z: bytes equal (1486 b); relocations 56/56, same offsets+types: True; symbol substitutions: [('?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A', '?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A')]
+copycmp: 28 head / 28 new sections, 1 differ
+## 00b63010
+DIFF ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ: bytes equal (581 b); relocations 23/23, same offsets+types: True; symbol substitutions: [('?g_pEngineState_01436e8c@@3PAUSEngineState_01436e8c@@A', '?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A')]
+copycmp: 11 head / 11 new sections, 1 differ

@@ -14,7 +14,7 @@
 //   ?CalcReflectToRefractBlendFactors@CEngineWaterSettings@@QAEXMM@Z 0x00BE94B0 (defined here: VC7.1 expands it at 0x00BEA16A, and the
 //   out-of-line copy this TU emits is byte-identical to retail 0x00BE94B0).
 // Globals (the landed CEngine::Initialise 0x00B26360 spellings): NEngineInternal::GPEngineWorldMap 0x01436E8C, NEngineInternal::GPResourceManager 0x01436E98,
-//   g_pEngineEnvironmentDef 0x01436E24, g_pDisplayManager_01436e1c 0x01436E1C, g_LandscapeRenderer_01436EA8 0x01436EA8.
+//   g_pEngineEnvironmentDef 0x01436E24, NEngineInternal::GPDisplayManager 0x01436E1C, g_LandscapeRenderer_01436EA8 0x01436EA8.
 // Layout: engine/CEngineWaterSettings.h with the TYPED opt-in (C2DVector[3][2] shifts +0xE8, histories [3][2][2] +0x118, CMatrix3x4
 //   members); the interpolation fraction is Params->InterpolationInfo.BulletTimeCurrent.WFInterpolate (Params +0x3C); the theme
 //   channel 0 colour 14 (+0xE0) and scalers 23..29 (+0x18C..+0x1A4) are the water values (no enumerator names recovered: the PDB
@@ -70,7 +70,8 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; } 
 // Naming (NF481 gen): 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (was ?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B, DATA)
 class CEnvironmentDef;  // NF481: forward declaration
 namespace NEngineInternal { extern CEnvironmentDef const * GPEnvironmentDef; }  /* NF481: PDB declaration (bodiless, r3) */        // 0x01436E24
-extern CDisplayManager*          g_pDisplayManager_01436e1c;     // 0x01436E1C
+// Naming (DEF76): 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A (Ego_r.pdb + FableWin.pdb; was ?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A)
+namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }             // 0x01436E1C
 
 void CEngineWaterSettings::CalcReflectToRefractBlendFactors(float start, float end)
 {
@@ -121,7 +122,7 @@ void CEngineWaterSettings::UpdateConstants(const CEngineComponentRenderParams& p
     CosShift = (float)GFCos(swell);
     ShoreSinShift = SinShift - 1.0f;
 
-    C2DExtentsI resolution = g_pDisplayManager_01436e1c->PeekBackBufferResolution();
+    C2DExtentsI resolution = NEngineInternal::GPDisplayManager->PeekBackBufferResolution();
     float inv_width = 1.0f / resolution.X;
     float inv_height = 1.0f / resolution.Y;
     float fade = NEngineInternal::GPLandscapeRenderer->GetSettings().ForegroundFadeStart - 22.627417f;

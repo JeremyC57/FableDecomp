@@ -1,0 +1,5 @@
+# QUEUE_STATUS.tsv lines whose status changed (main tracker, before -> after run wm): line tag address correct_symbol before -> after
+9903	land1115ga	01436e8c	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	partial -> closed
+12521	land1122p26	01436e8c	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	partial -> closed
+# queue lines naming the run's targets that stay not closed:
+4569	c722	01436e8c	?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A	open	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A

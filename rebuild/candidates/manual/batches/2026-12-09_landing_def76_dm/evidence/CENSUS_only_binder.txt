@@ -1,0 +1,27 @@
+# identifier grep (word match), rebuild/src + rebuild/include, worktree and main: files naming each old identifier
+## g_pDisplayManager_01436e1c in wt_T1B2
+rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_RenderColorFilteredQuad_00b5af80.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_UpdateUVs_00b5a160.cpp
+rebuild/src/compiled/00/b6/CEngineSkyRenderer_GetEnvironmentMap_00b665e0.cpp
+rebuild/src/compiled/00/be/CEngineWaterSettings_UpdateConstants_00bea110.cpp
+## g_pDisplayManager_01436e1c in FableDecomp
+rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_RenderColorFilteredQuad_00b5af80.cpp
+rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_UpdateUVs_00b5a160.cpp
+rebuild/src/compiled/00/b6/CEngineSkyRenderer_GetEnvironmentMap_00b665e0.cpp
+rebuild/src/compiled/00/be/CEngineWaterSettings_UpdateConstants_00bea110.cpp
+## g_pEngineDisplay in wt_T1B2
+rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp
+## g_pEngineDisplay in FableDecomp
+rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp
+## CDisplayManager_01436e1c in wt_T1B2
+rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_UpdateUVs_00b5a160.cpp
+## CDisplayManager_01436e1c in FableDecomp
+rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_UpdateUVs_00b5a160.cpp
+## CEngineDisplay in wt_T1B2
+rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5d00.cpp
+rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp
+## CEngineDisplay in FableDecomp
+rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5d00.cpp
+rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?g_pDisplayManager_01436e1c@@3PAUCDisplayManager_01436e1c@@A	01436e1c	00b5a160	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside this run names it; row 0x00B5A160 now binds ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A, already in the table (witness 00b24690)
+delete	?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A	01436e1c	00b2cb40	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside this run names it; row 0x00B2CB40 now binds ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A, already in the table (witness 00b24690)
+delete	?g_pEngineDisplay@@3PAUCEngineDisplay@@A	01436e1c	00b99d90	made-up spelling; census evidence/CENSUS_only_binder.txt: no landed source outside this run names it; row 0x00B99D90 now binds ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A, already in the table (witness 00b24690)

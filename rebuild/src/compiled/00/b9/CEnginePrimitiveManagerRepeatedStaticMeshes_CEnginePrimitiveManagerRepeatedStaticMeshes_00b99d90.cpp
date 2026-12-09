@@ -55,9 +55,10 @@ class CIndexBuffer { public:                              // 0x14 bytes
     unsigned char _body[0x10];
     CIndexBuffer();                                // 0x00AC1EC0
 };
-struct CEngineDisplay {
-};
-extern CEngineDisplay* g_pEngineDisplay;           // 0x01436E1C
+// Naming (DEF76): 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A (Ego_r.pdb + FableWin.pdb; was the row-local stand-in
+//   ?g_pEngineDisplay@@3PAUCEngineDisplay@@A)
+class CDisplayManager;
+namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }   // 0x01436E1C
 struct CSIMDVariableBlock;
 
 class CEnginePrimitiveManager { public:                   // 0x0c bytes
@@ -112,7 +113,7 @@ CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStat
     VertexShaderDepthBufferShadowed = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)14)->GetVertexShader("VSHADER_REPEATED_MESH_SHADOWED");
     PixelShaderDepthBufferShadowedStippleAlpha = NEngineInternal::GPResourceManager->GetPShaderResource()->GetPixelShader("PSHADER_REPEATED_MESH_SHADOWED_STIPPLE_ALPHA");
     VertexShaderDepthBufferShadowedStippleAlpha = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)14)->GetVertexShader("VSHADER_REPEATED_MESH_SHADOWED_STIPPLE_ALPHA");
-    if (reinterpret_cast<const CDisplayManager*>(g_pEngineDisplay)->GetPixelShaderVersion() >= 1400)
+    if (NEngineInternal::GPDisplayManager->GetPixelShaderVersion() >= 1400)
     {
         PixelShaderColourBufferShadowed = NEngineInternal::GPResourceManager->GetPShaderResource()->GetPixelShader("PSHADER_REPEATED_MESH_COLBUFF_SHADOWED");
         VertexShaderColourBufferShadowed = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)14)->GetVertexShader("VSHADER_REPEATED_MESH_COLBUFF_SHADOWED");

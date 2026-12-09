@@ -184,7 +184,11 @@ struct CEngineEnvironmentManagerView {             // @ 0x01436E8C
     unsigned char _pad0[0x198];
     CEnvironmentOwner* Owner;                      // +0x198
 };
-extern CEngineEnvironmentManagerView* g_pEngineEnvironment;   // 0x01436E8C
+// Naming (DEF76): 0x01436E8C ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A (Ego_r.pdb + FableWin.pdb; was the row-local stand-in
+//   ?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A). The global has its PDB type; the row-local view of the +0x198 chain is
+//   reached by a cast at the one use (the port onto engine/CEngineWorldMap.h PeekGameWorld is open).
+class CEngineWorldMap;
+namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x01436E8C
 
 static inline float Clamp(float v, float lo, float hi)
 {
@@ -266,7 +270,7 @@ void CEngineWaterRenderer::RenderSeaNonReflectiveForeground(float time)
     colour.X = SeaColour.X;
     colour.Y = SeaColour.Y;
     colour.Z = SeaColour.Z;
-    colour.W = g_pEngineEnvironment->Owner->GetSource()->GetEnvironment()->State->Brightness * SeaColourBrightness;
+    colour.W = reinterpret_cast<CEngineEnvironmentManagerView*>(NEngineInternal::GPEngineWorldMap)->Owner->GetSource()->GetEnvironment()->State->Brightness * SeaColourBrightness;
     NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(7, colour);
     NEngineInternal::GPShaderRenderManager->PrepareForRender(0x604);
     for (CWaterPatchMesh** it = SeaNonReflectiveForegroundRenderList.begin(); it != SeaNonReflectiveForegroundRenderList.end(); ++it)

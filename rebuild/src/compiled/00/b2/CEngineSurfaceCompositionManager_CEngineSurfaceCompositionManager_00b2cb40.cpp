@@ -27,7 +27,7 @@
 //   GetGPUScratchBufferTextureManager (+0x3190), CVertexShader::operator= and the temporary's ~CVertexShader, CGraphicDataBankInit()
 //   (out of line at 0x00415B80 elsewhere), CGraphicDataBank::GetPixelFormat (PixelFormats[1] +0x28C, [0] +0x288), GFGetTopBit x4,
 //   C2DExtentsI(long, long) x4.
-// Globals: the display manager pointer 0x01436E1C (established spelling g_pDisplayManager_01436e1c), NEngineInternal::GPResourceManager
+// Globals: the display manager pointer 0x01436E1C (NEngineInternal::GPDisplayManager, Ego_r.pdb + FableWin.pdb), NEngineInternal::GPResourceManager
 //   0x01436E98.
 // Shape: (1) the shader resource is named before the call so its pointer is read before the implicit "VSHADER_SCREEN_FX_COPY"
 //   CCharString temporary is built (retail 0x00B2CD06 / 0x00B2CD1D); (2) CompressedAlphaPixelFormat is copied before the opaque one
@@ -54,7 +54,8 @@
 #include "engine/C2DExtentsI.h"
 #include "engine/GFGetNextPowerOfTwo.h"
 
-extern CDisplayManager* g_pDisplayManager_01436e1c;                      // 0x01436E1C (established spelling)
+// Naming (DEF76): 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A (Ego_r.pdb + FableWin.pdb; was ?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A)
+namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }   // 0x01436E1C
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 
 CEngineSurfaceCompositionManager::CEngineSurfaceCompositionManager()
@@ -64,9 +65,9 @@ CEngineSurfaceCompositionManager::CEngineSurfaceCompositionManager()
     MinRenderTargetSize = 64;
     MinMipMapLevels = 5;
     MaxCompositeTextureSize = 256;
-    if (!g_pDisplayManager_01436e1c->GetBestOpaqueTextureFormat(32, OpaquePixelFormat, false))
-        g_pDisplayManager_01436e1c->GetBestOpaqueTextureFormat(16, OpaquePixelFormat, false);
-    g_pDisplayManager_01436e1c->GetBestAlphaTextureFormat(32, AlphaPixelFormat);
+    if (!NEngineInternal::GPDisplayManager->GetBestOpaqueTextureFormat(32, OpaquePixelFormat, false))
+        NEngineInternal::GPDisplayManager->GetBestOpaqueTextureFormat(16, OpaquePixelFormat, false);
+    NEngineInternal::GPDisplayManager->GetBestAlphaTextureFormat(32, AlphaPixelFormat);
     const CShaderResource* shader_resource = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)13);
     ScreenCopyVertexShader = shader_resource->GetVertexShader("VSHADER_SCREEN_FX_COPY");
     CompletedDiskCacheFileName = NEngineInternal::GPResourceManager->PeekWriteableEngineCachePath() + L"comfront.dat";
@@ -76,12 +77,12 @@ CEngineSurfaceCompositionManager::CEngineSurfaceCompositionManager()
     MaxPreloadTime = 5.0f;
     CurrentFrame = 0;
     CGraphicDataBankInit init;
-    g_pDisplayManager_01436e1c->GetBestCompressedOpaqueTextureFormat(32, init.NonAlphaFormat);
-    g_pDisplayManager_01436e1c->GetBestCompressedAlphaTextureFormat(32, init.AlphaFormat);
-    g_pDisplayManager_01436e1c->GetBestCompressedBooleanAlphaTextureFormat(16, init.BooleanAlphaFormat);
-    g_pDisplayManager_01436e1c->GetBestAlphaTextureFormat(32, init.UncompressedAlphaFormat);
-    g_pDisplayManager_01436e1c->GetBestOpaqueTextureFormat(32, init.UncompressedNonAlphaFormat, false);
-    g_pDisplayManager_01436e1c->GetBestSignedTextureFormat(16, init.SignedFormat);
+    NEngineInternal::GPDisplayManager->GetBestCompressedOpaqueTextureFormat(32, init.NonAlphaFormat);
+    NEngineInternal::GPDisplayManager->GetBestCompressedAlphaTextureFormat(32, init.AlphaFormat);
+    NEngineInternal::GPDisplayManager->GetBestCompressedBooleanAlphaTextureFormat(16, init.BooleanAlphaFormat);
+    NEngineInternal::GPDisplayManager->GetBestAlphaTextureFormat(32, init.UncompressedAlphaFormat);
+    NEngineInternal::GPDisplayManager->GetBestOpaqueTextureFormat(32, init.UncompressedNonAlphaFormat, false);
+    NEngineInternal::GPDisplayManager->GetBestSignedTextureFormat(16, init.SignedFormat);
     init.MaxGraphicWidth = MaxCompositeTextureSize;
     init.MaxGraphicHeight = MaxCompositeTextureSize;
     init.GenerateMipmaps = false;

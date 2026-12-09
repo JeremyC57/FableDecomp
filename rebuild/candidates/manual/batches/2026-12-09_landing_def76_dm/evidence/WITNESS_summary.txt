@@ -1,0 +1,12 @@
+{'reproduced': 7, 'reproduced_leaf': 6, 'table_lines': 7, 'reproduced_slot': 1}
+rows by grade: {'RELOCATION_MATCH': 4}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'no_self', 'data')	34
+  ('other_witness', 'no_self', 'vftable')	22
+  ('other_witness', 'other_spelling', 'func')	3
+  ('other_witness', 'self', 'c')	2
+  ('other_witness', 'self', 'func')	87
+  ('other_witness', 'self', 'vftable')	2
+PAIRS.tsv
+SLOT_TABLE_CHANGES_1.tsv
+summary.txt

@@ -162,13 +162,16 @@ struct SEngineState_01436e8c {
     unsigned char         _pad[0x198];
     CEnvironmentProvider* m_pEnvironmentProvider;       // +0x198
 };
-extern SEngineState_01436e8c* g_pEngineState_01436e8c;  // 0x01436E8C
+// Naming (DEF76): 0x01436E8C ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A (Ego_r.pdb + FableWin.pdb; was the row-local stand-in
+//   ?g_pEngineState_01436e8c@@3PAUSEngineState_01436e8c@@A). The global has its PDB type; the row-local view is reached by a cast at the one use.
+class CEngineWorldMap;
+namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x01436E8C
 
 
 void CEngineSkyRenderer::RenderBaseBand()
 {
     CRenderStateScopedCaptureBlock capture_block;
-    SEnvironmentSettings* settings = g_pEngineState_01436e8c->m_pEnvironmentProvider->GetCurrentEnvironment()->GetSettings();
+    SEnvironmentSettings* settings = reinterpret_cast<SEngineState_01436e8c*>(NEngineInternal::GPEngineWorldMap)->m_pEnvironmentProvider->GetCurrentEnvironment()->GetSettings();
     NEngineInternal::GPShaderRenderManager->ApplyVertexShader(BaseBandVertexShader, false);
     NEngineInternal::GPShaderRenderManager->ApplyPixelShader(BaseBandPixelShader);
     SSkySettings* sky = settings->m_pSky;

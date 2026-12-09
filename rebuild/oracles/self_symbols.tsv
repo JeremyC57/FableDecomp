@@ -21388,7 +21388,7 @@ address	symbol	status	leaf_given
 00b59b60	??0CEngineLocalDetailGenerator@@QAE@_N@Z	RELOCATION_MATCH	??0CEngineLocalDetailGenerator
 00b59c70	?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z	RELOCATION_MATCH	?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z
 00b5a040	?PeekSceneFilterFlags@CEngineLocalDetailGenerator@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEngineLocalDetailGenerator@@UBEKXZ
-00b5a160	?UpdateUVs@CEngineScreenEffectColourFilter_UpdateUVs@@QAEXXZ	RELOCATION_MATCH	UpdateUVs
+00b5a160	?UpdateUVs@CEngineScreenEffectColourFilter_UpdateUVs@@QAEXXZ	RELOCATION_MATCH	?UpdateUVs@CEngineScreenEffectColourFilter_UpdateUVs@@QAEXXZ
 00b5a1d0	??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z	RELOCATION_MATCH	??0CEngineScreenEffectColourFilter
 00b5bad0	?GetConsoleEnableFunctionName@CEngineScreenEffectColourFilter@@UAE?AVCCharString@@XZ	RELOCATION_MATCH	GetConsoleEnableFunctionName
 00b5baf0	?PeekSceneFilterFlags@CEngineScreenEffectColourFilter@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEngineScreenEffectColourFilter@@UBEKXZ
@@ -29895,3 +29895,5 @@ address	symbol	status	leaf_given
 00c574b0	?GenSources@CSalOpenAL@@QAEXIPAI@Z	RELOCATION_MATCH	?GenSources@CSalOpenAL@@QAEXIPAI@Z
 00c57550	?SourceI@CSalOpenAL@@QAEXIHH@Z	RELOCATION_MATCH	?SourceI@CSalOpenAL@@QAEXIHH@Z
 00c57800	?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z	RELOCATION_MATCH	?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z
+00b2cb40	??0CEngineSurfaceCompositionManager@@QAE@XZ	RELOCATION_MATCH	??0CEngineSurfaceCompositionManager@@QAE@XZ
+00bea110	?UpdateConstants@CEngineWaterSettings@@QAEXABVCEngineComponentRenderParams@@@Z	RELOCATION_MATCH	?UpdateConstants@CEngineWaterSettings@@QAEXABVCEngineComponentRenderParams@@@Z

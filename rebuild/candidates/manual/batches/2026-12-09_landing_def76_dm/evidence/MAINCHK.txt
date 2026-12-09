@@ -1,0 +1,1 @@
+mainchk dm 16:24: 4 rows equal to main, 0 differ

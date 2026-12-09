@@ -4502,7 +4502,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??0CLocalDetailMap_00bdefc0@@QAE@PAUSMapEntry@@@Z	00bdefc0	00b59800
 ??0CEngineBaseGenerator@@QAE@XZ	00b59710	00b59b60
 ??_7CEngineLocalDetailGenerator@@6B@	012a2588	00b59b60
-?g_pDisplayManager_01436e1c@@3PAUCDisplayManager_01436e1c@@A	01436e1c	00b5a160
 ?ApplyGlow@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b60f70	00b619b0
 ?CaptureBackBuffer@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b5fab0	00b619b0
 ?ComputeGlowColor@CEngineScreenEffectGlowRenderer@@QAEXXZ	00b5f8c0	00b619b0
@@ -26421,7 +26420,6 @@ _SplineRandomSeed	013999c4	00b206b0
 ?ClearRenderTarget@CRenderManager2D@@QAEXABVCRGBColour@@K@Z	009d8cf0	00b665e0
 ?RefreshD3DTransforms@CEngineCamera@@QAEXXZ	00b2fc50	00b665e0
 ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z	00b66190	00b665e0
-?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A	01436e1c	00b2cb40
 ?sky_pos@?1??GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z@4VC3DVector@@A	0143781c	00b665e0
 ??0?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@ABV01@@Z	0059ae54	00598463
 ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4FRONTEND_SCREEN@@@Z	0059b5d7	00598463
@@ -29983,7 +29981,6 @@ _wcscpy	00bfed76	00999850
 ??0CEnginePrimitiveGroupManager@@QAE@PAUCEngineSceneArray@@@Z	00bebc30	00b99d90
 ??_7CEnginePrimitiveManagerRepeatedStaticMeshes@@6B@	012a3e9c	00b99d90
 ?AddEnableConsoleVariable@CEnginePrimitiveManager@@QAEXABVCCharString@@@Z	00bacd80	00b99d90
-?g_pEngineDisplay@@3PAUCEngineDisplay@@A	01436e1c	00b99d90
 ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveStaticMesh@@QAEXM@Z	00b8fd40	00b9d8e0
 ?Initialise@CIndexBuffer@@QAEXKKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z	00ac1f70	00ba1b00
 ?UpdateObjectSpaceFogTransform@CShaderRenderManager@@AAEXXZ	00989540	00ba1b00
@@ -33674,7 +33671,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?g_QuadIndices_0139a6d0@@3QBGB	0139a6d0	00b61690
 ?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXKKKK@Z	00a0ad40	00b63010
 ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKPBVC4DVector@@@Z	00989b50	00b63010
-?g_pEngineState_01436e8c@@3PAUSEngineState_01436e8c@@A	01436e8c	00b63010
 ?RenderBackground@CEngineLandscapeMap@@QAEXXZ	00bdc060	00b6b0b0
 ?RenderForeground@CEngineLandscapeMap@@QAEXXZ	00bdc2d0	00b6b0b0
 ?RenderSortedPatches@CEngineLandscapeRenderer@@AAEXXZ	00b68da0	00b6b0b0
@@ -34817,7 +34813,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?RegisterAttackedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0@Z	006ed270	006edc50
 ?RegisterAttackingCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z	006eda80	006edc50
 ?Render@CWaterPatchMesh@@QBEXJ@Z	00beaca0	00b77e20
-?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A	01436e8c	00b77e20
 ?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA	014378a8	00b7f0f0
 ?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A	01437888	00b7f0f0
 ?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A	01437898	00b7f0f0

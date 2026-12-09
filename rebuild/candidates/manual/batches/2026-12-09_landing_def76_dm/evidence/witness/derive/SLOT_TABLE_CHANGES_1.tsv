@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ	00987cf0	00b99d90	HP26 slot witness: ??_7CPixelShader@@6B@ slot 1 emitted by landed row 00b99d90 (other_spelling; target standin)
+add	?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ	00987cf0	00b2cb40	HP26 slot witness: ??_7CShaderBase@@6B@ slot 1 emitted by landed row 00b2cb40 (other_spelling; target standin)
+add	?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ	00987cf0	00b2cb40	HP26 slot witness: ??_7CVertexShader@@6B@ slot 1 emitted by landed row 00b2cb40 (other_spelling; target standin)
+add	?CountReferences@CPixelShader@@EAEKXZ	00987ee0	00b99d90	HP26 slot witness: ??_7CPixelShader@@6B@ slot 2 emitted by landed row 00b99d90 (other_spelling; target rtti_identified)
+add	?OnReleaseDefaultPoolResources@CEngineComponent@@UAEXXZ	00b2ad60	00b2cb40	HP26 slot witness: ??_7CEngineSurfaceCompositionManager@@6BCEngineComponent@@@ slot 11 emitted by landed row 00b2cb40 (other_spelling; target rtti_identified)
+add	?LoadNewScene@CEngineComponent@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	00b2aee0	00b2cb40	HP26 slot witness: ??_7CEngineSurfaceCompositionManager@@6BCEngineComponent@@@ slot 3 emitted by landed row 00b2cb40 (other_spelling; target rtti_identified)
+add	?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z	00b2b820	00b2cb40	HP26 slot witness: ??_7CEngineSurfaceCompositionManager@@6BCEngineComponent@@@ slot 2 emitted by landed row 00b2cb40 (other_spelling; target rtti_identified)
+add	?PeekSceneFilterFlags@CEngineSurfaceCompositionManager@@UBEKXZ	00b2f5c0	00b2cb40	HP26 slot witness: ??_7CEngineSurfaceCompositionManager@@6BCEngineComponent@@@ slot 10 emitted by landed row 00b2cb40 (self; target agree_pdb)

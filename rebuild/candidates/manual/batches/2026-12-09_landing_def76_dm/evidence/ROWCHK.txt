@@ -1,0 +1,13 @@
+00bea110 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00b2cb40 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00b5a160 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00b99d90 UNMATCHED=0 BPOOL=0 ACCTB=0 T3col23=[] T3any=[] claim=[]
+00bea110 Bclaim=0 Bbatch=0 srcB=0
+00b2cb40 Bclaim=0 Bbatch=0 srcB=0
+00b5a160 Bclaim=0 Bbatch=0 srcB=0
+00b99d90 Bclaim=0 Bbatch=0 srcB=0
+00bea110 Bfiles=1 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+00b2cb40 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+00b5a160 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+00b99d90 Bfiles=0 Blanded=0 Bclaim=0 UNMATCHED=0 BPOOL=0 
+00bea110 Bfiles=1 is batches/2026-11-19_landing_hand3c_b28_b31/payload.json: a mention in another row's text (Blanded=0: no authored entry, rows.txt line or source file of that batch carries the address).

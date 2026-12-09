@@ -1,0 +1,5 @@
+00bea110 OK
+00b2cb40 OK
+00b5a160 OK
+00b99d90 OK
+passchk: 0 bad

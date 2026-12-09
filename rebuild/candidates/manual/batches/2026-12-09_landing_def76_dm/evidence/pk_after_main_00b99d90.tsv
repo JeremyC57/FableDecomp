@@ -1,0 +1,20 @@
+# leaf ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	c	pickany	31	31	n	n	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddReference@CVertexShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?CountReferences@CVertexShaderData@@ABEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CVertexShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??4CVertexShader@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CVertexShader@@UAE@XZ
+EQ	EQ	009c1ae0	c	pickany	55	55	n	n	??_GCVertexShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddReference@CPixelShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?CountReferences@CPixelShaderData@@ABEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CPixelShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??4CPixelShader@@QAEXABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CPixelShader@@UAE@XZ
+EQ	EQ	0098c3d0	c	pickany	55	55	n	n	??_GCPixelShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveGroupManager@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetVShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@W4EShaderBankNo@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetPShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCEnginePrimitiveManagerRepeatedStaticMeshes@@UAEPAXI@Z

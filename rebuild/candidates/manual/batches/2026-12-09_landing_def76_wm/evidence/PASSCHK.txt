@@ -1,0 +1,3 @@
+00b77e20 OK
+00b63010 OK
+passchk: 0 bad

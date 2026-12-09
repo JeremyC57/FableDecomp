@@ -1,0 +1,1 @@
+## crawl/purity.py classify, HEAD (orig/) / new (rows/): 00bea110 retail_asm/retail_asm 00b2cb40 genuine/genuine 00b5a160 genuine/genuine 00b99d90 genuine/genuine

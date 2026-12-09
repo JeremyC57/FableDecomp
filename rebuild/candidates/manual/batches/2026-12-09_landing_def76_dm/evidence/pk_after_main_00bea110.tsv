@@ -1,0 +1,19 @@
+# leaf ?UpdateConstants@CEngineWaterSettings@@QAEXABVCEngineComponentRenderParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??GC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??DC2DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?Set@CMatrix3x4@@QAEXMMMMMMMMMMMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekGameWorld@CEngineWorldMap@@QBEPBVCIDrawWorld@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?PeekGraphicBank@CEngineResourceManager@@QBEPBVCGraphicDataBank@@W4EGraphicBankNo@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetFrameCount@CGraphicInfo@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekBackBufferResolution@CDisplayManager@@QBEABVC2DExtentsI@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSettings@CEngineLandscapeRenderer@@QAEABUCLandscapeSettings@1@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFSin@@YINM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFCos@@YINM@Z
+NOADDR	NOADDR	-	-	strong	47	-	n	n	?CalcReflectToRefractBlendFactors@CEngineWaterSettings@@QAEXMM@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CArray@UCThemeChannel@CIDrawEnvironmentParams@@@@QBEABUCThemeChannel@CIDrawEnvironmentParams@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z

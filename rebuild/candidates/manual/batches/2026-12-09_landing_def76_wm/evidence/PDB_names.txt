@@ -1,0 +1,5 @@
+# ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+  Ego_r.publics.txt:   12979020 | S_PUB32 [size = 72] `?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A`
+  FableWin.publics.txt:   37336176 | S_PUB32 [size = 72] `?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A`
+  egod_carved_names.tsv: ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	PUB32	1
+  sets: 3
