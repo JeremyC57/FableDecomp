@@ -1,0 +1,9 @@
+## /tmp/claude-0/egod_pdb/Ego_r.publics.txt
+  104396 | S_PUB32 [size = 56] `?GetSubString@CCharString@@QBE?AV1@KK@Z`
+## /tmp/claude-0/egod_pdb/FableWin.publics.txt
+  117384 | S_PUB32 [size = 56] `?GetSubString@CCharString@@QBE?AV1@KK@Z`
+## /tmp/claude-0/egod_pdb/Ego_r.publics.txt
+  104396 | S_PUB32 [size = 56] `?GetSubString@CCharString@@QBE?AV1@KK@Z`
+## /tmp/claude-0/egod_pdb/FableWin.publics.txt
+  117384 | S_PUB32 [size = 56] `?GetSubString@CCharString@@QBE?AV1@KK@Z`
+## ghidra_out/egod_carved_names.tsv

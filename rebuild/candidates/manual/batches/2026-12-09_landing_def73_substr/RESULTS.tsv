@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0099ec70	ACCEPT	?GetSubString@CCharString@@QAEPAV1@PAV1@KK@Z	?GetSubString@CCharString@@QBE?AV1@KK@Z	self respell + header port (F-DEF72-1): the stand-in ?GetSubString@CCharString@@QAEPAV1@PAV1@KK@Z (hidden result pointer spelt as a parameter, row-local CCharString model) becomes the const by-value member on fable_string.h that the landed callers already bind; Ego_r.pdb + FableWin.pdb; bytes unchanged

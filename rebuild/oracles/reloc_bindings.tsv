@@ -3629,7 +3629,6 @@ __imp__RegSetValueExW@24	0143fbe8	0099d0c0
 __imp__RegDeleteValueW@8	0143fc04	0099d1e0
 ?CreateFromCharString@CWideString@@SI?AV1@ABVCCharString@@@Z	0099b6a0	0099e480
 _strchr	00bfeda0	0099e5a0
-_g_emptyCharStringData	0129aaf4	0099ec70
 ?Append@CBasicStringChar@@QAEXDJ@Z	009a0460	0099f180
 __vsnprintf	00bfedac	0099f1f0
 @CCharString_Detach@4	0099eaf0	0099f390
@@ -37368,7 +37367,6 @@ _vorbis_ftoi@8	00c89be0	00c8bb20
 ?g_pGameUI@@3PAUCPlayerGui@@A	013b8790	0048f1f4
 ?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	005d97f0
 ?g_AutoTinyThunkObject_013bc870@@3UAutoTinyThunkTarget@@A	013bc870	0098f0e0
-_g_charStringRefTrace_013bd800	013bd800	0099ec70
 ?PFrameMemoryPool_0143bac4@@3PAVCSimpleMemoryPool@@A	0143bac4	00b84470
 __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?FindIfActivated@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z	007f7c10	007f7870

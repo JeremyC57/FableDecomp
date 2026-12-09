@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	_g_emptyCharStringData	0129aaf4	0099ec70	made-up extern "C" spelling of CCharString::NullChar; only binder (evidence/CENSUS_only_binder.txt); row 0x0099EC70 now binds ?NullChar@CCharString@@1DB (already in the table, witness 00ae8d50)
+delete	_g_charStringRefTrace_013bd800	013bd800	0099ec70	made-up extern "C" spelling of CCharString::NoStrings; only binder (evidence/CENSUS_only_binder.txt); row 0x0099EC70 now binds ?NoStrings@CCharString@@1JA (already in the table, witness 009a08b0)

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0099ec70   RELOCATION_MATCH PASS   GetSubString
+
+WINS: 1
+  0099ec70 RELOCATION_MATCH CCharString::?GetSubString@CCharString@@QBE?AV1@KK@Z
+EXIT 0

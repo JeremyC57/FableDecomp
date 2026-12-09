@@ -1,0 +1,2 @@
+0099ec70 OK
+passchk: 0 bad

@@ -17502,7 +17502,7 @@ address	symbol	status	leaf_given
 0099eaf0	?MakeOwnCopyOfData@CCharString@@IAEXXZ	RELOCATION_MATCH	MakeOwnCopyOfData
 0099ebf0	??0CCharString@@QAE@PBDJ@Z	RELOCATION_MATCH	??0CCharString@
 0099ec30	??0CCharString@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCharString@
-0099ec70	?GetSubString@CCharString@@QAEPAV1@PAV1@KK@Z	RELOCATION_MATCH	GetSubString
+0099ec70	?GetSubString@CCharString@@QBE?AV1@KK@Z	RELOCATION_MATCH	?GetSubString@CCharString@@QBE?AV1@KK@Z
 0099ee20	?GetAsUpperCase@CCharString@@QBE?AV1@XZ	RELOCATION_MATCH	GetAsUpperCase
 0099ef40	?SetAsSubString@CCharString@@QAEXPBDJ@Z	RELOCATION_MATCH	SetAsSubString
 0099efe0	??4CCharString@@QAEABV0@PBD@Z	RELOCATION_MATCH	??4CCharString@

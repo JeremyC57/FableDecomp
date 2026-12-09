@@ -1,0 +1,10 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0099ec70	3	dir32	?NoStrings@CCharString@@1JA	013bd800	other_witness	no_self	data	split_fixable		leaf	-
+0099ec70	14	dir32	?NoStrings@CCharString@@1JA	013bd800	other_witness	no_self	data	split_fixable		leaf	-
+0099ec70	29	dir32	?NullChar@CCharString@@1DB	0129aaf4	other_witness	no_self	data	split_fixable		leaf	-
+0099ec70	63	DISP32	?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z	0099ea60	same_witness	self	func	agree_pdb	?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z	leaf	-
+0099ec70	85	dir32	?NoStrings@CCharString@@1JA	013bd800	other_witness	no_self	data	split_fixable		leaf	-
+0099ec70	98	dir32	?NoStrings@CCharString@@1JA	013bd800	other_witness	no_self	data	split_fixable		leaf	-
+0099ec70	112	DISP32	?UnassignString@CCharString@@IAEXXZ	0099e9b0	other_witness	self	func	agree_pdb	?UnassignString@CCharString@@IAEXXZ	leaf	-
+0099ec70	130	DISP32	?UnassignString@CCharString@@IAEXXZ	0099e9b0	other_witness	self	func	agree_pdb	?UnassignString@CCharString@@IAEXXZ	leaf	-
+0099ec70	136	dir32	?NoStrings@CCharString@@1JA	013bd800	other_witness	no_self	data	split_fixable		leaf	-

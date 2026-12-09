@@ -1,0 +1,9 @@
+census (grep -rl over rebuild/src rebuild/include of wt_T1B2 and /home/user/FableDecomp), 2026-12-09
+## g_emptyCharStringData
+rebuild/src/compiled/00/99/CCharString_GetSubString_0099ec70.cpp
+main: rebuild/src/compiled/00/99/CCharString_GetSubString_0099ec70.cpp
+## g_charStringRefTrace_013bd800
+rebuild/src/compiled/00/99/CCharString_GetSubString_0099ec70.cpp
+main: rebuild/src/compiled/00/99/CCharString_GetSubString_0099ec70.cpp
+## sources naming GetSubString with the stand-in pointer signature
+rebuild/src/compiled/00/99/CCharString_GetSubString_0099ec70.cpp

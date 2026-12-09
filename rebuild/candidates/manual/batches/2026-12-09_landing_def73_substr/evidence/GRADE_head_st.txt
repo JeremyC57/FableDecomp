@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0099ec70   LEAF_MISMATCH(?GetSubString@CCharString@@QAEPAV1@PAV1@KK@Z) PASS   GetSubString
+
+WINS: 0
+EXIT 0

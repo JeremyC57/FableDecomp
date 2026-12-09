@@ -1,0 +1,22 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+0099ec70 new:       7 EQ      13 NOADDR  head: 
+  GAINED 0099ec70 ??0?$CBasicString@D@@QAE@PBDK@Z
+  GAINED 0099ec70 ??0CCharString@@QAE@ABV0@@Z
+  GAINED 0099ec70 ??0CCharString@@QAE@XZ
+  GAINED 0099ec70 ??0CCharStringData@@QAE@PBD@Z
+  GAINED 0099ec70 ??0CCharStringData@@QAE@PBDJ@Z
+  GAINED 0099ec70 ??1?$CBasicString@D@@QAE@XZ
+  GAINED 0099ec70 ??1CCharString@@QAE@XZ
+  GAINED 0099ec70 ??1CCharStringData@@QAE@XZ
+  GAINED 0099ec70 ??_GCCharStringData@@QAEPAXI@Z
+  GAINED 0099ec70 ?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z
+  GAINED 0099ec70 ?DeallocateData@?$CBasicString@D@@IAEXXZ
+  GAINED 0099ec70 ?DecRef@CCharStringData@@QAEXXZ
+  GAINED 0099ec70 ?GetAsCharArray@CCharString@@QBEPBDXZ
+  GAINED 0099ec70 ?GetRefs@CCharStringData@@QBEJXZ
+  GAINED 0099ec70 ?IncRef@CCharStringData@@QAEXXZ
+  GAINED 0099ec70 ?InitMemory@CCharString@@SIXXZ
+  GAINED 0099ec70 ?PeekData@?$CBasicString@D@@QBEPBDXZ
+  GAINED 0099ec70 ?SetString@CCharString@@IAEXABV1@@Z
+  GAINED 0099ec70 ?SetString@CCharString@@IAEXPBDJ@Z
+  GAINED 0099ec70 ?UnassignString@CCharString@@IAEXXZ
