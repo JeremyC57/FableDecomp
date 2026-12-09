@@ -2358,3 +2358,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF75a run envdef (naming queue: NEngineInternal GPEnvironmentDef in seven rows)	naming	done	landing batches/2026-12-09_landing_def75_envdef
 2026-12-09	A	DEF75b run rn741 (naming queue: GWorldFrame at 0x013B7D70 in two rows)	naming	done	landing batches/2026-12-09_landing_def75_rn741
 2026-12-09	A	DEF75c runs fina cdef (naming queue: FinishAction virtual spellings, CacheDef private access)	naming	done	landing batches/2026-12-09_landing_def75_{fina,cdef}
+2026-12-09	A	DEF75d run occm (naming queue: NEngineInternal GPPrimitiveOcclusionManager in five rows)	naming	done	landing batches/2026-12-09_landing_def75_occm
