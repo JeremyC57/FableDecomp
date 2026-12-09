@@ -46242,7 +46242,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3c7a0	SetupEventNotification	CVtable_012b4f84	unknown	undefined	0		0	yes	accepted									
 00c3c810	`vector_deleting_destructor'	CLandscapeBackgroundPatch	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp
 00c3c830	~CCodaObjectBase	CCodaObjectBase	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c3c830.cpp
-00c3c840	ScalarDeletingDestructor	CVtable_012b5868	unknown	undefined	0		0			discovered	gapscan							
+00c3c840	`scalar deleting destructor'	CCodaObjectBase	unknown	undefined	0		0			discovered	gapscan							
 00c3c8a0	CNodePool	CNodePool	__thiscall	undefined	1	CVsyncCallbackTimerInfo *	0	yes	accepted									
 00c3c8c0	Init	CNodePool	unknown	undefined	0		0	yes	accepted									
 00c3c930	Clear	CNodePool	unknown	undefined	0		0	yes	accepted									

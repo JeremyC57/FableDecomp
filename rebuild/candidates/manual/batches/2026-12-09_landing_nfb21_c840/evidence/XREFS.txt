@@ -1,0 +1,2 @@
+# E8/E9 rel32 and absolute references in retail Fable.exe (tools/refs.py)
+012b5868 imm .rdata 00c3c840  ctx c5c300

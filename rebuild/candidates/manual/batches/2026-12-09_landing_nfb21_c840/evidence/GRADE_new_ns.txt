@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c3c840   WARN STANDIN_LEAF ??_GCCodaObjectBase@@UAEPAXI@Z (catalog CVtable_012b5868::ScalarDeletingDestructor; names another function)
+00c3c840   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 1
+  00c3c840 RELOCATION_MATCH CVtable_012b5868::??_GCCodaObjectBase@@UAEPAXI@Z
+EXIT 0

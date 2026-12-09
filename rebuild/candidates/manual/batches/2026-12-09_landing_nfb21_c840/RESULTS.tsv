@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c3c840	ACCEPT	??_GCVtable_012b5868@@UAEPAXI@Z	??_GCCodaObjectBase@@UAEPAXI@Z	NF432 hold_d1 D3 port rebuilt on current main (R-NF432-1): engine/CCodaObjectBase.h with the NF404 inline-dtor opt-in; MakeOne scaffolding emits the vtable and its deleting dtor; test links the row object; RELOCATION_MATCH PASS non-strict and strict (strict was LEAF_MISMATCH on the placeholder); cmpsym EQ 31/31; pk 0 NEQ

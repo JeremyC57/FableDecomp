@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c3c840	??_GCCodaObjectBase@@UAEPAXI@Z	one-source:gamecoda-sdk	the GameCODA SDK 2.10 root class CCodaObjectBase (vtable 0x012B5868, engine/CCodaObjectBase.h; EXTRA_RULES D3); this is the compiler-generated deleting destructor of its inline virtual dtor (NF404 opt-in FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR), slot 0 of 0x012B5868; bytes EQ the SDK-emitted ??_GCCodaObjectBase (NFB20 e4c0 SYMEQ); NF432 hold_d1 port, R-NF432-1 (run c840; was ??_GCVtable_012b5868@@UAEPAXI@Z)

@@ -5406,7 +5406,7 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?SetDesc@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	00c3c3e0	00c3c6b0
 ?g_pSoundCaps@@3PAUCSoundCaps@@A	0143bc2c	00c3c6b0
 ?g_pMaster_0143bc2c@@3PAUCMaster_0143bc2c@@A	0143bc2c	00c3c720
-??_7CVtable_012b5868@@6B@	012b5868	00c3c840
+??_7CVtable_012b5868@@6B@	012b5868	00c3f490
 ??_7SVtableRecord_00c3c8a0@@6B@	012b586c	00c3c8a0
 ?Link@CPooledCombatAction@@QAEXPAU1@0@Z	00c4ced0	00c3c9b0
 ?Unlink@CPooledNode@@QAEXXZ	00c4cef0	00c3ca30
@@ -37355,7 +37355,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?Dtor@CPixelShaderData@@QAEXXZ	00c17b10	00c18a20
 ?Dtor_00c2b940@T@@QAEXXZ	00c2b940	00c2ba80
 ?Dtor_00c3ae40@T@@QAEXXZ	00c3ae40	00c3ae70
-??3CVtable_012b5868@@SAXPAX@Z	00c3c370	00c3c840
 ?free_engine@@YAXPAX@Z	00c3c370	00c6ac30
 ?Dtor_00c3f030@T@@QAEXXZ	00c3f030	00c3f090
 ?GetPItem_00c42ac0@CBaseIntelligentPointer@@QAEPAXXZ	00c42ac0	00c34a40

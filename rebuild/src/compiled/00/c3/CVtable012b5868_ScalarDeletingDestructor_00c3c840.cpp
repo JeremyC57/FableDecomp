@@ -1,25 +1,18 @@
-// CVtable_012b5868::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3C840, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CVtable_012b5868::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CVtable_012b5868() {}`: it
-// restores the class's vtable (0x012B5868, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (the class-level operator delete @ 0x00C3C370) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
-// byte-identical copies exist; this file is the copy at this address.
-struct CVtable_012b5868 {
-    virtual ~CVtable_012b5868() { }
-    // Identity: this copy's deleting destructor frees through 0x00C3C370 (labelled AudioFree, the
-    // allocator twin of 0x00C3C360), not the global operator delete @ 0x00BFE9BC: a class-level
-    // operator delete, defined out of line.
-    static void operator delete(void* p);   // 0x00C3C370
-};
-
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
+// CCodaObjectBase::`scalar deleting destructor'(unsigned int) -- the GameCODA root class's deleting destructor: restore the class's vtable,
+//   free through the class operator delete (CodaFree) when bit 0 of the flag is set, return `this`
+// Leaf: ??_GCCodaObjectBase@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3C840, 31 bytes: test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov [esi],0x012B5868 ; je ;
+//   push esi ; call CodaFree 0x00C3C370 ; pop ecx ; mov eax,esi ; pop esi ; ret 4.
+// Names (NF432, EXTRA_RULES D3): the class is CCodaObjectBase (vtable 0x012B5868, engine/CCodaObjectBase.h); this body is slot 0 of that
+//   vtable (retail) and stores 0x012B5868 itself (the inline destructor's vptr restore). The table already binds ??_7CCodaObjectBase@@6B@
+//   there (witness 0x00C3E2A0). The inline destructor (FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR, NF404: 0x00C3C830 is its pick-any copy)
+//   and the inline operator delete forwarding to CodaFree are the header's; the compiler-generated deleting destructor is emitted with the
+//   vtable in the TU that constructs the object.
+// Was: a local model `struct CVtable_012b5868` emitting ??_GCVtable_012b5868@@UAEPAXI@Z / ??_7CVtable_012b5868@@6B@.
+// MakeOne: Fidelity: scaffolding, not retail -- the construction that makes VC7.1 emit the vtable and its deleting destructor (as at HEAD).
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#include "engine/CCodaObjectBase.h"
 void* MakeOne()
 {
-    return new CVtable_012b5868;
+    return new CCodaObjectBase;
 }

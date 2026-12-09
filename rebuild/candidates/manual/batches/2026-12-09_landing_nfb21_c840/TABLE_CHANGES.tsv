@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??3CVtable_012b5868@@SAXPAX@Z	00c3c370	00c3c840	the placeholder class operator delete of the old local model; the ported row calls CodaFree through the header's inline CCodaObjectBase::operator delete (_CodaFree 00c3c370 is already bound, witness 00c3d9a0); no other landed object emits the placeholder (00c3f490's local CVtable_012b5868 has no class operator delete)

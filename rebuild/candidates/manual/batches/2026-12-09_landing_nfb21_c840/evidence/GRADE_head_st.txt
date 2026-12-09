@@ -1,0 +1,6 @@
+addr       parity           behav  name
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00c3c840.obj; graded the largest function
+00c3c840   LEAF_MISMATCH(??_GCVtable_012b5868@@UAEPAXI@Z) PASS   ScalarDeletingDestructor
+
+WINS: 0
+EXIT 0

@@ -23801,7 +23801,7 @@ address	symbol	status	leaf_given
 00c3c7a0	?SetupEventNotification@CVtable_012b4f84@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	RELOCATION_MATCH	?SetupEventNotification@CVtable_012b4f84@@
 00c3c810	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 00c3c830	??1CCodaObjectBase@@UAE@XZ	RELOCATION_MATCH	??1CCodaObjectBase@@UAE@XZ
-00c3c840	??_GCVtable_012b5868@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00c3c840	??_GCCodaObjectBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCodaObjectBase@@UAEPAXI@Z
 00c3c980	?IsBetting@@YI_NPAVCTCTavernGame@@@Z	MATCH	IsBetting
 00c3cb30	??1CTCFishingSpot@@QAE@XZ	RELOCATION_MATCH	??1CTCFishingSpot@
 00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	RELOCATION_MATCH	?CreateCombatAction@CVtable_012b4f84

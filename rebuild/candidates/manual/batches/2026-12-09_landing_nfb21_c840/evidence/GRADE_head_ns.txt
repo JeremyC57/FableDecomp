@@ -1,0 +1,10 @@
+addr       parity           behav  name
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00c3c840.obj; graded the largest function
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00c3c840.obj; graded the largest function
+00c3c840   WARN RELOC_NAME: ??3CVtable_012b5868@@SAXPAX@Z -> 00c3c370 labelled 'CodaFree'
+00c3c840   WARN STANDIN_LEAF ??_GCVtable_012b5868@@UAEPAXI@Z (catalog CVtable_012b5868::ScalarDeletingDestructor; address-only name)
+00c3c840   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 1
+  00c3c840 RELOCATION_MATCH CVtable_012b5868::ScalarDeletingDestructor
+EXIT 0

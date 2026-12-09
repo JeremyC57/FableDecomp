@@ -140098,7 +140098,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c840'
-        Module = 'CVtable_012b5868'
+        Module = 'CCodaObjectBase'
         Source = '00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840.cpp'
         TestSource = '00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840_test.cpp'
         PassPattern = '00c3c840_TEST PASS'

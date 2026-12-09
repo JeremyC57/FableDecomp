@@ -1,0 +1,3 @@
+source	address	unit	reason
+nf404	0x00C3C840	identity	the stand-in self ??_GCVtable_012b5868 -> ??_GCCodaObjectBase@@UAEPAXI@Z (NFB21 run c840)
+nf432	0x00C3C840	family held rows	the held D3 port (hold_d1, R-NF432-1) rebuilt on current main and handed back by NFB21 run c840

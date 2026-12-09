@@ -1,0 +1,3 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c3c840	10	dir32	??_7CCodaObjectBase@@6B@	012b5868	other_witness	no_self	vftable	split_unknown		leaf	-
+00c3c840	18	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-

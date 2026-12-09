@@ -1,0 +1,3 @@
+# symeq (tools/cmpsym.py: raw bytes, relocated dwords masked) of the c840 object v retail
+## ??_GCCodaObjectBase@@UAEPAXI@Z v 00c3c840 (31): len ours 31 retail 31 relocs 2 EQ
+## ??0CCodaObjectBase@@QAE@XZ (MakeOne scaffolding COMDAT) v 00c3c890 (9; an uncovered retail gap copy, no xref; F-NFB21-6): len ours 9 retail 9 relocs 1 EQ
