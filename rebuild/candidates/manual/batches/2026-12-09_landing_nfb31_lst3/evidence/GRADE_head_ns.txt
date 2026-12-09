@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c560f0   RELOCATION_MATCH PASS   Listener3f
+00c56150   RELOCATION_MATCH PASS   DistanceModel
+00c561a0   RELOCATION_MATCH PASS   GetString
+
+WINS: 3
+  00c560f0 RELOCATION_MATCH CAudioContext::Listener3f
+  00c56150 RELOCATION_MATCH CAudioContext::?DistanceModel@CAudioContext@@QAEXJ@Z
+  00c561a0 RELOCATION_MATCH CAudioContext::?GetString@CAudioContext@@QAEPBDJ@Z
+EXIT 0

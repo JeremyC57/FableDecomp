@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c57500   RELOCATION_MATCH PASS   DeleteSources
+00c72510   RELOCATION_MATCH PASS   Sourcef
+00c88050   RELOCATION_MATCH PASS   Sourcefv
+
+WINS: 3
+  00c57500 RELOCATION_MATCH CAudioContext::?DeleteSources@CAudioContext@@QAEXJPBK@Z
+  00c72510 RELOCATION_MATCH CAudioContext::?Sourcef@CAudioContext@@QAEXKJM@Z
+  00c88050 RELOCATION_MATCH CAudioContext::?Sourcefv@CAudioContext@@QAEXKJPBM@Z
+EXIT 0

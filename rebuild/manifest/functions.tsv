@@ -47035,9 +47035,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c56020	ProcessContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56060	SetDefaultSpeakerConfig	CAudioContext	unknown	undefined	0		0			discovered	gapscan							
 00c56090	StringCatWorkerA	_global	unknown	undefined	0		0	yes	accepted									
-00c560f0	Listener3f	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56150	DistanceModel	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c561a0	GetString	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c560f0	Listener3f	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c56150	DistanceModel	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c561a0	GetString	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c561f0	IsExtensionPresent	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c56250	EAXSetGlobal	CAudioContext	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c56290	CloseDevice	CAudioContext	__thiscall	void	1	CEngineWaterRenderer *	1	yes	accepted									
@@ -47089,7 +47089,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c57460	Initialize	CVtable_012b8ed4	unknown	undefined	0		0			discovered	gapscan							
 00c57490	Close	CVtable_012b8ed4	unknown	undefined	0		0			discovered	gapscan							
 00c574b0	GenSources	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c57500	DeleteSources	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c57500	DeleteSources	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57550	Sourcei	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c575a0	GetSourceI	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c575f0	SourcePlay	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
@@ -47640,7 +47640,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c72130	StartLinearFade	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72200	CAudioSource::UpdateGainState	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c724f0	FUN_00c724f0	_global	unknown	undefined	0		0			discovered	boundary							
-00c72510	Sourcef	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c72510	SourceF	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c72560	SourcePause	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c725b0	SourceRewind	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c72600	CSalOpenALVoice	CSalOpenALVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
@@ -47820,7 +47820,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c87fee	mixerGetNumDevs	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
 00c87ff4	mixerClose	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
 00c87ffa	mixerSetControlDetails	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
-00c88050	Sourcefv	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c88050	SourceFv	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c880a0	ApplyHardware	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c885c0	~COggVorbisStream	COggVorbisStream	__thiscall	void	1	CAInputProcess *	1	yes	accepted									
 00c88620	GetLength	COggVorbisStream	unknown	undefined	0		0			discovered	gapscan							

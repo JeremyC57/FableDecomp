@@ -88,6 +88,26 @@ public:
 #endif
 #endif
 #endif
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PARAMS
+// Opt-in (NFB31 run src3, rows 0x00C57500 / 0x00C72510 / 0x00C88050; add-only, default off; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+// and FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31, and is laid out only where FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31 is off:
+// that macro and FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31 define SourceF / SourceFv inline, so do not define them together):
+// SDK 2.10 CODAApi.lib Release public ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z (SalOpenALVoice.obj), ?SourceF@CSalOpenAL@@QAEXIHM@Z
+// (SalOpenAL2DVoice.obj) and ?SourceFv@CSalOpenAL@@QAEXIHPAM@Z (SalOpenAL3DVoice.obj), SDK header inlines whose out-of-line retail
+// copies are 0x00C57500 / 0x00C72510 / 0x00C88050. Declarations only: the rows define them.
+ void DeleteSources(unsigned int count, unsigned int* sources);
+ void SourceF(unsigned int source, int param, float value);
+ void SourceFv(unsigned int source, int param, float* values);
+#endif
+#ifdef FABLE_RETAIL_CSALOPENAL_LISTENER_API
+// Opt-in (NFB31 run lst3, rows 0x00C560F0 / 0x00C56150 / 0x00C561A0; add-only, default off; needs
+// FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES, in whose layout branch the three entry-point slots are named): SDK 2.10 CODAApi.lib Release
+// SalOpenAL.obj public ?Listener3f@CSalOpenAL@@QAEXHMMM@Z, ?DistanceModel@CSalOpenAL@@QAEXH@Z and ?GetString@CSalOpenAL@@QAEPAEH@Z,
+// SDK header inlines whose out-of-line retail copies are 0x00C560F0 / 0x00C56150 / 0x00C561A0. Declarations only: the rows define them.
+ void Listener3f(int param, float value1, float value2, float value3);
+ void DistanceModel(int model);
+ unsigned char* GetString(int param);
+#endif
 #ifdef FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
  int GetError() {
   if (!m_pGetError)
@@ -203,7 +223,16 @@ private:
  unsigned char Opaque054[8];
 #endif
 #else
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PARAMS
+ unsigned char Opaque03c[0x0c];
+ void (__cdecl* m_pDeleteSources)(unsigned int, unsigned int*);   // +0x48 "alDeleteSources"
+ unsigned char Opaque04c[4];
+ void (__cdecl* m_pSourceF)(unsigned int, int, float);            // +0x50 "alSourcef"
+ void (__cdecl* m_pSourceFv)(unsigned int, int, float*);          // +0x54 "alSourcefv"
+ unsigned char Opaque058[4];
+#else
  unsigned char Opaque03c[0x20];
+#endif
 #endif
  void (__cdecl* m_pSourceI)(unsigned int, int, int);
 #ifdef FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31
@@ -234,7 +263,16 @@ private:
  void (__cdecl* m_pSourceRewind)(unsigned int); // +0x84 "alSourceRewind"
  unsigned char Opaque088[8];
  void (__cdecl* m_pSourceUnqueueBuffers)(unsigned int, unsigned int, unsigned int*);   // +0x90 "alSourceUnqueueBuffers"
+#ifdef FABLE_RETAIL_CSALOPENAL_LISTENER_API
+ unsigned char Opaque094[4];
+ void (__cdecl* m_pListener3f)(int, float, float, float);   // +0x98 "alListener3f"
+ unsigned char Opaque09c[0x34];
+ unsigned char* (__cdecl* m_pGetString)(int);                // +0xD0 "alGetString"
+ void (__cdecl* m_pDistanceModel)(int);                      // +0xD4 "alDistanceModel"
+ unsigned char Opaque0d8[8];
+#else
  unsigned char Opaque094[0x4c];
+#endif
 #else
  unsigned char Opaque078[0x68];
 #endif

@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c57500   WARN STANDIN_LEAF ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z (catalog CAudioContext::DeleteSources; names another function)
+00c57500   RELOCATION_MATCH PASS   DeleteSources
+00c72510   WARN STANDIN_LEAF ?SourceF@CSalOpenAL@@QAEXIHM@Z (catalog CAudioContext::Sourcef; names another function)
+00c72510   RELOCATION_MATCH PASS   Sourcef
+00c88050   WARN STANDIN_LEAF ?SourceFv@CSalOpenAL@@QAEXIHPAM@Z (catalog CAudioContext::Sourcefv; names another function)
+00c88050   RELOCATION_MATCH PASS   Sourcefv
+
+WINS: 3
+  00c57500 RELOCATION_MATCH CAudioContext::?DeleteSources@CSalOpenAL@@QAEXIPAI@Z
+  00c72510 RELOCATION_MATCH CAudioContext::?SourceF@CSalOpenAL@@QAEXIHM@Z
+  00c88050 RELOCATION_MATCH CAudioContext::?SourceFv@CSalOpenAL@@QAEXIHPAM@Z
+EXIT 0

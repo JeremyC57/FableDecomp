@@ -1,0 +1,4 @@
+# census: reloc_bindings / reloc_alias_fixes / datum_witnesses lines that target a run row or carry one of the old spellings
+# (no line above = none)
+# reloc_bindings lines whose witness is a run row:
+# (no line above = none)

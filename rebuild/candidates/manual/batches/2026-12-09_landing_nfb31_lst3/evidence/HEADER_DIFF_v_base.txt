@@ -1,0 +1,21 @@
+101a102,110
+> #ifdef FABLE_RETAIL_CSALOPENAL_LISTENER_API
+> // Opt-in (NFB31 run lst3, rows 0x00C560F0 / 0x00C56150 / 0x00C561A0; add-only, default off; needs
+> // FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES, in whose layout branch the three entry-point slots are named): SDK 2.10 CODAApi.lib Release
+> // SalOpenAL.obj public ?Listener3f@CSalOpenAL@@QAEXHMMM@Z, ?DistanceModel@CSalOpenAL@@QAEXH@Z and ?GetString@CSalOpenAL@@QAEPAEH@Z,
+> // SDK header inlines whose out-of-line retail copies are 0x00C560F0 / 0x00C56150 / 0x00C561A0. Declarations only: the rows define them.
+>  void Listener3f(int param, float value1, float value2, float value3);
+>  void DistanceModel(int model);
+>  unsigned char* GetString(int param);
+> #endif
+256a266,273
+> #ifdef FABLE_RETAIL_CSALOPENAL_LISTENER_API
+>  unsigned char Opaque094[4];
+>  void (__cdecl* m_pListener3f)(int, float, float, float);   // +0x98 "alListener3f"
+>  unsigned char Opaque09c[0x34];
+>  unsigned char* (__cdecl* m_pGetString)(int);                // +0xD0 "alGetString"
+>  void (__cdecl* m_pDistanceModel)(int);                      // +0xD4 "alDistanceModel"
+>  unsigned char Opaque0d8[8];
+> #else
+257a275
+> #endif

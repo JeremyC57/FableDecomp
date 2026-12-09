@@ -1,0 +1,16 @@
+Base: wt_BEH69 (main af5aa756af), stacked in every sandbox on runs ool3 and src3 (header only: this run's header is src3's + 18 lines; the rows do not depend on their rows).
+ownership (OWNERSHIP.txt): the three rows are in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, any batches/*acctB*/ file, T3_PORT_QUEUE.tsv columns 2-3
+sdk compare (SDKCMP.txt, bounded to the row length): 0 structural, 1 layout-only on each of the three
+callers (CALLERS.txt): no E8 / E9 site and no absolute reference to any of the three addresses
+census (CENSUS.txt): no table line targets the rows or names the old spellings; no table line has a run row as witness
+grade HEAD ns / strict: 3 PASS each, EXIT 0 (strict: HEAD LEAF_MISMATCH on 0x00C560F0, a bare payload leaf)
+grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): 3 RELOCATION_MATCH PASS each, EXIT 0; WARN STANDIN_LEAF on each = the catalog label, cured by relabel.tsv
+after sandbox (stack + this run: tables, rows and header at their landed paths): 3 RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk (PK_MAIN_RUN.txt): no NEQ; 1 NOADDR per row = the header's private inline ?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+relsym: 3 objects, 0 problems
+witness (stacked sandbox): rows with a missing pair: 0; add lines: 0
+purity: genuine / genuine on all three. passchk: tests unchanged (HEAD tests; catalog '<addr>_TEST PASS')
+ppid (logs/ppid.txt, this run's header v the worktree tree): 24 landed includers `same`; 0 landed files define FABLE_RETAIL_CSALOPENAL_LISTENER_API; control: the three run rows DIFF
+includer regrade, read-only (B_ROWS_REGRADE.txt; sandbox root, this run's header at the landed path, no overlay): 21 of 21 PASS ns and strict, EXIT 0 (B's 0x00C4DE00 / 0x00C71870 / 0x00C71E10 / 0x00C71E90 / 0x00C724F0 among them)
+land_check pre: stops only at the open claim; rest: holds, results, stale OK, PASS after the claim check (through the no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt; stack + this run, with the stack's descriptive_names lines applied): 0 moves (agree_descriptive before and after)

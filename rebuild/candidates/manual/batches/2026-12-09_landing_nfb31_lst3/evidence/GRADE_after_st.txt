@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c560f0   WARN STANDIN_LEAF ?Listener3f@CSalOpenAL@@QAEXHMMM@Z (catalog CAudioContext::Listener3f; names another function)
+00c560f0   RELOCATION_MATCH PASS   Listener3f
+00c56150   WARN STANDIN_LEAF ?DistanceModel@CSalOpenAL@@QAEXH@Z (catalog CAudioContext::DistanceModel; names another function)
+00c56150   RELOCATION_MATCH PASS   DistanceModel
+00c561a0   WARN STANDIN_LEAF ?GetString@CSalOpenAL@@QAEPAEH@Z (catalog CAudioContext::GetString; names another function)
+00c561a0   RELOCATION_MATCH PASS   GetString
+
+WINS: 3
+  00c560f0 RELOCATION_MATCH CAudioContext::?Listener3f@CSalOpenAL@@QAEXHMMM@Z
+  00c56150 RELOCATION_MATCH CAudioContext::?DistanceModel@CSalOpenAL@@QAEXH@Z
+  00c561a0 RELOCATION_MATCH CAudioContext::?GetString@CSalOpenAL@@QAEPAEH@Z
+EXIT 0

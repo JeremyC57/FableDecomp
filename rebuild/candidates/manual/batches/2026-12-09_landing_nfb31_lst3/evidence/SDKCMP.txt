@@ -1,0 +1,3 @@
+00c560f0 ?Listener3f@CSalOpenAL@@QAEXHMMM@Z SalOpenAL.obj sdk_len 84 retail_len 84 insns 27/27 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c56150 ?DistanceModel@CSalOpenAL@@QAEXH@Z SalOpenAL.obj sdk_len 69 retail_len 69 insns 21/21 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c561a0 ?GetString@CSalOpenAL@@QAEPAEH@Z SalOpenAL.obj sdk_len 69 retail_len 69 insns 21/21 structural_diffs 0 layout_only_diffs 1 relocs 3

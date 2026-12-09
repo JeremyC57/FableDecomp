@@ -1,0 +1,3 @@
+00c57500 ?DeleteSources@CSalOpenAL@@QAEXIPAI@Z SalOpenALVoice.obj sdk_len 65 retail_len 65 insns 23/23 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c72510 ?SourceF@CSalOpenAL@@QAEXIHM@Z SalOpenAL2DVoice.obj sdk_len 70 retail_len 70 insns 25/25 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c88050 ?SourceFv@CSalOpenAL@@QAEXIHPAM@Z SalOpenAL3DVoice.obj sdk_len 70 retail_len 70 insns 25/25 structural_diffs 0 layout_only_diffs 1 relocs 3

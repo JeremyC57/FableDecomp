@@ -1,0 +1,11 @@
+{'table_lines': 0}
+rows by grade: {'RELOCATION_MATCH': 9}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'other_spelling', 'func')	9
+  ('other_witness', 'self', 'c')	9
+R499-2 other-spelling pairs by (table, target status):
+  ('other_witness', 'split_unknown')	9
+rows with >= 1 missing pair: 0 of 9
+add lines: 0 in 0 files
+PAIRS.tsv
+summary.txt

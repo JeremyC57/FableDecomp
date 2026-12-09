@@ -1,0 +1,4 @@
+# raw scan: E8 / E9 rel32 sites listed above (none = no line); absolute 32-bit occurrences of each address in the image:
+00c57500 0
+00c72510 0
+00c88050 0

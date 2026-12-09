@@ -191900,7 +191900,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c560f0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_Listener3f_00c560f0.cpp'
         TestSource = '00/c5/CAudioContext_Listener3f_00c560f0_test.cpp'
         PassPattern = '00c560f0_TEST PASS'
@@ -341822,7 +341822,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57500'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_DeleteSources_00c57500.cpp'
         TestSource = '00/c5/CAudioContext_DeleteSources_00c57500_test.cpp'
         PassPattern = '00c57500_TEST PASS'
@@ -341871,14 +341871,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c72510'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c7/CAudioContext_Sourcef_00c72510.cpp'
         TestSource = '00/c7/CAudioContext_Sourcef_00c72510_test.cpp'
         PassPattern = '00c72510_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c88050'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c8/CAudioContext_Sourcefv_00c88050.cpp'
         TestSource = '00/c8/CAudioContext_Sourcefv_00c88050_test.cpp'
         PassPattern = '00c88050_TEST PASS'
@@ -358326,14 +358326,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56150'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_DistanceModel_00c56150.cpp'
         TestSource = '00/c5/CAudioContext_DistanceModel_00c56150_test.cpp'
         PassPattern = '00c56150_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c561a0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_GetString_00c561a0.cpp'
         TestSource = '00/c5/CAudioContext_GetString_00c561a0_test.cpp'
         PassPattern = '00c561a0_TEST PASS'

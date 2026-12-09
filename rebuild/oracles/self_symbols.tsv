@@ -24147,7 +24147,7 @@ address	symbol	status	leaf_given
 00c55f60	?GetEAXGlobalProperty@CAudioContext@@QAEJPBXKPAXK@Z	RELOCATION_MATCH	?GetEAXGlobalProperty@CAudioContext@@
 00c55fe0	?SuspendContext@CAudioContext@@QAEXXZ	RELOCATION_MATCH	?SuspendContext@CAudioContext@@
 00c56020	?ProcessContext@CAudioContext@@QAEXXZ	RELOCATION_MATCH	ProcessContext
-00c560f0	?Listener3f@CAudioContext@@QAEXJMMM@Z	RELOCATION_MATCH	Listener3f
+00c560f0	?Listener3f@CSalOpenAL@@QAEXHMMM@Z	RELOCATION_MATCH	?Listener3f@CSalOpenAL@@QAEXHMMM@Z
 00c561f0	?IsExtensionPresent@CAudioContext@@QAE_NPBD@Z	RELOCATION_MATCH	?IsExtensionPresent@CAudioContext@@
 00c56250	?EAXSetGlobal@CAudioContext@@QAEJPBXKPAXK@Z	RELOCATION_MATCH	EAXSetGlobal
 00c56290	?CloseDevice@CAudioContext@@QAEXXZ	RELOCATION_MATCH	CloseDevice
@@ -29850,3 +29850,8 @@ address	symbol	status	leaf_given
 004a83a0	??_GCScriptInfoManager@@QAEPAXI@Z	RELOCATION_MATCH	??_GCScriptInfoManager@@QAEPAXI@Z
 00c575a0	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z	RELOCATION_MATCH	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z
 00c725b0	?SourceRewind@CSalOpenAL@@QAEXI@Z	RELOCATION_MATCH	?SourceRewind@CSalOpenAL@@QAEXI@Z
+00c57500	?DeleteSources@CSalOpenAL@@QAEXIPAI@Z	RELOCATION_MATCH	?DeleteSources@CSalOpenAL@@QAEXIPAI@Z
+00c72510	?SourceF@CSalOpenAL@@QAEXIHM@Z	RELOCATION_MATCH	?SourceF@CSalOpenAL@@QAEXIHM@Z
+00c88050	?SourceFv@CSalOpenAL@@QAEXIHPAM@Z	RELOCATION_MATCH	?SourceFv@CSalOpenAL@@QAEXIHPAM@Z
+00c56150	?DistanceModel@CSalOpenAL@@QAEXH@Z	RELOCATION_MATCH	?DistanceModel@CSalOpenAL@@QAEXH@Z
+00c561a0	?GetString@CSalOpenAL@@QAEPAEH@Z	RELOCATION_MATCH	?GetString@CSalOpenAL@@QAEPAEH@Z
