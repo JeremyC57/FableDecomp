@@ -29843,3 +29843,4 @@ address	symbol	status	leaf_given
 009ca950	?_M_insert_overflow@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXPAPAVCDataBankEntry@NGameText@@ABQAV34@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@IAEXPAPAVCDataBankEntry@NGameText@@ABQAV34@ABU__true_type@2@I_N@Z
 00c727b0	?Stop@CSalOpenALVoice@@UAE_N_J@Z	RELOCATION_MATCH	?Stop@CSalOpenALVoice@@UAE_N_J@Z
 00c72620	?Release@CSalOpenALVoice@@UAEXXZ	RELOCATION_MATCH	?Release@CSalOpenALVoice@@UAEXXZ
+00c72560	?SourcePause@CSalOpenAL@@QAEXI@Z	RELOCATION_MATCH	?SourcePause@CSalOpenAL@@QAEXI@Z

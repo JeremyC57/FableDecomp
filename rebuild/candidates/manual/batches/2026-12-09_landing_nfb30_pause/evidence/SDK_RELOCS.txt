@@ -1,0 +1,3 @@
+## SalOpenALVoice.obj ?Stop@CSalOpenALVoice@@UAE_N_J@Z 65
+  0020 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  0025 call 0x2a                          ?SourcePause@CSalOpenAL@@QAEXI@Z

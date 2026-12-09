@@ -7,11 +7,12 @@
 //   sequence as retail (65 bytes both, 20 / 20 instructions, 0 structural differences, 1 layout-only difference; R-NFB23-1), at the
 //   Stop slot of the SDK's ??_7CSalOpenALVoice. No PDB set names it. Was the stand-in ?SetPositionB@CAudioSource@@UAE_NKK@Z on a
 //   row-local voice model (NFB29 run stop).
-// Callee: ?SourcePause@CAudioContext@@QAEXK@Z 0x00C72560 on the global OpenAL platform object 0x0143BDB0, kept under its landed stand-in
-//   spelling through the row-local model below (the platform class cut, F-NFB28-1, is a separate run; this row's callee spelling is
-//   unchanged by this run).
+// Callee: ?SourcePause@CSalOpenAL@@QAEXI@Z 0x00C72560 on the global OpenAL platform object ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 (respelt
+//   from the stand-in ?SourcePause@CAudioContext@@QAEXK@Z in NFB30 run pause; the row-local platform model CAudioContext /
+//   g_AudioContext of NFB29 run stop is gone).
 // Model: engine/CSalOpenALVoice.h (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES declares the member; m_uiVoice +0x58,
-//   m_ffParams +0x2C, m_rtStop +0x18).
+//   m_ffParams +0x2C, m_rtStop +0x18; B's FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31 gives GetOpenAL()), engine/CSalOpenAL.h (opt-in
+//   FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE declares SourcePause).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
 #define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
@@ -22,21 +23,20 @@
 #define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
 #define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
 #define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
 #define FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES
 #define FABLE_RETAIL_CSALOPENALVOICE_CTOR
 #define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
 #include "engine/CSalOpenALVoice.h"
 
-struct CAudioContext {                              // the OpenAL platform object under its landed stand-in spelling (global 0x0143BDB0)
-    void SourcePause(unsigned long source);         // 0x00C72560
-};
-extern CAudioContext g_AudioContext;                // 0x0143BDB0
-
 bool CSalOpenALVoice::Stop(CREFTIME rtStop)
 {
     if (0 == rtStop) {
         m_ffParams &= ~0x80;
-        g_AudioContext.SourcePause(m_uiVoice);
+        GetOpenAL().SourcePause(m_uiVoice);
         return true;
     }
     else {

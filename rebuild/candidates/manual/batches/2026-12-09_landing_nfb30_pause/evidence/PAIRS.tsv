@@ -1,0 +1,5 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c72560	26	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	other_spelling	func	split_unknown	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	leaf	-
+00c72560	53	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c727b0	33	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c727b0	38	DISP32	?SourcePause@CSalOpenAL@@QAEXI@Z	00c72560	same_witness	self	func	agree_descriptive	?SourcePause@CSalOpenAL@@QAEXI@Z	leaf	-

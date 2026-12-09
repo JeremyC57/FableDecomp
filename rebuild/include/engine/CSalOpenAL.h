@@ -37,6 +37,14 @@ public:
  virtual class CSalVoice* Create3DVoice();
 #endif
  void* ALGetProcAddress(unsigned char*);
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
+// Opt-in (NFB30 run pause, rows 0x00C72560 / 0x00C727B0; add-only, default off; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26 and
+// FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31 for the two entry-point slots below): SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj
+// public ?SourcePlay@CSalOpenAL@@QAEXI@Z and ?SourcePause@CSalOpenAL@@QAEXI@Z (75 bytes each, the same instruction sequences as retail
+// 0x00C575F0 / 0x00C72560; inline in the SDK header, out of line in retail). Declarations only: the rows define them.
+ void SourcePlay(unsigned int source);
+ void SourcePause(unsigned int source);
+#endif
 #ifdef FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
  int GetError() {
   if (!m_pGetError)
@@ -156,11 +164,27 @@ private:
 #endif
  void (__cdecl* m_pSourceI)(unsigned int, int, int);
 #ifdef FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
+ unsigned char Opaque060[0x0c];
+ void (__cdecl* m_pSourcePlay)(unsigned int);   // +0x6C "alSourcePlay"
+ unsigned char Opaque070[4];
+ void (__cdecl* m_pSourcePause)(unsigned int);  // +0x74 "alSourcePause"
+ unsigned char Opaque078[0x14];
+#else
  unsigned char Opaque060[0x2c];
+#endif
  void (__cdecl* m_pSourceQueueBuffers)(unsigned int, unsigned int, unsigned int*);
  unsigned char Opaque090[0x50];
 #else
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
+ unsigned char Opaque060[0x0c];
+ void (__cdecl* m_pSourcePlay)(unsigned int);   // +0x6C "alSourcePlay"
+ unsigned char Opaque070[4];
+ void (__cdecl* m_pSourcePause)(unsigned int);  // +0x74 "alSourcePause"
+ unsigned char Opaque078[0x68];
+#else
  unsigned char Opaque060[0x80];
+#endif
 #endif
 #else
  unsigned char Opaque03c[0xa4];

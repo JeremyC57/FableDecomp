@@ -1,0 +1,30 @@
+# census before the table delete (main checkout rebuild/src + rebuild/tests, 2026-12-09): every line that mentions SourcePause
+rebuild/src/compiled/00/c5/CAudioContext_GetString_00c561a0.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned cha
+rebuild/src/compiled/00/c5/CAudioContext_SourceStop_00c57640.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned ch
+rebuild/src/compiled/00/c5/CAudioContext_DistanceModel_00c56150.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned
+rebuild/src/compiled/00/c5/CAudioContext_SourcePlay_00c575f0.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned ch
+rebuild/src/compiled/00/c7/CAudioContext_SourcePause_00c72560.cpp:1:// CAudioContext::SourcePause(unsigned long value) -- Resolve and cache the OpenAL entry point before forwarding the argument.
+rebuild/src/compiled/00/c7/CAudioContext_SourcePause_00c72560.cpp:2:// Leaf: ?SourcePause@CAudioContext@@QAEXK@Z
+rebuild/src/compiled/00/c7/CAudioContext_SourcePause_00c72560.cpp:3:// Identity: own literal alSourcePause and function slot0x74; actual helper00c4d740 and kernel GetProcAddress0143fe44. OpenAL API id
+rebuild/src/compiled/00/c7/CAudioContext_SourcePause_00c72560.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned c
+rebuild/src/compiled/00/c7/CAudioContext_SourcePause_00c72560.cpp:15:void CAudioContext::SourcePause(unsigned long value){if(!pfnSourcePause){if(UseALGetProcAddress)pfnSourcePause=(SourceFunction)GetP
+rebuild/src/compiled/00/c7/CAudioSource_SetPositionB_00c727b0.cpp:1:// CSalOpenALVoice::Stop(CREFTIME rtStop) -- a zero stop time clears the pending-stop bit 0x80 of m_ffParams, pauses the OpenAL sour
+rebuild/src/compiled/00/c7/CAudioSource_SetPositionB_00c727b0.cpp:10:// Callee: ?SourcePause@CAudioContext@@QAEXK@Z 0x00C72560 on the global OpenAL platform object 0x0143BDB0, kept under its landed st
+rebuild/src/compiled/00/c7/CAudioSource_SetPositionB_00c727b0.cpp:31:    void SourcePause(unsigned long source);         // 0x00C72560
+rebuild/src/compiled/00/c7/CAudioSource_SetPositionB_00c727b0.cpp:39:        g_AudioContext.SourcePause(m_uiVoice);
+rebuild/src/compiled/00/c7/CAudioContext_SourceRewind_00c725b0.cpp:14:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned 
+rebuild/tests/00/c5/CAudioContext_SourceStop_00c57640_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char
+rebuild/tests/00/c5/CAudioContext_SourcePlay_00c575f0_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char
+rebuild/tests/00/c5/CAudioContext_GetString_00c561a0_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned char 
+rebuild/tests/00/c5/CAudioContext_DistanceModel_00c56150_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned c
+rebuild/tests/00/c7/CAudioContext_SourcePause_00c72560_test.cpp:4:// CAudioContext::SourcePause(unsigned long value) -- Resolve and cache the OpenAL entry point before forwarding the argument.
+rebuild/tests/00/c7/CAudioContext_SourcePause_00c72560_test.cpp:5:// Leaf: ?SourcePause@CAudioContext@@QAEXK@Z
+rebuild/tests/00/c7/CAudioContext_SourcePause_00c72560_test.cpp:6:// Identity: own literal alSourcePause and function slot0x74; actual helper00c4d740 and kernel GetProcAddress0143fe44. OpenAL API iden
+rebuild/tests/00/c7/CAudioContext_SourcePause_00c72560_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned cha
+rebuild/tests/00/c7/CAudioContext_SourcePause_00c72560_test.cpp:18:void CAudioContext::SourcePause(unsigned long value){if(!pfnSourcePause){if(UseALGetProcAddress)pfnSourcePause=(SourceFunction)GetPro
+rebuild/tests/00/c7/CAudioContext_SourcePause_00c72560_test.cpp:21:extern "C" void* __stdcall GetProcAddress(void* m,const char* name){++directResolves;if(m!=module||strcmp(name,"alSourcePause"))++err
+rebuild/tests/00/c7/CAudioContext_SourcePause_00c72560_test.cpp:22:void* CAudioContext::GetProcAddress(const char* name){++alResolves;if(this!=owner||strcmp(name,"alSourcePause"))++errors;return (void
+rebuild/tests/00/c7/CAudioContext_SourcePause_00c72560_test.cpp:23:int main(){CAudioContext context;owner=&context;int token;module=&token;context.Module=module;context.pfnSourcePause=0;context.UseALG
+rebuild/tests/00/c7/CAudioContext_SourceRewind_00c725b0_test.cpp:17:struct CAudioContext{virtual void UnusedSlot0();void* Module;unsigned char Unmodeled08[100];SourceFunction pfnSourcePlay;unsigned ch
+rebuild/tests/00/c7/CAudioSource_SetPositionB_00c727b0_test.cpp:13:struct CAudioContext { void SourcePause(unsigned int s) { g_paused = s; g_pauses++; } };
+rebuild/tests/00/c7/CAudioSource_SetPositionB_00c727b0_test.cpp:18:        if (low == 0 && high == 0) { m_requests.m_bit7 = 0; g_AudioContext.SourcePause(SourceId); return true; }

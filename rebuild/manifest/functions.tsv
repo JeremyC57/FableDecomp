@@ -47641,7 +47641,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c72200	CAudioSource::UpdateGainState	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c724f0	FUN_00c724f0	_global	unknown	undefined	0		0			discovered	boundary							
 00c72510	Sourcef	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c72560	SourcePause	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c72560	SourcePause	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c725b0	SourceRewind	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c72600	CSalOpenALVoice	CSalOpenALVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c72620	Release	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							

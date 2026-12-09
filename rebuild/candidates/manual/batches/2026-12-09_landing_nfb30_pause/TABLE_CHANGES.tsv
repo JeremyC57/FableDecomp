@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SourcePause@CAudioContext@@QAEXK@Z	00c72560	00c727b0	stand-in spelling of ?SourcePause@CSalOpenAL@@QAEXI@Z (census: no landed source outside the two run rows binds it)
+add	?SourcePause@CSalOpenAL@@QAEXI@Z	00c72560	00c727b0	called by ?Stop@CSalOpenALVoice at 0x00C727D5, its only retail call site (the SDK body of Stop relocates to this symbol there)

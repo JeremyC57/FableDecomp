@@ -1,0 +1,13 @@
+grade HEAD ns / strict: 2 RELOCATION_MATCH PASS each, EXIT 0
+grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): 2 RELOCATION_MATCH PASS each, EXIT 0. WARN STANDIN_LEAF on 0x00C72560 = the catalog label, cured by relabel.tsv; WARN RELOC_NAME ?g_OpenAL -> 0143bdb0 labelled 'g_AudioContext' on 0x00C727B0 = the data label of the platform object (as for B's rows)
+after sandbox (tables + rows + header at their landed paths): 2 RELOCATION_MATCH PASS ns and strict, EXIT 0 (GRADE_after_*.txt)
+pk (worktree tables + run adds): no NEQ; 1 NOADDR header inline per row (GetALProcAddress@CSalOpenAL; GetOpenAL@CSalOpenALVoice). relsym: 2 objects, 0 problems
+witness: control reproduced 1 of 1 table line; no pair without a table line
+purity: genuine / genuine. passchk: both tests unchanged (standalone HEAD tests; catalog '<addr>_TEST PASS')
+ppid (logs/ppid.txt): the 19 landed sources / tests that include engine/CSalOpenAL.h (directly or through the voice headers) preprocess `same` with and without the new header; 0 landed files define FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE; positive control: the two run rows DIFF
+includer regrade, read-only (B_ROWS_REGRADE.txt; sandbox root with the header at its landed path, no overlay): 16 of 16 PASS ns and strict, EXIT 0 -- B's 0x00C71E10 / 0x00C71E90 / 0x00C724F0 / 0x00C71870 / 0x00C4DE00 / 0x00C4D9B0 and A's 0x00C56860 / 0x00C56CD0 / 0x00C72600 / 0x00C73340 / 0x00C72930 / 0x00C72800 / 0x00C72620 / 0x00C73050 / 0x00C72FE0 / 0x00C71E00
+land_check pre: stops only at "claim NFB30 is still claimed"; rest: PASS (no T3 line names a row)
+tracker sim: 0 moves (0x00C72560 agree_descriptive before and after: style line replaced by a one-source:gamecoda-sdk line)
+ownership (main checkout and wt_BEH69, 2026-12-09): both rows are in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, batches/*acctB*/rows.txt, naming/T3_PORT_QUEUE.tsv; engine/CSalOpenAL.h is byte-equal between main and wt_BEH69
+census (CENSUS.txt): see README
+sdk compare (SDKCMP.txt, bounded): SourcePause 75 / 75, 27 / 27, 0 structural, 1 layout-only; Stop re-confirmed 0 structural

@@ -16578,7 +16578,6 @@ _AMGetWideString@8	00cb0940	00ca84b0
 ?AddFloat128BlockSSE2@@YAXPBMPAJ@Z	00c5d2e0	00c5d490
 __imp__waveOutGetNumDevs@0	01440498	00c5d5f0
 ?ReceiveObject@PKRACMasterObject@@QAEX_N@Z	00c4c7a0	00c62c30
-?SourcePause@CAudioContext@@QAEXK@Z	00c72560	00c727b0
 _CLSID_MemoryAllocator	012aac24	00ca86b0
 _IID_IMemAllocator	012a9a54	00ca86b0
 ?NonDelegatingQueryInterface@CBasePin@@UAGJABU_GUID@@PAPAX@Z	00ca7ce0	00ca89a0
@@ -42207,3 +42206,4 @@ _$E5	0122ae50	01224c00
 ?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90
 ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z	00c72e00	00c72fe0
 ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z	00c72c40	00c72fe0
+?SourcePause@CSalOpenAL@@QAEXI@Z	00c72560	00c727b0
