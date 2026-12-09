@@ -1,0 +1,5 @@
+# tracker sim (naming_status --dump-rec, worktree v after sandbox): moves = 0
+00c72e00 agree_descriptive -> agree_descriptive | None
+00c72c40 agree_descriptive -> agree_descriptive | None
+00c72fe0 agree_descriptive -> agree_descriptive | None
+00c73050 agree_descriptive -> agree_descriptive | None

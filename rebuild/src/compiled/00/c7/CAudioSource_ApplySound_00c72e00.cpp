@@ -1,34 +1,41 @@
-// CAudioSource::ApplySound(CAudioObject* sound, __int64 now) -- re-apply a sound's property block to its OpenAL source
-// Leaf: ?ApplySound@CAudioSource@@
-// Name: descriptive -- libpk/OpenAL audio source (no PDB); "ApplySound" is the landed caller CAudioSource::Update 0x00C72FE0's
-//       binding (catalog: Audio_InitializeSource_AL). Callees: InitializeProperties 0x00C72AF0 and SetPitchProperties 0x00C71F10
-//       are landed names; the other helpers are descriptive. alSourcei(AL_LOOPING=0x1007) through the inline CAudioContext
-//       resolver of the landed InitializeProperties TU. Bit tests are (unsigned char)(x >> N) & 1 (retail shr ; test reg8,1);
-//       the stream/sample ternaries go through named locals (retail evaluates them before pushing flags).
-// NF200 (2026-11-20, q6928): the callee 0x00C720C0 respelled in place on the row-local CAudioSource from StartFade to
-//   StartExponentialFade, the descriptive name its landed self row and the other landed callers 0x00C71F10 / 0x00C72130 use (libpk
-//   OpenAL source, no PDB class: one address, one name).
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
-typedef void (__cdecl* PFN_alSourcei)(unsigned long source, long param, long value);
-
-struct CAudioContext {
-    void*          __vftable;
-    void*          Module;                               // +0x04
-    unsigned char  _pad08[0x54];
-    PFN_alSourcei  pfnSourcei;                           // +0x5c (0x0143BE0C) "alSourcei" @ 0x012B8E58
-    unsigned char  _pad60[0xa4];
-    bool           UseALGetProcAddress;                  // +0x104 (0x0143BEB4)
-    unsigned long  ForcedSourceFlags;                    // +0x108 (0x0143BEB8)
-    void* GetProcAddress(const char* name);              // 0x00C4D740
-    void Sourcei(unsigned long source, long param, long value)
-    {
-        if (!pfnSourcei)
-            pfnSourcei = (PFN_alSourcei)(UseALGetProcAddress ? GetProcAddress("alSourcei")
-                                                             : ::GetProcAddress(Module, "alSourcei"));
-        pfnSourcei(source, param, value);
-    }
-};
-extern CAudioContext g_AudioContext;                     // 0x0143BDB0
+// CSalOpenALVoice::CalcParams(const CCodaSource* pcSource, CREFTIME rtTime) -- recalculate an OpenAL voice's parameters for a tick: the changed-parameter flags (InitParams on the first tick), the AL_LOOPING state, the release of the envelopes when the release time has come, the level envelope, the pitch LFO, then the 3D or 2D parameter pass when anything changed
+// Leaf: ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C72E00, 475 bytes, thiscall, ret 0Ch. Callers 0x00C7300B (PlayQueue 0x00C72FE0) and
+//   0x00C73068 (Update 0x00C73050), its only retail references.
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z: the
+//   same instruction sequence as retail (475 bytes both, 179 / 179 instructions, 0 structural differences, 4 layout-only differences;
+//   compared over the catalog length), and the SDK bodies of PlayQueue and Update call it at the two retail call sites. No PDB set names
+//   it. Was the stand-in ?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z on a row-local voice model (NFB30 run calc).
+// Callees: six members still landed under stand-in spellings, bound through the row-local binder CAudioSource so that their spellings
+//   do not change in this run (the SDK relocations at the same sites name them, a one-source lead, F-NFB30-1): InitializeProperties
+//   0x00C72AF0 (SDK InitParams), StartExponentialFade 0x00C720C0 (CalcLevelEnvDecay), UpdateGain 0x00C72200 (CalcLevelEnvelope),
+//   SetPitchProperties 0x00C71F10 (UpdatePitchLFO), ComputePitchScale 0x00C71F80 (CalcPitchLFO), ApplyHardware 0x00C880A0
+//   (CSalOpenAL3DVoice::CalcParams), ApplySoftware 0x00C733D0 (CSalOpenAL2DVoice::CalcParams). The source keeps the landed row-local
+//   layout CAudioObject (the stand-in parameter type of those callees); the platform object is B's engine/CSalOpenAL.h model
+//   (g_OpenAL 0x0143BDB0, GetUpdateFlags +0x108, the inline SourceI resolver of alSourcei +0x5C; AL_LOOPING = 0x1007), which replaces
+//   the row-local stand-in CAudioContext / g_AudioContext of the landed row. Bit tests are (unsigned char)(x >> N) & 1 (retail
+//   shr ; test reg8,1); the stream / sample ternaries go through named locals.
+// Model: engine/CSalOpenALVoice.h for the self (B's existing opt-ins FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31 / PLAYQUEUE_PASS31
+//   declare the member; m_rtRelease +0x20, m_ffStatus +0x28, m_ffParams +0x2C, m_uiVoice +0x58; virtual Is3D slot 5).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES
+#define FABLE_RETAIL_CSALOPENALVOICE_CTOR
+#define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
+#include "engine/CCodaSource.h"
+#include "engine/CSalOpenALVoice.h"
 struct CAudioMaster {
     unsigned char  _pad00[0x54];
     long           PendingUpdate;                        // +0x54
@@ -57,70 +64,63 @@ public:
     unsigned char  _pad38[0x40];
     void*          LoopData;                             // +0x78
 };
-struct CAudioSource {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual bool IsHardware();                           // slot 5 (+0x14)
-    unsigned char  _pad08[0x18];
-    __int64        FadeOutTime;                          // +0x20
-    unsigned long  Flags;                                // +0x28
-    unsigned long  Flags2;                               // +0x2c
-    unsigned char  _pad30[0x28];
-    unsigned long  SourceId;                             // +0x58
+struct CAudioSource {                                    // binder only: the landed stand-in spellings of members of this voice class
     void SetPitchProperties(const float* pitchTime, __int64 now);                     // 0x00C71F10
-    void ComputePitchScale(const float* pitchTime, __int64 now);                             // 0x00C71F80
-    void StartExponentialFade(__int64 now, float duration);                           // 0x00C720C0 (one name with its self row and 0x00C71F10 / 0x00C72130)
-    bool UpdateGain(const CFadeParams* fade, bool restart, __int64 now);             // 0x00C72200
+    void ComputePitchScale(const float* pitchTime, __int64 now);                      // 0x00C71F80
+    void StartExponentialFade(__int64 now, float duration);                           // 0x00C720C0
+    bool UpdateGain(const CFadeParams* fade, bool restart, __int64 now);              // 0x00C72200
     unsigned long InitializeProperties(CAudioObject* sound, const CAudioSourceProperties* props, __int64 now);   // 0x00C72AF0
     void ApplyHardware(CAudioObject* stream, unsigned long flags);                    // 0x00C880A0
     void ApplySoftware(CAudioObject* sample, unsigned long flags);                    // 0x00C733D0
-    void ApplySound(CAudioObject* sound, __int64 now);
 };
 
-void CAudioSource::ApplySound(CAudioObject* sound, __int64 now)
+void CSalOpenALVoice::CalcParams(const CCodaSource* pcSource, CREFTIME rtTime)
 {
+    CAudioSource* pThis = reinterpret_cast<CAudioSource*>(this);
+    CAudioObject* sound = (CAudioObject*)pcSource;
     const CAudioSourceProperties* props = &sound->Properties;
     unsigned long flags;
-    if (Flags & 1)
-        flags = InitializeProperties(sound, props, now);
+    if (m_ffStatus & 1)
+        flags = pThis->InitializeProperties(sound, props, rtTime);
     else
         flags = props->Flags;
-    flags |= g_AudioContext.ForcedSourceFlags;
+    flags |= GetOpenAL().GetUpdateFlags();
     if (flags & 1) {
         long looping;
         if (sound->LoopData && (unsigned char)(sound->StateFlags >> 8) & 1)
             looping = 1;
         else
             looping = 0;
-        g_AudioContext.Sourcei(SourceId, 0x1007, looping);
+        GetOpenAL().SourceI(m_uiVoice, 0x1007, looping);
     }
-    if ((unsigned char)(Flags2 >> 9) & 1) {
-        if (FadeOutTime <= now) {
-            Flags2 &= ~0x200;
-            Flags &= ~0x5e;
-            if (props->Fade && !(Flags & 0x20)) {
-                Flags |= 0x20;
-                StartExponentialFade(now, props->Fade->Target);
+    if ((unsigned char)(m_ffParams >> 9) & 1) {
+        if (m_rtRelease <= rtTime) {
+            m_ffParams &= ~0x200;
+            m_ffStatus &= ~0x5e;
+            if (props->Fade && !(m_ffStatus & 0x20)) {
+                m_ffStatus |= 0x20;
+                pThis->StartExponentialFade(rtTime, props->Fade->Target);
             }
         }
     }
-    if (!((unsigned char)(Flags >> 6) & 1)) {
-        if (UpdateGain(props->Fade, (unsigned char)(flags >> 3) & 1, now))
+    if (!((unsigned char)(m_ffStatus >> 6) & 1)) {
+        if (pThis->UpdateGain(props->Fade, (unsigned char)(flags >> 3) & 1, rtTime))
             flags |= 8;
     }
-    if ((flags & 0x20) && !(Flags & 1))
-        SetPitchProperties(props->PitchTime, now);
+    if ((flags & 0x20) && !(m_ffStatus & 1))
+        pThis->SetPitchProperties(props->PitchTime, rtTime);
     if (props->PitchTime) {
-        ComputePitchScale(props->PitchTime, now);
+        pThis->ComputePitchScale(props->PitchTime, rtTime);
         flags |= 0x20;
     }
     if (flags || g_pAudioMaster->PendingUpdate) {
-        if (IsHardware()) {
+        if (Is3D()) {
             CAudioObject* stream = sound->IsStreamed() ? sound : 0;
-            ApplyHardware(stream, flags);
+            pThis->ApplyHardware(stream, flags);
         } else {
             CAudioObject* sample = sound->IsStreamed() ? 0 : sound;
-            ApplySoftware(sample, flags);
+            pThis->ApplySoftware(sample, flags);
         }
     }
-    Flags &= ~1;
+    m_ffStatus &= ~1;
 }

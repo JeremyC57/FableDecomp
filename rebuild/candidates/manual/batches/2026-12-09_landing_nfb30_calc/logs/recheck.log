@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c72c40   RELOCATION_MATCH PASS   UpdateQueue
+00c72e00   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72e00   RELOCATION_MATCH PASS   CalcParams
+00c72fe0   RELOCATION_MATCH PASS   PlayQueue
+00c73050   RELOCATION_MATCH PASS   Update
+
+WINS: 4
+  00c72c40 RELOCATION_MATCH CSalOpenALVoice::?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z
+  00c72e00 RELOCATION_MATCH CSalOpenALVoice::?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
+  00c72fe0 RELOCATION_MATCH CSalOpenALVoice::?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+  00c73050 RELOCATION_MATCH CSalOpenALVoice::?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z

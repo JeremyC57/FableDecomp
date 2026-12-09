@@ -47651,9 +47651,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c72930	Create	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c72a40	SetSourceProperty	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72af0	InitializeProperties	CAudioSource	unknown	undefined	0		0	yes	accepted									
-00c72c40	QueueNextBuffer	CAudioSource	unknown	undefined	0		0	yes	accepted									
+00c72c40	UpdateQueue	CSalOpenALVoice	unknown	undefined	0		0	yes	accepted									
 00c72d00	sub_00c72d00	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c72e00	ApplySound	CAudioSource	unknown	undefined	0		0	yes	accepted									
+00c72e00	CalcParams	CSalOpenALVoice	unknown	undefined	0		0	yes	accepted									
 00c72fe0	PlayQueue	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c73050	Update	CSalOpenALVoice	unknown	undefined	0		0	yes	accepted									
 00c732f0	GetStereoID	CSalOpenALBuffer	unknown	undefined	0		0	yes	accepted									

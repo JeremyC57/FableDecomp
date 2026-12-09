@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c72e00   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72e00   WARN STANDIN_LEAF ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z (catalog CAudioSource::ApplySound; names another function)
+00c72e00   RELOCATION_MATCH PASS   ApplySound
+00c72c40   WARN STANDIN_LEAF ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z (catalog CAudioSource::QueueNextBuffer; names another function)
+00c72c40   RELOCATION_MATCH PASS   QueueNextBuffer
+00c72fe0   WARN RELOC_NAME: ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z -> 00c72e00 labelled 'CAudioSource::ApplySound'
+00c72fe0   WARN RELOC_NAME: ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z -> 00c72c40 labelled 'CAudioSource::QueueNextBuffer'
+00c72fe0   RELOCATION_MATCH PASS   PlayQueue
+00c73050   WARN RELOC_NAME: ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z -> 00c72e00 labelled 'CAudioSource::ApplySound'
+00c73050   WARN RELOC_NAME: ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z -> 00c72c40 labelled 'CAudioSource::QueueNextBuffer'
+00c73050   RELOCATION_MATCH PASS   Update
+
+WINS: 4
+  00c72e00 RELOCATION_MATCH CAudioSource::?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
+  00c72c40 RELOCATION_MATCH CAudioSource::?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z
+  00c72fe0 RELOCATION_MATCH CSalOpenALVoice::?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+  00c73050 RELOCATION_MATCH CSalOpenALVoice::?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+EXIT 0

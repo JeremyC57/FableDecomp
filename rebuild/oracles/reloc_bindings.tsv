@@ -16561,7 +16561,6 @@ __imp__DebugBreak@0	0143fe64	00c16750
 ?g_speakerWord_0139c994@@3JA	0139c994	00c56060
 ?g_speakerWord_0139c9ac@@3JA	0139c9ac	00c56060
 ?g_speakerWord_0139ca00@@3JA	0139ca00	00c56060
-?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	00c72c40	00c72fe0
 @ov_pcm_seek@12	00c8b490	00c88640
 @ov_pcm_seek_page@12	00c8ae90	00c88640
 @ov_pcm_tell@4	00c8b9b0	00c88640
@@ -18308,7 +18307,6 @@ _timeSetEvent@20	00cb0c10	00ca6f90
 ?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z	00c1a070	00c32f40
 ?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z	00c1a110	00c32f60
 ?QueueChunk@CVtable_012b8ed4@@QAEXXZ	00c57b60	00c57d80
-?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	00c72e00	00c72fe0
 ?SpawnEnemies@CQ_HangingTreeGoodScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	00d736b0	00d73610
 ?AttackHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ	00eb1ec0	00eaef30
 ?DoAskingHeroToKillAssassin@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ	00eaf810	00eaef30
@@ -42207,3 +42205,5 @@ _$E5	0122ae50	01224c00
 ?DeleteData@?$CCountedPointer@VCScriptInfoManager@@@@SIXPAX@Z	004a9b70	004ab370
 ??1CScriptInfoManager@@QAE@XZ	00cb5b90	004a9b70
 ?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90
+?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z	00c72e00	00c72fe0
+?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z	00c72c40	00c72fe0

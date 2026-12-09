@@ -1,0 +1,7 @@
+# leaf ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z  source_a=yes  
+EQ	EQ	00c575f0	a,b	pickany	75	75	y	y	?SourcePlay@CAudioContext@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?GetSourcei@CAudioContext@@QAEXKJPAJ@Z
+EQ	EQ	00c576e0	c	pickany	79	79	n	n	?SourceUnqueueBuffers@CAudioContext@@QAEXKJPAK@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?IsEmpty@CircularQueue@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsLooping@CAudioObject@@QBE_NXZ
+NOADDR	NOADDR	-	-	static	88	-	n	n	?IsPlaying@@YA_NK@Z

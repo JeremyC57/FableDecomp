@@ -1,0 +1,54 @@
+# census before the two table deletes (main checkout rebuild/src + rebuild/tests, 2026-12-09): files that mention the stand-in spellings
+rebuild/src/compiled/00/c4/CircularQueue_GetItem_00c442c0.cpp:6://   - the only caller is agent444's landed CAudioSource::QueueNextBuffer 0x00C72C40, which binds
+rebuild/src/compiled/00/c4/CircularQueue_GetTime_00c442d0.cpp:6://   - the only caller is agent444's landed CAudioSource::QueueNextBuffer 0x00C72C40, which binds
+rebuild/src/compiled/00/c8/CAudioSource_ApplyHardware_00c880a0.cpp:6:// Identity: the landed caller CAudioSource::ApplySound 0x00C72E00 binds this name (hardware path: `IsHardware()` source,
+rebuild/src/compiled/00/c8/CAudioSource_ApplyHardware_00c880a0.cpp:9:// 0x00C42DD0 and this chunk's ApplyVoiceBufferProperties 0x00C4EA30; ApplySound spells it IsStreamed).
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:27://   ?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z 0x00C72E00 and ?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:111:    void ApplySound(CAudioObject* sound, __int64 now);                    // 0x00C72E00
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:112:    long QueueNextBuffer(CircularQueue* queue, __int64 now, bool force);  // 0x00C72C40
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:125:    reinterpret_cast<CAudioSource*>(this)->ApplySound(sound, rtTime);
+rebuild/src/compiled/00/c7/CAudioSource_UpdateStream_00c73050.cpp:151:        if (reinterpret_cast<CAudioSource*>(this)->QueueNextBuffer(queue, rtTime, sound->IsLooping()) != 0)
+rebuild/src/compiled/00/c7/CAudioSource_ComputePitchScale_00c71f80.cpp:8://          0x00C71F10 / InitializeProperties 0x00C72AF0 / ApplySound 0x00C72E00 (which calls this row); the pitch record is the
+rebuild/src/compiled/00/c7/CAudioSource_Update_00c72fe0.cpp:11://   spellings do not change in this run: ?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z 0x00C72E00 (the SDK body calls
+rebuild/src/compiled/00/c7/CAudioSource_Update_00c72fe0.cpp:12://   CSalOpenALVoice::CalcParams at this point) and ?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z 0x00C72C40 (the SDK body
+rebuild/src/compiled/00/c7/CAudioSource_Update_00c72fe0.cpp:39:    void ApplySound(CAudioObject* sound, __int64 now);                    // 0x00C72E00
+rebuild/src/compiled/00/c7/CAudioSource_Update_00c72fe0.cpp:40:    long QueueNextBuffer(CircularQueue* queue, __int64 now, bool force); // 0x00C72C40
+rebuild/src/compiled/00/c7/CAudioSource_Update_00c72fe0.cpp:50:    pThis->ApplySound(reinterpret_cast<CAudioObject*>(pSource), rtTime);
+rebuild/src/compiled/00/c7/CAudioSource_Update_00c72fe0.cpp:53:    return pThis->QueueNextBuffer(reinterpret_cast<CircularQueue*>(&pSource->Queue()), rtTime, true) ? 0 : 2;
+rebuild/src/compiled/00/c7/CAudioSource_UpdateGain_00c72200.cpp:10://   CAudioSource::ApplySound 0x00C72E00's binding (one address, one name); the HINTS label UpdateGainState is not used.
+rebuild/src/compiled/00/c7/CAudioSource_ApplySound_00c72e00.cpp:1:// CAudioSource::ApplySound(CAudioObject* sound, __int64 now) -- re-apply a sound's property block to its OpenAL source
+rebuild/src/compiled/00/c7/CAudioSource_ApplySound_00c72e00.cpp:2:// Leaf: ?ApplySound@CAudioSource@@
+rebuild/src/compiled/00/c7/CAudioSource_ApplySound_00c72e00.cpp:3:// Name: descriptive -- libpk/OpenAL audio source (no PDB); "ApplySound" is the landed caller CAudioSource::Update 0x00C72FE0's
+rebuild/src/compiled/00/c7/CAudioSource_ApplySound_00c72e00.cpp:76:    void ApplySound(CAudioObject* sound, __int64 now);
+rebuild/src/compiled/00/c7/CAudioSource_ApplySound_00c72e00.cpp:79:void CAudioSource::ApplySound(CAudioObject* sound, __int64 now)
+rebuild/src/compiled/00/c7/CAudioSource_QueueNextBuffer_00c72c40.cpp:1:// CAudioSource::QueueNextBuffer(CircularQueue* queue, __int64 now, bool force) -- feed the next due stream buffer to the OpenAL source: when the source still 
+rebuild/src/compiled/00/c7/CAudioSource_QueueNextBuffer_00c72c40.cpp:2:// Leaf: ?QueueNextBuffer@CAudioSource
+rebuild/src/compiled/00/c7/CAudioSource_QueueNextBuffer_00c72c40.cpp:43:    long QueueNextBuffer(CircularQueue* queue, __int64 now, bool force);
+rebuild/src/compiled/00/c7/CAudioSource_QueueNextBuffer_00c72c40.cpp:46:long CAudioSource::QueueNextBuffer(CircularQueue* queue, __int64 now, bool force)
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:5:// stop on empty queue / null tail item / wrap on a non-looping sound; m_current tracks the tail item; QueueNextBuffer failure -> 0;
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:49:    void ApplySound(Sound*, i64) { ++applies; }
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:51:    long QueueNextBuffer(Queue*, i64, bool force) { ++queueCalls; lastForce = force; return queueResult; }
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:54:        ApplySound(sound, now);
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:70:            if (QueueNextBuffer(queue, now, sound->IsLooping()) != 0) return 0;
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:97:    // queue, nothing processed: QueueNextBuffer ok, stalled with buffers queued -> replay, 2 (system resolver path once)
+rebuild/tests/00/c7/CAudioSource_UpdateStream_00c73050_test.cpp:100:    // two processed: two unqueues / dequeues / reports, m_queued -2, tail item 12 tracked, QueueNextBuffer failure -> 0
+rebuild/tests/00/c7/CAudioSource_ApplySound_00c72e00_test.cpp:1:// Test for CAudioSource::ApplySound (0x00C72E00): re-initialise or take the sound's property flags, OR in the forced
+rebuild/tests/00/c7/CAudioSource_ApplySound_00c72e00_test.cpp:18:    void ApplySound(Sound* sound, int64 now)
+rebuild/tests/00/c7/CAudioSource_ApplySound_00c72e00_test.cpp:43:    src.ApplySound(&s, 20);
+rebuild/tests/00/c7/CAudioSource_ApplySound_00c72e00_test.cpp:47:    src.ApplySound(&s, 20);                            // fade not yet due, nothing changed, master idle: no hand-off
+rebuild/tests/00/c7/CAudioSource_ApplySound_00c72e00_test.cpp:49:    g_forced = 1; src.ApplySound(&s, 20);
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:39:    long QueueNextBuffer(CircularQueue* queue, __int64 now, bool force);
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:42:long CAudioSource::QueueNextBuffer(CircularQueue* queue, __int64 now, bool force)
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:88:    if (s.QueueNextBuffer(&q, 1000, false) != 0 || g_prepares != 0) return fail();          // slot 0 needs force
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:89:    if (s.QueueNextBuffer(&q, 50, true) != 0 || g_prepares != 0) return fail();            // not due yet
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:90:    if (s.QueueNextBuffer(&q, 100, true) != 0 || g_prepares != 1 || g_prepared != items[0]) return fail();
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:94:    if (s.QueueNextBuffer(&q, 1000, false) != -5 || g_queues != 1 || s.m_next != 1) return fail();   // prepare failed
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:96:    if (s.QueueNextBuffer(&q, 1000, false) != -7 || g_queues != 2 || s.m_queued != 1 || s.m_next != 1) return fail();
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:99:    if (s.QueueNextBuffer(&q, 1000, false) != 0 || s.m_next != 0 || s.m_queued != 2) return fail();   // wraps to slot 0
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:101:    if (s.QueueNextBuffer(&q, 1000, true) != 0 || g_prepares != 0) return fail();          // queue full
+rebuild/tests/00/c7/CAudioSource_QueueNextBuffer_00c72c40_test.cpp:103:    if (s.QueueNextBuffer(&q, 1000, true) != 0 || g_prepares != 0) return fail();          // empty slot
+rebuild/tests/00/c7/CAudioSource_Update_00c72fe0_test.cpp:3:// for the start time; then QueueNextBuffer(force): 0 when it returned nonzero, 2 when it returned 0.
+rebuild/tests/00/c7/CAudioSource_Update_00c72fe0_test.cpp:14:    void ApplySound(Sound* s, i64 now) { ++applies; }
+rebuild/tests/00/c7/CAudioSource_Update_00c72fe0_test.cpp:15:    int QueueNextBuffer(Sound* s, i64 now, bool force) { ++s->queueCalls; return force ? s->queueResult : -99; }
+rebuild/tests/00/c7/CAudioSource_Update_00c72fe0_test.cpp:19:        ApplySound(sound, now);
+rebuild/tests/00/c7/CAudioSource_Update_00c72fe0_test.cpp:21:        return QueueNextBuffer(sound, now, true) ? 0 : 2;

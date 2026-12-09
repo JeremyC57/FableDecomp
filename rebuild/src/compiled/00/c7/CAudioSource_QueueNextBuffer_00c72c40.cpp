@@ -1,64 +1,71 @@
-// CAudioSource::QueueNextBuffer(CircularQueue* queue, __int64 now, bool force) -- feed the next due stream buffer to the OpenAL source: when the source still has room and the queue slot is valid (slot 0 only when forced) and its time has come, let the source prepare the buffer, queue it with alSourceQueueBuffers and advance the slot
-// Leaf: ?QueueNextBuffer@CAudioSource
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C72C40, length 186 bytes, ret 10h. Callees: CircularQueue
-//   GetItemAtIndex 0x00C44430 / GetItem 0x00C442C0 / GetTime 0x00C442D0, the source's virtual slot 19 (+0x4C,
-//   PrepareBuffer(item, &bufferId)), and on the global OpenAL context 0x0143BDB0: GetError 0x00C4D960 (clears the
-//   error state), SourceQueueBuffers 0x00C57690, CheckError 0x00C4DBE0. Callers 0x00C73036, 0x00C73213.
-// Layout (descriptive; libpk OpenAL source, no PDB/RTTI): the landed CAudioSource model (SourceId +0x58) plus the
-//   stream cursor: next queue slot +0x5C, buffers queued +0x60. CircularQueue as landed 0x00C44430 (items +0,
-//   per-slot __int64 times +4, capacity +8).
-// Shape: one positive `&&`/`||` guard around a block that ends in its own `return 0`, and a positive `time <= now`
-//   test inside (jg first on the high word): both `return 0` epilogues sit at the end, ebx is pushed only in the
-//   block; the buffer id local lives in the dead `force` argument slot; `m_next > 0` is
-//   the unsigned `ja`; the negative results of PrepareBuffer and CheckError are returned as they are, every other exit returns 0.
+// CSalOpenALVoice::UpdateQueue(const CCodaBufferQueue& rcQueue, CREFTIME rtTime, bool bForce) -- feed the next due queued buffer to the OpenAL source: when the source still has room and the queue slot is valid (slot 0 only when forced) and its time has come, get the buffer's OpenAL id, queue it with alSourceQueueBuffers and advance the add index
+// Leaf: ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C72C40, 186 bytes, thiscall, ret 10h. Callers 0x00C73036 (PlayQueue 0x00C72FE0) and
+//   0x00C73213 (Update 0x00C73050), its only retail references.
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z:
+//   the same instruction sequence as retail (186 bytes both, 71 / 71 instructions, 0 structural differences, 10 layout-only differences;
+//   compared over the catalog length), and the SDK bodies of PlayQueue and Update call it at the two retail call sites. No PDB set names
+//   it. Was the stand-in ?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z on a row-local voice model (NFB30 run calc).
+// Callees: the virtual GetBufferID (slot 19, +0x4C); three queue members and three platform members still landed under stand-in
+//   spellings, bound through the row-local binders CircularQueue / CAudioContext so that their spellings do not change in this run (the
+//   SDK relocations at the same sites name them, a one-source lead, F-NFB30-1): GetItemAtIndex 0x00C44430 (SDK
+//   CCodaBufferQueue::IsBufferValid), GetItem 0x00C442C0 (GetBuffer), GetTime 0x00C442D0 (GetBufferTime); on the platform object
+//   0x0143BDB0 GetError 0x00C4D960, SourceQueueBuffers 0x00C57690, CheckError 0x00C4DBE0 (the SDK's CSalOpenAL members of those names).
+// Shape: one positive `&&` / `||` guard around a block that ends in its own `return 0`, and a positive `time <= rtTime` test inside (jg
+//   first on the high word): both `return 0` epilogues sit at the end; the buffer id local lives in the dead bForce argument slot;
+//   `m_nQueueAdd > 0` is the unsigned ja; the negative results of GetBufferID and CheckError are returned as they are.
+// Model: engine/CSalOpenALVoice.h for the self (B's existing opt-ins FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31 / PLAYQUEUE_PASS31
+//   declare the member; m_uiVoice +0x58, m_nQueueAdd +0x5C, m_nQueued +0x60), engine/CCodaBufferQueue.h (GetSize).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES
+#define FABLE_RETAIL_CSALOPENALVOICE_CTOR
+#define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
+#include "engine/CCodaSource.h"
+#include "engine/CSalOpenALVoice.h"
 struct CItem;
-
-class CircularQueue {
+class CircularQueue {                                    // binder only: the landed stand-in spellings of three CCodaBufferQueue members
 public:
-    CItem**           m_items;             // +0x00
-    __int64*          m_times;             // +0x04
-    unsigned long     m_capacity;          // +0x08
-    bool GetItemAtIndex(unsigned long index);   // 0x00C44430
-    CItem* GetItem(unsigned long index);        // 0x00C442C0
-    __int64 GetTime(unsigned long index);       // 0x00C442D0
+    bool GetItemAtIndex(unsigned long index);            // 0x00C44430
+    CItem* GetItem(unsigned long index);                 // 0x00C442C0
+    __int64 GetTime(unsigned long index);                // 0x00C442D0
 };
-
-struct CAudioContext {
+struct CAudioContext {                                   // stand-in model of the platform object (F-NFB28-1): out-of-line members only
     long GetError();                                                                // 0x00C4D960
     void SourceQueueBuffers(unsigned long source, long count, const unsigned long* buffers);   // 0x00C57690
     long CheckError();                                                              // 0x00C4DBE0
 };
-extern CAudioContext g_AudioContext;       // 0x0143BDB0
+extern CAudioContext g_AudioContext;                     // 0x0143BDB0
 
-struct CAudioSource {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual long PrepareBuffer(CItem* item, unsigned long* bufferId);    // slot 19 (+0x4C)
-    unsigned char  _pad04[0x54];
-    unsigned long  SourceId;               // +0x58
-    unsigned long  m_next;                 // +0x5C
-    unsigned long  m_queued;               // +0x60
-    long QueueNextBuffer(CircularQueue* queue, __int64 now, bool force);
-};
-
-long CAudioSource::QueueNextBuffer(CircularQueue* queue, __int64 now, bool force)
+int CSalOpenALVoice::UpdateQueue(const CCodaBufferQueue& rcQueue, CREFTIME rtTime, bool bForce)
 {
-    if (m_queued != queue->m_capacity && queue->GetItemAtIndex(m_next) && (m_next > 0 || force)) {
-        CItem* item = queue->GetItem(m_next);
-        if (queue->GetTime(m_next) <= now) {
-            unsigned long bufferId;
-            long result = PrepareBuffer(item, &bufferId);
+    CircularQueue* queue = (CircularQueue*)&rcQueue;
+    if (m_nQueued != rcQueue.GetSize() && queue->GetItemAtIndex(m_nQueueAdd) && (m_nQueueAdd > 0 || bForce)) {
+        CItem* item = queue->GetItem(m_nQueueAdd);
+        if (queue->GetTime(m_nQueueAdd) <= rtTime) {
+            unsigned int bufferId;
+            int result = GetBufferID(*reinterpret_cast<CSalBuffer*>(item), bufferId);
             if (result < 0)
                 return result;
             g_AudioContext.GetError();
-            g_AudioContext.SourceQueueBuffers(SourceId, 1, &bufferId);
+            g_AudioContext.SourceQueueBuffers(m_uiVoice, 1, (const unsigned long*)&bufferId);
             result = g_AudioContext.CheckError();
             if (result < 0)
                 return result;
-            ++m_queued;
-            m_next = (m_next + 1) % queue->m_capacity;
+            ++m_nQueued;
+            m_nQueueAdd = (m_nQueueAdd + 1) % rcQueue.GetSize();
         }
         return 0;
     }

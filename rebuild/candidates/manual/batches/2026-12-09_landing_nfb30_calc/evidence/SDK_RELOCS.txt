@@ -1,0 +1,78 @@
+## SalOpenALVoice.obj ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z 475
+  0024 call 0x29                          ?InitParams@CSalOpenALVoice@@AAEIPBVCCodaSource@@ABUCODASOURCE@@_J@Z
+  0033 or ebx, dword ptr [0x104]          ?g_OpenAL@@3VCSalOpenAL@@A
+  0067 mov eax, dword ptr [0x5c]          ?g_OpenAL@@3VCSalOpenAL@@A
+  0070 mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  0077 push 0                             ??_C@_09DFBNOMEL@alSourcei?$AA@
+  007e mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  0083 call 0x88                          ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  008a mov ecx, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  0091 call dword ptr [0]                 __imp__GetProcAddress@8
+  0097 mov dword ptr [0x5c], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  0102 call 0x107                         ?CalcLevelEnvDecay@CSalOpenALVoice@@AAEX_JM@Z
+  0129 call 0x12e                         ?CalcLevelEnvelope@CSalOpenALVoice@@AAE_NPBU_CLEVELENVELOPE@@_N_J@Z
+  014c call 0x151                         ?UpdatePitchLFO@CSalOpenALVoice@@AAEXPBU_CPITCHLFO@@_J@Z
+  0161 call 0x166                         ?CalcPitchLFO@CSalOpenALVoice@@AAEXPBU_CPITCHLFO@@_J@Z
+  016d mov ecx, dword ptr [0]             ?g_pSal@@3PAVCSalPlatform@@A
+  019a call 0x19f                         ?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z
+  01c3 call 0x1c8                         ?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z
+## SalOpenALVoice.obj ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z 186
+  001a call 0x1f                          ?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z
+  003a call 0x3f                          ?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z
+  0047 call 0x4c                          ?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z
+  006b mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  0070 call 0x75                          ?GetError@CSalOpenAL@@QAEHXZ
+  0080 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  0085 call 0x8a                          ?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+  008a mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  008f call 0x94                          ?CheckError@CSalOpenAL@@QAEHXZ
+## SalOpenALVoice.obj ?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z 108
+  0019 call 0x1e                          ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z
+  002b call 0x30                          ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
+  0056 call 0x5b                          ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z
+## SalOpenALVoice.obj ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z 672
+  0018 call 0x1d                          ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
+  0030 mov eax, dword ptr [0x6c]          ?g_OpenAL@@3VCSalOpenAL@@A
+  003c mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  0043 push 0                             ??_C@_0N@IHCLEDMJ@alSourcePlay?$AA@
+  004a mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  004f call 0x54                          ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  0056 mov edx, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  005d call dword ptr [0]                 __imp__GetProcAddress@8
+  0063 mov dword ptr [0x6c], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  00ac mov eax, dword ptr [0x68]          ?g_OpenAL@@3VCSalOpenAL@@A
+  00bb mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  00c2 push 0                             ??_C@_0N@MGFOKMJC@alGetSourcei?$AA@
+  00c9 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  00ce call 0xd3                          ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  00d5 mov ecx, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  00dc call dword ptr [0]                 __imp__GetProcAddress@8
+  00e2 mov dword ptr [0x68], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  010f mov eax, dword ptr [0x90]          ?g_OpenAL@@3VCSalOpenAL@@A
+  0118 mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  011f push 0                             ??_C@_0BH@IMEDFEGJ@alSourceUnqueueBuffers?$AA@
+  0126 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  012b call 0x130                         ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  0132 mov eax, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  0138 call dword ptr [0]                 __imp__GetProcAddress@8
+  013e mov dword ptr [0x90], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  0152 call 0x157                         ?Advance@CCodaBufferQueue@@QAEIXZ
+  0159 call 0x15e                         ?QueueCallback@CCodaSource@@QAEXXZ
+  01c3 call 0x1c8                         ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z
+  01d0 mov eax, dword ptr [0x68]          ?g_OpenAL@@3VCSalOpenAL@@A
+  01dc mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  01e3 push 0                             ??_C@_0N@MGFOKMJC@alGetSourcei?$AA@
+  01ea mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  01ef call 0x1f4                         ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  01f6 mov edx, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  01fd call dword ptr [0]                 __imp__GetProcAddress@8
+  0203 mov dword ptr [0x68], eax          ?g_OpenAL@@3VCSalOpenAL@@A
+  022e mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  0233 call 0x238                         ?SourcePlay@CSalOpenAL@@QAEXI@Z
+  0249 mov al, byte ptr [0x100]           ?g_OpenAL@@3VCSalOpenAL@@A
+  0250 push 0                             ??_C@_0N@MGFOKMJC@alGetSourcei?$AA@
+  0257 mov ecx, 0                         ?g_OpenAL@@3VCSalOpenAL@@A
+  025c call 0x261                         ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  0263 mov eax, dword ptr [4]             ?g_OpenAL@@3VCSalOpenAL@@A
+  0269 call dword ptr [0]                 __imp__GetProcAddress@8
+  026f mov dword ptr [0x68], eax          ?g_OpenAL@@3VCSalOpenAL@@A

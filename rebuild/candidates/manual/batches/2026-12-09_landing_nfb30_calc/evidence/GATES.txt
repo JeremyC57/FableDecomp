@@ -1,0 +1,12 @@
+grade HEAD ns: 4 RELOCATION_MATCH PASS, EXIT 0; HEAD strict: 0x00C72E00 / 0x00C72C40 LEAF_MISMATCH (the truncated stand-in leaves landed at HEAD), 0x00C72FE0 / 0x00C73050 PASS, EXIT 0
+grade new ns / strict: 4 RELOCATION_MATCH PASS each, EXIT 0 (flags unchanged: /d2inlT145 on 0x00C73050 only). WARN STANDIN_LEAF on 0x00C72E00 / 0x00C72C40 and WARN RELOC_NAME on the two callers = the catalog labels, cured by relabel.tsv; WARN RELOC_NAME ?g_OpenAL -> 0143bdb0 labelled 'g_AudioContext' on 0x00C72E00 = the data label of the platform object (B's landed rows 0x00C71870 etc. reference the same spelling; ends with the platform class cut)
+after sandbox (tables + rows at their landed paths): 4 RELOCATION_MATCH PASS ns and strict, EXIT 0 (GRADE_after_*.txt)
+pk (worktree tables + run adds, PK_MAIN_RUN.txt): no NEQ. 0x00C72E00: 4 NOADDR header inlines (GetALProcAddress / GetUpdateFlags / SourceI of CSalOpenAL, GetOpenAL of the voice) in place of HEAD's EQ ?Sourcei@CAudioContext (0x00C57550); 0x00C72C40: 1 NOADDR (GetSize@CCodaBufferQueue); 0x00C72FE0: 1 NOADDR as HEAD; 0x00C73050: 2 EQ + 4 NOADDR as HEAD. relsym: 4 objects, 0 problems
+witness: control reproduced 12 of 12 table lines; PAIRS.tsv has no pair without a table line (the two adds of TABLE_CHANGES are in the after tables)
+purity: genuine / genuine on all four. passchk: all four tests unchanged (standalone HEAD tests; catalog '<addr>_TEST PASS')
+land_check pre: stops only at "claim NFB30 is still claimed"; rest: PASS (no T3 line names a row)
+tracker sim: 0 moves (0x00C72E00 / 0x00C72C40 agree_descriptive before and after: style lines replaced by one-source:gamecoda-sdk lines; the callers unchanged)
+no header change (B's existing opt-ins only), so no ppid and no B regrade; no new macro
+ownership (main checkout and wt_BEH69, 2026-12-09): the four rows are in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, batches/*acctB*/rows.txt, naming/T3_PORT_QUEUE.tsv; the four landed sources, reloc_bindings.tsv and the two Coda headers are byte-equal between main and wt_BEH69
+census (CENSUS.txt): outside the four run rows and their four tests the two stand-in spellings occur only in comments of five landed rows (no declaration, no binding)
+sdk compare (SDKCMP.txt, bounded to the catalog lengths): CalcParams 475 / 475, 179 / 179, 0 structural; UpdateQueue 186 / 186, 71 / 71, 0 structural; PlayQueue and Update re-confirmed 0 structural

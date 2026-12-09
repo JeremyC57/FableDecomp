@@ -23,13 +23,14 @@
 // Callees: virtual Stop (slot 11, 0x00C727B0); ?Advance@CCodaBufferQueue@@QAEIXZ 0x00C44320 and ?QueueCallback@CCodaSource@@QAEXXZ
 //   0x00C432F0 (SDK selves, NFB19); the platform object 0x0143BDB0 under its landed stand-in spellings through the row-local
 //   CAudioContext model (GetProcAddress 0x00C4D740, SourcePlay 0x00C575F0; ends with the platform class cut F-NFB28-1); and the two
-//   non-virtual members of this voice class still landed under stand-in spellings, through the row-local binder CAudioSource:
-//   ?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z 0x00C72E00 and ?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z
-//   0x00C72C40 (D-NFB29-1; the SDK body calls CalcParams and UpdateQueue at these two sites). No callee spelling changes in this run.
+//   non-virtual members of this voice class ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z 0x00C72E00 and
+//   ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z 0x00C72C40 (respelt from the stand-ins ApplySound / QueueNextBuffer
+//   of CAudioSource in NFB30 run calc, which ends the row-local binder of NFB29 run update, D-NFB29-1).
 // Shape: `(unsigned char)(m_ffParams >> 7) & 1` is retail's `shr eax,7 ; test al,1` (0x00C730C1; without the cast DIFFER(669v672)).
-// Model: engine/CSalOpenALVoice.h for the self (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES; m_pcBuffer +0x0C, m_rtStop
-//   +0x18, m_ffParams +0x2C, m_uiVoice +0x58, m_nQueued +0x60). The source and its queue keep the landed row-local layouts
-//   (CAudioObject / CircularQueue: the stand-in parameter types of the two binder callees).
+// Model: engine/CSalOpenALVoice.h for the self (B's existing opt-ins FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31 / PLAYQUEUE_PASS31
+//   declare CalcParams / UpdateQueue; m_pcBuffer +0x0C, m_rtStop +0x18, m_ffParams +0x2C, m_uiVoice +0x58, m_nQueued +0x60). The source
+//   and its queue are still read through the landed row-local layouts CAudioObject / CircularQueue (casts of pSource; the type field
+//   m_ffStatus & 0x7F and the queue's play index have no accessor on the shared headers under this macro set): debt D-NFB30-1.
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
 #define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
@@ -42,12 +43,15 @@
 #define FABLE_RETAIL_CCODABUFFERQUEUE_GETPLAYBUFFER
 #define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
 #define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
 #define FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES
 #define FABLE_RETAIL_CSALOPENALVOICE_CTOR
 #define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
-#include "engine/CSalOpenALVoice.h"
 #include "engine/CCodaSource.h"
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
+#include "engine/CSalOpenALVoice.h"
 typedef void (__cdecl* PFN_alSourcePlay)(unsigned long source);
 typedef void (__cdecl* PFN_alGetSourcei)(unsigned long source, long param, long* value);
 typedef void (__cdecl* PFN_alSourceUnqueueBuffers)(unsigned long source, long count, unsigned long* buffers);
@@ -66,19 +70,19 @@ struct CAudioContext {
     void SourcePlay(unsigned long source)                // out of line 0x00C575F0
     {
         if (!pfnSourcePlay)
-            pfnSourcePlay = (PFN_alSourcePlay)(UseALGetProcAddress ? GetProcAddress("alSourcePlay") : ::GetProcAddress(Module, "alSourcePlay"));
+            pfnSourcePlay = (PFN_alSourcePlay)(UseALGetProcAddress ? GetProcAddress("alSourcePlay") : (void*)::GetProcAddress((HMODULE)Module, "alSourcePlay"));
         pfnSourcePlay(source);
     }
     void GetSourcei(unsigned long source, long param, long* value)
     {
         if (!pfnGetSourcei)
-            pfnGetSourcei = (PFN_alGetSourcei)(UseALGetProcAddress ? GetProcAddress("alGetSourcei") : ::GetProcAddress(Module, "alGetSourcei"));
+            pfnGetSourcei = (PFN_alGetSourcei)(UseALGetProcAddress ? GetProcAddress("alGetSourcei") : (void*)::GetProcAddress((HMODULE)Module, "alGetSourcei"));
         pfnGetSourcei(source, param, value);
     }
     void SourceUnqueueBuffers(unsigned long source, long count, unsigned long* buffers)
     {
         if (!pfnSourceUnqueueBuffers) {
-            void* proc = UseALGetProcAddress ? GetProcAddress("alSourceUnqueueBuffers") : ::GetProcAddress(Module, "alSourceUnqueueBuffers");
+            void* proc = UseALGetProcAddress ? GetProcAddress("alSourceUnqueueBuffers") : (void*)::GetProcAddress((HMODULE)Module, "alSourceUnqueueBuffers");
             pfnSourceUnqueueBuffers = (PFN_alSourceUnqueueBuffers)proc;
         }
         pfnSourceUnqueueBuffers(source, count, buffers);
@@ -107,11 +111,6 @@ public:
     bool IsLooping() const { return (m_flags >> 8) & 1; }
 };
 
-struct CAudioSource {                               // binder only: the landed stand-in spellings of two members of this voice class
-    void ApplySound(CAudioObject* sound, __int64 now);                    // 0x00C72E00
-    long QueueNextBuffer(CircularQueue* queue, __int64 now, bool force);  // 0x00C72C40
-};
-
 static inline bool IsPlaying(unsigned long source)
 {
     long state;
@@ -122,7 +121,7 @@ static inline bool IsPlaying(unsigned long source)
 unsigned int CSalOpenALVoice::Update(CCodaSource* pSource, CREFTIME rtTime)
 {
     CAudioObject* sound = reinterpret_cast<CAudioObject*>(pSource);
-    reinterpret_cast<CAudioSource*>(this)->ApplySound(sound, rtTime);
+    CalcParams(pSource, rtTime);
     CircularQueue* queue = &sound->m_queue;
     unsigned long type = sound->m_flags & 0x7f;
     if (type == 1 || type == 0x10)
@@ -148,7 +147,7 @@ unsigned int CSalOpenALVoice::Update(CCodaSource* pSource, CREFTIME rtTime)
             }
             m_pcBuffer = queue->m_capacity ? reinterpret_cast<const CSalBuffer*>(queue->m_items[queue->m_tail]) : 0;
         }
-        if (reinterpret_cast<CAudioSource*>(this)->QueueNextBuffer(queue, rtTime, sound->IsLooping()) != 0)
+        if (UpdateQueue(*reinterpret_cast<const CCodaBufferQueue*>(queue), rtTime, sound->IsLooping()) != 0)
             return 0;
         if (!IsPlaying(m_uiVoice) && m_nQueued > 0)
             g_AudioContext.SourcePlay(m_uiVoice);

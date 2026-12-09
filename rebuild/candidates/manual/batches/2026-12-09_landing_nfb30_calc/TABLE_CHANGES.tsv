@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	00c72e00	00c72fe0	stand-in spelling of ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z (census: no landed source or test outside the run rows binds it)
+delete	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	00c72c40	00c72fe0	stand-in spelling of ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z (census: no landed source or test outside the run rows binds it)
+add	?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z	00c72e00	00c72fe0	called by PlayQueue 0x00C7300B and Update 0x00C73068 (the SDK bodies call CalcParams at both sites)
+add	?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z	00c72c40	00c72fe0	called by PlayQueue 0x00C73036 and Update 0x00C73213 (the SDK bodies call UpdateQueue at both sites)

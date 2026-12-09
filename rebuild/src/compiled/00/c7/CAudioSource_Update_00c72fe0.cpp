@@ -7,13 +7,12 @@
 //   R-NFB23-1), at the PlayQueue slot of the SDK's ??_7CSalOpenALVoice. No PDB set names it. Was the stand-in
 //   ?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z on a row-local voice model (NFB29 run pq).
 // Callees: virtual InitPlay (slot 17); ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z 0x00C59BC0; and two non-virtual members of this
-//   voice class that are still landed under stand-in spellings, bound here through the row-local binder CAudioSource so that their
-//   spellings do not change in this run: ?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z 0x00C72E00 (the SDK body calls
-//   CSalOpenALVoice::CalcParams at this point) and ?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z 0x00C72C40 (the SDK body
-//   calls CSalOpenALVoice::UpdateQueue on the source's queue). Their respell is separate debt (D-NFB29-1).
+//   voice class, ?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z 0x00C72E00 and
+//   ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z 0x00C72C40 (respelt from the stand-ins ApplySound / QueueNextBuffer of
+//   CAudioSource in NFB30 run calc, which ends the row-local binder of NFB29 run pq, D-NFB29-1).
 // Shape: `r ? 0 : 2` on the queue result is neg / sbb / and -2 / add 2; `m_rtBufferPlay > rtTime` compares the high words signed and
 //   the low words unsigned.
-// Model: engine/CSalOpenALVoice.h (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES declares the member), engine/CCodaSource.h
+// Model: engine/CSalOpenALVoice.h (B's existing opt-ins FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31 / PLAYQUEUE_PASS31 declare the member and its two callees), engine/CCodaSource.h
 //   (Queue(), the CCodaBufferQueue at +0x54).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
@@ -27,28 +26,24 @@
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
 #define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
 #define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
 #define FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES
 #define FABLE_RETAIL_CSALOPENALVOICE_CTOR
 #define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
-#include "engine/CSalOpenALVoice.h"
 #include "engine/CCodaSource.h"
-
-class CircularQueue;                                // stand-in spelling of the source's buffer queue in the landed callee 0x00C72C40
-class CAudioObject;                                 // stand-in spelling of the source in the landed callee 0x00C72E00
-struct CAudioSource {                               // binder only: the landed stand-in spellings of two members of this voice class
-    void ApplySound(CAudioObject* sound, __int64 now);                    // 0x00C72E00
-    long QueueNextBuffer(CircularQueue* queue, __int64 now, bool force); // 0x00C72C40
-};
+#include "engine/CSalOpenALVoice.h"
 
 unsigned int CSalOpenALVoice::PlayQueue(CCodaSource* pSource, CREFTIME rtTime)
 {
-    CAudioSource* pThis = reinterpret_cast<CAudioSource*>(this);
     if (!m_pcBuffer) {
         InitPlay();
         InitQueue(pSource);
     }
-    pThis->ApplySound(reinterpret_cast<CAudioObject*>(pSource), rtTime);
+    CalcParams(pSource, rtTime);
     if (m_rtBufferPlay > rtTime)
         return 1;
-    return pThis->QueueNextBuffer(reinterpret_cast<CircularQueue*>(&pSource->Queue()), rtTime, true) ? 0 : 2;
+    return UpdateQueue(pSource->Queue(), rtTime, true) ? 0 : 2;
 }
