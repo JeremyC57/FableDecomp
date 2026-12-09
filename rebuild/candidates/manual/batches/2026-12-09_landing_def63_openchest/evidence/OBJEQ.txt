@@ -1,0 +1,14 @@
+00eec7a0 head v new: DIFF section count 4 v 5; section .rdata / .rdata differs (bytes True, relocs False, chars True); section .text / .text differs (bytes False, relocs False, chars True); symbols differ: [('??1CGlobal_O
+00eec7a0 after v new(Alloc if thin): EQUAL 9 sections, 23 symbols
+00eec7c0 head v new: EQUAL 2 sections, 1 symbols
+00eec7c0 after v new(Alloc if thin): EQUAL 2 sections, 1 symbols
+00eec7d0 head v new: EQUAL 11 sections, 24 symbols
+00eec7d0 after v new(Alloc if thin): EQUAL 11 sections, 24 symbols
+00eec860 head v new: EQUAL 2 sections, 1 symbols
+00eec860 after v new(Alloc if thin): EQUAL 2 sections, 1 symbols
+00eec870 head v new: EQUAL 8 sections, 19 symbols
+00eec870 after v new(Alloc if thin): EQUAL 8 sections, 19 symbols
+00eecea0 head v new: DIFF section count 5 v 9; section .text / .text differs (bytes True, relocs False, chars True); section .rdata / .rdata differs (bytes True, relocs False, chars True); section .text / .text differs (b
+00eecea0 after v new(Alloc if thin): EQUAL 9 sections, 23 symbols
+00eeced0 head v new: DIFF section count 4 v 5; section .rdata / .rdata differs (bytes True, relocs False, chars True); section .text / .text differs (bytes False, relocs False, chars True); symbols differ: [('??2@YAPAXI@Z
+00eeced0 after v new(Alloc if thin): EQUAL 9 sections, 23 symbols

@@ -1,0 +1,8 @@
+# ppid: the 0 landed sources / tests that (transitively) include engine/CGlobal_OpenChestScript.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+control same 00eec7a0.cpp
+control DIFF 00eec7c0.cpp
+control DIFF 00eec7d0.cpp
+control DIFF 00eec860.cpp
+control DIFF 00eec870.cpp
+control DIFF 00eecea0.cpp
+control same 00eeced0.cpp

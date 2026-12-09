@@ -1,0 +1,27 @@
+00eec7a0 after: ??_7CGlobal_OpenChestScript@NScript@@6B@ retail vftable not found
+00eec7a0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eec7a0 after: GATE2 BAD
+00eec7a0 head: ??_7CGlobal_OpenChestScript@NScript@@6B@ retail vftable not found
+00eec7a0 head: GATE2 BAD
+00eec7c0 after: GATE2 OK
+00eec7c0 head: GATE2 OK
+00eec7d0 after: ??_7?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@6B@ retail vftable not found
+00eec7d0 after: GATE2 BAD
+00eec7d0 head: ??_7?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@6B@ retail vftable not found
+00eec7d0 head: GATE2 BAD
+00eec860 after: GATE2 OK
+00eec860 head: GATE2 OK
+00eec870 after: ??_7?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@6B@ retail vftable not found
+00eec870 after: GATE2 BAD
+00eec870 head: ??_7?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@6B@ retail vftable not found
+00eec870 head: GATE2 BAD
+00eecea0 after: ??_7CGlobal_OpenChestScript@NScript@@6B@ retail vftable not found
+00eecea0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eecea0 after: GATE2 BAD
+00eecea0 head: ??_7CGlobal_OpenChestScript@NScript@@6B@ retail vftable not found
+00eecea0 head: GATE2 BAD
+00eeced0 after: ??_7CGlobal_OpenChestScript@NScript@@6B@ retail vftable not found
+00eeced0 after: ??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+00eeced0 after: GATE2 BAD
+00eeced0 head: ??_7CGlobal_OpenChestScript@NScript@@6B@ retail vftable not found
+00eeced0 head: GATE2 BAD

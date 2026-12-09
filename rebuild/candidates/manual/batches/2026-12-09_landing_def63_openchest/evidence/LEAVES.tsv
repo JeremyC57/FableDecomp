@@ -1,0 +1,7 @@
+00eec7a0	??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eec7c0	?Init@CGlobal_OpenChestScript@NScript@@UAEXXZ
+00eec7d0	?RegisterMain@CGlobal_OpenChestScript@NScript@@UAEXXZ
+00eec860	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEXXZ
+00eec870	??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z
+00eecea0	?Alloc@CGlobal_OpenChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eeced0	??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z

@@ -6,16 +6,9 @@
 //   Was:  (catalog stand-in CVtable_012f5760, Leaf `vector_deleting_destructor').
 // Shape: the deleting destructor is emitted with the vtable, i.e. in the TU that constructs the object (wave 33 ctor): the class model and
 //   the PDB constructor ??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z of the landed row 0x00EEC7A0 (rebuild/src/compiled/00/ee/NScriptCGlobalOpenChestScript_CGlobal_OpenChestScript_00eec7a0.cpp), its own source unchanged; its user-declared destructor dropped (retail expands the destructor into the ??_G). The constructor body is not part of this graded body.
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
-class CGameScriptInterfaceBase;
-namespace NScript {
-class CGlobal_OpenChestScript : public CScriptBase {
-public:
-    CGlobal_OpenChestScript(CGameScriptInterfaceBase& game);
-    CGameScriptInterfaceBase* Game;         // +0x40
-};
-CGlobal_OpenChestScript::CGlobal_OpenChestScript(CGameScriptInterfaceBase& game) : Game(&game)
-{
-}
-}
+// Re-port (agent DEF63, run openchest; PRIORITY beh71 nb1, the BEH70 run scaff form): a thin row of the Alloc 0x00EECEA0 TU. That TU's own code
+//   (new + the in-class constructor of the NEW engine/CGlobal_OpenChestScript.h, inlined) makes VC7.1 emit the class's scalar deleting destructor as a pick-any COMDAT
+//   beside the vtable, the copy retail kept here (pk of the Alloc object: EQ at this address). The row's own class copy with its strong
+//   constructor (an LNK2005 pair with the Alloc row)
+//   goes. Option S (GOTCHAS 2026-11-24): link and census sets take one object per TU.
+#include "../src/compiled/00/ee/NScriptCGlobalOpenChestScript_Alloc_00eecea0.cpp"

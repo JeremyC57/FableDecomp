@@ -8,6 +8,8 @@
 //   Was a stand-in (old file CSpawnedFuncNScriptCQRansomVictimChiefsHouseScript_SuspendableProcess_00eec860.cpp, Leaf SuspendableProcess).
 // Shape: engine/CSpawnedFunc.h's in-class slot 4 body, emitted out of line by an explicit instantiation of the member; T is
 //   complete with single inheritance, so Func is the 4-byte member pointer (`mov ecx,PClass ; call Func`).
+// Port (agent DEF63, run openchest; PRIORITY beh71 nb1, the BEH70 run scripts form): the row-local NScript::CGlobal_OpenChestScript -> the NEW shared
+//   engine/CGlobal_OpenChestScript.h (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb; the constructor in the class). Same bytes.
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT
@@ -15,8 +17,6 @@
 #include "engine/CScriptThing.h"
 #include "engine/CScriptBase.h"
 #include "engine/CSpawnedFunc.h"
-namespace NScript {
-class CGlobal_OpenChestScript : public CScriptBase { };
-}
+#include "engine/CGlobal_OpenChestScript.h"
 
 template void CSpawnedFunc<NScript::CGlobal_OpenChestScript>::SuspendableProcess();

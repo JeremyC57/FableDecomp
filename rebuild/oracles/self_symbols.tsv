@@ -29754,3 +29754,9 @@ address	symbol	status	leaf_given
 00eec730	??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z
 00eec780	??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z
 00c25e90	??1CFader@@QAE@XZ	MATCH	??1CFader@@QAE@XZ
+00eec7a0	??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eec7c0	?Init@CGlobal_OpenChestScript@NScript@@UAEXXZ	MATCH	?Init@CGlobal_OpenChestScript@NScript@@UAEXXZ
+00eec7d0	?RegisterMain@CGlobal_OpenChestScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CGlobal_OpenChestScript@NScript@@UAEXXZ
+00eec860	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEXXZ
+00eec870	??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z
+00eeced0	??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z

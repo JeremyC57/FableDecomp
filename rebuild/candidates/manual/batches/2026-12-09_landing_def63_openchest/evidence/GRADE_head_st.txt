@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00eec7a0   WARN SHARED_HEADER_AVAILABLE CGlobal_OpenChestScript (engine/CGlobal_OpenChestScript.h)
+00eec7a0   HEADER_POLICY    -      CGlobal_OpenChestScript
+00eec7c0   WARN SHARED_HEADER_AVAILABLE CGlobal_OpenChestScript (engine/CGlobal_OpenChestScript.h)
+00eec7c0   HEADER_POLICY    -      Init
+00eec7d0   WARN SHARED_HEADER_AVAILABLE CGlobal_OpenChestScript (engine/CGlobal_OpenChestScript.h)
+00eec7d0   HEADER_POLICY    -      RegisterMain
+00eec860   WARN SHARED_HEADER_AVAILABLE CGlobal_OpenChestScript (engine/CGlobal_OpenChestScript.h)
+00eec860   HEADER_POLICY    -      SuspendableProcess
+00eec870   WARN SHARED_HEADER_AVAILABLE CGlobal_OpenChestScript (engine/CGlobal_OpenChestScript.h)
+00eec870   HEADER_POLICY    -      `scalar deleting destructor'
+00eecea0   WARN SHARED_HEADER_AVAILABLE CGlobal_OpenChestScript (engine/CGlobal_OpenChestScript.h)
+00eecea0   HEADER_POLICY    -      Alloc
+00eeced0   WARN SHARED_HEADER_AVAILABLE CGlobal_OpenChestScript (engine/CGlobal_OpenChestScript.h)
+00eeced0   HEADER_POLICY    -      `scalar deleting destructor'
+
+WINS: 0
+EXIT 0

@@ -18,6 +18,8 @@
 // Shape: the new-expression's CCharString temporary is conditional (built only when new succeeded), so VC7.1 keeps a flag
 //   in ebx and destroys the temporary at the end only if bit 0 is set; the region name is the CCharString built by the inline
 //   SpawnFunction helper after the new-expression (arguments of AddSpawnedFunction would otherwise build it first).
+// Port (agent DEF63, run openchest; PRIORITY beh71 nb1, the BEH70 run scripts form): the row-local NScript::CGlobal_OpenChestScript -> the NEW shared
+//   engine/CGlobal_OpenChestScript.h (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb; the constructor in the class). Same bytes.
 class CCharString {
 public:
     void* PStringData;
@@ -36,13 +38,8 @@ class CPersistContext;
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
+#include "engine/CGlobal_OpenChestScript.h"
 namespace NScript {
-class CGlobal_OpenChestScript : public CScriptBase {
-public:
-    virtual void RegisterMain();
-    virtual void Main();
-};
 void CGlobal_OpenChestScript::RegisterMain()
 {
     AddSpawnedFunction(new CSpawnedFunc<CGlobal_OpenChestScript>("Main", 0, this, &CGlobal_OpenChestScript::Main), CCharString(""));

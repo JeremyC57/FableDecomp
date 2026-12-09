@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00eec7a0   RELOCATION_MATCH PASS   CGlobal_OpenChestScript
+00eec7c0   MATCH            PASS   Init
+00eec7d0   RELOCATION_MATCH PASS   RegisterMain
+00eec860   MATCH            PASS   SuspendableProcess
+00eec870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eecea0   RELOCATION_MATCH PASS   Alloc
+00eeced0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00eec7a0 RELOCATION_MATCH NScript::CGlobal_OpenChestScript::??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00eec7c0 MATCH NScript::CGlobal_OpenChestScript::?Init@CGlobal_OpenChestScript@NScript@@UAEXXZ
+  00eec7d0 RELOCATION_MATCH NScript::CGlobal_OpenChestScript::?RegisterMain@CGlobal_OpenChestScript@NScript@@UAEXXZ
+  00eec860 MATCH CSpawnedFunc<NScript::CGlobal_OpenChestScript>::?SuspendableProcess@?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEXXZ
+  00eec870 RELOCATION_MATCH CSpawnedFunc<NScript::CGlobal_OpenChestScript>::??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z
+  00eecea0 RELOCATION_MATCH NScript::CGlobal_OpenChestScript::?Alloc@CGlobal_OpenChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eeced0 RELOCATION_MATCH NScript::CGlobal_OpenChestScript::??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z
+EXIT 0

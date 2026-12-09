@@ -2458,3 +2458,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_picklock` (A rows: CExpression_PicklockScript family, 7; new header). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_givechest` (A rows: CGlobal_GiveHeroItemsFromRewardChestScript family, 7; new header). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb21_sndown` (A rows 0x00C13470 / 0x00C11D00 onto libpk/CSoundEventManager.h, ~CFader 0x00C25E90, 9 funclets; three libpk add-only opt-ins). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_openchest` (A rows: CGlobal_OpenChestScript family, 7; new header). No B row involved.
