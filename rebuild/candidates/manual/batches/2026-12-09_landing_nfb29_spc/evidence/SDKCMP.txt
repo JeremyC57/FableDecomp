@@ -1,0 +1,4 @@
+   layout: sdk mov esi, dword ptr [edi + 0x50]          retail mov esi, dword ptr [edi + 0x58]
+   layout: sdk mov esi, dword ptr [edi + 0x50]          retail mov esi, dword ptr [edi + 0x58]
+   layout: sdk mov eax, dword ptr [edi + 0x50]          retail mov eax, dword ptr [edi + 0x58]
+00c72800 ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z SalOpenALVoice.obj sdk_len 179 retail_len 179 insns 58/58 structural_diffs 0 layout_only_diffs 3 relocs 17

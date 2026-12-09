@@ -1,0 +1,2 @@
+   layout: sdk mov eax, dword ptr [ecx + 0x50]          retail mov eax, dword ptr [ecx + 0x58]
+00c727b0 ?Stop@CSalOpenALVoice@@UAE_N_J@Z SalOpenALVoice.obj sdk_len 65 retail_len 65 insns 20/20 structural_diffs 0 layout_only_diffs 1 relocs 2

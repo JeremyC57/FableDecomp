@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c72800   LEAF_MISMATCH(?Rewind@CAudioSource@@UAEXJ@Z) PASS   Rewind
+
+WINS: 0
+EXIT 0

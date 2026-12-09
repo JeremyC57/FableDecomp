@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c727b0	ACCEPT	?SetPositionB@CAudioSource@@UAE_NKK@Z	?Stop@CSalOpenALVoice@@UAE_N_J@Z	self respelt onto engine/CSalOpenALVoice.h (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES; SDK instruction sequence, 1 layout-only difference); RELOCATION_MATCH PASS non-strict and strict; callee spelling ?SourcePause@CAudioContext@@QAEXK@Z unchanged

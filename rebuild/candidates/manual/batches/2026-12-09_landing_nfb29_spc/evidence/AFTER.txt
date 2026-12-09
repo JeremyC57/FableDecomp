@@ -1,0 +1,3 @@
+      2   00c72800 RELOCATION_MATCH CAudioSource::?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z
+      2 00c72800   RELOCATION_MATCH PASS   Rewind
+      2 00c72800   WARN STANDIN_LEAF ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z (catalog CAudioSource::Rewind; names another function)

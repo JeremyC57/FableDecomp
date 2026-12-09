@@ -1,0 +1,16 @@
+00000000 T ??0CSalOpenALVoice@@QAE@XZ
+00000000 R ??_7CSalOpenALVoice@@6B@
+         w ??_ECSalOpenALVoice@@UAEPAXI@Z
+00000000 T ??_GCSalOpenALVoice@@UAEPAXI@Z
+         U ??_GCSalOpenALVoice@@UAEPAXI@Z
+         U ?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+         U ?EAXGet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+         U ?EAXSet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z
+         U ?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z
+         U ?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
+         U ?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z
+         U ?Release@CSalOpenALVoice@@UAEXXZ
+         U ?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+         U ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z
+         U ?Stop@CSalOpenALVoice@@UAE_N_J@Z
+         U ?Update@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z

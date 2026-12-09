@@ -1,0 +1,3 @@
+      2   00c727b0 RELOCATION_MATCH CAudioSource::?Stop@CSalOpenALVoice@@UAE_N_J@Z
+      2 00c727b0   RELOCATION_MATCH PASS   SetPositionB
+      2 00c727b0   WARN STANDIN_LEAF ?Stop@CSalOpenALVoice@@UAE_N_J@Z (catalog CAudioSource::SetPositionB; names another function)

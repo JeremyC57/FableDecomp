@@ -1,0 +1,10 @@
+grade HEAD ns: RELOCATION_MATCH PASS; HEAD strict: LEAF_MISMATCH (the landed `// Leaf:` line is the truncated `?Rewind@CAudioSource@@`; state before this run, fixed by it)
+grade new, ns + strict: RELOCATION_MATCH PASS, EXIT 0 (the STANDIN_LEAF warning is the catalog label, cleared by relabel.tsv)
+after sandbox: RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk: 2 NOADDR pick-any inlines (?GetSourcei@CAudioContext, ?SourceRewind@CAudioContext: row-local inline resolvers), the same two as HEAD; no NEQ, nothing gained; relsym 0 problems
+witness: 0 rows with a missing pair, 0 add lines (the callee / datum bindings are unchanged)
+purity genuine / genuine; test unchanged (standalone HEAD test; catalog '00c72800_TEST PASS')
+land_check pre: stops only at the open claim; rest PASS (no T3 line)
+tracker sim: no move (0x00C72800 agree_descriptive before and after: the style line is replaced by a one-source:gamecoda-sdk line)
+no header change (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES), so no ppid and no B regrade
+ownership (main checkout and wt_BEH69, 2026-12-09): 0x00C72800 and callees 0x00C575F0 / 0x00C4D740 are in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, batches/*acctB*/rows.txt, naming/T3_PORT_QUEUE.tsv

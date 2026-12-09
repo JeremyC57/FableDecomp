@@ -1,0 +1,2 @@
+   layout: sdk call dword ptr [eax + 0x64]              retail call dword ptr [eax + 0x44]
+00c72fe0 ?PlayQueue@CSalOpenALVoice@@UAEIPAVCCodaSource@@_J@Z SalOpenALVoice.obj sdk_len 108 retail_len 108 insns 50/50 structural_diffs 0 layout_only_diffs 1 relocs 3

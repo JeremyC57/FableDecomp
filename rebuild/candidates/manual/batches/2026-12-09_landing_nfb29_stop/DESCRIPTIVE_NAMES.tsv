@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c727b0	?Stop@CSalOpenALVoice@@UAE_N_J@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj defines ?Stop@CSalOpenALVoice@@UAE_N_J@Z with the same instruction sequence as retail (65 bytes both, 20 / 20 instructions, 0 structural differences, 1 layout-only difference; R-NFB23-1). Retail references: slot 11 of the three OpenAL voice vftables (0x012BEE40, 0x012B8CC8, 0x012B8D48), the Stop slot of the SDK table. No PDB set names it (NFB29 run stop)

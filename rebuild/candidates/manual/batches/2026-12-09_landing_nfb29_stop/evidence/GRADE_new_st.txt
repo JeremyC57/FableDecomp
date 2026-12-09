@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c727b0   WARN STANDIN_LEAF ?Stop@CSalOpenALVoice@@UAE_N_J@Z (catalog CAudioSource::SetPositionB; names another function)
+00c727b0   RELOCATION_MATCH PASS   SetPositionB
+
+WINS: 1
+  00c727b0 RELOCATION_MATCH CAudioSource::?Stop@CSalOpenALVoice@@UAE_N_J@Z
+EXIT 0

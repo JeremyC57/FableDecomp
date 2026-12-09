@@ -1,0 +1,4 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c72fe0	26	DISP32	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	00c59bc0	other_witness	self	func	agree_descriptive	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	leaf	-
+00c72fe0	44	DISP32	?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	00c72e00	same_witness	self	func	agree_descriptive	?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	leaf	-
+00c72fe0	87	DISP32	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	00c72c40	same_witness	self	func	agree_descriptive	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	leaf	-

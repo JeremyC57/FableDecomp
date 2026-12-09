@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c72800   WARN STANDIN_LEAF ?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z (catalog CAudioSource::Rewind; names another function)
+00c72800   RELOCATION_MATCH PASS   Rewind
+
+WINS: 1
+  00c72800 RELOCATION_MATCH CAudioSource::?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z
+EXIT 0

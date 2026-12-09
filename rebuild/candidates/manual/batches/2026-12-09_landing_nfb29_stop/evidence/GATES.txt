@@ -1,0 +1,9 @@
+grade HEAD / new, ns + strict: 1 PASS each, EXIT 0 (new: RELOCATION_MATCH; the STANDIN_LEAF warning is the catalog label, cleared by relabel.tsv)
+after sandbox: RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk: the object defines no function besides the leaf; relsym 0 problems
+witness: reproduced 1, 0 rows with a missing pair, 0 add lines (the two callee / datum bindings are unchanged)
+purity genuine / genuine; test unchanged (standalone HEAD test; catalog '00c727b0_TEST PASS')
+land_check pre: stops only at the open claim; rest PASS (no T3 line)
+tracker sim: 0x00C727B0 agree_unverified -> agree_descriptive
+no header change (existing opt-in FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES), so no ppid and no B regrade
+ownership (main checkout and wt_BEH69, 2026-12-09): 0x00C727B0 and callee 0x00C72560 are in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, batches/*acctB*/rows.txt, naming/T3_PORT_QUEUE.tsv

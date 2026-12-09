@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c72800   RELOCATION_MATCH PASS   SetPlayCursor
+
+WINS: 1
+  00c72800 RELOCATION_MATCH CSalOpenALVoice::?SetPlayCursor@CSalOpenALVoice@@UAEXI@Z

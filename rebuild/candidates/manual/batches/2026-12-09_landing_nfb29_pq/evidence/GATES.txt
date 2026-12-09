@@ -1,0 +1,9 @@
+grade HEAD / new, ns + strict: RELOCATION_MATCH PASS each, EXIT 0 (the STANDIN_LEAF warning on new is the catalog label, cleared by relabel.tsv)
+after sandbox: RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk: 1 NOADDR pick-any gained v HEAD, ?Queue@CCodaSource@@QAEAAVCCodaBufferQueue@@XZ (the header's inline accessor, opt-in FABLE_RETAIL_CSALSW_UPDATE_PASS30; the landed row 0x00C59BC0 emits the same COMDAT); no NEQ; relsym 0 problems
+witness: reproduced 2 of 2 table lines (reloc_bindings 16569 ?QueueNextBuffer@CAudioSource -> 00c72c40 and 18316 ?ApplySound@CAudioSource -> 00c72e00, both witnessed by this row, both still emitted), 0 rows with a missing pair, 0 add lines
+purity genuine / genuine; test unchanged (standalone HEAD test; catalog '00c72fe0_TEST PASS')
+land_check pre: stops only at the open claim; rest PASS (no T3 line)
+tracker sim: no move (0x00C72FE0 agree_descriptive before and after: the style line is replaced by a one-source:gamecoda-sdk line)
+no header change (existing opt-ins only), so no ppid and no B regrade
+ownership (main checkout and wt_BEH69, 2026-12-09): 0x00C72FE0 and callees 0x00C72E00 / 0x00C72C40 / 0x00C59BC0 are in none of UNMATCHED_ROWS.tsv, pending/2026-12-09_b_authoring/, batches/*acctB*/rows.txt, naming/T3_PORT_QUEUE.tsv
