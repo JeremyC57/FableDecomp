@@ -58,3 +58,14 @@ NAME_FIXES.tsv is queued in NAME_FIXES_QUEUE as `acctB_b13b2`:
   - 0x0074A4E0: 3 EQ;
   - 0x009C8C00: 14 EQ;
   - 0 NEQ in all three.
+- Pick-any on the lander's objects after landing (pk_all, catalog lengths):
+  - 0x0084BA50: 5 EQ, 52 NOADDR;
+  - 0x0074A4E0: 3 EQ, 18 NOADDR;
+  - 0x009C8C00: 14 EQ, 68 NOADDR;
+  - 0 NEQ, so no debt.
+- Includers of engine/NGameText_CDataBank.h, regraded from the catalog after landing: all 143 landed includers were checked, and 142 pass
+  (2 MATCH, 140 RELOCATION_MATCH).
+  - The one exception is 0x007E2A60 CTCFineDialogue::GlobalUpdate, at DIFFER(707v707) with behaviour PASS.
+  - It was already broken before this landing: it broke on 2026-11-13 (GOTCHAS 2026-11-19 / 2026-11-20, assert-typedef pinning) and is queued as
+    regrade debt in T3_PORT_QUEUE (`nf388`).
+  - The new opt-in is add-only and undefined in that row, so this landing does not change it.
