@@ -2341,3 +2341,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF73c run dereg (CCodeSectionManager::DeregisterSection and its caller)	naming	done	landing batches/2026-12-09_landing_def73_dereg
 2026-12-09	A	NFB31a run ool3 (CSalOpenAL GetSourceI, SourceRewind, SourceUnqueueBuffers)	naming	done	landing batches/2026-12-09_landing_nfb31_ool3
 2026-12-09	A	NFB31b runs src3 lst3 (CSalOpenAL DeleteSources, SourceF, SourceFv, Listener3f, DistanceModel, GetString)	naming	done	landing batches/2026-12-09_landing_nfb31_{src3,lst3}
+2026-12-09	A	DEF74a runs glob1 vscr (naming queue: made-up global spellings onto their PDB data names)	naming	done	landing batches/2026-12-09_landing_def74_{glob1,vscr}
