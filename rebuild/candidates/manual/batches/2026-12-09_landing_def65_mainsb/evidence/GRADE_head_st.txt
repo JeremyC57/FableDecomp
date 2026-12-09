@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00eea7c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00eea7c0   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00eea7c0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00eea7c0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eea7c0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00eea7c0   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00eea7c0   WARN SHARED_HEADER_AVAILABLE CExpression_DigScript (engine/CExpression_DigScript.h)
+00eea7c0   HEADER_POLICY    -      Main
+00eeb7b0   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00eeb7b0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00eeb7b0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00eeb7b0   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00eeb7b0   WARN SHARED_HEADER_AVAILABLE CExpression_PicklockScript (engine/CExpression_PicklockScript.h)
+00eeb7b0   HEADER_POLICY    -      Main
+00eec890   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00eec890   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00eec890   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00eec890   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eec890   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00eec890   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00eec890   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00eec890   WARN SHARED_HEADER_AVAILABLE CGlobal_OpenChestScript (engine/CGlobal_OpenChestScript.h)
+00eec890   HEADER_POLICY    -      Main
+00eec410   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00eec410   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00eec410   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00eec410   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00eec410   WARN SHARED_HEADER_AVAILABLE CGlobal_GiveHeroItemsFromRewardChestScript (engine/CGlobal_GiveHeroItemsFromRewardChestScript.h)
+00eec410   HEADER_POLICY    -      Main
+
+WINS: 0
+EXIT 0

@@ -1,0 +1,6 @@
+00eea7c0 UNDEF not in PDB sets / bindings: ??RCIsThingConscious@@UBE_NXZ
+00eea7c0 UNDEF not in PDB sets / bindings: ?v01@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+00eeb7b0 UNDEF not in PDB sets / bindings: ??RCIsThingConscious@@UBE_NXZ
+00eeb7b0 UNDEF not in PDB sets / bindings: ?v01@CScriptGameResourceObjectMovieBase@@UAEXXZ
+00eec890 UNDEF not in PDB sets / bindings: ??RCIsThingConscious@@UBE_NXZ
+relsym: 4 objects, 5 problems, 0 vftables unbound at the retail address

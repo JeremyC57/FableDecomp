@@ -1,0 +1,8 @@
+00eea7c0 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00eea7c0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00eeb7b0 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00eeb7b0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00eec890 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00eec890 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00eec410 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00eec410 head vtgate2: GATE2 BAD vtmi: GATE2 BAD

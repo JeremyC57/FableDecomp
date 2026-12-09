@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00eea7c0   RELOCATION_MATCH PASS   Main
+00eeb7b0   RELOCATION_MATCH PASS   Main
+00eec410   RELOCATION_MATCH PASS   Main
+00eec890   RELOCATION_MATCH PASS   Main
+
+WINS: 4
+  00eea7c0 RELOCATION_MATCH NScript::CExpression_DigScript::?Main@CExpression_DigScript@NScript@@UAEXXZ
+  00eeb7b0 RELOCATION_MATCH NScript::CExpression_PicklockScript::?Main@CExpression_PicklockScript@NScript@@UAEXXZ
+  00eec410 RELOCATION_MATCH NScript::CGlobal_GiveHeroItemsFromRewardChestScript::?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
+  00eec890 RELOCATION_MATCH NScript::CGlobal_OpenChestScript::?Main@CGlobal_OpenChestScript@NScript@@UAEXXZ

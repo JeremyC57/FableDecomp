@@ -29777,3 +29777,7 @@ address	symbol	status	leaf_given
 00c59860	?InitPlay@CSalBaseVoice@@MAEXXZ	MATCH	?InitPlay@CSalBaseVoice@@MAEXXZ
 00eea020	?Main@CExpression_FollowScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CExpression_FollowScript@NScript@@UAEXXZ
 00eea460	?Main@CExpression_WaitScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CExpression_WaitScript@NScript@@UAEXXZ
+00eea7c0	?Main@CExpression_DigScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CExpression_DigScript@NScript@@UAEXXZ
+00eeb7b0	?Main@CExpression_PicklockScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CExpression_PicklockScript@NScript@@UAEXXZ
+00eec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
+00eec890	?Main@CGlobal_OpenChestScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CGlobal_OpenChestScript@NScript@@UAEXXZ

@@ -1,0 +1,10 @@
+00eea7c0:       3 EQ       1 NEQ      10 NOADDR 
+   NEQ	00ef7ab0	??1CIsThingConscious@NScript@@UAE@XZ
+00eeb7b0:       5 EQ       1 NEQ      11 NOADDR 
+   NEQ	00ef7ab0	??1CIsThingConscious@NScript@@UAE@XZ
+00eec890:       1 EQ       2 NEQ      14 NOADDR 
+   NEQ	004ab130	?IsAlive@CScriptThing@@UBE_NXZ
+   NEQ	00ef7ab0	??1CIsThingConscious@NScript@@UAE@XZ
+00eec410:       2 NEQ       8 NOADDR 
+   NEQ	00ef7ab0	??1CIsThingConscious@NScript@@UAE@XZ
+   NEQ	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z

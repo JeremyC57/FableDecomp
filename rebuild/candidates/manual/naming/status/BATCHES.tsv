@@ -1275,7 +1275,7 @@ T3	other	CAIStateGroupBase	5	22	engine/CAIStateGroupBase.h	008fcf90 008fcff0 008
 T3	other	CBankFile	5	14	engine/CBankFile.h	009cbb90 009cc190 009cc1d0 009ce360 009cea70
 T3	other	CDataInputStream	5	10	engine/CDataInputStream.h	00993c10 00994c80 009950f0 00995770 009964e0
 T3	other	CQuestManager	5	6	engine/CQuestManager.h	004af280 004af6d0 004b02f0 004b0540 004b14f0
-T3	other	CScriptBase	5	23	engine/CScriptBase.h	00cb7900 00cb7920 00cb7940 00cb7d60 00cb7e50
+T3	other	CScriptBase	5	21	engine/CScriptBase.h	00cb7900 00cb7920 00cb7940 00cb7d60 00cb7e50
 T3	other	CTCInventoryAbilities	5	6	engine/CTCInventoryAbilities.h	0041c965 0041c972 0041c994 005ede7f 005edeeb
 T3	other	CTCPerceiveThing	5	7	engine/CTCPerceiveThing.h	00661600 00744830 007449b0 007449e0 00744d00
 T3	other	TransferVector	5	5		0049b8d0 006192f0 00619710 006197d0 00619890

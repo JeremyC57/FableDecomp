@@ -9,196 +9,129 @@
 //   movie object ctor 0x006E7B60 / dtor 0x006E7B80 (both out of line here), CCharString 0x0099EBF0 / 0x0099EAE0; CGameScriptInterface slots as listed below.
 //   Literals "" 0x0122D70E, "OBJECT_SPADE" 0x012F5674, "ST_DIGGING_IDLE" 0x012F5664, "ST_DIGGING_SUCCESS" 0x012F5650, "ST_DIGGING_FAILURE" 0x012F563C.
 //   Manifest labels 0x006E7B60 (CCarriedReadableDef), 0x004AA840 (~C3DClothPrimitive), 0x007E74D0 are propagated and wrong for this row.
-// Layout: the retail quest-script base (as the landed CExpressionWaitScript_Main 00eea460): CScriptBase 0x40 bytes, the interface pointer at +0x40.
+// Layout: engine/CExpression_DigScript.h (base CLevelScriptNoMasterBase, Game +0x40).
 // Shape: the found flag is ONE bool initialised from the && chain and tested by if (found); an if/else assigning true/false places the
 //   found = false block inline instead of after the success arm. The discarded GetPos/GetAngleXY calls stay (virtual), the float result popped.
 // Naming wave 35: identity CScriptInfoManager::RegisterScripts 00cd52d0 stores Alloc 00eeae70 at 00cd9d47 with name "Expression_Dig"; Alloc news + stores script vtable 012f5628; PDB ?Alloc@CExpression_DigScript@NScript@@SIPAVCScriptBase@@; script vtable slot 2 (slot 1 pushes "Main" 0x012C2F94); PDB Main; refs=1; was CExpression_DigScript::Main (namespace spelling) (wave3/labels_alloc.tsv); PDB ?Main@CExpression_DigScript@NScript@@UAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CExpression_DigScript@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes. Also: global 0x01375748 respelled NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations.
-#include "fable_compiler.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                        // 0x0099EAE0
-};
-
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    FABLE_FORCEINLINE CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) : B(other.B), G(other.G), R(other.R), A(other.A) { }
-};
-
-#include "engine/C3DVector.h"
-
+// Re-port (agent DEF65, run mainsb; PRIORITY beh71): the row-local class on a local CScriptBase / CQuestScriptBase replaced by the shared
+//   engine/CExpression_DigScript.h (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb); the local CCharString,
+//   CRGBColour, CIsThingConscious, CScriptGameResourceObject* models replaced by the shared headers (the scripted-thing destructor 0x007E74D0 and
+//   the movie constructor 0x006E7B60 / destructor 0x006E7B80 out of line: the three _OUTOFLINE_ opt-ins). Same bytes.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+#define FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
+#include "engine/CRGBColour.h"
 #include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CIsThingConscious.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CExpression_DigScript.h"
+inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingConscious::~CIsThingConscious() { }
 
 bool __fastcall Is2DDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE371
 
-struct CIsThingConscious {                                 // vtable 0x012C2FE8
-    CScriptThing Thing;                                    // +0x04
-    CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
-    ~CIsThingConscious() { }
-    virtual bool operator()() const;
-};
-
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-
-class CScriptGameResourceObjectBase : public CBaseObject { public:       // vtable 0x0126008C
-    virtual ~CScriptGameResourceObjectBase() { }
-};
-
-struct CCountedPointerWords {
-    void* Data;
-    void* Info;
-    CCountedPointerWords() : Data(0), Info(0) { }
-};
-
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
-    CCountedPointerWords PImp;                             // +0x08
-    CScriptGameResourceObjectScriptedThingBase() { }
-    ~CScriptGameResourceObjectScriptedThingBase();         // 0x007E74D0
-    virtual void v01();
-    virtual void ClearCommands();                                  // 0x007E7360
-    virtual void PlayAnimation(const CCharString&, bool, bool, bool, bool, bool, bool, bool);   // 0x007E73D0
-    virtual void PlayLoopingAnimation(const CCharString&, long, bool, bool, bool, bool, bool, bool, bool);   // 0x007E73F0
-    virtual void ClearAllActionsIncludingLoopingAnimations();      // 0x007E7410
-};
-
-class CScriptGameResourceObjectMovieBase { public:                // 0x10 bytes
-    void* _body[4];
-    CScriptGameResourceObjectMovieBase();                  // 0x006E7B60
-    ~CScriptGameResourceObjectMovieBase();                 // 0x006E7B80
-};
-
 namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748 (established spelling; naming wave 35: was g_bScriptAnimationFlag)
-
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_HIGHEST = 4 };
-
-#define VPAD1(a) virtual void a() const;
-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
-class CScriptBase { public:                                       // retail 0x40 bytes
-    virtual void v00();
-    unsigned char _body[0x3c];
-    void SetPredicate(CIsThingConscious& predicate);       // 0x00CB7920
-    bool IsActiveThreadTerminating();                      // 0x00CB7940
-};
-
-struct CQuestScriptBase : CScriptBase {
-    CGameScriptInterface* GSI;                             // +0x40
-};
-
-namespace NScript {
-class CExpression_DigScript : public CQuestScriptBase {
-public:
-public:
-    virtual void Main();                          // PDB ?Main@CExpression_DigScript@NScript@@UAEXXZ
-};
-}
-using NScript::CExpression_DigScript;
 
 void NScript::CExpression_DigScript::Main()
 {
     {
-        CIsThingConscious predicate(GSI->GetHero());
+        CIsThingConscious predicate(Game->GetHero());
         SetPredicate(predicate);
     }
-    GSI->NewScriptFrame();
+    Game->NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
-    GSI->SetQuestAsPersistent(GSI->GetActiveQuestName(), false);
-    while (!GSI->IsHeroControlledByPlayer()) {
-        GSI->NewScriptFrame();
+    Game->SetQuestAsPersistent(Game->GetActiveQuestName(), false);
+    while (!Game->IsHeroControlledByPlayer()) {
+        Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
     if (IsActiveThreadTerminating())
         return;
     CScriptGameResourceObjectScriptedThingBase hero;
-    while (!GSI->StartScriptingEntity(GSI->GetHero(), hero, SCRIPT_AI_PRIORITY_HIGHEST)) {
-        GSI->NewScriptFrame();
+    while (!Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4)) {
+        Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
     if (IsActiveThreadTerminating())
         return;
-    GSI->SetCutsceneMode(true, false);
+    Game->SetCutsceneMode(true, false);
     CScriptGameResourceObjectMovieBase movie;
-    GSI->StartMovieSequence("", movie);
-    GSI->PauseAllEntities(true);
-    GSI->FadeScreenOut(0.25f, 0.25f, CRGBColour(0, 0, 0, 255));
-    GSI->Pause(0.5f);
-    GSI->EntityForceToLookAtNothing(GSI->GetHero());
-    GSI->GetHero().GetPos();
-    GSI->GetHero().GetAngleXY();
-    GSI->GetHero().GetPos();
-    bool melee = GSI->IsEntityWieldingMeleeWeapon(GSI->GetHero());
-    bool ranged = GSI->IsEntityWieldingRangedWeapon(GSI->GetHero());
-    GSI->SheatheHeroWeapons();
+    Game->StartMovieSequence("", movie);
+    Game->PauseAllEntities(true);
+    Game->FadeScreenOut(0.25f, 0.25f, CRGBColour(0, 0, 0, 255));
+    Game->Pause(0.5f);
+    Game->EntityForceToLookAtNothing(Game->GetHero());
+    Game->GetHero().GetPos();
+    Game->GetHero().GetAngleXY();
+    Game->GetHero().GetPos();
+    bool melee = Game->IsEntityWieldingMeleeWeapon(Game->GetHero());
+    bool ranged = Game->IsEntityWieldingRangedWeapon(Game->GetHero());
+    Game->SheatheHeroWeapons();
     hero.ClearAllActionsIncludingLoopingAnimations();
-    GSI->MakeHeroCarryItemInHand("OBJECT_SPADE");
-    GSI->FadeScreenIn();
-    GSI->Pause(0.5f);
+    Game->MakeHeroCarryItemInHand("OBJECT_SPADE");
+    Game->FadeScreenIn();
+    Game->Pause(0.5f);
     hero.PlayLoopingAnimation("ST_DIGGING_IDLE", 2, false, false, false, true, NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations, false, false);
-    CScriptThing spot = GSI->GetNearestEnabledDiggingSpot(GSI->GetHero());
-    bool found = spot.IsAlive() && Is2DDistanceBetweenThingsUnder(GSI->GetHero(), spot, 3.0f);
+    CScriptThing spot = Game->GetNearestEnabledDiggingSpot(Game->GetHero());
+    bool found = spot.IsAlive() && Is2DDistanceBetweenThingsUnder(Game->GetHero(), spot, 3.0f);
     if (found) {
         if (IsActiveThreadTerminating())
             return;
-        GSI->EntitySetFacingAngleTowardsThing(GSI->GetHero(), spot, true);
+        Game->EntitySetFacingAngleTowardsThing(Game->GetHero(), spot, true);
     }
-    GSI->HeroGoDigging();
-    GSI->Pause(0.25f);
+    Game->HeroGoDigging();
+    Game->Pause(0.25f);
     if (found) {
         if (IsActiveThreadTerminating())
             return;
         hero.ClearCommands();
         hero.PlayAnimation("ST_DIGGING_SUCCESS", false, false, false, true, NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations, false, false);
-        GSI->Pause(0.55f);
+        Game->Pause(0.55f);
     } else {
         if (IsActiveThreadTerminating())
             return;
         hero.ClearCommands();
         hero.PlayAnimation("ST_DIGGING_FAILURE", false, false, false, true, NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations, false, false);
-        GSI->Pause(1.5f);
+        Game->Pause(1.5f);
     }
-    GSI->Pause(2.0f);
-    GSI->HeroStopDigging();
-    GSI->FadeScreenOut(0.25f, 0.25f, CRGBColour(0, 0, 0, 255));
-    GSI->Pause(0.25f);
-    GSI->MakeHeroCarryItemInHand("");
+    Game->Pause(2.0f);
+    Game->HeroStopDigging();
+    Game->FadeScreenOut(0.25f, 0.25f, CRGBColour(0, 0, 0, 255));
+    Game->Pause(0.25f);
+    Game->MakeHeroCarryItemInHand("");
     if (melee) {
         if (IsActiveThreadTerminating())
             return;
-        GSI->EntityUnsheatheMeleeWeapon(GSI->GetHero(), false);
+        Game->EntityUnsheatheMeleeWeapon(Game->GetHero(), false);
     } else if (ranged) {
         if (IsActiveThreadTerminating())
             return;
-        GSI->EntityUnsheatheRangedWeapon(GSI->GetHero(), false);
+        Game->EntityUnsheatheRangedWeapon(Game->GetHero(), false);
     }
-    GSI->EntityResetForceToLookAt(GSI->GetHero());
-    GSI->Pause(0.25f);
-    GSI->FadeScreenIn();
-    GSI->SetCutsceneMode(false, true);
-    GSI->CameraDefault();
+    Game->EntityResetForceToLookAt(Game->GetHero());
+    Game->Pause(0.25f);
+    Game->FadeScreenIn();
+    Game->SetCutsceneMode(false, true);
+    Game->CameraDefault();
     if (found) {
         if (IsActiveThreadTerminating())
             return;
-        GSI->GiveHeroItemsFromContainer(spot, false);
+        Game->GiveHeroItemsFromContainer(spot, false);
     }
-    GSI->PauseAllEntities(false);
-    GSI->DeactivateQuestLater(GSI->GetActiveQuestName(), 0);
+    Game->PauseAllEntities(false);
+    Game->DeactivateQuestLater(Game->GetActiveQuestName(), 0);
 }

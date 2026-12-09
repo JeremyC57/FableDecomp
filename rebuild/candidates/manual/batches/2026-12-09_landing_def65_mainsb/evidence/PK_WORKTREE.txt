@@ -1,0 +1,42 @@
+relsym: 4 objects, 0 problems, 0 vftables unbound at the retail address
+00eea7c0 new:       3 EQ       1 NEQ      10 NOADDR  head:       3 EQ       6 NOADDR 
+  NEW NEQ 00eea7c0 ??1CIsThingConscious@NScript@@UAE@XZ
+  GAINED 00eea7c0 ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+  GAINED 00eea7c0 ??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+  GAINED 00eea7c0 ??0CPredicateBase@NScript@@QAE@XZ
+  GAINED 00eea7c0 ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+  GAINED 00eea7c0 ??1CIsThingConscious@NScript@@UAE@XZ
+  GAINED 00eea7c0 ??1CPredicateBase@NScript@@UAE@XZ
+  GAINED 00eea7c0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+  GAINED 00eea7c0 ??_GCPredicateBase@NScript@@UAEPAXI@Z
+00eeb7b0 new:       5 EQ       1 NEQ      11 NOADDR  head:       3 EQ       8 NOADDR 
+  NEW NEQ 00eeb7b0 ??1CIsThingConscious@NScript@@UAE@XZ
+  GAINED 00eeb7b0 ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+  GAINED 00eeb7b0 ??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+  GAINED 00eeb7b0 ??0CPredicateBase@NScript@@QAE@XZ
+  GAINED 00eeb7b0 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+  GAINED 00eeb7b0 ??1CIsThingConscious@NScript@@UAE@XZ
+  GAINED 00eeb7b0 ??1CPredicateBase@NScript@@UAE@XZ
+  GAINED 00eeb7b0 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+  GAINED 00eeb7b0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+  GAINED 00eeb7b0 ??_GCPredicateBase@NScript@@UAEPAXI@Z
+00eec890 new:       1 EQ       2 NEQ      14 NOADDR  head:       1 NEQ       4 NOADDR 
+  NEW NEQ 00eec890 ??1CIsThingConscious@NScript@@UAE@XZ
+  GAINED 00eec890 ??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z
+  GAINED 00eec890 ??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
+  GAINED 00eec890 ??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z
+  GAINED 00eec890 ??0?$allocator@VCCharString@@@std@@QAE@XZ
+  GAINED 00eec890 ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
+  GAINED 00eec890 ??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+  GAINED 00eec890 ??0CPredicateBase@NScript@@QAE@XZ
+  GAINED 00eec890 ??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+  GAINED 00eec890 ??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+  GAINED 00eec890 ??1?$allocator@VCCharString@@@std@@QAE@XZ
+  GAINED 00eec890 ??1CIsThingConscious@NScript@@UAE@XZ
+  GAINED 00eec890 ??1CPredicateBase@NScript@@UAE@XZ
+  GAINED 00eec890 ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+  GAINED 00eec890 ??_GCPredicateBase@NScript@@UAEPAXI@Z
+  GAINED 00eec890 ?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+00eec410 new:       2 NEQ       8 NOADDR  head:       1 EQ       1 NEQ       9 NOADDR 
+  NEW NEQ 00eec410 ??8?$CBasicString@D@@QBE_NPBD@Z
+  GAINED 00eec410 ??8?$CBasicString@D@@QBE_NPBD@Z

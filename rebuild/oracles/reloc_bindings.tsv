@@ -15068,7 +15068,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?MotherTortureThread@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0750	00df06a0
 ??_7CVtable_012c3224@@6B@	012c3224	00eb2000
 ??_7CV_TravellingHeroesScript@NScript@@6B@	012f407c	00edeba0
-??1CScriptGameResourceObjectMovieBase@@QAE@XZ	006e7b80	00eea7c0
 ?HasMode@CTCCreatureModeManager@@QAE_NK@Z	0073a8a0	0097ef60
 ??_7?$CPersistContext_TransferableComponent@W4EOrchardFarmTraderEscortPhase@@@@6B@	012e1da4	00e257c0
 ?TransferBinaryIn@?$CPersistTraits@W4EOrchardFarmTraderEscortPhase@@@@QAEXPAVCMemoryDataInputStream@@PAW4EOrchardFarmTraderEscortPhase@@@Z	00e258a0	00e257c0
@@ -33211,7 +33210,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	008e9950	008ea220
 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	007e7450	00dd6440
 ?MakeRacerComment@CQ_PrisonRaceScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z	00ddcf50	00ddc980
-??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	007e74d0	00eec890
 ?CreateCharacter@CPlayer_Methods@@QAE_NABVCCharString@@@Z	00489d40	0048a070
 ?SetControlledCreature@CPlayer_Methods@@QAEXPAVCThing@@@Z	00487cf0	0048a070
 ?PlayDefaultAnimation@CTCAnimatingObject@@QAEXXZ	007f8f30	006a1e00

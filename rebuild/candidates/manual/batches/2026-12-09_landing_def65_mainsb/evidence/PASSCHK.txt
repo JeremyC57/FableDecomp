@@ -1,0 +1,5 @@
+00eea7c0 OK
+00eeb7b0 OK
+00eec890 OK
+00eec410 OK
+passchk: 0 bad

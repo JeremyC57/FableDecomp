@@ -1,0 +1,49 @@
+# symeq (coordinator/symeq.py): gained pick-any copies of run mainsb's new objects v HEAD (landed) objects (ref: Steal Main 0x00EEBDF0, Follow Main 0x00EEA020, BanditCampPath Main 0x00E46D30)
+## ??1CIsThingConscious@NScript@@UAE@XZ
+landed HEAD 821df2a421b1 insns=8 00eebdf0.obj
+landed HEAD 821df2a421b1 insns=8 00eea020.obj
+landed HEAD nosym        insns=0 00e46d30.obj
+head nosym        insns=0 00eea7c0.obj
+new  821df2a421b1 insns=8 00eea7c0.obj
+head nosym        insns=0 00eeb7b0.obj
+new  821df2a421b1 insns=8 00eeb7b0.obj
+head nosym        insns=0 00eec890.obj
+new  821df2a421b1 insns=8 00eec890.obj
+head 821df2a421b1 insns=8 00eec410.obj
+new  821df2a421b1 insns=8 00eec410.obj
+## ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+landed HEAD f9fefeb806f6 insns=14 00eebdf0.obj
+landed HEAD f9fefeb806f6 insns=14 00eea020.obj
+landed HEAD nosym        insns=0 00e46d30.obj
+head nosym        insns=0 00eea7c0.obj
+new  f9fefeb806f6 insns=14 00eea7c0.obj
+head nosym        insns=0 00eeb7b0.obj
+new  f9fefeb806f6 insns=14 00eeb7b0.obj
+head nosym        insns=0 00eec890.obj
+new  f9fefeb806f6 insns=14 00eec890.obj
+head f9fefeb806f6 insns=14 00eec410.obj
+new  f9fefeb806f6 insns=14 00eec410.obj
+## ??8?$CBasicString@D@@QBE_NPBD@Z
+landed HEAD nosym        insns=0 00eebdf0.obj
+landed HEAD nosym        insns=0 00eea020.obj
+landed HEAD dbd51c5863f0 insns=7 00e46d30.obj
+head nosym        insns=0 00eea7c0.obj
+new  nosym        insns=0 00eea7c0.obj
+head nosym        insns=0 00eeb7b0.obj
+new  nosym        insns=0 00eeb7b0.obj
+head nosym        insns=0 00eec890.obj
+new  nosym        insns=0 00eec890.obj
+head nosym        insns=0 00eec410.obj
+new  dbd51c5863f0 insns=7 00eec410.obj
+## ?IsAlive@CScriptThing@@UBE_NXZ
+landed HEAD c560089f5240 insns=12 00eebdf0.obj
+landed HEAD nosym        insns=0 00eea020.obj
+landed HEAD nosym        insns=0 00e46d30.obj
+head nosym        insns=0 00eea7c0.obj
+new  nosym        insns=0 00eea7c0.obj
+head nosym        insns=0 00eeb7b0.obj
+new  nosym        insns=0 00eeb7b0.obj
+head c560089f5240 insns=12 00eec890.obj
+new  c560089f5240 insns=12 00eec890.obj
+head nosym        insns=0 00eec410.obj
+new  nosym        insns=0 00eec410.obj

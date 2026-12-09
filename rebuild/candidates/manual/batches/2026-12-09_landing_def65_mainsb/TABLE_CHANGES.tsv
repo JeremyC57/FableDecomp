@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??1CScriptGameResourceObjectMovieBase@@QAE@XZ	006e7b80	00eea7c0	the local-model (non-virtual) spelling; row 0x00EEA7C0 now references ??1CScriptGameResourceObjectMovieBase@@UAE@XZ (engine/CScriptGameResourceObjectMovieBase.h), already bound at 0x006E7B80
+delete	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	007e74d0	00eec890	the local-model (non-virtual) spelling; row 0x00EEC890 now references ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ (engine/CScriptGameResourceObjectScriptedThingBase.h), already bound at 0x007E74D0

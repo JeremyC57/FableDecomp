@@ -1,0 +1,38 @@
+# land_check post pk checks simulated on run mainsb's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00eea7c0 leaf-line OK
+00eea7c0 note gained NOADDR reach n ??0CPredicateBase@NScript@@QAE@XZ
+00eea7c0 note gained NOADDR reach n ??1CPredicateBase@NScript@@UAE@XZ
+00eea7c0 note gained NOADDR reach n ??_GCPredicateBase@NScript@@UAEPAXI@Z
+00eea7c0 note gained NOADDR reach n ??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+00eea7c0 HOLD NF532-4 NEQ	NEQ	00ef7ab0	b	pickany	25	84	n	n	??1CIsThingConscious@NScript@@UAE@XZ
+00eea7c0 note gained NOADDR reach n ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+00eea7c0 note gained NOADDR reach n ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+00eea7c0 note gained NOADDR reach n ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+00eeb7b0 leaf-line OK
+00eeb7b0 note gained NOADDR reach n ??0CPredicateBase@NScript@@QAE@XZ
+00eeb7b0 note gained NOADDR reach n ??1CPredicateBase@NScript@@UAE@XZ
+00eeb7b0 note gained NOADDR reach n ??_GCPredicateBase@NScript@@UAEPAXI@Z
+00eeb7b0 note gained NOADDR reach n ??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+00eeb7b0 HOLD NF532-4 NEQ	NEQ	00ef7ab0	b	pickany	25	84	n	n	??1CIsThingConscious@NScript@@UAE@XZ
+00eeb7b0 note gained NOADDR reach n ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00eeb7b0 note gained NOADDR reach n ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+00eec890 leaf-line OK
+00eec890 note gained NOADDR reach n ??0CPredicateBase@NScript@@QAE@XZ
+00eec890 note gained NOADDR reach n ??1CPredicateBase@NScript@@UAE@XZ
+00eec890 note gained NOADDR reach n ??_GCPredicateBase@NScript@@UAEPAXI@Z
+00eec890 debt reach-only NEQ also in HEAD 004ab130
+00eec890 note gained NOADDR reach n ??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+00eec890 HOLD NF532-4 NEQ	NEQ	00ef7ab0	b	pickany	25	84	n	n	??1CIsThingConscious@NScript@@UAE@XZ
+00eec890 note gained NOADDR reach n ??0?$allocator@VCCharString@@@std@@QAE@XZ
+00eec890 note gained NOADDR reach n ??1?$allocator@VCCharString@@@std@@QAE@XZ
+00eec890 note gained NOADDR reach n ??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+00eec890 note gained NOADDR reach n ?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+00eec890 note gained NOADDR reach n ??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z
+00eec890 note gained NOADDR reach n ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+00eec890 note gained NOADDR reach n ??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+00eec890 note gained NOADDR reach n ??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z
+00eec890 note gained NOADDR reach n ??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
+00eec410 leaf-line OK
+00eec410 debt reach-only NEQ also in HEAD 00ef7ab0
+00eec410 HOLD NF532-4 NEQ	NEQ	004115a0	b	pickany	20	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+holds: 4
