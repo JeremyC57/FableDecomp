@@ -1,0 +1,6 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+004a9b50	8	DISP32	??1CAtmosProcess@@QAE@XZ	006b1550	same_witness	self	func	agree_pdb	??1CAtmosProcess@@QAE@XZ	leaf	-
+004a9b50	14	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+004ab300	31	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+004ab300	58	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+004ab300	80	dir32	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z	004a9b50	same_witness	self	func	agree_pdb	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z	leaf	-

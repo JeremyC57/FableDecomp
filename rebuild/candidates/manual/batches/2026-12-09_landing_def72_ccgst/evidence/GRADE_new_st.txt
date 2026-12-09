@@ -1,0 +1,9 @@
+addr       parity           behav  name
+004bb990   RELOCATION_MATCH PASS   DeleteObject_CGameScriptThingManager_004bb990
+004bb9d0   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCGameScriptThingManager@@@@SIXPAX@Z -> 004bb990 labelled '_global::DeleteObject_CGameScriptThingManager_004bb990'
+004bb9d0   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  004bb990 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCGameScriptThingManager@@@@SIXPAX@Z
+  004bb9d0 RELOCATION_MATCH CCountedPointer<CGameScriptThingManager>::?Reset@?$CCountedPointer@VCGameScriptThingManager@@@@QAEXPAVCGameScriptThingManager@@@Z
+EXIT 0

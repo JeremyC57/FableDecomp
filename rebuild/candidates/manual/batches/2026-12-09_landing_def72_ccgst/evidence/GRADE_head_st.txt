@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004bb990   LEAF_MISMATCH(@OnDie@4) PASS   DeleteObject_CGameScriptThingManager_004bb990
+004bb9d0   LEAF_MISMATCH(?Reset@CCountedPointer_004bb990@@QAEXPAX@Z) PASS   Reset
+
+WINS: 0
+EXIT 0

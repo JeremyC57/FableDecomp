@@ -1,0 +1,15 @@
+addr       parity           behav  name
+004a9b70   WARN RELOC_NAME: ?Cleanup_00cb5b90@T@@QAEXXZ -> 00cb5b90 labelled 'CActiveEntity::~CActiveEntity'
+004a9b70   RELOCATION_MATCH PASS   DeleteObject_CActiveEntity_004a9b70
+004ab370   WARN RELOC_NAME: ?Destroy_004a9b70@@YIXPAX@Z -> 004a9b70 labelled '_global::DeleteObject_CActiveEntity_004a9b70'
+004ab370   WARN STANDIN_LEAF ?Reset@CCountedPointer_004a9b70@@QAEXPAX@Z (catalog CCountedPointer<CScriptInfoManager>::Reset; address-only name)
+004ab370   RELOCATION_MATCH PASS   Reset
+00cb5b90   WARN RELOC_NAME: ??0CParticleMorphManager@@QAE@XZ -> 009f0320 labelled 'CCodeSectionManager::CCodeSectionManager'
+00cb5b90   WARN RELOC_NAME: ?RemoveMorph@CParticleMorphManager@@QAEXVCCharString@@@Z -> 009f03b0 labelled 'CCodeSectionManager::RemoveSection'
+00cb5b90   RELOCATION_MATCH PASS   ~CActiveEntity
+
+WINS: 3
+  004a9b70 RELOCATION_MATCH _global::OnDie
+  004ab370 RELOCATION_MATCH CCountedPointer<CScriptInfoManager>::Reset
+  00cb5b90 RELOCATION_MATCH CActiveEntity::??1CActiveEntity
+EXIT 0

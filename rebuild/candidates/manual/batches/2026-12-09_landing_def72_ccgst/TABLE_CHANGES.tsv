@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Destroy_004bb990@@YIXPAX@Z	004bb990	004bb9d0	the address-only stand-in deleter spelling; only binder (census: no other landed source names it); row 0x004BB9D0 now references the new self of 0x004BB990
+add	?DeleteData@?$CCountedPointer@VCGameScriptThingManager@@@@SIXPAX@Z	004bb990	004bb9d0	CCountedPointer<CGameScriptThingManager>::DeleteData at 0x004BB990 (its new self; Ego_r.pdb + FableWin.pdb), stored as the count block's DeleteFunc by row 0x004BB9D0
+add	??1CGameScriptThingManager@@QAE@XZ	004bb600	004bb990	~CGameScriptThingManager at 0x004BB600 (its self; Ego_r.pdb + FableWin.pdb): row 0x004BB990 bound it as the made-up ?Cleanup_004bb600@T@@QAEXXZ, which had no table line (witness derive: missing pair)

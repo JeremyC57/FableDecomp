@@ -1,0 +1,6 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+004a9b50 new:       1 NOADDR  head: 
+  GAINED 004a9b50 ??_GCAtmosProcess@@QAEPAXI@Z
+004ab300 new:       2 NOADDR  head:       1 NOADDR 
+  GAINED 004ab300 ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+  GAINED 004ab300 ?ReleaseData@?$CCountedPointer@VCAtmosProcess@@@@QAEXXZ

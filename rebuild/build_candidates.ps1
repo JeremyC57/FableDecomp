@@ -93380,14 +93380,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004a9b50'
-        Module = '_global'
+        Module = 'CCountedPointer<CAtmosProcess>'
         Source = '00/4a/CTCMapwho_OnDie_004a9b50.cpp'
         TestSource = '00/4a/CTCMapwho_OnDie_004a9b50_test.cpp'
         PassPattern = 'PASS_004a9b50'
     }
     [pscustomobject]@{
         Address = '004a9b70'
-        Module = '_global'
+        Module = 'CCountedPointer<CScriptInfoManager>'
         Source = '00/4a/CTCMapwho_OnDie_004a9b70.cpp'
         TestSource = '00/4a/CTCMapwho_OnDie_004a9b70_test.cpp'
         PassPattern = 'PASS_004a9b70'
@@ -93401,7 +93401,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004bb990'
-        Module = '_global'
+        Module = 'CCountedPointer<CGameScriptThingManager>'
         Source = '00/4b/CTCMapwho_OnDie_004bb990.cpp'
         TestSource = '00/4b/CTCMapwho_OnDie_004bb990_test.cpp'
         PassPattern = 'PASS_004bb990'
@@ -236152,7 +236152,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb5b90'
-        Module = 'CActiveEntity'
+        Module = 'CScriptInfoManager'
         Source = '00/cb/CActiveEntity_CActiveEntity_00cb5b90.cpp'
         TestSource = '00/cb/CActiveEntity_CActiveEntity_00cb5b90_test.cpp'
         PassPattern = '00cb5b90_TEST PASS'

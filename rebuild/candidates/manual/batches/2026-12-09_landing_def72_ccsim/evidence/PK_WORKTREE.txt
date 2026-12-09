@@ -1,0 +1,27 @@
+relsym: 3 objects, 1 problems, 0 vftables unbound at the retail address
+004a9b70 new:       1 NOADDR  head: 
+  GAINED 004a9b70 ??_GCScriptInfoManager@@QAEPAXI@Z
+004ab370 new:       2 NOADDR  head:       1 NOADDR 
+  GAINED 004ab370 ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+  GAINED 004ab370 ?ReleaseData@?$CCountedPointer@VCScriptInfoManager@@@@QAEXXZ
+00cb5b90 new:       4 EQ      11 EQ_AMBIG       1 NEQ      29 NOADDR  head:       2 EQ      11 EQ_AMBIG       1 NEQ      17 NOADDR 
+  GAINED 00cb5b90 ??$_Destroy@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCScriptInfo@@@0@0@Z
+  GAINED 00cb5b90 ??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z
+  GAINED 00cb5b90 ??$__destroy@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@VCScriptInfo@@@0@00@Z
+  GAINED 00cb5b90 ??$__destroy_aux@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCScriptInfo@@@0@0ABU__false_type@0@@Z
+  GAINED 00cb5b90 ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+  GAINED 00cb5b90 ??1?$CArray@U?$pair@VCCharString@@VCScriptInfo@@@std@@@@QAE@XZ
+  GAINED 00cb5b90 ??1?$CVectorMap@VCCharString@@VCScriptInfo@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@@QAE@XZ
+  GAINED 00cb5b90 ??1?$_STLP_alloc_proxy@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@V?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@2@@std@@QAE@XZ
+  GAINED 00cb5b90 ??1?$_Vector_base@U?$pair@VCCharString@@VCScriptInfo@@@std@@V?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@2@@std@@QAE@XZ
+  GAINED 00cb5b90 ??1?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@QAE@XZ
+  GAINED 00cb5b90 ??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+  GAINED 00cb5b90 ??1?$vector@U?$pair@VCCharString@@VCScriptInfo@@@std@@V?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@2@@std@@QAE@XZ
+  GAINED 00cb5b90 ??1CScriptInfo@@QAE@XZ
+  GAINED 00cb5b90 ??D?$CCountedPointer@VCCodeSectionManager@@@@QBEAAVCCodeSectionManager@@XZ
+  GAINED 00cb5b90 ??_G?$pair@VCCharString@@VCScriptInfo@@@std@@QAEPAXI@Z
+  GAINED 00cb5b90 ?DeleteData@?$CCountedPointer@VCCodeSectionManager@@@@SIXPAX@Z
+  GAINED 00cb5b90 ?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ
+  GAINED 00cb5b90 ?IsNull@?$CCountedPointer@VCCodeSectionManager@@@@QBE_NXZ
+  GAINED 00cb5b90 ?ReleaseData@?$CCountedPointer@VCCodeSectionManager@@@@QAEXXZ
+  GAINED 00cb5b90 ?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z

@@ -1,0 +1,6 @@
+# land_check post pk checks simulated on run ccgst's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+004bb990 leaf-line OK
+004bb990 note gained NOADDR reach n ??_GCGameScriptThingManager@@QAEPAXI@Z
+004bb9d0 leaf-line OK
+004bb9d0 note gained NOADDR reach n ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+holds: 0

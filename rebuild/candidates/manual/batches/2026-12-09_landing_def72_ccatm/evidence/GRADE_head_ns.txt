@@ -1,0 +1,12 @@
+addr       parity           behav  name
+004a9b50   WARN RELOC_NAME: ?Cleanup_006b1550@T@@QAEXXZ -> 006b1550 labelled 'CAtmosProcess::~CAtmosProcess'
+004a9b50   WARN STANDIN_LEAF @OnDie@4 (catalog CCountedPointer<CAtmosProcess>::DeleteData; names another function)
+004a9b50   RELOCATION_MATCH PASS   DeleteData
+004ab300   WARN RELOC_NAME: ?Destroy_004a9b50@@YIXPAX@Z -> 004a9b50 labelled 'CCountedPointer<CAtmosProcess>::DeleteData'
+004ab300   WARN STANDIN_LEAF ?Reset@CCountedPointer_004a9b50@@QAEXPAX@Z (catalog CCountedPointer<CAtmosProcess>::Reset; address-only name)
+004ab300   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  004a9b50 RELOCATION_MATCH _global::OnDie
+  004ab300 RELOCATION_MATCH CCountedPointer<CAtmosProcess>::Reset
+EXIT 0

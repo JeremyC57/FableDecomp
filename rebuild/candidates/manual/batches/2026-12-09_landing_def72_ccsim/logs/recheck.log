@@ -1,0 +1,9 @@
+addr       parity           behav  name
+004a9b70   RELOCATION_MATCH PASS   DeleteData
+004ab370   RELOCATION_MATCH PASS   Reset
+00cb5b90   RELOCATION_MATCH PASS   ~CScriptInfoManager
+
+WINS: 3
+  004a9b70 RELOCATION_MATCH CCountedPointer<CScriptInfoManager>::?DeleteData@?$CCountedPointer@VCScriptInfoManager@@@@SIXPAX@Z
+  004ab370 RELOCATION_MATCH CCountedPointer<CScriptInfoManager>::?Reset@?$CCountedPointer@VCScriptInfoManager@@@@QAEXPAVCScriptInfoManager@@@Z
+  00cb5b90 RELOCATION_MATCH CScriptInfoManager::??1CScriptInfoManager@@QAE@XZ

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004bb990   RELOCATION_MATCH PASS   DeleteData
+004bb9d0   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  004bb990 RELOCATION_MATCH CCountedPointer<CGameScriptThingManager>::?DeleteData@?$CCountedPointer@VCGameScriptThingManager@@@@SIXPAX@Z
+  004bb9d0 RELOCATION_MATCH CCountedPointer<CGameScriptThingManager>::?Reset@?$CCountedPointer@VCGameScriptThingManager@@@@QAEXPAVCGameScriptThingManager@@@Z

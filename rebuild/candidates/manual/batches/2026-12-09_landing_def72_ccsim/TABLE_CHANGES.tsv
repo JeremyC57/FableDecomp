@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?Destroy_004a9b70@@YIXPAX@Z	004a9b70	004ab370	the address-only stand-in deleter spelling; only binder (census: no other landed source names it); row 0x004AB370 now references the new self of 0x004A9B70
+add	?DeleteData@?$CCountedPointer@VCScriptInfoManager@@@@SIXPAX@Z	004a9b70	004ab370	CCountedPointer<CScriptInfoManager>::DeleteData at 0x004A9B70 (its new self; Ego_r.pdb + FableWin.pdb), stored as the count block's DeleteFunc by row 0x004AB370
+add	??1CScriptInfoManager@@QAE@XZ	00cb5b90	004a9b70	~CScriptInfoManager at 0x00CB5B90 (its new self; Ego_r.pdb + FableWin.pdb): row 0x004A9B70 bound it as the made-up ?Cleanup_00cb5b90@T@@QAEXXZ, which had no table line
+delete	??0CParticleMorphManager@@QAE@XZ	009f0320	00cb5b90	made-up class; only binder (census); the row now references ??0CCodeSectionManager@@QAE@XZ (in the table, witness 004b3a20)
+delete	?RemoveMorph@CParticleMorphManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90	made-up class and member; only binder (census)
+add	?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90	the member at 0x009F03B0 on the PDB class CCodeSectionManager (global in both PDBs); member name descriptive (the landed self row's, which still sits in a made-up namespace CodeSections)
+delete	?Reset@CParticleMorphManagerPointer@@QAEXPAUCParticleMorphManager@@@Z	00413590	00cb5b90	made-up pointer class; only binder (census); the row now references ?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z (in the table, witness 009bcf70)
+delete	?g_pParticleMorphManager@@3UCParticleMorphManagerPointer@@A	013caa68	00cb5b90	made-up global; only binder (census); the row now references ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A (in the table, witness 004b3ce0)

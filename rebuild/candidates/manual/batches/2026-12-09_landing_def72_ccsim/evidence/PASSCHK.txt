@@ -1,0 +1,4 @@
+004a9b70 OK
+004ab370 OK
+00cb5b90 OK
+passchk: 0 bad

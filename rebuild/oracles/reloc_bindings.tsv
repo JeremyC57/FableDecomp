@@ -529,8 +529,6 @@ _FreeThing@4	00451b82	00453630
 ?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	004a93c0
 ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ	0049c770	004acf90
 ??_7CScriptThing@@6B@	01238c8c	004ab170
-?Destroy_004a9b50@@YIXPAX@Z	004a9b50	004ab300
-?Destroy_004a9b70@@YIXPAX@Z	004a9b70	004ab370
 @base_helper@4	004a9cf0	004ac250
 ?Erase@CRetailTree_erase004aa650@@QAEXPAUnode@1@@Z	004aa650	004ac4e0
 ?CActiveFile_Base@@YIXPAUCActiveFile@@@Z	004ac270	004aca50
@@ -568,7 +566,6 @@ _FreeThing@4	00451b82	00453630
 ?BaseReadDone@@YIXPAUCActiveFileBase@@@Z	004b9da0	004ba720
 ??$__insertion_sort@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@Z	004bafb0	004bb520
 ??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@00V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@Z	004ba100	004bb520
-?Destroy_004bb990@@YIXPAX@Z	004bb990	004bb9d0
 ??$__final_insertion_sort@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@Z	004bb520	004bbb40
 ?g_CurrentThingManager@@3PAXA	013b8a08	004bbfc0
 ?g_thingmgr@@3PAXA	013b8a04	004bbfd0
@@ -30107,10 +30104,6 @@ _wcscpy	00bfed76	00999850
 ?GetAllActiveQuestInfo@CQuestManager@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@0@Z	004b2b70	00891530
 ?GetPerceivingThings@HeroPerceptionManager@@QBEXAAUThingVector@@@Z	00437910	008a8440
 ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A	013b8790	008a8440
-??0CParticleMorphManager@@QAE@XZ	009f0320	00cb5b90
-?RemoveMorph@CParticleMorphManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90
-?Reset@CParticleMorphManagerPointer@@QAEXPAUCParticleMorphManager@@@Z	00413590	00cb5b90
-?g_pParticleMorphManager@@3UCParticleMorphManagerPointer@@A	013caa68	00cb5b90
 ?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXIABVCCharString@@@Z	0043332c	00e54990
 ?ProcessSongsAge@CV_TalentlessBardScript@NScript@@QAEXXZ	00eda8c0	00ed99d0
 ?ProcessSongsClothes@CV_TalentlessBardScript@NScript@@QAEXXZ	00ed9bb0	00ed99d0
@@ -42207,3 +42200,10 @@ _$E5	0122ae50	01224c00
 ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	00c54ea0	00c54f30
 ?get@?$scoped_ptr@VLHHttp2@LHNetworkLib@@@boost@@QBEPAVLHHttp2@LHNetworkLib@@XZ	00564b80	00563410
 ??1LSocket@@QAE@XZ	008f9780	0090b080
+?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z	004a9b50	004ab300
+??1CAtmosProcess@@QAE@XZ	006b1550	004a9b50
+?DeleteData@?$CCountedPointer@VCGameScriptThingManager@@@@SIXPAX@Z	004bb990	004bb9d0
+??1CGameScriptThingManager@@QAE@XZ	004bb600	004bb990
+?DeleteData@?$CCountedPointer@VCScriptInfoManager@@@@SIXPAX@Z	004a9b70	004ab370
+??1CScriptInfoManager@@QAE@XZ	00cb5b90	004a9b70
+?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90

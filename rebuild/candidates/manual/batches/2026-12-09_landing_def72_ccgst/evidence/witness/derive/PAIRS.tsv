@@ -1,0 +1,6 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+004bb990	8	DISP32	??1CGameScriptThingManager@@QAE@XZ	004bb600	same_witness	self	func	agree_pdb	??1CGameScriptThingManager@@QAE@XZ	leaf	-
+004bb990	14	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+004bb9d0	31	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+004bb9d0	58	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+004bb9d0	80	dir32	?DeleteData@?$CCountedPointer@VCGameScriptThingManager@@@@SIXPAX@Z	004bb990	same_witness	self	func	agree_pdb	?DeleteData@?$CCountedPointer@VCGameScriptThingManager@@@@SIXPAX@Z	leaf	-

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Destroy_004a9b50@@YIXPAX@Z	004a9b50	004ab300	the address-only stand-in deleter spelling; only binder (census: no other landed source names it); row 0x004AB300 now references the new self of 0x004A9B50
+add	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z	004a9b50	004ab300	CCountedPointer<CAtmosProcess>::DeleteData at 0x004A9B50 (its new self; Ego_r.pdb + FableWin.pdb), stored as the count block's DeleteFunc by row 0x004AB300
+add	??1CAtmosProcess@@QAE@XZ	006b1550	004a9b50	~CAtmosProcess at 0x006B1550 (its self; Ego_r.pdb + FableWin.pdb): row 0x004A9B50 bound it as the made-up ?Cleanup_006b1550@T@@QAEXXZ, which had no table line (witness derive: missing pair)

@@ -1,0 +1,5 @@
+address	from	to	why
+004a9b70	split_unknown	agree_pdb	self respelt from the generated @OnDie@4 to the Ego_r / FableWin DeleteData name
+004ab370	split_fixable	agree_pdb	self respelt to the Ego_r / FableWin name the table binds
+00cb5b90	agree_descriptive	agree_pdb	self respelt to ??1CScriptInfoManager@@QAE@XZ (both PDBs); needs the descriptive_names line 00cb5b90 removed
+009f0320	split_fixable	agree_pdb	not a run row: the made-up ??0CParticleMorphManager binding line is deleted, the remaining binders agree with its self

@@ -1,0 +1,7 @@
+# land_check post pk checks simulated on run ccatm's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+004a9b50 leaf-line OK
+004a9b50 note gained NOADDR reach n ??_GCAtmosProcess@@QAEPAXI@Z
+004ab300 leaf-line OK
+004ab300 note gained NOADDR reach n ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+004ab300 note gained NOADDR reach n ?ReleaseData@?$CCountedPointer@VCAtmosProcess@@@@QAEXXZ
+holds: 0

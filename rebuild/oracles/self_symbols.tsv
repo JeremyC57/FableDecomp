@@ -2295,8 +2295,8 @@ address	symbol	status	leaf_given
 004a96f0	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 004a9730	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 004a9760	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CIntelligentPointer@
-004a9b50	@OnDie@4	RELOCATION_MATCH	OnDie
-004a9b70	@OnDie@4	RELOCATION_MATCH	OnDie
+004a9b50	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z
+004a9b70	?DeleteData@?$CCountedPointer@VCScriptInfoManager@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCScriptInfoManager@@@@SIXPAX@Z
 004a9cb0	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	RELOCATION_MATCH	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z
 004a9da0	??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	RELOCATION_MATCH	GetPBestThing
 004a9e50	??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_HasTC@@VCThingFilter_InRegion@@VCThingFilter_IsRegionEntranceActive@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind3@VCThingFilter_HasTC@@VCThingFilter_InRegion@@VCThingFilter_IsRegionEntranceActive@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	RELOCATION_MATCH	GetPBestThing
@@ -2378,8 +2378,8 @@ address	symbol	status	leaf_given
 004ab170	??_GCScriptThing@@UAEPAXI@Z	RELOCATION_MATCH	??_GCScriptThing@@UAEPAXI@Z
 004ab210	?Clone@CGameNavigatorManagerExternalInterface@@UBEPAV1@XZ	RELOCATION_MATCH	Clone
 004ab270	?AssignTarget_004ab270@CClass_004ab270@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	SetTeleportParticle
-004ab300	?Reset@CCountedPointer_004a9b50@@QAEXPAX@Z	RELOCATION_MATCH	Reset
-004ab370	?Reset@CCountedPointer_004a9b70@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+004ab300	?Reset@?$CCountedPointer@VCAtmosProcess@@@@QAEXPAVCAtmosProcess@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCAtmosProcess@@@@QAEXPAVCAtmosProcess@@@Z
+004ab370	?Reset@?$CCountedPointer@VCScriptInfoManager@@@@QAEXPAVCScriptInfoManager@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCScriptInfoManager@@@@QAEXPAVCScriptInfoManager@@@Z
 004ab3f0	??0list_T_0xc_004ab3f0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_004ab3f0@std@@
 004ab420	??1?$_List_base@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE@XZ
 004ab470	?ListNode_AllocateSelfLinked@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListNode_AllocateSelfLinked
@@ -2611,8 +2611,8 @@ address	symbol	status	leaf_given
 004bb780	?push_back@?$vector@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$allocator@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@2@@Z	RELOCATION_MATCH	?push_back@
 004bb7f0	?CGameScriptThingManager_scalar_deleting_destructor@@YIPAXPAVCGameScriptThingManager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004bb810	??$__partial_sort@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@000V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@Z	RELOCATION_MATCH	??$__partial_sort@
-004bb990	@OnDie@4	RELOCATION_MATCH	OnDie
-004bb9d0	?Reset@CCountedPointer_004bb990@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+004bb990	?DeleteData@?$CCountedPointer@VCGameScriptThingManager@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCGameScriptThingManager@@@@SIXPAX@Z
+004bb9d0	?Reset@?$CCountedPointer@VCGameScriptThingManager@@@@QAEXPAVCGameScriptThingManager@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCGameScriptThingManager@@@@QAEXPAVCGameScriptThingManager@@@Z
 004bbba0	??_GCQuestManager@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004bbe10	?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z	MATCH	Init
 004bbf00	?GetRenderPositionForThing@?A0xf1fed120@@YI?AVC3DVector@@ABVCThing@@M@Z	RELOCATION_MATCH	?GetRenderPositionForThing@?A0x
@@ -24970,7 +24970,7 @@ address	symbol	status	leaf_given
 00cb5a9e		LIBRARY_MISMATCH	CoTaskMemFree
 00cb5aa4		LIBRARY_MISMATCH	#2
 00cb5aaa		LIBRARY_MISMATCH	#6
-00cb5b90	??1CActiveEntity@@QAE@XZ	RELOCATION_MATCH	??1CActiveEntity
+00cb5b90	??1CScriptInfoManager@@QAE@XZ	RELOCATION_MATCH	??1CScriptInfoManager@@QAE@XZ
 00cb5c70	??0CScriptInfoManager@@QAE@XZ	MATCH	??0CScriptInfoManager
 00cb60f0	?UninitializedCopy_PairCharStringScriptInfo_00cb60f0@@YIPAUPairCharStringScriptInfo@@PAU1@00ABU__false_type@@@Z	RELOCATION_MATCH	UninitializedCopy_PairCharStringScriptInfo_00cb60f0
 00cb6160	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VCScriptInfo@@@0@PAU10@IABU10@ABU__false_type@@@Z	RELOCATION_MATCH	__uninitialized_fill_n

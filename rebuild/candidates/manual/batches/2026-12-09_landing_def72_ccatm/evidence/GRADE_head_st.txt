@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004a9b50   LEAF_MISMATCH(@OnDie@4) PASS   DeleteData
+004ab300   LEAF_MISMATCH(?Reset@CCountedPointer_004a9b50@@QAEXPAX@Z) PASS   Reset
+
+WINS: 0
+EXIT 0

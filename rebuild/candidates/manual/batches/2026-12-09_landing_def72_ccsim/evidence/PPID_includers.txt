@@ -1,0 +1,6 @@
+# ppid: the 2 landed sources / tests that (transitively) include engine/CCodeSectionManager.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/4b/CQuestManager_DeactivateQuest_004b3a20.cpp
+same rebuild/src/compiled/00/4b/CQuestManager_LoadGameState_004b5500.cpp
+control same 004a9b70.cpp
+control same 004ab370.cpp
+control DIFF 00cb5b90.cpp

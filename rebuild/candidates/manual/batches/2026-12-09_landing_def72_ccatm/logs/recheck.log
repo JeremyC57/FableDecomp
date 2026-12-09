@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004a9b50   RELOCATION_MATCH PASS   DeleteData
+004ab300   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  004a9b50 RELOCATION_MATCH CCountedPointer<CAtmosProcess>::?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z
+  004ab300 RELOCATION_MATCH CCountedPointer<CAtmosProcess>::?Reset@?$CCountedPointer@VCAtmosProcess@@@@QAEXPAVCAtmosProcess@@@Z

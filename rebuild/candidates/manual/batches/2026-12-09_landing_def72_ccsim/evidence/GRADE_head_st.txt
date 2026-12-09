@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004a9b70   LEAF_MISMATCH(@OnDie@4) PASS   DeleteObject_CActiveEntity_004a9b70
+004ab370   LEAF_MISMATCH(?Reset@CCountedPointer_004a9b70@@QAEXPAX@Z) PASS   Reset
+00cb5b90   LEAF_MISMATCH(??1CActiveEntity@@QAE@XZ) PASS   ~CActiveEntity
+
+WINS: 0
+EXIT 0

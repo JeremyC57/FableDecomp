@@ -4475,7 +4475,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004a9a10	Reset	CCountedPointer<CQuestManager>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 004a9a80	Reset	CCountedPointer<CSkeletalMorphResourceManager>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 004a9b50	DeleteData	CCountedPointer<CAtmosProcess>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CTCMapwho_OnDie_004a9b50.cpp
-004a9b70	DeleteObject_CActiveEntity_004a9b70	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CTCMapwho_OnDie_004a9b70.cpp
+004a9b70	DeleteData	CCountedPointer<CScriptInfoManager>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CTCMapwho_OnDie_004a9b70.cpp
 004a9cb0	_M_erase	std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
 004a9cf0	clear	std::_List_base<CMessageEvent, std::allocator<CMessageEvent>>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
 004a9d30	StdList_Clear_004a9d30	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CGuiControlTreePane_SortTreeRecursively_004a9d30.cpp
@@ -4979,7 +4979,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004bb780	push_back	std::vector	unknown	undefined	0		0	yes	accepted									
 004bb7f0	`scalar_deleting_destructor'	CGameScriptThingManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CLandscapeBackgroundPatch_vectordeletingdestructor_004bb7f0.cpp
 004bb810	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
-004bb990	DeleteObject_CGameScriptThingManager_004bb990	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CTCMapwho_OnDie_004bb990.cpp
+004bb990	DeleteData	CCountedPointer<CGameScriptThingManager>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CTCMapwho_OnDie_004bb990.cpp
 004bb9d0	Reset	CCountedPointer<CGameScriptThingManager>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 004bba40	__introsort_loop<std::pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *, std::pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo>, int, CKeyPairCompareLess<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo>>	std	unknown	undefined	0		0	yes	accepted									
 004bbb40	sort<std::pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *, CKeyPairCompareLess<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo>>	std	unknown	undefined	0		0	yes	accepted									
@@ -48851,7 +48851,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cb5aaa	#6	OLEAUT32.DLL	unknown	undefined	0		0			discovered	boundary							
 00cb5ac0	CheckSectionIsNotAlreadyRegistered	CScriptInfoManager	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\std_Consvalpairmorphi_00cb5ac0.cpp
 00cb5ad0	GetPScriptInfo	CScriptInfoManager	unknown	undefined	0		0	yes	accepted									
-00cb5b90	~CActiveEntity	CActiveEntity	unknown	undefined	0		0	yes	accepted									
+00cb5b90	~CScriptInfoManager	CScriptInfoManager	unknown	undefined	0		0	yes	accepted									
 00cb5c70	CScriptInfoManager	CScriptInfoManager	__thiscall	undefined	1	CScriptInfoManager *	0	yes	accepted									
 00cb5c90	AddScript	CScriptInfoManager	unknown	undefined	0		0	yes	accepted									
 00cb5d80	Init	CScriptInfoManager	__thiscall	void	1	CScriptInfoManager *	1	yes	accepted									

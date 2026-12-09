@@ -1,0 +1,27 @@
+# land_check post pk checks simulated on run ccsim's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+004a9b70 leaf-line OK
+004a9b70 note gained NOADDR reach n ??_GCScriptInfoManager@@QAEPAXI@Z
+004ab370 leaf-line OK
+004ab370 note gained NOADDR reach n ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+004ab370 note gained NOADDR reach n ?ReleaseData@?$CCountedPointer@VCScriptInfoManager@@@@QAEXXZ
+00cb5b90 leaf-line OK
+00cb5b90 note gained NOADDR reach n ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+00cb5b90 debt reach-only NEQ also in HEAD 00485fe8
+00cb5b90 note gained NOADDR reach n ??D?$CCountedPointer@VCCodeSectionManager@@@@QBEAAVCCodeSectionManager@@XZ
+00cb5b90 note gained NOADDR reach n ?IsNull@?$CCountedPointer@VCCodeSectionManager@@@@QBE_NXZ
+00cb5b90 note gained NOADDR reach n ??1?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@QAE@XZ
+00cb5b90 note gained NOADDR reach n ?deallocate@?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@QAEXPAU?$pair@VCCharString@@VCScriptInfo@@@2@I@Z
+00cb5b90 note gained NOADDR reach n ?ReleaseData@?$CCountedPointer@VCCodeSectionManager@@@@QAEXXZ
+00cb5b90 note gained NOADDR reach n ??1CScriptInfo@@QAE@XZ
+00cb5b90 note gained NOADDR reach n ??1?$_STLP_alloc_proxy@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@V?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@2@@std@@QAE@XZ
+00cb5b90 note gained NOADDR reach n ??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+00cb5b90 note gained NOADDR reach n ??1?$_Vector_base@U?$pair@VCCharString@@VCScriptInfo@@@std@@V?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@2@@std@@QAE@XZ
+00cb5b90 note gained NOADDR reach n ??_G?$pair@VCCharString@@VCScriptInfo@@@std@@QAEPAXI@Z
+00cb5b90 note gained NOADDR reach n ??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z
+00cb5b90 note gained NOADDR reach n ??$__destroy_aux@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCScriptInfo@@@0@0ABU__false_type@0@@Z
+00cb5b90 note gained NOADDR reach n ??$__destroy@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@VCScriptInfo@@@0@00@Z
+00cb5b90 note gained NOADDR reach n ??$_Destroy@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCScriptInfo@@@0@0@Z
+00cb5b90 note gained NOADDR reach n ??1?$vector@U?$pair@VCCharString@@VCScriptInfo@@@std@@V?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@2@@std@@QAE@XZ
+00cb5b90 note gained NOADDR reach n ??1?$CArray@U?$pair@VCCharString@@VCScriptInfo@@@std@@@@QAE@XZ
+00cb5b90 note gained NOADDR reach n ??1?$CVectorMap@VCCharString@@VCScriptInfo@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@@QAE@XZ
+holds: 0

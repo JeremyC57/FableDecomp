@@ -1,0 +1,6 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+004bb990 new:       1 NOADDR  head: 
+  GAINED 004bb990 ??_GCGameScriptThingManager@@QAEPAXI@Z
+004bb9d0 new:       1 EQ       1 NOADDR  head:       1 NOADDR 
+  GAINED 004bb9d0 ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+  GAINED 004bb9d0 ?ReleaseData@?$CCountedPointer@VCGameScriptThingManager@@@@QAEXXZ

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004bb990   WARN RELOC_NAME: ?Cleanup_004bb600@T@@QAEXXZ -> 004bb600 labelled 'CGameScriptThingManager::~CGameScriptThingManager'
+004bb990   RELOCATION_MATCH PASS   DeleteObject_CGameScriptThingManager_004bb990
+004bb9d0   WARN RELOC_NAME: ?Destroy_004bb990@@YIXPAX@Z -> 004bb990 labelled '_global::DeleteObject_CGameScriptThingManager_004bb990'
+004bb9d0   WARN STANDIN_LEAF ?Reset@CCountedPointer_004bb990@@QAEXPAX@Z (catalog CCountedPointer<CGameScriptThingManager>::Reset; address-only name)
+004bb9d0   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  004bb990 RELOCATION_MATCH _global::OnDie
+  004bb9d0 RELOCATION_MATCH CCountedPointer<CGameScriptThingManager>::Reset
+EXIT 0
