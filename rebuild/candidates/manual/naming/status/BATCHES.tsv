@@ -6541,7 +6541,6 @@ T3	emit ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	CAIStateGroup_Ic
 T3	emit ?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	CAIStateGroup_KidPlayHopscotch	1	1		00941550
 T3	emit ?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00940bd0
 T3	emit ?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00941210
-T3	emit ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ	CAIStateGroup_MeleeCombatNearbyBase	1	1	engine/CAIStateGroup_MeleeCombatNearbyBase.h	0093d720
 T3	emit ?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ	CAIStateGroup_MinionBehaviourGreetCreature	1	1		009574d0
 T3	emit ?CleanupLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	CAIStateGroup_MinionBehaviourSad	1	1		0096f030
 T3	emit ?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ	CAIStateGroup_MinionFaceHero	1	1	engine/CAIStateGroup_MinionFaceHero.h	009357f0

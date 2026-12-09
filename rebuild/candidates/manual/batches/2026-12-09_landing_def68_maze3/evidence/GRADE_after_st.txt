@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0090082b   RELOCATION_MATCH PASS   CAIStateGroup_MazeTutorialBattleTeleport
+0090088f   RELOCATION_MATCH PASS   CAIStateGroup_MazeTutorialBattleUseShield
+009007c7   RELOCATION_MATCH PASS   CAIStateGroup_MazeShieldedChase
+
+WINS: 3
+  0090082b RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleTeleport::??0CAIStateGroup_MazeTutorialBattleTeleport@@QAE@XZ
+  0090088f RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleUseShield::??0CAIStateGroup_MazeTutorialBattleUseShield@@QAE@XZ
+  009007c7 RELOCATION_MATCH CAIStateGroup_MazeShieldedChase::??0CAIStateGroup_MazeShieldedChase@@QAE@XZ
+EXIT 0

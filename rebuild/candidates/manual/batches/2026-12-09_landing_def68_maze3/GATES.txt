@@ -1,0 +1,16 @@
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def68d/lc_maze3/REPORT_pre.md
+OK   lander: 3 landed, 0 held; multi-target lines 21 -> 21
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34332, agree_std 5633
+FAIL pk_all --leaf: 9 finding(s)
+      0090082b: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+      0090082b: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+      0090082b: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	004a9710	bf	pickany	28	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+      0090088f: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+      0090088f: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+      0090088f: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	004a9710	bf	pickany	28	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+      009007c7: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+      009007c7: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+      009007c7: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	004a9710	bf	pickany	28	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+OK   re-witness (slot reader, 3 rows): rows with a missing pair 0 of 3; control 3 of 3 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 4} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def68d/lc_w/REPORT_post.md

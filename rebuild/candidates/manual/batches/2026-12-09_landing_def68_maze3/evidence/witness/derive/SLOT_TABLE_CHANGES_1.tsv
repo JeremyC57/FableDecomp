@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??_ECAIStateGroup_MazeBase@@UAEPAXI@Z	00900744	009007c7	HP26 slot witness: ??_7CAIStateGroup_MazeBase@@6B@ slot 0 emitted by landed row 009007c7 (other_spelling; target rtti_identified)
+add	??_ECAIStateGroup_MazeShieldedChase@@UAEPAXI@Z	009007dd	009007c7	HP26 slot witness: ??_7CAIStateGroup_MazeShieldedChase@@6B@ slot 0 emitted by landed row 009007c7 (other_spelling; target rtti_identified)
+add	??_ECAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z	00900841	0090082b	HP26 slot witness: ??_7CAIStateGroup_MazeTutorialBattleTeleport@@6B@ slot 0 emitted by landed row 0090082b (other_spelling; target rtti_identified)
+add	??_ECAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z	009008a5	0090088f	HP26 slot witness: ??_7CAIStateGroup_MazeTutorialBattleUseShield@@6B@ slot 0 emitted by landed row 0090088f (other_spelling; target rtti_identified)

@@ -1,0 +1,22 @@
+addr       parity           behav  name
+0090082b   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBehaviourBase (engine/CAIStateGroupBehaviourBase.h)
+0090082b   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeTutorialBattleTeleport (engine/CAIStateGroup_MazeTutorialBattleTeleport.h)
+0090082b   WARN RELOC_CONFLICT: ??0CAIStateGroupBehaviourBase@@QAE@XZ -> 00900720 here, 009009a7 in landed 00902825
+0090082b   WARN RELOC_NAME: ??0CAIStateGroupBehaviourBase@@QAE@XZ -> 00900720 labelled 'CAIStateGroup_MazeBase::CAIStateGroup_MazeBase'
+0090082b   RELOCATION_MATCH PASS   CAIStateGroup_MazeTutorialBattleTeleport
+0090088f   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBehaviourBase (engine/CAIStateGroupBehaviourBase.h)
+0090088f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeTutorialBattleUseShield (engine/CAIStateGroup_MazeTutorialBattleUseShield.h)
+0090088f   WARN RELOC_CONFLICT: ??0CAIStateGroupBehaviourBase@@QAE@XZ -> 00900720 here, 009009a7 in landed 00902825
+0090088f   WARN RELOC_NAME: ??0CAIStateGroupBehaviourBase@@QAE@XZ -> 00900720 labelled 'CAIStateGroup_MazeBase::CAIStateGroup_MazeBase'
+0090088f   RELOCATION_MATCH PASS   CAIStateGroup_MazeTutorialBattleUseShield
+009007c7   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBehaviourBase (engine/CAIStateGroupBehaviourBase.h)
+009007c7   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeShieldedChase (engine/CAIStateGroup_MazeShieldedChase.h)
+009007c7   WARN RELOC_CONFLICT: ??0CAIStateGroupBehaviourBase@@QAE@XZ -> 00900720 here, 009009a7 in landed 00902825
+009007c7   WARN RELOC_NAME: ??0CAIStateGroupBehaviourBase@@QAE@XZ -> 00900720 labelled 'CAIStateGroup_MazeBase::CAIStateGroup_MazeBase'
+009007c7   RELOCATION_MATCH PASS   CAIStateGroup_MazeShieldedChase
+
+WINS: 3
+  0090082b RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleTeleport::??0CAIStateGroup_MazeTutorialBattleTeleport@
+  0090088f RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleUseShield::??0CAIStateGroup_MazeTutorialBattleUseShield@
+  009007c7 RELOCATION_MATCH CAIStateGroup_MazeShieldedChase::??0CAIStateGroup_MazeShieldedChase@
+EXIT 0

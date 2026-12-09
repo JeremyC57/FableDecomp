@@ -1,0 +1,6 @@
+0090082b new vtgate2: GATE2 OK vtmi: GATE2 OK
+0090082b head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0090088f new vtgate2: GATE2 OK vtmi: GATE2 OK
+0090088f head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+009007c7 new vtgate2: GATE2 OK vtmi: GATE2 OK
+009007c7 head vtgate2: GATE2 BAD vtmi: GATE2 BAD

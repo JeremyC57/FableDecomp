@@ -1,0 +1,35 @@
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+0090082b new:       3 EQ       2 EQ_AMBIG       6 NOADDR  head: 
+  GAINED 0090082b ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  GAINED 0090082b ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  GAINED 0090082b ??0C3DVector@@QAE@XZ
+  GAINED 0090082b ??0CAIStateGroup_MazeBase@@QAE@XZ
+  GAINED 0090082b ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+  GAINED 0090082b ??1CAIStateGroupBase@@UAE@XZ
+  GAINED 0090082b ??1CAIStateGroup_MazeBase@@UAE@XZ
+  GAINED 0090082b ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+  GAINED 0090082b ??_GCAIStateGroup_MazeBase@@UAEPAXI@Z
+  GAINED 0090082b ??_GCAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z
+  GAINED 0090082b ?Alloc@CAIStateGroup_MazeTutorialBattleTeleport@@SIPAVCAIStateGroupBase@@XZ
+0090088f new:       3 EQ       2 EQ_AMBIG       5 NOADDR  head: 
+  GAINED 0090088f ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  GAINED 0090088f ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  GAINED 0090088f ??0CAIStateGroup_MazeBase@@QAE@XZ
+  GAINED 0090088f ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+  GAINED 0090088f ??1CAIStateGroupBase@@UAE@XZ
+  GAINED 0090088f ??1CAIStateGroup_MazeBase@@UAE@XZ
+  GAINED 0090088f ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+  GAINED 0090088f ??_GCAIStateGroup_MazeBase@@UAEPAXI@Z
+  GAINED 0090088f ??_GCAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z
+  GAINED 0090088f ?Alloc@CAIStateGroup_MazeTutorialBattleUseShield@@SIPAVCAIStateGroupBase@@XZ
+009007c7 new:       3 EQ       2 EQ_AMBIG       5 NOADDR  head: 
+  GAINED 009007c7 ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  GAINED 009007c7 ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  GAINED 009007c7 ??0CAIStateGroup_MazeBase@@QAE@XZ
+  GAINED 009007c7 ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+  GAINED 009007c7 ??1CAIStateGroupBase@@UAE@XZ
+  GAINED 009007c7 ??1CAIStateGroup_MazeBase@@UAE@XZ
+  GAINED 009007c7 ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+  GAINED 009007c7 ??_GCAIStateGroup_MazeBase@@UAEPAXI@Z
+  GAINED 009007c7 ??_GCAIStateGroup_MazeShieldedChase@@UAEPAXI@Z
+  GAINED 009007c7 ?Alloc@CAIStateGroup_MazeShieldedChase@@SIPAVCAIStateGroupBase@@XZ

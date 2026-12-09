@@ -1,0 +1,4 @@
+0090082b UNDEF not in PDB sets / bindings: ?v00@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXXZ
+0090088f UNDEF not in PDB sets / bindings: ?v00@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ
+009007c7 UNDEF not in PDB sets / bindings: ?v00@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+relsym: 3 objects, 3 problems, 0 vftables unbound at the retail address

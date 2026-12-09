@@ -1,0 +1,4 @@
+0090082b OK
+0090088f OK
+009007c7 OK
+passchk: 0 bad

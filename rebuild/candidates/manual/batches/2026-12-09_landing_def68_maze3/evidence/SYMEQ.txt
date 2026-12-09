@@ -1,0 +1,16 @@
+# maze3: symeq (coordinator/symeq.py) of the gained pick-any copies that postsim holds under NF532-4, in the run's three new thin-row objects (0090082b / 0090088f / 009007c7)
+# v the copies the LANDED HEAD objects of the Alloc rows they include carry (00902777 / 009027bf / 0090272f; graded here from the worktree, catalog flags). Same hash = identical copy.
+## ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+40a98036f7d7 insns=7 009007c7.obj
+40a98036f7d7 insns=7 0090082b.obj
+40a98036f7d7 insns=7 0090088f.obj
+40a98036f7d7 insns=7 0090272f.obj
+40a98036f7d7 insns=7 00902777.obj
+40a98036f7d7 insns=7 009027bf.obj
+## ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+269c1e96a360 insns=11 009007c7.obj
+269c1e96a360 insns=11 0090082b.obj
+269c1e96a360 insns=11 0090088f.obj
+269c1e96a360 insns=11 0090272f.obj
+269c1e96a360 insns=11 00902777.obj
+269c1e96a360 insns=11 009027bf.obj

@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0090082b   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBehaviourBase (engine/CAIStateGroupBehaviourBase.h)
+0090082b   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeTutorialBattleTeleport (engine/CAIStateGroup_MazeTutorialBattleTeleport.h)
+0090082b   HEADER_POLICY    -      CAIStateGroup_MazeTutorialBattleTeleport
+0090088f   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBehaviourBase (engine/CAIStateGroupBehaviourBase.h)
+0090088f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeTutorialBattleUseShield (engine/CAIStateGroup_MazeTutorialBattleUseShield.h)
+0090088f   HEADER_POLICY    -      CAIStateGroup_MazeTutorialBattleUseShield
+009007c7   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBehaviourBase (engine/CAIStateGroupBehaviourBase.h)
+009007c7   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeShieldedChase (engine/CAIStateGroup_MazeShieldedChase.h)
+009007c7   HEADER_POLICY    -      CAIStateGroup_MazeShieldedChase
+
+WINS: 0
+EXIT 0
