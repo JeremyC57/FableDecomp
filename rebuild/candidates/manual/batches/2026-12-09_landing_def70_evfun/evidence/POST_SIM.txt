@@ -1,0 +1,8 @@
+# land_check post pk checks simulated on run evfun's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+01213a0b leaf-line OK
+01213a13 leaf-line OK
+01213a13 debt reach-only NEQ also in HEAD 00c22ecc
+01213a1e leaf-line OK
+01213a1e debt reach-only NEQ also in HEAD 00c0a66c
+01213a29 leaf-line OK
+holds: 0

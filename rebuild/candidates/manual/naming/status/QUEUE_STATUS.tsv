@@ -1440,7 +1440,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1499	599	00c17850	?Release@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ	partial	?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c17850@@@@QAEPAVCUnprovenPKObject_00c17850@@XZ
 1500	599	00c31970	??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z	partial	??0CUnprovenRecord_00c31970@@QAE@PAX@Z
 1501	599	00c32160	?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	partial	FindIndex
-1502	599	00c59710	?Stop@CVtable_012B5C10@@UAEXXZ	partial	?Stop@CCodaVoice@@UAEXXZ
+1502	599	00c59710	?Stop@CVtable_012B5C10@@UAEXXZ	open	?Release@CSalBaseVoice@@UAEXXZ
 1503	599	00b85510	??$merge@PAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@PAV12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@YIPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@0000U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@0@@Z	partial	merge
 1504	599	00c76c20	?Blend@CReverbDelay@@QAEXPAUSReverbDelayParams@@PBU2@PBMPAMII@Z	open	?Process@CFloatEcho@@QAEXPAUCFloatEchoParams@@PBU2@PBMPAMII@Z
 1505	599	00c76460	?WriteRing@CDspOps@@QAEXPAUCRingBuffer@@IPBMI@Z	open	?CopySamples@CReverbFns@@QAEXPAVCFloatCyclicBuffer@@IPBMI@Z
@@ -3862,7 +3862,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4388	dec1103	00be08e0	??$find@J@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@1@ABJ@Z	closed	
 4389	dec1103	004b9370	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU?$_Rb_tree_node@VCCharString@@@1@ABVCCharString@@@Z	partial	?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z
 4390	dec1103	008ac120	??$_Construct@VCScriptThing@@V1@@std@@YIXPAVCScriptThing@@ABV1@@Z	partial	?ConstructCopy_CScriptThing_Retail@@YIXPAUCScriptThing_Retail@@ABU1@@Z
-4393	dec1103	012b5868	??_7CCodaObjectBase@@6B@	partial	??_7CActionBase_00c5d790@@6B@ || ??_7CActionParamBase_00c577b0@@6B@ || ??_7CActionParamBase_00c5eef0@@6B@ || ??_7CBankFileBase_00c4f220@@6B@ || ??_7CBase_00c56370@@6B@ || ??_7CBase_012b5868@@6B@ || ??_7CConsoleVariableBase@@6B@ || ??_7CDisplayManagerBase_00c57310@@6B@ || ??_7CSlotBase_00c3cb30@@6B@ || ??_7CTCFishingSpotBase_00c3cb30@@6B@ || ??_7CTCFishingSpotBase_00c3e2a0@@6B@ || ??_7CTreeNodeSlot
+4393	dec1103	012b5868	??_7CCodaObjectBase@@6B@	partial	??_7CActionBase_00c5d790@@6B@ || ??_7CActionParamBase_00c577b0@@6B@ || ??_7CActionParamBase_00c5eef0@@6B@ || ??_7CBankFileBase_00c4f220@@6B@ || ??_7CBase_00c56370@@6B@ || ??_7CBase_012b5868@@6B@ || ??_7CConsoleVariableBase@@6B@ || ??_7CDisplayManagerBase_00c57310@@6B@ || ??_7CSlotBase_00c3cb30@@6B@ || ??_7CTCFishingSpotBase_00c3cb30@@6B@ || ??_7CTCFishingSpotBase_00c3e2a0@@6B@
 4394	dec1103	00c68f90	?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z	closed	
 4395	dec1103	00c5ff60	?RemoveSource@CEAXListener@@QAEJPAVCEAXBuffer@@@Z	closed	
 4397	dec1103	00c4d740	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	partial	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z
@@ -4227,8 +4227,8 @@ line	tag	address	correct_symbol	status	other_spellings
 4769	land0311f	0042abca	??1?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ	open	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
 4770	land0311f	00429160	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	open	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ
 4771	land0311f	0041cf47	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	closed	
-4772	land0311g	00c5a1f0	?Stop@CSoftwareVoice@@UAEXXZ	partial	?Stop@CVtable_012b5c60@@UAEXXZ
-4773	land0311g	00c59710	?Stop@CCodaVoice@@UAEXXZ	partial	?Stop@CVtable_012B5C10@@UAEXXZ
+4772	land0311g	00c5a1f0	?Stop@CSoftwareVoice@@UAEXXZ	open	?Release@CSalSwBaseVoice@@UAEXXZ
+4773	land0311g	00c59710	?Stop@CCodaVoice@@UAEXXZ	open	?Release@CSalBaseVoice@@UAEXXZ
 4774	land0311g	00c5a2a0	?Reset@CSoftwareVoice@@UAEXXZ	open	?InitPlay@CSalSwBaseVoice@@MAEXXZ
 4775	land0311g	00a770b0	?GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z	closed	
 4777	land0311g	00a80a20	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ	closed	
@@ -8123,7 +8123,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10235	land1116p23	00c3f760	??0CSalSw2DVoice@@QAE@XZ	partial	??0CAIStateGroupBase@ || ??0CAIStateGroupBase_00c3f970@@QAE@XZ
 10236	land1116p23	00c3f630	??1CSalSw2DVoice@@UAE@XZ	partial	??1CUnprovenObject_00c3f6b0@@UAE@XZ || ?Dtor@@YIXPAX@Z
 10237	land1116p23	00c555e0	??0CSalSw3DVoice@@QAE@XZ	partial	??0CObject_00c3ebb0_00c3ebb0@@QAE@XZ
-10238	land1116p23	00c55130	??1CSalSw3DVoice@@UAE@XZ	partial	??1CLandscapeBackgroundTreeNode@ || ??1CUnprovenObject_00c3f0b0@@UAE@XZ
+10238	land1116p23	00c55130	??1CSalSw3DVoice@@UAE@XZ	closed	
 10239	land1116p23	00c25c50	??0CSampleRef@@QAE@XZ	closed	
 10240	land1116p23	00c25c70	?Bind@CSampleRef@@QAEXPAVCSoundSample@@JJJ@Z	closed	
 10241	land1116p23	00c25cb0	?Release@CSampleRef@@QAEXXZ	closed	
@@ -9709,8 +9709,8 @@ line	tag	address	correct_symbol	status	other_spellings
 12018	land1120nf165	00c51a20	?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z	partial	?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z || ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
 12019	land1120nf165	00c5ff60	?DeleteBuffer@CEAXListener@@QAEHPAVCEAXBuffer@@@Z	open	?RemoveSource@CEAXListener@@QAEJPAVCEAXBuffer@@@Z
 12020	land1120nf165	00c5ca60	?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z	closed	
-12021	land1120nf165	00c5a1f0	?Release@CSalSwBaseVoice@@UAEXXZ	open	?Stop@CSoftwareVoice@@UAEXXZ || ?Stop@CVtable_012b5c60@@UAEXXZ
-12022	land1120nf165	00c3f490	??1CSalSwBaseVoice@@UAE@XZ	open	??1CTreeNodeBase_00c55130@@QAE@XZ || ??1CVtable_012b5c60
+12021	land1120nf165	00c5a1f0	?Release@CSalSwBaseVoice@@UAEXXZ	closed	
+12022	land1120nf165	00c3f490	??1CSalSwBaseVoice@@UAE@XZ	closed	
 12023	land1120nf165	00c5a2a0	?InitPlay@CSalSwBaseVoice@@MAEXXZ	closed	
 12024	land1120nf165	00c5c290	?InitPlay@CSalSw2DVoice@@MAEXXZ	closed	
 12029	land1120nf166	004164e0	?ForceRender@CMainGameComponent@@IAEXJ@Z	closed	
@@ -9759,8 +9759,8 @@ line	tag	address	correct_symbol	status	other_spellings
 12099	land1120nf174	009c8340	?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z	closed	
 12100	land1120nf174	0054eac0	??1CViewport@NUISystem@@UAE@XZ	closed	
 12101	land1120nf174	00e2ab60	??0	open	??0CV_AmbushScamScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
-12103	land1120nf175	00c59710	?Release@CSalBaseVoice@@UAEXXZ	open	?Stop@CCodaVoice@@UAEXXZ || ?Stop@CVtable_012B5C10@@UAEXXZ
-12104	land1120nf175	00c3f3d0	??1CSalBaseVoice@@UAE@XZ	open	??1CVtable_012B5C10@@UAE@XZ
+12103	land1120nf175	00c59710	?Release@CSalBaseVoice@@UAEXXZ	closed	
+12104	land1120nf175	00c3f3d0	??1CSalBaseVoice@@UAE@XZ	closed	
 12105	land1120nf175	00c4cf40	??1CCodaObject@@UAE@XZ	partial	??1CAIStateGroupBase_00c3cf40@@QAE@XZ
 12106	land1120nf175	00c5a700	?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z	partial	?UpdatePitchEnvelopeStages@CCodaVoice@@QAE_NPBUSPitchEnvelopeParams@@_N@Z
 12108	landB1120p25b	00a14040	?RotateXY@C3DVector@@QAEXM@Z	closed	
@@ -10032,7 +10032,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12500	land1122p26	00c4d960	?GetError@CSalOpenAL@@QAEHXZ	open	?GetError@CAudioContext@@ || ?GetError@CAudioContext@@QAEJXZ
 12501	land1122p26	00c4dbe0	?CheckError@CSalOpenAL@@QAEHXZ	open	?CheckError@CAudioContext@@ || ?CheckError@CAudioContext@@QAEJXZ
 12502	land1122p26	00c4de00	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	partial	?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ || ?MakeStereo@CSampleData@@QAEJXZ
-12503	land1122p26	00c59ba0	??0CSalBaseVoice@@QAE@XZ	open	??0CCodaVoice@@QAE@XZ
+12503	land1122p26	00c59ba0	??0CSalBaseVoice@@QAE@XZ	closed	
 12504	land1122p26	00c74850	?Set_ShelfLfHf@CFloatFilterParams@@QAEXMMMMI@Z	closed	
 12505	land1122p26	00c76ab0	?Create@CFloatEcho@@QAEXIAAPAXPAHH@Z	closed	
 12506	land1122p26	00c76dd0	?Create@CFloatPitch@@QAEXIAAPAXPAHH@Z	closed	

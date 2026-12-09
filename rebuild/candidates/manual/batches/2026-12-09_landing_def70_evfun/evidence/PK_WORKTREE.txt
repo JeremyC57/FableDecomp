@@ -1,0 +1,5 @@
+relsym: 4 objects, 92 problems, 0 vftables unbound at the retail address
+01213a0b new:       2 EQ      11 NOADDR       1 NOREAD  head:       2 EQ      11 NOADDR       1 NOREAD 
+01213a13 new:       2 EQ       1 NEQ      11 NOADDR  head:       2 EQ       1 NEQ      11 NOADDR 
+01213a1e new:       2 EQ       1 NEQ      11 NOADDR  head:       2 EQ       1 NEQ      11 NOADDR 
+01213a29 new:       2 EQ      11 NOADDR       1 NOREAD  head:       2 EQ      11 NOADDR       1 NOREAD 

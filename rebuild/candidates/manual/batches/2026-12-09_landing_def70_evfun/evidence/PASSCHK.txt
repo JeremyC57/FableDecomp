@@ -1,0 +1,5 @@
+01213a0b OK
+01213a13 OK
+01213a1e OK
+01213a29 OK
+passchk: 0 bad

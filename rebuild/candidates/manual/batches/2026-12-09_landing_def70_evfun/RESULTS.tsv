@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+01213a0b	ACCEPT	??1CEventScript@@QAE@XZ	??1CEventScript@@UAE@XZ	EH funclet of 0x00C2CC60 (includes its TU): graded symbol follows the parent's self ??1CEventScript@@UAE@XZ (virtual since nfb12_pkdtor); source and bytes unchanged (RN69D-3)
+01213a13	ACCEPT	??1CEventScript@@QAE@XZ	??1CEventScript@@UAE@XZ	EH funclet of 0x00C2CC60 (includes its TU): graded symbol follows the parent's self ??1CEventScript@@UAE@XZ (virtual since nfb12_pkdtor); source and bytes unchanged (RN69D-3)
+01213a1e	ACCEPT	??1CEventScript@@QAE@XZ	??1CEventScript@@UAE@XZ	EH funclet of 0x00C2CC60 (includes its TU): graded symbol follows the parent's self ??1CEventScript@@UAE@XZ (virtual since nfb12_pkdtor); source and bytes unchanged (RN69D-3)
+01213a29	ACCEPT	??1CEventScript@@QAE@XZ	??1CEventScript@@UAE@XZ	EH funclet of 0x00C2CC60 (includes its TU): graded symbol follows the parent's self ??1CEventScript@@UAE@XZ (virtual since nfb12_pkdtor); source and bytes unchanged (RN69D-3)

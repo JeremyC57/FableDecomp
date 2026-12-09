@@ -1,0 +1,6 @@
+01213a0b:       2 EQ      11 NOADDR       1 NOREAD 
+01213a13:       2 EQ       1 NEQ      11 NOADDR 
+   NEQ	00c22ecc	??1CEventContainer@@QAE@XZ
+01213a1e:       2 EQ       1 NEQ      11 NOADDR 
+   NEQ	00c0a66c	??1CEventContainer@@QAE@XZ
+01213a29:       2 EQ      11 NOADDR       1 NOREAD 

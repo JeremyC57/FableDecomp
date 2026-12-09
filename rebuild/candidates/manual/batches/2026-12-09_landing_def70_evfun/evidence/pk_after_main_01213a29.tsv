@@ -1,0 +1,15 @@
+# leaf ??1CEventScript@@UAE@XZ  source_a=yes  
+EQ	EQ	00c2c700	c	pickany	7	7	n	n	??1CScriptRoot@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCScriptRoot@@UAEPAXI@Z
+NOREAD	NOREAD	9cc2cd90	a	pickany	7	-	n	n	??1CContainerRoot@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CEventContainer@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L685
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CEventContainer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFlagOverrideBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFlagOverride@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L710
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L711
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L712
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L723
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CEventScript@@UAE@XZ
+EQ	EQ	00c2d0a0	c	pickany	30	30	n	n	??_GCEventScript@@UAEPAXI@Z
