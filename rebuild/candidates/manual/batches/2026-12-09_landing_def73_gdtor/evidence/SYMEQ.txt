@@ -1,0 +1,10 @@
+# census (tools/census2.py, catalog flags): of the 1148 landed sources that mention CAtmosProcess or CScriptInfoManager (CLFAIL: 0), the objects that define ??_GCAtmosProcess@@QAEPAXI@Z (0) / ??_GCScriptInfoManager@@QAEPAXI@Z (1):
+00/4a/CTCMapwho_OnDie_004a9b70.cpp	D:1	U:
+00/4a/CTCMapwho_OnDie_004a9b50.cpp	D:0	U:
+# symeq (tools/cmpsym.py: raw bytes, relocated dwords masked) of each landed carrier's copy v retail
+len ours 30 retail 30 relocs 2 EQ
+len ours 30 retail 30 relocs 2 EQ
+# retail references to 0x004A8380 / 0x004A83A0 (tools/callers.py E8/E9 scan; tools/refs.py absolute)
+# FableWin.pdb publics
+  29378152 | S_PUB32 [size = 48] `??_GCScriptInfoManager@@QAEPAXI@Z`
+  29378108 | S_PUB32 [size = 44] `??_GCAtmosProcess@@QAEPAXI@Z`

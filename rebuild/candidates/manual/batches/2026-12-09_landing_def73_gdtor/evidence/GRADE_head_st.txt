@@ -1,0 +1,10 @@
+addr       parity           behav  name
+004a8380   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+004a8380   HEADER_POLICY    -      `scalar deleting destructor'
+004a83a0   WARN RELOC_NAME: ?Dtor_00cb5b90@T@@QAEXXZ -> 00cb5b90 labelled 'CScriptInfoManager::~CScriptInfoManager'
+004a83a0   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CActiveEntity::`scalar deleting destructor'; generic placeholder)
+004a83a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  004a83a0 RELOCATION_MATCH CActiveEntity::?VecDel@T@@QAEPAXI@Z
+EXIT 0

@@ -1,0 +1,6 @@
+# land_check post pk checks simulated on run vsync's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+009c0e50 leaf-line OK
+009c0e50 debt reach-only NEQ also in HEAD 009c2fd0
+009c0e50 note gained NOADDR reach n ??_GCVsyncCallbackTimer@@QAEPAXI@Z
+009c0e50 note gained NOADDR reach n ??4?$CAutoPtr@VCVsyncCallbackTimer@@@@QAEXPAVCVsyncCallbackTimer@@@Z
+holds: 0

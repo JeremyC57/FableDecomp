@@ -1,0 +1,4 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+009c0e50 new:       1 NEQ      10 NOADDR  head:       1 NEQ      10 NOADDR 
+  GAINED 009c0e50 ??4?$CAutoPtr@VCVsyncCallbackTimer@@@@QAEXPAVCVsyncCallbackTimer@@@Z
+  GAINED 009c0e50 ??_GCVsyncCallbackTimer@@QAEPAXI@Z

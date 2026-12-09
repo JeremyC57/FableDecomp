@@ -1,0 +1,16 @@
+census (grep -rn over rebuild/src rebuild/include rebuild/tests of wt_T1B2 and main), 2026-12-09: CDynamicTextureList
+rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:48:struct CDynamicTextureList {                           // 0x14 bytes
+rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:50:    CDynamicTextureList();                             // 0x009F70E0
+rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:51:    ~CDynamicTextureList();                            // 0x009F7330
+rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:133:    CAutoPtr<CDynamicTextureList> PDynamicTextures;    // +0x294
+rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:150:    PDynamicTextures = new CDynamicTextureList;
+rebuild/src/compiled/00/9c/CTCMapwho_OnDie_009c1e70.cpp:10://   ??1CDynamicTextureList@@QAE@XZ (identical bodies folded); FableWin has no checked_delete<CDynamicTextureList> and no counted-pointer deleter for either.
+main: rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:48:struct CDynamicTextureList {                           // 0x14 bytes
+main: rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:50:    CDynamicTextureList();                             // 0x009F70E0
+main: rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:51:    ~CDynamicTextureList();                            // 0x009F7330
+main: rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:133:    CAutoPtr<CDynamicTextureList> PDynamicTextures;    // +0x294
+main: rebuild/src/compiled/00/9c/CDisplayManager_Init_009c0e50.cpp:150:    PDynamicTextures = new CDynamicTextureList;
+main: rebuild/src/compiled/00/9c/CTCMapwho_OnDie_009c1e70.cpp:10://   ??1CDynamicTextureList@@QAE@XZ (identical bodies folded); FableWin has no checked_delete<CDynamicTextureList> and no counted-pointer deleter for either.
+=> code references: 0x009C0E50 only (0x009C1E70: a comment). Table lines with the class:
+30249:??0CDynamicTextureList@@QAE@XZ	009f70e0	009c0e50
+30251:??1CDynamicTextureList@@QAE@XZ	009f7330	009c0e50

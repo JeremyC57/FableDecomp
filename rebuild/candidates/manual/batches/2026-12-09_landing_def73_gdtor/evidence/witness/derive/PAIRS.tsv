@@ -1,0 +1,5 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+004a8380	4	DISP32	??1CAtmosProcess@@QAE@XZ	006b1550	other_witness	self	func	agree_pdb	??1CAtmosProcess@@QAE@XZ	leaf	-
+004a8380	17	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+004a83a0	4	DISP32	??1CScriptInfoManager@@QAE@XZ	00cb5b90	other_witness	self	func	agree_pdb	??1CScriptInfoManager@@QAE@XZ	leaf	-
+004a83a0	17	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-

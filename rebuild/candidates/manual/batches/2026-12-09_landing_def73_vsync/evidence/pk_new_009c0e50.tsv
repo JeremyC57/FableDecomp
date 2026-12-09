@@ -1,0 +1,12 @@
+# leaf ?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CShaderRenderManager@@SIAAV1@XZ
+NEQ	NEQ	009c2fd0	b	pickany	5	217	n	n	??1CRenderManager2D@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??0CCreateDeviceParameters@@QAE@KJJJ_N0J000JJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CCreateDeviceFailed@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4?$CAutoPtr@VCRenderManager@@@@QAEXPAVCRenderManager@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CAutoPtr@VCRenderManager@@@@QBEPAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??B?$CAutoPtr@VCRenderManager@@@@QBEPAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCVsyncCallbackTimer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CRenderManager@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRenderManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??4?$CAutoPtr@VCVsyncCallbackTimer@@@@QAEXPAVCVsyncCallbackTimer@@@Z

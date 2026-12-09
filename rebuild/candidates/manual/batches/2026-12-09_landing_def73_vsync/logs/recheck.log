@@ -1,0 +1,10 @@
+addr       parity           behav  name
+009c0e50   WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h)
+009c0e50   WARN SHARED_HEADER_AVAILABLE CRenderManager2D (engine/CRenderManager2D.h)
+009c0e50   WARN SHARED_HEADER_AVAILABLE CRenderManager (engine/CRenderManager.h)
+009c0e50   WARN SHARED_HEADER_AVAILABLE CDisplayManagerInit (engine/CDisplayManagerInit.h)
+009c0e50   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009c0e50   RELOCATION_MATCH PASS   Init
+
+WINS: 1
+  009c0e50 RELOCATION_MATCH CDisplayManager::Init

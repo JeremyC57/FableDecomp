@@ -1,0 +1,4 @@
+004a8380 new vtgate2: GATE2 OK vtmi: GATE2 OK
+004a8380 head vtgate2: GATE2 OK vtmi: GATE2 OK
+004a83a0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+004a83a0 head vtgate2: GATE2 OK vtmi: GATE2 OK

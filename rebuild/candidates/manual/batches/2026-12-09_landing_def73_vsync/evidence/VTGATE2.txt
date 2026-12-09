@@ -1,0 +1,2 @@
+009c0e50 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+009c0e50 head vtgate2: GATE2 BAD vtmi: GATE2 BAD

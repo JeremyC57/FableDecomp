@@ -1,0 +1,13 @@
+addr       parity           behav  name
+004a8380   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+004a8380   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_006b1550@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 006b1550 labelled 'CAtmosProcess::~CAtmosProcess'
+004a8380   WARN STANDIN_LEAF ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z (catalog CAtmosProcess::`scalar deleting destructor'; names another function)
+004a8380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004a83a0   WARN RELOC_NAME: ?Dtor_00cb5b90@T@@QAEXXZ -> 00cb5b90 labelled 'CScriptInfoManager::~CScriptInfoManager'
+004a83a0   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CActiveEntity::`scalar deleting destructor'; generic placeholder)
+004a83a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  004a8380 RELOCATION_MATCH _global::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  004a83a0 RELOCATION_MATCH CActiveEntity::?VecDel@T@@QAEPAXI@Z
+EXIT 0

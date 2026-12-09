@@ -1,0 +1,5 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+004a8380 new:       1 NOADDR  head: 
+  GAINED 004a8380 ?Kill_004a8380@@YAXPAVCAtmosProcess@@@Z
+004a83a0 new:       1 NOADDR  head: 
+  GAINED 004a83a0 ?Kill_004a83a0@@YAXPAVCScriptInfoManager@@@Z

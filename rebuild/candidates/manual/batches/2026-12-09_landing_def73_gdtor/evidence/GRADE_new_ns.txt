@@ -1,0 +1,9 @@
+addr       parity           behav  name
+004a8380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004a83a0   WARN STANDIN_LEAF ??_GCScriptInfoManager@@QAEPAXI@Z (catalog CActiveEntity::`scalar deleting destructor'; names another function)
+004a83a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  004a8380 RELOCATION_MATCH _global::??_GCAtmosProcess@@QAEPAXI@Z
+  004a83a0 RELOCATION_MATCH CActiveEntity::??_GCScriptInfoManager@@QAEPAXI@Z
+EXIT 0

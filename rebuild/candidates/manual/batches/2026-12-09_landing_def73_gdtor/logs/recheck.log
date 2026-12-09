@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004a8380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004a83a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  004a8380 RELOCATION_MATCH CAtmosProcess::??_GCAtmosProcess@@QAEPAXI@Z
+  004a83a0 RELOCATION_MATCH CScriptInfoManager::??_GCScriptInfoManager@@QAEPAXI@Z

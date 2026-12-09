@@ -30241,9 +30241,7 @@ _g_LeaderboardApproachDistance	013bb6ac	0092ae70
 ??1?$_List_base@PAVCDeviceResetCallback@@V?$allocator@PAVCDeviceResetCallback@@@std@@@std@@QAE@XZ	009c2220	009c01c0
 ??1CBusyResourceManager@@QAE@XZ	00a61b10	009c01c0
 ??1CVsyncCallbackTimer@@QAE@XZ	009f7330	009c01c0
-??0CDynamicTextureList@@QAE@XZ	009f70e0	009c0e50
 ??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009c0e50
-??1CDynamicTextureList@@QAE@XZ	009f7330	009c0e50
 ?CreateDevice@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@@ABUCCreateDeviceParameters@@@Z	009bf7e0	009c0e50
 ?InitVirtualPixels@CDisplayManager@@QAEXXZ	009be980	009c0e50
 ?Initialise@CShaderRenderManager@@QAEXPAVCRenderManager@@PAUIDirect3DDevice9@@@Z	0098acf0	009c0e50
@@ -42205,3 +42203,4 @@ _$E5	0122ae50	01224c00
 ?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z	00c72c40	00c72fe0
 ?SourcePause@CSalOpenAL@@QAEXI@Z	00c72560	00c727b0
 ?SourcePlay@CSalOpenAL@@QAEXI@Z	00c575f0	00c57d80
+??0CVsyncCallbackTimer@@QAE@XZ	009f70e0	009c0e50

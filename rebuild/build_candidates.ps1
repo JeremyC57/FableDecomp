@@ -49985,7 +49985,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004a8380'
-        Module = '_global'
+        Module = 'CAtmosProcess'
         Source = '00/4a/CLandscapeBackgroundPatch_vectordeletingdestructor_004a8380.cpp'
         TestSource = '00/4a/CLandscapeBackgroundPatch_vectordeletingdestructor_004a8380_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_004a8380_TEST PASS'
@@ -79276,7 +79276,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004a83a0'
-        Module = 'CActiveEntity'
+        Module = 'CScriptInfoManager'
         Source = '00/4a/CLandscapeBackgroundPatch_vectordeletingdestructor_004a83a0.cpp'
         TestSource = '00/4a/CLandscapeBackgroundPatch_vectordeletingdestructor_004a83a0_test.cpp'
         PassPattern = 'PASS_004a83a0'

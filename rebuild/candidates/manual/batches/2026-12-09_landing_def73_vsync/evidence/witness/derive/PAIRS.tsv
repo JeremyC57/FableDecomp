@@ -1,0 +1,19 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+009c0e50	97	DISP32	_Direct3DCreate9@4	00bfefb0	same_witness	self	c	agree_std	_Direct3DCreate9@4	leaf	-
+009c0e50	107	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+009c0e50	121	DISP32	??0CVsyncCallbackTimer@@QAE@XZ	009f70e0	same_witness	self	func	agree_pdb	??0CVsyncCallbackTimer@@QAE@XZ	leaf	-
+009c0e50	148	DISP32	??1CVsyncCallbackTimer@@QAE@XZ	009f7330	other_witness	self	func	agree_pdb	??1CVsyncCallbackTimer@@QAE@XZ	leaf	-
+009c0e50	154	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+009c0e50	309	DISP32	?CreateDevice@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@@ABUCCreateDeviceParameters@@@Z	009bf7e0	same_witness	other_spelling	func	split_fixable	?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	leaf	-
+009c0e50	323	dir32	__TI1?AUCCreateDeviceFailed@@	013692f8	same_witness	no_self	c	split_unknown		leaf	-
+009c0e50	337	DISP32	__CxxThrowException@8	00bfeb84	other_witness	self	c	agree_std	__CxxThrowException@8	leaf	-
+009c0e50	344	DISP32	?ResizeWindowToBackBufferSize@CDisplayManager@@QAEXXZ	009be490	same_witness	self	func	agree_pdb	?ResizeWindowToBackBufferSize@CDisplayManager@@QAEXXZ	leaf	-
+009c0e50	380	DISP32	??4CWideString@@QAEABV0@ABV0@@Z	0099b7d0	other_witness	self	func	agree_pdb	??4CWideString@@QAEABV0@ABV0@@Z	leaf	-
+009c0e50	390	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+009c0e50	412	DISP32	??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	same_witness	other_spelling	func	split_fixable	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	leaf	-
+009c0e50	419	dir32	??_7CRenderManager@@6B@	0129b400	other_witness	self	vftable	agree_pdb	??_7CRenderManager@@6B@	leaf	-
+009c0e50	451	DISP32	?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z	00a0a940	other_witness	other_spelling	func	split_fixable	?Init@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z	leaf	-
+009c0e50	474	dir32	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	other_witness	self	data	agree_pdb	?SingletonInstance@CShaderRenderManager@@0V1@A	leaf	-
+009c0e50	479	DISP32	?Initialise@CShaderRenderManager@@QAEXPAVCRenderManager@@PAUIDirect3DDevice9@@@Z	0098acf0	same_witness	self	func	agree_pdb	?Initialise@CShaderRenderManager@@QAEXPAVCRenderManager@@PAUIDirect3DDevice9@@@Z	leaf	-
+009c0e50	486	DISP32	?InitVirtualPixels@CDisplayManager@@QAEXXZ	009be980	same_witness	self	func	split_unknown	?InitVirtualPixels@CDisplayManager@@QAEXXZ	leaf	-
+009c0e50	-	slot	??_ECRenderManager@@UAEPAXI@Z	009c3100	other_witness	self	slot	agree_pdb	??_GCRenderManager@@UAEPAXI@Z	slot	??_7CRenderManager@@6B@#0

@@ -29846,3 +29846,5 @@ address	symbol	status	leaf_given
 00c72560	?SourcePause@CSalOpenAL@@QAEXI@Z	RELOCATION_MATCH	?SourcePause@CSalOpenAL@@QAEXI@Z
 00c575f0	?SourcePlay@CSalOpenAL@@QAEXI@Z	RELOCATION_MATCH	?SourcePlay@CSalOpenAL@@QAEXI@Z
 00c57d80	?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z	RELOCATION_MATCH	?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z
+004a8380	??_GCAtmosProcess@@QAEPAXI@Z	RELOCATION_MATCH	??_GCAtmosProcess@@QAEPAXI@Z
+004a83a0	??_GCScriptInfoManager@@QAEPAXI@Z	RELOCATION_MATCH	??_GCScriptInfoManager@@QAEPAXI@Z

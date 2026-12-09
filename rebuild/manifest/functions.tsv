@@ -4427,7 +4427,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004a8220	DeleteData	CCountedPointer<CQuestManager>	unknown	undefined	0		0			discovered	gapscan							
 004a8260	DeleteData	CCountedPointer<CSkeletalMorphResourceManager>	unknown	undefined	0		0			discovered	gapscan							
 004a8380	`scalar deleting destructor'	CAtmosProcess	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CLandscapeBackgroundPatch_vectordeletingdestructor_004a8380.cpp
-004a83a0	`scalar deleting destructor'	CActiveEntity	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CLandscapeBackgroundPatch_vectordeletingdestructor_004a83a0.cpp
+004a83a0	`scalar deleting destructor'	CScriptInfoManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CLandscapeBackgroundPatch_vectordeletingdestructor_004a83a0.cpp
 004a8430	sub_004a8430	_global	unknown	undefined	0		0			discovered	gapscan							
 004a8490	sub_004a8490	_global	unknown	undefined	0		0			discovered	gapscan							
 004a8660	CCountedPointer_Release_004a8660	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_004a8660.cpp

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009c0e50	ACCEPT	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	callee respell + header port (F-DEF72-3): the row-local made-up CDynamicTextureList (ctor 0x009F70E0, dtor 0x009F7330) becomes CVsyncCallbackTimer from engine/CVsyncCallbackTimer.h (new opt-ins _CTOR and _SIZE); Ego_r.pdb + FableWin.pdb ??0 / ??1CVsyncCallbackTimer@@QAE@XZ, the landed selves of both callees; self unchanged; bytes unchanged

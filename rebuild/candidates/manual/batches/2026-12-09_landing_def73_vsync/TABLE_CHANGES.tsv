@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CDynamicTextureList@@QAE@XZ	009f70e0	009c0e50	made-up class; only binder (evidence/CENSUS_only_binder.txt); row 0x009C0E50 now calls the landed ctor by its name
+delete	??1CDynamicTextureList@@QAE@XZ	009f7330	009c0e50	made-up class; only binder (evidence/CENSUS_only_binder.txt); row 0x009C0E50 now binds ??1CVsyncCallbackTimer@@QAE@XZ, already in the table (witness 009c01c0)
+add	??0CVsyncCallbackTimer@@QAE@XZ	009f70e0	009c0e50	CVsyncCallbackTimer ctor at 0x009F70E0 (the leaf of its landed row; Ego_r.pdb + FableWin.pdb); 0x009C0E50 is its only retail caller

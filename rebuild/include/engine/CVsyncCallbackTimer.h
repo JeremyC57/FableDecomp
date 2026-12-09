@@ -39,6 +39,10 @@ public:
         double           TimeStamp;                                      // +0x08
     };
 #endif
+#ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_CTOR
+    // DEF73 (run vsync, row 0x009C0E50 CDisplayManager::Init: `new CVsyncCallbackTimer`): declaration only. Needs FABLE_RETAIL_CVSYNCCALLBACKTIMER_SIZE.
+    CVsyncCallbackTimer();                                               // 0x009F70E0 ??0CVsyncCallbackTimer@@QAE@XZ (Ego_r, FableWin)
+#endif
 #ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_DTOR
     ~CVsyncCallbackTimer();                                              // 0x009F7330 ??1CVsyncCallbackTimer@@QAE@XZ (Ego_r, FableWin)
 #endif
@@ -54,5 +58,11 @@ public:
     void SetDevice(IDirect3DDevice9* device) { Device = device; }
 private:
     IDirect3DDevice9* Device;                                            // +0x00
+#ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_SIZE
+    // DEF73 (run vsync): the retail size, 0x14 (0x009C0EB8 `push 14h` before operator new). The rest is opaque here: FreeQueoryObjects +0x04 and
+    // PendingQueories +0x08 (retail's STLport list is its head-node word; the landed ctor 0x009F70E0 / dtor 0x009F7330 model them), PendingFrame
+    // +0x0C, FinishedFrame +0x10. Enough to allocate and delete the object; not for member access.
+    unsigned char _lists_and_frames[0x10];                               // +0x04
+#endif
 };
 #endif

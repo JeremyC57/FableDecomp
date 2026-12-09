@@ -1,0 +1,2 @@
+009c0e50:       1 NEQ      10 NOADDR 
+   NEQ	009c2fd0	??1CRenderManager2D@@UAE@XZ

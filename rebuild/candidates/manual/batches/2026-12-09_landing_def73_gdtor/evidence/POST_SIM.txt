@@ -1,0 +1,6 @@
+# land_check post pk checks simulated on run gdtor's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+004a8380 leaf-line OK
+004a8380 note gained NOADDR reach n ?Kill_004a8380@@YAXPAVCAtmosProcess@@@Z
+004a83a0 leaf-line OK
+004a83a0 note gained NOADDR reach n ?Kill_004a83a0@@YAXPAVCScriptInfoManager@@@Z
+holds: 0

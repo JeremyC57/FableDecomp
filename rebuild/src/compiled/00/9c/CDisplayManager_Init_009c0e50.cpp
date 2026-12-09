@@ -1,15 +1,15 @@
 // CDisplayManager::Init(const CDisplayManagerInit& init, bool windowed) -- set up the display: record the 2D/shader/window options, create
-// Direct3D 9, replace the dynamic-texture list, read the HAL caps (falling back to the reference device), create the device with the
+// Direct3D 9, replace the vsync callback timer, read the HAL caps (falling back to the reference device), create the device with the
 // requested size clamped to at least 32x32 (throwing when it does not succeed), resize the window to the back buffer and, with 2D enabled,
 // create the render manager (plus the shader render manager) before initialising the virtual pixels.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C0E50, length 500 bytes, `ret 8`.
-// Callees: Direct3DCreate9 0x00BFEFB0 (static stub); operator new 0x00BFEA1A / delete 0x00BFE9BC; dynamic-texture list ctor 0x009F70E0 /
+// Callees: Direct3DCreate9 0x00BFEFB0 (static stub); operator new 0x00BFEA1A / delete 0x00BFE9BC; CVsyncCallbackTimer ctor 0x009F70E0 /
 // dtor 0x009F7330 (manifest "Init_ListHeads" / "CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures" are propagated); IDirect3D9 slot
 // 14 (+0x38) GetDeviceCaps; CDisplayManager::CreateDevice 0x009BF7E0; _CxxThrowException 0x00BFEB84 (ThrowInfo 0x013692F8);
 // ResizeWindowToBackBufferSize 0x009BE490; CWideString::operator= 0x0099B7D0; CRenderManager2D ctor 0x009D9A30 (derived vtable
 // 0x0129B400); CRenderManagerCore::Init 0x00A0A940; CShaderRenderManager::Initialise 0x0098ACF0 on 0x013BC470; InitVirtualPixels 0x009BE980.
 // Layout (descriptive, retail offsets): render manager +0x8, IDirect3D9 +0x54, device +0x58, caps +0x5c, windowed +0x1a0, +0x1a4, 2D +0x1b0,
-// shaders +0x1b1, window +0x1b4, +0x214, +0x255, font path +0x258, render flags +0x260, dynamic textures +0x294; CDisplayManagerInit and
+// shaders +0x1b1, window +0x1b4, +0x214, +0x255, font path +0x258, render flags +0x260, vsync callback timer +0x294; CDisplayManagerInit and
 // CCreateDeviceParameters fields as commented (names descriptive).
 // Shape: the two owned pointers are auto pointers whose operator= deletes the old object after storing the new one (the new-expression runs
 // first); width, height AND bit depth are read into locals before the clamps (loading only width/height reorders the loads); the device
@@ -20,6 +20,14 @@
 //   ?SingletonInstance@CShaderRenderManager@@0V1@A, reached through the public inline ?Get@CShaderRenderManager@@SIAAV1@XZ of the
 //   shared engine/CShaderRenderManager.h (its Initialise 0x0098ACF0 declaration too); the local CShaderRenderManager and CWideString
 //   models are deleted (the header brings fable_string.h's CWideString: operator= 0x0099B7D0 out of line).
+// DEF73 (run vsync, 2026-12-09, F-DEF72-3): the made-up CDynamicTextureList at +0x294 is CVsyncCallbackTimer. Its ctor 0x009F70E0 and dtor
+//   0x009F7330 are landed as ??0CVsyncCallbackTimer@@QAE@XZ / ??1CVsyncCallbackTimer@@QAE@XZ (Ego_r.pdb + FableWin.pdb; neither PDB holds a
+//   CDynamicTextureList), and engine/CVsyncCallbackTimer.h (Ego_d layout) puts CDisplayManager's VsyncCallbackTimer at +0x294, where the
+//   landed CreateDevice 0x009BF7E0 reads it. The class comes from that header (new opt-ins _CTOR and _SIZE: 0x14 bytes, `push 14h`).
+#define FABLE_RETAIL_CVSYNCCALLBACKTIMER_CTOR
+#define FABLE_RETAIL_CVSYNCCALLBACKTIMER_DTOR
+#define FABLE_RETAIL_CVSYNCCALLBACKTIMER_SIZE
+#include "engine/CVsyncCallbackTimer.h"
 #include "engine/CShaderRenderManager.h"
 struct IDirect3DDevice9;
 #include "engine/IDirect3D9.h"   // IDirect3D9 (GetDeviceCaps slot 14, +0x38); engine/Direct3D9Types.h: D3DCAPS9 (0x130), D3DDEVTYPE
@@ -44,11 +52,6 @@ class CRenderManager : public CRenderManager2D { public:             // vtable 0
     CRenderManager(CDisplayManager* displayManager, const CWideString& fontPath, unsigned long b)
         : CRenderManager2D(displayManager, fontPath, b) {}
     virtual ~CRenderManager();
-};
-struct CDynamicTextureList {                           // 0x14 bytes
-    unsigned char _body[0x14];
-    CDynamicTextureList();                             // 0x009F70E0
-    ~CDynamicTextureList();                            // 0x009F7330
 };
 template <class T> struct CAutoPtr {
     T* m_p;
@@ -130,7 +133,7 @@ class CDisplayManager { public:
     unsigned char _pad25c[4];
     unsigned long RenderFlags;                         // +0x260
     unsigned char _pad264[0x294 - 0x264];
-    CAutoPtr<CDynamicTextureList> PDynamicTextures;    // +0x294
+    CAutoPtr<CVsyncCallbackTimer> VsyncCallbackTimer;  // +0x294
     ECreateDeviceSuccess CreateDevice(const CCreateDeviceParameters& params);   // 0x009BF7E0
     void ResizeWindowToBackBufferSize();               // 0x009BE490
     void InitVirtualPixels();                          // 0x009BE980
@@ -147,7 +150,7 @@ void CDisplayManager::Init(const CDisplayManagerInit& init, bool windowed)
     Flag214 = false;
     Window = init.Window;
     PD3D = Direct3DCreate9(0x20);
-    PDynamicTextures = new CDynamicTextureList;
+    VsyncCallbackTimer = new CVsyncCallbackTimer;
     if (PD3D->GetDeviceCaps(0, D3DDEVTYPE_HAL, &Caps) < 0)
         PD3D->GetDeviceCaps(0, D3DDEVTYPE_REF, &Caps);
     long width = init.Width;
