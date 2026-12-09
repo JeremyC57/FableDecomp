@@ -2172,3 +2172,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF63e run picklock (beh71 nb1: CExpression_PicklockScript family onto a new header)	naming	done	landing batches/2026-12-09_landing_def63_picklock
 2026-12-09	A	DEF63f run givechest (beh71 nb1: CGlobal_GiveHeroItemsFromRewardChestScript family onto a new header)	naming	done	landing batches/2026-12-09_landing_def63_givechest
 2026-12-09	A	NFB21b run sndown (libpk sound-owner rows onto CSoundEventManager.h owned-parts branch; ~CFader respell)	naming	done	landing batches/2026-12-09_landing_nfb21_sndown
+2026-12-09	A	DEF63g run openchest (beh71 nb1: CGlobal_OpenChestScript family onto a new header)	naming	done	landing batches/2026-12-09_landing_def63_openchest
