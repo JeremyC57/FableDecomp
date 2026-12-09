@@ -2367,3 +2367,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF76a runs dm wm (naming queue: NEngineInternal GPDisplayManager and GPEngineWorldMap binders)	naming	done	landing batches/2026-12-09_landing_def76_{dm,wm}
 2026-12-09	A	DEF76b run to1 (naming queue: CPersistTraitsSLONG TransferOut binders, part 1)	naming	done	landing batches/2026-12-09_landing_def76_to1
 2026-12-09	A	NFB34a run d70 (0x00C56D70 binds SAL_EAX30_BufferProperties)	naming	done	landing batches/2026-12-09_landing_nfb34_d70
+2026-12-09	A	NFB34b run q2 (three OpenAL voice callers off the stand-in GetProcAddress binder)	naming	done	landing batches/2026-12-09_landing_nfb34_q2
