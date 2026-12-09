@@ -1,5 +1,4 @@
 // C3DMeshStats::InitialiseFromFileData(const CCharString& name, const C3DMeshFile& file, bool animated, CMovableResourceMemoryPool* pool)
-// Grade: DIFFER(3017v3051) /Gr, 150 hunks (B12A run 10, today's repo headers, empty overlay) -- residue: `this` esi v retail ebp, entry zero esi v ebx, frame 0x16C v 0x170, slot/colouring cascade
 //   -- build a mesh's stats block from its file: name, animated flag and pool stored; from the root chunk's helpers, every helper
 //   point (keyed by the CRC of its name, name collected) and every dummy object -- a dummy named "createmesh <mesh>" becomes a mesh
 //   generator instead -- and every mesh volume (keyed by name CRC, the volume map sorted); the collected names packed, the buffers
@@ -7,7 +6,8 @@
 //   bounding sphere from the XBDS chunk and the bounding box (centre +- diagonal) from the XBDB chunk; returns true
 // Leaf: ?InitialiseFromFileData@C3DMeshStats@@QAE_NABVCCharString@@ABVC3DMeshFile@@_NPAVCMovableResourceMemoryPool@@@Z
 // Flags: /Gr
-// Inline-budget: shared SetCenterDiag expansion; the imported plain-inline ablation is recorded in handback_HDR_README.md.
+// Debt (R3, 2026-11-27 step 3): strong same-TU copies of landed C3DMeshFile::GetRoot 0x00A32620 and C3DMeshStats::PackNames 0x00A2EEF0, both EQ with retail at their own addresses. Measured one at a time (B13B, 2026-12-09): GetRoot in its header form (FABLE_RETAIL_C3DMESHFILE_GETROOT_BODY) regrades DIFFER(3080v3051), PackNames declaration-only DIFFER(3054v3051); AllocateBuffers 0x00A2E760 declaration-only stays RELOCATION_MATCH, so it is declared only. The two copies stay as in retail's TU; the LNK2005 waits for object mode.
+// Pick-any: set<CCharString>::insert_unique copy EQ with owner 0x004AC380 through that row's own opt-ins (CCHARSTRING_LESS_INLINE, CBASICSTRING_LESS_BODY; declaration-only regrades DIFFER(3051v3051)); less<CCharString> 0x0042AAB3 and _Rb_global<bool>::_M_decrement 0x004294E2 EQ through the existing size-pragma scaffolds (NF184 / NF210 opt-ins, the owners' optimize("s"); leaf unchanged without them). Unreferenced NEQ copy bound at HEAD (debt, queued): ??MCCharString@@QBE_NABV0@@Z, the header's inline body (pointer tests + CBasicString <char>::operator< 0x00429950) against landed 0x009E6530, a different comparison under the same name.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A2F740, 3051 bytes, thiscall, `ret 10h`, frame 0x170, no EH frame.
 // Identity (proven): Ego_r.pdb / FableWin.pdb ?InitialiseFromFileData@C3DMeshStats@@QAE_NABVCCharString@@ABVC3DMeshFile@@_NPAVCMovableResourceMemoryPool@@@Z
 //   (0x017C4CFF / 0x031E2E40 PDB entries); its callees are the landed C3DMeshStats::PackNames 0x00A2EEF0 / AllocateBuffers 0x00A2E760.
@@ -28,13 +28,20 @@
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM_WRITESTRING
 #define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
+#define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE   // as owner row 0x004AC380: less<CCharString> expanded in the insert_unique copy
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS   // pick-any: less<CCharString> copy = owner 0x0042AAB3 (NF184 pairing)
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY   // pick-any: _M_decrement copy = owner 0x004294E2 (NF210)
 #define FABLE_RETAIL_CCHARSTRING_GETASCHARARRAY_NULLRETURN   // EVIDENCED (15th agent): the three inline GetCRC loops index [ecx+esi] (counter base) as retail 0x00A2F8A0 / 0x00A2FB90 / 0x00A2FD20; the landed same-shape sibling 0x00AF4900 carries this opt-in; PackNames 0x00A2EEF0 still RELOCATION_MATCHes in the TU
 #define FABLE_RETAIL_CCHARSTRING_STARTSWITH
 #define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
-#define FABLE_RETAIL_CCRC_CALC_BODY
+#define FABLE_RETAIL_CCRC_ORIGINAL_TYPED_LOOP_PASS27
+#define FABLE_RETAIL_CRC32TAB_PASS29   // the CRC table under its Ego_r / FableWin name ?CRC32TAB@@3QBKB (0x0129A168)
 #define FABLE_RETAIL_STLP_COPY
 #define FABLE_RETAIL_CMOVABLERESOURCE
 #define FABLE_RETAIL_CCHUNKEDFILECHUNK
@@ -113,19 +120,6 @@ template<> inline void std::vector<char>::_M_fill_insert(char* position, size_ty
 #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
 #include "engine/CMovableResourceMemoryPool.h"
 
-// Original FableWin member stores Elements and Size; native 00A2E760 expands these two stores.
-template<> inline void CPreAllocVectorMap<unsigned long,C3DHelperPoint>::Initialise(value_type* elements,unsigned long size)
-{
-    Elements = elements;
-    Size = size;
-}
-
-// Original FableWin member stores Elements and Size; native 00A2E760 expands these two stores.
-template<> inline void CPreAllocVectorMap<unsigned long,C3DDummyObject>::Initialise(value_type* elements,unsigned long size)
-{
-    Elements = elements;
-    Size = size;
-}
 
 
 CCountedPointer<const C3DMeshFileRootChunk> C3DMeshFile::GetRoot() const
@@ -133,35 +127,6 @@ CCountedPointer<const C3DMeshFileRootChunk> C3DMeshFile::GetRoot() const
     CCountedPointer<const C3DMeshFileRootChunk> root;
     root.SetStaticCast(CCountedPointer<const CChunkedFileSuperChunk>(GetChunkedFileRoot()));
     return root;
-}
-bool C3DMeshStats::AllocateBuffers(unsigned long helper_points, unsigned long dummy_objects, unsigned long packed_names_size)
-{
-    typedef std::pair<unsigned long, C3DHelperPoint> PointEntry;
-    typedef std::pair<unsigned long, C3DDummyObject> DummyEntry;
-#ifdef _MSC_VER
-    typedef unsigned __int64 Size64;
-#else
-    typedef unsigned long long Size64;
-#endif
-    Size64 total = Size64(dummy_objects) * sizeof(DummyEntry) + Size64(helper_points) * sizeof(PointEntry) + packed_names_size;
-    PackedNames = 0;
-    PackedNamesSize = static_cast<unsigned short>(packed_names_size);
-    if (total > 0xffffffffu)
-        return false;
-    unsigned long dummy_size = dummy_objects * sizeof(DummyEntry);
-    unsigned long point_size = helper_points * sizeof(PointEntry);
-    unsigned long size = point_size + dummy_size + packed_names_size;
-    if (size) {
-        if (!MemoryPool->AllocateResource(&StatsMemoryHandle, this, size, 0))
-            return false;
-        char* base = static_cast<char*>(MemoryPool->GetPointerFromHandle(StatsMemoryHandle));
-        HelperPoints.Initialise(reinterpret_cast<PointEntry*>(base), helper_points);
-        base += point_size;
-        DummyObjects.Initialise(reinterpret_cast<DummyEntry*>(base), dummy_objects);
-        if (PackedNamesSize)
-            PackedNames = reinterpret_cast<char*>(reinterpret_cast<DummyEntry*>(base) + dummy_objects);
-    }
-    return true;
 }
 void C3DMeshStats::PackNames(CArray<char>& packed_names, const std::set<CCharString>& helper_point_names,
                              const std::set<CCharString>& dummy_object_names)

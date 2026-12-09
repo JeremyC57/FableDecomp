@@ -412870,6 +412870,45 @@ $catalog = @(
         TestSource = '00/c6/CSalRenderDisable_Process_00c6e8f0_test.cpp'
         PassPattern = '00c6e8f0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a2f740'
+        Module = 'C3DMeshStats'
+        Source = '00/a2/C3DMeshStats_InitialiseFromFileData_00a2f740.cpp'
+        TestSource = '00/a2/C3DMeshStats_InitialiseFromFileData_00a2f740_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a2f740_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3c3b0'
+        Module = 'C3DAnimationBlendState'
+        Source = '00/a3/C3DAnimationBlendState_SetInterpolate_00a3c3b0.cpp'
+        TestSource = '00/a3/C3DAnimationBlendState_SetInterpolate_00a3c3b0_test.cpp'
+        PassPattern = '00a3c3b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00920200'
+        Module = 'CThingSearchTools'
+        Source = '00/92/CThingSearchTools_GetAllThingsInRoughArea_00920200.cpp'
+        TestSource = '00/92/CThingSearchTools_GetAllThingsInRoughArea_00920200_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT68'
+        PassPattern = '00920200_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007c5110'
+        Module = 'CThingSearchTools'
+        Source = '00/7c/CThingSearchTools_GetAllThingsInRoughArea_007c5110.cpp'
+        TestSource = '00/7c/CThingSearchTools_GetAllThingsInRoughArea_007c5110_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '007c5110_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d886b0'
+        Module = 'NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath'
+        Source = '00/d8/NScriptCQHeroSoulsNostroScriptCGuardNearGraveyardPath_Main_00d886b0.cpp'
+        TestSource = '00/d8/NScriptCQHeroSoulsNostroScriptCGuardNearGraveyardPath_Main_00d886b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT23'
+        PassPattern = '00d886b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

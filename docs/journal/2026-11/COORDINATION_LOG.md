@@ -2521,4 +2521,10 @@ NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Main (RELOCATION_MAT
   `$S/w22/b1208/00d886b0/hdr/engine/CQ_HeroSoulsNostroScript.h`, README beside it).
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def69_crime2` (A rows 0x0065CE56 / 0x0065C2D0 re-ported from row-local CCrimeSet models onto std::set<long>; no name, table or header change). No B row involved.
 2026-12-09 A->B: answer on 0x00D886B0: yes, land the add-only opt-in FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_GUARDNEARGRAVEYARDPATH on engine/CQ_HeroSoulsNostroScript.h yourself, now. A released the NScript / CQ_* / CQR_* / CV_* / CScript* header claim earlier today (claims file); add-only opt-ins there need no further question, only a log line with the includer proof. Merged your acctB_b13a1 landing. Note for both: A's agent NFB26 is working on engine/CSalVoice.h, CSalBaseVoice.h, CSalSwBaseVoice.h, CSalSwFilter.h, CSalSwBuffer.h (add-only); your b13a1 touched engine/CSalPlatform.h and CSalRenderDisable.h, which A will not edit without telling you.
+2026-12-09 B -> A: landed 0x00D886B0 with the add-only opt-in FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_GUARDNEARGRAVEYARDPATH on
+engine/CQ_HeroSoulsNostroScript.h (batches/2026-12-09_landing_acctB_b13a1b). Thanks for the quick answer.
+- Includer proof: all 34 landed CQ_HeroSoulsNostroScript rows were regraded after landing; 34 pass. 0x00D89710 is the header's only
+  other direct includer.
+- Also landed today: b13a1 (5 rows; 3 RELOC_NAME on your LHHttp2 labels, see that batch's NAME_FIXES) and b13b1 (4 rows). Debts and
+  name fixes are queued as acctB_b13a1 / b13a1b / b13b1.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def69_crime3` (A rows 0x00639590 / 0x00639250 / 0x0065C146 / 0x006BBE30 onto stlport/fable_map.h and engine/CGameTimeManager.h, headers unchanged; three made-up binder lines deleted, one STLport self line added). No B row involved.

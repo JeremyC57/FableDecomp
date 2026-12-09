@@ -42214,4 +42214,13 @@ _$E5	0122ae50	01224c00
 ?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	008405f0	008411d0
 ?MixFadeIn@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	00c6e790	00c6e8f0
 ?MixFadeOut@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	00c6e820	00c6e8f0
+??$__copy@PAU?$pair@KVC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a311b0	00a2f740
+??$__copy@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a31150	00a2f740
+??$sort@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a351b0	00a2f740
+??$sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a35150	00a2f740
+?PackNames@C3DMeshStats@@AAEXAAV?$CArray@D@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@1@Z	00a2eef0	00a2f740
+?_M_insert_overflow@?$vector@U?$pair@KVC3DDummyObject@@@std@@V?$allocator@U?$pair@KVC3DDummyObject@@@std@@@2@@std@@IAEXPAU?$pair@KVC3DDummyObject@@@2@ABU32@ABU__false_type@2@I_N@Z	00a33e80	00a2f740
+?_M_insert_overflow@?$vector@U?$pair@KVC3DHelperPoint@@@std@@V?$allocator@U?$pair@KVC3DHelperPoint@@@std@@@2@@std@@IAEXPAU?$pair@KVC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z	00a33d90	00a2f740
+?push_back@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEXABVC3DGeneratorObject@@@Z	00a345d0	00a2f740
+??$__find@PBQBVCThingObject@@PBV1@@std@@YIPBQBVCThingObject@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z	0091f680	00920200
 ?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z	00639590	0065c146
