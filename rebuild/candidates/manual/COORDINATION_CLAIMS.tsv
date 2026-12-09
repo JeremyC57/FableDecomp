@@ -2180,3 +2180,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF63j run hover2 (beh71: CModeHoverBase OnDeactivate / AnimUpdate onto the shared header; UPDATEHOVERANIM opt-in)	naming	done	landing batches/2026-12-09_landing_def63_hover2
 2026-12-09	A	DEF63 naming (rest of PRIORITY beh71, then PRIORITY nfb21; brief BRIEF_DEF63.md)	naming	released	agent DEF63 finished: 10 runs / 60 rows landed; held + rest in pending/2026-12-09_def63_held
 2026-12-09	A	DEF64 naming (PRIORITY nfb21, then the rest of PRIORITY beh71; brief BRIEF_DEF64.md)	naming	claimed	agent DEF64 in wt_T1B2
+2026-12-09	A	NFB21e run stat (SalSw step 03 sub-run 1: the SDK static definitions m_FormatBuffer / m_ProcessBuffer and their initializer / atexit names)	naming	done	landing batches/2026-12-09_landing_nfb21_stat
