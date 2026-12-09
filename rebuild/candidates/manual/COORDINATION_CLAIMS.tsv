@@ -2308,3 +2308,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF71 naming (agent in wt_T1B2: DEF70 leftovers, B queued name fixes, then the next queue lines; brief BRIEF_DEF71.md)	naming	claimed	agent DEF71 in wt_T1B2
 2026-12-09	A	DEF71a run nymph (CTCNymph PickNewTargetPos parameter port, closes the GetValidPositions stand-in line)	naming	done	landing batches/2026-12-09_landing_def71_nymph
 2026-12-09	A	DEF71b run ctex (three CCountedPointer CTexture stand-in selves respelt onto the shared header)	naming	done	landing batches/2026-12-09_landing_def71_ctex
+2026-12-09	A	DEF71c run sbdir (scoreboard image cache dir callee respell in two rows, shared header opt-in)	naming	done	landing batches/2026-12-09_landing_def71_sbdir
