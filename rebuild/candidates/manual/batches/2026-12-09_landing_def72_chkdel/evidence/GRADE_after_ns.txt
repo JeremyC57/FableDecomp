@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00566150   RELOCATION_MATCH PASS   DeleteObject_00566150
+009c1e70   RELOCATION_MATCH PASS   DeleteObject_CPairedNodeLists_009c1e70
+
+WINS: 2
+  00566150 RELOCATION_MATCH _global::??$checked_delete@VLHHttp2@LHNetworkLib@@@boost@@YIXPAVLHHttp2@LHNetworkLib@@@Z
+  009c1e70 RELOCATION_MATCH _global::??$checked_delete@VCVsyncCallbackTimer@@@boost@@YIXPAVCVsyncCallbackTimer@@@Z
+EXIT 0

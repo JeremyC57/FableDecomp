@@ -1,0 +1,5 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00566150	8	DISP32	??1LHHttp2@LHNetworkLib@@QAE@XZ	008410d0	other_witness	self	func	agree_pdb	??1LHHttp2@LHNetworkLib@@QAE@XZ	leaf	-
+00566150	14	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+009c1e70	8	DISP32	??1CVsyncCallbackTimer@@QAE@XZ	009f7330	other_witness	self	func	split_fixable	??1CVsyncCallbackTimer@@QAE@XZ	leaf	-
+009c1e70	14	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-

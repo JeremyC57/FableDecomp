@@ -1,0 +1,5 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+00566150 new:       1 NOADDR  head: 
+  GAINED 00566150 ??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z
+009c1e70 new:       1 NOADDR  head: 
+  GAINED 009c1e70 ??_GCVsyncCallbackTimer@@QAEPAXI@Z

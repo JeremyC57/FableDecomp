@@ -1,0 +1,3 @@
+00566150 OK
+009c1e70 OK
+passchk: 0 bad

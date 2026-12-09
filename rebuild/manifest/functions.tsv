@@ -10188,7 +10188,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00565d90	Dtor_CountedPtrAt0x8_00565d90	_global	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_00565d90.cpp
 00565f90	sub_00565f90	_global	unknown	undefined	0		0			discovered	gapscan							
 00566110	FreeTree_CTreeOwner_00566110	_unattributed	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
-00566150	DeleteObject_00566150	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\CTCMapwho_OnDie_00566150.cpp
+00566150	checked_delete<LHNetworkLib::LHHttp2>	boost	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\CTCMapwho_OnDie_00566150.cpp
 00566180	_Construct	std	__fastcall	void	3	allocator<CTCHeroOnlineScoreboard::CClanInfo> *,CClanInfo *,CClanInfo *	1	yes	accepted									
 005661c0	_Construct	std	__fastcall	void	3	allocator<CTCHeroOnlineScoreboard::CClanMember> *,CClanMember *,CClanMember *	1	yes	accepted									
 00566210	operator--	std::_Rb_tree_iterator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float>, std::_Nonconst_traits<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float>>>	unknown	undefined	0		0	yes	accepted									
@@ -34288,7 +34288,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009c1d90	StdList_Clear_009c1d90	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CGuiControlTreePane_SortTreeRecursively_009c1d90.cpp
 009c1dc0	_M_erase	std::_Rb_tree<CDisplayModeDesc, CDisplayModeDesc, std::_Identity<CDisplayModeDesc>, std::less<CDisplayModeDesc>, std::allocator<CDisplayModeDesc>>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
 009c1e00	_M_erase	std::_Rb_tree<ESurfaceMultisampleType, ESurfaceMultisampleType, std::_Identity<ESurfaceMultisampleType>, std::less<ESurfaceMultisampleType>, std::allocator<ESurfaceMultisampleType>>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
-009c1e70	DeleteObject_CPairedNodeLists_009c1e70	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CTCMapwho_OnDie_009c1e70.cpp
+009c1e70	checked_delete<CVsyncCallbackTimer>	boost	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CTCMapwho_OnDie_009c1e70.cpp
 009c1f70	operator--	std::_Rb_tree_iterator<CDisplayModeDesc, std::_Nonconst_traits<CDisplayModeDesc> >	unknown	undefined	0		0	yes	accepted									
 009c1fe0	operator--	std::_Rb_tree_iterator<ESurfaceMultisampleType, std::_Nonconst_traits<ESurfaceMultisampleType>>	unknown	undefined	0		0	yes	accepted									
 009c20c0	`scalar deleting destructor'	CBufferAndString_009c20c0	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted									

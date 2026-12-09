@@ -1,0 +1,3 @@
+address	CompilerFlags	Compiler	Module	note
+00566150			boost	the self is now boost::checked_delete<LHNetworkLib::LHHttp2>; Module boost as the landed 0x00668ED0
+009c1e70			boost	the self is now boost::checked_delete<CVsyncCallbackTimer>; Module boost as the landed 0x00668ED0

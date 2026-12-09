@@ -1,0 +1,11 @@
+{'table_lines': 0}
+rows by grade: {'RELOCATION_MATCH': 2}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'self', 'func')	4
+R499-2 other-spelling pairs by (table, target status):
+rows with >= 1 missing pair: 0 of 2
+add lines: 0 in 0 files
+slots (HP26): vftables by resolution {}
+slots (HP26): {}
+PAIRS.tsv
+summary.txt

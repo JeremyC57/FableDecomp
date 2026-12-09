@@ -1,0 +1,6 @@
+# land_check post pk checks simulated on run chkdel's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00566150 leaf-line OK
+00566150 note gained NOADDR reach n ??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z
+009c1e70 leaf-line OK
+009c1e70 note gained NOADDR reach n ??_GCVsyncCallbackTimer@@QAEPAXI@Z
+holds: 0

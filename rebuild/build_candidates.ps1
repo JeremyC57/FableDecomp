@@ -93408,7 +93408,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00566150'
-        Module = '_global'
+        Module = 'boost'
         Source = '00/56/CTCMapwho_OnDie_00566150.cpp'
         TestSource = '00/56/CTCMapwho_OnDie_00566150_test.cpp'
         PassPattern = 'PASS_00566150'
@@ -93422,7 +93422,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009c1e70'
-        Module = '_global'
+        Module = 'boost'
         Source = '00/9c/CTCMapwho_OnDie_009c1e70.cpp'
         TestSource = '00/9c/CTCMapwho_OnDie_009c1e70_test.cpp'
         PassPattern = 'PASS_009c1e70'

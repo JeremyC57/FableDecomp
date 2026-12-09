@@ -3314,7 +3314,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3802	c703	004c7590	?SetGraphicAppearanceChanged@CThing@@QAEXK@Z	open	?SetAsRenderedThisFrame@CThing@@QAEXK@Z
 3803	c704	006b1550	??1CAtmosProcess@@QAE@XZ	closed	
 3804	c704	004a8380	??_GCAtmosProcess@@QAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-3805	c704	004a9b50	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z	open	?Destroy_004a9b50@@YIXPAX@Z || OnDie
+3805	c704	004a9b50	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z	closed	
 3806	c704	00692930	?GetPlayer@CCreatureActionBase@@IAEAAVCPlayer@@XZ	closed	
 3807	c704	006345c0	?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z	closed	
 3808	c704	00694020	?FrameUpdate@CCreatureActionBase@@MAEXXZ	closed	
@@ -6164,7 +6164,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8158	land1011by	004ddf0c	?TransferBinaryIn@?$CPersistTraits@W4EHeroTrainingStatus@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHeroTrainingStatus@@@Z	partial	?TransferBinaryIn_004ddf0c@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z
 8159	land1011by	00580371	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	open	Transfer || _PersistHelper_580371@12
 8160	land1011bz	00403d20	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z	partial	??0CCountedProgressDisplayPointer@@QAE@PAUCProgressDisplay@@@Z || ??0ProgressPointer@@QAE@PAVCAProgressDisplay@@@Z
-8161	land1011bz	00413590	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	partial	?Reset@CCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z || ?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z || ?Reset@CParticleMorphManagerPointer@@QAEXPAUCParticleMorphManager@@@Z
+8161	land1011bz	00413590	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	partial	?Reset@CCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z || ?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z
 8162	land1011bz	0041915a	?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ	partial	?Release@CCountedPointer41915a@@QAEXXZ
 8163	land1011bz	0042a2ca	??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCText@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	closed	
 8164	land1011bz	00433cc0	?ReleaseData@?$CCountedPointer@VCStartupDefinitionManager@@@@QAEXXZ	closed	
@@ -9811,7 +9811,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12176	land1120nf184	00429bf9	??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ	closed	
 12177	land1120nf184	0065d5a0	?ReleaseData@?$CCountedPointer@VCVillageTaskHorn@@@@QAEXXZ	open	??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ
 12178	land1120nf184	0065f92a	??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ	no_binding	
-12183	land1120nf184	009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	open	?RemoveMorph@CParticleMorphManager@@QAEXVCCharString@@@Z || RemoveSection
+12183	land1120nf184	009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	open	?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z || RemoveSection
 12185	b1120p25_00714370	00800500	?HasRoute@CTCPreCalculatedNavigationRoute@@QBE_NXZ	partial	?HasRoute@CTCPreCalculatedNavigationRoute@@QAE_NXZ || ?HasRoute@CTCPreCalculatedNavigationRoute@@QBEJXZ
 12186	land1120nf185	006e5800	?AddPersonToConversation@CScriptConversationManager@@QAEXJAAVCThing@@@Z	open	?AddPersonToConversation@CScriptConversationManager || ?AddPersonToConversation@CScriptConversationManager_Retail@@QAEXJPAUCThing_Retail@@@Z
 12187	land1120nf185	006e5950	?AddLineToConversation@CScriptConversationManager@@QAEXJABVCThing@@PBV2@ABVCCharString@@_N@Z	closed	
@@ -9827,7 +9827,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12205	land1120nf188	005cc1e8	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@ABV1@@Z	closed	
 12206	land1120nf188	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	partial	??_ECWaterPatchMesh@@UAEPAXI@Z
 12208	land1120nf188	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	partial	??_ECWaterPatchMesh@@UAEPAXI@Z
-12211	land1120nf189	009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	open	?RemoveMorph@CParticleMorphManager@@QAEXVCCharString@@@Z || RemoveSection
+12211	land1120nf189	009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	open	?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z || RemoveSection
 12212	land1120nf189	00a98be0	?RegisterRootSubChunkType@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@@Z	closed	
 12213	land1120nf189	00a98c80	?RegisterObjectSubChunkType@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@@Z	closed	
 12214	land1120nf189	00a98d20	?RegisterHelpersSubChunkType@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@@Z	closed	
@@ -9871,7 +9871,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12286	land1120nf201	0043f450	??0CEnginePrimitiveHandle@@QAE@ABV0@@Z	closed	
 12288	land1120nf200	007c93b0	?FrameUpdate@CTCFireballSpell@@UAEXXZ	closed	
 12292	land1120nf204	006e9310	?IsAttackerOn@CCombatManager@@QBE_NABVCThingCreatureBase@@0@Z	closed	
-12293	land1120nf202	009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	open	?RemoveMorph@CParticleMorphManager@@QAEXVCCharString@@@Z || RemoveSection
+12293	land1120nf202	009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	open	?RemoveSection@CCodeSectionManager@@QAEXVCCharString@@@Z || RemoveSection
 12294	land1120nf202	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	partial	??_ECWaterPatchMesh@@UAEPAXI@Z
 12295	land1120nf202	00def730	??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z	open	?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 12296	land1120nf202	00ee1be0	??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z	open	?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z

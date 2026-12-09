@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00566150   WARN RELOC_NAME: ?Cleanup_008410d0@T@@QAEXXZ -> 008410d0 labelled 'LHNetworkLib::LHHttp2::~LHHttp2'
+00566150   RELOCATION_MATCH PASS   DeleteObject_00566150
+009c1e70   WARN RELOC_NAME: ?Cleanup_009f7330@T@@QAEXXZ -> 009f7330 labelled 'CVsyncCallbackTimer::~CVsyncCallbackTimer'
+009c1e70   RELOCATION_MATCH PASS   DeleteObject_CPairedNodeLists_009c1e70
+
+WINS: 2
+  00566150 RELOCATION_MATCH _global::OnDie
+  009c1e70 RELOCATION_MATCH _global::OnDie
+EXIT 0

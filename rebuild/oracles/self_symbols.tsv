@@ -5065,7 +5065,7 @@ address	symbol	status	leaf_given
 00565d50	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Increment
 00565f90	?Init@T@@QAEPAU1@HH@Z	MATCH	sub_00565f90
 00566110	?FreeTree_CTreeOwner_00566110@CTreeOwner_00566110@@QAEXPAUSNode@@@Z	RELOCATION_MATCH	FreeTree_CTreeOwner_00566110
-00566150	@OnDie@4	RELOCATION_MATCH	OnDie
+00566150	??$checked_delete@VLHHttp2@LHNetworkLib@@@boost@@YIXPAVLHHttp2@LHNetworkLib@@@Z	RELOCATION_MATCH	??$checked_delete@VLHHttp2@LHNetworkLib@@@boost@@YIXPAVLHHttp2@LHNetworkLib@@@Z
 005662b0	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 005663c0	?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 005663f0	?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
@@ -17820,7 +17820,7 @@ address	symbol	status	leaf_given
 009c1220	?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ	MATCH	sub_009c1220
 009c1860	??R?$less@VCDisplayModeDesc@@@std@@QBE_NABVCDisplayModeDesc@@0@Z	MATCH	??R?$less@VCDisplayModeDesc@@@std@@
 009c1ae0	??_GCVertexShader@@UAEPAXI@Z	RELOCATION_MATCH	??_GCVertexShader
-009c1e70	@OnDie@4	RELOCATION_MATCH	OnDie
+009c1e70	??$checked_delete@VCVsyncCallbackTimer@@@boost@@YIXPAVCVsyncCallbackTimer@@@Z	RELOCATION_MATCH	??$checked_delete@VCVsyncCallbackTimer@@@boost@@YIXPAVCVsyncCallbackTimer@@@Z
 009c20c0	??_GCBufferAndString_009c20c0@@QAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 009c2200	?ListSentinel_Ctor_szc_009c2200@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListSentinel_Ctor_szc_009c2200
 009c2270	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill

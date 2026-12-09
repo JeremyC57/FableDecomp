@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00566150   LEAF_MISMATCH(@OnDie@4) PASS   DeleteObject_00566150
+009c1e70   LEAF_MISMATCH(@OnDie@4) PASS   DeleteObject_CPairedNodeLists_009c1e70
+
+WINS: 0
+EXIT 0
