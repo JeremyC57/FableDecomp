@@ -88,7 +88,7 @@ Not B-blocking. B's EAXSet / EAXGet (0x00C71E10 / 0x00C71E90) do not wait on the
 
 ### R-NFB19-1 (coordinator, 2026-12-09): accepted, as R-NFB18-1
 - 0x00C44270 takes the SDK `?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z` as a best-evidence name: structure, size class and caller set
-  (0x00C35A10 _CODA_SourceQueueBuffer, 0x00C44320 Advance) are the SDK pair's; the one difference is the ref-count release, which the native
+  (Advance 0x00C44320; the second retail caller at 0x00C35A6C lies in the unlanded 0x00C35A60, not in 0x00C35A10 as first stated) are the SDK pair's; the one difference is the ref-count release, which the native
   fork does through the buffer-level helper 0x00C3C5F0 instead of the inline CCodaRefCounter::DecRefCount. Descriptive line, basis
   `one-source:gamecoda-sdk (native fork; ref-count release through 0x00C3C5F0)`.
 - 0x00C3C5F0 keeps its landed self unless a source names it; no SDK spelling is invented for a helper the SDK does not have.

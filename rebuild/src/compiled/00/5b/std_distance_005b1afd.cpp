@@ -8,9 +8,12 @@
 // `Distance_005b1afd(const SIterator&, const SIterator&)`; now an explicit instantiation over stlport/fable_containers.h
 // (FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE) and stlport/fable_map.h; the visible inline _M_increment stays a call in this size TU and
 // lets VC7.1 keep last's node in esi across it (a declaration-only _M_increment re-reads it: 33 v 35 bytes).
-#pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
 #include "stlport/fable_map.h"
+// Size pragma below the include (agentDEF62 2026-12-09, run iterp2, F61-3 / GOTCHAS 624; as landing_def61_iterp): above it, the header's
+//   inline _Rb_tree_base_iterator::operator!= is emitted as an 18-byte /Os pick-any copy that reads NEQ at its /O2 owner 0x0041C830;
+//   below it, that copy is EQ (22 bytes) and the row stays byte-exact.
+#pragma optimize("s", on)
 namespace NUISystem { class CComponent; }
 namespace std {
 typedef _Rb_tree_iterator<pair<NUISystem::CComponent* const, pair<long, long> >, _Nonconst_traits<pair<NUISystem::CComponent* const, pair<long, long> > > > _TradeCountIterator;
