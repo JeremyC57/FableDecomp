@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0091d930   RELOCATION_MATCH PASS   IsInRangeOfHiddenPosition
+
+WINS: 1
+  0091d930 RELOCATION_MATCH CAIStateGroup_EnemyCreatureBase::?IsInRangeOfHiddenPosition@CAIStateGroup_EnemyCreatureBase@@IBE_NAAVC3DVector@@_N@Z
+EXIT 0

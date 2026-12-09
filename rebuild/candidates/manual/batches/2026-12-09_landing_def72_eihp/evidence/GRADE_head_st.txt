@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0091d930   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0091d930   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0091d930   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0091d930   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+0091d930   HEADER_POLICY    -      IsInRangeOfHiddenPosition
+
+WINS: 0
+EXIT 0

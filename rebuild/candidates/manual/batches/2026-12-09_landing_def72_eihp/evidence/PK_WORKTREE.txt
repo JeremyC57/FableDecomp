@@ -1,0 +1,5 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+0091d930 new:       1 EQ      22 NOADDR  head:       1 EQ      21 NOADDR 
+  GAINED 0091d930 ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+  GAINED 0091d930 ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+  GAINED 0091d930 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ

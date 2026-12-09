@@ -102,6 +102,11 @@ protected:
     virtual float GetCombatMinDistance() const;                           // slot 19 0x008FE0FB ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
     virtual bool IsCombatStateGroup() const = 0;                          // slot 20 0x00BFEA08 pure (FableWin LF_ONEMETHOD; override ?IsCombatStateGroup@CAIStateGroup_CreatureAdvanceInCover@@MBE_NXZ)
     virtual bool IsRequireDirectAwarenessOfThing() const;                 // slot 21 0x008FE102 ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_ISINRANGEOFHIDDENPOSITION
+    // Opt-in (agent DEF72, 2026-12-09, row 0x0091D930): declaration only, no layout change, non-virtual (no slot). Ego_r.pdb + FableWin.pdb
+    // ?IsInRangeOfHiddenPosition@CAIStateGroup_EnemyCreatureBase@@IBE_NAAVC3DVector@@_N@Z (protected const), out of line in retail at 0x0091D930.
+    bool IsInRangeOfHiddenPosition(class C3DVector&, bool) const;         // 0x0091D930
+#endif
 public:
 #ifdef FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING
     // HP37 header-lane opt-in (drafted by HP36) (F567-1, RN567-1; rows 0x00979260 / 0x0097AAE0 ProcessCoverThingList, which read the target through it):

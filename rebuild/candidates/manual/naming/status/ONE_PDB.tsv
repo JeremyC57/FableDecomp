@@ -1562,6 +1562,7 @@ address	set	witnessed_by_other_row	symbol
 0055de30	fablewin	n	?HasGlobalUpdate@CTCPhotojournalCapture@@UAE_NXZ
 00564b20	fablewin	y	??0?$pair@MVCWideString@@@std@@QAE@ABU01@@Z
 00564d50	fablewin	n	?copy@?$char_traits@D@std@@SAPADPADPBDI@Z
+00566150	fablewin	n	??$checked_delete@VLHHttp2@LHNetworkLib@@@boost@@YIXPAVLHHttp2@LHNetworkLib@@@Z
 00566360	fablewin	n	?TransferOut@?$CPersistContext_TransferableVector@H@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
 005663b0	fablewin	y	?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ
 00567eb0	fablewin	n	??0?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@MU?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@std@@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@4@@std@@QAE@XZ
@@ -4263,6 +4264,7 @@ address	set	witnessed_by_other_row	symbol
 009bde90	fablewin	n	??1CSubTitle@@QAE@XZ
 009bdfa0	fablewin	n	??1CSubTitle@@QAE@XZ
 009c1860	fablewin	y	??R?$less@VCDisplayModeDesc@@@std@@QBE_NABVCDisplayModeDesc@@0@Z
+009c1e70	fablewin	n	??$checked_delete@VCVsyncCallbackTimer@@@boost@@YIXPAVCVsyncCallbackTimer@@@Z
 009c2780	fablewin	y	?reserve@?$vector@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAEXI@Z
 009c2900	fablewin	y	?reserve@?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAEXI@Z
 009c2b00	fablewin	n	??0?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ

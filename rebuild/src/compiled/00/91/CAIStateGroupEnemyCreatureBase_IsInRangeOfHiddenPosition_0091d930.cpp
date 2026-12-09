@@ -5,8 +5,11 @@
 //   protected const with a C3DVector& (IBE_NAAVC3DVector@@_N@Z). PeekWorldMap is the PDBs' protected `const CWorldMap& ... const`
 //   (was a made-up `CWorldMap* PeekWorldMap()`); GetValidPositions is NCreatureHiding::GetValidPositions over std::vector<C3DVector> (the
 //   spelling 0x008BC1A0 binds; was a free function over a CPositionVector stand-in); slot 18 is GetCombatProximity() const (engine/
-//   CAIStateGroup_EnemyCreatureBase.h, both PDBs). Bytes unchanged. The class models stay row-local (no IsInRangeOfHiddenPosition
-//   declaration in the shared header yet: debt).
+//   CAIStateGroup_EnemyCreatureBase.h, both PDBs). Bytes unchanged.
+// Header port (agent DEF72, 2026-12-09, run eihp): the row-local CAIBrain / CAIStateGroupBase / CAIStateGroup_EnemyCreatureBase / CThingCreatureBase
+//   models and the row-local NCreatureHiding declaration are gone; the row is on engine/CAIStateGroup_EnemyCreatureBase.h (VIRTUAL_MODEL branch,
+//   typed PTargetThing; new declaration-only opt-in FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_ISINRANGEOFHIDDENPOSITION), engine/CAIStateGroupBase.h
+//   (PeekWorldMap, PeekThingSearchTools, the inline GetCreature), engine/CAIBrain.h and engine/NCreatureHiding.h. Self and bytes unchanged.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0091D930, 544 bytes (ret 8).
 // Callees: CAIStateGroupBase::PeekWorldMap 0x008FCFF0 / PeekThingSearchTools 0x008FD000, the state group's virtual slot 18
@@ -15,54 +18,50 @@
 // Layout: CAIStateGroupBase (engine header, 0x14); CAIStateGroup_EnemyCreatureBase::PTargetThing +0x14 (Ego_r.pdb).
 // Shape: C3DVector has a user copy ctor so the candidate and the target position are frame copies; the furthest
 // position is kept in registers (its uninitialised home loaded first); the empty test shares the final exit.
-#include <stdlib.h>
-#include "engine/C3DVector.h"
-#include "stlport/fable_containers.h"
-class CWorldMap;
-class CThingSearchTools;
-class CTCShapeManager;
-namespace NCreatureHiding {
-void __fastcall GetValidPositions(std::vector<C3DVector>& positions, const CWorldMap& map, const CThingSearchTools& search,
-                                  const C3DVector& pos, float radius, bool flag, const CTCShapeManager* shapes);   // 0x0074A5D0
-}
-#include "engine/CThing.h"
-class CThingCreatureBase : public CThing { public: };
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING
+#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_ISINRANGEOFHIDDENPOSITION
+#include <stdlib.h>
+#include "rebuild_abi.h"
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
 #include "engine/CIntelligentPointer.h"
-
-class CAIBrain { public:
-    unsigned char _pad00[0x18];
-    CThingCreatureBase* Creature;               // +0x18
-};
-class CAIStateGroupBase { public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44();
-    virtual float GetCombatProximity() const;   // slot 18 (+0x48) ?GetCombatProximity@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad08[0x0c];
-    CThingCreatureBase* GetCreature() const { return PBrain->Creature; }
-protected:
-    const CWorldMap& PeekWorldMap() const;      // 0x008FCFF0 (both PDBs ?PeekWorldMap@CAIStateGroupBase@@IBEABVCWorldMap@@XZ, protected)
-    const CThingSearchTools& PeekThingSearchTools() const;   // 0x008FD000 (Ego_r.pdb ?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ, protected)  // 0x008FD000
-public:
-};
-struct CAIStateGroup_EnemyCreatureBase : CAIStateGroupBase {
-    CIntelligentPointer<CThing> PTargetThing;       // +0x14
-protected:
-    bool IsInRangeOfHiddenPosition(C3DVector& out, bool sameSideOfTarget) const;
-};
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_EnemyCreatureBase.h"
+#include "engine/NCreatureHiding.h"
 
 bool CAIStateGroup_EnemyCreatureBase::IsInRangeOfHiddenPosition(C3DVector& out, bool sameSideOfTarget) const
 {
     std::vector<C3DVector> positions;
-    NCreatureHiding::GetValidPositions(positions, PeekWorldMap(), PeekThingSearchTools(), GetCreature()->GetPos(), GetCombatProximity(),
+    NCreatureHiding::GetValidPositions(positions, PeekWorldMap(), PeekThingSearchTools(), GetCreature().GetPos(), GetCombatProximity(),
                       true, 0);
     bool found = false;
     if (!positions.empty()) {
-        C3DVector myPos = GetCreature()->GetPos();
+        C3DVector myPos = GetCreature().GetPos();
         float bestDistanceSquared = 0.0f;
         C3DVector bestPos;
         for (std::vector<C3DVector>::iterator it = positions.begin(); it != positions.end(); ++it) {

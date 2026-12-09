@@ -1,0 +1,10 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0091d930	44	DISP32	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	other_witness	self	func	agree_pdb	?GetPos@CThing@@QBEABVC3DVector@@XZ	leaf	-
+0091d930	52	DISP32	?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ	008fd000	other_witness	self	func	agree_pdb	?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ	leaf	-
+0091d930	60	DISP32	?PeekWorldMap@CAIStateGroupBase@@IBEABVCWorldMap@@XZ	008fcff0	other_witness	self	func	agree_pdb	?PeekWorldMap@CAIStateGroupBase@@IBEABVCWorldMap@@XZ	leaf	-
+0091d930	71	DISP32	?GetValidPositions@NCreatureHiding@@YIXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVCWorldMap@@ABVCThingSearchTools@@ABVC3DVector@@M_NPBVCTCShapeManager@@@Z	0074a5d0	other_witness	self	func	agree_pdb	?GetValidPositions@NCreatureHiding@@YIXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVCWorldMap@@ABVCTh	leaf	-
+0091d930	100	DISP32	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	other_witness	self	func	agree_pdb	?GetPos@CThing@@QBEABVC3DVector@@XZ	leaf	-
+0091d930	291	DISP32	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	other_witness	self	func	split_fixable	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	leaf	-
+0091d930	298	DISP32	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	other_witness	self	func	agree_pdb	?GetPos@CThing@@QBEABVC3DVector@@XZ	leaf	-
+0091d930	493	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+0091d930	520	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
