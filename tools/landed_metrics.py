@@ -34,7 +34,10 @@ Counts:
   baked_address           genuine-class rows (not baked_string) whose code types in a retail vftable / data / IAT address
                           (crawl/purity.py baked_data_addresses, keyed on rebuild/oracles/data_vas.tsv): a separate grade,
                           excluded from every genuine figure the same way (advisor decision, owner delegated, 2026-11-25)
-  landed_genuine_known / landed_genuine_original
+  interior_of_parent      manifest rows that are not function starts (jump targets, fallthrough points, catch / SEH blocks)
+                          inside a landed parent (rebuild/manifest/interior_rows.tsv; owner ruling 2026-12-09): counted as
+                          landed through the parent, and as genuine while the parent counts as genuine; 0 bytes of their own
+  landed_genuine_known / landed_genuine_original   genuine catalog rows plus the interior rows of genuine parents
   matched_bytes / matched_bytes_genuine   retail bytes covered by landed rows (catalog row lengths)
   unlanded_bytes_estimate  known functions not landed, each sized as the gap to the next known function start, capped at 64 KB (unlanded_gap_cap; unlanded_gaps_capped counts the caps)
                           (includes alignment padding and any data between functions, so it is an upper bound)
@@ -153,20 +156,43 @@ def compute_sets() -> dict:
     # grade `baked_address` (advisor decision, owner delegated, 2026-11-25): typed-in vftable / data / IAT addresses, the same
     # treatment (crawl/purity.py baked_data_addresses); a row with both counts as baked_string.
     genuine = {a for a, k in kinds.items() if purity.is_genuine_kind(k)} - baked_string - baked_address
-    return dict(catalog=catalog, sources=sources, known=known, original=original, starts=starts, kinds=kinds, library_source=library_source, vendor_library=vendor_library, vendor_source=vendor_source, baked_string=baked_string, baked_address=baked_address, missing=missing, genuine=genuine)
+    interior, interior_genuine = load_interior(catalog, genuine)
+    return dict(catalog=catalog, sources=sources, known=known, original=original, starts=starts, kinds=kinds, library_source=library_source, vendor_library=vendor_library, vendor_source=vendor_source, baked_string=baked_string, baked_address=baked_address, missing=missing, genuine=genuine, interior=interior, interior_genuine=interior_genuine)
+
+
+def load_interior(catalog, genuine, path=REBUILD / "manifest" / "interior_rows.tsv"):
+    """Grade interior_of_parent (owner ruling 2026-12-09): {row: parent} for the rows of interior_rows.tsv that lie strictly
+    inside a landed parent's extent (catalog length) and are not catalog rows themselves; the subset whose parent is genuine."""
+    interior = {}
+    if not path.exists():
+        return interior, set()
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader((ln for ln in f if not ln.startswith("#")), delimiter="\t"):
+            a, par = addr(r["address"]), addr(r["parent"])
+            if a in catalog or par not in catalog:
+                continue
+            if int(par, 16) < int(a, 16) < int(par, 16) + catalog[par]:
+                interior[a] = par
+    return interior, {a for a, par in interior.items() if par in genuine}
 
 
 def main() -> int:
     s = compute_sets()
     catalog, sources, known, original, starts, kinds, library_source, vendor_library, vendor_source, baked_string, baked_address, missing, genuine = (s[k] for k in ("catalog", "sources", "known", "original", "starts", "kinds", "library_source", "vendor_library", "vendor_source", "baked_string", "baked_address", "missing", "genuine"))
+    interior, interior_genuine = s["interior"], s["interior_genuine"]
+    landed = catalog.keys() | interior.keys()
+    covered = genuine | interior_genuine
     out = {
         "catalog_rows": len(catalog),
         "known_functions": len(known),
         "original_functions": len(original),
-        "landed_known": len(catalog.keys() & known),
-        "landed_original": len(catalog.keys() & original),
-        "landed_genuine_known": len(genuine & known),
-        "landed_genuine_original": len(genuine & original),
+        "landed_known": len(landed & known),
+        "landed_original": len(landed & original),
+        "landed_genuine_known": len(covered & known),
+        "landed_genuine_original": len(covered & original),
+        "interior_of_parent": len(interior),
+        "interior_of_parent_known": len(interior.keys() & known),
+        "interior_of_parent_original": len(interior.keys() & original),
         "genuine": sum(1 for k in kinds.values() if k == "genuine"),
         "retail_asm": sum(1 for k in kinds.values() if k == "retail_asm"),
         "toolchain_library": sum(1 for k in kinds.values() if k == "toolchain_library"),
@@ -197,7 +223,7 @@ def main() -> int:
     capped = 0
     for i, va in enumerate(starts):
         a = f"{va:08x}"
-        if a in catalog:
+        if a in catalog or a in interior:
             continue
         nxt = starts[i + 1] if i + 1 < len(starts) else text_end
         gap = max(0, min(nxt, text_end) - va)
@@ -219,7 +245,10 @@ def main() -> int:
             by_grade += 1
         d = split[b]
         d["known"] += 1
-        if a in catalog:
+        if a in interior:
+            d["landed"] += 1
+            d["landed_genuine"] += a in interior_genuine
+        elif a in catalog:
             d["landed"] += 1
             if a in genuine:
                 d["landed_genuine"] += 1

@@ -28,7 +28,9 @@ for o in glob.glob(S+'/w22/nflocks/*/owner'):
 sk={A(r['address']):r for r in csv.DictReader(open('rebuild/candidates/manual/SKIPPED_ROWS.tsv',encoding='utf-8'),delimiter='\t')}
 bf={A(r['address']):r for r in csv.DictReader(open('rebuild/candidates/manual/BOUNDS_FIX.tsv',encoding='utf-8'),delimiter='\t')}
 rows=[]
-for a in sorted(known-gen):
+# interior_of_parent rows (rebuild/manifest/interior_rows.tsv, owner 2026-12-09) count through their parent
+interior=set(d.get('interior_genuine',[]))
+for a in sorted(known-gen-interior):
     f=fn.get(a,{}); u=um.get(a,{}); p=pk.get(a,{})
     name=(f.get('module','')+'::' if f.get('module','') not in ('','_global') else '')+f.get('name','')
     if a in cat:

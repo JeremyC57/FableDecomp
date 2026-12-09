@@ -680,3 +680,18 @@ a quest callee before Main, so the callee takes c2's heuristic path as retail's 
    call wherever it lives, and R1's clause is about that effect. Trace the R1 form without it:
    - mixed or budget path: HELD for object mode;
    - heuristic path: a flag question.
+
+## 2026-12-09 owner ruling: interior rows count through their parent (grade `interior_of_parent`)
+Asked whether the rows that sit inside landed functions could be landed, the owner said "yes" to this treatment:
+- **Which rows.** A manifest row whose address lies strictly inside a landed parent's extent is not a function start. These are jump
+  targets, fallthrough points, catch blocks and SEH filter / `__finally` blocks. The parent's source matches the parent's full retail
+  length, so it already reproduces these bytes.
+- **How they are recorded.** Such a row gets a line in `rebuild/manifest/interior_rows.tsv` (address, parent, kind, manifest label).
+  `tools/landed_metrics.py` counts it as landed through the parent, and as genuine while the parent is. It adds 0 bytes of its own.
+  It keeps its manifest row and its BOUNDS_FIX `skip` line, and it leaves UNMATCHED_ROWS / UNMATCHED_NOW.
+- **No stand-in sources.** An interior row never gets a source of its own: a fake function returning the address, or a member that
+  re-emits the parent's bytes. The two earlier stand-ins, 0x009F5DE9 and 0x00A446F4 (6-byte catch tails), were retired into this grade.
+- **New interior rows.** Add a line only with evidence that the row is reached from inside the parent and from nowhere else: a
+  capstone sweep of the parent, plus a `.rdata` scan for catch / SEH handlers. Evidence per row is in
+  `pending/2026-12-04_interior_rows/README.md`.
+- **If a parent is unlanded or re-graded** non-genuine, its interior rows stop counting automatically.

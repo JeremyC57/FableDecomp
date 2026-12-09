@@ -197,6 +197,13 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   `rebuild/candidates/manual/batches/2026-12-03_rename_pkchandlebasedmemorypool/`. Next on this class: the 21 pool-range addresses still
   split on older local stand-ins (`CHandleBasedMemoryPool_Methods`, `CStackOwner_00c287e0`, ...; queue line 1710), then land 0x00C298D0.
 
+## Owner ruling, 2026-12-09: interior rows (grade `interior_of_parent`)
+- **Change.** The 33 rows inside landed parents, plus the two former stand-in catch tails (0x009F5DE9, 0x00A446F4), now count once,
+  through their parent, while the parent is genuine.
+  - The rows are listed in `rebuild/manifest/interior_rows.tsv`; the coverage figures come from `tools/landed_metrics.py`.
+  - They keep their manifest rows and BOUNDS_FIX lines, and have left UNMATCHED_ROWS / UNMATCHED_NOW.
+  - Rule: EXTRA_RULES "2026-12-09 owner ruling".
+
 ## Account B, 2026-12-09 (B13 closest-rows hand-authoring, finished; resume here)
 - **Result.** 17 rows matched and landed in 5 batches (`batches/2026-12-09_landing_acctB_b13*`). Each batch passed strict
   headers, pk_all, the includer recheck and pick-any. As the owner asked, the agents were not relaunched after they finished.
@@ -208,11 +215,11 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   - Held for object mode: 0x00507070 (compile order).
   - Open, now parked with the claim released: 0x00837570 (697v697), 0x00C461E0 (162v163 `/Op`).
   - Notes for each row are in `escalated/`.
-- **Remaining.** On the dashboard, 49,369 of 49,568 original catalog functions are landed as genuine C++, which leaves 199.
-  - 194 of those 199 are not landed. They match the 194 `original` rows in `UNMATCHED_ROWS.tsv`: 163 real function starts, plus 31
-    interior rows (catch blocks or tails inside landed functions, waiting on the owner's bounds ruling).
-  - The other 5 are landed, but as `baked_address`, so they don't count as genuine.
-  - UNMATCHED_ROWS also has 34 `gapscan/boundary` rows: 32 real and 2 interior.
+- **Remaining (after the interior ruling).** On the dashboard, 49,401 of 49,568 original catalog functions are landed as genuine C++,
+  which leaves 167.
+  - 163 are not landed. They are the 163 `original` rows in `UNMATCHED_ROWS.tsv`.
+  - 4 are landed, but as `baked_address`, so they don't count as genuine.
+  - UNMATCHED_ROWS also has 32 `gapscan/boundary` rows.
   - Most open rows are still marked `reserved (acctB B12A/B12B)` from b1208. These are leftovers, not active claims; A may take any
     of them after logging the takeover.
 - **Leftover sources.** Each unlanded B13 row has a folder in the run folder (best source in `differ/`, overlay `hdr/`, NOTES and

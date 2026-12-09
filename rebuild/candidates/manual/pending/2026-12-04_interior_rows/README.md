@@ -1,5 +1,10 @@
 # Interior rows: unmatched rows inside landed functions (2026-12-04, account A)
 
+> **Ruled 2026-12-09 (owner): grade `interior_of_parent`.** All 33 interior rows, plus the two former stand-in catch tails
+> 0x009F5DE9 and 0x00A446F4, are listed in `rebuild/manifest/interior_rows.tsv`. Each counts once, through its parent, while
+> the parent is genuine (`tools/landed_metrics.py`). Their manifest rows and BOUNDS_FIX lines stay, they have left
+> UNMATCHED_ROWS / UNMATCHED_NOW, and the two stand-in sources are retired. Rule: EXTRA_RULES "2026-12-09 owner ruling".
+
 The owner asked to land the "not separate functions" rows together with their parents. A sweep of every unlanded
 manifest row against the extents of the landed catalog rows found **31 unmatched rows whose address lies inside a
 landed parent**, not the 18 first estimated. Every parent is already landed with its full retail length matching, so
