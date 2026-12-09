@@ -1,0 +1,10 @@
+address	symbol	reason	notes
+009e2560	self `?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z` -> ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	not started: the row is the target of T3 nf303 0x009E2560 (RN75-3); runs to1..to4 remove what that line lists	after the three held TransferMap binders (00463334 00475026 0047550f) are done and the T3 line is pulled: one-row self respell (static __fastcall member through engine/CPersistTraits.h); then the address is one spelling and queue lines 670 / 1783 close
+00b86a10	`?g_buyHost_b86a10@@3PAUCBuyHost@@A` at 0x01436E1C and `?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z` at 0x009BF5E0	mis-identified stand-in row (file CAIStateGroupBuyFromSeller_BoughtSomething at an engine address); not respelled (brief; RN76-1)	the body is `this->[+0xC] = NEngineInternal::GPDisplayManager->CopyBackBufferToTexture()`; last non-PDB binder of 0x01436E1C (queue line 8889)
+005d97f0	?CacheDef@CTCInventoryItem@@SI_NJ@Z user	carried from DEF75: T3 nf303 target	source in agentDEF75/x/keep/cdef/ and pending/2026-12-09_def75_held/cdef_keep
+005d98b0	?CacheDef@CTCInventoryItem@@SI_NJ@Z user	carried from DEF75: T3 nf303 target	as above
+00b53f60	?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B user	carried from DEF75: B's landed row	-
+00463334	`?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z` binders 00463334 00475026 0047550f (CPersistContext::TransferMap instances)	land_check pre holds 00475026: T3 nf291 lines for 0x0043151D / 0x004314C8 name it as a live stand-in binder (RN75-3); the trio shares one table line	sources respelled and graded RELOCATION_MATCH PASS (8-row to4 pass), kept in x/keep/to4_tmap/ with that pass's land_check_pre and COPYCMP; inherited there: witness "missing" pair ?_M_increment@@YAPAUSMapNode@@PAU1@@Z -> 004292c0 in 00475026 / 0047550f
+009f0240	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z (self + binder 009f02c0); 009f0e30 / 009f0d90	not started (scope 4)	-
+0070a570	full re-port	not started (scope 6)	plan in pending/2026-12-09_def72_held/AGENT_HELD.tsv
+0093d580	CTCFineDialogue header / two declarations	not started (scope 6)	-

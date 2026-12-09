@@ -1,0 +1,4 @@
+address	landed	proposed	evidence	run
+009e2560	?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z (self row)	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	Ego_r.pdb + FableWin.pdb S_PUB32 (runs/to1/evidence/PDB_names.txt)	held (T3 nf303 target); 27 of 30 binders done in to1..to4
+01436e1c	?g_buyHost_b86a10@@3PAUCBuyHost@@A in row 00b86a10	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	3 PDB sets (runs/dm/evidence/PDB_names.txt)	not done (RN76-1)
+009bf5e0	?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z in row 00b86a10	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	queue line land1119nf98 (Ego_r.pdb + FableWin.pdb, self row defines it); not re-verified by me	not done (RN76-1)

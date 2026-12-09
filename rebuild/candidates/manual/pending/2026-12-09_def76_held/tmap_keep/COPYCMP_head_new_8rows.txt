@@ -1,0 +1,24 @@
+## 00463334
+DIFF ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z: bytes equal (838 b); relocations 61/61, same offsets+types: True; symbol substitutions: [('?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 18 head / 18 new sections, 1 differ
+## 00475026
+DIFF ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z: bytes equal (838 b); relocations 61/61, same offsets+types: True; symbol substitutions: [('?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 15 head / 15 new sections, 1 differ
+## 0047550f
+DIFF ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z: bytes equal (850 b); relocations 62/62, same offsets+types: True; symbol substitutions: [('?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 15 head / 15 new sections, 1 differ
+## 004aa340
+DIFF ?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: bytes equal (30 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
+## 0077fdc0
+DIFF ?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: bytes equal (30 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
+## 007b41a0
+DIFF ?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z: bytes equal (30 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
+## 00cdcc00
+DIFF ?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z: bytes equal (30 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
+## 00cdcf60
+DIFF ?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z: bytes equal (30 b); relocations 1/1, same offsets+types: True; symbol substitutions: [('?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z', '?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z')]
+copycmp: 1 head / 1 new sections, 1 differ
