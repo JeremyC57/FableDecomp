@@ -9720,7 +9720,6 @@ address	name	length	bytes
 00a0d400	CAInputProcess::IsInputEventToBeSentToThisInputProcess	5	b001c20400
 00a23ce0	_global::GetMember_float0x14_00a23ce0	4	d94114c3
 00a36f70	CClassFactory::CanAllocateClassInfo	5	b001c20400
-00a446f4	Catch@00a446f4	6	b8fa46a400c3
 00a76290	CNavBlockedQuadTreeNode::GetMemoryUsage	5	33c0c21000
 00ab6ad0	CJoystickDX::GetXAxis	7	d981180d0000c3
 00ab6ae0	CJoystickDX::GetYAxis	7	d9811c0d0000c3
@@ -13684,7 +13683,6 @@ address	name	length	bytes
 00906fe0	CCombatSequence_KingScorpionTailPlunge::OnCreate	5	e96b96faff
 009e4d90	CDriveManager::~CDriveManager	7	c701ecaf2901c3
 009f1720	CGameEventPackageSet::Clear	7	c70100000000c3
-009f5de9	Catch@009f5de9	6	b8ef5d9f00c3
 009f8b10	CRoughFrameCounter::CRoughFrameCounter	16	8bc1c70000000000c7400400000000c3
 00a44610	CASuspendableProcess::~CASuspendableProcess	5	e9eb5cf5ff
 00aa7540	CChunkedFileLoader::~CChunkedFileLoader	7	c70164e42901c3

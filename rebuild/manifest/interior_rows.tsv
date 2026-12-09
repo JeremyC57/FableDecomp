@@ -1,0 +1,40 @@
+# Manifest rows that are not function starts: each lies inside a landed parent whose source already matches the parent's full
+# retail length, so its bytes are reproduced by that source. Grade interior_of_parent (owner ruling 2026-12-09): counted once,
+# through the parent, with 0 matched bytes of its own; tools/landed_metrics.py counts a row only while its parent counts.
+# Evidence per row: rebuild/candidates/manual/pending/2026-12-04_interior_rows/README.md and BOUNDS_FIX.tsv.
+address	parent	parent_name	parent_length	kind	catalogue	manifest_label
+004a1c41	004a1840	CWorld::Load	1129	catch block (FuncInfo HandlerType in .rdata)	original	Catch@004a1c41
+004a1c8e	004a1840	CWorld::Load	1129	jump target inside the parent	original	CTCTrophy::OnShowTrophyInitialise
+004ca019	004ca010	CThing::ConstructFromParams	437	fallthrough from the previous instruction of the parent	original	CThing::ConstructFromParams
+005239cd	005239c0	CThingManager::RuntimeSaveEntities	379	fallthrough from the previous instruction of the parent	original	CThingDeadCreature_SavePersistentState
+00537e70	005379f5	NUISystem::CList::ComputeChildrenVisibility	2102	fallthrough from the previous instruction of the parent	original	ContainerUI_HandleMouseInput
+00564d5d	00564d50	std::char_traits<char>::copy	42	jump target inside the parent	original	_Copy_impl<CAppearanceModifierGraphics::CEntry*,CAppearanceModifierGraphics::_Copy_impl<CAppearanceModifierGraphics::CEntry*,CAppearanceModifierGraphics::CEntry*>
+005eadd6	005eadc0	CTCTavernGame::SetStateAfterYesNoAlt	354	fallthrough from the previous instruction of the parent	original	CTCTavernGame::SetStateAfterYesNoAlt
+005eaf46	005eaf30	CTCTavernGame::SetStateAfterYesNo	326	fallthrough from the previous instruction of the parent	original	CTCInventoryMap::SetStateAfterYesNo_mid
+005eb08d	005eb080	CTCTavernGame::SetStateAfterOK	256	fallthrough from the previous instruction of the parent	original	CTCInventoryMap::SetStateAfterOK_mid
+0074b77c	0074b770	CTCCreatureGenerator::InitialiseCreatureGenerator	395	fallthrough from the previous instruction of the parent	original	CTCCreatureGenerator_SpawnInArea
+0074bc30	0074bc20	CTCCreatureGenerator::DrawDebugInfo	1290	fallthrough from the previous instruction of the parent	original	CTCCreatureGenerator::DrawDebugInfo
+007c977c	007c9770	CTCCreatureGeneratorCreator::OnSerialise	300	fallthrough from the previous instruction of the parent	original	CTCCreatureGeneratorCreator::OnSerialise
+007fae34	007fac80	std::__introsort_loop	468	jump target inside the parent	original	CPersistContext_TransferableVector<CHeroMarriageInfo>::Resize
+0080aad1	0080aa60	_global::__linear_insert<CTargetPoint*, CTargetPoint, CThingCompare_BestForTargeting2>	219	jump target inside the parent	original	CTCActionUseBuyHouse::OnCreate
+0080bfec	0080bd30	std::__introsort_loop	738	jump target inside the parent	original	CPersistContext_TransferableVector<CHeroMarriageInfo>::Resize
+008f92ef	008f8f50	LHNetworkLib::LSocket::Send	970	catch block (FuncInfo HandlerType in .rdata)	original	Catch@008f92ef
+008f92fd	008f8f50	LHNetworkLib::LSocket::Send	970	jump target inside the parent	gapscan	_gapscan::sub_008f92fd
+009277cb	00927740	std::__linear_insert	199	jump target inside the parent	original	_Tree<std::_Tmap_traits<long,CCharString,std::less<long>,std::allocator<std::_Tree<std::_Tmap_traits<long,CCharString,std::less<long>,std::allocator<std::pair<long_const_,CCharString>_>,0>_>
+009f5de9	009f5d70	CInputManager::LoadAllEventPackages	156	catch-block tail (mov eax,<continuation>; ret), formerly a stand-in row	original	Catch@009f5de9
+00a446ce	00a446a0	CSuspendableProcessMicrothread::ThreadEntry	158	jump target inside the parent	original	NScript_CIngredientOwner_RunThread
+00a446f4	00a446a0	CSuspendableProcessMicrothread::ThreadEntry	158	catch-block tail (mov eax,<continuation>; ret), formerly a stand-in row	original	Catch@00a446f4
+00a446fa	00a446a0	CSuspendableProcessMicrothread::ThreadEntry	158	jump target inside the parent	original	CIngredientOwner::Init
+00a44719	00a446a0	CSuspendableProcessMicrothread::ThreadEntry	158	jump target inside the parent	original	NScript_MicroThread_Idle
+00a46594	00a46530	std::__linear_insert	169	jump target inside the parent	original	GetDefaultVal<CObjectAugmentationParticleSet>
+00ba115c	00ba1140	CEnginePrimitiveManagerStaticMeshesBase::RenderPrimitive	2344	jump target inside the parent	original	CEnginePrimitiveManagerStaticMeshesBase::RenderPrimitive
+00bc3f3d	00bc3f30	CEnginePrimitiveManagerParticleLineGroup::RenderSubPrimitive	3357	fallthrough from the previous instruction of the parent	original	CEnginePrimitiveManagerParticleLineGroup::RenderSubPrimitive
+00bd71cc	00bd71b0	CEnginePrimitiveManagerAnimatedMeshesBase::RenderPrimitive	2116	jump target inside the parent	original	CEnginePrimitiveManagerAnimatedMeshesBase::RenderPrimitive
+00bfeea9	00bfee7a	__ArrayUnwind	94	SEH filter / __finally block of a CRT EH helper (scopetable in .rdata)	gapscan	_gapscan::sub_00bfeea9
+00bfef20	00bfeed8	`eh_vector_destructor_iterator'	96	SEH filter / __finally block of a CRT EH helper (scopetable in .rdata)	original	CFrameData::ReleaseTexture
+00c0bf9b	00c0bf90	CString::AllocCopy	78	fallthrough from the previous instruction of the parent	original	CCharString_CopyRange_FromOffset
+00c29a30	00c298d0	std::vector<PKCHandleBasedMemoryPool::CHandleInfo>::_Insert_n	542	catch block (FuncInfo HandlerType in .rdata)	original	Catch@00c29a30
+00c29a3c	00c298d0	std::vector<PKCHandleBasedMemoryPool::CHandleInfo>::_Insert_n	542	catch block (FuncInfo HandlerType in .rdata)	original	Catch@00c29a3c
+00d2988b	00d29880	NScript::CQ_EndGameScript::CHookCoastTeleporter::Main	1319	fallthrough from the previous instruction of the parent	original	CHookCoastTeleporter::Main
+00d6bb91	00d6bb80	NScript::CQ_HangingTreeEvilScript::SpawnEnemies	662	fallthrough from the previous instruction of the parent	original	Quest_EnemyGuard_Monitor
+00f3fbe0	00f3fb96	`eh_vector_constructor_iterator'	98	SEH filter / __finally block of a CRT EH helper (scopetable in .rdata)	original	CFrameData::ReleaseTexture

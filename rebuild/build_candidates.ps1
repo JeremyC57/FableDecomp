@@ -68417,13 +68417,6 @@ $catalog = @(
         PassPattern = 'OK_00a36f70'
     }
     [pscustomobject]@{
-        Address = '00a446f4'
-        Module = 'Catch'
-        Source = '00/a4/Catch_Catch00a446f4_00a446f4.cpp'
-        TestSource = '00/a4/Catch_Catch00a446f4_00a446f4_test.cpp'
-        PassPattern = 'OK_00a446f4'
-    }
-    [pscustomobject]@{
         Address = '00a76290'
         Module = 'CNavBlockedQuadTreeNode'
         Source = '00/a7/CNavBlockedQuadTreeNode_GetMemoryUsage_00a76290.cpp'
@@ -121096,13 +121089,6 @@ $catalog = @(
         Source = '00/9f/CGameEventPackageSet_Clear_009f1720.cpp'
         TestSource = '00/9f/CGameEventPackageSet_Clear_009f1720_test.cpp'
         PassPattern = '009f1720_TEST PASS'
-    }
-    [pscustomobject]@{
-        Address = '009f5de9'
-        Module = '_global'
-        Source = '00/9f/global_Catch009f5de9_009f5de9.cpp'
-        TestSource = '00/9f/global_Catch009f5de9_009f5de9_test.cpp'
-        PassPattern = 'PASS_009f5de9'
     }
     [pscustomobject]@{
         Address = '009f8b10'

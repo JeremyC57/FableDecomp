@@ -18327,7 +18327,6 @@ address	symbol	status	leaf_given
 009f5bd0	??0CInputManager@@QAE@ABVCInputManagerInit@@_N@Z	RELOCATION_MATCH	??0CInputManager
 009f5c80	??1CInputManager@@UAE@XZ	RELOCATION_MATCH	??1CInputManager
 009f5d70	?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z	RELOCATION_MATCH	?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z
-009f5de9	?Get@T@@QAEHXZ	MATCH	Catch@009f5de9
 009f5e10	?StreamInputsFromFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z	RELOCATION_MATCH	StreamInputsFromFile
 009f64a0	?UninitCopy_CInputEvent_009f64a0@@YIPAVCInputEvent@@PAV1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CInputEvent_009f64a0
 009f66a0	??0?$vector@VCInputEvent@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@
@@ -19217,7 +19216,6 @@ address	symbol	status	leaf_given
 00a44600	?SuspendableProcess@CASuspendableProcess@@UAEXXZ	MATCH	?SuspendableProcess@CASuspendableProcess@@UAEXXZ
 00a44610	_Forward	RELOCATION_MATCH	_Forward
 00a44620	??1CSuspendableProcessMicrothread@@MAE@XZ	RELOCATION_MATCH	??1CSuspendableProcessMicrothread
-00a446f4	?M@C00a446f4@@QAEHXZ	MATCH	Catch@00a446f4
 00a44740	??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z	RELOCATION_MATCH	??0CSuspendableProcessMicrothread
 00a44a20	??_GCASuspendableProcess@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a44a70	?M@C00a44a70@@QAEJXZ	MATCH	DoSizeof

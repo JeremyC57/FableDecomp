@@ -54,3 +54,16 @@ every touched header (or a seeded 40-row sample for the huge ones), and pick-any
 ## Gotchas recorded
 - A test for a `/MD` row must be self-contained (no static-runtime link). `$S/tools/recheck.py` must be synced from
   lane_tools, or it drops `Compiler` and returns SRC_FAIL.
+
+## Later the same day: interior rows ruled (owner)
+- **Question.** The owner asked whether the rows inside landed functions could be landed. They can't be landed as separate code: the
+  parents already reproduce their bytes. The owner then approved counting them through the parent, as grade `interior_of_parent`.
+- **What changed.**
+  - `rebuild/manifest/interior_rows.tsv` lists 35 rows: the 33 interior rows plus the two retired stand-in catch tails, 0x009F5DE9
+    and 0x00A446F4.
+  - `tools/landed_metrics.py` counts each row while its parent is genuine, and the dashboard has a row for the new grade.
+  - `unmatched_now_build.py` skips these rows.
+  - Rule: EXTRA_RULES "2026-12-09 owner ruling".
+- **Count after the ruling.** 49,401 of 49,568 original catalog functions are landed as genuine C++, which leaves **167**:
+  - 163 not landed, matching the 163 `original` rows in UNMATCHED_ROWS;
+  - 4 `baked_address` rows. 0x009F5DE9 was the fifth; it now counts through its genuine parent.

@@ -2293,6 +2293,7 @@ date	account	item	kind	status	note
 2026-12-09	B	0x009C8C00	author	done	B13B: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13b2)
 2026-12-09	B	0x00671600 / 0x0070E2A0 / 0x00698170	author	released	B13B run 2: two escalated, one blocked; agents stopped by the owner (UNMATCHED status has the state)
 2026-12-09	A	DEF70b run tmap (NThingMap CThingMapManager game-map unit: three self respells, the CThingMap ctor and a __find instance, two binder ports)	naming	done	landing batches/2026-12-09_landing_def70_tmap
+2026-12-09	B	0x009F5DE9 / 0x00A446F4 + the 33 interior rows (rebuild/manifest/interior_rows.tsv)	author	done	owner ruling 2026-12-09: grade interior_of_parent; the two stand-in catch tails retired (source, test, build entry, catalog line removed); interior rows out of UNMATCHED_ROWS / UNMATCHED_NOW
 2026-12-09	A	DEF70c run tag2 (three CTCCreatureGroupTag rows ported onto the shared header, selves unchanged)	naming	done	landing batches/2026-12-09_landing_def70_tag2
 2026-12-09	A	NFB27a run u2a (SalSw unit U2: the software-voice, filter and buffer constructors with their funclets and two calls-only ports)	naming	done	landing batches/2026-12-09_landing_nfb27_u2a
 2026-12-09	A	NFB27b run u2b (2D software-voice leftovers: vector deleting destructor, implicit destructor and three reverb-mix members)	naming	done	landing batches/2026-12-09_landing_nfb27_u2b
