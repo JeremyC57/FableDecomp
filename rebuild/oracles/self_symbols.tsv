@@ -5039,7 +5039,7 @@ address	symbol	status	leaf_given
 0055f140	?StdDecryptString@?A0x140eb055@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z	RELOCATION_MATCH	?StdDecryptString@
 0055f480	?CreateStringFromMyScores@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	RELOCATION_MATCH	?CreateStringFromMyScores@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ
 0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	RELOCATION_MATCH	UpdateTransaction
-0055fc90	?GetCachedImage@CTCHeroOnlineScoreboard@@QAE?AUCTexturePointer@@ABVCWideString@@J@Z	RELOCATION_MATCH	GetCachedImage
+0055fc90	?GetCachedImage@CTCHeroOnlineScoreboard@@AAE?AV?$CCountedPointer@VCTexture@@@@ABVCWideString@@J@Z	RELOCATION_MATCH	?GetCachedImage@CTCHeroOnlineScoreboard@@AAE?AV?$CCountedPointer@VCTexture@@@@ABVCWideString@@J@Z
 0055fec0	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ	RELOCATION_MATCH	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ
 00560920	?Explode@?A0x9adf8423@@YIHAAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@AAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z	RELOCATION_MATCH	?Explode@
 00560bb0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@

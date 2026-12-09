@@ -1,0 +1,14 @@
+# ppid: the 17806 landed sources / tests that (transitively) include engine/CCountedPointer.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+DIFF rebuild/src/compiled/00/76/CTCEnemy_IsEnemyOf_0076cce0.cpp
+DIFF rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp
+DIFF rebuild/src/compiled/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_Initialise_0087d590.cpp
+DIFF rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_GetPNearCampfire_0093ab70.cpp
+DIFF rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_InitCreaturePosition_0093aa40.cpp
+DIFF rebuild/src/compiled/00/ab/C3DAnimationBuilder_BuildMeshAnimation_00ab2520.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+DIFF rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+DIFF rebuild/tests/00/76/CTCEnemy_IsEnemyOf_0076cce0_test.cpp
+control DIFF 0055fc90.cpp
+# 17795 "same" lines dropped to keep this file small (md5 of their paths, one per line in list order: 55abb9c00a1838cc1bbbb2dd51d0d930); the 11 DIFF lines are include-tree path artefacts (__FILE__ in header asserts): see PPID_diff_recheck.txt

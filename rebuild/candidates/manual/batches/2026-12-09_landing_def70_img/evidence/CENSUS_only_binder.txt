@@ -1,0 +1,14 @@
+# only-binder census over landed sources (worktree rebuild/src/compiled), agent DEF70 2026-12-09
+## sources with a pointer-returning PeekWorldMap AND a class named CAIStateGroupBase (the made-up ?PeekWorldMap@CAIStateGroupBase@@QAEPAVCWorldMap@@XZ):
+src/compiled/00/93/CAIStateGroupMeleeCombatNearbyBase_OnReadyToAttack_0093d720.cpp
+src/compiled/00/91/CAIStateGroupEnemyCreatureBase_IsInRangeOfHiddenPosition_0091d930.cpp
+## sources naming RequestMoney:
+src/compiled/00/93/CAIStateGroupMeleeCombatNearbyBase_RequestMoney_0093d580.cpp
+src/compiled/00/93/CAIStateGroupMeleeCombatNearbyBase_OnReadyToAttack_0093d720.cpp
+## sources naming GetValidPositions with CPositionVector:
+src/compiled/00/80/CTCNymph_PickNewTargetPos_0080f270.cpp
+src/compiled/00/91/CAIStateGroupEnemyCreatureBase_IsInRangeOfHiddenPosition_0091d930.cpp
+## sources naming CPictureMap:
+src/compiled/00/55/CTCHeroOnlineScoreboard_GetCachedImage_0055fc90.cpp
+## sources with CTexturePointer and a Reset( call or declaration:
+src/compiled/00/55/CTCHeroOnlineScoreboard_GetCachedImage_0055fc90.cpp

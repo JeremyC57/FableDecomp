@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0055fc90   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+0055fc90   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+0055fc90   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+0055fc90   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+0055fc90   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+0055fc90   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0055fc90   HEADER_POLICY    -      GetCachedImage
+
+WINS: 0
+EXIT 0

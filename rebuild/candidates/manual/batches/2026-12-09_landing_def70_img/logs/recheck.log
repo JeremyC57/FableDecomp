@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0055fc90   WARN RELOC_NAME: ??A?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@3@@std@@QAEAAV?$CCountedPointer@VCTexture@@@@ABJ@Z -> 005698a0 labelled '_global::RBTree_SearchOrCreate'
+0055fc90   RELOCATION_MATCH PASS   GetCachedImage
+
+WINS: 1
+  0055fc90 RELOCATION_MATCH CTCHeroOnlineScoreboard::?GetCachedImage@CTCHeroOnlineScoreboard@@AAE?AV?$CCountedPointer@VCTexture@@@@ABVCWideString@@J@Z
