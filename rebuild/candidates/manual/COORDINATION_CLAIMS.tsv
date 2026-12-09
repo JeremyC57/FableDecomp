@@ -2246,3 +2246,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF68 naming (staged MicroThread rows 0x009D8630 0x009D85F0, open beh lines, then the rest of PRIORITY nfb21; brief BRIEF_DEF68.md)	naming	released	replaced by the next line (an open claim naming a row address holds that row in land_check)
 2026-12-09	A	DEF68 naming (agent in wt_T1B2: open beh lines, then the rest of PRIORITY nfb21; brief BRIEF_DEF68.md)	naming	claimed	agent DEF68 in wt_T1B2
 2026-12-09	A	DEF68c run ora (OnReadyToAttack protected self respell with four A includer rows; plus the IsRunnable relabel of MinionReactToNoise)	naming	done	landing batches/2026-12-09_landing_def68_ora
+2026-12-09	A	DEF68d run maze3 (Maze constructor rows 0x0090082B 0x0090088F 0x009007C7 as thin rows of their Alloc units)	naming	done	landing batches/2026-12-09_landing_def68_maze3
