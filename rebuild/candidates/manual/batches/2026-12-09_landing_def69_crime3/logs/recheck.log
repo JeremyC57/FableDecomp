@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00639250   MATCH            PASS   equal_range
+00639590   RELOCATION_MATCH PASS   erase
+0065c146   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065c146   RELOCATION_MATCH PASS   RemoveCrime
+006bbe30   RELOCATION_MATCH PASS   SetTimeAsStopped
+
+WINS: 4
+  00639250 MATCH std::_Rb_tree<long,long,_Identity<long>,less<long>,allocator<long> >::?equal_range@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@U12@@2@ABJ@Z
+  00639590 RELOCATION_MATCH std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >::?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z
+  0065c146 RELOCATION_MATCH CTCVillage::?RemoveCrime@CTCVillage@@QAEXJ@Z
+  006bbe30 RELOCATION_MATCH CGameTimeManager::?SetTimeAsStopped@CGameTimeManager@@QAEX_NAAJ@Z

@@ -6744,7 +6744,7 @@ address	symbol	status	leaf_given
 00638d70	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@@Z
 00638e50	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00639050	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	MATCH	erase
-00639250	?equal_range@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@J@std@@U12@@2@ABJ@Z	MATCH	?equal_range@
+00639250	?equal_range@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@U12@@2@ABJ@Z	MATCH	?equal_range@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@U12@@2@ABJ@Z
 006392b0	?_M_fill_insert@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXPAPAVCThingMap@NThingMap@@IABQAV34@@Z	RELOCATION_MATCH	?_M_fill_insert@
 00639730	?Resize_CRetailVector_00639730@CRetailVector_00639730@@QAEXKABJ@Z	RELOCATION_MATCH	Resize_CRetailVector_00639730
 006398b0	??0CTCRegionDisplay@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCRegionDisplay
@@ -8363,7 +8363,7 @@ address	symbol	status	leaf_given
 006bb720	?FastForwardTimeTo@CGameTimeManager@@QAEXMM@Z	RELOCATION_MATCH	FastForwardTimeTo
 006bb790	?IsNightSounds@CGameTimeManager@@QBE_NXZ	RELOCATION_MATCH	?IsNightSounds@CGameTimeManager@@QBE_NXZ
 006bb990	?Update@CGameTimeManager@@QAEXM@Z	RELOCATION_MATCH	Update
-006bbe30	?SetTimeAsStopped@CGameTimeManager@@QAEX_NAAJ@Z	RELOCATION_MATCH	SetTimeAsStopped
+006bbe30	?SetTimeAsStopped@CGameTimeManager@@QAEX_NAAJ@Z	RELOCATION_MATCH	?SetTimeAsStopped@CGameTimeManager@@QAEX_NAAJ@Z
 006bbed0	?CallCommandFunction@?$CConsoleCommand@VCGameTimeManager@@@@UBEXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	MATCH	?CallCommandFunction@?$CConsoleCommand@VCGameTimeManager@@@@UBEXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
 006bbee0	?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006bbf20	?CRegion_GetDisplayName@@YIPAVCCharString@@PAVCRegion@@@Z	RELOCATION_MATCH	GetDisplayName
@@ -29816,3 +29816,5 @@ address	symbol	status	leaf_given
 008138e0	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ	RELOCATION_MATCH	?GetTagger@CTCCreatureGroupTag@@QBEPBVCThingAICreature@@XZ
 00934120	?OnActivate@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CAIStateGroup_MinionKidGroupTag@@UAEXXZ
 0065c2d0	?ClearCrimes@CTCVillage@@QAEXXZ	RELOCATION_MATCH	?ClearCrimes@CTCVillage@@QAEXXZ
+00639590	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z
+0065c146	?RemoveCrime@CTCVillage@@QAEXJ@Z	RELOCATION_MATCH	?RemoveCrime@CTCVillage@@QAEXJ@Z

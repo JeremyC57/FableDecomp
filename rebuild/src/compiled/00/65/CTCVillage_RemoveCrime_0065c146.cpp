@@ -18,11 +18,25 @@
 //        removes each deed found for the ORIGINAL handle; `this` is spilled to [ebp-4]; the set erase takes the handle
 //        parameter by address.
 // Name fix (agentNF5 2026-11-10): CTCHeroOpinionDeedLog::GetDeedFromHandle 0x006C58F0 is const and returns a const pointer (?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z, Ego_r.pdb / FableWin.pdb).
+// nfb21 (DEF69, D-DEF64-4): the row-local CCrimeSet and its same-TU stand-in erase body replaced by std::set<long> (stlport/fable_map.h); the set's
+//   erase(const key_type&) forwards to the tree's, whose STLport body is visible and called out of line (0x00639590), as in retail.
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_STLP_SET                      // STLport set size() / erase(const key_type&)
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   // pick-any: _Rb_global<bool>::_M_increment 0x004292C0 (retail keeps a size-optimised copy)
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_STLP_TREE_POSTINC
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_POST_DEED_RANGE_OUTLINE
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DISTANCE
+#define FABLE_RETAIL_STLP_DISTANCE_INPUT_NOINLINE
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+// The STLport headers come before the size-TU pragmas so the tree members this TU instantiates are compiled as in retail (/O2 copies).
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 class CTCBase;
 
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #include "engine/CVectorMap.h"
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
@@ -55,33 +69,14 @@ class CTCHeroOpinionDeedLog { public:
     void RemoveDeed(long handle);               // 0x006C59E0
 };
 
-struct SNode;
-struct CCrimeSet {                              // retail STLport set<long>, 12 bytes
-    SNode*        _M_header;                    // +0x00
-    unsigned long _M_node_count;                // +0x04
-    unsigned long _M_key_compare;               // +0x08 (empty less<long>, padded)
-    unsigned long size() const { return _M_node_count; }
-    unsigned long erase(const long& key);       // 0x00639590
-};
-
 class CTCVillage { public:
     unsigned char _pad_0x00[0x64];
-    CCrimeSet     PlayersCrimes;                // +0x64
+    std::set<long> PlayersCrimes;               // +0x64 (retail STLport set<long>, 12 bytes)
     unsigned char _pad_0x70[0xc];
     bool          IsEnemyBecauseOfCrime;        // +0x7c
     void RemoveCrime(long deedHandle);
 };
 
-// R&D I-3 sweep: a same-TU out-of-line set<long>::erase(const long&) (the key is only read) lets the crime handle stay
-// in its argument slot as in retail.
-#pragma auto_inline(off)
-unsigned long CCrimeSet::erase(const long&)
-{
-    unsigned long erased = _M_node_count != 0;
-    _M_node_count -= erased;
-    return erased;
-}
-#pragma auto_inline(on)
 void CTCVillage::RemoveCrime(long deedHandle)
 {
     CThing* hero = ((CPlayer*)((CWorld*)(CMainGameComponent::Get()->World))->PeekMyPlayer())->GetPControlledCreature();
@@ -106,3 +101,4 @@ void CTCVillage::RemoveCrime(long deedHandle)
     if (PlayersCrimes.size() == 0)
         IsEnemyBecauseOfCrime = false;
 }
+#pragma optimize("", on)   // the template members instantiated at the end of the TU take the command-line optimisation, as retail's copies

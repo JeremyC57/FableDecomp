@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00639590   RELOCATION_MATCH PASS   erase
+00639250   LEAF_MISMATCH(?equal_range@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?) PASS   equal_range
+0065c146   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0065c146   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065c146   HEADER_POLICY    -      RemoveCrime
+006bbe30   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+006bbe30   HEADER_POLICY    -      SetTimeAsStopped
+
+WINS: 1
+  00639590 RELOCATION_MATCH std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >::?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z
+EXIT 0

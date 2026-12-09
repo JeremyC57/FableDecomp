@@ -1,0 +1,5 @@
+00639590 OK
+00639250 OK
+0065c146 OK
+006bbe30 OK
+passchk: 0 bad

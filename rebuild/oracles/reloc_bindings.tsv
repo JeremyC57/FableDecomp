@@ -1913,8 +1913,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?Inner_Do@@YIXPAUInner@@HE@Z	006bb140	006bb1c0
 ?g_dayEnd_0124f6f4@@3MB	0124f6f4	006bb1e0
 ?g_dayStart_0125d640@@3MB	0125d640	006bb1e0
-?Erase@CStopperSet_006bbe30@@QAEXPBJ@Z	00639590	006bbe30
-?Insert@CStopperSet_006bbe30@@QAEPAUSSetIterator_006bbe30@@PAU2@PBJ@Z	00512da0	006bbe30
 ?InsertionSort_006bf2c0@@YIXPAUSElement24@@0USCompare@@@Z	006bf2c0	006bf480
 ?UnguardedInsertionSortAux_006beb80@@YIXPAUSElement24@@00USCompare@@@Z	006beb80	006bf480
 ?push_back@CWideRecordVector@@QAEXABUSWideRecord@@@Z	006bf410	006bf500
@@ -23403,7 +23401,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?g_DebugPlayerModes@@3_NA	013b86d6	00634190
 ?FindWitnessDeed@CTCHeroOpinionDeedLog@@QAEJJ@Z	006c5710	0065c146
 ?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c59e0	0065c146
-?erase@CCrimeSet@@QAEKABJ@Z	00639590	0065c146
 ?GFFloatRandom@@YIMMPAK@Z	004978a0	00662040
 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c59a0	00684050
 ??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0056d0c0	0069a010
@@ -42217,3 +42214,4 @@ _$E5	0122ae50	01224c00
 ?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	008405f0	008411d0
 ?MixFadeIn@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	00c6e790	00c6e8f0
 ?MixFadeOut@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	00c6e820	00c6e8f0
+?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z	00639590	0065c146

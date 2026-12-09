@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?erase@CCrimeSet@@QAEKABJ@Z	00639590	0065c146	the made-up / stand-in binder spelling; row 0x0065C146 now references the STLport spelling (the self of 0x00639590, inserted by this run)
+add	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z	00639590	0065c146	the STLport spelling at 0x00639590 (no self line), witnessed by row 0x0065C146
+delete	?Erase@CStopperSet_006bbe30@@QAEXPBJ@Z	00639590	006bbe30	the made-up / stand-in binder spelling; row 0x006BBE30 now references the STLport spelling (the self of 0x00639590, inserted by this run)
+delete	?Insert@CStopperSet_006bbe30@@QAEPAUSSetIterator_006bbe30@@PAU2@PBJ@Z	00512da0	006bbe30	the made-up / stand-in binder spelling; row 0x006BBE30 now references the STLport spelling (already bound at 0x00512DA0, witness 00514230)

@@ -1,0 +1,5 @@
+00639590:       8 EQ      20 NOADDR 
+00639250:      12 NOADDR 
+0065c146:      10 EQ       1 NEQ      27 NOADDR 
+   NEQ	004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+006bbe30:       1 EQ       3 NOADDR 
