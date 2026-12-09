@@ -4132,7 +4132,7 @@ address	symbol	status	leaf_given
 004fad50	?Destroy@Pair@@QAEXXZ	RELOCATION_MATCH	CRegisteredMusicEntry>_>
 004fae90	?Get@T@@QAEHXZ	MATCH	sub_004fae90
 004faee0	?GetDialogueVoice@CTCTalk@@QBE?AUCRetailCharString@@XZ	RELOCATION_MATCH	GetDialogueVoice
-004fb150	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
+004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	MATCH	?GetLoadedRegion@CWorldMap@@QBEJXZ
 004fb160	?AreaCoversOneLevel@CWorldMap@@QBE_NABVC2DBoxI@@@Z	MATCH	AreaCoversOneLevel
 004fb280	?DrawGetFrame@CWorldMap@@UBEJXZ	RELOCATION_MATCH	?DrawGetFrame@CWorldMap@@UBEJXZ
 004fb290	?DrawFindLastUnblockedGroundPositionAndReportCollision@CWorldMap@@UBE_NABVC3DVector@@0AAV2@@Z	RELOCATION_MATCH	DrawFindLastUnblockedGroundPositionAndReportCollision

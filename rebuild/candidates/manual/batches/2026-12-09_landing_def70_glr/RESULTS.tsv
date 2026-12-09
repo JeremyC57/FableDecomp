@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004fb150	ACCEPT	?DrawGetEnvironment@@YIHPBE@Z	?GetLoadedRegion@CWorldMap@@QBEJXZ	self respell + header port (queue lines 561 / c648 / cg10 / land1011di): Ego_r.pdb 0x004CE7C0 / FableWin.pdb 0x01C82DE0; the free stand-in (propagated manifest label) replaced by the member on engine/CWorldMap.h (LoadedRegion +0x9C); the only binder spelling in the table; bytes unchanged

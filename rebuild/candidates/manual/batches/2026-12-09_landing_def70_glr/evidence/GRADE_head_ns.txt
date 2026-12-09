@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004fb150   WARN STANDIN_LEAF ?DrawGetEnvironment@@YIHPBE@Z (catalog CWorldMap::GetLoadedRegion; names another function)
+004fb150   MATCH            PASS   GetLoadedRegion
+
+WINS: 1
+  004fb150 MATCH CWorldMap::DrawGetEnvironment
+EXIT 0

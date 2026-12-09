@@ -1,0 +1,2 @@
+004fb150 OK
+passchk: 0 bad
