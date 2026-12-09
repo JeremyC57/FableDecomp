@@ -2299,3 +2299,5 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB27b run u2b (2D software-voice leftovers: vector deleting destructor, implicit destructor and three reverb-mix members)	naming	done	landing batches/2026-12-09_landing_nfb27_u2b
 2026-12-09	A	DEF70d run ora2 (PeekWorldMap unit: three self respells to PDB names and a full header port)	naming	done	landing batches/2026-12-09_landing_def70_ora2
 2026-12-09	A	DEF70e run glr (one row: CWorldMap GetLoadedRegion self respell)	naming	done	landing batches/2026-12-09_landing_def70_glr
+2026-12-09	A	NFB27 naming (agent in wt_BEH69: SalSw unit U2 and scope 3; brief BRIEF_NFB27.md)	naming	released	agent finished; runs u2a u2b oal handed back
+2026-12-09	A	NFB27c run oal (CSalOpenALVoice constructor, deleting and implicit destructors, four calls-only factory ports)	naming	done	landing batches/2026-12-09_landing_nfb27_oal
