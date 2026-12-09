@@ -1,0 +1,3 @@
+## 009e2560
+(self rename paired: ?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z -> ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z)
+copycmp: 1 head / 1 new sections, 0 differ

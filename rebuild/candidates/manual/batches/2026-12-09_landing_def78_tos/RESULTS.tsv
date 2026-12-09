@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009e2560	ACCEPT	?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	self respell (queue lines 670 / 1783; T3 nf303 0x009E2560): the row defines the two-PDB static __fastcall CPersistTraitsSLONG::TransferOut on engine/CPersistTraits.h (opt-in FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT) instead of the descriptive free function AppendLongToString; every landed binder (47 sources, compile census) already binds the PDB spelling

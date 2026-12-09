@@ -34865,7 +34865,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009e2460	GFGet2DDistance	_global	unknown	undefined	0		0	yes	accepted									
 009e24b0	GFRecalibrateFastSubFrameTimer	_global	__fastcall	void	0		1	yes	accepted									
 009e2540	CPUAheadCounterCallback	CEngineDebug	__cdecl	void	1	ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\global_CPUAheadCounterCallback_009e2540.cpp
-009e2560	TransferOutLong	CPersistContext	__thiscall	void	4	CTCInventoryBase *,CWideString *,long,bool	1	yes	accepted									
+009e2560	TransferOut	CPersistTraitsSLONG	__thiscall	void	4	CTCInventoryBase *,CWideString *,long,bool	1	yes	accepted									
 009e2590	TransferIn	CPersistTraitsSLONG	__fastcall	void	3	CPersistContext *,CStringParser *,long *	1	yes	accepted									
 009e27e0	CVertexBufferBase	CVertexBufferBase	__thiscall	undefined	1	CCompressedMemoryDataInputStream *	0	yes	accepted									
 009e2830	CVertexBufferWin32	CVertexBufferWin32	__thiscall	void	1	CChangingStateComponent *	1	yes	accepted									

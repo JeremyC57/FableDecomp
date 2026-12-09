@@ -18084,7 +18084,7 @@ address	symbol	status	leaf_given
 009e2330	?GFVCoordToACoord@@YIXABVC2DCoordI@@AAV1@@Z	RELOCATION_MATCH	?GFVCoordToACoord@
 009e23a0	?GFXToY@@YIMM@Z	RELOCATION_MATCH	GFXToY
 009e2540	_CPUAheadCounterCallback	MATCH	CPUAheadCounterCallback
-009e2560	?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z	RELOCATION_MATCH	AppendLongToString
+009e2560	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	RELOCATION_MATCH	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
 009e2590	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	RELOCATION_MATCH	TransferIn
 009e27e0	??0CVertexBufferBase@@QAE@XZ	RELOCATION_MATCH	??0CVertexBufferBase@
 009e2b20	?CVertexBufferBase_scalar_deleting_destructor@@YIPAXPAUCVertexBufferBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

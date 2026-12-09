@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009e2560   WARN STANDIN_LEAF ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (catalog CPersistContext::TransferOutLong; names another function)
+009e2560   RELOCATION_MATCH PASS   TransferOutLong
+
+WINS: 1
+  009e2560 RELOCATION_MATCH CPersistContext::?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+EXIT 0

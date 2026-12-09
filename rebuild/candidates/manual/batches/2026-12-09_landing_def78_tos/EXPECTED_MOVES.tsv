@@ -1,0 +1,2 @@
+address	from	to	why
+009e2560	split_fixable	agree_pdb	the self row moves from the descriptive free-function spelling ?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z to the two-PDB ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z that every landed binder already binds; queue lines 670 / 1783 close

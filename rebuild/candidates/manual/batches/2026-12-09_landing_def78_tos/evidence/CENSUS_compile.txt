@@ -1,0 +1,57 @@
+# compile census at HEAD (tools/census3.py): every landed source naming 9e2560 / AppendLongToString / TransferOutLong / Transfer_9e2560 / AppendIntegerText / FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT (54 sources); object symbols matching AppendLongToString|TransferOut@CPersistTraitsSLONG|TransferOutLong|Transfer_9e2560|AppendIntegerText|9e2560
+# result: 47 sources reference (U) the PDB ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z; only the self row 009e2560 names ?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z (T); no other spelling (the T:?TransferOut@CTransferableLong_009e2560@@ lines are the selves of rows 007b41a0 / 00cdcc00 / 00cdcf60, other addresses)
+00/40/CPersistContextTransferableComponentlong_TransferOut_0040e910.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/40/CPersistContextTransferableComponentunsignedchar_TransferOut_00405a10.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/40/CPersistContextTransferableComponentunsignedlong_TransferOut_0040f970.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/40/CPersistContextTransferableVectorETutorialCategory_TransferOut_0040fba0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/40/CPersistTraitsCActionInputControl_TransferOut_0040fa20.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/46/CPersistContext_TransferMap_00463334.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/47/CPersistContext_TransferMap_00475026.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/47/CPersistContext_TransferMap_0047550f.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/4a/CPersistContextTransferableComponentCWorldESaveType_TransferOut_004aa340.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/4a/CPersistContextTransferableComponentdouble_TransferOut_004aa410.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/4b/CPersistContextTransferableComponentENumAcceptedBoasts_TransferOut_004b8680.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/4c/CPersistContextTransferableComponentshort_TransferOut_004cbd30.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/4c/CPersistContextTransferableComponentsignedchar_TransferOut_004cbe00.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/56/CPersistContextTransferableVector_TransferOut_00566360.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/57/CPersistContextTransferableComponentEHeroTrainingStatus_TransferOut_0057f95e.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/57/CPersistContextTransferableVector_TransferOut_0057f70f.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/57/CPersistTraitsCHeroMarriageInfo_TransferOut_0057f78f.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/5c/CPersistTraitsNInventoryCItem_TransferOut_005c0e81.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/5c/CPersistTraitslong_TransferOut_005cc6c0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/5d/CPersistContext_TransferMaplongunsignedlong_005d8978.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/5d/CPersistTraitsEInputKey_TransferOut_005d8185.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/5e/CPersistContextTransferableVector_TransferOut_005e8cf0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/61/CPersistContextTransferableVector_TransferOut_006144f0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/61/CPersistTraitsCTCInventoryMapCUIMiniMapMarker_TransferOut_00614080.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/61/CPersistTraitsCTCInventoryMapCUIRegionInfo_TransferOut_00614290.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/68/CPersistContextTransferableComponentEOpinionAttitudeType_TransferOut_00685860.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/68/CPersistTraitsCOpinionTransientOffset_TransferOut_006859f0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/6c/CPersistContextTransferableVectorCOpinionDeedRecord_Resize_006c9de0.cpp	
+00/6c/CPersistTraitsCOpinionDeed_TransferOut_006c7960.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/6c/CPersistTraitsstdpairlongCOpinionDeed_TransferOut_006c78f0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/6d/CPersistTraitsstdpairCCharStringlong_TransferOut_006d3880.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/75/CPersistTraitsstdpairlonglong_TransferOut_00755a30.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/77/CPersistContextTransferableComponentEHeroCentreDoorType_TransferOut_0077fdc0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/7a/CPersistContextTransferableComponentEScriptingStateGroups_TransferOut_007ad7d0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/7b/CPersistContextTransferableComponentECrimeSeverity_TransferOut_007b41a0.cpp	T:?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/9e/CPersistTraitsSLONG_TransferIn_009e2590.cpp	
+00/9e/global_AppendLongToString_009e2560.cpp	T:?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z
+00/cd/CPersistContextTransferableComponent_TransferOut_00cdcdb0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/cd/unattributed_TransferOutCTransferableLong009e2560_00cdcc00.cpp	T:?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/cd/unattributed_TransferOutCTransferableLong009e2560_00cdcf60.cpp	T:?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/e1/CPersistContextTransferableComponentNScriptCQREscortTraderScriptEscortTraderQues_TransferIn_00e1e0d0.cpp	
+00/e1/CPersistContextTransferableComponentNScriptCQREscortTraderScriptEscortTraderQues_TransferOut_00e1e0f0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/e2/CPersistContextTransferableComponentNScriptCQREscortTraderManagerScriptEscortTra_TransferIn_00e25930.cpp	
+00/e2/CPersistContextTransferableComponentNScriptCQREscortTraderManagerScriptEscortTra_TransferOut_00e25950.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/e3/CPersistContextTransferableComponent_TransferOut_00e38f60.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/e7/CPersistContextTransferableComponentNScriptCVExposeMayorScriptPATHID_TransferIn_00e75b60.cpp	
+00/e7/CPersistContextTransferableComponentNScriptCVExposeMayorScriptPATHID_TransferOut_00e75b80.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/e7/CPersistContextTransferableComponentNScriptCVExposeMayorScriptSTAGEINPATH_TransferIn_00e759b0.cpp	
+00/e7/CPersistContextTransferableComponentNScriptCVExposeMayorScriptSTAGEINPATH_TransferOut_00e759d0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/e9/CPersistContextTransferableComponent_TransferOut_00e9e400.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/eb/CPersistContextTransferableComponent_TransferOut_00eb6730.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/eb/CPersistContextTransferableComponent_TransferOut_00eb68e0.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+00/f2/CPersistContextTransferableComponent_TransferOut_00f2d660.cpp	U:?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+CENSUS_DONE 54

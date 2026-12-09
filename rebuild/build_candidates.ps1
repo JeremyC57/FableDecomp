@@ -214839,7 +214839,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009e2560'
-        Module = 'CPersistContext'
+        Module = 'CPersistTraitsSLONG'
         Source = '00/9e/global_AppendLongToString_009e2560.cpp'
         TestSource = '00/9e/global_AppendLongToString_009e2560_test.cpp'
         PassPattern = '009e2560_TEST PASS'

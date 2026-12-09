@@ -1,0 +1,10 @@
+# ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+  Ego_r.publics.txt:   316096 | S_PUB32 [size = 96] `?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z`
+  FableWin.publics.txt:   2964328 | S_PUB32 [size = 96] `?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z`
+  egod_carved_names.tsv: -
+  sets: 2
+# ?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z
+  Ego_r.publics.txt: -
+  FableWin.publics.txt: -
+  egod_carved_names.tsv: -
+  sets: 0

@@ -1,0 +1,49 @@
+## strict new v head:
+1c1,3
+< 009e2560   LEAF_MISMATCH(?AppendLongToString@@YIXPAXAAVCCharString@@ABJ@Z) PASS   TransferOutLong
+---
+> 009e2560   WARN STANDIN_LEAF ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (catalog CPersistContext::TransferOutLong; names another function)
+> 009e2560   RELOCATION_MATCH PASS   TransferOutLong
+>   009e2560 RELOCATION_MATCH CPersistContext::?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+## after:
+1
+## gates2 (worktree tables):
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+009e2560 new:  head: 
+## relsym after:
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+relsym HEAD: relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+## rest:
+tos: ppcheck 2 same / 0 DIFF
+009e2560 new vtgate2: GATE2 OK vtmi: GATE2 OK
+009e2560 head vtgate2: GATE2 OK vtmi: GATE2 OK
+## crawl/purity.py classify, HEAD (orig/) / new (rows/): 009e2560 genuine/genuine
+## pkam (main tables + run):
+009e2560: 
+passchk: 0 bad
+## land_check:
+LC_DONE
+FAIL holds: 1 row(s) would be held
+      009e2560 T3 nf303
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF78/lc/tos/UNEXPECTED.txt
+OK   stale: HEAD graded into headwd/ and pk_all run on all 1 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)
+## postsim:
+# land_check post pk checks simulated on run tos's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+009e2560 leaf-line OK
+holds: 0
+## tracker (main, fresh before):
+009e2560	split_fixable	agree_pdb
+## witness:
+{'table_lines': 0}
+rows by grade: {'RELOCATION_MATCH': 1}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'self', 'func')	3
+R499-2 other-spelling pairs by (table, target status):
+rows with >= 1 missing pair: 0 of 1
+add lines: 0 in 0 files
+slots (HP26): vftables by resolution {}
+slots (HP26): {}
+PAIRS.tsv
+summary.txt
+ALLGATES_DONE

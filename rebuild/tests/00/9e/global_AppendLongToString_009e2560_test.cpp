@@ -9,16 +9,21 @@ class CCharString { public:
     const CCharString& operator+=(const CCharString& other) { std::strcat(text, other.text); return *this; }
 };
 CCharString GFIntToCharString(long value) { CCharString s; std::sprintf(s.text, "%ld", value); return s; }
-void AppendLongToString(void* context, CCharString& text, const long& value)
+class CPersistContext { public: int unused; };
+class CPersistTraitsSLONG { public:
+    static void TransferOut(CPersistContext& context, CCharString& out, const long& value);
+};
+void CPersistTraitsSLONG::TransferOut(CPersistContext& context, CCharString& out, const long& value)
 {
-    text += GFIntToCharString(value);
+    out += GFIntToCharString(value);
 }
 int main()
 {
     {
         CCharString s; std::strcpy(s.text, "n=");
-        long v = -42; AppendLongToString(0, s, v);
-        long w = 7; AppendLongToString(&v, s, w);
+        CPersistContext c0, c1;
+        long v = -42; CPersistTraitsSLONG::TransferOut(c0, s, v);
+        long w = 7; CPersistTraitsSLONG::TransferOut(c1, s, w);
         if (std::strcmp(s.text, "n=-427") || g_live != 1) { std::printf("009e2560_TEST FAIL\n"); return 1; }
     }
     if (g_live != 0) { std::printf("009e2560_TEST FAIL\n"); return 1; }

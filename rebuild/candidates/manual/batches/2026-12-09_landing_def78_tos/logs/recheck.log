@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009e2560   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 1
+  009e2560 RELOCATION_MATCH CPersistTraitsSLONG::?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
