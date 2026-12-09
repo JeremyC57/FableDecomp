@@ -1,0 +1,4 @@
+00b54890 UNDEF not in PDB sets / bindings: ?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A
+00b54e30 UNDEF not in PDB sets / bindings: ?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A
+00b625e0 UNDEF not in PDB sets / bindings: ??_GCShaderBase@@UAEPAXI@Z
+relsym: 7 objects, 3 problems, 0 vftables unbound at the retail address

@@ -10,7 +10,7 @@
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0 (out of line, the base); this TU's own
 //   ?CalcReflectToRefractBlendFactors@CEngineWaterSettings@@QAEXMM@Z 0x00BE94B0 (defined here; VC7.1 expands the call with the constants
 //   0 / 15 and folds it to the stores -1/15 and 1.0 at 0x00BE9CF5); cos as the x87 intrinsic (fcos on folded double angles).
-// Globals: g_pEngineEnvironmentDef 0x01436E24 (the landed CEngine::Initialise 0x00B26360 spelling; CEnvironmentDef members
+// Globals: NEngineInternal::GPEnvironmentDef 0x01436E24 (the landed CEngine::Initialise 0x00B26360 spelling; CEnvironmentDef members
 //   WaterLakeMinimumFlowSpeed +0x12C / WaterLakeMaximumFlowSpeed +0x130 / WaterBumpMap +0xD8 / WaterBumpMap2 +0xDC, Ego_r.pdb names).
 // Layout: engine/CEngineWaterSettings.h with the TYPED (C2DVector / CMatrix3x4 members) and CTOR (declarations) opt-ins.
 // Shape (each item measured against retail):
@@ -49,7 +49,7 @@
 #include <math.h>
 #pragma intrinsic(cos)
 
-extern const CEnvironmentDef* g_pEngineEnvironmentDef;        // 0x01436E24
+namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
 
 // Descriptive name (no original found in the Ego_r / FableWin name sets, strings or headers): the shore lookup mask at phase step k of
 // twelve (30 degrees apart) -- rises 0..2 over the first half turn (1 - cos), 2..4 over the second (cos + 3). File-local, always expanded.
@@ -130,8 +130,8 @@ CEngineWaterSettings::CEngineWaterSettings()
     IceBumpMapPCFrameOffsetSpeed = 0.1f;
     WaterBumpMapPCFrameOffsetSpeed = 0.1f;
     SeaBumpMapPCFrameOffsetSpeed = 0.1f;
-    LakeMinimumFlowSpeed = g_pEngineEnvironmentDef->WaterLakeMinimumFlowSpeed;
-    LakeMaximumFlowSpeed = g_pEngineEnvironmentDef->WaterLakeMaximumFlowSpeed;
+    LakeMinimumFlowSpeed = NEngineInternal::GPEnvironmentDef->WaterLakeMinimumFlowSpeed;
+    LakeMaximumFlowSpeed = NEngineInternal::GPEnvironmentDef->WaterLakeMaximumFlowSpeed;
     SwellOscilationSpeed = 0.05f;
     SwellFactor = 0.0625f;
     ShoreSwellFactor = 1.0f / 24.0f;
@@ -174,8 +174,8 @@ CEngineWaterSettings::CEngineWaterSettings()
     BumpmapGenerationShiftHistory[2][0][1] = C2DVector(0.0f, 0.0f);
     BumpmapGenerationShiftHistory[2][1][0] = C2DVector(0.0f, 0.0f);
     BumpmapGenerationShiftHistory[2][1][1] = C2DVector(0.0f, 0.0f);
-    BumpMap1BankIndex = g_pEngineEnvironmentDef->WaterBumpMap;
-    BumpMap2BankIndex = g_pEngineEnvironmentDef->WaterBumpMap2;
+    BumpMap1BankIndex = NEngineInternal::GPEnvironmentDef->WaterBumpMap;
+    BumpMap2BankIndex = NEngineInternal::GPEnvironmentDef->WaterBumpMap2;
 
     float bounds[12];
     bounds[0] = ShoreLookupMaskMatrix.E11;

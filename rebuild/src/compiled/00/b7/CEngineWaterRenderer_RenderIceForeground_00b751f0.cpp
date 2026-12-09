@@ -53,7 +53,7 @@
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }        // 0x01436E98
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
 namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
-extern const CEnvironmentDef* g_pEngineEnvironmentDef;                                // 0x01436E24
+namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
 namespace NEngineInternal { extern CEngineLightingManager* GPLightingManager; }      // 0x01436E9C
 namespace NEngineInternal { extern CEngineShadowRenderer* GPShadowRenderer; }        // 0x01436E60
 
@@ -70,7 +70,7 @@ FABLE_FORCEINLINE const CGraphicInfoFrame* CGraphicDataBank::PeekGraphicInfoFram
 FABLE_FORCEINLINE bool CEngineWaterRenderer::SetIceForegroundTexturesAndUVModes(bool shadows)
 {
     CGraphicFrame ice;
-    long ice_texture = g_pEngineEnvironmentDef->IceTexture;
+    long ice_texture = NEngineInternal::GPEnvironmentDef->IceTexture;
     if (!NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphicInfoFrame(ice_texture, 0)->GetFrame(ice, 0, 0))
         return false;
     NEngineInternal::GPRenderManager->AttachTextureToStage(0, IceBumpMap);

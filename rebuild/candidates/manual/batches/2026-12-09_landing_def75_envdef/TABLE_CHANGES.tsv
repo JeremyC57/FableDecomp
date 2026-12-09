@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	01436e24	00b54890	witness move (1/2), RN74-2 (a): the made-up spelling keeps one code user outside this run, B's landed row 0x00B53F60 (census evidence/CENSUS_only_binder.txt); row 0x00B54890 now binds ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B, already in the table (witness 00b761d0)

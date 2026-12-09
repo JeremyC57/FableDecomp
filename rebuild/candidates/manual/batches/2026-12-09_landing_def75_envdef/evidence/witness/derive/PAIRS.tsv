@@ -1,0 +1,638 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00b54890	1	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b54890	40	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b54890	52	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b54890	122	DISP32	?GetVolumeTexture@CGraphicInfo@@QBE_NPAPAVCVolumeTexture@@K@Z	009ffb20	same_witness	self	func	agree_pdb	?GetVolumeTexture@CGraphicInfo@@QBE_NPAPAVCVolumeTexture@@K@Z	leaf	-
+00b54890	142	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b54890	191	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b54890	218	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b54890	267	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b54890	309	dir32	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	01436ea0	other_witness	self	data	agree_pdb	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	leaf	-
+00b54890	343	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	351	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54890	373	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	380	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54890	401	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	409	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54890	415	dir32	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	01436ea0	other_witness	self	data	agree_pdb	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	leaf	-
+00b54890	449	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	458	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54890	480	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	487	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54890	508	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	516	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54890	571	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	616	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54890	641	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	694	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54890	706	DISP32	?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z	00b52160	same_witness	self	func	agree_pdb	?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z	leaf	-
+00b54890	762	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	767	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54890	951	DISP32	?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z	00b51f60	same_witness	self	func	agree_pdb	?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z	leaf	-
+00b54890	982	DISP32	?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	00b52dd0	same_witness	self	func	agree_pdb	?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	leaf	-
+00b54890	1002	DISP32	?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	00b52090	same_witness	self	func	agree_pdb	?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	leaf	-
+00b54890	1071	DISP32	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	0066e370	other_witness	self	func	agree_std	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I	leaf	-
+00b54890	1140	DISP32	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	0066e370	other_witness	self	func	agree_std	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I	leaf	-
+00b54890	1228	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	1240	DISP32	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	00988140	other_witness	self	func	agree_pdb	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	leaf	-
+00b54890	1246	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	1260	DISP32	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	00988020	other_witness	self	func	agree_pdb	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	leaf	-
+00b54890	1300	DISP32	?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z	00b54100	same_witness	other_spelling	func	split_fixable	?RenderRainBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z	leaf	-
+00b54890	1325	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54890	1330	DISP32	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	00988020	other_witness	self	func	agree_pdb	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	leaf	-
+00b54890	1367	DISP32	?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z	00b54100	same_witness	other_spelling	func	split_fixable	?RenderRainBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z	leaf	-
+00b54890	1387	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+00b54890	1404	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+00b54890	1413	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b54890	1418	DISP32	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	00a05840	other_witness	other_spelling	func	split_fixable	?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ	leaf	-
+00b54e30	1	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	50	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	61	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	226	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b54e30	244	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b54e30	278	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b54e30	296	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b54e30	338	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b54e30	370	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	385	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00b54e30	400	DISP32	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	other_witness	self	func	agree_pdb	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	leaf	-
+00b54e30	444	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b54e30	489	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	516	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	564	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	669	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	776	dir32	?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A	01436e48	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	875	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54e30	915	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54e30	951	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54e30	989	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54e30	1006	dir32	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	01436e1c	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	1044	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54e30	1060	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54e30	1084	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54e30	1098	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54e30	1110	DISP32	?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z	00b52160	other_witness	self	func	agree_pdb	?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z	leaf	-
+00b54e30	1156	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54e30	1161	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b54e30	1351	DISP32	?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z	00b51f60	other_witness	self	func	agree_pdb	?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z	leaf	-
+00b54e30	1382	DISP32	?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	00b52dd0	other_witness	self	func	agree_pdb	?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	leaf	-
+00b54e30	1402	DISP32	?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	00b52090	other_witness	self	func	agree_pdb	?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	leaf	-
+00b54e30	1471	DISP32	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	0066e370	other_witness	self	func	agree_std	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I	leaf	-
+00b54e30	1540	DISP32	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	0066e370	other_witness	self	func	agree_std	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I	leaf	-
+00b54e30	1624	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54e30	1636	DISP32	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	00988140	other_witness	self	func	agree_pdb	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	leaf	-
+00b54e30	1642	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54e30	1656	DISP32	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	00988020	other_witness	self	func	agree_pdb	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	leaf	-
+00b54e30	1700	DISP32	?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z	00b54210	same_witness	other_spelling	func	split_fixable	?RenderSnowBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z	leaf	-
+00b54e30	1721	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b54e30	1726	DISP32	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	00988020	other_witness	self	func	agree_pdb	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	leaf	-
+00b54e30	1768	DISP32	?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z	00b54210	same_witness	other_spelling	func	split_fixable	?RenderSnowBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z	leaf	-
+00b54e30	1786	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+00b54e30	1803	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+00b54e30	1827	DISP32	?Uninitialise@CGraphicFrameData@@QAEXXZ	009fcba0	other_witness	self	func	agree_pdb	?Uninitialise@CGraphicFrameData@@QAEXXZ	leaf	-
+00b54e30	1858	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00b54e30	1873	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00b54e30	1882	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b54e30	1887	DISP32	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	00a05840	other_witness	other_spelling	func	split_fixable	?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ	leaf	-
+00b625e0	10	DISP32	??0CEngineComponent@@QAE@XZ	00b59710	other_witness	self	func	split_fixable	??0CEngineComponent@@QAE@XZ	leaf	-
+00b625e0	21	dir32	??_7CEngineSkyRenderer@@6B@	012a293c	other_witness	self	vftable	agree_pdb	??_7CEngineSkyRenderer@@6B@	leaf	-
+00b625e0	26	DISP32	??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	other_witness	self	func	split_fixable	??0CBaseClassNonCopyable@@IAE@XZ	leaf	-
+00b625e0	69	dir32	??_7CVertexBufferWin32@@6B@	0129ba20	other_witness	self	vftable	agree_pdb	??_7CVertexBufferWin32@@6B@	leaf	-
+00b625e0	85	DISP32	??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	other_witness	self	func	split_fixable	??0CBaseClassNonCopyable@@IAE@XZ	leaf	-
+00b625e0	127	dir32	??_7CVertexBufferWin32@@6B@	0129ba20	other_witness	self	vftable	agree_pdb	??_7CVertexBufferWin32@@6B@	leaf	-
+00b625e0	138	DISP32	??0CIndexBuffer@@QAE@XZ	00ac1ec0	other_witness	self	func	agree_pdb	??0CIndexBuffer@@QAE@XZ	leaf	-
+00b625e0	151	DISP32	??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	other_witness	self	func	split_fixable	??0CBaseClassNonCopyable@@IAE@XZ	leaf	-
+00b625e0	193	dir32	??_7CVertexBufferWin32@@6B@	0129ba20	other_witness	self	vftable	agree_pdb	??_7CVertexBufferWin32@@6B@	leaf	-
+00b625e0	204	DISP32	??0CIndexBuffer@@QAE@XZ	00ac1ec0	other_witness	self	func	agree_pdb	??0CIndexBuffer@@QAE@XZ	leaf	-
+00b625e0	217	DISP32	??0CVertexShader@@QAE@XZ	00a62fb0	other_witness	self	func	agree_pdb	??0CVertexShader@@QAE@XZ	leaf	-
+00b625e0	228	DISP32	??0CVertexShader@@QAE@XZ	00a62fb0	other_witness	self	func	agree_pdb	??0CVertexShader@@QAE@XZ	leaf	-
+00b625e0	239	DISP32	??0CVertexShader@@QAE@XZ	00a62fb0	other_witness	self	func	agree_pdb	??0CVertexShader@@QAE@XZ	leaf	-
+00b625e0	250	DISP32	??0CPixelShader@@QAE@XZ	00a5ec00	other_witness	self	func	agree_pdb	??0CPixelShader@@QAE@XZ	leaf	-
+00b625e0	261	DISP32	??0CVertexShader@@QAE@XZ	00a62fb0	other_witness	self	func	agree_pdb	??0CVertexShader@@QAE@XZ	leaf	-
+00b625e0	272	DISP32	??0CVertexShader@@QAE@XZ	00a62fb0	other_witness	self	func	agree_pdb	??0CVertexShader@@QAE@XZ	leaf	-
+00b625e0	283	DISP32	??0CVertexShader@@QAE@XZ	00a62fb0	other_witness	self	func	agree_pdb	??0CVertexShader@@QAE@XZ	leaf	-
+00b625e0	294	DISP32	??0CPixelShader@@QAE@XZ	00a5ec00	other_witness	self	func	agree_pdb	??0CPixelShader@@QAE@XZ	leaf	-
+00b625e0	305	DISP32	??0CPixelShader@@QAE@XZ	00a5ec00	other_witness	self	func	agree_pdb	??0CPixelShader@@QAE@XZ	leaf	-
+00b625e0	316	DISP32	??0CPixelShader@@QAE@XZ	00a5ec00	other_witness	self	func	agree_pdb	??0CPixelShader@@QAE@XZ	leaf	-
+00b625e0	327	DISP32	??0CPixelShader@@QAE@XZ	00a5ec00	other_witness	self	func	agree_pdb	??0CPixelShader@@QAE@XZ	leaf	-
+00b625e0	338	DISP32	??0CVertexShader@@QAE@XZ	00a62fb0	other_witness	self	func	agree_pdb	??0CVertexShader@@QAE@XZ	leaf	-
+00b625e0	349	DISP32	??0CPixelShader@@QAE@XZ	00a5ec00	other_witness	self	func	agree_pdb	??0CPixelShader@@QAE@XZ	leaf	-
+00b625e0	360	DISP32	??0CWideString@@QAE@XZ	0099aed0	other_witness	self	func	split_fixable	??0CWideString@@QAE@XZ	leaf	-
+00b625e0	371	DISP32	??0CWideString@@QAE@XZ	0099aed0	other_witness	self	func	split_fixable	??0CWideString@@QAE@XZ	leaf	-
+00b625e0	471	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	486	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	504	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	518	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	533	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	558	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	564	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	585	DISP32	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	00a5d5f0	other_witness	self	func	split_fixable	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	628	dir32	??_7CVertexShader@@6B@	0129b3d0	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	658	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	671	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	687	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	693	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	714	DISP32	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	00a5d5f0	other_witness	self	func	split_fixable	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	763	dir32	??_7CVertexShader@@6B@	0129b3d0	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	801	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	817	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	823	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	844	DISP32	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	00a5d5f0	other_witness	self	func	split_fixable	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	893	dir32	??_7CVertexShader@@6B@	0129b3d0	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	931	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	947	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	953	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	974	DISP32	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	00a5d5f0	other_witness	self	func	split_fixable	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	1023	dir32	??_7CVertexShader@@6B@	0129b3d0	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	1061	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	1077	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	1083	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	1104	DISP32	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	00a5d720	other_witness	self	func	agree_pdb	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	1156	dir32	??_7CPixelShader@@6B@	0129a054	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	1197	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	1202	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	1218	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	1224	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	1245	DISP32	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	00a5d5f0	other_witness	self	func	split_fixable	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	1294	dir32	??_7CVertexShader@@6B@	0129b3d0	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	1331	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	1336	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	1352	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	1358	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	1379	DISP32	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	00a5d720	other_witness	self	func	agree_pdb	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	1467	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	1472	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	1500	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	1506	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	1527	DISP32	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	00a5d720	other_witness	self	func	agree_pdb	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	1619	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	1624	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	1645	DISP32	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	00a5d720	other_witness	self	func	agree_pdb	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	1733	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	1738	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	1754	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	1760	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	1781	DISP32	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	00a5d720	other_witness	self	func	agree_pdb	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	1869	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	1874	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	1890	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	1896	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	1917	DISP32	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	00a5d5f0	other_witness	self	func	split_fixable	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	1966	dir32	??_7CVertexShader@@6B@	0129b3d0	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	2003	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	2008	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	2024	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	2030	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	2051	DISP32	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	00a5d720	other_witness	self	func	agree_pdb	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	2139	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	2144	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	2160	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	2166	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	2187	DISP32	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	00a5d5f0	other_witness	self	func	split_fixable	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	2236	dir32	??_7CVertexShader@@6B@	0129b3d0	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	2273	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	2278	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	2294	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	2300	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	2321	DISP32	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	00a5d720	other_witness	self	func	agree_pdb	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	leaf	-
+00b625e0	2409	dir32	??_7CShaderBase@@6B@	0129a030	other_witness	no_self	vftable	split_fixable		leaf	-
+00b625e0	2414	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	2436	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+00b625e0	2449	dir32	?GPDefinitionManager@NEngineInternal@@3PBVCDefinitionManager@@B	01436e28	other_witness	self	data	agree_pdb	?GPDefinitionManager@NEngineInternal@@3PBVCDefinitionManager@@B	leaf	-
+00b625e0	2459	DISP32	?GetPDefFromClassIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@J@Z	009ade10	other_witness	self	func	agree_pdb	?GetPDefFromClassIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@J@Z	leaf	-
+00b625e0	2549	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00b625e0	2565	DISP32	??4CWideString@@QAEABV0@PBG@Z	0099b800	other_witness	self	func	agree_descriptive	??4CWideString@@QAEABV0@PBG@Z	leaf	-
+00b625e0	2581	DISP32	??4CWideString@@QAEABV0@PBG@Z	0099b800	other_witness	self	func	agree_descriptive	??4CWideString@@QAEABV0@PBG@Z	leaf	-
+00b625e0	2588	DISP32	?BuildBuffers@CEngineSkyRenderer@@AAEXXZ	00b620a0	same_witness	self	func	agree_pdb	?BuildBuffers@CEngineSkyRenderer@@AAEXXZ	leaf	-
+00b72180	13	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	25	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	228	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	246	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	280	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	298	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	340	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	390	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00b72180	405	DISP32	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	other_witness	self	func	agree_pdb	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	leaf	-
+00b72180	451	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	462	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	634	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	652	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	686	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	704	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	746	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	790	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00b72180	805	DISP32	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	other_witness	self	func	agree_pdb	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	leaf	-
+00b72180	849	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	874	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	1037	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	1055	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	1089	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	1107	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	1149	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	1193	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00b72180	1208	DISP32	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	other_witness	self	func	agree_pdb	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	leaf	-
+00b72180	1252	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	1276	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	1442	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	1460	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	1494	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	1512	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	1554	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	1598	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00b72180	1613	DISP32	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	other_witness	self	func	agree_pdb	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	leaf	-
+00b72180	1657	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	1682	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	1845	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	1863	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	1897	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b72180	1915	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b72180	1957	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	1989	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00b72180	2004	DISP32	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	other_witness	self	func	agree_pdb	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	leaf	-
+00b72180	2048	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b72180	2081	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b72180	2098	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b72180	2117	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b72180	2136	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b72180	2155	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b72180	2172	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	2196	DISP32	?StartTextureUse@CGPUScratchBufferTextureManager@@QAEPAVCTexture@@J@Z	00f36ee0	other_witness	other_spelling	func	split_fixable	?M@S@@QAEPAXH@Z	leaf	-
+00b72180	2216	DISP32	?StartTextureUse@CGPUScratchBufferTextureManager@@QAEPAVCTexture@@J@Z	00f36ee0	other_witness	other_spelling	func	split_fixable	?M@S@@QAEPAXH@Z	leaf	-
+00b72180	2236	DISP32	?StartTextureUse@CGPUScratchBufferTextureManager@@QAEPAVCTexture@@J@Z	00f36ee0	other_witness	other_spelling	func	split_fixable	?M@S@@QAEPAXH@Z	leaf	-
+00b72180	2256	DISP32	?StartTextureUse@CGPUScratchBufferTextureManager@@QAEPAVCTexture@@J@Z	00f36ee0	other_witness	other_spelling	func	split_fixable	?M@S@@QAEPAXH@Z	leaf	-
+00b72180	2267	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	2313	dir32	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	other_witness	self	data	agree_pdb	?SingletonInstance@CShaderRenderManager@@0V1@A	leaf	-
+00b72180	2326	dir32	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	other_witness	self	data	agree_pdb	?SingletonInstance@CShaderRenderManager@@0V1@A	leaf	-
+00b72180	2331	DISP32	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ	00987fe0	other_witness	self	func	agree_pdb	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ	leaf	-
+00b72180	2336	dir32	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	other_witness	self	data	agree_pdb	?SingletonInstance@CShaderRenderManager@@0V1@A	leaf	-
+00b72180	2349	dir32	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	other_witness	self	data	agree_pdb	?SingletonInstance@CShaderRenderManager@@0V1@A	leaf	-
+00b72180	2354	DISP32	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ	00988110	other_witness	other_spelling	func	split_fixable	?EnablePixelShaders@CShaderRenderManagerPixelShaderView@@QAEXXZ	leaf	-
+00b72180	2359	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	2464	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	2567	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	2670	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	2773	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	2876	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	2920	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	2964	DISP32	??0CBaseClass@@QAE@XZ	0099a2d0	other_witness	self	func	split_fixable	??0CBaseClass@@QAE@XZ	leaf	-
+00b72180	2977	dir32	??_7CSurface@@6B@	0122f84c	other_witness	no_self	vftable	split_fixable		leaf	-
+00b72180	2985	dir32	??_7CRenderTarget@@6B@	0129c800	other_witness	self	vftable	agree_pdb	??_7CRenderTarget@@6B@	leaf	-
+00b72180	3058	DISP32	?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	009f9e00	other_witness	self	func	agree_pdb	?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	leaf	-
+00b72180	3068	DISP32	??4CSurface@@QAEAAV0@ABV0@@Z	009f2e70	other_witness	self	func	agree_pdb	??4CSurface@@QAEAAV0@ABV0@@Z	leaf	-
+00b72180	3081	DISP32	?Uninitialise@CSurface@@QAEXXZ	009f2e20	other_witness	self	func	agree_pdb	?Uninitialise@CSurface@@QAEXXZ	leaf	-
+00b72180	3095	DISP32	?AttachTarget@CRenderTarget@@QAEXABVCSurface@@@Z	00a10e60	other_witness	self	func	agree_pdb	?AttachTarget@CRenderTarget@@QAEXABVCSurface@@@Z	leaf	-
+00b72180	3101	dir32	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	01436e1c	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3111	DISP32	?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z	009bf160	other_witness	other_spelling	func	split_fixable	?SetRenderTarget@CDisplayManagerSetRenderTargetView@@QAE_NAAVCRenderTarget@@@Z	leaf	-
+00b72180	3128	DISP32	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f2f90	other_witness	self	func	agree_pdb	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	leaf	-
+00b72180	3148	DISP32	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f2f90	other_witness	self	func	agree_pdb	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	leaf	-
+00b72180	3177	DISP32	?GFAYToVY@@YIMM@Z	009e1dd0	other_witness	self	func	agree_pdb	?GFAYToVY@@YIMM@Z	leaf	-
+00b72180	3208	DISP32	?GFAXToVX@@YIMM@Z	009e1da0	other_witness	self	func	agree_pdb	?GFAXToVX@@YIMM@Z	leaf	-
+00b72180	3225	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3267	DISP32	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	00a0b560	other_witness	self	func	agree_pdb	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	leaf	-
+00b72180	3274	DISP32	?RenderEnvironmentMap@CEngineWaterRenderer@@AAEXXZ	00b70a90	same_witness	self	func	agree_pdb	?RenderEnvironmentMap@CEngineWaterRenderer@@AAEXXZ	leaf	-
+00b72180	3283	DISP32	?DetachTarget@CRenderTarget@@QAEXXZ	00a10e10	other_witness	self	func	agree_pdb	?DetachTarget@CRenderTarget@@QAEXXZ	leaf	-
+00b72180	3294	DISP32	?GenerateMipmapsWithGPU@CTexture@@QAEXXZ	009faf70	same_witness	self	func	agree_pdb	?GenerateMipmapsWithGPU@CTexture@@QAEXXZ	leaf	-
+00b72180	3299	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3305	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3408	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3414	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3517	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3523	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3626	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3632	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3745	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b72180	3750	DISP32	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	00988020	other_witness	self	func	agree_pdb	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	leaf	-
+00b72180	3756	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b72180	3768	DISP32	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	00988140	other_witness	self	func	agree_pdb	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	leaf	-
+00b72180	3793	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3840	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3866	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	3950	DISP32	?GetNoLevels@CTexture@@QBEJXZ	009f9df0	other_witness	self	func	agree_pdb	?GetNoLevels@CTexture@@QBEJXZ	leaf	-
+00b72180	3982	DISP32	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	009f9db0	other_witness	self	func	agree_pdb	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	leaf	-
+00b72180	4011	DISP32	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	009f9db0	other_witness	self	func	agree_pdb	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	leaf	-
+00b72180	4040	DISP32	?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	009f9e00	other_witness	self	func	agree_pdb	?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	leaf	-
+00b72180	4050	DISP32	??4CSurface@@QAEAAV0@ABV0@@Z	009f2e70	other_witness	self	func	agree_pdb	??4CSurface@@QAEAAV0@ABV0@@Z	leaf	-
+00b72180	4062	dir32	??_7CSurface@@6B@	0122f84c	other_witness	no_self	vftable	split_fixable		leaf	-
+00b72180	4067	DISP32	?Uninitialise@CSurface@@QAEXXZ	009f2e20	other_witness	self	func	agree_pdb	?Uninitialise@CSurface@@QAEXXZ	leaf	-
+00b72180	4081	DISP32	?AttachTarget@CRenderTarget@@QAEXABVCSurface@@@Z	00a10e60	other_witness	self	func	agree_pdb	?AttachTarget@CRenderTarget@@QAEXABVCSurface@@@Z	leaf	-
+00b72180	4092	dir32	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	01436e1c	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	4097	DISP32	?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z	009bf160	other_witness	other_spelling	func	split_fixable	?SetRenderTarget@CDisplayManagerSetRenderTargetView@@QAE_NAAVCRenderTarget@@@Z	leaf	-
+00b72180	4114	DISP32	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f2f90	other_witness	self	func	agree_pdb	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	leaf	-
+00b72180	4134	DISP32	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f2f90	other_witness	self	func	agree_pdb	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	leaf	-
+00b72180	4163	DISP32	?GFAYToVY@@YIMM@Z	009e1dd0	other_witness	self	func	agree_pdb	?GFAYToVY@@YIMM@Z	leaf	-
+00b72180	4194	DISP32	?GFAXToVX@@YIMM@Z	009e1da0	other_witness	self	func	agree_pdb	?GFAXToVX@@YIMM@Z	leaf	-
+00b72180	4216	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	4238	DISP32	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	00a0b560	other_witness	self	func	agree_pdb	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	leaf	-
+00b72180	4251	DISP32	?RenderBumpMap@CEngineWaterRenderer@@AAEXW4EWaterArrayIndexAliases@@@Z	00b6e890	same_witness	self	func	agree_pdb	?RenderBumpMap@CEngineWaterRenderer@@AAEXW4EWaterArrayIndexAliases@@@Z	leaf	-
+00b72180	4260	DISP32	?DetachTarget@CRenderTarget@@QAEXXZ	00a10e10	other_witness	self	func	agree_pdb	?DetachTarget@CRenderTarget@@QAEXXZ	leaf	-
+00b72180	4272	DISP32	?GetNoLevels@CTexture@@QBEJXZ	009f9df0	other_witness	self	func	agree_pdb	?GetNoLevels@CTexture@@QBEJXZ	leaf	-
+00b72180	4305	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	4352	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	4378	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	4466	DISP32	?GetNoLevels@CTexture@@QBEJXZ	009f9df0	other_witness	self	func	agree_pdb	?GetNoLevels@CTexture@@QBEJXZ	leaf	-
+00b72180	4500	DISP32	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	009f9db0	other_witness	self	func	agree_pdb	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	leaf	-
+00b72180	4533	DISP32	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	009f9db0	other_witness	self	func	agree_pdb	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	leaf	-
+00b72180	4564	DISP32	?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	009f9e00	other_witness	self	func	agree_pdb	?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	leaf	-
+00b72180	4574	DISP32	??4CSurface@@QAEAAV0@ABV0@@Z	009f2e70	other_witness	self	func	agree_pdb	??4CSurface@@QAEAAV0@ABV0@@Z	leaf	-
+00b72180	4586	dir32	??_7CSurface@@6B@	0122f84c	other_witness	no_self	vftable	split_fixable		leaf	-
+00b72180	4591	DISP32	?Uninitialise@CSurface@@QAEXXZ	009f2e20	other_witness	self	func	agree_pdb	?Uninitialise@CSurface@@QAEXXZ	leaf	-
+00b72180	4605	DISP32	?AttachTarget@CRenderTarget@@QAEXABVCSurface@@@Z	00a10e60	other_witness	self	func	agree_pdb	?AttachTarget@CRenderTarget@@QAEXABVCSurface@@@Z	leaf	-
+00b72180	4611	dir32	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	01436e1c	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	4621	DISP32	?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z	009bf160	other_witness	other_spelling	func	split_fixable	?SetRenderTarget@CDisplayManagerSetRenderTargetView@@QAE_NAAVCRenderTarget@@@Z	leaf	-
+00b72180	4638	DISP32	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f2f90	other_witness	self	func	agree_pdb	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	leaf	-
+00b72180	4658	DISP32	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f2f90	other_witness	self	func	agree_pdb	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	leaf	-
+00b72180	4687	DISP32	?GFAYToVY@@YIMM@Z	009e1dd0	other_witness	self	func	agree_pdb	?GFAYToVY@@YIMM@Z	leaf	-
+00b72180	4718	DISP32	?GFAXToVX@@YIMM@Z	009e1da0	other_witness	self	func	agree_pdb	?GFAXToVX@@YIMM@Z	leaf	-
+00b72180	4737	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	4762	DISP32	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	00a0b560	other_witness	self	func	agree_pdb	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	leaf	-
+00b72180	4775	DISP32	?RenderBumpMap@CEngineWaterRenderer@@AAEXW4EWaterArrayIndexAliases@@@Z	00b6e890	same_witness	self	func	agree_pdb	?RenderBumpMap@CEngineWaterRenderer@@AAEXW4EWaterArrayIndexAliases@@@Z	leaf	-
+00b72180	4784	DISP32	?DetachTarget@CRenderTarget@@QAEXXZ	00a10e10	other_witness	self	func	agree_pdb	?DetachTarget@CRenderTarget@@QAEXXZ	leaf	-
+00b72180	4796	DISP32	?GetNoLevels@CTexture@@QBEJXZ	009f9df0	other_witness	self	func	agree_pdb	?GetNoLevels@CTexture@@QBEJXZ	leaf	-
+00b72180	4830	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	4908	DISP32	?GetNoLevels@CTexture@@QBEJXZ	009f9df0	other_witness	self	func	agree_pdb	?GetNoLevels@CTexture@@QBEJXZ	leaf	-
+00b72180	4944	DISP32	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	009f9db0	other_witness	self	func	agree_pdb	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	leaf	-
+00b72180	4973	DISP32	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	009f9db0	other_witness	self	func	agree_pdb	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	leaf	-
+00b72180	5000	DISP32	?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	009f9e00	other_witness	self	func	agree_pdb	?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	leaf	-
+00b72180	5010	DISP32	??4CSurface@@QAEAAV0@ABV0@@Z	009f2e70	other_witness	self	func	agree_pdb	??4CSurface@@QAEAAV0@ABV0@@Z	leaf	-
+00b72180	5022	dir32	??_7CSurface@@6B@	0122f84c	other_witness	no_self	vftable	split_fixable		leaf	-
+00b72180	5027	DISP32	?Uninitialise@CSurface@@QAEXXZ	009f2e20	other_witness	self	func	agree_pdb	?Uninitialise@CSurface@@QAEXXZ	leaf	-
+00b72180	5041	DISP32	?AttachTarget@CRenderTarget@@QAEXABVCSurface@@@Z	00a10e60	other_witness	self	func	agree_pdb	?AttachTarget@CRenderTarget@@QAEXABVCSurface@@@Z	leaf	-
+00b72180	5047	dir32	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	01436e1c	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	5057	DISP32	?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z	009bf160	other_witness	other_spelling	func	split_fixable	?SetRenderTarget@CDisplayManagerSetRenderTargetView@@QAE_NAAVCRenderTarget@@@Z	leaf	-
+00b72180	5074	DISP32	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f2f90	other_witness	self	func	agree_pdb	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	leaf	-
+00b72180	5094	DISP32	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f2f90	other_witness	self	func	agree_pdb	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	leaf	-
+00b72180	5127	DISP32	?GFAYToVY@@YIMM@Z	009e1dd0	other_witness	self	func	agree_pdb	?GFAYToVY@@YIMM@Z	leaf	-
+00b72180	5158	DISP32	?GFAXToVX@@YIMM@Z	009e1da0	other_witness	self	func	agree_pdb	?GFAXToVX@@YIMM@Z	leaf	-
+00b72180	5180	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	5202	DISP32	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	00a0b560	other_witness	self	func	agree_pdb	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	leaf	-
+00b72180	5209	DISP32	?RenderIceBumpMap@CEngineWaterRenderer@@AAEXXZ	00b6e3e0	same_witness	self	func	agree_pdb	?RenderIceBumpMap@CEngineWaterRenderer@@AAEXXZ	leaf	-
+00b72180	5218	DISP32	?DetachTarget@CRenderTarget@@QAEXXZ	00a10e10	other_witness	self	func	agree_pdb	?DetachTarget@CRenderTarget@@QAEXXZ	leaf	-
+00b72180	5230	DISP32	?GetNoLevels@CTexture@@QBEJXZ	009f9df0	other_witness	self	func	agree_pdb	?GetNoLevels@CTexture@@QBEJXZ	leaf	-
+00b72180	5243	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	5271	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	5304	dir32	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	01436e1c	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	5309	DISP32	?SetRenderTargetAsBackScreen@CDisplayManager@@QAE_NXZ	009bf220	other_witness	other_spelling	func	split_fixable	?SetRenderTargetAsBackScreen@CDisplayManagerBackScreenView@@QAE_NXZ	leaf	-
+00b72180	5318	DISP32	?DetachTarget@CRenderTarget@@QAEXXZ	00a10e10	other_witness	self	func	agree_pdb	?DetachTarget@CRenderTarget@@QAEXXZ	leaf	-
+00b72180	5327	DISP32	?DetachZBuffer@CRenderTarget@@QAEXXZ	00a10e20	other_witness	self	func	agree_pdb	?DetachZBuffer@CRenderTarget@@QAEXXZ	leaf	-
+00b72180	5333	dir32	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	01436ea0	other_witness	self	data	agree_pdb	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	leaf	-
+00b72180	5338	DISP32	?RefreshD3DTransforms@CEngineCamera@@QAEXXZ	00b2fc50	other_witness	other_spelling	func	split_fixable	?RefreshD3DTransforms@CEngineCamera_Methods@@QAEXXZ	leaf	-
+00b72180	5347	DISP32	?Uninitialise@CSurface@@QAEXXZ	009f2e20	other_witness	self	func	agree_pdb	?Uninitialise@CSurface@@QAEXXZ	leaf	-
+00b72180	5352	dir32	??_7CSurface@@6B@	0122f84c	other_witness	no_self	vftable	split_fixable		leaf	-
+00b72180	5365	DISP32	?Uninitialise@CSurface@@QAEXXZ	009f2e20	other_witness	self	func	agree_pdb	?Uninitialise@CSurface@@QAEXXZ	leaf	-
+00b72180	5378	DISP32	?Uninitialise@CSurface@@QAEXXZ	009f2e20	other_witness	self	func	agree_pdb	?Uninitialise@CSurface@@QAEXXZ	leaf	-
+00b72180	5391	DISP32	?Uninitialise@CSurface@@QAEXXZ	009f2e20	other_witness	self	func	agree_pdb	?Uninitialise@CSurface@@QAEXXZ	leaf	-
+00b72180	5400	DISP32	??1CBaseClass@@UAE@XZ	0099a2e0	other_witness	self	func	split_fixable	??1CBaseClass@@UAE@XZ	leaf	-
+00b72180	5410	dir32	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	other_witness	self	data	agree_pdb	?SingletonInstance@CShaderRenderManager@@0V1@A	leaf	-
+00b72180	5419	dir32	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	other_witness	self	data	agree_pdb	?SingletonInstance@CShaderRenderManager@@0V1@A	leaf	-
+00b72180	5426	DISP32	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ	00987fe0	other_witness	self	func	agree_pdb	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ	leaf	-
+00b72180	5433	DISP32	?DisableVertexShaders@CShaderRenderManager@@QAEXXZ	009880e0	other_witness	self	func	agree_pdb	?DisableVertexShaders@CShaderRenderManager@@QAEXXZ	leaf	-
+00b72180	5443	dir32	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	other_witness	self	data	agree_pdb	?SingletonInstance@CShaderRenderManager@@0V1@A	leaf	-
+00b72180	5452	dir32	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	other_witness	self	data	agree_pdb	?SingletonInstance@CShaderRenderManager@@0V1@A	leaf	-
+00b72180	5459	DISP32	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ	00988110	other_witness	other_spelling	func	split_fixable	?EnablePixelShaders@CShaderRenderManagerPixelShaderView@@QAEXXZ	leaf	-
+00b72180	5466	DISP32	?DisablePixelShaders@CShaderRenderManager@@QAEXXZ	00988190	other_witness	other_spelling	func	split_fixable	?DisablePixelShaders@CShaderRenderManagerDisablePixelShaderView@@QAEXXZ	leaf	-
+00b72180	5472	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b72180	5477	DISP32	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	00a05840	other_witness	other_spelling	func	split_fixable	?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ	leaf	-
+00b72180	5496	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b72180	5515	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b72180	5534	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b72180	5553	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b72180	5572	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	same_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b751f0	14	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	53	dir32	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	01436e60	other_witness	self	data	agree_pdb	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	leaf	-
+00b751f0	64	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	70	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	247	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b751f0	265	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b751f0	299	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b751f0	317	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b751f0	359	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b751f0	384	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	406	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b751f0	418	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00b751f0	433	DISP32	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	other_witness	self	func	agree_pdb	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	leaf	-
+00b751f0	477	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b751f0	521	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	547	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	601	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	627	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	678	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	704	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	710	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	813	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	819	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	922	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	928	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	1031	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	1037	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	1140	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	1146	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	1249	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	1255	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	1374	dir32	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	01436e60	other_witness	self	data	agree_pdb	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	leaf	-
+00b751f0	1405	DISP32	?SetupShadowFuncRenderStates@CEngineShadowRenderer@@QAEXJABUCColorBufferDepthPackParameters@1@@Z	00b50510	same_witness	self	func	agree_pdb	?SetupShadowFuncRenderStates@CEngineShadowRenderer@@QAEXJABUCColorBufferDepthPackParameters@1@@Z	leaf	-
+00b751f0	1422	DISP32	?Uninitialise@CGraphicFrameData@@QAEXXZ	009fcba0	other_witness	self	func	agree_pdb	?Uninitialise@CGraphicFrameData@@QAEXXZ	leaf	-
+00b751f0	1453	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00b751f0	1468	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00b751f0	1477	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1487	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b751f0	1499	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1510	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b751f0	1554	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1565	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b751f0	1576	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1589	DISP32	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	00b7edf0	other_witness	self	func	agree_std	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBo	leaf	-
+00b751f0	1595	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1608	DISP32	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	other_witness	self	func	agree_pdb	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	leaf	-
+00b751f0	1614	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1628	DISP32	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	other_witness	self	func	agree_pdb	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	leaf	-
+00b751f0	1641	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1648	DISP32	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	other_witness	self	func	agree_pdb	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	leaf	-
+00b751f0	1654	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1668	DISP32	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	other_witness	self	func	agree_pdb	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	leaf	-
+00b751f0	1720	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1785	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	1856	DISP32	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	0098b930	other_witness	self	func	agree_pdb	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	leaf	-
+00b751f0	1868	DISP32	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	00988a20	other_witness	other_spelling	func	split_fixable	?UpdatePixelShader@CShaderRenderManagerUpdatePixelShaderView@@QAEXXZ	leaf	-
+00b751f0	1880	DISP32	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	00989bf0	other_witness	other_spelling	func	split_fixable	?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ	leaf	-
+00b751f0	1892	DISP32	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	0098a8e0	other_witness	self	func	agree_pdb	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	1906	DISP32	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	00989640	other_witness	self	func	agree_pdb	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	1918	DISP32	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	00989760	other_witness	self	func	agree_pdb	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	1933	DISP32	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	009897c0	other_witness	self	func	agree_pdb	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	1947	DISP32	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ	0098a760	other_witness	other_spelling	func	split_fixable	?UpdateLightGlobals@CShaderRenderManagerUpdateLightGlobalsView@@QAEXXZ	leaf	-
+00b751f0	1961	DISP32	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ	0098a540	other_witness	self	func	agree_pdb	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	1978	DISP32	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	00988290	other_witness	self	func	agree_pdb	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	leaf	-
+00b751f0	1990	DISP32	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	00988a50	other_witness	self	func	agree_pdb	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	2002	DISP32	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	00989700	other_witness	self	func	agree_pdb	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	2008	dir32	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	01436e9c	other_witness	self	data	agree_pdb	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	leaf	-
+00b751f0	2013	DISP32	?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ	00b46c80	other_witness	self	func	agree_pdb	?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ	leaf	-
+00b751f0	2018	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	2124	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	2264	dir32	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	01436e9c	other_witness	self	data	agree_pdb	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	leaf	-
+00b751f0	2306	DISP32	?GetLightsInArea@CEngineLightingManager@@QAEPAVCEngineLocalLightArray@@ABVC3DBoundingBox@@JABVCEnginePrimitiveThemeChannelDesc@@@Z	00b46280	other_witness	self	func	agree_pdb	?GetLightsInArea@CEngineLightingManager@@QAEPAVCEngineLocalLightArray@@ABVC3DBoundingBox@@JABVCEnginePrimitiveThemeChann	leaf	-
+00b751f0	2312	dir32	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	01436e9c	other_witness	self	data	agree_pdb	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	leaf	-
+00b751f0	2320	DISP32	?SetupShaderPointLights@CEngineLightingManager@@QAEXABVCEngineLocalLightArray@@@Z	00b44f20	other_witness	self	func	agree_pdb	?SetupShaderPointLights@CEngineLightingManager@@QAEXABVCEngineLocalLightArray@@@Z	leaf	-
+00b751f0	2341	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	2353	DISP32	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	00988140	other_witness	self	func	agree_pdb	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	leaf	-
+00b751f0	2365	DISP32	?GetIceForegroundColbuffShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	00b6dfd0	same_witness	self	func	agree_pdb	?GetIceForegroundColbuffShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	leaf	-
+00b751f0	2373	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	2385	DISP32	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	00988140	other_witness	self	func	agree_pdb	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	leaf	-
+00b751f0	2397	DISP32	?GetIceForegroundShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	00b6df90	same_witness	self	func	agree_pdb	?GetIceForegroundShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	leaf	-
+00b751f0	2412	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	2417	DISP32	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	00988140	other_witness	self	func	agree_pdb	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	leaf	-
+00b751f0	2429	DISP32	?GetIceForegroundVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	00b6df50	same_witness	self	func	agree_pdb	?GetIceForegroundVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	leaf	-
+00b751f0	2435	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	2441	DISP32	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	00988020	other_witness	self	func	agree_pdb	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	leaf	-
+00b751f0	2447	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b751f0	2518	DISP32	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	0098b930	other_witness	self	func	agree_pdb	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	leaf	-
+00b751f0	2534	DISP32	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	00988a20	other_witness	other_spelling	func	split_fixable	?UpdatePixelShader@CShaderRenderManagerUpdatePixelShaderView@@QAEXXZ	leaf	-
+00b751f0	2546	DISP32	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	00989bf0	other_witness	other_spelling	func	split_fixable	?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ	leaf	-
+00b751f0	2558	DISP32	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	00989760	other_witness	self	func	agree_pdb	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	2573	DISP32	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	009897c0	other_witness	self	func	agree_pdb	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	2587	DISP32	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ	0098a760	other_witness	other_spelling	func	split_fixable	?UpdateLightGlobals@CShaderRenderManagerUpdateLightGlobalsView@@QAEXXZ	leaf	-
+00b751f0	2601	DISP32	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ	0098a540	other_witness	self	func	agree_pdb	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	2618	DISP32	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	00988290	other_witness	self	func	agree_pdb	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	leaf	-
+00b751f0	2630	DISP32	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	00988a50	other_witness	self	func	agree_pdb	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	2642	DISP32	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	00989700	other_witness	self	func	agree_pdb	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	leaf	-
+00b751f0	2662	DISP32	?Render@CWaterPatchMesh@@QBEXJ@Z	00beaca0	other_witness	self	func	agree_pdb	?Render@CWaterPatchMesh@@QBEXJ@Z	leaf	-
+00b751f0	2692	dir32	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	01436e9c	other_witness	self	data	agree_pdb	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	leaf	-
+00b751f0	2697	DISP32	?DisablePointLights@CEngineLightingManager@@QAEXXZ	00b44d50	same_witness	self	func	agree_pdb	?DisablePointLights@CEngineLightingManager@@QAEXXZ	leaf	-
+00b751f0	2703	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b751f0	2708	DISP32	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	00a05840	other_witness	other_spelling	func	split_fixable	?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ	leaf	-
+00b77370	1	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	49	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	60	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	228	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b77370	246	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b77370	280	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b77370	298	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b77370	340	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b77370	367	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	373	dir32	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	483	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b77370	495	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00b77370	510	DISP32	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	other_witness	self	func	agree_pdb	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	leaf	-
+00b77370	554	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b77370	633	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b77370	651	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b77370	685	DISP32	?ListRemove@CResource@@AAEXXZ	009fbfb0	other_witness	self	func	agree_pdb	?ListRemove@CResource@@AAEXXZ	leaf	-
+00b77370	703	DISP32	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	other_witness	self	func	agree_pdb	?ListInsert@CResource@@AAEXPAV1@0@Z	leaf	-
+00b77370	745	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b77370	770	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	799	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b77370	830	DISP32	?Uninitialise@CGraphicFrameData@@QAEXXZ	009fcba0	other_witness	self	func	agree_pdb	?Uninitialise@CGraphicFrameData@@QAEXXZ	leaf	-
+00b77370	861	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00b77370	876	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00b77370	891	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00b77370	908	DISP32	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	other_witness	self	func	agree_pdb	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	leaf	-
+00b77370	946	DISP32	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	other_witness	self	func	agree_pdb	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	leaf	-
+00b77370	990	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1016	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1071	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1097	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1152	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1178	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1184	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1287	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1293	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1396	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1402	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1505	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1511	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1614	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1620	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1723	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1729	dir32	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	1850	DISP32	?Uninitialise@CGraphicFrameData@@QAEXXZ	009fcba0	other_witness	self	func	agree_pdb	?Uninitialise@CGraphicFrameData@@QAEXXZ	leaf	-
+00b77370	1881	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00b77370	1896	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00b77370	1914	DISP32	??_GCGraphicFrameData@@QAEPAXI@Z	0041bdf0	other_witness	self	func	agree_pdb	??_GCGraphicFrameData@@QAEPAXI@Z	leaf	-
+00b77370	1940	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	1950	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b77370	1956	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	1969	DISP32	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	00988020	other_witness	self	func	agree_pdb	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	leaf	-
+00b77370	1982	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	1987	DISP32	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	00988140	other_witness	self	func	agree_pdb	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	leaf	-
+00b77370	1993	dir32	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	2071	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2077	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b77370	2109	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2118	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b77370	2150	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2158	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b77370	2182	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2212	DISP32	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	other_witness	self	func	agree_pdb	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	leaf	-
+00b77370	2223	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2236	DISP32	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	00b7edf0	other_witness	self	func	agree_std	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBo	leaf	-
+00b77370	2242	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2255	DISP32	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	other_witness	self	func	agree_pdb	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	leaf	-
+00b77370	2261	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2275	DISP32	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	other_witness	self	func	agree_pdb	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	leaf	-
+00b77370	2288	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2295	DISP32	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	other_witness	self	func	agree_pdb	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	leaf	-
+00b77370	2301	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2315	DISP32	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	other_witness	self	func	agree_pdb	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	leaf	-
+00b77370	2367	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2432	dir32	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	other_witness	self	data	agree_pdb	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	leaf	-
+00b77370	2503	DISP32	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	0098b930	other_witness	self	func	agree_pdb	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	leaf	-
+00b77370	2515	DISP32	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	00988a20	other_witness	other_spelling	func	split_fixable	?UpdatePixelShader@CShaderRenderManagerUpdatePixelShaderView@@QAEXXZ	leaf	-
+00b77370	2527	DISP32	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	00989bf0	other_witness	other_spelling	func	split_fixable	?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ	leaf	-
+00b77370	2539	DISP32	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	0098a8e0	other_witness	self	func	agree_pdb	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	leaf	-
+00b77370	2553	DISP32	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	00989640	other_witness	self	func	agree_pdb	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	leaf	-
+00b77370	2565	DISP32	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	00989760	other_witness	self	func	agree_pdb	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	leaf	-
+00b77370	2580	DISP32	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	009897c0	other_witness	self	func	agree_pdb	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	leaf	-
+00b77370	2594	DISP32	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ	0098a760	other_witness	other_spelling	func	split_fixable	?UpdateLightGlobals@CShaderRenderManagerUpdateLightGlobalsView@@QAEXXZ	leaf	-
+00b77370	2611	DISP32	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	00988290	other_witness	self	func	agree_pdb	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	leaf	-
+00b77370	2623	DISP32	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	00988a50	other_witness	self	func	agree_pdb	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	leaf	-
+00b77370	2635	DISP32	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	00989700	other_witness	self	func	agree_pdb	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	leaf	-
+00b77370	2666	DISP32	?Render@CWaterPatchMesh@@QBEXJ@Z	00beaca0	other_witness	self	func	agree_pdb	?Render@CWaterPatchMesh@@QBEXJ@Z	leaf	-
+00b77370	2685	dir32	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	other_witness	no_self	data	split_fixable		leaf	-
+00b77370	2690	DISP32	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	00a05840	other_witness	other_spelling	func	split_fixable	?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ	leaf	-
+00be9920	10	DISP32	??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	other_witness	self	func	split_fixable	??0CBaseClassNonCopyable@@IAE@XZ	leaf	-
+00be9920	24	dir32	??_7CEngineWaterSettings@@6B@	012a8114	same_witness	self	vftable	agree_pdb	??_7CEngineWaterSettings@@6B@	leaf	-
+00be9920	919	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00be9920	934	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00be9920	1393	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00be9920	1411	dir32	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	01436e24	other_witness	no_self	data	split_fixable		leaf	-
+00b625e0	-	slot	??_ECEngineSkyRenderer@@UAEPAXI@Z	00b66e70	missing	other_spelling	slot	rtti_identified	?ScalarDeletingDestructor@CEngineSkyRenderer@@QAEPAXI@Z	slot	??_7CEngineSkyRenderer@@6B@#0
+00b625e0	-	slot	?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z	00b61db0	missing	other_spelling	slot	agree_pdb	?FrameStart@CEngineSkyRenderer@@UAEXABVCEngineComponentParams@@@Z	slot	??_7CEngineSkyRenderer@@6B@#1
+00b625e0	-	slot	?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z	00b28c30	other_witness	self	slot	agree_pdb	?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z	slot	??_7CEngineSkyRenderer@@6B@#2
+00b625e0	-	slot	?LoadNewScene@CEngineComponent@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	00b63800	missing	other_spelling	slot	agree_pdb	?LoadNewScene@CEngineSkyRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	slot	??_7CEngineSkyRenderer@@6B@#3
+00b625e0	-	slot	?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z	00b662f0	missing	other_spelling	slot	rtti_identified	?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z	slot	??_7CEngineSkyRenderer@@6B@#4
+00b625e0	-	slot	?PreLayerRender@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z	00b28c60	other_witness	self	slot	agree_pdb	?PreLayerRender@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z	slot	??_7CEngineSkyRenderer@@6B@#5
+00b625e0	-	slot	?PostLayerRender@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z	00b28c70	other_witness	self	slot	agree_pdb	?PostLayerRender@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z	slot	??_7CEngineSkyRenderer@@6B@#6
+00b625e0	-	slot	?WorldFrameUpdate@CEngineComponent@@UAEX_N@Z	00b62440	missing	other_spelling	slot	agree_pdb	?WorldFrameUpdate@CEngineSkyRenderer@@UAEX_N@Z	slot	??_7CEngineSkyRenderer@@6B@#7
+00b625e0	-	slot	?PausedWorldFrameUpdate@CEngineComponent@@UAEXXZ	00b28c90	other_witness	self	slot	agree_pdb	?PausedWorldFrameUpdate@CEngineComponent@@UAEXXZ	slot	??_7CEngineSkyRenderer@@6B@#8
+00b625e0	-	slot	?GetConsoleEnableFunctionName@CEngineComponent@@UAE?AVCCharString@@XZ	00b66dc0	missing	other_spelling	slot	agree_pdb	?GetConsoleEnableFunctionName@CEngineSkyRenderer@@UAE?AVCCharString@@XZ	slot	??_7CEngineSkyRenderer@@6B@#9
+00b625e0	-	slot	?PeekSceneFilterFlags@CEngineSkyRenderer@@UBEKXZ	00b66de0	missing	self	slot	agree_pdb	?PeekSceneFilterFlags@CEngineSkyRenderer@@UBEKXZ	slot	??_7CEngineSkyRenderer@@6B@#10
+00b625e0	-	slot	?OnReleaseDefaultPoolResources@CEngineComponent@@UAEXXZ	00b28cc0	other_witness	self	slot	agree_pdb	?OnReleaseDefaultPoolResources@CEngineComponent@@UAEXXZ	slot	??_7CEngineSkyRenderer@@6B@#11
+00b625e0	-	slot	?OnRestoreDefaultPoolResources@CEngineComponent@@UAE_NXZ	00b28cd0	other_witness	self	slot	agree_pdb	?OnRestoreDefaultPoolResources@CEngineComponent@@UAE_NXZ	slot	??_7CEngineSkyRenderer@@6B@#12
+00b625e0	-	slot	??_ECIndexBuffer@@UAEPAXI@Z	00ac2070	other_witness	self	slot	agree_pdb	??_GCIndexBuffer@@UAEPAXI@Z	slot	??_7CIndexBuffer@@6B@#0
+00b625e0	-	slot	?RelocateData@CIndexBuffer@@UAEXJPAX0J@Z	00ac1f50	other_witness	self	slot	agree_pdb	?RelocateData@CIndexBuffer@@UAEXJPAX0J@Z	slot	??_7CIndexBuffer@@6B@#1
+00b625e0	-	slot	?CanRelocateData@CMovableResource@@UBE_NJ@Z	009d50f0	missing	other_spelling	slot	rtti_identified	?M@C009d50f0@@QAE_NH@Z	slot	??_7CIndexBuffer@@6B@#2
+00b625e0	-	slot	?Verify@CMovableResource@@UBEKXZ	009d5100	missing	other_spelling	slot	rtti_identified	?CMovableResource_Verify@@YIHXZ	slot	??_7CIndexBuffer@@6B@#3
+00b625e0	-	slot	??_ECMovableResource@@UAEPAXI@Z	009d5110	other_witness	self	slot	agree_pdb	??_GCMovableResource@@UAEPAXI@Z	slot	??_7CMovableResource@@6B@#0
+00b625e0	-	slot	__purecall	00bfea08	other_witness	purecall	slot	agree_std	__purecall	slot	??_7CMovableResource@@6B@#1
+00b625e0	-	slot	?CanRelocateData@CMovableResource@@UBE_NJ@Z	009d50f0	missing	other_spelling	slot	rtti_identified	?M@C009d50f0@@QAE_NH@Z	slot	??_7CMovableResource@@6B@#2
+00b625e0	-	slot	?Verify@CMovableResource@@UBEKXZ	009d5100	missing	other_spelling	slot	rtti_identified	?CMovableResource_Verify@@YIHXZ	slot	??_7CMovableResource@@6B@#3
+00b625e0	-	slot	??_ECPixelShader@@UAEPAXI@Z	0098c3d0	other_witness	self	slot	agree_pdb	??_GCPixelShader@@UAEPAXI@Z	slot	??_7CPixelShader@@6B@#0
+00b625e0	-	slot	?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ	00987cf0	missing	other_spelling	slot	standin	?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ	slot	??_7CPixelShader@@6B@#1
+00b625e0	-	slot	?CountReferences@CPixelShader@@EAEKXZ	00987ee0	missing	other_spelling	slot	rtti_identified	?M@C00987ee0@@QAEKXZ	slot	??_7CPixelShader@@6B@#2
+00b625e0	-	slot	??_ECShaderBase@@UAEPAXI@Z	00987d10	other_witness	self	slot	rtti_conflict	??_GCShaderBase@@UAEPAXI@Z	slot	??_7CShaderBase@@6B@#0
+00b625e0	-	slot	?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ	00987cf0	missing	other_spelling	slot	standin	?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ	slot	??_7CShaderBase@@6B@#1
+00b625e0	-	slot	__purecall	00bfea08	other_witness	purecall	slot	agree_std	__purecall	slot	??_7CShaderBase@@6B@#2
+00b625e0	-	slot	??_ECVertexBufferBase@@UAEPAXI@Z	009e2b20	missing	other_spelling	slot	rtti_identified	?CVertexBufferBase_scalar_deleting_destructor@@YIPAXPAUCVertexBufferBase@@HI@Z	slot	??_7CVertexBufferBase@@6B@#0
+00b625e0	-	slot	__purecall	00bfea08	other_witness	purecall	slot	agree_std	__purecall	slot	??_7CVertexBufferBase@@6B@#1
+00b625e0	-	slot	__purecall	00bfea08	other_witness	purecall	slot	agree_std	__purecall	slot	??_7CVertexBufferBase@@6B@#2
+00b625e0	-	slot	__purecall	00bfea08	other_witness	purecall	slot	agree_std	__purecall	slot	??_7CVertexBufferBase@@6B@#3
+00b625e0	-	slot	__purecall	00bfea08	other_witness	purecall	slot	agree_std	__purecall	slot	??_7CVertexBufferBase@@6B@#4
+00b625e0	-	slot	??_ECVertexBufferWin32@@UAEPAXI@Z	009e2890	other_witness	self	slot	agree_pdb	??_GCVertexBufferWin32@@UAEPAXI@Z	slot	??_7CVertexBufferWin32@@6B@#0
+00b625e0	-	slot	?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	00a63240	other_witness	self	slot	agree_pdb	?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	slot	??_7CVertexBufferWin32@@6B@#1
+00b625e0	-	slot	?DoUnlock@CVertexBufferWin32@@EAEXXZ	00a63120	other_witness	self	slot	agree_pdb	?DoUnlock@CVertexBufferWin32@@EAEXXZ	slot	??_7CVertexBufferWin32@@6B@#2
+00b625e0	-	slot	?DoIsBusy@CVertexBufferWin32@@EBE_NXZ	00a63130	other_witness	self	slot	agree_pdb	?DoIsBusy@CVertexBufferWin32@@EBE_NXZ	slot	??_7CVertexBufferWin32@@6B@#3
+00b625e0	-	slot	?DoSizeof@CVertexBufferWin32@@EBEKXZ	00a63140	other_witness	self	slot	agree_pdb	?DoSizeof@CVertexBufferWin32@@EBEKXZ	slot	??_7CVertexBufferWin32@@6B@#4
+00b625e0	-	slot	??_ECVertexShader@@UAEPAXI@Z	009c1ae0	other_witness	self	slot	agree_pdb	??_GCVertexShader@@UAEPAXI@Z	slot	??_7CVertexShader@@6B@#0
+00b625e0	-	slot	?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ	00987cf0	missing	other_spelling	slot	standin	?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ	slot	??_7CVertexShader@@6B@#1
+00b625e0	-	slot	?CountReferences@CVertexShader@@EAEKXZ	009be210	other_witness	self	slot	agree_pdb	?CountReferences@CVertexShader@@EAEKXZ	slot	??_7CVertexShader@@6B@#2
+00b72180	-	slot	??_ECRenderTarget@@UAEPAXI@Z	009fbd00	other_witness	self	slot	agree_pdb	??_GCRenderTarget@@UAEPAXI@Z	slot	??_7CRenderTarget@@6B@#0
+00b72180	-	slot	??_ECSurface@@UAEPAXI@Z	0041c9c0	other_witness	self	slot	agree_pdb	??_GCSurface@@UAEPAXI@Z	slot	??_7CSurface@@6B@#0
+00be9920	-	slot	??_ECEngineWaterSettings@@UAEPAXI@Z	00bea760	missing	other_spelling	slot	rtti_identified	?ScalarDeletingDestructor@CEngineWaterSettings@@QAEPAXI@Z	slot	??_7CEngineWaterSettings@@6B@#0

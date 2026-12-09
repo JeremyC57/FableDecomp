@@ -1,0 +1,12 @@
+# leaf ??0CEngineWaterSettings@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRGBFloatColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBFloatColour@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?SetScale@CMatrix3x4@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?Set@CMatrix3x4@@QAEXMMMMMMMMMMMM@Z
+NOADDR	NOADDR	-	-	static	35	-	n	n	?ShoreLookupMask@@YAMJ@Z
+NOADDR	NOADDR	-	-	strong	47	-	n	n	?CalcReflectToRefractBlendFactors@CEngineWaterSettings@@QAEXMM@Z
+EQ	EQ	004038c0	b	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCEngineWaterSettings@@UAEPAXI@Z

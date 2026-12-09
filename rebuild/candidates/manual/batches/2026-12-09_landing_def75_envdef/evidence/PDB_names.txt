@@ -1,0 +1,10 @@
+# ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B
+  Ego_r.publics.txt:   13027208 | S_PUB32 [size = 72] `?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B`
+  FableWin.publics.txt:   37465316 | S_PUB32 [size = 72] `?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B`
+  egod_carved_names.tsv: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	PUB32	1
+  sets: 3
+# ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A
+  Ego_r.publics.txt:   12638824 | S_PUB32 [size = 72] `?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A`
+  FableWin.publics.txt:   36369596 | S_PUB32 [size = 72] `?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A`
+  egod_carved_names.tsv: ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	PUB32	1
+  sets: 3

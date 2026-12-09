@@ -1,0 +1,10 @@
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def75a/lc_envdef/REPORT_pre.md
+OK   lander: 7 landed, 0 held; multi-target lines 20 -> 20
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34382, agree_std 5652
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+FAIL pk_all --leaf: 2 finding(s)
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+OK   re-witness (slot reader, 7 rows): rows with a missing pair 0 of 7; control 19 of 19 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 15} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def75a/lc_envdef/REPORT_post.md

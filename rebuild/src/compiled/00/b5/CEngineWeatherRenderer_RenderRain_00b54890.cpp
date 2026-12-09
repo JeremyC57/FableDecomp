@@ -43,6 +43,7 @@
 #define FABLE_RETAIL_CENGINEWEATHERRENDERER_CLIPBODIES
 #define FABLE_RETAIL_CENGINEMAP_PEEK
 #define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP   // 0x01436E8C ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A (Ego_r.pdb + FableWin.pdb): the header bodies and this row read the PDB spelling
 #define FABLE_RETAIL_CIDRAWMAP
 #define FABLE_RETAIL_CIDRAWMAP_DRAW
 #define FABLE_RETAIL_CENGINEWORLDMAP
@@ -75,7 +76,7 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; } 
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
 namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }                          // 0x01436EA0
-extern const CEnvironmentDef* g_pEngineEnvironmentDef;                                // 0x01436E24 (established descriptive spelling)
+namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
 
 // FableWin.pdb ?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z, inline in retail (0x00B548CE..0x00B548FE: the index tested
 // against GraphicList's size, a null graphic otherwise), as the landed 0x00BA48F0 spells it.
@@ -156,25 +157,25 @@ CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToLand
     {
         long x = GFFloatToLongFloor(pos.X - halfX);
         long y = GFFloatToLongFloor(pos.Y - halfY);
-        if (!g_pEngineWorldMap->MapHasDataAtPoint(x, y) || g_pEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
             return WEATHER_BOX_VISIBLE;
     }
     {
         long x = GFFloatToLongFloor(pos.X - halfX);
         long y = GFFloatToLongCeil(pos.Y + halfY);
-        if (!g_pEngineWorldMap->MapHasDataAtPoint(x, y) || g_pEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
             return WEATHER_BOX_VISIBLE;
     }
     {
         long x = GFFloatToLongCeil(pos.X + halfX);
         long y = GFFloatToLongFloor(pos.Y - halfY);
-        if (!g_pEngineWorldMap->MapHasDataAtPoint(x, y) || g_pEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
             return WEATHER_BOX_VISIBLE;
     }
     {
         long x = GFFloatToLongCeil(pos.X + halfX);
         long y = GFFloatToLongCeil(pos.Y + halfY);
-        if (!g_pEngineWorldMap->MapHasDataAtPoint(x, y) || g_pEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
             return WEATHER_BOX_VISIBLE;
     }
     return WEATHER_BOX_CLIPPED;
@@ -184,7 +185,7 @@ void CEngineWeatherRenderer::RenderRain(const CEngineComponentRenderParams& para
 {
     CRenderStateScopedCaptureBlock capture;
     CVolumeTexture* texture;
-    if (!NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphic(g_pEngineEnvironmentDef->RainTexturePC)->GetVolumeTexture(&texture, 0))
+    if (!NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphic(NEngineInternal::GPEnvironmentDef->RainTexturePC)->GetVolumeTexture(&texture, 0))
         return;
     NEngineInternal::GPRenderManager->AttachVolumeTextureToStage(0, texture);
     NEngineInternal::GPRenderManager->SelectVertexBuffer(0, &RainVertexBuffer);

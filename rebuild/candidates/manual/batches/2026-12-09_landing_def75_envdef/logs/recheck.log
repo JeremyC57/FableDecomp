@@ -1,0 +1,34 @@
+addr       parity           behav  name
+00b54890   WARN RELOC_NAME: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B -> 01436e24 labelled 'g_pEngineEnvironmentDef'
+00b54890   RELOCATION_MATCH PASS   RenderRain
+00b54e30   WARN RELOC_NAME: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B -> 01436e24 labelled 'g_pEngineEnvironmentDef'
+00b54e30   RELOCATION_MATCH PASS   RenderSnow
+00b625e0   WARN RELOC_NAME: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B -> 01436e24 labelled 'g_pEngineEnvironmentDef'
+00b625e0   RELOCATION_MATCH PASS   CEngineSkyRenderer
+00b72180   WARN RELOC_NAME: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B -> 01436e24 labelled 'g_pEngineEnvironmentDef'
+00b72180   WARN RELOC_NAME: ??_GCGraphicFrameData@@QAEPAXI@Z -> 0041bdf0 labelled 'CGraphicFrameData::`scalar deleting destructor''
+00b72180   WARN RELOC_NAME: ?StartTextureUse@CGPUScratchBufferTextureManager@@QAEPAVCTexture@@J@Z -> 00f36ee0 labelled 'CGPUScratchBufferTextureManager::StartSurfaceUse'
+00b72180   RELOCATION_MATCH PASS   CreateDynamicTextures
+00b751f0   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00b751f0   WARN RELOC_NAME: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B -> 01436e24 labelled 'g_pEngineEnvironmentDef'
+00b751f0   RELOCATION_MATCH PASS   RenderIceForeground
+00b77370   WARN RELOC_NAME: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B -> 01436e24 labelled 'g_pEngineEnvironmentDef'
+00b77370   WARN RELOC_NAME: ??_GCGraphicFrameData@@QAEPAXI@Z -> 0041bdf0 labelled 'CGraphicFrameData::`scalar deleting destructor''
+00b77370   RELOCATION_MATCH PASS   RenderSeaReflectiveForeground
+00be9920   WARN RELOC_NAME: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B -> 01436e24 labelled 'g_pEngineEnvironmentDef'
+00be9920   RELOCATION_MATCH PASS   CEngineWaterSettings
+
+WINS: 7
+  00b54890 RELOCATION_MATCH CEngineWeatherRenderer::?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+  00b54e30 RELOCATION_MATCH CEngineWeatherRenderer::?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+  00b625e0 RELOCATION_MATCH CEngineSkyRenderer::??0CEngineSkyRenderer@@QAE@ABVCEngineInit@@@Z
+  00b72180 RELOCATION_MATCH CEngineWaterRenderer::?CreateDynamicTextures@CEngineWaterRenderer@@AAE_N_N00@Z
+  00b751f0 RELOCATION_MATCH CEngineWaterRenderer::?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z
+  00b77370 RELOCATION_MATCH CEngineWaterRenderer::?RenderSeaReflectiveForeground@CEngineWaterRenderer@@AAEXM@Z
+  00be9920 RELOCATION_MATCH CEngineWaterSettings::??0CEngineWaterSettings@@QAE@XZ
+# ---- includers of the landed files
+addr       parity           behav  name
+00b7f3b0   RELOCATION_MATCH PASS   SetupIceForegroundShaderConstantsAndFog
+
+WINS: 1
+  00b7f3b0 RELOCATION_MATCH CEngineWaterRenderer::?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ

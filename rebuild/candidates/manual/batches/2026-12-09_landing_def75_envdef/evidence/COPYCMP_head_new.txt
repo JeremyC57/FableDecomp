@@ -1,0 +1,27 @@
+## 00b54890
+DIFF ?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z: bytes equal (1926 b); relocations 31/31, same offsets+types: True; symbol substitutions: [('?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A', '?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A')]
+DIFF ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z: bytes equal (352 b); relocations 4/4, same offsets+types: True; symbol substitutions: [('?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A', '?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A')]
+DIFF ?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z: bytes equal (1431 b); relocations 50/50, same offsets+types: True; symbol substitutions: [('?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B', '?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B')]
+copycmp: 81 head / 81 new sections, 3 differ
+## 00b54e30
+DIFF ?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z: bytes equal (1926 b); relocations 31/31, same offsets+types: True; symbol substitutions: [('?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A', '?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A')]
+DIFF ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z: bytes equal (352 b); relocations 4/4, same offsets+types: True; symbol substitutions: [('?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A', '?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A')]
+DIFF ?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z: bytes equal (1901 b); relocations 53/53, same offsets+types: True; symbol substitutions: [('?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A', '?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A'), ('?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B', '?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B')]
+copycmp: 113 head / 113 new sections, 3 differ
+## 00b625e0
+DIFF ??0CEngineSkyRenderer@@QAE@ABVCEngineInit@@@Z: bytes equal (2604 b); relocations 127/127, same offsets+types: True; symbol substitutions: [('?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B', '?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B')]
+copycmp: 66 head / 66 new sections, 1 differ
+## 00b72180
+DIFF ?CreateDynamicTextures@CEngineWaterRenderer@@AAE_N_N00@Z: bytes equal (5587 b); relocations 201/201, same offsets+types: True; symbol substitutions: [('?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B', '?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B')]
+copycmp: 77 head / 77 new sections, 1 differ
+## 00b751f0
+DIFF ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z: bytes equal (2722 b); relocations 107/107, same offsets+types: True; symbol substitutions: [('?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B', '?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B')]
+DIFF ?SetIceForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_N_N@Z: bytes equal (1417 b); relocations 33/33, same offsets+types: True; symbol substitutions: [('?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B', '?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B')]
+copycmp: 72 head / 72 new sections, 2 differ
+## 00b77370
+DIFF ?RenderSeaReflectiveForeground@CEngineWaterRenderer@@AAEXM@Z: bytes equal (2734 b); relocations 95/95, same offsets+types: True; symbol substitutions: [('?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B', '?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B')]
+DIFF ?SetSeaReflectiveForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_NXZ: bytes equal (1857 b); relocations 45/45, same offsets+types: True; symbol substitutions: [('?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B', '?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B')]
+copycmp: 77 head / 77 new sections, 2 differ
+## 00be9920
+DIFF ??0CEngineWaterSettings@@QAE@XZ: bytes equal (1886 b); relocations 30/30, same offsets+types: True; symbol substitutions: [('?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B', '?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B')]
+copycmp: 29 head / 29 new sections, 1 differ

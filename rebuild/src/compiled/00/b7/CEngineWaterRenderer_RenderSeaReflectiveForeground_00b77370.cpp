@@ -44,7 +44,7 @@
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }        // 0x01436E98
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
 namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
-extern const CEnvironmentDef* g_pEngineEnvironmentDef;                                // 0x01436E24
+namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
 
 inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) const
 {
@@ -149,9 +149,9 @@ FABLE_FORCEINLINE bool CEngineWaterRenderer::SetSeaReflectiveForegroundTexturesA
     FABLE_RETAIL_ASSERT(SeaBumpMap != 0);
     FABLE_RETAIL_ASSERT(SeaBumpMap != 0);
     FABLE_RETAIL_ASSERT(SeaBumpMap != 0);
-    long surf_map = g_pEngineEnvironmentDef->WaterSurfMap;
+    long surf_map = NEngineInternal::GPEnvironmentDef->WaterSurfMap;
     if (NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphicInfoFrame(surf_map, 0)->GetFrame(surf, 0, 0)) {
-        long edge_map = g_pEngineEnvironmentDef->WaterEdgeAlphaMap;
+        long edge_map = NEngineInternal::GPEnvironmentDef->WaterEdgeAlphaMap;
         if (NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphicInfoFrame(edge_map, 0)->GetFrame(edge_alpha, 0, 0))
             goto frames_loaded;
     }

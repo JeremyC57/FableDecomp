@@ -29,7 +29,7 @@
 //   RenderIceBumpMap 0x00B6E3E0, RenderBumpMap 0x00B6E890, RenderEnvironmentMap 0x00B70A90; IDirect3DDevice9 SetTexture / SetStreamSource /
 //   SetIndices through the CRenderManagerCore inline helpers.
 // Globals: GPResourceManager 0x01436E98 (GraphicBanks[0] +0x954, GPUScratchBufferTextureManager +0x3190), GPRenderManager 0x01436E18,
-//   GPShaderRenderManager 0x01436E14, GPDisplayManager 0x01436E1C, GPCamera 0x01436EA0, g_pEngineEnvironmentDef 0x01436E24 (descriptive),
+//   GPShaderRenderManager 0x01436E14, GPDisplayManager 0x01436E1C, GPCamera 0x01436EA0, NEngineInternal::GPEnvironmentDef 0x01436E24,
 //   CShaderRenderManager::SingletonInstance 0x013BC470, the capture-block state manager 0x013CB508, D3DTextureUVModeTable 0x01396DC8.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE
@@ -104,7 +104,7 @@ namespace NEngineInternal { extern CRenderManager* GPRenderManager; }           
 namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
 namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }                // 0x01436E1C
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }                          // 0x01436EA0
-extern const CEnvironmentDef* g_pEngineEnvironmentDef;                                // 0x01436E24 (descriptive, chunk 727)
+namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
 float __fastcall GFAXToVX(float x);                                                   // 0x009E1DA0
 float __fastcall GFAYToVY(float y);                                                   // 0x009E1DD0
 
@@ -132,11 +132,11 @@ bool CEngineWaterRenderer::CreateDynamicTextures(bool render_water_bump, bool re
     CGraphicFrame sea_frame;
     CGraphicFrame sea_frame2;
     CGraphicFrame ice_frame;
-    bool ok = bank->PeekGraphicInfoFrame(g_pEngineEnvironmentDef->WaterBumpMap, 0)->GetFrame(water_frame, 0, 0);
-    ok &= bank->PeekGraphicInfoFrame(g_pEngineEnvironmentDef->SeaBumpMap, 0)->GetFrame(sea_frame, 0, 0);
-    ok &= bank->PeekGraphicInfoFrame(g_pEngineEnvironmentDef->IceBumpMap, 0)->GetFrame(ice_frame, 0, 0);
-    ok &= bank->PeekGraphicInfoFrame(g_pEngineEnvironmentDef->WaterBumpMap2, 0)->GetFrame(water_frame2, 0, 0);
-    ok &= bank->PeekGraphicInfoFrame(g_pEngineEnvironmentDef->SeaBumpMap2, 0)->GetFrame(sea_frame2, 0, 0);
+    bool ok = bank->PeekGraphicInfoFrame(NEngineInternal::GPEnvironmentDef->WaterBumpMap, 0)->GetFrame(water_frame, 0, 0);
+    ok &= bank->PeekGraphicInfoFrame(NEngineInternal::GPEnvironmentDef->SeaBumpMap, 0)->GetFrame(sea_frame, 0, 0);
+    ok &= bank->PeekGraphicInfoFrame(NEngineInternal::GPEnvironmentDef->IceBumpMap, 0)->GetFrame(ice_frame, 0, 0);
+    ok &= bank->PeekGraphicInfoFrame(NEngineInternal::GPEnvironmentDef->WaterBumpMap2, 0)->GetFrame(water_frame2, 0, 0);
+    ok &= bank->PeekGraphicInfoFrame(NEngineInternal::GPEnvironmentDef->SeaBumpMap2, 0)->GetFrame(sea_frame2, 0, 0);
     if (!ok)
         return false;
 

@@ -20,7 +20,7 @@
 //   `call [eax+4] ; mov eax,[esp+24h] ; mov [esi+190h],ebx ; ... mov [esi+190h],eax`, FableWin.pdb
 //   ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSkyDef@@@@QAEX..@Z), the two star paths and BuildBuffers().
 // Data: NEngineInternal::GPResourceManager 0x01436E98 (bank 5 +0x29E8, bank 6 +0x29F0, bank 16 +0x2A40 of VShaderResources[],
-//   PShader +0x2A98); g_pEngineEnvironmentDef 0x01436E24 (established descriptive label; CEngine::Initialise 0x00B26360 stores
+//   PShader +0x2A98); NEngineInternal::GPEnvironmentDef 0x01436E24 (PDB name; CEngine::Initialise 0x00B26360 stores
 //   CEngine +0x118 there); NEngineInternal::GPDefinitionManager 0x01436E28 (PDB name; CEngine::Initialise stores init.DefinitionManager
 //   there at 0x00B2637B); L"Data\\Misc\\star_chart.tga" 0x012A29A4, L"Data\\Misc\\stars.dat" 0x012A297C.
 // Layout: shared headers only -- engine/CEngineInit.h (retail has no DebugString, InitFlags +0x60) and engine/CEnvironmentDef.h
@@ -43,7 +43,7 @@
 #include "engine/CEnvironmentDef.h"
 
 enum EShaderBankNo;
-extern const CEnvironmentDef* g_pEngineEnvironmentDef;                   // 0x01436E24 (descriptive)
+namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
 namespace NEngineInternal { extern const CDefinitionManager* GPDefinitionManager; }   // 0x01436E28 ?GPDefinitionManager@NEngineInternal@@3PBVCDefinitionManager@@B (Ego_r / FableWin / Ego_d)
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 
@@ -55,12 +55,12 @@ CEngineSkyRenderer::CEngineSkyRenderer(const CEngineInit& init)
             CloudVectorHistory[i][j] = C2DVector(0.0f, 0.0f);
         CloudVector[i] = C2DVector(0.0f, 0.0f);
     }
-    CloudSpeedMultiplier = g_pEngineEnvironmentDef->CloudSpeedMultiplier;
-    CloudMaxSpeed = g_pEngineEnvironmentDef->CloudMaxSpeed;
+    CloudSpeedMultiplier = NEngineInternal::GPEnvironmentDef->CloudSpeedMultiplier;
+    CloudMaxSpeed = NEngineInternal::GPEnvironmentDef->CloudMaxSpeed;
     CloudMinSpeed = 0.0f;
-    CloudTextureOffset = g_pEngineEnvironmentDef->CloudTextureCoordOffset;
-    CloudTextureMulitplier = g_pEngineEnvironmentDef->CloudTextureCoordMultiplier;
-    CloudHeightOffset = g_pEngineEnvironmentDef->CloudHeightOffset;
+    CloudTextureOffset = NEngineInternal::GPEnvironmentDef->CloudTextureCoordOffset;
+    CloudTextureMulitplier = NEngineInternal::GPEnvironmentDef->CloudTextureCoordMultiplier;
+    CloudHeightOffset = NEngineInternal::GPEnvironmentDef->CloudHeightOffset;
 
     CloudVertexShader = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)5)->GetVertexShader("VSHADER_INNER_SKY");
     SkyVertexShader = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)5)->GetVertexShader("VSHADER_OUTER_SKY");

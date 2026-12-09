@@ -1,0 +1,36 @@
+worktree	g_pEngineEnvironmentDef	code: 8	comment-only: 2
+    code  src/compiled/00/b5/CEngineWeatherRenderer_FrameStart_00b53f60.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b5/CEngineWeatherRenderer_RenderRain_00b54890.cpp  [run row]
+    code  src/compiled/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30.cpp  [run row]
+    code  src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp  [run row]
+    code  src/compiled/00/b7/CEngineWaterRenderer_CreateDynamicTextures_00b72180.cpp  [run row]
+    code  src/compiled/00/b7/CEngineWaterRenderer_RenderIceForeground_00b751f0.cpp  [run row]
+    code  src/compiled/00/b7/CEngineWaterRenderer_RenderSeaReflectiveForeground_00b77370.cpp  [run row]
+    code  src/compiled/00/be/CEngineWaterSettings_CEngineWaterSettings_00be9920.cpp  [run row]
+    comment  src/compiled/00/b2/CEngine_Initialise_00b26360.cpp
+    comment  src/compiled/00/be/CEngineWaterSettings_UpdateConstants_00bea110.cpp
+worktree	g_pDisplayManager_01436e1c	code: 5	comment-only: 1
+    code  src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b5/CEngineScreenEffectColourFilter_RenderColorFilteredQuad_00b5af80.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b5/CEngineScreenEffectColourFilter_UpdateUVs_00b5a160.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30.cpp  [run row]
+    code  src/compiled/00/be/CEngineWaterSettings_UpdateConstants_00bea110.cpp  [NOT A RUN ROW]
+    comment  src/compiled/00/b6/CEngineSkyRenderer_GetEnvironmentMap_00b665e0.cpp
+main	g_pEngineEnvironmentDef	code: 8	comment-only: 2
+    code  src/compiled/00/b5/CEngineWeatherRenderer_FrameStart_00b53f60.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b5/CEngineWeatherRenderer_RenderRain_00b54890.cpp  [run row]
+    code  src/compiled/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30.cpp  [run row]
+    code  src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b625e0.cpp  [run row]
+    code  src/compiled/00/b7/CEngineWaterRenderer_CreateDynamicTextures_00b72180.cpp  [run row]
+    code  src/compiled/00/b7/CEngineWaterRenderer_RenderIceForeground_00b751f0.cpp  [run row]
+    code  src/compiled/00/b7/CEngineWaterRenderer_RenderSeaReflectiveForeground_00b77370.cpp  [run row]
+    code  src/compiled/00/be/CEngineWaterSettings_CEngineWaterSettings_00be9920.cpp  [run row]
+    comment  src/compiled/00/b2/CEngine_Initialise_00b26360.cpp
+    comment  src/compiled/00/be/CEngineWaterSettings_UpdateConstants_00bea110.cpp
+main	g_pDisplayManager_01436e1c	code: 5	comment-only: 1
+    code  src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b5/CEngineScreenEffectColourFilter_RenderColorFilteredQuad_00b5af80.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b5/CEngineScreenEffectColourFilter_UpdateUVs_00b5a160.cpp  [NOT A RUN ROW]
+    code  src/compiled/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30.cpp  [run row]
+    code  src/compiled/00/be/CEngineWaterSettings_UpdateConstants_00bea110.cpp  [NOT A RUN ROW]
+    comment  src/compiled/00/b6/CEngineSkyRenderer_GetEnvironmentMap_00b665e0.cpp

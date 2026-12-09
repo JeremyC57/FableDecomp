@@ -1,0 +1,17 @@
+# land_check post pk checks simulated on run envdef's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00b54890 leaf-line OK
+00b54890 debt reach-only NEQ also in HEAD 00b439c0
+00b54890 leafref NEQ (RN564-2: in run tables False) 00b52dd0 ?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+00b54890 leafref NEQ (RN564-2: in run tables False) 0066e370 ?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z
+00b54e30 leaf-line OK
+00b54e30 debt reach-only NEQ also in HEAD 00b439c0
+00b54e30 leafref NEQ (RN564-2: in run tables False) 00b52dd0 ?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+00b54e30 leafref NEQ (RN564-2: in run tables False) 0066e370 ?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z
+00b625e0 leaf-line OK
+00b72180 leaf-line OK
+00b751f0 leaf-line OK
+00b77370 leaf-line OK
+00b77370 debt reach-only NEQ also in HEAD 00b7c120
+00b77370 leafref NEQ (RN564-2: in run tables False) 00b7edf0 ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z
+00be9920 leaf-line OK
+holds: 0

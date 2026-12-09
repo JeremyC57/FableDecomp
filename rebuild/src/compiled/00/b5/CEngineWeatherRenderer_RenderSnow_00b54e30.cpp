@@ -26,8 +26,8 @@
 //   ClipBoxToWeatherMaskSphere 0x00B52090, STLport vector<C3DVector>::_M_insert_overflow 0x0066E370, RenderSnowBox 0x00B54210,
 //   free 0x00BFEA14, CRenderStateManager::RestoreCaptureBlock 0x00A05840; D3D device SetTexture (+0x104) / SetStreamSource (+0x190).
 // Globals: NEngineInternal::GPResourceManager 0x01436E98 (graphic bank 0, +0x954), GPRenderManager 0x01436E18, GPShaderRenderManager
-//   0x01436E14, g_pEngineEnvironmentDef 0x01436E24 (SnowTexture +0xFC), g_pEngineEnvironment_01436e48 0x01436E48 (CEngineEnvironment;
-//   established spelling of CEngine::Initialise 0x00B26360), g_pDisplayManager_01436e1c 0x01436E1C (ViewportBox +0x1F4), the capture-block
+//   0x01436E14, NEngineInternal::GPEnvironmentDef 0x01436E24 (SnowTexture +0xFC), g_pEngineEnvironment_01436e48 0x01436E48 (CEngineEnvironment;
+//   established spelling of CEngine::Initialise 0x00B26360), NEngineInternal::GPDisplayManager 0x01436E1C (ViewportBox +0x1F4), the capture-block
 //   state manager 0x013CB508. All four NEngineInternal / g_ spellings are the established (bound) ones; no PDB data symbol exists.
 // Shape: the twin of RenderRain 0x00B54890 (c2008 differ/00b54890.cpp: same box walk, same SetCommonParticleShaderConstants body visible
 //   and noinline so `constant` stays in ebp). The texture index is read into a named local before the bank (`long texture = ...`): c2
@@ -74,6 +74,7 @@
 #define FABLE_RETAIL_CENGINEWEATHERRENDERER_CLIPBODIES
 #define FABLE_RETAIL_CENGINEMAP_PEEK
 #define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP   // 0x01436E8C ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A (Ego_r.pdb + FableWin.pdb): the header bodies and this row read the PDB spelling
 #define FABLE_RETAIL_CIDRAWMAP
 #define FABLE_RETAIL_CIDRAWMAP_DRAW
 #define FABLE_RETAIL_CENGINEWORLDMAP
@@ -108,11 +109,11 @@ extern "C" double __cdecl sqrt(double value);
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }        // 0x01436E98
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
 namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
-extern const CEnvironmentDef* g_pEngineEnvironmentDef;                                // 0x01436E24
+namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
 // Naming (NF481 gen): 0x01436E48 ?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A (was ?g_pEngineEnvironment_01436e48@@3PAVCEngineEnvironment@@A, DATA)
 class CEngineEnvironment;  // NF481: forward declaration
 namespace NEngineInternal { extern CEngineEnvironment * GPEngineEnvironment; }  /* NF481: PDB declaration (bodiless, r3) */                             // 0x01436E48
-extern CDisplayManager* g_pDisplayManager_01436e1c;                                   // 0x01436E1C
+namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }                // 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A (Ego_r.pdb + FableWin.pdb)
 
 inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) const
 {
@@ -195,25 +196,25 @@ CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToLand
     {
         long x = GFFloatToLongFloor(pos.X - halfX);
         long y = GFFloatToLongFloor(pos.Y - halfY);
-        if (!g_pEngineWorldMap->MapHasDataAtPoint(x, y) || g_pEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
             return WEATHER_BOX_VISIBLE;
     }
     {
         long x = GFFloatToLongFloor(pos.X - halfX);
         long y = GFFloatToLongCeil(pos.Y + halfY);
-        if (!g_pEngineWorldMap->MapHasDataAtPoint(x, y) || g_pEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
             return WEATHER_BOX_VISIBLE;
     }
     {
         long x = GFFloatToLongCeil(pos.X + halfX);
         long y = GFFloatToLongFloor(pos.Y - halfY);
-        if (!g_pEngineWorldMap->MapHasDataAtPoint(x, y) || g_pEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
             return WEATHER_BOX_VISIBLE;
     }
     {
         long x = GFFloatToLongCeil(pos.X + halfX);
         long y = GFFloatToLongCeil(pos.Y + halfY);
-        if (!g_pEngineWorldMap->MapHasDataAtPoint(x, y) || g_pEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
             return WEATHER_BOX_VISIBLE;
     }
     return WEATHER_BOX_CLIPPED;
@@ -223,7 +224,7 @@ void CEngineWeatherRenderer::RenderSnow(const CEngineComponentRenderParams& para
 {
     CRenderStateScopedCaptureBlock capture;
     CGraphicFrame frame;
-    long texture = g_pEngineEnvironmentDef->SnowTexture;
+    long texture = NEngineInternal::GPEnvironmentDef->SnowTexture;
     if (!NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphicInfoFrame(texture, 0)->GetFrame(frame, 0, 0))
         return;
     NEngineInternal::GPRenderManager->AttachTextureToStage(3, frame.GetTexture());
@@ -239,7 +240,7 @@ void CEngineWeatherRenderer::RenderSnow(const CEngineComponentRenderParams& para
         Settings.SnowFadeEnd / (Settings.SnowFadeStart - Settings.SnowFadeEnd) + 1.0f,
         1.0f / (Settings.SnowFadeEnd - Settings.SnowFadeStart), Settings.SnowMaxAlpha, 0.0f);
     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(3,
-        (float)g_pDisplayManager_01436e1c->GetViewport().GetHeight() * Settings.SnowflakeBaseSize,
+        (float)NEngineInternal::GPDisplayManager->GetViewport().GetHeight() * Settings.SnowflakeBaseSize,
         Settings.SnowflakeScaleOffset, Settings.SnowflakeScaleDistanceFactor, Settings.SnowflakeScaleDistanceSqrFactor);
     long constant = 5;
     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(4, Settings.SnowflakeScaleMin, Settings.SnowflakeScaleMax, 0.0f, 0.0f);

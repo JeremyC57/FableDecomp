@@ -29510,7 +29510,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?GetQueryResult@CEngineOcclusionManager@@QAEKJ_N@Z	00b8d0b0	00be79d0
 ?Render@CLandscapeBackgroundPatch@@AAE_N_N@Z	00be6f70	00be79d0
 ?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z	00bf7370	00be79d0
-?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	01436e24	00b54890
 ?AddStaticMesh@CEnginePrimitiveManagerStaticMeshesBase@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z	00ba0fc0	00bf12a0
 ?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z	00a24270	00bf12a0
 ??0C3DDummyObject@@QAE@XZ	00a2e4b0	00bf18b0
@@ -42183,3 +42182,4 @@ _$E5	0122ae50	01224c00
 ?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90
 ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	009f03b0
 ?SourceStop@CSalOpenAL@@QAEXI@Z	00c57640	00c579c0
+?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	01436e24	00b53f60

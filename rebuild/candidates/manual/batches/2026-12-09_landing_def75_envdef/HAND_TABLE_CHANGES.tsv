@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	01436e24	00b53f60	witness move (2/2), RN74-2 (a): B's landed row 0x00B53F60 (batch 2026-11-19_landing_hand3c_b28_b31, not edited by this run) still binds the made-up spelling, so the line stays, witnessed by 0x00B53F60, until B respells it
