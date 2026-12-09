@@ -1,0 +1,84 @@
+# NFB33 scope item 1 (2026-12-09): read-only regrade at HEAD (wt_BEH69 = main b9e95269d1, run gpa landed) of landed rows whose compiled object carries an undefined ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z (the stand-in spelling of 0x00C4D740; llvm-nm on the regrade objects).
+# binders in the sample (16): 00c4d870 00c4d8c0 00c4d910 00c4d960 00c4d9b0 00c4dbe0 00c4dc40 00c55980 00c562f0 00c568f0 00c574b0 00c57550 00c57b60 00c57c90 00c71820 00c72620
+# controls that do NOT bind it (object has no such undefined symbol): 00c4d790 00c4d7d0 00c57460 00c880a0
+# non-strict: 20 of 20 RELOCATION_MATCH PASS, EXIT 0. strict (LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1): EXIT 0; binders: 8 RELOCATION_MATCH (4d870 4d8c0 4d9b0 574b0 57550 57b60 71820 72620), 7 LEAF_MISMATCH (4d960 4d910 4dbe0 4dc40 55980 562f0 57c90), 1 no grade line (568f0: WARN SHARED_HEADER_AVAILABLE CCodaObjectBase, strict headers).
+# LEAF_MISMATCH = the row's own truncated '// Leaf:' line at HEAD (verify_and_land.py line 505-509 compares the graded symbol with the leaf line); the non-binder control 00c4d790 shows the same grade, so it does not come from run gpa. 568f0: its row-local struct where a shared header exists; the same WARN prints non-strict.
+
+# read-only regrade (vland --recheck-landed, HEAD payloads, root = wt_BEH69, empty overlay) of: 00c4d960 00c4d790 00c4d7d0 00c4d870 00c4d8c0 00c4d910 00c4dbe0 00c4dc40 00c55980 00c562f0 00c568f0 00c57460 00c57b60 00c57c90 00c72620 00c880a0 00c71820 00c4d9b0 00c574b0 00c57550
+## ns
+00c4d960   RELOCATION_MATCH PASS   GetError
+00c4d790   RELOCATION_MATCH PASS   Suspend
+00c4d7d0   RELOCATION_MATCH PASS   Process
+00c4d870   RELOCATION_MATCH PASS   GenBuffers
+00c4d8c0   RELOCATION_MATCH PASS   DeleteBuffers
+00c4d910   RELOCATION_MATCH PASS   BufferData
+00c4dbe0   RELOCATION_MATCH PASS   CheckError
+00c4dc40   RELOCATION_MATCH PASS   Create
+00c55980   RELOCATION_MATCH PASS   LoadEntryPoints
+00c562f0   RELOCATION_MATCH PASS   SupportsEAX3
+00c568f0   WARN SHARED_HEADER_AVAILABLE CCodaObjectBase (engine/CCodaObjectBase.h)
+00c568f0   RELOCATION_MATCH PASS   InitialiseListener
+00c57460   WARN RELOC_NAME: ?Initialize@CAudioContext@@QAE_N_N@Z -> 00c565f0 labelled 'CAudioContext::Initialise'
+00c57460   RELOCATION_MATCH PASS   Initialize
+00c57b60   RELOCATION_MATCH PASS   QueueChunk
+00c57c90   RELOCATION_MATCH PASS   UnqueueBuffer
+00c72620   RELOCATION_MATCH PASS   Release
+00c880a0   RELOCATION_MATCH PASS   ApplyHardware
+00c71820   RELOCATION_MATCH PASS   DisableReverb
+00c4d9b0   RELOCATION_MATCH PASS   Destroy
+00c574b0   RELOCATION_MATCH PASS   GenSources
+00c57550   RELOCATION_MATCH PASS   Sourcei
+  00c4d960 RELOCATION_MATCH CAudioContext::?GetError@CAudioContext@@
+  00c4d790 RELOCATION_MATCH CAudioContext::?Suspend@CAudioContext@@
+  00c4d7d0 RELOCATION_MATCH CAudioContext::?Process@CAudioContext@@
+  00c4d870 RELOCATION_MATCH CAudioContext::?GenBuffers@CAudioContext@@QAEXJPAK@Z
+  00c4d8c0 RELOCATION_MATCH CAudioContext::?DeleteBuffers@CAudioContext@@QAEXJPBK@Z
+  00c4d910 RELOCATION_MATCH CAudioContext::?BufferData@CAudioContext@@
+  00c4dbe0 RELOCATION_MATCH CAudioContext::?CheckError@CAudioContext@@
+  00c4dc40 RELOCATION_MATCH CAudioBuffer::?Create@CAudioBuffer@@
+  00c55980 RELOCATION_MATCH CAudioContext::?LoadEntryPoints@CAudioContext@@
+  00c562f0 RELOCATION_MATCH CAudioContext::?SupportsEAX3@CAudioContext@@
+  00c568f0 RELOCATION_MATCH CAudioContext::?InitialiseListener@CAudioContext@@QAEXXZ
+  00c57460 RELOCATION_MATCH CVtable_012b8ed4::?Initialize@CVtable_012b8ed4@@UAE_NPBXPAX_N@Z
+  00c57b60 RELOCATION_MATCH CVtable_012b8ed4::?QueueChunk@CVtable_012b8ed4@@QAEXXZ
+  00c57c90 RELOCATION_MATCH COpenALVoice::?UnqueueBuffer@COpenALVoice@@
+  00c72620 RELOCATION_MATCH CSalOpenALVoice::?Release@CSalOpenALVoice@@UAEXXZ
+  00c880a0 RELOCATION_MATCH CAudioSource::?ApplyHardware@CAudioSource@@QAEXPAVCAudioObject@@K@Z
+  00c71820 RELOCATION_MATCH CAudioContextEAX::?DisableReverb@CAudioContextEAX@@UAEXXZ
+  00c4d9b0 RELOCATION_MATCH CAudioBuffer::?Destroy@CAudioBuffer@@QAEXXZ
+  00c574b0 RELOCATION_MATCH CAudioContext::?GenSources@CAudioContext@@QAEXJPAK@Z
+  00c57550 RELOCATION_MATCH CAudioContext::?Sourcei@CAudioContext@@QAEXKJJ@Z
+EXIT 0
+## st
+00c4d960   LEAF_MISMATCH(?GetError@CAudioContext@@QAEJXZ) PASS   GetError
+00c4d790   LEAF_MISMATCH(?Suspend@CAudioContext@@QAEXXZ) PASS   Suspend
+00c4d7d0   LEAF_MISMATCH(?Process@CAudioContext@@QAEXXZ) PASS   Process
+00c4d870   RELOCATION_MATCH PASS   GenBuffers
+00c4d8c0   RELOCATION_MATCH PASS   DeleteBuffers
+00c4d910   LEAF_MISMATCH(?BufferData@CAudioContext@@QAEXKJPBXJJ@Z) PASS   BufferData
+00c4dbe0   LEAF_MISMATCH(?CheckError@CAudioContext@@QAEJXZ) PASS   CheckError
+00c4dc40   LEAF_MISMATCH(?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z) PASS   Create
+00c55980   LEAF_MISMATCH(?LoadEntryPoints@CAudioContext@@QAE_NXZ) PASS   LoadEntryPoints
+00c562f0   LEAF_MISMATCH(?SupportsEAX3@CAudioContext@@QAE_NXZ) PASS   SupportsEAX3
+00c568f0   WARN SHARED_HEADER_AVAILABLE CCodaObjectBase (engine/CCodaObjectBase.h)
+00c57460   WARN RELOC_NAME: ?Initialize@CAudioContext@@QAE_N_N@Z -> 00c565f0 labelled 'CAudioContext::Initialise'
+00c57460   RELOCATION_MATCH PASS   Initialize
+00c57b60   RELOCATION_MATCH PASS   QueueChunk
+00c57c90   LEAF_MISMATCH(?UnqueueBuffer@COpenALVoice@@QAEXXZ) PASS   UnqueueBuffer
+00c72620   RELOCATION_MATCH PASS   Release
+00c880a0   RELOCATION_MATCH PASS   ApplyHardware
+00c71820   RELOCATION_MATCH PASS   DisableReverb
+00c4d9b0   RELOCATION_MATCH PASS   Destroy
+00c574b0   RELOCATION_MATCH PASS   GenSources
+00c57550   RELOCATION_MATCH PASS   Sourcei
+  00c4d870 RELOCATION_MATCH CAudioContext::?GenBuffers@CAudioContext@@QAEXJPAK@Z
+  00c4d8c0 RELOCATION_MATCH CAudioContext::?DeleteBuffers@CAudioContext@@QAEXJPBK@Z
+  00c57460 RELOCATION_MATCH CVtable_012b8ed4::?Initialize@CVtable_012b8ed4@@UAE_NPBXPAX_N@Z
+  00c57b60 RELOCATION_MATCH CVtable_012b8ed4::?QueueChunk@CVtable_012b8ed4@@QAEXXZ
+  00c72620 RELOCATION_MATCH CSalOpenALVoice::?Release@CSalOpenALVoice@@UAEXXZ
+  00c880a0 RELOCATION_MATCH CAudioSource::?ApplyHardware@CAudioSource@@QAEXPAVCAudioObject@@K@Z
+  00c71820 RELOCATION_MATCH CAudioContextEAX::?DisableReverb@CAudioContextEAX@@UAEXXZ
+  00c4d9b0 RELOCATION_MATCH CAudioBuffer::?Destroy@CAudioBuffer@@QAEXXZ
+  00c574b0 RELOCATION_MATCH CAudioContext::?GenSources@CAudioContext@@QAEXJPAK@Z
+  00c57550 RELOCATION_MATCH CAudioContext::?Sourcei@CAudioContext@@QAEXKJJ@Z
+EXIT 0

@@ -1,0 +1,75 @@
+# NFB33 2026-12-09 (scope item 3, RN-NFB32-4): the data members of CSalOpenAL in GameCODA SDK 2.10 lib/Win32/CODAApiDbg.lib, object .\Debug\SalOpenAL.obj, CodeView LF_CLASS CSalOpenAL (SizeOf 428 = 0x1AC, 145 members, vftable shape 12 methods), field list 0x12EB, dumped with llvm-readobj --codeview (the dump ends with a stream error after the type records; the field list is complete: 68 data members, last one at +0x1A8 of 0x1AC).
+# retail_offset: SDK offset mapped onto the retail object (0x1B8 bytes). Rule (inferred from the loader strings of retail, NFB32 SLOT_MAP.txt, and the landed rows): +0x04..+0xE0 equal; retail +0xE4 = alIsExtensionPresent and +0xE8 = alGetProcAddress (the SDK has these two in the other order: +0xE4 m_pGetProcAddress, +0xE8 m_pIsExtensionPresent); retail +0xEC = alGetEnumValue has NO SDK member (retail-only slot); every SDK member from +0xEC on sits 4 higher in retail. Retail +0x1B0 (suspended flag) and +0x1B4 (reference count) have no SDK member.
+# retail_string: the loader string retail resolves into that slot (SLOT_MAP.txt, a raw scan; blank = no retail code resolves the slot). basis of every name here: one-source:gamecoda-sdk (CodeView); no PDB set has them.
+sdk_offset	retail_offset	member	sdk_type	access	retail_string	note
+0x04	0x04	m_hModule	HINSTANCE__*	Private		
+0x08	0x08	m_pOpenDevice	ALCdevice_struct* (const unsigned char*)*	Private	alcOpenDevice(1)	
+0x0C	0x0C	m_pCreateContext	void* (ALCdevice_struct*, int*)*	Private	alcCreateContext(1)	
+0x10	0x10	m_pMakeContextCurrent	int (void*)*	Private	alcMakeContextCurrent(1)	
+0x14	0x14	m_pCloseDevice	void (ALCdevice_struct*)*	Private	alcCloseDevice(1)	
+0x18	0x18	m_pDestroyContext	int (void*)*	Private	alcDestroyContext(2)	
+0x1C	0x1C	m_pSuspendContext	void (void*)*	Private	alcSuspendContext(9)	
+0x20	0x20	m_pProcessContext	void (void*)*	Private	alcProcessContext(9)	
+0x24	0x24	m_pIsALCExtensionPresent	char (ALCdevice_struct*, unsigned char*)*	Private	alcIsExtensionPresent(2)	
+0x28	0x28	m_pGetALCString	unsigned char* (ALCdevice_struct*, int)*	Private	alcGetString(2)	
+0x2C	0x2C	m_pGenBuffers	void (unsigned, unsigned*)*	Private	alGenBuffers(3)	
+0x30	0x30	m_pDeleteBuffers	void (unsigned, unsigned*)*	Private	alDeleteBuffers(5)	
+0x34	0x34	m_pIsBuffer	char (unsigned)*	Private		
+0x38	0x38	m_pBufferData	void (unsigned, int, void*, unsigned, unsigned)*	Private	alBufferData(3)	
+0x3C	0x3C	m_pGetBufferF	void (unsigned, int, float*)*	Private		
+0x40	0x40	m_pGetBufferI	void (unsigned, int, int*)*	Private		
+0x44	0x44	m_pGenSources	void (unsigned, unsigned*)*	Private	alGenSources(2)	
+0x48	0x48	m_pDeleteSources	void (unsigned, unsigned*)*	Private	alDeleteSources(3)	
+0x4C	0x4C	m_pIsSource	char (unsigned)*	Private		
+0x50	0x50	m_pSourceF	void (unsigned, int, float)*	Private	alSourcef(8)	
+0x54	0x54	m_pSourceFv	void (unsigned, int, float*)*	Private	alSourcefv(2)	
+0x58	0x58	m_pSource3f	void (unsigned, int, float, float, float)*	Private		
+0x5C	0x5C	m_pSourceI	void (unsigned, int, int)*	Private	alSourcei(5)	
+0x60	0x60	m_pGetSourceF	void (unsigned, int, float*)*	Private		
+0x64	0x64	m_pGetSourceFv	void (unsigned, int, float*)*	Private		
+0x68	0x68	m_pGetSourceI	void (unsigned, int, int*)*	Private	alGetSourcei(10)	
+0x6C	0x6C	m_pSourcePlay	void (unsigned)*	Private	alSourcePlay(2)	
+0x70	0x70	m_pSourcePlayV	void (unsigned, unsigned*)*	Private		
+0x74	0x74	m_pSourcePause	void (unsigned)*	Private	alSourcePause(1)	
+0x78	0x78	m_pSourcePauseV	void (unsigned, unsigned*)*	Private		
+0x7C	0x7C	m_pSourceStop	void (unsigned)*	Private	alSourceStop(3)	
+0x80	0x80	m_pSourceStopV	void (unsigned, unsigned*)*	Private		
+0x84	0x84	m_pSourceRewind	void (unsigned)*	Private	alSourceRewind(2)	
+0x88	0x88	m_pSourceRewindV	void (unsigned, unsigned*)*	Private		
+0x8C	0x8C	m_pSourceQueueBuffers	void (unsigned, unsigned, unsigned*)*	Private	alSourceQueueBuffers(2)	
+0x90	0x90	m_pSourceUnqueueBuffers	void (unsigned, unsigned, unsigned*)*	Private	alSourceUnqueueBuffers(3)	
+0x94	0x94	m_pListenerF	void (int, float)*	Private		
+0x98	0x98	m_pListener3f	void (int, float, float, float)*	Private	alListener3f(3)	
+0x9C	0x9C	m_pListenerFv	void (int, float*)*	Private		
+0xA0	0xA0	m_pListenerI	void (int, int)*	Private		
+0xA4	0xA4	m_pEnable	void (int)*	Private		
+0xA8	0xA8	m_pDisable	void (int)*	Private		
+0xAC	0xAC	m_pIsEnabled	char (int)*	Private		
+0xB0	0xB0	m_pGetBoolean	char (int)*	Private		
+0xB4	0xB4	m_pGetDouble	double (int)*	Private		
+0xB8	0xB8	m_pGetFloat	float (int)*	Private		
+0xBC	0xBC	m_pGetInteger	int (int)*	Private		
+0xC0	0xC0	m_pGetBooleanV	void (int, char*)*	Private		
+0xC4	0xC4	m_pGetDoubleV	void (int, double*)*	Private		
+0xC8	0xC8	m_pGetFloatV	void (int, float*)*	Private		
+0xCC	0xCC	m_pGetIntegerV	void (int, int*)*	Private		
+0xD0	0xD0	m_pGetString	unsigned char* (int)*	Private	alGetString(2)	
+0xD4	0xD4	m_pDistanceModel	void (int)*	Private	alDistanceModel(2)	
+0xD8	0xD8	m_pDopplerFactor	void (float)*	Private		
+0xDC	0xDC	m_pDopplerVelocity	void (float)*	Private		
+0xE0	0xE0	m_pGetError	int ()*	Private	alGetError(19)	
+0xE4	0xE8	m_pGetProcAddress	void* (unsigned char*)*	Private	alGetProcAddress(10)	order differs from the SDK (SDK +0xE4)
+0xE8	0xE4	m_pIsExtensionPresent	char (unsigned char*)*	Private	alIsExtensionPresent(1)	order differs from the SDK (SDK +0xE8)
+0xEC	0xF0	m_pEAXSet	int (const _GUID*, unsigned, unsigned, void*, unsigned)*	Private	EAXSet(39)	
+0xF0	0xF4	m_pEAXGet	int (const _GUID*, unsigned, unsigned, void*, unsigned)*	Private	EAXGet(4)	
+0xF4	0xF8	m_fHeadroomGain	float	Private		retail offset by the +4 rule; landed rows 0x00C55D70 store it at +0xF8
+0xF8	0xFC	m_pDevice	ALCdevice_struct*	Private		retail offset by the +4 rule; landed rows 0x00C55A10 / 0x00C55A60 read +0xFC
+0xFC	0x100	m_pContext	void*	Private		retail offset by the +4 rule; B header +0x100
+0x100	0x104	m_bRouter	bool	Private		retail offset by the +4 rule; B header +0x104
+0x104	0x108	m_ffUpdate	unsigned	Private		retail offset by the +4 rule; B header +0x108
+0x108	0x10C	m_bTriedToLoad	bool	Private		retail offset by the +4 rule; +0x10C: not checked against a retail row
+0x10C	0x110	m_SysMixer	CSalSysMixerCtrl	Private		retail offset by the +4 rule; +0x110, CSalSysMixerCtrl (0x9C bytes in the SDK): not checked
+0x1A8	0x1AC	m_strDevice	const char*	Private		retail offset by the +4 rule; +0x1AC: the device name the landed create-unit rows read
+-	0xEC	(none)	-	-	alGetEnumValue	retail-only slot (no member in either CODAApi library; no ?GetEnumValue@CSalOpenAL symbol either): name it descriptively
+-	0x1B0	(none)	-	-		retail-only: the suspended flag Suspend / Resume write (B's m_bSuspended, descriptive)
+-	0x1B4	(none)	-	-		retail-only: the reference count 0x00C4DC40 / 0x00C4D9B0 / 0x00C56420 use (descriptive)

@@ -1,0 +1,74 @@
+# NFB33 2026-12-09: the member functions of CSalOpenAL in the same CodeView field list (declaration order; overloaded names once). kind	name	type	access	virtual
+OverloadedMethod	CSalOpenAL	None	None	
+OneMethod	~CSalOpenAL	void CSalOpenAL::()	Public	Virtual
+OneMethod	LoadDLL	void CSalOpenAL::(bool)	Public	
+OneMethod	Create	int CSalOpenAL::(const _CRESOURCEDESC*, const CPLATFORMDESC*)	Public	Virtual
+OneMethod	Release	void CSalOpenAL::()	Public	Virtual
+OneMethod	SetCaps	void CSalOpenAL::()	Public	Virtual
+OneMethod	Create2DVoice	CSalVoice* CSalOpenAL::()	Public	Virtual
+OneMethod	Create3DVoice	CSalVoice* CSalOpenAL::()	Public	Virtual
+OneMethod	CreateReverb	CSalBaseReverb* CSalOpenAL::()	Public	Virtual
+OneMethod	SetHeadroom	void CSalOpenAL::(int)	Public	Virtual
+OneMethod	ProcessStart	void CSalOpenAL::()	Public	Virtual
+OneMethod	ProcessEnd	void CSalOpenAL::()	Public	Virtual
+OverloadedMethod	EAXSet	None	None	
+OverloadedMethod	EAXGet	None	None	
+OneMethod	IsLoaded	bool CSalOpenAL::()	Public	
+OneMethod	EnumToCRESULT	int CSalOpenAL::(int)	Public	
+OneMethod	EAXErrorToCRESULT	int CSalOpenAL::(int)	Public	
+OneMethod	CodaFormatToOpenFormat	int CSalOpenAL::(unsigned, int)	Public	
+OneMethod	CheckError	int CSalOpenAL::()	Public	
+OneMethod	GetUpdateFlags	unsigned CSalOpenAL::()	Public	
+OneMethod	GetHeadroomGain	float CSalOpenAL::()	Public	
+OneMethod	GenBuffers	void CSalOpenAL::(unsigned, unsigned*)	Public	
+OneMethod	DeleteBuffers	void CSalOpenAL::(unsigned, unsigned*)	Public	
+OneMethod	IsBuffer	char CSalOpenAL::(unsigned)	Public	
+OneMethod	BufferData	void CSalOpenAL::(unsigned, int, void*, unsigned, unsigned)	Public	
+OneMethod	GetBufferF	void CSalOpenAL::(unsigned, int, float*)	Public	
+OneMethod	GetBufferI	void CSalOpenAL::(unsigned, int, int*)	Public	
+OneMethod	GenSources	void CSalOpenAL::(unsigned, unsigned*)	Public	
+OneMethod	DeleteSources	void CSalOpenAL::(unsigned, unsigned*)	Public	
+OneMethod	IsSource	char CSalOpenAL::(unsigned)	Public	
+OneMethod	SourceF	void CSalOpenAL::(unsigned, int, float)	Public	
+OneMethod	SourceFv	void CSalOpenAL::(unsigned, int, float*)	Public	
+OneMethod	Source3f	void CSalOpenAL::(unsigned, int, float, float, float)	Public	
+OneMethod	SourceI	void CSalOpenAL::(unsigned, int, int)	Public	
+OneMethod	GetSourceF	void CSalOpenAL::(unsigned, int, float*)	Public	
+OneMethod	GetSourceFv	void CSalOpenAL::(unsigned, int, float*)	Public	
+OneMethod	GetSourceI	void CSalOpenAL::(unsigned, int, int*)	Public	
+OneMethod	SourcePlay	void CSalOpenAL::(unsigned)	Public	
+OneMethod	SourceStop	void CSalOpenAL::(unsigned)	Public	
+OneMethod	SourcePause	void CSalOpenAL::(unsigned)	Public	
+OneMethod	SourceRewind	void CSalOpenAL::(unsigned)	Public	
+OneMethod	SourceQueueBuffers	void CSalOpenAL::(unsigned, unsigned, unsigned*)	Public	
+OneMethod	SourceUnqueueBuffers	void CSalOpenAL::(unsigned, unsigned, unsigned*)	Public	
+OneMethod	ListenerF	void CSalOpenAL::(int, float)	Public	
+OneMethod	Listener3f	void CSalOpenAL::(int, float, float, float)	Public	
+OneMethod	ListenerFv	void CSalOpenAL::(int, float*)	Public	
+OneMethod	ListenerI	void CSalOpenAL::(int, int)	Public	
+OneMethod	DistanceModel	void CSalOpenAL::(int)	Public	
+OneMethod	GetString	unsigned char* CSalOpenAL::(int)	Public	
+OneMethod	GetError	int CSalOpenAL::()	Public	
+OneMethod	IsExtensionPresent	bool CSalOpenAL::(const char*)	Public	
+OneMethod	ALGetProcAddress	void* CSalOpenAL::(unsigned char*)	Public	
+OneMethod	EAX3SetGlobal	int CSalOpenAL::(unsigned, void*, unsigned)	Public	
+OneMethod	EAXSetGlobal	int CSalOpenAL::(const _GUID*, unsigned, void*, unsigned)	Public	
+OneMethod	EAX3SetSource	int CSalOpenAL::(unsigned, unsigned, void*, unsigned)	Public	
+OneMethod	EAXGetGlobal	int CSalOpenAL::(const _GUID*, unsigned, void*, unsigned)	Public	
+OneMethod	InitializeParameters	void CSalOpenAL::()	Private	
+OneMethod	CheckDLL	bool CSalOpenAL::()	Private	
+OneMethod	CloseDevice	void CSalOpenAL::()	Private	
+OneMethod	DestroyContext	void CSalOpenAL::()	Private	
+OneMethod	FindDefaultAudioDevice	char* CSalOpenAL::(bool*)	Private	
+OneMethod	IsCreativeHW	bool CSalOpenAL::()	Private	
+OneMethod	IsALCExtensionPresent	bool CSalOpenAL::(const char*)	Private	
+OneMethod	GetALCString	unsigned char* CSalOpenAL::(int)	Private	
+OneMethod	OpenDevice	bool CSalOpenAL::(const char*)	Private	
+OneMethod	CreateAndMakeContext	bool CSalOpenAL::()	Private	
+OneMethod	Suspend	void CSalOpenAL::()	Private	
+OneMethod	Resume	void CSalOpenAL::()	Private	
+OneMethod	GetALProcAddress	void* CSalOpenAL::(const char*)	Private	
+OneMethod	ClearALFunctionPointers	void CSalOpenAL::(bool)	Private	
+OneMethod	ClearFunctionPointers	void CSalOpenAL::()	Private	
+OneMethod	__local_vftable_ctor_closure	void CSalOpenAL::()	Public	
+OneMethod	__vecDelDtor	void* CSalOpenAL::(unsigned)	Public	IntroducingVirtual

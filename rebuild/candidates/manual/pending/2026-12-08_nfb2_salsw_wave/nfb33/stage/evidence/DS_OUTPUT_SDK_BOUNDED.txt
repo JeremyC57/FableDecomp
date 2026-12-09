@@ -1,0 +1,26 @@
+# NFB33 2026-12-09 (scope item 4, research): retail vftable 0x012B8D98 (10 slots: 56e40 56f70 57010 57380 56d70 57040 57070 570d0 57110 56d50) v GameCODA SDK 2.10 Release SalOutputDs.obj / SalOutputDsReverb.obj, bounded compares (tools/sdkcmp2.py, RLEN = catalog length)
+00c56f70 ?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z SalOutputDs.obj sdk_len 156 retail_len 156 insns 61/61 structural_diffs 0 layout_only_diffs 1 relocs 6
+00c57010 ?Release@CSalOutputDs@@UAEXXZ SalOutputDs.obj sdk_len 36 retail_len 36 insns 14/14 structural_diffs 0 layout_only_diffs 3 relocs 1
+00c57380 ?CreateBuffer@CSalOutputDs@@UAE_NII@Z SalOutputDs.obj sdk_len 86 retail_len 55 insns 38/25 structural_diffs 29 layout_only_diffs 1 relocs 1
+00c57380 ?CreateBuffer@CSalOutputDsReverb@@UAE_NII@Z SalOutputDsReverb.obj sdk_len 257 retail_len 55 insns 103/25 structural_diffs 88 layout_only_diffs 2 relocs 6
+00c56d70 ?CreateBuffer@CSalOutputDsReverb@@UAE_NII@Z SalOutputDsReverb.obj sdk_len 257 retail_len 206 insns 103/82 structural_diffs 33 layout_only_diffs 18 relocs 6
+00c56d70 ?CreateBuffer@CSalOutputDs@@UAE_NII@Z SalOutputDs.obj sdk_len 86 retail_len 206 insns 38/82 structural_diffs 87 layout_only_diffs 4 relocs 1
+00c57040 ?ReleaseBuffer@CSalOutputDs@@UAEXXZ SalOutputDs.obj sdk_len 41 retail_len 41 insns 16/16 structural_diffs 0 layout_only_diffs 4 relocs 0
+00c57070 ?FrameIsReady@CSalOutputDs@@UAE_NXZ SalOutputDs.obj sdk_len 86 retail_len 86 insns 40/40 structural_diffs 0 layout_only_diffs 5 relocs 0
+00c570d0 ?FrameLock@CSalOutputDs@@UAEPAXXZ SalOutputDs.obj sdk_len 62 retail_len 62 insns 28/28 structural_diffs 0 layout_only_diffs 3 relocs 0
+00c57110 ?FrameUnlock@CSalOutputDs@@UAEXPAX@Z SalOutputDs.obj sdk_len 43 retail_len 43 insns 19/19 structural_diffs 0 layout_only_diffs 6 relocs 0
+00c56d50 ?GetMinBufferSamples@CSalOutputDs@@UBEIXZ SalOutputDs.obj sdk_len 6 retail_len 6 insns 2/2 BYTE-IDENTICAL
+00c57140 ?CreateDSBuffer@CSalOutputDs@@IAE_NAAPAUIDirectSoundBuffer@@HI_N@Z SalOutputDs.obj sdk_len 300 retail_len 366 insns 102/121 structural_diffs 90 layout_only_diffs 22 relocs 1
+00c56d30 ??0CSalOutputDs@@QAE@XZ SalOutputDs.obj sdk_len 20 retail_len 18 insns 7/7 structural_diffs 6 layout_only_diffs 0 relocs 1
+00c56d30 ??0CSalOutputDsReverb@@QAE@XZ SalOutputDsReverb.obj sdk_len 18 retail_len 18 insns 7/7 structural_diffs 0 layout_only_diffs 0 relocs 2
+00c56d60 ??1CSalOutputDs@@UAE@XZ SalOutputDs.obj sdk_len 49 retail_len 11 insns 15/2 structural_diffs 15 layout_only_diffs 0 relocs 4
+00c56d60 ??1CSalOutputDsReverb@@UAE@XZ SalOutputDsReverb.obj sdk_len 11 retail_len 11 insns 2/2 structural_diffs 0 layout_only_diffs 0 relocs 2
+00c56e40 ??_GCSalOutputDs@@UAEPAXI@Z SalOutputDs.obj sdk_len 69 retail_len 30 insns 21/11 structural_diffs 11 layout_only_diffs 1 relocs 5
+00c56e40 ??_GCSalOutputDsReverb@@UAEPAXI@Z SalOutputDsReverb.obj sdk_len 36 retail_len 30 insns 12/11 structural_diffs 1 layout_only_diffs 1 relocs 3
+00c572f0 ??0CSalOutput@@QAE@XZ SalOutputDs.obj sdk_len 9 retail_len 20 insns 3/7 structural_diffs 4 layout_only_diffs 0 relocs 1
+00c57310 ??1CSalOutput@@UAE@XZ SalOutputDs.obj sdk_len 7 retail_len 52 insns 2/13 structural_diffs 13 layout_only_diffs 0 relocs 1
+# base vftable 0x012B8DF8 (10 slots: 573c0 56f70 57010 57380 572c0 57040 57070 570d0 57110 56d50), stored by ctor 0x00C572F0 / dtor 0x00C57310:
+00c572f0 ??0CSalOutputDs@@QAE@XZ SalOutputDs.obj sdk_len 20 retail_len 20 insns 7/7 structural_diffs 0 layout_only_diffs 3 relocs 1
+00c57310 ??1CSalOutputDs@@UAE@XZ SalOutputDs.obj sdk_len 49 retail_len 97 insns 15/26 structural_diffs 11 layout_only_diffs 3 relocs 4
+00c573c0 ??_GCSalOutputDs@@UAEPAXI@Z SalOutputDs.obj sdk_len 69 retail_len 30 insns 21/11 structural_diffs 11 layout_only_diffs 1 relocs 5
+00c572f0	CGroupA_00c3ec80::CGroupA_00c3ec80	20;00c57310	CVtable_012b8df8::~CVtable_012b8df8	97;00c573c0	CVtable_012b8df8::vfunc_0	30;00c572c0	sub_00c572c0	5;00c57400	sub_00c57400	6;00c57780	CVtable_012b8ed4::CVtable_012b8ed4	35;00c57d60	CVtable_012b8ed4::vfunc_0	30;

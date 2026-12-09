@@ -250,3 +250,20 @@ Not checked: run gpa relabelled a row with 119 call sites and no caller binding 
 line they bind is unchanged).
 Open: the create / release / vftable unit (about 23 rows; waits on B for the layout), the buffer / error unit (about 17 rows, one run),
 0x012B8D98 / 0x00C56E40 / 0x00C56D60, 0x00C4E1B0, scope 3 of BRIEF_NFB26. Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB33.md`.
+
+## NFB33 (2026-12-09)
+One run, 17 rows, landed: `batches/2026-12-09_landing_nfb33_buf` (the buffer / error unit: eleven CSalOpenAL members and six caller ports).
+Hand-back in `nfb33/`; stage/evidence has SDK_SLOT_MEMBERS.tsv (the SDK Debug library's CodeView: all 68 data members of CSalOpenAL with
+offsets and the retail differences), SDK_CSALOPENAL_METHODS.tsv, GPA_CALLERS_REGRADE.txt and DS_OUTPUT_CLASS_LEADS.tsv.
+Rulings (coordinator, in the batch README): RN-NFB33-1 accepted (Suspend / Resume, SDK body plus one store), RN-NFB33-2 accepted
+(GetEnumValue is a style guess, retail-only slot +0xEC), RN-NFB33-3 accepted until B answers (ten macros; friend line and m_nRefCount only
+under the macro). RN-NFB33-4 (a new header engine/CSalOutputDs.h deriving from B's CSalOutput, and a name for vftable 0x012B8ED4) is put
+to B in the log; the successor builds the cut in its work dir meanwhile. RN-NFB32-4 naming half is answered by SDK_SLOT_MEMBERS.tsv.
+Check for run gpa: 20 landed rows regraded, 20 of 20 match non-strict; strict shows 7 LEAF_MISMATCH from truncated Leaf lines (inferred not
+caused by gpa: one non-binder control shows the same).
+Leads (bounded compares, nothing built): 0x012B8DF8 = `??_7CSalOutputDs@@6B@`, 0x012B8D98 = `??_7CSalOutputDsReverb@@6B@`, 0x012B8ED4 a
+retail-only CSalOutput subclass; about 17 rows plus T3 pulls (nf372, nf404).
+Open: the DS output cut, 0x00C56D70 (D-NFB31-1), the 0x00C4E1B0 class (F-NFB28-4), the remaining binders of the stand-in GetProcAddress
+spelling outside the create unit (0x00C57B60, 0x00C57C90, 0x00C71820, 0x00C72620), the create / release unit (waits on B), scope 3 of
+BRIEF_NFB26. B's unmatched 0x00C72D00 calls 0x00C4DBE0-family members and must bind the CSalOpenAL spellings when authored (told to B).
+Successor brief: `pending/2026-12-06_alloc_factories/BRIEF_NFB34.md`.
