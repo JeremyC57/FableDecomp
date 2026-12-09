@@ -2312,3 +2312,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB28a run oal23 (OpenAL 2D and 3D voice classes: factories, constructors, destructors, Is3D)	naming	done	landing batches/2026-12-09_landing_nfb28_oal23
 2026-12-09	A	DEF71d runs lhhttp lhopen (LHHttp2 Close / Open and LHHttpHeaderStatus GetLocationPort name fixes queued by B)	naming	done	landing batches/2026-12-09_landing_def71_{lhhttp,lhopen}
 2026-12-09	A	NFB28b runs oal2d_gb mix3d oalv_gpc (OpenAL 2D voice GetBufferID, software 3D voice Mix, OpenAL voice GetPlayCursor)	naming	done	landing batches/2026-12-09_landing_nfb28_{oal2d_gb,mix3d,oalv_gpc}
+2026-12-09	A	DEF71e run stlsel (two STLport vector _M_insert_overflow self fixes queued by B)	naming	done	landing batches/2026-12-09_landing_def71_stlsel
