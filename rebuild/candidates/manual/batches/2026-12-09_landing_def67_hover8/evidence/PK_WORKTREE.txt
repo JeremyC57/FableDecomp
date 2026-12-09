@@ -1,0 +1,23 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+008ea9f0 new:       9 EQ       1 NEQ      34 NOADDR  head:       1 EQ      17 NOADDR 
+  NEW NEQ 008ea9f0 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+  GAINED 008ea9f0 ??$?0VCHoverAnim@CModeHoverBase@NCreatureMode@@@?$CCountedPointer@$$CBVCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@ABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+  GAINED 008ea9f0 ??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCAnimationComplex@@@Z
+  GAINED 008ea9f0 ??$_Destroy@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@YAXPAV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+  GAINED 008ea9f0 ??0?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@ABV0@@Z
+  GAINED 008ea9f0 ??0?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+  GAINED 008ea9f0 ??0CAnimFrameInfo@@QAE@XZ
+  GAINED 008ea9f0 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+  GAINED 008ea9f0 ??0CHoverAnim@CModeHoverBase@NCreatureMode@@QAE@ABVCAnimationEntry@@ABVCCharString@@_N@Z
+  GAINED 008ea9f0 ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+  GAINED 008ea9f0 ??1?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@XZ
+  GAINED 008ea9f0 ??2@YAPAXIPAX@Z
+  GAINED 008ea9f0 ??D?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@XZ
+  GAINED 008ea9f0 ??_G?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAEPAXI@Z
+  GAINED 008ea9f0 ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+  GAINED 008ea9f0 ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+  GAINED 008ea9f0 ?IsFinished@CAnimSet@@QBE_NXZ
+  GAINED 008ea9f0 ?IsLooping@CAnimSet@@QBE_NXZ
+  GAINED 008ea9f0 ?PeekMainAnim@CAnimateThing@@QBEABVCAnimSet@@XZ
+  GAINED 008ea9f0 ?PeekMovementVector@CThingCreatureBase@@QBEABVC3DVector@@XZ
+  GAINED 008ea9f0 ?_M_create_node@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@2@ABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z

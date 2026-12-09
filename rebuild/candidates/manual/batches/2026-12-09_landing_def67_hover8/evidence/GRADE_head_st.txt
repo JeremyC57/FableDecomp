@@ -1,0 +1,12 @@
+addr       parity           behav  name
+008ea9f0   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008ea9f0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008ea9f0   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+008ea9f0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008ea9f0   WARN SHARED_HEADER_AVAILABLE CTCDriverBase (engine/CTCDriverBase.h)
+008ea9f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008ea9f0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+008ea9f0   HEADER_POLICY    -      UpdateHoverAnim
+
+WINS: 0
+EXIT 0

@@ -1,0 +1,3 @@
+address	from	to	why
+008ebf30	split_unknown	agree_std	the made-up CAnimQueue::erase binder line (witness 008ea9f0) is deleted; every binder now carries the STLport self spelling
+008ebf90	split_unknown	agree_std	the made-up CAnimQueue::push_back binder line (witness 008ea9f0) is deleted; every binder now carries the STLport self spelling

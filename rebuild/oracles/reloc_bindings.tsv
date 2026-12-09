@@ -34652,8 +34652,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ??0?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@PAVCHoverAnim@CModeHoverBase@NCreatureMode@@@Z	008ebe90	008ea9f0
 ??1?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@XZ	0073d630	008ea9f0
 ?GetBestHoverState@CModeHoverBase@NCreatureMode@@ABEPBVCHoverState@12@ABVC3DVector@@0@Z	008ea930	008ea9f0
-?erase@CAnimQueue@CModeHoverBase@NCreatureMode@@QAE?AUiterator@123@U4123@@Z	008ebf30	008ea9f0
-?push_back@CAnimQueue@CModeHoverBase@NCreatureMode@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z	008ebf90	008ea9f0
 ??0CInputEventPackage@@QAE@AAVCAFile@@@Z	009f5690	009f5d70
 ??1CInputEventPackage@@QAE@XZ	009f6a70	009f5d70
 ?push_back@CInputEventPackageVector@@QAEXABVCInputEventPackage@@@Z	009f6fe0	009f5d70
@@ -42205,3 +42203,5 @@ _$E5	0122ae50	01224c00
 ?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	00c5a1d0	00c556e0
 ?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	00c596e0	00c5a1d0
 ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	00c59bc0	00c5b250
+?erase@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@U32@@Z	008ebf30	008ea9f0
+?push_back@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z	008ebf90	008ea9f0

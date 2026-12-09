@@ -1,0 +1,3 @@
+# hover8: symeq (coordinator/symeq.py) of the gained pick-any copy ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z (NF532-4: NEQ against the size-optimised owner 0x005B33F4) in the new 0x008EA9F0 object v the copy the landed HEAD object of OnActivate 0x008EACB0 carries (both objects built here with tools/cc.sh, VC7.1 RTM /O2 /Oy /W3 = the default flags: neither row has a catalog CompilerFlags value (head/payload.json has no flags field); new with the run's HEADERS overlay; not the gate tree's objects, which were deleted)
+d31c11b6c493 insns=24 008ea9f0.obj
+d31c11b6c493 insns=24 008eacb0.obj

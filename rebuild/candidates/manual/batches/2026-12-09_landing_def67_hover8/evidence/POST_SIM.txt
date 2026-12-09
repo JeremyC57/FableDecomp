@@ -1,0 +1,33 @@
+# land_check post pk checks simulated on run hover8's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+008ea9f0 leaf-line OK
+008ea9f0 note gained NOADDR reach n ?__stl_throw_out_of_range@std@@YAXPBD@Z
+008ea9f0 note gained NOADDR reach n ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+008ea9f0 note gained NOADDR reach n ?PeekMovementVector@CThingCreatureBase@@QBEABVC3DVector@@XZ
+008ea9f0 note gained NOADDR reach n ??0CAnimFrameInfo@@QAE@XZ
+008ea9f0 HOLD NF532-4 NEQ	NEQ	005b33f4	b	pickany	59	49	n	n	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+008ea9f0 note gained NOADDR reach n ?IsLooping@CAnimSet@@QBE_NXZ
+008ea9f0 note gained NOADDR reach n ?PeekMainAnim@CAnimateThing@@QBEABVCAnimSet@@XZ
+008ea9f0 note gained NOADDR reach n ??0CHoverAnim@CModeHoverBase@NCreatureMode@@QAE@ABVCAnimationEntry@@ABVCCharString@@_N@Z
+008ea9f0 note gained NOADDR reach n ?empty@?$vector@FV?$allocator@F@std@@@std@@QBE_NXZ
+008ea9f0 note gained NOADDR reach n ?empty@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QBE_NXZ
+008ea9f0 note gained NOADDR reach n ??D?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@XZ
+008ea9f0 note gained NOADDR reach n ?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@2@I@Z
+008ea9f0 note gained NOADDR reach n ??0?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+008ea9f0 note gained NOADDR reach n ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+008ea9f0 note gained NOADDR reach n ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+008ea9f0 note gained NOADDR reach n ?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@2@IPBX@Z
+008ea9f0 note gained NOADDR reach n ??0?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@ABV0@@Z
+008ea9f0 note gained NOADDR reach n ??$?0VCHoverAnim@CModeHoverBase@NCreatureMode@@@?$CCountedPointer@$$CBVCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@ABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+008ea9f0 note gained NOADDR reach n ??_G?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAEPAXI@Z
+008ea9f0 note gained NOADDR reach n ?begin@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@XZ
+008ea9f0 note gained NOADDR reach n ?end@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@XZ
+008ea9f0 note gained NOADDR reach n ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+008ea9f0 note gained NOADDR reach n ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+008ea9f0 note gained NOADDR reach n ?_M_create_node@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@2@ABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+008ea9f0 note gained NOADDR reach n ??$_Destroy@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@YAXPAV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+008ea9f0 note gained NOADDR reach n ?front@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@XZ
+008ea9f0 note gained NOADDR reach n ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+008ea9f0 note gained NOADDR reach n ?insert@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@U32@ABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
+008ea9f0 note gained NOADDR reach n ?pop_front@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXXZ
+008ea9f0 note gained NOADDR reach n ??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCAnimationComplex@@@Z
+holds: 1

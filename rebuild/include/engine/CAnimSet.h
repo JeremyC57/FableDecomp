@@ -26,6 +26,11 @@ class CAnimSet{friend class CAnimateThing;public:
  CAnimSet(){}
  CAnimSet(const CAnimSet&);
  bool IsOwnedByMainAnim()const{return OwnedByMainAnim;}
+#ifdef FABLE_RETAIL_CANIMSET_ISLOOPING
+ // DEF67 hover8: add-only, default-off opt-in (row 0x008EA9F0 NCreatureMode::CModeHoverBase::UpdateHoverAnim): FableWin.pdb 0x01E9BEC0
+ // ?IsLooping@CAnimSet@@QBE_NXZ, inline in retail (`test byte [set+51h],1`, 0x008EAA66 / 0x008EAB74: the Looping bit). No layout change.
+ bool IsLooping()const{return Looping;}
+#endif
 #ifdef FABLE_RETAIL_CANIMSET_SETASFINISHED_DECL
  // NF66 opt-in (row 0x00694430 CCreatureActionBase::FinishAction): that TU calls Ego_r ?SetAsFinished@CAnimSet@@QAEXJ@Z out of line
  // (0x00668A50). Declaration only; without the macro the inline body below is unchanged.

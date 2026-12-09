@@ -15316,7 +15316,7 @@ address	symbol	status	leaf_given
 008e9460	?GetBestFrameInAimingAnim@CModeStrafe@NCreatureMode@@ABE_NAAM@Z	RELOCATION_MATCH	GetBestFrameInAimingAnim
 008e9950	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	UpdateWeaponState
 008ea220	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ
-008ea9f0	?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	UpdateHoverAnim
+008ea9f0	?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ
 008eac30	?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 008eac40	??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z
 008eba50	?Construct_PairCharStringContainedBank_008eba50@@YIXPAUCCharStringBankPair@@ABU1@@Z	RELOCATION_MATCH	Construct_PairCharStringContainedBank_008eba50

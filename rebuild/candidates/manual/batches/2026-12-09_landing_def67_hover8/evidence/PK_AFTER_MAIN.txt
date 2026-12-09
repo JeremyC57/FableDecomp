@@ -1,0 +1,2 @@
+008ea9f0:       9 EQ       1 NEQ      34 NOADDR 
+   NEQ	005b33f4	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
