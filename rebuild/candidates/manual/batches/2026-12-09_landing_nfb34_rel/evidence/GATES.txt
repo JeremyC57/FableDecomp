@@ -1,0 +1,15 @@
+Base: wt_BEH69 = main 1ba66c6999 (nfb33_buf landed); no stack. Header: engine/CSalOpenAL.h +11 lines, 0 removed or changed (HEADER_DIFF_v_base.txt).
+base check (BASE_CHECK.txt): engine/CSalOpenAL.h, engine/CSalOpenALVoice.h, the row source and test, descriptive_names.tsv byte-equal to main; main's tables moved during the build by two def76 renderer landings (nothing of this run)
+ownership (OWNERSHIP.txt): clean. callers: none (vftable slot); self unchanged
+census (GPA_STANDIN_CENSUS_compiled.txt): the row references the undefined ?GetProcAddress@CAudioContext before the run; after it it binds ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+qc (VC7.1 compile v oracle bytes, relocation fields masked, header overlay HEADERS/): SAME (385 bytes, 42 relocations)
+grade HEAD ns / strict: RELOCATION_MATCH PASS, EXIT 0. grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): RELOCATION_MATCH PASS, EXIT 0; WARN RELOC_NAME g_OpenAL labelled g_AudioContext (known label)
+after sandbox (AFTER.txt; the row and the header at their landed paths): RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk: no NEQ; in-TU COMDATs EQ against the retail out-of-line copies: GetSourceI (0x00C575A0), SourceStop (0x00C57640), SourceI (0x00C57550), Suspend (0x00C4D790), Resume (0x00C4D7D0), DeleteSources (0x00C57500); NOADDR for GetALProcAddress and IsSuspended
+relsym: 1 object, 0 problems
+witness (sandbox): RELOCATION_MATCH; the row witnesses no table line; nothing derived
+purity: genuine / genuine. passchk: test unchanged (HEAD test)
+ppid (logs/ppid.txt, this run's header v the worktree tree): 65 landed includers (sources + tests) `same`; 0 landed files define FABLE_RETAIL_CSALOPENAL_SOURCESTOP_INLINE; control: the run row DIFF
+includer regrade, read-only (B_ROWS_REGRADE.txt; sandbox root, this run's header at the landed path, no overlay): 61 of 61 landed row includers PASS ns and strict (122 PASS lines), EXIT 0
+land_check pre: stops only at the open claim; rest: PASS after the claim check (no-git shim)
+tracker sim (TRACKER_MOVES.txt): 0 moves

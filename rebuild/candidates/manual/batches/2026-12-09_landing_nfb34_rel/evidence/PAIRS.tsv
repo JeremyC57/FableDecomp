@@ -1,0 +1,37 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c72620	2	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	11	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c72620	26	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	40	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	45	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c72620	52	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	60	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	99	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	110	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	124	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	129	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c72620	137	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	145	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	156	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	167	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	181	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	186	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c72620	193	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	201	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	217	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	223	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	236	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	249	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	255	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	263	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	274	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	282	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	296	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	301	DISP32	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	other_witness	self	func	split_unknown	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	leaf	-
+00c72620	308	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	316	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	334	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	344	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	357	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	363	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72620	375	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-

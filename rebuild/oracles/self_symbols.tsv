@@ -29905,3 +29905,5 @@ address	symbol	status	leaf_given
 00c56d70	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z	RELOCATION_MATCH	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z
 00c57af0	?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ	RELOCATION_MATCH	?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ
 00c57b60	?QueueChunk@CVtable_012b8ed4@@QAEXXZ	RELOCATION_MATCH	?QueueChunk@CVtable_012b8ed4@@QAEXXZ
+00c71820	?DisableReverb@CAudioContextEAX@@UAEXXZ	RELOCATION_MATCH	?DisableReverb@CAudioContextEAX@@UAEXXZ
+00c71cf0	??1CAudioContextEAX@@QAE@XZ	RELOCATION_MATCH	??1CAudioContextEAX@@QAE@XZ

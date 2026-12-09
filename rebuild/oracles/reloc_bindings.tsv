@@ -5642,7 +5642,6 @@ __imp__mixerClose@4	014404c4	00c715d0
 __imp__mixerSetControlDetails@12	014404c8	00c715d0
 ??1CAudioContextBase_00c71cf0@@QAE@XZ	00c6ac50	00c71cf0
 ??_7CAudioContextEAX@@6B@	012bedf4	00c71cf0
-?g_pfnEAXSet_0143bea0@@3P6AJPBXKKPAXK@ZA	0143bea0	00c71cf0
 _g_defStringInit	0143ccc0	00c73770
 ??_7CVtable_012beffc@@6B@	012beffc	00c73e70
 ??_7CVtable_012bf014@@6B@	012bf014	00c73ef0

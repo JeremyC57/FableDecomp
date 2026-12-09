@@ -5,19 +5,17 @@
 // EH state 0 belongs to a member with an inline empty destructor (no code, only the state);
 // the function pointer is called through eax straight after the resolve. The manifest label
 // (`Initialize`) is propagated for a destructor that mutes the listener before tearing down.
-typedef long (__cdecl* PFNEAXSET_00c71cf0)(const void* guid, unsigned long property, unsigned long source, void* value, unsigned long size);
-extern PFNEAXSET_00c71cf0 g_pfnEAXSet_0143bea0;    // 0x0143BEA0
-struct _GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; };
-// 0x012BEE90 (owner decision 2026-11-03 D3): the original GameCODA 2.10 SAL object CSalOpenALReverb::Update relocates the C++
-//   ?SAL_EAX30_ListenerProperties@@3U_GUID@@B here (byte-identical 1115-byte body, Codex pass 12 SDK_COMPARISON 00c71870).
-extern const _GUID SAL_EAX30_ListenerProperties;   // 0x012BEE90 {A8FA6882-B476-11D3-BDB9-00C0F02DDF87}
-
-// Naming wave 17: the audio context object @ 0x0143BDB0 is the landed descriptive g_AudioContext (struct CAudioContext), unified across
-//   the libpk rows (c675); was CProcResolver_00c71cf0 g_procResolver_0143bdb0 with Resolve (name-only).
-struct CAudioContext {
-    void* GetProcAddress(const char* name);        // 0x00C4D740
-};
-extern CAudioContext g_AudioContext;               // 0x0143BDB0
+// Model (NFB34 run rvb): the platform object is ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 through engine/CSalOpenAL.h (B's header, reached
+//   through engine/CSalOpenALVoice.h); the listener mute is the SDK header inline chain CSalOpenAL::EAX3SetGlobal -> EAXSetGlobal ->
+//   EAXSet, expanded in line (m_pEAXSet +0xF0 = 0x0143BEA0, ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740,
+//   ?SAL_EAX30_ListenerProperties@@3U_GUID@@B 0x012BEE90). The row-local stand-ins g_pfnEAXSet_0143bea0 (a member of the platform
+//   object, not a global) and CAudioContext / g_AudioContext (which bound 0x00C4D740 as ?GetProcAddress@CAudioContext) are gone.
+//   The macro path of the landed EAX rows (0x00C56590 / 0x00C56250), all members inline; no header change.
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#include "engine/CSalOpenALVoice.h"
 
 struct CAudioContextBase_00c71cf0 {
     virtual void v00();
@@ -38,9 +36,7 @@ struct CAudioContextEAX : CAudioContextBase_00c71cf0 {   // vtable 0x012BEDF4
 
 CAudioContextEAX::~CAudioContextEAX()
 {
-    long volume = -10000;
-    if (!g_pfnEAXSet_0143bea0)
-        g_pfnEAXSet_0143bea0 = (PFNEAXSET_00c71cf0)g_AudioContext.GetProcAddress("EAXSet");
-    g_pfnEAXSet_0143bea0(&SAL_EAX30_ListenerProperties, 5, 0, &volume, 4);
+    int volume = -10000;
+    g_OpenAL.EAX3SetGlobal(5, &volume, 4);              // DSPROPERTY_EAXLISTENER_ROOM
     m_enabled = false;
 }

@@ -1,0 +1,2 @@
+00c71820:       3 EQ 
+00c71cf0:       3 EQ       3 NOADDR 

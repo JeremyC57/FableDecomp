@@ -73,7 +73,18 @@ public:
 // layout branch the entry-point slot +0x7C is named): SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj public
 // ?SourceStop@CSalOpenAL@@QAEXI@Z (75 bytes, the same instruction sequence as retail 0x00C57640; inline in the SDK header, out of line in
 // retail, called once from 0x00C579C0). Declaration only: row 0x00C57640 defines it.
+#ifdef FABLE_RETAIL_CSALOPENAL_SOURCESTOP_INLINE
+// Opt-in (NFB34 run rel, row 0x00C72620; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_SOURCE_STOP): the SDK header's inline
+// body of SourceStop, for the TU that expands it in line (CSalOpenALVoice::Release does). Without this macro SourceStop is a
+// declaration and row 0x00C57640 defines retail's out-of-line copy.
+ void SourceStop(unsigned int source) {
+  if (!m_pSourceStop)
+   m_pSourceStop = (void (__cdecl*)(unsigned int))GetALProcAddress("alSourceStop");
+  m_pSourceStop(source);
+ }
+#else
  void SourceStop(unsigned int source);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
 // Opt-in (NFB30 run play, rows 0x00C57D80 / 0x00C72800 / 0x00C73050; add-only, default off; needs

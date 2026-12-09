@@ -1,0 +1,13 @@
+75a76,85
+> #ifdef FABLE_RETAIL_CSALOPENAL_SOURCESTOP_INLINE
+> // Opt-in (NFB34 run rel, row 0x00C72620; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_SOURCE_STOP): the SDK header's inline
+> // body of SourceStop, for the TU that expands it in line (CSalOpenALVoice::Release does). Without this macro SourceStop is a
+> // declaration and row 0x00C57640 defines retail's out-of-line copy.
+>  void SourceStop(unsigned int source) {
+>   if (!m_pSourceStop)
+>    m_pSourceStop = (void (__cdecl*)(unsigned int))GetALProcAddress("alSourceStop");
+>   m_pSourceStop(source);
+>  }
+> #else
+76a87
+> #endif

@@ -1,0 +1,3 @@
+# ownership (tools/ownchk.sh on the worktree; main's UNMATCHED_ROWS.tsv and pending/2026-12-09_b_authoring grepped too: 0 hits)
+00c72620: clean
+# callers (tools/callers.py): none (slot 2 of the three OpenAL voice vftables); self unchanged

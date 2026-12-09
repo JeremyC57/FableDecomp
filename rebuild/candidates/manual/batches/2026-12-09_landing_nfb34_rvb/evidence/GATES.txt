@@ -1,0 +1,15 @@
+Base: wt_BEH69 = main 1ba66c6999 (nfb33_buf landed); no stack; no header.
+base check (BASE_CHECK.txt): header, the two row sources and tests, descriptive_names.tsv byte-equal to main; main's tables moved during the build by two def76 renderer landings (nothing of this run)
+ownership (OWNERSHIP.txt): 0x00C71820, 0x00C71CF0, 0x01216730 clean
+census (GPA_STANDIN_CENSUS_compiled.txt): both rows (and the funclet row 0x01216730, which compiles the parent's source) reference the undefined ?GetProcAddress@CAudioContext before the run; after it they bind ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+qc (VC7.1 compile v oracle bytes, relocation fields masked): 0x00C71820 SAME (69 bytes, 6 relocations); 0x00C71CF0 SAME with the catalog flag /EHsc (138 bytes, 12 relocations; qc without the flag is not a measure of this row)
+grade HEAD ns / strict: 2 RELOCATION_MATCH PASS, EXIT 0. grade new ns / strict: 2 RELOCATION_MATCH PASS, EXIT 0; WARN RELOC_NAME g_OpenAL labelled g_AudioContext (known label); WARN RELOC_NAME ??1CAudioContextBase_00c71cf0 labelled _global::SetMemberConst_00c6ac50 (at HEAD too)
+after sandbox (AFTER.txt): 2 RELOCATION_MATCH PASS ns and strict, EXIT 0
+funclet (FUNCLET_01216730_REGRADE.txt): row 0x01216730 (includes the parent source) regraded in the after sandbox: RELOCATION_MATCH PASS ns and strict
+pk: no NEQ; in-TU COMDATs EAXSet (0x00C558A0), EAXSetGlobal (0x00C56250), EAX3SetGlobal (0x00C56590) EQ against the retail out-of-line copies in both rows; NOADDR on 0x00C71CF0 for three row-local symbols (at HEAD too)
+relsym: 2 objects, 1 problem: 0x00C71CF0 references the undefined ?v00@CAudioContextBase_00c71cf0@@UAEXXZ (not tabled). Inherited: the HEAD object has the same undefined symbol (compiled orig/ and rows/ with /EHsc: 1 each); not this run's
+witness (sandbox): 2 rows RELOCATION_MATCH; control reproduced 2 of 2 table lines the rows still witness (??1CAudioContextBase_00c71cf0, ??_7CAudioContextEAX@@6B@); nothing derived
+purity: genuine / genuine. passchk: tests unchanged (HEAD tests)
+land_check pre: stops only at the open claim; rest: PASS after the claim check (no-git shim)
+tracker sim (TRACKER_MOVES.txt): 1 move: 0143bea0 standin -> None (the sim prints `-`; in EXPECTED_MOVES.tsv as None)
+ppid / includer regrade: not applicable (no header in the run)

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_pfnEAXSet_0143bea0@@3P6AJPBXKKPAXK@ZA	0143bea0	00c71cf0	stand-in global for the member m_pEAXSet (+0xF0) of the platform object 0x0143BDB0; its one binder (this row) now binds ?g_OpenAL@@3VCSalOpenAL@@A + 0xF0

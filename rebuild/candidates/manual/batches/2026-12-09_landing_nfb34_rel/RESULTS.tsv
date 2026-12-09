@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c72620	ACCEPT	?Release@CSalOpenALVoice@@UAEXXZ	?Release@CSalOpenALVoice@@UAEXXZ	caller port: the platform object through engine/CSalOpenAL.h (g_OpenAL; header inlines GetSourceI / SourceStop / SourceI / Suspend / DeleteSources / Resume expanded in line; new opt-in FABLE_RETAIL_CSALOPENAL_SOURCESTOP_INLINE), the row-local stand-in platform model is gone; self unchanged; flags unchanged; RELOCATION_MATCH PASS non-strict and strict

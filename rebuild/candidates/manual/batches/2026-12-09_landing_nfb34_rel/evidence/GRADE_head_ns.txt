@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c72620   RELOCATION_MATCH PASS   Release
+
+WINS: 1
+  00c72620 RELOCATION_MATCH CSalOpenALVoice::?Release@CSalOpenALVoice@@UAEXXZ
+EXIT 0

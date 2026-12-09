@@ -1,0 +1,7 @@
+# ownership (tools/ownchk.sh on the worktree; main's UNMATCHED_ROWS.tsv and pending/2026-12-09_b_authoring grepped too: 0 hits)
+00c71820: clean
+00c71cf0: clean
+01216730: clean
+# callers (tools/callers.py): none for 0x00C71820 (slot 2 of vftable 0x012BEDF4); 0x00C71CF0 not censused by E8 scan here: its self is unchanged, so no caller moves
+# binders of the deleted ?g_pfnEAXSet_0143bea0 (grep of rebuild/src + rebuild/tests, worktree): the source of 0x00C71CF0 only (0x00C71820 names it in a comment)
+# other landed files that #include one of this run's two row sources (grep of rebuild/src, rebuild/tests, rebuild/include for the basenames): only rebuild/src/compiled/01/21/global_Unwind01216730_01216730.cpp (includes 0x00C71CF0's source)

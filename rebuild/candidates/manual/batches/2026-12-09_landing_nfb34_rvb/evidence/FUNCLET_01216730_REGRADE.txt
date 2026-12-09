@@ -1,0 +1,10 @@
+# 0x01216730 (EH unwind funclet row of 0x00C71CF0; its source #includes the parent row): HEAD payload regraded read-only (vland --recheck-landed) in the run's after sandbox (the two run rows at their landed paths, the run's table change applied)
+## ns
+01216730   RELOCATION_MATCH PASS   Unwind@01216730
+  01216730 RELOCATION_MATCH _global::Unwind@01216730
+EXIT 0
+## st
+01216730   RELOCATION_MATCH PASS   Unwind@01216730
+  01216730 RELOCATION_MATCH _global::Unwind@01216730
+EXIT 0
+# check that the sandbox compiled the NEW parent (regrade rerun, object kept, llvm-nm): the funclet object 01216730.obj defines ?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z (the new parent's in-TU COMDAT) and has no ?GetProcAddress@CAudioContext / g_pfnEAXSet symbol: the relative #include resolved to the run's row inside the sandbox root. PASS stands.

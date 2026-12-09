@@ -1,0 +1,4 @@
+# leaf ?DisableReverb@CAudioContextEAX@@UAEXXZ  source_a=yes  
+EQ	EQ	00c558a0	c	pickany	67	67	n	n	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+EQ	EQ	00c56250	c	pickany	64	64	n	n	?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
+EQ	EQ	00c56590	c	pickany	64	64	n	n	?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z

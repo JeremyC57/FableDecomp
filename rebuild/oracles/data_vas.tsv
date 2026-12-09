@@ -5378,7 +5378,6 @@ va	section	kind	evidence
 0x0143BC80	.data	bound	?g_cpuBrand@@3PADA (witness 00c52e40)
 0x0143BCB0	.data	bound	?g_scratchRing_0143bcb0@@3PAEA (witness 00c556e0)
 0x0143BDB0	.data	bound	?g_OpenAL@@3VCSalOpenAL@@A (witness 00c71870)
-0x0143BEA0	.data	bound	?g_pfnEAXSet_0143bea0@@3P6AJPBXKKPAXK@ZA (witness 00c71cf0)
 0x0143BF68	.data	bound	?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A (witness 01224c00)
 0x0143BF88	.data	bound	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A (witness 01224be0)
 0x0143C5B8	.data	bound	?g_useTestToneStream@@3_NA (witness 00c62920)

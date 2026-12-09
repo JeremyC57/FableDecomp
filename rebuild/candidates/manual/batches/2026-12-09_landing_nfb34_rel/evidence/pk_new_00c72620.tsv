@@ -1,0 +1,9 @@
+# leaf ?Release@CSalOpenALVoice@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+EQ	EQ	00c4d790	b,c	pickany	50	50	n	n	?Suspend@CSalOpenAL@@AAEXXZ
+EQ	EQ	00c4d7d0	b,c	pickany	50	50	n	n	?Resume@CSalOpenAL@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsSuspended@CSalOpenAL@@ABE_NXZ
+EQ	EQ	00c57640	b,c	pickany	75	75	n	n	?SourceStop@CSalOpenAL@@QAEXI@Z
+EQ	EQ	00c575a0	c	pickany	70	70	n	n	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z
+EQ	EQ	00c57500	c	pickany	65	65	n	n	?DeleteSources@CSalOpenAL@@QAEXIPAI@Z
+EQ	EQ	00c57550	b,c	pickany	70	70	n	n	?SourceI@CSalOpenAL@@QAEXIHH@Z

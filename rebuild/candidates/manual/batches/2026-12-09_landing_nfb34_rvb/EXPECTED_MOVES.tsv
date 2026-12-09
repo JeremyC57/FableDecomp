@@ -1,0 +1,2 @@
+address	from	to	why
+0143bea0	standin	None	the stand-in global ?g_pfnEAXSet_0143bea0 is deleted (the address is the member m_pEAXSet +0xF0 of g_OpenAL 0x0143BDB0, not a datum of its own); the address leaves the tracker

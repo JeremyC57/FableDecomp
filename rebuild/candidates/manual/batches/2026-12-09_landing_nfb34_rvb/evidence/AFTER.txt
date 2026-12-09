@@ -1,0 +1,7 @@
+      2   00c71820 RELOCATION_MATCH CAudioContextEAX::?DisableReverb@CAudioContextEAX@@UAEXXZ
+      2   00c71cf0 RELOCATION_MATCH CAudioContextEAX::??1CAudioContextEAX@@QAE@XZ
+      2 00c71820   RELOCATION_MATCH PASS   DisableReverb
+      2 00c71820   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+      2 00c71cf0   RELOCATION_MATCH PASS   ~CAudioContextEAX
+      2 00c71cf0   WARN RELOC_NAME: ??1CAudioContextBase_00c71cf0@@QAE@XZ -> 00c6ac50 labelled '_global::SetMemberConst_00c6ac50'
+      2 00c71cf0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
