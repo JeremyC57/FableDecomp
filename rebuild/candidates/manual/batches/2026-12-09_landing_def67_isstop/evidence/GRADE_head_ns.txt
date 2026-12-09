@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008fd010   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+008fd010   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+008fd010   MATCH            PASS   IsStopping
+
+WINS: 1
+  008fd010 MATCH CAIStateGroupBase::IsStopping
+EXIT 0

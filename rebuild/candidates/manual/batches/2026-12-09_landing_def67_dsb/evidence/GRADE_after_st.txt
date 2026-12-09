@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00743d10   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00743d10 RELOCATION_MATCH NCreatureMode::CModeDragonStrafeBurninate::?Alloc@CModeDragonStrafeBurninate@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+EXIT 0

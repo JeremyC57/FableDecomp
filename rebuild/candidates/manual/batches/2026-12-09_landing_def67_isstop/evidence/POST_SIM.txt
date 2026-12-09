@@ -1,0 +1,6 @@
+# land_check post pk checks simulated on run isstop's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF67/tools/postsim.py", line 11, in <module>
+    hp=open(f"{H}/pk_head_{a}.tsv").read()
+       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF67/lc/isstop_rest/pk_head_008fd010.tsv'

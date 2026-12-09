@@ -9992,7 +9992,7 @@ address	symbol	status	leaf_given
 00743a40	??_GCModeIntangiblePointer_00743a40@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00743b10	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 00743be0	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z
-00743d10	?Alloc@CModeDragonStrafeBurninate@@QAEPAUundefined@@XZ	RELOCATION_MATCH	Alloc
+00743d10	?Alloc@CModeDragonStrafeBurninate@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeDragonStrafeBurninate@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00743d40	??1CModeHoverBase@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeHoverBase@NCreatureMode@@UAE@XZ
 00743dd0	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
 00743e30	?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ
@@ -15513,7 +15513,7 @@ address	symbol	status	leaf_given
 008fcf90	?M@C008fcf90@@QAEKXZ	MATCH	GetPlayerManager
 008fcfe0	?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ	MATCH	GetDebugText
 008fcff0	?CAIStateGroupBase_PeekWorldMap@@YIPAVCWorldMap@@PAVCAIStateGroupBase@@@Z	MATCH	PeekWorldMap
-008fd010	?IsStopping@CAIStateGroupBase@@QBEJXZ	MATCH	IsStopping
+008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	MATCH	?IsStopping@CAIStateGroupBase@@IBE_NXZ
 008fd050	?CleanupMain@CAIStateGroupBase@@QAEXXZ	RELOCATION_MATCH	CleanupMain
 008fd0a0	?CreateItem@CAIStateGroupBaseCreateItem@@QAEXPAVCCharString@@0@Z	RELOCATION_MATCH	CreateItem
 008fd1b0	?DestroyItem@CAIStateGroupBase_Methods@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	DestroyItem

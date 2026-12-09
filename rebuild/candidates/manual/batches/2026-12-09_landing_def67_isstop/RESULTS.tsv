@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008fd010	ACCEPT	?IsStopping@CAIStateGroupBase@@IBE_NXZ	?IsStopping@CAIStateGroupBase@@IBE_NXZ	self respell + re-port (PRIORITY beh60 line 0x008FD010): ?IsStopping@CAIStateGroupBase@@QBEJXZ (public, long, on row-local CAIBrain / CAIStateGroupBase models) -> the Ego_r / FableWin ?IsStopping@CAIStateGroupBase@@IBE_NXZ on engine/CAIStateGroupBase.h + engine/CAIBrain.h (FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE; the +0x05 byte is CASuspendableProcess::StopRunning through the inline IsSuspendableProcessStopping); same bytes

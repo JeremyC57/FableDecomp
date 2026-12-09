@@ -7961,7 +7961,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10067	land1115gb	00c33110	??_VCCodaObjectBase@@SAXPAX@Z	open	_Forward
 10068	land1115gb	00c3c8c0	?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z	partial	?Init@CNodePool@@QAEXPAXJJ@Z
 10069	land1115gb	00c3ce50	??0CCodaListener@@QAE@XZ	partial	??0CMorphAction_00c3dcd0@@QAE@XZ
-10070	land1115gb	00c3cea0	??0CCodaEnvironment@@QAE@XZ	closed	
+10070	land1115gb	00c3cea0	??0CCodaEnvironment@@QAE@XZ	partial	??0CVtable_012b5a84@@QAE@XZ
 10071	land1115gb	00c3cec0	??1CCodaEnvironment@@UAE@XZ	partial	??1CListenerState@@UAE@XZ
 10072	land1115gb	00c3d0d0	??1CCoda2DSource@@UAE@XZ	partial	??1CUnprovenObject_00c3d8b0@@UAE@XZ || _Forward
 10073	land1115gb	00c3d0e0	??1CCoda3DSource@@UAE@XZ	partial	??1CUnprovenObject_00c3d910@@UAE@XZ || _Forward
@@ -10032,7 +10032,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12500	land1122p26	00c4d960	?GetError@CSalOpenAL@@QAEHXZ	open	?GetError@CAudioContext@@ || ?GetError@CAudioContext@@QAEJXZ
 12501	land1122p26	00c4dbe0	?CheckError@CSalOpenAL@@QAEHXZ	open	?CheckError@CAudioContext@@ || ?CheckError@CAudioContext@@QAEJXZ
 12502	land1122p26	00c4de00	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	partial	?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ || ?MakeStereo@CSampleData@@QAEJXZ
-12503	land1122p26	00c59ba0	??0CSalBaseVoice@@QAE@XZ	open	??0C3DAnimationBlendState@@QAE@XZ || ??0CCodaVoice@@QAE@XZ
+12503	land1122p26	00c59ba0	??0CSalBaseVoice@@QAE@XZ	open	??0CCodaVoice@@QAE@XZ
 12504	land1122p26	00c74850	?Set_ShelfLfHf@CFloatFilterParams@@QAEXMMMMI@Z	closed	
 12505	land1122p26	00c76ab0	?Create@CFloatEcho@@QAEXIAAPAXPAHH@Z	closed	
 12506	land1122p26	00c76dd0	?Create@CFloatPitch@@QAEXIAAPAXPAHH@Z	closed	

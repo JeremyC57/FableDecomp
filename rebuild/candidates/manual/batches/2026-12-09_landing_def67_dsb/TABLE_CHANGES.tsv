@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??0CModeDragonStrafeBurninate@@QAE@ABU0@@Z	00743990	00743d10	the made-up / stand-in binder spelling; row 0x00743D10 now references the PDB spelling (the self of 0x00743990)
+add	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@@Z	00743990	00743d10	the Ego_r / FableWin spelling at 0x00743990 (its self), witnessed by row 0x00743D10

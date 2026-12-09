@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008fd010   MATCH            PASS   IsStopping
+
+WINS: 1
+  008fd010 MATCH CAIStateGroupBase::?IsStopping@CAIStateGroupBase@@IBE_NXZ
+EXIT 0

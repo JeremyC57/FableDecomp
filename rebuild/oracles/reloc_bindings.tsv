@@ -2240,7 +2240,6 @@ __CIfmod	00bfeb28	006f99b0
 ??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@@Z	00742e60	00743680
 ??_7CModeDragonStrafeBurninate@NCreatureMode@@6B@	01268718	00743990
 ??1CModeIntangible@@QAE@XZ	00743000	00743a40
-??0CModeDragonStrafeBurninate@@QAE@ABU0@@Z	00743990	00743d10
 ??_7CModeHoverNormal@NCreatureMode@@6B@	012687fc	00744040
 ?InsertionSort_00743430@@YIXPAUSElement8@@0USCompare@@@Z	00743430	007441d0
 ?IntrosortLoop_00743ec0@@YIXPAUSElement8@@00JUSCompare@@@Z	00743ec0	007441d0
@@ -42200,3 +42199,4 @@ _$E5	0122ae50	01224c00
 ?erase@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@2@U32@@Z	008ebf30	008ea9f0
 ?push_back@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z	008ebf90	008ea9f0
 ??0CCodaObject@@QAE@XZ	00c4cf20	00c3c590
+??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@@Z	00743990	00743d10

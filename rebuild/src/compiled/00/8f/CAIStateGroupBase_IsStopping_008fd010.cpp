@@ -1,27 +1,19 @@
-// CAIStateGroupBase::IsStopping() -- true when the owning brain is stopping or this state group has terminated
+// CAIStateGroupBase::IsStopping() const -- true when the owning brain's suspendable process is stopping or this state group has terminated
+// Leaf: ?IsStopping@CAIStateGroupBase@@IBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FD010, length 26 bytes. No callees.
-// Layout: PBrain at +0x04 and Terminated at +0x10 come from engine/CAIStateGroupBase.h; the
-// brain's byte at +0x05 is the brain's own stopping flag (inside the PDB header's unnamed
-// +0x04 dword). Result shape `xor eax,eax` / `mov eax,1` is a full-register `||` (long), not
-// the byte-only form a `bool` return gives.
-class CAIBrain { public:
-    void*         __vftable;                // +0x00
-    unsigned char _pad[1];                  // +0x04
-    bool          m_bStopping;              // +0x05
-};
-
-class CAIStateGroupBase { public:
-    void*         __vftable;                // +0x00
-    CAIBrain*     PBrain;                   // +0x04
-    unsigned char ScriptAIPriority[4];      // +0x08
-    void*         Name_PStringData;         // +0x0c
-    bool          Terminated;               // +0x10
-    unsigned char Priority;                 // +0x11
-    bool          Enabled;                  // +0x12
-    long IsStopping() const;
-};
-
-long CAIStateGroupBase::IsStopping() const
+// Identity: Ego_r.pdb / FableWin.pdb ?IsStopping@CAIStateGroupBase@@IBE_NXZ (protected, non-virtual, bool; engine/CAIStateGroupBase.h declares it).
+// DEF67 isstop (2026-12-09): self respell (was ?IsStopping@CAIStateGroupBase@@QBEJXZ on row-local CAIBrain / CAIStateGroupBase models) + re-port onto
+//   the shared headers. The brain byte at +0x05 is CASuspendableProcess::StopRunning (Ego_r.pdb layout: Running +4, StopRunning +5; CAIBrain :
+//   CSuspendableProcessMicrothread : CASuspendableProcess by RTTI), read through FableWin.pdb's inline
+//   ?IsSuspendableProcessStopping@CASuspendableProcess@@QBE_NXZ. The old note that `xor eax,eax` / `mov eax,1` needs a long return was wrong:
+//   VC7.1 gives the same bytes for the bool `||`.
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+bool CAIStateGroupBase::IsStopping() const
 {
-    return PBrain->m_bStopping || Terminated;
+    return PBrain->IsSuspendableProcessStopping() || Terminated;
 }

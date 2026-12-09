@@ -1,0 +1,3 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00743d10	9	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+00743d10	24	DISP32	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@@Z	00743990	same_witness	self	func	agree_pdb	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@@Z	leaf	-
