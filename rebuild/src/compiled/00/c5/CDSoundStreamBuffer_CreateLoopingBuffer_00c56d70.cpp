@@ -5,8 +5,8 @@
 //   stores (slot 6 counted from 0x012B8D90; its only reference, 0x012B8DA8; the landed CreateAndPlay 0x00C57380 is slot 3), the class of the landed IsChunkReady / LockChunk / UnlockChunk 0x00C57070..0x00C57110 and
 //   ReleaseBuffer 0x00C57040 (slot 7: Stop + Release of the same +0x04 buffer). GUIDs from the exe:
 //   0x012AC5E4 IID_IDirectSound3DBuffer {279AFA86-4981-11CE-A521-0020AF0BE560}, 0x012A9714 IID_IKsPropertySet
-//   {31EFAC30-515C-11D0-A9AA-00AA0061BE93}, 0x012BEEA0 DSPROPSETID_EAX20_BufferProperties {A8FA6881-B476-11D3-BDB9-00C0F02DDF87}
-//   (bound as g_eaxSourcePropertySetGuid_012beea0). Catalog gapscan name is a placeholder.
+//   {31EFAC30-515C-11D0-A9AA-00AA0061BE93}, 0x012BEEA0 {A8FA6881-B476-11D3-BDB9-00C0F02DDF87}
+//   (bound as ?SAL_EAX30_BufferProperties@@3U_GUID@@B, the GameCODA SDK's name of the datum). Catalog gapscan name is a placeholder.
 // Shape (chunk 631): the Play test is one more early return (`if (Play() != 0) return false; return true;`): with every
 //   test an `if (...) return false;` VC7.1 keeps the shared false block right after the FIRST test (`jne` over it, the later
 //   `jl`s jumping back) and still folds the tail to `neg eax ; sbb al,al ; inc al`; a final `return hr == 0 ? true : false`
@@ -15,15 +15,17 @@
 //   neither interface is released; the 0x48-byte EAXBUFFERPROPERTIES is zeroed with an inline memset (`rep stosd`) after
 #include <string.h>
 
-struct GUID {
+typedef struct _GUID {
     unsigned long  Data1;
     unsigned short Data2;
     unsigned short Data3;
     unsigned char  Data4[8];
-};
+} GUID;
 extern "C" const GUID IID_IDirectSound3DBuffer;                  // 0x012AC5E4 (dsound.h, C linkage)
 extern "C" const GUID IID_IKsPropertySet;                        // 0x012A9714 (bound _IID_IKsPropertySet)
-extern const unsigned char g_eaxSourcePropertySetGuid_012beea0[16];   // 0x012BEEA0 DSPROPSETID_EAX20_BufferProperties
+// 0x012BEEA0: GameCODA SDK 2.10 spells this datum ?SAL_EAX30_BufferProperties@@3U_GUID@@B (the spelling landed 0x00C880A0 and 0x00C73380 bind;
+//   one-source, the SDK). NFB34 run d70: was the row-local stand-in g_eaxSourcePropertySetGuid_012beea0 (ends D-NFB31-1).
+extern const GUID SAL_EAX30_BufferProperties;                    // 0x012BEEA0
 
 struct EAXBUFFERPROPERTIES {                       // EAX 2.0 buffer properties (0x48 bytes)
     long          lDirect;
@@ -103,7 +105,7 @@ bool CDSoundStreamBuffer::CreateLoopingBuffer(unsigned long rate)
     EAXBUFFERPROPERTIES eax;
     memset(&eax, 0, sizeof(eax));
     eax.lDirect = -10000;
-    if (properties->Set(*(const GUID*)g_eaxSourcePropertySetGuid_012beea0, 1, 0, 0, &eax, sizeof(eax)) < 0)
+    if (properties->Set(SAL_EAX30_BufferProperties, 1, 0, 0, &eax, sizeof(eax)) < 0)
         return false;
     if (m_pBuffer->Play(0, 0, 1) != 0)
         return false;

@@ -1,0 +1,14 @@
+Base: wt_BEH69 = main 1ba66c6999 (nfb33_buf landed); no stack; no header.
+base check (BASE_CHECK.txt; files of the main checkout, no git): header, row source and test, descriptive_names.tsv byte-equal; main's reloc_bindings.tsv / self_symbols.tsv moved during the build by two def76 renderer landings (nothing of this run)
+ownership (OWNERSHIP.txt; ownchk.sh on the worktree + grep of main's UNMATCHED_ROWS.tsv and pending/2026-12-09_b_authoring): clean
+callers: none (vftable slot only); self unchanged
+qc (VC7.1 compile v oracle bytes, relocation fields masked): SAME, 206 bytes, 5 relocations
+grade HEAD ns / strict: RELOCATION_MATCH PASS, EXIT 0. grade new ns / strict: RELOCATION_MATCH PASS, EXIT 0, no WARN
+after sandbox (AFTER.txt; the row at its landed path, table change applied): RELOCATION_MATCH PASS ns and strict, EXIT 0
+pk (pk_new_00c56d70.tsv / PK_MAIN_RUN.txt): no emitted COMDAT besides the leaf; no NEQ
+relsym: 1 object, 0 problems
+witness (sandbox): RELOCATION_MATCH; control reproduced 1 of 1 table line the row witnesses (_IID_IDirectSound3DBuffer); nothing derived; PAIRS.tsv: 0x012BEEA0 now pairs with ?SAL_EAX30_BufferProperties@@3U_GUID@@B (other_witness 0x00C880A0); CreateBuffer 0x00C57140 keeps its landed stand-in spelling (the DS output cut)
+purity: genuine / genuine. passchk: test unchanged (HEAD test; it defines the 16 bytes itself under the old array name: cosmetic debt D-NFB34-1)
+land_check pre: stops only at the open claim; rest: PASS after the claim check (through the no-git shim; no git run)
+tracker sim (TRACKER_MOVES.txt): 1 move: 012beea0 split_unknown -> agree_unverified (in EXPECTED_MOVES.tsv)
+ppid / includer regrade: not applicable (no header in the run)

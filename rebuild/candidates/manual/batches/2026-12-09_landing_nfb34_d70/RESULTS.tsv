@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c56d70	ACCEPT	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z	datum respell: 0x012BEEA0 bound as ?SAL_EAX30_BufferProperties@@3U_GUID@@B (the tabled SDK spelling, witness 0x00C880A0) instead of the row-local stand-in ?g_eaxSourcePropertySetGuid_012beea0@@3QBEB; self unchanged; flags unchanged; RELOCATION_MATCH PASS non-strict and strict

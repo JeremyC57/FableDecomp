@@ -1,0 +1,2 @@
+      2   00c56d70 RELOCATION_MATCH CDSoundStreamBuffer::?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z
+      2 00c56d70   RELOCATION_MATCH PASS   CreateLoopingBuffer

@@ -1,0 +1,4 @@
+# ownership (tools/ownchk.sh on the worktree; UNMATCHED_ROWS.tsv and pending/2026-12-09_b_authoring of the main checkout grepped too, 0 hits)
+00c56d70: clean
+# callers (tools/callers.py): no E8 / E9 site targets 0x00C56D70 (slot 4 of vftable 0x012B8D98, data ref 0x012B8DA8); self unchanged, so no caller moves
+# binders of the deleted spelling (grep of rebuild/src + rebuild/tests, worktree): the row source and its own standalone test (which defines the array itself) only

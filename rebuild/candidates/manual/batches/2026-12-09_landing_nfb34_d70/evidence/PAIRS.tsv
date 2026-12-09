@@ -1,0 +1,6 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c56d70	16	DISP32	?CreateBuffer@CDSoundStreamBuffer@@QAE_NKK_N@Z	00c57140	other_witness	self	func	agree_descriptive	?CreateBuffer@CDSoundStreamBuffer@@QAE_NKK_N@Z	leaf	-
+00c56d70	44	dir32	_IID_IDirectSound3DBuffer	012ac5e4	same_witness	self	c	agree_std	_IID_IDirectSound3DBuffer	leaf	-
+00c56d70	67	dir32	_IID_IKsPropertySet	012a9714	other_witness	self	c	agree_std	_IID_IKsPropertySet	leaf	-
+00c56d70	108	dir32	_IID_IKsPropertySet	012a9714	other_witness	self	c	agree_std	_IID_IKsPropertySet	leaf	-
+00c56d70	151	dir32	?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	other_witness	self	data	agree_unverified	?SAL_EAX30_BufferProperties@@3U_GUID@@B	leaf	-
