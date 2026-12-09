@@ -2441,3 +2441,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A: ruling R-NFB19-2 (A agent NFB19): 0x00C3E4C0 = ??1CSalSwBuffer@@UAE@XZ best-evidence (SDK pick-any inline dtor, NF404 opt-in); emitted CCodaObjectBase pick-any COMDATs accepted as T3 symeq debt; closes R-NFB2-3 (ICF: one self + binders). Wave README.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def62_bind668` (A binder rows 0x0078E820 / 0x00793D20 / 0x0096C2E0 / 0x0091EB60; T3 nf303 0x00668B60 retired). No B row involved.
 2026-12-09 A: agent NFB19 finished (5 runs landed); its stage is filed in pending/2026-12-08_nfb2_salsw_wave/nfb19/. Agent NFB20 starts (BRIEF_NFB20.md: nfb20 + F-NFB17-2, then the SalSw wave). No B row in scope.
+2026-12-09 A: def62_insn landing attempt reverted before commit (2 dup adds, tracker 0/4 moves, pk gained NEQ copy_backward 0x00C13D40 / 0x00C13D70); back to DEF62. No B row involved.

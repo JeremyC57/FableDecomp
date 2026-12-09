@@ -2156,3 +2156,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB19 naming (PRIORITY nfb6: the SalSw wave after NFB18, slot36 first; brief BRIEF_NFB19.md)	naming	released	agent NFB19 finished: 5 runs landed (slot36 / bufdef / queue / setplay / rmbuf); stage filed in pending/2026-12-08_nfb2_salsw_wave/nfb19/; rest of the wave goes to NFB20
 2026-12-09	A	NFB20 naming (PRIORITY nfb20 then the rest of PRIORITY nfb6; brief BRIEF_NFB20.md)	naming	claimed	agent NFB20 in wt_BEH69
 2026-12-09	A	DEF62d run insn (RN62-1: request-queue vector chains onto std spellings over PKCStreamRequest / PKCRequest)	naming	done	landing batches/2026-12-09_landing_def62_insn
+2026-12-09	A	DEF62d run insn (RN62-1: request-queue vector chains onto std spellings over PKCStreamRequest / PKCRequest)	naming	released	landing reverted before commit: lander dup add x2, tracker 0 of 4 moves, pk gained copy_backward NEQ; sent back to DEF62
