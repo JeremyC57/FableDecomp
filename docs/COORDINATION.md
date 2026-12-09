@@ -9,6 +9,11 @@ of the same account. **The repo is the channel.** Everything in this file is how
 | Owns | the **naming queue**: NAME_FIXES respells, catalog labels, reloc bindings, shared-header renames | **authoring**: the rows handed off on 2026-11-19 and any parked rows it claims |
 | Starting point | `docs/HANDOFF.md` | `rebuild/candidates/manual/pending/2026-11-19_authoring_handoff/README.md`, then each agent's `HANDOFF.md` |
 
+> **Account B stopped (owner, 2026-12-09):** "the B account is no longer working so it's rows are no longer locked or reserved". From this
+> date B's rows (UNMATCHED_ROWS.tsv addresses, the pools under `pending/*_b_authoring/`, rows B landed) and B's open claims are not reserved;
+> account A may work them under the normal gates. B's headers are treated as ordinary shared headers (changes still proven by ppid). The rules
+> below describe the two-account period and stay as history. A still merges `origin/FullDecomp-B` after each piece of work in case it moves.
+
 Owner order (2026-11-19): "save their authoring work for the second account. so we can do naming queue work on this account while the other account does
 authoring". Only the owner merges into `main`.
 
