@@ -27,7 +27,7 @@
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CRESOURCE
-#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY   // longfind2 (NFB16 draft, NFB17): was FABLE_RETAIL_STLP_TREE_CONSTFIND; the STLport const member-template find (0x008014F0 self, longfind1)
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"

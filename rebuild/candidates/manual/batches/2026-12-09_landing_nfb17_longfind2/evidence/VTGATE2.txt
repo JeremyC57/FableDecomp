@@ -1,0 +1,12 @@
+00801920 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00801920 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0055f3b0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0055f3b0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+007735d0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+007735d0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00773790 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00773790 head vtgate2: GATE2 OK vtmi: GATE2 OK
+008028d0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+008028d0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00802b60 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00802b60 head vtgate2: GATE2 OK vtmi: GATE2 OK

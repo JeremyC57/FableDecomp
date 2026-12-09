@@ -1,0 +1,2 @@
+008028d0	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ?GetTargetingRangeForTargetType@?A0x9b796216@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z
+00802b60	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ?GetTargetingRangeForTarget@?A0xdc17bb51@@YIMABVCThing@@0PBV2@@Z

@@ -1,0 +1,1 @@
+## crawl/purity.py classify, HEAD (orig/) / new (rows/): 00801920 genuine/genuine 0055f3b0 genuine/genuine 007735d0 genuine/genuine 00773790 genuine/genuine 008028d0 genuine/genuine 00802b60 genuine/genuine

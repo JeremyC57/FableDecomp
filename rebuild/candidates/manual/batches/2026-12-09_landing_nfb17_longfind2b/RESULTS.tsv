@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008028d0	ACCEPT	?GetTargetingRangeForTargetType@?A0x	?GetTargetingRangeForTargetType@?A0x	binder port: calls the STLport member-template find, the longfind1 self of 0x007F9830 (ETargetingType; + FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE, declaration only); self unchanged
+00802b60	ACCEPT	?GetTargetingRangeForTarget@?A0x	?GetTargetingRangeForTarget@?A0x	binder port: calls the STLport member-template find, the longfind1 self of 0x007F9830 (ETargetingType; + FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE, for the TU's own copy of CTargetingDef::GetTargetingRange); self unchanged

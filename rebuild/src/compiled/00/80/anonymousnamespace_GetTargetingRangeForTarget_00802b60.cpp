@@ -25,6 +25,7 @@
 #define FABLE_RETAIL_CTCTARGETED
 #define FABLE_RETAIL_CTCTARGETED_PTARGETINGDEF
 #define FABLE_RETAIL_CTCAISCRATCHPAD_TARGETINGOFFSET
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // longfind2 (NFB17): the STLport const member-template find (0x007F9830 self, longfind1), for the TU's copy of CTargetingDef::GetTargetingRange
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"

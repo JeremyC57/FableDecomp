@@ -11859,8 +11859,8 @@ address	symbol	status	leaf_given
 008025d0	?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ	RELOCATION_MATCH	?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ
 00802650	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	RELOCATION_MATCH	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ
 008026a0	?OnInitialActivate@CTCTargetingPlayer@@QAEXXZ	RELOCATION_MATCH	OnInitialActivate
-008028d0	?GetTargetingRangeForTargetType@?A0x8ee6a8c3@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	RELOCATION_MATCH	?GetTargetingRangeForTargetType@?A0x
-00802b60	?GetTargetingRangeForTarget@?A0xc9887184@@YIMABVCThing@@0PBV2@@Z	RELOCATION_MATCH	?GetTargetingRangeForTarget@?A0x
+008028d0	?GetTargetingRangeForTargetType@?A0xcb98fbf2@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	RELOCATION_MATCH	?GetTargetingRangeForTargetType@?A0x
+00802b60	?GetTargetingRangeForTarget@?A0x8cf622b5@@YIMABVCThing@@0PBV2@@Z	RELOCATION_MATCH	?GetTargetingRangeForTarget@?A0x
 008039a0	?vfunc_38@CTCTargetingPlayer@@QAE_NK@Z	RELOCATION_MATCH	vfunc_38
 00805890	??0CThingFilter_IsValidTargetForPlayerCreature@@QAE@PAVCThingPlayerCreature@@PAVCThing@@@Z	RELOCATION_MATCH	??0CThingFilter_IsValidTargetForPlayerCreature
 00805920	??RCTargetPointFilter_FurtherFromPosThan@@QBE_NABUCTargetPoint@@@Z	MATCH	??RCTargetPointFilter_FurtherFromPosThan
@@ -29682,3 +29682,7 @@ address	symbol	status	leaf_given
 00eecf70	?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ	RELOCATION_MATCH	?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
 00eed000	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEXXZ
 00eed010	??_G?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEPAXI@Z
+0055f3b0	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	RELOCATION_MATCH	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z
+007735d0	?GetAttitudeBuyPriceMultiplier@CTCShop@@QBEMXZ	RELOCATION_MATCH	?GetAttitudeBuyPriceMultiplier@CTCShop@@QBEMXZ
+00773790	?GetAttitudeSellPriceMultiplier@CTCShop@@QBEMXZ	RELOCATION_MATCH	?GetAttitudeSellPriceMultiplier@CTCShop@@QBEMXZ
+00801920	?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z	RELOCATION_MATCH	?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z

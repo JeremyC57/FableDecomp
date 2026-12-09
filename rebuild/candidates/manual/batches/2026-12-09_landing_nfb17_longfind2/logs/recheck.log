@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0055f3b0   WARN RELOC_NAME: ??$find@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@2@@1@ABW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@Z -> 00566f50 labelled 'std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float> >, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float> > >::find<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>'
+0055f3b0   RELOCATION_MATCH PASS   UpdateScoreForActivity
+007735d0   RELOCATION_MATCH PASS   GetAttitudeBuyPriceMultiplier
+00773790   RELOCATION_MATCH PASS   GetAttitudeSellPriceMultiplier
+00801920   RELOCATION_MATCH PASS   RegisterIdleStateGroup
+008028d0   RELOCATION_MATCH PASS   GetTargetingRangeForTargetType
+00802b60   RELOCATION_MATCH PASS   GetTargetingRangeForTarget
+
+WINS: 6
+  0055f3b0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z
+  007735d0 RELOCATION_MATCH CTCShop::?GetAttitudeBuyPriceMultiplier@CTCShop@@QBEMXZ
+  00773790 RELOCATION_MATCH CTCShop::?GetAttitudeSellPriceMultiplier@CTCShop@@QBEMXZ
+  00801920 RELOCATION_MATCH CTCIdleScheduler::?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z
+  008028d0 RELOCATION_MATCH _global::?GetTargetingRangeForTargetType@?A0x
+  00802b60 RELOCATION_MATCH `anonymous namespace::?GetTargetingRangeForTarget@?A0x

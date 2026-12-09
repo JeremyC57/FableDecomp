@@ -30,6 +30,7 @@
 #define FABLE_RETAIL_PLAYER_ISSPELLMODE
 #define FABLE_RETAIL_CTCWEAPON
 #define FABLE_RETAIL_CTCWEAPON_TARGETINGRANGE
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // longfind2 (NFB16 draft, NFB17): the STLport const member-template find (0x007F9830 self, longfind1)
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CPlayer.h"

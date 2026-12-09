@@ -1,0 +1,11 @@
+# land_check post pk checks simulated on run longfind2's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00801920 leaf-line OK
+00801920 leafref NEQ (RN564-2: in run tables False) 0042af3c ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+0055f3b0 leaf-line OK
+007735d0 leaf-line OK
+007735d0 leafref NEQ (RN564-2: in run tables False) 005130a0 ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+00773790 leaf-line OK
+00773790 leafref NEQ (RN564-2: in run tables False) 005130a0 ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+008028d0 leaf-line BAD: # leaf ?GetTargetingRangeForTargetType@?A0xba3df30f@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z  source_a=yes  leaf token 
+00802b60 leaf-line BAD: # leaf ?GetTargetingRangeForTarget@?A0xfd532a48@@YIMABVCThing@@0PBV2@@Z  source_a=yes  leaf token merged
+holds: 0

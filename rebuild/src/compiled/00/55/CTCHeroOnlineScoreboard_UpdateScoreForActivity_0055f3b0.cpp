@@ -23,6 +23,7 @@
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
 #define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE   // longfind2 (NFB16 draft, NFB17): the STLport member-template find (0x00566F50 self, longfind1)
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/CThing.h"

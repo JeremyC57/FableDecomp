@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008028d0   RELOCATION_MATCH PASS   GetTargetingRangeForTargetType
+00802b60   RELOCATION_MATCH PASS   GetTargetingRangeForTarget
+
+WINS: 2
+  008028d0 RELOCATION_MATCH _global::?GetTargetingRangeForTargetType@?A0x
+  00802b60 RELOCATION_MATCH `anonymous namespace::?GetTargetingRangeForTarget@?A0x

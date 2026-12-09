@@ -58,6 +58,7 @@
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // longfind2 (NFB17): the STLport const member-template find (0x00701FC0 self, longfind1)
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CShopDef.h"
