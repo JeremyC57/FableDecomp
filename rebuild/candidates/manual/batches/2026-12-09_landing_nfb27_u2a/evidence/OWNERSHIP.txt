@@ -1,0 +1,35 @@
+# ownchk.sh (UNMATCHED_ROWS.tsv / pending/2026-12-09_b_authoring / batches/*acctB*/rows.txt / T3 col 2-3), run nfb27 u2a rows, then the non-row targets it names
+00c5b1a0: clean
+012162f0: clean
+012162f8: clean
+00c6b9a0: clean
+00c5d0a0: clean
+00c5d0c0: clean
+00c3f760: T3col23[nf334 ]
+01215220: clean
+00c3f600: T3col23[nf370 ]
+00c3f640: clean
+00c3f970: clean
+01215260: clean
+00c555e0: clean
+012161f0: clean
+012161f8: clean
+00c6bff0: clean
+00c3ebb0: clean
+01215120: clean
+# targets / slots named but not touched
+00c59ba0: clean
+00c5ce00: clean
+00c3e4c0: clean
+00c3f620: clean
+00c3f800: clean
+00c3f6b0: clean
+00c3f630: clean
+00c5cdc0: clean
+00c5ca00: clean
+00c54f30: clean
+00c5b7c0: clean
+00c3c360: clean
+00c3c370: clean
+01224be0: clean
+01224c00: clean

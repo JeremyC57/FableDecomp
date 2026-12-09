@@ -1,0 +1,57 @@
+addr       parity           behav  name
+00c5b1a0   WARN RELOC_NAME: ??0CSalSwBuffer@@QAE@XZ -> 00c5d0a0 labelled 'CAudioRingBuffer::CAudioRingBuffer'
+00c5b1a0   WARN RELOC_NAME: ??0CSalSwFilter@@QAE@XZ -> 00c6b9a0 labelled 'CStateVariableFilter::CStateVariableFilter'
+00c5b1a0   WARN STANDIN_LEAF ??0CSalSwBaseVoice@@QAE@XZ (catalog CSoftwareVoice::CSoftwareVoice; names another function)
+00c5b1a0   RELOCATION_MATCH PASS   CSoftwareVoice
+012162f0   RELOCATION_MATCH PASS   Unwind@012162f0
+012162f8   RELOCATION_MATCH PASS   Unwind@012162f8
+00c6b9a0   WARN STANDIN_LEAF ??0CSalSwFilter@@QAE@XZ (catalog CStateVariableFilter::CStateVariableFilter; names another function)
+00c6b9a0   MATCH            PASS   CStateVariableFilter
+00c5d0a0   WARN STANDIN_LEAF ??0CSalSwBuffer@@QAE@XZ (catalog CAudioRingBuffer::CAudioRingBuffer; names another function)
+00c5d0a0   RELOCATION_MATCH PASS   CAudioRingBuffer
+00c5d0c0   RELOCATION_MATCH PASS   vfunc_0
+00c3f760   WARN RELOC_NAME: ??0CSalSwBaseVoice@@QAE@XZ -> 00c5b1a0 labelled 'CSoftwareVoice::CSoftwareVoice'
+00c3f760   WARN RELOC_NAME: ??0CSalSwBuffer@@QAE@XZ -> 00c5d0a0 labelled 'CAudioRingBuffer::CAudioRingBuffer'
+00c3f760   WARN STANDIN_LEAF ??0CSalSw2DVoice@@QAE@XZ (catalog CVtable_012b5d70::CVtable_012b5d70; names another function)
+00c3f760   RELOCATION_MATCH PASS   CVtable_012b5d70
+01215220   RELOCATION_MATCH PASS   Unwind@01215220
+00c3f600   WARN RELOC_NAME: ??0CSalSwBaseVoice@@QAE@XZ -> 00c5b1a0 labelled 'CSoftwareVoice::CSoftwareVoice'
+00c3f600   WARN STANDIN_LEAF ??0CSalSwVoice@@QAE@XZ (catalog C3DAnimationUtil::C3DAnimationUtil; names another function)
+00c3f600   RELOCATION_MATCH PASS   C3DAnimationUtil
+00c3f640   RELOCATION_MATCH PASS   vfunc_0
+00c3f970   WARN RELOC_NAME: ??0CSalSw2DVoice@@QAE@XZ -> 00c3f760 labelled 'CVtable_012b5d70::CVtable_012b5d70'
+00c3f970   RELOCATION_MATCH PASS   Create_CAIStateGroupBase_00c3f970
+01215260   RELOCATION_MATCH PASS   Unwind@01215260
+00c555e0   WARN RELOC_NAME: ??0CSalSwBaseVoice@@QAE@XZ -> 00c5b1a0 labelled 'CSoftwareVoice::CSoftwareVoice'
+00c555e0   WARN RELOC_NAME: ??0CSalSwBuffer@@QAE@XZ -> 00c5d0a0 labelled 'CAudioRingBuffer::CAudioRingBuffer'
+00c555e0   WARN RELOC_NAME: ??0CSalIIRFilter@@QAE@XZ -> 00c6bff0 labelled 'CTreePointer_00c555e0::CTreePointer_00c555e0'
+00c555e0   WARN STANDIN_LEAF ??0CSalSw3DVoice@@QAE@XZ (catalog CBossDef::~CBossDef; names another function)
+00c555e0   RELOCATION_MATCH PASS   ~CBossDef
+012161f0   RELOCATION_MATCH PASS   Unwind@012161f0
+012161f8   RELOCATION_MATCH PASS   Unwind@012161f8
+00c6bff0   WARN STANDIN_LEAF ??0CSalIIRFilter@@QAE@XZ (catalog CTreePointer_00c555e0::CTreePointer_00c555e0; names another function)
+00c6bff0   MATCH            PASS   CTreePointer_00c555e0
+00c3ebb0   WARN RELOC_NAME: ??0CSalSw3DVoice@@QAE@XZ -> 00c555e0 labelled 'CBossDef::~CBossDef'
+00c3ebb0   RELOCATION_MATCH PASS   Create_CObject_00c3ebb0_00c3ebb0
+01215120   RELOCATION_MATCH PASS   Unwind@01215120
+
+WINS: 18
+  00c5b1a0 RELOCATION_MATCH CSoftwareVoice::??0CSalSwBaseVoice@@QAE@XZ
+  012162f0 RELOCATION_MATCH _global::Unwind@012162f0
+  012162f8 RELOCATION_MATCH _global::Unwind@012162f8
+  00c6b9a0 MATCH CStateVariableFilter::??0CSalSwFilter@@QAE@XZ
+  00c5d0a0 RELOCATION_MATCH CAudioRingBuffer::??0CSalSwBuffer@@QAE@XZ
+  00c5d0c0 RELOCATION_MATCH CVtable_012b8fc4::??_GCSalSwBuffer@@UAEPAXI@Z
+  00c3f760 RELOCATION_MATCH CVtable_012b5d70::??0CSalSw2DVoice@@QAE@XZ
+  01215220 RELOCATION_MATCH _global::Unwind@01215220
+  00c3f600 RELOCATION_MATCH CVtable_012b5cd0::??0CSalSwVoice@@QAE@XZ
+  00c3f640 RELOCATION_MATCH CVtable_012b5cd0::??_GCSalSwVoice@@UAEPAXI@Z
+  00c3f970 RELOCATION_MATCH _global::?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_00c3f970@@XZ
+  01215260 RELOCATION_MATCH _global::Unwind@01215260
+  00c555e0 RELOCATION_MATCH _unattributed::??0CSalSw3DVoice@@QAE@XZ
+  012161f0 RELOCATION_MATCH _global::Unwind@012161f0
+  012161f8 RELOCATION_MATCH _global::Unwind@012161f8
+  00c6bff0 MATCH CTreePointer_00c555e0::??0CSalIIRFilter@@QAE@XZ
+  00c3ebb0 RELOCATION_MATCH _global::?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ
+  01215120 RELOCATION_MATCH _global::Unwind@01215120
+EXIT 0

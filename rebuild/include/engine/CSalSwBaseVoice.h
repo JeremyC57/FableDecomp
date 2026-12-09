@@ -19,6 +19,16 @@ struct _CBUFFERDESC{
 #endif
 class CSalReverb;
 class CSalSwBaseVoice:public CSalBaseVoice{
+#ifdef FABLE_RETAIL_CSALSWBASEVOICE_CTOR
+ // Retail opt-in (NFB27 run u2a, row 0x00C5B1A0): SDK 2.10 CODAApi.lib Release SalSwBaseVoice.obj public ??0CSalSwBaseVoice@@QAE@XZ and the
+ // two private static sample arrays its body hands to m_FormatBuffer / m_ProcessBuffer (SDK relocations
+ // ?m_asFormatBuffer@CSalSwBaseVoice@@0PAFA, native 0x0143CBC0, and ?m_asProcessBuffer@CSalSwBaseVoice@@0PAFA, native 0x0143C5C0).
+ // Needs FABLE_RETAIL_CSALSW_UPDATE_PASS30 (the two static buffers) in the row that defines the constructor.
+public: CSalSwBaseVoice();
+private:
+ static short m_asFormatBuffer[];
+ static short m_asProcessBuffer[];
+#endif
 public: virtual ~CSalSwBaseVoice();
 public: virtual bool IsSoftware() const;
 public: virtual int Create(const CCodaSource *);

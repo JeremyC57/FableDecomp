@@ -41,6 +41,16 @@ public:
 protected:
  virtual unsigned int InitParams(const CCodaSource *,const CODASOURCE &);
 #endif
+#ifdef FABLE_RETAIL_CSALSW2D_SLOT_OVERRIDES
+ // Retail opt-in (NFB27 run u2a, row 0x00C3F760 ??0CSalSw2DVoice; needs PASS23): the SDK 2.10 CODAApi.lib Release SalSw2DVoice.obj
+ // protected virtual overrides ?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z and
+ // ?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z, which fill slots 25 / 26 of the 2D voice vftable 0x012B5D70 (retail
+ // 0x00C5CDC0 / 0x00C5CA00; the SDK COMDATs have the same instructions). Each overrides a CSalSwBaseVoice virtual, so the slot
+ // order is unchanged.
+protected:
+ virtual void MixReverbInput(CSalReverb *,CSalSwBuffer &,unsigned int );
+ virtual void MixChannel(CSalSwBuffer &,unsigned int ,unsigned int );
+#endif
 private:
  // Original SDK member names; native fork has six gain channels and history channels.
  CSalSwBuffer m_FrameBuffer;

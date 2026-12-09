@@ -1,31 +1,43 @@
-// CAIStateGroupBase::CAIStateGroupBase() -- EH-framed constructor: out-of-line base constructor (@ 0x00C5B1A0), own vtable, the member at +0x1f0 built out of line (@ 0x00C5D0A0)
-// Leaf: ??0CAIStateGroupBase@
-// Vendor naming wave V1 (one address, one name): 0x00C5B1A0 ??0CSoftwareVoice@@QAE@XZ (was ??0CAIStateGroupRoot@@QAE@XZ); 0x00C5D0A0 ??0CAudioRingBuffer@@QAE@XZ (was ??0CAIStateGroupMember@@QAE@XZ)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F760, oracle length 77 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call CBase::CBase ; lea ecx,[esi+1F0h] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset vtable ; call CMember::CMember ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
-// The polymorphic base is constructed out of line on `this` (its destructor is non-trivial: EH
-// state 0 once it exists), the derived vtable (0x012B5D70) is stored and the member at +0x1f0 is
-// default-constructed out of line. `this` is kept in the frame for the unwind funclet. The class
-// comes from the manifest label; the base and member are descriptive.
-struct CSoftwareVoice {                 // out-of-line constructor and destructor
-    virtual void v00();
-    unsigned char _body[0x1ec];
-    CSoftwareVoice();                   // 0x00C5B1A0
-    ~CSoftwareVoice();
-};
+// CSalSw2DVoice::CSalSw2DVoice() -- constructor of the GameCODA software 2D voice: the CSalSwBaseVoice constructor (0x00C5B1A0, called
+//   directly: the implicit CSalSwVoice constructor is expanded), the vftable 0x012B5D70, the frame buffer m_FrameBuffer at +0x1F0
+//   (??0CSalSwBuffer 0x00C5D0A0)
+// Leaf: ??0CSalSw2DVoice@@QAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F760, 77 bytes, thiscall, returns `this` (EH frame; unwind funclet 0x01215220 jumps
+//   to the implicit ??1CSalSwVoice 0x00C3F620).
+// Callees: ??0CSalSwBaseVoice@@QAE@XZ 0x00C5B1A0, ??0CSalSwBuffer@@QAE@XZ 0x00C5D0A0.
+// Retail references: the call at 0x00C3F9A4 (row 0x00C3F970) and the vector-constructor argument of CSalPlatform::CreateSwVoices
+//   0x00C3F800, which already binds the address under this name.
+// Name: best-evidence, slot-position (SDK 2.10 fork; body differs). The constructor that stores the 2D voice vftable 0x012B5D70 (slots
+//   1 / 17 / 22 are the landed ?Create / ?InitPlay / ?InitParams@CSalSw2DVoice). GameCODA SDK 2.10 CODAApi.lib Release SalPlatform.obj
+//   carries ??0CSalSw2DVoice@@QAE@XZ (29 bytes) with the same three relocations in the same order (??0CSalSwBaseVoice,
+//   ??_7CSalSw2DVoice, ??0CSalSwBuffer) but no C++ EH frame (R-NFB26-1). No PDB set names it. Was the propagated stand-in
+//   ??0CAIStateGroupBase@@QAE@XZ (T3 nf334, released by R-NFB25-4; NFB27 run u2a).
+// The translation unit also emits the implicit members of the base CSalSwVoice byte-equal to retail: ??0CSalSwVoice 0x00C3F600 and
+//   ??_GCSalSwVoice 0x00C3F640 (thin rows of this file).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#define FABLE_RETAIL_CSALSWBUFFER_INLINE_DTOR
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_STATIC_CTOR_PASS30
+#define FABLE_RETAIL_CSALSWBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALSWVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CSALSW2D_INITPLAY
+#define FABLE_RETAIL_CSALSW2D_CREATE
+#define FABLE_RETAIL_CSALSW2D_INITPARAMS
+#define FABLE_RETAIL_CSALSW2D_SLOT_OVERRIDES
+#include "engine/CSalSw2DVoice.h"
 
-struct CAudioRingBuffer {               // +0x1f0
-    unsigned char _body[4];
-    CAudioRingBuffer();                 // 0x00C5D0A0
-    ~CAudioRingBuffer();
-};
-
-class CAIStateGroupBase : public CSoftwareVoice { public:   // vtable 0x012B5D70
-    CAudioRingBuffer m_member;          // +0x1f0
-    CAIStateGroupBase();
-};
-
-CAIStateGroupBase::CAIStateGroupBase()
-    : m_member()
+CSalSw2DVoice::CSalSw2DVoice()
 {
 }

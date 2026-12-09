@@ -1,0 +1,122 @@
+# sdkcmp2 (SDK 2.10 CODAApi.lib Release COMDAT v retail), run nfb27 u2a
+00c5b1a0 ??0CSalSwBaseVoice@@QAE@XZ SalSwBaseVoice.obj sdk_len 113 retail_len 169 insns 36/49 structural_diffs 14 layout_only_diffs 4 relocs 10
+00c6b9a0 ??0CSalSwFilter@@QAE@XZ SalSwFilter.obj sdk_len 37 retail_len 37 insns 16/16 BYTE-IDENTICAL
+00c3f760 ??0CSalSw2DVoice@@QAE@XZ SalPlatform.obj sdk_len 29 retail_len 77 insns 9/20 structural_diffs 11 layout_only_diffs 1 relocs 3
+00c3f600 ??0CSalSwVoice@@QAE@XZ SalPlatform.obj sdk_len 18 retail_len 18 insns 7/7 structural_diffs 0 layout_only_diffs 0 relocs 2
+00c555e0 ??0CSalSw3DVoice@@QAE@XZ SalSw3DVoice.obj sdk_len 61 retail_len 114 insns 14/26 structural_diffs 12 layout_only_diffs 4 relocs 5
+00c5cdc0 ?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z SalSw2DVoice.obj sdk_len 56 retail_len 56 insns 18/18 structural_diffs 0 layout_only_diffs 0 relocs 2
+00c5ca00 ?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z SalSw2DVoice.obj sdk_len 89 retail_len 89 insns 32/32 structural_diffs 0 layout_only_diffs 2 relocs 1
+00c72600 ??0CSalOpenALVoice@@QAE@XZ SalOpenALVoice.obj sdk_len 18 retail_len 18 insns 7/7 structural_diffs 0 layout_only_diffs 0 relocs 2
+# note: for 0x00C5D0A0 / 0x00C6BFF0 sdkcmp2 over-reads retail past the 32 / 16-byte body (it aligns on instruction count); the sdkrel listings below are the comparison
+## sdkrel
+## SalSwBaseVoice.obj ??0CSalSwBaseVoice@@QAE@XZ 113
+  0000 push ebx                           
+  0001 push esi                           
+  0002 push edi                           
+  0003 mov esi, ecx                       
+  0005 call 0xa                           ??0CSalBaseVoice@@QAE@XZ
+  000a lea ecx, [esi + 0xac]              
+  0010 mov dword ptr [esi], 0             ??_7CSalSwBaseVoice@@6B@
+  0016 call 0x1b                          ??0CSalSwBuffer@@QAE@XZ
+  001b lea edi, [esi + 0xd4]              
+  0021 mov ebx, 2                         
+  0026 mov ecx, edi                       
+  0028 call 0x2d                          ??0CSalSwFilter@@QAE@XZ
+  002d add edi, 0x24                      
+  0030 dec ebx                            
+  0031 jne 0x26                           
+  0033 push 0                             
+  0035 push 0                             
+  0037 push 1                             
+  0039 push 2                             
+  003b push 0x80                          
+  0040 push 0                             ?m_asFormatBuffer@CSalSwBaseVoice@@0PAFA
+  0045 mov ecx, 0                         ?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A
+  004a call 0x4f                          ?Create@CSalSwBuffer@@QAEXPAXIIIII@Z
+  004f push 0                             
+  0051 push 0                             
+  0053 push 2                             
+  0055 push 2                             
+  0057 push 0x80                          
+  005c push 0                             ?m_asProcessBuffer@CSalSwBaseVoice@@0PAFA
+  0061 mov ecx, 0                         ?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A
+  0066 call 0x6b                          ?Create@CSalSwBuffer@@QAEXPAXIIIII@Z
+  006b pop edi                            
+  006c mov eax, esi                       
+  006e pop esi                            
+  006f pop ebx                            
+  0070 ret                                
+## SalSwBuffer.obj ??0CSalSwBuffer@@QAE@XZ 32
+  0000 mov eax, ecx                       
+  0002 xor ecx, ecx                       
+  0004 mov dword ptr [eax], 0             ??_7CSalSwBuffer@@6B@
+  000a mov dword ptr [eax + 4], ecx       
+  000d mov dword ptr [eax + 8], ecx       
+  0010 mov dword ptr [eax + 0xc], ecx     
+  0013 mov dword ptr [eax + 0x10], ecx    
+  0016 mov dword ptr [eax + 0x14], ecx    
+  0019 mov dword ptr [eax + 0x18], ecx    
+  001c mov dword ptr [eax + 0x1c], ecx    
+  001f ret                                
+## SalIIRFilter.obj ??0CSalIIRFilter@@QAE@XZ 16
+  0000 mov eax, ecx                       
+  0002 mov dword ptr [eax], 0             
+  0008 mov dword ptr [eax + 8], 0         
+  000f ret                                
+## SalPlatform.obj ??0CSalSwVoice@@QAE@XZ 18
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 call 8                             ??0CSalSwBaseVoice@@QAE@XZ
+  0008 mov dword ptr [esi], 0             ??_7CSalSwVoice@@6B@
+  000e mov eax, esi                       
+  0010 pop esi                            
+  0011 ret                                
+## SalPlatform.obj ??0CSalSw2DVoice@@QAE@XZ 29
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 call 8                             ??0CSalSwBaseVoice@@QAE@XZ
+  0008 lea ecx, [esi + 0x168]             
+  000e mov dword ptr [esi], 0             ??_7CSalSw2DVoice@@6B@
+  0014 call 0x19                          ??0CSalSwBuffer@@QAE@XZ
+  0019 mov eax, esi                       
+  001b pop esi                            
+  001c ret                                
+## SalSw3DVoice.obj ??0CSalSw3DVoice@@QAE@XZ 61
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 call 8                             ??0CSalSwBaseVoice@@QAE@XZ
+  0008 lea ecx, [esi + 0x168]             
+  000e mov dword ptr [esi], 0             ??_7CSalSw3DVoice@@6B@
+  0014 call 0x19                          ??0CSalSwBuffer@@QAE@XZ
+  0019 lea ecx, [esi + 0x19c]             
+  001f call 0x24                          ??0CSalIIRFilter@@QAE@XZ
+  0024 lea ecx, [esi + 0x1a8]             
+  002a call 0x2f                          ??0CSalIIRFilter@@QAE@XZ
+  002f mov dword ptr [esi + 0x198], 0     
+  0039 mov eax, esi                       
+  003b pop esi                            
+  003c ret                                
+## SalOpenALVoice.obj ??0CSalOpenALVoice@@QAE@XZ 18
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 call 8                             ??0CSalBaseVoice@@QAE@XZ
+  0008 mov dword ptr [esi], 0             ??_7CSalOpenALVoice@@6B@
+  000e mov eax, esi                       
+  0010 pop esi                            
+  0011 ret                                
+## retail 0x00C5D0A0 / 0x00C6BFF0
+00c5d0a0  8bc1                     mov eax, ecx
+00c5d0a2  33c9                     xor ecx, ecx
+00c5d0a4  c700c48f2b01             mov dword ptr [eax], 0x12b8fc4
+00c5d0aa  894804                   mov dword ptr [eax + 4], ecx
+00c5d0ad  894808                   mov dword ptr [eax + 8], ecx
+00c5d0b0  89480c                   mov dword ptr [eax + 0xc], ecx
+00c5d0b3  894810                   mov dword ptr [eax + 0x10], ecx
+00c5d0b6  894814                   mov dword ptr [eax + 0x14], ecx
+00c5d0b9  894818                   mov dword ptr [eax + 0x18], ecx
+00c5d0bc  89481c                   mov dword ptr [eax + 0x1c], ecx
+00c5d0bf  c3                       ret 
+00c6bff0  8bc1                     mov eax, ecx
+00c6bff2  c70000000000             mov dword ptr [eax], 0
+00c6bff8  c7400800000000           mov dword ptr [eax + 8], 0
+00c6bfff  c3                       ret 

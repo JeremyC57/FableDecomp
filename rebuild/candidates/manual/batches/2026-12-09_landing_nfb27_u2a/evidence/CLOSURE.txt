@@ -1,0 +1,49 @@
+# closure of run nfb27 u2a
+## callers.py (every E8/E9 site in retail .text) of the respelt addresses
+00c3ebe4 call 00c555e0
+00c3f603 call 00c5b1a0
+00c3f77d call 00c5b1a0
+00c3f796 call 00c5d0a0
+00c3f9a4 call 00c3f760
+00c555fd call 00c5b1a0
+00c55616 call 00c5d0a0
+00c55626 call 00c6bff0
+00c55631 call 00c6bff0
+00c5b1d8 call 00c5d0a0
+00c5b1f2 call 00c6b9a0
+01224be5 call 00c5d0a0
+01224c05 call 00c5d0a0
+## xrefs.py (data words) 00c3f600:
+00c3f600 0 
+00c3f640 1 abs .rdata 012b5cd0
+00c5d0c0 1 abs .rdata 012b8fc4
+00c3f970 1 abs .rdata 012b5bd8
+00c3ebb0 1 abs .rdata 012b5bdc
+## reloc_bindings lines at HEAD whose target or witness is a run row
+??0CAIStateGroupBase_00c3f970@@QAE@XZ	00c3f760	00c3f970
+??0CAudioRingBuffer@@QAE@XZ	00c5d0a0	00c3f760
+??0CObject_00c3ebb0_00c3ebb0@@QAE@XZ	00c555e0	00c3ebb0
+??0CSalSw2DVoice@@QAE@XZ	00c3f760	00c3f800
+??0CSalSw3DVoice@@QAE@XZ	00c555e0	00c3f800
+??0CSalSwBuffer@@QAE@XZ	00c5d0a0	01224be0
+??0CSoftwareVoice@@QAE@XZ	00c5b1a0	00c3f600
+??0CStateVariableFilter@@QAE@XZ	00c6b9a0	00c5b1a0
+??0CTreePointer_00c555e0@@QAE@XZ	00c6bff0	00c555e0
+??1CSalSwBuffer@@UAE@XZ	00c3e4c0	00c5d0c0
+??2CAIStateGroupBase_00c3f970@@SAPAXI@Z	00c3c360	00c3f970
+??2CObject_00c3ebb0_00c3ebb0@@SAPAXI@Z	00c3c360	00c3ebb0
+??_7CAudioRingBuffer@@6B@	012b8fc4	00c5d0a0
+??_7CLandscapeBackgroundTreeNode_00c555e0@@6B@	012b8ae0	00c555e0
+??_7CSoftwareVoice@@6B@	012b5c60	00c5b1a0
+?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5b1a0
+?g_mixRingData@@3PAEA	0143c5c0	00c5b1a0
+?g_monoRing@@3VCAudioRingBuffer@@A	0143bf88	00c5b1a0
+?g_monoRingData@@3PAEA	0143cbc0	00c5b1a0
+## landed sources that #include a run row source
+rebuild/src/compiled/01/21/global_Unwind01215120_01215120.cpp
+rebuild/src/compiled/01/21/global_Unwind01215220_01215220.cpp
+rebuild/src/compiled/01/21/global_Unwind01215260_01215260.cpp
+rebuild/src/compiled/01/21/global_Unwind012161f0_012161f0.cpp
+rebuild/src/compiled/01/21/global_Unwind012161f8_012161f8.cpp
+rebuild/src/compiled/01/21/global_Unwind012162f0_012162f0.cpp
+rebuild/src/compiled/01/21/global_Unwind012162f8_012162f8.cpp

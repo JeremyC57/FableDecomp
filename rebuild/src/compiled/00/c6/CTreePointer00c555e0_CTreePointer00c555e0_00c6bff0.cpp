@@ -1,20 +1,15 @@
-// CTreePointer_00c555e0::CTreePointer_00c555e0() -- constructor of a 12-byte member of the libpk decoded-stream voice: the first and third words cleared (the middle word is left unset)
-// Leaf: ??0CTreePointer_00c555e0@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6BFF0, 16 bytes, thiscall, plain `ret`, returns `this`.
-// Callers: 0x00C55626 / 0x00C55631, the landed constructor 0x00C555E0 (vtable 0x012B8AE0), for its members at +0x224 and
-//   +0x230 (0xC apart).
-// Name: the reloc binding of the landed caller already spells this address `??0CTreePointer_00c555e0@@QAE@XZ`; kept so the
-//   address has one name (descriptive; libpk has no PDB). Label correction: the catalog's "CBaseIntelligentPointer" is
-//   propagated across the byte-identical body (CBaseIntelligentPointer is an engine class whose ctor is not this code).
-// Shape: an init list of the two words; `mov eax,ecx` first because a constructor returns `this`.
-struct CTreePointer_00c555e0 {                  // 12 bytes
-    void*         m_pFirst;                     // +0x00
-    unsigned long m_middle;                     // +0x04 (not initialised)
-    void*         m_pLast;                      // +0x08
-    CTreePointer_00c555e0();
-};
+// CSalIIRFilter::CSalIIRFilter() -- an idle one-pole IIR filter: m_iA (+0) and m_iZ (+8) zeroed, m_iB left as it is
+// Leaf: ??0CSalIIRFilter@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6BFF0, 16 bytes, thiscall, returns `this`:
+//   mov eax,ecx ; mov dword ptr [eax],0 ; mov dword ptr [eax+8],0 ; ret
+// Retail callers: ??0CSalSw3DVoice 0x00C55626 / 0x00C55631 only (m_filterDirect +0x224, m_filterEnvironment +0x230).
+// Name: one-source (GameCODA SDK 2.10). CODAApi.lib Release SalIIRFilter.obj defines ??0CSalIIRFilter@@QAE@XZ as a 16-byte COMDAT
+//   with these four instructions, byte for byte, and the SDK ??0CSalSw3DVoice calls it twice at the same place. No PDB set names it.
+//   Was the stand-in ??0CTreePointer_00c555e0@@QAE@XZ (NFB27 run u2a).
+#include "engine/CSalIIRFilter.h"
 
-CTreePointer_00c555e0::CTreePointer_00c555e0()
-    : m_pFirst(0), m_pLast(0)
+CSalIIRFilter::CSalIIRFilter()
 {
+    m_iA = 0;
+    m_iZ = 0;
 }

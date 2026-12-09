@@ -5435,8 +5435,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?Cleanup@CScriptDefinitionManager@@QAEXXZ	00c4d1f0	00c3e580
 ??0IRenderer_00c3e640@@QAE@XZ	00c54090	00c3e640
 ??2IRenderer_00c3e640@@SAPAXI@Z	00c3c360	00c3e640
-??0CObject_00c3ebb0_00c3ebb0@@QAE@XZ	00c555e0	00c3ebb0
-??2CObject_00c3ebb0_00c3ebb0@@SAPAXI@Z	00c3c360	00c3ebb0
 ??0CGroupA_00c3ec80@@QAE@XZ	00c572f0	00c3ec80
 ??0CGroupB_00c3ec80@@QAE@XZ	00c56d30	00c3ec80
 ?Allocate_00c3ec80@@YAPAXI@Z	00c3c360	00c3ec80
@@ -5449,8 +5447,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??1CMixBuffer@@UAE@XZ	00c57ef0	00c3f030
 ?GetFallbackRenderScale@CCombatRenderer@@QAEJJ@Z	00c3f280	00c3f710
 ?SetRenderScale@CCombatRenderer@@QAE_NJ@Z	00c3f110	00c3f710
-??0CAIStateGroupBase_00c3f970@@QAE@XZ	00c3f760	00c3f970
-??2CAIStateGroupBase_00c3f970@@SAPAXI@Z	00c3c360	00c3f970
 ?ClearErrorMessage@CManager_00c3e730@@QAEXPAX@Z	00c3e730	00c40800
 ?g_flags_0143bc28@@3KA	0143bc28	00c40800
 ?g_pManager_0143bb5c@@3PAUCManager_00c3e730@@A	0143bb5c	00c40800
@@ -5584,8 +5580,6 @@ __imp__GetProcAddress@8	0143fe44	00c4d740
 ??1CAIStateGroupRoot_00c54110@@QAE@XZ	00c6ac50	00c54110
 ??_7CScriptDefinitionManager_00c54110@@6B@	012b89c8	00c54110
 @FableSub_c54170@4	00c6a3d0	00c54170
-??0CTreePointer_00c555e0@@QAE@XZ	00c6bff0	00c555e0
-??_7CLandscapeBackgroundTreeNode_00c555e0@@6B@	012b8ae0	00c555e0
 ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	00c558a0
 ?Reset@CScreenEffectPriorityStack@@QAEXJ@Z	00c55b70	00c55c80
 ??_7CParticleTypePair_00c55cd0@@6B@	012b8c18	00c55cd0
@@ -5615,11 +5609,6 @@ __imp__FreeLibrary@4	0143fe3c	00c56370
 ??_7CActionParamCountedPointer_00c577b0@@6B@	012b8ed4	00c577b0
 ??_7CVtable_012b8f64@@6B@	012b8f64	00c595a0
 ?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	00c59c60	00c59fc0
-??0CStateVariableFilter@@QAE@XZ	00c6b9a0	00c5b1a0
-??_7CSoftwareVoice@@6B@	012b5c60	00c5b1a0
-?g_monoRingData@@3PAEA	0143cbc0	00c5b1a0
-?g_mixRingData@@3PAEA	0143c5c0	00c5b1a0
-??_7CAudioRingBuffer@@6B@	012b8fc4	00c5d0a0
 ??_7CCriticalSectionOwner_012B8FC8@@6B@	012b8fc8	00c5d570
 ??_7CVtable_012b8fc8@@6B@	012b8fc8	00c5d5b0
 ?FreeAudioBlock@@YAXPAX@Z	00c3c370	00c5d610
@@ -16699,7 +16688,6 @@ __imp__GetModuleHandleW@4	0143fea4	00cb0d80
 ?SetOrientationVectors@COrientedEngineObject@@QAEXABVC3DVector@@0@Z	00c404f0	00c40650
 ?SourcePlay@CAudioContext@@QAEXK@Z	00c575f0	00c57d80
 ?UnqueueBuffer@COpenALVoice@@QAEXXZ	00c57c90	00c57d80
-?g_monoRing@@3VCAudioRingBuffer@@A	0143bf88	00c5b1a0
 __imp__CreateSemaphoreW@16	0143fe54	00cabae0
 ??_7CQ_OrchardFarmRaidScript@NScript@@6B@	012daf78	00dcc040
 ??$TransferVector@J@CPersistContext@@QAEXPBDAAV?$vector@JV?$allocator@J@std@@@std@@@Z	005815d6	00e39780
@@ -21149,9 +21137,7 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ??0CNodePool@@QAE@XZ	00c3c8a0	00c3d7d0
 ??0CAudioPlatform@@QAE@XZ	00c4d000	00c3e520
 ??0CVtable_012b8ed4@@QAE@XZ	00c57780	00c3ee10
-??0CSoftwareVoice@@QAE@XZ	00c5b1a0	00c3f600
 ??0CLimitedMixBuffer@@QAE@XZ	00c3efa0	00c3f660
-??0CAudioRingBuffer@@QAE@XZ	00c5d0a0	00c3f760
 ?GetValue@CRampedParamOwner_00c38510@@QBEMXZ	00c38510	00c44a90
 ?Length@CPKIntVector2@@QBEMXZ	00c62090	00c46900
 ?Play@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z	00c62530	00c46f90
@@ -37073,7 +37059,6 @@ __alldiv	00f3fc50	00c3fd20
 _DSPROPSETID_EAX30_BufferProperties	012b9428	00c51a20
 _DSPROPSETID_EAX30_ListenerProperties	012b9418	00c51a20
 ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z	00c51a20	00c51eb0
-?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5b1a0
 ?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z	00c67c00	00c68510
 ?SetObstructionParameters@CEAXBuffer@@QAEJPBU_EAXOBSTRUCTIONPROPERTIES@@@Z	00c647b0	00c68510
 ?SetOcclusionParameters@CEAXBuffer@@QAEJPBU_EAXOCCLUSIONPROPERTIES@@@Z	00c64840	00c68510
@@ -42221,3 +42206,12 @@ _$E5	0122ae50	01224c00
 ?_M_insert_overflow@?$vector@PAVCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@IAEXPAPAVCThingMapInfo@CThingMapManager@NThingMap@@ABQAV345@ABU__true_type@2@I_N@Z	00639090	006381a0
 ??0CThingMap@NThingMap@@QAE@AAVCThingMapManager@1@ABVC2DBoxI@@@Z	0085d370	006381a0
 ??$__find@PAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YIPAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAPAV123@0ABQAV123@ABUrandom_access_iterator_tag@0@@Z	006387f0	00638340
+??0CSalSwBaseVoice@@QAE@XZ	00c5b1a0	00c3f760
+??0CSalSwFilter@@QAE@XZ	00c6b9a0	00c5b1a0
+?m_asFormatBuffer@CSalSwBaseVoice@@0PAFA	0143cbc0	00c5b1a0
+?m_asProcessBuffer@CSalSwBaseVoice@@0PAFA	0143c5c0	00c5b1a0
+??_7CSalSwBuffer@@6B@	012b8fc4	00c5d0a0
+??_7CSalSwVoice@@6B@	012b5cd0	00c3f600
+??1CSalSwVoice@@UAE@XZ	00c3f620	00c3f640
+??_7CSalSw2DVoice@@6B@	012b5d70	00c3f760
+??0CSalIIRFilter@@QAE@XZ	00c6bff0	00c555e0

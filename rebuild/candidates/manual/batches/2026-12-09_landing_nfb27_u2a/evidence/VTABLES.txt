@@ -1,0 +1,120 @@
+# emitted vftables of the new objects (coffvt.py) v retail slot words; name of the retail target = run SELF_SYMBOLS, else self_symbols.tsv, else the landed row's Leaf line
+=== ??_7CSalSwBaseVoice@@6B@ emitted by row 00c5b1a0 v retail 012b5c60
+ 0 00c3f5a0 ??_ECSalSwBaseVoice@@UAEPAXI@Z  ok
+ 1 00c5a1d0 ?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z  ok
+ 2 00c5a1f0 ?Release@CSalSwBaseVoice@@UAEXXZ  ok
+ 3 00c3f460 ?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z  ok
+ 4 00c3f500 ?IsSoftware@CSalSwBaseVoice@@UBE_NXZ  ok
+ 5 00c3f440 ?Is3D@CSalVoice@@UBE_NXZ  ok
+ 6 00c3f450 ?IsCreated@CSalVoice@@UBE_NXZ  ok
+ 7 00c59720 ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z  ok
+ 8 00c5b250 ?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z  ok
+ 9 00c5b7c0 ?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z  ok
+10 00c59770 ?Resume@CSalBaseVoice@@UAEI_J@Z  ok
+11 00c5a210 ?Stop@CSalSwBaseVoice@@UAE_N_J@Z  ok
+12 00c597b0 ?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z  ok
+13 00c3f510 ?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ  ok
+14 00c5a250 ?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z  ok
+15 00c597e0 ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z  ok
+16 00c59820 ?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z  ok
+17 00c5a2a0 ?InitPlay@CSalSwBaseVoice@@MAEXXZ  ok
+18 00c5a2e0 ?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z  ok
+19 00c3f550 ?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ  ok
+20 00c3f560 ?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ  ok
+21 00c3f570 ?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ  ok
+22 00c5bd00 ?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z  ok
+23 00c5a5b0 ?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z  ok
+24 00c5b0f0 ?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z  ok
+25 00c3f580 ?MixReverbInput@CSalSwBaseVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z  ok
+26 00c3f590 ?MixChannel@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@II@Z  ok
+27 00c5a6b0 ?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z  ok
+=== ??_7CSalSwVoice@@6B@ emitted by row 00c3f760 v retail 012b5cd0
+ 0 00c3f640 ??_ECSalSwVoice@@UAEPAXI@Z  ok
+ 1 00c5a1d0 ?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z  ok
+ 2 00c5a1f0 ?Release@CSalSwBaseVoice@@UAEXXZ  ok
+ 3 00c3f460 ?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z  ok
+ 4 00c3f500 ?IsSoftware@CSalSwBaseVoice@@UBE_NXZ  ok
+ 5 00c3f440 ?Is3D@CSalVoice@@UBE_NXZ  ok
+ 6 00c3f450 ?IsCreated@CSalVoice@@UBE_NXZ  ok
+ 7 00c59720 ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z  ok
+ 8 00c5b250 ?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z  ok
+ 9 00c5b7c0 ?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z  ok
+10 00c59770 ?Resume@CSalBaseVoice@@UAEI_J@Z  ok
+11 00c5a210 ?Stop@CSalSwBaseVoice@@UAE_N_J@Z  ok
+12 00c597b0 ?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z  ok
+13 00c3f510 ?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ  ok
+14 00c5a250 ?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z  ok
+15 00c597e0 ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z  ok
+16 00c59820 ?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z  ok
+17 00c5a2a0 ?InitPlay@CSalSwBaseVoice@@MAEXXZ  ok
+18 00c5a2e0 ?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z  ok
+19 00c3f550 ?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ  ok
+20 00c3f560 ?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ  ok
+21 00c3f570 ?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ  ok
+22 00c5bd00 ?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z  ok
+23 00c5a5b0 ?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z  ok
+24 00c5b0f0 ?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z  ok
+25 00c3f580 ?MixReverbInput@CSalSwBaseVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z  ok
+26 00c3f590 ?MixChannel@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@II@Z  ok
+27 00c5a6b0 ?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z  ok
+=== ??_7CSalSw2DVoice@@6B@ emitted by row 00c3f760 v retail 012b5d70
+ 0 00c3f6b0 ??_ECSalSw2DVoice@@UAEPAXI@Z  OPEN (landed as ??_ECUnprovenObject_00c3f6b0@@UAEPAXI@Z)
+ 1 00c5c1b0 ?Create@CSalSw2DVoice@@UAEHPBVCCodaSource@@@Z  ok
+ 2 00c5a1f0 ?Release@CSalSwBaseVoice@@UAEXXZ  ok
+ 3 00c3f460 ?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z  ok
+ 4 00c3f500 ?IsSoftware@CSalSwBaseVoice@@UBE_NXZ  ok
+ 5 00c3f440 ?Is3D@CSalVoice@@UBE_NXZ  ok
+ 6 00c3f450 ?IsCreated@CSalVoice@@UBE_NXZ  ok
+ 7 00c59720 ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z  ok
+ 8 00c5b250 ?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z  ok
+ 9 00c5b7c0 ?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z  ok
+10 00c59770 ?Resume@CSalBaseVoice@@UAEI_J@Z  ok
+11 00c5a210 ?Stop@CSalSwBaseVoice@@UAE_N_J@Z  ok
+12 00c597b0 ?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z  ok
+13 00c3f510 ?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ  ok
+14 00c5a250 ?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z  ok
+15 00c597e0 ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z  ok
+16 00c59820 ?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z  ok
+17 00c5c290 ?InitPlay@CSalSw2DVoice@@MAEXXZ  ok
+18 00c5a2e0 ?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z  ok
+19 00c3f550 ?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ  ok
+20 00c3f560 ?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ  ok
+21 00c3f570 ?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ  ok
+22 00c5c2d0 ?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z  ok
+23 00c5a5b0 ?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z  ok
+24 00c5b0f0 ?Mix@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@I_N@Z  ok
+25 00c5cdc0 ?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z  OPEN (landed as ?MixBlock@CSoftwareStreamVoice@@UAEXPAVCSoftwareMixer@@PAVCAudioRingBuffer@@K@Z)
+26 00c5ca00 ?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z  OPEN (no landed row)
+27 00c5a6b0 ?StartRunOut@CSalSwBaseVoice@@MAEX_J@Z  ok
+=== ??_7CSalSw3DVoice@@6B@ emitted by row 00c555e0 v retail 012b8ae0
+ 0 00c3f0b0 ??_ECSalSw3DVoice@@UAEPAXI@Z  ok
+ 1 00c556e0 ?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z  ok
+ 2 00c5a1f0 ?Release@CSalSwBaseVoice@@UAEXXZ  ok
+ 3 00c3f460 ?SetBuffer@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z  ok
+ 4 00c3f500 ?IsSoftware@CSalSwBaseVoice@@UBE_NXZ  ok
+ 5 00c551a0 ?Is3D@CSalSw3DVoice@@UBE_NXZ  ok
+ 6 00c3f450 ?IsCreated@CSalVoice@@UBE_NXZ  ok
+ 7 00c59720 ?PlayBuffer@CSalBaseVoice@@UAEIPBVCCodaSource@@@Z  ok
+ 8 00c5b250 ?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z  ok
+ 9 00c5b7c0 ?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z  ok
+10 00c59770 ?Resume@CSalBaseVoice@@UAEI_J@Z  ok
+11 00c5a210 ?Stop@CSalSwBaseVoice@@UAE_N_J@Z  ok
+12 00c597b0 ?ReleaseEnvelopes@CSalBaseVoice@@UAEX_J@Z  ok
+13 00c3f510 ?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ  ok
+14 00c5a250 ?SetPlayCursor@CSalSwBaseVoice@@UAEXI@Z  ok
+15 00c597e0 ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z  ok
+16 00c59820 ?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z  ok
+17 00c5a2a0 ?InitPlay@CSalSwBaseVoice@@MAEXXZ  ok
+18 00c5a2e0 ?SetPlayBuffer@CSalSwBaseVoice@@MAEXABVCSalBuffer@@_N@Z  ok
+19 00c3f550 ?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ  ok
+20 00c3f560 ?GetPlatformBufferLoopStart@CSalSwBaseVoice@@MAEIXZ  ok
+21 00c3f570 ?GetPlatformBufferEnd@CSalSwBaseVoice@@MAEIXZ  ok
+22 00c551d0 ?InitParams@CSalSw3DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z  ok
+23 00c5a5b0 ?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z  ok
+24 00c54f30 ?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z  OPEN (landed as ?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z)
+25 00c551c0 ?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z  ok
+26 00c551b0 ?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z  ok
+27 00c54c00 ?StartRunOut@CSalSw3DVoice@@UAEX_J@Z  ok
+=== ??_7CSalSwBuffer@@6B@ emitted by row 00c5d0a0 v retail 012b8fc4
+ 0 00c5d0c0 ??_ECSalSwBuffer@@UAEPAXI@Z  ok
+# 113 slots, 4 open
