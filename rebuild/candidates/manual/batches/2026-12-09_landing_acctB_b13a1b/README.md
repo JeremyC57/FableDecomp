@@ -19,3 +19,11 @@ header claim.
 **Pick-any** (the agent's two checkers): every copy EQ except two, both booked in T3_PORT_QUEUE as `acctB_b13a1b`:
 - ~MovieBase 0x006E7B80: leaf-called, object-identical to landed 0x00D62480's copy (2026-11-24 debt clause). Added to the nf340 emitters.
 - ~CIsThingAlive 0x00E241B0: not leaf-bound, the same copy landed 0x00E10E60 / 0x00D0A830 / 0x00D067A0 emit (2026-11-21 rule).
+- The lander's pk_all on the landed object: 7 EQ, 9 NOADDR, 4 NEQ. Two NEQ are the ones above. The other two are the compiler-generated deleting
+  destructors ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z (0x007E7520) and ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+  (0x006E7BD0). pk_all finds them only through its third address source; neither is in reloc_bindings.tsv, and the row does not call them.
+  The 2026-11-21 pick-any check covers COMDATs the binding table maps, so they do not hold the row. Recorded here for the owner rows.
+
+## Recheck
+- incl.py lists one landed includer besides this row (0x00D89710). All 34 landed rows of the CQ_HeroSoulsNostroScript class (that one
+  included) were regraded from the catalog after landing: 34 pass (8 MATCH, 26 RELOCATION_MATCH).
