@@ -1,0 +1,8 @@
+address	landed	proposed	evidence	run
+00639250	?equal_range@?$_Rb_tree@JJ...QAE?AU?$pair@U?$_Rb_tree_iterator@J@std@@U12@@2@ABJ@Z	...U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@U12@@2@ABJ@Z	the spelling its caller 0x00639590 binds; STLport 4.6 over set<long>	crime3 (done)
+00638180	?CTCLook_IsTurningBody@@YI_NPAXHH@Z	?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z	Ego_r.pdb 0x00678AF0 + FableWin.pdb 0x02220B50; ActiveGameMaps +0x20	crime4 (done)
+0075dcf0	?IsTurningBody@CTCLook@@QAE_NUArg@@@Z	?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z	Ego_r.pdb 0x0076D630 + FableWin.pdb 0x025CAEB0; ValidAnimList +0xC0	crime4 (done)
+006381a0	?AddGameMapWithArea@CThingMapManager@@QAEXJABVC2DBoxI@@@Z	?AddGameMapWithArea@CThingMapManager@NThingMap@@IAEXJABVC2DBoxI@@@Z	Ego_r.pdb 0x00678D00 + FableWin.pdb 0x0221F850	open (F-DEF69-3)
+00638340	?RemoveGameMap@CThingMapManager@@QAEXJ@Z	?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z	Ego_r.pdb 0x00678F40 + FableWin.pdb 0x0221FF20	open (F-DEF69-3)
+00638310	?AddGameMap@CThingMapManager_Methods@@QAEXJ@Z	?AddGameMap@CThingMapManager@NThingMap@@QAEXJ@Z	Ego_r.pdb 0x00678F10 + FableWin.pdb 0x0221F600; T3 nf378	open (F-DEF69-3)
+00ad3940	?IsTurningBody@CTCLook@@QAE_NUArg@@@Z	unknown (propagated label)	F-DEF69-2	open

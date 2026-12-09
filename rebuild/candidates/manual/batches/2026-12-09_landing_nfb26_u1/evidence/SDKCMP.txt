@@ -1,0 +1,184 @@
+00c59ba0 ??0CSalBaseVoice@@QAE@XZ SalBaseVoice.obj sdk_len 25 retail_len 25 insns 8/8 structural_diffs 0 layout_only_diffs 0 relocs 2
+   + retail push -1
+   + retail push 0x12151e8
+   + retail mov eax, dword ptr fs:[0]
+   + retail push eax
+   + retail mov dword ptr fs:[0], esp
+   + retail push ecx
+   + retail mov dword ptr [esp + 4], esi
+   + retail mov dword ptr [esi], 0x12b5c10
+   - sdk    mov dword ptr [esi], 0
+   + retail mov dword ptr [esp + 0x10], 0
+   layout: sdk je 0x1a                                  retail je 0x3c
+   + retail mov dword ptr [esp + 0x10], 0xffffffff
+   + retail call 0xdb70
+   + retail mov ecx, dword ptr [esp + 8]
+   - sdk    jmp 0x22
+   + retail mov dword ptr fs:[0], ecx
+   + retail add esp, 0x10
+   + retail ret 
+00c3f3d0 ??1CSalBaseVoice@@UAE@XZ SalOpenAL.obj sdk_len 34 retail_len 91 insns 12/25 structural_diffs 15 layout_only_diffs 1 relocs 3
+   - sdk    mov eax, dword ptr [esi + 0x2c]
+   - sdk    shr eax, 0x1f
+   - sdk    not al
+   - sdk    test al, 1
+   - sdk    mov dword ptr [esi], 0
+   - sdk    je 0x1c
+   - sdk    mov dword ptr [esi + 0x2c], 0x80000000
+   - sdk    mov ecx, esi
+   layout: sdk je 0x33                                  retail je 0x18
+00c3f470 ??_GCSalBaseVoice@@UAEPAXI@Z SalBaseVoice.obj sdk_len 57 retail_len 30 insns 19/11 structural_diffs 8 layout_only_diffs 1 relocs 3
+00c59710 ?Release@CSalBaseVoice@@UAEXXZ SalBaseVoice.obj sdk_len 8 retail_len 8 insns 2/2 BYTE-IDENTICAL
+   layout: sdk lea ecx, [esi + 0xac]                    retail lea ecx, [esi + 0xb4]
+00c5a1f0 ?Release@CSalSwBaseVoice@@UAEXXZ SalSwBaseVoice.obj sdk_len 29 retail_len 29 insns 8/8 structural_diffs 0 layout_only_diffs 1 relocs 2
+   + retail push -1
+   + retail push 0x1215216
+   + retail mov eax, dword ptr fs:[0]
+   + retail push eax
+   + retail mov dword ptr fs:[0], esp
+   + retail push ecx
+   + retail mov dword ptr [esp + 4], esi
+   + retail mov dword ptr [esi], 0x12b5c60
+   - sdk    mov dword ptr [esi], 0
+   + retail mov dword ptr [esp + 0x10], 1
+   layout: sdk je 0x1a                                  retail je 0x3c
+   - sdk    mov ecx, dword ptr [esi + 0x2c]
+   - sdk    shr ecx, 0x1f
+   - sdk    not cl
+   - sdk    test cl, 1
+   + retail mov ecx, esi
+   - sdk    mov dword ptr [esi], 0
+   - sdk    je 0x3e
+   - sdk    mov ecx, esi
+   + retail mov dword ptr [esp + 0x10], 0xffffffff
+   - sdk    mov ecx, esi
+   + retail mov ecx, dword ptr [esp + 8]
+   - sdk    jmp 0x46
+   + retail mov dword ptr fs:[0], ecx
+   + retail add esp, 0x10
+   + retail ret 
+00c3f490 ??1CSalSwBaseVoice@@UAE@XZ SalPlatform.obj sdk_len 70 retail_len 101 insns 21/26 structural_diffs 20 layout_only_diffs 1 relocs 6
+   - sdk    mov eax, dword ptr [esi + 0x2c]
+   - sdk    shr eax, 0x1f
+   - sdk    not al
+   - sdk    test al, 1
+   - sdk    mov dword ptr [esi], 0
+   - sdk    je 0x1a
+   - sdk    call 0x1a
+   - sdk    mov ecx, dword ptr [esi + 0x2c]
+   - sdk    shr ecx, 0x1f
+   - sdk    not cl
+   - sdk    test cl, 1
+   - sdk    mov dword ptr [esi + 0xac], 0
+   - sdk    mov dword ptr [esi], 0
+   - sdk    je 0x3e
+   - sdk    mov ecx, esi
+   - sdk    call 0x3e
+   - sdk    mov ecx, esi
+   layout: sdk je 0x55                                  retail je 0x18
+00c3f5a0 ??_GCSalSwBaseVoice@@UAEPAXI@Z SalPlatform.obj sdk_len 91 retail_len 30 insns 28/11 structural_diffs 17 layout_only_diffs 1 relocs 7
+## SalBaseVoice.obj ??0CSalBaseVoice@@QAE@XZ 25
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 call 8                             ??0CCodaObject@@QAE@XZ
+  0008 mov dword ptr [esi], 0             ??_7CSalBaseVoice@@6B@
+  000e mov dword ptr [esi + 0x2c], 0x80000000 
+  0015 mov eax, esi                       
+  0017 pop esi                            
+  0018 ret                                
+## SalOpenAL.obj ??1CSalBaseVoice@@UAE@XZ 34
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 mov eax, dword ptr [esi + 0x2c]    
+  0006 shr eax, 0x1f                      
+  0009 not al                             
+  000b test al, 1                         
+  000d mov dword ptr [esi], 0             ??_7CSalBaseVoice@@6B@
+  0013 je 0x1a                            
+  0015 call 0x1a                          ?Release@CSalBaseVoice@@UAEXXZ
+  001a mov ecx, esi                       
+  001c pop esi                            
+  001d jmp 0x22                           ??1CCodaObject@@UAE@XZ
+## SalBaseVoice.obj ??_GCSalBaseVoice@@UAEPAXI@Z 57
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 mov eax, dword ptr [esi + 0x2c]    
+  0006 shr eax, 0x1f                      
+  0009 not al                             
+  000b test al, 1                         
+  000d mov dword ptr [esi], 0             ??_7CSalBaseVoice@@6B@
+  0013 je 0x1c                            
+  0015 mov dword ptr [esi + 0x2c], 0x80000000 
+  001c mov ecx, esi                       
+  001e call 0x23                          ??1CCodaObject@@UAE@XZ
+  0023 test byte ptr [esp + 8], 1         
+  0028 je 0x33                            
+  002a push esi                           
+  002b call 0x30                          _CodaFree
+  0030 add esp, 4                         
+  0033 mov eax, esi                       
+  0035 pop esi                            
+  0036 ret 4                              
+## SalBaseVoice.obj ?Release@CSalBaseVoice@@UAEXXZ 8
+  0000 mov dword ptr [ecx + 0x2c], 0x80000000 
+  0007 ret                                
+## SalSwBaseVoice.obj ?Release@CSalSwBaseVoice@@UAEXXZ 29
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 lea ecx, [esi + 0xac]              
+  0009 call 0xe                           ?Release@CSalSwBuffer@@QAEXXZ
+  000e mov dword ptr [esi + 0xc], 0       
+  0015 mov ecx, esi                       
+  0017 pop esi                            
+  0018 jmp 0x1d                           ?Release@CSalBaseVoice@@UAEXXZ
+## SalPlatform.obj ??1CSalSwBaseVoice@@UAE@XZ 70
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 mov eax, dword ptr [esi + 0x2c]    
+  0006 shr eax, 0x1f                      
+  0009 not al                             
+  000b test al, 1                         
+  000d mov dword ptr [esi], 0             ??_7CSalSwBaseVoice@@6B@
+  0013 je 0x1a                            
+  0015 call 0x1a                          ?Release@CSalSwBaseVoice@@UAEXXZ
+  001a mov ecx, dword ptr [esi + 0x2c]    
+  001d shr ecx, 0x1f                      
+  0020 not cl                             
+  0022 test cl, 1                         
+  0025 mov dword ptr [esi + 0xac], 0      ??_7CCodaObjectBase@@6B@
+  002f mov dword ptr [esi], 0             ??_7CSalBaseVoice@@6B@
+  0035 je 0x3e                            
+  0037 mov ecx, esi                       
+  0039 call 0x3e                          ?Release@CSalBaseVoice@@UAEXXZ
+  003e mov ecx, esi                       
+  0040 pop esi                            
+  0041 jmp 0x46                           ??1CCodaObject@@UAE@XZ
+## SalPlatform.obj ??_GCSalSwBaseVoice@@UAEPAXI@Z 91
+  0000 push esi                           
+  0001 mov esi, ecx                       
+  0003 mov eax, dword ptr [esi + 0x2c]    
+  0006 shr eax, 0x1f                      
+  0009 not al                             
+  000b test al, 1                         
+  000d mov dword ptr [esi], 0             ??_7CSalSwBaseVoice@@6B@
+  0013 je 0x1a                            
+  0015 call 0x1a                          ?Release@CSalSwBaseVoice@@UAEXXZ
+  001a mov ecx, dword ptr [esi + 0x2c]    
+  001d shr ecx, 0x1f                      
+  0020 not cl                             
+  0022 test cl, 1                         
+  0025 mov dword ptr [esi + 0xac], 0      ??_7CCodaObjectBase@@6B@
+  002f mov dword ptr [esi], 0             ??_7CSalBaseVoice@@6B@
+  0035 je 0x3e                            
+  0037 mov ecx, esi                       
+  0039 call 0x3e                          ?Release@CSalBaseVoice@@UAEXXZ
+  003e mov ecx, esi                       
+  0040 call 0x45                          ??1CCodaObject@@UAE@XZ
+  0045 test byte ptr [esp + 8], 1         
+  004a je 0x55                            
+  004c push esi                           
+  004d call 0x52                          _CodaFree
+  0052 add esp, 4                         
+  0055 mov eax, esi                       
+  0057 pop esi                            
+  0058 ret 4                              

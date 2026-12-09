@@ -1,0 +1,22 @@
+action	symbol	target	witness	note
+delete	??0CCodaVoice@@QAE@XZ	00c59ba0	00c72600	stand-in spelling; 0x00C72600 now calls ??0CSalBaseVoice
+delete	??_7CCodaVoice@@6B@	012b5c10	00c59ba0	stand-in spelling of the CSalBaseVoice vftable
+delete	??_7CVtable_012B5C10@@6B@	012b5c10	00c3f3d0	stand-in spelling of the CSalBaseVoice vftable
+delete	?Stop@CVtable_012B5C10@@UAEXXZ	00c59710	00c3f3d0	stand-in spelling of ?Release@CSalBaseVoice
+delete	?Stop@CCodaVoice@@UAEXXZ	00c59710	00c5a1f0	stand-in spelling of ?Release@CSalBaseVoice
+delete	??1CVtable_012B5C10@@UAE@XZ	00c3f3d0	00c3f490	stand-in spelling of ??1CSalBaseVoice
+delete	??_7CVtable_012b5868@@6B@	012b5868	00c3f490	stand-in spelling of ??_7CCodaObjectBase@@6B@ (bound, witness 00c3e2a0); the row no longer emits it
+delete	??_7CVtable_012b5c60@@6B@	012b5c60	00c3f490	stand-in spelling of the CSalSwBaseVoice vftable
+delete	?Stop@CVtable_012b5c60@@UAEXXZ	00c5a1f0	00c3f490	stand-in spelling of ?Release@CSalSwBaseVoice
+delete	??1CTreeNodeBase_00c55130@@QAE@XZ	00c3f490	00c55130	stand-in spelling of ??1CSalSwBaseVoice
+delete	??_7CLandscapeBackgroundTreeNode@@6B@	012b8ae0	00c55130	stand-in spelling of the CSalSw3DVoice vftable; the row no longer emits it (0x012B8AE0 keeps ??_7CLandscapeBackgroundTreeNode_00c555e0@@6B@, witness 00c555e0, until unit U2)
+delete	??_7CTreeNodeSlot_00c55130@@6B@	012b5868	00c55130	stand-in spelling of ??_7CCodaObjectBase@@6B@; the row no longer emits it
+delete	??1CUnprovenObject_00c3f0b0@@UAE@XZ	00c55130	00c3f0b0	stand-in spelling of ??1CSalSw3DVoice (bound, witness 00c3f800)
+add	??0CSalBaseVoice@@QAE@XZ	00c59ba0	00c72600	the base-constructor call of 0x00C72600 (also 0x00C5B1A0)
+add	??_7CSalBaseVoice@@6B@	012b5c10	00c59ba0	the vftable ??0CSalBaseVoice stores (19 slots, each relocation equal to the landed self of the retail slot target)
+add	?Release@CSalBaseVoice@@UAEXXZ	00c59710	00c3f3d0	the call in ~CSalBaseVoice (also the tail jmp of 0x00C5A1F0)
+add	??1CSalBaseVoice@@UAE@XZ	00c3f3d0	00c3f490	the base-destructor call of ~CSalSwBaseVoice (also 0x00C3F470)
+add	??_7CSalSwBaseVoice@@6B@	012b5c60	00c3f490	the vftable ~CSalSwBaseVoice stores (28 slots, each relocation equal to the landed self / Leaf of the retail slot target)
+add	?Release@CSalSwBaseVoice@@UAEXXZ	00c5a1f0	00c3f490	the call in ~CSalSwBaseVoice
+add	??1CSalSwBaseVoice@@UAE@XZ	00c3f490	00c55130	the base-destructor call of ~CSalSw3DVoice (also 0x00C3F5A0, 0x00C3F620)
+add	??_7CSalSw3DVoice@@6B@	012b8ae0	00c55130	the vftable ~CSalSw3DVoice stores (leaf relocation). 28 slots; slot 24 spells ?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z where the landed self of 0x00C54F30 is still a stand-in (unit U2 debt, F-NFB26-2); 0x012B8AE0 also keeps ??_7CLandscapeBackgroundTreeNode_00c555e0@@6B@ (witness 00c555e0, the constructor) until unit U2

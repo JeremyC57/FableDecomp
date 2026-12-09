@@ -1,0 +1,6 @@
+id	address	debt
+D-NFB26-1	00c5b1a0 00c72600	stand-in vftables with base-level slot names (F-NFB26-1); ends with unit U2 / the nf285 identity of 0x00C72600
+D-NFB26-2	00c54f30	slot 24 of the bound ??_7CSalSw3DVoice@@6B@ spells ?Mix@CSalSw3DVoice where the row's self is a stand-in (F-NFB26-2)
+D-NFB26-3	012b5c60 012b8ae0	two names each until U2: ??_7CSalSwBaseVoice + ??_7CSoftwareVoice (witness 00c5b1a0); ??_7CSalSw3DVoice + ??_7CLandscapeBackgroundTreeNode_00c555e0 (witness 00c555e0)
+D-NFB25-1	00c596a0	CLOSED by run u1 (thin row of the 0x00C59BA0 TU; opt-in retired)
+D-NFB25-2 D-NFB25-3 D-NFB22-1 D-NFB24-1 D-NFB24-2 D-NFB23-2 D-NFB23-3	(status)	unchanged (nfb25/AGENT_DEBT.tsv)

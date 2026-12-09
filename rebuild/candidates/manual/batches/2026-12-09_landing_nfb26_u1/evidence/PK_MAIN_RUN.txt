@@ -1,0 +1,26 @@
+00c59ba0:       4 EQ 
+00c596a0:       4 EQ 
+00c3e4b0:       4 EQ 
+00c596c0:       4 EQ 
+00c3f3d0:       2 EQ       2 NOADDR 
+00c3f470:       3 EQ       1 NOADDR 
+012151e0:       1 EQ       2 NOADDR       2 NOREAD 
+   NOREAD	ADDR_CONFLICT(EQ)	00c3e4b0	b,c	pickany	5	5	n	n	??1CSalVoice@@UAE@XZ
+   NOREAD	NOREAD	9cc3e4b0	a	pickany	5	-	n	n	??1CSalVoice@@UAE@XZ
+00c59710: 
+00c5a1f0: 
+00c3f490:       4 EQ       3 NOADDR 
+00c3f5a0:       5 EQ       2 NOADDR 
+01215200:       4 EQ       3 NOADDR 
+01215208:       3 EQ       3 NOADDR       2 NOREAD 
+   NOREAD	ADDR_CONFLICT(EQ)	00c3e4c0	b,c	pickany	7	7	n	n	??1CSalSwBuffer@@UAE@XZ
+   NOREAD	NOREAD	b0c3e4c0	a	pickany	7	-	n	n	??1CSalSwBuffer@@UAE@XZ
+00c5b1a0:       1 EQ       8 NOADDR 
+00c72600:       1 NOADDR 
+00c55130:       4 EQ       4 NOADDR 
+01216160:       5 EQ       4 NOADDR 
+01216168:       3 EQ       4 NOADDR       2 NOREAD 
+   NOREAD	ADDR_CONFLICT(EQ)	00c3e4c0	b,c	pickany	7	7	n	n	??1CSalSwBuffer@@UAE@XZ
+   NOREAD	NOREAD	b0c3e4c0	a	pickany	7	-	n	n	??1CSalSwBuffer@@UAE@XZ
+00c3f620:       5 EQ       3 NOADDR 
+00c3f0b0:       7 EQ       7 NOADDR 

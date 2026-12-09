@@ -1,34 +1,35 @@
-// CCodaVoice::CCodaVoice() -- constructor of the GameCODA voice base: the pooled-node base (0x00C4CF20: vtable, prev/next links cleared), the voice vtable 0x012B5C10, and the +0x2c field set to 0x80000000
-// Leaf: ??0CCodaVoice@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C59BA0, 25 bytes (+ int3 padding), thiscall, returns `this`.
-// Retail bytes:  push esi ; mov esi,ecx ; call CPooledNode::CPooledNode ; mov dword ptr [esi],012B5C10h ;
+// CSalBaseVoice::CSalBaseVoice() -- the GameCODA base voice's constructor: the CSalVoice base (inlined: CCodaObject(), vftable), the
+//   CSalBaseVoice vftable 0x012B5C10, and m_ffParams (+0x2C) = 0x80000000 (the "released" bit alone)
+// Leaf: ??0CSalBaseVoice@@QAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C59BA0, 25 bytes, thiscall, returns `this`. Two retail callers: ??0CSalSwBaseVoice
+//   0x00C5B1BF (landed as the stand-in ??0CSoftwareVoice) and 0x00C72603 (the hardware voice constructor 0x00C72600).
+// Retail bytes:  push esi ; mov esi,ecx ; call ??0CCodaObject (0x00C4CF20) ; mov dword ptr [esi],offset ??_7CSalBaseVoice@@6B@ ;
 //   mov dword ptr [esi+2Ch],80000000h ; mov eax,esi ; pop esi ; ret
-// Identity (sweep1, 2026-10-25; FINDINGS chunk 441 "0xC59BA0 "CVtable_012b5c10" = CCodaVoice ctor, its base 0xC4CF20
-//   "CIndexBuffer" is a GameCODA root base"):
-//   - the vtable 0x012B5C10 is the CCodaVoice table (19 slots: deleting destructor 0x00C3F470, ...); the software voice
-//     constructor 0x00C5B1A0 calls this first and then stores its own vtable 0x012B5C60, whose slots 7, 10 and 12 are the same
-//     CCodaVoice functions (0x00C59720, 0x00C59770, 0x00C597B0);
-//   - the base constructor 0x00C4CF20 stores 0x012B8778 and zeroes +4/+8: the pooled-node base the libpk node pools link
-//     through (the same constructor builds the CListenerState of CAudioSystem::CreateListenerState 0x00C3DDE0), not the
-//     engine's CIndexBuffer (a propagated layout);
-//   - +0x2c = 0x80000000 is the "unset" marker agent441's voice model records for the field after construction.
-//   Descriptive names (GameCODA: no PDB/RTTI).
-// Base (NFB24 run objctor): the base constructor 0x00C4CF20 is ??0CCodaObject@@QAE@XZ on engine/CCodaObject.h (FABLE_RETAIL_CCODAOBJECT_CTOR; SDK 2.10
-//   Object.obj, byte-identical COMDAT), in place of the row-local stand-in base. Calls-only port: this row's self is unchanged.
+// Name: best-evidence, one-source:gamecoda-sdk. GameCODA SDK 2.10 CODAApi.lib Release SalBaseVoice.obj defines ??0CSalBaseVoice@@QAE@XZ as
+//   a 25-byte COMDAT of the same 8 instructions (no difference outside its two relocations, ??0CCodaObject@@QAE@XZ and
+//   ??_7CSalBaseVoice@@6B@). The vftable it stores, 0x012B5C10, has the landed CSalBaseVoice members in its slots (Create 0x00C596E0,
+//   PlayBuffer 0x00C59720, Resume, ReleaseEnvelopes, EAXSet / EAXGet, InitPlay, SetPlayBuffer). No PDB set names it. Was the
+//   descriptive stand-in ??0CCodaVoice@@QAE@XZ (sweep1).
+// This translation unit also emits the implicit members of the base class CSalVoice, as retail's and the SDK's object do (F-NFB25-1,
+//   R-NFB25-3): ??0CSalVoice@@QAE@XZ (retail 0x00C596A0), ??1CSalVoice@@UAE@XZ (0x00C3E4B0), ??_GCSalVoice@@UAEPAXI@Z (0x00C596C0) and
+//   ??_7CSalVoice@@6B@ (0x012B8F78); rows 0x00C596A0 / 0x00C3E4B0 / 0x00C596C0 are this TU. It also emits the pick-any
+//   ??_GCSalBaseVoice@@UAEPAXI@Z (retail 0x00C3F470, a row of the destructor TU 0x00C3F3D0) and ??_7CSalBaseVoice@@6B@.
+// Flags: /EHsc, as the rest of the retail voice unit (without it ??_GCSalVoice inlines the implicit ~CSalVoice; retail 0x00C596C0 calls
+//   0x00C3E4B0).
+// Model: engine/CSalBaseVoice.h (shared header; opt-ins below).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
 #define FABLE_RETAIL_CCODAOBJECT_CTOR
-#include "engine/CCodaObject.h"
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#include "engine/CSalBaseVoice.h"
 
-class CCodaVoice : public CCodaObject {                 // vtable 0x012B5C10, 0xB4 bytes
-public:
-    CCodaVoice();
-    virtual ~CCodaVoice();
-    unsigned char _pad0c[0x28 - 0x0c];
-    unsigned long m_flags;                              // +0x28 state flags
-    unsigned long m_x2c;                                // +0x2c (0x80000000 after construction)
-    unsigned char _pad30[0xb4 - 0x30];
-};
-
-CCodaVoice::CCodaVoice()
-    : m_x2c(0x80000000)
+CSalBaseVoice::CSalBaseVoice()
 {
+    m_ffParams = 0x80000000;
 }

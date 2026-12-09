@@ -1425,6 +1425,7 @@ address	set	witnessed_by_other_row	symbol
 00519510	fablewin	y	?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatLevel@@VCOldFileFormatLevel3@@@@SIXPAX@Z
 005195b0	fablewin	y	??1CObject@CLevelLoader@@QAE@XZ
 005199e0	fablewin	n	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z
+00519f50	fablewin	n	??$_Destroy@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z
 00519fa0	fablewin	y	??$sort_heap@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z
 0051adf0	fablewin	n	?GetMaxSize@?$CReplaceSerialise@VCFileFormatMapHeader@@VCOldFileFormatMapHeader8@@@@SIJJJ@Z
 0051b720	fablewin	n	??1?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE@XZ

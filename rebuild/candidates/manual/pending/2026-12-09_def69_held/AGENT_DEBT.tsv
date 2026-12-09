@@ -1,0 +1,13 @@
+address	debt
+0055fc90	scope 2, not started (D-DEF64-2): full re-port; local CTexturePointer v map<long, CCountedPointer<CTexture> > (self of 0x00566F00), return type, Reset 0x005669C0, operator[] 0x005698A0 (T3 nf311 line names this row's binder: a port resolves it, T3_PULL), same-TU stand-in find / Reset to drop; 560 bytes, /GS
+0070a570	scope 2, not started (D-DEF64-3): row-local namespace std (vector / list / map with same-TU noinline helpers) onto stlport/fable_map.h; 518 bytes; T3 nf311 line 0x006CB010 names it
+008138e0	scope 3, not started: header port onto engine/CTCCreatureGroupTag.h (FABLE_RETAIL_KID_EVADE_PASS23 branch: GetTagger const is declared there; needs engine/CTCCreatureGroup.h's member map as the STLport map and the find at 0x00812790 under its STLport spelling; 2 landed includers of the header)
+00934100,00934120	scope 3, not started: still declare CTCCreatureGroupTag row-locally
+0093d720	scope 3, not started: header port (DEF68 AGENT_DEBT: T3 nf290 PeekWorldMap binder; R1_DECLS public arm unused)
+01213a0b,01213a13,01213a1e,01213a29	scope 3, not started: funclet selves ??1CEventScript@@QAE@XZ v parent UAE (parent 0x00C2CC60 is A's: claims line 2026-12-09 'A lands the port as batches/2026-12-09_landing_def68_evdtor'; rowchk clean. Main's self table still has the four QAE lines beside the parent's UAE. Earlier I took the row for B's; that was wrong. Small table-only run, see RN69D-3)
+-	scope 4 (next NAME_FIXES_QUEUE lines after the PRIORITY blocks): not started
+006381a0,00638340,00638310,004fede0	F-DEF69-3: NThingMap self respells (new finding; RN69D-2)
+00ad3940	F-DEF69-2: propagated-label self, not examined
+00638300	F-DEF69-6: probable out-of-line SetGameMapInactive, no row seen
+0065a7a9,0065ce56,0065c2d0	could take the crime3 pragma form and the natural `it != end` (RN69D-1); bytes and tables would not change
+00638180,0075dcf0,00519f50	behaviour tests still model the old stand-ins (F-DEF69-5); a rewrite needs a catalog PassPattern decision as F-DEF68-9

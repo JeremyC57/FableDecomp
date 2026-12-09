@@ -1,0 +1,18 @@
+address	from	to	why
+00c3f0b0	standin	agree_std	self agrees with the std/funclet form after the parent respell
+00c3f3d0	standin	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c3f470	standin	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c3f490	split_unknown	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c3f5a0	standin	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c3f620	agree_unverified	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c55130	split_unknown	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c59710	split_unknown	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c59ba0	agree_unverified	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+00c5a1f0	split_unknown	agree_descriptive	respelt to the SalSw class name with a descriptive_names line
+012151e0	standin	agree_std	self agrees with the std/funclet form after the parent respell
+01215200	standin	agree_std	self agrees with the std/funclet form after the parent respell
+01215208	standin	agree_std	self agrees with the std/funclet form after the parent respell
+01216160	agree_unverified	agree_std	self agrees with the std/funclet form after the parent respell
+01216168	agree_unverified	agree_std	self agrees with the std/funclet form after the parent respell
+012b5c10	split_unknown	agree_descriptive	vftable bound as ??_7CSalBaseVoice@@6B@
+012b8ae0	split_fixable	split_unknown	bound as ??_7CSalSw3DVoice@@6B@ (witness 00c55130) but reloc_bindings keeps ??_7CLandscapeBackgroundTreeNode_00c555e0@@6B@ (witness 00c555e0, U2 row): two names until U2

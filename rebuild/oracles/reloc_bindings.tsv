@@ -5394,7 +5394,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?SetDesc@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	00c3c3e0	00c3c6b0
 ?g_pSoundCaps@@3PAUCSoundCaps@@A	0143bc2c	00c3c6b0
 ?g_pMaster_0143bc2c@@3PAUCMaster_0143bc2c@@A	0143bc2c	00c3c720
-??_7CVtable_012b5868@@6B@	012b5868	00c3f490
 ??_7SVtableRecord_00c3c8a0@@6B@	012b586c	00c3c8a0
 ?Link@CPooledCombatAction@@QAEXPAU1@0@Z	00c4ced0	00c3c9b0
 ?Unlink@CPooledNode@@QAEXXZ	00c4cef0	00c3ca30
@@ -5449,11 +5448,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??1CLimiter@@UAE@XZ	00c592c0	00c3efa0
 ??_7CLimitedMixBuffer@@6B@	012b5be0	00c3efa0
 ??1CMixBuffer@@UAE@XZ	00c57ef0	00c3f030
-??_7CVtable_012B5C10@@6B@	012b5c10	00c3f3d0
-?Stop@CVtable_012B5C10@@UAEXXZ	00c59710	00c3f3d0
-??1CVtable_012B5C10@@UAE@XZ	00c3f3d0	00c3f490
-??_7CVtable_012b5c60@@6B@	012b5c60	00c3f490
-?Stop@CVtable_012b5c60@@UAEXXZ	00c5a1f0	00c3f490
 ?GetFallbackRenderScale@CCombatRenderer@@QAEJJ@Z	00c3f280	00c3f710
 ?SetRenderScale@CCombatRenderer@@QAE_NJ@Z	00c3f110	00c3f710
 ??0CAIStateGroupBase_00c3f970@@QAE@XZ	00c3f760	00c3f970
@@ -5591,8 +5585,6 @@ __imp__GetProcAddress@8	0143fe44	00c4d740
 ??1CAIStateGroupRoot_00c54110@@QAE@XZ	00c6ac50	00c54110
 ??_7CScriptDefinitionManager_00c54110@@6B@	012b89c8	00c54110
 @FableSub_c54170@4	00c6a3d0	00c54170
-??1CTreeNodeBase_00c55130@@QAE@XZ	00c3f490	00c55130
-??_7CTreeNodeSlot_00c55130@@6B@	012b5868	00c55130
 ??0CTreePointer_00c555e0@@QAE@XZ	00c6bff0	00c555e0
 ??_7CLandscapeBackgroundTreeNode_00c555e0@@6B@	012b8ae0	00c555e0
 ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	00c558a0
@@ -5623,7 +5615,6 @@ __imp__FreeLibrary@4	0143fe3c	00c56370
 ??_7CActionParamBase_00c577b0@@6B@	012b5868	00c577b0
 ??_7CActionParamCountedPointer_00c577b0@@6B@	012b8ed4	00c577b0
 ??_7CVtable_012b8f64@@6B@	012b8f64	00c595a0
-??_7CCodaVoice@@6B@	012b5c10	00c59ba0
 ?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	00c59c60	00c59fc0
 ??0CStateVariableFilter@@QAE@XZ	00c6b9a0	00c5b1a0
 ??_7CSoftwareVoice@@6B@	012b5c60	00c5b1a0
@@ -16129,7 +16120,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??_7CUnprovenBase_00c3a520@@6B@	012b54c4	00c3a520
 ??1CUnprovenObject_00c3d8b0@@UAE@XZ	00c3d0d0	00c3d8b0
 ??1CUnprovenObject_00c3d910@@UAE@XZ	00c3d0e0	00c3d910
-??1CUnprovenObject_00c3f0b0@@UAE@XZ	00c55130	00c3f0b0
 ??1CUnprovenObject_00c3f6b0@@UAE@XZ	00c3f630	00c3f6b0
 ??0CVtable_012b7bbc@@QAE@PAX@Z	00c44da0	00c44e30
 ??0CVtable_012b7e50@@QAE@PAX@Z	00c46ff0	00c47210
@@ -21178,7 +21168,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ??0CReverbProcessor@@QAE@XZ	00c6a650	00c6afc0
 ?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z	00c705b0	00c70750
 ?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z	00c70f80	00c71120
-??0CCodaVoice@@QAE@XZ	00c59ba0	00c72600
 ??0CVtable_012bf1f4@@QAE@XZ	00c88a30	00c74360
 ??1CScopedSectionLock@@QAE@XZ	00ca48c0	00ca48c0
 ?GetPinCount@CBaseRenderer@@UAEHXZ	00ca48f0	00ca48f0
@@ -32650,7 +32639,6 @@ _D3DXCreateTextureFromFileExW@56	00bfefd4	009fa340
 ??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ	00719c30	0096fcd0
 ?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z	0097da40	0096fcd0
 ?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z	004cc340	0096fcd0
-?Stop@CCodaVoice@@UAEXXZ	00c59710	00c5a1f0
 ?SetFrequency@CSalSwFilter@@AAEXIM@Z	00c6bbd0	00c6bc80
 ?ReuseBusyTextures@CTextureManager@@0_NA	013d28e8	00b53f60
 ?UpdateBoxPositions@CEngineWeatherRenderer@@AAEXXZ	00b52990	00b53f60
@@ -37427,7 +37415,6 @@ _vorbis_ftoi@8	00c89be0	00c8bb20
 ??_7CNodePool@@6B@	012b586c	00c3c8a0
 ??_7CAIStateGroup_CreatureUseCoverBase@@6B@	012b5a88	00c3cf40
 ??_7C3DAnimationUtil@@6B@	012b5d40	00c3f660
-??_7CLandscapeBackgroundTreeNode@@6B@	012b8ae0	00c55130
 ??_7CCreatureAction_SummonerFlameSlice@@6B@	012b8fcc	00c5d790
 ??_7PKRASlaveObject@@6B@	012b93d4	00c62e20
 ??_7CReverbFilterTap@@6B@	012b958c	00c698d0
@@ -42220,3 +42207,11 @@ _$E5	0122ae50	01224c00
 ?push_back@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEXABVC3DGeneratorObject@@@Z	00a345d0	00a2f740
 ??$__find@PBQBVCThingObject@@PBV1@@std@@YIPBQBVCThingObject@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z	0091f680	00920200
 ?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z	00639590	0065c146
+??0CSalBaseVoice@@QAE@XZ	00c59ba0	00c72600
+??_7CSalBaseVoice@@6B@	012b5c10	00c59ba0
+?Release@CSalBaseVoice@@UAEXXZ	00c59710	00c3f3d0
+??1CSalBaseVoice@@UAE@XZ	00c3f3d0	00c3f490
+??_7CSalSwBaseVoice@@6B@	012b5c60	00c3f490
+?Release@CSalSwBaseVoice@@UAEXXZ	00c5a1f0	00c3f490
+??1CSalSwBaseVoice@@UAE@XZ	00c3f490	00c55130
+??_7CSalSw3DVoice@@6B@	012b8ae0	00c55130

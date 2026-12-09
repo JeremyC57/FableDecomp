@@ -1,0 +1,5 @@
+# leaf ??_GCSalVoice@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c596a0	c	pickany	18	18	n	n	??0CSalVoice@@QAE@XZ
+EQ	EQ	00c3e4b0	a,b,c	pickany	5	5	y	y	??1CSalVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	25	-	n	n	??0CSalBaseVoice@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalBaseVoice@@UAEPAXI@Z

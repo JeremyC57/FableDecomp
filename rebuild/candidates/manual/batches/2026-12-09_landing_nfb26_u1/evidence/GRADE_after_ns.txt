@@ -1,0 +1,53 @@
+addr       parity           behav  name
+00c59ba0   WARN STANDIN_LEAF ??0CSalBaseVoice@@QAE@XZ (catalog CCodaVoice::CCodaVoice; names another function)
+00c59ba0   RELOCATION_MATCH PASS   CCodaVoice
+00c596a0   RELOCATION_MATCH PASS   CSalVoice
+00c3e4b0   RELOCATION_MATCH PASS   ~CSalVoice
+00c596c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c3f3d0   WARN STANDIN_LEAF ??1CSalBaseVoice@@UAE@XZ (catalog CCodaVoice::~CCodaVoice; names another function)
+00c3f3d0   RELOCATION_MATCH PASS   ~CCodaVoice
+00c3f470   RELOCATION_MATCH PASS   vfunc_0
+012151e0   RELOCATION_MATCH PASS   Unwind@012151e0
+00c59710   WARN STANDIN_LEAF ?Release@CSalBaseVoice@@UAEXXZ (catalog CCodaVoice::Stop; names another function)
+00c59710   MATCH            PASS   Stop
+00c5a1f0   WARN STANDIN_LEAF ?Release@CSalSwBaseVoice@@UAEXXZ (catalog CSoftwareVoice::Stop; names another function)
+00c5a1f0   RELOCATION_MATCH PASS   Stop
+00c3f490   WARN STANDIN_LEAF ??1CSalSwBaseVoice@@UAE@XZ (catalog CSoftwareVoice::~CSoftwareVoice; names another function)
+00c3f490   RELOCATION_MATCH PASS   ~CSoftwareVoice
+00c3f5a0   RELOCATION_MATCH PASS   vfunc_0
+01215200   RELOCATION_MATCH PASS   Unwind@01215200
+01215208   RELOCATION_MATCH PASS   Unwind@01215208
+00c5b1a0   RELOCATION_MATCH PASS   CSoftwareVoice
+00c72600   WARN STANDIN_LEAF ??0C3DAnimationUtil@@QAE@XZ (catalog CVtable_012bee40::CVtable_012bee40; names another function)
+00c72600   RELOCATION_MATCH PASS   CVtable_012bee40
+00c55130   WARN STANDIN_LEAF ??1CSalSw3DVoice@@UAE@XZ (catalog CVtable_012b5868::~CVtable_012b5868; names another function)
+00c55130   RELOCATION_MATCH PASS   ~CVtable_012b5868
+01216160   RELOCATION_MATCH PASS   Unwind@01216160
+01216168   RELOCATION_MATCH PASS   Unwind@01216168
+00c3f620   WARN STANDIN_LEAF ??1CSalSwVoice@@UAE@XZ (catalog CMap_UnwindDestructor; names another function)
+00c3f620   RELOCATION_MATCH PASS   CMap_UnwindDestructor
+00c3f0b0   WARN STANDIN_LEAF ??_ECSalSw3DVoice@@UAEPAXI@Z (catalog CUnprovenObject_00c3f0b0::`vector deleting destructor'; names another function)
+00c3f0b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 20
+  00c59ba0 RELOCATION_MATCH CCodaVoice::??0CSalBaseVoice@@QAE@XZ
+  00c596a0 RELOCATION_MATCH CSalVoice::??0CSalVoice@@QAE@XZ
+  00c3e4b0 RELOCATION_MATCH CSalVoice::??1CSalVoice@@UAE@XZ
+  00c596c0 RELOCATION_MATCH CSalVoice::??_GCSalVoice@@UAEPAXI@Z
+  00c3f3d0 RELOCATION_MATCH CVtable_012B5C10::??1CSalBaseVoice@@UAE@XZ
+  00c3f470 RELOCATION_MATCH CVtable_012b5c10::??_GCSalBaseVoice@@UAEPAXI@Z
+  012151e0 RELOCATION_MATCH _global::Unwind@012151e0
+  00c59710 MATCH CCodaVoice::?Release@CSalBaseVoice@@UAEXXZ
+  00c5a1f0 RELOCATION_MATCH CSoftwareVoice::?Release@CSalSwBaseVoice@@UAEXXZ
+  00c3f490 RELOCATION_MATCH CVtable_012b5c60::??1CSalSwBaseVoice@@UAE@XZ
+  00c3f5a0 RELOCATION_MATCH CVtable_012b5c60::??_GCSalSwBaseVoice@@UAEPAXI@Z
+  01215200 RELOCATION_MATCH _global::Unwind@01215200
+  01215208 RELOCATION_MATCH _global::Unwind@01215208
+  00c5b1a0 RELOCATION_MATCH CSoftwareVoice::??0CSoftwareVoice@@QAE@XZ
+  00c72600 RELOCATION_MATCH CVtable_012bee40::??0C3DAnimationUtil@@QAE@XZ
+  00c55130 RELOCATION_MATCH CVtable_012b5868::??1CSalSw3DVoice@@UAE@XZ
+  01216160 RELOCATION_MATCH _global::Unwind@01216160
+  01216168 RELOCATION_MATCH _global::Unwind@01216168
+  00c3f620 RELOCATION_MATCH _global::??1CSalSwVoice@@UAE@XZ
+  00c3f0b0 RELOCATION_MATCH CUnprovenObject_00c3f0b0::??_ECSalSw3DVoice@@UAEPAXI@Z
+EXIT 0

@@ -1,38 +1,33 @@
-// CSoftwareVoice::Stop() -- vtable slot 2 of the GameCODA software voice (0x012B5C60): empty the source ring (+0xB4), drop the current buffer (+0x0C), then the CCodaVoice base Stop marks the voice stopped
-// Leaf: ?Stop@CSoftwareVoice@@UAEXXZ
+// CSalSwBaseVoice::Release() -- vftable slot 2 of the GameCODA software voice (0x012B5C60): release the play buffer (+0xB4), drop the
+//   current buffer (m_pcBuffer, +0x0C), then the CSalBaseVoice base Release marks the voice released
+// Leaf: ?Release@CSalSwBaseVoice@@UAEXXZ
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5A1F0, 29 bytes, thiscall, plain `ret` (tail `jmp` to the base slot).
-// Identity: slot 2 (+0x08) of the CSoftwareVoice vtables 0x012B5C60 / 0x012B5CD0 / the stream voice 0x012B5D70 / 0x012B8AE0
-//   (the four data references of 0x00C5A1F0); the base slot 2 is CCodaVoice::Stop 0x00C59710 (sets the stopped bit 31 of the
-//   request word +0x2C: 0x80000000), and ~CSoftwareVoice 0x00C3F490 calls this override when the voice is not stopped.
-//   GameCODA has no PDB / RTTI: class and method names are descriptive (the landed CSoftwareVoice / CCodaVoice rows, the
-//   destructor's Stop). Label correction: the manifest's "CMap::Update" is propagated; the bound `CVtable_012b5c60::Stop`
-//   uses a vtable placeholder for the class every other slot of 0x012B5C60 binds as CSoftwareVoice.
-// Callees: CSalSwBuffer::Release 0x00C5CE40 (NF95 q11406; was CAudioRingBuffer::Clear) (zeroes +0x04..+0x1C) on the ring at +0xB4, CCodaVoice::Stop 0x00C59710.
-// Shape: qualified base call last, so VC7.1 turns it into `pop esi ; jmp`.
+// Retail references: slot 2 of the software voice vftables 0x012B5C60 / 0x012B5CD0 / 0x012B5D70 / 0x012B8AE0 and the call in
+//   ~CSalSwBaseVoice 0x00C3F4C7.
+// Callees: ?Release@CSalSwBuffer@@QAEXXZ 0x00C5CE40 on m_PlayBuffer, ?Release@CSalBaseVoice@@UAEXXZ 0x00C59710 (`pop esi ; jmp`).
+// Name: best-evidence, one-source:gamecoda-sdk. GameCODA SDK 2.10 CODAApi.lib Release SalSwBaseVoice.obj defines
+//   ?Release@CSalSwBaseVoice@@UAEXXZ as a 29-byte COMDAT of the same 8 instructions; the one difference is the m_PlayBuffer displacement
+//   (the native fork's layout). No PDB set names it. Was the descriptive stand-in ?Stop@CSoftwareVoice@@UAEXXZ (bound as
+//   ?Stop@CVtable_012b5c60@@UAEXXZ by the stand-in destructor).
+// Model: engine/CSalSwBaseVoice.h (shared header). The first two statements are the SDK's inline ReleasePlayBuffer(), written out.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
 #define FABLE_RETAIL_CSALSW3D_CALCPARAMS
-#include "engine/CSalSwBuffer.h"   // NF95 q11406: the ring is GameCODA's CSalSwBuffer (was the local CAudioRingBuffer stand-in)
+#include "engine/CSalSwBaseVoice.h"
 
-class CSoundBuffer;
-class CCodaVoice {                                      // vtable 0x012B5C10, 0xB4 bytes (ctor 0x00C59BA0)
-public:
-    virtual ~CCodaVoice();                              // slot 0
-    virtual long v01();                                 // slot 1
-    virtual void Stop();                                // slot 2: 0x00C59710
-    unsigned char _pad04[8];
-    CSoundBuffer* m_pBuffer;                            // +0x0c
-    unsigned char _pad10[0xb4 - 0x10];
-};
-
-class CSoftwareVoice : public CCodaVoice {              // vtable 0x012B5C60 (ctor 0x00C5B1A0)
-public:
-    virtual void Stop();                                // slot 2: 0x00C5A1F0
-    CSalSwBuffer     m_ring;                            // +0xb4 source ring
-};
-
-void CSoftwareVoice::Stop()
+void CSalSwBaseVoice::Release()
 {
-    m_ring.Release();
-    m_pBuffer = 0;
-    CCodaVoice::Stop();
+    m_PlayBuffer.Release();
+    m_pcBuffer = 0;
+    CSalBaseVoice::Release();
 }

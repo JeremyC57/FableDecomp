@@ -1,0 +1,48 @@
+addr       parity           behav  name
+00c59ba0   RELOCATION_MATCH PASS   CCodaVoice
+00c596a0   RELOCATION_MATCH PASS   CSalVoice
+00c3e4b0   RELOCATION_MATCH PASS   ~CSalVoice
+00c596c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c3f3d0   WARN STANDIN_LEAF ??1CVtable_012B5C10@@UAE@XZ (catalog CCodaVoice::~CCodaVoice; address-only name)
+00c3f3d0   RELOCATION_MATCH PASS   ~CCodaVoice
+00c3f470   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c3f470   HEADER_POLICY    -      vfunc_0
+012151e0   RELOCATION_MATCH PASS   Unwind@012151e0
+00c59710   MATCH            PASS   Stop
+00c5a1f0   RELOCATION_MATCH PASS   Stop
+00c3f490   LEAF_MISMATCH(??1CVtable_012b5c60@@UAE@XZ) PASS   ~CSoftwareVoice
+00c3f5a0   WARN RELOC_NAME: ?Dtor_00c3f490@T@@QAEXXZ -> 00c3f490 labelled 'CSoftwareVoice::~CSoftwareVoice'
+00c3f5a0   WARN RELOC_NAME: ?AudioFree@@YAXPAX@Z -> 00c3c370 labelled 'CodaFree'
+00c3f5a0   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b5c60::vfunc_0; generic placeholder)
+00c3f5a0   RELOCATION_MATCH PASS   vfunc_0
+01215200   RELOCATION_MATCH PASS   Unwind@01215200
+01215208   RELOCATION_MATCH PASS   Unwind@01215208
+00c5b1a0   RELOCATION_MATCH PASS   CSoftwareVoice
+00c72600   LEAF_MISMATCH(??0C3DAnimationUtil@@QAE@XZ) PASS   CVtable_012bee40
+00c55130   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00c55130   HEADER_POLICY    -      ~CVtable_012b5868
+01216160   RELOCATION_MATCH PASS   Unwind@01216160
+01216168   RELOCATION_MATCH PASS   Unwind@01216168
+  WARN leaf 'CMap_UnwindDestructor' matches no symbol in 00c3f620.obj; graded the largest function
+00c3f620   LEAF_MISMATCH(_Forward) PASS   CMap_UnwindDestructor
+00c3f0b0   WARN RELOC_NAME: ??1CUnprovenObject_00c3f0b0@@UAE@XZ -> 00c55130 labelled 'CVtable_012b5868::~CVtable_012b5868'
+00c3f0b0   WARN RELOC_NAME: ?AudioFree@@YAXPAX@Z -> 00c3c370 labelled 'CodaFree'
+00c3f0b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 15
+  00c59ba0 RELOCATION_MATCH CCodaVoice::??0CCodaVoice@@QAE@XZ
+  00c596a0 RELOCATION_MATCH CSalVoice::??0CSalVoice@@QAE@XZ
+  00c3e4b0 RELOCATION_MATCH CSalVoice::??1CSalVoice@@UAE@XZ
+  00c596c0 RELOCATION_MATCH CSalVoice::??_GCSalVoice@@UAEPAXI@Z
+  00c3f3d0 RELOCATION_MATCH CVtable_012B5C10::??1CVtable_012B5C10@@UAE@XZ
+  012151e0 RELOCATION_MATCH _global::Unwind@012151e0
+  00c59710 MATCH CCodaVoice::?Stop@CCodaVoice@@UAEXXZ
+  00c5a1f0 RELOCATION_MATCH CSoftwareVoice::?Stop@CSoftwareVoice@@UAEXXZ
+  00c3f5a0 RELOCATION_MATCH CVtable_012b5c60::?VecDel@T@@QAEPAXI@Z
+  01215200 RELOCATION_MATCH _global::Unwind@01215200
+  01215208 RELOCATION_MATCH _global::Unwind@01215208
+  00c5b1a0 RELOCATION_MATCH CSoftwareVoice::??0CSoftwareVoice@@QAE@XZ
+  01216160 RELOCATION_MATCH _global::Unwind@01216160
+  01216168 RELOCATION_MATCH _global::Unwind@01216168
+  00c3f0b0 RELOCATION_MATCH CUnprovenObject_00c3f0b0::??_ECUnprovenObject_00c3f0b0@@UAEPAXI@Z
+EXIT 0

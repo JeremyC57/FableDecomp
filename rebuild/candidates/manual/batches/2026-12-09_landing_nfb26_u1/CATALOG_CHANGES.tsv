@@ -1,0 +1,5 @@
+address	CompilerFlags	Compiler	Module	note
+00c59ba0	/O2 /Oy /W3 /EHsc	(unchanged)	(unchanged)	the natural TU of ??0CSalBaseVoice, which also emits ??_GCSalVoice / ??1CSalVoice (rows 0x00C596A0 / 0x00C3E4B0 / 0x00C596C0 are this TU and already carry /EHsc); was no CompilerFlags. Without /EHsc ??_GCSalVoice inlines the implicit ~CSalVoice (run nfb25 salvoice)
+00c3f470	/O2 /Oy /W3 /EHsc	(unchanged)	(unchanged)	thin row of the ??1CSalBaseVoice TU 0x00C3F3D0 (EH-framed, /EHsc); was no CompilerFlags
+00c3f5a0	/O2 /Oy /W3 /EHsc	(unchanged)	(unchanged)	thin row of the ??1CSalSwBaseVoice TU 0x00C3F490 (EH-framed, /EHsc); was no CompilerFlags
+00c3f620	/O2 /Oy /W3 /EHsc	(unchanged)	(unchanged)	thin row of the ??1CSalSw3DVoice TU 0x00C55130 (EH-framed, /EHsc; the implicit ??1CSalSwVoice is emitted for the unwind funclet); was no CompilerFlags

@@ -55805,9 +55805,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f470'
-        Module = 'CVtable_012b5c10'
+        Module = 'CSalBaseVoice'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f470.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f470_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c3f470_TEST PASS'
     }
     [pscustomobject]@{
@@ -66699,7 +66700,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c59710'
-        Module = 'CCodaVoice'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/Clear_Clear_00c59710.cpp'
         TestSource = '00/c5/Clear_Clear_00c59710_test.cpp'
         PassPattern = 'OK_00c59710'
@@ -82365,9 +82366,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f5a0'
-        Module = 'CVtable_012b5c60'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f5a0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f5a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3f5a0'
     }
     [pscustomobject]@{
@@ -122323,9 +122325,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f620'
-        Module = '_global'
+        Module = 'CSalSwVoice'
         Source = '00/c3/global_CMapUnwindDestructor_00c3f620.cpp'
         TestSource = '00/c3/global_CMapUnwindDestructor_00c3f620_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3f620'
     }
     [pscustomobject]@{
@@ -186168,9 +186171,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c59ba0'
-        Module = 'CCodaVoice'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CCodaVoice_CCodaVoice_00c59ba0.cpp'
         TestSource = '00/c5/CCodaVoice_CCodaVoice_00c59ba0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c59ba0_TEST PASS'
     }
     [pscustomobject]@{
@@ -187063,7 +187067,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55130'
-        Module = 'CVtable_012b5868'
+        Module = 'CSalSw3DVoice'
         Source = '00/c5/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00c55130.cpp'
         TestSource = '00/c5/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00c55130_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -207342,7 +207346,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f3d0'
-        Module = 'CVtable_012B5C10'
+        Module = 'CSalBaseVoice'
         Source = '00/c3/CVtable012B5C10_CVtable012B5C10_00c3f3d0.cpp'
         TestSource = '00/c3/CVtable012B5C10_CVtable012B5C10_00c3f3d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -228113,7 +228117,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f490'
-        Module = 'CVtable_012b5c60'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c3/CVtable012b5c60_CVtable012b5c60_00c3f490.cpp'
         TestSource = '00/c3/CVtable012b5c60_CVtable012b5c60_00c3f490_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -341673,7 +341677,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f0b0'
-        Module = 'CUnprovenObject_00c3f0b0'
+        Module = 'CSalSw3DVoice'
         Source = '00/c3/CUnprovenObject00c3f0b0_vectordeletingdestructor_00c3f0b0.cpp'
         TestSource = '00/c3/CUnprovenObject00c3f0b0_vectordeletingdestructor_00c3f0b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -381595,7 +381599,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5a1f0'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_Stop_00c5a1f0.cpp'
         TestSource = '00/c5/CSoftwareVoice_Stop_00c5a1f0_test.cpp'
         PassPattern = '00c5a1f0_TEST PASS'

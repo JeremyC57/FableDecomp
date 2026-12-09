@@ -1,0 +1,5 @@
+# leaf ??_GCSalBaseVoice@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c3e4b0	b,c	pickany	5	5	n	n	??1CSalVoice@@UAE@XZ
+EQ	EQ	00c3f3d0	a	strong	91	91	y	y	??1CSalBaseVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L604
+EQ	EQ	012151e8	a2	static	10	-	n	y	__ehhandler$??1CSalBaseVoice@@UAE@XZ

@@ -1,0 +1,6 @@
+# leaf ??1CSalBaseVoice@@UAE@XZ  source_a=yes  
+NOREAD	ADDR_CONFLICT(EQ)	00c3e4b0	b,c	pickany	5	5	n	n	??1CSalVoice@@UAE@XZ
+NOREAD	NOREAD	9cc3e4b0	a	pickany	5	-	n	n	??1CSalVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L604
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalBaseVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalBaseVoice@@UAEPAXI@Z

@@ -1,0 +1,9 @@
+# leaf ??1CSalSwBaseVoice@@UAE@XZ  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	n	??_GCCodaObjectBase@@UAEPAXI@Z
+NOREAD	ADDR_CONFLICT(EQ)	00c3e4c0	b,c	pickany	7	7	n	n	??1CSalSwBuffer@@UAE@XZ
+NOREAD	NOREAD	b0c3e4c0	a	pickany	7	-	n	n	??1CSalSwBuffer@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L913
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L914
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalSwBaseVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalSwBaseVoice@@UAEPAXI@Z

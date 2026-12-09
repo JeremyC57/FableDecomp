@@ -1,39 +1,36 @@
-// CVtable_012B5C10::~CVtable_012B5C10() -- destructor: own vtable; unless the stopped flag (bit 31 of +0x2c) is already set, Stop() runs (the virtual slot 2, devirtualised); then the list-node base destructor
-// Leaf: ??1CVtable_012B5C10@@UAE@XZ
-// Vendor naming wave V1 (one address, one name): 0x00C4CF40 ??1CVtable_012B8778@@UAE@XZ (was ??1CListNode@@UAE@XZ)
-// Base (wfn4 F-N2-4): the list-node base is the GameCODA SDK CCodaObject of engine/CCodaObject.h (release profile, one vftable slot);
-//   its destructor 0x00C4CF40 is now ??1CCodaObject@@UAE@XZ (one-source GameCODA SDK name). The derived class keeps its vtable name.
+// CSalBaseVoice::~CSalBaseVoice() -- the GameCODA base voice's destructor: own vftable; unless the released bit (bit 31 of m_ffParams,
+//   +0x2C) is set, Release() runs (the virtual slot 2, called directly); then the CCodaObject base destructor
+// Leaf: ??1CSalBaseVoice@@UAE@XZ
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F3D0, length 91 bytes (EH frame; built under /EHsc).
-// Callees: CVtable_012B5C10::Stop() @ 0x00C59710 (vtable slot 2: `mov dword ptr [ecx+2Ch],80000000h`),
-//          the list-node base destructor @ 0x00C4CF40 (unlinks prev/next at +4/+8, stores 0x012B8778
-//          then 0x012B5868; manifest label "CTCWeapon::FrameUpdate" is propagated).
-// Identity: the manifest label "CParticleEffect::~CParticleEffect" is propagated. Vtable 0x012B5C10
-// has no complete-object locator (the 0x00C3.. no-RTTI module): slot 0 is the deleting destructor
-// 0x00C3F470 (calls this body, then the class operator delete 0x00C3C370), slot 2 the Stop above.
-// The derived class with vtable 0x012B5C60 (destructor 0x00C3F490) repeats the same test with its
-// own slot-2 override 0x00C5A1F0 and then calls this body as its base destructor.
-// Shape: the EH state 0 store (base sub-object live) sits between the flag test and its branch; the
-// flag is a one-bit field read through an inline accessor that NEGATES it into a bool
-// (`bool IsRunning() const { return !m_stopped; }` -> `shr eax,1Fh ; not al ; test al,1`; testing
-// `!IsStopped()`, `!(bool)m_stopped` or an unsigned char accessor drops the `not al`);
-// the virtual Stop() called on `this` inside the destructor is devirtualised to a direct call.
-
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F3D0, 91 bytes (EH frame; FuncInfo 0x0136F3F4, unwind funclet 0x012151E0).
+// Callees: ?Release@CSalBaseVoice@@UAEXXZ 0x00C59710, ??1CCodaObject@@UAE@XZ 0x00C4CF40 (no CSalVoice vptr store between: CSalVoice
+//   declares no destructor, FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR). The unwind funclet jumps to the implicit ??1CSalVoice 0x00C3E4B0.
+// Retail references: the call in ??_GCSalBaseVoice 0x00C3F470, the base-destructor call of ~CSalSwBaseVoice 0x00C3F4E0, the unwind
+//   funclets 0x01215200 / 0x012162F0, and three `jmp` forwarders 0x00C564B0 / 0x00C56850 / 0x00C568E0 (derived implicit destructors).
+// Name: best-evidence, slot-position (SDK 2.10 fork; body differs). The class is the one whose vftable 0x012B5C10 the body stores (the
+//   table ??0CSalBaseVoice 0x00C59BA0 stores). GameCODA SDK 2.10 CODAApi.lib Release carries ??1CSalBaseVoice@@UAE@XZ (SalOpenAL.obj, 34
+//   bytes) with the same statements -- the `shr eax,1Fh ; not al ; test al,1` test, the Release call, the ~CCodaObject tail -- but
+//   without the C++ EH frame retail has (the SDK release objects are compiled without EH). No PDB set names it. Was
+//   ??1CVtable_012B5C10@@UAE@XZ.
+// Shape: the release test is written in line (R-NFB24-3: no name is invented for the inline the SDK source evidently has);
+//   `(unsigned char)~(m_ffParams >> 31) & 1` gives retail's `shr eax,1Fh ; not al ; test al,1` (`!(m_ffParams >> 31)` gives
+//   `test eax,eax ; js`). Release() on `this` inside the destructor is a direct call.
+// This translation unit also emits the pick-any ??_GCSalBaseVoice@@UAEPAXI@Z (retail 0x00C3F470), the implicit ??1CSalVoice@@UAE@XZ
+//   (0x00C3E4B0) and ??_7CSalBaseVoice@@6B@ (0x012B5C10; 19 slots, each relocation equal to the landed self of the retail slot target).
+// Model: engine/CSalBaseVoice.h (shared header; opt-ins below).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
-#include "engine/CCodaObject.h"   // base: CCodaObject (vtable 0x012B8778; m_pPrev +0x04, m_pNext +0x08), ~CCodaObject 0x00C4CF40
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#include "engine/CSalBaseVoice.h"
 
-struct CVtable_012B5C10 : CCodaObject {                                          // vtable 0x012B5C10 (no RTTI)
-    unsigned char _body[0x20];                                            // +0x0c .. +0x2c
-    unsigned long m_state   : 31;                                         // +0x2c bits 0..30
-    unsigned long m_stopped : 1;                                          // +0x2c bit 31
-    virtual void v01();                                                   // slot 1 (0x00C596E0)
-    virtual void Stop();                                                  // slot 2 (0x00C59710)
-    bool IsRunning() const { return !m_stopped; }
-    virtual ~CVtable_012B5C10();
-};
-
-CVtable_012B5C10::~CVtable_012B5C10()
+CSalBaseVoice::~CSalBaseVoice()
 {
-    if (IsRunning())
-        Stop();
+    if ((unsigned char)~(m_ffParams >> 31) & 1)
+        Release();
 }

@@ -1,0 +1,54 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c3e4b0	1	DISP32	??1CCodaObject@@UAE@XZ	00c4cf40	other_witness	self	func	split_unknown	??1CCodaObject@@UAE@XZ	leaf	-
+00c3f0b0	18	dir32	??1CSalSw3DVoice@@UAE@XZ	00c55130	other_witness	self	func	agree_descriptive	??1CSalSw3DVoice@@UAE@XZ	leaf	-
+00c3f0b0	33	DISP32	??_M@YGXPAXIHP6EX0@Z@Z	00bfeed8	other_witness	other_spelling	func	split_fixable	___ehvec_dtor@16	leaf	-
+00c3f0b0	44	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c3f0b0	62	DISP32	??1CSalSw3DVoice@@UAE@XZ	00c55130	other_witness	self	func	agree_descriptive	??1CSalSw3DVoice@@UAE@XZ	leaf	-
+00c3f0b0	73	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c3f3d0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f3d0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f3d0	31	dir32	??_7CSalBaseVoice@@6B@	012b5c10	other_witness	self	vftable	agree_descriptive	??_7CSalBaseVoice@@6B@	leaf	-
+00c3f3d0	56	DISP32	?Release@CSalBaseVoice@@UAEXXZ	00c59710	same_witness	self	func	agree_descriptive	?Release@CSalBaseVoice@@UAEXXZ	leaf	-
+00c3f3d0	71	DISP32	??1CCodaObject@@UAE@XZ	00c4cf40	other_witness	self	func	split_unknown	??1CCodaObject@@UAE@XZ	leaf	-
+00c3f3d0	83	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f470	4	DISP32	??1CSalBaseVoice@@UAE@XZ	00c3f3d0	other_witness	self	func	agree_descriptive	??1CSalBaseVoice@@UAE@XZ	leaf	-
+00c3f470	17	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c3f490	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f490	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f490	31	dir32	??_7CSalSwBaseVoice@@6B@	012b5c60	same_witness	no_self	vftable	split_unknown		leaf	-
+00c3f490	56	DISP32	?Release@CSalSwBaseVoice@@UAEXXZ	00c5a1f0	same_witness	self	func	agree_descriptive	?Release@CSalSwBaseVoice@@UAEXXZ	leaf	-
+00c3f490	68	dir32	??_7CCodaObjectBase@@6B@	012b5868	other_witness	no_self	vftable	split_unknown		leaf	-
+00c3f490	81	DISP32	??1CSalBaseVoice@@UAE@XZ	00c3f3d0	same_witness	self	func	agree_descriptive	??1CSalBaseVoice@@UAE@XZ	leaf	-
+00c3f490	93	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3f5a0	4	DISP32	??1CSalSwBaseVoice@@UAE@XZ	00c3f490	other_witness	self	func	agree_descriptive	??1CSalSwBaseVoice@@UAE@XZ	leaf	-
+00c3f5a0	17	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c3f620	1	DISP32	??1CSalSwBaseVoice@@UAE@XZ	00c3f490	other_witness	self	func	agree_descriptive	??1CSalSwBaseVoice@@UAE@XZ	leaf	-
+00c55130	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c55130	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c55130	31	dir32	??_7CSalSw3DVoice@@6B@	012b8ae0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c55130	67	dir32	??_7CCodaObjectBase@@6B@	012b5868	other_witness	no_self	vftable	split_unknown		leaf	-
+00c55130	80	DISP32	??1CSalSwBaseVoice@@UAE@XZ	00c3f490	same_witness	self	func	agree_descriptive	??1CSalSwBaseVoice@@UAE@XZ	leaf	-
+00c55130	92	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c596a0	4	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	other_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c596a0	10	dir32	??_7CSalVoice@@6B@	012b8f78	same_witness	self	vftable	agree_descriptive	??_7CSalVoice@@6B@	leaf	-
+00c596c0	4	DISP32	??1CSalVoice@@UAE@XZ	00c3e4b0	same_witness	self	func	agree_descriptive	??1CSalVoice@@UAE@XZ	leaf	-
+00c596c0	17	DISP32	_CodaFree	00c3c370	other_witness	self	c	split_unknown	_CodaFree	leaf	-
+00c59ba0	4	DISP32	??0CCodaObject@@QAE@XZ	00c4cf20	other_witness	self	func	agree_descriptive	??0CCodaObject@@QAE@XZ	leaf	-
+00c59ba0	10	dir32	??_7CSalBaseVoice@@6B@	012b5c10	same_witness	self	vftable	agree_descriptive	??_7CSalBaseVoice@@6B@	leaf	-
+00c5a1f0	10	DISP32	?Release@CSalSwBuffer@@QAEXXZ	00c5ce40	other_witness	self	func	agree_descriptive	?Release@CSalSwBuffer@@QAEXXZ	leaf	-
+00c5a1f0	25	DISP32	?Release@CSalBaseVoice@@UAEXXZ	00c59710	other_witness	self	func	agree_descriptive	?Release@CSalBaseVoice@@UAEXXZ	leaf	-
+00c5b1a0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c5b1a0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c5b1a0	32	DISP32	??0CSalBaseVoice@@QAE@XZ	00c59ba0	other_witness	self	func	agree_descriptive	??0CSalBaseVoice@@QAE@XZ	leaf	-
+00c5b1a0	52	dir32	??_7CSoftwareVoice@@6B@	012b5c60	same_witness	no_self	vftable	split_unknown		leaf	-
+00c5b1a0	57	DISP32	??0CAudioRingBuffer@@QAE@XZ	00c5d0a0	other_witness	self	func	split_unknown	??0CAudioRingBuffer@@QAE@XZ	leaf	-
+00c5b1a0	83	DISP32	??0CStateVariableFilter@@QAE@XZ	00c6b9a0	same_witness	self	func	agree_unverified	??0CStateVariableFilter@@QAE@XZ	leaf	-
+00c5b1a0	107	dir32	?g_monoRingData@@3PAEA	0143cbc0	same_witness	self	data	agree_unverified	?g_monoRingData@@3PAEA	leaf	-
+00c5b1a0	112	dir32	?g_monoRing@@3VCAudioRingBuffer@@A	0143bf88	same_witness	no_self	data	split_unknown		leaf	-
+00c5b1a0	117	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	other_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-
+00c5b1a0	135	dir32	?g_mixRingData@@3PAEA	0143c5c0	same_witness	self	data	agree_unverified	?g_mixRingData@@3PAEA	leaf	-
+00c5b1a0	140	dir32	?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	same_witness	no_self	data	split_unknown		leaf	-
+00c5b1a0	145	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	other_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-
+00c5b1a0	161	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c72600	4	DISP32	??0CSalBaseVoice@@QAE@XZ	00c59ba0	same_witness	self	func	agree_descriptive	??0CSalBaseVoice@@QAE@XZ	leaf	-
+00c72600	10	dir32	??_7C3DAnimationUtil@@6B@	012bee40	missing	no_self	vftable	untracked		leaf	-

@@ -1,0 +1,27 @@
+# ownchk.sh: UNMATCHED_ROWS.tsv / pending/2026-12-09_b_authoring / batches/*acctB*/rows.txt / T3_PORT_QUEUE columns 2-3, per row (and B's users)
+00c59ba0: clean
+00c596a0: clean
+00c3e4b0: clean
+00c596c0: clean
+00c3f3d0: clean
+00c3f470: clean
+012151e0: clean
+00c59710: clean
+00c5a1f0: clean
+00c3f490: clean
+00c3f5a0: clean
+01215200: clean
+01215208: clean
+00c5b1a0: clean
+00c72600: T3col23[nf285 ]
+00c55130: clean
+01216160: clean
+01216168: clean
+00c3f620: clean
+00c3f0b0: clean
+00c5b7c0: clean
+00c724f0: clean
+00c564b0: clean
+00c56850: clean
+00c568e0: clean
+00c3f630: clean

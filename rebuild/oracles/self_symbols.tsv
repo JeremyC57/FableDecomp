@@ -23850,11 +23850,11 @@ address	symbol	status	leaf_given
 00c3f110	?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z	RELOCATION_MATCH	SetRenderScale
 00c3f280	?GetFallbackSpeakerMode@CAudioOutput_00c3f280@@QAEJJ@Z	RELOCATION_MATCH	?GetFallbackSpeakerMode@CAudioOutput_00c3f280@@
 00c3f380	??1CScriptDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??1CScriptDefinitionManager@
-00c3f3d0	??1CVtable_012B5C10@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012B5C10@@UAE@XZ
+00c3f3d0	??1CSalBaseVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalBaseVoice@@UAE@XZ
 00c3f430	?IsSoftware@CSalVoice@@UBE_NXZ	MATCH	?IsSoftware@CSalVoice@@UBE_NXZ
 00c3f440	?Is3D@CSalVoice@@UBE_NXZ	MATCH	?Is3D@CSalVoice@@UBE_NXZ
 00c3f450	?IsCreated@CSalVoice@@UBE_NXZ	MATCH	?IsCreated@CSalVoice@@UBE_NXZ
-00c3f490	??1CVtable_012b5c60@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012b5c60
+00c3f490	??1CSalSwBaseVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalSwBaseVoice@@UAE@XZ
 00c3f500	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ	MATCH	?IsSoftware@CSalSwBaseVoice@@UBE_NXZ
 00c3f510	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ	RELOCATION_MATCH	?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ
 00c3f550	?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ	MATCH	?GetPlatformObjectSize@CSalSwBaseVoice@@MAEIXZ
@@ -23863,7 +23863,7 @@ address	symbol	status	leaf_given
 00c3f580	?MixReverbInput@CSalSwBaseVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	MATCH	?MixReverbInput@CSalSwBaseVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
 00c3f590	?MixChannel@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@II@Z	MATCH	?MixChannel@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@II@Z
 00c3f600	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
-00c3f620	_Forward	RELOCATION_MATCH	CMap_UnwindDestructor
+00c3f620	??1CSalSwVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalSwVoice@@UAE@XZ
 00c3f660	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c3f710	?SetRenderScaleWithFallback@CCombatRenderer@@QAE_NXZ	RELOCATION_MATCH	SetRenderScaleWithFallback
 00c3f760	??0CAIStateGroupBase@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroupBase@
@@ -24123,7 +24123,7 @@ address	symbol	status	leaf_given
 00c550d0	??0CSalRenderPanDelayMMX@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c550f0	??0CSalRenderPanMMX@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c55110	??0CSalRenderDisableMMX@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
-00c55130	??1CLandscapeBackgroundTreeNode@@QAE@XZ	RELOCATION_MATCH	??1CLandscapeBackgroundTreeNode@
+00c55130	??1CSalSw3DVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalSw3DVoice@@UAE@XZ
 00c551a0	?Is3D@CSalSw3DVoice@@UBE_NXZ	MATCH	?Is3D@CSalSw3DVoice@@UBE_NXZ
 00c551b0	?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z	MATCH	?MixChannel@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@II@Z
 00c551c0	?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	MATCH	?MixReverbInput@CSalSw3DVoice@@UAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
@@ -24360,7 +24360,7 @@ address	symbol	status	leaf_given
 00c71f10	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	RELOCATION_MATCH	?SetPitchProperties@CAudioSource
 00c71f80	?ComputePitchScale@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	RELOCATION_MATCH	?ComputePitchScale@CAudioSource
 00c72130	?StartLinearFade@CAudioSource@@QAEX_JM@Z	RELOCATION_MATCH	?StartLinearFade@CAudioSource
-00c72600	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
+00c72600	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@@QAE@XZ
 00c72800	?Rewind@CAudioSource@@UAEXJ@Z	RELOCATION_MATCH	?Rewind@CAudioSource@@
 00c72930	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z	RELOCATION_MATCH	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z
 00c72a40	?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z	RELOCATION_MATCH	?SetSourceProperty@CAudioSource@@
@@ -27079,9 +27079,9 @@ address	symbol	status	leaf_given
 01215180	??0CLimitedMixBuffer@@QAE@XZ	RELOCATION_MATCH	Unwind@01215180
 012151a0	??0CLimitedMixBuffer@@QAE@XZ	RELOCATION_MATCH	Unwind@012151a0
 012151c0	??1CScriptDefinitionManager@@QAE@XZ	RELOCATION_MATCH	Unwind@012151c0
-012151e0	??1CVtable_012B5C10@@UAE@XZ	RELOCATION_MATCH	Unwind@012151e0
-01215200	??1CVtable_012b5c60@@UAE@XZ	RELOCATION_MATCH	Unwind@01215200
-01215208	??1CVtable_012b5c60@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012b5c60@@UAE@XZ
+012151e0	??1CSalBaseVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalBaseVoice@@UAE@XZ
+01215200	??1CSalSwBaseVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalSwBaseVoice@@UAE@XZ
+01215208	??1CSalSwBaseVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalSwBaseVoice@@UAE@XZ
 01215220	??0CAIStateGroupBase@@QAE@XZ	RELOCATION_MATCH	Unwind@01215220
 01215260	?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_00c3f970@@XZ	RELOCATION_MATCH	Unwind@01215260
 012152f0	??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ	RELOCATION_MATCH	Unwind@012152f0
@@ -27275,8 +27275,8 @@ address	symbol	status	leaf_given
 01216100	??0CAIStateGroupBase_00c54090@@QAE@XZ	RELOCATION_MATCH	Unwind@01216100
 01216120	??1CScriptDefinitionManager_00c54110@@QAE@XZ	RELOCATION_MATCH	Unwind@01216120
 01216140	?Initialise@CDecodedStream@@QAE_NXZ	RELOCATION_MATCH	Unwind@01216140
-01216160	??1CLandscapeBackgroundTreeNode@@QAE@XZ	RELOCATION_MATCH	Unwind@01216160
-01216168	??1CLandscapeBackgroundTreeNode@@QAE@XZ	RELOCATION_MATCH	??1CLandscapeBackgroundTreeNode@@QAE@XZ
+01216160	??1CSalSw3DVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalSw3DVoice@@UAE@XZ
+01216168	??1CSalSw3DVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalSw3DVoice@@UAE@XZ
 01216180	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	RELOCATION_MATCH	Unwind@01216180
 0121618b	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	RELOCATION_MATCH	Unwind@0121618b
 01216196	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	RELOCATION_MATCH	Unwind@01216196
@@ -29807,7 +29807,7 @@ address	symbol	status	leaf_given
 00c3ce50	??0CMorphAction_00c3dcd0@@QAE@XZ	RELOCATION_MATCH	??0CMorphAction_00c3dcd0@@QAE@XZ
 00c3dde0	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	RELOCATION_MATCH	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
 00c4cf20	??0CCodaObject@@QAE@XZ	RELOCATION_MATCH	??0CCodaObject@@QAE@XZ
-00c59ba0	??0CCodaVoice@@QAE@XZ	RELOCATION_MATCH	??0CCodaVoice@@QAE@XZ
+00c59ba0	??0CSalBaseVoice@@QAE@XZ	RELOCATION_MATCH	??0CSalBaseVoice@@QAE@XZ
 00c3e4b0	??1CSalVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalVoice@@UAE@XZ
 00c596c0	??_GCSalVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalVoice@@UAEPAXI@Z
 00c33100	??3CCodaObjectBase@@SAXPAX@Z	RELOCATION_MATCH	??3CCodaObjectBase@@SAXPAX@Z
@@ -29818,3 +29818,8 @@ address	symbol	status	leaf_given
 0065c2d0	?ClearCrimes@CTCVillage@@QAEXXZ	RELOCATION_MATCH	?ClearCrimes@CTCVillage@@QAEXXZ
 00639590	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z
 0065c146	?RemoveCrime@CTCVillage@@QAEXJ@Z	RELOCATION_MATCH	?RemoveCrime@CTCVillage@@QAEXJ@Z
+00c3f0b0	??_ECSalSw3DVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_ECSalSw3DVoice@@UAEPAXI@Z
+00c3f470	??_GCSalBaseVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalBaseVoice@@UAEPAXI@Z
+00c3f5a0	??_GCSalSwBaseVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalSwBaseVoice@@UAEPAXI@Z
+00c59710	?Release@CSalBaseVoice@@UAEXXZ	MATCH	?Release@CSalBaseVoice@@UAEXXZ
+00c5a1f0	?Release@CSalSwBaseVoice@@UAEXXZ	RELOCATION_MATCH	?Release@CSalSwBaseVoice@@UAEXXZ

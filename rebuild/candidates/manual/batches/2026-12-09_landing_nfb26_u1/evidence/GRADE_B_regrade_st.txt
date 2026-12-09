@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c724f0   MATCH            PASS   GetBufferID
+00c5b7c0   WARN RELOC_NAME: ?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5b7c0   RELOCATION_MATCH PASS   Update
+
+WINS: 2
+  00c724f0 MATCH CSalOpenALVoice::?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z
+  00c5b7c0 RELOCATION_MATCH CSalSwBaseVoice::?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z
+EXIT 0

@@ -1,0 +1,9 @@
+# leaf ??1CSalSw3DVoice@@UAE@XZ  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	n	??_GCCodaObjectBase@@UAEPAXI@Z
+EQ	EQ	00c3e4c0	b,c	pickany	7	7	n	n	??1CSalSwBuffer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CSalSwVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1223
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1224
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalSw3DVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalSw3DVoice@@UAEPAXI@Z

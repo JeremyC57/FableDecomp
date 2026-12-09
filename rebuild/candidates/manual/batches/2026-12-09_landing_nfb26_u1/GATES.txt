@@ -1,0 +1,4 @@
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb26a/lc_u1/REPORT_pre.md
+OK   lander: 20 landed, 0 held; multi-target lines 21 -> 20
+OK   tracker against base.json: exactly the 17 expected moves; agree_pdb 34340, agree_std 5641
+FAIL pk_all --leaf: 23 finding(s)

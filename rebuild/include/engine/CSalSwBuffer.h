@@ -2,7 +2,15 @@
 #define FABLE_CSAL_SW_BUFFER_H
 #include "engine/CCodaObjectBase.h"
 class CSalSwBuffer:public CCodaObjectBase{
+#ifdef FABLE_RETAIL_CSALSWBUFFER_INLINE_DTOR
+ // Retail opt-in (NFB26 run u1, row 0x00C3F490 ~CSalSwBaseVoice): the destructor is an inline empty member, as in SDK 2.10 (three objects
+ // carry the 7-byte pick-any ??1CSalSwBuffer@@UAE@XZ; retail's kept copy is 0x00C3E4C0, R-NFB19-2). A destructor that destroys a
+ // CSalSwBuffer member expands it in place: 0x00C3F4D2 `mov dword ptr [esi+0B4h],offset ??_7CCodaObjectBase@@6B@`. Use it with
+ // FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR. Row 0x00C3E4C0 defines the member out of line and does not define this macro.
+public: virtual ~CSalSwBuffer() {}
+#else
 public: virtual ~CSalSwBuffer();
+#endif
 #ifdef FABLE_RETAIL_CSALSWBUFFER_STATIC_CTOR_PASS30
  // The SDK static buffer initializer calls the original out-of-line constructor.
  CSalSwBuffer();

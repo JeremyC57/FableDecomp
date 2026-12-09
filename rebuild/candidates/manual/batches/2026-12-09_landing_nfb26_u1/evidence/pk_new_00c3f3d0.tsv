@@ -1,0 +1,5 @@
+# leaf ??1CSalBaseVoice@@UAE@XZ  source_a=yes  
+EQ	EQ	00c3e4b0	b,c	pickany	5	5	n	n	??1CSalVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L603
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalBaseVoice@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSalBaseVoice@@UAEPAXI@Z

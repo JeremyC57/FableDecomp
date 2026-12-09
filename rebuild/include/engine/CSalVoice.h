@@ -73,12 +73,5 @@ public: virtual int EAXGet(const _GUID *,int ,void * ,int );
 #else
 public: virtual ~CSalVoice();
 #endif
-#ifdef FABLE_RETAIL_CSALVOICE_OUTOFLINE_CTOR
- // Retail opt-in (NFB25 run salvoice): a declared default constructor, so that row 0x00C596A0 can define ??0CSalVoice@@QAE@XZ by itself.
- // In retail (and the SDK) the constructor is implicit and its out-of-line copy comes from the TU of ??0CSalBaseVoice 0x00C59BA0
- // (measured: that TU emits ??0CSalVoice / ??1CSalVoice / ??_GCSalVoice, all byte-equal to retail). Debt D-NFB25-1: once 0x00C59BA0 is
- // respelt, row 0x00C596A0 becomes that TU and this opt-in is retired. No other TU defines this macro.
-public: CSalVoice();
-#endif
 };
 #endif

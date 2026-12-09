@@ -9,7 +9,16 @@ class CCodaVector;
 #endif
 class CSalBaseVoice:public CSalVoice {
 public: virtual ~CSalBaseVoice();
+#ifdef FABLE_RETAIL_CSALBASEVOICE_CTOR
+ // Retail opt-in (NFB26 run u1, row 0x00C59BA0): SDK 2.10 SalBaseVoice.obj ??0CSalBaseVoice@@QAE@XZ (native 0x00C59BA0; H-NFB2-1).
+public: CSalBaseVoice();
+#endif
+#ifndef FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+ // (FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED, NFB26 run u1, F-NFB25-4: slot 6 of the retail CSalBaseVoice vftable 0x012B5C10 is 0x00C3F450,
+ //  the same entry as slot 6 of the CSalVoice table 0x012B8F78, so the class does not override IsCreated (R-NFB25-1: the member is
+ //  ?IsCreated@CSalVoice@@UBE_NXZ). A translation unit that emits ??_7CSalBaseVoice@@6B@ or a derived vftable defines the macro.)
 public: virtual bool IsCreated() const;
+#endif
 public: virtual int Create(const CCodaSource *);
 public: virtual int SetBuffer(const CCodaSource *);
 public: virtual void Release();
