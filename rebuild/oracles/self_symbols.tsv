@@ -24362,12 +24362,12 @@ address	symbol	status	leaf_given
 00c72130	?StartLinearFade@CAudioSource@@QAEX_JM@Z	RELOCATION_MATCH	?StartLinearFade@CAudioSource
 00c72600	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c72800	?Rewind@CAudioSource@@UAEXJ@Z	RELOCATION_MATCH	?Rewind@CAudioSource@@
-00c72930	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z	RELOCATION_MATCH	?Initialise@CAudioSource@@
+00c72930	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z	RELOCATION_MATCH	?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z
 00c72a40	?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z	RELOCATION_MATCH	?SetSourceProperty@CAudioSource@@
 00c72af0	?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	RELOCATION_MATCH	InitializeProperties
 00c72c40	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	RELOCATION_MATCH	?QueueNextBuffer@CAudioSource
 00c72e00	?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?ApplySound@CAudioSource@@
-00c72fe0	?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?Update@CAudioSource@@
+00c72fe0	?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	RELOCATION_MATCH	?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
 00c732f0	?GetPlaybackData@CSampleData@@QAEJPAPAX@Z	RELOCATION_MATCH	?GetPlaybackData@CSampleData
 00c73340	?GetSampleData@CAudioDeviceOpenAL@@UAEJPAUCAudioSample@@PAPAX@Z	RELOCATION_MATCH	?GetSampleData@CAudioDeviceOpenAL
 00c73380	?EAXSetSource@CAudioContext@@QAEJKKPAXK@Z	RELOCATION_MATCH	EAXSetSource
@@ -29795,3 +29795,7 @@ address	symbol	status	leaf_given
 008ea3f0	?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z	RELOCATION_MATCH	?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z
 008eacb0	?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ
 007e7370	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	MATCH	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+00c596e0	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	MATCH	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z
+00c5a1d0	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	RELOCATION_MATCH	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z
+00c5c1b0	?Create@CSalSw2DVoice@@UAEHPBVCCodaSource@@@Z	RELOCATION_MATCH	?Create@CSalSw2DVoice@@UAEHPBVCCodaSource@@@Z
+00c59bc0	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	MATCH	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z

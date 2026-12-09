@@ -1,0 +1,7 @@
+      2   00c59bc0 MATCH CAudioSource::?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z
+      2   00c5b250 RELOCATION_MATCH CSalSwBaseVoice::?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z
+      2   00c72fe0 RELOCATION_MATCH CAudioSource::?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
+      2 00c59bc0   MATCH            PASS   BeginSound
+      2 00c59bc0   WARN STANDIN_LEAF ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z (catalog CAudioSource::BeginSound; names another function)
+      2 00c5b250   RELOCATION_MATCH PASS   PlayQueue
+      2 00c72fe0   RELOCATION_MATCH PASS   Update

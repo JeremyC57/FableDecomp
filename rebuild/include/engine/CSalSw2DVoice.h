@@ -27,6 +27,13 @@ protected:
 private:
  static short m_asFrameBuffer[];
 #endif
+#ifdef FABLE_RETAIL_CSALSW2D_CREATE
+ // Retail opt-in (NFB24, row 0x00C5C1B0): SDK 2.10 CODAApi.lib Release SalSw2DVoice.obj public virtual override
+ // ?Create@CSalSw2DVoice@@UAEHPBVCCodaSource@@@Z (slot 1 of the 2D voice vftable 0x012B5D70). It overrides CSalSwBaseVoice::Create, so
+ // the slot order is unchanged.
+public:
+ virtual int Create(const CCodaSource *);
+#endif
 #ifdef FABLE_RETAIL_CSALSW2D_INITPARAMS
  // Retail opt-in (NFB24, row 0x00C5C2D0): SDK 2.10 CODAApi.lib Release SalSw2DVoice.obj protected virtual override
  // ?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z (slot 22 of the 2D voice vftable 0x012B5D70). It overrides

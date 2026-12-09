@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z	00c59bc0	00c5b250	the stand-in spelling; 0x00C59BC0 is respelt in this run and both callers are ported
+add	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	00c59bc0	00c5b250	both callers 0x00C5B250 / 0x00C72FE0 spell the SDK self

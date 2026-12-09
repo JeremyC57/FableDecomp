@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c59bc0	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib Release SalBaseVoice.obj defines this protected non-virtual; called by CSalSwBaseVoice::PlayQueue 0x00C5B250 (as in the SDK, ahead of the virtual InitPlay) and by the OpenAL voice slot 8 0x00C72FE0. Body comparison: SDK COMDAT of the same length (89 bytes, 36 instructions), no structural difference; 2 instructions differ in a vtable displacement only. REPLACES the style line ?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z

@@ -1,0 +1,37 @@
+   layout: sdk mov dword ptr [ecx + 0x160], 0x1000      retail mov dword ptr [ecx + 0x1e8], 0x1000
+   layout: sdk mov dword ptr [ecx + 0x164], eax         retail mov dword ptr [ecx + 0x1ec], eax
+   layout: sdk mov dword ptr [ecx + 0xd0], eax          retail mov dword ptr [ecx + 0xd8], eax
+00c5a1d0 ?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z SalSwBaseVoice.obj sdk_len 29 retail_len 29 insns 5/5 structural_diffs 0 layout_only_diffs 3 relocs 1
+   + retail mov eax, dword ptr [esp + 4]
+   + retail xor edx, edx
+   + retail cmp eax, edx
+   + retail mov dword ptr [ecx + 0x2c], edx
+   + retail mov dword ptr [ecx + 0xc], edx
+   + retail je 0x1e
+   + retail mov eax, dword ptr [eax + 0xf4]
+   + retail mov dword ptr [ecx + 0x50], eax
+   - sdk    mov dword ptr [ecx + 0x2c], eax
+   - sdk    mov dword ptr [ecx + 0xc], eax
+   + retail mov dword ptr [ecx + 0x50], edx
+   + retail xor eax, eax
+   + retail ret 4
+00c596e0 ?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z SalBaseVoice.obj sdk_len 11 retail_len 38 insns 4/13 structural_diffs 13 layout_only_diffs 0 relocs 0
+   layout: sdk jl 0x5c                                  retail jl 0x6e
+   layout: sdk mov byte ptr [esi + 0x198], dl           retail mov byte ptr [esi + 0x228], dl
+   layout: sdk mov dword ptr [esi + 0x19a], ecx         retail mov dword ptr [esi + 0x22a], ecx
+   layout: sdk mov dword ptr [esi + 0x19e], ecx         retail mov dword ptr [esi + 0x22e], ecx
+   + retail mov dword ptr [esi + 0x232], ecx
+   + retail mov dword ptr [esi + 0x210], ecx
+   + retail mov dword ptr [esi + 0x214], ecx
+   layout: sdk mov dword ptr [esi + 0x188], ecx         retail mov dword ptr [esi + 0x218], ecx
+   layout: sdk mov dword ptr [esi + 0x18c], ecx         retail mov dword ptr [esi + 0x21c], ecx
+   layout: sdk mov dword ptr [esi + 0x190], ecx         retail mov dword ptr [esi + 0x220], ecx
+   layout: sdk mov dword ptr [esi + 0x194], ecx         retail mov dword ptr [esi + 0x224], ecx
+   layout: sdk mov dword ptr [esi + 0x1ac], edx         retail mov dword ptr [esi + 0x244], edx
+   layout: sdk mov byte ptr [esi + 0x1b0], dl           retail mov byte ptr [esi + 0x248], dl
+   layout: sdk mov word ptr [esi + 0x1b2], 0x7fff       retail mov word ptr [esi + 0x24a], 0x7fff
+00c5c1b0 ?Create@CSalSw2DVoice@@UAEHPBVCCodaSource@@@Z SalSw2DVoice.obj sdk_len 96 retail_len 114 insns 22/25 structural_diffs 3 layout_only_diffs 11 relocs 1
+   layout: sdk lea ebx, [esi + 0x168]                   retail lea ebx, [esi + 0x1f0]
+   layout: sdk mov dword ptr [esi + 0xd0], ebx          retail mov dword ptr [esi + 0xd8], ebx
+   layout: sdk call dword ptr [eax + 0x2c]              retail call dword ptr [eax + 4]
+00c556e0 ?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z SalSw3DVoice.obj sdk_len 99 retail_len 99 insns 37/37 structural_diffs 0 layout_only_diffs 3 relocs 4

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00c5a1d0   RELOCATION_MATCH PASS   Initialise
+00c596e0   MATCH            PASS   Initialise
+00c5c1b0   WARN RELOC_NAME: ?Setup@CSoftwareVoice_00c5a1d0@@UAEJPAUCVoiceDesc_00c556e0@@@Z -> 00c5a1d0 labelled 'CVtable_012B5C60::Initialise'
+00c5c1b0   RELOCATION_MATCH PASS   Setup
+00c556e0   WARN RELOC_NAME: ?Setup@CSoftwareVoice_00c5a1d0@@UAEJPAUCVoiceDesc_00c556e0@@@Z -> 00c5a1d0 labelled 'CVtable_012B5C60::Initialise'
+00c556e0   RELOCATION_MATCH PASS   Create
+00c72930   LEAF_MISMATCH(?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z) PASS   Initialise
+
+WINS: 4
+  00c5a1d0 RELOCATION_MATCH CTCStealth::?Initialise@CVtable_012B5C60@@UAEJPAVCAudioObject@@@Z
+  00c596e0 MATCH CEnvironmentSpellEffectInterface::?Initialise@CVtable_012B5C10@@UAEJPAVCAudioObject@@@Z
+  00c5c1b0 RELOCATION_MATCH CSoftwareStreamVoice::?Setup@CSoftwareStreamVoice@@UAEJPAUCVoiceDesc_00c556e0@@@Z
+  00c556e0 RELOCATION_MATCH CSalSw3DVoice::?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z
+EXIT 0

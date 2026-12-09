@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Setup@CSoftwareVoice_00c5a1d0@@UAEJPAUCVoiceDesc_00c556e0@@@Z	00c5a1d0	00c556e0	the stand-in spelling; 0x00C5A1D0 is respelt in this run and both callers are ported
+add	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	00c5a1d0	00c556e0	both callers 0x00C556E0 / 0x00C5C1B0 spell the SDK self
+delete	?Initialise@CVtable_012B5C10@@UAEJPAVCAudioObject@@@Z	00c596e0	00c5a1d0	the old self spelling; 0x00C596E0 is respelt in this run and both code references (0x00C5A1D0, 0x00C72930) are ported
+add	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	00c596e0	00c5a1d0	both callers 0x00C5A1D0 / 0x00C72930 spell the new self

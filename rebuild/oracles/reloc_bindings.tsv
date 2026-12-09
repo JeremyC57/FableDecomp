@@ -16620,7 +16620,6 @@ __imp__DebugBreak@0	0143fe64	00c16750
 ?MillibelsToAmplitude_00c40ee0@@YAMJ@Z	00c40ee0	00c412d0
 ?Initialise@CDecodedStream@@QAE_NXZ	00c54510	00c547a0
 ?Initialize@CSalSw3DVoice@@AAE_NW4CHRTFMODE@@@Z	00c55680	00c556e0
-?Setup@CSoftwareVoice_00c5a1d0@@UAEJPAUCVoiceDesc_00c556e0@@@Z	00c5a1d0	00c556e0
 ?g_scratchRing_0143bcb0@@3PAEA	0143bcb0	00c556e0
 ?g_speakerWord_0139c994@@3JA	0139c994	00c56060
 ?g_speakerWord_0139c9ac@@3JA	0139c9ac	00c56060
@@ -18375,7 +18374,6 @@ _timeSetEvent@20	00cb0c10	00ca6f90
 ?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z	00c1a070	00c32f40
 ?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z	00c1a110	00c32f60
 ?QueueChunk@CVtable_012b8ed4@@QAEXXZ	00c57b60	00c57d80
-?Initialise@CVtable_012B5C10@@UAEJPAVCAudioObject@@@Z	00c596e0	00c5a1d0
 ?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	00c72e00	00c72fe0
 ?SpawnEnemies@CQ_HangingTreeGoodScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	00d736b0	00d73610
 ?AttackHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ	00eb1ec0	00eaef30
@@ -37114,7 +37112,6 @@ _DSPROPSETID_EAX30_BufferProperties	012b9428	00c51a20
 _DSPROPSETID_EAX30_ListenerProperties	012b9418	00c51a20
 ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z	00c51a20	00c51eb0
 ?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5b1a0
-?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z	00c59bc0	00c5b250
 ?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z	00c67c00	00c68510
 ?SetObstructionParameters@CEAXBuffer@@QAEJPBU_EAXOBSTRUCTIONPROPERTIES@@@Z	00c647b0	00c68510
 ?SetOcclusionParameters@CEAXBuffer@@QAEJPBU_EAXOCCLUSIONPROPERTIES@@@Z	00c64840	00c68510
@@ -42205,3 +42202,6 @@ _$E5	0122ae50	01224c00
 ?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z	007e7470	007e7520
 ?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	007e7480	007e7520
 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z	006e7bd0	006e7bd0
+?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	00c5a1d0	00c556e0
+?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	00c596e0	00c5a1d0
+?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	00c59bc0	00c5b250

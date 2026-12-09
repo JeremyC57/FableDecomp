@@ -1,0 +1,11 @@
+{'reproduced': 8, 'reproduced_leaf': 8, 'table_lines': 8}
+rows by grade: {'RELOCATION_MATCH': 7, 'MATCH': 1}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'no_self', 'data')	22
+  ('other_witness', 'self', 'c')	1
+  ('other_witness', 'self', 'func')	13
+  ('same_witness', 'self', 'data')	1
+  ('same_witness', 'self', 'func')	7
+R499-2 other-spelling pairs by (table, target status):
+PAIRS.tsv
+summary.txt

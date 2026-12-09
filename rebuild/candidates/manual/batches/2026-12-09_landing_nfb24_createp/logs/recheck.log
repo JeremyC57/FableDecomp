@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c556e0   RELOCATION_MATCH PASS   Create
+00c596e0   MATCH            PASS   Create
+00c5a1d0   RELOCATION_MATCH PASS   Create
+00c5c1b0   RELOCATION_MATCH PASS   Create
+00c72930   RELOCATION_MATCH PASS   Initialise
+
+WINS: 5
+  00c556e0 RELOCATION_MATCH CSalSw3DVoice::?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z
+  00c596e0 MATCH CSalBaseVoice::?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z
+  00c5a1d0 RELOCATION_MATCH CSalSwBaseVoice::?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z
+  00c5c1b0 RELOCATION_MATCH CSalSw2DVoice::?Create@CSalSw2DVoice@@UAEHPBVCCodaSource@@@Z
+  00c72930 RELOCATION_MATCH CAudioSource::?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z

@@ -1,0 +1,45 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c551d0	26	DISP32	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	00c5bd00	same_witness	self	func	agree_unverified	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	leaf	-
+00c551d0	117	DISP32	?ClearHistory@CSalSwFilter@@QAEXXZ	00c6b720	other_witness	self	func	agree_descriptive	?ClearHistory@CSalSwFilter@@QAEXXZ	leaf	-
+00c551d0	128	DISP32	?ClearHistory@CSalSwFilter@@QAEXXZ	00c6b720	other_witness	self	func	agree_descriptive	?ClearHistory@CSalSwFilter@@QAEXXZ	leaf	-
+00c556e0	10	DISP32	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	00c5a1d0	same_witness	self	func	agree_descriptive	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	leaf	-
+00c556e0	39	dir32	?g_scratchRing_0143bcb0@@3PAEA	0143bcb0	same_witness	self	data	standin	?g_scratchRing_0143bcb0@@3PAEA	leaf	-
+00c556e0	46	DISP32	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	00c5ce00	same_witness	self	func	agree_descriptive	?Create@CSalSwBuffer@@QAEXPAXIIIII@Z	leaf	-
+00c556e0	79	DISP32	?Initialize@CSalSw3DVoice@@AAE_NW4CHRTFMODE@@@Z	00c55680	same_witness	self	func	agree_descriptive	?Initialize@CSalSw3DVoice@@AAE_NW4CHRTFMODE@@@Z	leaf	-
+00c5a1d0	25	DISP32	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	00c596e0	same_witness	self	func	agree_descriptive	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	leaf	-
+00c5bd00	69	DISP32	?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	00c59c20	same_witness	self	func	agree_descriptive	?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	leaf	-
+00c5bd00	106	DISP32	?TimeToFrames@CSalBaseVoice@@KAHM@Z	00c59b00	other_witness	self	func	split_unknown	?TimeToFrames@CSalBaseVoice@@KAHM@Z	leaf	-
+00c5bd00	147	DISP32	?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	00c59fc0	same_witness	self	func	agree_descriptive	?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	leaf	-
+00c5bd00	158	DISP32	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	00c5a9d0	other_witness	self	func	agree_unverified	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	leaf	-
+00c5bd00	182	DISP32	?TimeToFrames@CSalBaseVoice@@KAHM@Z	00c59b00	other_witness	self	func	split_unknown	?TimeToFrames@CSalBaseVoice@@KAHM@Z	leaf	-
+00c5c1b0	9	DISP32	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	00c5a1d0	other_witness	self	func	agree_descriptive	?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z	leaf	-
+00c5c2d0	43	DISP32	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	00c5bd00	other_witness	self	func	agree_unverified	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	leaf	-
+00c5c2d0	116	DISP32	?ClearHistory@CSalSwFilter@@QAEXXZ	00c6b720	other_witness	self	func	agree_descriptive	?ClearHistory@CSalSwFilter@@QAEXXZ	leaf	-
+00c5c2d0	127	DISP32	?ClearHistory@CSalSwFilter@@QAEXXZ	00c6b720	other_witness	self	func	agree_descriptive	?ClearHistory@CSalSwFilter@@QAEXXZ	leaf	-
+00c72930	9	DISP32	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	00c596e0	other_witness	self	func	agree_descriptive	?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z	leaf	-
+00c72930	22	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	31	dir32	__imp__GetProcAddress@8	0143fe44	other_witness	self	c	agree_std	__imp__GetProcAddress@8	leaf	-
+00c72930	38	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	52	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	57	DISP32	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	other_witness	self	func	split_unknown	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	leaf	-
+00c72930	65	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	73	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	81	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	89	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	97	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	110	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	116	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	124	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	135	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	143	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	157	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	162	DISP32	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	other_witness	self	func	split_unknown	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	leaf	-
+00c72930	170	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	178	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	199	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	208	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	221	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	227	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	239	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	245	dir32	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c72930	250	DISP32	?CheckError@CAudioContext@@QAEJXZ	00c4dbe0	other_witness	self	func	agree_descriptive	?CheckError@CAudioContext@@QAEJXZ	leaf	-

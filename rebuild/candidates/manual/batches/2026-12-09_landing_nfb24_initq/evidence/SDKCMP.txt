@@ -1,0 +1,7 @@
+   layout: sdk call dword ptr [edx + 0x68]              retail call dword ptr [edx + 0x48]
+   layout: sdk call dword ptr [edx + 0x58]              retail call dword ptr [edx + 0x38]
+00c59bc0 ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z SalBaseVoice.obj sdk_len 89 retail_len 89 insns 36/36 structural_diffs 0 layout_only_diffs 2 relocs 0
+   layout: sdk mov eax, dword ptr [esi + 0xb0]          retail mov eax, dword ptr [esi + 0xb8]
+   layout: sdk call dword ptr [eax + 0x64]              retail call dword ptr [eax + 0x44]
+   layout: sdk mov eax, dword ptr [esi + 0xb0]          retail mov eax, dword ptr [esi + 0xb8]
+00c5b250 ?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z SalSwBaseVoice.obj sdk_len 162 retail_len 162 insns 63/63 structural_diffs 0 layout_only_diffs 3 relocs 7

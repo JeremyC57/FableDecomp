@@ -13,28 +13,23 @@
 // Identity: slot 8 (+0x20) of the software voice vtables 0x012B5C60 / 0x012B5CD0 / 0x012B5D70 / 0x012B8AE0 (data references only); no
 //   code reference, no binding as a target.
 // Model: `this` is engine/CSalSwBaseVoice.h: m_pcBuffer +0x0C, m_rtBufferPlay +0x10, m_PlayBuffer +0xB4.
-// Callees: 0x00C59BC0, still on its landed stand-in spelling ?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z (the SDK's
-//   CSalBaseVoice::InitQueue; its own cut with the caller 0x00C72FE0, F-NFB23-1; called through a row-local view); virtual slot 17
-//   InitPlay; CSalSwBaseVoice::CalcParams 0x00C5ACB0 (its landed self; this row bound it as ?ScheduleSound@CSoftwareVoice@@... before);
+// Callees: CSalBaseVoice::InitQueue 0x00C59BC0 (NFB24 run initq: respelt in the same run onto the header's SDK spelling; the
+//   row-local CAudioSource view is gone, D-NFB23-1 cleared); virtual slot 17 InitPlay; CSalSwBaseVoice::CalcParams 0x00C5ACB0 (its landed self; this row bound it as ?ScheduleSound@CSoftwareVoice@@... before);
 //   __allmul / __alldiv on the performance-counter frequency 0x0139CA20 (stand-in spelling ?g_AudioClockRate@@3_JA of the landed rows).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALBASEVOICE_QUEUE_PORT30
 #include "engine/CSalSwBaseVoice.h"
 
-class CAudioObject;
-class CAudioSource {                                    // landed stand-in spelling of the voice for the 0x00C59BC0 call
-public:
-    void BeginSound(CAudioObject* sound);               // 0x00C59BC0
-};
 extern __int64 g_AudioClockRate;                        // 0x0139CA20
 
 unsigned int CSalSwBaseVoice::PlayQueue(CCodaSource* pSource, CREFTIME rtTime)
 {
     if (!m_PlayBuffer.IsCreated()) {
         m_pcBuffer = 0;
-        reinterpret_cast<CAudioSource*>(this)->BeginSound(reinterpret_cast<CAudioObject*>(pSource));
+        InitQueue(pSource);
         InitPlay();
     }
     CalcParams(pSource, rtTime);

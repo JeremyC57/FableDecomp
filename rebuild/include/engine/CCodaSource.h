@@ -18,6 +18,12 @@ struct _GUID;
 class CCoda2DSource;
 #endif
 class CCodaSource:public CCodaObject {
+#ifdef FABLE_RETAIL_CCODASOURCE_SALBASEVOICE_FRIEND
+ // Retail opt-in (NFB24, row 0x00C596E0). Inferred: the native CSalBaseVoice::Create reads the private m_pEAXSource directly
+ // (0x00C596F0 `mov eax,[eax+0F4h]` on the source pointer, no accessor call; the SDK 2.10 body has no such read and names no accessor);
+ // friendship keeps the proven member access without inventing an accessor name (the CSalBuffer.h CSalOpenALVoice precedent).
+ friend class CSalBaseVoice;
+#endif
 public:
 #ifdef FABLE_RETAIL_CCODACONTEXT_CREATE3D
  CCodaSource();

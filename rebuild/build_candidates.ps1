@@ -49466,7 +49466,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5a1d0'
-        Module = 'CTCStealth'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CVtable012b5c60_Initialise_00c5a1d0.cpp'
         TestSource = '00/c5/CVtable012b5c60_Initialise_00c5a1d0_test.cpp'
         PassPattern = 'STEALTH_ONCREATE_OK'
@@ -201511,7 +201511,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c596e0'
-        Module = 'CEnvironmentSpellEffectInterface'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CVtable012b5c10_Initialise_00c596e0.cpp'
         TestSource = '00/c5/CVtable012b5c10_Initialise_00c596e0_test.cpp'
         PassPattern = '00c596e0_TEST PASS'
@@ -349776,7 +349776,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5c1b0'
-        Module = 'CSoftwareStreamVoice'
+        Module = 'CSalSw2DVoice'
         Source = '00/c5/CSoftwareStreamVoice_Setup_00c5c1b0.cpp'
         TestSource = '00/c5/CSoftwareStreamVoice_Setup_00c5c1b0_test.cpp'
         PassPattern = '00c5c1b0_TEST PASS'
@@ -360982,7 +360982,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c59bc0'
-        Module = 'CAudioSource'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CAudioSource_BeginSound_00c59bc0.cpp'
         TestSource = '00/c5/CAudioSource_BeginSound_00c59bc0_test.cpp'
         PassPattern = '00c59bc0_TEST PASS'

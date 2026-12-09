@@ -1,0 +1,5 @@
+# leaf ?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z  source_a=yes  
+EQ	EQ	00c4d960	b,c	pickany	67	67	n	n	?GetError@CAudioContext@@QAEJXZ
+EQ	EQ	00c4d790	b,c	pickany	50	50	n	n	?Suspend@CAudioContext@@QAEXXZ
+EQ	EQ	00c4d7d0	b,c	pickany	50	50	n	n	?Process@CAudioContext@@QAEXXZ
+EQ	EQ	00c574b0	b	pickany	65	65	n	n	?GenSources@CAudioContext@@QAEXJPAK@Z

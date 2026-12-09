@@ -1,0 +1,11 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c5b250	29	DISP32	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	00c59bc0	same_witness	self	func	agree_descriptive	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	leaf	-
+00c5b250	54	DISP32	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	00c5acb0	other_witness	self	func	agree_descriptive	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	leaf	-
+00c5b250	60	dir32	?g_AudioClockRate@@3_JA	0139ca20	other_witness	self	data	agree_unverified	?g_AudioClockRate@@3_JA	leaf	-
+00c5b250	66	dir32	?g_AudioClockRate@@3_JA	0139ca20	other_witness	self	data	agree_unverified	?g_AudioClockRate@@3_JA	leaf	-
+00c5b250	80	DISP32	__allmul	00bfeb50	other_witness	self	c	agree_pdb	__allmul	leaf	-
+00c5b250	94	DISP32	__alldiv	00f3fc50	other_witness	self	c	agree_std	__alldiv	leaf	-
+00c5b250	146	DISP32	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	00c5acb0	other_witness	self	func	agree_descriptive	?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	leaf	-
+00c72fe0	26	DISP32	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	00c59bc0	other_witness	self	func	agree_descriptive	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	leaf	-
+00c72fe0	44	DISP32	?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	00c72e00	same_witness	self	func	agree_descriptive	?ApplySound@CAudioSource@@QAEXPAVCAudioObject@@_J@Z	leaf	-
+00c72fe0	87	DISP32	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	00c72c40	same_witness	self	func	agree_descriptive	?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z	leaf	-

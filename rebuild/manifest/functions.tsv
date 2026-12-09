@@ -47136,7 +47136,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c595e0	exp	_global	unknown	undefined	0		0	yes	accepted									
 00c596a0	C3DAnimationUtil	C3DAnimationUtil	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c596c0	vfunc_0	CVtable_012b8f78	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c596c0.cpp
-00c596e0	Initialise	CVtable_012B5C10	__thiscall	void	2	CEnvironmentSpellEffectInterface *,bool	1	yes	accepted									
+00c596e0	Create	CSalBaseVoice	__thiscall	void	2	CEnvironmentSpellEffectInterface *,bool	1	yes	accepted									
 00c59710	Stop	CCodaVoice	__thiscall	void	1	CGameEventPackage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\Clear_Clear_00c59710.cpp
 00c59720	PlayBuffer	CSalBaseVoice	__thiscall	void	2	CDataOutputStream *,C3DVector *	1	yes	accepted									
 00c59770	Resume	CSalBaseVoice	unknown	undefined	0		0			discovered	gapscan							
@@ -47150,7 +47150,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c599c0	CalcAzimuthElevation	CSalBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c59b00	TimeToFrames	CSalBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c59ba0	CCodaVoice	CCodaVoice	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
-00c59bc0	BeginSound	CAudioSource	__thiscall	CBase *	1	CManager *	1	yes	accepted									
+00c59bc0	InitQueue	CSalBaseVoice	__thiscall	CBase *	1	CManager *	1	yes	accepted									
 00c59c20	StartEnvelope	CCodaVoice	unknown	undefined	0		0	yes	accepted									
 00c59c60	SetVibrato	CCodaVoice	unknown	undefined	0		0	yes	accepted									
 00c59d40	LinearRampStep	_global	unknown	undefined	0		0	yes	accepted									
@@ -47158,7 +47158,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c59de0	OctaveRampStep	_global	unknown	undefined	0		0	yes	accepted									
 00c59e20	UpdateEnvelopeStages	CCodaVoice	unknown	undefined	0		0	yes	accepted									
 00c59fc0	StartVibrato	CCodaVoice	__thiscall	void	2	CTCTavernGameCoinGolf *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
-00c5a1d0	Initialise	CVtable_012B5C60	__thiscall	void	1	CTCStealth *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CTCStealth_OnCreate_00c5a1d0.cpp
+00c5a1d0	Create	CSalSwBaseVoice	__thiscall	void	1	CTCStealth *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CTCStealth_OnCreate_00c5a1d0.cpp
 00c5a1f0	Stop	CSoftwareVoice	__thiscall	void	1	CMap *	1	yes	accepted									
 00c5a210	Stop	CSalSwBaseVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5a250	SetPlayCursor	CSalSwBaseVoice	unknown	undefined	0		0			discovered	gapscan							
@@ -47190,7 +47190,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5c090	MixAdd16Ramp	CVtable_012b5d40	unknown	undefined	0		0			discovered	gapscan							
 00c5c0b0	Pow10_00c5c0b0	_global	unknown	undefined	0		0	yes	accepted									
 00c5c130	MillibelsToAmplitude_00c5c130	_global	unknown	undefined	0		0	yes	accepted									
-00c5c1b0	Setup	CSoftwareStreamVoice	unknown	undefined	0		0			discovered	gapscan							
+00c5c1b0	Create	CSalSw2DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5c290	InitPlay	CSalSw2DVoice	__thiscall	void	2	CArenaRoundDef *,CDefClassBase *	1	yes	accepted									
 00c5c2d0	InitParams	CSalSw2DVoice	unknown	undefined	0		0	yes	accepted									
 00c5c360	Mesh_UpdateVertexColors	_global	unknown	undefined	0		0	yes	accepted									

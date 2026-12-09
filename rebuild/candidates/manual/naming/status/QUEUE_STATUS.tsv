@@ -7898,14 +7898,14 @@ line	tag	address	correct_symbol	status	other_spellings
 10004	land1115gb	007c4430	?StartHealingEffect@CTCHealLife@@QAEXXZ	closed	
 10005	land1115gb	007c5080	?push_back@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	partial	?push_back@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@U?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
 10006	land1115gb	007e72c0	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ	closed	
-10007	land1115gb	007e72e0	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	no_binding	
-10008	land1115gb	007e7370	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	open	?CScriptGameResourceObjectScriptedThingBase_WaitWhilePerformingTasks@@YIXPAUOuter@@@Z
-10009	land1115gb	007e7380	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	no_binding	
-10010	land1115gb	007e73a0	?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z	no_binding	
-10011	land1115gb	007e73b0	?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	no_binding	
-10012	land1115gb	007e7470	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z	no_binding	
-10013	land1115gb	007e7480	?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	no_binding	
-10014	land1115gb	007e7520	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	open	??_GCScriptGameResourceObjectScriptedThingBase
+10007	land1115gb	007e72e0	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	closed	
+10008	land1115gb	007e7370	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	closed	
+10009	land1115gb	007e7380	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	closed	
+10010	land1115gb	007e73a0	?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z	closed	
+10011	land1115gb	007e73b0	?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	closed	
+10012	land1115gb	007e7470	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z	closed	
+10013	land1115gb	007e7480	?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	closed	
+10014	land1115gb	007e7520	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	partial	??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
 10015	land1115gb	007eff80	?IsThingAbleToFish@CTCCarriedActionUseFishingRod@@SI_NABVCThingCreatureBase@@@Z	closed	
 10016	land1115gb	00813b80	?GetNumberOfActiveBoastingPositions@CTCBoastingPodium@@ABEJXZ	closed	
 10017	land1115gb	00813d00	?FrameUpdate@CTCBoastingPodium@@UAEXXZ	closed	

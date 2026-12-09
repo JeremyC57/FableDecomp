@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00c59bc0	ACCEPT	?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z	?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z	self respelt onto engine/CSalBaseVoice.h (existing opt-in FABLE_RETAIL_CSALBASEVOICE_QUEUE_PORT30); SDK COMDAT of the same length; MATCH PASS non-strict and strict
+00c5b250	ACCEPT	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	binder port: its 0x00C59BC0 call spells ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z from the header (the row-local view is gone, D-NFB23-1); self unchanged; RELOCATION_MATCH PASS non-strict and strict
+00c72fe0	ACCEPT	?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	binder port: its 0x00C59BC0 call spells ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z over engine/CSalBaseVoice.h; self unchanged (the Leaf line now carries the full self); RELOCATION_MATCH PASS non-strict and strict

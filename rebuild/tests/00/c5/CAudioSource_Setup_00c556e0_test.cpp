@@ -12,16 +12,14 @@
 #include "engine/CCoda3DSource.h"
 #include <cstdio>
 #include <cstring>
-// The callee spellings the row binds (declaration-only shells, as in the row).
-struct CVoiceDesc_00c556e0;
-struct CSoftwareVoice_00c5a1d0 { virtual long Setup(CVoiceDesc_00c556e0* desc); };
 unsigned char g_scratchRing_0143bcb0[0x100];
 static long g_baseResult; static int g_baseCalls; static void* g_baseThis; static void* g_baseDesc;
 static int g_initCalls; static void* g_initThis; static unsigned long g_initArgs[5]; static unsigned char* g_initData;
 static int g_initializeCalls; static bool g_initializeResult; static CHRTFMODE g_mode;
 static const void* g_mixBuffer; static const void* g_frameBuffer;
 static CHRTFMODE g_ctorMode; static bool g_is3D;
-long CSoftwareVoice_00c5a1d0::Setup(CVoiceDesc_00c556e0* desc) { ++g_baseCalls; g_baseThis = this; g_baseDesc = desc; return g_baseResult; }
+int CSalSwBaseVoice::Create(const CCodaSource* desc)   // 0x00C5A1D0 (NFB24 run createp: the row spells the SDK self)
+{ ++g_baseCalls; g_baseThis = this; g_baseDesc = const_cast<CCodaSource*>(desc); return g_baseResult; }
 void CSalSwBuffer::Create(void* data, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e)   // 0x00C5CE00 (NFB23 run create: the row spells the SDK self)
 { ++g_initCalls; g_initThis = this; g_initData = (unsigned char*)data; g_initArgs[0] = a; g_initArgs[1] = b; g_initArgs[2] = c; g_initArgs[3] = d; g_initArgs[4] = e; }
 bool CSalSw3DVoice::Initialize(CHRTFMODE mode)

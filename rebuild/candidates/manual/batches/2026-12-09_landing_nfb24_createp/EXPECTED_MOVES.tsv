@@ -1,0 +1,4 @@
+address	from	to	why
+00c5a1d0	split_unknown	agree_descriptive	self respelt ?Create@CSalSwBaseVoice@@UAEHPBVCCodaSource@@@Z with a new one-source:gamecoda-sdk line; its stand-in binding is replaced by one line that spells the self
+00c596e0	standin	agree_descriptive	self respelt ?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z with a new slot-position line (was the address-named stand-in class CVtable_012B5C10)
+00c5c1b0	standin	agree_descriptive	self respelt ?Create@CSalSw2DVoice@@UAEHPBVCCodaSource@@@Z with a new slot-position line (its parameter type carried the address-suffixed CVoiceDesc_00c556e0)

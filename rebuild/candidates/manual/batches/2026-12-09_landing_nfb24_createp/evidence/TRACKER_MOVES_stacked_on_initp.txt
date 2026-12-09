@@ -1,0 +1,5 @@
+00c596e0	standin	agree_descriptive
+00c5a1d0	split_unknown	agree_descriptive
+00c5a9d0	split_unknown	agree_descriptive
+00c5bd00	split_unknown	agree_descriptive
+00c5c1b0	standin	agree_descriptive

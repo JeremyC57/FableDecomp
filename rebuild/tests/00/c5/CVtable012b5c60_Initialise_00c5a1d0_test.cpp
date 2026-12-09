@@ -1,34 +1,26 @@
+// Behaviour test of CSalSwBaseVoice::Create (0x00C5A1D0), linked against the row object, over the shared headers: the sample-rate
+// converter is reset (m_uiSrcRate +0x1E8 = 0x1000, m_uiSrcCount +0x1EC = 0), the mix-buffer pointer +0xD8 is cleared, and the base
+// CSalBaseVoice::Create (stubbed here) gets the same voice and source and supplies the result.
+// Pass: STEALTH_ONCREATE_OK
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#include "engine/CSalSwBaseVoice.h"
 #include <cstdio>
-
-class CAudioObject;
-struct CVtable_012B5C10 {
-    virtual ~CVtable_012B5C10();
-    virtual long Initialise(CAudioObject* sound);
-};
-struct CVtable_012B5C60 : CVtable_012B5C10 {
-    char pad_04[0xd8 - 4];
-    unsigned int f_d8;
-    char pad2[0x1e8 - 0xd8 - 4];
-    unsigned int f_1e8;
-    unsigned int f_1ec;
-    virtual long Initialise(CAudioObject* sound);
-};
-
-static int g_base_called = 0;
-static CAudioObject* g_base_sound = 0;
-CVtable_012B5C10::~CVtable_012B5C10() { }
-long CVtable_012B5C10::Initialise(CAudioObject* sound) { g_base_called = 1; g_base_sound = sound; return 0; }
-
+static int g_baseCalls; static void* g_baseThis; static const CCodaSource* g_baseSource; static int g_baseResult;
+int CSalBaseVoice::Create(const CCodaSource* pcSource) { ++g_baseCalls; g_baseThis = this; g_baseSource = pcSource; return g_baseResult; }
+static unsigned int g_voice[0x1f0 / 4];
 int main()
 {
-    CVtable_012B5C60 obj;
-    obj.f_d8 = 0xDEAD;
-    obj.f_1e8 = 0xBEEF;
-    obj.f_1ec = 0xCAFE;
-    long r = obj.Initialise((CAudioObject*)0x1234);
-    if (r == 0 && obj.f_1e8 == 0x1000 && obj.f_1ec == 0 && obj.f_d8 == 0 && g_base_called == 1 && g_base_sound == (CAudioObject*)0x1234)
-        printf("STEALTH_ONCREATE_OK\n");
+    CSalSwBaseVoice* v = reinterpret_cast<CSalSwBaseVoice*>(g_voice);
+    const CCodaSource* src = reinterpret_cast<const CCodaSource*>(0x1234);
+    g_voice[0xd8 / 4] = 0xDEAD; g_voice[0x1e8 / 4] = 0xBEEF; g_voice[0x1ec / 4] = 0xCAFE; g_baseResult = 0;
+    bool ok = v->CSalSwBaseVoice::Create(src) == 0 && g_voice[0x1e8 / 4] == 0x1000 && g_voice[0x1ec / 4] == 0 && g_voice[0xd8 / 4] == 0
+           && g_baseCalls == 1 && g_baseThis == v && g_baseSource == src;
+    g_baseResult = -7;
+    ok = ok && v->CSalSwBaseVoice::Create(src) == -7 && g_baseCalls == 2;
+    if (ok)
+        std::printf("STEALTH_ONCREATE_OK\n");
     else
-        printf("FAIL %x %x %x %d\n", obj.f_1e8, obj.f_1ec, obj.f_d8, g_base_called);
+        std::printf("FAIL %x %x %x %d\n", g_voice[0x1e8 / 4], g_voice[0x1ec / 4], g_voice[0xd8 / 4], g_baseCalls);
     return 0;
 }

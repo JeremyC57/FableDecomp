@@ -1,5 +1,5 @@
 // CAudioSource::Update(CAudioSound* sound, __int64 now) -- per-tick update of an OpenAL streaming source: on the first tick restart the voice and take the sound's first queued buffer time; re-apply the sound's properties; until the start time comes return 1 (waiting), then force the next due buffer into the source: 0 when one was queued (or an error), 2 when nothing was ready
-// Leaf: ?Update@CAudioSource@@
+// Leaf: ?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C72FE0, 108 bytes, thiscall, ret 0Ch (the 64-bit time by value).
 // Callees: the source's virtual slot 17 (+0x44), 0x00C59BC0 (thiscall, the sound: copies the queued item's time
 //   (sound+0x58)[sound+0x64] to +0x10/+0x14), 0x00C72E00 (thiscall (sound, now): the shared property update that calls
@@ -11,6 +11,12 @@
 //   names are descriptive.
 // Shape: \`r ? 0 : 2\` on QueueNextBuffer's result is neg / sbb / and -2 / add 2; `m_startTime > now` compares the high
 //   words signed and the low words unsigned.
+// NFB24 run initq (binder port, SalSw wave): the 0x00C59BC0 call now spells ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z (respelt in
+//   the same run); the voice base is engine/CSalBaseVoice.h instead of the row-local slot list (slot 17 is its InitPlay, +0x0C its
+//   m_pcBuffer, +0x10 its m_rtBufferPlay). Self and the other two callee spellings are unchanged (this row's own respell is separate debt).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALBASEVOICE_QUEUE_PORT30
+#include "engine/CSalBaseVoice.h"
 struct CItem;
 
 class CircularQueue {                      // landed 0x00C44430 model
@@ -27,31 +33,21 @@ class CAudioObject { public:                       // the sound a source plays (
     unsigned long  m_current;              // +0x64 index of the current item
 };
 
-struct CAudioSource {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07();
-    virtual long Update(CAudioObject* sound, __int64 now);                // slot 8 (+0x20)
-    virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void Restart();                                              // slot 17 (+0x44)
-    virtual void v18();
-    virtual long PrepareBuffer(CItem* item, unsigned long* bufferId);    // slot 19 (+0x4C)
-    unsigned char  _pad08[4];             // +0x08 (VC7.1 pads the vfptr to 8: the class holds an __int64)
-    long           m_started;              // +0x0C
-    __int64        m_startTime;            // +0x10
-    void BeginSound(CAudioObject* sound);                                 // 0x00C59BC0
+struct CAudioSource : CSalBaseVoice {                      // the OpenAL voice (base engine/CSalBaseVoice.h, 0x58 bytes: m_pcBuffer +0x0C,
+                                                           // m_rtBufferPlay +0x10; slot 17 = InitPlay)
+    virtual long Update(CAudioObject* sound, __int64 now);                // slot 8 (+0x20) in retail; the landed stand-in spelling of this row
     void ApplySound(CAudioObject* sound, __int64 now);                    // 0x00C72E00
     long QueueNextBuffer(CircularQueue* queue, __int64 now, bool force); // 0x00C72C40
 };
 
 long CAudioSource::Update(CAudioObject* sound, __int64 now)
 {
-    if (!m_started) {
-        Restart();
-        BeginSound(sound);
+    if (!m_pcBuffer) {
+        InitPlay();
+        InitQueue(reinterpret_cast<CCodaSource*>(sound));
     }
     ApplySound(sound, now);
-    if (m_startTime > now)
+    if (m_rtBufferPlay > now)
         return 1;
     return QueueNextBuffer(&sound->m_queue, now, true) ? 0 : 2;
 }

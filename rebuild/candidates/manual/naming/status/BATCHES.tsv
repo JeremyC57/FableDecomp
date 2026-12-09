@@ -5834,7 +5834,6 @@ T3	emit ??_ECCreatureAction_RiseUp@@UAEPAXI@Z	(none)	1	1		0074ddd0
 T3	emit ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z	(none)	1	1		0074ddf0
 T3	emit ??_GCCreatureAction_UndeadIdleUnderground@@UAEPAXI@Z	(none)	1	1		0074de30
 T3	emit ??_GCAIScratchpadDef@@UAEPAXI@Z	(none)	1	1		007acaa0
-T3	emit ?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	(none)	1	1		007e7370
 T3	emit ??_GCCreatureAction_PickupGameObject@@UAEPAXI@Z	(none)	1	1		007eb0e0
 T3	emit ??_ECCreatureAction_AddRealObjectToInventory@@UAEPAXI@Z	(none)	1	1		007eb360
 T3	emit ??_GCCreatureAction_PlayerInteractionViewQuests@@UAEPAXI@Z	(none)	1	1		007eb540
@@ -7096,9 +7095,6 @@ T3	RTTI names ??_ECSBIAgents@@UAEPAXI@Z	CSB	1	1	engine/CSB.h	00a211e0
 T3	RTTI names ??_ECSBAgents@@UAEPAXI@Z	CSB	1	1	engine/CSB.h	00a88920
 T3	emit ?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z	CSBGoalImpl	1	1		00a87580
 T3	emit ??_GCSBCCorridor@@UAEPAXI@Z	CSB_Derived_00a22330	1	1		00a22330
-T3	RTTI names ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z	CScriptGameResourceObjectMovieBase	1	1	engine/CScriptGameResourceObjectMovieBase.h	006e7bd0
-T3	emit ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4EText	CScriptGameResourceObjectScriptedThingBase	1	1	engine/CScriptGameResourceObjectScriptedThingBase.h	007e7380
-T3	RTTI names ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	CScriptGameResourceObjectScriptedThingBaseRetail	1	1		007e7520
 T3	emit ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	CScriptThing	1	1	engine/CScriptThing.h	004ab0c0
 T3	emit ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	CScriptThing	1	1	engine/CScriptThing.h	004abe60
 T3	RTTI names ??_ECShaderBase@@MAEPAXI@Z	CShaderBase	1	2	engine/CShaderBase.h	00987d10
@@ -7193,11 +7189,6 @@ T3	emit ?TransferBinaryOut@CAnimComponentCombatRecoil@@UBEXAAVCDataOutputStream@
 T3	emit ?TransferBinaryOut@CAnimComponentSetCreatureMode@@UBEXAAVCDataOutputStream@@@Z	S	1	1		005db440
 T3	emit ?TransferBinaryOut@CAnimComponentFollowingOnAnim@@UBEXAAVCDataOutputStream@@@Z	S	1	1		005db520
 T3	emit ?TransferBinaryOut@CAnimComponentFollowingOnAnimFilter@@UBEXAAVCDataOutputStream	S	1	1		005db590
-T3	emit ?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXAB	S	1	1		007e72e0
-T3	emit ?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing	S	1	1		007e73a0
-T3	emit ?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	S	1	1		007e73b0
-T3	emit ?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase	S	1	1		007e7470
-T3	emit ?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	S	1	1		007e7480
 T3	emit ?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z	S	1	1		009e41c0
 T3	emit ??_GCCreatureAction_JackScream@@UAEPAXI@Z	SPairCMember_0062e900CountedPointer_00977440	1	1		00977440
 T3	emit ??_GCCreatureAction_SitDown@@UAEPAXI@Z	SPairCPhysicsMeshInfoCountedPointer_008ac330	1	1		008ac330

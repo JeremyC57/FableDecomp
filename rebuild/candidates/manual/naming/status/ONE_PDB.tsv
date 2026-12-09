@@ -2803,7 +2803,7 @@ address	set	witnessed_by_other_row	symbol
 007e6bd0	fablewin	n	??1?$CDefPointer@$$CBVCOracleMinigameDef@@@@QAE@XZ
 007e7000	fablewin	n	?HasFrameUpdate@CTCOracleMinigame@@UBE_NXZ
 007e70e0	fablewin	y	?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
-007e72c0	fablewin	n	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+007e72c0	fablewin	y	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
 007e7ea0	fablewin	n	?HasFrameUpdate@CTCFireheartMinigame@@UBE_NXZ
 007e8310	fablewin	n	??0CMessageOnSetThingOwner@NTCMessages@@QAE@PAVCThing@@@Z
 007eb0c0	fablewin	n	?IsToHaveEmptyHands@CCreatureAction_PickupGameObject@@UBE_NXZ

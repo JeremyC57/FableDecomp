@@ -1,5 +1,5 @@
 // CAudioSource::Initialise(CAudioSound* sound) -- the OpenAL source set-up: run the voice base's Initialise, then clear the AL error state and, with the global context suspended (restored only if it was running), generate this source's AL name; returns the context's translated AL error
-// Leaf: ?Initialise@CAudioSource@@
+// Leaf: ?Initialise@CAudioSource@@UAEJPAVCAudioObject@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C72930, 259 bytes, thiscall, `ret 4`. Slot 1 of the three OpenAL source vtables
 //   0x012B8CC8 / 0x012B8D48 / 0x012BEE40 (xrefs 0x012B8CCC, 0x012B8D4C, 0x012BEE44; slot 8 is the landed CAudioSource::Update
 //   0x00C72FE0), which override slot 1 0x00C596E0 of the voice base vtable 0x012B5C10.
@@ -11,6 +11,11 @@
 // Shape: the context's inline GetError (result dropped), Suspend and Process (the landed out-of-line copies 0x00C4D790 /
 //   0x00C4D7D0: alc entry points come only from the DLL export table) and a GenSources wrapper in the al pattern
 //   (alGetProcAddress when UseALGetProcAddress is set); the previous Suspended flag lives in bl across the calls.
+// NFB24 run createp (binder port, SalSw wave): the base slot-1 call 0x00C596E0 now spells ?Create@CSalBaseVoice@@UAEHPBVCCodaSource@@@Z
+//   (respelt in the same run; engine/CSalBaseVoice.h replaces the row-local CVtable_012B5C10 base). Self and the OpenAL context model
+//   are unchanged (this row's own respell to the OpenAL voice class is separate naming debt).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#include "engine/CSalBaseVoice.h"
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
 
 typedef void* (__cdecl* PFN_alcOpenDevice)(const char* deviceName);
@@ -121,20 +126,14 @@ extern CAudioContext g_AudioContext;                     // 0x0143BDB0
 
 class CAudioObject;                                      // the sound a source plays (landed CAudioSource rows)
 
-struct CVtable_012B5C10 {                                // the libpk voice base, vtable 0x012B5C10 (no RTTI)
-    virtual ~CVtable_012B5C10();                         // slot 0
-    virtual long Initialise(CAudioObject* sound);         // slot 1 (0x00C596E0)
-    unsigned char _body04[0x54];                         // +0x04 .. +0x58 (base state, not touched here)
-};
-
-struct CAudioSource : CVtable_012B5C10 {                 // the OpenAL source (vtables 0x012B8CC8 / 0x012B8D48 / 0x012BEE40)
+struct CAudioSource : CSalBaseVoice {                    // the OpenAL source (vtables 0x012B8CC8 / 0x012B8D48 / 0x012BEE40); base 0x58 bytes
     unsigned long  SourceId;                             // +0x58 the AL source name
-    virtual long Initialise(CAudioObject* sound);         // slot 1 (0x00C72930)
+    virtual long Initialise(CAudioObject* sound);         // slot 1 (0x00C72930), the landed stand-in spelling of this row
 };
 
 long CAudioSource::Initialise(CAudioObject* sound)
 {
-    long result = CVtable_012B5C10::Initialise(sound);
+    long result = CSalBaseVoice::Create(reinterpret_cast<const CCodaSource*>(sound));
     if (result < 0)
         return result;
     g_AudioContext.GetError();

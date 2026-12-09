@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c59bc0   MATCH            PASS   BeginSound
+00c5b250   RELOCATION_MATCH PASS   PlayQueue
+00c72fe0   LEAF_MISMATCH(?Update@CAudioSource@@UAEJPAVCAudioObject@@_J@Z) PASS   Update
+
+WINS: 2
+  00c59bc0 MATCH CAudioSource::?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z
+  00c5b250 RELOCATION_MATCH CSalSwBaseVoice::?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z
+EXIT 0

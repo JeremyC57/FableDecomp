@@ -1,0 +1,8 @@
+# leaf ?InitQueue@CSalBaseVoice@@IAEXPAVCCodaSource@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetPlayTime@CCodaBufferQueue@@QBE_JXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSize@CCodaBufferQueue@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsCreated@CCodaBufferQueue@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsLooping@CCodaSource@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Queue@CCodaSource@@QAEAAVCCodaBufferQueue@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSourcePlayCursor@CCodaSource@@QBEIXZ
+EQ	EQ	00c35d10	b,c	pickany	19	19	n	n	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ
