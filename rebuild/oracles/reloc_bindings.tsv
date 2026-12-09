@@ -1821,7 +1821,6 @@ _GetActionRegistrar	006f90b0	00692380
 ?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z	00698840	006988b0
 ?PreparePendingMode@CGameCameraManager@@QAEXUCCameraDefPointer@@@Z	00698840	00698c30
 ?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z	00697e20	00698e40
-?Find@CCameraRegisteredMap@@QAE?AUCCameraRegisteredIterator@@ABW4EMode@NCameraModes@@@Z	0069cf90	00698f50
 ??0ScopedGuard@@QAE@PBDH@Z	0099ebf0	00699090
 ??1ScopedGuard@@QAE@XZ	0099eae0	00699090
 ?get@Sub100@@QAEPAUInner@@PAUScopedGuard@@@Z	00a01b50	00699090
@@ -7034,8 +7033,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?GetPathNameFromFileName@CUserProfileManager@@QBE?AVCWideString@@ABV2@_N@Z	00408120	0049d4e0
 ?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230	0049d4e0
 ?DeactivateQuest@CQuestManager@@AAEXV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@K@Z	004b3a20	004b4450
-?find@?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE?AUiterator@12@ABW4EEvent@NUISystem@@@Z	0052df20	0052da20
-?insert@?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE?AU?$pair@Uiterator@?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@_N@2@ABW4EEvent@NUISystem@@@Z	0052e230	0052da20
 ?RemoveObserverRecursive@CComponent@NUISystem@@IAEXXZ	005303f0	00530720
 ?MovieTexture@CMovie@NUISystem@@2PAVCTexture@@A	013b8ac0	00547b90
 ?PEngine@CMovie@NUISystem@@2PAVCIEngine@@A	013b8ab8	00547b90
@@ -7124,7 +7121,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?GetFontNameAndScale@CIMEFont@NUISystem@@ABEXAAVCCharString@@AAM@Z	00404970	00405020
 ?OnHeroBoast@CTCBoastingPodium@@QAEXJAAVCThingCreatureBase@@@Z	00813c50	00782390
 ??A?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABK@Z	009913d0	0098f0f0
-?find@CRegionMap@@QAE?AUCRegionIterator@@ABJ@Z	00615870	005fb8f0
 ??$DestroyAux@U?$vector@UAttackParticleAndEndPoints@@@@@@YIXPAU?$vector@UAttackParticleAndEndPoints@@@@0ABUFalseType@@@Z	0076bdd0	007674a0
 ??$DestroyAux@U?$vector@UParticleAndEndPoints@@@@@@YIXPAU?$vector@UParticleAndEndPoints@@@@0ABUFalseType@@@Z	0076bd70	007674a0
 ??4?$vector@UAttackParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z	0076b320	007674a0
@@ -25982,8 +25978,6 @@ __imp__ConvertThreadToFiber@4	0143fd68	009a6610
 ?g_ScriptedHookThings@@3UCThingList@@A	013baef8	007e92d0
 ?OnTrophyUseAction@CTCTrophy@@QAEXAAVCThingCreatureBase@@@Z	006ddd30	007edee0
 ??$GetSubDef@VCIdleSchedulerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCIdleSchedulerDef@@@@@Z	00801670	00801a50
-??ACWeightMap@@QAEAAJABJ@Z	00802190	00801a50
-?find@CWeightMap@@QBE?AUCWeightMapIterator@@ABJ@Z	008014f0	00801a50
 ??0CHitParameters@@QAE@ABV0@@Z	00812170	00811760
 ?GetPWeapon@CTCWeaponHolder_77@@QAEPAVCThing@@XZ	007beff0	00811760
 ?Reset@?$CCountedPointer@VCHitParameters@@@@QAEXPAVCHitParameters@@@Z	00812280	00811760
@@ -42204,3 +42198,7 @@ _$E2	0122ae40	01224be0
 _$E5	0122ae50	01224c00
 ??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCCharString@@@std@@@2@@1@ABJ@Z	004d0980	004ce4e0
 ??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Const_traits@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@1@ABJ@Z	006c7830	006c58f0
+??$find@W4EMode@NCameraModes@@@?$_Rb_tree@W4EMode@NCameraModes@@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@U?$less@W4EMode@NCameraModes@@@4@V?$allocator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@2@@1@ABW4EMode@NCameraModes@@@Z	0069cf90	00698f50
+??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@1@ABJ@Z	00615870	005fb8f0
+??$find@W4EEvent@NUISystem@@@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QBE?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@1@ABW4EEvent@NUISystem@@@Z	0052df20	0052da20
+?insert_unique@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Nonconst_traits@W4EEvent@NUISystem@@@std@@@std@@_N@2@ABW4EEvent@NUISystem@@@Z	0052e230	0052da20

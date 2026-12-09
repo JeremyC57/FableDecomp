@@ -1,0 +1,30 @@
+addr       parity           behav  name
+00698f50   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00698f50   HEADER_POLICY    -      PushSpecialCameraMode
+00801a50   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CTCIdleScheduler (engine/CTCIdleScheduler.h)
+00801a50   HEADER_POLICY    -      ChooseNewIdle
+005fb8f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005fb8f0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005fb8f0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005fb8f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fb8f0   HEADER_POLICY    -      SetPanMode
+0052da20   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0052da20   HEADER_POLICY    -      ObserveEvent
+
+WINS: 0
+EXIT 0

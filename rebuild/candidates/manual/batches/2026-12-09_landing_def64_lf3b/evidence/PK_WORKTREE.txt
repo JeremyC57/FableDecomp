@@ -1,0 +1,41 @@
+relsym: 4 objects, 5 problems, 0 vftables unbound at the retail address
+00698f50 new:       9 NOADDR  head:       8 NOADDR 
+  GAINED 00698f50 ??C?$CCountedPointer@VCBaseInit@NCameraModes@@@@QBEPAVCBaseInit@NCameraModes@@XZ
+  GAINED 00698f50 ??C?$_Rb_tree_iterator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@2@@std@@QBEPAU?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@1@XZ
+  GAINED 00698f50 ??D?$_Rb_tree_iterator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@2@@std@@QBEAAU?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@1@XZ
+  GAINED 00698f50 ?find@?$map@W4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@U?$less@W4EMode@NCameraModes@@@std@@V?$allocator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@2@@2@ABW4EMode@NCameraModes@@@Z
+00801a50 new:       1 EQ       2 NEQ      21 NOADDR  head:       2 NEQ      15 NOADDR 
+  GAINED 00801a50 ??0?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+  GAINED 00801a50 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  GAINED 00801a50 ??C?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QBEPBU?$pair@$$CBW4EIdleStateGroup@@J@1@XZ
+  GAINED 00801a50 ??D?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QBEABU?$pair@$$CBW4EIdleStateGroup@@J@1@XZ
+  GAINED 00801a50 ?Contains@@YA_NABV?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@ABW4EIdleStateGroup@@@Z
+  GAINED 00801a50 ?end@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@2@XZ
+  GAINED 00801a50 ?end@?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@2@XZ
+  GAINED 00801a50 ?find@?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@2@ABW4EIdleStateGroup@@@Z
+005fb8f0 new:       2 EQ      19 NOADDR  head:       1 NEQ       9 NOADDR 
+  GAINED 005fb8f0 ??$_M_find@J@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@1@ABJ@Z
+  GAINED 005fb8f0 ??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@1@ABJ@Z
+  GAINED 005fb8f0 ??0?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@1@@Z
+  GAINED 005fb8f0 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  GAINED 005fb8f0 ??C?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QBEPAU?$pair@$$CBJVCRegion@@@1@XZ
+  GAINED 005fb8f0 ??D?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QBEAAU?$pair@$$CBJVCRegion@@@1@XZ
+  GAINED 005fb8f0 ??R?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@std@@QBEABJABU?$pair@$$CBJVCRegion@@@1@@Z
+  GAINED 005fb8f0 ??R?$less@J@std@@QBE_NABJ0@Z
+  GAINED 005fb8f0 ?_M_root@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@XZ
+  GAINED 005fb8f0 ?_S_key@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@KIABJPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@@Z
+  GAINED 005fb8f0 ?_S_left@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@PAU32@@Z
+  GAINED 005fb8f0 ?_S_right@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@PAU32@@Z
+  GAINED 005fb8f0 ?_S_value@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@KIAAU?$pair@$$CBJVCRegion@@@2@PAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@@Z
+  GAINED 005fb8f0 ?end@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@2@XZ
+  GAINED 005fb8f0 ?end@?$map@JVCRegion@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@2@XZ
+  GAINED 005fb8f0 ?find@?$map@JVCRegion@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@2@ABJ@Z
+0052da20 new:       1 EQ       7 NOADDR  head:       4 NOADDR 
+  GAINED 0052da20 ??$find@W4EEvent@NUISystem@@@?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QBE?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@1@ABW4EEvent@NUISystem@@@Z
+  GAINED 0052da20 ??0?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@QAE@ABU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Nonconst_traits@W4EEvent@NUISystem@@@std@@@1@@Z
+  GAINED 0052da20 ??0?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@QAE@PAU?$_Rb_tree_node@W4EEvent@NUISystem@@@1@@Z
+  GAINED 0052da20 ??0?$pair@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@1@AB_N@Z
+  GAINED 0052da20 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  GAINED 0052da20 ?end@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QBE?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@2@XZ
+  GAINED 0052da20 ?end@?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QBE?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@2@XZ
+  GAINED 0052da20 ?insert@?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@_N@2@ABW4EEvent@NUISystem@@@Z

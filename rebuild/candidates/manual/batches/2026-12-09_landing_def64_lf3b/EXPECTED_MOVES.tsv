@@ -1,0 +1,6 @@
+address	from	to	why
+0052df20	split_unknown	agree_std	its one binder line (0x0052DA20, the non-template set find) is replaced by the member-template self spelling
+0052e230	split_unknown	agree_std	its one binder line (0x0052DA20, set::insert with a nested iterator) is replaced by the STLport tree insert_unique spelling
+00615870	split_unknown	agree_std	its one binder line (0x005FB8F0, made-up CRegionMap::find) is replaced by the member-template self spelling
+008014f0	split_unknown	agree_std	its last made-up binder line (0x00801A50, CWeightMap::find) is deleted; the template pair is bound (witness 0x00801920)
+00802190	split_fixable	agree_pdb	its made-up binder line (0x00801A50, CWeightMap::operator[]) is deleted; the map::operator[] pair is bound (witness 0x00801920)

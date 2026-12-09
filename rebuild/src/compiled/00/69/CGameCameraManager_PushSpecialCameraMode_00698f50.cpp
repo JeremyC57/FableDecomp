@@ -5,10 +5,11 @@
 //   0x0069C2F0 binds ?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z (Ego_r + FableWin; was the stand-in
 //   ?Reset@CCameraModePointer@@QAEXPAUCCameraMode@@@Z), and 0x0084D270 binds ?AllocMain@CBaseInit@NCameraModes@@QBEPAVCBase@2@AAVCGameCameraManager@@
 //   ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z (Ego_r + FableWin; was the stand-in ?AllocMain@CCameraBaseInit@@..). CCameraDefPointer is a row-local
-//   CDefPointer<const CCameraModeDef> with the same inline members. The registered-mode map lookup 0x0069CF90 keeps HEAD's model.
+//   CDefPointer<const CCameraModeDef> with the same inline members. The registered-mode map is std::map<NCameraModes::EMode, CCountedPointer<NCameraModes::CBaseInit> > on stlport/fable_map.h (nfb21, DEF64): its find binds the member-template self of 0x0069CF90.
 //   The sound helper 0x00698A30 is the anonymous-namespace ?PlayCameraSoundThroughObservedThing@?A0x..@@YIXPBVCThing@@ABVCCameraManagerDef@@
 //   ABVCCharString@@@Z (Ego_r 0x006BF770 / FableWin 0x021F4E20, as the landed 0x00698B50; was the global stand-in spelling).
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL   // nfb21 (DEF64): the STLport member-template find, declaration only (0x0069CF90 self, longfind1)
 #define CGameCameraManager CGameCameraManagerDonor
 #define CCameraManagerDef CCameraManagerDefDonor
 #define CCameraModeDef CCameraModeDefDonor
@@ -46,20 +47,14 @@ struct CCameraDefArray {CCameraDefPointer* Begin;CCameraDefPointer* End;CCameraD
 namespace { void __fastcall PlayCameraSoundThroughObservedThing(const CThing*,const CCameraManagerDef&,const CCharString&); } //698A30 (anonymous namespace, Ego_r + FableWin)
 class CGameCameraManager;
 namespace NCameraModes {class CBaseInit { public:CBase* AllocMain(CGameCameraManager&,const CDefPointer<const CCameraModeDef>&)const;};} //84D270
-struct CCameraInitPointer {NCameraModes::CBaseInit* Data;CCameraModeOwner* Info;NCameraModes::CBaseInit* operator->()const{return Data;}};
-struct CCameraRegisteredValue {int Key;CCameraInitPointer Second;};
-struct CCameraRegisteredEntry {unsigned Color;CCameraRegisteredEntry* Parent;CCameraRegisteredEntry* Left;CCameraRegisteredEntry* Right;CCameraRegisteredValue Value;};
-// Actual STL tree iterator copy constructor: fablewin02206D80; destructor021F65B0.
-// Native one-pointer projection excludes donor iterator debugging machinery.
-struct CCameraRegisteredIterator {CCameraRegisteredEntry* Node;explicit CCameraRegisteredIterator(CCameraRegisteredEntry* p):Node(p){}CCameraRegisteredIterator(const CCameraRegisteredIterator& x):Node(x.Node){}~CCameraRegisteredIterator(){}CCameraRegisteredValue* operator->()const{return &Node->Value;}};
 namespace NCameraModes {enum EMode {}; } //real map key enum; mode definition stores long
-struct CCameraRegisteredMap {unsigned char State[12];CCameraRegisteredIterator Find(const NCameraModes::EMode&);}; //69CF90
+#include "stlport/fable_map.h"
 class CGameCameraManager { public:
  CGameCameraManager(const CWorld&); //actual PDB13517
  unsigned char Prefix[0x74];CWorld* World;unsigned char CamTools[0x20];CCountedPointer<NCameraModes::CBase> CurrentMode,PendingMode;
  unsigned char BeforeScripts[0x2c];CCameraScriptPointer CurrentScript,PendingScript;unsigned char BeforeObserved[0x1c];CCameraObservedPointer Observed;
  CCameraDefArray CameraList;CCameraDefPointer* CameraIndex;CCameraDefPointer* InitialIndex;CCameraDefArray SpecialList;CCameraDefPointer* SpecialIndex;
- bool UsingCameraManually,BlockModeChange;unsigned char Pad[2];void* ManagerSet;CCameraManagerDef* PDef;CCameraRegisteredMap RegisteredModes;
+ bool UsingCameraManually,BlockModeChange;unsigned char Pad[2];void* ManagerSet;CCameraManagerDef* PDef;std::map<NCameraModes::EMode, CCountedPointer<NCameraModes::CBaseInit> > RegisteredModes;
  void PreparePendingMode(CCameraDefPointer); //698840
  void SetCameraMode(CCountedPointer<NCameraModes::CBase>); //697E20
  void PushSpecialCameraMode();
@@ -67,7 +62,6 @@ class CGameCameraManager { public:
 #ifdef _MSC_VER
 typedef char NativeObserved100[offsetof(CGameCameraManager,Observed)==0x100?1:-1];
 typedef char NativeRegistered138[offsetof(CGameCameraManager,RegisteredModes)==0x138?1:-1];
-typedef char NativeEntryData14[offsetof(CCameraRegisteredEntry,Value)+offsetof(CCameraRegisteredValue,Second)==0x14?1:-1];
 typedef char NativeDef134[offsetof(CGameCameraManager,PDef)==0x134?1:-1];
 #endif
 void CGameCameraManager::PushSpecialCameraMode(){
@@ -76,7 +70,7 @@ void CGameCameraManager::PushSpecialCameraMode(){
  {CCharString sound("PUSH_SPECIALITY_CAMERA_MODE",-1);const CCameraManagerDef& def=*PDef;PlayCameraSoundThroughObservedThing(((CThing const*)((CBaseIntelligentPointer*)&Observed)->GetPItem()),def,sound);}
  CCameraDefPointer mode=*SpecialIndex++;
  if(SpecialIndex==SpecialList.End)SpecialIndex=SpecialList.Begin;
- CCameraRegisteredIterator entry=RegisteredModes.Find(static_cast<NCameraModes::EMode>(mode.Object->CameraMode));
- PendingMode.Reset(entry->Second->AllocMain(*this,mode));
+ std::map<NCameraModes::EMode, CCountedPointer<NCameraModes::CBaseInit> >::iterator entry=RegisteredModes.find(static_cast<NCameraModes::EMode>(mode.Object->CameraMode));
+ PendingMode.Reset(entry->second->AllocMain(*this,mode));
  }
 }

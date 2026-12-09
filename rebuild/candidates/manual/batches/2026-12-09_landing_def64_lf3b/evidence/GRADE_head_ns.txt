@@ -1,0 +1,36 @@
+addr       parity           behav  name
+00698f50   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00698f50   WARN RELOC_NAME: ?Find@CCameraRegisteredMap@@QAE?AUCCameraRegisteredIterator@@ABW4EMode@NCameraModes@@@Z -> 0069cf90 labelled 'std::_Rb_tree<NCameraModes::EMode, std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit>>, std::_Select1st<std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit>> >, std::less<NCameraModes::EMode>, std::allocator<std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit>> > >::find<NCameraModes::EMode>'
+00698f50   RELOCATION_MATCH PASS   PushSpecialCameraMode
+00801a50   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CTCIdleScheduler (engine/CTCIdleScheduler.h)
+00801a50   RELOCATION_MATCH PASS   ChooseNewIdle
+005fb8f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005fb8f0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005fb8f0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005fb8f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fb8f0   RELOCATION_MATCH PASS   SetPanMode
+0052da20   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0052da20   WARN RELOC_NAME: ?find@?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE?AUiterator@12@ABW4EEvent@NUISystem@@@Z -> 0052df20 labelled 'std::_Rb_tree<NUISystem::EEvent, NUISystem::EEvent, std::_Identity<NUISystem::EEvent>, std::less<NUISystem::EEvent>, std::allocator<NUISystem::EEvent> >::find<NUISystem::EEvent>'
+0052da20   RELOCATION_MATCH PASS   ObserveEvent
+
+WINS: 4
+  00698f50 RELOCATION_MATCH CGameCameraManager::?PushSpecialCameraMode@CGameCameraManager@@QAEXXZ
+  00801a50 RELOCATION_MATCH CTCIdleScheduler::ChooseNewIdle
+  005fb8f0 RELOCATION_MATCH CTCInventoryMap::SetPanMode
+  0052da20 RELOCATION_MATCH NUISystem::CObserver::?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z
+EXIT 0

@@ -1,0 +1,22 @@
+# leaf ?SetPanMode@CTCInventoryMap@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetGameTextBank@@YAPAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??DC2DVector@@QBE?AV0@M@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??GC2DVector@@QBE?AV0@ABV0@@Z
+EQ	EQ	0041c830	b	pickany	22	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QBEAAU?$pair@$$CBJVCRegion@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_root@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?_S_left@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?_S_right@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$less@J@std@@QBE_NABJ0@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?_S_value@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@KIAAU?$pair@$$CBJVCRegion@@@2@PAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??R?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@std@@QBEABJABU?$pair@$$CBJVCRegion@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QBEPAU?$pair@$$CBJVCRegion@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?_S_key@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@KIABJPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@JVCRegion@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??$_M_find@J@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBJVCRegion@@@std@@@1@ABJ@Z
+EQ	EQ	00615870	a,b,c	pickany	71	71	y	y	??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@1@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?find@?$map@JVCRegion@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@2@ABJ@Z

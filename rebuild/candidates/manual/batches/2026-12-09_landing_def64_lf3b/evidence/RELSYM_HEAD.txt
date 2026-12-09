@@ -1,0 +1,4 @@
+00801a50 UNDEF not in PDB sets / bindings: ?LookUpDef@@YAPAVCDefClassBase@@J@Z
+00801a50 UNDEF not in PDB sets / bindings: ?LookUpSubDef@@YAPAVCDefClassBase@@PBV1@@Z
+005fb8f0 UNDEF not in PDB sets / bindings: ?FindRegionNode@@YAPAUSRegionNode@@J@Z
+relsym: 4 objects, 3 problems, 0 vftables unbound at the retail address

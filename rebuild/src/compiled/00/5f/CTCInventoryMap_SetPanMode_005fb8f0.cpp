@@ -52,31 +52,8 @@ class C2DVector { public:
 class CRegion { public:
     const C2DVector GetWorldMapOffset() const;          // 0x006BBF40 ?GetWorldMapOffset@CRegion@@QBE?BVC2DVector@@XZ
 };
-struct SRegionNode {                                    // STLport _Rb_tree_node<pair<const long, CRegion> >
-    long _M_color; SRegionNode* _M_parent; SRegionNode* _M_left; SRegionNode* _M_right;
-    long first;                                         // +0x10
-    CRegion second;                                     // +0x14
-};
-struct CRegionIterator {
-    SRegionNode* _M_node;
-    CRegionIterator() {}
-    CRegionIterator(SRegionNode* node) : _M_node(node) {}
-    bool operator!=(const CRegionIterator& other) const { return _M_node != other._M_node; }
-    SRegionNode* operator->() const { return _M_node; }
-};
-struct CRegionMap {                                     // STLport map<long, CRegion> (header node pointer first)
-    SRegionNode* _M_header;
-    unsigned char _pad04[8];
-    CRegionIterator end() { return CRegionIterator(_M_header); }
-    CRegionIterator find(const long& key);              // 0x00615870
-};
-SRegionNode* FindRegionNode(long key);
-#pragma auto_inline(off)
-__declspec(noinline) CRegionIterator CRegionMap::find(const long& key)
-{
-    return CRegionIterator(FindRegionNode(key));
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_NOINLINE   // nfb21 (DEF64): the STLport member-template find, body visible, out of line (0x00615870 self, longfind1)
+#include "stlport/fable_map.h"
 namespace NUISystem {
 class CComponent { public:
     virtual void v00(); virtual void v01(); virtual void v02();
@@ -119,7 +96,7 @@ class CTCInventoryMap { public:
     NUISystem::CComponent* pmap_real;                   // +0x188 (CZoomingComponent*)
     unsigned char _pad18c[0x214 - 0x18c];
     NUISystem::CComponent* MapList;                     // +0x214 (CList*)
-    CRegionMap     MapRegions;                          // +0x218
+    std::map<long, CRegion> MapRegions;                          // +0x218
     unsigned char _pad224[0x248 - 0x224];
     bool           PanMode;                             // +0x248
     void SetPanMode(bool panMode);
@@ -132,7 +109,7 @@ void CTCInventoryMap::SetPanMode(bool panMode)
         if (!panMode) {
             NUISystem::CComponent* text = MapList->FindChild("UI_UNSELECT_TEXT");
             text->SetText(GetGameTextBank()->GetTextBySymbol("TEXT_GUI_MENU_MAP_SCROLL"), true, true);
-            CRegionIterator it = MapRegions.find(MapList->GetSelectedValue());
+            std::map<long, CRegion>::iterator it = MapRegions.find(MapList->GetSelectedValue());
             if (it != MapRegions.end()) {
                 C2DVector zoom = pmap_real->GetZoom();
                 C2DVector centre = pmap_real->GetCentre();

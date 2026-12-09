@@ -1,0 +1,4 @@
+00698f50	?PushSpecialCameraMode@CGameCameraManager@@QAEXXZ
+00801a50	?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ
+005fb8f0	?SetPanMode@CTCInventoryMap@@QAEX_N@Z
+0052da20	?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z

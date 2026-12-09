@@ -1,0 +1,5 @@
+00698f50 OK
+00801a50 OK
+005fb8f0 OK
+0052da20 OK
+passchk: 0 bad

@@ -42,30 +42,13 @@ template <class T> class CDefPointer { public:
     }
 };
 
-struct SWeightNode {                                 // _Rb_tree_node<pair<const EIdleStateGroup, long> >
-    long color;
-    SWeightNode* parent;
-    SWeightNode* left;
-    SWeightNode* right;
-    long first;                                      // +0x10
-    long second;                                     // +0x14
-};
-struct CWeightMapIterator {
-    SWeightNode* _M_node;
-    CWeightMapIterator(SWeightNode* node) : _M_node(node) { }
-};
-struct CWeightMap {                                  // map<EIdleStateGroup, long> (retail 12 bytes)
-    SWeightNode* _M_header;
-    unsigned long _M_node_count;
-    unsigned long _M_compare;
-    CWeightMapIterator find(const long& key) const;  // 0x008014F0 (the const overload: the def is const)
-    long& operator[](const long& key);               // 0x00802190
-};
-
-static inline bool Contains(const CWeightMap& map, const long& key)
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // nfb21 (DEF64): the STLport const member-template find (0x008014F0 self, longfind1)
+#include "stlport/fable_map.h"
+enum EIdleStateGroup { IDLE_STATE_GROUP_NONE };
+static inline bool Contains(const std::map<EIdleStateGroup, long>& map, const EIdleStateGroup& key)
 {
-    CWeightMapIterator it = map.find(key);
-    return it._M_node != map._M_header;
+    std::map<EIdleStateGroup, long>::const_iterator it = map.find(key);
+    return it != map.end();
 }
 
 struct SIdleNode {                                   // _Rb_tree_node<pair<const EIdleStateGroup, CAIStateGroupBase*> >
@@ -73,7 +56,7 @@ struct SIdleNode {                                   // _Rb_tree_node<pair<const
     SIdleNode* parent;
     SIdleNode* left;
     SIdleNode* right;
-    long first;                                      // +0x10
+    EIdleStateGroup first;                           // +0x10
     CAIStateGroupBase* second;                       // +0x14
 };
 struct CIdleMapIterator {
@@ -113,7 +96,7 @@ class CDefClassBase : public CDefPointeeBase { public:
 };
 class CIdleSchedulerDef : public CDefClassBase { public:
     unsigned char _pad08[0x3c - 0x08];
-    CWeightMap Period;                               // +0x3c (Ego_r.pdb CIdleSchedulerDef::Period, map<EIdleStateGroup,long>; NF28: was IdleWeights)
+    std::map<EIdleStateGroup, long> Period;                               // +0x3c (Ego_r.pdb CIdleSchedulerDef::Period, map<EIdleStateGroup,long>; NF28: was IdleWeights)
 };
 class CThingBaseDef : public CDefClassBase { public: };
 class CDefinitionManager { public:
@@ -143,8 +126,8 @@ class CTCIdleScheduler : public CTCBase { public:
     bool          IsInGlobalUpdateTCs;               // +0x09
     unsigned char _pad_0x0a[0x2];
     CIdleMap      IdleStates;                        // +0x0C
-    CWeightMap    IdleStatesWeight;                  // +0x18
-    long          Preferred;                         // +0x24 EIdleStateGroup
+    std::map<EIdleStateGroup, long> IdleStatesWeight;   // +0x18
+    EIdleStateGroup Preferred;                       // +0x24
     long          FrameLastChecked;                  // +0x28
 
     void ChooseNewIdle();
@@ -179,17 +162,17 @@ void CTCIdleScheduler::ChooseNewIdle()
         CThing* thing = ParentThing;
         GetDefinitionManager().GetDef(thing->GetDefGlobalIndex(), &thingDef);
         if (thingDef->GetSubDef(&idleDef)) {
-            const CWeightMap& weights = idleDef->Period;
+            const std::map<EIdleStateGroup, long>& weights = idleDef->Period;
             if (Contains(weights, Preferred)) {
                 long& total = IdleStatesWeight[Preferred];
-                CWeightMapIterator found = weights.find(Preferred);
-                total += found._M_node->second;
+                std::map<EIdleStateGroup, long>::const_iterator found = weights.find(Preferred);
+                total += found->second;
             }
         }
     }
-    Preferred = 1;
+    Preferred = (EIdleStateGroup)1;
     long bestWeight = 0;
-    long best = 0;
+    EIdleStateGroup best = (EIdleStateGroup)0;
     for (CIdleMapIterator it = IdleStates.begin(); it != IdleStates.end(); ++it) {
         if (best == 0 || IdleStatesWeight[it->first] < bestWeight) {
             if (it->second->CanRun()) {

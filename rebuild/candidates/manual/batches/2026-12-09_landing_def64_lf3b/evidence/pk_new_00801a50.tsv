@@ -1,0 +1,25 @@
+# leaf ?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ  source_a=yes  
+EQ	EQ	0041c830	b	pickany	22	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIdleMapIterator@@QAE@PAUSIdleNode@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Increment@CIdleMapIterator@@SAPAUSIdleNode@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??ECIdleMapIterator@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CIdleMapIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIdleMapIterator@@QBEPAUSIdleNode@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CIdleMap@@QAE?AUCIdleMapIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CIdleMap@@QAE?AUCIdleMapIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetDefGlobalIndex@CThing@@QBEKXZ
+NEQ	NEQ	0042af3c	a,b,c	strong	31	98	y	y	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+NEQ	NEQ	00801670	a,b	strong	27	182	y	y	??$GetSubDef@VCIdleSchedulerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCIdleSchedulerDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?find@?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@2@ABW4EIdleStateGroup@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCIdleSchedulerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCIdleSchedulerDef@@@@QBEPBVCIdleSchedulerDef@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCIdleSchedulerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QBEABU?$pair@$$CBW4EIdleStateGroup@@J@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QBEPBU?$pair@$$CBW4EIdleStateGroup@@J@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	static	28	-	n	n	?Contains@@YA_NABV?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@ABW4EIdleStateGroup@@@Z

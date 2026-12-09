@@ -29772,3 +29772,4 @@ address	symbol	status	leaf_given
 008ea9b0	?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ
 006c58f0	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	RELOCATION_MATCH	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
 00802890	?GetTargetingRange@@YIMABVCTargetingDef@@W4ETargetingType@@@Z	RELOCATION_MATCH	?GetTargetingRange@@YI
+0052da20	?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z

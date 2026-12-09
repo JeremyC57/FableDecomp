@@ -6501,7 +6501,7 @@ target	status	tier	fix	klass	n_spellings	pdb_spelling	self_leaf	landed	catalog	s
 0143bc7c	split_unknown	T3			2			n			?g_bUseSimd@@3_NA (00c74360) || ?g_cpuHasSSE@@3_NA (00c6b3a0)	
 0143bc7d	split_unknown	T3			2			n			?g_cpuHasSSE2@@3_NA (00c6b3a0) || ?m_bHasSSE2@CSalCpuInfo@@0_NA (00c3f9d0)	
 0143bdb0	split_unknown	T3			2			n			?g_AudioContext@@3UCAudioContext@@A (00c72af0) || ?g_OpenAL@@3VCSalOpenAL@@A (00c71870)	
-0143bf68	split_unknown	T3			2			n			?g_mixRing@@3VCAudioRingBuffer@@A (00c5af50) || ?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A (01224c00)	
+0143bf68	split_unknown	T3			2			n			?g_mixRing@@3VCAudioRingBuffer@@A (00c5a2a0) || ?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A (01224c00)	
 0143bf88	split_unknown	T3			2			n			?g_monoRing@@3VCAudioRingBuffer@@A (00c5a5b0) || ?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A (01224be0)	
 0143ccdc	split_unknown	T3			4			n			?Backend_0143ccdc@@3PAUBackend@@A (00c6a8b0) || ?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A (00c74510) || ?s_pSharedTable@CVtable_012BF050@@2PAXA (00c74480) || ?s_pSharedTable@CVtable_012bf050@@2PAXA (00c74420)	
 0143cce0	split_unknown	T3			4			n			?CacheEnabled_0143cce0@@3HA (00c6a8b0) || ?s_refCount@CDspObject@@2JA (00c74360) || ?s_refCount@CVtable_012BF050@@2JA (00c74480) || ?s_refCount@CVtable_012bf050@@2JA (00c74420)	

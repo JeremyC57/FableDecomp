@@ -2469,3 +2469,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A: agent NFB22 starts (BRIEF_NFB22.md: the SalSw wave from step 03 sub-run 2). B rows 0x00C5B7C0 / 0x00C724F0 are regraded read-only only.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def64_lf3a` (A binder rows 0x004CE4E0 / 0x006C58F0 / 0x00701940 / 0x007F98E0 / 0x00802890). No B row involved.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb22_flipa` (A rows 0x00C5AF50 / 0x00C5B480 onto the SDK statics). No B row involved.
+2026-12-09 A->B: landed `batches/2026-12-09_landing_def64_lf3b` (A binder rows 0x00698F50 / 0x00801A50 / 0x005FB8F0 / 0x0052DA20; nf298 T3 line for 0x0052DA20 removed as resolved). No B row involved.

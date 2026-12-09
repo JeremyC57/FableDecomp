@@ -1,0 +1,6 @@
+00698f50:       9 NOADDR 
+00801a50:       1 EQ       2 NEQ      21 NOADDR 
+   NEQ	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+   NEQ	00801670	??$GetSubDef@VCIdleSchedulerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCIdleSchedulerDef@@@@@Z
+005fb8f0:       2 EQ      19 NOADDR 
+0052da20:       1 EQ       7 NOADDR 
