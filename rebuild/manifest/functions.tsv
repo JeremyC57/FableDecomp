@@ -44124,7 +44124,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c133d0	Navigation_LoadAndInitializeLayer	_global	unknown	undefined	0		0	yes	accepted									
 00c13470	~CSoundEventManager	CSoundEventManager	__thiscall	void	1	C3DMesh2 *	1	yes	accepted									
 00c13590	ScalarDeletingDtor_00c13590	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c13590.cpp
-00c135b0	ScalarDeletingDtor_00c135b0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c135b0.cpp
+00c135b0	`scalar deleting destructor'	CAudioResources	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c135b0.cpp
 00c135e0	ScalarDeletingDtor_00c135e0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c135e0.cpp
 00c13600	ScalarDeletingDtor_00c13600	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c13600.cpp
 00c13620	Get	PKCFrallocStatic<CSoundEvent>	unknown	undefined	0		0	yes	accepted									
@@ -44468,7 +44468,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c1be20	Nop_ret0_00c1be20	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\E2_E2_00c1be20.cpp
 00c1beb0	SetCurrentThingManager	_global	__fastcall	void	1	CThingManager *	1	yes	accepted									
 00c1bec0	AddChildPrimitive	CEngineInternalPrimitiveBase	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CEngineInternalPrimitiveBase_AddChildPrimitive_00c1bec0.cpp
-00c1bed0	AddConstraintRepeat	CConstraintOwner_00c1bed0	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
+00c1bed0	SetHeadroomBits	CAudioResources	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
 00c1bf00	C3DMeshObject_UpdateQuadricMatrix	_global	unknown	undefined	0		0	yes	accepted									
 00c1bfb0	SwapYZ	_global	__thiscall	void	2	CTCCameraPointScripted *,CThing *	1	yes	accepted									
 00c1bff0	Copy	C3DVector	__thiscall	C3DVector	4	CPhysicalPrimitiveMesh *,CThing *,C3DVector *,C3DVector *	1	yes	accepted									
@@ -44479,7 +44479,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c1c1a0	StartTimer	_global	__thiscall	void	2	CWorldMap *,CAFile *	1	yes	accepted									
 00c1c210	Nop_ret4_00c1c210	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\E2_E2_00c1c210.cpp
 00c1c220	CallWith_00c1c220	_unattributed	__fastcall	void	2	allocator<NCreatureHitNotification::CFlash> *,CFlash *	1	yes	accepted									
-00c1c230	~CTripleResource_00c1c230	CTripleResource_00c1c230	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
+00c1c230	~CAudioResources	CAudioResources	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
 00c1c280	Update	CAudioListener	unknown	undefined	0		0	yes	accepted									
 00c1c330	AIMatrixPointHelper_00c1c330	_global	__thiscall	C3DVector	3	CPhysicsMeshObject *,CCharString *,long	1	yes	accepted									
 00c1c3f0	TransformHelperPoint_00c1c3f0	_global	__thiscall	C3DVector	3	CPhysicsMeshObject *,CCharString *,long	1	yes	accepted									

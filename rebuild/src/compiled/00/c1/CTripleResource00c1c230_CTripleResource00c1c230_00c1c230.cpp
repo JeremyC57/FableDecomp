@@ -1,33 +1,32 @@
-// CTripleResource_00c1c230::~CTripleResource_00c1c230() -- this class's vtable, then the three resources at +0x10, +0xc and +8 released through their own `__cdecl` free functions and cleared
+// CAudioResources::~CAudioResources() -- this class's vtable (0x012B3290), then the three resources at +0x10, +0xc and +8 released through their own `__stdcall` free functions and cleared
+// Leaf: ??1CAudioResources@@QAE@XZ
+// Name (run ares, R-NFB20-2 (b), 2026-12-09; was ??1CTripleResource_00c1c230@@QAE@XZ): the vptr store is the CAudioResources vtable 0x012B3290
+//   that the landed ctor 0x00C1C700 (??0CAudioResources@@QAE@PAX0@Z) stores, and ~CSoundEventManager 0x00C13470 calls this on its +0x7BC
+//   resources (the object 0x00C11D00 builds with that ctor) before operator delete. Not virtual (no ??_G slot in 0x012B3290; the
+//   unreferenced pick-any ??_GCAudioResources@@QAEPAXI@Z 0x00C135B0 calls it). Descriptive class (libpk has no PDB or RTTI).
 // Vendor naming wave V1 (one address, one name): 0x00C33990 ?CUnprovenForwarder_00c33990@@YGXPAX@Z (was ?ReleaseA_00c33990@@YGXPAX@Z); 0x00C33820 ?CUnprovenForwarder_00c33820@@YGXPAX@Z (was ?ReleaseB_00c33820@@YGXPAX@Z)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1C230, length 70 bytes.
-// Callees: the releases @ 0x00C33990, @ 0x00C33820 and @ 0x00C334F0 (`__stdcall`, one pointer each; the manifest labels are propagated _Cons_val / CThingFilter symbols).
-// Vtable 0x012B3290 (no RTTI name). Shape: the vtable store is scheduled between the first test and its `je`; each arm `push ; call ; mov [member],0` (the callees pop their argument). The chunk label is propagated; the class is named by address.
+// Callees: the releases @ 0x00C33990 (+0x10 m_pBuffer), @ 0x00C33820 (+0x0C m_pVoice) and @ 0x00C334F0 (+0x08 m_pStream) (`__stdcall`, one
+//   pointer each; the manifest labels are propagated _Cons_val / CThingFilter symbols; callee spellings unchanged).
+// Shape: the vtable store is scheduled between the first test and its `je`; each arm `push ; call ; mov [member],0` (the callees pop their argument).
+#define FABLE_RETAIL_CAUDIORESOURCES_DTOR
+#include "libpk/CAudioResources.h"
 void __stdcall CUnprovenForwarder_00c33990(void* resource);    // 0x00C33990
 void __stdcall CUnprovenForwarder_00c33820(void* resource);    // 0x00C33820
 void __stdcall ReleaseC_00c334f0(void* resource);    // 0x00C334F0
 
-struct CTripleResource_00c1c230 {                  // vtable 0x012B3290
-    virtual void v00();
-    unsigned char _pad[4];
-    void*         m_pResourceC;                    // +0x08
-    void*         m_pResourceB;                    // +0x0c
-    void*         m_pResourceA;                    // +0x10
-    ~CTripleResource_00c1c230();
-};
-
-CTripleResource_00c1c230::~CTripleResource_00c1c230()
+CAudioResources::~CAudioResources()
 {
-    if (m_pResourceA) {
-        CUnprovenForwarder_00c33990(m_pResourceA);
-        m_pResourceA = 0;
+    if (m_pBuffer) {
+        CUnprovenForwarder_00c33990(m_pBuffer);
+        m_pBuffer = 0;
     }
-    if (m_pResourceB) {
-        CUnprovenForwarder_00c33820(m_pResourceB);
-        m_pResourceB = 0;
+    if (m_pVoice) {
+        CUnprovenForwarder_00c33820(m_pVoice);
+        m_pVoice = 0;
     }
-    if (m_pResourceC) {
-        ReleaseC_00c334f0(m_pResourceC);
-        m_pResourceC = 0;
+    if (m_pStream) {
+        ReleaseC_00c334f0(m_pStream);
+        m_pStream = 0;
     }
 }

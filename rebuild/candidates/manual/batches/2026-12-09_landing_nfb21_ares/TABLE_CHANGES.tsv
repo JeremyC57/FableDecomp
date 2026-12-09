@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??_7CTripleResource_00c1c230@@6B@	012b3290	00c1c230	the witness's old row-local class; 0x00C1C230 now emits ??_7CAudioResources@@6B@, already bound at 012b3290 by witness 00c1c700 (no add: one line per (symbol, target))
+delete	??1CTripleResource_00c1c230@@QAE@XZ	00c1c230	00c13470	0x00C1C230 respelt ??1CAudioResources@@QAE@XZ; 0x00C13470 calls it through libpk/CAudioResources.h
+delete	?Add@CTarget_00c10b30@@QAEXPAX@Z	00c1bed0	00c10b30	0x00C1BED0 respelt ?SetHeadroomBits@CAudioResources@@QAEXI@Z; 0x00C10B30 calls it through libpk/CAudioResources.h
+add	??1CAudioResources@@QAE@XZ	00c1c230	00c13470	NF501 witness (derive): 0x00C13470's leaf relocation to the new self of 0x00C1C230 (0x00C135B0 also calls it; one line per (symbol, target))
+add	?SetHeadroomBits@CAudioResources@@QAEXI@Z	00c1bed0	00c10b30	NF501 witness (derive): 0x00C10B30's leaf relocation to the new self of 0x00C1BED0

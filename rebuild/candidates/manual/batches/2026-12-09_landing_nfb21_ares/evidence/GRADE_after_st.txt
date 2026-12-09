@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00c1c230   WARN RELOC_NAME: ?ReleaseC_00c334f0@@YGXPAX@Z -> 00c334f0 labelled 'CThingFilter_IsValid::operator()'
+00c1c230   WARN STANDIN_LEAF ??1CAudioResources@@QAE@XZ (catalog CTripleResource_00c1c230::~CTripleResource_00c1c230; names another function)
+00c1c230   RELOCATION_MATCH PASS   ~CTripleResource_00c1c230
+00c135b0   RELOCATION_MATCH PASS   ScalarDeletingDtor_00c135b0
+00c1bed0   WARN STANDIN_LEAF ?SetHeadroomBits@CAudioResources@@QAEXI@Z (catalog CConstraintOwner_00c1bed0::AddConstraintRepeat; names another function)
+00c1bed0   RELOCATION_MATCH PASS   AddConstraintRepeat
+00c10b30   RELOCATION_MATCH PASS   SetHeadroomBits
+01211452   RELOCATION_MATCH PASS   Unwind@01211452
+00c13470   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c13470   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c13470   HEADER_POLICY    -      ~CSoundEventManager
+0121180a   RELOCATION_MATCH PASS   Unwind@0121180a
+01211815   RELOCATION_MATCH PASS   Unwind@01211815
+01211823   RELOCATION_MATCH PASS   Unwind@01211823
+
+WINS: 8
+  00c1c230 RELOCATION_MATCH CTripleResource_00c1c230::??1CAudioResources@@QAE@XZ
+  00c135b0 RELOCATION_MATCH _global::??_GCAudioResources@@QAEPAXI@Z
+  00c1bed0 RELOCATION_MATCH CConstraintOwner_00c1bed0::?SetHeadroomBits@CAudioResources@@QAEXI@Z
+  00c10b30 RELOCATION_MATCH CSoundEventManager::?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+  01211452 RELOCATION_MATCH _global::Unwind@01211452
+  0121180a RELOCATION_MATCH _global::Unwind@0121180a
+  01211815 RELOCATION_MATCH _global::Unwind@01211815
+  01211823 RELOCATION_MATCH _global::Unwind@01211823
+EXIT 0

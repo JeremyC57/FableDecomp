@@ -81795,7 +81795,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c135b0'
-        Module = '_global'
+        Module = 'CAudioResources'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c135b0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c135b0_test.cpp'
         PassPattern = 'PASS_00c135b0'
@@ -201020,7 +201020,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1c230'
-        Module = 'CTripleResource_00c1c230'
+        Module = 'CAudioResources'
         Source = '00/c1/CTripleResource00c1c230_CTripleResource00c1c230_00c1c230.cpp'
         TestSource = '00/c1/CTripleResource00c1c230_CTripleResource00c1c230_00c1c230_test.cpp'
         PassPattern = '00c1c230_TEST PASS'
@@ -207612,7 +207612,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1bed0'
-        Module = 'CConstraintOwner_00c1bed0'
+        Module = 'CAudioResources'
         Source = '00/c1/CConstraintOwner00c1bed0_AddConstraintRepeat_00c1bed0.cpp'
         TestSource = '00/c1/CConstraintOwner00c1bed0_AddConstraintRepeat_00c1bed0_test.cpp'
         PassPattern = '00c1bed0_TEST PASS'

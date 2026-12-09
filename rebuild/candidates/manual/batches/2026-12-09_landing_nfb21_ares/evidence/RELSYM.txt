@@ -1,0 +1,6 @@
+00c1c230 UNDEF not in PDB sets / bindings: ?Tick@CAudioResources@@UAEXXZ
+00c13470 UNDEF not in PDB sets / bindings: ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+0121180a UNDEF not in PDB sets / bindings: ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+01211815 UNDEF not in PDB sets / bindings: ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+01211823 UNDEF not in PDB sets / bindings: ?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+relsym: 9 objects, 5 problems, 0 vftables unbound at the retail address

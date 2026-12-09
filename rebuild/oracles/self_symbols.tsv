@@ -22863,7 +22863,7 @@ address	symbol	status	leaf_given
 00c1bda0	?GetAttenuation@CDistanceFalloff_00c1bda0@@QAEMM@Z	RELOCATION_MATCH	GetAttenuation
 00c1beb0	?SetCurrentThingManager@@YIXPAX@Z	RELOCATION_MATCH	SetCurrentThingManager
 00c1bec0	?Get@T@@QAEHH@Z	MATCH	AddChildPrimitive
-00c1bed0	?Add@CTarget_00c10b30@@QAEXPAX@Z	RELOCATION_MATCH	AddConstraintRepeat
+00c1bed0	?SetHeadroomBits@CAudioResources@@QAEXI@Z	RELOCATION_MATCH	?SetHeadroomBits@CAudioResources@@QAEXI@Z
 00c1bfb0	?SwapYZ@@YI?AVC3DVector@@ABV1@@Z	MATCH	SwapYZ
 00c1c030	?GetDefaultRate@CAudioDevice@@QAEKXZ	RELOCATION_MATCH	GetDefaultRate
 00c1c070	?SwapYZ@C3DVector@@QBE?AV1@XZ	MATCH	SwapYZ
@@ -22871,7 +22871,7 @@ address	symbol	status	leaf_given
 00c1c110	?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	RELOCATION_MATCH	??1CAIStateGroup_JackOfBladesBase@
 00c1c1a0	?StartTimer@@YIPAXPAXK@Z	RELOCATION_MATCH	StartTimer
 00c1c220	?CallWith_00c1c220@CClass_00c1c220@@QAEXXZ	RELOCATION_MATCH	CallWith_00c1c220
-00c1c230	??1CTripleResource_00c1c230@@QAE@XZ	RELOCATION_MATCH	??1CTripleResource_00c1c230@
+00c1c230	??1CAudioResources@@QAE@XZ	RELOCATION_MATCH	??1CAudioResources@@QAE@XZ
 00c1c280	?Update@CAudioListener@@QAEXABVC3DVector@@00@Z	RELOCATION_MATCH	Update
 00c1c620	?SetHeadphones@CAudioResources@@QAEX_N@Z	RELOCATION_MATCH	?SetHeadphones@CAudioResources@@QAEX_N@Z
 00c1c6a0	?Update@CAudioResources@@QAEXXZ	RELOCATION_MATCH	?Update@CAudioResources@@QAEXXZ
@@ -29728,3 +29728,4 @@ address	symbol	status	leaf_given
 00eea010	?SuspendableProcess@?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEXXZ	MATCH	?SuspendableProcess@?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEXXZ
 00eea3c0	??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z
 00eea410	??_GCExpression_FollowScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_FollowScript@NScript@@UAEPAXI@Z
+00c135b0	??_GCAudioResources@@QAEPAXI@Z	RELOCATION_MATCH	??_GCAudioResources@@QAEPAXI@Z

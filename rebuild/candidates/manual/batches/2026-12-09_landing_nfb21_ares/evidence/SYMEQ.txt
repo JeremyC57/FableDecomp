@@ -1,0 +1,6 @@
+# symeq (tools/cmpsym.py: raw bytes, relocated dwords masked) of the gained ??_GCAudioResources@@QAEPAXI@Z v retail 0x00C135B0, and objdump identity (symeq.py) between the 0x00C13470 copy and the 0x00C135B0 row's copy
+len ours 30 retail 30 relocs 2 EQ
+len ours 30 retail 30 relocs 2 EQ
+## objdump
+50ff195ab0c5 insns=11 00c13470.obj
+50ff195ab0c5 insns=11 00c135b0.obj

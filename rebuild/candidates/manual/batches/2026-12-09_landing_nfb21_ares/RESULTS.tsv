@@ -1,0 +1,10 @@
+address	verdict	old	new	reason
+00c1c230	ACCEPT	??1CTripleResource_00c1c230@@QAE@XZ	??1CAudioResources@@QAE@XZ	R-NFB20-2 (b): the CAudioResources destructor (vptr store 0x012B3290 = the landed ctor 0x00C1C700's vtable; releases +10/+0C/+08), on libpk/CAudioResources.h opt-in FABLE_RETAIL_CAUDIORESOURCES_DTOR; RELOCATION_MATCH strict (was LEAF_MISMATCH)
+00c135b0	ACCEPT	?VecDel@T@@QAEPAXI@Z	??_GCAudioResources@@QAEPAXI@Z	R-NFB20-2 (b): the unreferenced pick-any ??_G of the non-virtual-dtor CAudioResources (0x00C09810 form: a forcing delete); RELOCATION_MATCH strict; symeq EQ with the copy 0x00C13470 now emits
+00c1bed0	ACCEPT	?Add@CTarget_00c10b30@@QAEXPAX@Z	?SetHeadroomBits@CAudioResources@@QAEXI@Z	R-NFB20-2 (b) / F-NFB20-1: the headroom forwarder CSoundEventManager::SetHeadroomBits calls on its +0x7BC resources (style), opt-in FABLE_RETAIL_CAUDIORESOURCES_SETHEADROOMBITS; RELOCATION_MATCH strict (was LEAF_MISMATCH)
+00c10b30	ACCEPT	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z	binder port: the call to 0x00C1BED0 is Resources->SetHeadroomBits(bits) on the header class (was a CTarget_00c10b30 view); self unchanged
+01211452	ACCEPT	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z	funclet of 0x00C10B30, source unchanged (includes the parent), regraded with it
+00c13470	ACCEPT	??1CSoundEventManager@@QAE@XZ	??1CSoundEventManager@@QAE@XZ	binder port: the +0x7BC part is libpk/CAudioResources.h's class (call ??1CAudioResources@@QAE@XZ, was ??1CTripleResource_00c1c230); the delete emits ??_GCAudioResources (EQ 0x00C135B0); still HEADER_POLICY strict as at HEAD (local CSoundEventManager / CSoundEventSet: run sndown)
+0121180a	ACCEPT	??1CSoundEventManager@@QAE@XZ	??1CSoundEventManager@@QAE@XZ	funclet of 0x00C13470, source unchanged, regraded with the parent
+01211815	ACCEPT	??1CSoundEventManager@@QAE@XZ	??1CSoundEventManager@@QAE@XZ	funclet of 0x00C13470, source unchanged, regraded with the parent
+01211823	ACCEPT	??1CSoundEventManager@@QAE@XZ	??1CSoundEventManager@@QAE@XZ	funclet of 0x00C13470, source unchanged, regraded with the parent

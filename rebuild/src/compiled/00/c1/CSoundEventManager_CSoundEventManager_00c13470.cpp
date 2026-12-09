@@ -6,6 +6,9 @@
 //   through its slot 0 (0x00C10B30), SetHeadroomBits since R-NFB20-1 (run nfb20; was AddToWorld). Body and funclet block unchanged.
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C1C230 ??1CTripleResource_00c1c230@@QAE@XZ (was ??1CPartB_00c13470@@QAE@XZ)
+// Binder port (run ares, R-NFB20-2 (b), 2026-12-09): the +0x7BC part is the shared libpk/CAudioResources.h class (opt-in
+//   FABLE_RETAIL_CAUDIORESOURCES_DTOR): 0x00C1C230 is ??1CAudioResources@@QAE@XZ (was the local CTripleResource_00c1c230), and the
+//   `delete` emits the pick-any ??_GCAudioResources@@QAEPAXI@Z COMDAT that retail keeps at 0x00C135B0.
 // Flags: /EHsc
 // Naming (sweep1, 2026-10-25): libpk class set CSoundEventManager (vtable 0x012B2748) / CSoundEventSet (its +0x2C
 //   member) / CSoundEvent (0xB4 bytes, vtable 0x012B3674): the describer 0x00C21040 called by TraceEvents/
@@ -18,12 +21,13 @@
 //   'destructor 0x00C13470 landed as "C3DMesh2", a propagated label'); the worker queues are the landed PKCWorkerQueue
 //   destructors 0x00C14630 / 0x00C14560. The other parts keep their address names.
 #include "libpk/PKCProtectionInstance.h"
+#define FABLE_RETAIL_CAUDIORESOURCES_DTOR
+#include "libpk/CAudioResources.h"
 void __cdecl operator delete(void* block);
 extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
 
 
 struct CPartA_00c13470 { unsigned char _body[4]; ~CPartA_00c13470(); };   // 0x00C25C20
-struct CTripleResource_00c1c230 { unsigned char _body[4]; ~CTripleResource_00c1c230(); };   // 0x00C1C230
 struct PKCWorkerQueue_00c14630 { unsigned char _body[4]; ~PKCWorkerQueue_00c14630(); };   // 0x00C14630
 struct PKCWorkerQueue_00c14560 { unsigned char _body[4]; ~PKCWorkerQueue_00c14560(); };   // 0x00C14560
 struct CPartC_00c13470 { unsigned char _pad[0xc]; PKCWorkerQueue_00c14630 m_c; };   // implicit destructor: only the +0xc member
@@ -39,7 +43,7 @@ struct CSoundEventManager {
     CSoundEventSet m_eventSet;               // +0x2c
     CPartD_00c13470* m_pD;                 // +0x7b4
     CPartC_00c13470* m_pC;                 // +0x7b8
-    CTripleResource_00c1c230* m_pB;                 // +0x7bc
+    CAudioResources* m_pB;                 // +0x7bc (0x00C1C230)
     long m_7c0;
     CPartA_00c13470* m_pA;                 // +0x7c4
     unsigned char _pad2[0x10];             // +0x7c8

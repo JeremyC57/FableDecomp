@@ -1,0 +1,5 @@
+address	from	to	why
+00c1c230	standin	agree_descriptive	self respelt ??1CAudioResources@@QAE@XZ with its style line
+00c135b0	standin	agree_descriptive	self respelt ??_GCAudioResources@@QAEPAXI@Z with its style line
+00c1bed0	standin	agree_descriptive	self respelt ?SetHeadroomBits@CAudioResources@@QAEXI@Z with its style line
+012b3290	split_unknown	agree_std	the vtable's second spelling ??_7CTripleResource_00c1c230@@6B@ is deleted (0x00C1C230 now emits ??_7CAudioResources@@6B@)

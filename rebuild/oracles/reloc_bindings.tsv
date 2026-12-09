@@ -4821,7 +4821,6 @@ __imp__memmove	01440144	00c0d970
 ?FableVtbl_CChunkedFileChunk_c10a10@@3PAPAXA	012b2644	00c10a10
 @FableBaseDtor_c10a10@4	00c10940	00c10a10
 ??0CNavigationLayer@@QAE@XZ	00c20390	00c10a30
-?Add@CTarget_00c10b30@@QAEXPAX@Z	00c1bed0	00c10b30
 ?Get@CTarget_00c10ba0@@QAEPAXXZ	00c1c030	00c10ba0
 ?Find@CTarget_00c10c10@@QAEPAXPAX@Z	00c1bec0	00c10c10
 ?Helper_00c1bd80@@YGXPAX@Z	00c1bd80	00c10dd0
@@ -4991,7 +4990,6 @@ _Flush_00c336a0	00c336a0	00c1c110
 ?PrepareDescriptor@@YGXPAUCTimerDescriptor@@@Z	00c33470	00c1c1a0
 ?RegisterDescriptor@@YGPAXKPAUCTimerDescriptor@@@Z	00c334d0	00c1c1a0
 ?Method@CClass_00c1c220@@QAEXJ@Z	00c1c210	00c1c220
-??_7CTripleResource_00c1c230@@6B@	012b3290	00c1c230
 ?ReleaseC_00c334f0@@YGXPAX@Z	00c334f0	00c1c230
 ?Atan2@@YGMMM@Z	00c1cab0	00c1cc10
 ?RotateA@CMatrix3x4@@QAEXM@Z	00c1c990	00c1cc10
@@ -21181,7 +21179,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?SetFlagBit1@CLockedFlagOwner_00c11180@@QAEXXZ	00c11180	00c0af20
 ?AppendPointer_00C0DE50@CString@@QAEXPBX@Z	00c0de50	00c0df20
 ?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z	00c21a50	00c12880
-??1CTripleResource_00c1c230@@QAE@XZ	00c1c230	00c13470
 ??1PKCSemaphore@@QAE@XZ	00c29fb0	00c14560
 ??0CFlagOverride@@QAE@XZ	00c2c6b0	00c14e40
 ?Update@CInstanceManager@@QAEXXZ	00c2d490	00c15c70
@@ -42207,3 +42204,5 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?_Ufill@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@IABQAU3@@Z	00c13ff0	00c14270
 ?_Xlen@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXXZ	00c138f0	00c14270
 ??1CSalSwBuffer@@UAE@XZ	00c3e4c0	00c5d0c0
+??1CAudioResources@@QAE@XZ	00c1c230	00c13470
+?SetHeadroomBits@CAudioResources@@QAEXI@Z	00c1bed0	00c10b30
