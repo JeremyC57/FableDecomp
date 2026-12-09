@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c3c7a0   RELOCATION_MATCH PASS   SetupEventNotification
+00c4e1b0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c4e1b0   RELOCATION_MATCH PASS   SetLocalDesc
+
+WINS: 2
+  00c3c7a0 RELOCATION_MATCH CVtable_012b4f84::?SetupEventNotification@CVtable_012b4f84@@
+  00c4e1b0 RELOCATION_MATCH CSalOpenALBuffer::?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z

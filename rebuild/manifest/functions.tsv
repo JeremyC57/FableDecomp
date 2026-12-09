@@ -46904,7 +46904,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4dbe0	CheckError	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c4dc40	Create	CAudioBuffer	unknown	undefined	0		0	yes	accepted									
 00c4de00	CAudioSoundBuffer_TransferPCMData	_global	unknown	undefined	0		0	yes	accepted									
-00c4e1b0	SetData	CAudioSoundBuffer	unknown	undefined	0		0	yes	accepted									
+00c4e1b0	SetLocalDesc	CSalOpenALBuffer	unknown	undefined	0		0	yes	accepted									
 00c4e2a0	CVtable_012b87f4	CVtable_012b87f4	__thiscall	undefined	1	CIndexBuffer *	0	yes	accepted									
 00c4e2d0	OnResize	CGuiWindow	__thiscall	void	1	CGuiWindow *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CGuiWindow_OnResize_00c4e2d0.cpp
 00c4e2f0	CreateEAXListener	CCodaEAX	__fastcall	CScriptDataBase *	0		1	yes	accepted									

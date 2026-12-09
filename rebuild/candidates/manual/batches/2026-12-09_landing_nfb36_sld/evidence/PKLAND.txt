@@ -1,0 +1,2 @@
+note 00c4e1b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	41	-	n	n	?ToALFormat@@YAHII@Z
+OK pk_all --leaf: 0 finding(s)

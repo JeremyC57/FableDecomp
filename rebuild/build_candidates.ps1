@@ -307047,7 +307047,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4e1b0'
-        Module = 'CAudioSoundBuffer'
+        Module = 'CSalOpenALBuffer'
         Source = '00/c4/CAudioSoundBuffer_SetData_00c4e1b0.cpp'
         TestSource = '00/c4/CAudioSoundBuffer_SetData_00c4e1b0_test.cpp'
         PassPattern = '00c4e1b0_TEST PASS'

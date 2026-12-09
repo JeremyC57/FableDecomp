@@ -9799,7 +9799,6 @@ _CODA_SetSourceVolume@8	00c35af0	00c27620
 ?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAM@Z	00c31b60	00c3b850
 ?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAUCString_00c3b850@@@Z	00c31b90	00c3b850
 ?Destroy@CDeviceBuffer_00c3c7a0@@QAEXXZ	00c4d9b0	00c3c7a0
-?Rebuild@CDeviceBuffer_00c3c7a0@@QAEJPBUSBufferDesc_00c3c7a0@@@Z	00c4e1b0	00c3c7a0
 ?g_pAudioDevice_0143bc2c@@3PAUCAudioDevice_00c3c7a0@@A	0143bc2c	00c3c7a0
 ?Link@CPooledNode_00c3c8c0@@QAEXPAU1@0@Z	00c4ced0	00c3c8c0
 ?Unlink@CPooledNode_00c3c9e0@@QAEXXZ	00c4cef0	00c3c9e0
@@ -9899,7 +9898,6 @@ __imp__ceil	014400f4	00c46900
 ?PopFree@CVoicePool@@QAEXXZ	00c3ca30	00c4d520
 ?PushActive@CVoicePool@@QAEXPAUCPooledVoice@@@Z	00c3c9b0	00c4d520
 ?Create@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z	00c4dc40	00c4e1b0
-?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ	00c4de00	00c4e1b0
 ?Create@CListenerStateFactory@@QAEPAUCListenerState@@XZ	00c3dde0	00c52980
 ?Refresh@CListenerState@@QAEXXZ	00c40d10	00c52980
 ?SetBlock@CListenerState@@QAEXPBUSListenerBlock@@@Z	00c40830	00c52980
@@ -42156,3 +42154,5 @@ _IID_IDirectSound	012ac644	00c56f70
 ?SetLifeTimeInSeconds@CTCLifeTimer@@QAEXM@Z	007e5950	0074e560
 ?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	0040fe60	00619620
 ?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	00c880a0	00c72e00
+?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	00c4e1b0	00c3c7a0
+?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	00c4de00	00c4e1b0

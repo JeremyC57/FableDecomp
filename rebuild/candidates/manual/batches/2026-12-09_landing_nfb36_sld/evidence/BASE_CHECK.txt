@@ -1,0 +1,27 @@
+# NFB36 base check, run sld (2026-12-09T19:54:54Z): worktree wt_BEH69 v the main checkout's files (cmp, no git)
+same rebuild/include/engine/CSalOpenALBuffer.h
+DIFF rebuild/include/engine/CSalOpenAL.h
+> #ifdef FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_SOURCE_FIRST
+> // Opt-in (NFB36 run a3d, row 0x00C880A0; add-only, default off; needs FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31): the inline
+> // EAX3SetSource with retail's parameter order (source, property), the order of the out-of-line copy 0x00C73380 (SDK 2.10 SalOpenAL2DVoice.obj
+> // ?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z, the same instruction sequence) and of FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE above. The
+> // body is the same; a TU that expands the member emits its COMDAT, which then equals retail 0x00C73380. The line below #else is unchanged.
+>  int EAX3SetSource(unsigned int source, unsigned int property, void* value, unsigned int size) {
+>   return EAXSet(&SAL_EAX30_BufferProperties, property, source, value, size);
+>  }
+> #else
+> #endif
+same rebuild/include/engine/CSalOpenALVoice.h
+same rebuild/include/engine/CodaBufferDesc.h
+same rebuild/src/compiled/00/c4/CAudioSoundBuffer_SetData_00c4e1b0.cpp
+same rebuild/src/compiled/00/c3/CVtable012b4f84_SetupEventNotification_00c3c7a0.cpp
+same rebuild/tests/00/c3/CVtable012b4f84_SetupEventNotification_00c3c7a0_test.cpp
+same rebuild/tests/00/c4/CAudioSoundBuffer_SetData_00c4e1b0_test.cpp
+same rebuild/oracles/reloc_bindings.tsv
+same rebuild/oracles/self_symbols.tsv
+same rebuild/oracles/descriptive_names.tsv
+same rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv
+same rebuild/candidates/manual/UNMATCHED_ROWS.tsv
+same rebuild/build_candidates.ps1 (line endings only: CRLF in the worktree)
+same rebuild/manifest/functions.tsv
+# note: main's CSalOpenAL.h differs from the worktree only by run a3d's add-only block (main mtime 19:53:43Z, equal byte for byte to runs/a3d/HEADERS/engine/CSalOpenAL.h: the a3d landing in flight); run sld does not use that macro

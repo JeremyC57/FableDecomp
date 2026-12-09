@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00c4e1b0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c4e1b0   WARN RELOC_NAME: ?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ -> 00c4de00 labelled 'CSalOpenALBuffer::MakeStereoBuffer'
+00c4e1b0   RELOCATION_MATCH PASS   SetData
+00c3c7a0   WARN RELOC_NAME: ?Rebuild@CDeviceBuffer_00c3c7a0@@QAEJPBUSBufferDesc_00c3c7a0@@@Z -> 00c4e1b0 labelled 'CAudioSoundBuffer::SetData'
+00c3c7a0   RELOCATION_MATCH PASS   SetupEventNotification
+
+WINS: 2
+  00c4e1b0 RELOCATION_MATCH CAudioSoundBuffer::?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z
+  00c3c7a0 RELOCATION_MATCH CVtable_012b4f84::?SetupEventNotification@CVtable_012b4f84@@
+EXIT 0

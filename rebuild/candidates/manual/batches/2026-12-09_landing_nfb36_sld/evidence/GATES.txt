@@ -1,0 +1,16 @@
+Base: wt_BEH69 = main b88be74589; no stack. No header change (engine/CSalOpenALBuffer.h, CSalOpenALVoice.h, CSalOpenAL.h used as they are).
+base check (BASE_CHECK.txt): the 2 row sources and tests, CSalOpenALBuffer.h, CSalOpenALVoice.h, CodaBufferDesc.h, the oracle tables, T3_PORT_QUEUE, UNMATCHED_ROWS, functions.tsv byte-equal worktree v main (build_candidates.ps1 CRLF only); CSalOpenAL.h differs on main only by run a3d's add-only block (landing in flight; unused here)
+ownership (OWNERSHIP.txt; worktree and main): 00c4e1b0, 00c3c7a0 clean; 00c4de00 (callee, not a row; its table line changes) in B batch 2026-12-08_landing_acctB_b12b18 (B stopped; listed, not reserved)
+SDK compare (sdkcmp2, CODAApi.lib Release SalOpenALBuffer.obj, bounded): SetLocalDesc v 0x00C4E1B0 93 / 59 instructions (retail fork: same statement sequence, out-of-line platform calls, extra channel test); MakeStereoBuffer v 0x00C4DE00 229 / 298 (fork)
+qc (VC7.1 v oracle bytes): 00c4e1b0 SAME (8 relocations), 00c3c7a0 SAME (5 relocations; qc with the full leaf spelling, the catalog leaf is a prefix)
+grade HEAD ns: 2 RELOCATION_MATCH PASS; HEAD st: 00c3c7a0 LEAF_MISMATCH PASS (prefix leaf; as HEAD). grade new ns: 2 RELOCATION_MATCH PASS; new st: 00c4e1b0 RELOCATION_MATCH, 00c3c7a0 LEAF_MISMATCH PASS (unchanged from HEAD), EXIT 0. WARN STANDIN_LEAF on 00c4e1b0 (payload carries the old catalog label; relabel.tsv renames it)
+after sandbox (AFTER.txt): ns 2 RELOCATION_MATCH PASS; st as new; EXIT 0
+pk (PK_MAIN_RUN.txt): 00c4e1b0 3 EQ / 3 NOADDR (HEAD the same); 00c3c7a0 no copies; no NEQ
+pk landing form (tools/pkland.py, PKLAND.txt): OK, 0 findings; 1 note R524-1 (the static ?ToALFormat@@YAHII@Z NOADDR copy, leafref n / reach n)
+relsym (RELSYM.txt): 1 problem, ?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ unbound: relsym reads the worktree table, TABLE_CHANGES adds the line (witness stage reproduces it)
+witness (WITNESS_summary.txt, PAIRS.tsv): 7 of 7 table lines reproduced (incl. the two adds); nothing more derived
+purity (PURITY.txt): genuine / genuine x2. passchk: tests unchanged (HEAD tests)
+ppid / includer regrade: not run (no header changed)
+land_check pre: stops only at the open claim NFB36; rest: PASS after the claim check
+tracker sim (TRACKER_MOVES.txt): 00c4de00, 00c4e1b0 split_unknown -> agree_descriptive (= EXPECTED_MOVES.tsv)
+worktree write check: find $W -newer x/W_MARK -type f: empty

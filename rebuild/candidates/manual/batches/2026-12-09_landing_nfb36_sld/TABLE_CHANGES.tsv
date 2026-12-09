@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Rebuild@CDeviceBuffer_00c3c7a0@@QAEJPBUSBufferDesc_00c3c7a0@@@Z	00c4e1b0	00c3c7a0	row-local stand-in spelling of 0x00C4E1B0 at its one caller 0x00C3C7A0 (in this run), which now binds the self
+add	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	00c4e1b0	00c3c7a0	the new self of 0x00C4E1B0 as its caller 0x00C3C7A0 (in this run) binds it
+delete	?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ	00c4de00	00c4e1b0	stand-in spelling of 0x00C4DE00 at 0x00C4E1B0 (NAME_FIXES_QUEUE land1122p26 lists it as the old name of ?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ)
+add	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	00c4de00	00c4e1b0	the landed self of 0x00C4DE00, now bound by 0x00C4E1B0 through engine/CSalOpenALBuffer.h

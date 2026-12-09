@@ -1,0 +1,7 @@
+      1   00c3c7a0 RELOCATION_MATCH CVtable_012b4f84::?SetupEventNotification@CVtable_012b4f84@@
+      2   00c4e1b0 RELOCATION_MATCH CAudioSoundBuffer::?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z
+      1 00c3c7a0   LEAF_MISMATCH(?SetupEventNotification@CVtable_012b4f84@@UAEJPBUSBufferDesc) PASS   SetupEventNotification
+      1 00c3c7a0   RELOCATION_MATCH PASS   SetupEventNotification
+      2 00c4e1b0   RELOCATION_MATCH PASS   SetData
+      2 00c4e1b0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+      2 00c4e1b0   WARN STANDIN_LEAF ?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z (catalog CAudioSoundBuffer::SetData; names another function)

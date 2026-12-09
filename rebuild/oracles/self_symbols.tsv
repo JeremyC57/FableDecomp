@@ -24086,7 +24086,7 @@ address	symbol	status	leaf_given
 00c4d960	?GetError@CSalOpenAL@@QAEHXZ	RELOCATION_MATCH	?GetError@CSalOpenAL@@QAEHXZ
 00c4dbe0	?CheckError@CSalOpenAL@@QAEHXZ	RELOCATION_MATCH	?CheckError@CSalOpenAL@@QAEHXZ
 00c4dc40	?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z	RELOCATION_MATCH	?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z
-00c4e1b0	?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z	RELOCATION_MATCH	?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z
+00c4e1b0	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	RELOCATION_MATCH	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z
 00c4e2a0	??0CVtable_012b87f4@@QAE@_N@Z	RELOCATION_MATCH	??0CVtable_012b87f4@
 00c4e2d0	?OnResize@@YIXPAVCGuiWindow@@@Z	MATCH	OnResize
 00c4e2f0	?CreateEAXListener@CCodaEAX@@AAEHXZ	RELOCATION_MATCH	?CreateEAXListener@CCodaEAX@@AAEHXZ

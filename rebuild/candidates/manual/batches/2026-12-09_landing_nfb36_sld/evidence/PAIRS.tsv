@@ -1,0 +1,14 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c3c7a0	11	DISP32	?SetupEventNotification@CVtable_012b4f74@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	00c3c4e0	same_witness	other_spelling	func	split_unknown	?SetupEventNotification@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z	leaf	-
+00c3c7a0	22	dir32	?g_pAudioDevice_0143bc2c@@3PAUCAudioDevice_00c3c7a0@@A	0143bc2c	same_witness	no_self	data	split_unknown		leaf	-
+00c3c7a0	56	DISP32	?Destroy@CDeviceBuffer_00c3c7a0@@QAEXXZ	00c4d9b0	same_witness	other_spelling	func	split_unknown	?Destroy@CAudioBuffer@@QAEXXZ	leaf	-
+00c3c7a0	76	DISP32	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	00c4e1b0	same_witness	self	func	agree_descriptive	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	leaf	-
+00c3c7a0	89	DISP32	?Close@CVtable_012b4f74@@UAEXXZ	00c3c450	other_witness	self	func	standin	?Close@CVtable_012b4f74@@UAEXXZ	leaf	-
+00c4e1b0	34	DISP32	?Create@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z	00c4dc40	same_witness	other_spelling	func	split_unknown	?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z	leaf	-
+00c4e1b0	44	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c4e1b0	49	DISP32	?GetError@CSalOpenAL@@QAEHXZ	00c4d960	same_witness	self	func	agree_descriptive	?GetError@CSalOpenAL@@QAEHXZ	leaf	-
+00c4e1b0	117	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c4e1b0	122	DISP32	?BufferData@CSalOpenAL@@QAEXIHPAXII@Z	00c4d910	other_witness	self	func	agree_descriptive	?BufferData@CSalOpenAL@@QAEXIHPAXII@Z	leaf	-
+00c4e1b0	127	dir32	?g_OpenAL@@3VCSalOpenAL@@A	0143bdb0	other_witness	no_self	data	split_unknown		leaf	-
+00c4e1b0	132	DISP32	?CheckError@CSalOpenAL@@QAEHXZ	00c4dbe0	other_witness	self	func	agree_descriptive	?CheckError@CSalOpenAL@@QAEHXZ	leaf	-
+00c4e1b0	149	DISP32	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	00c4de00	same_witness	self	func	agree_descriptive	?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	leaf	-
