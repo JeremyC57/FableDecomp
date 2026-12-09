@@ -2296,3 +2296,4 @@ date	account	item	kind	status	note
 2026-12-09	A	DEF70c run tag2 (three CTCCreatureGroupTag rows ported onto the shared header, selves unchanged)	naming	done	landing batches/2026-12-09_landing_def70_tag2
 2026-12-09	A	NFB27a run u2a (SalSw unit U2: the software-voice, filter and buffer constructors with their funclets and two calls-only ports)	naming	done	landing batches/2026-12-09_landing_nfb27_u2a
 2026-12-09	A	NFB27b run u2b (2D software-voice leftovers: vector deleting destructor, implicit destructor and three reverb-mix members)	naming	done	landing batches/2026-12-09_landing_nfb27_u2b
+2026-12-09	A	DEF70d run ora2 (PeekWorldMap unit: three self respells to PDB names and a full header port)	naming	done	landing batches/2026-12-09_landing_def70_ora2
