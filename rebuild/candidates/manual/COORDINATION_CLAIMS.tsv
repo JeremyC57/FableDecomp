@@ -2263,3 +2263,4 @@ date	account	item	kind	status	note
 2026-12-09	B	0x0089C910	author	done	B13A: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13a1)
 2026-12-09	B	0x008411D0	author	done	B13A: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13a1)
 2026-12-09	B	0x00C6E8F0	author	done	B13A: landed RELOCATION_MATCH (batches/2026-12-09_landing_acctB_b13a1)
+2026-12-09	A	DEF69b run crime3 (four A rows of the CCrimeSet / stop-time set family onto stlport/fable_map.h and engine/CGameTimeManager.h)	naming	done	landing batches/2026-12-09_landing_def69_crime3
