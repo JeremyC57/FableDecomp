@@ -1,0 +1,99 @@
+order	address	module	name	length	baseline_1209	prev_state	prev_grades
+1	00d886b0	NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath	Main	2064	RELOCATION_MATCH with /d2inlT30 (b0, NOTES_held_run17): landing prep	working	4
+2	00c52c40	CEngineInternalPrimitiveParticleGroup	GetRenderLayerMask	80	DIFFER(75v75) hunks=2	working	15
+3	00a1ba10	CNavigatorAStar	?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z	656	DIFFER(642v642) hunks=3	-	-
+4	0089c910	CGameScriptInterface	CanThingBe_Sensed_ByOtherThing	1024	DIFFER(1016v1016) hunks=5	-	-
+5	008411d0	_global	LHHttp2_HandleResponse	512	DIFFER(510v510) hunks=5	-	-
+6	00c6e8f0	CVtable_012bedb8	Process	688	DIFFER(673v673) hunks=5	-	-
+7	00875fb0	NCameraModes	DrawSquare	1328	DIFFER(1315v1315) hunks=6	-	-
+8	00837570	CThingTrackNode	Save	704	DIFFER(697v697) hunks=7	-	-
+9	00837220	CThingTrackNode	UpdateFacingDirection	720	DIFFER(716v716) hunks=7	-	-
+10	009c3fb0	CFileInstaller	ProcessActiveFileForWrite	368	DIFFER(358v359) hunks=9	-	-
+11	00c6dba0	CVtable_012bed90	Process	704	DIFFER(689v689) hunks=10	-	-
+12	00c461e0	CMatrix	CMatrix::InterpolateViewport	256	DIFFER(162v163) hunks=11	working	14
+13	00858e00	`anonymousnamespace'	GetHelperPointNamesFromStrikeEventName	576	DIFFER(575v575) hunks=15	-	-
+14	00c0b570	CAngleInterpolator	SetTarget	576	DIFFER(435v435) hunks=15	working	17
+15	00c72d00	_gapscan	sub_00c72d00	256	DIFFER(256v256) hunks=17	working	22
+16	00c6e050	_gapscan	sub_00c6e050	384	DIFFER(367v369) hunks=18	-	-
+17	004a1cb0	CWorld	CWorld::PreparePrimitivesForEngine	1344	DIFFER(1331v1330) hunks=20	-	-
+18	00bcee20	CEngineInternalPrimitiveAnimatedMesh	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z	352	DIFFER(342v351) hunks=22	working	11
+19	007ff2f0	_global	CTCGraphicAppearance_InitDummyObjectsWithNames	688	DIFFER(358v360) hunks=24	-	-
+20	00873690	_global	CVertexBufferWin32_UpdateTransform	608	DIFFER(603v603) hunks=27	-	-
+21	007f6200	CTCTargetingAI	UpdatePBestEnemyCreatureForAttack	1472	DIFFER(1458v1458) hunks=36	-	-
+22	00a18fc0	CNavigatorFlyer	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N2222	1136	DIFFER(1127v1125) hunks=63	-	-
+23	00d0ee70	NScript::CQ_BanditCampBossBattleScript	CheckForFirstAreaMassacre	2000	DIFFER(1991v1989) hunks=94	-	-
+24	008722d0	_global	ParticleMorph_UpdatePositionWithVelocity	432	not baselined: DIFFER(417v419)	-	-
+25	007f7ef0	_Find_if<CThing**,std	_Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>	464	not baselined: DIFFER(430v432)	-	-
+26	009397e0	CAIStateGroup_SitRoundCampfire	CAIStateGroup_SitRoundCampfire::OnReplace	624	not baselined: DIFFER(569v571)	-	-
+27	00add690	C3DBoundingSphere	FastBuildFromPoints	656	not baselined: DIFFER(646v648)	-	-
+28	0089ce70	CGameScriptInterface	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	624	not baselined: DIFFER(614v616)	-	-
+29	00ac9a60	QuadricOptimiserInternals::COptimisedPrimitive	FindAdjacentFaces	752	not baselined: DIFFER(743v745)	-	-
+30	007bb1f0	CTCTrespasser	FrameUpdate	1040	not baselined: DIFFER(958v960)	-	-
+31	0078891d	CTCMeleeTrap	PerformPossibleTrapDamage	466	not baselined: DIFFER(463v466)	-	-
+32	0099f7a0	_global	CWideString_AppendChar	144	not baselined: DIFFER(126v130)	-	-
+33	0099e690	_global	GFCharStringToFloat	352	not baselined: DIFFER(176v180)	-	-
+34	00ae1a90	CParticleProgram	ExecuteProgram	304	not baselined: DIFFER(296v292)	-	-
+35	009a01c0	CBasicString<char>	ExtendData	320	not baselined: DIFFER(312v316)	-	-
+36	007aa880	_global	CTCVillage_FindValidTeleportPos	352	not baselined: DIFFER(350v346)	-	-
+37	00807f20	_global	std_find_if_EnemyFilter	512	not baselined: DIFFER(476v480)	-	-
+38	0099c1e0	CWideString	Replace	880	not baselined: DIFFER(613v609)	-	-
+39	00590f0b	CTCInventory	GetItemsListUIComponentPC	2907	not baselined: DIFFER(2912v2907)	working	7
+40	005a94bd	CTCInventoryTrade	OpenInventory	1482	not baselined: DIFFER(1488v1482)	working	8
+41	008e28f0	NCreatureMode::CModeThunderLightningStorm	NCreatureMode::CModeThunderLightningStorm::vfunc_3	416	not baselined: DIFFER(369v375)	-	-
+42	00a44420	_global	GFIsPointInTriangle	432	not baselined: DIFFER(418v424)	-	-
+43	007e0f20	CTCAICreatureWillPowerIndicator	FrameUpdate	544	not baselined: DIFFER(531v537)	-	-
+44	00825e00	_global	CAFile_ReadPrimitive	288	not baselined: DIFFER(256v263)	-	-
+45	00752b00	CTCLook	SetHeadLooking	768	not baselined: DIFFER(750v757)	-	-
+46	0088ac90	_global	GFSaveSkeletalMorphTargetToFile	432	not baselined: DIFFER(409v417)	-	-
+47	00a10b80	WordWrap_String	TokenizeA	576	not baselined: DIFFER(458v450)	-	-
+48	009f73c0	CVsyncCallbackTimer	OnPostSwapScreens	736	not baselined: DIFFER(724v732)	-	-
+49	0053e9a0	NUISystem::CScrollingViewport	NUISystem::CScrollingViewport::vfunc_1	592	not baselined: DIFFER(587v578)	-	-
+50	0059fc17	CTCInventoryTrade	AlreadyHaveSpecial	716	not baselined: DIFFER(725v716)	-	-
+51	00879900	NCameraModes::CProjectileWeapon	Update	3776	not baselined: DIFFER(3426v3415)	working	6
+52	00ac8360	QuadricOptimiserInternals::CVertexPairContraction	IsIllegal	480	not baselined: DIFFER(481v471)	-	-
+53	00935580	CAIStateGroup_MinionFaceHero	?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ	624	not baselined: DIFFER(605v617)	-	-
+54	007db5c0	CTCTavernGameCardBlackjack	Split	224	not baselined: DIFFER(237v224)	-	-
+55	00a12d20	CPhysicsMeshObject	GetNavigationLineList	448	not baselined: DIFFER(452v438)	-	-
+56	0084e810	NCameraModes::CBase	AddSubComponent	240	not baselined: DIFFER(192v176)	-	-
+57	0091b570	CAIStateGroup_SeekPerceivedThing	CAIStateGroup_SeekPerceivedThing::Update	752	not baselined: DIFFER(515v498)	-	-
+58	006e3890	CTCTalk	PlaySpeech	544	not baselined: DIFFER(546v529)	-	-
+59	007a76f0	CTCBattleCharge	CreateStartUpEffect	1248	not baselined: DIFFER(1219v1239)	-	-
+60	00589402	CTCInventory	GetStyleCardsListUIComponent	1582	not baselined: DIFFER(1564v1582)	-	-
+61	00a3a410	CWADBank	AddFile	960	not baselined: DIFFER(942v920)	-	-
+62	008f18c0	CTCTavernGameCardBase	UpdateHighlightedCard	784	not baselined: DIFFER(795v770)	-	-
+63	006a03a0	CCreatureAction_UseObject	CCreatureAction_UseObject::Initialise	832	not baselined: DIFFER(855v825)	-	-
+64	00677970	CPersistTraits<CReactionFrequencyTraitsArray>	TransferIn	2272	not baselined: DIFFER(2304v2272)	-	-
+65	008e9b70	NCreatureMode::CModeStrafe	AnimUpdate	1712	not baselined: DIFFER(1736v1705)	-	-
+66	00f3c990	_global	CTriangleStripifier2_GenerateStrips_Part1	1472	not baselined: DIFFER(1427v1463)	working	4
+67	0099fb60	_global	GFIntToCharString_JoinList	592	not baselined: DIFFER(390v428)	-	-
+68	00bebca0	CEnginePrimitiveManagerMeshBase	PreloadReflectionTexture	496	not baselined: DIFFER(445v484)	-	-
+69	008818a0	_global	CEnvironmentSpellEffectInterface_UpdateRadialBlurParams	416	not baselined: DIFFER(366v410)	-	-
+70	007542b0	CTCLook	CTCLook::OnAppearanceDraw	2272	not baselined: DIFFER(2220v2266)	-	-
+71	0054e6f0	NUISystem::CScrollingViewport	NUISystem::CScrollingViewport::vfunc_2	656	not baselined: DIFFER(690v644)	-	-
+72	004112a0	CPersistTraits<CSimVoice>	TransferIn	720	not baselined: DIFFER(642v705)	-	-
+73	00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2	Main	2768	not baselined: DIFFER(2821v2755)	working	2
+74	00807c30	_global	std_remove_if_ByPredicate	752	not baselined: DIFFER(659v749)	-	-
+75	0094ab00	CAIStateGroup_GoToPub	Update	2096	not baselined: DIFFER(1949v2067)	-	-
+76	00e93eb0	NScript::CV_HauntedHouseScript	Main	5328	not baselined: DIFFER(5173v5321)	-	-
+77	00e2ec30	CV_AmbushScamScript	GetTrickster	1344	not baselined: DIFFER(1053v1336)	-	-
+78	00ef9280	NScript::Cjoss_test_scriptsScript	Main	3168	not baselined: DIFFER(1972v3158)	-	-
+79	00446ef0	CGamePlayerInterface	SetControlScheme	1184	not baselined: -	-	-
+80	00621f70	CTCInventoryQuests	TakeQuest	1104	not baselined: -	-	-
+81	006224c0	CTCInventoryQuests	OpenInventoryPC	1344	not baselined: -	-	-
+82	00797740	_global	FUN_00797740	16	not baselined: -	-	-
+83	007d2ff0	CTCTavernGameCoinGolf	FrameUpdate	1200	not baselined: -	-	-
+84	007d3f80	CTCTavernGameCoinGolf	OnInitialActivate	1168	not baselined: -	-	-
+85	008f12d0	CTCTavernGameCardBase	ProcessInput	1104	not baselined: -	-	-
+86	0091e270	CAIStateGroup_HoverAttack	IsEnemyRunningAway	528	not baselined: -	-	-
+87	0092cb30	CAIStateGroup_GoToBed	IsHeroTrespassingPerceived	624	not baselined: -	-	-
+88	00939670	CAIStateGroup_SitRoundCampfire	?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ	368	not baselined: -	-	-
+89	009478a0	CAIStateGroup_StayNearFoodHall	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	400	not baselined: -	-	-
+90	00961ca0	CAIStateGroup_IceTrollIcicleAttack	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ	368	not baselined: -	working	0
+91	0096a8b0	CAIStateGroup_WhisperPotionCombat	?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4ES	544	not baselined: -	-	-
+92	0099f600	_global	operator+	144	not baselined: -	-	-
+93	00a64ef0	CMemoryAllocatorVariableSize	RemoveFromTree	368	not baselined: -	-	-
+94	00a7a8d0	CNavQuadTree	Initialise	1680	not baselined: -	-	-
+95	00ab1cc0	_global	BuildEntityScriptBindings_FromVertexIndices	624	not baselined: -	-	-
+96	00d9c680	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer	Main	2048	not baselined: -	-	-
+97	0122a2f0	_global	DynamicInit_013bb6a4	16	not baselined: -	-	-
+98	005ac10e	CTCInventoryTrade	ConstructActualBuyInventoryPC	3532	SRC_FAIL	-	-

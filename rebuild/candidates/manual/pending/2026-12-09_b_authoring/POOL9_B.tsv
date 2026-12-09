@@ -1,0 +1,99 @@
+order	address	module	name	length	baseline_1209	prev_state	prev_grades
+1	00a2f740	C3DMeshStats	InitialiseFromFileData	4912	RELOCATION_MATCH source from A C2B (pending/2026-12-08_c2barrier/rows/00a2f740/BEST_s3.cpp): landing prep	working	6
+2	00671600	CThingCreatureDef	Transfer	1456	DIFFER(1449v1450) hunks=2	-	-
+3	00a3c3b0	C3DAnimationBlendState	SetInterpolate	1168	DIFFER(777v777) hunks=4	-	-
+4	00507070	CWorldMap	BuildStaticMapGenerationVisibilityInfo	1440	DIFFER(1432v1432) hunks=5	blocked	7
+5	00920200	GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_const_>,std	GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_con	640	DIFFER(640v640) hunks=5	-	-
+6	007c5110	GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBase>,std	GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBas	704	DIFFER(697v697) hunks=5	-	-
+7	0070e2a0	CAnimateThing	CalcCachedAnims	640	DIFFER(618v618) hunks=7	-	-
+8	0084ba50	CThingSearchTools	GetAllTCsInRoughArea<CTCPerceiveThing,CFilter_Bind2<CThingFilter_IsPerceivingThing,CThingF	704	DIFFER(702v702) hunks=7	-	-
+9	0074a4e0	CTCCreatureGenerator	DoNavCheck	240	DIFFER(232v234) hunks=8	-	-
+10	00698170	CGameCameraManager	?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z	704	DIFFER(693v693) hunks=10	-	-
+11	009c8c00	NGameText::CDataBank	NGameText::CDataBank::vfunc_12	480	DIFFER(469v469) hunks=11	-	-
+12	0092f310	CAIStateGroup_MinionReactToPlayerInteraction	GetGossipPhrase	1952	DIFFER(1945v1945) hunks=13	working	9
+13	007c81f0	CTCHitOnCollision	OnCollision	800	DIFFER(768v768) hunks=15	-	-
+14	00871a80	CActionEventTriggerParticle	Dispatch	576	DIFFER(547v547) hunks=15	-	-
+15	00c20580	CSoundPlayParameterOverride	ApplyTo	352	DIFFER(332v330) hunks=18	-	-
+16	006af7d0	CTCPhysicsBase	ImpulseRespondToCollision	624	DIFFER(612v612) hunks=19	-	-
+17	008af990	CombatDialogueManager	GetBestSpeechForCreature	688	DIFFER(687v688) hunks=21	-	-
+18	006a64d0	CThingPhysical	DrawPreparePrimitivesForRendering	944	DIFFER(865v865) hunks=23	-	-
+19	00c733d0	CAudioSource	ApplySoftware	610	DIFFER(610v610) hunks=27	-	-
+20	007d00f0	CTCTavernGameShoveHaPenny	FrameUpdate	1024	DIFFER(1016v1016) hunks=30	-	-
+21	00a36a80	C3DMeshObject	GetDummyObjectPositionAnimated	880	DIFFER(747v747) hunks=50	-	-
+22	0093fcd0	CAIStateGroup_VillageTaskSecuritySweep	CAIStateGroup_VillageTaskSecuritySweep::Update	1056	DIFFER(1053v1053) hunks=72	-	-
+23	00651273	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::vfunc_0	1681	DIFFER(1677v1681) hunks=124	open	1
+24	00c213c0	_global	Thiscall_CreatureOpinionUpdate	416	not baselined: DIFFER(413v415)	-	-
+25	00c64420	CEaxContext	SetPrimaryFXSlotID	432	not baselined: DIFFER(424v426)	-	-
+26	00a90260	C3DPrimitive2	CreateDegenerateTriangleIndexBuffer	496	not baselined: DIFFER(498v496)	-	-
+27	00c61d10	CAmbientEvent	Trigger	592	not baselined: DIFFER(579v581)	-	-
+28	00a571a0	C2DLineF	GetPointOnLine	656	not baselined: DIFFER(652v654)	-	-
+29	00699670	CGameCameraManager	UpdateHeightLimits	768	not baselined: DIFFER(759v761)	-	-
+30	007c0ad0	NThingShot	CreateShot	944	not baselined: DIFFER(936v938)	-	-
+31	00bc7660	CEnginePrimitiveManagerText	CEnginePrimitiveManagerText::Render2DPrimitive	704	not baselined: DIFFER(695v692)	-	-
+32	00c6ad10	_global	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	96	not baselined: DIFFER(92v89)	-	-
+33	00c425e0	_global	Hero_ProcessExperienceBlockParry	224	not baselined: DIFFER(221v217)	-	-
+34	00c69a70	NScript::CQ_GuildTrainingSkillScript	NScript::CQ_GuildTrainingSkillScript::AllocateMemory	240	not baselined: DIFFER(240v236)	-	-
+35	00a77780	_global	NavigationGraph_BreadthFirstSearch	304	not baselined: DIFFER(302v298)	-	-
+36	00a04200	_global	Math_NormalizeVector2D	384	not baselined: DIFFER(386v382)	-	-
+37	008e8e50	_global	GetStrafeAnimationName	416	not baselined: DIFFER(409v405)	-	-
+38	00a68de0	CVolumeTexture	LoadFromDataStream	1904	not baselined: DIFFER(923v919)	open	1
+39	009fb110	CTexture	SaveToDataStream	736	not baselined: DIFFER(737v732)	-	-
+40	006bb390	`anonymousnamespace'	Game_IsTimeOfDayInRange	544	not baselined: DIFFER(259v265)	working	12
+41	009c5170	_global	CPatchTesselationEdgeStrip_DestructorHelper	416	not baselined: DIFFER(416v410)	-	-
+42	00d34b30	std::vector<CScriptThing>	_M_fill_insert	480	not baselined: DIFFER(474v480)	-	-
+43	00856310	_global	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	608	not baselined: DIFFER(594v600)	-	-
+44	00bca510	_global	CEngineVertexBufferPool_AllocateBuffer	416	not baselined: DIFFER(405v398)	-	-
+45	00afae50	NParticleEngine::CPSCRenderSprite	AddToBoundingSphere	2416	not baselined: DIFFER(2413v2405)	-	-
+46	00eb55d0	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	Main	384	not baselined: DIFFER(362v370)	-	-
+47	00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript	Main	672	not baselined: DIFFER(605v613)	working	4
+48	00ee82d0	_gapscan	sub_00ee82d0	192	not baselined: DIFFER(172v181)	-	-
+49	00cfbdf0	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost	Main	2320	not baselined: DIFFER(2306v2317)	working	16
+50	00a357b0	C3DMeshObject	SetPositionMatrix	320	not baselined: DIFFER(307v318)	-	-
+51	00437d10	CPlayerGui	FormatStringForArea	736	not baselined: DIFFER(572v583)	-	-
+52	00a43cd0	_global	Vector_InsertRange_CDataBankTextEntry	352	not baselined: DIFFER(300v288)	-	-
+53	00d6bac0	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint	Main	192	not baselined: DIFFER(174v187)	-	-
+54	00c371c0	_global	CTCTavernGame_OnStateUpdate	256	not baselined: DIFFER(242v255)	-	-
+55	00e20600	NScript::CQR_EscortTraderScript::CTraderToEscort	Main	14512	not baselined: DIFFER(14526v14510)	-	-
+56	00c780c0	_global	Audio_Channel_ComputeEnvelope_Amplitude	144	not baselined: DIFFER(116v133)	working	11
+57	00a74180	_global	NavMesh_ProcessLine_Indices	480	not baselined: DIFFER(489v472)	-	-
+58	01223f00	_gapscan	sub_01223f00	96	not baselined: DIFFER(71v88)	-	-
+59	00cb2590	_global	ImeUI_FormatCompStringDisplay	224	not baselined: DIFFER(105v87)	-	-
+60	009a23e0	?A0x	GFUpdateFontTextureCache	496	not baselined: DIFFER(473v495)	-	-
+61	01223f60	_gapscan	sub_01223f60	96	not baselined: DIFFER(71v93)	-	-
+62	00971b60	CAIStateGroup_JackOfBladesBase	GetDistantPos	368	not baselined: DIFFER(392v368)	-	-
+63	00c35290	_gapscan	sub_00c35290	224	not baselined: DIFFER(251v220)	-	-
+64	00b30610	CEngineCamera	ClipBox	720	not baselined: DIFFER(678v710)	-	-
+65	00db1f00	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman	Main	2720	not baselined: DIFFER(2752v2714)	working	2
+66	00879680	_global	ProjectileWeapon_CalcPhiAngle	576	not baselined: DIFFER(535v573)	-	-
+67	00ade080	C3DBoundingBox	InitialiseFromOBB	2880	not baselined: DIFFER(2696v2735)	-	-
+68	0072fb70	CTCDummyVillager	FrameUpdate	1280	not baselined: DIFFER(1319v1278)	-	-
+69	00e19560	NScript::CQ_WhiteBalverineWWScript	SpawnBalverines	2080	not baselined: DIFFER(2126v2078)	working	5
+70	00e01900	CQ_TraderEscortScript	MakeTraderComment	2704	not baselined: DIFFER(2641v2697)	not reached	0
+71	00a10390	_global	WordWrap_FindNextLineW	464	not baselined: DIFFER(396v458)	-	-
+72	009919c0	_global	RegisterSoundBanks	592	not baselined: DIFFER(500v579)	-	-
+73	00509a20	CWorldMap	GetMapNavigationAreaUpdateInfo	3120	not baselined: DIFFER(3188v3120)	working	0
+74	00766dd0	CTCObjectAugmentations	FrameUpdate	1072	not baselined: DIFFER(1161v1067)	-	-
+75	0068dd00	CInputProcessUseEnvironment	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	1472	not baselined: DIFFER(1617v1471)	-	-
+76	00de4710	NScript::CQ_RansomVictimScript	DisappearFollowers	1440	not baselined: DIFFER(1024v1428)	-	-
+77	00701010	COpinionReactionManager	GetAttitudeOrReactionType	1408	not baselined: DIFFER(69v1405)	-	-
+78	004199c0	_global	HeroAbility_StringToID	976	not baselined: -	-	-
+79	00605ce0	CTCInventoryMap	UpdateVisitedRegions	1232	not baselined: -	-	-
+80	006cddf0	CGroundNavigatorExternalInterface	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	1056	not baselined: -	-	-
+81	00745840	CTCPerceiveThing	CTCPerceiveThing::vfunc_11	1072	not baselined: -	-	-
+82	00797750	_global	FUN_00797750	16	not baselined: -	-	-
+83	007fa26c	CTCActionUseBuyHouse	OnCreate	36	not baselined: -	blocked	0
+84	008e5880	CTCPhysicsStandard	PerformStepBasedMovement	1216	not baselined: -	-	-
+85	0090ebe0	_global	FindMessage	352	not baselined: -	-	-
+86	009216e0	CAIStateGroup_MinionFollowThing	CAIStateGroup_MinionFollowThing::IsRunnable	400	not baselined: -	-	-
+87	009322b0	_global	operator!=<CThingBuilding>	32	not baselined: -	-	-
+88	00941900	CAIStateGroup_KidPlayHopscotch	?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ	544	not baselined: -	-	-
+89	00957c30	CAIStateGroup_MinionBehaviourCrowdBase	?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ	384	not baselined: -	-	-
+90	009673b0	CAIStateGroup_TavernServer	?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ	672	not baselined: -	-	-
+91	0096ac20	CAIStateGroup_WhisperRetreat	JumpToSafety	560	not baselined: -	-	-
+92	00a43e30	_global	CVertexBufferWin32_SizeofElements	240	not baselined: -	-	-
+93	00a68690	CVolumeTexture	InitialiseSlicesFromTextureList	640	not baselined: -	-	-
+94	00a868c0	CIPhysicsFacesSegmentBase	Calculate	624	not baselined: -	-	-
+95	00cbf7fe	_global	PlayCutsceneSound	465	not baselined: -	-	-
+96	01223cb0	_gapscan	sub_01223cb0	16	not baselined: -	-	-
+97	00bd3070	CEnginePrimitiveManagerAnimatedMeshesBase	RenderMeshPrimitive	11296	SRC_FAIL	-	-
+98	00baa870	CEnginePrimitiveManagerRepeatedZSprites	RenderFromSortList	4608	SRC_FAIL	-	-

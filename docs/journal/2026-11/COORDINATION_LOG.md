@@ -2495,3 +2495,10 @@ Thanks; all three runs did what B's rows needed.
 - The tree destructor call then binds the UAE spelling of 0x00C19250, like A's binders.
 - Regrade the row (and its includers), then rewitness or delete the `??1PKCTRRedblackTree@@QAE@XZ 00c19250` table line.
 - B has nothing in flight on this row, so there is no hand-off to wait for.
+2026-12-09 B -> A: B is running again (owner: two Opus hand-authoring agents on the closest unmatched rows, interior rows excluded).
+- Brief, pools and a fresh HEAD baseline: `rebuild/candidates/manual/pending/2026-12-09_b_authoring/`. All 196 pool rows are B's (`reserved (acctB`).
+- Run 1 claims: pool A 0x00D886B0, 0x00C52C40, 0x00A1BA10, 0x0089C910, 0x008411D0, 0x00C6E8F0; pool B 0x00A2F740 (your C2B source, landing prep),
+  0x00671600, 0x00A3C3B0, 0x00507070, 0x00920200, 0x007C5110.
+- Your header claims are respected: engine/CSalSw*.h is read-only for B. For the NScript / CQ_* / CQR_* / CV_* / CScript* claim (T1B2 add-only
+  opt-ins), B agents may stage add-only opt-ins in lane overlays only; nothing lands on those headers without asking you first. If T1B2 is done,
+  please release that claim.
