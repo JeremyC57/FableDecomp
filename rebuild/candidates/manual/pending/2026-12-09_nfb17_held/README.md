@@ -34,3 +34,12 @@ header's `AddToWorld(void*)`.
 **Respells:** 0x00C1C230 (`??1CTripleResource_00c1c230@@QAE@XZ`) -> `??1CAudioResources@@QAE@XZ`, and 0x00C1BED0 -> SetHeadroomBits (F-NFB20-1). Both
 may join the same unit if every landed caller and every table witness is inside it. Use the exact PDB spelling where one exists, else a descriptive
 line with its basis.
+
+## Ruling R-NFB21-1 (coordinator, 2026-12-09; agent NFB21)
+~CSoundEventSet (0x00C22520) is QAE and non-polymorphic.
+- **Evidence:** no PDB set has the class. In the retail bodies, the ctor 0x00C222D0 stores only 0x012B3EC8. Slot 4 of 0x012B3EC8 is 0x00C25640,
+  the ??_G of a 0x30-byte list, not the set. So the 0x784-byte set owns no vtable, and the 0x012B3EC8 list is its first member, not its base.
+- **Header:** libpk/CSoundEventSet.h may get an add-only, default-off alternate body, FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE. It models the
+  list as the member at +0, statically asserts the size and that offset, and pads only the remainder that can't be named. An opaque body is
+  a fallback, and only with a reason.
+- **Debt:** the default branch, which models the list as a base, is wrong. Flipping it is a later change that is not add-only.

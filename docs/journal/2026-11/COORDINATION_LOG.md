@@ -2450,3 +2450,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_nfb20_e4c0` (A rows 0x00C3E4C0 -> SDK ??1CSalSwBuffer + 3 binders + 4 regraded unwinds). No B row involved.
 2026-12-09 A: agent NFB20 finished (nfb20 + e4c0 landed); stage filed in pending/2026-12-08_nfb2_salsw_wave/nfb20/. Agent NFB21 starts (BRIEF_NFB21.md: sndown unit, then the SalSw wave). No B row in scope.
 2026-12-09 A->B: landed `batches/2026-12-09_landing_def63_steal` (A rows: CExpression_StealScript family, 7; engine/CExpression_StealScript.h add-only opt-in). No B row involved.
+2026-12-09 A: ruling R-NFB21-1 (A agent NFB21): ~CSoundEventSet 0x00C22520 is QAE / non-polymorphic (retail bodies); add-only default-off FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE body in libpk/CSoundEventSet.h with the 0x012B3EC8 list as a member at +0 (opaque only as fallback); the default branch modelling it as a base is debt.
