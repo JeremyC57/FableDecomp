@@ -1,0 +1,44 @@
+addr       parity           behav  name
+00c4d790   RELOCATION_MATCH PASS   Suspend
+00c4d7d0   RELOCATION_MATCH PASS   Resume
+00c4d870   RELOCATION_MATCH PASS   GenBuffers
+00c4d8c0   RELOCATION_MATCH PASS   DeleteBuffers
+00c4d910   RELOCATION_MATCH PASS   BufferData
+00c4d960   RELOCATION_MATCH PASS   GetError
+00c4dbe0   RELOCATION_MATCH PASS   CheckError
+00c4dc40   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c4dc40   RELOCATION_MATCH PASS   Create
+00c4e1b0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c4e1b0   WARN RELOC_NAME: ?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ -> 00c4de00 labelled 'CSalOpenALBuffer::MakeStereoBuffer'
+00c4e1b0   RELOCATION_MATCH PASS   SetData
+00c574b0   RELOCATION_MATCH PASS   GenSources
+00c57550   RELOCATION_MATCH PASS   SourceI
+00c57690   RELOCATION_MATCH PASS   SourceQueueBuffers
+00c57730   RELOCATION_MATCH PASS   GetEnumValue
+00c57800   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c57800   RELOCATION_MATCH PASS   CreateAndPlay
+00c72930   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72930   RELOCATION_MATCH PASS   Create
+00c72a40   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72a40   RELOCATION_MATCH PASS   SetSourceProperty
+00c72c40   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72c40   RELOCATION_MATCH PASS   UpdateQueue
+
+WINS: 17
+  00c4d790 RELOCATION_MATCH CSalOpenAL::?Suspend@CSalOpenAL@@AAEXXZ
+  00c4d7d0 RELOCATION_MATCH CSalOpenAL::?Resume@CSalOpenAL@@AAEXXZ
+  00c4d870 RELOCATION_MATCH CSalOpenAL::?GenBuffers@CSalOpenAL@@QAEXIPAI@Z
+  00c4d8c0 RELOCATION_MATCH CSalOpenAL::?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z
+  00c4d910 RELOCATION_MATCH CSalOpenAL::?BufferData@CSalOpenAL@@QAEXIHPAXII@Z
+  00c4d960 RELOCATION_MATCH CSalOpenAL::?GetError@CSalOpenAL@@QAEHXZ
+  00c4dbe0 RELOCATION_MATCH CSalOpenAL::?CheckError@CSalOpenAL@@QAEHXZ
+  00c4dc40 RELOCATION_MATCH CAudioBuffer::?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z
+  00c4e1b0 RELOCATION_MATCH CAudioSoundBuffer::?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z
+  00c574b0 RELOCATION_MATCH CSalOpenAL::?GenSources@CSalOpenAL@@QAEXIPAI@Z
+  00c57550 RELOCATION_MATCH CSalOpenAL::?SourceI@CSalOpenAL@@QAEXIHH@Z
+  00c57690 RELOCATION_MATCH CSalOpenAL::?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+  00c57730 RELOCATION_MATCH CSalOpenAL::?GetEnumValue@CSalOpenAL@@QAEHPAE@Z
+  00c57800 RELOCATION_MATCH CVtable_012b8ed4::?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z
+  00c72930 RELOCATION_MATCH CSalOpenALVoice::?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+  00c72a40 RELOCATION_MATCH CAudioSource::?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z
+  00c72c40 RELOCATION_MATCH CSalOpenALVoice::?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z

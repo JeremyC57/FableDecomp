@@ -1,0 +1,17 @@
+00c4d960:       1 NOADDR 
+00c4dbe0:       1 EQ       2 NOADDR 
+00c57690:       1 NOADDR 
+00c4d870:       1 NOADDR 
+00c574b0:       1 NOADDR 
+00c57550:       1 NOADDR 
+00c57730:       1 NOADDR 
+00c4d790: 
+00c4d7d0: 
+00c4d8c0:       1 NOADDR 
+00c4d910:       1 NOADDR 
+00c72c40:       2 EQ       3 NOADDR 
+00c4e1b0:       3 EQ       3 NOADDR 
+00c57800:       3 EQ       1 NOADDR 
+00c4dc40:       7 EQ       4 NOADDR 
+00c72930:       5 EQ       3 NOADDR 
+00c72a40:       3 EQ       2 NOADDR 

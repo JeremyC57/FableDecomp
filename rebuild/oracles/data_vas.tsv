@@ -5285,7 +5285,7 @@ va	section	kind	evidence
 0x01436E4C	.data	bound	?g_pEngineBillboardGenerator@@3PAVCEngineBillboardGenerator@@A (witness 00b26360)
 0x01436E50	.data	bound	?GPSkyRenderer@NEngineInternal@@3PAVCEngineSkyRenderer@@A (witness 00b783f0)
 0x01436E54	.data	bound	?g_pSeaBodyManager_01436e54@@3PAUCSeaBodyManager_01436e54@@A (witness 00b23f00)
-0x01436E58	.data	bound	?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A (witness 00b92450)
+0x01436E58	.data	bound	?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (witness 00b92300)
 0x01436E5C	.data	bound	?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A (witness 00b8d420)
 0x01436E60	.data	bound	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A (witness 00bb3e80)
 0x01436E68	.data	bound	?g_object_01436e68@@3PAUCGlobalObject@@A (witness 00b806c0)

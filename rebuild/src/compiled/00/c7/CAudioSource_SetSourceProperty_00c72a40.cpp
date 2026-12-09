@@ -1,5 +1,5 @@
 // CAudioSource::SetSourceProperty(CItem* item) -- attach a sound buffer to the OpenAL source: translate the handle through the virtual lookup, clear the AL error state, then alSourcei(source, AL_BUFFER, id) and check the error
-// Leaf: ?SetSourceProperty@CAudioSource@@
+// Leaf: ?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z
 // Grade: RELOCATION_MATCH (wave-2 sec6): rebuilt on the c72800 CAudioContext model (g_AudioContext 0x0143BDB0, inline
 //   GetError/Sourcei lazy resolvers, CheckError 0x00C4DBE0 returning long) with chunk 599's reference-local lever
 //   (CAudioContext& context = g_AudioContext first): this in esi / buffer in edi as retail; returns PrepareBuffer's
@@ -14,71 +14,15 @@
 // Shape: each AL entry point is an inline wrapper whose parameters are evaluated before its lazy lookup
 // `if (!p) p = flag ? Resolve(name) : GetProcAddress(module, name);` (the name pushed once for both arms), so the source
 // and the translated handle sit in esi/edi across the lookup; calling the pointers inline keeps `this` live instead.
-// The loader's inline OpenAL wrappers: the parameters are evaluated (into registers) before the lazy lookup.
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);   // IAT 0x0143FE44
-typedef long (__cdecl* PFN_alGetError)();
-typedef void (__cdecl* PFN_alSourcei)(unsigned long source, long param, long value);
-typedef void (__cdecl* PFN_alGetSourcei)(unsigned long source, long param, long* value);
-typedef void (__cdecl* PFN_alSourceStop)(unsigned long source);
-typedef void (__cdecl* PFN_alSourceRewind)(unsigned long source);
-
-// Retail OpenAL wrapper (no RTTI; the global instance at 0x0143BDB0): the landed CAudioContext model (0x00C575A0 GetSourcei,
-// 0x00C57AF0, 0x00C72AF0): module +4, lazily resolved entry points, alGetProcAddress flag +0x104.
-struct CAudioContext {
-    void*              __vftable;                   // +0x00
-    void*              Module;                      // +0x04 (0x0143BDB4)
-    unsigned char      _pad08[0x54];
-    PFN_alSourcei      pfnSourcei;                  // +0x5c (0x0143BE0C) "alSourcei"
-    unsigned char      _pad60[0x08];
-    PFN_alGetSourcei   pfnGetSourcei;               // +0x68 (0x0143BE18) "alGetSourcei"
-    unsigned char      _pad6c[0x10];
-    PFN_alSourceStop   pfnSourceStop;               // +0x7c (0x0143BE2C) "alSourceStop"
-    unsigned char      _pad80[4];
-    PFN_alSourceRewind pfnSourceRewind;             // +0x84 (0x0143BE34) "alSourceRewind"
-    unsigned char      _pad88[0x58];
-    PFN_alGetError     pfnGetError;                 // +0xe0 (0x0143BE90) "alGetError"
-    unsigned char      _pade4[0x20];
-    bool               UseALGetProcAddress;         // +0x104 (0x0143BEB4)
-    void* GetProcAddress(const char* name);         // 0x00C4D740
-    void PlaySource(unsigned long source);          // 0x00C575F0 ("alSourcePlay", out of line)
-    long CheckError();                              // 0x00C4DBE0
-    long GetError()                                 // inline here ("alGetError")
-    {
-        if (!pfnGetError)
-            pfnGetError = (PFN_alGetError)(UseALGetProcAddress ? GetProcAddress("alGetError")
-                                                          : ::GetProcAddress(Module, "alGetError"));
-        return pfnGetError();
-    }
-    void Sourcei(unsigned long source, long param, long value)   // inline here (out of line at 0x00C57550)
-    {
-        if (!pfnSourcei)
-            pfnSourcei = (PFN_alSourcei)(UseALGetProcAddress ? GetProcAddress("alSourcei")
-                                                        : ::GetProcAddress(Module, "alSourcei"));
-        pfnSourcei(source, param, value);
-    }
-    void GetSourcei(unsigned long source, long param, long* value)   // inline here (out of line at 0x00C575A0)
-    {
-        if (!pfnGetSourcei)
-            pfnGetSourcei = (PFN_alGetSourcei)(UseALGetProcAddress ? GetProcAddress("alGetSourcei")
-                                                                : ::GetProcAddress(Module, "alGetSourcei"));
-        pfnGetSourcei(source, param, value);
-    }
-    void SourceStop(unsigned long source)
-    {
-        if (!pfnSourceStop)
-            pfnSourceStop = (PFN_alSourceStop)(UseALGetProcAddress ? GetProcAddress("alSourceStop")
-                                                              : ::GetProcAddress(Module, "alSourceStop"));
-        pfnSourceStop(source);
-    }
-    void SourceRewind(unsigned long source)
-    {
-        if (!pfnSourceRewind)
-            pfnSourceRewind = (PFN_alSourceRewind)(UseALGetProcAddress ? GetProcAddress("alSourceRewind")
-                                                                  : ::GetProcAddress(Module, "alSourceRewind"));
-        pfnSourceRewind(source);
-    }
-};
-extern CAudioContext g_AudioContext;                // 0x0143BDB0
+// Platform (NFB33 run buf): ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 through engine/CSalOpenAL.h (B's header, reached through
+// engine/CSalOpenALVoice.h, RN-NFB30-1): the header inlines GetError and SourceI are expanded in line, CheckError is a call to its
+// out-of-line copy ?CheckError@CSalOpenAL@@QAEHXZ 0x00C4DBE0. The row-local stand-in platform model CAudioContext / g_AudioContext is
+// gone; the stand-in voice classes of the self are unchanged.
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#include "engine/CSalOpenALVoice.h"
 
 struct CItem;
 // GameCODA voice base (no PDB/RTTI; names descriptive): the landed CCodaVoice (ctor 0x00C59BA0, vtable 0x012B5C10).
@@ -135,11 +79,11 @@ public:
 
 long CAudioSource::SetSourceProperty(CItem* item)
 {
-    CAudioContext& context = g_AudioContext;
+    CSalOpenAL& context = g_OpenAL;
     long result = PrepareBuffer(item, (unsigned long*)&item);
     if (result < 0)
         return result;
     context.GetError();
-    context.Sourcei(SourceId, 0x1009 /* AL_BUFFER */, (long)item);
+    context.SourceI(SourceId, 0x1009 /* AL_BUFFER */, (int)item);
     return context.CheckError();
 }

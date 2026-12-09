@@ -7,10 +7,12 @@
 //   compared over the catalog length), and the SDK bodies of PlayQueue and Update call it at the two retail call sites. No PDB set names
 //   it. Was the stand-in ?QueueNextBuffer@CAudioSource@@QAEJPAVCircularQueue@@_J_N@Z on a row-local voice model (NFB30 run calc).
 // Callees: the virtual GetBufferID (slot 19, +0x4C); three queue members and three platform members still landed under stand-in
-//   spellings, bound through the row-local binders CircularQueue / CAudioContext so that their spellings do not change in this run (the
+//   spellings, bound through the row-local binder CircularQueue so that their spellings do not change in this run (the
 //   SDK relocations at the same sites name them, a one-source lead, F-NFB30-1): GetItemAtIndex 0x00C44430 (SDK
 //   CCodaBufferQueue::IsBufferValid), GetItem 0x00C442C0 (GetBuffer), GetTime 0x00C442D0 (GetBufferTime); on the platform object
-//   0x0143BDB0 GetError 0x00C4D960, SourceQueueBuffers 0x00C57690, CheckError 0x00C4DBE0 (the SDK's CSalOpenAL members of those names).
+//   ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 (engine/CSalOpenAL.h) the out-of-line copies ?GetError@CSalOpenAL@@QAEHXZ 0x00C4D960,
+//   ?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z 0x00C57690 and ?CheckError@CSalOpenAL@@QAEHXZ 0x00C4DBE0 (header inlines this function
+//   does not expand; the row-local stand-in platform binder CAudioContext / g_AudioContext is gone: NFB33 run buf).
 // Shape: one positive `&&` / `||` guard around a block that ends in its own `return 0`, and a positive `time <= rtTime` test inside (jg
 //   first on the high word): both `return 0` epilogues sit at the end; the buffer id local lives in the dead bForce argument slot;
 //   `m_nQueueAdd > 0` is the unsigned ja; the negative results of GetBufferID and CheckError are returned as they are.
@@ -42,13 +44,6 @@ public:
     CItem* GetItem(unsigned long index);                 // 0x00C442C0
     __int64 GetTime(unsigned long index);                // 0x00C442D0
 };
-struct CAudioContext {                                   // stand-in model of the platform object (F-NFB28-1): out-of-line members only
-    long GetError();                                                                // 0x00C4D960
-    void SourceQueueBuffers(unsigned long source, long count, const unsigned long* buffers);   // 0x00C57690
-    long CheckError();                                                              // 0x00C4DBE0
-};
-extern CAudioContext g_AudioContext;                     // 0x0143BDB0
-
 int CSalOpenALVoice::UpdateQueue(const CCodaBufferQueue& rcQueue, CREFTIME rtTime, bool bForce)
 {
     CircularQueue* queue = (CircularQueue*)&rcQueue;
@@ -59,9 +54,9 @@ int CSalOpenALVoice::UpdateQueue(const CCodaBufferQueue& rcQueue, CREFTIME rtTim
             int result = GetBufferID(*reinterpret_cast<CSalBuffer*>(item), bufferId);
             if (result < 0)
                 return result;
-            g_AudioContext.GetError();
-            g_AudioContext.SourceQueueBuffers(m_uiVoice, 1, (const unsigned long*)&bufferId);
-            result = g_AudioContext.CheckError();
+            g_OpenAL.GetError();
+            g_OpenAL.SourceQueueBuffers(m_uiVoice, 1, &bufferId);
+            result = g_OpenAL.CheckError();
             if (result < 0)
                 return result;
             ++m_nQueued;

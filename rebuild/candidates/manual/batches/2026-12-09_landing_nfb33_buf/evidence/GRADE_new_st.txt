@@ -1,0 +1,57 @@
+addr       parity           behav  name
+00c4d960   WARN STANDIN_LEAF ?GetError@CSalOpenAL@@QAEHXZ (catalog CAudioContext::GetError; names another function)
+00c4d960   RELOCATION_MATCH PASS   GetError
+00c4dbe0   WARN STANDIN_LEAF ?CheckError@CSalOpenAL@@QAEHXZ (catalog CAudioContext::CheckError; names another function)
+00c4dbe0   RELOCATION_MATCH PASS   CheckError
+00c57690   WARN STANDIN_LEAF ?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z (catalog CAudioContext::SourceQueueBuffers; names another function)
+00c57690   RELOCATION_MATCH PASS   SourceQueueBuffers
+00c4d870   WARN STANDIN_LEAF ?GenBuffers@CSalOpenAL@@QAEXIPAI@Z (catalog CAudioContext::GenBuffers; names another function)
+00c4d870   RELOCATION_MATCH PASS   GenBuffers
+00c574b0   WARN STANDIN_LEAF ?GenSources@CSalOpenAL@@QAEXIPAI@Z (catalog CAudioContext::GenSources; names another function)
+00c574b0   RELOCATION_MATCH PASS   GenSources
+00c57550   WARN STANDIN_LEAF ?SourceI@CSalOpenAL@@QAEXIHH@Z (catalog CAudioContext::Sourcei; names another function)
+00c57550   RELOCATION_MATCH PASS   Sourcei
+00c57730   WARN STANDIN_LEAF ?GetEnumValue@CSalOpenAL@@QAEHPAE@Z (catalog CAudioContext::GetEnumValue; names another function)
+00c57730   RELOCATION_MATCH PASS   GetEnumValue
+00c4d790   WARN STANDIN_LEAF ?Suspend@CSalOpenAL@@AAEXXZ (catalog CAudioContext::Suspend; names another function)
+00c4d790   RELOCATION_MATCH PASS   Suspend
+00c4d7d0   WARN STANDIN_LEAF ?Resume@CSalOpenAL@@AAEXXZ (catalog CAudioContext::Process; names another function)
+00c4d7d0   RELOCATION_MATCH PASS   Process
+00c4d8c0   WARN STANDIN_LEAF ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z (catalog CAudioContext::DeleteBuffers; names another function)
+00c4d8c0   RELOCATION_MATCH PASS   DeleteBuffers
+00c4d910   WARN STANDIN_LEAF ?BufferData@CSalOpenAL@@QAEXIHPAXII@Z (catalog CAudioContext::BufferData; names another function)
+00c4d910   RELOCATION_MATCH PASS   BufferData
+00c72c40   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72c40   RELOCATION_MATCH PASS   UpdateQueue
+00c4e1b0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c4e1b0   WARN RELOC_NAME: ?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ -> 00c4de00 labelled 'CSalOpenALBuffer::MakeStereoBuffer'
+00c4e1b0   RELOCATION_MATCH PASS   SetData
+00c57800   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c57800   RELOCATION_MATCH PASS   CreateAndPlay
+00c4dc40   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c4dc40   WARN RELOC_NAME: ?Resume@CSalOpenAL@@AAEXXZ -> 00c4d7d0 labelled 'CAudioContext::Process'
+00c4dc40   RELOCATION_MATCH PASS   Create
+00c72930   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72930   RELOCATION_MATCH PASS   Create
+00c72a40   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72a40   RELOCATION_MATCH PASS   SetSourceProperty
+
+WINS: 17
+  00c4d960 RELOCATION_MATCH CAudioContext::?GetError@CSalOpenAL@@QAEHXZ
+  00c4dbe0 RELOCATION_MATCH CAudioContext::?CheckError@CSalOpenAL@@QAEHXZ
+  00c57690 RELOCATION_MATCH CAudioContext::?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+  00c4d870 RELOCATION_MATCH CAudioContext::?GenBuffers@CSalOpenAL@@QAEXIPAI@Z
+  00c574b0 RELOCATION_MATCH CAudioContext::?GenSources@CSalOpenAL@@QAEXIPAI@Z
+  00c57550 RELOCATION_MATCH CAudioContext::?SourceI@CSalOpenAL@@QAEXIHH@Z
+  00c57730 RELOCATION_MATCH CAudioContext::?GetEnumValue@CSalOpenAL@@QAEHPAE@Z
+  00c4d790 RELOCATION_MATCH CAudioContext::?Suspend@CSalOpenAL@@AAEXXZ
+  00c4d7d0 RELOCATION_MATCH CAudioContext::?Resume@CSalOpenAL@@AAEXXZ
+  00c4d8c0 RELOCATION_MATCH CAudioContext::?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z
+  00c4d910 RELOCATION_MATCH CAudioContext::?BufferData@CSalOpenAL@@QAEXIHPAXII@Z
+  00c72c40 RELOCATION_MATCH CSalOpenALVoice::?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z
+  00c4e1b0 RELOCATION_MATCH CAudioSoundBuffer::?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z
+  00c57800 RELOCATION_MATCH CVtable_012b8ed4::?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z
+  00c4dc40 RELOCATION_MATCH CAudioBuffer::?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z
+  00c72930 RELOCATION_MATCH CSalOpenALVoice::?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+  00c72a40 RELOCATION_MATCH CAudioSource::?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z
+EXIT 0

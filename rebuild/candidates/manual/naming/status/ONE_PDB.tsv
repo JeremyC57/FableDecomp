@@ -9948,6 +9948,7 @@ address	set	witnessed_by_other_row	symbol
 01436e38	egod	y	?GPScreenEffectDisplacementRenderer@NEngineInternal@@3PAVCEngineScreenEffectDisplacementRenderer@@A
 01436e3c	egod	y	?GPScreenEffectOutlineGlow@NEngineInternal@@3PAVCEngineScreenEffectOutlineGlow@@A
 01436e50	egod	y	?GPSkyRenderer@NEngineInternal@@3PAVCEngineSkyRenderer@@A
+01436e58	egod	y	?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A
 01436e5c	egod	y	?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A
 01436e60	egod	y	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A
 01436e70	egod	y	?GPPrimitiveAttachmentManager@NEngineInternal@@3PAVCEnginePrimitiveAttachmentManager@@A

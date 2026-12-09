@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00c4d960   RELOCATION_MATCH PASS   GetError
+00c4dbe0   RELOCATION_MATCH PASS   CheckError
+00c57690   RELOCATION_MATCH PASS   SourceQueueBuffers
+00c4d870   RELOCATION_MATCH PASS   GenBuffers
+00c574b0   RELOCATION_MATCH PASS   GenSources
+00c57550   RELOCATION_MATCH PASS   Sourcei
+00c57730   RELOCATION_MATCH PASS   GetEnumValue
+00c4d790   RELOCATION_MATCH PASS   Suspend
+00c4d7d0   RELOCATION_MATCH PASS   Process
+00c4d8c0   RELOCATION_MATCH PASS   DeleteBuffers
+00c4d910   RELOCATION_MATCH PASS   BufferData
+00c72c40   RELOCATION_MATCH PASS   UpdateQueue
+00c4e1b0   WARN RELOC_NAME: ?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ -> 00c4de00 labelled 'CSalOpenALBuffer::MakeStereoBuffer'
+00c4e1b0   RELOCATION_MATCH PASS   SetData
+00c57800   RELOCATION_MATCH PASS   CreateAndPlay
+00c4dc40   RELOCATION_MATCH PASS   Create
+00c72930   RELOCATION_MATCH PASS   Create
+00c72a40   RELOCATION_MATCH PASS   SetSourceProperty
+
+WINS: 17
+  00c4d960 RELOCATION_MATCH CAudioContext::?GetError@CAudioContext@@
+  00c4dbe0 RELOCATION_MATCH CAudioContext::?CheckError@CAudioContext@@
+  00c57690 RELOCATION_MATCH CAudioContext::?SourceQueueBuffers@CAudioContext@@
+  00c4d870 RELOCATION_MATCH CAudioContext::?GenBuffers@CAudioContext@@QAEXJPAK@Z
+  00c574b0 RELOCATION_MATCH CAudioContext::?GenSources@CAudioContext@@QAEXJPAK@Z
+  00c57550 RELOCATION_MATCH CAudioContext::?Sourcei@CAudioContext@@QAEXKJJ@Z
+  00c57730 RELOCATION_MATCH CAudioContext::GetEnumValue
+  00c4d790 RELOCATION_MATCH CAudioContext::?Suspend@CAudioContext@@
+  00c4d7d0 RELOCATION_MATCH CAudioContext::?Process@CAudioContext@@
+  00c4d8c0 RELOCATION_MATCH CAudioContext::?DeleteBuffers@CAudioContext@@QAEXJPBK@Z
+  00c4d910 RELOCATION_MATCH CAudioContext::?BufferData@CAudioContext@@
+  00c72c40 RELOCATION_MATCH CSalOpenALVoice::?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z
+  00c4e1b0 RELOCATION_MATCH CAudioSoundBuffer::?SetData@CAudioSoundBuffer@@
+  00c57800 RELOCATION_MATCH CVtable_012b8ed4::?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z
+  00c4dc40 RELOCATION_MATCH CAudioBuffer::?Create@CAudioBuffer@@
+  00c72930 RELOCATION_MATCH CSalOpenALVoice::?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+  00c72a40 RELOCATION_MATCH CAudioSource::?SetSourceProperty@CAudioSource@@
+EXIT 0

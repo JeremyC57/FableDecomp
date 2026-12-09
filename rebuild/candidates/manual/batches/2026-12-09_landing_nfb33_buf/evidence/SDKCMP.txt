@@ -1,0 +1,17 @@
+# NFB33 run buf: tools/sdkcmp2.py, SDK 2.10 CODAApi.lib Release COMDAT v retail bytes, bounded to the catalog length (RLEN), relocation fields masked. SDK objects re-extracted from CODAApi.lib into my dir (control: SourceStop 0x00C57640 75 / 75, 0 structural)
+00c57640 ?SourceStop@CSalOpenAL@@QAEXI@Z SalOpenALVoice.obj sdk_len 75 retail_len 75 insns 27/27 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c4d960 ?GetError@CSalOpenAL@@QAEHXZ SalOpenAL2DVoice.obj sdk_len 67 retail_len 67 insns 21/21 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c4dbe0 ?CheckError@CSalOpenAL@@QAEHXZ SalOpenALBuffer.obj sdk_len 85 retail_len 85 insns 27/27 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c57690 ?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z SalOpenALVoice.obj sdk_len 79 retail_len 79 insns 25/25 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c4d870 ?GenBuffers@CSalOpenAL@@QAEXIPAI@Z SalOpenALBuffer.obj sdk_len 65 retail_len 65 insns 23/23 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c574b0 ?GenSources@CSalOpenAL@@QAEXIPAI@Z SalOpenALVoice.obj sdk_len 65 retail_len 65 insns 23/23 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c57550 ?SourceI@CSalOpenAL@@QAEXIHH@Z SalOpenALVoice.obj sdk_len 70 retail_len 70 insns 25/25 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c4d790 ?Suspend@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 43 retail_len 50 insns 16/17 structural_diffs 1 layout_only_diffs 1 relocs 2
+00c4d7d0 ?Resume@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 43 retail_len 50 insns 16/17 structural_diffs 1 layout_only_diffs 1 relocs 2
+00c4d8c0 ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z SalOpenALBuffer.obj sdk_len 65 retail_len 65 insns 23/23 structural_diffs 0 layout_only_diffs 1 relocs 3
+00c4d910 ?BufferData@CSalOpenAL@@QAEXIHPAXII@Z SalOpenALBuffer.obj sdk_len 80 retail_len 80 insns 29/29 structural_diffs 0 layout_only_diffs 1 relocs 3
+# 0x00C57730 GetEnumValue: no SDK symbol (llvm-nm over the 115 Release objects and strings over CODAApi.lib / CODAApiDbg.lib: 0 hits for EnumValue; OpenAL32*.lib has the AL entry point only)
+# -v listing of the two rows with a structural difference:
+   layout: sdk mov ecx, dword ptr [esi + 0xfc]          retail mov ecx, dword ptr [esi + 0x100]
+   + retail mov byte ptr [esi + 0x1b0], 1
+00c4d790 ?Suspend@CSalOpenAL@@AAEXXZ SalOpenAL.obj sdk_len 43 retail_len 50 insns 16/17 structural_diffs 1 layout_only_diffs 1 relocs 2

@@ -5570,7 +5570,7 @@ __imp__GetProcAddress@8	0143fe44	00c4d740
 ??1CAIStateGroupRoot_00c54110@@QAE@XZ	00c6ac50	00c54110
 ??_7CScriptDefinitionManager_00c54110@@6B@	012b89c8	00c54110
 @FableSub_c54170@4	00c6a3d0	00c54170
-?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	00c4d960
+?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	00c55980
 ?Reset@CScreenEffectPriorityStack@@QAEXJ@Z	00c55b70	00c55c80
 ??_7CParticleTypePair_00c55cd0@@6B@	012b8c18	00c55cd0
 ?Init@CParticleTypePair_00c55cd0@@QAEXJ@Z	00c55b70	00c55cd0
@@ -9914,10 +9914,7 @@ __imp__ceil	014400f4	00c46900
 ?GetFreeHead@CVoicePool@@QAEPAUCPooledVoice@@XZ	00c3c9a0	00c4d520
 ?PopFree@CVoicePool@@QAEXXZ	00c3ca30	00c4d520
 ?PushActive@CVoicePool@@QAEXPAUCPooledVoice@@@Z	00c3c9b0	00c4d520
-?BufferData@CAudioContext@@QAEXKJPBXJJ@Z	00c4d910	00c4e1b0
-?CheckError@CAudioContext@@QAEJXZ	00c4dbe0	00c4e1b0
 ?Create@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z	00c4dc40	00c4e1b0
-?GetError@CAudioContext@@QAEJXZ	00c4d960	00c4e1b0
 ?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ	00c4de00	00c4e1b0
 ?Create@CListenerStateFactory@@QAEPAUCListenerState@@XZ	00c3dde0	00c52980
 ?Refresh@CListenerState@@QAEXXZ	00c40d10	00c52980
@@ -9995,7 +9992,6 @@ _decode_packed_entry_number@8	00c96320	00c96700
 ?GetItem@CircularQueue@@QAEPAUCItem@@K@Z	00c442c0	00c72c40
 ?GetItemAtIndex@CircularQueue@@QAE_NK@Z	00c44430	00c72c40
 ?GetTime@CircularQueue@@QAE_JK@Z	00c442d0	00c72c40
-?SourceQueueBuffers@CAudioContext@@QAEXKJPBK@Z	00c57690	00c72c40
 ?CreateSharedOps@@YA_NXZ	00c74360	00c74420
 ?s_refCount@CDspObject@@2JA	0143cce0	00c74360
 ?MixerAlloc@@YAPAXK@Z	00c3c360	00c775e0
@@ -18776,9 +18772,6 @@ _IID_IDirectInput8W	012acbf4	00a60050
 ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xeaff0e08@@QBE_NPBVCThing@@0@Z	0097abf0	0097ad10
 ??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xeaff0e08@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xeaff0e08@@@Z	0097b2c0	0097b320
 ?g_CameraHeadOffset@@3VC3DVector@@A	01380c44	00712340
-?DeleteBuffers@CAudioContext@@QAEXJPBK@Z	00c4d8c0	00c4dc40
-?Process@CAudioContext@@QAEXXZ	00c4d7d0	00c4dc40
-?Suspend@CAudioContext@@QAEXXZ	00c4d790	00c4dc40
 ??E?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAEAAU01@XZ	00613630	005fb140
 ?GetWorldMapOffset@CRegion@@QBE?BVC2DVector@@XZ	006bbf40	005fb140
 ??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z	004ab8b0	0072a090
@@ -22042,10 +22035,6 @@ _drftb1@20	00c9b9f0	00c9bc30
 ?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z	00c71430	00c56a40
 ?InitialiseListener@CAudioContext@@QAEXXZ	00c568f0	00c56a40
 ?SetVolume@CAudioMixer@@QAEXM@Z	00c71640	00c56a40
-?GenBuffers@CAudioContext@@QAEXJPAK@Z	00c4d870	00c57800
-?GenSources@CAudioContext@@QAEXJPAK@Z	00c574b0	00c57800
-?GetEnumValue@CAudioContext@@QAEJPBD@Z	00c57730	00c57800
-?Sourcei@CAudioContext@@QAEXKJJ@Z	00c57550	00c57800
 ?MixMono16@CMixBuffer@@QAEXPBFPBG@Z	00c581d0	00c5c360
 ?MixMono16Ramped@CMixBuffer@@QAEXPBFPBG0@Z	00c58210	00c5c360
 ?MixQuad16@CMixBuffer@@QAEXPBFPBG@Z	00c58740	00c5c360
@@ -42179,3 +42168,14 @@ _$E5	0122ae50	01224c00
 ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	009f03b0
 ?SourceStop@CSalOpenAL@@QAEXI@Z	00c57640	00c579c0
 ?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	01436e24	00b53f60
+?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z	00c57690	00c72c40
+?GenSources@CSalOpenAL@@QAEXIPAI@Z	00c574b0	00c57800
+?GetEnumValue@CSalOpenAL@@QAEHPAE@Z	00c57730	00c57800
+?Suspend@CSalOpenAL@@AAEXXZ	00c4d790	00c4dc40
+?Resume@CSalOpenAL@@AAEXXZ	00c4d7d0	00c4dc40
+?GenBuffers@CSalOpenAL@@QAEXIPAI@Z	00c4d870	00c57800
+?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z	00c4d8c0	00c4dc40
+?BufferData@CSalOpenAL@@QAEXIHPAXII@Z	00c4d910	00c4dc40
+?GetError@CSalOpenAL@@QAEHXZ	00c4d960	00c4e1b0
+?CheckError@CSalOpenAL@@QAEHXZ	00c4dbe0	00c4dc40
+?SourceI@CSalOpenAL@@QAEXIHH@Z	00c57550	00c57800

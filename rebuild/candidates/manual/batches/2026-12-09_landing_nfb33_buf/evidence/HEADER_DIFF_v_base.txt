@@ -1,0 +1,116 @@
+142a143,147
+> #ifdef FABLE_RETAIL_CSALOPENAL_GETERROR_OUTOFLINE
+> // Opt-in (NFB33 run buf, row 0x00C4D960; add-only, default off): GetError as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (SDK 2.10 SalOpenAL2DVoice.obj ?GetError@CSalOpenAL@@QAEHXZ). The inline is unchanged.
+>  int GetError();
+> #else
+147a153
+> #endif
+154a161,165
+> #ifdef FABLE_RETAIL_CSALOPENAL_CHECKERROR_OUTOFLINE
+> // Opt-in (NFB33 run buf, row 0x00C4DBE0; add-only, default off): CheckError as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (SDK 2.10 SalOpenALBuffer.obj ?CheckError@CSalOpenAL@@QAEHXZ). The inline is unchanged.
+>  int CheckError();
+> #else
+155a167,172
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_GENBUFFERS_OUTOFLINE
+> // Opt-in (NFB33 run buf, row 0x00C4D870; add-only, default off): GenBuffers as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (SDK 2.10 SalOpenALBuffer.obj ?GenBuffers@CSalOpenAL@@QAEXIPAI@Z). The inline is unchanged.
+>  void GenBuffers(unsigned int count, unsigned int* buffers);
+> #else
+160a178,183
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_DELETEBUFFERS_OUTOFLINE
+> // Opt-in (NFB33 run buf, row 0x00C4D8C0; add-only, default off): DeleteBuffers as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (SDK 2.10 SalOpenALBuffer.obj ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z). The inline is unchanged.
+>  void DeleteBuffers(unsigned int count, unsigned int* buffers);
+> #else
+165a189,194
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_BUFFERDATA_OUTOFLINE
+> // Opt-in (NFB33 run buf, row 0x00C4D910; add-only, default off): BufferData as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (SDK 2.10 SalOpenALBuffer.obj ?BufferData@CSalOpenAL@@QAEXIHPAXII@Z). The inline is unchanged.
+>  void BufferData(unsigned int buffer, int format, void* data, unsigned int size, unsigned int frequency);
+> #else
+171a201
+> #endif
+180a211,215
+> #ifdef FABLE_RETAIL_CSALOPENAL_SOURCEI_OUTOFLINE
+> // Opt-in (NFB33 run buf, row 0x00C57550; add-only, default off): SourceI as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (SDK 2.10 SalOpenALVoice.obj ?SourceI@CSalOpenAL@@QAEXIHH@Z). The inline is unchanged.
+>  void SourceI(unsigned int source, int param, int value);
+> #else
+186a222
+> #endif
+267a304,326
+> #ifdef FABLE_RETAIL_CSALOPENAL_BUFFER_ERROR_API
+> // Opt-in (NFB33 run buf, rows 0x00C574B0 / 0x00C57730 / 0x00C57690 and the callers 0x00C57800 / 0x00C72930 / 0x00C4DC40; add-only, default
+> // off; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26 and FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31): what the buffer / error unit needs
+> // beyond B's members. GenSources is SDK 2.10 SalOpenALVoice.obj public ?GenSources@CSalOpenAL@@QAEXIPAI@Z (retail 0x00C574B0; its slot
+> // +0x44 is laid out only with FABLE_RETAIL_CSALOPENAL_SOURCE_PARAMS). GetEnumValue (retail 0x00C57730, slot +0xEC, "alGetEnumValue") has
+> // no SDK member: the retail library added the wrapper and its slot; name and signature are descriptive, after the AL prototype as the
+> // SDK's wrappers are. The slot of SourceQueueBuffers (+0x8C, SDK m_pSourceQueueBuffers; the member is declared by
+> // FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31) is laid out here only with FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES and without
+> // FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31. Also under this macro, below: the reference count +0x1B4 and two friend lines.
+> #ifdef FABLE_RETAIL_CSALOPENAL_GENSOURCES_INLINE
+> // Opt-in (NFB33 run buf, row 0x00C72930; add-only, default off; needs FABLE_RETAIL_CSALOPENAL_BUFFER_ERROR_API and FABLE_RETAIL_CSALOPENAL_SOURCE_PARAMS): the SDK header's
+> // inline body of GenSources, for the TU that expands it in line. Without this macro GenSources is a declaration and row 0x00C574B0
+> // defines retail's out-of-line copy.
+>  void GenSources(unsigned int count, unsigned int* sources) {
+>   if (!m_pGenSources)
+>    m_pGenSources = (void (__cdecl*)(unsigned int, unsigned int*))GetALProcAddress("alGenSources");
+>   m_pGenSources(count, sources);
+>  }
+> #else
+>  void GenSources(unsigned int count, unsigned int* sources);
+> #endif
+>  int GetEnumValue(unsigned char* name);
+> #endif
+272a332,337
+> #ifdef FABLE_RETAIL_CSALOPENAL_BUFFER_ERROR_API
+> // NFB33 run buf (RN-NFB32-5, the friend-line form): the retail callers that expand the private Suspend / Resume / IsSuspended in line.
+> // 0x00C72930 is CSalOpenALVoice::Create; 0x00C4DC40 is still landed under the stand-in class CAudioBuffer (its self is not this run's).
+>  friend class CSalOpenALVoice;
+>  friend class CAudioBuffer;
+> #endif
+286a352,356
+> #ifdef FABLE_RETAIL_CSALOPENAL_SUSPEND_OUTOFLINE
+> // Opt-in (NFB33 run buf, row 0x00C4D790; add-only, default off): Suspend as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (the SDK-private ?Suspend@CSalOpenAL@@AAEXXZ of SDK 2.10 SalOpenAL.obj; retail's body has one more store, m_bSuspended). The inline is unchanged.
+>  void Suspend();
+> #else
+292a363,368
+> #endif
+> #ifdef FABLE_RETAIL_CSALOPENAL_RESUME_OUTOFLINE
+> // Opt-in (NFB33 run buf, row 0x00C4D7D0; add-only, default off): Resume as a declaration instead of the inline body below, for the row
+> // that defines retail's out-of-line copy (the SDK-private ?Resume@CSalOpenAL@@AAEXXZ of SDK 2.10 SalOpenAL.obj; retail's body has one more store, m_bSuspended). The inline is unchanged.
+>  void Resume();
+> #else
+298a375
+> #endif
+325a403,406
+> #ifdef FABLE_RETAIL_CSALOPENAL_BUFFER_ERROR_API
+>  unsigned char Opaque03c[8];
+>  void (__cdecl* m_pGenSources)(unsigned int, unsigned int*);      // +0x44 "alGenSources"
+> #else
+326a408
+> #endif
+368a451,454
+> #ifdef FABLE_RETAIL_CSALOPENAL_BUFFER_ERROR_API
+>  unsigned char Opaque088[4];
+>  void (__cdecl* m_pSourceQueueBuffers)(unsigned int, unsigned int, unsigned int*);     // +0x8C "alSourceQueueBuffers"
+> #else
+369a456
+> #endif
+393a481,483
+> #ifdef FABLE_RETAIL_CSALOPENAL_BUFFER_ERROR_API
+>  int (__cdecl* m_pGetEnumValue)(unsigned char*);   // +0xEC "alGetEnumValue" (retail-only slot; descriptive name)
+> #else
+394a485
+> #endif
+431a523,526
+> #ifdef FABLE_RETAIL_CSALOPENAL_BUFFER_ERROR_API
+>  unsigned char Opaque1b1[3];
+>  int m_nRefCount;   // +0x1B4 (retail-only; descriptive): counted up by the buffer's Create 0x00C4DC40
+> #endif

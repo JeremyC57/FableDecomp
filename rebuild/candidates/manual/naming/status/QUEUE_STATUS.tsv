@@ -2048,7 +2048,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2372	c639	00b91710	?InvalidateAll@CEngineSceneGridCell@@AAEXXZ	closed	
 2373	c639	00b8fdf0	?AddToList@CEngineInternalPrimitiveBase@@QAEXPAPAV1@@Z	closed	
 2374	c639	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	partial	?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ || ?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ || ?IsActiveThreadTerminating@CQ_HobbeCaveScript@NScript@@QAE_NXZ || ?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ || ?IsActiveThreadTerminating@CV_BordelloScript@NScript@@QAE_NXZ
-2375	c639	01436e58	?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A	partial	?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A || ?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A
+2375	c639	01436e58	?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A	open	?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A
 2376	c639	0073aba0	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	closed	
 2377	c639	0049d870	?GetFrame@CWorld@@SIJXZ	closed	
 2378	c639	006bb390	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z	closed	
@@ -5195,7 +5195,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7123	land1011v	013ce558	?GFastOneOverSqrtTable@@3PAKA	closed	
 7124	land1011v	013d28d4	?CurrentAlignment@CMemoryAllocatorBase@@1KA	partial	?g_AllocatorAlignment@@3KA || ?g_CurrentAlignment@@3KA || ?g_LastAllocatorUsage_013d28d4@@3JA || ?g_LastAllocatorUsage_013d28d4@@3KA
 7125	land1011v	013d28d8	?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA	partial	?g_AllocatorAlignmentShift@@3KA || ?g_CurrentAlignmentShift@@3KA || ?g_LastAllocatorChunkCounter_013d28d8@@3JA || ?g_LastAllocatorChunkCounter_013d28d8@@3KA || ?g_LastAllocatorChunkCounter_013d28d8@@3PAUCMemoryAreaChunk@@A
-7126	land1011v	01436e58	?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A	partial	?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A || ?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A
+7126	land1011v	01436e58	?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A	closed	
 7127	land1011v	01436e84	?g_pEnginePrimitiveTypeInfo@@3PAVCEnginePrimitiveTypeInfo@@A	open	?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A || ?g_pPrimitiveManagers@@3PAUCEnginePrimitiveManagerTable@@A
 7128	land1011v	0143bb14	?LHAudioCriticalSection@@3VPKCCriticalSection@@A	open	?g_AtmosProfileSection_0143bb14@@3PAEA || ?g_AudioProfileSection_0143bb14@@3PAEA || ?g_SteeringTimer@@3PADA || ?g_lock_0143bb14@@3UCGlobalLockTarget@@A || ?g_lock_0143bb14@@3VPKCCriticalSection@@A || ?g_settingsLock@@3UPKCCriticalSection@@A || ?g_settingsLock@@3VPKCCriticalSection@@A
 7129	land1011v	0143bb58	?CODA@@3VCCodaContext@@A	partial	?gErrorState@@3UCErrorState@@A || ?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A || ?g_CUnprovenSingleton_0143bb58@@3VCUnprovenSingleton_0143bb58@@A || ?g_ErrorState@@3UCErrorState@@A || ?g_allocInstance@@3UAlloc@@A || ?g_audioSystem@@3UCAudioSystem@@A || ?g_audioSystem@@3VCAudioSystem@@A || ?g_errSink@@3UErrSink@@A || ?g_listenerStateFactory@@3UCListenerStateFactory@@A || ?g_resultLog_0143bb

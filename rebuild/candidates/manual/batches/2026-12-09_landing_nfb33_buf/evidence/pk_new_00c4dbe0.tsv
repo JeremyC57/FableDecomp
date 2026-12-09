@@ -1,0 +1,4 @@
+# leaf ?CheckError@CSalOpenAL@@QAEHXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?EnumToCRESULT@CSalOpenAL@@QBEHH@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?GetError@CSalOpenAL@@QAEHXZ

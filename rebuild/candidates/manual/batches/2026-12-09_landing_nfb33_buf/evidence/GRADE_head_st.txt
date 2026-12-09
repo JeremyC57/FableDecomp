@@ -1,0 +1,28 @@
+addr       parity           behav  name
+00c4d960   LEAF_MISMATCH(?GetError@CAudioContext@@QAEJXZ) PASS   GetError
+00c4dbe0   LEAF_MISMATCH(?CheckError@CAudioContext@@QAEJXZ) PASS   CheckError
+00c57690   LEAF_MISMATCH(?SourceQueueBuffers@CAudioContext@@QAEXKJPBK@Z) PASS   SourceQueueBuffers
+00c4d870   RELOCATION_MATCH PASS   GenBuffers
+00c574b0   RELOCATION_MATCH PASS   GenSources
+00c57550   RELOCATION_MATCH PASS   Sourcei
+00c57730   LEAF_MISMATCH(?GetEnumValue@CAudioContext@@QAEJPBD@Z) PASS   GetEnumValue
+00c4d790   LEAF_MISMATCH(?Suspend@CAudioContext@@QAEXXZ) PASS   Suspend
+00c4d7d0   LEAF_MISMATCH(?Process@CAudioContext@@QAEXXZ) PASS   Process
+00c4d8c0   RELOCATION_MATCH PASS   DeleteBuffers
+00c4d910   LEAF_MISMATCH(?BufferData@CAudioContext@@QAEXKJPBXJJ@Z) PASS   BufferData
+00c72c40   RELOCATION_MATCH PASS   UpdateQueue
+00c4e1b0   LEAF_MISMATCH(?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z) PASS   SetData
+00c57800   RELOCATION_MATCH PASS   CreateAndPlay
+00c4dc40   LEAF_MISMATCH(?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z) PASS   Create
+00c72930   RELOCATION_MATCH PASS   Create
+00c72a40   LEAF_MISMATCH(?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z) PASS   SetSourceProperty
+
+WINS: 7
+  00c4d870 RELOCATION_MATCH CAudioContext::?GenBuffers@CAudioContext@@QAEXJPAK@Z
+  00c574b0 RELOCATION_MATCH CAudioContext::?GenSources@CAudioContext@@QAEXJPAK@Z
+  00c57550 RELOCATION_MATCH CAudioContext::?Sourcei@CAudioContext@@QAEXKJJ@Z
+  00c4d8c0 RELOCATION_MATCH CAudioContext::?DeleteBuffers@CAudioContext@@QAEXJPBK@Z
+  00c72c40 RELOCATION_MATCH CSalOpenALVoice::?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z
+  00c57800 RELOCATION_MATCH CVtable_012b8ed4::?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z
+  00c72930 RELOCATION_MATCH CSalOpenALVoice::?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+EXIT 0

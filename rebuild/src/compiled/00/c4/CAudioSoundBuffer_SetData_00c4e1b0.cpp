@@ -1,8 +1,12 @@
 // CAudioSoundBuffer::SetData(const SWaveData* wave) -- upload a wave into the OpenAL buffer: at most stereo (-14 otherwise); a buffer not yet generated goes through Create; else clear the AL error, pick the AL format from the sample format and channel count, upload with alBufferData, translate the AL error and, when asked to, keep a shadow copy of the samples
-// Leaf: ?SetData@CAudioSoundBuffer@@
+// Leaf: ?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4E1B0, length 158 bytes (+ int3 padding); `ret 4`.
-// Callees: Create 0x00C4DC40 (alGenBuffers path; manifest "CAudioBuffer::Create"), and on the global OpenAL context
-// object 0x0143BDB0 this chunk's CAudioContext::GetError 0x00C4D960, BufferData 0x00C4D910 and CheckError 0x00C4DBE0;
+// Callees: Create 0x00C4DC40 (alGenBuffers path; manifest "CAudioBuffer::Create"), and on the platform object
+// ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0, through engine/CSalOpenAL.h (B's header, reached through engine/CSalOpenALVoice.h,
+// RN-NFB30-1), the members ?GetError@CSalOpenAL@@QAEHXZ 0x00C4D960, ?BufferData@CSalOpenAL@@QAEXIHPAXII@Z 0x00C4D910 and
+// ?CheckError@CSalOpenAL@@QAEHXZ 0x00C4DBE0: header inlines that this function does not expand (three calls to their out-of-line
+// copies, as in retail). The row-local stand-in platform model CAudioContext / g_AudioContext is gone (NFB33 run buf); the stand-in
+// class of the self and its landed callee spellings (Create, KeepShadowCopy) are unchanged;
 // then KeepShadowCopy 0x00C4DE00 (allocates twice the wave size; manifest "CAudioSoundBuffer_TransferPCMData").
 // Caller: 0x00C3C7EB. The catalog label "CAudioSoundBuffer_SetupFromStream" is propagated; descriptive name (libpk).
 // AL formats: AL_FORMAT_MONO8 0x1100, MONO16 0x1101, STEREO8 0x1102, STEREO16 0x1103 (sample format 1 is 16-bit, 2 is
@@ -11,14 +15,11 @@
 // by value; locals give the same bytes), so the channel count is loaded once inside the `dec eax` chain; the ternaries
 // are `setne al ; lea eax,[eax+eax+base]`.
 
-// Naming wave 17: the audio context object @ 0x0143BDB0 is the landed descriptive g_AudioContext (struct CAudioContext), unified across
-//   the libpk rows (c675); was g_audioContext (name-only).
-struct CAudioContext {
-    long GetError();                                                                                 // 0x00C4D960
-    void BufferData(unsigned long buffer, long format, const void* data, long size, long frequency); // 0x00C4D910
-    long CheckError();                                                                               // 0x00C4DBE0
-};
-extern CAudioContext g_AudioContext;                // 0x0143BDB0
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#include "engine/CSalOpenALVoice.h"
 
 struct SWaveData {
     long          m_sampleFormat;                   // +0x00 (1: 16-bit, 2: 8-bit)
@@ -56,10 +57,10 @@ long CAudioSoundBuffer::SetData(const SWaveData* wave)
         return -14;
     if (!(m_flags & 1))
         return Create(wave);
-    g_AudioContext.GetError();
+    g_OpenAL.GetError();
     long format = ToALFormat(wave->m_sampleFormat, wave->m_channels);
-    g_AudioContext.BufferData(m_buffer, format, wave->m_pData, wave->m_size, wave->m_frequency);
-    long result = g_AudioContext.CheckError();
+    g_OpenAL.BufferData(m_buffer, format, (void*)wave->m_pData, wave->m_size, wave->m_frequency);
+    long result = g_OpenAL.CheckError();
     if (result >= 0 && (m_flags & 2))
         result = KeepShadowCopy();
     return result;

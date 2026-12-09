@@ -46893,15 +46893,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4d520	AcquireVoiceA	CAudioPlatform	unknown	undefined	0		0	yes	accepted									
 00c4d5f0	AcquireVoiceB	CAudioPlatform	unknown	undefined	0		0	yes	accepted									
 00c4d740	ALGetProcAddress	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c4d790	Suspend	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c4d7d0	Process	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c4d790	Suspend	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c4d7d0	Resume	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c4d850	CSentinelPair_00c4d850	CSentinelPair_00c4d850	__thiscall	undefined	1	C3DDummyObject *	0	yes	accepted									
-00c4d870	GenBuffers	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c4d8c0	DeleteBuffers	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c4d910	BufferData	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c4d960	GetError	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c4d870	GenBuffers	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c4d8c0	DeleteBuffers	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c4d910	BufferData	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c4d960	GetError	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c4d9b0	Destroy	CDeviceBuffer_00c3c7a0	unknown	undefined	0		0	yes	accepted									
-00c4dbe0	CheckError	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c4dbe0	CheckError	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c4dc40	Create	CAudioBuffer	unknown	undefined	0		0	yes	accepted									
 00c4de00	CAudioSoundBuffer_TransferPCMData	_global	unknown	undefined	0		0	yes	accepted									
 00c4e1b0	SetData	CAudioSoundBuffer	unknown	undefined	0		0	yes	accepted									
@@ -47088,15 +47088,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c57440	vfunc_0	CVtable_012b8e20	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440.cpp
 00c57460	Initialize	CVtable_012b8ed4	unknown	undefined	0		0			discovered	gapscan							
 00c57490	Close	CVtable_012b8ed4	unknown	undefined	0		0			discovered	gapscan							
-00c574b0	GenSources	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c574b0	GenSources	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57500	DeleteSources	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c57550	Sourcei	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c57550	SourceI	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c575a0	GetSourceI	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c575f0	SourcePlay	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57640	SourceStop	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c57690	SourceQueueBuffers	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c57690	SourceQueueBuffers	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c576e0	SourceUnqueueBuffers	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c57730	GetEnumValue	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c57730	GetEnumValue	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c57780	CVtable_012b8ed4	CVtable_012b8ed4	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted									
 00c577b0	~CVtable_012b8ed4	CVtable_012b8ed4	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 00c57800	sub_00c57800	_gapscan	unknown	undefined	0		0			discovered	gapscan							

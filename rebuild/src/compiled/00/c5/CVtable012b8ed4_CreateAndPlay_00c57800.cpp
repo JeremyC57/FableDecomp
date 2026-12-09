@@ -9,21 +9,23 @@
 // class name is the landed descriptive one (libpk, no PDB/RTTI). Formats: AL_FORMAT_MONO16 0x1101 / STEREO16 0x1103 and the
 // "AL_FORMAT_QUAD16" / "AL_FORMAT_51CHN16" / "AL_FORMAT_71CHN16" enum names (0x012B8F24 / 0x012B8F10 / 0x012B8EFC);
 // block sizes 0x100 per channel; AL_LOOPING 0x1007 set to 0.
-// Callees (all on the global context 0x0143BDB0, out of line): CAudioContext::GetEnumValue 0x00C57730, GetError
-// 0x00C4D960, GenSources 0x00C574B0, Sourcei 0x00C57550, GenBuffers 0x00C4D870; CodaMalloc / CodaFree 0x00C3C360 /
-// 0x00C3C370.
+// Callees (all on the platform object ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 through engine/CSalOpenAL.h, B's header, reached through
+// engine/CSalOpenALVoice.h, RN-NFB30-1; all out of line): ?GetEnumValue@CSalOpenAL@@QAEHPAE@Z 0x00C57730 (descriptive, retail-only
+// member), ?GetError@CSalOpenAL@@QAEHXZ 0x00C4D960, ?GenSources@CSalOpenAL@@QAEXIPAI@Z 0x00C574B0, ?SourceI@CSalOpenAL@@QAEXIHH@Z
+// 0x00C57550, ?GenBuffers@CSalOpenAL@@QAEXIPAI@Z 0x00C4D870 (header inlines this function does not expand; GenSources and
+// GetEnumValue are declarations); CodaMalloc / CodaFree 0x00C3C360 / 0x00C3C370. The row-local stand-in platform binder
+// CAudioContext / g_AudioContext is gone (NFB33 run buf); the buffer-name fields went from unsigned long to unsigned int to match
+// the header members (same bytes).
 // Shape: the three enum arms share the `mov [esi+60Ch],eax` tail; the zero register (ebp) is the AL_FALSE argument and the
 // three cleared counters.
+#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENAL_SOURCE_PARAMS
+#define FABLE_RETAIL_CSALOPENAL_BUFFER_ERROR_API
+#include "engine/CSalOpenALVoice.h"
 #include "engine/CodaMemory.h"
-
-struct CAudioContext {
-    long GetEnumValue(const char* name);                    // 0x00C57730
-    long GetError();                                        // 0x00C4D960
-    void GenSources(long count, unsigned long* sources);    // 0x00C574B0
-    void Sourcei(unsigned long source, long param, long value);   // 0x00C57550
-    void GenBuffers(long count, unsigned long* buffers);    // 0x00C4D870
-};
-extern CAudioContext g_AudioContext;                        // 0x0143BDB0
 
 class CVtable_012b8ed4 {
 public:
@@ -32,8 +34,8 @@ public:
     virtual void v02();
     virtual bool CreateAndPlay(unsigned long channels, unsigned long bytes);         // slot 3
     unsigned char  _pad04[0x600];
-    unsigned long* m_pBuffers;                      // +0x604 OpenAL buffer names
-    unsigned long  m_source;                        // +0x608 OpenAL source name
+    unsigned int*  m_pBuffers;                      // +0x604 OpenAL buffer names
+    unsigned int   m_source;                        // +0x608 OpenAL source name
     long           m_format;                        // +0x60c AL_FORMAT_*
     unsigned long  m_blockBytes;                    // +0x610
     bool           m_hasSource;                     // +0x614
@@ -57,15 +59,15 @@ bool CVtable_012b8ed4::CreateAndPlay(unsigned long channels, unsigned long bytes
         m_blockBytes = 0x200;
         break;
     case 4:
-        m_format = g_AudioContext.GetEnumValue("AL_FORMAT_QUAD16");
+        m_format = g_OpenAL.GetEnumValue((unsigned char*)"AL_FORMAT_QUAD16");
         m_blockBytes = 0x400;
         break;
     case 6:
-        m_format = g_AudioContext.GetEnumValue("AL_FORMAT_51CHN16");
+        m_format = g_OpenAL.GetEnumValue((unsigned char*)"AL_FORMAT_51CHN16");
         m_blockBytes = 0x600;
         break;
     case 8:
-        m_format = g_AudioContext.GetEnumValue("AL_FORMAT_71CHN16");
+        m_format = g_OpenAL.GetEnumValue((unsigned char*)"AL_FORMAT_71CHN16");
         m_blockBytes = 0x800;
         break;
     default:
@@ -73,19 +75,19 @@ bool CVtable_012b8ed4::CreateAndPlay(unsigned long channels, unsigned long bytes
     }
     if (m_format == 0)
         return false;
-    g_AudioContext.GetError();
-    g_AudioContext.GenSources(1, &m_source);
-    if (g_AudioContext.GetError() != 0)
+    g_OpenAL.GetError();
+    g_OpenAL.GenSources(1, &m_source);
+    if (g_OpenAL.GetError() != 0)
         return false;
-    g_AudioContext.Sourcei(m_source, 0x1007, 0);    // AL_LOOPING, AL_FALSE
+    g_OpenAL.SourceI(m_source, 0x1007, 0);    // AL_LOOPING, AL_FALSE
     m_hasSource = true;
     m_bufferCount = bytes >> 7;
-    m_pBuffers = (unsigned long*)CodaMalloc(m_bufferCount * 4);
+    m_pBuffers = (unsigned int*)CodaMalloc(m_bufferCount * 4);
     if (m_pBuffers == 0)
         return false;
-    g_AudioContext.GetError();
-    g_AudioContext.GenBuffers(m_bufferCount, m_pBuffers);
-    if (g_AudioContext.GetError() != 0) {
+    g_OpenAL.GetError();
+    g_OpenAL.GenBuffers(m_bufferCount, m_pBuffers);
+    if (g_OpenAL.GetError() != 0) {
         CodaFree(m_pBuffers);
         m_pBuffers = 0;
         return false;

@@ -1,0 +1,41 @@
+# NFB33 run buf: tools/ownchk.sh (NFB31's fixed copy: UNMATCHED_ROWS.tsv / pending/2026-12-09_b_authoring / every file of batches/*acctB* / T3_PORT_QUEUE.tsv columns 2-3) on the 17 rows, worktree wt_BEH69
+00c4d960: clean
+00c4dbe0: clean
+00c57690: clean
+00c4d870: clean
+00c574b0: clean
+00c57550: clean
+00c57730: clean
+00c4d790: clean
+00c4d7d0: clean
+00c4d8c0: clean
+00c4d910: clean
+00c72c40: ACCTB(2026-12-08_landing_acctB_b12b16 )
+00c4e1b0: clean
+00c57800: clean
+00c4dc40: clean
+00c72930: clean
+00c72a40: ACCTB(2026-12-08_landing_acctB_b12b16 )
+# the two ACCTB hits are text mentions in B's notes, not landed rows (both rows are landed by account A batches; matching text):
+batches/2026-12-08_landing_acctB_b12b16/NOTES_00c724f0.md:14:  0x012B8D48) is not proven here, so no NAME_FIXES line. The landed callers 0x00C72C40 / 0x00C72A40 call slot 19 as PrepareBuffer(CItem*,
+batches/2026-12-08_landing_acctB_b12b16/NOTES_00c724f0.md:24:- COORDINATOR: conflicting landed spellings of the same slot. The landed callers CAudioSource::QueueNextBuffer 0x00C72C40 and
+batches/2026-12-08_landing_acctB_b12b16/NOTES_00c724f0.md:25:  CAudioSource::SetSourceProperty 0x00C72A40 declare slot 19 as `virtual long PrepareBuffer(CItem* item, unsigned long* bufferId)`
+batches/2026-12-08_landing_acctB_b12b16/NOTES_00c724f0.md:35:  after CSalBaseVoice's 19. It fits both landed callers (QueueNextBuffer 0x00C72C40 / SetSourceProperty 0x00C72A40 pass a queued buffer and
+# same check on the main checkout's files:
+00c4d960: clean
+00c4dbe0: clean
+00c57690: clean
+00c4d870: clean
+00c574b0: clean
+00c57550: clean
+00c57730: clean
+00c4d790: clean
+00c4d7d0: clean
+00c4d8c0: clean
+00c4d910: clean
+00c72c40: ACCTB(2026-12-08_landing_acctB_b12b16 )
+00c4e1b0: clean
+00c57800: clean
+00c4dc40: clean
+00c72930: clean
+00c72a40: ACCTB(2026-12-08_landing_acctB_b12b16 )

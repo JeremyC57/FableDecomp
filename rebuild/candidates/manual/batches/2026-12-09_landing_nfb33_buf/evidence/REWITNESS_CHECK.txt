@@ -1,0 +1,3 @@
+# NFB33 run buf: the new witness of ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z -> 00c4d740 (old witness 0x00C4D960 is ported in this run). 0x00C55980 (CAudioContext_LoadEntryPoints, landed, unported; create / release unit) compiled from its landed source (vland --recheck-landed at HEAD, RELOCATION_MATCH PASS):
+         U ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z
+00000022 IMAGE_REL_I386_REL32     ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z

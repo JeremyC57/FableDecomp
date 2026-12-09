@@ -1,0 +1,28 @@
+# NFB33 run buf census (compile level): every landed row source that mentions CAudioContext (80 rows; 63 outside the run) was compiled at HEAD (vland --recheck-landed, non-strict objects) and its object searched for an undefined reference to each of the 11 stand-in spellings this run deletes from reloc_bindings.tsv.
+?BufferData@CAudioContext@@QAEXKJPBXJJ@Z	binders outside the run: none
+?CheckError@CAudioContext@@QAEJXZ	binders outside the run: none
+?GetError@CAudioContext@@QAEJXZ	binders outside the run: none
+?SourceQueueBuffers@CAudioContext@@QAEXKJPBK@Z	binders outside the run: none
+?DeleteBuffers@CAudioContext@@QAEXJPBK@Z	binders outside the run: none
+?Process@CAudioContext@@QAEXXZ	binders outside the run: none
+?Suspend@CAudioContext@@QAEXXZ	binders outside the run: none
+?GenBuffers@CAudioContext@@QAEXJPAK@Z	binders outside the run: none
+?GenSources@CAudioContext@@QAEXJPAK@Z	binders outside the run: none
+?GetEnumValue@CAudioContext@@QAEJPBD@Z	binders outside the run: none
+?Sourcei@CAudioContext@@QAEXKJJ@Z	binders outside the run: none
+# objects searched: 63
+# any CAudioContext member spelling referenced outside the run (for the record):
+      2 ?ClearEntryPoints@CAudioContext@@QAEXXZ
+      4 ?CloseDevice@CAudioContext@@QAEXXZ
+      2 ?CreateContext@CAudioContext@@QAE_NXZ
+      3 ?DestroyContext@CAudioContext@@QAEXXZ
+      2 ?GetPreferredDeviceName@CAudioContext@@QAE_NPAD@Z
+     12 ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z
+      1 ?InitialiseListener@CAudioContext@@QAEXXZ
+      1 ?Initialize@CAudioContext@@QAE_N_N@Z
+      1 ?IsExtensionPresent@CAudioContext@@QAE_NPBD@Z
+      2 ?LoadEntryPoints@CAudioContext@@QAE_NXZ
+      2 ?OpenDevice@CAudioContext@@QAE_NPBD@Z
+      1 ?Release@CAudioContext@@QAEXXZ
+      2 ?Reset@CAudioContext@@QAEX_N@Z
+      2 ?SupportsEAX3@CAudioContext@@QAE_NXZ

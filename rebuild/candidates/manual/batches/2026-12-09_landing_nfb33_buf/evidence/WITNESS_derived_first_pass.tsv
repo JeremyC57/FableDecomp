@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	?Suspend@CSalOpenAL@@AAEXXZ	00c4d790	00c4dc40	NF501 witness: leaf relocation of landed row 00c4dc40 (func, self; target agree_descriptive)
+add	?Resume@CSalOpenAL@@AAEXXZ	00c4d7d0	00c4dc40	NF501 witness: leaf relocation of landed row 00c4dc40 (func, self; target agree_descriptive)
+add	?GenBuffers@CSalOpenAL@@QAEXIPAI@Z	00c4d870	00c57800	NF501 witness: leaf relocation of landed row 00c57800 (func, self; target agree_descriptive)
+add	?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z	00c4d8c0	00c4dc40	NF501 witness: leaf relocation of landed row 00c4dc40 (func, self; target agree_descriptive)
+add	?BufferData@CSalOpenAL@@QAEXIHPAXII@Z	00c4d910	00c4dc40	NF501 witness: leaf relocation of landed row 00c4dc40 (func, self; target agree_descriptive)
+add	?GetError@CSalOpenAL@@QAEHXZ	00c4d960	00c4e1b0	NF501 witness: leaf relocation of landed row 00c4e1b0 (func, self; target agree_descriptive)
+add	?CheckError@CSalOpenAL@@QAEHXZ	00c4dbe0	00c4dc40	NF501 witness: leaf relocation of landed row 00c4dc40 (func, self; target agree_descriptive)
+add	?SourceI@CSalOpenAL@@QAEXIHH@Z	00c57550	00c57800	NF501 witness: leaf relocation of landed row 00c57800 (func, self; target agree_descriptive)

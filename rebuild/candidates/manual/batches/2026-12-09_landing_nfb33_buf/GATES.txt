@@ -1,0 +1,8 @@
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb33a/lc_buf/REPORT_pre.md
+OK   lander: 17 landed, 0 held; multi-target lines 20 -> 20
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34395, agree_std 5652
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+OK   pk_all --leaf on all 17 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 17 rows): rows with a missing pair 0 of 17; control 16 of 16 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb33a/lc_buf/REPORT_post.md

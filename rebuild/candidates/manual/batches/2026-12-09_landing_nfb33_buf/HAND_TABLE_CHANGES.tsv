@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	00c4d960 -> 00c55980	the witness 0x00C4D960 stops emitting the stand-in spelling in this run; 0x00C55980 (unported, create / release unit) still binds it (evidence/REWITNESS_CHECK.txt)

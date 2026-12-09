@@ -1,0 +1,5 @@
+# leaf ?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+EQ	EQ	00c4d960	a	pickany	67	67	y	y	?GetError@CSalOpenAL@@QAEHXZ
+EQ	EQ	00c4d870	a	pickany	65	65	y	y	?GenBuffers@CSalOpenAL@@QAEXIPAI@Z
+EQ	EQ	00c57550	a	pickany	70	70	y	y	?SourceI@CSalOpenAL@@QAEXIHH@Z

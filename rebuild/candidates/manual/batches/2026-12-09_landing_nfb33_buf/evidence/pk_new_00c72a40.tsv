@@ -1,0 +1,6 @@
+# leaf ?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?EnumToCRESULT@CSalOpenAL@@QBEHH@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?GetError@CSalOpenAL@@QAEHXZ
+EQ	EQ	00c4dbe0	a	pickany	85	85	y	y	?CheckError@CSalOpenAL@@QAEHXZ
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?SourceI@CSalOpenAL@@QAEXIHH@Z

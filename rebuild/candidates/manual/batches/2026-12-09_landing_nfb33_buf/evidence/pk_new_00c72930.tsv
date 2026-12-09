@@ -1,0 +1,9 @@
+# leaf ?Create@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?EnumToCRESULT@CSalOpenAL@@QBEHH@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Suspend@CSalOpenAL@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Resume@CSalOpenAL@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsSuspended@CSalOpenAL@@ABE_NXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?GetError@CSalOpenAL@@QAEHXZ
+EQ	EQ	00c4dbe0	a	pickany	85	85	y	y	?CheckError@CSalOpenAL@@QAEHXZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	?GenSources@CSalOpenAL@@QAEXIPAI@Z

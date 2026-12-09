@@ -1,0 +1,19 @@
+# NFB33 run buf: every E8 / E9 rel32 site in retail .text that targets a run row (tools/callers.py, raw scan), with the containing landed row (tools/own.py: site in <row address> <label>)
+== 00c4d960: 00c4e1e0(in 00c4e1b0) 00c578b3(in 00c57800) 00c578d0(in 00c57800) 00c57923(in 00c57800) 00c57945(in 00c57800) 00c72cb0(in 00c72c40) 
+== 00c4dbe0: 00c4dd37(in 00c4dc40) 00c4dd9e(in 00c4dc40) 00c4dfeb(in 00c4de00) 00c4e233(in 00c4e1b0) 00c72a29(in 00c72930) 00c72adf(in 00c72a40) 00c72ccf(in 00c72c40) 
+== 00c57690: 00c72cc5(in 00c72c40) 
+== 00c4d870: 00c5793b(in 00c57800) 
+== 00c574b0: 00c578c6(in 00c57800) 
+== 00c57550: 00c578eb(in 00c57800) 00c72df1(in 00c72d00) 
+== 00c57730: 00c5784e(in 00c57800) 00c57869(in 00c57800) 00c57884(in 00c57800) 
+== 00c4d790: 00c4ddb2(in 00c4dc40) 
+== 00c4d7d0: 00c4ddcd(in 00c4dc40) 
+== 00c4d8c0: 00c4ddbf(in 00c4dc40) 
+== 00c4d910: 00c4dd94(in 00c4dc40) 00c4e229(in 00c4e1b0) 
+== 00c72c40: 00c73036(in 00c72fe0) 00c73213(in 00c73050) 
+== 00c4e1b0: 00c3c7eb(in 00c3c7a0) 
+== 00c57800: 
+== 00c4dc40: 00c3c6f7(in 00c3c6b0) 00c3c78e(in 00c3c750) 00c4e1d1(in 00c4e1b0) 
+== 00c72930: 
+== 00c72a40: 00c72dae(in 00c72d00) 
+# B's rows among the callers: 0x00C4DE00 (landed by B; binds ?CheckError@CSalOpenAL@@QAEHXZ as an in-TU COMDAT, not edited here) and 0x00C72D00 (B's unmatched row, no landed source; calls 0x00C57550).
