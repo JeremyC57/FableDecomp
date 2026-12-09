@@ -29902,7 +29902,7 @@ address	symbol	status	leaf_given
 004b8680	?TransferOut@?$CPersistContext_TransferableComponent@W4ENumAcceptedBoasts@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@W4ENumAcceptedBoasts@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 0057f95e	?CPersistContext_TransferableComponent_TransferOut@@YIXPAUCPersistContext_TransferableComponent@@HPAVCPersistContext@@PAVCCharString@@@Z	RELOCATION_MATCH	?CPersistContext_TransferableComponent_TransferOut@@YIXPAUCPersistContext_TransferableComponent@@HPAVCPersistContext@@PAVCCharString@@@Z
 00685860	?TransferOut@?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
-00c56d70	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z	RELOCATION_MATCH	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z
+00c56d70	?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z	RELOCATION_MATCH	?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z
 00c57af0	?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ	RELOCATION_MATCH	?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ
 00c57b60	?QueueChunk@CVtable_012b8ed4@@QAEXXZ	RELOCATION_MATCH	?QueueChunk@CVtable_012b8ed4@@QAEXXZ
 00c71820	?DisableReverb@CAudioContextEAX@@UAEXXZ	RELOCATION_MATCH	?DisableReverb@CAudioContextEAX@@UAEXXZ
@@ -29911,3 +29911,5 @@ address	symbol	status	leaf_given
 00c56f70	?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	RELOCATION_MATCH	?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
 00c570d0	?FrameLock@CSalOutputDs@@UAEPAXXZ	MATCH	?FrameLock@CSalOutputDs@@UAEPAXXZ
 00c57110	?FrameUnlock@CSalOutputDs@@UAEXPAX@Z	MATCH	?FrameUnlock@CSalOutputDs@@UAEXPAX@Z
+00c57140	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	RELOCATION_MATCH	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z
+00c57380	?CreateBuffer@CSalOutputDs@@UAE_NII@Z	RELOCATION_MATCH	?CreateBuffer@CSalOutputDs@@UAE_NII@Z

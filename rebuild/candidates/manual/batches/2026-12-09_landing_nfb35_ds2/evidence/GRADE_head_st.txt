@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c57140   RELOCATION_MATCH PASS   CreateBuffer
+00c57380   RELOCATION_MATCH PASS   CreateAndPlay
+00c56d70   RELOCATION_MATCH PASS   CreateLoopingBuffer
+
+WINS: 3
+  00c57140 RELOCATION_MATCH CDSoundStreamBuffer::?CreateBuffer@CDSoundStreamBuffer@@QAE_NKK_N@Z
+  00c57380 RELOCATION_MATCH CDSoundStreamBuffer::?CreateAndPlay@CDSoundStreamBuffer@@UAE_NKK@Z
+  00c56d70 RELOCATION_MATCH CDSoundStreamBuffer::?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z
+EXIT 0

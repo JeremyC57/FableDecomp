@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	00c57140	00c56d70	NF501 witness: leaf relocation of landed row 00c56d70 (func, self; target agree_descriptive)

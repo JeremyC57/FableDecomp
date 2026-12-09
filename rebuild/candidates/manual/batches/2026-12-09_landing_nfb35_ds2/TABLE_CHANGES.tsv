@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?CreateBuffer@CDSoundStreamBuffer@@QAE_NKK_N@Z	00c57140	00c57380	stand-in spelling of 0x00C57140; its binders (0x00C57380, 0x00C56D70, both in this run) now bind the new self ?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z
+add	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	00c57140	00c56d70	the new self as its callers bind it (0x00C56D70 and 0x00C57380, both in this run); derived by the witness stage (evidence/WITNESS_derived_first_pass.tsv)

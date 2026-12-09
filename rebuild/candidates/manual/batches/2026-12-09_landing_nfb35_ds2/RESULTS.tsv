@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00c57140	ACCEPT	?CreateBuffer@CDSoundStreamBuffer@@QAE_NKK_N@Z	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	self respell onto the new engine/CSalOutputDs.h (one-source:gamecoda-sdk (member name; retail signature)); the row-local stand-in class and COM models are gone; flags unchanged; RELOCATION_MATCH PASS non-strict and strict
+00c57380	ACCEPT	?CreateAndPlay@CDSoundStreamBuffer@@UAE_NKK@Z	?CreateBuffer@CSalOutputDs@@UAE_NII@Z	self respell onto the new engine/CSalOutputDs.h (slot-position (SDK 2.10 fork; body differs)); the row-local stand-in class and COM models are gone; flags unchanged; RELOCATION_MATCH PASS non-strict and strict
+00c56d70	ACCEPT	?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z	?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z	self respell onto the new engine/CSalOutputDs.h (style); the row-local stand-in class and COM models are gone; flags unchanged; RELOCATION_MATCH PASS non-strict and strict

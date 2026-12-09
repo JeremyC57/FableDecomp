@@ -1,0 +1,11 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c56d70	16	DISP32	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	00c57140	same_witness	self	func	agree_descriptive	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	leaf	-
+00c56d70	44	dir32	_IID_IDirectSound3DBuffer	012ac5e4	same_witness	self	c	agree_std	_IID_IDirectSound3DBuffer	leaf	-
+00c56d70	67	dir32	_IID_IKsPropertySet	012a9714	other_witness	self	c	agree_std	_IID_IKsPropertySet	leaf	-
+00c56d70	108	dir32	_IID_IKsPropertySet	012a9714	other_witness	self	c	agree_std	_IID_IKsPropertySet	leaf	-
+00c56d70	151	dir32	?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	other_witness	self	data	agree_unverified	?SAL_EAX30_BufferProperties@@3U_GUID@@B	leaf	-
+00c57140	4	dir32	___security_cookie	0139c8a8	other_witness	self	c	agree_unverified	___security_cookie	leaf	-
+00c57140	54	DISP32	??0CWaveFormatExtensible@@QAE@KGG@Z	00c56ec0	same_witness	self	func	agree_descriptive	??0CWaveFormatExtensible@@QAE@KGG@Z	leaf	-
+00c57140	329	DISP32	@__security_check_cookie@4	00bfe9f9	other_witness	self	c	agree_pdb	@__security_check_cookie@4	leaf	-
+00c57140	356	DISP32	@__security_check_cookie@4	00bfe9f9	other_witness	self	c	agree_pdb	@__security_check_cookie@4	leaf	-
+00c57380	18	DISP32	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	00c57140	other_witness	self	func	agree_descriptive	?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	leaf	-

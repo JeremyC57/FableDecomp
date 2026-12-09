@@ -1,0 +1,22 @@
+run ds2 gates (NFB35, 2026-12-09; x/seq.sh ds2:- = grade_run2 + chain, second pass after the derived table line was added)
+
+Base: wt_BEH69 = main 005cac7000; no stack. Header: NEW file engine/CSalOutputDs.h (HEADERS/), byte-identical to run ds1's copy; no existing header changed.
+base check (BASE_CHECK.txt): the 3 row sources and the headers read are byte-equal on the worktree and on main.
+ownership (OWNERSHIP.txt; worktree and main; UNMATCHED / B pool / batches *acctB* *hand3c* *landB* / T3): all 3 rows clean, no T3 line.
+grade HEAD ns / strict: 3 PASS RELOCATION_MATCH each (GRADE_head_*.txt), EXIT 0
+grade new ns / strict (header through FABLE_HDR_OVERLAY = HEADERS/): 3 PASS RELOCATION_MATCH each (GRADE_new_*.txt), EXIT 0
+after sandbox (AFTER.txt, GRADE_after_*.txt; rows and the header at their landed paths, after tables): 3 PASS ns and strict, EXIT 0
+relsym (RELSYM.txt): 3 objects, 0 problems, 0 vftables unbound
+pk (PK_MAIN_RUN.txt, pk_new_*.tsv): no copy in any of the three objects besides the leaf (no in-TU COMDAT, no NEQ)
+pk, landing form (PKLAND.txt; tools/pkland.py = land_check stage_pk gained-copy rule on HEAD v after-sandbox objects, the coordinator's
+                 command line): OK, 0 findings, 0 notes
+witness (sandbox; WITNESS_summary.txt, PAIRS.tsv): 3 of 3 table lines reproduced; nothing more derived in this pass. First pass derived one
+                 line (WITNESS_derived_first_pass.tsv: add ?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z 00c57140 00c56d70); it is in TABLE_CHANGES.tsv now.
+tracker sim (TRACKER_MOVES.txt): no move (empty file) = EXPECTED_MOVES.tsv (header only). The three rows stay agree_descriptive
+                 (old stand-in descriptive lines replaced by address with the new lines).
+purity (PURITY.txt): genuine / genuine x3. passchk (PASSCHK.txt): tests unchanged (HEAD tests), catalog pass patterns unchanged.
+ppid (logs/ppid.txt): no landed source or test includes the new header; control: the 3 rows DIFF without it. includer regrade
+                 (B_ROWS_REGRADE.txt): no includer outside the run (the tool prints EXIT 1 on an empty list; nothing was graded).
+land_check pre (land_check_pre.txt): stops only at the open claim; rest (land_check_rest.txt): PASS after the claim check; no T3 line, lock
+                 or foreign claim on the 3 rows.
+catalog: no CompilerFlags change (0x00C57140 keeps /GS; CATALOG_CHANGES.tsv header only); relabel.tsv 3 lines (catalog labels).

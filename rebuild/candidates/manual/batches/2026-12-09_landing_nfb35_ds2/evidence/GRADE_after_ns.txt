@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c57140   WARN STANDIN_LEAF ?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z (catalog CDSoundStreamBuffer::CreateBuffer; names another function)
+00c57140   RELOCATION_MATCH PASS   CreateBuffer
+00c57380   WARN STANDIN_LEAF ?CreateBuffer@CSalOutputDs@@UAE_NII@Z (catalog CDSoundStreamBuffer::CreateAndPlay; names another function)
+00c57380   RELOCATION_MATCH PASS   CreateAndPlay
+00c56d70   WARN STANDIN_LEAF ?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z (catalog CDSoundStreamBuffer::CreateLoopingBuffer; names another function)
+00c56d70   RELOCATION_MATCH PASS   CreateLoopingBuffer
+
+WINS: 3
+  00c57140 RELOCATION_MATCH CDSoundStreamBuffer::?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z
+  00c57380 RELOCATION_MATCH CDSoundStreamBuffer::?CreateBuffer@CSalOutputDs@@UAE_NII@Z
+  00c56d70 RELOCATION_MATCH CDSoundStreamBuffer::?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z
+EXIT 0

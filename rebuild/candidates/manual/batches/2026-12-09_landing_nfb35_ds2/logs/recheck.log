@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c56d70   RELOCATION_MATCH PASS   CreateReverbBuffer
+00c57140   RELOCATION_MATCH PASS   CreateDSBuffer
+00c57380   RELOCATION_MATCH PASS   CreateBuffer
+
+WINS: 3
+  00c56d70 RELOCATION_MATCH CSalOutputDsReverb::?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z
+  00c57140 RELOCATION_MATCH CSalOutputDs::?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z
+  00c57380 RELOCATION_MATCH CSalOutputDs::?CreateBuffer@CSalOutputDs@@UAE_NII@Z

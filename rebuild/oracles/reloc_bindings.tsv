@@ -16540,7 +16540,6 @@ __01class@16	00ca0680	00ca1250
 _INVSQ2EXP_LOOKUP	013ac4f0	00ca3ef0
 ?CompleteConnect@CBasePin@@UAEJPAUIPin@@@Z	00ca8090	00ca5190
 _AMGetWideString@8	00cb0940	00ca84b0
-?CreateBuffer@CDSoundStreamBuffer@@QAE_NKK_N@Z	00c57140	00c57380
 ?Initialize@CAudioContext@@QAE_N_N@Z	00c565f0	00c57460
 ?Process@CLimiter@@QAEXPAFKPBJJ@Z	00c593c0	00c591c0
 ?AddFloat128BlockSSE2@@YAXPBMPAJ@Z	00c5d2e0	00c5d490
@@ -42159,3 +42158,4 @@ _$E5	0122ae50	01224c00
 ?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA	013caa64	009f0240
 _CLSID_DirectSound	012ac6d4	00c56f70
 _IID_IDirectSound	012ac644	00c56f70
+?CreateDSBuffer@CSalOutputDs@@IAE_NII_N@Z	00c57140	00c56d70

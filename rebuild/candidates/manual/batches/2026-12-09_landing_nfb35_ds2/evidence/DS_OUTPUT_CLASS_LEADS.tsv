@@ -1,0 +1,22 @@
+# NFB33 2026-12-09 (scope item 4, research only; nothing built): the class of retail vftable 0x012B8D98 and its base 0x012B8DF8, against GameCODA SDK 2.10 CODAApi.lib Release SalOutputDs.obj / SalOutputDsReverb.obj. Figures: stage/evidence/DS_OUTPUT_SDK_BOUNDED.txt (tools/sdkcmp2.py, bounded to the catalog length). `=` 0 structural differences; `~` body differs (slot / shape basis only).
+# Reading: 0x012B8DF8 = ??_7CSalOutputDs@@6B@ and 0x012B8D98 = ??_7CSalOutputDsReverb@@6B@ (derived; overrides only the retail-only slot 4 and the destructor). Retail's tables have 10 slots, the SDK's 9: retail slot 4 is extra (B's engine/CSalOutputKS.h already declares it on CSalOutput as the descriptive `virtual bool CreateReverbBuffer(unsigned int)` under FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23; default 0x00C572C0 returns false). The SDK's CSalOutputDsReverb overrides CreateBuffer instead (257 bytes; retail 0x00C56D70 is 206 bytes, 33 structural differences: the fork moved the reverb buffer into its own virtual).
+# 0x012B8ED4 (the landed CVtable_012b8ed4, OpenAL streaming output: slots 57d60 57460 57490 57800 572c0 579c0 57af0 574a0 57d80 57400) is a third CSalOutput subclass with no SDK 2.10 counterpart (the SDK has CSalOutputDs / DsReverb / KS / MM / Null): it needs a made-up name.
+retail	landed self (blank = no self_symbols line)	SDK lead	fit	note
+0x00C572F0	(table: ??_7CGroupA_00c3ec80 witness)	??0CSalOutputDs@@QAE@XZ	=	20 / 20 bytes, 7 / 7 instructions
+0x00C57310	??1CDisplayManager@@QAE@XZ	??1CSalOutputDs@@UAE@XZ	~	97 v 49 bytes, 11 structural; named by the vftable it stores (0x012B8DF8)
+0x00C573C0		??_GCSalOutputDs@@UAEPAXI@Z	~	30 v 69 bytes (the SDK inlines the destructor); slot 0 of 0x012B8DF8
+0x00C56F70		?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	=	156 / 156, 61 / 61; slot 1
+0x00C57010	?ReleaseVolume@CSoundDevice_00c57010@@QAEXXZ	?Release@CSalOutputDs@@UAEXXZ	=	36 / 36, 14 / 14; slot 2
+0x00C57380		?CreateBuffer@CSalOutputDs@@UAE_NII@Z	~	55 v 86 bytes, 29 structural; slot 3
+0x00C572C0	?Get@T@@QAE_NH@Z	(none: retail-only slot 4)	-	base body `return false`; B's descriptive CSalOutput::CreateReverbBuffer; T3 hold nf404
+0x00C57040	?ReleaseBuffer@CSoundBufferOwner_00c57040@@QAEXXZ	?ReleaseBuffer@CSalOutputDs@@UAEXXZ	=	41 / 41, 16 / 16; retail slot 5 (SDK slot 4)
+0x00C57070	?IsChunkReady@CDSoundStreamBuffer@@QAE_NXZ	?FrameIsReady@CSalOutputDs@@UAE_NXZ	=	86 / 86, 40 / 40; retail slot 6
+0x00C570D0		?FrameLock@CSalOutputDs@@UAEPAXXZ	=	62 / 62, 28 / 28; retail slot 7
+0x00C57110		?FrameUnlock@CSalOutputDs@@UAEXPAX@Z	=	43 / 43, 19 / 19; retail slot 8
+0x00C56D50	?Get@T@@QAEHXZ	?GetMinBufferSamples@CSalOutputDs@@UBEIXZ	=	6 / 6, byte-identical; retail slot 9 (shared by 0x012B8D98 and 0x012B8DF8)
+0x00C57140		?CreateDSBuffer@CSalOutputDs@@IAE_NAAPAUIDirectSoundBuffer@@HI_N@Z	~	366 v 300 bytes, 90 structural: shape lead only (called by 0x00C56D70 with 1, rate, true)
+0x00C56D30	??0C3DAnimationUtil@@QAE@XZ	??0CSalOutputDsReverb@@QAE@XZ	=	18 / 18, 7 / 7; T3 hold nf372
+0x00C56D60	(source leaf ??1CVtable_012b8d98@@UAE@XZ)	??1CSalOutputDsReverb@@UAE@XZ	=	11 / 11, 2 / 2
+0x00C56E40	(source leaf ?CLandscapeBackgroundPatch_vector_deleting_destructor@@...)	??_GCSalOutputDsReverb@@UAEPAXI@Z	~	30 v 36 bytes, 1 structural; slot 0 of 0x012B8D98
+0x00C56D70	(source leaf ?CreateLoopingBuffer@CDSoundStreamBuffer@@UAE_NK@Z)	(none: the override of retail-only slot 4)	-	would be ?CreateReverbBuffer@CSalOutputDsReverb@@UAE_NI@Z under B's descriptive slot name; closest SDK body ?CreateBuffer@CSalOutputDsReverb@@UAE_NII@Z (33 structural). Porting it ends D-NFB31-1: its ?g_eaxSourcePropertySetGuid_012beea0@@3QBEB is ?SAL_EAX30_BufferProperties@@3U_GUID@@B
+# Size of the cut: 17 rows + 2 vftable table lines (??_7CDisplayManager / ??_7CGroupA_00c3ec80 -> 012b8df8, ??_7CVtable_012b8d98 -> 012b8d98, ??1CVtable_012b8df8 -> 00c57310) + a new header engine/CSalOutputDs.h (CSalOutput is declared in B's engine/CSalOutputKS.h; engine/CSalOutputMM.h / CSalOutputNull.h are the sibling pattern) + T3_PULL lines for nf372 / nf404. Callers not yet censused (tools/callers.py on each row). Ownership (fixed ownchk, worktree): none of the 17 is UNMATCHED / B pool / acctB; T3 column 2-3 hits on 0x00C56D30 (nf372) and 0x00C572C0 (nf404).

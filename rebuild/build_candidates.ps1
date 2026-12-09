@@ -349692,7 +349692,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57380'
-        Module = 'CDSoundStreamBuffer'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CDSoundStreamBuffer_CreateAndPlay_00c57380.cpp'
         TestSource = '00/c5/CDSoundStreamBuffer_CreateAndPlay_00c57380_test.cpp'
         PassPattern = '00c57380_TEST PASS'
@@ -368018,7 +368018,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57140'
-        Module = 'CDSoundStreamBuffer'
+        Module = 'CSalOutputDs'
         Source = '00/c5/CDSoundStreamBuffer_CreateBuffer_00c57140.cpp'
         TestSource = '00/c5/CDSoundStreamBuffer_CreateBuffer_00c57140_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -371094,7 +371094,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56d70'
-        Module = 'CDSoundStreamBuffer'
+        Module = 'CSalOutputDsReverb'
         Source = '00/c5/CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70.cpp'
         TestSource = '00/c5/CDSoundStreamBuffer_CreateLoopingBuffer_00c56d70_test.cpp'
         PassPattern = '00c56d70_TEST PASS'
