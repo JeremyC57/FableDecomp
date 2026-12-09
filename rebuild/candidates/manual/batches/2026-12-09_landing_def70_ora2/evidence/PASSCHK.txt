@@ -1,0 +1,5 @@
+0093d720 OK
+0091d930 OK
+008fcff0 OK
+0093d580 OK
+passchk: 0 bad

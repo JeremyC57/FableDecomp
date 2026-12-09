@@ -1,0 +1,33 @@
+relsym: 4 objects, 0 problems, 0 vftables unbound at the retail address
+0093d720 new:       1 EQ       8 NOADDR  head:       4 NOADDR 
+  GAINED 0093d720 ??0?$CDefPointer@$$CBVCRegionDef@@@@QAE@ABV0@@Z
+  GAINED 0093d720 ??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ
+  GAINED 0093d720 ??C?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ
+  GAINED 0093d720 ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+  GAINED 0093d720 ?Get@?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ
+  GAINED 0093d720 ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+  GAINED 0093d720 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+  GAINED 0093d720 ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ
+  GAINED 0093d720 ?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ
+0091d930 new:       1 EQ      21 NOADDR  head:       9 NOADDR 
+  GAINED 0091d930 ??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z
+  GAINED 0091d930 ??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z
+  GAINED 0091d930 ??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z
+  GAINED 0091d930 ??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z
+  GAINED 0091d930 ??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z
+  GAINED 0091d930 ??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z
+  GAINED 0091d930 ??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z
+  GAINED 0091d930 ??0?$allocator@VC3DVector@@@std@@QAE@XZ
+  GAINED 0091d930 ??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z
+  GAINED 0091d930 ??0__false_type@std@@QAE@XZ
+  GAINED 0091d930 ??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+  GAINED 0091d930 ??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+  GAINED 0091d930 ??1?$allocator@VC3DVector@@@std@@QAE@XZ
+  GAINED 0091d930 ??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+  GAINED 0091d930 ?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+  GAINED 0091d930 ?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z
+  GAINED 0091d930 ?empty@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBE_NXZ
+  GAINED 0091d930 ?end@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+008fcff0 new:       1 NOADDR  head: 
+  GAINED 008fcff0 ?PeekWorld@CThingManager@@QBEABVCWorld@@XZ
+0093d580 new:       3 EQ      15 NOADDR  head:       3 EQ      15 NOADDR 

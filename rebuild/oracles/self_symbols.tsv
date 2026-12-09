@@ -15512,7 +15512,7 @@ address	symbol	status	leaf_given
 008fcf80	?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ	MATCH	PeekPlayerManager
 008fcf90	?M@C008fcf90@@QAEKXZ	MATCH	GetPlayerManager
 008fcfe0	?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ	MATCH	GetDebugText
-008fcff0	?CAIStateGroupBase_PeekWorldMap@@YIPAVCWorldMap@@PAVCAIStateGroupBase@@@Z	MATCH	PeekWorldMap
+008fcff0	?PeekWorldMap@CAIStateGroupBase@@IBEABVCWorldMap@@XZ	MATCH	?PeekWorldMap@CAIStateGroupBase@@IBEABVCWorldMap@@XZ
 008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	MATCH	?IsStopping@CAIStateGroupBase@@IBE_NXZ
 008fd050	?CleanupMain@CAIStateGroupBase@@QAEXXZ	RELOCATION_MATCH	CleanupMain
 008fd0a0	?CreateItem@CAIStateGroupBaseCreateItem@@QAEXPAVCCharString@@0@Z	RELOCATION_MATCH	CreateItem
@@ -29828,3 +29828,5 @@ address	symbol	status	leaf_given
 00c3f630	??1CSalSw2DVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalSw2DVoice@@UAE@XZ
 00c3f6b0	??_ECSalSw2DVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_ECSalSw2DVoice@@UAEPAXI@Z
 00c5cdc0	?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z	RELOCATION_MATCH	?MixReverbInput@CSalSw2DVoice@@MAEXPAVCSalReverb@@AAVCSalSwBuffer@@I@Z
+0091d930	?IsInRangeOfHiddenPosition@CAIStateGroup_EnemyCreatureBase@@IBE_NAAVC3DVector@@_N@Z	RELOCATION_MATCH	?IsInRangeOfHiddenPosition@CAIStateGroup_EnemyCreatureBase@@IBE_NAAVC3DVector@@_N@Z
+0093d580	?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	RELOCATION_MATCH	?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ

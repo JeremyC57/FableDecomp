@@ -8121,7 +8121,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10233	land1116p23	00643cda	?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	closed	
 10234	land1116p23	00c3f800	?CreateSwVoices@CSalPlatform@@AAE_NXZ	closed	
 10235	land1116p23	00c3f760	??0CSalSw2DVoice@@QAE@XZ	closed	
-10236	land1116p23	00c3f630	??1CSalSw2DVoice@@UAE@XZ	partial	??1CUnprovenObject_00c3f6b0@@UAE@XZ || ?Dtor@@YIXPAX@Z
+10236	land1116p23	00c3f630	??1CSalSw2DVoice@@UAE@XZ	closed	
 10237	land1116p23	00c555e0	??0CSalSw3DVoice@@QAE@XZ	closed	
 10238	land1116p23	00c55130	??1CSalSw3DVoice@@UAE@XZ	closed	
 10239	land1116p23	00c25c50	??0CSampleRef@@QAE@XZ	closed	
