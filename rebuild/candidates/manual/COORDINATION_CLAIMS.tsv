@@ -2398,3 +2398,4 @@ date	account	item	kind	status	note
 2026-12-09	B	B12A pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_A.tsv)	author	released	lapsed: owner (2026-12-09) says account B no longer works; recorded by A
 2026-12-09	B	B12B pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_B.tsv)	author	released	lapsed: owner (2026-12-09) says account B no longer works; recorded by A
 2026-12-09	B	B12F queue: 0x00879070 0x009552C0 + every row B12A / B12B escalate at 50 grades (pending/2026-12-08_b_authoring/FABLE_QUEUE.tsv)	author	released	lapsed: owner (2026-12-09) says account B no longer works; recorded by A
+2026-12-09	A	DEF78b run bsr (four propagated BoughtSomething rows get their PDB names)	naming	done	landing batches/2026-12-09_landing_def78_bsr
