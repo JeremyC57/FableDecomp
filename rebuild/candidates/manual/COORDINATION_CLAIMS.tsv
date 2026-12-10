@@ -2411,7 +2411,7 @@ date	account	item	kind	status	note
 2026-12-10	A	FIX1a run t1 (tests of 0x00494480 / 0x009F9EE0 include their row by the lane path)	author	done	landing batches/2026-12-10_landing_fix1_t1
 2026-12-10	A	FIX1b run r1 (0x009E15E0 re-authored as std::vector<CQuickDrawTriInfo>::erase)	author	done	landing batches/2026-12-10_landing_fix1_r1_qd_erase
 2026-12-10	A	FIX1 re-author (agent in wt_BEH69: the 26 landed rows that do not byte-match + 0x009E15E0 + two TCC_FAIL tests; brief pending/2026-12-10_fix_nonmatching/BRIEF_FIX1.md)	author	done	FIX1 finished 2026-12-10 (runs landed run by run; the rest continues as FIX2)
-2026-12-10	A	FIX2 re-author (agent in wt_BEH69: the FIX rows FIX1 left, listed in pending/2026-12-10_fix_nonmatching/BRIEF_FIX2.md)	author	claimed	agent work, landed run by run
+2026-12-10	A	FIX2 re-author (agent in wt_BEH69: the FIX rows FIX1 left, listed in pending/2026-12-10_fix_nonmatching/BRIEF_FIX2.md)	author	done	FIX2 finished 2026-12-10; its five runs landed (fix2_r1..r5)
 2026-12-10	A	FIX1c run t2 (nine more landed tests include their row by the lane path)	author	done	landing batches/2026-12-10_landing_fix1_t2_tccfail
 2026-12-10	A	FIX1d run r2 (0x0082E3D0 / 0x0082E420 CScriptedMapBrush theme pair re-authored)	author	done	landing batches/2026-12-10_landing_fix1_r2_brush_theme
 2026-12-10	A	FIX1e run r3 (0x008ED590 CObjectFamilyDef::GetRandomObject re-authored)	author	done	landing batches/2026-12-10_landing_fix1_r3_objfamily
@@ -2435,3 +2435,4 @@ date	account	item	kind	status	note
 2026-12-10	A	FIX6A run r1_layer_loadforeground (0x00BFE050 CLandscapeLayerMesh::LoadForeground re-authored)	author	done	landing batches/2026-12-10_landing_fix6_r1_layer_loadforeground
 2026-12-10	A	FIX6BB run r1b_layer_loadforeground (0x00BFE050 re-gated version (VERTEX_NULL, inline-budget notes))	author	done	landing batches/2026-12-10_landing_fix6b_r1b_layer_loadforeground
 2026-12-10	A	FIX6C run r2_buildthemes (0x00B687D0 CEngineLandscapeRenderer::BuildThemes re-authored, span 1476 -> 1483)	author	done	landing batches/2026-12-10_landing_fix6_r2_buildthemes
+2026-12-10	A	FIX3..FIX8 + FAB1 re-author (one agent at a time in wt_BEH69: the FIX rows FIX2 left; briefs pending/2026-12-10_fix_nonmatching/BRIEF_FIX3..8.md, BRIEF_FAB1.md)	author	claimed	agent work, landed run by run; FIX8 on 0x00BE7D70 and 0x00BF4570

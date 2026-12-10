@@ -1,0 +1,28 @@
+address	name	state	batch_or_note
+0082e420	CScriptedMapBrush::SetThemeBlend	fixed	2026-12-10_landing_fix1_r2_brush_theme
+0082e3d0	CScriptedMapBrush::GetThemeBlend	fixed	2026-12-10_landing_fix1_r2_brush_theme
+00989760	CShaderRenderManager::UpdateAmbient	fixed	2026-12-10_landing_fix2_r5_combproj
+009e15e0	TextureCache_MoveAndCleanup	fixed	2026-12-10_landing_fix1_r1_qd_erase
+008ed590	CObjectFamilyDef::GetRandomObject	fixed	2026-12-10_landing_fix1_r3_objfamily
+00bdf010	CLocalDetailCacheMap::OpenStaticMap	fixed	2026-12-10_landing_fix1_r4_ldcm_open
+00bf3a90	CEngineLandscapePatch::LoadHeader	fixed	2026-12-10_landing_fix3_r5_patch_loadheader
+00bf4130	CEngineLandscapePatch::LoadTextures	fixed	2026-12-10_landing_fix4_r1_patch_loadtextures
+00a7a650	CNavQuadTree::LinkToNeighbouringMaps	fixed	2026-12-10_landing_fix2_r1_nav_link
+00bdd0e0	CEngineLandscapeMap::OpenStaticMap	fixed	2026-12-10_landing_fix5_r2_lmap_openstatic
+00bebed0	CEnginePrimitiveManagerMeshBase::GetComposedTexture	fixed	2026-12-10_landing_fix2_r2_composed
+00be8920	CLandscapeBackgroundPatch::LoadCompressed	fixed	2026-12-10_landing_fix3_r1_lbp_loadcomp
+00bec470	CEnginePrimitiveManagerMeshBase::PreloadBumpTexture	fixed	2026-12-10_landing_fix2_r3_preload
+00bec950	CEnginePrimitiveManagerMeshBase::GetOverlaidTextures	fixed	2026-12-10_landing_fix2_r3_preload
+00bf4220	CEngineLandscapePatch::UpdateForeground	fixed	2026-12-10_landing_fix4_r2_patch_updateforeground
+00bf8810	CLandscapeBackgroundTreeNode::UpdateStaticLOD	fixed	2026-12-10_landing_fix3_r2_tree_staticlod
+00988a50	CShaderRenderManager::UpdateCombinedProjectionTransform	fixed	2026-12-10_landing_fix2_r5_combproj
+00bec000	CEnginePrimitiveManagerMeshBase::PreloadDiffuseTexture	fixed	2026-12-10_landing_fix2_r3_preload
+00bdc510	CEngineLandscapeMap::UpdateForeground	escalated	FIX5/FIX6/FIX7: DIFFER(1134v1134) vs the true 1134-byte extent (catalog 1131); one hunk, the new[] count imul operand order at 0x00BDC6F7 (c2 kind-15 temp number; only spellings that change other code flip it); unmatched within budget
+00b687d0	CEngineLandscapeRenderer::BuildThemes	fixed	2026-12-10_landing_fix6_r2_buildthemes
+00bf3b60	CEngineLandscapePatch::LoadForegroundPatch	fixed	2026-12-10_landing_fab1_r1_patch_loadforeground
+009df060	CStateBlockFunctionSold::Apply	fixed	2026-12-10_landing_fix2_r4_sold
+00bf7400	CLandscapeBackgroundTreeNode::LoadHeader	fixed	2026-12-10_landing_fix3_r3_tree_loadheader
+00bfe050	CLandscapeLayerMesh::LoadForeground	fixed	2026-12-10_landing_fix6_r1_layer_loadforeground,2026-12-10_landing_fix6b_r1b_layer_loadforeground
+00be6f70	CLandscapeBackgroundPatch::Render	escalated	FIX7: full rewrite DIFFER(2654v2654), one 2-instruction hunk at 0x00BE7436 (SetRenderState operand loads swapped at one of 18 sites); landed row is still the 198-byte stub
+00be7d70	CLandscapeBackgroundPatch::Load	in_progress	FIX8 (full rewrite)
+00bf4570	CEngineLandscapePatch::RenderForeground	in_progress	FIX8 (full rewrite)
