@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "../../../src/compiled/00/9f/CTexture_CalcByteLength_009f9ee0.cpp"
-#include "../../../src/compiled/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230.cpp"
+#include "../src/compiled/00/9f/CTexture_CalcByteLength_009f9ee0.cpp"
+#include "../src/compiled/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230.cpp"
 
 namespace
 {

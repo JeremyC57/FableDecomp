@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00494480	ACCEPT	?DefaultInputActionResult@CFrontendGameComponent_00494480@@QAE_NXZ	?DefaultInputActionResult@CFrontendGameComponent_00494480@@QAE_NXZ	test include path ../../../src/compiled -> ../src/compiled (the old form hangs cl under vland); source unchanged
+009f9ee0	ACCEPT	?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	test include paths ../../../src/compiled -> ../src/compiled (two includes); source unchanged

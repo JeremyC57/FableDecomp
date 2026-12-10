@@ -2169,7 +2169,7 @@ address	symbol	status	leaf_given
 00494440	?SetActiveInputSlot@CFrontendGameComponent_00494440@@QAEXJ@Z	MATCH	SetActiveInputSlot
 00494460	?FrontendInputActionNoOp_00494460@@YAXXZ	MATCH	FrontendInputActionNoOp
 00494470	?DefaultInputActionResult@CFrontendGameComponent_00494470@@QAE_NXZ	MATCH	DefaultInputActionResult
-00494480	?DefaultInputActionResult@CFrontendGameComponent_00494480@@QAE_NXZ	NOT_GRADED	DefaultInputActionResult
+00494480	?DefaultInputActionResult@CFrontendGameComponent_00494480@@QAE_NXZ	MATCH	DefaultInputActionResult
 00494490	?RejectInputAction@CFrontendGameComponent_00494490@@QAE_NJ@Z	MATCH	RejectInputAction
 004944a0	?DefaultInputActionResult@CFrontendGameComponent_004944a0@@QAE_NXZ	MATCH	DefaultInputActionResult
 004944b0	?DefaultInputActionResult@CFrontendGameComponent_004944b0@@QAE_NXZ	MATCH	DefaultInputActionResult
@@ -18412,7 +18412,7 @@ address	symbol	status	leaf_given
 009f9d60	?GetRefCount@CTexture@@QAEJXZ	RELOCATION_MATCH	?GetRefCount@CTexture@@QAEJXZ
 009f9db0	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	MATCH	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z
 009f9de0	?Unlock@CTexture@@QAEXK@Z	MATCH	?Unlock@CTexture@@QAEXK@Z
-009f9ee0	?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	NOT_GRADED	CalcByteLength
+009f9ee0	?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	RELOCATION_MATCH	?CalcByteLength@CTexturePreallocatedView@@QAEXXZ
 009f9fa0	?UnswizzleAll@CTexture@@QAEXJ@Z	RELOCATION_MATCH	UnswizzleAll
 009fa230	?InitialiseFromPreallocatedTexture@CTexturePreallocatedView@@QAE_NPAUFableLifecycleTexture@@@Z	RELOCATION_MATCH	InitialiseFromPreallocatedTexture
 009fa340	?LoadFromBitmapFile@CTexture@@QAE_NABVCWideString@@PBVC2DExtentsI@@PBVCPixelFormat@@KKJKKPAUCTextureFileInfo@@J@Z	RELOCATION_MATCH	?LoadFromBitmapFile@CTexture

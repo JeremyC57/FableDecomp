@@ -1,0 +1,9 @@
+Base: wt_BEH69 = main c9feb40cdc; no stack. Test-only run.
+grade HEAD ns (vland --recheck-landed, worktree): 00494480 MATCH TCC_FAIL (cl TIMEOUT 180 s on the test), 009f9ee0 RELOCATION_MATCH TCC_FAIL (same)
+grade new ns (sandbox with the 2 tests at repo paths): 00494480 MATCH PASS, 009f9ee0 RELOCATION_MATCH PASS, WINS 2, EXIT 0
+grade new st (STRICT_HEADERS + STRICT_LEAF): both LEAF_MISMATCH (unchanged source leaves; see README), tests PASS, EXIT 0
+grade HEAD st: not run (sources unchanged; the strict leaf outcome is a property of the source text)
+pk / pkland: not run (row sources and objects unchanged)
+witness: not run (no table change)
+purity: not run (sources unchanged; tests are not purity-graded)
+headers: none changed; includer regrade not applicable
