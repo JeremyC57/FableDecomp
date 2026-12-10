@@ -1,0 +1,3 @@
+# ppid: the 0 landed sources / tests that (transitively) include engine/CStateBlockFunctionSold.h, clang -E -P against the worktree include tree v a symlink copy with the overlay headers swapped in (include-root path in __FILE__ strings normalised); positive control = the run rows
+# macro grep: 0 landed files define FABLE_RETAIL_CSTATEBLOCKFUNCTIONSOLD\b
+control DIFF 009df060.cpp

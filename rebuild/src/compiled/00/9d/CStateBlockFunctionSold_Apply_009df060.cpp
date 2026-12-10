@@ -1,100 +1,44 @@
-#include "fable_compiler.h"
-#include "fable_state_block_sold.h"
+// CStateBlockFunctionSold::Apply() -- configure the solid (opaque) state block: blend ONE / ZERO with blending and alpha test off, z test
+// (less-equal) and z write on, stage 0 texture x diffuse (colour and alpha), stage 1 disabled, linear min / mag filtering on stage 0.
+// Leaf: ?Apply@CStateBlockFunctionSold@@UAEXXZ
+// Retail: 0x009DF060, 1736 bytes, public virtual thiscall (vtable 0x0129B9A8 slot 0, RTTI .?AVCStateBlockFunctionSold@@).
+// Identity: Ego_r.pdb 0x00B32280 / FableWin.pdb 0x030E90E0 (same spelling). Statement order and arguments: FableWin debug 0x030E90E0
+//   (SetSourceAlphaBlendMode 1, SetDestAlphaBlendMode 0, SetZBufferEnable 1, SetAlphaBlendEnable 0, SetAlphaTestEnable 0,
+//   SetZBufferWriteEnable 1, SetZBufferTestFunc 3, SetTextureArgument1/2 (0, 2 / 1), SetTextureAlphaArgument1/2 (0, 2 / 1),
+//   SetTextureOperation / SetTextureAlphaOperation (0, 3) then (1, 0), SetTextureFilterModeMin / Mag (0, 1)); the siblings
+//   CStateBlockFunctionAlphaText 0x009E0AE0 / AlphaBoolean 0x009E0410 are the landed model.
+// Flags: none
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CRENDERMANAGERCORE
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONSOLD
+#include "engine/CSystemManager.h"
+#include "engine/CDisplayManager.h"
+#include "engine/CRenderManager.h"
+#include "engine/CStateBlockFunctionSold.h"
 
-template <typename T>
-static FABLE_FORCEINLINE T& SoldStateAt(
-    fable_u8* base,
-    fable_u32 offset)
+void CStateBlockFunctionSold::Apply()
 {
-    return *reinterpret_cast<T*>(base + offset);
-}
-
-static FABLE_FORCEINLINE void QueueSoldTrackedDwordState(
-    fable_u8* manager,
-    fable_u32 stateOffset,
-    fable_u32 requestedValue)
-{
-    CTrackedDwordStateSoldView* state =
-        reinterpret_cast<CTrackedDwordStateSoldView*>(
-            manager + stateOffset);
-    if (state->requestedValue04 == requestedValue)
-    {
-        return;
-    }
-
-    const fable_u32 activeCaptureMask =
-        SoldStateAt<fable_u32>(manager, 0x2814);
-    const fable_u32 stateCaptureMask = state->captureMask08;
-    if ((activeCaptureMask & stateCaptureMask) == 0)
-    {
-        state->captureMask08 =
-            stateCaptureMask | activeCaptureMask;
-
-        fable_u32& captureCount =
-            SoldStateAt<fable_u32>(manager, 0x2808);
-        CCapturedDwordStateSoldView* captureStack =
-            reinterpret_cast<CCapturedDwordStateSoldView*>(
-                manager + 0x0008);
-        captureStack[captureCount].state00 = state;
-        captureStack[captureCount].priorRequestedValue04 =
-            state->requestedValue04;
-        ++captureCount;
-    }
-
-    state->requestedValue04 = requestedValue;
-    if (state->queuedForRealise10 == 0)
-    {
-        state->queuedForRealise10 = 1;
-
-        fable_u32& dirtyCount =
-            SoldStateAt<fable_u32>(manager, 0x280C);
-        CTrackedDwordStateSoldView** dirtyStates =
-            reinterpret_cast<CTrackedDwordStateSoldView**>(
-                manager + 0x2008);
-        dirtyStates[dirtyCount] = state;
-        ++dirtyCount;
-    }
-}
-
-void CStateBlockFunctionSoldView::Apply()
-{
-    fable_u8* systemManager =
-        reinterpret_cast<fable_u8*>(GFGetSystemManager());
-    fable_u8* renderSystem =
-        SoldStateAt<fable_u8*>(systemManager, 0x60);
-    fable_u8* manager =
-        SoldStateAt<fable_u8*>(renderSystem, 0x08);
-
-    QueueSoldTrackedDwordState(
-        manager, 0x291C, DAT_01396f6c);
-    QueueSoldTrackedDwordState(
-        manager, 0x2930, DAT_01396f68);
-    QueueSoldTrackedDwordState(manager, 0x2868, 1);
-    QueueSoldTrackedDwordState(manager, 0x28B8, 0);
-    QueueSoldTrackedDwordState(manager, 0x28CC, 0);
-    QueueSoldTrackedDwordState(manager, 0x2854, 1);
-    QueueSoldTrackedDwordState(
-        manager, 0x287C, DAT_01396e04);
-
-    QueueSoldTrackedDwordState(
-        manager, 0x3344, DAT_01396ef0);
-    QueueSoldTrackedDwordState(
-        manager, 0x33E4, DAT_01396eec);
-    QueueSoldTrackedDwordState(
-        manager, 0x3484, DAT_01396ef0);
-    QueueSoldTrackedDwordState(
-        manager, 0x3524, DAT_01396eec);
-    QueueSoldTrackedDwordState(
-        manager, 0x3204, DAT_01396e7c);
-    QueueSoldTrackedDwordState(
-        manager, 0x32A4, DAT_01396e7c);
-    QueueSoldTrackedDwordState(
-        manager, 0x3218, DAT_01396e70);
-    QueueSoldTrackedDwordState(
-        manager, 0x32B8, DAT_01396e70);
-
-    QueueSoldTrackedDwordState(
-        manager, 0x30C4, DAT_01396e5c);
-    QueueSoldTrackedDwordState(
-        manager, 0x3164, DAT_01396e5c);
+    CRenderManagerCore* rm=&GFGetSystemManager()->GetDisplayManager()->GetRenderManager();
+    rm->SetSourceAlphaBlendMode(ALPHA_BLEND_ONE);
+    rm->SetDestAlphaBlendMode(ALPHA_BLEND_ZERO);
+    rm->SetZBufferEnable(true);
+    rm->SetAlphaBlendEnable(false);
+    rm->SetAlphaTestEnable(false);
+    rm->SetZBufferWriteEnable(true);
+    rm->SetZBufferTestFunc(ZBUFFER_FUNC_LESS_EQUAL);
+    rm->SetTextureArgument1(0,TEXTURE_ARG_TEXTURE);
+    rm->SetTextureArgument2(0,TEXTURE_ARG_DIFFUSE);
+    rm->SetTextureAlphaArgument1(0,TEXTURE_ARG_TEXTURE);
+    rm->SetTextureAlphaArgument2(0,TEXTURE_ARG_DIFFUSE);
+    rm->SetTextureOperation(0,TEXTURE_OP_MODULATE);
+    rm->SetTextureAlphaOperation(0,TEXTURE_OP_MODULATE);
+    rm->SetTextureOperation(1,TEXTURE_OP_DISABLE);
+    rm->SetTextureAlphaOperation(1,TEXTURE_OP_DISABLE);
+    rm->SetTextureFilterModeMin(0,TEXTURE_FILTER_LINEAR);
+    rm->SetTextureFilterModeMag(0,TEXTURE_FILTER_LINEAR);
 }

@@ -7,6 +7,17 @@
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
 #include <stddef.h>
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CSTATEBLOCKFUNCTIONSOLD
+// Opt-in (agent FIX2, row 0x009DF060 CStateBlockFunctionSold::Apply): the sibling CStateBlockFunctionAlpha* class shape. Ego_r.pdb /
+// FableWin.pdb ?Apply@CStateBlockFunctionSold@@UAEXXZ (Ego_r 0x00B32280, FableWin 0x030E90E0), ??0CStateBlockFunctionSold@@QAE@XZ;
+// retail RTTI .?AVCStateBlockFunctionSold@@ (COL 0x01356108), vtable 0x0129B9A8 slot 0 = 0x009DF060. Size 4 (Ego_r layout above).
+#include "engine/CStateBlockFunctionBase.h"
+class CStateBlockFunctionSold : public CStateBlockFunctionBase {
+public:
+    virtual void Apply();
+};
+FABLE_STATIC_ASSERT(sizeof(CStateBlockFunctionSold)==4);
+#else
 
 #pragma pack(push, 1)
 struct CStateBlockFunctionSold {
@@ -16,5 +27,7 @@ struct CStateBlockFunctionSold {
 
 FABLE_STATIC_ASSERT(sizeof(CStateBlockFunctionSold) == 0x4);
 FABLE_STATIC_ASSERT(offsetof(CStateBlockFunctionSold, __vftable) == 0x0);
+
+#endif // FABLE_RETAIL_CSTATEBLOCKFUNCTIONSOLD
 
 #endif // FABLE_ENGINE_CSTATEBLOCKFUNCTIONSOLD_H

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+  TIMEOUT /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71rtm/bin/cl.exe /40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentFIX2/x/rw_r4_sold/lvw_head_ns/00/9d/009df060/009df060.test.cpp
+009df060   DIFFER(1736v1736) TCC_FAIL Apply
+
+WINS: 0
+EXIT 0

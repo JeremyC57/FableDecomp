@@ -1,137 +1,57 @@
+// Behaviour test for CStateBlockFunctionSold::Apply (0x009DF060), compiled from the row itself over the shared headers: through
+// GFGetSystemManager -> display manager (+0x60) -> render manager (+0x08), each render / texture-stage state the solid block sets gets the
+// D3D value of its mode (looked up in CRenderStateManager's translation tables), is recorded once on the capture stack (with the stale
+// value it replaced) and queued once
+// for realisation; states already at the wanted value (alpha blend / alpha test off on a cleared manager) are left alone, and applying
+// the block again changes nothing. Raw buffers carry the retail layouts (tracked state: requested value +4, capture mask +8, queued +0x10;
+// manager: capture stack +0x8, dirty list +0x2008, capture count +0x2808, dirty count +0x280C, active capture mask +0x2814).
 #include <stdio.h>
 #include <string.h>
+#include "../src/compiled/00/9d/CStateBlockFunctionSold_Apply_009df060.cpp"
 
-#include "../../../src/compiled/00/9d/CStateBlockFunctionSold_Apply_009df060.cpp"
+// The engine-enum -> D3D tables (D3D9 constants: D3DBLEND_ZERO.., D3DCMP_NEVER.., D3DTEXF_POINT.., D3DTOP_DISABLE.., D3DTA_CURRENT..).
+unsigned long CRenderStateManager::D3DAlphaBlendModeTable[13] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 };
+unsigned long CRenderStateManager::D3DZBufferFuncModeTable[8] = { 1, 2, 3, 4, 5, 6, 7, 8 };
+unsigned long CRenderStateManager::D3DTextureFilterModeTable[3] = { 1, 2, 3 };
+unsigned long CRenderStateManager::D3DTextureOperationModeTable[24] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 };
+unsigned long CRenderStateManager::D3DTextureArgumentModeTable[20] = { 1, 0, 2, 3, 4, 0x11, 0x10, 0x12, 0x13, 0x14, 0x21, 0x20, 0x22, 0x23, 0x24, 0x31, 0x30, 0x32, 0x33, 0x34 };
 
-fable_u32 DAT_01396f6c = 2;
-fable_u32 DAT_01396f68 = 1;
-fable_u32 DAT_01396e04 = 4;
-fable_u32 DAT_01396ef0 = 2;
-fable_u32 DAT_01396eec = 0;
-fable_u32 DAT_01396e7c = 4;
-fable_u32 DAT_01396e70 = 1;
-fable_u32 DAT_01396e5c = 2;
+static unsigned g_system[0x80 / 4], g_display[0x10 / 4], g_manager[0x3600 / 4];
+CSystemManager* FABLE_FASTCALL GFGetSystemManager() { return (CSystemManager*)g_system; }
 
-static fable_u8 g_SystemManager[0x64];
-static fable_u8 g_RenderSystem[0x0C];
-static fable_u8 g_StateManager[0x3600];
+template<class T> static T& At(void* base, unsigned off) { return *(T*)((char*)base + off); }
+static int Fail(int n) { printf("FABLETLC_STATE_BLOCK_SOLD_BEHAVIOR FAIL %d\n", n); return 1; }
 
-CSystemManager* FABLE_FASTCALL GFGetSystemManager()
-{
-    return reinterpret_cast<CSystemManager*>(g_SystemManager);
-}
-
-static const fable_u32 g_StateOffsets[17] = {
-    0x291C, 0x2930, 0x2868, 0x28B8, 0x28CC, 0x2854,
-    0x287C, 0x3344, 0x33E4, 0x3484, 0x3524, 0x3204,
-    0x32A4, 0x3218, 0x32B8, 0x30C4, 0x3164
-};
-
-static fable_u32 RequestedValue(fable_u32 index)
-{
-    static const fable_u32 values[17] = {
-        2, 1, 1, 0, 0, 1, 4, 2, 0, 2, 0, 4, 4, 1,
-        1, 2, 2
-    };
-    return values[index];
-}
-
-static CTrackedDwordStateSoldView* State(fable_u32 index)
-{
-    return reinterpret_cast<CTrackedDwordStateSoldView*>(
-        g_StateManager + g_StateOffsets[index]);
-}
-
-static void ResetStateManager()
-{
-    memset(g_SystemManager, 0, sizeof(g_SystemManager));
-    memset(g_RenderSystem, 0, sizeof(g_RenderSystem));
-    memset(g_StateManager, 0, sizeof(g_StateManager));
-    *reinterpret_cast<fable_u8**>(
-        g_SystemManager + 0x60) = g_RenderSystem;
-    *reinterpret_cast<fable_u8**>(
-        g_RenderSystem + 0x08) = g_StateManager;
-    *reinterpret_cast<fable_u32*>(
-        g_StateManager + 0x2814) = 4;
-
-    for (fable_u32 index = 0; index != 17; ++index)
-    {
-        State(index)->requestedValue04 =
-            0x1000 + index;
-    }
-}
-
-static bool VerifyQueuedState(
-    fable_u32 index,
-    fable_u32 captureIndex,
-    fable_u32 dirtyIndex)
-{
-    CTrackedDwordStateSoldView* state = State(index);
-    CCapturedDwordStateSoldView* captures =
-        reinterpret_cast<CCapturedDwordStateSoldView*>(
-            g_StateManager + 0x0008);
-    CTrackedDwordStateSoldView** dirty =
-        reinterpret_cast<CTrackedDwordStateSoldView**>(
-            g_StateManager + 0x2008);
-    return
-        state->requestedValue04 == RequestedValue(index) &&
-        state->captureMask08 == 4 &&
-        state->queuedForRealise10 == 1 &&
-        captures[captureIndex].state00 == state &&
-        captures[captureIndex].priorRequestedValue04 ==
-            0x1000 + index &&
-        dirty[dirtyIndex] == state;
-}
+struct Expect { unsigned offset; unsigned long value; };
 
 int main()
 {
-    CStateBlockFunctionSoldView sold;
-    ResetStateManager();
-    sold.Apply();
-
-    if (*reinterpret_cast<fable_u32*>(
-            g_StateManager + 0x2808) != 17 ||
-        *reinterpret_cast<fable_u32*>(
-            g_StateManager + 0x280C) != 17)
-    {
-        printf("FABLETLC_STATE_BLOCK_SOLD_BEHAVIOR FAIL code=1\n");
-        return 1;
+    At<void*>(g_system, 0x60) = g_display; At<void*>(g_display, 0x08) = g_manager;
+    const Expect changed[] = {
+        { 0x291C, 2 }, { 0x2930, 1 }, { 0x2868, 1 }, { 0x2854, 1 },
+        { 0x287C, 4 },
+        { 0x3344, 2 }, { 0x33E4, 0 }, { 0x3484, 2 },
+        { 0x3524, 0 },
+        { 0x3204, 4 }, { 0x32A4, 4 }, { 0x3218, 1 },
+        { 0x32B8, 1 },
+        { 0x30C4, 2 }, { 0x3164, 2 },
+    };
+    const unsigned count = sizeof(changed) / sizeof(changed[0]);
+    for (unsigned i = 0; i < count; ++i) At<unsigned long>(g_manager, changed[i].offset + 4) = 0xEEEE;   // stale values
+    CStateBlockFunctionSold block;
+    CStateBlockFunctionBase* base = &block;
+    base->Apply();                                       // through the vtable, as the engine calls it
+    for (unsigned i = 0; i < count; ++i) {
+        void* state = (char*)g_manager + changed[i].offset;
+        if (At<unsigned long>(state, 4) != changed[i].value || At<unsigned long>(state, 0x10) != 1) return Fail(10 + i);
+        if (At<void*>(g_manager, 0x8 + 8 * i) != state || At<unsigned long>(g_manager, 0xC + 8 * i) != 0xEEEE) return Fail(30 + i);
+        if (At<void*>(g_manager, 0x2008 + 4 * i) != state) return Fail(50 + i);
     }
-    for (fable_u32 index = 0; index != 17; ++index)
-    {
-        if (!VerifyQueuedState(index, index, index))
-        {
-            printf(
-                "FABLETLC_STATE_BLOCK_SOLD_BEHAVIOR FAIL code=2 index=%lu\n",
-                index);
-            return 2;
-        }
-    }
-
-    sold.Apply();
-    if (*reinterpret_cast<fable_u32*>(
-            g_StateManager + 0x2808) != 17 ||
-        *reinterpret_cast<fable_u32*>(
-            g_StateManager + 0x280C) != 17)
-    {
-        printf("FABLETLC_STATE_BLOCK_SOLD_BEHAVIOR FAIL code=3\n");
-        return 3;
-    }
-
-    ResetStateManager();
-    State(0)->captureMask08 = 4;
-    State(0)->queuedForRealise10 = 1;
-    sold.Apply();
-    if (*reinterpret_cast<fable_u32*>(
-            g_StateManager + 0x2808) != 16 ||
-        *reinterpret_cast<fable_u32*>(
-            g_StateManager + 0x280C) != 16 ||
-        State(0)->requestedValue04 != RequestedValue(0))
-    {
-        printf("FABLETLC_STATE_BLOCK_SOLD_BEHAVIOR FAIL code=4\n");
-        return 4;
-    }
-
+    if (At<unsigned long>(g_manager, 0x28B8 + 4) || At<unsigned long>(g_manager, 0x28B8 + 0x10)) return Fail(2);   // alpha blend: off already
+    if (At<unsigned long>(g_manager, 0x28CC + 4) || At<unsigned long>(g_manager, 0x28CC + 0x10)) return Fail(3);   // alpha test: off already
+    if (At<unsigned long>(g_manager, 0x2808) != count || At<unsigned long>(g_manager, 0x280C) != count) return Fail(4);
+    base->Apply();                                       // again: nothing changes, nothing captured or queued twice
+    if (At<unsigned long>(g_manager, 0x2808) != count || At<unsigned long>(g_manager, 0x280C) != count) return Fail(5);
     printf("FABLETLC_STATE_BLOCK_SOLD_BEHAVIOR PASS\n");
     return 0;
 }

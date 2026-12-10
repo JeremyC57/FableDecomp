@@ -1,0 +1,16 @@
+Base: wt_BEH69 = main c9feb40cdc; no stack.
+grade HEAD ns: DIFFER(1736v1736) TCC_FAIL; HEAD st: LEAF_MISMATCH(?Apply@CStateBlockFunctionSoldView@@QAEXXZ) TCC_FAIL
+grade new ns (sandbox, row/test/HEADERS at repo paths): RELOCATION_MATCH PASS, WINS 1, EXIT 0, no WARN
+grade new st (STRICT_HEADERS + STRICT_LEAF): RELOCATION_MATCH PASS, WINS 1, EXIT 0, no WARN
+reloc identity: vland's own reloc_identity.check (with the built bytes, so the table-element addends are subtracted) printed no HARD / WARN
+  in ns or st. Pairs: GFGetSystemManager -> 0x009A4FC0; CRenderStateManager tables D3DAlphaBlendModeTable 0x01396F68 (+0 / +4),
+  D3DZBufferFuncModeTable 0x01396DF8 (+0xC), D3DTextureArgumentModeTable 0x01396EE8 (+4 / +8), D3DTextureOperationModeTable 0x01396E70
+  (+0 / +0xC), D3DTextureFilterModeTable 0x01396E58 (+4). (Run without the built bytes, as this agent's pairs.py does, the check reads
+  the addend into the target and reports false HARD / WARN lines; the gate run is the one that counts.)
+pk_all: 21 NOADDR inline COMDATs (render-state setters); no EQ / NEQ
+headers: engine/CStateBlockFunctionSold.h, add-only (0 lines removed, 13 added): a default-off FABLE_RETAIL_CSTATEBLOCKFUNCTIONSOLD opt-in
+  class (the sibling AlphaText / AlphaBoolean shape) before the generated struct, which moves to its #else
+ppid (PPID.txt): 0 landed sources / tests include the header; control (the row) DIFF; no landed file defines the macro
+purity: HEAD genuine / new genuine
+test: new (compiled from the row; GFGetSystemManager and the five CRenderStateManager translation tables defined in the test with the
+  D3D9 constant values; pass pattern FABLETLC_STATE_BLOCK_SOLD_BEHAVIOR PASS kept from the landed catalog)

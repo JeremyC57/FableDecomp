@@ -1,0 +1,22 @@
+# leaf ?Apply@CStateBlockFunctionSold@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetZBufferWriteEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetZBufferEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetZBufferTestFunc@CRenderStateManager@@QAEXW4ZBUFFER_FUNC@@@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetAlphaBlendEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetSourceAlphaBlendMode@CRenderStateManager@@QAEXW4ALPHA_BLEND_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetDestAlphaBlendMode@CRenderStateManager@@QAEXW4ALPHA_BLEND_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetAlphaTestEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureFilterModeMin@CRenderStateManager@@QAEXJW4TEXTURE_FILTER_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureFilterModeMag@CRenderStateManager@@QAEXJW4TEXTURE_FILTER_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureOperation@CRenderStateManager@@QAEXJW4TEXTURE_OP_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureAlphaOperation@CRenderStateManager@@QAEXJW4TEXTURE_OP_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureArgument1@CRenderStateManager@@QAEXJW4TEXTURE_ARG_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureArgument2@CRenderStateManager@@QAEXJW4TEXTURE_ARG_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureAlphaArgument1@CRenderStateManager@@QAEXJW4TEXTURE_ARG_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureAlphaArgument2@CRenderStateManager@@QAEXJW4TEXTURE_ARG_MODE@@@Z

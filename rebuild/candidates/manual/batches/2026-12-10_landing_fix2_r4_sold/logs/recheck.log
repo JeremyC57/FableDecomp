@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009df060   RELOCATION_MATCH PASS   Apply
+
+WINS: 1
+  009df060 RELOCATION_MATCH CStateBlockFunctionSold::?Apply@CStateBlockFunctionSold@@UAEXXZ

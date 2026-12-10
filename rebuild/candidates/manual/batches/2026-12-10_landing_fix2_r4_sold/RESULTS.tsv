@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009df060	ACCEPT	?Apply@CStateBlockFunctionSoldView@@QAEXXZ	?Apply@CStateBlockFunctionSold@@UAEXXZ	DIFFER(1736v1736) -> RELOCATION_MATCH PASS ns + st; shared engine headers (CStateBlockFunctionSold.h add-only opt-in, the sibling AlphaText / AlphaBoolean shape); PDB leaf (virtual, Ego_r 0x00B32280 / FableWin 0x030E90E0); new test

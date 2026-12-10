@@ -1,0 +1,4 @@
+# leaf ?Apply@CStateBlockFunctionSoldView@@QAEXXZ  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 5853 bytes v retail 1736; no single object block of the retail length)
+NOADDR	NOADDR	-	-	static	11	-	n	n	??$SoldStateAt@I@@YAAAIPAEI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	??$SoldStateAt@PAE@@YAAAPAEPAEI@Z
+NOADDR	NOADDR	-	-	static	234	-	n	n	?QueueSoldTrackedDwordState@@YAXPAEII@Z

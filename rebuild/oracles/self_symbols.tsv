@@ -18063,7 +18063,7 @@ address	symbol	status	leaf_given
 009de140	?Draw2DBoxOutline@CRenderManager2D@@QAE_NABVC2DBoxF@@ABVCRGBColour@@K@Z	RELOCATION_MATCH	Draw2DBoxOutline
 009de6f0	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CQuickDrawTriInfo
 009de890	??0CQuickDrawTriInfo@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CQuickDrawTriInfo
-009df060	?Apply@CStateBlockFunctionSoldView@@QAEXXZ	DIFFER(1736v1736)	Apply
+009df060	?Apply@CStateBlockFunctionSold@@UAEXXZ	RELOCATION_MATCH	?Apply@CStateBlockFunctionSold@@UAEXXZ
 009e1280	?PrepareForRender@CShaderRenderManager@@QAEXK@Z	RELOCATION_MATCH	PrepareForRender
 009e14b0	?_M_insert_overflow@?$vector@VCTVertexRHWColSpecTex1@@V?$allocator@VCTVertexRHWColSpecTex1@@@std@@@std@@IAEXPAVCTVertexRHWColSpecTex1@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 009e15e0	?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriInfo@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriInfo@@PAV3@0@Z
