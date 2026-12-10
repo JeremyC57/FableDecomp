@@ -1,32 +1,30 @@
-#include <cstdio>
-// Behaviour test for 00bf7b90: both embedded tree nodes load their headers from the same stream, first then second.
-class CDataInputStream { public: int m_reads; };
-static int g_order[4]; static int g_n = 0;
-class CLandscapeBackgroundTreeNode { public:
-    int m_id;
-    CDataInputStream* m_pLoadedFrom;
-    void LoadHeader(CDataInputStream* stream) { m_pLoadedFrom = stream; ++stream->m_reads; g_order[g_n++] = m_id; }
-};
-struct CLandscapeBackgroundTreeNodePair_00bf7b90 {
-    CLandscapeBackgroundTreeNode m_first;
-    CLandscapeBackgroundTreeNode m_second;
-    void LoadHeader(CDataInputStream* stream);
-};
-void CLandscapeBackgroundTreeNodePair_00bf7b90::LoadHeader(CDataInputStream* stream)
-{
-    m_first.LoadHeader(stream);
-    m_second.LoadHeader(stream);
-}
+// Behaviour test for CLandscapeBackgroundSubNodeSplitBranch::Load (0x00BF7B90), compiled from the row itself over the shared headers:
+// LoadHeader runs on LeftBranch (+0x04) and then RightBranch (+0xEC), both times on the stream passed in (as its CDataInputStream base);
+// GetBranch(0) / GetBranch(1) are those two nodes.
+#include <stdio.h>
+#include <string.h>
+#define private public
+#define protected public
+#include "../src/compiled/00/bf/CLandscapeBackgroundTreeNodePair00bf7b90_LoadHeader_00bf7b90.cpp"
+#undef private
+#undef protected
+
+static CLandscapeBackgroundTreeNode* g_order[4];
+static CDataInputStream* g_streams[4];
+static int g_n;
+void CLandscapeBackgroundTreeNode::LoadHeader(CDataInputStream& stream) { g_order[g_n] = this; g_streams[g_n] = &stream; ++g_n; }
+
+static double g_branchStore[0x1D8 / 8], g_streamStore[64];
+static int Fail(int k) { printf("00bf7b90_TEST FAIL %d\n", k); return 1; }
+
 int main()
 {
-    CDataInputStream s; s.m_reads = 0;
-    CLandscapeBackgroundTreeNodePair_00bf7b90 p;
-    p.m_first.m_id = 1; p.m_first.m_pLoadedFrom = 0;
-    p.m_second.m_id = 2; p.m_second.m_pLoadedFrom = 0;
-    p.LoadHeader(&s);
-    if (s.m_reads != 2 || p.m_first.m_pLoadedFrom != &s || p.m_second.m_pLoadedFrom != &s || g_n != 2 || g_order[0] != 1 || g_order[1] != 2) {
-        std::printf("00bf7b90_TEST FAIL\n"); return 1;
-    }
-    std::printf("00bf7b90_TEST PASS\n");
+    CLandscapeBackgroundSubNodeSplitBranch* b = (CLandscapeBackgroundSubNodeSplitBranch*)g_branchStore;
+    CMemoryDataInputStream* s = (CMemoryDataInputStream*)g_streamStore;
+    if ((char*)&b->GetBranch(0) != (char*)b + 4 || (char*)&b->GetBranch(1) != (char*)b + 0xEC || &b->GetBranch(2) != &b->RightBranch) return Fail(1);
+    b->Load(*s);
+    if (g_n != 2 || g_order[0] != &b->LeftBranch || g_order[1] != &b->RightBranch) return Fail(2);
+    if (g_streams[0] != static_cast<CDataInputStream*>(s) || g_streams[1] != static_cast<CDataInputStream*>(s)) return Fail(3);
+    printf("00bf7b90_TEST PASS\n");
     return 0;
 }

@@ -1,0 +1,5 @@
+# leaf ?StartPatchLoadTask@CLandscapeBackgroundTreeNode@@AAE_NJPAVCEngineStaticMapFileBlockManager@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetLodBandInfo@CLandscapeBackgroundTreeNode@@AAEAAUCLODLoadInfo@1@J@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMemoryManager@CEngineLandscapeRenderer@@QAEPAVCEngineLandscapeMemoryManager@@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CLandscapeBackgroundLoadTask@@QAE@_NJJPAVCEngineStaticMapFileBlockManager@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??2CLandscapeBackgroundLoadTask@@SIPAXIPAVCMovableResource@@@Z

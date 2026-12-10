@@ -1,62 +1,64 @@
-// CLandscapeBackgroundTreeNode::StartTreeLoadTask(CEngineStaticMapFileBlockManager*, bool) -- allocate the node's async load task (through the landscape memory manager, owner = this node) and queue the node's file block with the block manager
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6530, length 128 bytes.
-// Callees: CEngineLandscapeMemoryManager::AllocVirtual @ 0x00BD9AF0 (engine 0x01436EA8 -> +0x6b0, class operator new),
-//          CEngineStaticMapFileBlockManager::AddRequest @ 0x00BE06B0.
-// Shape: retail CLandscapeBackgroundTreeNode sits 8 bytes below the PDB from +0x14 on (two containers are 4 bytes
-// smaller in the shipped build): LODLoadInfo +0x0c, FileBlockPos +0x8c, FileBlockSize +0x90, AsyncLoadTask +0x98.
-// The task constructor (owner 0, manager, file position, LOD byte, patch flag) is inline and the `new` null test
-// selects 0; `return AsyncLoadTask->m_requested = true;` gives the shared `mov al,1 ; mov [ecx+0Eh],al`.
-class CMovableResource;
-class CEngineLandscapeMemoryManager { public:
-    void* AllocVirtual(long size, CMovableResource* owner);   // 0x00BD9AF0
-};
-// Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
-//   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
-#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
-class CEngineStaticMapFileBlockManager { public:
-    void AddRequest(long filePos, long size, bool highPriority);   // 0x00BE06B0
-};
-struct CRequestOwner;
-struct CLandscapeBackgroundLoadTask {              // 16 bytes, no vtable, allocated from the landscape memory manager
-    CRequestOwner*                      m_pOwner;      // +0x00
-    CEngineStaticMapFileBlockManager*   m_pManager;    // +0x04
-    long                                m_filePos;     // +0x08 the file-block request
-    unsigned char                       m_lod;         // +0x0c
-    bool                                m_isPatchLoad; // +0x0d
-    bool                                m_requested;   // +0x0e
-    unsigned char                       _pad0f;
-    CLandscapeBackgroundLoadTask(CEngineStaticMapFileBlockManager* manager, long filePos, unsigned char lod, bool isPatchLoad)
-        : m_pOwner(0), m_pManager(manager), m_filePos(filePos), m_lod(lod), m_isPatchLoad(isPatchLoad) { }
-    static void* operator new(unsigned int size, CMovableResource* owner)
+// CLandscapeBackgroundTreeNode::StartTreeLoadTask(CEngineStaticMapFileBlockManager* file_block_manager, bool low_priority) -- allocate the
+// node's async load task for the whole tree block (owner = this node, through the landscape memory manager) and queue the node's file
+// block with the block manager; false when the allocation fails
+// Leaf: ?StartTreeLoadTask@CLandscapeBackgroundTreeNode@@AAE_NPAVCEngineStaticMapFileBlockManager@@_N@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BF6530, 128 bytes.
+// Names: self Ego_r.pdb 00a3d800 / FableWin.pdb 02de1c00, private (AAE) in both; parameters file_block_manager / low_priority from FableWin.pdb.
+// FIX3 r4 (2026-12-10): re-authored on the shared engine/CLandscapeBackgroundTreeNode.h (STATICLOD opt-in from r2_tree_staticlod declares
+//   the member private) from the FableWin debug body 02de1c00 (its two asserts compiled out); was a row-local tree-node model with the
+//   member public (?StartTreeLoadTask@...@@QAE...).
+// CLandscapeBackgroundLoadTask has no shared header: the row-local model is the Ego_r.pdb layout (16 bytes: LoadingTree, FileBlockManager,
+//   FileBlockPos, LOD, IsPatchLoadTask, BlockLoading) with FableWin's ctor ??0CLandscapeBackgroundLoadTask@@QAE@_NJJPAVCEngineStaticMapFileBlockManager@@@Z
+//   (02de1ef0: is_patch, file_block_pos, lod, block_manager; BlockLoading left unset) and class operator new / placement delete
+//   ??2 / ??3CLandscapeBackgroundLoadTask@@SI...PAVCMovableResource@@@Z (FableWin 02ddffa0: GPLandscapeRenderer->GetMemoryManager()->AllocVirtual),
+//   all inline in retail.
+// Callees: CEngineLandscapeMemoryManager::AllocVirtual 0x00BD9AF0, CEngineStaticMapFileBlockManager::AddRequest 0x00BE06B0;
+//   global NEngineInternal::GPLandscapeRenderer 0x01436EA8.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DBOUNDINGBOX
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_STATICLOD
+#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ADDREQUEST
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+#define FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_PASS22_WATER_PATCH_LOAD
+#include "engine/CLandscapeBackgroundTreeNode.h"
+#include "engine/CEngineStaticMapFileBlockManager.h"
+#include "engine/CEngineLandscapeMemoryManager.h"
+#include "engine/CEngineLandscapeRenderer.h"
+
+class CLandscapeBackgroundSubNodeSplitBranch;
+struct CLandscapeBackgroundLoadTask {
+    CLandscapeBackgroundSubNodeSplitBranch* LoadingTree;
+    CEngineStaticMapFileBlockManager* FileBlockManager;
+    long FileBlockPos;
+    unsigned char LOD;
+    bool IsPatchLoadTask;
+    bool BlockLoading;
+    CLandscapeBackgroundLoadTask(bool is_patch, long file_block_pos, long lod, CEngineStaticMapFileBlockManager* block_manager)
+        : LoadingTree(0), FileBlockManager(block_manager), FileBlockPos(file_block_pos), LOD((unsigned char)lod), IsPatchLoadTask(is_patch) {}
+    static void* __fastcall operator new(unsigned int size, CMovableResource* owner)
     {
-        return NEngineInternal::GPLandscapeRenderer->MemoryManager->AllocVirtual(size, owner);
+        return NEngineInternal::GPLandscapeRenderer->GetMemoryManager()->AllocVirtual(size, owner);
     }
-    static void operator delete(void*, CMovableResource*) { }
-};
-struct CLODLoadInfo {                              // 16 bytes
-    long FileBlockPos;                             // +0x00
-    long FileBlockSize;                            // +0x04
-    unsigned char _pad08[8];
-};
-class CLandscapeBackgroundTreeNode { public:
-    void*                         __vftable;               // +0x00 (CMovableResource)
-    unsigned char                 _pad04[8];
-    CLODLoadInfo                  LODLoadInfo[8];          // +0x0c
-    long                          FileBlockPos;            // +0x8c
-    long                          FileBlockSize;           // +0x90
-    long                          OffsetIntoFileBlock;     // +0x94
-    CLandscapeBackgroundLoadTask* AsyncLoadTask;           // +0x98
-    bool StartTreeLoadTask(CEngineStaticMapFileBlockManager* manager, bool highPriority);
+    static void __fastcall operator delete(void*, CMovableResource*) {}
 };
 
-bool CLandscapeBackgroundTreeNode::StartTreeLoadTask(CEngineStaticMapFileBlockManager* manager, bool highPriority)
+bool CLandscapeBackgroundTreeNode::StartTreeLoadTask(CEngineStaticMapFileBlockManager* file_block_manager, bool low_priority)
 {
-    AsyncLoadTask = new ((CMovableResource*)this) CLandscapeBackgroundLoadTask(manager, FileBlockPos, 0, false);
-    if (AsyncLoadTask)
-    {
-        manager->AddRequest(FileBlockPos, FileBlockSize, highPriority);
-        return AsyncLoadTask->m_requested = true;
+    AsyncLoadTask = new (this) CLandscapeBackgroundLoadTask(false, FileBlockPos, 0, file_block_manager);
+    if (AsyncLoadTask) {
+        file_block_manager->AddRequest(FileBlockPos, FileBlockSize, low_priority);
+        AsyncLoadTask->BlockLoading = true;
+        return true;
     }
     return false;
 }

@@ -29,6 +29,8 @@ class CDataInputStream;
 // FIX3 (2026-12-10): the call to 0x00BE8920 respelled to the PDB ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z
 //   (Ego_r.pdb 009caa80, FableWin.pdb 02cdf170); it was the ?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z spelling, the PDB
 //   name of 0x00BE7D70 (the function LoadCompressed calls).
+// FIX3 r4 (2026-12-10): the call to 0x00BF7B90 respelled to the PDB ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z
+//   (Ego_r 00a3f490, FableWin 02de6c20; was ...AAVCDataInputStream...). No code change.
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #include "engine/CMemoryDataInputStream.h"
@@ -56,7 +58,7 @@ class CLandscapeBackgroundSubNodeSplitBranch : public CLandscapeBackgroundSubNod
     static void* __fastcall operator new(size_t size, CMovableResource* owner);   // 0x00BF6260
     static void __fastcall operator delete(void* p, CMovableResource* owner);
     CLandscapeBackgroundSubNodeSplitBranch(CEngineLandscapeMap* map, CLandscapeBackgroundTreeNode* parent, long flags);   // 0x00BF8C80
-    void Load(CDataInputStream& stream);            // 0x00BF7B90
+    void Load(CMemoryDataInputStream& stream);      // 0x00BF7B90 ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z (FIX3 r4: was CDataInputStream&)
     unsigned char _body[0x1d4 - 4];
     LS_LOADING_STATUS ProcessBackgroundLoading(double time, bool abort, CEngineStaticMapFileBlockManager* manager, bool visible, bool hidden);   // 0x00BF8430
 };

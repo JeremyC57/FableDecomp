@@ -18,6 +18,14 @@ class CLandscapeBackgroundSubNodeSplitBranch : public CLandscapeBackgroundSubNod
 public:
     CLandscapeBackgroundTreeNode LeftBranch;                 // +0x04
     CLandscapeBackgroundTreeNode RightBranch;                // +0xEC
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_SPLIT_BRANCH_LOAD
+    // Opt-in (FIX3, row 0x00BF7B90): Ego_r.pdb / FableWin.pdb ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z
+    // (Ego_r 00a3f490, FableWin 02de6c20; retail 0x00BF7B90) and FableWin ?GetBranch@CLandscapeBackgroundSubNodeSplitBranch@@QAEAAVCLandscapeBackgroundTreeNode@@J@Z
+    // (debug 02cfddf0; no Ego_r or Fable.exe copy: inline in retail). GetBranch's body from the debug copy, its index assert dropped:
+    // index 0 is LeftBranch (+0x04), any other RightBranch (+0xEC). The includer completes CMemoryDataInputStream to call Load.
+    CLandscapeBackgroundTreeNode& GetBranch(long index) { return index ? RightBranch : LeftBranch; }
+    void Load(class CMemoryDataInputStream& stream);                     // 0x00BF7B90
+#endif
 };
 #else // FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_SPLIT_BRANCH
 #pragma pack(push, 1)

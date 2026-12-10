@@ -1,27 +1,32 @@
-// CLandscapeBackgroundTreeNodePair_00bf7b90::LoadHeader(CDataInputStream*) -- loads the headers of the two tree nodes held at +0x4 and +0xEC from the same stream
-// Leaf: LoadHeader
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF7B90, 34 bytes (+14 int3 padding). Callee:
-// CLandscapeBackgroundTreeNode::LoadHeader(CDataInputStream*) @ 0x00BF7400 (landed), called on the two embedded
-// nodes at +0x4 and +0xEC (0xE8 bytes apart, the node size). Callers: 0x00BF8398 and 0x00BF8731 (landscape
-// background loaders).
-// Label: "CSpellContainerList::AddChild" is a propagated name over byte-identical two-member forwarders. Shape: the
-// stream argument is loaded once into edi and pushed for both calls; `this` lives in esi.
-class CDataInputStream;
+// CLandscapeBackgroundSubNodeSplitBranch::Load(CMemoryDataInputStream& stream) -- loads the headers of the split branch's two tree nodes
+// (GetBranch(0) = LeftBranch +0x04, GetBranch(1) = RightBranch +0xEC) from the same stream
+// Leaf: ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BF7B90, 34 bytes (`ret 4`).
+// Names: self Ego_r.pdb 00a3f490 / FableWin.pdb 02de6c20; parameter `stream` from FableWin.pdb. Callers 0x00BF8398 (in ProcessBackgroundLoading
+//   0x00BF8030) and 0x00BF8731 (in ProcessLoadTask 0x00BF84C0); FableWin's ProcessBackgroundLoading / ProcessLoadTask call ?Load@ here too.
+// FIX3 r4 (2026-12-10): re-authored and renamed from the landed CLandscapeBackgroundTreeNodePair_00bf7b90::LoadHeader(CDataInputStream*) (a
+//   made-up pair class with the callee's pointer spelling ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXPAVCDataInputStream@@@Z) on the shared
+//   engine/CLandscapeBackgroundSubNodeSplitBranch.h (new LOAD opt-in: Load + the inline GetBranch of FableWin 02cfddf0) and
+//   engine/CLandscapeBackgroundTreeNode.h. FableWin body 02de6c20: GetBranch(0).LoadHeader(stream); GetBranch(1).LoadHeader(stream).
+// Callees: CLandscapeBackgroundTreeNode::LoadHeader 0x00BF7400 (?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z) x2.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DBOUNDINGBOX
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_SPLIT_BRANCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_SPLIT_BRANCH_LOAD
+#include "engine/CLandscapeBackgroundSubNodeSplitBranch.h"
+#include "engine/CMemoryDataInputStream.h"
 
-class CLandscapeBackgroundTreeNode { public:
-    unsigned char _body[0xE8];
-    void LoadHeader(CDataInputStream* stream);   // 0x00BF7400
-};
-
-struct CLandscapeBackgroundTreeNodePair_00bf7b90 {
-    unsigned char                _pad00[0x4];
-    CLandscapeBackgroundTreeNode m_first;        // +0x4
-    CLandscapeBackgroundTreeNode m_second;       // +0xEC
-    void LoadHeader(CDataInputStream* stream);
-};
-
-void CLandscapeBackgroundTreeNodePair_00bf7b90::LoadHeader(CDataInputStream* stream)
+void CLandscapeBackgroundSubNodeSplitBranch::Load(CMemoryDataInputStream& stream)
 {
-    m_first.LoadHeader(stream);
-    m_second.LoadHeader(stream);
+    GetBranch(0).LoadHeader(stream);
+    GetBranch(1).LoadHeader(stream);
 }

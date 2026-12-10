@@ -1,0 +1,3 @@
+PAIR (1, 'dir32', '?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A', 21196456)
+PAIR (18, 'DISP32', '?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z', 12425968)
+PAIR (90, 'DISP32', '?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z', 12453552)

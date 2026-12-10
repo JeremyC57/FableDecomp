@@ -22,6 +22,9 @@
 // FIX3 (2026-12-10): the call to 0x00BE8920 respelled to the PDB ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z
 //   (Ego_r.pdb 009caa80, FableWin.pdb 02cdf170; FableWin's ProcessBackgroundLoading 02de2150 calls LoadCompressed at 02de2918). It was the
 //   ?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z spelling, which is the PDB name of 0x00BE7D70 (the function LoadCompressed calls).
+// FIX3 r4 (2026-12-10): callee spellings to the PDB: 0x00BF7B90 is ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z
+//   (Ego_r 00a3f490, FableWin 02de6c20; was ...AAVCDataInputStream...), and StartTreeLoadTask 0x00BF6530 / StartPatchLoadTask 0x00BF65B0 are
+//   private (AAE) in both PDB name sets (Ego_r 00a3d800 / 00a3d880, FableWin 02de1c00 / 02de1f40; were public QAE). No code change.
 typedef unsigned int size_t;
 double __fastcall GFGetFastSubFrameTimer();         // 0x009E1C70
 enum LS_LOADING_STATUS { LS_NONE, LS_LOADED, LS_LOADING, LS_FAILED };
@@ -55,7 +58,7 @@ class CLandscapeBackgroundSubNodeSplitBranch : public CLandscapeBackgroundSubNod
     static void* operator new(size_t size, void* place) { return place; }
     static void operator delete(void* p, void* place) { }
     CLandscapeBackgroundSubNodeSplitBranch(CEngineLandscapeMap* map, CLandscapeBackgroundTreeNode* parent, long flags);   // 0x00BF8C80
-    void Load(CDataInputStream& stream);            // 0x00BF7B90
+    void Load(CMemoryDataInputStream& stream);      // 0x00BF7B90 ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z (FIX3 r4: was CDataInputStream&)
     unsigned char _body[0x1d4 - 4];
     LS_LOADING_STATUS ProcessBackgroundLoading(double time, bool abort, CEngineStaticMapFileBlockManager* manager, bool visible, bool hidden);   // 0x00BF8430
 };
@@ -100,8 +103,10 @@ class CLandscapeBackgroundTreeNode { public:
     float PeekMinZ() const { return BoundingBox[2]; }
     float PeekMaxZ() const { return BoundingBox[5]; }
     long GetDesiredLODBand();                       // 0x00BF7DF0 ?GetDesiredLODBand@CLandscapeBackgroundTreeNode@@QAEJXZ (Ego_r / FableWin; donor ProcessBackgroundLoading calls it)
+private:                                            // FIX3 r4: private in Ego_r.pdb / FableWin.pdb (AAE spellings)
     bool StartTreeLoadTask(CEngineStaticMapFileBlockManager* manager, bool block);   // 0x00BF6530
     bool StartPatchLoadTask(long lod, CEngineStaticMapFileBlockManager* manager, bool block);   // 0x00BF65B0
+public:
     CLandscapeBackgroundPatch* GetPatch() { return SubNode && SubNode->IsPatch() ? static_cast<CLandscapeBackgroundPatch*>(SubNode) : 0; }
     CLandscapeBackgroundSubNodeSplitBranch* GetSplitBranch() { return SubNode && !SubNode->IsPatch() ? static_cast<CLandscapeBackgroundSubNodeSplitBranch*>(SubNode) : 0; }
     LS_LOADING_STATUS ProcessBackgroundLoading(double time, bool abort, CEngineStaticMapFileBlockManager* manager, bool visible, bool block);

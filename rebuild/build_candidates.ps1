@@ -210871,7 +210871,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bf7b90'
-        Module = 'CLandscapeBackgroundTreeNodePair_00bf7b90'
+        Module = 'CLandscapeBackgroundSubNodeSplitBranch'
         Source = '00/bf/CLandscapeBackgroundTreeNodePair00bf7b90_LoadHeader_00bf7b90.cpp'
         TestSource = '00/bf/CLandscapeBackgroundTreeNodePair00bf7b90_LoadHeader_00bf7b90_test.cpp'
         PassPattern = '00bf7b90_TEST PASS'

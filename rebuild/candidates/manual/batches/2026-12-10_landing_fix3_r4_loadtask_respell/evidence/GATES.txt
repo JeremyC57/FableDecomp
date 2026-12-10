@@ -1,0 +1,19 @@
+r4_loadtask_respell gates (agent FIX3)
+Base: r1_lbp_loadcomp + r2_tree_staticlod (+ r3_tree_loadheader, no shared file). All new grades run in a sandbox whose rebuild/oracles/reloc_bindings.tsv
+has r1's, r2's and this run's TABLE_CHANGES.tsv applied in that order (tools/applytc.py; every delete hit exactly one row, no add already present).
+grade new ns: 00bf6530 / 00bf65b0 / 00bf7b90 / 00bf8030 / 00bf84c0 RELOCATION_MATCH PASS, EXIT 0, no RELOC_CONFLICT (GRADE_new_ns.txt)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bf6530 / 00bf65b0 / 00bf7b90 RELOCATION_MATCH PASS; 00bf8030 / 00bf84c0 HEADER_POLICY (row-local class models, as HEAD); EXIT 0
+  00bf7b90 also warns STANDIN_LEAF (catalog still names CLandscapeBackgroundTreeNodePair_00bf7b90): cleared by relabel.tsv
+grade head ns: all five RELOCATION_MATCH PASS; head st: all five HEADER_POLICY
+witness pairs (PAIRS_new_*.txt): 00bf6530 / 00bf65b0 -> AllocVirtual 0x00BD9AF0, AddRequest 0x00BE06B0, GPLandscapeRenderer 0x01436EA8;
+  00bf7b90 -> ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z 0x00BF7400 x2;
+  00bf8030 -> ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z 0x00BF7B90, StartTreeLoadTask (AAE) 0x00BF6530,
+  StartPatchLoadTask (AAE) 0x00BF65B0, LoadCompressed 0x00BE8920 (r1); 00bf84c0 -> the same Load 0x00BF7B90, LoadCompressed 0x00BE8920
+pk_all new: 00bf6530 3 NOADDR, 00bf65b0 4 NOADDR, 00bf7b90 1 NOADDR (inline header COMDATs: the task ctor / operator new, GetLodBandInfo, GetBranch);
+  00bf8030 2 EQ 5 NOADDR; 00bf84c0 4 NOADDR; no NEQ
+purity: all five genuine -> genuine
+ppid (PPID.txt): the 11 landed sources / tests that include engine/CLandscapeBackgroundSubNodeSplitBranch.h or engine/CLandscapeBackgroundTreeNode.h
+  preprocess identically with the HEADERS copies (blank lines dropped); controls: rows 00bf6530 / 00bf65b0 / 00bf7b90 DIFF (use the opt-ins),
+  00bf8030 / 00bf84c0 same (row-local models); no landed file defines either macro. CLandscapeBackgroundTreeNode.h is byte-identical to r2's copy.
+tests: new tests for 00bf6530 / 00bf65b0 / 00bf7b90 (include the row) PASS under tl.sh and in vland; 00bf8030 / 00bf84c0 tests unchanged (standalone models), PASS in vland
+naming status (tools/nstat.py, naming_remainder's rule, on the applied table): see EXPECTED_MOVES.tsv

@@ -1,0 +1,18 @@
+# ppid: the 11 landed sources / tests that (transitively) include engine/CLandscapeBackgroundSubNodeSplitBranch.h engine/CLandscapeBackgroundTreeNode.h, clang -E -P against the worktree include tree v a symlink copy with the overlay headers swapped in (include-root path in __FILE__ strings normalised; blank lines dropped: -P keeps a stray blank line where a skipped #ifdef block was); positive control = the run rows
+# macro grep: 0 landed files define (FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_SPLIT_BRANCH_LOAD|FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_STATICLOD)
+same rebuild/src/compiled/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180.cpp
+same rebuild/src/compiled/00/bd/CEngineLandscapeMap_UpdateBackgroundTesselation_00bdc020.cpp
+same rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_BuildDefaultSection_00be6880.cpp
+same rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_OnPostRelocation_00bf6d10.cpp
+same rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_CalculateCameraUpdateThreshold_00bf7bc0.cpp
+same rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetEdgeStrip_00bf6930.cpp
+same rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_InvalidateEdge_00bf67f0.cpp
+same rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_IsBackgroundAtFullDetailInArea_00bf6d50.cpp
+same rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_MergeCameraUpdateThresholdWithChildren_00bf6640.cpp
+same rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_RenderOcclusionBox_00bf7100.cpp
+same rebuild/tests/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180_test.cpp
+control DIFF 00bf6530.cpp
+control DIFF 00bf65b0.cpp
+control DIFF 00bf7b90.cpp
+control same 00bf8030.cpp
+control same 00bf84c0.cpp

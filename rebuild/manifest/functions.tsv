@@ -43369,7 +43369,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bf7370	SetVisibilityFlagAndUpdateParentChain	CLandscapeBackgroundTreeNode	__thiscall	void	2	CLandscapeBackgroundTreeNode *,bool	1	yes	accepted									
 00bf73a0	~CLandscapeBackgroundTreeNode	CLandscapeBackgroundTreeNode	__thiscall	void	1	CLandscapeBackgroundTreeNode *	1	yes	accepted									
 00bf7400	LoadHeader	CLandscapeBackgroundTreeNode	__thiscall	void	2	CLandscapeBackgroundTreeNode *,CDataInputStream *	1	yes	accepted	PASS	primary			D:\Documents\FableTLC\lift\reports\primary\code\00\bf\0x00BF7400_CLandscapeBackgroundTreeNode_LoadHeader.cpp	PASS	PASS	DIFFER	D:\Documents\FableTLC\rebuild\src\compiled\00\bf\CLandscapeBackgroundTreeNode_LoadHeader_00bf7400.cpp
-00bf7b90	LoadHeader	CLandscapeBackgroundTreeNodePair_00bf7b90	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
+00bf7b90	Load	CLandscapeBackgroundSubNodeSplitBranch	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 00bf7bc0	DebugCalcInForgroundRange	CEngineLandscapePatch	__thiscall	bool	1	CEngineLandscapePatch *	1	yes	accepted									
 00bf7df0	GetDesiredLODBand	CLandscapeBackgroundTreeNode	__thiscall	bool	1	CEngineLandscapePatch *	1	yes	accepted									
 00bf7f70	FreeableResourceFreeBlock	CLandscapeBackgroundTreeNode	__thiscall	bool	1	CLandscapeBackgroundTreeNode *	1	yes	accepted									

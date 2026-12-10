@@ -1,0 +1,2 @@
+PAIR (13, 'DISP32', '?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z', 12547072)
+PAIR (25, 'DISP32', '?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z', 12547072)
