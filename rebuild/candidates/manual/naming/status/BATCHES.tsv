@@ -719,6 +719,7 @@ T1	other	deque	1	1		0059b039
 T1	other	sort	1	1		00a351b0
 T2	access	CTCInventory	3	3	engine/CTCInventory.h	00581cfd 00581d4e 00581fa4
 T2	access	C3DMeshInfo	2	2	engine/C3DMeshInfo.h	00a24a80 00a25530
+T2	access	CLandscapeBackgroundTreeNode	2	3	engine/CLandscapeBackgroundTreeNode.h	00bf6530 00bf65b0
 T2	access	CTCShop	2	2	engine/CTCShop.h	00772720 00772790
 T2	access	CBankFileAsyncData	1	2	engine/CBankFileAsyncData.h	009d54e0
 T2	access	CDefinitionManager	1	1	engine/CDefinitionManager.h	009ae150

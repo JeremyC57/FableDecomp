@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bf7400	ACCEPT	?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z	?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z	HEAD DIFFER(1444v1929) non-strict / LEAF_MISMATCH strict, test PASS -> RELOCATION_MATCH non-strict and strict, test PASS (shared headers, no header change)

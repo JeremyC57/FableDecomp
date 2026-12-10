@@ -1,0 +1,9 @@
+r3_tree_loadheader gates (agent FIX3)
+grade new ns: 00bf7400 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_ns.txt)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bf7400 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_st.txt)
+grade head ns: 00bf7400 DIFFER(1444v1929) PASS; head st: LEAF_MISMATCH PASS (GRADE_head_*.txt)
+witness pairs (PAIRS_new_00bf7400.txt, 20 relocations): all ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z -> 0x00993CA0 (already bound, witness 00993ca0)
+pk_all 00bf7400 new: 12 NOADDR, all inline header COMDATs (C3DVector ctor, C3DBoundingBox::SetMinMax, GetLodBandInfo, CDataInputStream Read / ReadType<J,G,E,M> / ReadSLONG / ReadUWORD / ReadUBYTE / ReadFloat); no NEQ
+purity: 00bf7400 genuine -> genuine (crawl/purity.py)
+headers: none changed (the row grades on the worktree include tree); no ppid needed
+test: tests/00bf7400_test.cpp PASS under tl.sh (/Od, linked, run) and in vland (pass pattern BACKGROUND_TREE_LOAD_HEADER_TEST PASS), 7 checks

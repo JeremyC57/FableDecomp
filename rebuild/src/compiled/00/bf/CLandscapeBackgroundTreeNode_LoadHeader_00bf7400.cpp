@@ -1,64 +1,58 @@
-#include "candidates/background_tree_node_compiled.h"
+// CLandscapeBackgroundTreeNode::LoadHeader(CDataInputStream& stream) -- reads a background tree node's header: the map rectangle
+// (MapX, MapY, Width, Height as UWORDs), the band range (FirstBand, FirstNonSplitBand, LastBand as UBYTEs), the node's file block
+// (FileBlockPos, FileBlockSize, OffsetIntoFileBlock as SLONGs), the bounding box as six floats (min x, y, z then max x, y, z), and,
+// when the node has a split band (FirstNonSplitBand < 8), for each band FirstNonSplitBand..LastBand its optimized band remap (UBYTE)
+// and file block (three SLONGs); then marks HasSubPatchLoadInfo
+// Leaf: ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BF7400, 1929 bytes (`ret 4`, three exits).
+// Names: self Ego_r.pdb 00a3edd0 / FableWin.pdb 02de0670; parameter `stream` and locals bb0x, bb0y, bb0z, bb1x, bb1y, bb1z, n from
+//   FableWin.pdb (S_BPREL32 under the S_GPROC32); members from Ego_r.pdb CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h).
+// FableWin debug body 02de0670 gives the statement order (its asserts, which read the engine map's width / height through
+//   PeekEngineMap, are compiled out in retail): ReadUWORD x4, ReadUBYTE x3, ReadSLONG x3, ReadFloat x6 into bb0x, bb0y, bb0z, bb1x,
+//   bb1y, bb1z, BoundingBox.SetMinMax(C3DVector(bb0x, bb0y, bb0z), C3DVector(bb1x, bb1y, bb1z)), the band loop through GetLodBandInfo(n)
+//   (one call per member store), HasSubPatchLoadInfo = true. Retail expands every read (CDataInputStream::Read inline, the chunk
+//   overflow slow path 0x00993CA0 out of line), SetMinMax and GetLodBandInfo.
+// Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (inside the inline reads).
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DBOUNDINGBOX
+#define FABLE_RETAIL_C3DBOUNDINGBOX_SETMINMAX
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
+#include "engine/CLandscapeBackgroundTreeNode.h"
+#include "engine/CDataInputStream.h"
 
-static void ReadBackgroundHeaderValue(
-    CDataInputStream& input,
-    void* destination,
-    unsigned long size)
+void CLandscapeBackgroundTreeNode::LoadHeader(CDataInputStream& stream)
 {
-    if (static_cast<unsigned long>(input.ReadPosition) + size >= 0x80000000UL)
-        return;
-
-    if (input.Available < static_cast<fable_i32>(size))
-    {
-        input.ReadWithSrcChunkOverflow(static_cast<fable_u8*>(destination), size);
-        return;
+    MapX = stream.ReadUWORD();
+    MapY = stream.ReadUWORD();
+    Width = stream.ReadUWORD();
+    Height = stream.ReadUWORD();
+    FirstBand = stream.ReadUBYTE();
+    FirstNonSplitBand = stream.ReadUBYTE();
+    LastBand = stream.ReadUBYTE();
+    FileBlockPos = stream.ReadSLONG();
+    FileBlockSize = stream.ReadSLONG();
+    OffsetIntoFileBlock = stream.ReadSLONG();
+    float bb0x = stream.ReadFloat();
+    float bb0y = stream.ReadFloat();
+    float bb0z = stream.ReadFloat();
+    float bb1x = stream.ReadFloat();
+    float bb1y = stream.ReadFloat();
+    float bb1z = stream.ReadFloat();
+    BoundingBox.SetMinMax(C3DVector(bb0x, bb0y, bb0z), C3DVector(bb1x, bb1y, bb1z));
+    if (FirstNonSplitBand < 8) {
+        for (long n = FirstNonSplitBand; n <= LastBand; n++) {
+            GetLodBandInfo(n).OptimizedBandRemap = stream.ReadUBYTE();
+            GetLodBandInfo(n).FileBlockPos = stream.ReadSLONG();
+            GetLodBandInfo(n).FileBlockSize = stream.ReadSLONG();
+            GetLodBandInfo(n).OffsetIntoFileBlock = stream.ReadSLONG();
+        }
     }
-
-    if (size == 1)
-        *static_cast<fable_u8*>(destination) = *input.Source;
-    else if (size == 2)
-        *static_cast<fable_u16*>(destination) = *reinterpret_cast<fable_u16*>(input.Source);
-    else
-        *static_cast<fable_u32*>(destination) = *reinterpret_cast<fable_u32*>(input.Source);
-
-    input.Source += size;
-    input.Available -= static_cast<fable_i32>(size);
-    input.ReadPosition += static_cast<fable_i32>(size);
-}
-
-void CLandscapeBackgroundTreeNode::LoadHeader(CDataInputStream& input)
-{
-    ReadBackgroundHeaderValue(input, &HeaderWord0, 2);
-    ReadBackgroundHeaderValue(input, &HeaderWord1, 2);
-    ReadBackgroundHeaderValue(input, &HeaderWord2, 2);
-    ReadBackgroundHeaderValue(input, &HeaderWord3, 2);
-    ReadBackgroundHeaderValue(input, &UnknownByte0, 1);
-    ReadBackgroundHeaderValue(input, &LayerStartIndex, 1);
-    ReadBackgroundHeaderValue(input, &LayerEndIndex, 1);
-
-    ReadBackgroundHeaderValue(input, &HeaderVector0X, 4);
-    ReadBackgroundHeaderValue(input, &HeaderVector0Y, 4);
-    ReadBackgroundHeaderValue(input, &HeaderVector0Z, 4);
-    ReadBackgroundHeaderValue(input, &HeaderVector1X, 4);
-    ReadBackgroundHeaderValue(input, &HeaderVector1Y, 4);
-    ReadBackgroundHeaderValue(input, &HeaderVector1Z, 4);
-    ReadBackgroundHeaderValue(input, &HeaderVector2X, 4);
-    ReadBackgroundHeaderValue(input, &HeaderVector2Y, 4);
-    ReadBackgroundHeaderValue(input, &HeaderVector2Z, 4);
-
-    if (LayerStartIndex <= 7 && LayerEndIndex >= LayerStartIndex)
-    {
-        unsigned int index = LayerStartIndex;
-        do
-        {
-            CLandscapeBackgroundLayerEntry& entry = LayerEntries[index];
-            ReadBackgroundHeaderValue(input, &entry.Selector, 1);
-            ReadBackgroundHeaderValue(input, &entry.X, 4);
-            ReadBackgroundHeaderValue(input, &entry.Y, 4);
-            ReadBackgroundHeaderValue(input, &entry.Z, 4);
-            ++index;
-        } while (index <= LayerEndIndex);
-    }
-
-    HeaderLoaded = 1;
+    HasSubPatchLoadInfo = true;
 }

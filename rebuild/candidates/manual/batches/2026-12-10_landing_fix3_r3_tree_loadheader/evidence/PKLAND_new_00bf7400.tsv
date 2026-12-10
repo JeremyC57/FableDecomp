@@ -1,0 +1,13 @@
+# leaf ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?SetMinMax@C3DBoundingBox@@QAEXABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetLodBandInfo@CLandscapeBackgroundTreeNode@@AAEAAUCLODLoadInfo@1@J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	??$ReadType@G@CDataInputStream@@QAEGXZ
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	??$ReadType@E@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@M@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?ReadUWORD@CDataInputStream@@QAEGXZ
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?ReadUBYTE@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadFloat@CDataInputStream@@QAEMXZ
