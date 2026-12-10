@@ -2418,3 +2418,4 @@ date	account	item	kind	status	note
 2026-12-10	A	FIX1f run r4 (0x00BDF010 CLocalDetailCacheMap::OpenStaticMap re-authored)	author	done	landing batches/2026-12-10_landing_fix1_r4_ldcm_open
 2026-12-10	A	FIX1g run r5 (0x00BDE290 respelled to the PDB CDataInputStream parameter)	author	done	landing batches/2026-12-10_landing_fix1_r5_qt_loadheader
 2026-12-10	A	FIX2A run r1_nav_link (0x00A7A650 CNavQuadTree::LinkToNeighbouringMaps re-authored)	author	done	landing batches/2026-12-10_landing_fix2_r1_nav_link
+2026-12-10	A	FIX2B run r2_composed (0x00BEBED0 CEnginePrimitiveManagerMeshBase::GetComposedTexture re-authored)	author	done	landing batches/2026-12-10_landing_fix2_r2_composed
