@@ -1,59 +1,37 @@
-#include "rebuild_abi.h"
-
-struct FAmbientVertexShaderDevice;
-typedef long (__stdcall *FableSetAmbientConstantsCall)(
-    FAmbientVertexShaderDevice* device,
-    fable_i32 startRegister,
-    const void* data,
-    fable_u32 vectorCount);
-
-struct FAmbientVertexShaderDevice
+// CShaderRenderManager::UpdateAmbient() -- upload the ambient colour (alpha 1.0) as one vertex-shader constant row at the current
+// vertex-shader layout's Ambient offset; clear the ambient update flag.
+// Leaf: ?UpdateAmbient@CShaderRenderManager@@AAEXXZ
+// Retail: 0x00989760, 85 bytes, private thiscall. Identity: Ego_r.pdb / FableWin.pdb ?UpdateAmbient@CShaderRenderManager@@AAEXXZ.
+// Shape: FableWin debug 0x03038670 calls ?SetVSColourConstant@CShaderRenderManager@@AAEXJABVCRGBFloatColour@@M@Z (0x030386D0) with
+//   (CurrentVSConstantLayout->Ambient.Offset, AmbientColour, 1.0f), then UpdateFlags &= ~UPDATE_FLAG_AMBIENT. FableWin.pdb names
+//   SetVSColourConstant's parameters and local: index, colour, alpha_override, vect_data (float[4]); it hands vect_data to
+//   SetVSConstants(index, vect_data, 1). Retail expands both helpers inline, so this TU defines them, as the CShaderRenderManager.cpp
+//   rows do (SetVSConstants is the text of row 0x0098B930, also the same-TU copy in 0x00989CB0 and 0x00989230).
+// Flags: none
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
+#include "engine/CShaderRenderManager.h"
+typedef long HRESULT;
+void CShaderRenderManager::SetVSConstants(long index, const void* data, unsigned long count)
 {
-    void** vtable;
-};
+    if (count == 0)
+        return;
+    HRESULT hr = D3DDevice->SetVertexShaderConstantF(index, (const float*)data, count);
+}
 
-struct FAmbientConstantLayoutView
+void CShaderRenderManager::SetVSColourConstant(long index, const CRGBFloatColour& colour, float alpha_override)
 {
-    fable_u8 unknown00[0x2C];
-    fable_i32 ambientRegister2C;
-};
+    float vect_data[4];
+    vect_data[0] = colour.R;
+    vect_data[1] = colour.G;
+    vect_data[2] = colour.B;
+    vect_data[3] = alpha_override;
+    SetVSConstants(index, vect_data, 1);
+}
 
-struct FAmbientVector
+void CShaderRenderManager::UpdateAmbient()
 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct CShaderRenderManagerUpdateAmbientView
-{
-    fable_u8 unknown000[4];
-    FAmbientConstantLayoutView* constantLayout04;
-    fable_u8 unknown008[0x1A4];
-    float ambientX1AC;
-    float ambientY1B0;
-    float ambientZ1B4;
-    fable_u8 unknown1B8[0x1C];
-    FAmbientVertexShaderDevice* displayDevice1D4;
-    fable_u8 unknown1D8[0x200];
-    fable_u32 shaderStateMask3D8;
-
-    void UpdateAmbient();
-};
-
-void CShaderRenderManagerUpdateAmbientView::UpdateAmbient()
-{
-    FAmbientVector ambient;
-    ambient.x = ambientX1AC;
-    ambient.y = ambientY1B0;
-    ambient.z = ambientZ1B4;
-    ambient.w = 1.0f;
-    reinterpret_cast<FableSetAmbientConstantsCall>(
-        displayDevice1D4->vtable[0x5E])(
-            displayDevice1D4,
-            constantLayout04->ambientRegister2C,
-            &ambient,
-            1);
-    shaderStateMask3D8 &= ~4u;
+    SetVSColourConstant(CurrentVSConstantLayout->Ambient.Offset, AmbientColour, 1.0f);
+    UpdateFlags &= ~4u;   // UPDATE_FLAG_AMBIENT (the header enum is in the FABLE_RETAIL_PASS22_SHADER_ORIGINAL_METHOD_ORDER branch this TU does not take)
 }

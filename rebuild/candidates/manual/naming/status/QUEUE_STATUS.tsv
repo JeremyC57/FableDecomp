@@ -9586,7 +9586,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11852	landB1120b11	00af7df0	?Alloc@CPSCSingleSprite@NParticleEngine@@SIPAVCPSCBase@2@XZ	closed	
 11854	land1120nf142	0066ca80	?LoadRegionMinimapTGAFile@CRegionMinimap@@QAEXABVCWideString@@@Z	closed	
 11855	land1120nf142	00642a60	??1CMinimapData@@QAE@XZ	partial	??1CResourceHolder_00642a60@@QAE@XZ
-11858	land1120nf142	009df060	?Apply@CStateBlockFunctionSold@@...	no_binding	
+11858	land1120nf142	009df060	?Apply@CStateBlockFunctionSold@@...	open	?Apply@CStateBlockFunctionSold@@UAEXXZ
 11859	land1120nf143	009fbfb0	?ListRemove@CResource@@AAEXXZ	closed	
 11860	land1120nf143	009fbf90	?ListInsert@CResource@@AAEXPAV1@0@Z	closed	
 11861	land1120nf143	009c8fb0	?BuildText@CDataBankTextEntry@NGameText@@ABEXXZ	closed	

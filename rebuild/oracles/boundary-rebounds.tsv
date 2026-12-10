@@ -16,3 +16,4 @@ address	old_length	new_length	date	evidence
 0040bb90	188	191	2026-10-24	bounds audit: body runs to its ret 3 B past the catalog end; re-authored source RELOCATION_MATCH on 191
 004012ce	61	68	2026-10-24	bounds audit: CRT _RTC_Initialize (/O1 SEH prolog/epilog) runs 7 B past the catalog end; RELOCATION_MATCH on 68
 005eadc0	22	354	2026-10-24	bounds audit: the 22-B row was only the /GS prologue; full body ends ret 1Ch at 0x5EAF1F; RELOCATION_MATCH on 354
+00988a50	975	978	2026-12-10	bounds: body runs to its ret at 0x00988E21 3 B past the catalog end (mov esp,ebp / pop ebp / ret), int3 padding follows

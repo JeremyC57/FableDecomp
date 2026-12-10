@@ -1,0 +1,8 @@
+addr       parity           behav  name
+  TIMEOUT /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71rtm/bin/cl.exe ffb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentFIX2/x/rw_r5_combproj/lvw_head_st/00/98/00988a50/00988a50.test.cpp
+00988a50   LEAF_MISMATCH(?UpdateCombinedProjectionTransform@CShaderRenderManagerProje) TCC_FAIL UpdateCombinedProjectionTransform
+  TIMEOUT /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71rtm/bin/cl.exe ffb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentFIX2/x/rw_r5_combproj/lvw_head_st/00/98/00989760/00989760.test.cpp
+00989760   LEAF_MISMATCH(?UpdateAmbient@CShaderRenderManagerUpdateAmbientView@@QAEXXZ) TCC_FAIL UpdateAmbient
+
+WINS: 0
+EXIT 0

@@ -1,0 +1,6 @@
+# leaf ?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 978 bytes v retail 975; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??RCMatrix4x4@@QAEAAMHH@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??RCMatrix4x4@@QBE?BMHH@Z
+NOADDR	NOADDR	-	-	pickany	442	-	n	n	?AlignedSetMultiply@CMatrix4x4@@QAEXABV1@0@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetD3DDevice@CShaderRenderManager@@QAEPAUIDirect3DDevice9@@XZ
+NOADDR	NOADDR	-	-	pickany	442	-	n	n	?AlignedSetMultiplyTransposed@CMatrix4x4@@QAEXABV1@0@Z

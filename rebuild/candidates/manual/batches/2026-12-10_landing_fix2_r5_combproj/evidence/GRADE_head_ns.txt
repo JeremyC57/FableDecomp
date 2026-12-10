@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00988a50   DIFFER(1048v978) TCC_FAIL UpdateCombinedProjectionTransform
+00989760   DIFFER(85v85)    TCC_FAIL UpdateAmbient
+
+WINS: 0
+EXIT 0

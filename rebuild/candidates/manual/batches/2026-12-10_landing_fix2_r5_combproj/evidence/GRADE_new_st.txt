@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00988a50   RELOCATION_MATCH PASS   UpdateCombinedProjectionTransform
+00989760   MATCH            PASS   UpdateAmbient
+
+WINS: 2
+  00988a50 RELOCATION_MATCH CShaderRenderManager::?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ
+  00989760 MATCH CShaderRenderManager::?UpdateAmbient@CShaderRenderManager@@AAEXXZ
+EXIT 0

@@ -17233,12 +17233,12 @@ address	symbol	status	leaf_given
 00988840	?SetVSMatrixConstantTransposed@CShaderRenderManager@@QAEXKPBVCMatrix4x4@@K@Z	MATCH	SetVSMatrixConstantTransposed
 00988990	?SetD3DMatrix@CShaderRenderManager@@QAE?AUD3DXMATRIX@@ABUCMatrix@@@Z	MATCH	SetD3DMatrix
 00988a20	?UpdatePixelShader@CShaderRenderManagerUpdatePixelShaderView@@QAEXXZ	MATCH	UpdatePixelShader
-00988a50	?UpdateCombinedProjectionTransform@CShaderRenderManagerProjectionView@@AAEXXZ	DIFFER(1048v975)	UpdateCombinedProjectionTransform
+00988a50	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	RELOCATION_MATCH	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ
 00988e30	?UpdateWorldTransform@CShaderRenderManager@@AAEXXZ	MATCH	?UpdateWorldTransform@CShaderRenderManager@@AAEXXZ
 00989640	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	MATCH	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ
 009896b0	?SetShadowTextureTransform@CShaderRenderManager@@QAEXABVCMatrix4x4@@@Z	RELOCATION_MATCH	SetShadowTextureTransform
 009896d0	?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKJPAM@Z	MATCH	SetUserVertexShaderConstants
-00989760	?UpdateAmbient@CShaderRenderManagerUpdateAmbientView@@QAEXXZ	DIFFER(85v85)	UpdateAmbient
+00989760	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	MATCH	?UpdateAmbient@CShaderRenderManager@@AAEXXZ
 009897c0	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	MATCH	UpdateFogColour
 00989910	?SetShadowFadeTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	MATCH	SetShadowFadeTransform
 00989960	?SetShadowFadeFactors@CShaderRenderManager@@QAEXMMM@Z	MATCH	SetShadowFadeFactors

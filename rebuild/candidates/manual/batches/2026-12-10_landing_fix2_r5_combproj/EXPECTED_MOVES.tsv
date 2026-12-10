@@ -1,0 +1,3 @@
+address	from	to	why
+00988a50	DIFFER(1048v975)	RELOCATION_MATCH	shared-header re-author, PDB leaf, span rebound 975 -> 978
+00989760	DIFFER(85v85)	MATCH	shared-header re-author with the FableWin SetVSColourConstant wrapper expanded in-TU, PDB leaf

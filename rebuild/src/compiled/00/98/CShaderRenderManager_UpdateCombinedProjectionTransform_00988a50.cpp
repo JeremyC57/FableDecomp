@@ -1,144 +1,48 @@
-#include "fable_compiler.h"
-#include <xmmintrin.h>
+// CShaderRenderManager::UpdateCombinedProjectionTransform() -- world x view, then x projection (both AlignedSetMultiplyTransposed), into
+// CombinedProjectionMatrix; upload it (4 registers) at the current vertex-shader layout's CombinedProjectionMatrix offset; clear the
+// combined-projection update flag.
+// Leaf: ?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ
+// Retail: 0x00988A50, private thiscall. Identity: Ego_r.pdb 0x00AE50F0 / FableWin.pdb 0x03036CC0 (same spelling). Statement order:
+//   FableWin debug 0x03036CC0 (CMatrix4x4 local, AlignedSetMultiplyTransposed(WorldMatrix, ViewMatrix), CombinedProjectionMatrix
+//   .AlignedSetMultiplyTransposed(local, ProjectionMatrix), GetD3DDevice()->SetVertexShaderConstantF(layout +0x74 Offset,
+//   &CombinedProjectionMatrix.E11, 4), the debug-only D3D result check, UpdateFlags &= ~0x80); the sibling UpdateLocalisedSphereMapping
+//   0x00988E80 is the landed model (same TU, same shared helpers).
+// Flags: none
+// Retail-asm: 0x00988A94..0x00988B75 `movaps xmm0, xmmword ptr [edx]` ... `shufps xmm4, xmm4, 0` ... `mulps xmm4, xmm0` ... `addps xmm4, xmm6` ;
+//   `movaps xmmword ptr [edi + 0x30], xmm4` (world x view) and 0x00988C56..0x00988D37 (x projection): the shared aligned SSE matrix
+//   multiply GF_SSE_MATRIX_MULTIPLY (engine/CMatrix4x4AlignedSSE.h), expanded twice through AlignedSetMultiply. FABLE_PORTABLE selects its
+//   C++ twin.
+// Plain/intrinsic attempts (ASM_RULES rule 4): engine/CMatrix4x4AlignedSSE.h's intrinsic table (chunk 748: _mm_load_ps / _mm_mul_ps /
+//   _mm_shuffle_ps / _mm_store_ps, /arch:SSE and SSE2) -- intrinsics keep `this` in ecx and pick their own xmm registers; the HEAD row's
+//   intrinsic spelling grades DIFFER(1048v978). The landed siblings 0x00988E80 / 0x00989230 (same helper, same class) rest on the same table.
+// Inline-budget: AlignedSetMultiplyTransposed expands twice (SIMD flag tests at 0x00988A59 / 0x00988C20); FABLE_RETAIL_CMATRIX4X4_SETMULTIPLYTRANSPOSED_FORCEINLINE
+//   is the existing opt-in the sibling 0x00988E80 uses.
+// Span: retail's body is 978 bytes (ret at 0x00988E21, int3 padding after); the catalog's 975 stops before `mov esp,ebp / pop ebp / ret`.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
+#define FABLE_RETAIL_CMATRIX4X4
+#define FABLE_RETAIL_CMATRIX4X4_ELEMENT_ACCESS
+#define FABLE_RETAIL_CMATRIX4X4_ALIGNEDSETMULTIPLY_ACCESSORS
+#define FABLE_RETAIL_CMATRIX4X4_ALIGNEDSETMULTIPLY_EGOD
+#define FABLE_RETAIL_CMATRIX4X4_SIMD_ORIGINAL_FLAG
+#define FABLE_RETAIL_CMATRIX4X4_SETMULTIPLYTRANSPOSED
+#define FABLE_RETAIL_CMATRIX4X4_SETMULTIPLYTRANSPOSED_FORCEINLINE
+#define FABLE_RETAIL_SHADER_DEVICE_GETTER_SPHERE_PASS31
+#include "engine/CShaderRenderManager.h"
 
-typedef unsigned char fable_u8;
-typedef unsigned long fable_u32;
-
-extern fable_u8 DAT_013d2880;
-
-struct IDirect3DDevice9ProjectionView
+void CShaderRenderManager::UpdateCombinedProjectionTransform()
 {
-    void** vtable;
-};
-
-typedef long (__stdcall *SetVertexShaderConstantFFn)(
-    IDirect3DDevice9ProjectionView* device,
-    unsigned int startRegister,
-    const float* constantData,
-    unsigned int vector4Count);
-
-struct CShaderConstantRangeProjectionView
-{
-    void* vtable;
-    long offset04;
-    fable_u32 count08;
-};
-
-struct CVertexShaderConstantLayoutProjectionView
-{
-    fable_u8 beforeCombinedProjectionMatrix[0x74];
-    CShaderConstantRangeProjectionView combinedProjectionMatrix74;
-};
-
-__declspec(align(16)) struct CMatrix4x4ProjectionView
-{
-    float m[4][4];
-};
-
-static FABLE_FORCEINLINE void MultiplyPretransposed(
-    CMatrix4x4ProjectionView& output,
-    const CMatrix4x4ProjectionView& left,
-    const CMatrix4x4ProjectionView& right)
-{
-    if (DAT_013d2880 != 0)
-    {
-        const __m128 left0 = _mm_load_ps(left.m[0]);
-        const __m128 left1 = _mm_load_ps(left.m[1]);
-        const __m128 left2 = _mm_load_ps(left.m[2]);
-        const __m128 left3 = _mm_load_ps(left.m[3]);
-
-#define FABLE_MULTIPLY_SSE_ROW(row_)                                             \
-        {                                                                         \
-            __m128 part0 = _mm_load_ps(right.m[row_]);                            \
-            __m128 part1 = part0;                                                 \
-            __m128 part2 = part0;                                                 \
-            __m128 part3 = part0;                                                 \
-            part0 = _mm_shuffle_ps(part0, part0, _MM_SHUFFLE(0, 0, 0, 0));        \
-            part1 = _mm_shuffle_ps(part1, part1, _MM_SHUFFLE(1, 1, 1, 1));        \
-            part2 = _mm_shuffle_ps(part2, part2, _MM_SHUFFLE(2, 2, 2, 2));        \
-            part3 = _mm_shuffle_ps(part3, part3, _MM_SHUFFLE(3, 3, 3, 3));        \
-            part0 = _mm_mul_ps(part0, left0);                                     \
-            part1 = _mm_mul_ps(part1, left1);                                     \
-            part2 = _mm_mul_ps(part2, left2);                                     \
-            part3 = _mm_mul_ps(part3, left3);                                     \
-            _mm_store_ps(                                                         \
-                output.m[row_],                                                   \
-                _mm_add_ps(_mm_add_ps(part0, part1), _mm_add_ps(part2, part3)));  \
-        }
-        FABLE_MULTIPLY_SSE_ROW(0);
-        FABLE_MULTIPLY_SSE_ROW(1);
-        FABLE_MULTIPLY_SSE_ROW(2);
-        FABLE_MULTIPLY_SSE_ROW(3);
-#undef FABLE_MULTIPLY_SSE_ROW
-    }
-    else
-    {
-        for (int row = 0; row != 4; ++row)
-        {
-            output.m[row][0] =
-                right.m[row][0] * left.m[0][0] +
-                right.m[row][1] * left.m[1][0] +
-                right.m[row][2] * left.m[2][0] +
-                right.m[row][3] * left.m[3][0];
-            output.m[row][1] =
-                right.m[row][0] * left.m[0][1] +
-                right.m[row][1] * left.m[1][1] +
-                right.m[row][2] * left.m[2][1] +
-                right.m[row][3] * left.m[3][1];
-            output.m[row][2] =
-                right.m[row][0] * left.m[0][2] +
-                right.m[row][1] * left.m[1][2] +
-                right.m[row][2] * left.m[2][2] +
-                right.m[row][3] * left.m[3][2];
-            output.m[row][3] =
-                right.m[row][0] * left.m[0][3] +
-                right.m[row][1] * left.m[1][3] +
-                right.m[row][2] * left.m[2][3] +
-                right.m[row][3] * left.m[3][3];
-        }
-    }
-}
-
-class CShaderRenderManagerProjectionView
-{
-private:
-    void UpdateCombinedProjectionTransform();
-
-    fable_u8 beforeCurrentVSConstantLayout[0x04];
-    CVertexShaderConstantLayoutProjectionView* currentVSConstantLayout04;
-    fable_u8 throughRenderManager008[0x1CC];
-    IDirect3DDevice9ProjectionView* d3dDevice1D4;
-    void* currentVertexShader1D8;
-    void* currentVertexDeclaration1DC;
-    fable_u8 currentPixelShader1E0[0x08];
-    bool worldMatrixIsIdentity1E8;
-    fable_u8 alignWorldMatrix1E9[0x07];
-    CMatrix4x4ProjectionView worldMatrix1F0;
-    CMatrix4x4ProjectionView viewMatrix230;
-    CMatrix4x4ProjectionView projectionMatrix270;
-    CMatrix4x4ProjectionView viewProjectionMatrix2B0;
-    CMatrix4x4ProjectionView combinedProjectionMatrix2F0;
-    fable_u8 throughUpdateFlags330[0xA8];
-    fable_u32 updateFlags3D8;
-};
-
-void CShaderRenderManagerProjectionView::UpdateCombinedProjectionTransform()
-{
-    CMatrix4x4ProjectionView worldView;
-    MultiplyPretransposed(worldView, worldMatrix1F0, viewMatrix230);
-    MultiplyPretransposed(
-        combinedProjectionMatrix2F0,
-        worldView,
-        projectionMatrix270);
-
-    SetVertexShaderConstantFFn setVertexShaderConstantF =
-        reinterpret_cast<SetVertexShaderConstantFFn>(
-            d3dDevice1D4->vtable[0x178 / 4]);
-    setVertexShaderConstantF(
-        d3dDevice1D4,
-        currentVSConstantLayout04
-            ->combinedProjectionMatrix74.offset04,
-        &combinedProjectionMatrix2F0.m[0][0],
-        4);
-    updateFlags3D8 &= ~0x80UL;
+#ifdef _MSC_VER
+    __declspec(align(16))
+#elif defined(__GNUC__)
+    __attribute__((aligned(16)))
+#endif
+    CMatrix4x4 wvmatrix;
+    wvmatrix.AlignedSetMultiplyTransposed(WorldMatrix, ViewMatrix);
+    CombinedProjectionMatrix.AlignedSetMultiplyTransposed(wvmatrix, ProjectionMatrix);
+    typedef long HRESULT;
+    HRESULT hr = GetD3DDevice()->SetVertexShaderConstantF(
+        CurrentVSConstantLayout->CombinedProjectionMatrix.Offset, &CombinedProjectionMatrix.E11, 4);
+    UpdateFlags &= ~0x80;
 }

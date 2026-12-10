@@ -1,0 +1,3 @@
+# leaf ?UpdateAmbient@CShaderRenderManager@@AAEXXZ  source_a=yes  
+EQ	EQ	0098b930	b	strong	37	37	n	n	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z
+NOADDR	NOADDR	-	-	strong	67	-	n	n	?SetVSColourConstant@CShaderRenderManager@@AAEXJABVCRGBFloatColour@@M@Z

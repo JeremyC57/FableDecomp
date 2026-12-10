@@ -1,0 +1,10 @@
+r5_combproj gates (agent FIX2)
+grade new ns: 00988a50 RELOCATION_MATCH PASS, 00989760 MATCH PASS, EXIT 0 (GRADE_new_ns.txt; work oracle span 00988a50 = 978)
+grade new st (STRICT_HEADERS + STRICT_LEAF): same, EXIT 0 (GRADE_new_st.txt)
+grade head ns: 00988a50 DIFFER(1048v978) TCC_FAIL, 00989760 DIFFER(85v85) TCC_FAIL
+grade head st: both LEAF_MISMATCH (made-up *View leaves) TCC_FAIL
+pk_all 00988a50: 5 NOADDR; source a unavailable only because the worktree catalog still says 975 (clears after the rebound)
+pk_all 00989760: 1 EQ (the in-TU SetVSConstants copy = 0x0098B930, as in the 0x00989CB0 precedent), 1 NOADDR (the in-TU SetVSColourConstant; retail has no standalone copy); no NEQ
+purity: 00988a50 genuine -> retail_asm (shared GF_SSE_MATRIX_MULTIPLY, Retail-asm citation in the row); 00989760 genuine -> genuine
+ppid: not run (no header change)
+tests: both PASS under tl.sh (/Od, linked, run) and in vland (pass patterns FABLETLC_UPDATE_COMBINED_PROJECTION_BEHAVIOR / FABLETLC_UPDATE_AMBIENT_BEHAVIOR PASS)
