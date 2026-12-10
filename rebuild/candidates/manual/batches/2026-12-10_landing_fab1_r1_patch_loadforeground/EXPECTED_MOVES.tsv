@@ -1,0 +1,6 @@
+address	from	to	why
+00bf3b60	agree_unverified	agree_pdb	the row now emits the PDB leaf (private AAE, CCountedPointer); if FIX4 r2_patch_updateforeground lands first the start state is split_fixable (its AAE add beside the stand-in leaf) and the end state is the same agree_pdb (nstat.py; inferred, not tracker-run)
+00bfdcc0	unmeasured	agree_pdb	first binding, PDB spelling in both sets (nstat.py; inferred)
+00bfddd0	unmeasured	agree_pdb	first binding, PDB spelling in both sets (nstat.py; inferred)
+00bfe050	unmeasured	agree_pdb	first binding, PDB spelling in both sets (nstat.py; inferred)
+0139a728	agree_unverified	split_fixable	the PDB spelling ?StaticMapLoadingPriority@@3JA joins the landed ?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A until its callers are respelt (NAME_FIXES.tsv); nstat.py; inferred

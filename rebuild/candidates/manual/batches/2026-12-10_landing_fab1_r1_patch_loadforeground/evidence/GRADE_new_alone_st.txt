@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00bf3b60   WARN RELOC_NAME: ?StaticMapLoadingPriority@@3JA -> 0139a728 labelled 'g_HighLoadingPriority'
+00bf3b60   WARN RELOC_NAME: ??2CLandscapeLayerMesh@@SIPAXIPAVCMovableResource@@@Z -> 00bfdcc0 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+00bf3b60   WARN RELOC_NAME: ??2CWaterPatchMesh@@SIPAXIPAVCMovableResource@@@Z -> 00bea7e0 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+00bf3b60   RELOCATION_MATCH PASS   LoadForegroundPatch
+
+WINS: 1
+  00bf3b60 RELOCATION_MATCH CEngineLandscapePatch::?LoadForegroundPatch@CEngineLandscapePatch@@AAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z
+EXIT 0

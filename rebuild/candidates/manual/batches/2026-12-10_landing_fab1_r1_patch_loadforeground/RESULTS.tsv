@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bf3b60	ACCEPT	?LoadForegroundPatch@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CForegroundCountedPointer@VCBankFileAsyncEntry@@@@@Z	?LoadForegroundPatch@CEngineLandscapePatch@@AAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	HEAD DIFFER(825v1480) non-strict and strict, test PASS -> RELOCATION_MATCH non-strict and strict, test PASS (new test on the row itself; RN-FIX1-1 option (a) local Ego_r models; two header opt-ins; purity genuine; no flag, pragma or asm)

@@ -1,0 +1,12 @@
+# leaf ?LoadForegroundPatch@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CForegroundCountedPointer@VCBankFileAsyncEntry@@@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 1678 bytes v retail 1480; no single object block of the retail length)
+NOADDR	NOADDR	-	-	strong	70	-	y	y	?Read8@CMemoryDataInputStream@@QAE_NAAE@Z
+NOADDR	NOADDR	-	-	strong	96	-	y	y	?Read16@CMemoryDataInputStream@@QAE_NAAG@Z
+NOADDR	NOADDR	-	-	strong	134	-	y	y	?Read32@CMemoryDataInputStream@@QAE_NAAI@Z
+NOADDR	NOADDR	-	-	pickany	106	-	y	y	?Clear@?$CForegroundCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	106	-	y	y	?Clear@?$CForegroundCountedPointer@VCBankFileAsyncEntry@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CForegroundCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	82	-	y	y	??4?$CForegroundCountedPointer@VCBankFileAsyncData@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CForegroundCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L877
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L878
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?LoadForegroundPatch@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CForegroundCountedPointer@VCBankFileAsyncEntry@@@@@Z

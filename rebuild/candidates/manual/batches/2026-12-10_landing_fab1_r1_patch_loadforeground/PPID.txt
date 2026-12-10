@@ -1,0 +1,8 @@
+RAWDIFF rebuild/src/compiled/00/47/CSoundMap_TransferBinaryIn_0047042a.cpp
+DIFF rebuild/src/compiled/00/47/CSoundMap_TransferBinaryIn_0047042a.cpp
+RAWDIFF rebuild/src/compiled/00/47/CSoundMap_TransferBinaryOut_0047034b.cpp
+DIFF rebuild/src/compiled/00/47/CSoundMap_TransferBinaryOut_0047034b.cpp
+RAWDIFF rebuild/tests/00/47/CSoundMap_TransferBinaryIn_0047042a_test.cpp
+DIFF rebuild/tests/00/47/CSoundMap_TransferBinaryIn_0047042a_test.cpp
+lvl1=4 files=795 differ_raw=3 differ_ignoring_blank_lines=3 overlay_pp_errors=0
+lvl1=0 files=35 differ_raw=0 differ_ignoring_blank_lines=0 overlay_pp_errors=0

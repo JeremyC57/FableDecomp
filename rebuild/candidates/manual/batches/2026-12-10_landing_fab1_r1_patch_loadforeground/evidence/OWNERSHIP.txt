@@ -1,0 +1,4 @@
+0x00BF3B60: catalog row CEngineLandscapePatch::LoadForegroundPatch (1480 bytes), thiscall ret 8 (8-byte CCountedPointer<CBankFileAsyncEntry> by value);
+caller 0x00BF4220 CEngineLandscapePatch::UpdateForeground (retail `call 0x00BF3B60` at 0x00BF43AB). PDB symbol in Ego_r 00a38580 and FableWin 02dfbcf0 (private).
+Headers changed: engine/CMemoryDataInputStream.h (FIX4's ReadConstData opt-in, unchanged from its escalation overlay), engine/CEngineWaterRenderer.h (new opt-in, default branch).
+No other agent's rows or run dirs touched (FIX5 untouched).

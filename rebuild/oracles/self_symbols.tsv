@@ -29922,3 +29922,4 @@ address	symbol	status	leaf_given
 00c56e60	??1CSalOutput@@UAE@XZ	RELOCATION_MATCH	??1CSalOutput@@UAE@XZ
 00c572d0	??_GCSalOutput@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOutput@@UAEPAXI@Z
 00bf4220	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	RELOCATION_MATCH	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z
+00bf3b60	?LoadForegroundPatch@CEngineLandscapePatch@@AAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	RELOCATION_MATCH	?LoadForegroundPatch@CEngineLandscapePatch@@AAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z

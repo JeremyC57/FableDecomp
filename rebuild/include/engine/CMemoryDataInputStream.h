@@ -16,6 +16,12 @@ public:
     CMemoryDataInputStream(const CCharString&);
 #endif
     void OpenMemorySource(const void*,unsigned long);
+#ifdef FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_READCONSTDATA_FORCEINLINE
+    // Per-TU opt-in (agent FIX4, row 0x00BF3B60 CEngineLandscapePatch::LoadForegroundPatch): FableWin.pdb
+    // ?ReadConstData@CMemoryDataInputStream@@QAEPBEJ@Z (no Fable.exe out-of-line copy) is expanded in place at 0x00BF3D00..0x00BF3D45,
+    // where plain `inline` leaves an out-of-line call in that large TU (VC7.1 inline budget). Same body; no layout change.
+    FABLE_FORCEINLINE
+#endif
     const unsigned char* ReadConstData(long size) {
         if(size<=0) return 0;
         unsigned long position=GetPosition();

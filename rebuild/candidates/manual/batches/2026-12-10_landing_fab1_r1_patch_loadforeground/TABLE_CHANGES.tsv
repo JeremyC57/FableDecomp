@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?StaticMapLoadingPriority@@3JA	0139a728	00bf3b60	the load at 0x00BF3BA0 (`mov eax,[0x0139A728]`, the priority argument of BeginReadDataAutoAlloc); public in Ego_r.pdb and FableWin.pdb (long); FableWin 0x02DFC005 reads its copy at the same site. The address is also bound as ?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A (witness 00be0420): see NAME_FIXES.tsv
+add	??2CLandscapeLayerMesh@@SIPAXIPAVCMovableResource@@@Z	00bfdcc0	00bf3b60	the call at 0x00BF3DE7 (ecx = 0x4c, edx = this); PDB spelling (Ego_r 00a492e0, FableWin 02ddd4c0)
+add	??0CLandscapeLayerMesh@@QAE@PBVCEngineLandscapeMap@@@Z	00bfddd0	00bf3b60	the call at 0x00BF3DFA; PDB spelling (Ego_r 00a49460, FableWin 02ddd5a0)
+add	?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z	00bfe050	00bf3b60	the call at 0x00BF3E17; PDB spelling (Ego_r 00a49ea0, FableWin 02ddd820)

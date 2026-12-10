@@ -648,9 +648,34 @@ class CStaticMapBankFile;
 class CTexture;
 class CWaterGenerator;
 
+#ifdef FABLE_RETAIL_CENGINEWATERRENDERER_FOREGROUNDPATCH_INLINE
+#include "fable_compiler.h"
+#endif
 #pragma pack(push, 1)
 class CEngineWaterRenderer {
 public:
+#ifdef FABLE_RETAIL_CENGINEWATERRENDERER_FOREGROUNDPATCH_INLINE
+    // Agent FAB1 opt-in (row 0x00BF3B60 CEngineLandscapePatch::LoadForegroundPatch): the two foreground-patch members that row's water block
+    // calls and retail expands in place (0x00BF3FA0..0x00BF40A7), on the flattened default layout (neither body touches `this`).
+    // FableWin.pdb ?LoadPatch@CEngineWaterRenderer@@QAEPAVCWaterPatchMesh@@PAVCMovableResource@@PBVCEngineLandscapeMap@@AAVCDataInputStream@@@Z
+    // (02dfcf50: x and y ReadSLONG, C2DCoordI offset(x, y), new (owner) CWaterPatchMesh(map, stream, offset)) and
+    // ?DeleteForegroundPatch@CEngineWaterRenderer@@QAEXPAPAVCWaterPatchMesh@@@Z (02dfb870: an assert, `delete *patch; *patch = 0`).
+    // Inline-budget: LoadPatch is FABLE_FORCEINLINE: with the forced ReadSLONG pair inside it c2 costs the plain-inline body 223 and never expands it,
+    // where retail does. The includer provides complete CWaterPatchMesh (with its placement operator new), CDataInputStream and C2DCoordI
+    // before this header. Bodies only; no layout change. The LoadPatch body compiles to retail's out-of-line copy 0x00BF5A30 (235 bytes, pk EQ).
+    FABLE_FORCEINLINE class CWaterPatchMesh* LoadPatch(class CMovableResource* owner, const class CEngineLandscapeMap* map, class CDataInputStream& stream)
+    {
+        long x = stream.ReadSLONG();
+        long y = stream.ReadSLONG();
+        C2DCoordI offset(x, y);
+        return new (owner) CWaterPatchMesh(map, stream, offset);
+    }
+    void DeleteForegroundPatch(class CWaterPatchMesh** patch)
+    {
+        delete *patch;
+        *patch = 0;
+    }
+#endif
 #ifdef FABLE_RETAIL_CENGINEWATERRENDERER_OPENSTATICMAPFORUSE_DECL
     // NF65 overlay opt-in (row 0x00B42750): Ego_r.pdb 0x00A1A9C0 ?OpenStaticMapForUse@CEngineWaterRenderer@@QAEXPAVCStaticMapBankFile@@VCCharString@@@Z
     // (public, out of line at 0x00B6D4D0) on the flattened default layout, for callers that reach the renderer through a pointer only.

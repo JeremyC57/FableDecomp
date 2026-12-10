@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bf3b60   DIFFER(825v1480) PASS   LoadForegroundPatch
+
+WINS: 0
+EXIT 0

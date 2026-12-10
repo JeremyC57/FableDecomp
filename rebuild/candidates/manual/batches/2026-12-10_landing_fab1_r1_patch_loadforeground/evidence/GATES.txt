@@ -1,0 +1,14 @@
+r1_patch_loadforeground gates (agent FAB1)
+grade new ns: 00bf3b60 RELOCATION_MATCH PASS, EXIT 0 (sandbox rows/ + HEADERS/, table = worktree + pending FIX2/FIX3/FIX4 TABLE_CHANGES + this run's 4 adds; GRADE_new_ns.txt)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bf3b60 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_st.txt)
+grade new ns / st without any pending run (worktree table + this run's 4 adds, worktree headers + this run's HEADERS only): RELOCATION_MATCH PASS / RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_alone_*.txt): no landing-order dependency
+grade head ns / st: DIFFER(825v1480) PASS / DIFFER(825v1480) PASS
+vland WARN RELOC_NAME x3 (labels only): 0139a728 labelled g_HighLoadingPriority (NAME_FIXES); 00bfdcc0 / 00bea7e0 labelled with a folded std::_Cons_val name (they are the two class operator new, PDB)
+witness pairs (PAIRS_new_00bf3b60.txt): 41 pairs, no HARD; 3 WARN = the same labels
+pk_all new (PKLAND_new_00bf3b60.tsv): 2 EQ (??1CCountedPointer<CBankFileAsyncEntry> 009c9fc0, the COMDAT retail calls at 0x00BF3F70; ??1CCountedPointer<CBankFileAsyncData> 009a4400), 27 NOADDR, no NEQ
+  extra (scratch table, not in TABLE_CHANGES): ?LoadPatch@CEngineWaterRenderer@@... bound to 00bf5a30 grades EQ (235 = 235 bytes)
+purity (crawl/purity.py): genuine -> genuine; the row and both headers have no __asm / naked / _emit / intrinsic / volatile / bare __forceinline / inline pragma / compiler flag
+ppid (PPID.txt): 837 landed sources / tests include the two changed headers, all preprocess identically with the overlay; 0 landed files define either opt-in macro; positive control (the row) differs
+test: tests/00bf3b60_test.cpp PASS under tl.sh and vland (8 cases, 31 checks; PassPattern unchanged)
+naming (nstat.py on the table with all adds): 00bf3b60 agree_pdb; 00bfdcc0 / 00bfddd0 / 00bfe050 unmeasured -> agree_pdb; 0139a728 agree_unverified -> split_fixable; inferred, not tracker-run
+inline decisions (tools/binl tracer on c2.dll 13.10.3077, diagnostic): ~CCountedPointer<CBankFileAsyncEntry> c=47 at the seven returns: f .5 / .25 / .3125 / .1562 REJECT / .375 / .0938 REJECT / .2812 = retail's split
