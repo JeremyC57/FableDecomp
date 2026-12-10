@@ -39,6 +39,12 @@ public:
     // ??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z (out of line in retail; only caller 0x00BE889A). Declaration only.
     CEngineWaterBackgroundSubPatch(const CEngineLandscapeMap* map);
 #endif
+#ifdef FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_NEW
+    // Add-only opt-in (agent FIX8, row 0x00BE7D70 CLandscapeBackgroundPatch::Load): Ego_r.pdb 00a4b8a0 + FableWin.pdb 02e04ef0
+    // ??2CEngineWaterBackgroundSubPatch@@SIPAXIPAVCMovableResource@@@Z (static __fastcall class new on the owning resource; retail 0x00BFD160,
+    // the landed self row; called at 0x00BE8885 with size 0x60). Declaration only.
+    static void* FABLE_FASTCALL operator new(unsigned int size, CMovableResource* owner);   // 0x00BFD160
+#endif
     virtual ~CEngineWaterBackgroundSubPatch();                           // 0x00BFD480 ??1...UAE@XZ (Ego_r 00a4bba0, FableWin 02e05150)
     static void FABLE_FASTCALL operator delete(void* block);
 private:

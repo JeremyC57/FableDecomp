@@ -37272,7 +37272,7 @@ address	name	length	bytes
 00bf9900	std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	22	8bc18b0da86e43018b89b00600005250e8db01feffc3
 00bf9980	std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	22	8bc18b0da86e43018b89b00600005250e85b01feffc3
 00bf9a00	std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	22	8bc18b0da86e43018b89b00600005250e8db00feffc3
-00bfd160	std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	22	8bc18b0da86e43018b89b00600005250e87bc9fdffc3
+00bfd160	CEngineWaterBackgroundSubPatch::operator new	22	8bc18b0da86e43018b89b00600005250e87bc9fdffc3
 00bfdcc0	std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	22	8bc18b0da86e43018b89b00600005250e81bbefdffc3
 00c0bcc0	CString::SafeStrlen	21	8b44240485c07503c2040089442404ff2588fd4301
 00c0e6e0	CAIBrain::GetCurrentStateGroupDebugText	21	8b410485c07506b801000000c38b49048b01ff6008

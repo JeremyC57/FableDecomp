@@ -22166,7 +22166,7 @@ address	symbol	status	leaf_given
 00be6790	?PackVertexNormal@CPackedNormalOwner_00be6790@@QAEKABVC3DVector@@@Z	RELOCATION_MATCH	PackVertexNormal
 00be6f70	?Render@CLandscapeBackgroundPatch@@QAE_N_N@Z	DIFFER(198v2654)	Render
 00be79d0	?RenderWithOcclusion@CLandscapeBackgroundPatch@@AAEXAAJAA_N@Z	RELOCATION_MATCH	?RenderWithOcclusion@CLandscapeBackgroundPatch@@AAEXAAJAA_N@Z
-00be7d70	?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z	DIFFER(1437v2983)	Load
+00be7d70	?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z	RELOCATION_MATCH	?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z
 00be8920	?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z	RELOCATION_MATCH	?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z
 00be8b50	?PackVertexNormal@CPackedNormalOwner_00be8b50@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	PackVertexNormal
 00be8d20	??_GCTesselationData@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

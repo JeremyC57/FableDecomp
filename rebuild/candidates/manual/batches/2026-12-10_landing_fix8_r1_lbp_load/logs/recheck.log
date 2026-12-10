@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00be7d70   RELOCATION_MATCH PASS   Load
+
+WINS: 1
+  00be7d70 RELOCATION_MATCH CLandscapeBackgroundPatch::?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z

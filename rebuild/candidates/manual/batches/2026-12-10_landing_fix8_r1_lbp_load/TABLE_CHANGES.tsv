@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@PAVCMovableResource@@ABVC2DExtentsI@@JABVCPixelFormat@@K_N@Z	00bda470	00be7d70	the call at 0x00BE81DE (witness pair DISP32 -> 0x00BDA470); Ego_r.pdb 009c2da0 + FableWin.pdb 02cb7240 spelling (owner CMovableResource*); the landed self row 0x00BDA470 still emits the stand-in spelling with `unsigned long` first (NAME_FIXES.tsv)
+add	?LoadFromDataStreamToPreallocatedSurface@CTexture@@QAEXAAVCDataInputStream@@@Z	009fb750	00be7d70	the call at 0x00BE81F4 (witness pair DISP32 -> 0x009FB750); the leaf of the landed row 0x009FB750 (Ego_r + FableWin spelling); no reloc_bindings line binds it yet
+add	??2CEngineWaterBackgroundSubPatch@@SIPAXIPAVCMovableResource@@@Z	00bfd160	00be7d70	the call at 0x00BE8885 (witness pair DISP32 -> 0x00BFD160); the self of the landed row 0x00BFD160 (Ego_r 00a4b8a0 + FableWin 02e04ef0)
+add	??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z	00bfd420	00be7d70	the call at 0x00BE889A (witness pair DISP32 -> 0x00BFD420); the self of the landed row 0x00BFD420 (Ego_r 00a4bb40 + FableWin 02e04fd0)
+add	?Load@CEngineWaterBackgroundSubPatch@@QAE_NAAVCDataInputStream@@GGJJMM@Z	00bfd7c0	00be7d70	the call at 0x00BE88FE (witness pair DISP32 -> 0x00BFD7C0); the self of the landed row 0x00BFD7C0
+add	?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z	00bfc600	00be7d70	the call at 0x00BE8814 (witness pair DISP32 -> 0x00BFC600); the self of the landed row 0x00BFC600

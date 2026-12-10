@@ -31,6 +31,14 @@ private:
     void ProcessDisposalList();                                          // 0x00BDA150
 public:
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCATETEXTURE
+    // Add-only opt-in (agent FIX8, row 0x00BE7D70 CLandscapeBackgroundPatch::Load): Ego_r.pdb 009c2da0 + FableWin.pdb 02cb7240
+    // ?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@PAVCMovableResource@@ABVC2DExtentsI@@JABVCPixelFormat@@K_N@Z, out of
+    // line in retail at 0x00BDA470 (call 0x00BE81DE: owner, extents, 1 level, pixel format, usage 0, not dynamic). Parameter names
+    // descriptive. Declaration only; no layout change.
+    CTexture* AllocateTexture(CMovableResource* owner, const class C2DExtentsI& extents, long levels, const class CPixelFormat& format,
+                              unsigned long usage, bool dynamic);   // 0x00BDA470
+#endif
 #ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_CTOR
     // Retail opt-in (wfE7, row 0x00B69000): Ego_r.pdb ??0CEngineLandscapeMemoryManager@@QAE@ABVCEngineMemoryInit@@@Z (retail 0x00BD9FD0,
     // `new` of 0x44 bytes in the CEngineLandscapeRenderer ctor). Declaration only.

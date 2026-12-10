@@ -1,0 +1,12 @@
+r1_lbp_load ownership (agent FIX8)
+- Row: rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_Load_00be7d70.cpp (rows/00be7d70.cpp) and its test
+  rebuild/tests/00/be/CLandscapeBackgroundPatch_Load_00be7d70_test.cpp (tests/00be7d70_test.cpp), both replaced whole.
+  candidates/landscape_background_patch_load_compiled.h is included only by that row (grep of rebuild/src and rebuild/tests in wt_BEH69): orphaned after landing, left in place.
+- Headers (add-only, default-off; no other pending w23 run ships either file):
+  HEADERS/engine/CEngineLandscapeMemoryManager.h  + FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCATETEXTURE (PDB-spelt AllocateTexture decl, 0x00BDA470)
+  HEADERS/engine/CEngineWaterBackgroundSubPatch.h + FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_NEW (static __fastcall operator new(unsigned, CMovableResource*), 0x00BFD160)
+  ppid: 104 landed sources / tests include them transitively, all preprocess identically; control (the row) differs.
+  agentFIX3 r1_lbp_loadcomp ships engine/CLandscapeBackgroundPatch.h; its copy is byte-identical to the worktree's, and this row uses the worktree's.
+- Table: 6 adds (TABLE_CHANGES.tsv), witness 0x00BE7D70; none is in the worktree reloc_bindings.tsv or any pending w23 TABLE_CHANGES (grep at hand-back).
+- Catalog: no change (CompilerFlags none; extent 2983 matches the body).
+- NAME_FIXES: landed self row 0x00BDA470 spells AllocateTexture with `unsigned long` as the first parameter; Ego_r + FableWin say CMovableResource*.

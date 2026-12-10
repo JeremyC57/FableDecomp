@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00be7d70   LEAF_MISMATCH(?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@M) PASS   Load
+
+WINS: 0
+EXIT 0

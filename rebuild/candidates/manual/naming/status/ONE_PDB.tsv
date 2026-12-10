@@ -4874,7 +4874,7 @@ address	set	witnessed_by_other_row	symbol
 00b67040	fablewin	n	??0CLandscapeGPUUpdateQueue@@QAE@XZ
 00b6b540	fablewin	y	??$fill@PAVCVertexShader@@V1@@std@@YIXPAVCVertexShader@@0ABV1@@Z
 00b6b5b0	fablewin	y	??$fill@PAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@U12@@std@@YIXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@0ABU12@@Z
-00b6bd40	fablewin	n	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z
+00b6bd40	fablewin	y	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z
 00b7a880	fablewin	n	??0CTriangleStripifierBase@@QAE@XZ
 00b7ad20	fablewin	n	?SetRenderTargetToSurface@CEngineWaterRenderer@@AAEXAAVCRenderTarget@@ABVCSurface@@@Z
 00b7add0	fablewin	n	??0CTriangleStripifier2@@QAE@XZ

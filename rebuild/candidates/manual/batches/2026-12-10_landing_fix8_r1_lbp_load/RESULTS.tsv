@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00be7d70	ACCEPT	?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z	?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z	HEAD DIFFER(1437v2983) PASS non-strict, LEAF_MISMATCH PASS strict -> RELOCATION_MATCH PASS non-strict and strict; full rewrite in FableWin statement order over the shared headers; new behaviour test on the row itself; two new default-off header opt-ins; purity genuine; no flag or asm

@@ -1,0 +1,16 @@
+r1_lbp_load gates (agent FIX8); oracle = work oracle for 0x00BE7D70 (2983 bytes, catalog extent; no rebound)
+grade new ns / st, table = worktree + this run's 6 adds: RELOCATION_MATCH PASS / RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_*)
+grade new ns / st, table = worktree only: RELOCATION_MATCH PASS / RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_notable_*)
+grade head ns / st: DIFFER(1437v2983) PASS / LEAF_MISMATCH(?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@M...) PASS
+witness pairs (PAIRS_new_00be7d70.txt): 56 pairs, no HARD; 1 WARN RELOC_NAME: 0x00BFD160 (bound to ??2CEngineWaterBackgroundSubPatch@@SIPAXIPAVCMovableResource@@@Z
+  by this run) carries the propagated manifest label std::_Cons_val<...CAnimationEntry...>; relabel.tsv corrects it (Ego_r 00a4b8a0 + FableWin 02e04ef0).
+pk_all new (PKLAND_new_00be7d70.tsv): 4 EQ (__copy_trivial 0x00405BA0, vector<unsigned char> erase 0x00485B18, resize-chain 0x00486189 / 0x004861DF), 43 NOADDR, no NEQ.
+  Without FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW the erase copy at 0x00485B18 read NEQ 34 v 30 (cdecl __copy_trivial; retail's is __fastcall).
+purity (crawl/purity.py): genuine -> genuine; no __asm / naked / _emit / intrinsic / volatile / bare __forceinline / flag in the row, test or header blocks.
+ppid (PPID.txt): 104 includers same, control DIFF; 0 landed files define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCATETEXTURE / FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_NEW
+test: tests/00be7d70_test.cpp PASS under tl.sh and vland (9 cases; PassPattern LANDSCAPE_BACKGROUND_PATCH_LOAD_TEST PASS);
+  negative control (one expected value broken) FAILs as it should.
+naming (nstat.py, worktree table v worktree + adds): 00be7d70 agree_pdb -> agree_pdb; 00bda470 unmeasured -> agree_pdb; 00bfd160 unmeasured -> agree_pdb;
+  00bfd420 / 00bfd7c0 / 00bfc600 / 009fb750 agree_pdb both. Inferred from nstat.py on table copies, not a tracker run.
+grades used on this row (FIX8): about 6 q.py (1 bad-path call not counted, SRC_FAIL compiles while choosing the define set, DIFFER(2986v2983),
+  then 3 RELOCATION_MATCH variants) + 6 vland (head ns/st, new ns/st, new without the table adds ns/st). Well under the 50 budget.

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00be7d70   WARN RELOC_NAME: ??2CEngineWaterBackgroundSubPatch@@SIPAXIPAVCMovableResource@@@Z -> 00bfd160 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+00be7d70   RELOCATION_MATCH PASS   Load
+
+WINS: 1
+  00be7d70 RELOCATION_MATCH CLandscapeBackgroundPatch::?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z
+EXIT 0
