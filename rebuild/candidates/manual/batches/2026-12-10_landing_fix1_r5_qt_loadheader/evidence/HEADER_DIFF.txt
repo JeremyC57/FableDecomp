@@ -1,0 +1,143 @@
+--- /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/wt_BEH69/rebuild/include/engine/CLocalDetailCacheMap.h	2026-12-08 07:36:22.758051737 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentFIX1/runs/r5_qt_loadheader/HEADERS/engine/CLocalDetailCacheMap.h	2026-12-10 00:54:28.037013098 +0000
+@@ -12,6 +12,16 @@
+ #include "engine/CMovableResource.h"
+ #include "engine/C3DBoundingSphere.h"
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++// Retail opt-in (FIX1 r4, row 0x00BDF010 CLocalDetailCacheMap::OpenStaticMap; add-only, default off): types the QuadTree and
++// CollectionTypePalette members with their Ego_r.pdb nested classes. The includer also defines FABLE_RETAIL_CMOVABLERESOURCE
++// and FABLE_RETAIL_C3DVECTOR (as the 0x00BDDF30 row does) and includes stlport/fable_containers.h first.
++#include "engine/CMovableResource.h"
++#include "engine/C3DBoundingSphere.h"
++#include "engine/CArray.h"
++class CDataInputStream;
++class CLocalDetailObjectCollectionType;
++#endif
+ 
+ class CEngineMap;
+ class CEngineStaticMapFileBlockManager;
+@@ -34,13 +44,94 @@
+     class CQuadTreeElement;
+     class CObjectCacheGroupCollection;
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++    // The nested classes take the default packing (the enclosing pack(1) would shrink CQuadTreeElement to 73 bytes).
++#pragma pack(push, 8)
++    // Ego_r.pdb CLocalDetailCacheMap::CFileHeader (12 bytes: DataFilePos +0, DataSize +4, HasQuadTree +8, Pad[3] +9). No constructor:
++    // neither PDB has ??0CFileHeader@CLocalDetailCacheMap@@ while FableWin.pdb lists its siblings' (0x00BDF010 zeroes the fields itself).
++    class CFileHeader {
++    public:
++        long          DataFilePos;
++        long          DataSize;
++        bool          HasQuadTree;
++        unsigned char Pad[3];
++    };
++    class CObjectCacheGroupCollection;
++    // Ego_r.pdb / FableWin.pdb CLocalDetailCacheMap::CQuadTreeElement (76 bytes, CMovableResource base); the same layout as the
++    // FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE definition below, defined in the class here so that QuadTree can be typed.
++    class CQuadTreeElement : public CMovableResource {
++    public:
++        CQuadTreeElement(CLocalDetailCacheMap* map,long mapx,long mapy,long width,long height);
++        virtual ~CQuadTreeElement();
++        virtual void RelocateData(long,void*,void*,long);
++        virtual bool CanRelocateData(long) const;
++        // Ego_r.pdb / FableWin.pdb ?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z (0x00BDE290).
++        void LoadHeader(CDataInputStream& stream);
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE_FILEHEADER
++        // Retail opt-in (FIX1 r5, row 0x00BDE290; add-only): Ego_r.pdb CLocalDetailCacheMap::CQuadTreeElement::CFileHeader, the 44-byte
++        // on-disk element header (BoundingSphere +0, MaxFadeDistance +0x10, PrimitiveTypeMask +0x14, FileBlockPos +0x18, FileBlockSize
++        // +0x1C, OffsetIntoFileBlock +0x20, MapX/MapY/Width/Height +0x24..+0x2A). Its constructor is the implicit one (the sphere's).
++        class CFileHeader {
++        public:
++            C3DBoundingSphere BoundingSphere;
++            float             MaxFadeDistance;
++            unsigned long     PrimitiveTypeMask;
++            long              FileBlockPos;
++            long              FileBlockSize;
++            long              OffsetIntoFileBlock;
++            unsigned short    MapX;
++            unsigned short    MapY;
++            unsigned short    Width;
++            unsigned short    Height;
++        };
++#endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CALCBOUNDINGSPHERE
++        void CalcBoundingSphereAndFadeDistanceFromChildren();
++#endif
++    private:
++        CObjectCacheGroupCollection* ObjectCacheGroupCollections;
++        CQuadTreeElement* Children[4];
++        C3DBoundingSphere BoundingSphere;
++        CLocalDetailCacheMap* Map;
++        float MaxFadeDistance;
++        unsigned long PrimitiveTypeMask;
++        long FileBlockPos;
++        long FileBlockSize;
++        long OffsetIntoFileBlock;
++        unsigned short MapX;
++        unsigned short MapY;
++        unsigned short Width;
++        unsigned short Height;
++        bool HasDynamicAreasFlag:1;
++        bool RenderUpdateNeeded:1;
++        bool StaticContentsLoaded:1;
++        bool Loading:1;
++    };
++    // Ego_r.pdb / FableWin.pdb CLocalDetailCacheMap::CObjectTypeCollectionPalette: Entries (CArray, 12 bytes in retail STLport).
++    class CObjectTypeCollectionPalette {
++    public:
++        // Ego_r.pdb / FableWin.pdb ?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z (0x00BDEDD0).
++        void Load(CDataInputStream& stream);
++    private:
++        CArray<const CLocalDetailObjectCollectionType*> Entries;
++    };
++#pragma pack(pop)
++#endif
+     bool                              LockedFromMemoryRelocation; // +0x00
+     unsigned char                     _pad_0x01[0x3];        // +0x01
+     CEngineStaticMapFileBlockManager* FileBlockManager;      // +0x04
+     CEngineMap*                       Map;                   // +0x08
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++    CQuadTreeElement                  QuadTree;              // +0x0c
++#else
+     unsigned char                     QuadTree[0x4c];        // +0x0c CQuadTreeElement
++#endif
+     unsigned char                     AreaUpdateList[0xc];   // +0x58 vector<C2DBoxI,std::allocator<C2DBoxI>_>
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++    CObjectTypeCollectionPalette      CollectionTypePalette; // +0x64
++#else
+     unsigned char                     CollectionTypePalette[0xc];  // +0x64 CObjectTypeCollectionPalette
++#endif
+ };
+ #pragma pack(pop)
+ 
+@@ -55,6 +146,7 @@
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE
+ // Retail opt-in (Codex pass17): both PDB records prove the nested class, CMovableResource base, size76.
+ // Retail ctor00bddf30 and donor02e38120 prove the member layout and initialization.
++#ifndef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+ class CLocalDetailCacheMap::CQuadTreeElement : public CMovableResource {
+ public:
+     CQuadTreeElement(CLocalDetailCacheMap* map,long mapx,long mapy,long width,long height);
+@@ -85,6 +177,7 @@
+     bool StaticContentsLoaded:1;
+     bool Loading:1;
+ };
++#endif
+ FABLE_STATIC_ASSERT_AT(77, sizeof(CLocalDetailCacheMap::CQuadTreeElement)==76);
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CALCBOUNDINGSPHERE
+ // Retail opt-in (wf15, row 0x00BDF100): Ego_r.pdb CObjectCacheGroupCollection (vptr +0, Next +4, BoundingSphere +8,
+@@ -98,4 +191,12 @@
+ };
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++FABLE_STATIC_ASSERT_AT(180, sizeof(CLocalDetailCacheMap::CFileHeader) == 0xc);
++FABLE_STATIC_ASSERT_AT(181, sizeof(CLocalDetailCacheMap::CQuadTreeElement) == 0x4c);
++FABLE_STATIC_ASSERT_AT(182, sizeof(CLocalDetailCacheMap::CObjectTypeCollectionPalette) == 0xc);
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE_FILEHEADER
++FABLE_STATIC_ASSERT_AT(183, sizeof(CLocalDetailCacheMap::CQuadTreeElement::CFileHeader) == 0x2c);
++#endif
++#endif
+ #endif // FABLE_ENGINE_CLOCALDETAILCACHEMAP_H

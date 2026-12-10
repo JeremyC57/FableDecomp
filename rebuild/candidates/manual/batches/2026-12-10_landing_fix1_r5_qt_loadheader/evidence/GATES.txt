@@ -1,0 +1,11 @@
+Base: wt_BEH69 = main c9feb40cdc + r4 header (revised no-ctor version). Regraded after the r4 revision.
+grade HEAD: RELOCATION_MATCH (self_symbols.tsv, leaf LoadHeader); HEAD strict NOT graded (the grade-1 local-model form, same models as HEAD, gave HEADER_POLICY st)
+grade new ns: RELOCATION_MATCH PASS, WINS 1, EXIT 0, 0 WARN
+grade new st (STRICT_HEADERS + STRICT_LEAF): RELOCATION_MATCH PASS, WINS 1, EXIT 0, 0 WARN
+ppid (PPID.txt, v main): 15 includers same; control rows/00bde290.cpp DIFF; 0 landed files define the macro
+r4 row 00bdf010 preprocesses identically under the r4 and r5 headers (clang -E md5)
+reloc: ReadWithSrcChunkOverflow -> 0x00993CA0 only
+purity: new genuine
+pk_all (PKLAND_new_00bde290.tsv): 4 NOADDR inline COMDATs (Read, C3DVector ctor, C3DBoundingSphere ctor, implicit CFileHeader ctor; n / n); no NEQ
+header diff: 0 lines removed v main and v r4
+0x00BDE390 not regraded: it includes no shared CLocalDetailCacheMap header and its binding is untouched

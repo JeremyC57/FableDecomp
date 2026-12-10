@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bde290   RELOCATION_MATCH PASS   LoadHeader
+
+WINS: 1
+  00bde290 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z

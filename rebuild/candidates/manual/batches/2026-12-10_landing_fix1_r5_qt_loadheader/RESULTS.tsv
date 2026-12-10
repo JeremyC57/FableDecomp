@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bde290	ACCEPT	?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCMemoryDataInputStream@@@Z	?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH PASS (ns + strict; HEAD RELOCATION_MATCH, strict HEADER_POLICY on local models); PDB respell of the parameter; ported to engine/CLocalDetailCacheMap.h (SUBOBJECTS + new QUADTREE_FILEHEADER opt-in) and engine/CDataInputStream.h; test now built from the row source

@@ -67,6 +67,24 @@ public:
         virtual bool CanRelocateData(long) const;
         // Ego_r.pdb / FableWin.pdb ?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z (0x00BDE290).
         void LoadHeader(CDataInputStream& stream);
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE_FILEHEADER
+        // Retail opt-in (FIX1 r5, row 0x00BDE290; add-only): Ego_r.pdb CLocalDetailCacheMap::CQuadTreeElement::CFileHeader, the 44-byte
+        // on-disk element header (BoundingSphere +0, MaxFadeDistance +0x10, PrimitiveTypeMask +0x14, FileBlockPos +0x18, FileBlockSize
+        // +0x1C, OffsetIntoFileBlock +0x20, MapX/MapY/Width/Height +0x24..+0x2A). Its constructor is the implicit one (the sphere's).
+        class CFileHeader {
+        public:
+            C3DBoundingSphere BoundingSphere;
+            float             MaxFadeDistance;
+            unsigned long     PrimitiveTypeMask;
+            long              FileBlockPos;
+            long              FileBlockSize;
+            long              OffsetIntoFileBlock;
+            unsigned short    MapX;
+            unsigned short    MapY;
+            unsigned short    Width;
+            unsigned short    Height;
+        };
+#endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CALCBOUNDINGSPHERE
         void CalcBoundingSphereAndFadeDistanceFromChildren();
 #endif
@@ -177,5 +195,8 @@ public:
 FABLE_STATIC_ASSERT_AT(180, sizeof(CLocalDetailCacheMap::CFileHeader) == 0xc);
 FABLE_STATIC_ASSERT_AT(181, sizeof(CLocalDetailCacheMap::CQuadTreeElement) == 0x4c);
 FABLE_STATIC_ASSERT_AT(182, sizeof(CLocalDetailCacheMap::CObjectTypeCollectionPalette) == 0xc);
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE_FILEHEADER
+FABLE_STATIC_ASSERT_AT(183, sizeof(CLocalDetailCacheMap::CQuadTreeElement::CFileHeader) == 0x2c);
+#endif
 #endif
 #endif // FABLE_ENGINE_CLOCALDETAILCACHEMAP_H
