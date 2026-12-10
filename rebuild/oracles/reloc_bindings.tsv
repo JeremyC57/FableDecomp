@@ -42162,3 +42162,8 @@ _IID_IDirectSound	012ac644	00c56f70
 ?StartPatchLoadTask@CLandscapeBackgroundTreeNode@@AAE_NJPAVCEngineStaticMapFileBlockManager@@_N@Z	00bf65b0	00bf8810
 ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z	00bf7b90	00bf8030
 ?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z	00b67ec0	00bf4130
+?LoadForegroundPatch@CEngineLandscapePatch@@AAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	00bf3b60	00bf4220
+?DeleteLayerMeshes@CEngineLandscapePatch@@AAEXXZ	00bf3790	00bf4220
+?ReleaseBuffers@CWaterPatchMesh@@QAEXXZ	00beaa00	00bf4220
+?LoadTextures@CEngineLandscapePatch@@AAE_NM@Z	00bf4130	00bf4220
+?IsBackgroundAtFullDetailInArea@CEngineLandscapeMap@@QBE_NJJJJ@Z	00bdc150	00bf4220

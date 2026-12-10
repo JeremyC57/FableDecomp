@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bf4220   RELOCATION_MATCH PASS   UpdateForeground
+
+WINS: 1
+  00bf4220 RELOCATION_MATCH CEngineLandscapePatch::?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z

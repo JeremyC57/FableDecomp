@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	?LoadForegroundPatch@CEngineLandscapePatch@@AAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	00bf3b60	00bf4220	the call at 0x00BF43AB (retail `call 0x00BF3B60`); PDB spelling, private (Ego_r 00a38580, FableWin 02dfbcf0)
+add	?DeleteLayerMeshes@CEngineLandscapePatch@@AAEXXZ	00bf3790	00bf4220	the calls at 0x00BF43B7 / 0x00BF4451; PDB spelling (Ego_r 00a37bb0, FableWin 02df9fd0), the symbol the landed definer 0x00BF3790 emits (self_symbols)
+add	?ReleaseBuffers@CWaterPatchMesh@@QAEXXZ	00beaa00	00bf4220	the calls at 0x00BF43C3 / 0x00BF445D; PDB spelling (Ego_r 00aa2710, FableWin 02e67fe0; NF272 identified the callee)
+add	?LoadTextures@CEngineLandscapePatch@@AAE_NM@Z	00bf4130	00bf4220	the calls at 0x00BF4406 / 0x00BF443D; PDB spelling, private (Ego_r 00a384b0, FableWin 02df95a0), the symbol FIX4 r1_patch_loadtextures' 0x00BF4130 emits
+add	?IsBackgroundAtFullDetailInArea@CEngineLandscapeMap@@QBE_NJJJJ@Z	00bdc150	00bf4220	the call at 0x00BF4422; PDB spelling (Ego_r 009b4900, FableWin 02cca8f0), the symbol the landed definer 0x00BDC150 emits (self_symbols)

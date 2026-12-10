@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bf4220	ACCEPT	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	HEAD DIFFER(615v634) non-strict and strict, test PASS -> RELOCATION_MATCH non-strict and strict, test PASS (RN-FIX1-1 option (a) local Ego_r model; purity genuine -> retail_asm through the shared GF_SSE_BOX_DISTANCE_SQUARED helper)

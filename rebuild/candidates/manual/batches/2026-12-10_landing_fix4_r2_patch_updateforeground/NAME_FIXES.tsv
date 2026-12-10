@@ -1,0 +1,2 @@
+address	old	new	evidence
+00bf3b60	?LoadForegroundPatch@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CForegroundCountedPointer@VCBankFileAsyncEntry@@@@@Z	?LoadForegroundPatch@CEngineLandscapePatch@@AAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	NOT done here: the HEAD 0x00BF3B60 row's leaf is a stand-in (public, invented CForegroundCountedPointer); PDB private AAE with CCountedPointer (Ego_r 00a38580, FableWin 02dfbcf0). Fixed when 0x00BF3B60 is re-authored (next on FIX4's list).

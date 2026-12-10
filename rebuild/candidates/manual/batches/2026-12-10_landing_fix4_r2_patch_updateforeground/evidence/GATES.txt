@@ -1,0 +1,10 @@
+r2_patch_updateforeground gates (agent FIX4)
+grade new ns: 00bf4220 RELOCATION_MATCH PASS, EXIT 0 (sandbox rows/ + TABLE_CHANGES applied to a reloc_bindings copy)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bf4220 RELOCATION_MATCH PASS, EXIT 0
+grade head ns / st: DIFFER(615v634) PASS / DIFFER(615v634) PASS
+q.py against the worktree headers alone (no overlay): RELOCATION_MATCH (no header change needed)
+witness pairs (PAIRS_new_00bf4220.txt): 16 pairs, no HARD/WARN; GPCamera, GEnableSIMD, GPLandscapeRenderer, CCountedPointer<CBankFileAsyncEntry> copy ctor 0x009D69A0 / dtor 0x009C9FC0, DiscardAsyncData 0x009D68A0, operator delete 0x00BFE9BC (bound) + the 5 TABLE adds
+pk_all new: 2 EQ (the CCountedPointer<CBankFileAsyncEntry> copy ctor 009d69a0 / dtor 009c9fc0 COMDATs), 9 NOADDR, no NEQ
+purity: genuine -> retail_asm (crawl/purity.py; shared helper GF_SSE_BOX_DISTANCE_SQUARED, row Retail-asm line)
+test: tests/00bf4220_test.cpp PASS under tl.sh and vland; 9 cases x (SSE, x87)
+naming (nstat.py, table with r1+r2 TABLE_CHANGES): 00bf4220 agree_pdb (unchanged); 00bf3b60 agree_unverified -> split_fixable; 00bf3790 / 00beaa00 / 00bdc150 agree_pdb (unchanged); inferred, not tracker-run

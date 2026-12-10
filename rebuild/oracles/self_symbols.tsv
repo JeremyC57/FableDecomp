@@ -29921,3 +29921,4 @@ address	symbol	status	leaf_given
 00c880a0	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	RELOCATION_MATCH	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z
 00c56e60	??1CSalOutput@@UAE@XZ	RELOCATION_MATCH	??1CSalOutput@@UAE@XZ
 00c572d0	??_GCSalOutput@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOutput@@UAEPAXI@Z
+00bf4220	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	RELOCATION_MATCH	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z

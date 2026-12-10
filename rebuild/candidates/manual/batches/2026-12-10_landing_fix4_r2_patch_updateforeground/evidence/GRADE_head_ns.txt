@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bf4220   DIFFER(615v634)  PASS   UpdateForeground
+
+WINS: 0
+EXIT 0

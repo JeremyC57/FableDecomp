@@ -1,0 +1,3 @@
+address	from	to	why
+00bf3b60	agree_unverified	split_fixable	the new AAE PDB binding (witness 00bf4220) beside the HEAD 0x00BF3B60 row's own stand-in leaf (QAE + CForegroundCountedPointer) until 0x00BF3B60 is re-authored (nstat.py with r1+r2 TABLE_CHANGES; inferred, not tracker-run)
+00bf4130	unmeasured	agree_pdb	already expected from r1 (leaf); r2 adds a second witness of the same spelling

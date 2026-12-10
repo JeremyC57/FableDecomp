@@ -1,0 +1,6 @@
+# leaf ?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 900 bytes v retail 634; no single object block of the retail length)
+NOADDR	NOADDR	-	-	static	44	-	n	n	?ClampForegroundCoordinate@@YAMMMM@Z
+NEQ	NEQ	009d69a0	b	pickany	66	25	n	n	??0?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@ABV0@@Z
+NEQ	NEQ	009c9fc0	b	pickany	83	53	y	y	??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L718
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z

@@ -1,0 +1,1 @@
+0x00BF4220: catalog row CEngineLandscapePatch::UpdateForeground (634 bytes), thiscall ret 8 (8-byte CCountedPointer by value); caller 0x00BDC510 CEngineLandscapeMap::UpdateForeground. PDB symbol in Ego_r 00a38cf0 and FableWin 02df98a0.
