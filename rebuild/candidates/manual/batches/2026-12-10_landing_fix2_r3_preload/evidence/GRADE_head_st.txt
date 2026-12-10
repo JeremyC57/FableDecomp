@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00bec470   LEAF_MISMATCH(?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC) PASS   PreloadBumpTexture
+00bec000   LEAF_MISMATCH(?PreloadDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIXP) PASS   PreloadDiffuseTexture
+00bec950   LEAF_MISMATCH(?GetOverlaidTextures@CEnginePrimitiveManagerMeshBase@@SI_NAB) PASS   GetOverlaidTextures
+
+WINS: 0
+EXIT 0

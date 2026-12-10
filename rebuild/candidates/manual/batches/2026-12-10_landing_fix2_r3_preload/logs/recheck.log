@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00bec000   RELOCATION_MATCH PASS   PreloadDiffuseTexture
+00bec470   RELOCATION_MATCH PASS   PreloadBumpTexture
+00bec950   RELOCATION_MATCH PASS   GetOverlaidTextures
+
+WINS: 3
+  00bec000 RELOCATION_MATCH CEnginePrimitiveManagerMeshBase::?PreloadDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z
+  00bec470 RELOCATION_MATCH CEnginePrimitiveManagerMeshBase::?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z
+  00bec950 RELOCATION_MATCH CEnginePrimitiveManagerMeshBase::?GetOverlaidTextures@CEnginePrimitiveManagerMeshBase@@KI_NABVCEngineTextureDecal@@AAV?$CArray@PBVCTexture@@@@KPBVCGraphicDataBank@@@Z

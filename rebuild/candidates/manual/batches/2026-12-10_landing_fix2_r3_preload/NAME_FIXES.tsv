@@ -1,0 +1,2 @@
+address	old	new	evidence
+00bee5d0	?Resize_CRetailVector_00bee5d0@CRetailVector_00bee5d0@@QAEXKABJ@Z	?resize@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXIABQBVCTexture@@@Z	made-up landed name; this run's 00bec950 object emits the STLport vector<const CTexture*>::resize(size_type, const value_type&) COMDAT, pk_all EQ to 0x00BEE5D0 (87 bytes, pick-any) and relocated there by the row. Ego_r.pdb / FableWin.pdb (Engine_Primitive_Manager_Mesh_Base.obj, 0x02EE5940) carry only the one-argument overload ?resize@...@@QAEXI@Z, which forwards to this one

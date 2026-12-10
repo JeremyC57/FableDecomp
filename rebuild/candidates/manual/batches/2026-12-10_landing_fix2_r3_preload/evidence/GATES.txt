@@ -1,0 +1,20 @@
+Base: wt_BEH69 = main c9feb40cdc; stack: none (independent of r2_composed: these rows call GetComposedTexture by its PDB symbol, which
+  main already binds to 0x00BEBED0; r2_composed only re-authors that row).
+grade HEAD ns: 00bec470 DIFFER(467v526) PASS, 00bec000 DIFFER(319v1124) PASS, 00bec950 DIFFER(517v578) PASS; HEAD st: LEAF_MISMATCH x3 (PASS)
+grade new ns (sandbox, rows/tests/HEADERS at repo paths): RELOCATION_MATCH PASS x3, EXIT 0, no WARN
+grade new st (STRICT_HEADERS + STRICT_LEAF): RELOCATION_MATCH PASS x3, EXIT 0, no WARN
+reloc pairs (reloc_identity.check, no HARD / WARN, all three rows):
+  GetComposedTexture (CI PDB symbol) -> 0x00BEBED0; GetAcceptablePreloadMipmap (CI PDB symbol) -> 0x00BEBBE0;
+  CResource::ListRemove -> 0x009FBFB0, ListInsert -> 0x009FBF90; CFrameData::BeginLoading -> 0x009FDE80; operator new -> 0x00BFEA1A;
+  CFrameData(const CGraphicInfoFrame*) -> 0x009FE380; CVectorMap<pair<long,long>,CEngineTextureDecal>::LowerBound -> 0x00BD8480 (00bec000);
+  vector<const CTexture*>::resize(size_type,const value_type&) -> 0x00BEE5D0 (00bec950)
+pk_all: 00bec470 26 NOADDR; 00bec000 2 EQ (LowerBound 0x00BD8480, GetTextureDecal 0x00BD8800 pick-any) + 35 NOADDR;
+  00bec950 1 EQ (resize 0x00BEE5D0) + 39 NOADDR; no NEQ
+headers: 4 changed, add-only (HEADER_DIFF lines removed: 0 in each; added: C3DMeshMaterial.h 5, CGraphicInfoFrame.h 9,
+  CEngineInternalPrimitiveMorphInfo.h 13, CEnginePrimitiveManagerMeshBase.h 6), each a default-off FABLE_RETAIL_* opt-in no landed file defines
+ppid (PPID.txt): 406 landed sources / tests that transitively include the 4 headers: 406 same, 0 DIFF (clang -E -P, include-root path in
+  __FILE__ strings normalised: un-normalised, 4 assert-bearing TUs differ only in that path); control: 00bec470 / 00bec000 DIFF (they
+  define the opt-ins), 00bec950 same (it uses none of the 4 new opt-ins)
+purity: HEAD genuine / new genuine (x3)
+tests: new for all three (compiled from the row itself; recorders for GetComposedTexture / GetAcceptablePreloadMipmap / BeginLoading;
+  /alternatename counting stand-ins for the unreached ctor / forced load / list calls and for vector<const CTexture*>::_M_fill_insert)

@@ -158,6 +158,12 @@ public:
 #ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_ISLOADING_PASS30
     bool IsLoading() const;
 #endif
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_CURRENTLOADEDMIPMAP
+    // Opt-in (agent FIX2, rows 0x00BEC000 / 0x00BEC470): FableWin.pdb ?GetCurrentLoadedMipmapLevel@CGraphicInfoFrame@@QBEJXZ (called by the
+    // debug PreloadBumpTexture 0x02EE4B62), inline in retail (0x00BEC5F4..0x00BEC66B: Data tested, CurrentMipmapLevel +0x38 sign-extended,
+    // else -1). The surface-composition branch above carries the same body.
+    long GetCurrentLoadedMipmapLevel() const;
+#endif
 #ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_BEGINLOADING
     // Opt-in (chunk 2048): Ego_r.pdb / FableWin.pdb ?BeginLoading@CGraphicInfoFrame@@QBEXKK@Z 0x009FE620 (const), and the inline
     // loaded test RenderSunFlare expands (`mov eax,[f+8] ; test ; mov edi,[eax+1Ch] ; test ; setne`): Data set and its frame initialised.
@@ -255,6 +261,9 @@ private:
     unsigned long TouchedFrame;
     const CGraphicInfoFrame* GraphicInfoFrame;
 };
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_CURRENTLOADEDMIPMAP
+inline long CGraphicInfoFrame::GetCurrentLoadedMipmapLevel() const { return !Data.IsNull() ? Data->CurrentMipmapLevel : -1; }
+#endif
 #ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_ISLOADING_PASS30
 // FableWin 0x02C93E80 tests Data.Get() before consulting CFrameData.
 inline bool CGraphicInfoFrame::IsLoading() const

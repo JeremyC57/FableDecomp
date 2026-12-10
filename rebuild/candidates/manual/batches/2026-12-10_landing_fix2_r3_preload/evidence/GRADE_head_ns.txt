@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00bec470   DIFFER(467v526)  PASS   PreloadBumpTexture
+00bec000   DIFFER(319v1124) PASS   PreloadDiffuseTexture
+00bec950   DIFFER(517v578)  PASS   GetOverlaidTextures
+
+WINS: 0
+EXIT 0

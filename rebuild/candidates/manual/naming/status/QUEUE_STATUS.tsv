@@ -4034,7 +4034,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4568	c722	01436e7c	?g_pEnginePrimitiveRenderer2D@@3PAVCEnginePrimitiveRenderer2D@@A	open	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A
 4569	c722	01436e8c	?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A	open	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
 4570	c722	01436ea0	?g_pEngineCamera@@3PAVCEngineCamera@@A	open	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A
-4571	c722	01436eac	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A	partial	?g_pResourceBank_01436eac@@3PAVCResourceBank@@A || ?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A
+4571	c722	01436eac	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A	partial	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A || ?g_pResourceBank_01436eac@@3PAVCResourceBank@@A || ?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A
 4572	c722	01436e80	?g_pEnginePrimitiveRenderer@@3PAVCEnginePrimitiveRenderer@@A	open	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A
 4573	c723	01436e98	?g_pResourceManager@@3PAVCEngineResourceManager@@A	open	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A || ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A
 4574	c722	01436e9c	?g_pEngineLightingManager@@3PAVCEngineLightingManager@@A	open	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A
@@ -9801,12 +9801,12 @@ line	tag	address	correct_symbol	status	other_spellings
 12160	land1120nf183	00416268	?BeginInputSaving@CMainGameComponent@@IAEXABVCWideString@@@Z	open	?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z
 12161	land1120nf183	013b8384	?GPRenderManager@@3PAVCRenderManager@@A	partial	?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A || ?g_pRenderManager2D@@3PAVCRenderManager2D@@A
 12162	land1120nf183	01436e44	?GPWeatherRenderer@NEngineInternal@@3PAVCEngineWeatherRenderer@@A	open	?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A || ?g_pShaderBankStateBlock@@3PAUCShaderBankStateBlock@@A
-12163	land1120nf183	01436eac	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	open	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A || ?g_pResourceBank_01436eac@@3PAVCResourceBank@@A || ?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A
+12163	land1120nf183	01436eac	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	partial	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A || ?g_pResourceBank_01436eac@@3PAVCResourceBank@@A || ?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A
 12164	land1120nf183	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 12165	land1120nf183	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 12166	land1120nf183	013b8384	?GPRenderManager@@3PAVCRenderManager@@A	partial	?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A || ?g_pRenderManager2D@@3PAVCRenderManager2D@@A
 12167	land1120nf183	01436e44	?GPWeatherRenderer@NEngineInternal@@3PAVCEngineWeatherRenderer@@A	open	?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A || ?g_pShaderBankStateBlock@@3PAUCShaderBankStateBlock@@A
-12168	land1120nf183	01436eac	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	open	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A || ?g_pResourceBank_01436eac@@3PAVCResourceBank@@A || ?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A
+12168	land1120nf183	01436eac	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	partial	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A || ?g_pResourceBank_01436eac@@3PAVCResourceBank@@A || ?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A
 12175	land1120nf184	0042918c	?ReleaseData@?$CCountedPointer@VCMeshDataBank@@@@QAEXXZ	closed	
 12176	land1120nf184	00429bf9	??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ	closed	
 12177	land1120nf184	0065d5a0	?ReleaseData@?$CCountedPointer@VCVillageTaskHorn@@@@QAEXXZ	open	??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ

@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00bee5d0	?resize@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXIABQBVCTexture@@@Z	STLport 4.x template spelling (vector::resize(size_type, const _Tp&)) for vector<const CTexture*>, emitted by VC7.1 from the shared stlport/fable_containers.h; pk_all EQ to retail; the PDBs name only the one-argument overload	library (SDK) name: replaces the made-up ?Resize_CRetailVector_00bee5d0@CRetailVector_00bee5d0@@QAEXKABJ@Z (NAME_FIXES)

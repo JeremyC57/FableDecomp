@@ -1,89 +1,46 @@
-#include "fable_compiler.h"
-#include <new>
-#include "candidates/preload_bump_texture_compiled.h"
+// CEnginePrimitiveManagerMeshBase::GetOverlaidTextures(const CEngineTextureDecal& decal, CArray<const CTexture*>& textures,
+// unsigned long mipmap, const CGraphicDataBank* graphic_bank) -- size `textures` to the decal's overlaid blends and fetch each blend's bank
+// frame texture at the mipmap into its slot (starting loads as needed); true only when every present frame returned its texture
+// Leaf: ?GetOverlaidTextures@CEnginePrimitiveManagerMeshBase@@KI_NABVCEngineTextureDecal@@AAV?$CArray@PBVCTexture@@@@KPBVCGraphicDataBank@@@Z
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BEC950, 578 bytes, protected static __fastcall (decal ecx, textures edx; `ret 8`).
+// Identity: Ego_r.pdb 0x00AA4880 / FableWin.pdb 0x02EE4C40 (same spelling; declared by the header's _ANIMATEDMESH opt-in). Statement order:
+//   FableWin debug 0x02EE4C40 (size, resize, the bool set true, the loop of PeekGraphicInfoFrame / GetTexture into textures[i]).
+// Callees: vector<const CTexture*>::resize(size_type, const value_type&) 0x00BEE5D0 (out of line; the one-argument resize expanded),
+//   inline PeekGraphicInfoFrame and GetTexture (ListRemove 0x009FBFB0 / ListInsert 0x009FBF90, BeginLoading 0x009FDE80, operator new
+//   0x00BFEA1A + CFrameData ctor 0x009FE380).
+// Inferred: local names descriptive (num_blends, all_loaded).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETTEXTURE_INLINE
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_TOUCHFRAME
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
+#define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHIC
+#define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHICINFOFRAME
+#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CGRAPHICFRAME
+#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_ANIMATEDMESH
+#include "engine/CEnginePrimitiveManagerMeshBase.h"
+#include "engine/CEngineTextureDecal.h"
+#include "engine/CGraphicInfo.h"
 
-static FABLE_FORCEINLINE void RefreshOverlayResourceList(CResource* resource)
+bool FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetOverlaidTextures(const CEngineTextureDecal& decal, CArray<const CTexture*>& textures,
+    unsigned long mipmap, const CGraphicDataBank* graphic_bank)
 {
-    if (resource != 0 && resource->ResourceList != 0 &&
-        resource->ListGeneration != resource->ResourceList->Generation)
+    long num_blends = decal.OverlaidBlends.size();
+    textures.resize(num_blends);
+    bool all_loaded = true;
+    for (long i = 0; i < num_blends; ++i)
     {
-        resource->ListRemove();
-        resource->ListInsert(
-            resource->ResourceList->Head,
-            reinterpret_cast<unsigned char*>(resource->ResourceList) + 4);
-        resource->ListGeneration = resource->ResourceList->Generation;
+        const CGraphicInfoFrame* frame = graphic_bank->PeekGraphicInfoFrame(decal.OverlaidBlends[i].TextureIndex, 0);
+        if (frame && !frame->GetTexture(&textures[i], mipmap, 0))
+            all_loaded = false;
     }
-}
-
-bool __fastcall CEnginePrimitiveManagerMeshBase::GetOverlaidTextures(
-    const CEngineTextureDecal& textureDecal,
-    CArray<const CTexture*>& overlaidTextures,
-    unsigned long appearanceId,
-    const CGraphicDataBank* graphicDataBank)
-{
-    unsigned long textureCount = textureDecal.EntriesEnd - textureDecal.EntriesBegin;
-    const CTexture* initialTexture = 0;
-    overlaidTextures.resize(textureCount, initialTexture);
-
-    bool allTexturesAvailable = true;
-    for (unsigned long index = 0; index < textureCount; ++index)
-    {
-        fable_u32 textureId = textureDecal.EntriesBegin[index].TextureId;
-        unsigned long bankEntryCount = graphicDataBank->EntriesEnd - graphicDataBank->EntriesBegin;
-        if (textureId >= bankEntryCount)
-            continue;
-
-        const CGraphicDataBankEntry* entry = graphicDataBank->EntriesBegin + textureId;
-        if (entry == 0 || entry->InfoFrame == 0)
-            continue;
-
-        CGraphicInfoFrame* infoFrame = entry->InfoFrame;
-        CFrameData* frameData = infoFrame->FrameData;
-        const CTexture** output = &overlaidTextures[index];
-
-        if (frameData == 0)
-        {
-            frameData = new CFrameData(infoFrame);
-            if (infoFrame->FrameData != 0)
-            {
-                --infoFrame->FrameData->RefCount;
-                if (infoFrame->FrameData->RefCount == 0)
-                    infoFrame->FrameData->Release();
-                infoFrame->FrameData = 0;
-            }
-            infoFrame->FrameData = frameData;
-        }
-        else if (frameData->TextureHolder != 0)
-        {
-            long resourcePriority = infoFrame->Descriptor->LoadingContext->ResourcePriority;
-            if (frameData->ResourcePriority != resourcePriority ||
-                appearanceId <= static_cast<unsigned long>(frameData->RequestedMipmap))
-            {
-                frameData->ResourcePriority = resourcePriority;
-                RefreshOverlayResourceList(frameData->TextureResource);
-
-                if (appearanceId <= static_cast<unsigned long>(frameData->CurrentPreloadMipmap))
-                    RefreshOverlayResourceList(frameData);
-
-                if (appearanceId < static_cast<unsigned long>(frameData->RequestedMipmap))
-                    frameData->RequestedMipmap = static_cast<signed char>(appearanceId);
-            }
-
-            if (appearanceId < static_cast<unsigned long>(frameData->CurrentPreloadMipmap))
-            {
-                frameData->BeginLoading(appearanceId, 0);
-                *output = infoFrame->FrameData->TextureHolder->Texture;
-            }
-            else
-            {
-                *output = frameData->TextureHolder->Texture;
-            }
-            continue;
-        }
-
-        frameData->BeginLoading(appearanceId, 0);
-        allTexturesAvailable = false;
-    }
-
-    return allTexturesAvailable;
+    return all_loaded;
 }

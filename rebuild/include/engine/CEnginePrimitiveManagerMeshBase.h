@@ -78,6 +78,12 @@ protected:
 #endif
 private:
     static const CTexture* FABLE_FASTCALL GetComposedTexture(long&,CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >&,unsigned long,bool,const CGraphicDataBank*);
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_ACCEPTABLEPRELOADMIPMAP
+    // Opt-in (agent FIX2, rows 0x00BEC000 / 0x00BEC470 PreloadDiffuseTexture / PreloadBumpTexture): Ego_r.pdb 0x00AA3DE0 / FableWin.pdb
+    // 0x02EE4810 ?GetAcceptablePreloadMipmap@CEnginePrimitiveManagerMeshBase@@CIKKPBVCGraphicInfoFrame@@@Z (private static __fastcall), out of
+    // line at 0x00BEBBE0 (calls 0x00BEC519 / 0x00BEC107 / 0x00BEC2F9). Declaration only.
+    static unsigned long FABLE_FASTCALL GetAcceptablePreloadMipmap(unsigned long mipmap, const class CGraphicInfoFrame* frame);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(27, sizeof(CEnginePrimitiveManagerMeshBase)==0x20);
 

@@ -1,0 +1,6 @@
+# leaf ?PreloadDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 438 bytes v retail 1124; no single object block of the retail length)
+NOADDR	NOADDR	-	-	static	88	-	n	n	?RefreshDiffuseResourceList@@YAXPAVCResource@@@Z
+NOADDR	NOADDR	-	-	static	81	-	n	n	?GetDiffuseInfoFrame@@YAPAVCGraphicInfoFrame@@PBVCGraphicDataBank@@K@Z
+NOADDR	NOADDR	-	-	static	623	-	y	y	?TryPreloadDiffuseFrame@@YA_NPAVCGraphicInfoFrame@@K@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L888
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$?TryPreloadDiffuseFrame@@YA_NPAVCGraphicInfoFrame@@K@Z

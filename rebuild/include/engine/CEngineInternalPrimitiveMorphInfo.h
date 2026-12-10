@@ -69,6 +69,19 @@ public:
 #else
     unsigned char _opaque_0x20[0x18];                                    // +0x20 HiddenMaterialNames (set), HiddenMaterials (CArray)
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_GETTEXTUREDECAL
+    // Opt-in (agent FIX2, row 0x00BEC000 PreloadDiffuseTexture): FableWin.pdb 0x02E80B10
+    // ?GetTextureDecal@CEngineInternalPrimitiveMorphInfo@@QAEPAVCEngineTextureDecal@@JJ@Z, expanded in retail at 0x00BEC02A..0x00BEC06C (the
+    // (original texture, decal id) key pair in the frame, the out-of-line LowerBound 0x00BD8480, the pair compare, &it->second or 0); the
+    // out-of-line copy is 0x00BD8800. The including row includes engine/CEngineTextureDecal.h and fable_compiler.h first.
+    // Inline-budget: FABLE_FORCEINLINE; a plain inline is called out of line in PreloadDiffuseTexture (DIFFER 1075v1124).
+    FABLE_FORCEINLINE CEngineTextureDecal* GetTextureDecal(long original_texture, long decal_id)
+    {
+        CVectorMap<std::pair<long,long>,CEngineTextureDecal,CKeyPairCompareLess<std::pair<long,long>,CEngineTextureDecal> >::iterator it =
+            TextureDecals.Find(std::pair<long,long>(original_texture, decal_id));
+        return it != TextureDecals.end() ? &it->second : 0;
+    }
+#endif
 };
 #endif
 #endif

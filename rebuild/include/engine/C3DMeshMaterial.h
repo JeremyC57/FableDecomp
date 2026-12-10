@@ -49,6 +49,11 @@ public:
     bool IsBooleanAlpha() const{return BooleanAlpha;}
     unsigned long GetMapFlags() const{return MapFlags;}
 #endif
+#ifdef FABLE_RETAIL_C3DMESHMATERIAL_DECALID
+    // Opt-in (agent FIX2, row 0x00BEC000): FableWin.pdb 0x02E8E830 ?GetDecalID@C3DMeshMaterial@@QBEJXZ (no Ego_r.pdb or retail out-of-line
+    // copy; DecalID +0x0C read in place at 0x00BEC02A).
+    long GetDecalID() const{return DecalID;}
+#endif
     unsigned char UnmodelledBase[4];long MaterialIndex;CCharString Name;long DecalID;
     unsigned long DiffuseMapBankIndex,BumpMapBankIndex,ReflectionMapBankIndex,IlluminationMapBankIndex,MapFlags,SelfIllumination;
     bool TwoSided,Transparent,BooleanAlpha,DegenerateTriangles;

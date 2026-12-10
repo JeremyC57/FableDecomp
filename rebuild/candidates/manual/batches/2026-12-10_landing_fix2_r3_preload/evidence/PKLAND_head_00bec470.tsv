@@ -1,0 +1,4 @@
+# leaf ?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 776 bytes v retail 526; no single object block of the retail length)
+NOADDR	NOADDR	-	-	static	88	-	n	n	?RefreshResourceList@@YAXPAVCResource@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L867
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z

@@ -22191,10 +22191,10 @@ address	symbol	status	leaf_given
 00bebc30	??0CEnginePrimitiveManagerMeshBase@@QAE@PAX@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerMeshBase@
 00bebe90	?Assign@CKeyedBuffer_00bebe90@@QAEXABUCRetailTree_erase004aba70@@@Z	RELOCATION_MATCH	Assign
 00bebed0	?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z
-00bec000	?PreloadDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z	DIFFER(319v1124)	PreloadDiffuseTexture
-00bec470	?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z	DIFFER(467v526)	PreloadBumpTexture
+00bec000	?PreloadDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?PreloadDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z
+00bec470	?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z
 00bec8b0	?CollectStats@CEngineInternalPrimitiveMeshBase@@QAEXAAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z	RELOCATION_MATCH	CollectStats
-00bec950	?GetOverlaidTextures@CEnginePrimitiveManagerMeshBase@@SI_NABVCEngineTextureDecal@@AAV?$CArray@PBVCTexture@@@@KPBVCGraphicDataBank@@@Z	DIFFER(517v578)	GetOverlaidTextures
+00bec950	?GetOverlaidTextures@CEnginePrimitiveManagerMeshBase@@KI_NABVCEngineTextureDecal@@AAV?$CArray@PBVCTexture@@@@KPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?GetOverlaidTextures@CEnginePrimitiveManagerMeshBase@@KI_NABVCEngineTextureDecal@@AAV?$CArray@PBVCTexture@@@@KPBVCGraphicDataBank@@@Z
 00becba0	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABUCDescVector@@@Z	RELOCATION_MATCH	InitialiseCompositeSurfaces
 00bed2a0	?LowerBound@?$CVectorMap@JUCSkeletalMorph@@V?$CKeyPairCompareLess@JUCSkeletalMorph@@@@@@QBEPAU?$pair@JUCSkeletalMorph@@@@ABJ@Z	MATCH	LowerBound
 00bed640	??4?$pair@JVCCompositeSurfaceInfo@@@std@@QAEAAU01@ABU01@@Z	RELOCATION_MATCH	??4?$pair@

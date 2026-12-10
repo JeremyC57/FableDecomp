@@ -1,0 +1,27 @@
+# leaf ?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBumpMapBankIndex@C3DMeshMaterial@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?TouchResource@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceBank@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTexture@CGraphicFrameData@@QBEPAVCTexture@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetTexture@CGraphicFrame@@QBEPAVCTexture@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsInitialised@CGraphicFrame@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?PeekInfoFrame@CGraphicInfo@@QBEPBVCGraphicInfoFrame@@K@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBank@CGraphicInfo@@QBEPAVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetBank@CGraphicInfoFrame@@ABEPAVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?GetCurrentLoadedMipmapLevel@CGraphicInfoFrame@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?TouchTexture@CManagedTexture@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	189	-	n	n	?TouchFrame@CGraphicInfoFrame@@QBEXK@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?PeekGraphicInfoFrame@CGraphicDataBank@@QBEPBVCGraphicInfoFrame@@KK@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Reset@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXPAVCFrameData@CGraphicInfoFrame@@@Z
+NOADDR	NOADDR	-	-	pickany	417	-	n	n	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z
