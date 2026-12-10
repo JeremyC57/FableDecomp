@@ -1,0 +1,10 @@
+r2_tree_staticlod gates (agent FIX3)
+grade new ns: 00bf8810 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_ns.txt)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bf8810 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_st.txt)
+grade new ns + st again in a sandbox whose rebuild/oracles/reloc_bindings.tsv has TABLE_CHANGES.tsv applied (3 adds): RELOCATION_MATCH / RELOCATION_MATCH, EXIT 0, no RELOC_CONFLICT
+grade head ns: 00bf8810 DIFFER(794v912) PASS; head st: LEAF_MISMATCH PASS (GRADE_head_*.txt)
+witness pairs (PAIRS_new_00bf8810.txt, reloc_identity on the new object, 17 relocations): GFGetFastSubFrameTimer -> 0x009E1C70, StartTreeLoadTask (AAE) -> 0x00BF6530 x2, StartPatchLoadTask (AAE) -> 0x00BF65B0 x4, GetDesiredLODBand -> 0x00BF7DF0, ProcessLoadTask (AAE) -> 0x00BF84C0 x6, UpdateStaticLOD (self, recursion) -> 0x00BF8810 x2, NEngineInternal::GPCamera -> 0x01436EA0
+pk_all 00bf8810 new: 2 EQ (GetPatch 0x00BF6130, GetSplitBranch 0x00BF6160), 12 NOADDR (inline header COMDATs: C3DVector ctors / Dot, C3DBoundingBox Peek*, C3DBoundingSphere::Set, GetLodBandInfo, CPlane GetNormal / GetDistance, CEngineCamera ClipWorldSpaceBoundingBox / PeekCameraPos); no NEQ. HEAD: reloc_identity RELOC_UNCHECKED (leaf 1123 v 912 bytes)
+purity: 00bf8810 genuine -> genuine (crawl/purity.py)
+ppid (PPID.txt): the 126 landed sources / tests that include engine/CEngineCamera.h or engine/CLandscapeBackgroundTreeNode.h preprocess identically with the HEADERS copies (blank lines dropped: clang -E -P keeps one stray blank line where a skipped #ifdef block sat, 35 files differed only by that before the drop); control: rows/00bf8810.cpp DIFF (uses both opt-ins); no landed file defines either new macro
+test: tests/00bf8810_test.cpp PASS under tl.sh (/Od, linked, run) and in vland (pass pattern BACKGROUND_TREE_STATIC_LOD_TEST PASS), 16 cases

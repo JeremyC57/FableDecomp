@@ -42161,3 +42161,6 @@ _IID_IDirectSound	012ac644	00c56f70
 ?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	01436eac	00bebed0
 ?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z	00be7d70	00be8920
 ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z	00be8920	00bf8030
+?ProcessLoadTask@CLandscapeBackgroundTreeNode@@AAE?AW4LS_LOADING_STATUS@@JN_NPAVCEngineStaticMapFileBlockManager@@@Z	00bf84c0	00bf8810
+?StartTreeLoadTask@CLandscapeBackgroundTreeNode@@AAE_NPAVCEngineStaticMapFileBlockManager@@_N@Z	00bf6530	00bf8810
+?StartPatchLoadTask@CLandscapeBackgroundTreeNode@@AAE_NJPAVCEngineStaticMapFileBlockManager@@_N@Z	00bf65b0	00bf8810

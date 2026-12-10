@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bf8810	ACCEPT	?UpdateStaticLOD@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@@Z	?UpdateStaticLOD@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@@Z	HEAD DIFFER(794v912) non-strict / LEAF_MISMATCH strict, test PASS -> RELOCATION_MATCH non-strict and strict, test PASS (shared headers: tree-node STATICLOD opt-in, CEngineCamera::ClipWorldSpaceBoundingBox FABLE_FORCEINLINE opt-in, C3DVector Dot ORDERED_ZYX)

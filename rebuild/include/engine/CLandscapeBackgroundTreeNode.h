@@ -81,6 +81,21 @@ private:
 public:
 #endif
 #endif
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_STATICLOD
+    // Opt-in (FIX3, row 0x00BF8810 UpdateStaticLOD; needs the UPDATEBACKGROUNDLOD opt-in for UpdateStaticLOD itself): Ego_r.pdb /
+    // FableWin.pdb ?GetDesiredLODBand@CLandscapeBackgroundTreeNode@@QAEJXZ (retail 0x00BF7DF0) and the private load-task members
+    // ?ProcessLoadTask@CLandscapeBackgroundTreeNode@@AAE?AW4LS_LOADING_STATUS@@JN_NPAVCEngineStaticMapFileBlockManager@@@Z (0x00BF84C0),
+    // ?StartTreeLoadTask@CLandscapeBackgroundTreeNode@@AAE_NPAVCEngineStaticMapFileBlockManager@@_N@Z (0x00BF6530) and
+    // ?StartPatchLoadTask@CLandscapeBackgroundTreeNode@@AAE_NJPAVCEngineStaticMapFileBlockManager@@_N@Z (0x00BF65B0). Declarations only;
+    // parameter names descriptive (FableWin callers' locals). LS_LOADING_STATUS is defined by the includer.
+    long GetDesiredLODBand();                                                                                  // 0x00BF7DF0
+private:
+    LS_LOADING_STATUS ProcessLoadTask(long desired_band, double update_timeout, bool is_preloading,
+                                      CEngineStaticMapFileBlockManager* file_block_manager);                   // 0x00BF84C0
+    bool StartTreeLoadTask(CEngineStaticMapFileBlockManager* file_block_manager, bool is_preloading);          // 0x00BF6530
+    bool StartPatchLoadTask(long band, CEngineStaticMapFileBlockManager* file_block_manager, bool is_preloading);   // 0x00BF65B0
+public:
+#endif
 private:
     void CalculateCameraUpdateThreshold(long current_lod);
     CLODLoadInfo& GetLodBandInfo(long band) { return LODLoadInfo[band]; }

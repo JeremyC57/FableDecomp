@@ -1,0 +1,3 @@
+address	from	to	why
+00bf6530	agree_unverified	split_fixable	the new AAE binding (PDB) beside the landed QAE one (witness 00bf8030) until r4_loadtask_respell deletes it
+00bf65b0	agree_unverified	split_fixable	as 00bf6530

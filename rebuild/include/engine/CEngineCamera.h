@@ -6,6 +6,9 @@
 #include "engine/CMatrix4x4.h"
 #include "engine/CPlane.h"
 #include "engine/CArray.h"
+#ifdef FABLE_RETAIL_CENGINECAMERA_CLIPWORLDSPACEBOUNDINGBOX_BOX
+#include "engine/C3DBoundingBox.h"
+#endif
 class CCamera;
 class CEngineCamera:public CEngineComponent {
 public:
@@ -53,6 +56,26 @@ public:
  bool ClipSphere(const C3DVector&,float)const;
 #endif
  virtual unsigned long PeekSceneFilterFlags()const;
+#ifdef FABLE_RETAIL_CENGINECAMERA_CLIPWORLDSPACEBOUNDINGBOX_BOX
+ // Opt-in (FIX3, row 0x00BF8810 CLandscapeBackgroundTreeNode::UpdateStaticLOD): FableWin.pdb ?ClipWorldSpaceBoundingBox@CEngineCamera@@QBE_NABVC3DBoundingBox@@@Z
+ // (debug copy 0x02CCA370; no Ego_r.pdb or Fable.exe copy: inline in retail, 0x00BF8A96..0x00BF8B2E). Body from the debug copy: per
+ // frustum side plane the box corner nearest the inside (Min where the normal component is > 0, else Max), false as soon as that
+ // corner's dot with the normal exceeds the plane distance. Needs C3DBoundingBox (PeekMinCoord / PeekMaxCoord) and the CPlane
+ // accessors (FABLE_RETAIL_CPLANE_ACCESSORS) complete. FABLE_FORCEINLINE as ClipSphere above (owner's 2026-11-01 helper rule: no
+ // out-of-line copy anywhere in retail; with plain inline VC7.1 keeps a call in 0x00BF8810: DIFFER(677v912), /d2inlT91..150 no change).
+ FABLE_FORCEINLINE bool ClipWorldSpaceBoundingBox(const C3DBoundingBox& box)const{
+  const C3DVector& min=box.PeekMinCoord();
+  const C3DVector& max=box.PeekMaxCoord();
+  for(long i=0;i<4;i++){
+   C3DVector p;
+   C3DVector normal=FrustrumPlanes[i].GetNormal();
+   p.X=normal.X>0.0f?min.X:max.X;
+   p.Y=normal.Y>0.0f?min.Y:max.Y;
+   p.Z=normal.Z>0.0f?min.Z:max.Z;
+   if(p.Dot(normal)>FrustrumPlanes[i].GetDistance())return false;
+  }
+  return true;}
+#endif
  const C3DVector& PeekCameraPos()const{return CameraDesc.WorldPosition;}
 #ifdef FABLE_RETAIL_RADIAL_WORLD_TRACK_PASS29
  float PeekNearZ()const{return CameraDesc.NearZPlane;}
