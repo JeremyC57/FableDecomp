@@ -2412,3 +2412,4 @@ date	account	item	kind	status	note
 2026-12-10	A	FIX1b run r1 (0x009E15E0 re-authored as std::vector<CQuickDrawTriInfo>::erase)	author	done	landing batches/2026-12-10_landing_fix1_r1_qd_erase
 2026-12-10	A	FIX1 re-author (agent in wt_BEH69: the 26 landed rows that do not byte-match + 0x009E15E0 + two TCC_FAIL tests; brief pending/2026-12-10_fix_nonmatching/BRIEF_FIX1.md)	author	done	FIX1 finished 2026-12-10 (runs landed run by run; the rest continues as FIX2)
 2026-12-10	A	FIX2 re-author (agent in wt_BEH69: the FIX rows FIX1 left, listed in pending/2026-12-10_fix_nonmatching/BRIEF_FIX2.md)	author	claimed	agent work, landed run by run
+2026-12-10	A	FIX1c run t2 (nine more landed tests include their row by the lane path)	author	done	landing batches/2026-12-10_landing_fix1_t2_tccfail
