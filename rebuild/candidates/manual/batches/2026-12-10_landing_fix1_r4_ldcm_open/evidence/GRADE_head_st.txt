@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bdf010   LEAF_MISMATCH(?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMap) PASS   OpenStaticMap
+
+WINS: 0
+EXIT 0

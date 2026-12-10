@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z	00bde290	00bdf010	the PDB spelling (Ego_r 0x00A8FDF0, FableWin 0x02E38960) of the call at +0x9B; the row at 0x00BDE290 carries a CMemoryDataInputStream spelling (see NAME_FIXES)

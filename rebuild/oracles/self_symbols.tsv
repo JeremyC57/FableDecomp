@@ -22107,7 +22107,7 @@ address	symbol	status	leaf_given
 00bdebf0	?Update@CQuadTreeElement@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABUCObjectTypeCollectionPalette@@N@Z	RELOCATION_MATCH	?Update@CQuadTreeElement
 00bdedd0	?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	Load
 00bdefc0	??0CLocalDetailCacheMap@@QAE@PAVCEngineMap@@@Z	RELOCATION_MATCH	??0CLocalDetailCacheMap
-00bdf010	?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	DIFFER(150v186)	OpenStaticMap
+00bdf010	?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	RELOCATION_MATCH	?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z
 00bdf0d0	?Reset@CBlockCacheOwner_00bdf0d0@@QAEXXZ	RELOCATION_MATCH	Reset
 00bdf600	??$__copy_backward@PAVC3DBoundingSphere@@PAV1@H@std@@YIPAVC3DBoundingSphere@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@PAVC3DBoundingSphere@@PAV1@H@std@@
 00bdf6d0	?RenderUpdate@CLocalDetailPrimitiveBase@@QAEXHHHHH@Z	MATCH	RenderUpdate

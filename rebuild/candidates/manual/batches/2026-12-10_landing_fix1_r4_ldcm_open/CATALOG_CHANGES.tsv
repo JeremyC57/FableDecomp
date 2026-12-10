@@ -1,0 +1,2 @@
+address	CompilerFlags	Compiler	Module	note
+00bdf010	/O2 /Oy /W3 /GS			retail has the /GS cookie (0x0139C8A8 load at +3, @__security_check_cookie@4 0x00BFE9F9 at the tail); the catalog entry had no CompilerFlags

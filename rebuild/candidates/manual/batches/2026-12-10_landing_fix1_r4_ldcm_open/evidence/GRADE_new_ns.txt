@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00bdf010   RELOCATION_MATCH PASS   OpenStaticMap
+
+WINS: 1
+  00bdf010 RELOCATION_MATCH CLocalDetailCacheMap::?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z
+EXIT 0

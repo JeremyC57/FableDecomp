@@ -1,0 +1,2 @@
+address	field	landed	proposed	evidence
+00bde290	self symbol + reloc binding	?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCMemoryDataInputStream@@@Z (self_symbols.tsv); ?LoadHeader@CQuadTreeElement@@QAEXAAVCMemoryDataInputStream@@@Z (reloc_bindings.tsv, binder 00bde390)	?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z	Ego_r.pdb 0x00A8FDF0 and FableWin.pdb 0x02E38960 both spell the parameter CDataInputStream&; the 0x00BDE290 row leaf is the local name LoadHeader

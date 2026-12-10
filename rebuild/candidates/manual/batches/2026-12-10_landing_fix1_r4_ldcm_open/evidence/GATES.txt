@@ -1,0 +1,11 @@
+Base: wt_BEH69 = main c9feb40cdc; no stack. (Regraded after the no-ctor revision.)
+grade HEAD ns: DIFFER(150v186) PASS; HEAD st: LEAF_MISMATCH PASS
+grade new ns (sandbox, rows/tests/HEADERS at repo paths): RELOCATION_MATCH PASS, WINS 1, EXIT 0, no WARN
+grade new st (STRICT_HEADERS + STRICT_LEAF): RELOCATION_MATCH PASS, WINS 1, EXIT 0, no WARN
+reloc pairs (first version; the revision only moves the zero stores): ___security_cookie -> 0x0139C8A8; ReadWithSrcChunkOverflow -> 0x00993CA0;
+  ?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z -> 0x00BDE290 (TABLE_CHANGES add);
+  ?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z -> 0x00BDEDD0 (self symbol); @__security_check_cookie@4 -> 0x00BFE9F9
+pk_all (PKLAND_new_00bdf010.tsv): 1 NOADDR inline COMDAT (Read; n / n); no NEQ
+ppid (PPID.txt): 15 includers same; control rows/00bdf010.cpp DIFF; 0 landed files define the macro
+header diff v main: 0 lines removed
+purity: HEAD genuine / new genuine

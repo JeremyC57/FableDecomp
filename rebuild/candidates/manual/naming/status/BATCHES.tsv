@@ -185,8 +185,8 @@ T1	standin_alias	ReadVar	1	1		00516180
 T1	standin_alias	list	1	1		004db5bb
 T1	signature	CPersistTraits	8	9	engine/CPersistTraits.h	0040f8a0 00464030 0046aaf0 00475b93 005c0a98 005c19a3 006dc6a0 009e7f90
 T1	signature	vector	8	8		0046aca8 004e9f20 006c9d50 006d4a20 006dd4a0 00721240 007b5210 00916ce0
-T1	signature	(none)	5	5		00497890 005578a0 00778610 00cbed00 00cbed82
 T1	signature	CEnvironmentSpellEffectInterface	5	2	engine/CEnvironmentSpellEffectInterface.h	00884e90 00884f60 00884fe0 008854a0 00885680
+T1	signature	(none)	4	4		005578a0 00778610 00cbed00 00cbed82
 T1	signature	CAIStateGroupBase	4	7	engine/CAIStateGroupBase.h	008fcec0 0097da40 00980770 00980bd0
 T1	signature	CChangingStateComponent	4	4		0052cab0 01245db4 01245dbc 01245de4
 T1	signature	CWorldMap	4	3	engine/CWorldMap.h	00500eb0 00501990 00501d30 01244ab4

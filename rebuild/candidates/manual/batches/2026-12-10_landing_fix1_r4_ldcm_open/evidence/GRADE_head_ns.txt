@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bdf010   DIFFER(150v186)  PASS   OpenStaticMap
+
+WINS: 0
+EXIT 0

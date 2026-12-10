@@ -333,6 +333,7 @@ $catalog = @(
         Module = 'CLocalDetailCacheMap'
         Source = '00/bd/CLocalDetailCacheMap_OpenStaticMap_00bdf010.cpp'
         TestSource = '00/bd/CLocalDetailCacheMap_OpenStaticMap_00bdf010_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = 'LOCAL_DETAIL_OPEN_STATIC_MAP_TEST PASS'
     },
     [pscustomobject]@{

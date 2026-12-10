@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bdf010	ACCEPT	?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	DIFFER(150v186) -> RELOCATION_MATCH PASS ns + st; engine/CLocalDetailCacheMap.h opt-in FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS (PDB CFileHeader POD, typed QuadTree / CollectionTypePalette); /GS; new test
