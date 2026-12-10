@@ -2436,3 +2436,4 @@ date	account	item	kind	status	note
 2026-12-10	A	FIX6BB run r1b_layer_loadforeground (0x00BFE050 re-gated version (VERTEX_NULL, inline-budget notes))	author	done	landing batches/2026-12-10_landing_fix6b_r1b_layer_loadforeground
 2026-12-10	A	FIX6C run r2_buildthemes (0x00B687D0 CEngineLandscapeRenderer::BuildThemes re-authored, span 1476 -> 1483)	author	done	landing batches/2026-12-10_landing_fix6_r2_buildthemes
 2026-12-10	A	FIX3..FIX8 + FAB1 re-author (one agent at a time in wt_BEH69: the FIX rows FIX2 left; briefs pending/2026-12-10_fix_nonmatching/BRIEF_FIX3..8.md, BRIEF_FAB1.md)	author	claimed	agent work, landed run by run; FIX8 on 0x00BE7D70 and 0x00BF4570
+2026-12-10	A	FIX8A run r1_lbp_load (0x00BE7D70 CLandscapeBackgroundPatch::Load full rewrite)	author	done	landing batches/2026-12-10_landing_fix8_r1_lbp_load
