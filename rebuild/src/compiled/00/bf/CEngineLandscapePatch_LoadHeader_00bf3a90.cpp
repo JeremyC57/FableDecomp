@@ -1,88 +1,70 @@
-#include "candidates/landscape_patch_compiled.h"
+// Row 0x00BF3A90 CEngineLandscapePatch::LoadHeader (retail leaf ?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z,
+// Ego_r.pdb and FableWin.pdb; FableWin 0x02DFB9F0, locals this, stream, header).
+// Leaf: ?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z
+// CEngineLandscapePatch has no shared header outside _quarantine/, so under ruling RN-FIX1-1 option (a) it is modelled here with
+// the Ego_r layout (ghidra_out/struct_layouts_egor.tsv, sizeof 72). CEngineLandscapePatch::CFileHeader is Ego_r type 0x5CD92
+// (FilePos 0, DataSize 4, BoundingBox 8, ForegroundNeeded 0x20, sizeof 36; both constructors compiler-generated, the default one because C3DBoundingBox has a constructor). The header is read
+// with the inline CDataInputStream::Read (one 36-byte chunk copy, else ReadWithSrcChunkOverflow 0x00993CA0).
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DBOUNDINGBOX
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#include "engine/CMovableResource.h"
+#include "engine/C3DBoundingBox.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CCountedPointer.h"
+
+class CEngineLandscapeMap;
+class CLandscapeLayerMesh;
+class CWaterPatchMesh;
+class CBankFileAsyncData;
+class CEngineLandscapePatch : public CMovableResource {
+public:
+    struct CFileHeader {
+        long FilePos;
+        long DataSize;
+        C3DBoundingBox BoundingBox;
+        bool ForegroundNeeded;
+    };
+    void LoadHeader(CMemoryDataInputStream& stream);                    // 0x00BF3A90
+    CEngineLandscapeMap* Map;
+    CLandscapeLayerMesh* LayerMeshList;
+    unsigned short* FastAccessTextureIDs;
+    unsigned short FastAccessTextureIDCount;
+    CWaterPatchMesh* WaterPatch;
+    long FilePos;
+    long FileDataSize;
+    C3DBoundingBox BoundingBox;
+    unsigned short MapX;
+    unsigned short MapY;
+    bool TexturesLoaded : 1;
+    bool HasForegroundVB : 1;
+    bool ForegroundCanDraw : 1;
+    bool InForegroundRange : 1;
+    bool ForegroundNeeded : 1;
+    CCountedPointer<CBankFileAsyncData> LoadingPatch;
+};
+FABLE_STATIC_ASSERT(sizeof(CEngineLandscapePatch::CFileHeader) == 36);
+FABLE_STATIC_ASSERT(offsetof(CEngineLandscapePatch::CFileHeader, BoundingBox) == 8);
+FABLE_STATIC_ASSERT(offsetof(CEngineLandscapePatch::CFileHeader, ForegroundNeeded) == 0x20);
+FABLE_STATIC_ASSERT(sizeof(CEngineLandscapePatch) == 72);
+FABLE_STATIC_ASSERT(offsetof(CEngineLandscapePatch, Map) == 4);
+FABLE_STATIC_ASSERT(offsetof(CEngineLandscapePatch, WaterPatch) == 20);
+FABLE_STATIC_ASSERT(offsetof(CEngineLandscapePatch, FilePos) == 24);
+FABLE_STATIC_ASSERT(offsetof(CEngineLandscapePatch, BoundingBox) == 32);
+FABLE_STATIC_ASSERT(offsetof(CEngineLandscapePatch, MapX) == 56);
+FABLE_STATIC_ASSERT(offsetof(CEngineLandscapePatch, LoadingPatch) == 64);
 
 void CEngineLandscapePatch::LoadHeader(CMemoryDataInputStream& stream)
 {
-    struct CDataInputStreamLayout
-    {
-        fable_u8 m_Pad00[0x04];
-        fable_u32 m_uBytesRead;
-        fable_u8 m_Pad08[0x04];
-        fable_u32* m_pCursor32;
-        fable_u8 m_Pad10[0x04];
-        fable_i32 m_nBytesRemaining;
-    };
-
-    struct CEngineLandscapePatchHeaderWords
-    {
-        fable_u32 m_uForegroundChunkOffset;
-        fable_u32 m_uForegroundChunkSize;
-        fable_u32 m_BoundsMinX;
-        fable_u32 m_BoundsMinY;
-        fable_u32 m_BoundsMinZ;
-        fable_u32 m_BoundsMaxX;
-        fable_u32 m_BoundsMaxY;
-        fable_u32 m_BoundsMaxZ;
-    };
-
-    union HeaderBuffer
-    {
-        fable_u32 m_Words[9];
-        fable_u8 m_Bytes[0x24];
-    };
-
-    FABLE_STATIC_ASSERT(offsetof(CDataInputStreamLayout, m_uBytesRead) == 0x04);
-    FABLE_STATIC_ASSERT(offsetof(CDataInputStreamLayout, m_pCursor32) == 0x0C);
-    FABLE_STATIC_ASSERT(offsetof(CDataInputStreamLayout, m_nBytesRemaining) == 0x14);
-    FABLE_STATIC_ASSERT(sizeof(HeaderBuffer) == 0x24);
-
-    CDataInputStreamLayout& input = reinterpret_cast<CDataInputStreamLayout&>(stream);
-    CEngineLandscapePatchHeaderWords& headerFields =
-        *reinterpret_cast<CEngineLandscapePatchHeaderWords*>(reinterpret_cast<fable_u8*>(this) + 0x18);
-
-    HeaderBuffer header;
-    header.m_Words[0] = 0;
-    header.m_Words[1] = 0;
-    header.m_Bytes[0x20] = 0;
-
-    fable_u8 foregroundEnabled = 0;
-    const int bytesRead = static_cast<int>(input.m_uBytesRead);
-
-    if (static_cast<fable_u32>(bytesRead) + 0x24U < 0x80000000U)
-    {
-        if (input.m_nBytesRemaining < 0x24)
-        {
-            CDataInputStream::ReadWithSrcChunkOverflow(
-                reinterpret_cast<CDataInputStream*>(&stream),
-                header.m_Bytes,
-                0x24);
-            foregroundEnabled = header.m_Bytes[0x20];
-        }
-        else
-        {
-            fable_u32* pSrc = input.m_pCursor32;
-            fable_u32* pDst = header.m_Words;
-
-            for (int count = 9; count != 0; --count)
-            {
-                *pDst = *pSrc;
-                ++pSrc;
-                ++pDst;
-            }
-
-            input.m_pCursor32 = pSrc;
-            input.m_nBytesRemaining -= 0x24;
-            input.m_uBytesRead = static_cast<fable_u32>(bytesRead) + 0x24U;
-            foregroundEnabled = header.m_Bytes[0x20];
-        }
-    }
-
-    headerFields.m_uForegroundChunkOffset = header.m_Words[0];
-    headerFields.m_uForegroundChunkSize = header.m_Words[1];
-    headerFields.m_BoundsMinX = header.m_Words[2];
-    headerFields.m_BoundsMinY = header.m_Words[3];
-    headerFields.m_BoundsMinZ = header.m_Words[4];
-    headerFields.m_BoundsMaxX = header.m_Words[5];
-    headerFields.m_BoundsMaxY = header.m_Words[6];
-    headerFields.m_BoundsMaxZ = header.m_Words[7];
-    m_Flags = static_cast<fable_u8>(m_Flags ^ (((foregroundEnabled << 4) ^ m_Flags) & 0x10));
+    CFileHeader header;
+    header.FilePos = 0;
+    header.DataSize = 0;
+    header.ForegroundNeeded = false;
+    stream.Read(&header, sizeof(header));
+    FileDataSize = header.DataSize;
+    FilePos = header.FilePos;
+    BoundingBox = header.BoundingBox;
+    ForegroundNeeded = header.ForegroundNeeded;
 }

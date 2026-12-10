@@ -1,0 +1,5 @@
+# leaf ?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DBoundingBox@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CFileHeader@CEngineLandscapePatch@@QAE@XZ

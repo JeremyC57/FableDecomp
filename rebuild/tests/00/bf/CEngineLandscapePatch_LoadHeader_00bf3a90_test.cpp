@@ -1,109 +1,84 @@
+// Behaviour test for CEngineLandscapePatch::LoadHeader (0x00BF3A90), compiled from the row itself: the 36-byte CFileHeader
+// (FilePos, DataSize, BoundingBox, ForegroundNeeded) is read in one block and copied into FilePos, FileDataSize, BoundingBox and the
+// ForegroundNeeded bit; the other flag bits and members are left alone; a header that does not fit in the current source chunk is
+// read through CDataInputStream::ReadWithSrcChunkOverflow (here a recorder that serves the bytes from the same buffer).
 #include <stdio.h>
 #include <string.h>
-#include "candidates/landscape_patch_compiled.h"
+#define private public
+#define protected public
+#include "../src/compiled/00/bf/CEngineLandscapePatch_LoadHeader_00bf3a90.cpp"
+#undef private
+#undef protected
 
-struct TestInputLayout
-{
-    fable_u8 pad00[0x04];
-    fable_u32 bytesRead;
-    fable_u8 pad08[0x04];
-    fable_u32* cursor32;
-    fable_u8 pad10[0x04];
-    fable_i32 bytesRemaining;
-};
-
-FABLE_STATIC_ASSERT(offsetof(TestInputLayout, bytesRead) == 0x04);
-FABLE_STATIC_ASSERT(offsetof(TestInputLayout, cursor32) == 0x0C);
-FABLE_STATIC_ASSERT(offsetof(TestInputLayout, bytesRemaining) == 0x14);
-FABLE_STATIC_ASSERT(sizeof(TestInputLayout) == 0x18);
-
-static fable_u8 g_overflowPayload[0x24];
 static int g_overflowCalls;
-
-void CDataInputStream::ReadWithSrcChunkOverflow(
-    CDataInputStream*,
-    fable_u8* destination,
-    int byteCount)
+void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char* dst, long size)
 {
     ++g_overflowCalls;
-    memcpy(destination, g_overflowPayload, byteCount);
-}
-static int CheckHeaderWords(const CEngineLandscapePatch& patch, const fable_u32* expected)
-{
-    const fable_u32* actual = reinterpret_cast<const fable_u32*>(
-        reinterpret_cast<const fable_u8*>(&patch) + 0x18);
-    for (int index = 0; index != 8; ++index)
-    {
-        if (actual[index] != expected[index])
-            return index + 1;
-    }
-    return 0;
+    memcpy(dst, CurrentSourcePtr, size);
+    CurrentSourcePtr += size; StreamPos += size; SourceChunkBytesRemaining = 1 << 20;
 }
 
-static int TestBufferedRead()
+static unsigned char g_buf[64];
+static void Header(long file_pos, long size, unsigned char foreground)
 {
-    fable_u32 words[9] = {
-        0x11111111, 0x22222222, 0x33333333,
-        0x44444444, 0x55555555, 0x66666666,
-        0x77777777, 0x88888888, 0x00000001
-    };
-    TestInputLayout input;
-    CEngineLandscapePatch patch;
-    memset(&input, 0, sizeof(input));
-    memset(&patch, 0, sizeof(patch));
-    input.bytesRead = 7;
-    input.cursor32 = words;
-    input.bytesRemaining = 100;
-    patch.m_Flags = 0xA5;
-
-    patch.LoadHeader(*reinterpret_cast<CMemoryDataInputStream*>(&input));
-
-    if (input.bytesRead != 43) return 101;
-    if (input.bytesRemaining != 64) return 102;
-    if (input.cursor32 != words + 9) return 103;
-    if (patch.m_Flags != 0xB5) return 104;
-    const int headerResult = CheckHeaderWords(patch, words);
-    return headerResult == 0 ? 0 : 110 + headerResult;
+    float box[6] = { 1.5f, 2.5f, 3.5f, 10.0f, 20.0f, 30.0f };
+    memset(g_buf, 0xEE, sizeof(g_buf));
+    memcpy(g_buf + 0, &file_pos, 4);
+    memcpy(g_buf + 4, &size, 4);
+    memcpy(g_buf + 8, box, 24);
+    g_buf[0x20] = foreground;
 }
-
-static int TestOverflowRead()
+static double g_streamStore[16], g_patchStore[72 / 8];
+static CMemoryDataInputStream* Stream(long chunk)
 {
-    fable_u32 words[9] = {
-        0x91, 0x92, 0x93, 0x94, 0x95,
-        0x96, 0x97, 0x98, 0x00000000
-    };
-    memcpy(g_overflowPayload, words, sizeof(words));
-    g_overflowCalls = 0;
-
-    TestInputLayout input;
-    CEngineLandscapePatch patch;
-    memset(&input, 0, sizeof(input));
-    memset(&patch, 0, sizeof(patch));
-    input.bytesRemaining = 8;
-    patch.m_Flags = 0xB7;
-
-    patch.LoadHeader(*reinterpret_cast<CMemoryDataInputStream*>(&input));
-
-    if (g_overflowCalls != 1) return 201;
-    if (patch.m_Flags != 0xA7) return 202;
-    const int headerResult = CheckHeaderWords(patch, words);
-    return headerResult == 0 ? 0 : 210 + headerResult;
+    memset(g_streamStore, 0, sizeof(g_streamStore));
+    CMemoryDataInputStream* s = (CMemoryDataInputStream*)g_streamStore;
+    s->CurrentSourcePtr = g_buf; s->SourceChunkBytesRemaining = chunk; s->StreamPos = 5;
+    return s;
+}
+static CEngineLandscapePatch* Patch(unsigned char flags)
+{
+    memset(g_patchStore, 0xCD, sizeof(g_patchStore));
+    unsigned char* p = (unsigned char*)g_patchStore;
+    p[0x3C] = flags;
+    return (CEngineLandscapePatch*)g_patchStore;
+}
+static int CheckBox(const CEngineLandscapePatch* p)
+{
+    const float* f = (const float*)((const unsigned char*)p + 0x20);
+    return f[0] == 1.5f && f[1] == 2.5f && f[2] == 3.5f && f[3] == 10.0f && f[4] == 20.0f && f[5] == 30.0f;
 }
 
 int main()
 {
-    const int buffered = TestBufferedRead();
-    if (buffered != 0)
-    {
-        printf("LOADHEADER_TEST FAIL buffered=%d\n", buffered);
-        return buffered;
-    }
-    const int overflow = TestOverflowRead();
-    if (overflow != 0)
-    {
-        printf("LOADHEADER_TEST FAIL overflow=%d\n", overflow);
-        return overflow;
-    }
-    printf("LOADHEADER_TEST PASS\n");
+    int fail = 0;
+    // 1. buffered read, ForegroundNeeded set, other flag bits kept.
+    Header(0x1234, 0x5678, 1);
+    CMemoryDataInputStream* s = Stream(100);
+    CEngineLandscapePatch* p = Patch(0x00);
+    g_overflowCalls = 0;
+    p->LoadHeader(*s);
+    if (p->FilePos != 0x1234 || p->FileDataSize != 0x5678) { printf("case 1 fields\n"); fail = 1; }
+    if (!CheckBox(p)) { printf("case 1 box\n"); fail = 1; }
+    if (((unsigned char*)g_patchStore)[0x3C] != 0x10 || !p->ForegroundNeeded) { printf("case 1 flags\n"); fail = 1; }
+    if (s->CurrentSourcePtr != g_buf + 36 || s->SourceChunkBytesRemaining != 64 || s->StreamPos != 41 || g_overflowCalls) { printf("case 1 stream\n"); fail = 1; }
+    if (p->MapX != 0xCDCD || p->MapY != 0xCDCD || (size_t)p->Map != 0xCDCDCDCD || p->FastAccessTextureIDCount != 0xCDCD) { printf("case 1 untouched\n"); fail = 1; }
+    // 2. ForegroundNeeded cleared, the other four bits (and bits 5..7) kept.
+    Header(-7, 0, 0);
+    s = Stream(36);
+    p = Patch(0xFF);
+    p->LoadHeader(*s);
+    if (((unsigned char*)g_patchStore)[0x3C] != 0xEF || p->ForegroundNeeded) { printf("case 2 flags\n"); fail = 1; }
+    if (p->FilePos != -7 || p->FileDataSize != 0 || !CheckBox(p) || s->SourceChunkBytesRemaining != 0 || g_overflowCalls) { printf("case 2 fields\n"); fail = 1; }
+    // 3. the header does not fit in the chunk: one overflow read of 36 bytes.
+    Header(99, 77, 1);
+    s = Stream(35);
+    p = Patch(0x01);
+    g_overflowCalls = 0;
+    p->LoadHeader(*s);
+    if (g_overflowCalls != 1 || s->CurrentSourcePtr != g_buf + 36) { printf("case 3 overflow\n"); fail = 1; }
+    if (p->FilePos != 99 || p->FileDataSize != 77 || !CheckBox(p) || ((unsigned char*)g_patchStore)[0x3C] != 0x11) { printf("case 3 fields\n"); fail = 1; }
+    if (fail) return 1;
+    printf("LANDSCAPE_PATCH_LOADHEADER_TEST PASS\n");
     return 0;
 }

@@ -263,7 +263,6 @@ T1	signature	CGameCameraManager	1	1	engine/CGameCameraManager.h	00697e20
 T1	signature	CInputManager	1	1	engine/CInputManager.h	009f5d70
 T1	signature	CInputProcessManager	1	1	engine/CInputProcessManager.h	00a0d810
 T1	signature	CLandscapeBackgroundPatch	1	1	engine/CLandscapeBackgroundPatch.h	00be5bb0
-T1	signature	CLandscapeBackgroundTreeNode	1	1	engine/CLandscapeBackgroundTreeNode.h	00bf7400
 T1	signature	CLocalDetailPrimitiveMeshZSpriteBatch	1	1	engine/CLocalDetailPrimitiveMeshZSpriteBatch.h	00bf9fa0
 T1	signature	CMemoryFile	1	1	engine/CMemoryFile.h	009e97b0
 T1	signature	CMorphingSprite	1	1	engine/CMorphingSprite.h	0124a474
@@ -719,7 +718,6 @@ T1	other	deque	1	1		0059b039
 T1	other	sort	1	1		00a351b0
 T2	access	CTCInventory	3	3	engine/CTCInventory.h	00581cfd 00581d4e 00581fa4
 T2	access	C3DMeshInfo	2	2	engine/C3DMeshInfo.h	00a24a80 00a25530
-T2	access	CLandscapeBackgroundTreeNode	2	3	engine/CLandscapeBackgroundTreeNode.h	00bf6530 00bf65b0
 T2	access	CTCShop	2	2	engine/CTCShop.h	00772720 00772790
 T2	access	CBankFileAsyncData	1	2	engine/CBankFileAsyncData.h	009d54e0
 T2	access	CDefinitionManager	1	1	engine/CDefinitionManager.h	009ae150
@@ -4528,7 +4526,6 @@ T3	-	CKeyboard	1	2	engine/CKeyboard.h	00a669e0
 T3	-	CKeyedBuffer_00bebe90	1	3		00bebe90
 T3	-	CKeyedRecordOwner0088b910	1	3		0088b910
 T3	-	CLandscapeBackgroundPatch	1	2	engine/CLandscapeBackgroundPatch.h	00656e6f
-T3	-	CLandscapeBackgroundTreeNodePair_00bf7b90	1	2		00bf7b90
 T3	-	CLandscapeFreeAreaList_00c282e0	1	2		00c282e0
 T3	-	CLandscapeTesselatorBase	1	2	engine/CLandscapeTesselatorBase.h	00be3910
 T3	-	CLibpkStateA4	1	2		00c3d3e0

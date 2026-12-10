@@ -1,0 +1,11 @@
+r5_patch_loadheader gates (agent FIX3)
+grade new ns: 00bf3a90 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_ns.txt)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bf3a90 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_st.txt)
+grade head ns: DIFFER(192v205) PASS; head st: LEAF_MISMATCH PASS (GRADE_head_*.txt)
+witness pairs (PAIRS_new_00bf3a90.txt, 1 relocation): ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z -> 0x00993CA0 (already bound)
+pk_all 00bf3a90 new: 4 NOADDR, all inline COMDATs (C3DVector ctor, C3DBoundingBox ctor, compiler-generated CFileHeader ctor, CDataInputStream::Read); no NEQ
+purity: 00bf3a90 genuine -> genuine (crawl/purity.py)
+headers: none changed; no ppid needed
+test: tests/00bf3a90_test.cpp PASS under tl.sh (/Od, linked, run) and in vland (LANDSCAPE_PATCH_LOADHEADER_TEST PASS), 3 cases
+re-gated after removing the user-declared CFileHeader() {} (PDB 0x5CD91: both constructors compiler-generated): grade new ns+st RELOCATION_MATCH EXIT 0, test PASS, pairs unchanged, pk 4 NOADDR
+naming: nstat.py on worktree reloc_bindings: without a spelling unmeasured; with the row leaf agree_pdb (inferred from naming_remainder's rule, not tracker-run)

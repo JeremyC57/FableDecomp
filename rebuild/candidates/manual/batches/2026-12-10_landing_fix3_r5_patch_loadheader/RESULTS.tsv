@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bf3a90	ACCEPT	?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z	?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z	HEAD DIFFER(192v205) non-strict / LEAF_MISMATCH strict, test PASS -> RELOCATION_MATCH non-strict and strict, test PASS (RN-FIX1-1 option (a): local Ego_r-layout model, no header change)
