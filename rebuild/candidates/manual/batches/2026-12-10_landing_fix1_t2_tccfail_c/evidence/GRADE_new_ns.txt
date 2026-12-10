@@ -1,0 +1,32 @@
+addr       parity           behav  name
+00494430   WARN STANDIN_LEAF ?FrontendInputActionNoOp_00494430@@YAXXZ (catalog _global::Nop_ret0_00494430; address-only name)
+00494430   MATCH            PASS   Nop_ret0_00494430
+00494440   WARN STANDIN_LEAF ?SetActiveInputSlot@CFrontendGameComponent_00494440@@QAEXJ@Z (catalog CFrontendGameComponent::SetActiveInputSlot; address-only name)
+00494440   MATCH            PASS   SetActiveInputSlot
+00494460   WARN STANDIN_LEAF ?FrontendInputActionNoOp_00494460@@YAXXZ (catalog _global::Nop_ret0_00494460; address-only name)
+00494460   MATCH            PASS   Nop_ret0_00494460
+00494470   WARN STANDIN_LEAF ?DefaultInputActionResult@CFrontendGameComponent_00494470@@QAE_NXZ (catalog _global::ReturnFalse_ret0_00494470; address-only name)
+00494470   MATCH            PASS   ReturnFalse_ret0_00494470
+00494490   WARN STANDIN_LEAF ?RejectInputAction@CFrontendGameComponent_00494490@@QAE_NJ@Z (catalog CFrontendGameComponent::RejectInputAction; address-only name)
+00494490   MATCH            PASS   RejectInputAction
+004944a0   WARN STANDIN_LEAF ?DefaultInputActionResult@CFrontendGameComponent_004944a0@@QAE_NXZ (catalog _global::ReturnFalse_ret0_004944a0; address-only name)
+004944a0   MATCH            PASS   ReturnFalse_ret0_004944a0
+004944b0   WARN STANDIN_LEAF ?DefaultInputActionResult@CFrontendGameComponent_004944b0@@QAE_NXZ (catalog _global::ReturnFalse_ret0_004944b0; address-only name)
+004944b0   MATCH            PASS   ReturnFalse_ret0_004944b0
+004944e0   WARN STANDIN_LEAF ?ProcessTextInputCharacter@CFrontendGameComponent_004944e0@@QAEXG@Z (catalog CFrontendGameComponent::ProcessTextInputCharacter; address-only name)
+004944e0   MATCH            PASS   ProcessTextInputCharacter
+009e3820   RELOCATION_MATCH PASS   GetColourDepth
+009fa230   RELOCATION_MATCH PASS   InitialiseFromPreallocatedTexture
+
+WINS: 10
+  00494430 MATCH _global::FrontendInputActionNoOp
+  00494440 MATCH CFrontendGameComponent::SetActiveInputSlot
+  00494460 MATCH _global::FrontendInputActionNoOp
+  00494470 MATCH _global::DefaultInputActionResult
+  00494490 MATCH CFrontendGameComponent::RejectInputAction
+  004944a0 MATCH _global::DefaultInputActionResult
+  004944b0 MATCH _global::DefaultInputActionResult
+  004944e0 MATCH CFrontendGameComponent::ProcessTextInputCharacter
+  009e3820 RELOCATION_MATCH CPixelFormat::GetColourDepth
+  009fa230 RELOCATION_MATCH CTexture::InitialiseFromPreallocatedTexture
+EXIT 0

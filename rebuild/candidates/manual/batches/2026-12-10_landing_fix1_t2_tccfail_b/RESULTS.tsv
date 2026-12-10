@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00494470	ACCEPT	?DefaultInputActionResult@CFrontendGameComponent_00494470@@QAE_NXZ	?DefaultInputActionResult@CFrontendGameComponent_00494470@@QAE_NXZ	test include path ../../../src/compiled -> ../src/compiled; source unchanged
+00494490	ACCEPT	?RejectInputAction@CFrontendGameComponent_00494490@@QAE_NJ@Z	?RejectInputAction@CFrontendGameComponent_00494490@@QAE_NJ@Z	test include path ../../../src/compiled -> ../src/compiled; source unchanged
+004944a0	ACCEPT	?DefaultInputActionResult@CFrontendGameComponent_004944a0@@QAE_NXZ	?DefaultInputActionResult@CFrontendGameComponent_004944a0@@QAE_NXZ	test include path ../../../src/compiled -> ../src/compiled; source unchanged

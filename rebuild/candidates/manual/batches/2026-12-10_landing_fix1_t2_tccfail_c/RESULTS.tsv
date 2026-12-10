@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+004944b0	ACCEPT	?DefaultInputActionResult@CFrontendGameComponent_004944b0@@QAE_NXZ	?DefaultInputActionResult@CFrontendGameComponent_004944b0@@QAE_NXZ	test include path ../../../src/compiled -> ../src/compiled; source unchanged
+004944e0	ACCEPT	?ProcessTextInputCharacter@CFrontendGameComponent_004944e0@@QAEXG@Z	?ProcessTextInputCharacter@CFrontendGameComponent_004944e0@@QAEXG@Z	test include path ../../../src/compiled -> ../src/compiled; source unchanged
+009fa230	ACCEPT	?InitialiseFromPreallocatedTexture@CTexturePreallocatedView@@QAE_NPAUFableLifecycleTexture@@@Z	?InitialiseFromPreallocatedTexture@CTexturePreallocatedView@@QAE_NPAUFableLifecycleTexture@@@Z	test include path ../../../src/compiled -> ../src/compiled; source unchanged

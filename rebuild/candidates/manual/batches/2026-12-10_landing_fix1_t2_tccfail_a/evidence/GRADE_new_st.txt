@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00494430   LEAF_MISMATCH(?FrontendInputActionNoOp_00494430@@YAXXZ) PASS   Nop_ret0_00494430
+00494440   LEAF_MISMATCH(?SetActiveInputSlot@CFrontendGameComponent_00494440@@QAEXJ@Z) PASS   SetActiveInputSlot
+00494460   LEAF_MISMATCH(?FrontendInputActionNoOp_00494460@@YAXXZ) PASS   Nop_ret0_00494460
+00494470   LEAF_MISMATCH(?DefaultInputActionResult@CFrontendGameComponent_00494470@@Q) PASS   ReturnFalse_ret0_00494470
+00494490   LEAF_MISMATCH(?RejectInputAction@CFrontendGameComponent_00494490@@QAE_NJ@Z) PASS   RejectInputAction
+004944a0   LEAF_MISMATCH(?DefaultInputActionResult@CFrontendGameComponent_004944a0@@Q) PASS   ReturnFalse_ret0_004944a0
+004944b0   LEAF_MISMATCH(?DefaultInputActionResult@CFrontendGameComponent_004944b0@@Q) PASS   ReturnFalse_ret0_004944b0
+004944e0   LEAF_MISMATCH(?ProcessTextInputCharacter@CFrontendGameComponent_004944e0@@) PASS   ProcessTextInputCharacter
+009e3820   LEAF_MISMATCH(?GetColourDepth@CPixelFormatByteLengthView@@QBEIXZ) PASS   GetColourDepth
+009fa230   LEAF_MISMATCH(?InitialiseFromPreallocatedTexture@CTexturePreallocatedView@) PASS   InitialiseFromPreallocatedTexture
+
+WINS: 0
+EXIT 0

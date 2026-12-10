@@ -1,7 +1,7 @@
 #include <cstdio>
 #include <cstring>
 
-#include "../../../src/compiled/00/49/CFrontendGameComponent_ProcessTextInputCharacter_004944e0.cpp"
+#include "../src/compiled/00/49/CFrontendGameComponent_ProcessTextInputCharacter_004944e0.cpp"
 
 static char* Text(CFrontendGameComponent_004944e0* component)
 {

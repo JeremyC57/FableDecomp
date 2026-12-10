@@ -1,6 +1,6 @@
 #include <cstdio>
 
-#include "../../../src/compiled/00/49/CFrontendGameComponent_RejectInputAction_00494490.cpp"
+#include "../src/compiled/00/49/CFrontendGameComponent_RejectInputAction_00494490.cpp"
 
 int main()
 {

@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#include "../../../src/compiled/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230.cpp"
+#include "../src/compiled/00/9f/CTexture_InitialiseFromPreallocatedTexture_009fa230.cpp"
 
 static int g_ReleaseCalls = 0;
 static int g_CalcCalls = 0;

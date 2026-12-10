@@ -1,6 +1,6 @@
 #include <cstdio>
 
-#include "../../../src/compiled/00/49/CFrontendGameComponent_DefaultInputActionResult_004944a0.cpp"
+#include "../src/compiled/00/49/CFrontendGameComponent_DefaultInputActionResult_004944a0.cpp"
 
 int main()
 {

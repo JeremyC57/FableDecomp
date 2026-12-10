@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00494470   WARN STANDIN_LEAF ?DefaultInputActionResult@CFrontendGameComponent_00494470@@QAE_NXZ (catalog _global::ReturnFalse_ret0_00494470; address-only name)
+00494470   MATCH            PASS   ReturnFalse_ret0_00494470
+00494490   WARN STANDIN_LEAF ?RejectInputAction@CFrontendGameComponent_00494490@@QAE_NJ@Z (catalog CFrontendGameComponent::RejectInputAction; address-only name)
+00494490   MATCH            PASS   RejectInputAction
+004944a0   WARN STANDIN_LEAF ?DefaultInputActionResult@CFrontendGameComponent_004944a0@@QAE_NXZ (catalog _global::ReturnFalse_ret0_004944a0; address-only name)
+004944a0   MATCH            PASS   ReturnFalse_ret0_004944a0
+
+WINS: 3
+  00494470 MATCH _global::DefaultInputActionResult
+  00494490 MATCH CFrontendGameComponent::RejectInputAction
+  004944a0 MATCH _global::DefaultInputActionResult

@@ -1,0 +1,4 @@
+Base: wt_BEH69 = main c9feb40cdc; test-only run.
+grade new ns (sandbox, 10 tests at repo paths): 8 MATCH + 2 RELOCATION_MATCH, 10 PASS, WINS 10, EXIT 0
+grade new st (STRICT_HEADERS + STRICT_LEAF): 10 LEAF_MISMATCH (unchanged stand-in source leaves), 10 PASS, EXIT 0
+grade HEAD: not rerun (mechanism shown in t1_tccfail); pk / purity / witness: not run (sources and tables unchanged)

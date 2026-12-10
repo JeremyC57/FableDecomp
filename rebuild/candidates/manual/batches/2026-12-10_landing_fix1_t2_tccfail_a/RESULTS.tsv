@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00494430	ACCEPT	?FrontendInputActionNoOp_00494430@@YAXXZ	?FrontendInputActionNoOp_00494430@@YAXXZ	test include path ../../../src/compiled -> ../src/compiled; source unchanged
+00494440	ACCEPT	?SetActiveInputSlot@CFrontendGameComponent_00494440@@QAEXJ@Z	?SetActiveInputSlot@CFrontendGameComponent_00494440@@QAEXJ@Z	test include path ../../../src/compiled -> ../src/compiled; source unchanged
+00494460	ACCEPT	?FrontendInputActionNoOp_00494460@@YAXXZ	?FrontendInputActionNoOp_00494460@@YAXXZ	test include path ../../../src/compiled -> ../src/compiled; source unchanged

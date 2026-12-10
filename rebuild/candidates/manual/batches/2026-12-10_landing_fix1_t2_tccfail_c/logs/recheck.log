@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004944b0   WARN STANDIN_LEAF ?DefaultInputActionResult@CFrontendGameComponent_004944b0@@QAE_NXZ (catalog _global::ReturnFalse_ret0_004944b0; address-only name)
+004944b0   MATCH            PASS   ReturnFalse_ret0_004944b0
+004944e0   WARN STANDIN_LEAF ?ProcessTextInputCharacter@CFrontendGameComponent_004944e0@@QAEXG@Z (catalog CFrontendGameComponent::ProcessTextInputCharacter; address-only name)
+004944e0   MATCH            PASS   ProcessTextInputCharacter
+009fa230   RELOCATION_MATCH PASS   InitialiseFromPreallocatedTexture
+
+WINS: 3
+  004944b0 MATCH _global::DefaultInputActionResult
+  004944e0 MATCH CFrontendGameComponent::ProcessTextInputCharacter
+  009fa230 RELOCATION_MATCH CTexture::InitialiseFromPreallocatedTexture

@@ -1,6 +1,6 @@
 #include <cstdio>
 
-#include "../../../src/compiled/00/49/global_FrontendInputActionNoOp_00494460.cpp"
+#include "../src/compiled/00/49/global_FrontendInputActionNoOp_00494460.cpp"
 
 int main()
 {

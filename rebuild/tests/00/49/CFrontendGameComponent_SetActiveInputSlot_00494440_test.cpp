@@ -1,7 +1,7 @@
 #include <cstdio>
 #include <cstring>
 
-#include "../../../src/compiled/00/49/CFrontendGameComponent_SetActiveInputSlot_00494440.cpp"
+#include "../src/compiled/00/49/CFrontendGameComponent_SetActiveInputSlot_00494440.cpp"
 
 static long* ActiveSlot(CFrontendGameComponent_00494440* component)
 {
