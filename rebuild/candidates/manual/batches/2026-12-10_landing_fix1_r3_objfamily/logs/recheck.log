@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008ed590   RELOCATION_MATCH PASS   GetRandomObject
+
+WINS: 1
+  008ed590 RELOCATION_MATCH CObjectFamilyDef::?GetRandomObject@CObjectFamilyDef@@QBEJXZ

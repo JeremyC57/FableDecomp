@@ -17498,7 +17498,6 @@ _local_book_besterror@8	00ca02b0	00ca0620
 ?DoEffect@CCreatureAction_NymphTeleportLimboBase@@IAEXXZ	008c9fe0	008ca170
 ??$GetAllThingsInRoughArea@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z	0091adb0	0091b010
 ??1?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ	00792240	0091b010
-?GFROR13@@YIKK@Z	00497890	008ed590
 ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ	008fcfd0	0091b010
 ?remove@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z	0091ad70	0091b010
 ?g_HyperlinkHovered@@3HA	013bd6f8	0099d660

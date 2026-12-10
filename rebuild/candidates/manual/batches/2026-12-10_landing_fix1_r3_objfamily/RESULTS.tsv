@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008ed590	ACCEPT	?GetRandomObject@CObjectFamilyDef@@QBEJXZ	?GetRandomObject@CObjectFamilyDef@@QBEJXZ	ported from candidates/object_family_compiled.h to engine/CObjectFamilyDef.h + CMainGameComponent.h + GFRandom.h; single-exit form; new test

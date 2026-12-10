@@ -1,0 +1,8 @@
+# leaf ?GetRandomObject@CObjectFamilyDef@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetWorldSeed@CMainGameComponent@@QBEPAKXZ
+EQ	EQ	004cdae0	b	pickany	47	47	n	n	?GFRandom@@YIKKPAK@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QBEPBVCObjectFamilyEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QBEABVCObjectFamilyEntry@@I@Z

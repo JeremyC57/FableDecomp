@@ -15357,7 +15357,7 @@ address	symbol	status	leaf_given
 008ed2b0	?OnSerialise@CTCContainer@@QAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCContainer@@
 008ed4d0	??$for_each@PAU?$pair@JVCCharString@@@std@@VCCreateItemNamesFromIndices@@@std@@YI?AVCCreateItemNamesFromIndices@@PAU?$pair@JVCCharString@@@0@0V1@@Z	RELOCATION_MATCH	??$for_each@PAU?$pair@JVCCharString@@@std@@VCCreateItemNamesFromIndices@@@std@@YI?AVCCreateItemNamesFromIndices@@PAU?$pair@JVCCharString@@@0@0V1@@Z
 008ed510	??$for_each@PAVCCharString@@VCCreateIndicesFromItemNames@@@std@@YI?AVCCreateIndicesFromItemNames@@PAVCCharString@@0V1@@Z	RELOCATION_MATCH	??$for_each@PAVCCharString@@VCCreateIndicesFromItemNames@@@std@@YI?AVCCreateIndicesFromItemNames@@PAVCCharString@@0V1@@Z
-008ed590	?GetRandomObject@CObjectFamilyDef@@QBEJXZ	DIFFER(141v166)	GetRandomObject
+008ed590	?GetRandomObject@CObjectFamilyDef@@QBEJXZ	RELOCATION_MATCH	?GetRandomObject@CObjectFamilyDef@@QBEJXZ
 008ed650	??0CCreatureAction_Die@@QAE@PAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_Die
 008ed950	?Initialise@CCombatAction_FallStunned@@UAEXXZ	RELOCATION_MATCH	Initialise
 008eda90	??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z	RELOCATION_MATCH	??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z
