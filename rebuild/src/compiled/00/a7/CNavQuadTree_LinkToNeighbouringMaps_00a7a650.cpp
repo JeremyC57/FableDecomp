@@ -1,86 +1,44 @@
-#include "candidates/nav_quad_tree_transition_points_compiled.h"
+// CNavQuadTree::LinkToNeighbouringMaps(const CNavigatorManager& nav_manager) -- when the map has navigation layers, mark it as initialising,
+// build its area box (MapPos, MapPos + (MapWidth, MapHeight)), connect each of the four map edges to the neighbouring maps a quarter unit
+// either side of the edge (top and bottom through ConnectHorizantalMapEdge, left and right through ConnectVerticalMapEdge), then sort the
+// connector nodes if they are dirty; always clear the initialising flag at the end
+// Leaf: ?LinkToNeighbouringMaps@CNavQuadTree@@QAEXABVCNavigatorManager@@@Z
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A7A650, 264 bytes, `ret 4`.
+// Identity: Ego_r.pdb 0x00BC0690 / FableWin.pdb 0x03291D30 ?LinkToNeighbouringMaps@CNavQuadTree@@QAEXABVCNavigatorManager@@@Z.
+//   Parameter and local names: Ego_r.pdb (nav_manager; quad_tree_area, a C2DBoxF, the 16-byte frame).
+// Callees: ConnectHorizantalMapEdge 0x00A793D0 (twice), ConnectVerticalMapEdge 0x00A79680 (twice), the ConnectorNodes sort
+//   std::sort<pair<long, CCountedPointer<CNavConnectorNode> >*, CKeyPairCompareLess<..> > 0x00A84CF0 (__fastcall; CVectorMap::Update
+//   expanded: Dirty test, sort with the stored Compare, Dirty cleared). Data: 0.25f 0x0123078C.
+// Inferred: the quarter-unit offset is spelled as the literal 0.25f (retail loads the shared 0.25f constant 0x0123078C at all eight
+//   sites); FableWin's debug body keeps a local half_smallest_node_size, which Ego_r.pdb (the release record) does not.
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_C2DBOXF_EXTENTS
+#define FABLE_RETAIL_CANAVQUADTREENODE
+#define FABLE_RETAIL_CNAVQUADTREE
+#define FABLE_RETAIL_CNAVQUADTREE_CONNECTMAPEDGES
+#define FABLE_RETAIL_NAV_ACTIVATE_MAP_PASS30
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#include "stlport/fable_containers.h"
+#include "engine/C2DVector.h"
+#include "engine/C2DExtentsF.h"
+#include "engine/C2DBoxF.h"
+#include "engine/CNavQuadTree.h"
+#include "engine/CNavConnectorNode.h"
 
-#pragma pack(push, 1)
-struct CNavQuadTreeLinkOverlay
+void CNavQuadTree::LinkToNeighbouringMaps(const CNavigatorManager& nav_manager)
 {
-    fable_u8 Unknown00[0x06];
-    fable_u8 Initialising;
-    float MapPosX;
-    float MapPosY;
-    fable_u8 Unknown0F;
-    float MapWidth;
-    float MapHeight;
-    long MapIndex;
-    fable_u32 NavigationLayersFirst;
-    fable_u32 NavigationLayersLast;
-    fable_u8 Unknown24[0x54];
-    fable_u32 HeapFirst;
-    fable_u32 HeapLast;
-    fable_u8 Unknown80[0x04];
-    fable_u8 HeapOrder;
-    fable_u8 HeapDirty;
-};
-#pragma pack(pop)
-
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, Initialising) == 0x06);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, MapPosX) == 0x07);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, MapPosY) == 0x0B);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, MapWidth) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, MapHeight) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, NavigationLayersFirst) == 0x1C);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, NavigationLayersLast) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, HeapFirst) == 0x78);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, HeapLast) == 0x7C);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, HeapOrder) == 0x84);
-FABLE_STATIC_ASSERT(offsetof(CNavQuadTreeLinkOverlay, HeapDirty) == 0x85);
-
-extern float FableNavEdgeEpsilon;
-void FABLE_FASTCALL Vector_MakeHeap_SoundPair(
-    fable_u32 first,
-    fable_u32 last,
-    unsigned int order);
-
-void CNavQuadTree::LinkToNeighbouringMaps(
-    const CNavigatorManager& navigatorManager)
-{
-    CNavQuadTreeLinkOverlay* self =
-        reinterpret_cast<CNavQuadTreeLinkOverlay*>(this);
-
-    if (self->NavigationLayersFirst != self->NavigationLayersLast)
+    if (!NavigationLayers.empty())
     {
-        const float mapWidth = self->MapWidth;
-        self->Initialising = 1;
-        const float mapHeight = self->MapHeight;
-        const float mapPosX = self->MapPosX;
-        const float mapPosXCopy = self->MapPosX;
-        const float mapPosY = self->MapPosY;
-
-        ConnectVerticalMapEdge(
-            self->MapPosY + FableNavEdgeEpsilon,
-            self->MapPosY - FableNavEdgeEpsilon,
-            navigatorManager);
-        ConnectVerticalMapEdge(
-            (mapHeight + mapPosY) - FableNavEdgeEpsilon,
-            mapHeight + mapPosY + FableNavEdgeEpsilon,
-            navigatorManager);
-        ConnectVerticalMapEdge(
-            mapPosX + FableNavEdgeEpsilon,
-            mapPosX - FableNavEdgeEpsilon,
-            navigatorManager);
-        ConnectVerticalMapEdge(
-            (mapWidth + mapPosXCopy) - FableNavEdgeEpsilon,
-            mapWidth + mapPosXCopy + FableNavEdgeEpsilon,
-            navigatorManager);
-
-        if (self->HeapDirty != 0)
-        {
-            Vector_MakeHeap_SoundPair(
-                self->HeapFirst,
-                self->HeapLast,
-                self->HeapOrder);
-            self->HeapDirty = 0;
-        }
+        Initialising = true;
+        C2DBoxF quad_tree_area(MapPos, C2DExtentsF(MapWidth, MapHeight));
+        ConnectHorizantalMapEdge(quad_tree_area.TLY + 0.25f, quad_tree_area.TLY - 0.25f, nav_manager);
+        ConnectHorizantalMapEdge(quad_tree_area.BRY - 0.25f, quad_tree_area.BRY + 0.25f, nav_manager);
+        ConnectVerticalMapEdge(quad_tree_area.TLX + 0.25f, quad_tree_area.TLX - 0.25f, nav_manager);
+        ConnectVerticalMapEdge(quad_tree_area.BRX - 0.25f, quad_tree_area.BRX + 0.25f, nav_manager);
+        ConnectorNodes.Update();
     }
-
-    self->Initialising = 0;
+    Initialising = false;
 }

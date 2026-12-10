@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a7a650   DIFFER(275v264)  PASS   LinkToNeighbouringMaps
+
+WINS: 0
+EXIT 0

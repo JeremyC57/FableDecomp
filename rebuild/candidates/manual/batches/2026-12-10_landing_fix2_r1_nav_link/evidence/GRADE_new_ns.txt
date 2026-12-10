@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00a7a650   RELOCATION_MATCH PASS   LinkToNeighbouringMaps
+
+WINS: 1
+  00a7a650 RELOCATION_MATCH CNavQuadTree::?LinkToNeighbouringMaps@CNavQuadTree@@QAEXABVCNavigatorManager@@@Z
+EXIT 0

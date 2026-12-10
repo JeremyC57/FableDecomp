@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00a7a650	ACCEPT	?LinkToNeighbouringMaps@CNavQuadTree@@QAEXABVCNavigatorManager@@@Z	?LinkToNeighbouringMaps@CNavQuadTree@@QAEXABVCNavigatorManager@@@Z	DIFFER(275v264) -> RELOCATION_MATCH PASS ns + st; shared engine/CNavQuadTree.h (no header change), Ego_r quad_tree_area C2DBoxF, CVectorMap::Update; new test

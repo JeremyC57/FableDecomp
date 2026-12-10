@@ -1,0 +1,7 @@
+# leaf ?LinkToNeighbouringMaps@CNavQuadTree@@QAEXABVCNavigatorManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsF@@QAE@MM@Z
+EQ	EQ	0041a7e0	b	pickany	39	39	n	n	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Update@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXXZ

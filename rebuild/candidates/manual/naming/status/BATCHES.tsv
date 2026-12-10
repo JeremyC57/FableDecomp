@@ -368,6 +368,7 @@ T1	other	CKeyRedefiner	3	2		0124ad90 0124ad98 0124adbc
 T1	other	CMainGameComponent	3	6	engine/CMainGameComponent.h	00415fc1 01375550 013b86a0
 T1	other	CModeStandBase	3	9	engine/CModeStandBase.h	00861d00 00861e00 008621a0
 T1	other	CObjectCacheGroupCollection	3	2		00bde190 00bdeb50 012a7ddc
+T1	other	CQuadTreeElement	3	2		00bddf30 00bde290 012a7df0
 T1	other	CResource	3	4	engine/CResource.h	009fbec0 009fbf20 009fbf70
 T1	other	CScriptGameResourceObjectScriptedThingBase	3	3	engine/CScriptGameResourceObjectScriptedThingBase.h	007e72a0 007e74d0 008abd10
 T1	other	CSpawnedFunc1	3	6	engine/CSpawnedFunc1.h	012ca5e0 012e0088 012f7ebc
@@ -408,7 +409,6 @@ T1	other	CParticleEmitterList	2	2	engine/CParticleEmitterList.h	00aeb060 00aeb19
 T1	other	CParticleUpdateParameters	2	4	engine/CParticleUpdateParameters.h	006e2500 0125ffdc
 T1	other	CPlayerManager	2	3	engine/CPlayerManager.h	00449910 0044a140
 T1	other	CPredicate_And	2	1	engine/CPredicate_And.h	00ef7b50 012f6818
-T1	other	CQuadTreeElement	2	2		00bddf30 012a7df0
 T1	other	CQuestInfoElementTick	2	2		00656c77 0125a518
 T1	other	CRandomAppearanceMorph	2	2	engine/CRandomAppearanceMorph.h	0086bc10 0086c4d0
 T1	other	CReactionMatch	2	2	engine/CReactionMatch.h	006fefb0 0125b6d0
@@ -1344,7 +1344,6 @@ T3	other	CPlayer	2	2	engine/CPlayer.h	006334f0 00633510
 T3	other	CPlayerGui	2	5	engine/CPlayerGui.h	00437ce0 00444f20
 T3	other	CProcessedInput	2	2	engine/CProcessedInput.h	00a0d3b0 00a0d3c0
 T3	other	CProng	2	2		006e7fd0 006e9140
-T3	other	CQuadTreeElement	2	3		00bddfb0 00bde290
 T3	other	CRenderManagerCore	2	4	engine/CRenderManagerCore.h	00a0a940 00a0aa70
 T3	other	CResourceBank	2	5	engine/CResourceBank.h	009fc410 009fc430
 T3	other	CResourceList	2	3	engine/CResourceList.h	009fc210 009fc520
@@ -1554,6 +1553,7 @@ T3	other	CQS_ScytheInfoScript	1	1	engine/CQS_ScytheInfoScript.h	00e2a900
 T3	other	CQ_ArenaScript	1	1	engine/CQ_ArenaScript.h	00f14270
 T3	other	CQ_EndGameScript	1	1	engine/CQ_EndGameScript.h	00d27c00
 T3	other	CQ_RansomVictimScript	1	1	engine/CQ_RansomVictimScript.h	00de1770
+T3	other	CQuadTreeElement	1	1		00bddfb0
 T3	other	CQuestInfoElementCounter	1	2		00656bd8
 T3	other	CQuestInfoElementCounterList	1	1		00656c0a
 T3	other	CQuestInfoElementTick	1	1		00656c3c
