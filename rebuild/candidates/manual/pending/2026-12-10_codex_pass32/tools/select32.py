@@ -152,7 +152,9 @@ for l in open(f'{PD}/2026-12-06_alloc_factories/POOL_T1B.tsv').read().splitlines
                       for sub in ('drafts', '.') if os.path.isdir(f'{PD}/{d}/{sub}/{short}'))
     add('T1B', a, f[1], mod, f[2], 'HELD_NEAR', f'rebuild/candidates/manual/pending/{T1B_DRAFT[a]}', 'A tier 1b (released)',
         'real retail function with no manifest row (Tier-1b pool, pending/2026-12-06_alloc_factories/POOL_T1B.tsv; mangled name from the PDB). '
-        + held.get(a, 'held: see the t1b*_held folders'), extras=extras,
+        + held.get(a, 'held: see the t1b*_held folders')
+        + ' | best_draft.cpp is one of several drafts (the T1B agents left one per form they measured); t1b_drafts/ holds them all, and the '
+        'HELD / NOTES lines in prior/ say which form gave which grade. Some drafts #include .inc pieces from the same folder.', extras=extras,
         iss=['UNLISTED', 'HELD_OBJECT_MODE' if 'compile_order' in held.get(a, '') else 'HELD_NEAR'])
 
 # 4. landed rows graded baked_address (tools/landed_metrics.py; full scan 2026-12-09)

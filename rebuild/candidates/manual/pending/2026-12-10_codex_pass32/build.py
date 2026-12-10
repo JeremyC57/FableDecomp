@@ -270,7 +270,10 @@ for a, ln, grade, path, en, ob, summary, extras in sel:
         kind, rest = ex.split(':', 1); src, dst = rest.split('=')
         base = {'N': f'{P}/pending', 'W': S, 'R': R}[kind]
         sp = f'{base}/{src}'
-        if os.path.isdir(sp): copy_tree_clean(sp, f'{d}/{dst}'); bf.append(f'{dst}/ (header overlay: drop these files over include/ for this row only)')
+        if os.path.isdir(sp):
+            copy_tree_clean(sp, f'{d}/{dst}')
+            bf.append(f'{dst}/ (earlier drafts and their .inc pieces from this T1B folder: starting points, not headers)' if dst.startswith('t1b_drafts/')
+                      else f'{dst}/ (header overlay: port these add-only opt-ins onto include/ as patches for this row)')
         elif os.path.exists(sp):
             os.makedirs(os.path.dirname(f'{d}/{dst}'), exist_ok=True); shutil.copy(sp, f'{d}/{dst}')
             bf.append(dst + (' (header overlay the draft on record was graded with: an older copy carrying opt-ins today\'s include/ lacks; '

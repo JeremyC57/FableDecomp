@@ -70,7 +70,7 @@ often faster together: rows that share an Ego_d object (`egod_tu.txt`) or a same
 ## What changed since pass 31 (2026-11-28)
 - **Landed since:** pass 31's rows (`lessons/codex_pass31_landing_README.md`), account B's park50 and next50 rounds
   (`lessons/codex_next50_*`, `lessons/acctB_park50_*`), B's B12 / B13 authoring (`lessons/acctB_b12_b13_BRIEF.md`), the naming agents
-  (NFB / DEF / BEH rounds: tens of thousands of spellings moved onto PDB names), the Tier-1b pool (172 of 183), and the FIX campaign:
+  (NFB / DEF / BEH rounds moved thousands of landed spellings onto PDB names), the Tier-1b pool (172 of 183), and the FIX campaign:
   25 of 27 landed rows that had stopped matching were re-authored to byte-exact (`lessons/fix_campaign/`). Account B has stopped.
 - **The full scan of 2026-12-09** (`lessons/full_scan_2026-12-09.md`): coverage, integrity, regrades and naming metrics at that base.
 - **One PDB is enough (owner, 2026-11-30):** "One pdb, use the name but note that it is one." A name found in ONE PDB name set (Ego_r,
