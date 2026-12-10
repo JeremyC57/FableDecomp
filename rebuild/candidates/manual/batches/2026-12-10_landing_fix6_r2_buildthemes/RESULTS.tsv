@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00b687d0	ACCEPT	?BuildThemes@CEngineLandscapeRenderer@@QAEXXZ	?BuildThemes@CEngineLandscapeRenderer@@AAEXXZ	HEAD DIFFER(327v1483) PASS non-strict, LEAF_MISMATCH PASS strict -> RELOCATION_MATCH PASS non-strict and strict on the 1483-byte retail extent (REBOUNDS.tsv; was cataloged 1476); new behaviour test on the row itself; landed GetDef index-body opt-in + one new default-off header opt-in (CLandscapeTheme ctor); purity genuine; no flag or asm

@@ -1,0 +1,16 @@
+r2_buildthemes gates (agent FIX6); oracle = work oracle extended to 1483 bytes (prefix-checked against the cataloged 1476)
+grade new ns / st, table = worktree + FIX5 r1/r2 + FAB1 r1 adds + this run's add: RELOCATION_MATCH PASS / RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_pending_*)
+grade new ns / st, table = worktree + this run's add: RELOCATION_MATCH PASS / RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_alone_*)
+grade head ns / st: DIFFER(327v1483) PASS / LEAF_MISMATCH(?BuildThemes@CEngineLandscapeRenderer@@QAEXXZ) PASS (on the 1476 catalog: DIFFER(327v1476) by size)
+witness pairs (PAIRS_new_00b687d0.txt, against the 1483 oracle): 13 pairs, no HARD, no WARN (GetDef -> 0x00B6BD40)
+pk_all new (PKLAND_new_00b687d0.tsv): 3 EQ (GetDef<CEngineThemeDef> 0x00B6BD40 113v113, resize 0x00B6CB20, __copy 0x00B6B660), 39 NOADDR, no NEQ.
+  Its leaf line says RELOC_UNCHECKED (leaf 1483 v catalog 1476) until the rebound lands.
+purity (crawl/purity.py): genuine -> genuine; no __asm / naked / _emit / intrinsic / volatile / bare __forceinline / flag in the row or the header block.
+  The GetDef opt-in's `#pragma auto_inline` / `__declspec(noinline)` are the landed header's, unchanged.
+ppid (PPID.txt): 133 includers same, control DIFF; 0 landed files define FABLE_RETAIL_CLANDSCAPETHEME_CTOR / ..._GETMESHBUILDER
+test: tests/00b687d0_test.cpp PASS under tl.sh and vland (3 cases, 17 checks; PassPattern LANDSCAPE_RENDERER_BUILD_THEMES_TEST PASS unchanged)
+naming (nstat.py): 00b687d0 and 00b6bd40 agree_pdb before and after (table already binds both spellings once the add lands); inferred, not tracker-run
+grades used on this row (FIX6): 21 q.py (8 in the first feasibility pass, 2 release variants, 1 banned-spelling diagnostic, 1 diagnostic
+  header, then the GetDef opt-in, PASS22 swap and re-checks) + 6 vland (new pending ns/st x2, alone ns/st, head ns/st)
+REBOUNDS dry run: not run (the command was refused; see the agent's NOTES). The 1483 extent was checked directly: the old bytes are a prefix,
+  0x00B68D9A is `ret`, and 0x00B68D9B is int3.

@@ -56,6 +56,23 @@ struct CLandscapeTheme {                                                 // Ego_
     float      CliffSelfIllumination;                                    // +0x2c
     EWaterType WaterType;                                                // +0x30
     float      WaterHeight;                                              // +0x34
+#ifdef FABLE_RETAIL_CLANDSCAPETHEME_CTOR
+    // Retail opt-in (FIX5, row 0x00B687D0 CEngineLandscapeRenderer::BuildThemes): FableWin.pdb ??0CLandscapeTheme@@QAE@XZ (0x02C922D0;
+    // one PDB: FableWin only) zeroes the six texture ids, then WaterHeight (`fldz ; fstp [eax+34h]`), then WaterType, and leaves the
+    // min mipmaps and self-illumination unset. Inline in retail: the resize(n) default element of BuildThemes stores exactly these
+    // eight dwords (0x00B68814..0x00B68830). No layout change.
+    CLandscapeTheme()
+    {
+        BaseTexture = 0;
+        BackgroundBaseTexture = 0;
+        CliffTexture = 0;
+        BackgroundCliffTexture = 0;
+        BaseBumpMap = 0;
+        CliffBumpMap = 0;
+        WaterHeight = 0.0f;
+        WaterType = (EWaterType)0;
+    }
+#endif
 };
 class CEngineLandscapeRenderer : public CEngineComponent {
 #ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_LOADFOREGROUND_PASS30

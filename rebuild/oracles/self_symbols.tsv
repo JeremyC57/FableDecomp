@@ -21422,7 +21422,7 @@ address	symbol	status	leaf_given
 00b677a0	?UnregisterSubPatchForZSorting@CEngineLandscapeRenderer@@QAEXAAJ@Z	MATCH	UnregisterSubPatchForZSorting
 00b67ec0	?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z	RELOCATION_MATCH	AddFrameForegroundTexturesUsed
 00b68610	?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z	RELOCATION_MATCH	FrameStart
-00b687d0	?BuildThemes@CEngineLandscapeRenderer@@QAEXXZ	DIFFER(327v1476)	BuildThemes
+00b687d0	?BuildThemes@CEngineLandscapeRenderer@@AAEXXZ	RELOCATION_MATCH	?BuildThemes@CEngineLandscapeRenderer@@AAEXXZ
 00b6b0b0	?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	RELOCATION_MATCH	?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
 00b6b540	??$fill@PAVCVertexShader@@V1@@std@@YIXPAVCVertexShader@@0ABV1@@Z	MATCH	??$fill@
 00b6b610	??$__copy@PAVCVertexShader@@PAV1@H@std@@YIPAVCVertexShader@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy@

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z	00b6bd40	00b687d0	the call at 0x00B68899 (GetDef by class name and index; witness pair DISP32 -> 0x00B6BD40); the leaf of the landed RELOCATION_MATCH row 0x00B6BD40 (Ego_r / FableWin PDB spelling); this TU now emits the COMDAT copy (PASS22 body, as that row)

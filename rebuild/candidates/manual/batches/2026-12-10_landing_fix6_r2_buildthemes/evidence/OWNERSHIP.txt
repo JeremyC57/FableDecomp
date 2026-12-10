@@ -1,0 +1,9 @@
+r2_buildthemes ownership (agent FIX6)
+- Row: rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_BuildThemes_00b687d0.cpp (rows/00b687d0.cpp) and its test, both replaced whole.
+  candidates/landscape_renderer_build_themes_compiled.h is included only by that row and test (grep at main 4b3b60fd87): orphaned, left in place.
+- Header: HEADERS/engine/CEngineLandscapeRenderer.h = r1_layer_loadforeground's copy (worktree + GETMESHBUILDER) + FABLE_RETAIL_CLANDSCAPETHEME_CTOR
+  (FIX5's block, ported). No pending FIX5 / FAB1 run ships this header. ppid: 133 landed sources / tests include it transitively, all
+  preprocess identically; positive control (the row) differs; no landed file defines either macro.
+- Table: one add (GetDef<CEngineThemeDef> by class index -> 0x00B6BD40, witness 0x00B687D0); not present in the worktree table or any pending
+  FIX5 / FAB1 TABLE_CHANGES.
+- Catalog: 0x00B687D0 extent 1476 -> 1483 (REBOUNDS.tsv).

@@ -42169,3 +42169,4 @@ _IID_IDirectSound	012ac644	00c56f70
 ??2CLandscapeLayerMesh@@SIPAXIPAVCMovableResource@@@Z	00bfdcc0	00bf3b60
 ??0CLandscapeLayerMesh@@QAE@PBVCEngineLandscapeMap@@@Z	00bfddd0	00bf3b60
 ?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z	00bfe050	00bf3b60
+??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z	00b6bd40	00b687d0
