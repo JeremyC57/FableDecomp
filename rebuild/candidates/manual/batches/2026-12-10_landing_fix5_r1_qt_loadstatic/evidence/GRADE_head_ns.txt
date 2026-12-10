@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00bde390   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bde390   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bde390   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bde390   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+00bde390   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bde390   WARN RELOC_NAME: ?RequestFileBlock@CEngineStaticMapFileBlockManager@@QAEXJJJ@Z -> 00be06b0 labelled 'CEngineStaticMapFileBlockManager::AddRequest'
+00bde390   RELOCATION_MATCH PASS   LoadStaticContents
+
+WINS: 1
+  00bde390 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::LoadStaticContents
+EXIT 0

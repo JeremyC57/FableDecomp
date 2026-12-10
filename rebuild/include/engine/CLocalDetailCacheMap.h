@@ -22,6 +22,19 @@
 class CDataInputStream;
 class CLocalDetailObjectCollectionType;
 #endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+// Retail opt-in (FIX5, row 0x00BDE390 CLocalDetailCacheMap::CQuadTreeElement::LoadStaticContents; add-only, default off). Needs
+// FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS. Declares the element's LoadStaticContents / UnloadStaticContents / ClearLoadRequest, the
+// FableWin.pdb class allocators of both nested classes (??2 / ??3 ...@CLocalDetailCacheMap@@SI...@Z) and defines
+// CObjectCacheGroupCollection with the Ego_r.pdb members (retail 0x38 bytes: no SourceObjectCount). Declarations only.
+#ifndef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+#error FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS needs FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+#endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CALCBOUNDINGSPHERE
+#error FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS defines CObjectCacheGroupCollection in full; do not combine with _CALCBOUNDINGSPHERE
+#endif
+class CMemoryDataInputStream;
+#endif
 
 class CEngineMap;
 class CEngineStaticMapFileBlockManager;
@@ -57,6 +70,10 @@ public:
         unsigned char Pad[3];
     };
     class CObjectCacheGroupCollection;
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+    class CObjectTypeCollectionPalette;
+    class CObjectTypeCollection;
+#endif
     // Ego_r.pdb / FableWin.pdb CLocalDetailCacheMap::CQuadTreeElement (76 bytes, CMovableResource base); the same layout as the
     // FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE definition below, defined in the class here so that QuadTree can be typed.
     class CQuadTreeElement : public CMovableResource {
@@ -67,6 +84,19 @@ public:
         virtual bool CanRelocateData(long) const;
         // Ego_r.pdb / FableWin.pdb ?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z (0x00BDE290).
         void LoadHeader(CDataInputStream& stream);
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+        // FableWin.pdb ??2CQuadTreeElement@CLocalDetailCacheMap@@SIPAXIPAVCMovableResource@@@Z, ??3...@SIXPAXPAVCMovableResource@@@Z and
+        // ??3...@SIXPAX@Z (the landscape memory manager's AllocVirtual / FreeVirtual; new is expanded in retail 0x00BDE390).
+        static void* __fastcall operator new(unsigned int size, CMovableResource* owner);
+        static void __fastcall operator delete(void* p, CMovableResource* owner);
+        static void __fastcall operator delete(void* p);
+        // Ego_r.pdb / FableWin.pdb ?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@
+        // ABVCObjectTypeCollectionPalette@2@@Z (0x00BDE390), ?UnloadStaticContents@..@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z (0x00BDE020),
+        // ?ClearLoadRequest@..@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z (Ego_r 0x00A8F180; expanded in retail 0x00BDE390).
+        bool LoadStaticContents(CEngineStaticMapFileBlockManager* block_manager, const CObjectTypeCollectionPalette& palette);
+        void UnloadStaticContents(CEngineStaticMapFileBlockManager* block_manager);
+        void ClearLoadRequest(CEngineStaticMapFileBlockManager* block_manager);
+#endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE_FILEHEADER
         // Retail opt-in (FIX1 r5, row 0x00BDE290; add-only): Ego_r.pdb CLocalDetailCacheMap::CQuadTreeElement::CFileHeader, the 44-byte
         // on-disk element header (BoundingSphere +0, MaxFadeDistance +0x10, PrimitiveTypeMask +0x14, FileBlockPos +0x18, FileBlockSize
@@ -190,6 +220,40 @@ public:
     unsigned long PrimitiveTypeMask;
 };
 #endif
+#endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+// Ego_r.pdb CLocalDetailCacheMap::CObjectCacheGroupCollection (CMovableResource base; Next +4, BoundingSphere +8, MaxFadeDistance +0x18,
+// PrimitiveTypeMask +0x1C, ObjectTypeCollections +0x20, Map +0x24, FileBlockPos +0x28, FileBlockSize +0x2C, OffsetIntoFileBlock +0x30,
+// CacheGroupIndex +0x34, RenderUpdateNeeded / Loading bits +0x36). Retail is 0x38 bytes: the PDB's trailing SourceObjectCount (+0x38) is
+// absent (AllocVirtual(0x38) at 0x00BDE46C). Ctor ??0CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE@PAV1@J@Z (Ego_r 0x00A8F5C0,
+// FableWin 0x02E36DE0: Map = map, CacheGroupIndex = index, the rest zero; expanded in retail 0x00BDE390, defined by the includer).
+#pragma pack(push, 8)
+class CLocalDetailCacheMap::CObjectCacheGroupCollection : public CMovableResource {
+public:
+    static void* __fastcall operator new(unsigned int size, CMovableResource* owner);
+    static void __fastcall operator delete(void* p, CMovableResource* owner);
+    static void __fastcall operator delete(void* p);       // FableWin.pdb ??3CObjectCacheGroupCollection@CLocalDetailCacheMap@@SIXPAX@Z
+    CObjectCacheGroupCollection(CLocalDetailCacheMap* map, long cache_group_index);
+    virtual ~CObjectCacheGroupCollection();                                // 0x00BDDE80
+    virtual void RelocateData(long, void*, void*, long);
+    virtual bool CanRelocateData(long) const;                              // 0x00BDDA10
+    // Ego_r.pdb ?LoadHeader@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXAAVCMemoryDataInputStream@@@Z (0x00BDE190).
+    void LoadHeader(CMemoryDataInputStream& stream);
+    CObjectCacheGroupCollection* Next;
+    C3DBoundingSphere BoundingSphere;
+    float MaxFadeDistance;
+    unsigned long PrimitiveTypeMask;
+    CObjectTypeCollection* ObjectTypeCollections;
+    CLocalDetailCacheMap* Map;
+    long FileBlockPos;
+    long FileBlockSize;
+    long OffsetIntoFileBlock;
+    unsigned short CacheGroupIndex;
+    bool RenderUpdateNeeded:1;
+    bool Loading:1;
+};
+#pragma pack(pop)
+FABLE_STATIC_ASSERT_AT(184, sizeof(CLocalDetailCacheMap::CObjectCacheGroupCollection) == 0x38);
 #endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
 FABLE_STATIC_ASSERT_AT(180, sizeof(CLocalDetailCacheMap::CFileHeader) == 0xc);

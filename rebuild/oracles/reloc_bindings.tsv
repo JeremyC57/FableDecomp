@@ -34545,11 +34545,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z	00bf7400	00bdc180
 ?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ	00bdc000	00bdc180
 ?UpdateStaticLOD@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@@Z	00bf8810	00bdc180
-??0CQuadTreeElement@@QAE@PAVCLocalDetailCacheMap@@JJJJ@Z	00bddf30	00bde390
-??_7CObjectCacheGroupCollection@@6B@	012a7ddc	00bde390
-?LoadHeader@CObjectCacheGroupCollection@@QAEXAAVCMemoryDataInputStream@@@Z	00bde190	00bde390
-?LoadHeader@CQuadTreeElement@@QAEXAAVCMemoryDataInputStream@@@Z	00bde290	00bde390
-?RequestFileBlock@CEngineStaticMapFileBlockManager@@QAEXJJJ@Z	00be06b0	00bde390
 ?Allocate@CMovableResourceMemoryPool@@QAEPAXIPAVCMovableResource@@@Z	00bd9af0	00bde860
 ?Load@CObjectTypeCollection@CLocalDetailCacheMap@@QAE_NAAVCDataInputStream@@ABVCObjectTypeCollectionPalette@2@@Z	00bde680	00bde860
 ?g_pEngineGlobals_01436ea8@@3PAUCEngineGlobals@@A	01436ea8	00bde860
@@ -42167,3 +42162,5 @@ _IID_IDirectSound	012ac644	00c56f70
 ?ReleaseBuffers@CWaterPatchMesh@@QAEXXZ	00beaa00	00bf4220
 ?LoadTextures@CEngineLandscapePatch@@AAE_NM@Z	00bf4130	00bf4220
 ?IsBackgroundAtFullDetailInArea@CEngineLandscapeMap@@QBE_NJJJJ@Z	00bdc150	00bf4220
+?LoadHeader@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXAAVCMemoryDataInputStream@@@Z	00bde190	00bde390
+?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bde020	00bde390

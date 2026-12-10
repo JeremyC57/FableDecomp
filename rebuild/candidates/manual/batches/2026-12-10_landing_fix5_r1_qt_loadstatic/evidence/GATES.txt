@@ -1,0 +1,11 @@
+r1_qt_loadstatic gates (agent FIX5)
+grade new ns: 00bde390 RELOCATION_MATCH PASS, EXIT 0, no warnings (GRADE_new_ns.txt; sandbox with rows/, tests/, HEADERS/ and TABLE_CHANGES applied to a reloc_bindings copy; no other overlay)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bde390 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_st.txt)
+grade head ns: RELOCATION_MATCH PASS with 5 WARN SHARED_HEADER_AVAILABLE + WARN RELOC_NAME (RequestFileBlock -> AddRequest); head st: HEADER_POLICY
+q.py first grade (x/dev/de390b.cpp): RELOCATION_MATCH (2 grades total, the second after adding the usual operator delete declarations)
+witness pairs (PAIRS_new_00bde390.txt): 18 relocations, every symbol bound (two by the TABLE_CHANGES adds)
+pk_all 00bde390 new: 14 NOADDR (inline COMDATs), 4 EQ_AMBIG (??_GCMovableResource, the in-TU vtable's deleting dtor), no NEQ; head: 12 NOADDR, 4 EQ_AMBIG
+purity: 00bde390 genuine -> genuine
+header: engine/CLocalDetailCacheMap.h add-only opt-in FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS on the worktree (= main d3a089b370) version; ppid 17 same / 0 DIFF, control DIFF (PPID.txt)
+test: tests/00bde390_test.cpp PASS under tl.sh (/Od, linked, run) and in vland (00bde390_TEST PASS, the catalogued pattern); compiled from the row itself
+naming: nstat.py before/after in EXPECTED_MOVES.tsv (inferred, not tracker-run)

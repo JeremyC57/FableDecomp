@@ -1,0 +1,19 @@
+# leaf ?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMemoryDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ_AMBIG	EQ	009d5110	bf	pickany	31	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bdf720	c	pickany	31	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+EQ_AMBIG	EQ	00be8d90	c	pickany	31	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bf8c60	c	pickany	31	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??2CObjectCacheGroupCollection@CLocalDetailCacheMap@@SIPAXIPAVCMovableResource@@@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??0CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE@PAV1@J@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??2CQuadTreeElement@CLocalDetailCacheMap@@SIPAXIPAVCMovableResource@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?ClearLoadRequest@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ

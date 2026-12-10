@@ -1,0 +1,7 @@
+address	from	to	why
+00bde390	agree_unverified	split_fixable	new nested PDB leaf beside the caller 0x00BDEBF0 binding of the old global spelling (witness 00bdebf0) until that caller is respelled (NAME_FIXES); then agree_pdb (nstat.py on the table copy; inferred, not tracker-run)
+00bde190	agree_unverified	agree_pdb	the global-scope LoadHeader binding (witness 00bde390) is deleted; only the nested PDB spelling remains (nstat.py)
+00bddf30	split_fixable	agree_pdb	the global-scope ctor binding (witness 00bde390) is deleted (nstat.py)
+00bde290	split_fixable	agree_pdb	the wrong ?LoadHeader@CQuadTreeElement@@..CMemoryDataInputStream binding (witness 00bde390) is deleted (nstat.py)
+00be06b0	split_fixable	agree_pdb	the invented RequestFileBlock binding (witness 00bde390) is deleted (nstat.py)
+00bde020	split_unknown	split_fixable	the nested PDB UnloadStaticContents binding is added beside the definer/caller global spellings (NAME_FIXES; nstat.py)

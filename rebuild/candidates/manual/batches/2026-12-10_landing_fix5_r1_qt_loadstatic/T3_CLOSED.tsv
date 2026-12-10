@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf301	0x00BDDF30	port	binder 0x00bde390: binder self LoadStaticContents sits on the global polymorphic CQuadTreeElement model; nesting it in CLocalDetailCacheMap renames the self leaf: binder self T3

@@ -1,0 +1,20 @@
+# ppid: the 17 landed sources / tests that (transitively) include engine/CLocalDetailCacheMap.h, clang -E -P against the worktree include tree v a symlink copy with the overlay headers swapped in (include-root path in __FILE__ strings normalised; blank lines dropped: -P keeps a stray blank line where a skipped #ifdef block was); positive control = the run rows
+# macro grep: 0 landed files define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+same rebuild/src/compiled/00/b4/CEngineMap_OpenDevelopmentStaticMap_00b42530.cpp
+same rebuild/src/compiled/00/b4/CEngineMap_OpenRetailStaticMap_00b41e50.cpp
+same rebuild/src/compiled/00/b4/CEngineMap_SetMapVisibility_00b41db0.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_CanRelocateData_00bdda10.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_CanRelocateData_00bdd910.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_CQuadTreeElement_00bddf30.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_CalcBoundingSphereAndFadeDistanceFromChildren_00bdf100.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_CanRelocateData_00bddd10.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_LoadHeader_00bde290.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_ValidationTest_00bde080.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_scalardeletingdestructor_00bdfa10.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMap_OnMapVisibilityChanged_00bde160.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMap_OpenStaticMap_00bdf010.cpp
+same rebuild/src/compiled/00/bd/CLocalDetailCacheMap_Render_00bddd70.cpp
+same rebuild/src/compiled/00/bd/CObjectCacheGroupCollection_LoadHeader_00bde190.cpp
+same rebuild/src/compiled/00/bf/CLocalDetailPrimitiveBase_CanRelocateData_00bf9a80.cpp
+same rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_ValidationTest_00bde080_test.cpp
+control DIFF 00bde390.cpp

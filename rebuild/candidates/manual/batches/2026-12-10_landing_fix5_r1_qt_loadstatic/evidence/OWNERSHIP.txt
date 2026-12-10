@@ -1,0 +1,7 @@
+0x00BDE390: catalog row CLocalDetailCacheMap::CQuadTreeElement::LoadStaticContents (auto-re-candidates.tsv, 618 bytes); retail `ret 8` thiscall.
+PDB: ?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+Ego_r 00a8fee0, FableWin 02e38b70 (two name sets). Callers: 0x00BDEBF0 CQuadTreeElement::Update (landed, global-scope model; NAME_FIXES).
+Callees (all bound, see PAIRS_new_00bde390.txt): AddRequest 0x00BE06B0, IsBlockLoaded 0x00BE0480, GetBlockData 0x00BE04C0, ReleaseRequest 0x00BE0400,
+CMemoryDataInputStream 0x00994930, ~CDataStream 0x00993B10, ReadWithSrcChunkOverflow 0x00993CA0, AllocVirtual 0x00BD9AF0, GPLandscapeRenderer 0x01436EA8,
+vtable ??_7CObjectCacheGroupCollection@CLocalDetailCacheMap@@6B@ 0x012A7DDC, CObjectCacheGroupCollection::LoadHeader 0x00BDE190, CQuadTreeElement ctor 0x00BDDF30,
+LoadHeader 0x00BDE290, UnloadStaticContents 0x00BDE020.

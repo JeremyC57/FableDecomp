@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bde390   RELOCATION_MATCH PASS   LoadStaticContents
+
+WINS: 1
+  00bde390 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z

@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??0CQuadTreeElement@@QAE@PAVCLocalDetailCacheMap@@JJJJ@Z	00bddf30	00bde390	global-scope stand-in spelling; the row now calls the PDB ctor ??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z (bound 00bddf30, witness 00bdefc0)
+delete	??_7CObjectCacheGroupCollection@@6B@	012a7ddc	00bde390	global-scope stand-in spelling; the row emits ??_7CObjectCacheGroupCollection@CLocalDetailCacheMap@@6B@ (bound 012a7ddc, witness 00bdde80)
+delete	?LoadHeader@CObjectCacheGroupCollection@@QAEXAAVCMemoryDataInputStream@@@Z	00bde190	00bde390	global-scope stand-in spelling (self_symbols 00bde190 is the nested PDB spelling)
+delete	?LoadHeader@CQuadTreeElement@@QAEXAAVCMemoryDataInputStream@@@Z	00bde290	00bde390	wrong spelling (FIX1 DEBT); PDB ?LoadHeader@CQuadTreeElement@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z is bound (00bde290, witness 00bdf010)
+delete	?RequestFileBlock@CEngineStaticMapFileBlockManager@@QAEXJJJ@Z	00be06b0	00bde390	invented name; the row calls the PDB ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z (bound 00be06b0, witness 00bf6530; FableWin 0x02E38B70 call 21)
+add	?LoadHeader@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXAAVCMemoryDataInputStream@@@Z	00bde190	00bde390	the call at 0x00BDE4D7; PDB spelling (Ego_r 00a8fd10), the landed definer 0x00BDE190 self symbol
+add	?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bde020	00bde390	the call at 0x00BDE547; PDB spelling (Ego_r 00a8f800, FableWin call 38 of 0x02E38B70); the landed definer 0x00BDE020 still emits the global-scope spelling (NAME_FIXES)
