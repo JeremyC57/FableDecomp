@@ -2431,3 +2431,4 @@ date	account	item	kind	status	note
 2026-12-10	A	FIX4B run r2_patch_updateforeground (0x00BF4220 CEngineLandscapePatch::UpdateForeground re-authored)	author	done	landing batches/2026-12-10_landing_fix4_r2_patch_updateforeground
 2026-12-10	A	FIX5A run r1_qt_loadstatic (0x00BDE390 CLocalDetailCacheMap::CQuadTreeElement::LoadStaticContents re-authored nested)	author	done	landing batches/2026-12-10_landing_fix5_r1_qt_loadstatic
 2026-12-10	A	FIX5B run r2_lmap_openstatic (0x00BDD0E0 CEngineLandscapeMap::OpenStaticMap re-authored)	author	done	landing batches/2026-12-10_landing_fix5_r2_lmap_openstatic
+2026-12-10	A	FAB1A run r1_patch_loadforeground (0x00BF3B60 CEngineLandscapePatch::LoadForegroundPatch hand-authored)	author	done	landing batches/2026-12-10_landing_fab1_r1_patch_loadforeground
