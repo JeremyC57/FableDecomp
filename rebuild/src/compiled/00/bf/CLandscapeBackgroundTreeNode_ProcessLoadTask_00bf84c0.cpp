@@ -7,7 +7,7 @@
 // Callees: GFGetFastSubFrameTimer 0x009E1C70; TestIfLoadTaskCanBeAborted 0x00BF6490; on the file-block manager 0x00BE0400 (unlock),
 //   0x00BE0420 (prioritise), 0x00BE0480 (is loaded), 0x00BE04C0 (block data); CMemoryDataInputStream(data, size) 0x00994930 /
 //   dtor 0x00993B10; CLandscapeBackgroundPatch operator new(size, CMovableResource*) 0x00BE5BB0 (__fastcall) / ctor 0x00BE5FA0 /
-//   Load(CDataInputStream&, float, float) 0x00BE8920; split-branch operator new 0x00BF6260 / ctor 0x00BF8C80 / Load 0x00BF7B90 /
+//   LoadCompressed(CMemoryDataInputStream&, float, float) 0x00BE8920; split-branch operator new 0x00BF6260 / ctor 0x00BF8C80 / Load 0x00BF7B90 /
 //   background loading 0x00BF8430; load task start 0x00BF6410 and scalar deleting destructor 0x00BF8C10; the engine resource
 //   pool (g_pEngine 0x01436EA8 +0x6B0) Free 0x00BD9B90; OnSubNodeLoaded 0x00BF6750 (descriptive name).
 // Layout: Ego_r.pdb CLandscapeBackgroundTreeNode shifted -8 from LODLoadInfo on (retail AsyncLoadTask +0x98 vs PDB +0xa0;
@@ -26,6 +26,9 @@ typedef unsigned int size_t;
 double __fastcall GFGetFastSubFrameTimer();         // 0x009E1C70
 enum LS_LOADING_STATUS { LS_NONE, LS_LOADED, LS_LOADING, LS_FAILED };
 class CDataInputStream;
+// FIX3 (2026-12-10): the call to 0x00BE8920 respelled to the PDB ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z
+//   (Ego_r.pdb 009caa80, FableWin.pdb 02cdf170); it was the ?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z spelling, the PDB
+//   name of 0x00BE7D70 (the function LoadCompressed calls).
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #include "engine/CMemoryDataInputStream.h"
@@ -61,7 +64,7 @@ class CLandscapeBackgroundPatch : public CLandscapeBackgroundSubNodeBase { publi
     static void* __fastcall operator new(size_t size, CMovableResource* owner);   // 0x00BE5BB0
     static void __fastcall operator delete(void* p, CMovableResource* owner);
     CLandscapeBackgroundPatch(CLandscapeBackgroundTreeNode* parent);   // 0x00BE5FA0
-    bool Load(CDataInputStream& stream, float minZ, float maxZ);      // 0x00BE8920
+    bool LoadCompressed(CMemoryDataInputStream& stream, float minz, float maxz);   // 0x00BE8920 (FIX3: was the made-up Load(CDataInputStream&, float, float))
     unsigned char _body[0x11c - 4];
 };
 struct CLandscapeBackgroundLoadTask {               // 16 bytes
@@ -137,7 +140,7 @@ LS_LOADING_STATUS CLandscapeBackgroundTreeNode::ProcessLoadTask(long lod, double
                 AsyncLoadTask = 0;
                 return LS_FAILED;
             }
-            if (!patch->Load(stream, PeekMinZ(), PeekMaxZ())) {
+            if (!patch->LoadCompressed(stream, PeekMinZ(), PeekMaxZ())) {
                 if (AsyncLoadTask) AsyncLoadTask->ScalarDeletingDestructor(1);
                 AsyncLoadTask = 0;
                 delete patch;

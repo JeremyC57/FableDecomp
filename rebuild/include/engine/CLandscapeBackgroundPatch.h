@@ -60,6 +60,14 @@ private:
     void RenderWithOcclusion(long& queryHandle, bool& occluded);            // 0x00BE79D0
 public:
 #endif
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH_LOAD
+    // Opt-in (FIX3, rows 0x00BE8920 / 0x00BE7D70): Ego_r.pdb / FableWin.pdb ?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z
+    // (Ego_r 009c9ec0, FableWin 02cdf860; retail 0x00BE7D70) and ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z
+    // (Ego_r 009caa80, FableWin 02cdf170; retail 0x00BE8920; it calls Load). Parameter names from FableWin.pdb (stream, minz, maxz).
+    // Declarations only; no layout change.
+    bool Load(class CDataInputStream& stream, float minz, float maxz);                  // 0x00BE7D70
+    bool LoadCompressed(class CMemoryDataInputStream& stream, float minz, float maxz);  // 0x00BE8920
+#endif
     CLandscapeBackgroundTreeNode*   Parent;                  // +0x04
     CPatchTesselationEdgeStrip      EdgeStrips[4];           // +0x08
     CTexture*                       Texture;                 // +0xb8

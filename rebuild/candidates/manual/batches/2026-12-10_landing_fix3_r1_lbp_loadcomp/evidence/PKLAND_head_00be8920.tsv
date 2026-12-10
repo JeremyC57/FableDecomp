@@ -1,0 +1,4 @@
+# leaf ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 481 bytes v retail 365; no single object block of the retail length)
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L423
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L424
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z

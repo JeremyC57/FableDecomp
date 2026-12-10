@@ -1,0 +1,8 @@
+# leaf ?ProcessBackgroundLoading@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@00@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMemoryDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CLandscapeBackgroundSubNodeSplitBranch@@SAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekMinZ@CLandscapeBackgroundTreeNode@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekMaxZ@CLandscapeBackgroundTreeNode@@QBEMXZ
+EQ	EQ	00bf6130	b	pickany	36	36	n	n	?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ
+EQ	EQ	00bf6160	b	pickany	36	36	n	n	?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ

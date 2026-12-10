@@ -1,0 +1,13 @@
+r1_lbp_loadcomp gates (agent FIX3)
+All new grades run in a sandbox whose rebuild/oracles/reloc_bindings.tsv has TABLE_CHANGES.tsv applied (1 delete, 2 adds).
+grade new ns: 00be8920 RELOCATION_MATCH PASS, 00bf8030 RELOCATION_MATCH PASS, 00bf84c0 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_ns.txt); no RELOC_CONFLICT
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00be8920 RELOCATION_MATCH PASS; 00bf8030 / 00bf84c0 HEADER_POLICY (their local class models: SHARED_HEADER_AVAILABLE), the same as HEAD st; EXIT 0 (GRADE_new_st.txt)
+grade head ns: 00be8920 DIFFER(328v365) PASS, 00bf8030 RELOCATION_MATCH PASS, 00bf84c0 RELOCATION_MATCH PASS
+grade head st: 00be8920 LEAF_MISMATCH PASS, 00bf8030 HEADER_POLICY, 00bf84c0 HEADER_POLICY
+witness pairs (PAIRS_new_*.txt, reloc_identity.check on the new objects): 00be8920 emits ?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z -> 0x00BE7D70; 00bf8030 and 00bf84c0 emit ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z -> 0x00BE8920; no HARD; the only WARNs are the pre-existing RELOC_NAME manifest-label notes on the operator new targets
+pk_all 00be8920: 7 NOADDR, all inline header COMDATs (Read, ReadType<long>, ReadSLONG, ReadConstData, GetBuffer, the implicit stream dtors); no NEQ
+pk_all 00bf8030: 2 EQ, 5 NOADDR; 00bf84c0: 4 NOADDR; no NEQ
+purity: 00be8920 genuine -> genuine; 00bf8030 genuine -> genuine; 00bf84c0 genuine -> genuine
+ppid (PPID.txt): 153 landed includers of engine/CLandscapeBackgroundPatch.h preprocess identically with the HEADERS copy; control rows: 00be8920 DIFF (uses the opt-in), 00bf8030 same (does not include it)
+tests: 00be8920 new test PASS under tl.sh (/Od, linked, run) and in vland (pass pattern LANDSCAPE_BACKGROUND_PATCH_COMPRESSED_TEST PASS); 00bf8030 / 00bf84c0 tests unchanged (standalone models), PASS
+## crawl/purity.py classify, HEAD (orig/) / new (rows/): 00be8920 genuine/genuine 00bf8030 genuine/genuine 00bf84c0 genuine/genuine

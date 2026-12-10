@@ -1,0 +1,2 @@
+address	from	to	why
+00be7d70	unmeasured	agree_pdb	the new binding ?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z -> 00be7d70 (witness 00be8920); computed with tools/nstat.py (naming_remainder rule) on the table with TABLE_CHANGES applied. 00be8920 stays agree_pdb (its one spelling changes from the 0x00BE7D70 PDB name to its own, LoadCompressed)

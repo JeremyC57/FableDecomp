@@ -7,7 +7,7 @@
 // Callees: GFGetFastSubFrameTimer 0x009E1C70; the LOD band calculation 0x00BF7DF0; StartTreeLoadTask 0x00BF6530 and
 //   StartPatchLoadTask 0x00BF65B0 (FableWin.pdb names); the sub-node's slot 4 (+0x10, is-patch test); the file-block manager
 //   0x00BE0420 (prioritise), 0x00BE0480 (is loaded), 0x00BE04C0 (block data); CMemoryDataInputStream(data, size) 0x00994930 /
-//   dtor 0x00993B10; patch operator new 0x00BE5BB0 / ctor 0x00BE5FA0 / Load 0x00BE8920; the engine resource pool
+//   dtor 0x00993B10; patch operator new 0x00BE5BB0 / ctor 0x00BE5FA0 / LoadCompressed 0x00BE8920; the engine resource pool
 //   (g_pEngine 0x01436EA8 +0x6B0) Alloc 0x00BD9AF0 (the split branch's operator new, expanded inline here); split-branch ctor
 //   0x00BF8C80 / Load 0x00BF7B90 / ProcessBackgroundLoading 0x00BF8430; load-task scalar deleting destructor 0x00BF8C10.
 // Layout: as ProcessLoadTask 0x00BF84C0 (Ego_r.pdb CLandscapeBackgroundTreeNode shifted -8 from LODLoadInfo on; FileBlockPos
@@ -19,6 +19,9 @@
 //   CMemoryDataInputStream dtor spelling at 0x00993B10) is replaced by the shared engine/CMemoryDataInputStream.h class, whose
 //   compiler-generated destructor calls ~CDataStream 0x00993B10 directly (??1CDataStream@@UAE@XZ, Ego_r.pdb 0x00AFBBB0 +
 //   FableWin.pdb 0x03080440; engine/CDataInputStream.h retry11a note).
+// FIX3 (2026-12-10): the call to 0x00BE8920 respelled to the PDB ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z
+//   (Ego_r.pdb 009caa80, FableWin.pdb 02cdf170; FableWin's ProcessBackgroundLoading 02de2150 calls LoadCompressed at 02de2918). It was the
+//   ?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z spelling, which is the PDB name of 0x00BE7D70 (the function LoadCompressed calls).
 typedef unsigned int size_t;
 double __fastcall GFGetFastSubFrameTimer();         // 0x009E1C70
 enum LS_LOADING_STATUS { LS_NONE, LS_LOADED, LS_LOADING, LS_FAILED };
@@ -60,7 +63,7 @@ class CLandscapeBackgroundPatch : public CLandscapeBackgroundSubNodeBase { publi
     static void* __fastcall operator new(size_t size, CMovableResource* owner);   // 0x00BE5BB0
     static void __fastcall operator delete(void* p, CMovableResource* owner);
     CLandscapeBackgroundPatch(CLandscapeBackgroundTreeNode* parent);   // 0x00BE5FA0
-    bool Load(CDataInputStream& stream, float minZ, float maxZ);      // 0x00BE8920
+    bool LoadCompressed(CMemoryDataInputStream& stream, float minz, float maxz);   // 0x00BE8920 (FIX3: was the made-up Load(CDataInputStream&, float, float))
     unsigned char _body[0x11c - 4];
 };
 struct CLandscapeBackgroundLoadTask {               // 16 bytes
@@ -163,7 +166,7 @@ LS_LOADING_STATUS CLandscapeBackgroundTreeNode::ProcessBackgroundLoading(double 
                 AsyncLoadTask = 0;
                 return LS_FAILED;
             }
-            if (!patch->Load(stream, PeekMinZ(), PeekMaxZ())) {
+            if (!patch->LoadCompressed(stream, PeekMinZ(), PeekMaxZ())) {
                 if (AsyncLoadTask) AsyncLoadTask->ScalarDeletingDestructor(1);
                 AsyncLoadTask = 0;
                 delete patch;

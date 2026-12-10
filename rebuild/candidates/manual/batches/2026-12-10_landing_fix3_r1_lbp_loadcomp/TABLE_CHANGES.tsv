@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z	00be8920	00bf8030	wrong target: that spelling is the PDB name of 0x00BE7D70 (Ego_r 009c9ec0, FableWin 02cdf860); 0x00BF8030 now calls 0x00BE8920 by its PDB name LoadCompressed (NAME_FIXES)
+add	?Load@CLandscapeBackgroundPatch@@QAE_NAAVCDataInputStream@@MM@Z	00be7d70	00be8920	the call at +0x148 (retail `call 0x00BE7D70`); PDB spelling (Ego_r 009c9ec0, FableWin 02cdf860)
+add	?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z	00be8920	00bf8030	the call at 0x00BF82BA (retail `call 0x00BE8920`); PDB spelling (Ego_r 009caa80, FableWin 02cdf170; FableWin 02de2918 calls it)
