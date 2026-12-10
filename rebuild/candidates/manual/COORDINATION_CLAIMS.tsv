@@ -2428,3 +2428,4 @@ date	account	item	kind	status	note
 2026-12-10	A	FIX3D run r4_loadtask_respell (tree-node load-task respells and 0x00BF7B90 CLandscapeBackgroundSubNodeSplitBranch::Load)	author	done	landing batches/2026-12-10_landing_fix3_r4_loadtask_respell
 2026-12-10	A	FIX3E run r5_patch_loadheader (0x00BF3A90 CEngineLandscapePatch::LoadHeader re-authored)	author	done	landing batches/2026-12-10_landing_fix3_r5_patch_loadheader
 2026-12-10	A	FIX4A run r1_patch_loadtextures (0x00BF4130 CEngineLandscapePatch::LoadTextures re-authored)	author	done	landing batches/2026-12-10_landing_fix4_r1_patch_loadtextures
+2026-12-10	A	FIX4B run r2_patch_updateforeground (0x00BF4220 CEngineLandscapePatch::UpdateForeground re-authored)	author	done	landing batches/2026-12-10_landing_fix4_r2_patch_updateforeground
