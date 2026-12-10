@@ -1,0 +1,4 @@
+address	old	new	evidence
+01436eac	?g_pResourceBank_01436eac@@3PAVCResourceBank@@A (binder 00becba0)	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	Ego_r.pdb + FableWin.pdb publics; one address one name
+01436eac	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A (binder 00b23ce0)	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	same
+01436eac	?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A (binder 00b3b4f0)	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	same

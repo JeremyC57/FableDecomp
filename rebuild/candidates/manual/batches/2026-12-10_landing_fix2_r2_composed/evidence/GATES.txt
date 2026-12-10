@@ -1,0 +1,12 @@
+Base: wt_BEH69 = main c9feb40cdc; no stack.
+grade HEAD ns: DIFFER(300v302) PASS; HEAD st: LEAF_MISMATCH PASS
+grade new ns (sandbox, rows/tests at repo paths): RELOCATION_MATCH PASS, WINS 1, EXIT 0, no WARN
+grade new st (STRICT_HEADERS + STRICT_LEAF): RELOCATION_MATCH PASS, WINS 1, EXIT 0, no WARN
+reloc pairs (reloc_identity.check, no HARD / WARN): CVectorMap<long,CCompositeSurfaceInfo>::LowerBound -> 0x00BED2A0 (TABLE add);
+  ?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A -> 0x01436EAC (TABLE add);
+  GetComposedSurface -> 0x00B2B9B0 (self symbol); ?Uninitialise@CGraphicFrameData@@QAEXXZ -> 0x009FCBA0 (bound); ??3@YAXPAX@Z -> 0x00BFE9BC (x4)
+pk_all (PKLAND_new_00bebed0.tsv): 3 EQ (LowerBound 0x00BED2A0 pick-any, ~CCountedPointer<CTexture> 0x0041BC90, CGraphicFrameData
+  scalar deleting dtor 0x0041BDF0), 15 NOADDR inline COMDATs; no NEQ
+headers: none changed
+purity: HEAD genuine / new genuine
+witness stage: not run (two table adds, both witnessed by this row's relocation at the named offsets)

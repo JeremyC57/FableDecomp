@@ -1,0 +1,2 @@
+# leaf ?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@AAJAAV?$CVectorMap@JUCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JUCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 518 bytes v retail 302; no single object block of the retail length)
+NOADDR	NOADDR	-	-	static	145	-	n	n	?ReleaseGraphicFrameData@@YAXPAVCGraphicFrameData@@@Z

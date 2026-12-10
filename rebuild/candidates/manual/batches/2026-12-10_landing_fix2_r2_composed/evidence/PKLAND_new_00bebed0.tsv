@@ -1,0 +1,19 @@
+# leaf ?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTexture@CGraphicFrameData@@QBEPAVCTexture@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetTexture@CGraphicFrame@@QBEPAVCTexture@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGraphicFrame@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentMorph@CCompositeSurfaceCache@@QAEAAVCEngineTextureMorph@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ
+EQ	EQ	0041bc90	b	pickany	53	53	n	n	??1?$CCountedPointer@VCTexture@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCCompositeSurfaceCache@@@@QBEPAVCCompositeSurfaceCache@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEPAVCCompositeBlendDesc@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CGraphicFrameData@@QAE@XZ
+EQ	EQ	0041bdf0	b	pickany	85	85	n	n	??_GCGraphicFrameData@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCurrentMorph@CCompositeSurfaceInfo@@QAEAAVCEngineTextureMorph@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEAAVCCompositeBlendDesc@@I@Z
+EQ	EQ	00bed2a0	a	pickany	70	70	y	y	?LowerBound@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	?Release@CGraphicFrameData@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	94	-	n	n	??1CGraphicFrame@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z

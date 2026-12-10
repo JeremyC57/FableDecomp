@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bebed0   DIFFER(300v302)  PASS   GetComposedTexture
+
+WINS: 0
+EXIT 0

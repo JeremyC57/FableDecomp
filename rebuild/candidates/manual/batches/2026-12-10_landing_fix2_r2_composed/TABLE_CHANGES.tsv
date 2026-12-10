@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?LowerBound@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z	00bed2a0	00bebed0	the STLport spelling of the call at +0x0C (Ego_r.pdb's Dinkumware spelling returns _Vector_iterator); pk_all EQ against 0x00BED2A0 (pick-any copy, 70 bytes; self symbol there is the CSkeletalMorph instance)
+add	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	01436eac	00bebed0	Ego_r.pdb / FableWin.pdb public name of the global read at +0x48; the address carries three made-up bindings (NAME_FIXES)

@@ -22190,7 +22190,7 @@ address	symbol	status	leaf_given
 00bebbb0	?IsSimulationRunning@CEngineInternalPrimitiveMeshBase@@QAE_NJ@Z	RELOCATION_MATCH	IsSimulationRunning
 00bebc30	??0CEnginePrimitiveManagerMeshBase@@QAE@PAX@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerMeshBase@
 00bebe90	?Assign@CKeyedBuffer_00bebe90@@QAEXABUCRetailTree_erase004aba70@@@Z	RELOCATION_MATCH	Assign
-00bebed0	?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@AAJAAV?$CVectorMap@JUCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JUCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z	DIFFER(300v302)	GetComposedTexture
+00bebed0	?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z
 00bec000	?PreloadDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z	DIFFER(319v1124)	PreloadDiffuseTexture
 00bec470	?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z	DIFFER(467v526)	PreloadBumpTexture
 00bec8b0	?CollectStats@CEngineInternalPrimitiveMeshBase@@QAEXAAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z	RELOCATION_MATCH	CollectStats

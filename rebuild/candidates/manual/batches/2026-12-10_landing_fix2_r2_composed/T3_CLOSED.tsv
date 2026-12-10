@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf491	0x00BEBED0	header edit	SI -> CI (private static) plus a CCompositeSurfaceInfo class-key U -> V inside a CVectorMap template argument, in a candidates header stub (HP3 Q7f): not examined further

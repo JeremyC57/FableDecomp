@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bebed0   RELOCATION_MATCH PASS   GetComposedTexture
+
+WINS: 1
+  00bebed0 RELOCATION_MATCH CEnginePrimitiveManagerMeshBase::?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z
