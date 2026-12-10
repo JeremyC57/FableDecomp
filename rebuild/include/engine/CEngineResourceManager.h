@@ -74,6 +74,14 @@ public:
 #ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_TERRAIN_ACCESSORS_PASS30
     const class CGraphicInfoFrame* GetTerrainTexture(long index);
     const CGraphicDataBank* PeekTerrainBank() const;
+#ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_TERRAINPROCEDURALSOURCE
+    // Nested add-only opt-in (agent FIX6, row 0x00BFE050 CLandscapeLayerMesh::LoadForeground): FableWin.pdb (one PDB)
+    // ?GetTerrainProceduralSourceTexture@CEngineResourceManager@@QAEPBVCGraphicInfoFrame@@J@Z (0x02CDE390) and
+    // ?PeekTerrainProceduralSource@CEngineResourceManager@@QBEPBVCGraphicDataBank@@XZ (0x02CDE3C0), the GetTerrainTexture / PeekTerrainBank
+    // twins (bank 0 too); expanded in retail at 0x00BFE72E. Bodies below; no layout change.
+    const class CGraphicInfoFrame* GetTerrainProceduralSourceTexture(long index);
+    const CGraphicDataBank* PeekTerrainProceduralSource() const;
+#endif
 #elif defined(FABLE_RETAIL_CENGINERESOURCEMANAGER_SEAMIDGROUND)
     // Original PDB member, donor02C85C70; disabled original water texture path.
     const class CGraphicInfoFrame* GetTerrainTexture(long index);
@@ -345,6 +353,17 @@ FABLE_FORCEINLINE const CGraphicInfoFrame* CEngineResourceManager::GetTerrainTex
 {
     return PeekTerrainBank()->PeekGraphicInfoFrame(index, 0);
 }
+#ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_TERRAINPROCEDURALSOURCE
+// FableWin 0x02CDE3C0 / 0x02CDE390: the same two typed forwarders over bank 0.
+FABLE_FORCEINLINE const CGraphicDataBank* CEngineResourceManager::PeekTerrainProceduralSource() const
+{
+    return PeekGraphicBank(MAIN_GRAPHIC_BANK_NO);
+}
+FABLE_FORCEINLINE const CGraphicInfoFrame* CEngineResourceManager::GetTerrainProceduralSourceTexture(long index)
+{
+    return PeekTerrainProceduralSource()->PeekGraphicInfoFrame(index, 0);
+}
+#endif
 #endif
 FABLE_STATIC_ASSERT_AT(172, sizeof(CEngineResourceManager)==0x31e0);
 #endif // FABLE_ENGINE_CENGINERESOURCEMANAGER_H

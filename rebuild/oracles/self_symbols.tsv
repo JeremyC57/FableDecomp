@@ -22347,7 +22347,7 @@ address	symbol	status	leaf_given
 00bfdcc0	??2CLandscapeLayerMesh@@SIPAXIPAVCMovableResource@@@Z	RELOCATION_MATCH	??2CLandscapeLayerMesh
 00bfddd0	?CLandscapeLayerMesh_ctor@CLandscapeLayerMesh@@QAEPAV1@H@Z	RELOCATION_MATCH	??0CLandscapeLayerMesh@
 00bfdf60	?PackVertexNormal@CPackedNormalOwner_00bfdf60@@QAEKABVC3DVector@@@Z	RELOCATION_MATCH	PackVertexNormal
-00bfe050	?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z	DIFFER(791v2218)	LoadForeground
+00bfe050	?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z	RELOCATION_MATCH	?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z
 00bfe94c		LIBRARY_MATCH	wcscmp
 00bfe960		LIBRARY_MATCH	??0type_info@
 00bfe96b		LIBRARY_MATCH	`vector_deleting_destructor'

@@ -316,7 +316,7 @@ T1	other	vector	98	164		00412a50 00414ea0 00431f90 00432ee9 0043cac0 004406d0 00
 T1	other	GetSubDef	50	79		0042b0a2 0042b248 004dc858 00580034 005936c2 005da180 0065f604 0065f7b4 00669580 00696130 006a2fa0 006cd2f0 006d3dc0 006d3ef0 0071f930 00722d30 0072ef60 0073dbe0 0074f7d0 00751190 00778900 0077d080 007815a0 00787060 0079c4b0 007b44e0 007b5680 007bb920 007be7ea 007e1230 007e1d30 007e5820 007e8200 007ea960 007f16b0 007f1ee0 007f5560 007f87a0 008c33e0 008c3510 008c5a50 008c78f0 008c79b0 008c7a70 008cbff0 008cd0d0 008e3240 008e3300 008f00f0 00956590
 T1	other	CCountedPointer	23	61	engine/CCountedPointer.h	00403d20 00413590 0041915a 00429c15 0048d8b0 0056c050 005c1946 00654b0a 00654b94 00654c1e 00654c63 006e7ab0 007044b0 00704580 008ab1e0 00a36ec0 00aa4460 00ae9450 00ae94a0 00b3e4a0 00b3e510 00cb8d30 00ce10b0
 T1	other	CIntelligentPointer	21	53	engine/CIntelligentPointer.h	004a96f0 004a9760 0050f380 00655145 0065e0f8 01231c4c 01237f1c 01238c6c 0123e7d8 0123e7e0 01244344 0125a26c 0125a858 0125a894 0125a8a4 0125aaec 0125c29c 0127b4d8 0128b080 0128b088 0128b0b0
-T1	other	(none)	16	29		004978a0 00cbfb7d 0129a168 0129ba40 0129cb44 013b7cd8 013b8384 013b8388 013b861b 013b864f 013ca828 013cb498 013d2880 01437450 01437884 0143e8f8
+T1	other	(none)	17	30		004978a0 00cbfb7d 0129a168 0129ba40 0129cb44 0139a728 013b7cd8 013b8384 013b8388 013b861b 013b864f 013ca828 013cb498 013d2880 01437450 01437884 0143e8f8
 T1	other	list	15	18		00463871 004ba390 004c3460 00517720 00519420 0055c4c0 00579a1c 00618da0 0062f610 00655ece 006604eb 0076ff90 0084ace0 009d7b00 00da0ed0
 T1	other	CCharString	11	122		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
 T1	other	map	9	13		004df86c 005692b0 005bbbf3 0062ee80 006f33a0 00721640 008267c0 00a96e40 00cd3d2e
@@ -1105,7 +1105,6 @@ T3	signature	CEngineComponent	1	1	engine/CEngineComponent.h	00b59730
 T3	signature	CEngineInternalPrimitiveAnimatedMesh	1	2	engine/CEngineInternalPrimitiveAnimatedMesh.h	00b83750
 T3	signature	CEngineInternalPrimitiveMeshBase	1	1	engine/CEngineInternalPrimitiveMeshBase.h	00bebbb0
 T3	signature	CEngineLandscapeMap	1	1		00bdcbb0
-T3	signature	CEngineLandscapePatch	1	1		00bf3b60
 T3	signature	CEngineLocalDetailGenerator	1	1	engine/CEngineLocalDetailGenerator.h	00b59800
 T3	signature	CEngineLocalDetailObjectDef	1	1	engine/CEngineLocalDetailObjectDef.h	00477964
 T3	signature	CEngineManager	1	1	engine/CEngineManager.h	00640320
@@ -1494,6 +1493,7 @@ T3	other	CIsSeatWithSpaceOwnedBy	1	1		00945e70
 T3	other	CIsVeryCloseMotionlessCreature	1	1	engine/CIsVeryCloseMotionlessCreature.h	00942230
 T3	other	CItem	1	1	engine/CItem.h	005bec40
 T3	other	CJoystick	1	1	engine/CJoystick.h	009e4470
+T3	other	CLandscapeLayerMesh	1	1		00bfddd0
 T3	other	CLevelScriptBase	1	1	engine/CLevelScriptBase.h	00f14250
 T3	other	CLightningBeam	1	2		0079fe90
 T3	other	CLocalDetailCacheMap	1	1	engine/CLocalDetailCacheMap.h	00bddd50

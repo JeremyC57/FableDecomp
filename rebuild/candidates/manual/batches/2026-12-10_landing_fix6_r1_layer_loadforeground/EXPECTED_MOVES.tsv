@@ -1,0 +1,2 @@
+address	from	to	why
+00bfe050	unmeasured	agree_pdb	the row now emits the PDB leaf (nstat.py on the worktree table, main 4b3b60fd87: unmeasured with the HEAD bare leaf; agree_pdb with the new leaf). FAB1 r1_patch_loadforeground adds the same spelling as a binding: if it lands first the status is already agree_pdb and this run moves nothing. Inferred, not tracker-run

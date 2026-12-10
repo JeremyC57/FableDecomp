@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00bfe050   RELOCATION_MATCH PASS   LoadForeground
+
+WINS: 1
+  00bfe050 RELOCATION_MATCH CLandscapeLayerMesh::?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z
+EXIT 0

@@ -1,0 +1,16 @@
+r1_layer_loadforeground gates (agent FIX6)
+grade new ns: 00bfe050 RELOCATION_MATCH PASS, EXIT 0 (sandbox = worktree main 4b3b60fd87 + rows/ + tests/ + HEADERS/; table = worktree + pending
+  FIX5 r1/r2 and FAB1 r1 TABLE_CHANGES; GRADE_new_ns.txt)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bfe050 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_st.txt)
+grade new ns / st on the worktree table alone (no pending run's adds): RELOCATION_MATCH PASS / RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_alone_*.txt):
+  no landing-order dependency
+grade head ns / st: DIFFER(791v2218) PASS / LEAF_MISMATCH PASS (bare leaf `LoadForeground`)
+witness pairs (PAIRS_new_00bfe050.txt): 35 pairs, no HARD, no WARN (SetTargetVertexNormal -> 0x00BFDEC0 by the landed row's leaf)
+pk_all new (PKLAND_new_00bfe050.tsv): 26 NOADDR, no NEQ
+purity (crawl/purity.py): genuine -> genuine; no __asm / naked / _emit / intrinsic / volatile / bare __forceinline / inline pragma / flag in
+  the row; the header opt-ins use FABLE_FORCEINLINE only on the two terrain forwarders, as the landed GetTerrainTexture / PeekTerrainBank pair
+ppid (PPID.txt): 295 landed sources / tests include the three changed headers (transitively), all preprocess identically with the overlay;
+  0 landed files mention any of the three new macros; positive control (the row) differs
+test: tests/00bfe050_test.cpp PASS under tl.sh and vland (5 cases; PassPattern LANDSCAPE_LAYER_MESH_LOAD_FOREGROUND_TEST PASS unchanged)
+naming (nstat.py): 00bfe050 unmeasured (worktree, bare HEAD leaf) -> agree_pdb (new leaf); 00bfdec0 agree_pdb unchanged; inferred, not tracker-run
+grades used: 4 q.py (1 SRC_FAIL) + 6 vland (new ns/st x2, head ns/st)

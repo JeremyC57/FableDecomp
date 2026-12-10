@@ -38,6 +38,12 @@ public:
     void BuildSharedIndexBufferGenerationTables(class C2DCoordI* verts, unsigned short* tri_striped_indicies, unsigned short* tri_list_indicies,
                                                 long width, long height, long& tri_striped_index_count);   // 0x00BE2CD0
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMESHBUILDER_GETSHAREDINDEXBUFFER
+    // Add-only opt-in (agent FIX6, row 0x00BFE050 CLandscapeLayerMesh::LoadForeground): FableWin.pdb (one PDB)
+    // ?GetSharedIndexBuffer@CEngineLandscapeMeshBuilder@@QAEPAVCIndexBuffer@@JJ@Z (0x02CB1FB0: SharedIndexBuffers[first][second] after
+    // debug range asserts on 2..16, compiled out of retail); inline in retail (0x00BFE812 reads renderer +0x494 = [16][16]). No layout change.
+    CIndexBuffer* GetSharedIndexBuffer(long width, long height) { return SharedIndexBuffers[width][height]; }
+#endif
     CIndexBuffer* SharedIndexBuffers[17][17];                            // +0x04
 };
 FABLE_STATIC_ASSERT_AT(24, sizeof(CEngineLandscapeMeshBuilder) == 0x488);

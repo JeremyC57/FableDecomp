@@ -250,6 +250,11 @@ public:
     // Original public accessor to the private memory-manager member.
     CEngineLandscapeMemoryManager* GetMemoryManager() { return MemoryManager; }
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_GETMESHBUILDER
+    // Add-only opt-in (agent FIX6, row 0x00BFE050 CLandscapeLayerMesh::LoadForeground): FableWin.pdb (one PDB)
+    // ?GetMeshBuilder@CEngineLandscapeRenderer@@QAEAAVCEngineLandscapeMeshBuilder@@XZ (0x02CE0210), inline in retail. No layout change.
+    CEngineLandscapeMeshBuilder& GetMeshBuilder() { return MeshBuilder; }
+#endif
     CEngineLandscapeMemoryManager* MemoryManager;                        // +0x6b0
 };
 FABLE_STATIC_ASSERT_AT(188, sizeof(CEngineLandscapeRenderer) == 0x6b4);

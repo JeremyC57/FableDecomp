@@ -1,0 +1,27 @@
+# leaf ?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?GetSharedIndexBuffer@CEngineLandscapeMeshBuilder@@QAEPAVCIndexBuffer@@JJ@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMemoryManager@CEngineLandscapeRenderer@@QAEPAVCEngineLandscapeMemoryManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetMeshBuilder@CEngineLandscapeRenderer@@QAEAAVCEngineLandscapeMeshBuilder@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?PeekGraphicBank@CEngineResourceManager@@QBEPBVCGraphicDataBank@@W4EGraphicBankNo@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?PeekInfoFrame@CGraphicInfo@@QBEPBVCGraphicInfoFrame@@K@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekTerrainBank@CEngineResourceManager@@QBEPBVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekTerrainProceduralSource@CEngineResourceManager@@QBEPBVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CTexturePaletteVector@UCPaletteEntry@CEngineTexturePalette@@@@QAEAAUCPaletteEntry@CEngineTexturePalette@@K@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@K@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	??$ReadType@G@CDataInputStream@@QAEGXZ
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	??$ReadType@E@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@M@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULONG@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?ReadUWORD@CDataInputStream@@QAEGXZ
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?ReadUBYTE@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadFloat@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?PeekGraphicInfoFrame@CGraphicDataBank@@QBEPBVCGraphicInfoFrame@@KK@Z
+NOADDR	NOADDR	-	-	pickany	109	-	n	n	?GetTerrainTexture@CEngineResourceManager@@QAEPBVCGraphicInfoFrame@@J@Z
+NOADDR	NOADDR	-	-	pickany	109	-	n	n	?GetTerrainProceduralSourceTexture@CEngineResourceManager@@QAEPBVCGraphicInfoFrame@@J@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?GetTextureIndex@CEngineTexturePalette@@QAEKJ@Z
