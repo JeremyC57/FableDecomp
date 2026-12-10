@@ -2408,3 +2408,4 @@ date	account	item	kind	status	note
 2026-12-09	A	NFB36d run ob1 (/Ob1 unit flag on 0x00C56D30 / 0x00C56E40 / 0x00C56D70)	naming	done	landing batches/2026-12-09_landing_nfb36_ob1
 2026-12-09	A	NFB36 naming (agent in wt_BEH69: the GameCODA sound rows, continued; brief BRIEF_NFB36.md)	naming	released	finished (paused by the owner): 4 runs / 10 rows landed; hand-back pending/2026-12-08_nfb2_salsw_wave/nfb36
 2026-12-10	A	FIX1 re-author (agent in wt_BEH69: the 26 landed rows that do not byte-match + 0x009E15E0 + two TCC_FAIL tests; brief pending/2026-12-10_fix_nonmatching/BRIEF_FIX1.md)	author	claimed	agent work, landed run by run
+2026-12-10	A	FIX1a run t1 (tests of 0x00494480 / 0x009F9EE0 include their row by the lane path)	author	done	landing batches/2026-12-10_landing_fix1_t1
