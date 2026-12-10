@@ -2425,3 +2425,4 @@ date	account	item	kind	status	note
 2026-12-10	A	FIX3A run r1_lbp_loadcomp (0x00BE8920 CLandscapeBackgroundPatch::LoadCompressed re-authored, two caller respells)	author	done	landing batches/2026-12-10_landing_fix3_r1_lbp_loadcomp
 2026-12-10	A	FIX3B run r2_tree_staticlod (0x00BF8810 CLandscapeBackgroundTreeNode::UpdateStaticLOD re-authored)	author	done	landing batches/2026-12-10_landing_fix3_r2_tree_staticlod
 2026-12-10	A	FIX3C run r3_tree_loadheader (0x00BF7400 CLandscapeBackgroundTreeNode::LoadHeader re-authored)	author	done	landing batches/2026-12-10_landing_fix3_r3_tree_loadheader
+2026-12-10	A	FIX3D run r4_loadtask_respell (tree-node load-task respells and 0x00BF7B90 CLandscapeBackgroundSubNodeSplitBranch::Load)	author	done	landing batches/2026-12-10_landing_fix3_r4_loadtask_respell
