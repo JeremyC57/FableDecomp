@@ -2416,3 +2416,4 @@ date	account	item	kind	status	note
 2026-12-10	A	FIX1d run r2 (0x0082E3D0 / 0x0082E420 CScriptedMapBrush theme pair re-authored)	author	done	landing batches/2026-12-10_landing_fix1_r2_brush_theme
 2026-12-10	A	FIX1e run r3 (0x008ED590 CObjectFamilyDef::GetRandomObject re-authored)	author	done	landing batches/2026-12-10_landing_fix1_r3_objfamily
 2026-12-10	A	FIX1f run r4 (0x00BDF010 CLocalDetailCacheMap::OpenStaticMap re-authored)	author	done	landing batches/2026-12-10_landing_fix1_r4_ldcm_open
+2026-12-10	A	FIX1g run r5 (0x00BDE290 respelled to the PDB CDataInputStream parameter)	author	done	landing batches/2026-12-10_landing_fix1_r5_qt_loadheader
