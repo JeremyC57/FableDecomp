@@ -1,0 +1,21 @@
+# ppid: the 17 landed sources / tests that (transitively) include engine/CScriptedMapBrush.h, clang -E -P against the worktree include tree v a symlink copy with the overlay headers swapped in; positive control = the run rows
+# macro grep: 0 landed files define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
+same rebuild/src/compiled/00/82/CMap_LoadBrushesFromFile_00821010.cpp
+same rebuild/src/compiled/00/82/CMap_ScriptedMapBrushAddThings_00820790.cpp
+same rebuild/src/compiled/00/82/CMap_ScriptedMapBrushRemoveThings_008209c0.cpp
+same rebuild/src/compiled/00/82/CMap_UpdateScriptedMapBrushes_00820ab0.cpp
+same rebuild/src/compiled/00/82/CScriptedMapBrush_GetThingsMovement_0082e4e0.cpp
+same rebuild/src/compiled/00/82/CScriptedMapBrush_GetThingsToAdd_0082e9c0.cpp
+same rebuild/src/compiled/00/82/CScriptedMapBrush_GetThingsToDelete_0082e910.cpp
+same rebuild/src/compiled/00/82/CScriptedMapBrush_GetThingsToMove_0082e860.cpp
+same rebuild/src/compiled/00/82/CScriptedMapBrush_SetThingToAdd_0082e9a0.cpp
+same rebuild/src/compiled/00/82/CScriptedMapBrush_SetThingToDelete_0082e8f0.cpp
+same rebuild/src/compiled/00/82/CScriptedMapBrush_SetThingToMove_0082ea50.cpp
+same rebuild/src/compiled/00/82/CScriptedMapBrush_scalardeletingdestructor_008270c0.cpp
+same rebuild/src/compiled/00/82/std_CThingPosAndOrientation_0082f5c0.cpp
+same rebuild/tests/00/82/CScriptedMapBrush_GetThingsMovement_0082e4e0_test.cpp
+same rebuild/tests/00/82/CScriptedMapBrush_SetThingToAdd_0082e9a0_test.cpp
+same rebuild/tests/00/82/CScriptedMapBrush_SetThingToDelete_0082e8f0_test.cpp
+same rebuild/tests/00/82/std_CThingPosAndOrientation_0082f5c0_test.cpp
+control DIFF 0082e3d0.cpp
+control DIFF 0082e420.cpp

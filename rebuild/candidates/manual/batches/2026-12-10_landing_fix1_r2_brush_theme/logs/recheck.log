@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0082e3d0   MATCH            PASS   GetThemeBlend
+0082e420   MATCH            PASS   SetThemeBlend
+
+WINS: 2
+  0082e3d0 MATCH CScriptedMapBrush::?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z
+  0082e420 MATCH CScriptedMapBrush::?SetThemeBlend@CScriptedMapBrush@@QAEXJJEK@Z

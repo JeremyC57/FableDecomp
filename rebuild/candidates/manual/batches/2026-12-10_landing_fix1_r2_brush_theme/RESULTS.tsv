@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0082e3d0	ACCEPT	?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z	?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z	ported from candidates/scripted_map_brush_theme.h to engine/CScriptedMapBrush.h (opt-in FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS) with inline C2DBoxI::ContainsPoint / GetWidth; new test
+0082e420	ACCEPT	?SetThemeBlend@CScriptedMapBrush@@QAEXJJEK@Z	?SetThemeBlend@CScriptedMapBrush@@QAEXJJEK@Z	same port; new test

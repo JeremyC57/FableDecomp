@@ -12338,8 +12338,8 @@ address	symbol	status	leaf_given
 0082e290	?GetGameHeight@CScriptedMapBrush@@QBEMJJ@Z	RELOCATION_MATCH	GetGameHeight
 0082e2e0	?SetGameHeight@CScriptedMapBrush@@QAEXJJM@Z	MATCH	SetGameHeight
 0082e380	?SetTheme@CScriptedMapBrush@@QAEXJJKK@Z	MATCH	SetTheme
-0082e3d0	?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z	DIFFER(82v78)	GetThemeBlend
-0082e420	?SetThemeBlend@CScriptedMapBrush@@QAEXJJEK@Z	DIFFER(78v76)	SetThemeBlend
+0082e3d0	?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z	MATCH	?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z
+0082e420	?SetThemeBlend@CScriptedMapBrush@@QAEXJJEK@Z	MATCH	?SetThemeBlend@CScriptedMapBrush@@QAEXJJEK@Z
 0082ea50	?SetThingToMove@CScriptedMapBrush@@QAEX_KABVC3DVector@@ABVC3DAngles@@@Z	RELOCATION_MATCH	?SetThingToMove@CScriptedMapBrush@@QAEX_KABVC3DVector@@ABVC3DAngles@@@Z
 0082efe0	?Remove_0082efe0@CRemovalTable_0082efe0@@QAEXPAX@Z	RELOCATION_MATCH	Remove_0082efe0
 0082f020	?Remove_0082f020@CRemovalTable_0082f020@@QAEXPAX@Z	RELOCATION_MATCH	Remove_0082f020

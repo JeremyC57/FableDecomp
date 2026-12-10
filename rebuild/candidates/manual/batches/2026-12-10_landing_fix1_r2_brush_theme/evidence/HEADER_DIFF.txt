@@ -1,0 +1,22 @@
+25a26,39
+> #ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
+>     // FIX1 opt-in (rows 0x0082E3D0 GetThemeBlend / 0x0082E420 SetThemeBlend): Ego_r.pdb's nested CScriptedMapCell (20 bytes: float Height +0,
+>     // unsigned long Theme[3] +4, unsigned char ThemeBlend[2] +0x10) and Cells typed (STLport vector, 12 bytes: same offset; the includer
+>     // brings stlport/fable_containers.h).
+> public:
+>     class CScriptedMapCell {
+>     public:
+>         float Height;                            // +0x00
+>         unsigned long Theme[3];                  // +0x04
+>         unsigned char ThemeBlend[2];             // +0x10
+>     };
+> private:
+>     std::vector<CScriptedMapCell> Cells;         // +0x08
+> #else
+26a41
+> #endif
+54a70,73
+> #ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
+>     // FIX1 opt-in: Ego_r.pdb ?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z (retail 0x0082E3D0; caller 0x008203A0 binds it).
+>     unsigned char GetThemeBlend(long,long,unsigned long) const;
+> #endif

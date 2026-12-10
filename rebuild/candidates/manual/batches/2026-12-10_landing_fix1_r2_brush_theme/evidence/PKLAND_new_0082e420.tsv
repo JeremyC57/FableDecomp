@@ -1,0 +1,6 @@
+# leaf ?SetThemeBlend@CScriptedMapBrush@@QAEXJJEK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+EQ	EQ	004fab10	b,c	pickany	41	41	n	n	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetWidth@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCScriptedMapCell@CScriptedMapBrush@@V?$allocator@VCScriptedMapCell@CScriptedMapBrush@@@std@@@std@@QAEPAVCScriptedMapCell@CScriptedMapBrush@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCScriptedMapCell@CScriptedMapBrush@@V?$allocator@VCScriptedMapCell@CScriptedMapBrush@@@std@@@std@@QAEAAVCScriptedMapCell@CScriptedMapBrush@@I@Z

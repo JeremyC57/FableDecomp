@@ -1,0 +1,10 @@
+Base: wt_BEH69 = main c9feb40cdc; no stack. Header: engine/CScriptedMapBrush.h, add-only default-off FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS (HEADERS/, HEADER_DIFF.txt).
+grade HEAD: DIFFER(82v78) / DIFFER(78v76) (self_symbols.tsv at HEAD; FIX_ROWS.tsv 2026-12-10); not rerun
+grade new ns (sandbox: rows + header at repo paths): 0082e3d0 MATCH PASS, 0082e420 MATCH PASS, WINS 2, EXIT 0, no WARN
+grade new st (STRICT_HEADERS + STRICT_LEAF): same, WINS 2, EXIT 0
+pk_all --leaf --merge-anon --fold-eg (PKLAND_new_*.tsv): each 1 EQ (the row) + 4 NOADDR (inline ctors / accessors, leafref n / reach n); no NEQ
+reloc pairs: none (no relocations in either function)
+purity: HEAD genuine / new genuine (both rows)
+ppid (PPID.txt): 17 includers of engine/CScriptedMapBrush.h same with the macro off; macro defined by 0 landed files; control: both run rows DIFF
+includer regrade: not run (ppid shows every includer's preprocessed text unchanged)
+witness: not run (no table change)

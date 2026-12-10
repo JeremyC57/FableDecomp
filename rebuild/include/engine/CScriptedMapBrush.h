@@ -23,7 +23,22 @@ public:
     };
 private:
 #endif
+#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
+    // FIX1 opt-in (rows 0x0082E3D0 GetThemeBlend / 0x0082E420 SetThemeBlend): Ego_r.pdb's nested CScriptedMapCell (20 bytes: float Height +0,
+    // unsigned long Theme[3] +4, unsigned char ThemeBlend[2] +0x10) and Cells typed (STLport vector, 12 bytes: same offset; the includer
+    // brings stlport/fable_containers.h).
+public:
+    class CScriptedMapCell {
+    public:
+        float Height;                            // +0x00
+        unsigned long Theme[3];                  // +0x04
+        unsigned char ThemeBlend[2];             // +0x10
+    };
+private:
+    std::vector<CScriptedMapCell> Cells;         // +0x08
+#else
     unsigned char Cells[12];                     // +0x08 std::vector<CScriptedMapBrush::CScriptedMapCell>
+#endif
 #ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
     // NF123 opt-in (rows 0x0082E8F0 SetThingToDelete / 0x0082E9A0 SetThingToAdd, q4518 / q4519): the two Ego_r.pdb sets typed (STLport
     // std::set<unsigned __int64>, 12 bytes each: same offsets); the includer brings stlport/fable_map.h. ThingsToMove stays opaque.
@@ -52,6 +67,10 @@ public:
     void SetThingToMove(unsigned __int64,const C3DVector&,const C3DAngles&);
     void SetThingToDelete(unsigned __int64);
     void SetThingToAdd(unsigned __int64);
+#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CELLS
+    // FIX1 opt-in: Ego_r.pdb ?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z (retail 0x0082E3D0; caller 0x008203A0 binds it).
+    unsigned char GetThemeBlend(long,long,unsigned long) const;
+#endif
 #ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
     // NF175 opt-in (q4390): Ego_r.pdb 0x00735340 + FableWin.pdb 0x027CABD0 ?GetThingsMovement@CScriptedMapBrush@@QBEABVCThingPosAndOrientation@1@_K@Z.
     const CThingPosAndOrientation& GetThingsMovement(unsigned __int64) const;
