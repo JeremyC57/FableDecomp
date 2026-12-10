@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf401	0x009E15E0	reauthor	real DIFFER(99v99) of the row's own ?Erase@CQuickDrawTriInfoVectorView (same length; retail pushes before loading esi=[esp+0x10], ebx/ebp roles swapped, loop compare lea ecx not lea edx; batches/2026-11-25_landing_nf401_b1/logs/009e15e0_differ.txt). Its test compile hits the 180 s cl timeout (TCC_FAIL) on HEAD too.

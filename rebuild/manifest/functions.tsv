@@ -34828,7 +34828,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009e1280	PrepareForRender	CShaderRenderManager	__thiscall	void	2	CShaderRenderManager *,ulong	1	yes	accepted									
 009e1440	erase	std::vector<CTVertexRHWColSpecTex1, std::allocator<CTVertexRHWColSpecTex1>>	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\Render2DDrawList_CopyBlock_009e1440.cpp
 009e14b0	_M_insert_overflow	std::vector<CTVertexRHWColSpecTex1>	unknown	undefined	0		0	yes	accepted									
-009e15e0	TextureCache_MoveAndCleanup	_global	__thiscall	CQuickDrawTriInfo *	3	std::vector<CQuickDrawTriInfo> *,CQuickDrawTriInfo *,CQuickDrawTriInfo *	1	yes	accepted						PASS	PASS	DIFFER	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CQuickDrawTriInfoVector_Erase_009e15e0.cpp
+009e15e0	erase	std::vector<CQuickDrawTriInfo>	__thiscall	CQuickDrawTriInfo *	3	std::vector<CQuickDrawTriInfo> *,CQuickDrawTriInfo *,CQuickDrawTriInfo *	1	yes	accepted						PASS	PASS	DIFFER	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CQuickDrawTriInfoVector_Erase_009e15e0.cpp
 009e1650	_M_clear	std::vector<CQuickDrawTriInfo, std::allocator<CQuickDrawTriInfo>>	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
 009e1690	CVertexShaderConstantLayoutEmpty	CVertexShaderConstantLayoutEmpty	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 009e16b0	PeekName	CVertexShaderConstantLayoutEmpty	__thiscall	CCharString	1	CVertexShaderConstantLayoutEmpty *	1	yes	accepted									

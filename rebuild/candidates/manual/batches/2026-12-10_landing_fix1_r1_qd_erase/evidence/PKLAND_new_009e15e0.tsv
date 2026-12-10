@@ -1,0 +1,14 @@
+# leaf ?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriInfo@@PAV3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+EQ	EQ	009de940	a	pickany	71	71	y	y	??$__copy@PAVCQuickDrawTriInfo@@PAV1@H@std@@YIPAVCQuickDrawTriInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1CQuickDrawTriInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAVCQuickDrawTriInfo@@PAV1@@std@@YAPAVCQuickDrawTriInfo@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??_GCQuickDrawTriInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$_Destroy@VCQuickDrawTriInfo@@@std@@YAXPAVCQuickDrawTriInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__destroy_aux@PAVCQuickDrawTriInfo@@@std@@YAXPAVCQuickDrawTriInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$__destroy@PAVCQuickDrawTriInfo@@V1@@std@@YAXPAVCQuickDrawTriInfo@@00@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$_Destroy@PAVCQuickDrawTriInfo@@@std@@YAXPAVCQuickDrawTriInfo@@0@Z

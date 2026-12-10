@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??$__copy@PAVCQuickDrawTriInfo@@PAV1@H@std@@YIPAVCQuickDrawTriInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	009de940	009e15e0	the out-of-line STLport random-access __copy (pk_all EQ at 0x009DE940; self of landed row 0x009DE940)

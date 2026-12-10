@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009e15e0   RELOCATION_MATCH PASS   erase
+
+WINS: 1
+  009e15e0 RELOCATION_MATCH std::vector<CQuickDrawTriInfo>::?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriInfo@@PAV3@0@Z

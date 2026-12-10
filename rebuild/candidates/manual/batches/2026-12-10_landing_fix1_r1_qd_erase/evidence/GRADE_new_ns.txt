@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009e15e0   WARN STANDIN_LEAF ?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriInfo@@PAV3@0@Z (catalog TextureCache_MoveAndCleanup; names another function)
+009e15e0   RELOCATION_MATCH PASS   TextureCache_MoveAndCleanup
+
+WINS: 1
+  009e15e0 RELOCATION_MATCH std::vector<CQuickDrawTriInfo>::?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriInfo@@PAV3@0@Z
+EXIT 0

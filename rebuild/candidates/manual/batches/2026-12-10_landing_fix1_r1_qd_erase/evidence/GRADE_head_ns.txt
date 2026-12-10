@@ -1,0 +1,18 @@
+3 rows
+  WARN leaf 'TextureCache_MoveAndCleanup' matches no symbol in 009e15e0.obj; graded the largest function
+  WARN leaf 'TextureCache_MoveAndCleanup' matches no symbol in 009e15e0.obj; graded the largest function
+  WARN leaf 'TextureCache_MoveAndCleanup' matches no symbol in 009e15e0.obj; graded the largest function
+  WARN leaf 'TextureCache_MoveAndCleanup' matches no symbol in 009e15e0.obj; graded the largest function
+  WARN leaf 'TextureCache_MoveAndCleanup' matches no symbol in 009e15e0.obj; graded the largest function
+  WARN leaf 'TextureCache_MoveAndCleanup' matches no symbol in 009e15e0.obj; graded the largest function
+  TIMEOUT /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71rtm/bin/cl.exe ser-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentFIX1/x/lvw_hd1/00/9e/009e15e0/009e15e0.test.cpp
+009e15e0   DIFFER(99v99)    TCC_FAIL TextureCache_MoveAndCleanup
+00494480   WARN STANDIN_LEAF ?DefaultInputActionResult@CFrontendGameComponent_00494480@@QAE_NXZ (catalog _global::ReturnFalse_ret0_00494480; address-only name)
+  TIMEOUT /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71rtm/bin/cl.exe ser-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentFIX1/x/lvw_hd1/00/49/00494480/00494480.test.cpp
+00494480   MATCH            TCC_FAIL ReturnFalse_ret0_00494480
+  TIMEOUT /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71rtm/bin/cl.exe ser-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentFIX1/x/lvw_hd1/00/9f/009f9ee0/009f9ee0.test.cpp
+009f9ee0   RELOCATION_MATCH TCC_FAIL CalcByteLength
+
+WINS: 0
+
+[exited with code 0]

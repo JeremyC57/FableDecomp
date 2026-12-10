@@ -1,0 +1,5 @@
+candidates/manual/pending/2026-11-02_codex_pass13/verified_pending/009da9f0/NAMING_EVIDENCE.md:26:- STLport erase symbols are not expected in the donor Dinkumware name sets. The original STLport4.6.2 
+candidates/manual/pending/2026-11-02_codex_pass13/verified_pending/009da9f0/NAMING_EVIDENCE.md:53:| 009e15e0 | `?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVC
+candidates/manual/pending/2026-11-03_linux_hand731/sib/009da9f0.out:4:009da9f0   WARN RELOC_NAME: ?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriIn
+candidates/manual/pending/2026-11-03_linux_hand733/sib/out_b04.txt:4:009da9f0   WARN RELOC_NAME: ?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriInf
+candidates/manual/pending/2026-11-03_linux_hand737/sib/recheck.txt:19:009da9f0   WARN RELOC_NAME: ?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriIn

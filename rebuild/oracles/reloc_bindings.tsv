@@ -42157,3 +42157,4 @@ _IID_IDirectSound	012ac644	00c56f70
 ?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	00c4e1b0	00c3c7a0
 ?MakeStereoBuffer@CSalOpenALBuffer@@AAEHXZ	00c4de00	00c4e1b0
 ??1CSalOutput@@UAE@XZ	00c56e60	00c572d0
+??$__copy@PAVCQuickDrawTriInfo@@PAV1@H@std@@YIPAVCQuickDrawTriInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	009de940	009e15e0

@@ -2555,6 +2555,7 @@ T3	standin	CForwarder_00cd3119	1	1		00cd3119
 T3	standin	CFrameData_004aecf0	1	1		004aecf0
 T3	standin	CFrontendGameComponent_00494440	1	1		00494440
 T3	standin	CFrontendGameComponent_00494470	1	1		00494470
+T3	standin	CFrontendGameComponent_00494480	1	1		00494480
 T3	standin	CFrontendGameComponent_00494490	1	1		00494490
 T3	standin	CFrontendGameComponent_004944a0	1	1		004944a0
 T3	standin	CFrontendGameComponent_004944b0	1	1		004944b0
@@ -4901,8 +4902,8 @@ T3	-	CTCWife	1	3	engine/CTCWife.h	013bab40
 T3	-	CTeleportState_00c3e520	1	2		00c3e520
 T3	-	CTestQuestVector	1	4		004adb50
 T3	-	CTextEntry	1	2		009c8250
-T3	-	CTexture	1	3	engine/CTexture.h	009f9ee0
 T3	-	CTextureOwner_00c40800	1	2		00c40800
+T3	-	CTexturePreallocatedView	1	3		009f9ee0
 T3	-	CTextureVector	1	3		0049b3b0
 T3	-	CThemeDisplay_00c21a20	1	2		00c21a20
 T3	-	CThingComponentSet	1	2	engine/CThingComponentSet.h	00870480

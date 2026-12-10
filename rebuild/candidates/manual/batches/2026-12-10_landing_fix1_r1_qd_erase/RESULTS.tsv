@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009e15e0	ACCEPT	?Erase@CQuickDrawTriInfoVectorView@@QAEPAUCQuickDrawTriInfoEraseView@@PAU2@0@Z	?erase@?$vector@VCQuickDrawTriInfo@@V?$allocator@VCQuickDrawTriInfo@@@std@@@std@@QAEPAVCQuickDrawTriInfo@@PAV3@0@Z	full port onto stlport/fable_containers.h vector::erase(first,last) (FABLE_RETAIL_STLP_COPY_NOINLINE) and engine/CQuickDrawTriInfo.h (FABLE_RETAIL_CQUICKDRAWTRIINFO_COPY); the row-local CQuickDrawTriInfoVectorView / *EraseView / FableCopyQuickDrawRange models are gone; new test

@@ -1,0 +1,9 @@
+Base: wt_BEH69 = main c9feb40cdc; no stack; no header change.
+grade HEAD ns (vland --recheck-landed, worktree; GRADE_head_ns.txt): 009e15e0 DIFFER(99v99) TCC_FAIL (leaf names no symbol; test cl TIMEOUT); q.py with leaf `Erase`: DIFFER(99v99), real instruction differences
+grade new ns (sandbox, rows at repo paths): RELOCATION_MATCH PASS, WINS 1, EXIT 0; WARN STANDIN_LEAF only (catalog name stale; relabel.tsv fixes it)
+grade new st (STRICT_HEADERS + STRICT_LEAF): RELOCATION_MATCH PASS, WINS 1, EXIT 0
+reloc pairs (reloc_identity.check): +26 __copy -> 0x009DE940, +52 CTexture::Uninitialise -> 0x009F9F70, +59 ~CWideString -> 0x0099B510; no HARD, no WARN
+pk_all --leaf --merge-anon --fold-eg (PKLAND_new_009e15e0.tsv): __copy EQ at 0x009DE940 (reach y); 12 NOADDR, all leafref n / reach n; no NEQ. HEAD pk: not run (HEAD object is a stand-in DIFFER)
+purity: HEAD genuine / new genuine
+witness: not run (3 adds witnessed by this row's own graded object; no delete)
+worktree write check: find $W -newer x/W_MARK -type f: empty
