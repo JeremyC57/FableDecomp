@@ -1,6 +1,9 @@
 // Row 0x00BFE050 CLandscapeLayerMesh::LoadForeground (retail leaf ?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z;
 // Ego_r.pdb 0x00A49EA0 and FableWin.pdb 0x02DDD820).
 // Leaf: ?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z
+// Inline-budget: shared-header FABLE_FORCEINLINE opt-in only (CEngineResourceManager::GetTerrainProceduralSourceTexture /
+// PeekTerrainProceduralSource, as the landed GetTerrainTexture / PeekTerrainBank) -- as plain inline c2 calls them (DIFFER(2135v2218)) where retail
+// expands them (0x00BFE72E..0x00BFE79B). No flag, pragma or row-local inline control.
 // Body in FableWin statement order (its asserts are compiled out of retail): the layer header (counts, mapping direction, the three
 // texture indices through CEngineTexturePalette::GetTextureIndex, the shared-index flag, mip limits, self illumination), the foreground
 // vertex buffer from the landscape memory manager (kept in a local, FableWin 0x02DDD8FD; retail spills it at 0x00BFE3F6 and reuses it for
@@ -138,7 +141,7 @@ bool CLandscapeLayerMesh::LoadForeground(CDataInputStream& data, CEngineTextureP
     MinBumpMapMipMap = data.ReadSLONG();
     SelfIllumination = data.ReadFloat();
     CEngineLandscapeMemoryManager* memory_manager = NEngineInternal::GPLandscapeRenderer->GetMemoryManager();
-    ForegroundVertexBuffer = memory_manager->AllocateVertexBuffer(this, (EVertexType)0, VertexCount, sizeof(CTVertexLandscapeForeground),
+    ForegroundVertexBuffer = memory_manager->AllocateVertexBuffer(this, VERTEX_NULL, VertexCount, sizeof(CTVertexLandscapeForeground),
                                                                   NEngineInternal::GPResourceManager->GetVertexBufferUsage());
     if (!ForegroundVertexBuffer)
         return false;

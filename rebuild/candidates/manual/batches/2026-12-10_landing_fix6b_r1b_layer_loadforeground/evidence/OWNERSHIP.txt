@@ -1,0 +1,11 @@
+r1_layer_loadforeground ownership (agent FIX6)
+- Row: rebuild/src/compiled/00/bf/CLandscapeLayerMesh_LoadForeground_00bfe050.cpp (rows/00bfe050.cpp) and its test (tests/00bfe050_test.cpp), both
+  replaced whole. The row stops including candidates/landscape_layer_mesh_load_foreground_compiled.h; no other landed source or test includes
+  that header (grep rebuild/src rebuild/tests at main 4b3b60fd87: only this row and its test), so it is orphaned after landing (left in place).
+- Headers (HEADERS/engine, base = the worktree copies at main 4b3b60fd87; no pending FIX5 / FAB1 run changes them):
+  CEngineResourceManager.h (nested opt-in FABLE_RETAIL_CENGINERESOURCEMANAGER_TERRAINPROCEDURALSOURCE inside TERRAIN_ACCESSORS_PASS30),
+  CEngineLandscapeRenderer.h (FABLE_RETAIL_CENGINELANDSCAPERENDERER_GETMESHBUILDER),
+  CEngineLandscapeMeshBuilder.h (FABLE_RETAIL_CENGINELANDSCAPEMESHBUILDER_GETSHAREDINDEXBUFFER). Add-only, default-off, inline bodies only,
+  no layout change. ppid: 295 landed sources / tests include them (transitively), all preprocess identically; positive control (the row) differs.
+- Table: no change. The calls the row makes resolve through existing bindings or landed self symbols (witness pairs: 35 pairs, no HARD / WARN;
+  SetTargetVertexNormal -> 0x00BFDEC0 by the landed row's own leaf).

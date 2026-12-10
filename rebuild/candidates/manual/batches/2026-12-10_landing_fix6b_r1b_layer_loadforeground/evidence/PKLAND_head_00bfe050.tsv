@@ -1,0 +1,7 @@
+# leaf ?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 1014 bytes v retail 2218; no single object block of the retail length)
+NOADDR	NOADDR	-	-	strong	43	-	n	n	??0CDataInputStream@@QAE@PBXK@Z
+NOADDR	NOADDR	-	-	strong	70	-	y	y	?Read8@CDataInputStream@@QAE_NAAE@Z
+NOADDR	NOADDR	-	-	strong	96	-	y	y	?Read16@CDataInputStream@@QAE_NAAG@Z
+NOADDR	NOADDR	-	-	strong	134	-	y	y	?Read32@CDataInputStream@@QAE_NAAI@Z
+NOADDR	NOADDR	-	-	strong	112	-	y	y	?ReadBytes@CDataInputStream@@QAE_NPAXK@Z
+NOADDR	NOADDR	-	-	static	33	-	y	y	?ResolvePaletteTextureIndex@@YAHAAVCEngineTexturePalette@@I@Z

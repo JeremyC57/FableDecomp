@@ -354,7 +354,8 @@ FABLE_FORCEINLINE const CGraphicInfoFrame* CEngineResourceManager::GetTerrainTex
     return PeekTerrainBank()->PeekGraphicInfoFrame(index, 0);
 }
 #ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_TERRAINPROCEDURALSOURCE
-// FableWin 0x02CDE3C0 / 0x02CDE390: the same two typed forwarders over bank 0.
+// FableWin 0x02CDE3C0 / 0x02CDE390: the same two typed forwarders over bank 0. Inline-budget: FABLE_FORCEINLINE as the pair above; plain
+// inline is called, not expanded, in row 0x00BFE050 (DIFFER(2135v2218)) where retail expands it (0x00BFE72E..0x00BFE79B).
 FABLE_FORCEINLINE const CGraphicDataBank* CEngineResourceManager::PeekTerrainProceduralSource() const
 {
     return PeekGraphicBank(MAIN_GRAPHIC_BANK_NO);

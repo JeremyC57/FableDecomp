@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bfe050	ACCEPT	?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z	?LoadForeground@CLandscapeLayerMesh@@QAE_NAAVCDataInputStream@@AAVCEngineTexturePalette@@@Z	HEAD DIFFER(791v2218) PASS non-strict, LEAF_MISMATCH PASS strict -> RELOCATION_MATCH PASS non-strict and strict (new test on the row itself; RN-FIX1-1 option (a) local model; three default-off header opt-ins; purity genuine; no flag, pragma or asm)
