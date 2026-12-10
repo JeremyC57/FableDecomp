@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bdd0e0   RELOCATION_MATCH PASS   OpenStaticMap
+
+WINS: 1
+  00bdd0e0 RELOCATION_MATCH CEngineLandscapeMap::?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z

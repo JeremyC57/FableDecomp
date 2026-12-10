@@ -1,0 +1,4 @@
+0x00BDD0E0: catalog row CEngineLandscapeMap::OpenStaticMap (auto-re-candidates.tsv, 292 bytes); retail `ret 8` thiscall; caller 0x00B41E50 (binds the PDB spelling).
+PDB: ?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z Ego_r 009b7020, FableWin 02cc7450 (two name sets).
+Callees: ReadWithSrcChunkOverflow 0x00993CA0, operator delete / malloc / free (MSVCR71 imports), CEngineTexturePalette::Load 0x00BF9290 (landed definer,
+self ?Load@CEngineTexturePalette@@QAEXAAVCDataInputStream@@@Z; TABLE add); SetPosition through the stream vtable (slot 1).

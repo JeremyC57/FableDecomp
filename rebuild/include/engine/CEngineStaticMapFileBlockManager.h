@@ -40,6 +40,13 @@ public:
     // ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (out of line at 0x00BE04F0, the landed self). Declaration only.
     void DeleteUnusedBlocks();                                           // 0x00BE04F0
 #endif
+#ifdef FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_GETASYNCBANKENTRY
+    // Retail opt-in (FIX5, row 0x00BDD0E0 CEngineLandscapeMap::OpenStaticMap; add-only, default off): FableWin.pdb
+    // ?GetAsyncBankEntry@CEngineStaticMapFileBlockManager@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@XZ (FableWin 0x02CC748F calls it;
+    // no Ego_r.pdb or retail out-of-line copy: retail 0x00BDD15D..0x00BDD166 expands the copy, AsyncBankEntry's Data / Info plus the
+    // RefCount increment). Returns the bank entry by value.
+    CCountedPointer<CBankFileAsyncEntry> GetAsyncBankEntry() { return AsyncBankEntry; }
+#endif
 private:
     struct CFileBlock {
         long RefCount;

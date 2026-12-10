@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bdd0e0	ACCEPT	?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManagerRef@@AAVCDataInputStream@@@Z	?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	HEAD DIFFER(328v292) non-strict / LEAF_MISMATCH strict, test PASS -> RELOCATION_MATCH PASS non-strict and strict (RN-FIX1-1 option (a) local Ego_r model; PDB leaf; header opt-in GetAsyncBankEntry)

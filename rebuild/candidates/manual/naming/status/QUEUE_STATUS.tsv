@@ -5320,7 +5320,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7259	land1011aj	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	partial	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z || ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3220@
 7260	land1011aj	00a14440	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	closed	
 7261	land1011aj	00a3a840	?DecompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z	closed	
-7262	land1011aj	00bddf30	??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z	partial	??0CQuadTreeElement@@QAE@PAVCLocalDetailCacheMap@@JJJJ@Z
+7262	land1011aj	00bddf30	??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z	closed	
 7263	land1011aj	00beb540	??2CEngineSubPrimitiveBase@@SIPAXI@Z	closed	
 7264	land1011aj	00c0a790	??0CEventPlayOptions@LHA@@QAE@XZ	closed	
 7266	land1011aj	01237f1c	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	partial	??_7CConstIntelligentPointer@@6B@ || ??_7CIntelligentPointerConstThing@@6B@ || ??_7CIntelligentPointerOfThing@@6B@ || ??_7CIntelligentPointer_CThingConst@@6B@ || ??_7CThingConstPointer@N0082c5e0@@6B@

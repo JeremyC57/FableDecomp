@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bdd0e0   LEAF_MISMATCH(?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapF) PASS   OpenStaticMap
+
+WINS: 0
+EXIT 0

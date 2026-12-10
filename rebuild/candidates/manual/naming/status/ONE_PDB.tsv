@@ -9022,6 +9022,7 @@ address	set	witnessed_by_other_row	symbol
 012a7d6c	egod	y	??_7CEngineLandscapeMap@@6B@
 012a7d94	egod	y	??_7CLocalDetailObjectCollectionType@@6B@
 012a7d9c	egod	y	??_7CObjectTypeCollection@CLocalDetailCacheMap@@6B@
+012a7ddc	egod	y	??_7CObjectCacheGroupCollection@CLocalDetailCacheMap@@6B@
 012a7e04	egod	y	??_7CLocalDetailPrimitiveMesh@@6B@
 012a7e3c	egod	y	??_7CEngineInternalPrimitive2DParticleGroup@@6B@
 012a7ed0	egod	y	??_7CEngineSubPrimitive2DViewport@@6B@

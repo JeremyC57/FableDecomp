@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?Load@CEngineTexturePalette@@QAEXAAVCDataInputStream@@@Z	00bf9290	00bdd0e0	the call at 0x00BDD1EB; PDB spelling (Ego_r 00a43e30, FableWin 02def110), the landed definer 0x00BF9290 self symbol

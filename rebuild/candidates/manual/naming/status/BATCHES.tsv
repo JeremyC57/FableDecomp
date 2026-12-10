@@ -366,8 +366,6 @@ T1	other	CEngineInternalPrimitiveBase	3	10	engine/CEngineInternalPrimitiveBase.h
 T1	other	CKeyRedefiner	3	2		0124ad90 0124ad98 0124adbc
 T1	other	CMainGameComponent	3	6	engine/CMainGameComponent.h	00415fc1 01375550 013b86a0
 T1	other	CModeStandBase	3	9	engine/CModeStandBase.h	00861d00 00861e00 008621a0
-T1	other	CObjectCacheGroupCollection	3	2		00bde190 00bdeb50 012a7ddc
-T1	other	CQuadTreeElement	3	2		00bddf30 00bde290 012a7df0
 T1	other	CResource	3	4	engine/CResource.h	009fbec0 009fbf20 009fbf70
 T1	other	CScriptGameResourceObjectScriptedThingBase	3	3	engine/CScriptGameResourceObjectScriptedThingBase.h	007e72a0 007e74d0 008abd10
 T1	other	CSpawnedFunc1	3	6	engine/CSpawnedFunc1.h	012ca5e0 012e0088 012f7ebc
@@ -394,7 +392,6 @@ T1	other	CDisplayManager	2	3	engine/CDisplayManager.h	004df84e 009bef80
 T1	other	CDrawAbilityButtonsPC	2	2		00657ba0 00657c80
 T1	other	CEngineDynamic3DResourceManager	2	3		00bf32b0 012a69dc
 T1	other	CEngineLandscapeMap	2	1		00bdc020 00bdc180
-T1	other	CEngineStaticMapFileBlockManager	2	4	engine/CEngineStaticMapFileBlockManager.h	00be0400 00be06b0
 T1	other	CEntityScriptBase	2	3	engine/CEntityScriptBase.h	00f35b10 00f35b40
 T1	other	CFrameData	2	3		009ff220 0129c89c
 T1	other	CGameScriptInterface	2	4	engine/CGameScriptInterface.h	006e7510 006e7530
@@ -408,6 +405,7 @@ T1	other	CParticleEmitterList	2	2	engine/CParticleEmitterList.h	00aeb060 00aeb19
 T1	other	CParticleUpdateParameters	2	4	engine/CParticleUpdateParameters.h	006e2500 0125ffdc
 T1	other	CPlayerManager	2	3	engine/CPlayerManager.h	00449910 0044a140
 T1	other	CPredicate_And	2	1	engine/CPredicate_And.h	00ef7b50 012f6818
+T1	other	CQuadTreeElement	2	2		00bde390 012a7df0
 T1	other	CQuestInfoElementTick	2	2		00656c77 0125a518
 T1	other	CRandomAppearanceMorph	2	2	engine/CRandomAppearanceMorph.h	0086bc10 0086c4d0
 T1	other	CReactionMatch	2	2	engine/CReactionMatch.h	006fefb0 0125b6d0
@@ -533,6 +531,7 @@ T1	other	CEngineScene	1	2	engine/CEngineScene.h	00b93290
 T1	other	CEngineSceneGrid	1	1		00b92d10
 T1	other	CEngineScreenEffectDisplacementRenderer	1	1	engine/CEngineScreenEffectDisplacementRenderer.h	00b87870
 T1	other	CEngineSimulationManager	1	1	engine/CEngineSimulationManager.h	00b81cf0
+T1	other	CEngineStaticMapFileBlockManager	1	3	engine/CEngineStaticMapFileBlockManager.h	00be0400
 T1	other	CEngineSubPrimitiveBase	1	4	engine/CEngineSubPrimitiveBase.h	00beb550
 T1	other	CEngineSubPrimitiveBoundingBox	1	1	engine/CEngineSubPrimitiveBoundingBox.h	00b98b10
 T1	other	CEngineTextureMorphSet	1	1		006ca950
@@ -593,6 +592,7 @@ T1	other	CNavigatorAStar	1	1	engine/CNavigatorAStar.h	00a1e5c0
 T1	other	CNavigatorExternalInterface	1	1	engine/CNavigatorExternalInterface.h	00a47d10
 T1	other	CNearestBuildingWithProperty	1	1		00471c9a
 T1	other	CObject	1	1		006c2170
+T1	other	CObjectCacheGroupCollection	1	1		00bdeb50
 T1	other	CObjectTypeCollection	1	1		00bde600
 T1	other	CObserver	1	1	engine/CObserver.h	0052da20
 T1	other	COpinionReactionManager	1	1	engine/COpinionReactionManager.h	00701750
@@ -1344,6 +1344,7 @@ T3	other	CPlayer	2	2	engine/CPlayer.h	006334f0 00633510
 T3	other	CPlayerGui	2	5	engine/CPlayerGui.h	00437ce0 00444f20
 T3	other	CProcessedInput	2	2	engine/CProcessedInput.h	00a0d3b0 00a0d3c0
 T3	other	CProng	2	2		006e7fd0 006e9140
+T3	other	CQuadTreeElement	2	4		00bddfb0 00bde020
 T3	other	CRenderManagerCore	2	4	engine/CRenderManagerCore.h	00a0a940 00a0aa70
 T3	other	CResourceBank	2	5	engine/CResourceBank.h	009fc410 009fc430
 T3	other	CResourceList	2	3	engine/CResourceList.h	009fc210 009fc520
@@ -1553,7 +1554,6 @@ T3	other	CQS_ScytheInfoScript	1	1	engine/CQS_ScytheInfoScript.h	00e2a900
 T3	other	CQ_ArenaScript	1	1	engine/CQ_ArenaScript.h	00f14270
 T3	other	CQ_EndGameScript	1	1	engine/CQ_EndGameScript.h	00d27c00
 T3	other	CQ_RansomVictimScript	1	1	engine/CQ_RansomVictimScript.h	00de1770
-T3	other	CQuadTreeElement	1	1		00bddfb0
 T3	other	CQuestInfoElementCounter	1	2		00656bd8
 T3	other	CQuestInfoElementCounterList	1	1		00656c0a
 T3	other	CQuestInfoElementTick	1	1		00656c3c
@@ -3868,7 +3868,6 @@ T3	-	CHandleBasedMemoryPool	4	8	engine/CHandleBasedMemoryPool.h	00a02570 00a028f
 T3	-	CMainGameComponent	4	7	engine/CMainGameComponent.h	00416219 00c31b60 00c31b70 00c31b80
 T3	-	CMemoryAllocatorFixedSize	4	7	engine/CMemoryAllocatorFixedSize.h	00a65e70 00a66160 00a661d0 00a66260
 T3	-	CMouseCursor	4	5		0124c200 0124c208 0124c22c 013b8ad8
-T3	-	CQuadTreeElement	4	9		00bdda80 00bddb90 00bddc00 00bde020
 T3	-	CRetailList_node0xc_dword	4	8		00429fe3 00493a40 0057f525 00592ad3
 T3	-	CRetailVector_elem56	4	8		00f26490 00f28870 00f34c50 00f35450
 T3	-	CRetailVector_poly0x38	4	8		00f25ac0 00f26110 00f26d70 00f27d10
@@ -3899,6 +3898,7 @@ T3	-	CGameEvent	3	6	engine/CGameEvent.h	00494168 0059b310 00656d0b
 T3	-	CItemAction	3	5		00c1ee60 00c1f380 00c1f3c0
 T3	-	CPooledResource	3	9		00c26580 00c265a0 00c265b0
 T3	-	CPreAllocVectorMap	3	5	engine/CPreAllocVectorMap.h	00a31700 00a31790 00a317e0
+T3	-	CQuadTreeElement	3	6		00bdda80 00bddb90 00bddc00
 T3	-	CRedefinerList	3	2		0124a968 0124a970 0124a994
 T3	-	CRenderLayerWin32	3	4		00c4d240 00c4d440 00c4d4b0
 T3	-	CShaderRenderManager	3	5	engine/CShaderRenderManager.h	00988600 009886c0 009887b0

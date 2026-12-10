@@ -1,0 +1,6 @@
+PAIR (121, 'DISP32', '?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z', 10042528)
+PAIR (168, 'DISP32', '??3@YAXPAX@Z', 12577212)
+PAIR (203, 'DISP32', '??3@YAXPAX@Z', 12577212)
+PAIR (219, 'DISP32', '_malloc', 12577294)
+PAIR (268, 'DISP32', '?Load@CEngineTexturePalette@@QAEXAAVCDataInputStream@@@Z', 12554896)
+PAIR (278, 'DISP32', '_free', 12577300)

@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf491	0x00BDD0E0	header edit	class-type stand-in (CEngineStaticMapFileBlockManagerRef -> CEngineStaticMapFileBlockManager) in a candidates header stub (HP3 Q7d; R491-4 family line)

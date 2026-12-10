@@ -42164,3 +42164,4 @@ _IID_IDirectSound	012ac644	00c56f70
 ?IsBackgroundAtFullDetailInArea@CEngineLandscapeMap@@QBE_NJJJJ@Z	00bdc150	00bf4220
 ?LoadHeader@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXAAVCMemoryDataInputStream@@@Z	00bde190	00bde390
 ?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bde020	00bde390
+?Load@CEngineTexturePalette@@QAEXAAVCDataInputStream@@@Z	00bf9290	00bdd0e0

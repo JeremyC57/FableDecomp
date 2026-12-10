@@ -1,0 +1,11 @@
+r2_lmap_openstatic gates (agent FIX5)
+grade new ns: 00bdd0e0 RELOCATION_MATCH PASS, EXIT 0, no WARN (sandbox with rows/, tests/, HEADERS/ and TABLE_CHANGES applied to a reloc_bindings copy)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bdd0e0 RELOCATION_MATCH PASS, EXIT 0, no WARN
+grade head ns: DIFFER(328v292) PASS; head st: LEAF_MISMATCH PASS
+q.py: 2 grades (the first with CArray's default vector(n, T()) ctor called out of line; FABLE_RETAIL_CARRAY selects the inline vector(n) form)
+witness pairs (PAIRS_new_00bdd0e0.txt): 6 relocations, all bound (Load by the TABLE add)
+pk_all 00bdd0e0 new: 5 EQ, 23 NOADDR, no NEQ
+purity: genuine -> genuine
+header: engine/CEngineStaticMapFileBlockManager.h add-only opt-in FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_GETASYNCBANKENTRY (worktree version); ppid 90 same / 0 DIFF, control DIFF (PPID.txt)
+test: tests/00bdd0e0_test.cpp PASS under tl.sh and in vland (LANDSCAPE_MAP_OPEN_STATIC_MAP_TEST PASS, the catalogued pattern); 3 calls: in-chunk header + old entry released, overflow header + same entry, null entry
+naming: 00bdd0e0 agree_pdb before and after (leaf was a stand-in, binding already PDB); 00bf9290 unmeasured -> agree_pdb (nstat.py, inferred)

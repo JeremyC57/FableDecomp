@@ -22075,7 +22075,7 @@ address	symbol	status	leaf_given
 00bdc510	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	DIFFER(1044v1131)	UpdateForeground
 00bdc980	?GetEdgeStrip@CEngineLandscapeMap@@QAEPAVCPatchTesselationEdgeStrip@@JJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	RELOCATION_MATCH	GetEdgeStrip
 00bdcbb0	?InvalidateEdge@CEngineLandscapeMap@@QAEXJJJJ@Z	RELOCATION_MATCH	InvalidateEdge
-00bdd0e0	?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManagerRef@@AAVCDataInputStream@@@Z	DIFFER(328v292)	OpenStaticMap
+00bdd0e0	?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	RELOCATION_MATCH	?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z
 00bdd210	??1CEngineLandscapeMap@@UAE@XZ	RELOCATION_MATCH	??1CEngineLandscapeMap
 00bdd2f0	??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z	RELOCATION_MATCH	??0CEngineLandscapeMap
 00bdd3e0	??_ECEngineLandscapePatch@@UAEPAXI@Z	RELOCATION_MATCH	??_E
