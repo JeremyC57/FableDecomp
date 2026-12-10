@@ -1,0 +1,5 @@
+address	flag	note
+0x00BF4570	CATALOG_EXTENT_TRUNCATED	catalog 4431, true 4880; REBOUNDS.tsv in runs/ESCALATE_00bf4570 (carried from FIX8)
+0x00BF44A0	BINDING_MISSING	no reloc_bindings row has target 00bf44a0; TABLE_CHANGES adds ?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ. FIX8 BINDING_NAMES flag read the address column (relocs inside RenderForegroundWater), not the target
+0x00B46C80	FIX8_FLAG_CLEARED	target 00b46c80 is already bound to ?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ (witness 00b32300); the other names are relocs inside 00b46c80
+rebuild/include/engine/CRenderStateCaptureBlock.h	COMMENT_WRONG	INLINE branch says the scoped block derives from CRenderStateCaptureBlock; FableWin ??0/??1CRenderStateScopedCaptureBlock (0x018B1C40/0x018B1DF0) call StartCaptureBlock/RestoreCaptureBlock on the static directly with no base ctor and no Open (standalone class, as the default branch already models). Byte-neutral for 0x00BF4570

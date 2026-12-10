@@ -1,0 +1,3 @@
+id	row	question
+RN-FIX9-1	0x00BF4570	Accept a fitted, code-neutral reorder? current_render_mode is initialised before SetAlphaBlendEnable(true); FableWin stores it after. Only this position gives the retail loop roles (0x00BF4E6F mov ebx,[esp+14h] ; cmp ebx,ebp). May be an artefact of the unfused capture block.
+RN-FIX9-2	0x00BF4570	Accept light_list->LightCount (Ego_r.pdb member, unsigned long) for the five Get*VertexShader arguments where FableWin calls inline GetCount()? GetCount() gives other registers in switch cases 5,4,3,1; all GetCount spellings tried fail. May be an artefact of the unfused capture block.

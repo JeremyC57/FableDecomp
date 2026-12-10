@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bf4570	ESCALATE	?RenderForeground@CEngineLandscapePatch@@QAEXXZ	?RenderForeground@CEngineLandscapePatch@@QAEXXZ	HEAD DIFFER(316v4431) -> best DIFFER(4896v4880) at the true extent (catalog 4431 truncated; REBOUNDS 4880); 43 masked hunks, about 15 of them mask artifacts; remaining: capture-block RMW, loop ebx/ebp roles, switch case register choice; ESCALATE.md

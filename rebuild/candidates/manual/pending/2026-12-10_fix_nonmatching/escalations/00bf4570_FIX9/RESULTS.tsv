@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bf4570	ESCALATE	?RenderForeground@CEngineLandscapePatch@@QAEXXZ	?RenderForeground@CEngineLandscapePatch@@QAEXXZ	HEAD DIFFER(316v4431) -> FIX9 best DIFFER(4896v4880) at the true extent (REBOUNDS 4880); 15 masked hunks (FIX8 43), 2 real regions: capture-block RMW not fused + flag load via al at 0xBF45A0 (+16 bytes incl. alignment) and the pad at 0xBF48FE it shifts; two fitted departures RN-FIX9-1/2; ESCALATE.md

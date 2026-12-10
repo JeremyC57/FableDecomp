@@ -1,0 +1,7 @@
+g1 f1.cpp first draft
+g2 f2.cpp +SCOPEDSHADERS_FORCEINLINE, row-local forceinline CalcShortestDistance/FlushRender
+g3 f3.cpp float literals, GetSquaredMagnitude, __assume(0) default PROBE
+g4 f5.cpp = f3 without the __assume probe (rule-compliant closest form)
+g5 f6.cpp: 00bf4570 CEngineLandscapePatch::RenderForeground DIFFER(4896v4880) flags= [] | hunks: 45 retail insns 1334 built 1344
+g6 f7.cpp: 00bf4570 CEngineLandscapePatch::RenderForeground DIFFER(4896v4880) flags= [] | hunks: 43 retail insns 1334 built 1342
+g7 f8.cpp: 00bf4570 CEngineLandscapePatch::RenderForeground DIFFER(4904v4880) flags= [] | hunks: 40 retail insns 1334 built 1341

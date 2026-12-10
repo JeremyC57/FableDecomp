@@ -1,5 +1,6 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
+**2026-12-10 (Account A): agent work is paused; the whole remainder is handed to Codex.** Codex pass 32 (`rebuild/candidates/manual/pending/2026-12-10_codex_pass32/`) holds every function genuine byte-matching C++ does not reproduce (216 rows: 199 UNMATCHED, the 2 FIX leftovers, 11 Tier-1b, 4 baked_address); every claim on them was released and the set is reserved (`RESERVED.tsv`). The FIX campaign landed 25 of 27 (`pending/2026-12-10_fix_nonmatching/FIX_STATUS.tsv`). Resume: land Codex's return; landed 0x00BE6F70 is fragile (regrade after any landscape / render header change).
 **2026-12-08 (Account A): the two-lane run is STOPPED, tier 1 is finished. Resume point: the "STOPPED" bullet in the Account A 2026-12-06
 section below.**
 **2026-12-08 later (Account A, resumed; owner: "continue where the last worker left off"; B works the unmatched rows):** lane rebuilt on

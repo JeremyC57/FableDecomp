@@ -1,0 +1,2 @@
+address	old_len	new_len	command
+00bf4570	4431	4880	python tools/decomp_pipeline/rebound_landed.py 00bf4570 4880 "bounds: body runs to its ret at 0x00BF586B, then a 5-entry switch jump table 0x00BF586C..0x00BF587F (read by jmp [eax*4+0xBF586C] at 0x00BF4F18); the next function starts at 0x00BF5880; the catalog 4431 stops mid-body" --write

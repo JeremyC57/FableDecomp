@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+add	?SetupShaderSpotLight@CEngineLightingManager@@QAEXXZ	00b47310	00bf4570	no-argument overload; Ego_r.pdb 009bc980 + FableWin.pdb spelling; new header opt-in FABLE_RETAIL_CENGINELIGHTINGMANAGER_SETUPSHADERSPOTLIGHT_NOARGS
+add	?GetForegroundVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5c20	00bf4570	retail call 0x00BF5030; PDB name sets (fablewin_pdb_names.tsv and/or egor_pdb_names.tsv); landed self row 00bf5c20
+add	?GetForegroundSpotLightVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5c60	00bf4570	retail call 0x00BF505E; PDB name sets (fablewin and/or egor names TSV)
+add	?GetForegroundShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5ca0	00bf4570	retail call 0x00BF5002; PDB name sets (fablewin and/or egor names TSV)
+add	?GetForegroundBumpShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5cd0	00bf4570	retail call 0x00BF4F77; PDB name sets (fablewin and/or egor names TSV)
+add	?GetForegroundSpotShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5d00	00bf4570	retail call 0x00BF4F46; PDB name sets (fablewin and/or egor names TSV)
+add	?ClipPatch@CEngineLandscapePatch@@AAE_NXZ	00bf3860	00bf4570	retail call 0x00BF45DA; PDB name sets (private)
+add	?MappingDirectionToUVLocalisationTableIndexForU@CEngineLandscapePatch@@0PAJA	0139c590	00bf4570	retail 0x00BF512B [eax*4+0x139C590]; FableWin.pdb publics (static member, one PDB)
+add	?MappingDirectionToUVLocalisationTableIndexForV@CEngineLandscapePatch@@0PAJA	0139c5a4	00bf4570	retail 0x00BF5136; FableWin.pdb publics (static member, one PDB)
+add	?PositionToTextureUVTransformU@CEngineLandscapePatch@@0PAVC3DVector@@A	0139c5d8	00bf4570	retail 0x00BF5141; FableWin.pdb publics (static member, one PDB)
+add	?PositionToTextureUVTransformV@CEngineLandscapePatch@@0PAVC3DVector@@A	0139c614	00bf4570	retail 0x00BF5160; FableWin.pdb publics (static member, one PDB)

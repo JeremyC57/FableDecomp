@@ -17,12 +17,12 @@ address	name	state	batch_or_note
 00bf8810	CLandscapeBackgroundTreeNode::UpdateStaticLOD	fixed	2026-12-10_landing_fix3_r2_tree_staticlod
 00988a50	CShaderRenderManager::UpdateCombinedProjectionTransform	fixed	2026-12-10_landing_fix2_r5_combproj
 00bec000	CEnginePrimitiveManagerMeshBase::PreloadDiffuseTexture	fixed	2026-12-10_landing_fix2_r3_preload
-00bdc510	CEngineLandscapeMap::UpdateForeground	escalated	FIX5/FIX6/FIX7: DIFFER(1134v1134) vs the true 1134-byte extent (catalog 1131); one hunk, the new[] count imul operand order at 0x00BDC6F7 (c2 kind-15 temp number; only spellings that change other code flip it); unmatched within budget
+00bdc510	CEngineLandscapeMap::UpdateForeground	released_codex32	FIX5/FIX6/FIX7/FAB2: DIFFER(1134v1134) at the true 1134-byte extent (catalog 1131); one hunk, the new[] count imul operand order at 0x00BDC6F7 (c2 kind-15 temp numbering). Released to Codex pass 32 on 2026-12-10 (escalations/00bdc510_*); FIX10 (BRIEF_FIX10.md, its plan) was not run
 00b687d0	CEngineLandscapeRenderer::BuildThemes	fixed	2026-12-10_landing_fix6_r2_buildthemes
 00bf3b60	CEngineLandscapePatch::LoadForegroundPatch	fixed	2026-12-10_landing_fab1_r1_patch_loadforeground
 009df060	CStateBlockFunctionSold::Apply	fixed	2026-12-10_landing_fix2_r4_sold
 00bf7400	CLandscapeBackgroundTreeNode::LoadHeader	fixed	2026-12-10_landing_fix3_r3_tree_loadheader
 00bfe050	CLandscapeLayerMesh::LoadForeground	fixed	2026-12-10_landing_fix6_r1_layer_loadforeground,2026-12-10_landing_fix6b_r1b_layer_loadforeground
-00be6f70	CLandscapeBackgroundPatch::Render	escalated	FIX7: full rewrite DIFFER(2654v2654), one 2-instruction hunk at 0x00BE7436 (SetRenderState operand loads swapped at one of 18 sites); landed row is still the 198-byte stub
-00be7d70	CLandscapeBackgroundPatch::Load	in_progress	FIX8 (full rewrite)
-00bf4570	CEngineLandscapePatch::RenderForeground	in_progress	FIX8 (full rewrite)
+00be6f70	CLandscapeBackgroundPatch::Render	fixed	2026-12-10_landing_fab2_r1_lbp_render (FAB2; fragile: about 4 c2 symbol numbers of slack, regrade after any change to a header it includes)
+00be7d70	CLandscapeBackgroundPatch::Load	fixed	2026-12-10_landing_fix8_r1_lbp_load
+00bf4570	CEngineLandscapePatch::RenderForeground	released_codex32	FIX8/FIX9: DIFFER(4896v4880) at the true 4880-byte extent (catalog 4431); 15 masked hunks, one real site (the StartCaptureBlock capture at 0x00BF45A0) + the padding it shifts; RN-FIX9-1 / -2 open. Released to Codex pass 32 on 2026-12-10 (escalations/00bf4570_FIX8, _FIX9)

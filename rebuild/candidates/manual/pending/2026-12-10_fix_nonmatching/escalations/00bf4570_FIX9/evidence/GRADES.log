@@ -1,0 +1,5 @@
+# FIX9 grades (3 of 43 used). Harness: tools/qg.sh = q.py (verify_and_land base flags /O2 /Oy /W3, VC7.1 RTM 13.10.3077) with FABLE_HDR_OVERLAY=HDR (= this run's HEADERS/).
+g1 00bf4570 rows/00bf4570.cpp (dev b4; QLEN=4880 local true-extent oracle): DIFFER(4896v4880) flags=[] | hds MS=1 hunks: 15 retail insns 1334 built 1343 (FIX8 best g6: 43); real regions 2 (0xBF45A0 capture block + 0xBF48FE pad consequence)
+g2 00be6f70 landed CLandscapeBackgroundPatch_Render_00be6f70.cpp WITH this run's HEADERS overlay: RELOCATION_MATCH flags=[]
+g3 00be6f70 same row, worktree headers only (control): RELOCATION_MATCH flags=[]
+# Before (head): DIFFER(316v4431) (FIX8 g-head); FIX8 best: DIFFER(4896v4880) 43 hunks.
