@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z	00a0ab50	00be6f70	the call at 0x00BE79A3 (bridge strips; witness pair -> 0x00A0AB50); Ego_r.pdb + FableWin.pdb spelling; no 00a0ab50 line in the table at main 3baf5a8b85

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00be6f70	ACCEPT	?Render@CLandscapeBackgroundPatch@@QAE_N_N@Z	?Render@CLandscapeBackgroundPatch@@AAE_N_N@Z	HEAD DIFFER(198v2654) PASS non-strict, LEAF_MISMATCH PASS strict (a 198-byte stub over candidates/landscape_background_patch_render_compiled.h) -> RELOCATION_MATCH PASS non-strict and strict; full rewrite in FableWin's statement shape on the shared headers; new behaviour test on the row itself; two add-only default-off header opt-ins; one table add (0x00A0AB50)

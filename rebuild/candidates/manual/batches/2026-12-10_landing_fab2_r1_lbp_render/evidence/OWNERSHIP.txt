@@ -1,0 +1,8 @@
+r1_lbp_render ownership (agent FAB2)
+- Row: rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_Render_00be6f70.cpp (rows/00be6f70.cpp) and its test, both replaced whole.
+  candidates/landscape_background_patch_render_compiled.h is included only by that row and test (grep at main 3baf5a8b85): orphaned, left in place.
+- Headers (add-only, default-off; both blocks written by FIX7, unchanged): HEADERS/engine/CRenderManagerCore.h = worktree +
+  FABLE_RETAIL_CRENDERMANAGERCORE_DRAWASINDEXEDTRIS_TEXTURES; HEADERS/engine/CEngineLandscapeRenderer.h = worktree (which has FIX6 r2's
+  landed version) + FABLE_RETAIL_CENGINELANDSCAPERENDERER_BACKGROUND_SHADERS. Agent FIX8 (rows 0x00BE7D70, 0x00BF4570) runs in parallel:
+  if its runs ship either header, the later landing must carry both blocks.
+- Table: one add (0x00A0AB50, witness 0x00BE6F70). Catalog: no change (extent 2654 is right, no flags).

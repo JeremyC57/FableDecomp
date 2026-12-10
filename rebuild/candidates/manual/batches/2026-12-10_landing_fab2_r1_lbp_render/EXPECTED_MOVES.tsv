@@ -1,0 +1,2 @@
+address	from	to	why
+00a0ab50	unmeasured	agree_pdb	the table gains its first spelling (the TABLE_CHANGES add: the Ego_r / FableWin PDB name); read with tools/nstat.py on the worktree table (unmeasured, 0 spellings) and on the table + add (agree_pdb, 1). 00be6f70 is agree_pdb before and after (no move)

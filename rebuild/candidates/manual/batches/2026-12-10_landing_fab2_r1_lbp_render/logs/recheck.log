@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00be6f70   RELOCATION_MATCH PASS   Render
+
+WINS: 1
+  00be6f70 RELOCATION_MATCH CLandscapeBackgroundPatch::?Render@CLandscapeBackgroundPatch@@AAE_N_N@Z

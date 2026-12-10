@@ -1,0 +1,18 @@
+r1_lbp_render gates (agent FAB2); worktree wt_BEH69 = main 3baf5a8b85; oracle = the catalog's 2654 bytes
+grade new ns / st, table = worktree + this run's add (GRADE_new_ns.txt / GRADE_new_st.txt): RELOCATION_MATCH PASS / RELOCATION_MATCH PASS, EXIT 0
+grade head ns / st (GRADE_head_*): DIFFER(198v2654) PASS / LEAF_MISMATCH(?Render@CLandscapeBackgroundPatch@@QAE_N_N@Z) PASS
+test: tests/00be6f70_test.cpp PASS under tools/tl.sh and under vland (5 cases; PassPattern LANDSCAPE_BACKGROUND_PATCH_RENDER_TEST PASS unchanged);
+  mutation check: one expected count changed -> FAIL 34, restored -> PASS
+pk_all new (PKLAND_new_00be6f70.tsv): 4 EQ (ReleaseData<CTexture> 0x0041BB30 53v53, ~CCountedPointer<CTexture> 0x0041BC90 53v53,
+  CGraphicFrameData scalar deleting dtor 0x0041BDF0 85v85, CShaderRenderManager::PrepareForRender 0x009E1280 411v411), 68 NOADDR, no NEQ
+witness pairs (PAIRS_new_00be6f70.txt): 71 pairs; the call at 0x00BE79A3 -> 0x00A0AB50.
+  2 HARD RELOC_IDENTITY + 2 WARN RELOC_CONFLICT, all on the two private D3D tables: ?D3DTextureUVModeTable@CRenderStateManager@@0PAKA read
+  at 0x01396DC8 / +4 / +8 (WRAP, MIRROR, CLAMP) and ?D3DAlphaBlendModeTable@..@@0PAKA at 0x01396F68 / +10h (ZERO, SRC_ALPHA): constant-index
+  element reads fold the index into the relocation addend, so one symbol is seen at several addresses. vland accepts them (WINS, both modes).
+purity (crawl/purity.py): genuine -> genuine. No __asm / naked / _emit / intrinsic / __assume / volatile / compiler flag in the row;
+  no bare __forceinline (FABLE_FORCEINLINE only inside the landed shared headers' default-off opt-ins the row selects).
+ppid (PPID.txt): 441 landed sources / tests include the two changed headers transitively, all preprocess identically; control (the row) DIFF;
+  0 landed files define either new macro
+naming (tools/nstat.py): 00be6f70 agree_pdb before and after; 00a0ab50 unmeasured -> agree_pdb with the add
+grades used on this row (FAB2): 8 q.py (baseline, 3 assert-drop diagnostics + 1 regrade, q1, t13, the final row) + 4 vland (new ns/st, head ns/st);
+  about 45 c2 IL dumps (no grade). FIX7 used 16 before.

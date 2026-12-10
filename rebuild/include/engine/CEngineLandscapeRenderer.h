@@ -272,6 +272,15 @@ public:
     // ?GetMeshBuilder@CEngineLandscapeRenderer@@QAEAAVCEngineLandscapeMeshBuilder@@XZ (0x02CE0210), inline in retail. No layout change.
     CEngineLandscapeMeshBuilder& GetMeshBuilder() { return MeshBuilder; }
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_BACKGROUND_SHADERS
+    // Add-only opt-in (agent FIX7, row 0x00BE6F70 CLandscapeBackgroundPatch::Render): FableWin.pdb (one PDB)
+    // ?GetBackgroundVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@XZ (0x02CDE170),
+    // ?GetBackgroundAlphaVertexShader@..@@QAEAAVCVertexShader@@XZ (0x02CDE190) and ?GetBackgroundPixelShader@..@@QAEAAVCPixelShader@@XZ (0x02CDE1B0), member accessors, inline in retail
+    // (0x00BE71D3 `add ecx,560h`, 0x00BE74B6 `add ecx,4CCh`). No layout change.
+    CVertexShader& GetBackgroundVertexShader() { return BackgroundVertexShader; }
+    CVertexShader& GetBackgroundAlphaVertexShader() { return BackgroundAlphaVertexShader; }
+    CPixelShader& GetBackgroundPixelShader() { return BackgroundPixelShader; }
+#endif
     CEngineLandscapeMemoryManager* MemoryManager;                        // +0x6b0
 };
 FABLE_STATIC_ASSERT_AT(188, sizeof(CEngineLandscapeRenderer) == 0x6b4);

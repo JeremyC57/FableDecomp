@@ -1105,6 +1105,7 @@ T3	signature	CEngineComponent	1	1	engine/CEngineComponent.h	00b59730
 T3	signature	CEngineInternalPrimitiveAnimatedMesh	1	2	engine/CEngineInternalPrimitiveAnimatedMesh.h	00b83750
 T3	signature	CEngineInternalPrimitiveMeshBase	1	1	engine/CEngineInternalPrimitiveMeshBase.h	00bebbb0
 T3	signature	CEngineLandscapeMap	1	1		00bdcbb0
+T3	signature	CEngineLandscapeMemoryManager	1	1	engine/CEngineLandscapeMemoryManager.h	00bda470
 T3	signature	CEngineLocalDetailGenerator	1	1	engine/CEngineLocalDetailGenerator.h	00b59800
 T3	signature	CEngineLocalDetailObjectDef	1	1	engine/CEngineLocalDetailObjectDef.h	00477964
 T3	signature	CEngineManager	1	1	engine/CEngineManager.h	00640320

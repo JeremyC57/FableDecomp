@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00be6f70   LEAF_MISMATCH(?Render@CLandscapeBackgroundPatch@@QAE_N_N@Z) PASS   Render
+
+WINS: 0
+EXIT 0

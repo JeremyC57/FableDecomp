@@ -429,6 +429,13 @@ FABLE_FORCEINLINE void AttachTextureToStage(long stage, const CTexture* texture)
     void DrawCurrentBuffersIndexed(const CTexture** textures, unsigned long texture_count, unsigned long minVertexIndex,
                                    unsigned long vertexCount, unsigned long startIndex, unsigned long primitiveCount);   // 0x00A0ACA0
 #endif
+#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_DRAWASINDEXEDTRIS_TEXTURES
+    // Add-only opt-in (agent FIX7, row 0x00BE6F70 CLandscapeBackgroundPatch::Render): Ego_r.pdb / FableWin.pdb
+    // ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z = retail 0x00A0AB50 (the textured twin of the
+    // DrawCurrentBuffersIndexed overload above; called at 0x00BE79A3). Declaration only.
+    void DrawCurrentBuffersAsIndexedTris(const CTexture** textures, unsigned long texture_count, unsigned long minVertexIndex,
+                                         unsigned long vertexCount, unsigned long startIndex, unsigned long triangleCount);   // 0x00A0AB50
+#endif
     void DrawCurrentBuffersAsTris(unsigned long startVertex, unsigned long triangleCount);         // ?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXKK@Z
 #ifdef FABLE_RETAIL_CSTATICFONTBANK_RENDER_PASS28
     // Both PDBs, retail 0x00A0ABE0 (texture array, texture count, start vertex, triangle count).
