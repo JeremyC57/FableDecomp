@@ -1,0 +1,8 @@
+RAWDIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
+RAWDIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
+RAWDIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+DIFF rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+lvl1=1 files=95 differ_raw=3 differ_ignoring_blank_lines=3 overlay_pp_errors=0
+lvl1=2 files=102 differ_raw=0 differ_ignoring_blank_lines=0 overlay_pp_errors=0

@@ -63,6 +63,11 @@ class CEngineLandscapeRenderer : public CEngineComponent {
     bool LoadForegroundTextures(bool loading_new_scene);
 #endif
 public:
+#ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_ADDFRAMEFOREGROUNDTEXTURESUSED
+    // Add-only opt-in (agent FIX4, row 0x00BF4130 CEngineLandscapePatch::LoadTextures): Ego_r.pdb / FableWin.pdb
+    // ?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z, landed row 0x00B67EC0. Declaration only; no layout change.
+    void AddFrameForegroundTexturesUsed(const unsigned short* textures, long count, float priority);   // 0x00B67EC0
+#endif
 #ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_LOADFOREGROUND_PASS30
     virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);  // FableWin 02C86C50, retail vtable slot 3.
 #endif

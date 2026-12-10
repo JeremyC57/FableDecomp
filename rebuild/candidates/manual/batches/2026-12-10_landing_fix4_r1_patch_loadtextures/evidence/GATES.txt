@@ -1,0 +1,10 @@
+r1_patch_loadtextures gates (agent FIX4)
+grade new ns: 00bf4130 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_ns.txt; sandbox with rows/, HEADERS/ and TABLE_CHANGES applied to a reloc_bindings copy)
+grade new st (STRICT_HEADERS + STRICT_LEAF): 00bf4130 RELOCATION_MATCH PASS, EXIT 0 (GRADE_new_st.txt)
+grade head ns: DIFFER(180v234) PASS; head st: LEAF_MISMATCH(?LoadTextures@CEngineLandscapePatch@@QAE_NM@Z) PASS
+witness pairs (PAIRS_new_00bf4130.txt): GPResourceManager -> 0x01436E98, GPLandscapeRenderer -> 0x01436EA8 (both already bound), AddFrameForegroundTexturesUsed QAEXPBGJM@Z -> 0x00B67EC0 (TABLE add)
+pk_all 00bf4130 new: 14 NOADDR (inline COMDATs of the header accessors), no NEQ
+purity: 00bf4130 genuine -> genuine
+headers: CGraphicInfoFrame.h (on FIX2 r3) + CEngineLandscapeRenderer.h, add-only opt-ins; ppid 398 same / 0 DIFF, control DIFF (PPID.txt)
+test: tests/00bf4130_test.cpp PASS under tl.sh (/Od, linked, run) and in vland; 5 cases (all loaded, one not initialised, one without frame data, already loaded skips the check, zero textures)
+naming: nstat.py, worktree table: 00bf4130 unmeasured, 00b67ec0 unmeasured; with TABLE_CHANGES and the new leaf: both agree_pdb (inferred, not tracker-run)

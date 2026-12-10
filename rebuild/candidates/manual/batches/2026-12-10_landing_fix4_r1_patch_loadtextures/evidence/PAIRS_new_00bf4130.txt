@@ -1,0 +1,3 @@
+PAIR (49, 'dir32', '?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A', 21196440)
+PAIR (214, 'dir32', '?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A', 21196456)
+PAIR (220, 'DISP32', '?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z', 11960000)

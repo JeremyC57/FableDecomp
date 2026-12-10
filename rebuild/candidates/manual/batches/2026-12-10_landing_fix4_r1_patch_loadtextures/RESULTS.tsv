@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bf4130	ACCEPT	?LoadTextures@CEngineLandscapePatch@@QAE_NM@Z	?LoadTextures@CEngineLandscapePatch@@AAE_NM@Z	HEAD DIFFER(180v234) non-strict / LEAF_MISMATCH strict, test PASS -> RELOCATION_MATCH non-strict and strict, test PASS (RN-FIX1-1 option (a) local Ego_r model; opt-ins CGRAPHICINFOFRAME_ISLOADED and CENGINELANDSCAPERENDERER_ADDFRAMEFOREGROUNDTEXTURESUSED)

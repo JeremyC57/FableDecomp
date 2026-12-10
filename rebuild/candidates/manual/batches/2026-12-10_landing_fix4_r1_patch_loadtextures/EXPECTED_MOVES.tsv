@@ -1,0 +1,3 @@
+address	from	to	why
+00bf4130	unmeasured	agree_pdb	the row gains a Leaf line (PDB AAE spelling); nstat.py on the worktree table v the table with TABLE_CHANGES applied (inferred from naming_remainder's rule, not tracker-run)
+00b67ec0	unmeasured	agree_pdb	the new binding (witness 00bf4130) is the PDB spelling the definer emits (nstat.py, as above)

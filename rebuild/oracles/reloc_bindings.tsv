@@ -42161,3 +42161,4 @@ _IID_IDirectSound	012ac644	00c56f70
 ?StartTreeLoadTask@CLandscapeBackgroundTreeNode@@AAE_NPAVCEngineStaticMapFileBlockManager@@_N@Z	00bf6530	00bf8810
 ?StartPatchLoadTask@CLandscapeBackgroundTreeNode@@AAE_NJPAVCEngineStaticMapFileBlockManager@@_N@Z	00bf65b0	00bf8810
 ?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z	00bf7b90	00bf8030
+?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z	00b67ec0	00bf4130

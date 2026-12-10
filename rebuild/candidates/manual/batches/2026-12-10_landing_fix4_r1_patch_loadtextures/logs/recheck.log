@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bf4130   RELOCATION_MATCH PASS   LoadTextures
+
+WINS: 1
+  00bf4130 RELOCATION_MATCH CEngineLandscapePatch::?LoadTextures@CEngineLandscapePatch@@AAE_NM@Z

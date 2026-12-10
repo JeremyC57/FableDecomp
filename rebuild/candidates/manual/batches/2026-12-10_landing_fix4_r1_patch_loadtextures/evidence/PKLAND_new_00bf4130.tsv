@@ -1,0 +1,15 @@
+# leaf ?LoadTextures@CEngineLandscapePatch@@AAE_NM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?PeekGraphicBank@CEngineResourceManager@@QBEPBVCGraphicDataBank@@W4EGraphicBankNo@@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsInitialised@CGraphicFrame@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsLoaded@CFrameData@CGraphicInfoFrame@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?PeekInfoFrame@CGraphicInfo@@QBEPBVCGraphicInfoFrame@@K@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekTerrainBank@CEngineResourceManager@@QBEPBVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?IsFrameDataLoaded@CGraphicInfoFrame@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?PeekGraphicInfoFrame@CGraphicDataBank@@QBEPBVCGraphicInfoFrame@@KK@Z
+NOADDR	NOADDR	-	-	pickany	109	-	n	n	?GetTerrainTexture@CEngineResourceManager@@QAEPBVCGraphicInfoFrame@@J@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?IsLoaded@CGraphicInfoFrame@@QBE_NXZ

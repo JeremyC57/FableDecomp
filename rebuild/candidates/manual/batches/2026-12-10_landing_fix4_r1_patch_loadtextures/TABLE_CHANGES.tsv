@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z	00b67ec0	00bf4130	the call at 0x00BF420B (retail `call 0x00B67EC0`); PDB spelling (Ego_r 009a8f30, FableWin 02c88640), the symbol the landed definer 0x00B67EC0 emits (self_symbols)

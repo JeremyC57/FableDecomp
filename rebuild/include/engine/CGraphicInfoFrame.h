@@ -169,7 +169,9 @@ public:
     // loaded test RenderSunFlare expands (`mov eax,[f+8] ; test ; mov edi,[eax+1Ch] ; test ; setne`): Data set and its frame initialised.
     void BeginLoading(unsigned long mipmap_level, unsigned long flags) const;   // 0x009FE620
     bool IsFrameDataLoaded() const;   // descriptive name (no PDB name found): Data set and its frame initialised
-#ifdef FABLE_RETAIL_CENGINESKYRENDERER_MOON_PASS30
+#if defined(FABLE_RETAIL_CENGINESKYRENDERER_MOON_PASS30) || defined(FABLE_RETAIL_CGRAPHICINFOFRAME_ISLOADED)
+    // FABLE_RETAIL_CGRAPHICINFOFRAME_ISLOADED: add-only opt-in (agent FIX4, row 0x00BF4130 CEngineLandscapePatch::LoadTextures, which expands it
+    // inline at 0x00BF41C5..0x00BF41D6); FableWin.pdb ?IsLoaded@CGraphicInfoFrame@@QBE_NXZ. No layout change.
     bool IsLoaded() const { return IsFrameDataLoaded(); }     // FableWin 02D477A0, same original test.
 #endif
 #endif

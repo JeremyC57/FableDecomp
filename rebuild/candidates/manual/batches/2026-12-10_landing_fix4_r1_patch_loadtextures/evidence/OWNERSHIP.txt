@@ -1,0 +1,3 @@
+0x00BF4130: catalog row CEngineLandscapePatch::LoadTextures (auto-re-candidates.tsv, 234 bytes); retail `ret 4` thiscall, caller 0x00BF4220 UpdateForeground (2 calls).
+PDB: ?LoadTextures@CEngineLandscapePatch@@AAE_NM@Z Ego_r 00a384b0, FableWin 02df95a0 (two name sets).
+Callee 0x00B67EC0: landed row CEngineLandscapeRenderer::AddFrameForegroundTexturesUsed (self_symbols ?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z RELOCATION_MATCH).
