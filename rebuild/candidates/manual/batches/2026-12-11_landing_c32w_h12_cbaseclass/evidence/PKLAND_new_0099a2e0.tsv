@@ -1,0 +1,4 @@
+# leaf ??1CBaseClass@@UAE@XZ  source_a=yes  
+EQ_AMBIG	EQ	004371f0	bf,c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCBaseClassDestructor@?A0x7f6f0281@@YAXPAVCBaseClass@@@Z

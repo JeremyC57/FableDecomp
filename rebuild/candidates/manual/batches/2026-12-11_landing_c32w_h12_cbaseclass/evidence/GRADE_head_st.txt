@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0099a2e0   RELOCATION_MATCH PASS   ~CBaseClass
+0099a360   RELOCATION_MATCH PASS   Uninitialise
+0099a410   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+0099a410   HEADER_POLICY    -      ~CInitBaseClass
+
+WINS: 2
+  0099a2e0 RELOCATION_MATCH CBaseClass::??1CBaseClass@@UAE@XZ
+  0099a360 RELOCATION_MATCH CInitBaseClass::?Uninitialise@CInitBaseClass@@IAEXXZ
+EXIT 0

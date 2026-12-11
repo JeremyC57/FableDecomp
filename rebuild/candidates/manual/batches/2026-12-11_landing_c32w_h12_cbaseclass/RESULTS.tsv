@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0099a2e0	ACCEPT	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+0099a360	ACCEPT	?Uninitialise@CInitBaseClass@@IAEXXZ	?Uninitialise@CInitBaseClass@@IAEXXZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+0099a410	ACCEPT	?dtor_CInitBaseClass@CInitBaseClass@@QAEXXZ	??1CInitBaseClass@@UAE@XZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

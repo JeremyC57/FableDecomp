@@ -1,0 +1,2 @@
+address	field	new	old	note
+0099a410	pass_pattern	0099a410_TEST PASS	PASS_INITBASE_DTOR	the replaced test (Codex pass 32) prints the repo-contract line

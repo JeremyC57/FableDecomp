@@ -1,51 +1,40 @@
-#include <cstdio>
+#include <stdio.h>
+#define FABLE_RETAIL_CINITBASECLASS_UNINITIALISE
+#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
+#include "engine/CInitBaseClass.h"
 
-int g_initCount = 5;
+unsigned long GNoInitClassesInitialised;
+static bool constructValid;
+CBaseClass::CBaseClass() {}
+inline CBaseClass::~CBaseClass() {}
+CInitBaseClass::CInitBaseClass() : Valid(constructValid) {}
+void CInitBaseClass::Validate() const {}
 
-class CInitBaseClass
-{ public:
-    void* m_vtable;
-    char  m_registered;
-    void dtor_CInitBaseClass();
-};
-
-#define VT_DERIVED ((void*)0x0129a7cc)
-#define VT_BASE    ((void*)0x01231710)
-
-void CInitBaseClass::dtor_CInitBaseClass()
+#ifndef FABLE_TEST_LINK_SUBJECT
+inline void CInitBaseClass::Uninitialise()
 {
-    m_vtable = VT_DERIVED;
-    if (m_registered == 1)
-    {
-        --g_initCount;
-        m_registered = 0;
+    if (Valid == true) {
+        --GNoInitClassesInitialised;
+        Valid = false;
     }
-    m_vtable = VT_BASE;
 }
+CInitBaseClass::~CInitBaseClass()
+{
+    Uninitialise();
+}
+#endif
 
 int main()
 {
-    // Registered instance: dtor deregisters (count--), clears flag, leaves base vtable.
-    {
-        CInitBaseClass a;
-        a.m_vtable = 0;
-        a.m_registered = 1;
-        a.dtor_CInitBaseClass();
-        if (g_initCount != 4)           { printf("FAIL count=%d\n", g_initCount); return 1; }
-        if (a.m_registered != 0)        { printf("FAIL flag\n"); return 1; }
-        if (a.m_vtable != VT_BASE)      { printf("FAIL vt\n"); return 1; }
-    }
-    // Unregistered instance: no deregister, base vtable still stored.
-    {
-        g_initCount = 9;
-        CInitBaseClass b;
-        b.m_vtable = 0;
-        b.m_registered = 0;
-        b.dtor_CInitBaseClass();
-        if (g_initCount != 9)           { printf("FAIL noreg=%d\n", g_initCount); return 1; }
-        if (b.m_registered != 0)        { printf("FAIL flag2\n"); return 1; }
-        if (b.m_vtable != VT_BASE)      { printf("FAIL vt2\n"); return 1; }
-    }
-    printf("PASS_INITBASE_DTOR\n");
+    GNoInitClassesInitialised = 7;
+    constructValid = false;
+    { CInitBaseClass object; }
+    if (GNoInitClassesInitialised != 7)
+        return 1;
+    constructValid = true;
+    { CInitBaseClass object; }
+    if (GNoInitClassesInitialised != 6)
+        return 1;
+    puts("0099a410_TEST PASS");
     return 0;
 }

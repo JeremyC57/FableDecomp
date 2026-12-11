@@ -1,0 +1,7 @@
+# c32w_h12: symeq (coordinator/symeq.py: disassembly + relocations, addresses stripped, sha1) of ??_GCBaseClass@@UAEPAXI@Z per object
+# NF532-4 finding: the new 0x0099A410 object gains this pick-any copy; pk reads it EQ at 0x004371F0 and NEQ at 0x0099A470 (30 v 31 bytes).
+00cca56987e0 insns=11  new 0x0099A410 object (lander)
+00cca56987e0 insns=11  new 0x0099A2E0 object (lander)
+00cca56987e0 insns=11  landed HEAD object of 0x004371F0 (its owner, RELOCATION_MATCH)
+28f4d26d061c insns=11  landed HEAD object of 0x0099A470 (its owner, RELOCATION_MATCH)
+28f4d26d061c insns=11  HEAD 0x0099A2E0 object (pre headwd)

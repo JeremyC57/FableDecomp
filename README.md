@@ -74,9 +74,9 @@ a worklist, not the intended end state.
 | Snapshot | Current result |
 |---|---:|
 | Known retail functions | **58,650** |
-| Landed byte-matching C++ (genuine) | **58,483 · 99.72%** |
-| Known functions left | **167** |
-| Retail function bytes reproduced | **9,921,338 · 98.03%** |
+| Landed byte-matching C++ (genuine) | **58,484 · 99.72%** |
+| Known functions left | **166** |
+| Retail function bytes reproduced | **9,921,367 · 98.03%** |
 | Accepted analysis naming quality | **99.211%** |
 | Runnable milestone | **Boot movies + interactive frontend, Saved Games, and Options screens** |
 
@@ -99,16 +99,16 @@ parity, coverage, and naming reports:
 | Analysis DB | Calling convention known | 77.746% |
 | Analysis DB | Complete non-`undefined` prototype | 69.174% |
 | Reconstruction | Landed rows (VC7.1 MATCH or RELOCATION_MATCH **and** behaviour-gated) | **58,452** |
-| Reconstruction | Landed byte-matching genuine C++, all 58,650 known functions | **58,483** (99.72%) |
-| Reconstruction | Landed byte-matching genuine C++, original catalog | 49,430 (99.73%) |
-| Reconstruction | Retail function bytes reproduced by genuine C++ | 9,921,338 (98.03%) |
+| Reconstruction | Landed byte-matching genuine C++, all 58,650 known functions | **58,484** (99.72%) |
+| Reconstruction | Landed byte-matching genuine C++, original catalog | 49,431 (99.73%) |
+| Reconstruction | Retail function bytes reproduced by genuine C++ | 9,921,367 (98.03%) |
 | Reconstruction | — landed rows using retail inline asm (grade `retail_asm`, counted as genuine) | 355 |
 | Reconstruction | — landed rows that are toolchain/vendor library bytes (grade `toolchain_library`, counted as genuine) | 451 |
 | Reconstruction | — landed VC7.1 compiles of vendor CRT source (`// Library:` line, counted as genuine) | 8 |
 | Reconstruction | — of the `toolchain_library` rows, third-party vendor code rebuilt from unmodified source (`// Vendor-library:`) | 9 |
 | Reconstruction | — landed hand-written rows the unmodified vendor build also proves (`// Vendor-proof:` line) | 606 |
 | Reconstruction | — landed hand-written asm bakes (grade `asm_bake`, **not** counted as reconstruction) | 0 |
-| Code origin | Landed genuine, Fable game code (`docs/pipeline/LIBRARY_MAP.tsv`) | 52,997 / 53,147 (99.72%) |
+| Code origin | Landed genuine, Fable game code (`docs/pipeline/LIBRARY_MAP.tsv`) | 52,998 / 53,147 (99.72%) |
 | Code origin | Landed genuine, Lionhead in-house libraries (libpk/CODA audio, LHNetworkLib) | 4,226 / 4,242 (99.62%) |
 | Code origin | Landed genuine, third-party vendor code (zlib, LZO, Xiph, DirectShow, DXUT) | 817 / 818 (99.88%) |
 | Code origin | Landed genuine, VC7.1 toolchain (CRT objects, import thunks) | 443 / 443 (100.00%) |

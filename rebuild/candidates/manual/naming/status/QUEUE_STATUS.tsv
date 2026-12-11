@@ -3107,7 +3107,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3582	c692	009e3830	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	partial	?Initialise@CPixelFormatByteLengthView@@QAEXI@Z
 3583	c692	00a681f0	?GetLevelByteLength@CVolumeTexture@@QBEJJ@Z	closed	
 3584	c692	005136b0	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z	closed	
-3585	c692	009fb110	?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z	no_binding	
+3585	c692	009fb110	?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z	closed	
 3586	c692	009fb3f0	?LoadFromDataStream@CTexture@@QAEXAAVCDataInputStream@@@Z	closed	
 3587	c692	00a68ae0	?SaveToDataStream@CVolumeTexture@@QAEXAAVCDataOutputStream@@@Z	closed	
 3589	c692	00c08d40	?LoadBank@CSystem@@UAEPAVCUnprovenPKObject_00c099f0@@PBGABUCBankParams_00c08d40@@@Z	closed	

@@ -1,0 +1,6 @@
+# leaf ??1CInitBaseClass@@UAE@XZ  source_a=yes  
+EQ	EQ	0099a2e0	a2,b,c	pickany	7	7	n	n	??1CBaseClass@@UAE@XZ
+EQ_AMBIG	EQ	004371f0	bf,c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	0099a360	b,c	pickany	17	17	n	n	?Uninitialise@CInitBaseClass@@IAEXXZ
+EQ	EQ	0099a490	bf	pickany	55	55	n	n	??_GCInitBaseClass@@UAEPAXI@Z

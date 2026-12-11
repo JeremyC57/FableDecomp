@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	basis
+0099a410	?dtor_CInitBaseClass@CInitBaseClass@@QAEXXZ	??1CInitBaseClass@@UAE@XZ	the symbol the new object emits (strict leaf gate)

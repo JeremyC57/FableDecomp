@@ -22,7 +22,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00788198	CTCMeleeTrap::InitialiseContinuousPlay	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00864600	CMainGameComponent::BeginInputLoading	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 0088e340	CGameScriptInterface::GetRegionName	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
-0099a410	CInitBaseClass::~CInitBaseClass	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00aeaad0	NParticleEngine::GetRandomSeed	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00af89a0	CDynamicObjectHeap<24,853>::CDynamicObjectHeap	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00af89f0	CDynamicObjectHeap<156,2100>::CDynamicObjectHeap	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				

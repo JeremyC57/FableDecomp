@@ -29982,3 +29982,6 @@ address	symbol	status	leaf_given
 00871a80	?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	RELOCATION_MATCH	?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
 007d2ff0	?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ
 00de4710	?DisappearFollowers@CQ_RansomVictimScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DisappearFollowers@CQ_RansomVictimScript@NScript@@QAEXXZ
+0099a2e0	??1CBaseClass@@UAE@XZ	RELOCATION_MATCH	??1CBaseClass@@UAE@XZ
+0099a360	?Uninitialise@CInitBaseClass@@IAEXXZ	RELOCATION_MATCH	?Uninitialise@CInitBaseClass@@IAEXXZ
+0099a410	??1CInitBaseClass@@UAE@XZ	RELOCATION_MATCH	??1CInitBaseClass@@UAE@XZ

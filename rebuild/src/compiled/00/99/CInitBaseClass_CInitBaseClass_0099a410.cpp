@@ -1,29 +1,13 @@
-// ~CInitBaseClass 0x0099a410
-// Leaf: ?dtor_CInitBaseClass@CInitBaseClass@@QAEXXZ
-// Virtual destructor: stores derived vtable, conditionally deregisters, stores base vtable.
-// Modeled as a struct method so ecx=self (__fastcall). The two vtable pointers and the
-// global registration counter are the module's absolute addresses (relocated at link time).
+// Leaf: ??1CInitBaseClass@@UAE@XZ
+// Flags: /O2 /Oy /W3
+// lib_base_class.obj. The scoped teardown calls Uninitialise before the CBaseClass destructor.
+#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
+#define FABLE_RETAIL_CINITBASECLASS_UNINITIALISE
+#define FABLE_RETAIL_CBASECLASS_INLINE_DESTRUCTOR_PASS32
+#define FABLE_RETAIL_CINITBASECLASS_INLINE_UNINITIALISE_PASS32
+#include "engine/CInitBaseClass.h"
 
-extern int g_initCount; // 0x013bca14 (extern symbol -> relocated, folds to dec [mem])
-
-class CInitBaseClass
-{ public:
-    void* m_vtable;       // +0
-    char  m_registered;   // +4
-    void dtor_CInitBaseClass();
-};
-
-// Absolute vtable addresses from the retail image (immediates in the store).
-#define VT_DERIVED ((void*)0x0129a7cc)
-#define VT_BASE    ((void*)0x01231710)
-
-void CInitBaseClass::dtor_CInitBaseClass()
+CInitBaseClass::~CInitBaseClass()
 {
-    m_vtable = VT_DERIVED;
-    if (m_registered == 1)
-    {
-        --g_initCount;
-        m_registered = 0;
-    }
-    m_vtable = VT_BASE;
+    Uninitialise();
 }

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?g_count@@3HA -> ?GNoInitClassesInitialised@@3KA	013bca14	0099a360	C32W: the ported 0x0099A360 spells the counter as engine/CInitBaseClass.h does (Ego_d.pdb public ?GNoInitClassesInitialised@@3KA, one PDB set); the line also serves 0x0099A410
+delete	?g_initCount@@3HA	013bca14	0099a410	C32W: the BAKED row is replaced by Codex pass 32 genuine one, which spells the counter as the header does (bound by the line above)

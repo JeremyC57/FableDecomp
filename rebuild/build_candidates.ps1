@@ -49286,10 +49286,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0099a410'
-        Module = '_global'
+        Module = 'CInitBaseClass'
         Source = '00/99/CInitBaseClass_CInitBaseClass_0099a410.cpp'
         TestSource = '00/99/CInitBaseClass_CInitBaseClass_0099a410_test.cpp'
-        PassPattern = 'PASS_INITBASE_DTOR'
+        PassPattern = '0099a410_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0099f3b0'

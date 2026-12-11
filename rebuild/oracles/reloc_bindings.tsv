@@ -3599,7 +3599,6 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 ?Erase@CRetailTree_erase00999e50@@QAEXPAUnode@1@@Z	00999e50	0099a020
 ??_7CInitBaseClass@@6B@	0129a7cc	0099a310
 ?g_initBaseClassCount_013bca18@@3JA	013bca18	0099a310
-?g_initCount@@3HA	013bca14	0099a410
 ??_7CBaseClass@@6B@	01231710	0099a430
 ??_7CBaseObject@@6B@	0129a7d8	0099a430
 ?g_initialisedCount_013bca14@@3JA	013bca14	0099a490
@@ -33387,7 +33386,7 @@ _time	00bfed22	008405f0
 ?SetThemeWeightAllChannels@CEnvironment@@QAEXJJM@Z	006b3680	00890010
 ?GetBestFishWeight@CTCInventory_Retail@@QAEMJ@Z	005bfc90	00895a10
 ?Create@CTCDExperienceOrb@@SIPAVCThing@@JABVC3DVector@@@Z	00779e90	0089fbb0
-?g_count@@3HA	013bca14	0099a360
+?GNoInitClassesInitialised@@3KA	013bca14	0099a360
 ?Uninitialise@CScratchBuffer@@QAEXXZ	009f4950	009a60d0
 ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A	013caa28	009a60d0
 ?g_RegisteredEntries@@3PAUSRegisteredEntry@@A	0138e074	009a60d0

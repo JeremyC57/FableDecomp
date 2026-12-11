@@ -1,0 +1,3 @@
+address	old	new	spellings_new
+0099a410	split_fixable	split_fixable	??1CInitBaseClass@@QAE@XZ (004e59e1) || ??1CInitBaseClass@@UAE@XZ (009a5800,self) || ?Release_0099a410@Part@@QAEXXZ (00419352) || ?outer@FableDestVal_004e0a1f_t@@QAIXXZ (004e0a1f)
+013bca14	split_unknown	split_fixable	?GNoInitClassesInitialised@@3KA (0099a360) || ?g_count@@3HA (0099a360) || ?g_initCount@@3HA (0099a410) || ?g_initialisedCount_013bca14@@3JA (0099a490)
