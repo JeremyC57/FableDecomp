@@ -1,0 +1,2 @@
+start	length	name	evidence
+0062d190	492	?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z	T1B new start: function_partition/REFERENCED_QUEUE.tsv (code_ptr reference, MISSING from the catalog; Ego_r + FableWin PDB name, tier 1b bound+PDB); row graded RELOCATION_MATCH at 492 B and the extent ends in retail int3 padding (verify/extent_check.tsv: 492 of 496, PAD); worktree functions.tsv carries it as sub_0062d190 module _t1b (discovered/boundary): name it per this line

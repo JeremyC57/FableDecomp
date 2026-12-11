@@ -1,0 +1,4 @@
+# leaf ?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z  source_a=no  row length unknown: source a unavailable
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Clear@CFloatCyclicBuffer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?Create@CFloatCyclicBuffer@@QAEXPAMI@Z
+NOADDR	NOADDR	-	-	static	9	-	n	n	_FloatClearSamples

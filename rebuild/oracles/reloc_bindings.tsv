@@ -42178,3 +42178,11 @@ _IID_IDirectSound	012ac644	00c56f70
 ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z	00bfc600	00be7d70
 ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z	00a0ab50	00be6f70
 ?ReplaceJug@CTCTavernJug@@QAEXXZ	00968090	009673b0
+?CurrentSearchID@CNavRegion@@0JA	013d2d28	00a77780
+?GetPNearCampfire@CAIStateGroup_SitRoundCampfire@@ABEPAVCThingObject@@XZ	009395f0	00939670
+?LerpTo@CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAE?AU12@ABU12@M@Z	00882fe0	008818a0
+?erase@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAEIABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	00884710	008818a0
+??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@QAE@AAVCThingCreatureBase@@@Z	0062e9b0	0062d190
+?GUsePCProjectileWeaponThirdPersonAimingMode@NGlobalConsole@@3_NA	01375751	0062d190
+?DebugTalkUseEmoteIconText@NGlobalConsole@@3_NA	013b86d9	006e3890
+?ForceSynchronousTextLoading@NGlobalConsole@@3_NA	013b86da	006e3890

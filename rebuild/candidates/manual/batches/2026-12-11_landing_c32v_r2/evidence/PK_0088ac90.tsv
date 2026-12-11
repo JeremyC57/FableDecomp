@@ -1,0 +1,8 @@
+# leaf ?GFSaveSkeletalMorphTargetToFile@@YIXAAVCAFile@@ABVC3DSkeletalMorphTarget@@@Z  source_a=no  row length unknown: source a unavailable
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetName@C3DSkeletalBoneMorph@@QBEABVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetScaling@C3DSkeletalBoneMorph@@QBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBoneMorphs@C3DSkeletalMorphTarget@@QBEABV?$CArray@VC3DSkeletalBoneMorph@@@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QBEPBVC3DSkeletalBoneMorph@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QBEABVC3DSkeletalBoneMorph@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VC3DSkeletalBoneMorph@@@@QBEABVC3DSkeletalBoneMorph@@I@Z

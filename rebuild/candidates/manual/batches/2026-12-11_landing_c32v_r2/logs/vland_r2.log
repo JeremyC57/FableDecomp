@@ -1,0 +1,32 @@
+addr       parity           behav  name
+00c69a70   MATCH            PASS   CreateReverbBuffers
+00a77780   RELOCATION_MATCH PASS   IsConnectedToRegion
+00939670   RELOCATION_MATCH PASS   IsRunnable
+00c6e050   RELOCATION_MATCH PASS   SetPosition
+008818a0   RELOCATION_MATCH PASS   DeleteScreenFilterEntry
+0088ac90   RELOCATION_MATCH PASS   GFSaveSkeletalMorphTargetToFile
+00a44420   RELOCATION_MATCH PASS   GFIsPointInTriangle
+0062d190   RELOCATION_MATCH PASS   EAUseProjectileWeaponThirdPerson
+006e3890   RELOCATION_MATCH PASS   PlaySpeech
+
+WINS: 9
+  00c69a70 MATCH CFloatReverbDspEngine::?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z
+  00a77780 RELOCATION_MATCH CNavRegion::?IsConnectedToRegion@CNavRegion@@QBE_NABV1@@Z
+  00939670 RELOCATION_MATCH CAIStateGroup_SitRoundCampfire::?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ
+  00c6e050 RELOCATION_MATCH CSalRenderPan::?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z
+  008818a0 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::?DeleteScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z
+  0088ac90 RELOCATION_MATCH _global::?GFSaveSkeletalMorphTargetToFile@@YIXAAVCAFile@@ABVC3DSkeletalMorphTarget@@@Z
+  00a44420 RELOCATION_MATCH _global::?GFIsPointInTriangle@@YI_NABVC3DVector@@0000@Z
+  0062d190 RELOCATION_MATCH CWorld::?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z
+  006e3890 RELOCATION_MATCH CTCTalk::?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z
+
+LANDED 9 wins into src/compiled + tests + catalog + oracle
+  CFloatReverbDspEngine_CreateReverbBuffers_00c69a70
+  CNavRegion_IsConnectedToRegion_00a77780
+  CAIStateGroupSitRoundCampfire_IsRunnable_00939670
+  CSalRenderPan_SetPosition_00c6e050
+  NScreenEffectCScreenEffectPriorityStack_DeleteScreenFilterEntry_008818a0
+  global_GFSaveSkeletalMorphTargetToFile_0088ac90
+  global_GFIsPointInTriangle_00a44420
+  CWorld_EAUseProjectileWeaponThirdPerson_0062d190
+  CTCTalk_PlaySpeech_006e3890

@@ -1,0 +1,11 @@
+symbol	target	witness
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00939670
+?IsPreferredIdle@CTCIdleScheduler@@QAE_NPAVCAIStateGroupBase@@@Z	00801be0	00939670
+?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	007ee540	00939670
+?IsSociableTime@CTCVillage@@QBE_NXZ	00658d5d	00939670
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	00939670
+??_7?$CIntelligentPointer@VCThingObject@@@@6B@	0125a858	00939670
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	00939670
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00939670
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00939670
+?GetPNearCampfire@CAIStateGroup_SitRoundCampfire@@ABEPAVCThingObject@@XZ	009395f0	00939670

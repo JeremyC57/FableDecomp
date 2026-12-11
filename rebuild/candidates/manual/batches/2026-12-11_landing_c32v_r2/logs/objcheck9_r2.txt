@@ -1,0 +1,3 @@
+00c69a70 ['leaf:?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstan']
+00c6e050 ['leaf:?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z']
+objcheck bad 2 of 9

@@ -1,0 +1,7 @@
+006e3890 ['U:?DebugTalkUseEmoteIconText@NGlobalConsole@@3_NA', 'U:?ForceSynchronousTextLoading@NGlobalConsole@@3_NA']
+008818a0 ['U:?erase@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Iden']
+00a77780 ['U:?CurrentSearchID@CNavRegion@@0JA']
+00c69a70 ['leaf:?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstan']
+00c6e050 ['leaf:?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z']
+0062d190 ['U:??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x771e77c5@@QAE@AAVCThingCreatureBase@@@Z', 'U:?GUsePCProjectileWeaponThirdPersonAimingMode@NGlobalConsole@@3_NA']
+objcheck bad 6 of 9

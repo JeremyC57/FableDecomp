@@ -1,0 +1,21 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+006e3890   RELOCATION_MATCH PASS   PlaySpeech
+008818a0   RELOCATION_MATCH PASS   DeleteScreenFilterEntry
+0088ac90   RELOCATION_MATCH PASS   GFSaveSkeletalMorphTargetToFile
+00939670   RELOCATION_MATCH PASS   IsRunnable
+00a44420   RELOCATION_MATCH PASS   GFIsPointInTriangle
+00a77780   RELOCATION_MATCH PASS   IsConnectedToRegion
+00c69a70   MATCH            PASS   CreateReverbBuffers
+00c6e050   RELOCATION_MATCH PASS   SetPosition
+0062d190   RELOCATION_MATCH PASS   EAUseProjectileWeaponThirdPerson
+WINS: 9
+  006e3890 RELOCATION_MATCH CTCTalk::?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z
+  008818a0 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::?DeleteScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z
+  0088ac90 RELOCATION_MATCH _global::?GFSaveSkeletalMorphTargetToFile@@YIXAAVCAFile@@ABVC3DSkeletalMorphTarget@@@Z
+  00939670 RELOCATION_MATCH CAIStateGroup_SitRoundCampfire::?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ
+  00a44420 RELOCATION_MATCH _global::?GFIsPointInTriangle@@YI_NABVC3DVector@@0000@Z
+  00a77780 RELOCATION_MATCH CNavRegion::?IsConnectedToRegion@CNavRegion@@QBE_NABV1@@Z
+  00c69a70 MATCH CFloatReverbDspEngine::?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z
+  00c6e050 RELOCATION_MATCH CSalRenderPan::?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z
+  0062d190 RELOCATION_MATCH CWorld::?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z
+EXIT 0

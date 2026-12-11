@@ -1,0 +1,5 @@
+# leaf ?GFIsPointInTriangle@@YI_NABVC3DVector@@0000@Z  source_a=no  row length unknown: source a unavailable
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??TC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?GFDotProduct@@YIMABVC3DVector@@0@Z

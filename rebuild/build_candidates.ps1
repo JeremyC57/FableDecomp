@@ -413089,6 +413089,71 @@ $catalog = @(
         TestSource = '00/6b/CGameTimeManager_IsTimeBetween_006bb390_test.cpp'
         PassPattern = '006bb390_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c69a70'
+        Module = 'CFloatReverbDspEngine'
+        Source = '00/c6/CFloatReverbDspEngine_CreateReverbBuffers_00c69a70.cpp'
+        TestSource = '00/c6/CFloatReverbDspEngine_CreateReverbBuffers_00c69a70_test.cpp'
+        PassPattern = '00c69a70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a77780'
+        Module = 'CNavRegion'
+        Source = '00/a7/CNavRegion_IsConnectedToRegion_00a77780.cpp'
+        TestSource = '00/a7/CNavRegion_IsConnectedToRegion_00a77780_test.cpp'
+        PassPattern = '00a77780_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00939670'
+        Module = 'CAIStateGroup_SitRoundCampfire'
+        Source = '00/93/CAIStateGroupSitRoundCampfire_IsRunnable_00939670.cpp'
+        TestSource = '00/93/CAIStateGroupSitRoundCampfire_IsRunnable_00939670_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
+        PassPattern = '00939670_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c6e050'
+        Module = 'CSalRenderPan'
+        Source = '00/c6/CSalRenderPan_SetPosition_00c6e050.cpp'
+        TestSource = '00/c6/CSalRenderPan_SetPosition_00c6e050_test.cpp'
+        PassPattern = '00c6e050_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008818a0'
+        Module = 'NScreenEffect::CScreenEffectPriorityStack'
+        Source = '00/88/NScreenEffectCScreenEffectPriorityStack_DeleteScreenFilterEntry_008818a0.cpp'
+        TestSource = '00/88/NScreenEffectCScreenEffectPriorityStack_DeleteScreenFilterEntry_008818a0_test.cpp'
+        PassPattern = '008818a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0088ac90'
+        Module = '_global'
+        Source = '00/88/global_GFSaveSkeletalMorphTargetToFile_0088ac90.cpp'
+        TestSource = '00/88/global_GFSaveSkeletalMorphTargetToFile_0088ac90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0088ac90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a44420'
+        Module = '_global'
+        Source = '00/a4/global_GFIsPointInTriangle_00a44420.cpp'
+        TestSource = '00/a4/global_GFIsPointInTriangle_00a44420_test.cpp'
+        PassPattern = '00a44420_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062d190'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAUseProjectileWeaponThirdPerson_0062d190.cpp'
+        TestSource = '00/62/CWorld_EAUseProjectileWeaponThirdPerson_0062d190_test.cpp'
+        PassPattern = '0062d190_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006e3890'
+        Module = 'CTCTalk'
+        Source = '00/6e/CTCTalk_PlaySpeech_006e3890.cpp'
+        TestSource = '00/6e/CTCTalk_PlaySpeech_006e3890_test.cpp'
+        PassPattern = '006e3890_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,8 @@
+symbol	target	witness
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	0088ac90
+?SaveToFile@CCharString@@QBEXAAVCAFile@@@Z	0099e5f0	0088ac90
+??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600	0088ac90
+?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0088ac90
+??YCCharString@@QAEABV0@ABV0@@Z	0099f0a0	0088ac90
+??1CCharString@@QAE@XZ	0099eae0	0088ac90
+??4CCharString@@QAEABV0@PBD@Z	0099efe0	0088ac90

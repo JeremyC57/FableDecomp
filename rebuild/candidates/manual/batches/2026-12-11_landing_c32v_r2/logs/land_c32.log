@@ -1,0 +1,30 @@
+rows 9
+total 64413 {'agree_unverified': 3322, 'agree_std': 5659, 'agree_pdb': 34430, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_r2_oracle.tsv
+bounds added 0
+== r2
+keypayload: 1 texts changed
+vland rc=0
+WINS: 9
+LANDED 9 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?DebugTalkUseEmoteIconText@NGlobalConsole@@3_NA	013b86d9	006e3890	C32V: relocation of the new row 006e3890 (reloc_identity pair; no binding at HEAD) multi-target before 20 after 20 new 
+objcheck bad 2 of 9
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00c69a70   MATCH            PASS   CreateReverbBuffers
+00a77780   RELOCATION_MATCH PASS   IsConnectedToRegion
+00939670   RELOCATION_MATCH PASS   IsRunnable
+00c6e050   RELOCATION_MATCH PASS   SetPosition
+008818a0   RELOCATION_MATCH PASS   DeleteScreenFilterEntry
+0088ac90   RELOCATION_MATCH PASS   GFSaveSkeletalMorphTargetToFile
+00a44420   RELOCATION_MATCH PASS   GFIsPointInTriangle
+0062d190   RELOCATION_MATCH PASS   EAUseProjectileWeaponThirdPerson
+006e3890   RELOCATION_MATCH PASS   PlaySpeech
+ok
+boundary-starts respelt 0
+desc added 1
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 7 expected moves; agree_pdb 34436, agree_std 5659
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_r2/lc_t/REPORT_post.md
+LANDED_OK_C32_r2

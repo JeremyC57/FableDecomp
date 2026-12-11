@@ -1,0 +1,16 @@
+symbol	target	witness
+?GetPlayer@CWorld@@IAEPAVCPlayer@@K@Z	0049d850	0062d190
+?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z	00634160	0062d190
+?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ	00633be0	0062d190
+?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0062d190
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	0062d190
+?IsBlocking@CThingCreatureBase@@QBE_NXZ	00664d00	0062d190
+?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	006a1440	0062d190
+??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x771e77c5@@QAE@AAVCThingCreatureBase@@@Z	0062e9b0	0062d190
+?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z	00662210	0062d190
+??1CCombatActionBase@@UAE@XZ	0062e900	0062d190
+??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	0040dce0	0062d190
+?IsProjectileWeapon@CTCWeapon@@QBE_NXZ	005daa40	0062d190
+??$IS_THING_ALIVE@PAVCThingCreatureBase@@@@YI_NABQAVCThingCreatureBase@@@Z	005c05c0	0062d190
+?GUsePCProjectileWeaponThirdPersonAimingMode@NGlobalConsole@@3_NA	01375751	0062d190
+?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z	006345c0	0062d190

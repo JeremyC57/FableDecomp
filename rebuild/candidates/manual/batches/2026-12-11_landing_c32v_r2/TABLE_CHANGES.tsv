@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	?CurrentSearchID@CNavRegion@@0JA	013d2d28	00a77780	C32V: relocation of the new row 00a77780 (reloc_identity pair; no binding at HEAD)
+add	?GetPNearCampfire@CAIStateGroup_SitRoundCampfire@@ABEPAVCThingObject@@XZ	009395f0	00939670	C32V: relocation of the new row 00939670 (reloc_identity pair; no binding at HEAD)
+add	?erase@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAEIABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	00884710	008818a0	C32V: relocation of the new row 008818a0 (reloc_identity pair; no binding at HEAD)
+add	?LerpTo@CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAE?AU12@ABU12@M@Z	00882fe0	008818a0	C32V: relocation of the new row 008818a0 (reloc_identity pair; no binding at HEAD)
+add	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@QAE@AAVCThingCreatureBase@@@Z	0062e9b0	0062d190	C32V: relocation of the new row 0062d190 (reloc_identity pair; no binding at HEAD); anonymous-namespace hash = the exe RTTI's (GOTCHAS 501)
+add	?GUsePCProjectileWeaponThirdPersonAimingMode@NGlobalConsole@@3_NA	01375751	0062d190	C32V: relocation of the new row 0062d190 (reloc_identity pair; no binding at HEAD)
+add	?ForceSynchronousTextLoading@NGlobalConsole@@3_NA	013b86da	006e3890	C32V: relocation of the new row 006e3890 (reloc_identity pair; no binding at HEAD)
+add	?DebugTalkUseEmoteIconText@NGlobalConsole@@3_NA	013b86d9	006e3890	C32V: relocation of the new row 006e3890 (reloc_identity pair; no binding at HEAD)

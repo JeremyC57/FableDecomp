@@ -1,0 +1,10 @@
+address	class	verdict	reason	headers
+00c69a70	CFloatReverbDspEngine	MATCH	strict + non-strict (MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00a77780	CNavRegion	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00939670	CAIStateGroup_SitRoundCampfire	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00c6e050	CSalRenderPan	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+008818a0	NScreenEffect::CScreenEffectPriorityStack	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+0088ac90	_global	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00a44420	_global	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+0062d190	CWorld	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test body-copy (the repo-contract test never runs the row's code: RULINGS_NEEDED R-HOSTMODEL)	none
+006e3890	CTCTalk	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none

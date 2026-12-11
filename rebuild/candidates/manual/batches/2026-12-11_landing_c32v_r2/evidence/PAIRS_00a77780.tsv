@@ -1,0 +1,4 @@
+symbol	target	witness
+?CurrentSearchID@CNavRegion@@0JA	013d2d28	00a77780
+_malloc	00bfea0e	00a77780
+_free	00bfea14	00a77780

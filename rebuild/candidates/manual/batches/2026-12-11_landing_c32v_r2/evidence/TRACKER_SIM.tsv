@@ -1,0 +1,8 @@
+address	old	new	spellings_new
+0088ac90	-	agree_pdb	?GFSaveSkeletalMorphTargetToFile@@YIXAAVCAFile@@ABVC3DSkeletalMorphTarget@@@Z (self)
+00939670	-	agree_pdb	?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ (self)
+00c6e050	-	agree_descriptive	?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z (self)
+01375751	-	agree_pdb	?GUsePCProjectileWeaponThirdPersonAimingMode@NGlobalConsole@@3_NA (0062d190)
+013b86d9	-	agree_pdb	?DebugTalkUseEmoteIconText@NGlobalConsole@@3_NA (006e3890)
+013b86da	-	agree_pdb	?ForceSynchronousTextLoading@NGlobalConsole@@3_NA (006e3890)
+013d2d28	-	agree_pdb	?CurrentSearchID@CNavRegion@@0JA (00a77780)

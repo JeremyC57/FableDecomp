@@ -1,0 +1,10 @@
+address	verdict	old	new	reason
+00c69a70	MATCH	-	?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z	new row (Codex pass 32 bucket A): MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00a77780	RELOCATION_MATCH	-	?IsConnectedToRegion@CNavRegion@@QBE_NABV1@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00939670	RELOCATION_MATCH	-	?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00c6e050	RELOCATION_MATCH	-	?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+008818a0	RELOCATION_MATCH	-	?DeleteScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+0088ac90	RELOCATION_MATCH	-	?GFSaveSkeletalMorphTargetToFile@@YIXAAVCAFile@@ABVC3DSkeletalMorphTarget@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00a44420	RELOCATION_MATCH	-	?GFIsPointInTriangle@@YI_NABVC3DVector@@0000@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+0062d190	RELOCATION_MATCH	-	?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+006e3890	RELOCATION_MATCH	-	?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

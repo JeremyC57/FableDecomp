@@ -1,0 +1,9 @@
+== r2
+keypayload: 1 texts changed
+vland rc=0
+WINS: 9
+LANDED 9 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?DebugTalkUseEmoteIconText@NGlobalConsole@@3_NA	013b86d9	006e3890	C32V: relocation of the new row 006e3890 (reloc_identity pair; no binding at HEAD) multi-target before 20 after 20 new [] 
+objcheck bad 2 of 9
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

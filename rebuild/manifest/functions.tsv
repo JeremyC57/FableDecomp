@@ -26362,7 +26362,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00881780	InsertDisplacementEntry	NScreenEffect::CScreenEffectPriorityStack	__thiscall	void *	4	CScreenEffectPriorityStack *,float,CRGBFloatColour *,ScreenEffectPriority	1	yes	accepted									
 00881820	DeleteRadialBlurEntry	NScreenEffect::CScreenEffectPriorityStack	__thiscall	void	3	CScreenEffectPriorityStack *,void *,float	1	yes	accepted									
 00881860	DeleteDisplacementEntry	NScreenEffect::CScreenEffectPriorityStack	__thiscall	void	3	CScreenEffectPriorityStack *,void *,float	1	yes	accepted									
-008818a0	CEnvironmentSpellEffectInterface_UpdateRadialBlurParams	_global	unknown	undefined	0		0	yes	accepted									
+008818a0	DeleteScreenFilterEntry	NScreenEffect::CScreenEffectPriorityStack	unknown	undefined	0		0	yes	accepted									
 00881a40	ScreenFilterSetFlags	CScreenEffectPriorityStack	__thiscall	void	3	CScreenEffectPriorityStack *,vector<NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser,std::allocator<NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser>_> *,void *	1	yes	accepted									
 00881c90	CEnvironmentSpellEffectInterface_AddScreenFilter	_global	unknown	undefined	0		0	yes	accepted									
 00882000	OnErase	NScreenEffect::CScreenEffectPriorityStack::CDisplacementProcess	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -31822,7 +31822,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009392a0	CAIStateGroup_SitRoundCampfire::Update	CAIStateGroup_SitRoundCampfire	__thiscall	void	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted									
 009395a0	InitStateGroup	CAIStateGroup_SitRoundCampfire	__thiscall	void	3	CAIStateGroup_SitRoundCampfire *,CWorld const &,CThingAICreature &	1	yes	accepted									
 009395f0	GetPNearCampfire	CAIStateGroup_SitRoundCampfire	__thiscall	CThingObject *	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted									
-00939670	?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ	CAIStateGroup_SitRoundCampfire	__thiscall	bool	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted									
+00939670	IsRunnable	CAIStateGroup_SitRoundCampfire	__thiscall	bool	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted									
 009397e0	CAIStateGroup_SitRoundCampfire::OnReplace	CAIStateGroup_SitRoundCampfire	__thiscall	void	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted									
 00939a50	operator	CIsNearCampfireWithSpace	__thiscall	bool	2	CIsNearCampfireWithSpace *,CThingObject *	1	yes	accepted									
 00939af0	GetPBestLeafThing<CIsNearCampfireWithSpace, CThingCompare_Nearest, CThingObject>	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,CIsFreeHopscotchBoard *,CThingCompare_Nearest *,CThingObject * *	1	yes	accepted									
@@ -38097,7 +38097,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a77540	MovedInNotification	CTCBuyableHouse	__thiscall	void	2	CTCBuyableHouse *,long	1	yes	accepted									
 00a77570	IsActionPointReachable	CNavQuadTree	__thiscall	bool	2	CNavQuadTree *,CNavigationPosition *	1	yes	accepted									
 00a77710	RemoveConnectionFromConnectionList	CNavRegion	__thiscall	void	2	list<CCountedPointer<CTCCreatureModeManager::CModeBase>,std::allocator<CCountedPointer<CTCCreatureModeManager::CModeBase>_>_> *,CIsType	1	yes	accepted									
-00a77780	NavigationGraph_BreadthFirstSearch	_global	unknown	undefined	0		0	yes	accepted									
+00a77780	IsConnectedToRegion	CNavRegion	unknown	undefined	0		0	yes	accepted									
 00a778b0	ReleaseTexture	CGraphicInfoFrame::CFrameData	__thiscall	void	1	CFrameData *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CFrameData_ReleaseTexture_00a778b0.cpp
 00a778d0	SaveToFile	CANavQuadTreeNode	__thiscall	void	5	CANavQuadTreeNode *,CAFile *,map<CANavQuadTreeNode_const*,long,std::less<CANavQuadTreeNode_const*>,std::allocator<std::pair<CANavQuadTreeNode_const*_const,long>_>_> *,bool,C2DVector *	1	yes	accepted									
 00a779b0	ConvertIndexesToPointers	CNavNavigableLeafNode	__thiscall	void	2	CNavNavigableLeafNode *,std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > > const &	1	yes	accepted									
@@ -47475,7 +47475,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c69990	~CReverbDiffuserStage	CReverbDiffuserStage	__thiscall	void	1	CTCKraken *	1	yes	accepted									
 00c699f0	`scalar deleting destructor'	CVtable_012b9588	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c699f0.cpp
 00c69a10	`scalar deleting destructor'	CVtable_012b958c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c69a10.cpp
-00c69a70	NScript::CQ_GuildTrainingSkillScript::AllocateMemory	NScript::CQ_GuildTrainingSkillScript	unknown	undefined	0		0	yes	accepted									
+00c69a70	CreateReverbBuffers	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
 00c69b60	Clear	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
 00c69c60	ProcessReflectionsInputBuffer	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
 00c69fb0	ProcessReflections	CFloatReverbDspEngine	unknown	undefined	0		0	yes	accepted									
@@ -47558,7 +47558,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c6de60	Params3DInit	CSalRenderPan	unknown	undefined	0		0	yes	accepted									
 00c6dea0	UpdateFilters	CSalRenderPan	unknown	undefined	0		0	yes	accepted									
 00c6e020	SetGain	CSalRenderPan	unknown	undefined	0		0			discovered	gapscan							
-00c6e050	sub_00c6e050	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+00c6e050	SetPosition	CSalRenderPan	unknown	undefined	0		0			discovered	gapscan							
 00c6e1d0	vfunc_0	CVtable_012bed90	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6e1d0.cpp
 00c6e1f0	ScaleAccumulate16	Row00c6e1f0	unknown	undefined	0		0	yes	accepted									
 00c6e290	ScaleAccumulate16Ramp	_global	unknown	undefined	0		0	yes	accepted									
@@ -58645,3 +58645,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ce1c90	NScript::CHeroBoastsScript::ControlNewBoast	NScript::CHeroBoastsScript	unknown	undefined	0		0			discovered	function_partition							
 00d45dd0	NScript::CQ_GuildTrainingScript::RunTutorials	NScript::CQ_GuildTrainingScript	unknown	undefined	0		0			discovered	function_partition							
 0052ad00	CThingMarker::Alloc	CThingMarker	unknown	undefined	0		0			discovered	function_partition							
+0062d190	EAUseProjectileWeaponThirdPerson	CWorld	unknown	undefined	0		0			discovered	function_partition							

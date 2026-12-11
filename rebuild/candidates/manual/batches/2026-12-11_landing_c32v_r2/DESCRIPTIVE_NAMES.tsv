@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c6e050	?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z	one-source:gamecoda-sdk	exact GameCODA SDK 2.10 symbol (CODAApi.lib defines it: llvm-nm T; Codex: release and debug SalRenderPan.obj name the slot and the 369-byte body, 13 operand names and offsets agree); retail panner vftables 012BED90 / 012B8A78 / 012B8AB4 share the slot; no PDB set names it; sibling ?SetPosition@CSalRenderPanDelay@@ at 00c6d150 has the same basis (C32V r2)
