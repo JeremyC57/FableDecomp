@@ -413154,6 +413154,80 @@ $catalog = @(
         TestSource = '00/6e/CTCTalk_PlaySpeech_006e3890_test.cpp'
         PassPattern = '006e3890_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00bcee20'
+        Module = 'CEngineInternalPrimitiveAnimatedMesh'
+        Source = '00/bc/CEngineInternalPrimitiveAnimatedMesh_GetBoundingBoxWorldSpace_00bcee20.cpp'
+        TestSource = '00/bc/CEngineInternalPrimitiveAnimatedMesh_GetBoundingBoxWorldSpace_00bcee20_test.cpp'
+        PassPattern = '00bcee20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006af7d0'
+        Module = 'CTCPhysicsBase'
+        Source = '00/6a/CTCPhysicsBase_ImpulseRespondToCollision_006af7d0.cpp'
+        TestSource = '00/6a/CTCPhysicsBase_ImpulseRespondToCollision_006af7d0_test.cpp'
+        PassPattern = '006af7d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00698170'
+        Module = 'CGameCameraManager'
+        Source = '00/69/CGameCameraManager_IsVolumeInViewingFrustrum_00698170.cpp'
+        TestSource = '00/69/CGameCameraManager_IsVolumeInViewingFrustrum_00698170_test.cpp'
+        PassPattern = '00698170_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a18fc0'
+        Module = 'CNavigatorFlyer'
+        Source = '00/a1/CNavigatorFlyer_MoveToPosProximity_00a18fc0.cpp'
+        TestSource = '00/a1/CNavigatorFlyer_MoveToPosProximity_00a18fc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT114'
+        PassPattern = '00a18fc0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009a01c0'
+        Module = 'CBasicString<char>'
+        Source = '00/9a/CBasicStringchar_ExtendData_009a01c0.cpp'
+        TestSource = '00/9a/CBasicStringchar_ExtendData_009a01c0_test.cpp'
+        PassPattern = '009a01c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0093fcd0'
+        Module = 'CAIStateGroup_VillageTaskSecuritySweep'
+        Source = '00/93/CAIStateGroupVillageTaskSecuritySweep_Update_0093fcd0.cpp'
+        TestSource = '00/93/CAIStateGroupVillageTaskSecuritySweep_Update_0093fcd0_test.cpp'
+        PassPattern = '0093fcd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00941900'
+        Module = 'CAIStateGroup_KidPlayHopscotch'
+        Source = '00/94/CAIStateGroupKidPlayHopscotch_IsRunnable_00941900.cpp'
+        TestSource = '00/94/CAIStateGroupKidPlayHopscotch_IsRunnable_00941900_test.cpp'
+        PassPattern = '00941900_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0099f600'
+        Module = '_global'
+        Source = '00/99/global_operator_0099f600.cpp'
+        TestSource = '00/99/global_operator_0099f600_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0099f600_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0099f7a0'
+        Module = '_global'
+        Source = '00/99/global_operator_0099f7a0.cpp'
+        TestSource = '00/99/global_operator_0099f7a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0099f7a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a36a80'
+        Module = 'C3DMeshObject'
+        Source = '00/a3/C3DMeshObject_GetDummyObjectPositionAnimated_00a36a80.cpp'
+        TestSource = '00/a3/C3DMeshObject_GetDummyObjectPositionAnimated_00a36a80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a36a80_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

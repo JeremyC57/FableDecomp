@@ -1,0 +1,12 @@
+symbol	target	witness
+?GetFrame@CWorld@@SIJXZ	0049d870	00941900
+?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	00941900
+?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ	008fd000	00941900
+??$GetPBestLeafThing@VCIsFreeHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsFreeHopscotchBoard@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00941c40	00941900
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00941900
+?GetFreeActionPoint@CTCUserActionPointBase@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ@Z	007fede0	00941900
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	00941900
+??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	00941900
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	00941900
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00941900
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00941900

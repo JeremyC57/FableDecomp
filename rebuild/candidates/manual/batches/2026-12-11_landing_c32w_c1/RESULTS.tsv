@@ -1,0 +1,11 @@
+address	verdict	old	new	reason
+00bcee20	RELOCATION_MATCH	-	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+006af7d0	RELOCATION_MATCH	-	?ImpulseRespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00698170	RELOCATION_MATCH	-	?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00a18fc0	RELOCATION_MATCH	-	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+009a01c0	RELOCATION_MATCH	-	?ExtendData@?$CBasicString@D@@IAEXK@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+0093fcd0	RELOCATION_MATCH	-	?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00941900	RELOCATION_MATCH	-	?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+0099f600	RELOCATION_MATCH	-	??H@YI?AVCCharString@@ABV0@PBD@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+0099f7a0	RELOCATION_MATCH	-	??H@YI?AVCCharString@@ABV0@D@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00a36a80	RELOCATION_MATCH	-	?GetDummyObjectPositionAnimated@C3DMeshObject@@QBEXABVCCharString@@JABVC3DAnimationBlendState@@1MAAVC3DAnimationManager@@AAVC3DVector@@33_N@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

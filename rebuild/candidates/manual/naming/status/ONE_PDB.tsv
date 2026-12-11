@@ -4209,6 +4209,7 @@ address	set	witnessed_by_other_row	symbol
 0099fdb0	fablewin	n	?GFGetTopBit@@YIKK@Z
 009a0190	fablewin	n	??1?$CBasicString@D@@QAE@XZ
 009a0430	fablewin	n	??1CCharStringData@@QAE@XZ
+009a0460	fablewin	y	?Append@?$CBasicString@D@@QAEXDK@Z
 009a04e0	fablewin	y	?Append@?$CBasicString@D@@QAEXPBDK@Z
 009a05e0	fablewin	n	??0?$CBasicString@D@@QAE@PBDK@Z
 009a0ae0	fablewin	n	??_GCMemoryAllocator@@IAEPAXI@Z

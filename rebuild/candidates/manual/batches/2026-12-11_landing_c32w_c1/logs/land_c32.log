@@ -1,0 +1,34 @@
+rows 10
+total 64420 {'agree_unverified': 3322, 'agree_std': 5659, 'agree_pdb': 34437, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_c1_oracle.tsv
+bounds added 1
+== c1
+keypayload: 0 texts changed
+vland rc=0
+WINS: 10
+LANDED 10 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	??$GetPBestLeafThing@VCIsFreeHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsFreeHopscotchBoard@@ABVCThingCompare_ multi-target before 20 after 22 
+objcheck bad 0 of 10
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00bcee20   RELOCATION_MATCH PASS   GetBoundingBoxWorldSpace
+006af7d0   RELOCATION_MATCH PASS   ImpulseRespondToCollision
+00698170   RELOCATION_MATCH PASS   IsVolumeInViewingFrustrum
+00a18fc0   RELOCATION_MATCH PASS   MoveToPosProximity
+009a01c0   RELOCATION_MATCH PASS   ExtendData
+0093fcd0   RELOCATION_MATCH PASS   Update
+00941900   RELOCATION_MATCH PASS   IsRunnable
+0099f600   RELOCATION_MATCH PASS   operator+
+0099f7a0   RELOCATION_MATCH PASS   operator+
+00a36a80   RELOCATION_MATCH PASS   GetDummyObjectPositionAnimated
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+FAIL tracker: 6 moves, 0 unexpected, 3 missing
+      01397134 None -> agree_unverified (expected, not observed)
+      01397138 None -> agree_unverified (expected, not observed)
+      0143b934 None -> agree_pdb (expected, not observed)
+STOPPED at post: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_c1/lc_t/UNEXPECTED.txt
+CHAIN_STOP tracker
+LANDED_OK_C32_c1

@@ -15858,7 +15858,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00697f30	GetRenderCamera	CGameCameraManager	__thiscall	CCamera	2	CGameCameraManager *,float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\CGameCameraManager_GetRenderCameraCGameCameraManagerUBEAVCCameraMZ_00697f30.cpp
 00697f50	IsPosInViewingFrustrum	CGameCameraManager	__thiscall	bool	2	CGameCameraManager *,C3DVector *	1	yes	accepted									
 00697f80	CGameCameraManager::Is2DAreaInViewingFrustrum	CGameCameraManager	__thiscall	bool	3	CGameCameraManager *,C3DVector const &,float	1	yes	accepted									
-00698170	?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z	CGameCameraManager	__thiscall	bool	3	CGameCameraManager *,C3DVector *,float	1	yes	accepted									
+00698170	IsVolumeInViewingFrustrum	CGameCameraManager	__thiscall	bool	3	CGameCameraManager *,C3DVector *,float	1	yes	accepted									
 00698430	IsLineOfSightToPos	CGameCameraManager	__thiscall	bool	2	CGameCameraManager *,C3DVector const &	1	yes	accepted									
 00698470	SetProjectileWeaponFired	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\CGameCameraManager_SetProjectileWeaponFired_00698470.cpp
 006984a0	RemoveCameraPoint	CGameCameraManager	unknown	undefined	0		0	yes	accepted									
@@ -31923,7 +31923,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0093fb30	Cleanup	CAIStateGroup_VillageTaskSecuritySweep	__thiscall	void	1	CAIStateGroup_VillageTaskHorn *	1	yes	accepted									
 0093fbc0	IsRunnable	CAIStateGroup_VillageTaskSecuritySweep	__thiscall	bool	1	CAIStateGroup_VillageTaskSecuritySweep *	1	yes	accepted									
 0093fc70	Initialise	CAIStateGroup_VillageTaskSecuritySweep	__thiscall	void	6	CAIStateGroup_VillageTaskSecuritySweep *,CAIBrain &,CThingAICreature &,long,EScriptAIPriority,CCharString const &	1	yes	accepted									
-0093fcd0	CAIStateGroup_VillageTaskSecuritySweep::Update	CAIStateGroup_VillageTaskSecuritySweep	__thiscall	void	1	CAIStateGroup_VillageTaskSecuritySweep *	1	yes	accepted									
+0093fcd0	Update	CAIStateGroup_VillageTaskSecuritySweep	__thiscall	void	1	CAIStateGroup_VillageTaskSecuritySweep *	1	yes	accepted									
 009400f0	~CCreatureAction_PickCrop	CCreatureAction_PickCrop	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\94\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009400f0.cpp
 00940110	InitStateGroup	CAIStateGroup_VillageTaskPickCrops	__thiscall	void	3	CAIStateGroup_VillageTaskPickCrops *,CWorld const &,CThingAICreature &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\94\CAIStateGroupVillageTaskPickCrops_InitStateGroup_00940110.cpp
 00940120	IsTimeForWork	CAIStateGroup_VillageTaskPickCrops	__thiscall	bool	1	CAIStateGroup_WorkBase<CAIStateGroupBase> *	1	yes	accepted									
@@ -31954,7 +31954,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00941550	OnActivate	CAIStateGroup_KidPlayHopscotch	__thiscall	void	1	CAIStateGroup_KidPlayHopscotch *	1	yes	accepted									
 009415b0	Cleanup	CAIStateGroup_KidPlayHopscotch	__thiscall	void	1	CAIStateGroup_KidPlayHopscotch *	1	yes	accepted									
 00941690	Update	CAIStateGroup_KidPlayHopscotch	__thiscall	void	1	CAIStateGroup_KidPlayHopscotch *	1	yes	accepted									
-00941900	?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ	CAIStateGroup_KidPlayHopscotch	__thiscall	bool	1	CAIStateGroup_KidPlayHopscotch *	1	yes	accepted									
+00941900	IsRunnable	CAIStateGroup_KidPlayHopscotch	__thiscall	bool	1	CAIStateGroup_KidPlayHopscotch *	1	yes	accepted									
 00941b20	CCreatureAction_PlayHopscotch	CCreatureAction_PlayHopscotch	__thiscall	undefined	2	CCreatureAction_AlertToPlayer *,CThingAICreature *	0	yes	accepted									
 00941b90	PerformAction	CCreatureAction_PlayHopscotch	__thiscall	void	1	CCreatureAction_PlayHopscotch *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\94\CCreatureActionPlayHopscotch_PerformAction_00941b90.cpp
 00941ba0	GetAnimExtraFlags	CCreatureAction_PlayHopscotch	__thiscall	ulong	1	CCreatureAction_PlayHopscotch *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\94\CCreatureActionPlayHopscotch_GetAnimExtraFlags_00941ba0.cpp
@@ -33639,7 +33639,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0099f570	operator+	_global	__fastcall	CCharString	2	CCharString const &,CCharString const &	1	yes	accepted									
 0099f600	operator+	_global	unknown	undefined	0		0	yes	accepted									
 0099f690	operator+(const char*, const CCharString&)	_global	unknown	undefined	0		0	yes	accepted									
-0099f7a0	CWideString_AppendChar	_global	unknown	undefined	0		0	yes	accepted									
+0099f7a0	operator+	_global	unknown	undefined	0		0	yes	accepted									
 0099f830	GFIntToCharString	_global	unknown	undefined	0		0	yes	accepted									
 0099f8b0	GFUIntToCharString	_global	unknown	undefined	0		0	yes	accepted									
 0099f930	GFUHUGEToCharString	_global	unknown	undefined	0		0	yes	accepted									
@@ -36088,7 +36088,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a18f20	CalculateRouteFromTo	CNavigatorFlyer	__thiscall	void	4	CNavigatorFlyer *,C3DVector const &,C3DVector const &,std::vector<std::pair<C2DVector,uchar>,std::allocator<std::pair<C2DVector,uchar> > > &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a1\CNavigatorFlyer_CalculateRouteFromTo_00a18f20.cpp
 00a18f30	InitialiseFromPreCalculatedRoute	CNavigatorFlyer	__thiscall	void	4	CNavigatorFlyer *,C3DVector const &,std::vector<std::pair<C2DVector,uchar>,std::allocator<std::pair<C2DVector,uchar> > > const &,C3DVector const &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a1\CNavigatorFlyer_InitialiseFromPreCalculatedRoute_00a18f30.cpp
 00a18f70	Create	CNavigatorFlyer	__fastcall	CNavigatorFlyer *	2	CNavigatorManager *,CNavigatorExternalInterface *	1	yes	accepted									
-00a18fc0	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	CNavigatorFlyer	__thiscall	ENavigatorReturn	13	CNavigatorFlyer *,C3DVector *,C3DVector *,float,float,C3DVector *,bool,bool,bool,bool,bool,bool,float	1	yes	accepted									
+00a18fc0	MoveToPosProximity	CNavigatorFlyer	__thiscall	ENavigatorReturn	13	CNavigatorFlyer *,C3DVector *,C3DVector *,float,float,C3DVector *,bool,bool,bool,bool,bool,bool,float	1	yes	accepted									
 00a19430	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@M_N@Z	CNavigatorFlyer	__thiscall	C3DVector	4	CNavigatorFlyer *,C3DVector *,float,bool	1	yes	accepted									
 00a198c0	GetRandomNavigablePos	CNavigatorFlyer	__thiscall	C3DVector	5	CNavigatorFlyer *,C3DVector *,float,C2DVector *,float	1	yes	accepted									
 00a199f0	CanNavigateToPos	CNavigatorFlyer	__thiscall	bool	5	CNavigatorFlyer *,C3DVector *,C3DVector *,float,bool	1	yes	accepted									
@@ -36678,6 +36678,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a36480	GetNoDummyObjects	C3DMeshObject	unknown	undefined	0		0	yes	accepted									
 00a364e0	GetDummyObjectPositionStatic	C3DMeshObject	__thiscall	void	6	C3DMeshObject *,CCharString *,long,C3DVector *,C3DVector *,C3DVector *	1	yes	accepted									
 00a36a80	GetDummyObjectPositionAnimated	C3DMeshObject	__thiscall	void	9	C3DMeshObject *,CCharString *,long,C3DAnimationBlendState *,C3DAnimationManager *,C3DVector *,C3DVector *,C3DVector *,bool	1	yes	accepted									
+00a36d70	FUN_00a36d70	_global	unknown	undefined	0		0			discovered	boundary							
 00a36df0	GetEventTime	C3DMeshObject	__thiscall	float	4	C3DMeshObject *,CCharString *,C3DAnimationBlendState *,C3DAnimationManager *	1	yes	accepted									
 00a36e70	C3DMeshObject	C3DMeshObject	__thiscall	undefined	5	C3DMeshObject *,C3DMeshInfo *,C3DVector *,CRightHandedSet *,float	0	yes	accepted									
 00a36ec0	~CCountedPointer	CCountedPointer<const C3DMesh2>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a36ec0.cpp
@@ -42851,7 +42852,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bcea60	FrameStart	CEnginePrimitiveManagerAnimatedMeshesBase	__thiscall	void	1	CEnginePrimitiveManagerAnimatedMeshesBase *	1	yes	accepted									
 00bceb40	GetWorldPosition	CEngineInternalPrimitiveAnimatedMesh	__thiscall	bool	2	CEngineInternalPrimitiveAnimatedMesh *,C3DVector *	1	yes	accepted									
 00bcebe0	GetBoundingBoxTransform	CEngineInternalPrimitiveAnimatedMesh	__thiscall	bool	2	CEngineInternalPrimitiveAnimatedMesh *,CMatrix3x4 *	1	yes	accepted									
-00bcee20	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z	CEngineInternalPrimitiveAnimatedMesh	__thiscall	bool	2	CEngineInternalPrimitiveAnimatedMesh *,C3DBoundingBox *	1	yes	accepted									
+00bcee20	GetBoundingBoxWorldSpace	CEngineInternalPrimitiveAnimatedMesh	__thiscall	bool	2	CEngineInternalPrimitiveAnimatedMesh *,C3DBoundingBox *	1	yes	accepted									
 00bcef80	CalcInterpolatedObjectTransform	CEngineInternalPrimitiveAnimatedMesh	__thiscall	void	4	CEngineInternalPrimitiveAnimatedMesh *,CMatrix3x4 &,float,bool	1	yes	accepted									
 00bcf040	?IsInsideFrustum@CEngineInternalPrimitiveAnimatedMesh@@UAE_NABVCEngineCamera@@_N@Z	CEngineInternalPrimitiveAnimatedMesh	__thiscall	bool	3	CEngineInternalPrimitiveAnimatedMesh *,CEngineCamera *,bool	1	yes	accepted									
 00bcf2e0	SetupMesh	CEngineInternalPrimitiveAnimatedMesh	__thiscall	bool	3	CEngineInternalPrimitiveAnimatedMesh *,float,float	1	yes	accepted									

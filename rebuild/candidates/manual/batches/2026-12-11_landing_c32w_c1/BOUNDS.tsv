@@ -1,0 +1,2 @@
+start	length	name	evidence
+00a36d70	128	FUN_00a36d70	tail start of row 00a36a80: function_partition/UNREFERENCED_INCOMPLETE_02.tsv lists 00a36d70 size 128 status MISSING (manifest_row no); manifest-gaps.tsv: host 00a36a80 (GetDummyObjectPositionAnimated, manifest length 880, trimmed 747) gap 00a36d70 of 128 B; the row grades at its own 747 B, ending at 0x00A36D6B, then int3 padding to 0x00A36D70 (C32V ROWS_C32 extent CODE / GAP)

@@ -110,6 +110,7 @@ address	module	name	length	evidence
 00a0d200	CWStringParser	ReadAsSymbol	95	code 95 B; unreferenced twin of ReadAsString checking item type 1 instead of 2 (chunk 216 analysis: ReadAsString + ReadAsSymbol + stub)
 00a0d260	_global	FUN_00a0d260	5	code 5 B; unreferenced: byte this+0x26 = 0
 00a0d280	_global	FUN_00a0d280	13	code 13 B; unreferenced 3-dword zero ctor (exact twin of landed CIndexBuffer::CIndexBuffer pieces); past the 197-B row end
+00a36d70	_global	FUN_00a36d70	128	C32V (Account A, 2026-12-11): tail start of row 00a36a80: function_partition/UNREFERENCED_INCOMPLETE_02.tsv lists 00a36d70 size 128 status MISSING (manifest_row no); manifest-gaps.tsv: host 00a36a80 (GetDummyObjectPositionAnimated, manifest length 880, trimmed 747) gap 00a36d70 of 128 B; the row grades at its own 747 B, ending at 0x00A36D6B, then int3 padding to 0x00A36D70 (C32V ROWS_C32 extent CODE / GAP)
 00a3e330	CSoundManagerLH	vfunc_53	23	code 23 B; RTTI vtable slot 53 of .?AVCSoundManagerLH@@; 23 B to ret 4 (inner vcall tail jmp)
 00a3e350	CSoundManagerLH	vfunc_7	41	code 41 B; RTTI vtable slot 7 of .?AVCSoundManagerLH@@ (vt 0x129D2C4)
 00a3e380	CSoundManagerLH	vfunc_8	30	code 30 B; RTTI vtable slot 8 of .?AVCSoundManagerLH@@ (vt 0x129D2C4)

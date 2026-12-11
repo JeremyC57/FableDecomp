@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	0143b934	00bcee20	C32V: relocation of the new row 00bcee20 (reloc_identity pair; no binding at HEAD)
+add	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x31894170@@3VC3DVector@@A	01397134	00a18fc0	C32V: relocation of the new row 00a18fc0 (reloc_identity pair; no binding at HEAD); anonymous-namespace hash is the rebuild's (not in the exe RTTI)
+add	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x31894170@@3VC3DVector@@A	01397138	00a18fc0	C32V: relocation of the new row 00a18fc0 (reloc_identity pair; no binding at HEAD); anonymous-namespace hash is the rebuild's (not in the exe RTTI)
+add	?MIN_HEIGHT_TO_KEEP_ABOVE_GROUND_IN_FLIGHT@@3MB	0129cb48	00a18fc0	C32V: relocation of the new row 00a18fc0 (reloc_identity pair; no binding at HEAD)
+add	?SetSecuritySweepTaskAsAcceptedByThing@CTCVillage@@QAE_NAAVCVillageTaskSecuritySweep@@ABVCThing@@@Z	00658586	0093fcd0	C32V: relocation of the new row 0093fcd0 (reloc_identity pair; no binding at HEAD)
+add	??$GetPBestLeafThing@VCIsFreeHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsFreeHopscotchBoard@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00941c40	00941900	C32V: relocation of the new row 00941900 (reloc_identity pair; no binding at HEAD)

@@ -1,0 +1,9 @@
+== c1
+keypayload: 0 texts changed
+vland rc=0
+WINS: 10
+LANDED 10 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	??$GetPBestLeafThing@VCIsFreeHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsFreeHopscotchBoard@@ABVCThingCompare_ multi-target before 20 after 22 new ['?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x31894170@@3VC3DVector@@A', '?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A'] 
+objcheck bad 0 of 10
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

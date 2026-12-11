@@ -1,0 +1,9 @@
+# leaf ?ExtendData@?$CBasicString@D@@IAEXK@Z  source_a=no  row length unknown: source a unavailable
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?GFGetTopBit@@YIKK@Z
+NOADDR	NOADDR	-	-	pickany	159	-	n	n	?GFGetNextPowerOfTwo@@YIKK@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?DeallocateData@?$CBasicString@D@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Align@?$CBasicString@D@@KIKK@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?AllocateDataFromDataLength@?$CBasicString@D@@IAEXKPAPAD@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?ClearStringEnd@?$CBasicString@D@@IAEXPADK@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Copy@?$CBasicString@D@@KIXPADPBDK@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?CopyAndTerminate@?$CBasicString@D@@KIXPADPBDK@Z

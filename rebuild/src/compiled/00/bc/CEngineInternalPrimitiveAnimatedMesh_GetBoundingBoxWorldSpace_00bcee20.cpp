@@ -1,0 +1,43 @@
+// Leaf: ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEBUG_BONE_PASS29
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_ANIMATED_MESH_WORLD_BOUNDS_PASS32
+#define FABLE_RETAIL_C3DBOUNDINGBOX_SETCENTERDIAG
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGSPHERE
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_SUMS
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_RESETOCCLUSIONINFO
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CGRAPHICDATABANK_BANKFILE
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+#define FABLE_RETAIL_C3DBOUNDINGBOX
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SILHOUETTES
+#include "engine/CMatrix3x4.h"
+#include "engine/C3DMeshInfo.h"
+#include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
+#include "engine/CEnginePrimitiveRenderer.h"
+
+namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }
+
+bool CEngineInternalPrimitiveAnimatedMesh::GetBoundingBoxWorldSpace(C3DBoundingBox& bbox)
+{
+    C3DVector center = MeshInfo->GetBoundingSphere().GetCenter();
+    CMatrix3x4 object_transform;
+    CalcInterpolatedObjectTransform(object_transform, GetCurrentInterpolate(), true);
+    object_transform.TransformPoint(center);
+    const float radius = NEngineInternal::GPPrimitiveRenderer->GetBoundingRadiusAnimated(*MeshInfo, Scale);
+    bbox.SetCenterDiag(center, C3DVector(radius, radius, radius));
+    return true;
+}

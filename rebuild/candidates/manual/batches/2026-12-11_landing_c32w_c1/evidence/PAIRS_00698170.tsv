@@ -1,0 +1,5 @@
+symbol	target	witness
+?GetFOV@CCamera@@QBEMXZ	00a0beb0	00698170
+?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	00698170
+?AccurateNormalise@C3DVector@@QAEAAV1@XZ	00a14440	00698170
+?IsPosInViewingFrustrum@CTools@NCameraModes@@QBE_NABVC3DVector@@00M@Z	00875120	00698170

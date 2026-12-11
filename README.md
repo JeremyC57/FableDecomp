@@ -73,15 +73,15 @@ a worklist, not the intended end state.
 
 | Snapshot | Current result |
 |---|---:|
-| Known retail functions | **58,647** |
-| Landed byte-matching C++ (genuine) | **58,467 · 99.69%** |
-| Known functions left | **180** |
-| Retail function bytes reproduced | **9,910,208 · 97.92%** |
+| Known retail functions | **58,648** |
+| Landed byte-matching C++ (genuine) | **58,477 · 99.71%** |
+| Known functions left | **171** |
+| Retail function bytes reproduced | **9,915,894 · 97.97%** |
 | Accepted analysis naming quality | **99.211%** |
 | Runnable milestone | **Boot movies + interactive frontend, Saved Games, and Options screens** |
 
-Landed byte-matching C++ covers **99.69%** of the 58,647 known functions by count
-and **97.92%** of retail function bytes: the functions still to do are the large ones.
+Landed byte-matching C++ covers **99.71%** of the 58,648 known functions by count
+and **97.97%** of retail function bytes: the functions still to do are the large ones.
 The first 5% byte-match milestone has been passed.
 
 <details>
@@ -98,17 +98,17 @@ parity, coverage, and naming reports:
 | Analysis DB | Usable reconstruction/navigation names | 99.913% |
 | Analysis DB | Calling convention known | 77.746% |
 | Analysis DB | Complete non-`undefined` prototype | 69.174% |
-| Reconstruction | Landed rows (VC7.1 MATCH or RELOCATION_MATCH **and** behaviour-gated) | **58,436** |
-| Reconstruction | Landed byte-matching genuine C++, all 58,647 known functions | **58,467** (99.69%) |
-| Reconstruction | Landed byte-matching genuine C++, original catalog | 49,416 (99.70%) |
-| Reconstruction | Retail function bytes reproduced by genuine C++ | 9,910,208 (97.92%) |
+| Reconstruction | Landed rows (VC7.1 MATCH or RELOCATION_MATCH **and** behaviour-gated) | **58,446** |
+| Reconstruction | Landed byte-matching genuine C++, all 58,648 known functions | **58,477** (99.71%) |
+| Reconstruction | Landed byte-matching genuine C++, original catalog | 49,426 (99.72%) |
+| Reconstruction | Retail function bytes reproduced by genuine C++ | 9,915,894 (97.97%) |
 | Reconstruction | — landed rows using retail inline asm (grade `retail_asm`, counted as genuine) | 355 |
 | Reconstruction | — landed rows that are toolchain/vendor library bytes (grade `toolchain_library`, counted as genuine) | 451 |
 | Reconstruction | — landed VC7.1 compiles of vendor CRT source (`// Library:` line, counted as genuine) | 8 |
 | Reconstruction | — of the `toolchain_library` rows, third-party vendor code rebuilt from unmodified source (`// Vendor-library:`) | 9 |
 | Reconstruction | — landed hand-written rows the unmodified vendor build also proves (`// Vendor-proof:` line) | 606 |
 | Reconstruction | — landed hand-written asm bakes (grade `asm_bake`, **not** counted as reconstruction) | 0 |
-| Code origin | Landed genuine, Fable game code (`docs/pipeline/LIBRARY_MAP.tsv`) | 52,981 / 53,144 (99.69%) |
+| Code origin | Landed genuine, Fable game code (`docs/pipeline/LIBRARY_MAP.tsv`) | 52,991 / 53,145 (99.71%) |
 | Code origin | Landed genuine, Lionhead in-house libraries (libpk/CODA audio, LHNetworkLib) | 4,226 / 4,242 (99.62%) |
 | Code origin | Landed genuine, third-party vendor code (zlib, LZO, Xiph, DirectShow, DXUT) | 817 / 818 (99.88%) |
 | Code origin | Landed genuine, VC7.1 toolchain (CRT objects, import thunks) | 443 / 443 (100.00%) |
@@ -128,7 +128,7 @@ analysis rows from `rebuild/manifest/status.json`, `rebuild/compile-gate/retail-
 naming-quality reports (rows marked 2026-09 snapshot are not refreshed by the Linux landing lane).
 
 Generated agent output is tracked separately and is never counted merely
-because a structural checker accepted it. The 99.69% figure is intentionally the strict,
+because a structural checker accepted it. The 99.71% figure is intentionally the strict,
 whole-executable denominator; the byte figure sizes each unlanded function to the next function start, an upper bound. Boot-path figures are a separate view of
 the 3,952-byte `GFMain` coordinator, not an estimate of total engineering time.
 The C++23 startup figure is deliberately separate too: exact x86 parity and

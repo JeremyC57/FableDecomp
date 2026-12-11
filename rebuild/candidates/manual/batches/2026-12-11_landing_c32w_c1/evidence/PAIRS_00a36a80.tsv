@@ -1,0 +1,6 @@
+symbol	target	witness
+?NullChar@CCharString@@1DB	0129aaf4	00a36a80
+?Calc@CCRC@@SIKKPBXK@Z	004014a0	00a36a80
+?FindDummyObjectsBegin@C3DMeshStats@@QBEPBU?$pair@KVC3DDummyObject@@@std@@K@Z	00a2e960	00a36a80
+??0C3DDummyObject@@QAE@XZ	00a2e4b0	00a36a80
+?GFastOneOverSqrtTable@@3PAKA	013ce558	00a36a80

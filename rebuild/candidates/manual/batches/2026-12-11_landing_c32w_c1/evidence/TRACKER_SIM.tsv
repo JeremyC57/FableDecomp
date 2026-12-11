@@ -1,0 +1,10 @@
+address	old	new	spellings_new
+00698170	-	agree_pdb	?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z (self)
+0093fcd0	-	agree_pdb	?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ (self)
+00941900	-	agree_pdb	?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ (self)
+00a18fc0	-	agree_pdb	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z (self)
+00bcee20	-	agree_pdb	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z (self)
+0129cb48	-	agree_unverified	?MIN_HEIGHT_TO_KEEP_ABOVE_GROUND_IN_FLIGHT@@3MB (00a18fc0)
+01397134	-	agree_unverified	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x31894170@@3VC3DVector@@A (00a18fc0)
+01397138	-	agree_unverified	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x31894170@@3VC3DVector@@A (00a18fc0)
+0143b934	-	agree_pdb	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A (00bcee20)

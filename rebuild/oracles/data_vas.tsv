@@ -2330,6 +2330,7 @@ va	section	kind	evidence
 0x0129CA6C	.rdata	vftable	RTTI .?AVCAsyncLoadingMemoryPool@@
 0x0129CA84	.rdata	vftable	RTTI .?AVCNavigatorManager@@
 0x0129CB44	.rdata	bound	?FlyingNavigatorType@@3KA (witness 00912700)
+0x0129CB48	.rdata	bound	?MIN_HEIGHT_TO_KEEP_ABOVE_GROUND_IN_FLIGHT@@3MB (witness 00a18fc0)
 0x0129CB54	.rdata	vftable	RTTI .?AVCNavigatorFlyer@@
 0x0129CBA4	.rdata	bound	?NAVIGATOR_TYPE_A_STAR@@3KB (witness 00914650)
 0x0129CBBC	.rdata	vftable	RTTI .?AVCANavQuadTreeNode@@

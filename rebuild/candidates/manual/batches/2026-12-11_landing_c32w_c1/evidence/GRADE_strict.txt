@@ -1,0 +1,23 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+00698170   RELOCATION_MATCH PASS   IsVolumeInViewingFrustrum
+006af7d0   RELOCATION_MATCH PASS   ImpulseRespondToCollision
+0093fcd0   RELOCATION_MATCH PASS   Update
+00941900   RELOCATION_MATCH PASS   IsRunnable
+0099f600   RELOCATION_MATCH PASS   operator+
+0099f7a0   RELOCATION_MATCH PASS   operator+
+009a01c0   RELOCATION_MATCH PASS   ExtendData
+00a18fc0   RELOCATION_MATCH PASS   MoveToPosProximity
+00a36a80   RELOCATION_MATCH PASS   GetDummyObjectPositionAnimated
+00bcee20   RELOCATION_MATCH PASS   GetBoundingBoxWorldSpace
+WINS: 10
+  00698170 RELOCATION_MATCH CGameCameraManager::?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z
+  006af7d0 RELOCATION_MATCH CTCPhysicsBase::?ImpulseRespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z
+  0093fcd0 RELOCATION_MATCH CAIStateGroup_VillageTaskSecuritySweep::?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ
+  00941900 RELOCATION_MATCH CAIStateGroup_KidPlayHopscotch::?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ
+  0099f600 RELOCATION_MATCH _global::??H@YI?AVCCharString@@ABV0@PBD@Z
+  0099f7a0 RELOCATION_MATCH _global::??H@YI?AVCCharString@@ABV0@D@Z
+  009a01c0 RELOCATION_MATCH CBasicString<char>::?ExtendData@?$CBasicString@D@@IAEXK@Z
+  00a18fc0 RELOCATION_MATCH CNavigatorFlyer::?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+  00a36a80 RELOCATION_MATCH C3DMeshObject::?GetDummyObjectPositionAnimated@C3DMeshObject@@QBEXABVCCharString@@JABVC3DAnimationBlendState@@1MAAVC3DAnimationManager@@AAVC3DVector@@33_N@Z
+  00bcee20 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z
+EXIT 0
