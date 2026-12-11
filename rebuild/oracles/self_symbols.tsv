@@ -30012,3 +30012,4 @@ address	symbol	status	leaf_given
 009c5170	??1CFileInstaller@@UAE@XZ	RELOCATION_MATCH	??1CFileInstaller@@UAE@XZ
 008f0b20	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	RELOCATION_MATCH	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z
 008f12d0	?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	RELOCATION_MATCH	?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z
+008f18c0	?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ	RELOCATION_MATCH	?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ

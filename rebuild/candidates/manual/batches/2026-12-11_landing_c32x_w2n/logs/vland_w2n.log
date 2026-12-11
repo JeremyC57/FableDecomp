@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008f18c0   WARN RELOC_NAME: ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z -> 004bffc0 labelled '_global::TailJmp_ClearMeshEffect_004bffc0'
+008f18c0   RELOCATION_MATCH PASS   UpdateHighlightedCard
+
+WINS: 1
+  008f18c0 RELOCATION_MATCH CTCTavernGameCardBase::?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CTCTavernGameCardBase_UpdateHighlightedCard_008f18c0

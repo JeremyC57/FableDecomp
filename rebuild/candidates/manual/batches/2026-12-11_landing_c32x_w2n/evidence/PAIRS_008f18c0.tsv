@@ -1,0 +1,9 @@
+symbol	target	witness
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008f18c0
+?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	008f0b20	008f18c0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	008f18c0
+?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	004bffc0	008f18c0
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	008f18c0
+?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	005ea950	008f18c0
+??1CCharString@@QAE@XZ	0099eae0	008f18c0
+?SetAsHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXMMABVCRGBColour@@_N1W4EAppearanceMeshEffectPriority@2@PAX@Z	004c04c0	008f18c0

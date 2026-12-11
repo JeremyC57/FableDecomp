@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008f18c0	RELOCATION_MATCH	-	?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

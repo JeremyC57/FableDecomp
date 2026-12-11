@@ -1,0 +1,6 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+008f18c0   WARN RELOC_NAME: ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z -> 004bffc0 labelled '_global::TailJmp_ClearMeshEffect_004bffc0'
+008f18c0   RELOCATION_MATCH PASS   UpdateHighlightedCard
+WINS: 1
+  008f18c0 RELOCATION_MATCH CTCTavernGameCardBase::?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ
+EXIT 0

@@ -413407,6 +413407,13 @@ $catalog = @(
         TestSource = '00/8f/CTCTavernGameCardBase_ProcessInput_008f12d0_test.cpp'
         PassPattern = '008f12d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '008f18c0'
+        Module = 'CTCTavernGameCardBase'
+        Source = '00/8f/CTCTavernGameCardBase_UpdateHighlightedCard_008f18c0.cpp'
+        TestSource = '00/8f/CTCTavernGameCardBase_UpdateHighlightedCard_008f18c0_test.cpp'
+        PassPattern = '008f18c0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
