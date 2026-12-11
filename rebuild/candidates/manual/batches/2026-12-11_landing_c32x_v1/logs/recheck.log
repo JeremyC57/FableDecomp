@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009c6cc0   RELOCATION_MATCH PASS   clear
+
+WINS: 1
+  009c6cc0 RELOCATION_MATCH std::_List_base<class CCountedPointer<class CFileInstaller::CFileInfo const>, class std::allocator<class CCountedPointer<class CFileInstaller::CFileInfo const>>>::?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ

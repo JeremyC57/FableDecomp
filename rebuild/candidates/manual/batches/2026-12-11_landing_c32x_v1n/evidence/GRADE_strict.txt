@@ -1,0 +1,5 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+009c5170   RELOCATION_MATCH PASS   ~CFileInstaller
+WINS: 1
+  009c5170 RELOCATION_MATCH CFileInstaller::??1CFileInstaller@@UAE@XZ
+EXIT 0

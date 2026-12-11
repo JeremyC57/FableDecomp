@@ -42205,3 +42205,6 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?ReorderCards@CTCTavernGameCardBlackjack@@QAEXXZ	007da810	007db5c0
 ?insert@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJABJ@Z	007dc750	007db5c0
 ?insert@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@PAV32@ABV32@@Z	007dcb10	007db5c0
+??_7?$CTBaseSingleton@VCFileInstaller@@@@6B@	0129b414	009c5170
+?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ	009c6cc0	009c5170
+?clear@?$_List_base@VCActiveFile@CFileInstaller@@V?$allocator@VCActiveFile@CFileInstaller@@@std@@@std@@QAEXXZ	009c71a0	009c5170

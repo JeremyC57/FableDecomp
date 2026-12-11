@@ -168823,7 +168823,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009c6cc0'
-        Module = 'CRetailList_CountedPointer'
+        Module = 'std::_List_base<class CCountedPointer<class CFileInstaller::CFileInfo const>, class std::allocator<class CCountedPointer<class CFileInstaller::CFileInfo const>>>'
         Source = '00/9c/CRetailListCountedPointer_clear_009c6cc0.cpp'
         TestSource = '00/9c/CRetailListCountedPointer_clear_009c6cc0_test.cpp'
         PassPattern = '009c6cc0_TEST PASS'
@@ -413392,6 +413392,13 @@ $catalog = @(
         Source = '00/7d/CTCTavernGameCardBlackjack_Split_007db5c0.cpp'
         TestSource = '00/7d/CTCTavernGameCardBlackjack_Split_007db5c0_test.cpp'
         PassPattern = '007db5c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009c5170'
+        Module = 'CFileInstaller'
+        Source = '00/9c/CFileInstaller_CFileInstaller_009c5170.cpp'
+        TestSource = '00/9c/CFileInstaller_CFileInstaller_009c5170_test.cpp'
+        PassPattern = '009c5170_TEST PASS'
     }
 )
 

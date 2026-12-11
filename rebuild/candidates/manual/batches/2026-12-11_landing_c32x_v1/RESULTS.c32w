@@ -1,0 +1,2 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+009c6cc0	OK	clear	?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	HEADER_POLICY	RELOCATION_MATCH	RELOCATION_MATCH	PASS

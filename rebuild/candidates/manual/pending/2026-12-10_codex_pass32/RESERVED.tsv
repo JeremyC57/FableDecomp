@@ -108,7 +108,7 @@ address	name	set	length	note
 0099fb60	GFIntToCharString_JoinList	UNMATCHED	592	Codex pass 32 (owner 2026-12-10)
 009a01c0	CBasicString<char>::ExtendData	UNMATCHED	320	landed 2026-12-11 batches/2026-12-11_landing_c32w_c1 (was: Codex pass 32, owner 2026-12-10)
 009a23e0	?A0x::GFUpdateFontTextureCache	UNMATCHED	496	Codex pass 32 (owner 2026-12-10)
-009c5170	CPatchTesselationEdgeStrip_DestructorHelper	UNMATCHED	416	Codex pass 32 (owner 2026-12-10)
+009c5170	CPatchTesselationEdgeStrip_DestructorHelper	UNMATCHED	416	landed 2026-12-11 batches/2026-12-11_landing_c32x_v1n (was: Codex pass 32, owner 2026-12-10)
 009f73c0	CVsyncCallbackTimer::OnPostSwapScreens	UNMATCHED	736	Codex pass 32 (owner 2026-12-10)
 009fb110	CTexture::SaveToDataStream	UNMATCHED	736	landed 2026-12-11 batches/2026-12-11_landing_c32w_c2 (was: Codex pass 32, owner 2026-12-10)
 00a04200	Math_NormalizeVector2D	UNMATCHED	384	Codex pass 32 (owner 2026-12-10)

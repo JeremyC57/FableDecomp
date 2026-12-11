@@ -1,0 +1,2 @@
+009c6cc0 ['leaf:?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@']
+objcheck bad 1 of 1

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009c6cc0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009c6cc0   RELOCATION_MATCH PASS   clear
+
+WINS: 1
+  009c6cc0 RELOCATION_MATCH CRetailList_CountedPointer::clear
+EXIT 0

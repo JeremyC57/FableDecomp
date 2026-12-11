@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+009c5170   RELOCATION_MATCH PASS   ~CFileInstaller
+WINS: 1
+  009c5170 RELOCATION_MATCH CFileInstaller::??1CFileInstaller@@UAE@XZ
+EXIT 0

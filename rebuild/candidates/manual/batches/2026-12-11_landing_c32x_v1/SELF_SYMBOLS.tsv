@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	basis
+009c6cc0	clear	?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ	the symbol the new object emits (strict leaf gate)

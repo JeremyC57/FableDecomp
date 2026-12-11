@@ -1,0 +1,8 @@
+addr       parity           behav  name
+009c5170   RELOCATION_MATCH PASS   ~CFileInstaller
+
+WINS: 1
+  009c5170 RELOCATION_MATCH CFileInstaller::??1CFileInstaller@@UAE@XZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CFileInstaller_CFileInstaller_009c5170

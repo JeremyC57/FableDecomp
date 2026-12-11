@@ -1,0 +1,2 @@
+address	module_now	name_now	module_new	name_new
+009c6cc0	CRetailList_CountedPointer	clear	std::_List_base<class CCountedPointer<class CFileInstaller::CFileInfo const>, class std::allocator<class CCountedPointer<class CFileInstaller::CFileInfo const>>>	clear

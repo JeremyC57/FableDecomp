@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009c6cc0   WARN STANDIN_LEAF ?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ (catalog CRetailList_CountedPointer::clear; names another function)
+009c6cc0   RELOCATION_MATCH PASS   clear
+
+WINS: 1
+  009c6cc0 RELOCATION_MATCH CRetailList_CountedPointer::?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ
+EXIT 0

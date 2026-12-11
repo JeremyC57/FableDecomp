@@ -17855,7 +17855,7 @@ address	symbol	status	leaf_given
 009c6ac0	??0list_T_0xc_009c6ac0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_009c6ac0@std@@
 009c6af0	?push_back@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXABVCPendingWrite@CFileInstaller@@@Z	RELOCATION_MATCH	?push_back@?$list@VCPendingWrite@CFileInstaller@@
 009c6b60	?ListSentinel_Ctor_szc_009c6b60@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListSentinel_Ctor_szc_009c6b60
-009c6cc0	?clear@CRetailList_CountedPointer@@QAEXXZ	RELOCATION_MATCH	clear
+009c6cc0	?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ
 009c6d60	?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z	RELOCATION_MATCH	__destroy_aux
 009c6e50	?remove@?$list@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z	RELOCATION_MATCH	?remove@?$list@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@
 009c6ec0	??1list_T_009c6ec0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_009c6ec0@std@@
@@ -30009,3 +30009,4 @@ address	symbol	status	leaf_given
 007c81f0	?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z
 006a03a0	?Initialise@CCreatureAction_UseObject@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_UseObject@@UAEXXZ
 007db5c0	?Split@CTCTavernGameCardBlackjack@@QAEXXZ	RELOCATION_MATCH	?Split@CTCTavernGameCardBlackjack@@QAEXXZ
+009c5170	??1CFileInstaller@@UAE@XZ	RELOCATION_MATCH	??1CFileInstaller@@UAE@XZ

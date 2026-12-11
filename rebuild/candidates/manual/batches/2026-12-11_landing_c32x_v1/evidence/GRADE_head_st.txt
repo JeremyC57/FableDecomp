@@ -1,0 +1,6 @@
+addr       parity           behav  name
+009c6cc0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009c6cc0   HEADER_POLICY    -      clear
+
+WINS: 0
+EXIT 0

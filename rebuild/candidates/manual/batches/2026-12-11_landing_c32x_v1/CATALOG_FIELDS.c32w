@@ -1,0 +1,2 @@
+address	field	new	old	note
+009c6cc0	auto_re_name	std::_List_base<CCountedPointer<const CFileInstaller::CFileInfo>,std::allocator<CCountedPointer<const CFileInstaller::CFileInfo> > >::clear	CRetailList_CountedPointer::clear	rebuild/oracles/auto-re-candidates.tsv name column, in the style of 0x00A80A20

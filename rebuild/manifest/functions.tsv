@@ -34359,7 +34359,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009c47a0	AddFile	CFileInstaller	unknown	undefined	0		0	yes	accepted									
 009c4f20	ProcessAlways	CFileInstaller	__thiscall	void	1	CFileInstaller *	1	yes	accepted									
 009c5110	ClearBuffers	CFileInstaller	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
-009c5170	CPatchTesselationEdgeStrip_DestructorHelper	_global	unknown	undefined	0		0	yes	accepted									
+009c5170	~CFileInstaller	CFileInstaller	unknown	undefined	0		0	yes	accepted									
 009c5310	InitBuffers	CFileInstaller	__thiscall	void	3	CFileInstaller *,ulong,ulong	1	yes	accepted									
 009c53a0	ProcessReads	CFileInstaller	__thiscall	void	1	CFileInstaller *	1	yes	accepted									
 009c5650	SetBuffers	CFileInstaller	__thiscall	void	3	CFileInstaller *,ulong,ulong	1	yes	accepted									
@@ -34397,7 +34397,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009c6b60	ListSentinel_Ctor_szc_009c6b60	_global	unknown	undefined	0		0	yes	review-medium						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\global_ListSentinelCtorszc009c6b60_009c6b60.cpp
 009c6bf0	push_back	std::list<CCountedPointer<CFileInstaller::CFileInfo const>, std::allocator<CCountedPointer<CFileInstaller::CFileInfo const>>>	__thiscall	_Node *	4	_List_val<CCountedPointer<CSpawnedFuncBase>,std::allocator<CCountedPointer<CSpawnedFuncBase>_>_> *,_Node *,_Node *,CCountedPointer<CSpawnedFuncBase> *	1	yes	accepted									
 009c6c60	erase	std::list<CCountedPointer<CFileInstaller::CFileInfo const>, std::allocator<CCountedPointer<CFileInstaller::CFileInfo const>>>	unknown	undefined	0		0			discovered	gapscan							
-009c6cc0	clear	CRetailList_CountedPointer	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
+009c6cc0	clear	std::_List_base<class CCountedPointer<class CFileInstaller::CFileInfo const>, class std::allocator<class CCountedPointer<class CFileInstaller::CFileInfo const>>>	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
 009c6d60	__destroy_aux	std	__fastcall	void	4	CBufferChunk *,CBufferChunk *,allocator<CFileInstaller::CBufferChunk> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 009c6de0	~CActiveFile	CFileInstaller::CActiveFile	__fastcall	void	2	allocator<CMapInfo> *,CMapInfo *	1	yes	accepted									
 009c6e50	remove	std::list	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									

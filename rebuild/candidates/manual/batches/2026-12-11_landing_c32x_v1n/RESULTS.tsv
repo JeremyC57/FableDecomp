@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009c5170	RELOCATION_MATCH	-	??1CFileInstaller@@UAE@XZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

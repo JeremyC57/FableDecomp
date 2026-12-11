@@ -1,0 +1,5 @@
+009c5170.obj ??_7?$CTBaseSingleton@VCFileInstaller@@@@6B@ retail 0129b414 slots 1 OK notes 0
+  0 OK 009c5b60 ??_E?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z ??_G bytes EQ (31)
+009c5170.obj ??_7CFileInstaller@@6B@ retail 0129b43c slots 1 OK notes 0
+  0 OK 009c7900 ??_ECFileInstaller@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

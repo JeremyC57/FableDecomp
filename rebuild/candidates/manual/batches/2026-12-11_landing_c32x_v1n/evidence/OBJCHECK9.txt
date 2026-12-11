@@ -1,0 +1,2 @@
+009c5170 ['U:?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CC']
+objcheck bad 1 of 1

@@ -1,0 +1,3 @@
+address	old	new	pdb_spelling	fix	spellings_new
+009c5170	-	agree_pdb	??1CFileInstaller@@UAE@XZ	other	??1CFileInstaller@@UAE@XZ (self)
+0129b414	-	agree_pdb	??_7?$CTBaseSingleton@VCFileInstaller@@@@6B@	other	??_7?$CTBaseSingleton@VCFileInstaller@@@@6B@ (009c5170)

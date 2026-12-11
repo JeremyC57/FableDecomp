@@ -156,7 +156,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 009a23e0	?A0x::GFUpdateFontTextureCache	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	496			
 009bbcc0	CPersistContext::TransferSubComponentLoadText	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1140v1106)	original	1120			
 009c3fb0	CFileInstaller::ProcessActiveFileForWrite	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	368			basic-block placement: case order in the source, positive nested ifs vs early returns, merged `case N:`/`default:` label
-009c5170	CPatchTesselationEdgeStrip_DestructorHelper	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	416			
 009c8c00	NGameText::CDataBank::NGameText::CDataBank::vfunc_12	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	480			
 009f39a0	CSurface_CopySurfaceData	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	352			
 009f73c0	CVsyncCallbackTimer::OnPostSwapScreens	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	736			

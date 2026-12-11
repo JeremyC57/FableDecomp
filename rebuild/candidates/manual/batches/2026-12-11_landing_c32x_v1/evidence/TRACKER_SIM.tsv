@@ -1,0 +1,2 @@
+address	old	new	pdb_spelling	fix	spellings_new
+009c6cc0	agree_unverified	agree_std			?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ (self)
