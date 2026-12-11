@@ -156,7 +156,10 @@ private:
 public:
     const CGameDefinitionManager& PeekDefinitionManager() const;   // 0x00415FBC
 };
-extern bool g_bShotsEnabled;                            // 0x0137573F (descriptive)
+// 0x0137573F NGlobalConsole::GEnableShots (C32X unit b1: Ego_d.pdb public ?GEnableShots@NGlobalConsole@@3_NA, one PDB set; was the descriptive
+//   ?g_bShotsEnabled@@3_NA; the Codex pass 32 row 0x007C0AD0 reads it too), declared by the shared header's opt-in.
+#define FABLE_RETAIL_CREATE_SHOT_PASS32
+#include "engine/NGlobalConsole.h"
 
 class CTCWeapon {
 public:
@@ -172,7 +175,7 @@ public:
 CThing* __fastcall CreateShot(CThing& shot, CThing* shooter, CThing* weapon, const CThing* target, float a, float b, float c,
                               const CDefPointer<const CMeleeCombatAbilityDef>& ability, long shot_def_index)
 {
-    if (!g_bShotsEnabled)
+    if (!NGlobalConsole::GEnableShots)
         return 0;
     if (weapon == 0) {
         weapon = shooter;

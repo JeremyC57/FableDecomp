@@ -1868,7 +1868,7 @@ _JR_Helper@8	00687d50	006a40b0
 ?_M_erase@CAccelerationComponentMap@@QAEXPAUSRbNode@@@Z	00527910	006aa100
 ?Update@CTCScriptedControl@@QAEXXZ	00713910	006ad970
 ??_7CTCRegionFollower@@6B@	0125d234	006aed80
-?g_bPhysicsStateFlagsEnabled@@3_NA	013b83c5	006afbf0
+?GDisplayPhysicsDebug@@3_NA	013b83c5	006afbf0
 ?SetAsFrameUpdated@CThing@@QAEXXZ	004c7c40	006b01d0
 ??_7CIDrawEnvironment@@6B@	0125d4e4	006b2a70
 ??0CEnvironmentLookupTexture@NEnvironmentInternal@@QAE@VCWideString@@@Z	00885f50	006b3350
@@ -3444,7 +3444,7 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?g_seekBackSeconds@@3MA	0138c6c4	0091b2f0
 ?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	0097e200	0091bcf0
 ?StopFlyingAround@CTCNymph@@QAEXJ@Z	0080f870	0091c130
-?IsTargetFleeing@CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods@@QAE_NXZ	0091e270	0091e480
+?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ	0091e270	0091e480
 ?HasMode@CTCModeHolder@@QAE_NK@Z	00811340	0091e700
 ??_7CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@6B@	0128ffd4	0091eb60
 ?OnActivate@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ	009208e0	00920990
@@ -12385,7 +12385,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?LoadGameState@CUserProfileManager@@IAEXAAVCAFile@@@Z	0040bca0	0040d350
 ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z	0040fa20	0040f9d0
 ?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVC2DVector@@@Z	009e7f00	0040fa20
-?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCActionInputControl@@@Z	004112a0	00411250
+?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z	004112a0	00411250
 ?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	00413590	00414ce0
 ??0CDisplayEngine@@QAE@ABVCDisplayEngineInit@@@Z	00434e10	00417418
 ?reset@?$scoped_ptr@VCDisplayEngine@@@@QAEXPAVCDisplayEngine@@@Z	0041940c	00417418
@@ -13481,7 +13481,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__make_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@PAV1@H@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@0PAH@Z	007a37b0	007a3fa0
 ??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z	007a3b60	007a3fa0
 ??0CCreatureAction_BattleChargeImpact@@QAE@PAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z	008ce4b0	007a7bf0
-?FindValidTeleportPos@CTCAssassinRush@@QAE_NABVC3DVector@@0PAUCWorldMapRef@@PBVCThing@@M@Z	007aa880	007aa9e0
+?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z	007aa880	007aa9e0
 ??4CAIScratchpadDef@@QAEAAV0@ABV0@@Z	007adf00	007adef0
 ?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z	007afb90	007af050
 ?GetPFishingRodDef@CTCFishing@@QBEPBVCFishingRodDef@@XZ	007b0880	007b0ba0
@@ -17459,7 +17459,7 @@ _local_book_besterror@8	00ca02b0	00ca0620
 ??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	0078b230	007c0e80
 ?GetCreatedShotDefGlobalIndex@CTCWeapon@@QBEJXZ	005da750	007c0e80
 ?Init@CTCShotDefinitionBase@NThingShot@@QAEXV?$CDefPointer@$$CBVCThingShotDef@@@@PAVCThing@@1PBV4@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	007c0690	007c0e80
-?g_bShotsEnabled@@3_NA	0137573f	007c0e80
+?GEnableShots@NGlobalConsole@@3_NA	0137573f	007c0e80
 ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_BestForTargeting2@@@Z	007fa160	007fa320
 ?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	007f9e70	007fa320
 ?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z	00825e00	008265c0
@@ -42193,3 +42193,7 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?Alloc@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d68720	00d67890
 ?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	00d68ae0	00d67890
 ?WatchForTermination@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	00d68600	00d67890
+??0CThingDrawInformation@@QAE@XZ	006a4b30	006a64d0
+?DrawDebugInfo@CTCCreatureGenerator@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	0074bc20	006a64d0
+?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell2@@VCOldFileFormatHeightMapCell1@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@PAX@Z	00825700	00825e00
+?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z	00822df0	00825e00

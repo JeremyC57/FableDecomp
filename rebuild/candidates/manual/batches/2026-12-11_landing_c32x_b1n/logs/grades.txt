@@ -1,0 +1,5 @@
+0091e270   RELOCATION_MATCH PASS   IsEnemyRunningAway
+004112a0   RELOCATION_MATCH PASS   TransferIn
+007c0ad0   RELOCATION_MATCH PASS   CreateShot
+006a64d0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+00825e00   RELOCATION_MATCH PASS   ConvertPreviousUnknownVersionUp

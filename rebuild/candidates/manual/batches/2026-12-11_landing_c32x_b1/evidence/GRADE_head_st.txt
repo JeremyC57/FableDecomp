@@ -1,0 +1,35 @@
+addr       parity           behav  name
+0091e480   RELOCATION_MATCH PASS   IsRunnableLeaf
+00411250   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00411250   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00411250   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00411250   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableVector (engine/CPersistContext_TransferableVector.h)
+00411250   HEADER_POLICY    -      TransferIn
+007aa9e0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CTCAssassinRush (engine/CTCAssassinRush.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007aa9e0   HEADER_POLICY    -      GetValidTeleportPos
+007c0e80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CThingShotDef (engine/CThingShotDef.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+007c0e80   HEADER_POLICY    -      CreateShot
+006afbf0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006afbf0   HEADER_POLICY    -      GetPhysicsStateFlags
+00822df0   LEAF_MISMATCH(?OperatorDelete_thunk_00822df0@@YIXPAX@Z) PASS   OperatorDelete_thunk_00822df0
+
+WINS: 1
+  0091e480 RELOCATION_MATCH CAIStateGroup_HoverAttackUnlessTargetIsFleeing::?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ
+EXIT 0

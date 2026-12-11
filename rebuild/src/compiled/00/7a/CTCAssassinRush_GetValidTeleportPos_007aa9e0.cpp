@@ -3,7 +3,7 @@
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail 0x007AA9E0, 624 bytes, `ret 8` (hidden result + one argument). Callees: CIntelligentPointer::GetPItem
 // 0x00A01B50, CTCBase::GetWorld 0x00686A70 (virtual +0x34), CThing::GetPos 0x004C73D0, the placement object's
-// virtual +0x118 (facing, by out pointer), CTCAssassinRush::FindValidTeleportPos 0x007AA880, C3DVector::RotateXY
+// virtual +0x118 (facing, by out pointer), CTCAssassinRush::IsValidTeleportPos 0x007AA880, C3DVector::RotateXY
 // 0x00A14040, CThingCreatureBase::GetHeightZBelowAt 0x00666D40. Constants 1.0f 0x0122DED8, 1/36 0x0126C324.
 // Layout: Ego_r.pdb CTCAssassinRush (PDef +0x14, CollidedThing +0x39); retail CSpecialAbilitiesAssassinRushDef
 // distance +0x3c, size scale +0x40; CThing placement object +0x60 (its radius +0x34); the rusher's radius +0x34.
@@ -106,6 +106,8 @@ class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 struct CWorldMapRef;
+class CWorldMap;
+class CTCPhysicsBase;
 class CWorld { public:
     virtual void w00();
     virtual void w01();
@@ -141,8 +143,15 @@ class CTCAssassinRush : public CTCBase { public:
     CAssassinRushDef*       PDef;                       // +0x14
     unsigned char           _pad18[0x39 - 0x18];
     CBaseIntelligentPointer CollidedThing;              // +0x39
-    bool FindValidTeleportPos(const C3DVector& from, const C3DVector& to, CWorldMapRef* map, const CThing* rusher,
-                              float scale);             // 0x007AA880
+private:
+    // Naming (C32X unit b1, 2026-12-11): the PDB private ?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z
+    //   (Ego_r 0x007AF2E0 / FableWin 0x026CE3C0, each immediately before ?GetValidTeleportPos@CTCAssassinRush@@AAE?AVC3DVector@@PBVCTCPhysicsBase@@@Z,
+    //   as retail 0x007AA880 precedes this row; the Codex pass 32 row 0x007AA880 defines it); was the stand-in
+    //   ?FindValidTeleportPos@CTCAssassinRush@@QAE_NABVC3DVector@@0PAUCWorldMapRef@@PBVCThing@@M@Z. The world map goes by reference and the
+    //   rusher as its CTCPhysicsBase (the same addresses: this row's local CThing / CWorldMapRef views are kept).
+    bool IsValidTeleportPos(const C3DVector& from, const C3DVector& to, const CWorldMap& map, const CTCPhysicsBase* rusher,
+                            float scale);               // 0x007AA880
+public:
     C3DVector GetValidTeleportPos(const CThing* rusher);
 };
 #pragma pack(pop)
@@ -168,7 +177,7 @@ C3DVector CTCAssassinRush::GetValidTeleportPos(const CThing* rusher)
     C3DVector candidate = centre - facing;
     C3DVector fallback = ParentThing->GetPos();
     float angle = 0.0f;
-    while (!FindValidTeleportPos(centre, candidate, map, rusher, scale)) {
+    while (!IsValidTeleportPos(centre, candidate, *reinterpret_cast<const CWorldMap*>(map), reinterpret_cast<const CTCPhysicsBase*>(rusher), scale)) {
         angle += 1.0f / 36.0f;
         if (angle >= 1.0f) {
             angle = 0.0f;

@@ -1,0 +1,25 @@
+rows 5
+total 64437 {'agree_unverified': 3321, 'agree_std': 5659, 'agree_pdb': 34463, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_b1n_oracle.tsv
+bounds added 2
+== b1n
+keypayload: 1 texts changed
+vland rc=0
+WINS: 5
+LANDED 5 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell2@@VCOldFileFormatHeightMapCell1@@@@SI?AV?$CCountedPointer@VCOldFileFor multi-target before 20 after 20 
+objcheck bad 0 of 5
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+0091e270   RELOCATION_MATCH PASS   IsEnemyRunningAway
+004112a0   RELOCATION_MATCH PASS   TransferIn
+007c0ad0   RELOCATION_MATCH PASS   CreateShot
+006a64d0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+00825e00   RELOCATION_MATCH PASS   ConvertPreviousUnknownVersionUp
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34463, agree_std 5659
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_b1n/lc_t/REPORT_post.md
+LANDED_OK_C32_b1n

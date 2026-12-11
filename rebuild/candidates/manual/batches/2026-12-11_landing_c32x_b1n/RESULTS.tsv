@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+0091e270	RELOCATION_MATCH	-	?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+004112a0	RELOCATION_MATCH	-	?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+007c0ad0	RELOCATION_MATCH	-	?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+006a64d0	RELOCATION_MATCH	-	?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00825e00	RELOCATION_MATCH	-	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

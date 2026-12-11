@@ -1,0 +1,6 @@
+address	module	name	length
+0091e270	CAIStateGroup_HoverAttack	IsEnemyRunningAway	513
+004112a0	CPersistTraits<class CActionInputControl>	TransferIn	705
+007c0ad0	NThingShot	CreateShot	938
+006a64d0	CThingPhysical	DrawPreparePrimitivesForRendering	865
+00825e00	CReplaceSerialise<class COldFileFormatHeightMapCell3, class COldFileFormatHeightMapCell2>	ConvertPreviousUnknownVersionUp	263

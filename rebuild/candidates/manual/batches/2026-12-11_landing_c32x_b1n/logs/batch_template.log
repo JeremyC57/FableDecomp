@@ -1,0 +1,9 @@
+== b1n
+keypayload: 1 texts changed
+vland rc=0
+WINS: 5
+LANDED 5 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell2@@VCOldFileFormatHeightMapCell1@@@@SI?AV?$CCountedPointer@VCOldFileFor multi-target before 20 after 20 new [] 
+objcheck bad 0 of 5
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

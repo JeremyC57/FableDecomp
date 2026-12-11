@@ -1,0 +1,2 @@
+address	field	new	old	note
+00822df0	auto_re_name	CCountedPointer<COldFileFormatHeightMapCell3>::DeleteData	_global::OperatorDelete_thunk_00822df0	rebuild/oracles/auto-re-candidates.tsv name column (the tracker catalog name), spelled as its sibling 0x00822E60 CCountedPointer<COldFileFormatHeightMapCell2>::DeleteData: the stand-in keeps the row catalog_standin (CAT_STANDIN); with the rename the row reads its emitted PDB symbol

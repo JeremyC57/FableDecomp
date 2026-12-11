@@ -1,0 +1,23 @@
+--- orig/006afbf0.cpp	2026-12-11 19:29:06.517443794 +0000
++++ rows/006afbf0.cpp	2026-12-11 19:56:00.204961897 +0000
+@@ -7,7 +7,10 @@
+ // Layout: CTCPhysicsBase +0x3c bit 0 = Moving (engine/CTCPhysicsBase.h bitfield group). The out record holds bools at
+ //   +0, +1, +8, +9, +0xa, +0xb (descriptive model).
+ // Shape: stores in source order (Moving first, then slot 56, 55, 57, 60, 52); the virtual calls reuse esi = this.
+-extern bool g_bPhysicsStateFlagsEnabled;        // 0x013B83C5
++// 0x013B83C5 GDisplayPhysicsDebug (C32X unit b1: Ego_d.pdb public ?GDisplayPhysicsDebug@@3_NA, one PDB set; was the descriptive
++//   ?g_bPhysicsStateFlagsEnabled@@3_NA; the Codex pass 32 row 0x006A64D0 reads it too), declared by the shared header's opt-in.
++#define FABLE_RETAIL_DISPLAY_PHYSICS_DEBUG
++#include "engine/CThingPhysicalDebugInfo.h"
+ struct SPhysicsStateFlags {
+     bool IsOnMesh;                               // +0x00
+     bool IsOnGround;                               // +0x01
+@@ -48,7 +51,7 @@
+ 
+ bool CTCPhysicsBase::GetPhysicsStateFlags(SPhysicsStateFlags* out)
+ {
+-    if (g_bPhysicsStateFlagsEnabled) {
++    if (GDisplayPhysicsDebug) {
+         out->Moving = Moving;
+         out->IsOnGround = IsOnGround();
+         out->IsOnMesh = IsOnMesh();

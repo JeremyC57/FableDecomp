@@ -2,9 +2,11 @@
 // Leaf: ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ
 // Naming (agent BEH59 rS4, 2026-12-07): respelt from the made-up stand-in ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods@@QAE_NXZ to the PDB
 //   ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ (Ego_r + FableWin; protected virtual), as the vftable 0x0128C694 binds it at slot 15. The class is
-//   the shared header's FABLE_RETAIL_CAISTATEGROUP_HOVERATTACKUNLESSTARGETISFLEEING_VIRTUAL_MODEL (the landed sibling rows' preamble). The out-of-line helper 0x0091E270 keeps its
-//   landed binding ?IsTargetFleeing@CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods@@QAE_NXZ (a stand-in kept, through the row-local _Methods view; descriptive,
-//   NAME_FIXES: likely the PDB protected ?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ, not proven here).
+//   the shared header's FABLE_RETAIL_CAISTATEGROUP_HOVERATTACKUNLESSTARGETISFLEEING_VIRTUAL_MODEL (the landed sibling rows' preamble).
+// Naming (C32X unit b1, 2026-12-11): the callee 0x0091E270 is the PDB protected const ?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ
+//   (Ego_r 0x00941B40 / FableWin 0x02C0E090, each immediately before this row's ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ,
+//   as retail 0x0091E270 precedes 0x0091E480; the Codex pass 32 row 0x0091E270 defines it), declared by the shared header's
+//   FABLE_RETAIL_HOVER_ENEMY_FLEEING_PASS32; was the stand-in ?IsTargetFleeing@CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods@@QAE_NXZ.
 // retail:
 //   call 0x91e270      ; helper returning bool in al
 //   neg al ; sbb eax,eax ; inc eax   ; eax = !al
@@ -19,14 +21,9 @@
 #define FABLE_RETAIL_CAISTATEGROUP_HOVERATTACK_VIRTUAL_MODEL
 #define FABLE_RETAIL_CAISTATEGROUP_HOVERMOVEMENTBASE_MOVETOPOSANDFACEPOS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_HOVER_ENEMY_FLEEING_PASS32
 #include "engine/CAIStateGroup_HoverAttackUnlessTargetIsFleeing.h"
-struct CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods : CAIStateGroup_HoverAttackUnlessTargetIsFleeing {
-    // out-of-line helper (defined in another translation unit) so the
-    // compiler emits a plain 'call' with a relocation.
-    bool IsTargetFleeing();
-};
-
 bool CAIStateGroup_HoverAttackUnlessTargetIsFleeing::IsRunnableLeaf()
 {
-    return !((CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods*)this)->IsTargetFleeing();
+    return !IsEnemyRunningAway();
 }

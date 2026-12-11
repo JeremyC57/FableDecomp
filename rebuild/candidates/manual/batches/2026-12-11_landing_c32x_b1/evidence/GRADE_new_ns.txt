@@ -1,0 +1,42 @@
+addr       parity           behav  name
+0091e480   RELOCATION_MATCH PASS   IsRunnableLeaf
+00411250   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00411250   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00411250   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00411250   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableVector (engine/CPersistContext_TransferableVector.h)
+00411250   RELOCATION_MATCH PASS   TransferIn
+007aa9e0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CTCAssassinRush (engine/CTCAssassinRush.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007aa9e0   WARN RELOC_NAME: ?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z -> 007aa880 labelled 'CTCVillage_FindValidTeleportPos'
+007aa9e0   RELOCATION_MATCH PASS   GetValidTeleportPos
+007c0e80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CThingShotDef (engine/CThingShotDef.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007c0e80   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+007c0e80   WARN RELOC_NAME: ?GEnableShots@NGlobalConsole@@3_NA -> 0137573f labelled 'g_bShotsEnabled'
+007c0e80   RELOCATION_MATCH PASS   CreateShot
+006afbf0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006afbf0   RELOCATION_MATCH PASS   GetPhysicsStateFlags
+00822df0   RELOCATION_MATCH PASS   OperatorDelete_thunk_00822df0
+
+WINS: 6
+  0091e480 RELOCATION_MATCH CAIStateGroup_HoverAttackUnlessTargetIsFleeing::?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ
+  00411250 RELOCATION_MATCH CPersistContext_TransferableVector<CActionInputControl>::TransferIn
+  007aa9e0 RELOCATION_MATCH CTCAssassinRush::GetValidTeleportPos
+  007c0e80 RELOCATION_MATCH NThingShot::?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z
+  006afbf0 RELOCATION_MATCH CTCPhysicsBase::GetPhysicsStateFlags
+  00822df0 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z
+EXIT 0

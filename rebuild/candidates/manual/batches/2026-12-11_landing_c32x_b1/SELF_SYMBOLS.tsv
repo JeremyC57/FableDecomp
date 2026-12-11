@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	basis
+00822df0	OperatorDelete_thunk_00822df0	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z	the symbol the new object emits (strict leaf gate)

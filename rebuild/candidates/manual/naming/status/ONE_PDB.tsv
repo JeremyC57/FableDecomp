@@ -2860,6 +2860,7 @@ address	set	witnessed_by_other_row	symbol
 0081e1f0	fablewin	n	?Update@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QAEXXZ
 0081e230	fablewin	n	?DrawGetEngineBlendAt@CIDrawMap@@UBEEJJJ@Z
 0081e240	fablewin	n	?DrawFindLastUnblockedPosition@CIDrawMap@@UBE_NPBVC3DVector@@0PAV2@@Z
+00822df0	fablewin	n	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z
 00825d40	fablewin	y	?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatBrush@@VCOldFileFormatBrush@@@@SIXPAX@Z
 008269a0	fablewin	y	?ReadFromFile@?$CBaseSerialise@VCFileFormatBrushHeader@@$00@@QAE_NAAVCAFile@@PAVCASuspendableProcess@@@Z
 00826e50	fablewin	y	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@Z
@@ -9182,6 +9183,7 @@ address	set	witnessed_by_other_row	symbol
 012d1dbc	egod	y	??_7?$CActiveEntityScript@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@6B@
 012d1e08	egod	y	??_7CQ_GuildTrainingWoodsWillScript@NScript@@6B@
 012d1e1c	egod	y	??_7?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@
+012d1f4c	egod	y	??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@
 012d1f7c	egod	y	??_7?$CActiveEntityScript@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@
 012d1f98	egod	y	??_7CQ_HangingTreeEvilScript@NScript@@6B@
 012d1fe8	egod	y	??_7?$CSpawnedFunc@VCQ_HangingTreeEvilScript@NScript@@@@6B@
@@ -9696,6 +9698,7 @@ address	set	witnessed_by_other_row	symbol
 01375732	egod	y	?EnableUnknownThreatDeedPostings@NGlobalConsole@@3_NA
 01375733	egod	y	?EnableUnknownThreatOpinionSources@NGlobalConsole@@3_NA
 0137573d	egod	y	?UseBodyReorientationYZ@NGlobalConsole@@3_NA
+0137573f	egod	y	?GEnableShots@NGlobalConsole@@3_NA
 01375740	egod	y	?GEnableTutorials@NGlobalConsole@@3_NA
 01375741	egod	y	?GEnableRegionLockingSaveSystem@NGlobalConsole@@3_NA
 01375748	egod	y	?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA
@@ -9756,6 +9759,7 @@ address	set	witnessed_by_other_row	symbol
 013b8390	egod	y	?GPDisplayManager@@3PAVCDisplayManager@@A
 013b83b8	egod	y	?GDummyInt1@@3JA
 013b83bc	egod	y	?GDummyInt2@@3JA
+013b83c5	egod	y	?GDisplayPhysicsDebug@@3_NA
 013b83d0	egod	y	?GGame@@3VCGame@@A
 013b85e0	egod	y	?GVersionString@@3VCCharString@@A
 013b85e4	egod	y	?GVersion@@3VCVersion@@A

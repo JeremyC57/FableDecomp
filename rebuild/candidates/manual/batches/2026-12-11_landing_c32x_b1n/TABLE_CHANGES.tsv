@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??0CThingDrawInformation@@QAE@XZ	006a4b30	006a64d0	C32X: relocation of the new row 006a64d0 (reloc_identity pair; no binding at HEAD)
+add	?DrawDebugInfo@CTCCreatureGenerator@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	0074bc20	006a64d0	C32X: relocation of the new row 006a64d0 (reloc_identity pair; no binding at HEAD)
+add	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z	00822df0	00825e00	C32X: relocation of the new row 00825e00 (reloc_identity pair; no binding at HEAD)
+add	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell2@@VCOldFileFormatHeightMapCell1@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@PAX@Z	00825700	00825e00	C32X: relocation of the new row 00825e00 (reloc_identity pair; no binding at HEAD)

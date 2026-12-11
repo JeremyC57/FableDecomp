@@ -1,0 +1,17 @@
+# leaf ?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z  source_a=no  row length unknown: source a unavailable
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?ConvertFromOld@COldFileFormatHeightMapCell3@@QAEXPBVCOldFileFormatHeightMapCell2@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QBEPAVCOldFileFormatHeightMapCell3@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QBEPAVCOldFileFormatHeightMapCell2@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CBaseSerialise@VCOldFileFormatHeightMapCell1@@$00@@SIGXZ
+EQ	EQ	00823d80	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	y	y	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z
+EQ	EQ	00823f30	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAEXXZ
+EQ	EQ	008232c0	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAEXPAVCOldFileFormatHeightMapCell2@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatHeightMapCell2@@VCOldFileFormatHeightMapCell1@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QAE@PAVCOldFileFormatHeightMapCell3@@@Z
+EQ	EQ	00823e90	c	pickany	53	53	n	n	??1?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QAE@XZ
+EQ	EQ	00824090	c	pickany	53	53	n	n	??1?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAEAAV0@ABV0@@Z

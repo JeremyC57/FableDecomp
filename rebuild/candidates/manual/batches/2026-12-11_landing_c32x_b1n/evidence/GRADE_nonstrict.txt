@@ -1,0 +1,15 @@
+# vgrade.py, no strict env
+004112a0   RELOCATION_MATCH PASS   TransferIn
+006a64d0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+007c0ad0   WARN RELOC_NAME: ?GEnableShots@NGlobalConsole@@3_NA -> 0137573f labelled 'g_bShotsEnabled'
+007c0ad0   RELOCATION_MATCH PASS   CreateShot
+00825e00   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z -> 00822df0 labelled '_global::OperatorDelete_thunk_00822df0'
+00825e00   RELOCATION_MATCH PASS   ConvertPreviousUnknownVersionUp
+0091e270   RELOCATION_MATCH PASS   IsEnemyRunningAway
+WINS: 5
+  004112a0 RELOCATION_MATCH CPersistTraits<class CActionInputControl>::?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z
+  006a64d0 RELOCATION_MATCH CThingPhysical::?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  007c0ad0 RELOCATION_MATCH NThingShot::?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z
+  00825e00 RELOCATION_MATCH CReplaceSerialise<class COldFileFormatHeightMapCell3, class COldFileFormatHeightMapCell2>::?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z
+  0091e270 RELOCATION_MATCH CAIStateGroup_HoverAttack::?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ
+EXIT 0

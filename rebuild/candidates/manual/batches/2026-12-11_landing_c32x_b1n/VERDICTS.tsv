@@ -1,0 +1,6 @@
+address	class	verdict	reason	headers
+0091e270	CAIStateGroup_HoverAttack	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none
+004112a0	CPersistTraits<class CActionInputControl>	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none
+007c0ad0	NThingShot	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+006a64d0	CThingPhysical	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test model-only (the repo-contract test never runs the row's code: RULINGS_NEEDED R-HOSTMODEL)	none
+00825e00	CReplaceSerialise<class COldFileFormatHeightMapCell3, class COldFileFormatHeightMapCell2>	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none

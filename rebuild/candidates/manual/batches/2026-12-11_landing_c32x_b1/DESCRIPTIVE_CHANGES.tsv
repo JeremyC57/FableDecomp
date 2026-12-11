@@ -1,0 +1,3 @@
+address	symbol	action	note
+0137573f	?g_bShotsEnabled@@3_NA	delete	C32X unit U4: the address now carries the Ego_d.pdb public spelling (proven, one PDB set); delete the descriptive registry line
+013b83c5	?g_bPhysicsStateFlagsEnabled@@3_NA	delete	C32X unit U5: the address now carries the Ego_d.pdb public spelling (proven, one PDB set); delete the descriptive registry line

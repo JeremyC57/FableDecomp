@@ -1,0 +1,7 @@
+address	old	new	pdb_spelling	fix	spellings_new
+004112a0	agree_unverified	agree_pdb	?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z	other	?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z (00411250)
+007aa880	agree_unverified	agree_pdb	?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z	other	?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z (007aa9e0)
+00822df0	standin	agree_pdb	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z	other	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z (self)
+0091e270	standin	agree_pdb	?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ	other	?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ (0091e480)
+0137573f	agree_descriptive	agree_pdb	?GEnableShots@NGlobalConsole@@3_NA	other	?GEnableShots@NGlobalConsole@@3_NA (007c0e80)
+013b83c5	agree_descriptive	agree_pdb	?GDisplayPhysicsDebug@@3_NA	other	?GDisplayPhysicsDebug@@3_NA (006afbf0)

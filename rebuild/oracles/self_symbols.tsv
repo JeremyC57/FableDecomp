@@ -12214,7 +12214,7 @@ address	symbol	status	leaf_given
 00822cb0	?OperatorDelete_thunk_00822cb0@@YIXPAX@Z	RELOCATION_MATCH	OperatorDelete_thunk_00822cb0
 00822d10	?OperatorDelete_thunk_00822d10@@YIXPAX@Z	RELOCATION_MATCH	OperatorDelete_thunk_00822d10
 00822d90	?OperatorDelete_thunk_00822d90@@YIXPAX@Z	RELOCATION_MATCH	OperatorDelete_thunk_00822d90
-00822df0	?OperatorDelete_thunk_00822df0@@YIXPAX@Z	RELOCATION_MATCH	OperatorDelete_thunk_00822df0
+00822df0	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z
 00822e60	?OperatorDelete_thunk_00822e60@@YIXPAX@Z	RELOCATION_MATCH	OperatorDelete_thunk_00822e60
 00822ea0	?OperatorDelete_thunk_00822ea0@@YIXPAX@Z	RELOCATION_MATCH	OperatorDelete_thunk_00822ea0
 008239d0	??0CEditInputProcess_008239d0@@QAE@XZ	RELOCATION_MATCH	??0CEditInputProcess_008239d0@
@@ -29998,3 +29998,9 @@ address	symbol	status	leaf_given
 00419352	?Destroy@Pair@@QAEXXZ	RELOCATION_MATCH	?Destroy@Pair@@QAEXXZ
 0099a490	??_GCInitBaseClass@@UAEPAXI@Z	RELOCATION_MATCH	??_GCInitBaseClass@@UAEPAXI@Z
 00d67890	?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ
+007c0e80	?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z	RELOCATION_MATCH	?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z
+0091e270	?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ	RELOCATION_MATCH	?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ
+004112a0	?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z
+007c0ad0	?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z	RELOCATION_MATCH	?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z
+006a64d0	?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+00825e00	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z	RELOCATION_MATCH	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z

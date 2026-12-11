@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0091e270   RELOCATION_MATCH PASS   IsEnemyRunningAway
+004112a0   RELOCATION_MATCH PASS   TransferIn
+007c0ad0   WARN RELOC_NAME: ?GEnableShots@NGlobalConsole@@3_NA -> 0137573f labelled 'g_bShotsEnabled'
+007c0ad0   RELOCATION_MATCH PASS   CreateShot
+006a64d0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+00825e00   RELOCATION_MATCH PASS   ConvertPreviousUnknownVersionUp
+
+WINS: 5
+  0091e270 RELOCATION_MATCH CAIStateGroup_HoverAttack::?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ
+  004112a0 RELOCATION_MATCH CPersistTraits<class CActionInputControl>::?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z
+  007c0ad0 RELOCATION_MATCH NThingShot::?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z
+  006a64d0 RELOCATION_MATCH CThingPhysical::?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  00825e00 RELOCATION_MATCH CReplaceSerialise<class COldFileFormatHeightMapCell3, class COldFileFormatHeightMapCell2>::?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z
+
+LANDED 5 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupHoverAttack_IsEnemyRunningAway_0091e270
+  CPersistTraitsclassCActionInputControl_TransferIn_004112a0
+  NThingShot_CreateShot_007c0ad0
+  CThingPhysical_DrawPreparePrimitivesForRendering_006a64d0
+  CReplaceSerialiseclassCOldFileFormatHeightMapCell3classCOldFileFormatHeightMapCe_ConvertPreviousUnknownVersionUp_00825e00

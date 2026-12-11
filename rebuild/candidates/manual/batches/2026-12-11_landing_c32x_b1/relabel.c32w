@@ -1,0 +1,2 @@
+address	module_now	name_now	module_new	name_new
+00822df0	_global	OperatorDelete_thunk_00822df0	CCountedPointer<class COldFileFormatHeightMapCell3>	DeleteData

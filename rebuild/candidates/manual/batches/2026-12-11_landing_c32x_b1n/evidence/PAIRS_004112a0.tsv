@@ -1,0 +1,10 @@
+symbol	target	witness
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	004112a0
+?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	009b9e00	004112a0
+??1CCharString@@QAE@XZ	0099eae0	004112a0
+?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	009ba790	004112a0
+?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	004112a0
+?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	009e2590	004112a0
+?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z	009baa90	004112a0
+?TransferIn@?$CPersistTraits@VC2DVector@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVC2DVector@@@Z	009e81e0	004112a0
+??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	004112a0

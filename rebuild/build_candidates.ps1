@@ -89942,7 +89942,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00822df0'
-        Module = '_global'
+        Module = 'CCountedPointer<class COldFileFormatHeightMapCell3>'
         Source = '00/82/global_operatornew_00822df0.cpp'
         TestSource = '00/82/global_operatornew_00822df0_test.cpp'
         PassPattern = 'PASS_00822df0'
@@ -413320,6 +413320,42 @@ $catalog = @(
         Source = '00/d6/NScriptCQGuildTrainingWoodsWillScript_Main_00d67890.cpp'
         TestSource = '00/d6/NScriptCQGuildTrainingWoodsWillScript_Main_00d67890_test.cpp'
         PassPattern = '00d67890_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0091e270'
+        Module = 'CAIStateGroup_HoverAttack'
+        Source = '00/91/CAIStateGroupHoverAttack_IsEnemyRunningAway_0091e270.cpp'
+        TestSource = '00/91/CAIStateGroupHoverAttack_IsEnemyRunningAway_0091e270_test.cpp'
+        PassPattern = '0091e270_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004112a0'
+        Module = 'CPersistTraits<class CActionInputControl>'
+        Source = '00/41/CPersistTraitsclassCActionInputControl_TransferIn_004112a0.cpp'
+        TestSource = '00/41/CPersistTraitsclassCActionInputControl_TransferIn_004112a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT145 /d2inlS15'
+        PassPattern = '004112a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007c0ad0'
+        Module = 'NThingShot'
+        Source = '00/7c/NThingShot_CreateShot_007c0ad0.cpp'
+        TestSource = '00/7c/NThingShot_CreateShot_007c0ad0_test.cpp'
+        PassPattern = '007c0ad0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006a64d0'
+        Module = 'CThingPhysical'
+        Source = '00/6a/CThingPhysical_DrawPreparePrimitivesForRendering_006a64d0.cpp'
+        TestSource = '00/6a/CThingPhysical_DrawPreparePrimitivesForRendering_006a64d0_test.cpp'
+        PassPattern = '006a64d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00825e00'
+        Module = 'CReplaceSerialise<class COldFileFormatHeightMapCell3, class COldFileFormatHeightMapCell2>'
+        Source = '00/82/CReplaceSerialiseclassCOldFileFormatHeightMapCell3classCOldFileFormatHeightMapCe_ConvertPreviousUnknownVersionUp_00825e00.cpp'
+        TestSource = '00/82/CReplaceSerialiseclassCOldFileFormatHeightMapCell3classCOldFileFormatHeightMapCe_ConvertPreviousUnknownVersionUp_00825e00_test.cpp'
+        PassPattern = '00825e00_TEST PASS'
     }
 )
 

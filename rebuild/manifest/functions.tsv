@@ -360,7 +360,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004110b0	Transfer<long>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CPersistContext_Transferlong_004110b0.cpp
 004110d0	_M_fill_insert	std::vector<char>	__thiscall	void	3	char *,unsigned int,char const &	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x004110D0_global_CString_FillRange.cpp				
 00411250	TransferIn	CPersistContext_TransferableVector<CActionInputControl>	__thiscall	void	4	CPersistContext_TransferableVector<long> *,CPersistContext *,CCharString *,long	1	yes	accepted									
-004112a0	TransferIn	CPersistTraits<CSimVoice>	__thiscall	void	4	CPersistTraits<CSimVoice> *,CPersistContext *,CStringParser *,CSimVoice *	1	yes	accepted									
+004112a0	TransferIn	CPersistTraits<class CActionInputControl>	__thiscall	void	4	CPersistTraits<CSimVoice> *,CPersistContext *,CStringParser *,CSimVoice *	1	yes	accepted									
 00411570	Compare	CBasicString<char>	__fastcall	long	2	char *,char *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\global_global_00411570.cpp
 004115a0	operator==	CBasicString<char>	__thiscall	bool	2	CBasicString<char> *,char *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CBasicStringchar_CBasicStringCharoperatorequals_004115a0.cpp
 00411630	_M_reallocate_map	std::deque<ETutorialCategory, std::allocator<ETutorialCategory>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00411630_global_Std_Deque_Resize_WithGap.cpp				
@@ -16205,6 +16205,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006a6290	ModifyHealthOverTime	CThingPhysical	unknown	undefined	0		0	yes	accepted									
 006a62e0	InternalModifyHealth	CThingPhysical	__thiscall	void	3	CThingPhysical *,float,bool	1	yes	accepted									
 006a64d0	DrawPreparePrimitivesForRendering	CThingPhysical	__thiscall	bool	2	CThingPhysical *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
+006a6840	FUN_006a6840	_global	unknown	undefined	0		0			discovered	boundary							
 006a6880	WorldUpdate	CThingPhysical	__thiscall	bool	1	CThingPhysical *	1	yes	accepted									
 006a68f0	ModifyHealth	CThingPhysical	__thiscall	void	3	CThingPhysical *,float,bool	1	yes	accepted									
 006a6ab0	CIntelligentPointer	CIntelligentPointer<CThingPhysical>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CThing *	0	yes	accepted									
@@ -24378,7 +24379,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00822cb0	DeleteData	CCountedPointer<COldFileFormatBrush>	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\global_operatornew_00822cb0.cpp
 00822d10	DeleteData	CCountedPointer<COldFileFormatHeightMapCell5>	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\global_operatornew_00822d10.cpp
 00822d90	DeleteData	CCountedPointer<COldFileFormatHeightMapCell4>	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\global_operatornew_00822d90.cpp
-00822df0	OperatorDelete_thunk_00822df0	_global	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\global_operatornew_00822df0.cpp
+00822df0	DeleteData	CCountedPointer<class COldFileFormatHeightMapCell3>	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\global_operatornew_00822df0.cpp
 00822e60	DeleteData	CCountedPointer<COldFileFormatHeightMapCell2>	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\global_operatornew_00822e60.cpp
 00822ea0	DeleteData	CCountedPointer<COldFileFormatHeightMapCell1>	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\global_operatornew_00822ea0.cpp
 00822eb0	ReleaseData	CCountedPointer<CFileFormatHeightMapCell>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00822eb0.cpp
@@ -24457,7 +24458,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00825b80	_Adjust_heap<FableHeap_00825b80::pair<int, FableHeap_00825b80::CCountedPointer<FableHeap_00825b80::CNavConnectorNode>>, FableHeap_00825b80::CKeyPairCompareLess>	FableHeap_00825b80	__fastcall	void	5	pair<long,CCountedPointer<CNavConnectorNode>_> *,int,int,pair<long,class_CCountedPointer<class_CNavConnectorNode>_> *,CKeyPairCompareLess<long,CCountedPointer<CNavConnectorNode>_>	1	yes	accepted									
 00825cf0	erase	std::vector<CMap::CScriptedMapBrushUpdateArea, std::allocator<CMap::CScriptedMapBrushUpdateArea>>	unknown	undefined	0		0	yes	accepted									
 00825d40	ConvertToThisVersion	CReplaceSerialise<CFileFormatBrush,COldFileFormatBrush>	unknown	undefined	0		0	yes	accepted									
-00825e00	CAFile_ReadPrimitive	_global	unknown	undefined	0		0	yes	accepted									
+00825e00	ConvertPreviousUnknownVersionUp	CReplaceSerialise<class COldFileFormatHeightMapCell3, class COldFileFormatHeightMapCell2>	unknown	undefined	0		0	yes	accepted									
+00825f10	FUN_00825f10	_global	unknown	undefined	0		0			discovered	boundary							
 00825f20	~CRetailTree_erase00824830	CRetailTree_erase00824830	unknown	undefined	0		0	yes	accepted									
 00825f70	~CRetailTree_erase00824870	CRetailTree_erase00824870	unknown	undefined	0		0	yes	accepted									
 00826000	set	std::set	unknown	undefined	0		0	yes	accepted									

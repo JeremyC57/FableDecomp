@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+004112a0	CPersistTraits<class CActionInputControl>	TransferIn	TransferIn	CPersistTraits<CSimVoice>
+00825e00	CReplaceSerialise<class COldFileFormatHeightMapCell3, class COldFileFormatHeightMapCell2>	ConvertPreviousUnknownVersionUp	CAFile_ReadPrimitive	_global
