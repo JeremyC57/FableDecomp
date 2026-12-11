@@ -583,8 +583,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004197b0	IsEditorActive	CMainGameComponent	__thiscall	bool	1	CMainGameComponent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CMainGameComponent_IsEditorActive_004197b0.cpp
 004197b3	`scalar_deleting_destructor'	CMainGameComponent	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CLandscapeBackgroundPatch_vectordeletingdestructor_004197b3.cpp
 00419880	HeroAbility_StringToID	_global	unknown	undefined	0		0			discovered	boundary							
-00419ca0	FUN_00419ca0	_global	unknown	undefined	0		0			discovered	boundary							
-00419d30	FUN_00419d30	_global	unknown	undefined	0		0			discovered	boundary							
+00419ca0	ConsoleSetConsoleDebugString	NGlobalConsole	unknown	undefined	0		0			discovered	boundary							
+00419d30	ConsoleSetControlScheme	NGlobalConsole	unknown	undefined	0		0			discovered	boundary							
 00419d90	Initialise	NGlobalConsole	__fastcall	void	0		1	yes	accepted									
 00419f50	CConsoleCommandParameters	CConsoleCommandParameters	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00419F50_global_Vector_FromRange.cpp				
 0041a060	GetLevelDir	NResourceDirectoryNames	__thiscall	CWideString	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CUserProfileManager_GetAutoSaveFileName_0041a060.cpp
@@ -21660,8 +21660,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007952e0	OnKill	CTCUnholyPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007952f0	FinalCleanup	CTCUnholyPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00795300	FrameUpdate	CTCDivineWrath	__thiscall	void	1	CTCDivineWrath *	1	yes	accepted									
-00797740	FUN_00797740	_global	unknown	undefined	0		0			discovered	boundary							
-00797750	FUN_00797750	_global	unknown	undefined	0		0			discovered	boundary							
+00797740	begin	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	unknown	undefined	0		0			discovered	boundary							
+00797750	end	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	unknown	undefined	0		0			discovered	boundary							
 00797760	Vector_Erase_TwoIntelligentPtr_v3	_global	unknown	undefined	0		0	yes	accepted									
 007977e0	_Rb_tree_base	std::_Rb_tree_base<node0x2c_007977e0>	unknown	undefined	0		0	yes	review-low									
 00797840	_M_erase	std::_Rb_tree<CThingCreatureBase *, std::pair<CThingCreatureBase *const, CTCUnholyPower::PerCreatureInfo>, std::_Select1st<std::pair<CThingCreatureBase *const, CTCUnholyPower::PerCreatureInfo>>, std::less<CThingCreatureBase *>, std::allocator<std::pair<CThingCreatureBase *const, CTCUnholyPower::PerCreatureInfo>>>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
@@ -23639,7 +23639,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f9ff0	__unguarded_partition<CThing **, CThing *, CThingCompare_BestForTargeting2>	std	unknown	undefined	0		0	yes	accepted									
 007fa0e0	__unguarded_linear_insert<CThing **, CThing *, CThingCompare_BestForTargeting2>	std	unknown	undefined	0		0	yes	accepted									
 007fa160	__push_heap<CThing**,int,CThing*,CThingCompare_BestForTargeting2>	std	__fastcall	void	5	CThing * *,int,int,CThing * *,CThingCompare_BestForTargeting2	1	yes	accepted									
-007fa230	FUN_007fa230	_global	unknown	undefined	0		0			discovered	boundary							
+007fa230	__linear_insert<CThing**,CThing*,CThingCompare_BestForTargeting2>	std	unknown	undefined	0		0			discovered	boundary							
 007fa290	__unguarded_insertion_sort_aux	std	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 007fa320	__adjust_heap<CThing **, int, CThing *, CThingCompare_BestForTargeting2>	std	__fastcall	void	5	CThing * *,int,int,CThing * *,CThingCompare_BestForTargeting2	1	yes	accepted									
 007fa450	__insertion_sort	std	unknown	undefined	0		0	yes	accepted									
@@ -37019,9 +37019,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a43a00	__destroy_aux	std	__thiscall	void	3	vector<NGameText::CDataBankGroupEntry,std::allocator<NGameText::CDataBankGroupEntry>_> *,CDataBankGroupEntry *,CDataBankGroupEntry *	1	yes	accepted									
 00a43b20	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00a43cd0	Vector_InsertRange_CDataBankTextEntry	_global	unknown	undefined	0		0	yes	accepted									
-00a43df0	CVertexBufferWin32_SizeofElements	_global	unknown	undefined	0		0			discovered	boundary							
-00a43e80	FUN_00a43e80	_global	unknown	undefined	0		0			discovered	boundary							
-00a43ed0	FUN_00a43ed0	_global	unknown	undefined	0		0			discovered	boundary							
+00a43df0	GFContainerSizeof<CArray<CLipSyncDataBankEntry>>	_global	unknown	undefined	0		0			discovered	boundary							
+00a43e80	`scalar deleting destructor'	CLipSyncFrameData	unknown	undefined	0		0			discovered	boundary							
+00a43ed0	insert	std::vector<CLipSyncDataBankEntry,std::allocator<CLipSyncDataBankEntry>>	unknown	undefined	0		0			discovered	boundary							
 00a43ee0	FUN_00a43ee0	_global	unknown	undefined	0		0			discovered	boundary							
 00a43f20	resize	std::vector<CLipSyncDataBankEntry, std::allocator<CLipSyncDataBankEntry>>	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
 00a43f80	Destroy_StringRecordVector_00a43f80	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									

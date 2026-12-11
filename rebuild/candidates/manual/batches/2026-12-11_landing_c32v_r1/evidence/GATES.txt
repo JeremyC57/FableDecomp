@@ -1,0 +1,11 @@
+# C32V gate summary (one line per row): grade strict / non-strict, test, purity src/test, banned text, PDB sets, pk_all counts, link dups, vtgate2, tracker
+00a43ed0	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb -	pk [ 1leaf]	link [definers=0 no_object=0 own_dups=0]	vt []	self -->agree_std	warns RELOC_NAME:	test header-instance
+00797750	strict MATCH PASS	nonstrict MATCH PASS	purity genuine/genuine	banned -	pdb -	pk [ 1 NOADDR  1leaf]	link [definers=0 no_object=0 own_dups=0]	vt []	self -->agree_std	warns -	test model-only
+00797740	strict MATCH PASS	nonstrict MATCH PASS	purity genuine/genuine	banned -	pdb -	pk [ 1 NOADDR  1leaf]	link [definers=0 no_object=0 own_dups=0]	vt []	self -->agree_std	warns -	test model-only
+009322b0	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb fablewin	pk [ 1leaf]	link [definers=0 no_object=0 own_dups=0]	vt []	self -->agree_pdb	warns -	test header-instance
+00419ca0	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb egor,fablewin	pk [ 3 NOADDR  1leaf]	link [definers=0 no_object=0 own_dups=0]	vt []	self -->agree_pdb	warns -	test includes-row
+00a43e80	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb fablewin	pk [ 2 EQ  13 NOADDR  1leaf]	link [definers=2 no_object=0 own_dups=0]	vt []	self -->agree_pdb	warns -	test header-instance
+00419d30	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb egor,fablewin	pk [ 6 NOADDR  1leaf]	link [definers=0 no_object=0 own_dups=0]	vt []	self -->agree_pdb	warns -	test includes-row
+007fa230	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb -	pk [ 4 NOADDR  1leaf]	link [definers=0 no_object=0 own_dups=0]	vt []	self -->agree_std	warns -	test includes-row
+00a43df0	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb fablewin	pk [ 18 NOADDR  1leaf]	link [definers=0 no_object=0 own_dups=0]	vt []	self -->agree_pdb	warns -	test header-instance
+tracker: 9 moves, 0 new splits; link: 0 duplicates, every definer compiled

@@ -1,0 +1,10 @@
+address	module	name	length
+00a43ed0	std::vector<CLipSyncDataBankEntry,std::allocator<CLipSyncDataBankEntry>>	insert	5
+00797750	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	end	11
+00797740	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	begin	14
+009322b0	_global	operator!=<CThingBuilding>	19
+00419ca0	NGlobalConsole	ConsoleSetConsoleDebugString	55
+00a43e80	CLipSyncFrameData	`scalar deleting destructor'	69
+00419d30	NGlobalConsole	ConsoleSetControlScheme	82
+007fa230	std	__linear_insert<CThing**,CThing*,CThingCompare_BestForTargeting2>	90
+00a43df0	_global	GFContainerSizeof<CArray<CLipSyncDataBankEntry>>	130

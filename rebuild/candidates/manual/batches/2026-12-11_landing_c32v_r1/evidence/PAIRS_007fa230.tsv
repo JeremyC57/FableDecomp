@@ -1,0 +1,5 @@
+symbol	target	witness
+??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z	007f9f00	007fa230
+_memmove	00bfeae6	007fa230
+??0CThingCompare_BestForTargeting2@@QAE@ABV0@@Z	007f9730	007fa230
+??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@Z	007fa0e0	007fa230

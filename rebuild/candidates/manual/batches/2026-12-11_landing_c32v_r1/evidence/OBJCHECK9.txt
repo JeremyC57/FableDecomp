@@ -1,0 +1,5 @@
+00797740 ['leaf:?begin@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase']
+00797750 ['leaf:?end@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@']
+007fa230 ['leaf:??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@']
+00a43ed0 ['leaf:?insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBan']
+objcheck bad 4 of 9

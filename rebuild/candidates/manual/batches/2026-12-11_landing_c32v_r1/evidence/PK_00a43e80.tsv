@@ -1,0 +1,16 @@
+# leaf ??_GCLipSyncFrameData@@QAEPAXI@Z  source_a=no  row length unknown: source a unavailable
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCLipSyncPhoneme@@@std@@QAEXPAVCLipSyncPhoneme@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCLipSyncPhoneme@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CLipSyncPhoneme@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCLipSyncPhoneme@@V1@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCLipSyncPhoneme@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$_Destroy@VCLipSyncPhoneme@@@std@@YIXPAVCLipSyncPhoneme@@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$__destroy_aux@PAVCLipSyncPhoneme@@@std@@YIXPAVCLipSyncPhoneme@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$__destroy@PAVCLipSyncPhoneme@@V1@@std@@YIXPAVCLipSyncPhoneme@@00@Z
+EQ	EQ	006e5360	b	pickany	33	33	n	n	??$_Destroy@PAVCLipSyncPhoneme@@@std@@YIXPAVCLipSyncPhoneme@@0@Z
+EQ	EQ	006e54d0	b	pickany	49	49	n	n	??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$CArray@VCLipSyncPhoneme@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1CLipSyncFrameData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$_Destroy@VCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@@Z

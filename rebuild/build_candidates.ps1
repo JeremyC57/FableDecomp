@@ -412966,6 +412966,71 @@ $catalog = @(
         TestSource = '00/9c/NGameTextCDataBank_NotifyEntryAdded_009c8c00_test.cpp'
         PassPattern = '009c8c00_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a43ed0'
+        Module = 'std::vector<CLipSyncDataBankEntry,std::allocator<CLipSyncDataBankEntry>>'
+        Source = '00/a4/stdvectorCLipSyncDataBankEntrystdallocatorCLipSyncDataBankEntry_insert_00a43ed0.cpp'
+        TestSource = '00/a4/stdvectorCLipSyncDataBankEntrystdallocatorCLipSyncDataBankEntry_insert_00a43ed0_test.cpp'
+        PassPattern = '00a43ed0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00797750'
+        Module = 'std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>'
+        Source = '00/79/stdRbtreeCThingCreatureBasestdpairCThingCreatureBaseconstCTCUnholyPowerPerCreatu_end_00797750.cpp'
+        TestSource = '00/79/stdRbtreeCThingCreatureBasestdpairCThingCreatureBaseconstCTCUnholyPowerPerCreatu_end_00797750_test.cpp'
+        PassPattern = '00797750_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00797740'
+        Module = 'std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>'
+        Source = '00/79/stdRbtreeCThingCreatureBasestdpairCThingCreatureBaseconstCTCUnholyPowerPerCreatu_begin_00797740.cpp'
+        TestSource = '00/79/stdRbtreeCThingCreatureBasestdpairCThingCreatureBaseconstCTCUnholyPowerPerCreatu_begin_00797740_test.cpp'
+        PassPattern = '00797740_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009322b0'
+        Module = '_global'
+        Source = '00/93/global_operatorCThingBuilding_009322b0.cpp'
+        TestSource = '00/93/global_operatorCThingBuilding_009322b0_test.cpp'
+        PassPattern = '009322b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00419ca0'
+        Module = 'NGlobalConsole'
+        Source = '00/41/NGlobalConsole_ConsoleSetConsoleDebugString_00419ca0.cpp'
+        TestSource = '00/41/NGlobalConsole_ConsoleSetConsoleDebugString_00419ca0_test.cpp'
+        PassPattern = '00419ca0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a43e80'
+        Module = 'CLipSyncFrameData'
+        Source = '00/a4/CLipSyncFrameData_scalardeletingdestructor_00a43e80.cpp'
+        TestSource = '00/a4/CLipSyncFrameData_scalardeletingdestructor_00a43e80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a43e80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00419d30'
+        Module = 'NGlobalConsole'
+        Source = '00/41/NGlobalConsole_ConsoleSetControlScheme_00419d30.cpp'
+        TestSource = '00/41/NGlobalConsole_ConsoleSetControlScheme_00419d30_test.cpp'
+        PassPattern = '00419d30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007fa230'
+        Module = 'std'
+        Source = '00/7f/std_linearinsertCThingCThingCThingCompareBestForTarg_007fa230.cpp'
+        TestSource = '00/7f/std_linearinsertCThingCThingCThingCompareBestForTarg_007fa230_test.cpp'
+        PassPattern = '007fa230_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a43df0'
+        Module = '_global'
+        Source = '00/a4/global_GFContainerSizeofCArrayCLipSyncDataBankEntry_00a43df0.cpp'
+        TestSource = '00/a4/global_GFContainerSizeofCArrayCLipSyncDataBankEntry_00a43df0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a43df0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

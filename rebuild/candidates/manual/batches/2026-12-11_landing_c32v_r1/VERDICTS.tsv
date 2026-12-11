@@ -1,0 +1,10 @@
+address	class	verdict	reason	headers
+00a43ed0	std::vector<CLipSyncDataBankEntry,std::allocator<CLipSyncDataBankEntry>>	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test header-instance	none
+00797750	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	MATCH	strict + non-strict (MATCH PASS); gates in evidence/GATES.txt; test model-only (the repo-contract test never runs the row's code: RULINGS_NEEDED R-HOSTMODEL)	none
+00797740	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	MATCH	strict + non-strict (MATCH PASS); gates in evidence/GATES.txt; test model-only (the repo-contract test never runs the row's code: RULINGS_NEEDED R-HOSTMODEL)	none
+009322b0	_global	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test header-instance	none
+00419ca0	NGlobalConsole	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00a43e80	CLipSyncFrameData	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test header-instance	none
+00419d30	NGlobalConsole	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+007fa230	std	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00a43df0	_global	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test header-instance	none

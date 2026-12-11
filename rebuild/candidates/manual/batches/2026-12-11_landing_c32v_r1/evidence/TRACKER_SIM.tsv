@@ -1,0 +1,10 @@
+address	old	new	spellings_new
+00419ca0	-	agree_pdb	?ConsoleSetConsoleDebugString@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z (self)
+00419d30	-	agree_pdb	?ConsoleSetControlScheme@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z (self)
+00797740	-	agree_std	?begin@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPer (self)
+00797750	-	agree_std	?end@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCr (self)
+007fa230	-	agree_std	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_BestForTargeting2@@@Z (self)
+009322b0	-	agree_pdb	??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@PBVCBaseObject@@@Z (self)
+00a43df0	-	agree_pdb	??$GFContainerSizeof@V?$CArray@VCLipSyncDataBankEntry@@@@@@YIKAAV?$CArray@VCLipSyncDataBankEntry@@@@@Z (self)
+00a43e80	-	agree_pdb	??_GCLipSyncFrameData@@QAEPAXI@Z (self)
+00a43ed0	-	agree_std	?insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z (self)

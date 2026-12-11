@@ -1,0 +1,14 @@
+# test object identity: Codex's test (with inactive #pragma comment(linker) lines) vs the run's stripped test, both compiled by vland (/Od)
+00797740 -d codex=0453db830c1b stripped=0453db830c1b SAME
+00797740 -t codex=9a13bbe84cd6 stripped=9a13bbe84cd6 SAME
+00797740 -s codex=fd340e904eb7 stripped=fd340e904eb7 SAME
+00797740 drectve_alternatename codex=0 stripped=0
+00797750 -d codex=71101b003a78 stripped=71101b003a78 SAME
+00797750 -t codex=6eaa01795915 stripped=6eaa01795915 SAME
+00797750 -s codex=441dad285d85 stripped=441dad285d85 SAME
+00797750 drectve_alternatename codex=0 stripped=0
+00a43e80 -d codex=e514caf27220 stripped=e514caf27220 SAME
+00a43e80 -t codex=173c46e79ea7 stripped=173c46e79ea7 SAME
+00a43e80 -s codex=4d54acef66a0 stripped=4d54acef66a0 SAME
+00a43e80 drectve_alternatename codex=0 stripped=0
+# -t compares the symbol table without the .file AUX record and the .debug$S section length (both carry the build path, which differs by construction); disassembly and .data/.rdata/.drectve bytes are compared whole

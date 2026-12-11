@@ -1,0 +1,22 @@
+# vgrade.py, no strict env
+00419ca0   RELOCATION_MATCH PASS   ConsoleSetConsoleDebugString
+00419d30   RELOCATION_MATCH PASS   ConsoleSetControlScheme
+00797740   MATCH            PASS   begin
+00797750   MATCH            PASS   end
+007fa230   RELOCATION_MATCH PASS   __linear_insert<CThing**,CThing*,CThingCompare_BestForTargeting2>
+009322b0   RELOCATION_MATCH PASS   operator!=<CThingBuilding>
+00a43df0   RELOCATION_MATCH PASS   GFContainerSizeof<CArray<CLipSyncDataBankEntry>>
+00a43e80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a43ed0   WARN RELOC_NAME: ?_M_fill_insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z -> 00a43cd0 labelled 'Vector_InsertRange_CDataBankTextEntry'
+00a43ed0   RELOCATION_MATCH PASS   insert
+WINS: 9
+  00419ca0 RELOCATION_MATCH NGlobalConsole::?ConsoleSetConsoleDebugString@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  00419d30 RELOCATION_MATCH NGlobalConsole::?ConsoleSetControlScheme@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  00797740 MATCH std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>::?begin@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@2@XZ
+  00797750 MATCH std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>::?end@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@2@XZ
+  007fa230 RELOCATION_MATCH std::??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_BestForTargeting2@@@Z
+  009322b0 RELOCATION_MATCH _global::??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@PBVCBaseObject@@@Z
+  00a43df0 RELOCATION_MATCH _global::??$GFContainerSizeof@V?$CArray@VCLipSyncDataBankEntry@@@@@@YIKAAV?$CArray@VCLipSyncDataBankEntry@@@@@Z
+  00a43e80 RELOCATION_MATCH CLipSyncFrameData::??_GCLipSyncFrameData@@QAEPAXI@Z
+  00a43ed0 RELOCATION_MATCH std::vector<CLipSyncDataBankEntry,std::allocator<CLipSyncDataBankEntry>>::?insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z
+EXIT 0

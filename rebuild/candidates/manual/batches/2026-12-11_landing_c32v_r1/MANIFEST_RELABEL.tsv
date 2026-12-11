@@ -1,0 +1,9 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a43ed0	std::vector<CLipSyncDataBankEntry,std::allocator<CLipSyncDataBankEntry>>	insert	FUN_00a43ed0	_global
+00797750	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	end	FUN_00797750	_global
+00797740	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	begin	FUN_00797740	_global
+00419ca0	NGlobalConsole	ConsoleSetConsoleDebugString	FUN_00419ca0	_global
+00a43e80	CLipSyncFrameData	`scalar deleting destructor'	FUN_00a43e80	_global
+00419d30	NGlobalConsole	ConsoleSetControlScheme	FUN_00419d30	_global
+007fa230	std	__linear_insert<CThing**,CThing*,CThingCompare_BestForTargeting2>	FUN_007fa230	_global
+00a43df0	_global	GFContainerSizeof<CArray<CLipSyncDataBankEntry>>	CVertexBufferWin32_SizeofElements	_global

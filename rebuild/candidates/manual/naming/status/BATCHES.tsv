@@ -128,7 +128,7 @@ T1	standin_alias	CInputManager	1	1	engine/CInputManager.h	009f5e10
 T1	standin_alias	CIntelligentPointer	1	1	engine/CIntelligentPointer.h	0065e133
 T1	standin_alias	CItem	1	1	engine/CItem.h	005bd82e
 T1	standin_alias	CLODStateBlock	1	1		00a2cf50
-T1	standin_alias	CLandscapeLayerMesh	1	1		012a835c
+T1	standin_alias	CLandscapeLayerMesh	1	1	engine/CLandscapeLayerMesh.h	012a835c
 T1	standin_alias	CLandscapeTesselatorBase	1	1	engine/CLandscapeTesselatorBase.h	00be37e0
 T1	standin_alias	CLocalDetailCacheMap	1	1	engine/CLocalDetailCacheMap.h	00bdefc0
 T1	standin_alias	CMapInfo	1	1	engine/CMapInfo.h	00513bf0
@@ -391,7 +391,7 @@ T1	other	CDiskFileWin32	2	1	engine/CDiskFileWin32.h	0099a920 0122d06c
 T1	other	CDisplayManager	2	3	engine/CDisplayManager.h	004df84e 009bef80
 T1	other	CDrawAbilityButtonsPC	2	2		00657ba0 00657c80
 T1	other	CEngineDynamic3DResourceManager	2	3		00bf32b0 012a69dc
-T1	other	CEngineLandscapeMap	2	1		00bdc020 00bdc180
+T1	other	CEngineLandscapeMap	2	1	engine/CEngineLandscapeMap.h	00bdc020 00bdc180
 T1	other	CEntityScriptBase	2	3	engine/CEntityScriptBase.h	00f35b10 00f35b40
 T1	other	CFrameData	2	3		009ff220 0129c89c
 T1	other	CGameScriptInterface	2	4	engine/CGameScriptInterface.h	006e7510 006e7530
@@ -769,6 +769,7 @@ T3	standin_alias	CLandscapeBackgroundTreeNode	3	4	engine/CLandscapeBackgroundTre
 T3	standin_alias	CNavigatorManager	3	3	engine/CNavigatorManager.h	00a14e80 00a14eb0 00a15670
 T3	standin_alias	CPersistTraits	3	3	engine/CPersistTraits.h	006db0f0 00e1e040 00e38eb0
 T3	standin_alias	CPlayerGui	3	3	engine/CPlayerGui.h	004378b0 004379f0 00438000
+T3	standin_alias	CRenderManagerCore	3	3	engine/CRenderManagerCore.h	00a0ab50 00a0b0a0 00a0b140
 T3	standin_alias	CTCCoopSpirit	3	3	engine/CTCCoopSpirit.h	0066fae0 0066fb00 0066fb20
 T3	standin_alias	CTCDoor	3	3	engine/CTCDoor.h	007305f0 00730c00 00730dd0
 T3	standin_alias	CTCInventoryAbilities	3	3	engine/CTCInventoryAbilities.h	005edea3 005ee146 005eedcf
@@ -798,7 +799,6 @@ T3	standin_alias	CGameEventPackageSet	2	2	engine/CGameEventPackageSet.h	009f1730
 T3	standin_alias	CInputProcessGameBase	2	2	engine/CInputProcessGameBase.h	00687c70 00687ce0
 T3	standin_alias	CMemoryAllocatorVariableSize	2	2	engine/CMemoryAllocatorVariableSize.h	00a646e0 00a64c10
 T3	standin_alias	CQuestManager	2	3	engine/CQuestManager.h	004af3c0 004afdd0
-T3	standin_alias	CRenderManagerCore	2	2	engine/CRenderManagerCore.h	00a0b0a0 00a0b140
 T3	standin_alias	CResource	2	2	engine/CResource.h	009fbf50 009fc450
 T3	standin_alias	CResourceBank	2	3	engine/CResourceBank.h	009fc380 009fc3d0
 T3	standin_alias	CSimpleMemoryPool	2	2	engine/CSimpleMemoryPool.h	00a5c790 00a5c850
@@ -881,7 +881,7 @@ T3	standin_alias	CHeroAbilityStatWeight	1	2	engine/CHeroAbilityStatWeight.h	0045
 T3	standin_alias	CHeroSpecialMovementDef	1	1	engine/CHeroSpecialMovementDef.h	004e1367
 T3	standin_alias	CInitRumble	1	1		006a92b0
 T3	standin_alias	CInputTypeMouseButtonEvent	1	1	engine/CInputTypeMouseButtonEvent.h	0066f060
-T3	standin_alias	CIsFreeHopscotchBoard	1	1		00941be0
+T3	standin_alias	CIsFreeHopscotchBoard	1	1	engine/CIsFreeHopscotchBoard.h	00941be0
 T3	standin_alias	CIsHitEventHasHitByThing	1	1		00810f90
 T3	standin_alias	CIsImposterHit	1	2		008e8a10
 T3	standin_alias	CItem	1	2	engine/CItem.h	005bc450
@@ -918,7 +918,7 @@ T3	standin_alias	CSmallVector	1	1	engine/CSmallVector.h	008709f0
 T3	standin_alias	CStreamingFontDataBank	1	1	engine/CStreamingFontDataBank.h	00a5f090
 T3	standin_alias	CSystemManager	1	1	engine/CSystemManager.h	009a52b0
 T3	standin_alias	CTCAISummon	1	1	engine/CTCAISummon.h	007fde60
-T3	standin_alias	CTCActivationTrigger	1	1		0077b070
+T3	standin_alias	CTCActivationTrigger	1	1	engine/CTCActivationTrigger.h	0077b070
 T3	standin_alias	CTCBoastUI	1	1	engine/CTCBoastUI.h	0056a880
 T3	standin_alias	CTCCameraCollision	1	1	engine/CTCCameraCollision.h	004d6209
 T3	standin_alias	CTCCombat	1	1	engine/CTCCombat.h	007332d0
@@ -1104,7 +1104,7 @@ T3	signature	CDrawTargetInfo	1	1		0064dab4
 T3	signature	CEngineComponent	1	1	engine/CEngineComponent.h	00b59730
 T3	signature	CEngineInternalPrimitiveAnimatedMesh	1	2	engine/CEngineInternalPrimitiveAnimatedMesh.h	00b83750
 T3	signature	CEngineInternalPrimitiveMeshBase	1	1	engine/CEngineInternalPrimitiveMeshBase.h	00bebbb0
-T3	signature	CEngineLandscapeMap	1	1		00bdcbb0
+T3	signature	CEngineLandscapeMap	1	1	engine/CEngineLandscapeMap.h	00bdcbb0
 T3	signature	CEngineLandscapeMemoryManager	1	1	engine/CEngineLandscapeMemoryManager.h	00bda470
 T3	signature	CEngineLocalDetailGenerator	1	1	engine/CEngineLocalDetailGenerator.h	00b59800
 T3	signature	CEngineLocalDetailObjectDef	1	1	engine/CEngineLocalDetailObjectDef.h	00477964
@@ -1311,7 +1311,7 @@ T3	other	CDisplayEngine	2	2	engine/CDisplayEngine.h	00434ad0 00434dc0
 T3	other	CDrawAutoPickups	2	2		00643eb1 0064d36d
 T3	other	CDrawMiniMap	2	2	engine/CDrawMiniMap.h	00643e2e 0064401c
 T3	other	CDrawMorality	2	2		006448a4 0064d2fd
-T3	other	CEngineLandscapeMap	2	2		00bdc040 00bdc060
+T3	other	CEngineLandscapeMap	2	2	engine/CEngineLandscapeMap.h	00bdc040 00bdc060
 T3	other	CEngineLandscapeMemoryManager	2	5	engine/CEngineLandscapeMemoryManager.h	00bd9ac0 00bd9af0
 T3	other	CEngineResourceManager	2	2	engine/CEngineResourceManager.h	00b3b0c0 00b3b6d0
 T3	other	CEngineScreenEffectOutlineGlow	2	2	engine/CEngineScreenEffectOutlineGlow.h	00b89140 00b89a20
@@ -1494,7 +1494,7 @@ T3	other	CIsSeatWithSpaceOwnedBy	1	1		00945e70
 T3	other	CIsVeryCloseMotionlessCreature	1	1	engine/CIsVeryCloseMotionlessCreature.h	00942230
 T3	other	CItem	1	1	engine/CItem.h	005bec40
 T3	other	CJoystick	1	1	engine/CJoystick.h	009e4470
-T3	other	CLandscapeLayerMesh	1	1		00bfddd0
+T3	other	CLandscapeLayerMesh	1	1	engine/CLandscapeLayerMesh.h	00bfddd0
 T3	other	CLevelScriptBase	1	1	engine/CLevelScriptBase.h	00f14250
 T3	other	CLightningBeam	1	2		0079fe90
 T3	other	CLocalDetailCacheMap	1	1	engine/CLocalDetailCacheMap.h	00bddd50
@@ -2848,7 +2848,6 @@ T3	standin	CRemovalTable_009d7a50	1	1		009d7a50
 T3	standin	CRemovalTable_00a21520	1	1		00a21520
 T3	standin	CRemovalTable_00a21a50	1	1		00a21a50
 T3	standin	CRenderHelper_006f9bb0	1	1		006f9bb0
-T3	standin	CRenderManagerCore_Methods	1	1		00a0ab50
 T3	standin	CRenderQueue_00c279a0	1	1		00c279a0
 T3	standin	CRenderSetting_00c445c0	1	1		00c445c0
 T3	standin	CRenderTargetOwner_00c336b0	1	1		00c336b0
@@ -4408,7 +4407,7 @@ T3	-	CEngineClothSimulationMeshBase	1	2	engine/CEngineClothSimulationMeshBase.h	
 T3	-	CEngineGraphicVector	1	2		004e5f70
 T3	-	CEngineInternalPrimitiveMeshBase_004e2763	1	2		004e2763
 T3	-	CEngineInternalPrimitiveMorphInfo	1	3	engine/CEngineInternalPrimitiveMorphInfo.h	00becba0
-T3	-	CEngineLandscapeMap	1	3		00bdc510
+T3	-	CEngineLandscapeMap	1	3	engine/CEngineLandscapeMap.h	00bdc510
 T3	-	CEnginePrimitiveHandleList	1	2		00bbdcb0
 T3	-	CEnginePrimitiveHandleVector	1	3		005ed940
 T3	-	CEnginePrimitiveManagerParticleSpriteTrailGroup	1	2	engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h	00bbeaf0
@@ -4416,7 +4415,7 @@ T3	-	CEnginePrimitiveManagerRepeatedStaticMeshesMethods	1	2		00b9ab30
 T3	-	CEnginePrimitiveManagerRepeatedStaticMeshes_Methods	1	2		00b991d0
 T3	-	CEnginePrimitiveManagerRepeatedZSprites_Methods	1	2		00baa780
 T3	-	CEnginePrimitiveOcclusionManager	1	2	engine/CEnginePrimitiveOcclusionManager.h	00c34370
-T3	-	CEnginePrimitiveParticleGroup	1	2		00af08d0
+T3	-	CEnginePrimitiveParticleGroup	1	2	engine/CEnginePrimitiveParticleGroup.h	00af08d0
 T3	-	CEnginePrimitiveRenderer2D_00c10e50	1	2		00c10e50
 T3	-	CEnginePrimitiveSimulationInfo	1	2	engine/CEnginePrimitiveSimulationInfo.h	00b82330
 T3	-	CEnginePrimitiveTypeInfoOwned_00ca4f40	1	2		00ca4f40
@@ -6496,7 +6495,7 @@ T3	emit ?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornet
 T3	emit ?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		00903137
 T3	emit ?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		0095ab30
 T3	emit ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	CAIStateGroup_IceTrollPoundGroundAttack	1	1	engine/CAIStateGroup_IceTrollPoundGroundAttack.h	009624d0
-T3	emit ?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	CAIStateGroup_KidPlayHopscotch	1	1		00941550
+T3	emit ?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	CAIStateGroup_KidPlayHopscotch	1	1	engine/CAIStateGroup_KidPlayHopscotch.h	00941550
 T3	emit ?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00940bd0
 T3	emit ?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00941210
 T3	emit ?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ	CAIStateGroup_MinionBehaviourGreetCreature	1	1		009574d0
@@ -6504,9 +6503,9 @@ T3	emit ?CleanupLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	CAIStateGroup_Mini
 T3	emit ?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ	CAIStateGroup_MinionFaceHero	1	1	engine/CAIStateGroup_MinionFaceHero.h	009357f0
 T3	emit ?InitStateGroup@CAIStateGroup_MinionGuardReactToBribe@@UAEXABVCWorld@@AAVCThingA	CAIStateGroup_MinionGuardReactToBribe_Methods	1	1		00933300
 T3	emit ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@UAE_NXZ	CAIStateGroup_MinionGuardReactToCriminal	1	1	engine/CAIStateGroup_MinionGuardReactToCriminal.h	00932990
-T3	emit ?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@A	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	1	1		00902233
-T3	emit ?IsRunnable@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAE_NXZ	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	1	1		00939ed0
-T3	emit ?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	1	1		0093a080
+T3	emit ?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@A	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	1	1	engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h	00902233
+T3	emit ?IsRunnable@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAE_NXZ	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	1	1	engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h	00939ed0
+T3	emit ?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	1	1	engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h	0093a080
 T3	emit ?Update@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ	CAIStateGroup_MinionHawkingFromStall	1	1		0094bb20
 T3	emit ?Update@CAIStateGroup_MinionReactToBurglary@@UAEXXZ	CAIStateGroup_MinionReactToBurglary	1	1		00958000
 T3	emit ?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	CAIStateGroup_MinionReactToCriminal	1	1	engine/CAIStateGroup_MinionReactToCriminal.h	00931010
@@ -6664,9 +6663,9 @@ T3	emit ?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ	CCreatureAction_
 T3	emit ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	CCreatureAction_TrollThrowProjectile	1	1	engine/CCreatureAction_TrollThrowProjectile.h	008c67a0
 T3	emit ?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	0074df80
 T3	emit ?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatur	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	1	1	engine/CCreatureAction_UnsheatheItemFromInventoryWithHasteAction.h	006a0ef0
-T3	emit ?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ	CCreatureAction_WhisperSommersaultBackward	1	1		008c0620
-T3	emit ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultBackward@@UBE_NXZ	CCreatureAction_WhisperSommersaultBackward	1	1		0096bff0
-T3	emit ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultForward@@UBE_NXZ	CCreatureAction_WhisperSommersaultForward	1	1		0096bf70
+T3	emit ?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ	CCreatureAction_WhisperSommersaultBackward	1	1	engine/CCreatureAction_WhisperSommersaultBackward.h	008c0620
+T3	emit ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultBackward@@UBE_NXZ	CCreatureAction_WhisperSommersaultBackward	1	1	engine/CCreatureAction_WhisperSommersaultBackward.h	0096bff0
+T3	emit ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultForward@@UBE_NXZ	CCreatureAction_WhisperSommersaultForward	1	1	engine/CCreatureAction_WhisperSommersaultForward.h	0096bf70
 T3	emit ??_ECCreatureStatsDef@@UAEPAXI@Z	CCreatureStatsDef	1	1	engine/CCreatureStatsDef.h	0044f90f
 T3	emit ?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ	CDataInputStreamReader	1	1		00994d20
 T3	emit ?GetPosition@CDataInputStream@@UBEKXZ	CDataInputStream_Methods	1	1		00405fa0
@@ -6723,7 +6722,7 @@ T3	emit ??_ECEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z	CEngineInternalPrimiti
 T3	emit ??_ECEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z	CEngineInternalPrimitiveStaticMeshFromFile	1	1	engine/CEngineInternalPrimitiveStaticMeshFromFile.h	00ba8210
 T3	emit ?Update@CEngineInternalPrimitiveStaticMeshFromFile@@UAEXABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveStaticMeshFromFile_Methods	1	1		00b9d0f0
 T3	emit ?Update@CEngineInternalPrimitiveText@@UAEXABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveText	1	1	engine/CEngineInternalPrimitiveText.h	00bc6810
-T3	emit ?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z	CEngineLandscapeMap	1	1		00bdc130
+T3	emit ?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z	CEngineLandscapeMap	1	1	engine/CEngineLandscapeMap.h	00bdc130
 T3	emit ?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z	CEngineLandscapePatch	1	1		00bf3840
 T3	emit ?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b6ca10
 T3	emit ??_ECEngineLandscapeRenderer@@UAEPAXI@Z	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b6cab0
@@ -6989,10 +6988,10 @@ T3	emit ?MoveToNavLineOfSightProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@
 T3	RTTI names ??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z	CNavigatorManagerExternalInterface	1	1		004a9260
 T3	emit ??_ECNetworkClient@@UAEPAXI@Z	CNetworkClient	1	1	engine/CNetworkClient.h	00419365
 T3	emit ??_GCNetworkServer@@UAEPAXI@Z	CNetworkServer	1	1		00415e67
-T3	emit ?IsMovementBlockedAt@CObstacleNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA	CObstacleNavigatorExternalInterface	1	1		004df3c6
-T3	emit ?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@	CObstacleNavigatorExternalInterface	1	1		004df3cb
-T3	emit ?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	CObstacleNavigatorExternalInterface	1	1		004df3e6
-T3	emit ?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@UBEM_N@Z	CObstacleNavigatorExternalInterface	1	1		004df3eb
+T3	emit ?IsMovementBlockedAt@CObstacleNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA	CObstacleNavigatorExternalInterface	1	1	engine/CObstacleNavigatorExternalInterface.h	004df3c6
+T3	emit ?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@	CObstacleNavigatorExternalInterface	1	1	engine/CObstacleNavigatorExternalInterface.h	004df3cb
+T3	emit ?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	CObstacleNavigatorExternalInterface	1	1	engine/CObstacleNavigatorExternalInterface.h	004df3e6
+T3	emit ?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@UBEM_N@Z	CObstacleNavigatorExternalInterface	1	1	engine/CObstacleNavigatorExternalInterface.h	004df3eb
 T3	emit ??_GCOpinionSourceDef@@UAEPAXI@Z	COpinionSourceDef	1	1		0045702e
 T3	emit ?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z	CParticleAttacherDef	1	1	engine/CParticleAttacherDef.h	004e299b
 T3	emit ?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	CParticleAttacherDef	1	1	engine/CParticleAttacherDef.h	004e9caa
