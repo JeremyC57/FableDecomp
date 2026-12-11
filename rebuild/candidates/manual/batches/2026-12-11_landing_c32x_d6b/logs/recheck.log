@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a57140   MATCH            PASS   GetPointOnInfiniteLine
+
+WINS: 1
+  00a57140 MATCH C2DLineF::?GetPointOnInfiniteLine@C2DLineF@@QBE?AVC2DVector@@ABV2@@Z

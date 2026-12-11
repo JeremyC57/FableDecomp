@@ -1271,7 +1271,6 @@ T3	other	CEdgeStipVertexArray	4	4	engine/CEdgeStipVertexArray.h	00bfbe40 00bfbf4
 T3	other	CInputEvent	4	7	engine/CInputEvent.h	00a03b60 00a03b90 00a03ba0 00a03bb0
 T3	other	CParticleEmitterDatabase	4	6	engine/CParticleEmitterDatabase.h	00ae85b0 00ae8980 00ae89e0 00ae8bf0
 T3	other	CScriptGameResourceObjectScriptedThingBase	4	4	engine/CScriptGameResourceObjectScriptedThingBase.h	007e7400 007e7430 007e7440 007e7460
-T3	other	CTCGraphicAppearance	4	6		004bbfc0 004bc180 004bfae0 004bffc0
 T3	other	IS_THING_ALIVE	4	9		0048c740 004a88f0 004ab8f0 00655d04
 T3	other	CAIStateGroupBase	3	17	engine/CAIStateGroupBase.h	008fcf90 008fd0a0 008fd1b0
 T3	other	CCombatRing	3	4		006e8790 006e8b60 006ebee0
@@ -1286,6 +1285,7 @@ T3	other	CParticleMorphs	3	3		004e793c 004e794c 0081ad50
 T3	other	CSplinePosParamData	3	3		00b21450 00b214c0 00b21c90
 T3	other	CSplineRandomOffsetData	3	3		00b20fd0 00b21090 00b21160
 T3	other	CTCCreatureGenerator	3	3	engine/CTCCreatureGenerator.h	00749d60 00749dc0 00749e20
+T3	other	CTCGraphicAppearance	3	3		004bbfc0 004bc180 004bfae0
 T3	other	CTCInventoryClothing	3	3	engine/CTCInventoryClothing.h	005b34bb 005b34c1 005b34c7
 T3	other	CTCInventoryStats	3	3	engine/CTCInventoryStats.h	005cc862 005cc9ad 005ccbbd
 T3	other	CTCInventoryWeapons	3	3	engine/CTCInventoryWeapons.h	004d2eba 005c2de1 005c2de7
@@ -6786,7 +6786,6 @@ T3	emit ??_GCEnvironmentDef@@UAEPAXI@Z	CEnvironmentDef	1	1	engine/CEnvironmentDe
 T3	emit ??_ECExplosiveTrailDef@@UAEPAXI@Z	CExplosiveTrailDef	1	1	engine/CExplosiveTrailDef.h	0045011b
 T3	emit ?Transfer@CExplosiveTrailDef@@UAEXAAVCPersistContext@@@Z	CExplosiveTrailDefPersist	1	1		00453178
 T3	emit ??_ECFactionDef@@UAEPAXI@Z	CFactionDef	1	1	engine/CFactionDef.h	00456515
-T3	emit ??_GCFileInstaller@@UAEPAXI@Z	CFileInstaller	1	1	engine/CFileInstaller.h	009c7900
 T3	emit ?IsDiskFile@CFontDataBank@@MAE_NKK@Z	CFontDataBank_Methods	1	1		00a63ac0
 T3	emit ??_GCFrameRateSmoother@@UAEPAXI@Z	CFrameRateSmoother	1	1	engine/CFrameRateSmoother.h	0041977d
 T3	emit ?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z	CFrontendGameComponent_00495610	1	1		00b232d0

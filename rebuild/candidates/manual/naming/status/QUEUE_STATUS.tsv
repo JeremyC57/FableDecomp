@@ -3464,7 +3464,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3953	c711	008f8c70	?Close@LSocket@LHNetworkLib@@QAE_NXZ	partial	?Close@LSocket@@QAE_NXZ
 3954	c711	0099eb40	?MakeOwnCopyOfDataOrEmptyString@CCharString@@IAEXXZ	closed	
 3955	c711	009a06b0	?Insert@?$CBasicString@D@@QAEXKPAD@Z	closed	
-3956	c711	004bfae0	?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	partial	?RemoveTintColour@CTCGraphicAppearance@@QAEXPAX@Z
+3956	c711	004bfae0	?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	closed	
 3957	c711	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	partial	?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ || ?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ || ?IsActiveThreadTerminating@CQ_HobbeCaveScript@NScript@@QAE_NXZ || ?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ || ?IsActiveThreadTerminating@CV_BordelloScript@NScript@@QAE_NXZ
 3958	c711	0090b8e0	?remove@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEXABQAVLSocket@LHNetworkLib@@@Z	partial	?remove@?$list@PAVLSocket@@@@QAEXABQAVLSocket@@@Z || ?remove@?$list@PAVLSocket@@V?$allocator@PAVLSocket@@@std@@@std@@QAEXABQAVLSocket@@@Z
 3959	c711	0090aa10	?CloseSocket@LSocketServer@LHNetworkLib@@QAEXPAVLSocket@2@@Z	partial	?CloseSocket@LSocketServer@@QAEXPAVLSocket@@@Z
@@ -4815,7 +4815,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6511	land0611n	00cbe716	?FadeOutAndKillEntity@@YIXABVCScriptThing@@_NM1@Z	open	?FadeOutAndKillEntity@@YIXABVCScriptThing@@M_N1@Z
 6512	land0611n	00e7e020	??0CAndPredicate@@QAE@ABVCIsThingAlive@NScript@@ABUCIsFlagFalse@@@Z	open	??0?$CPredicate_And@VCIsThingAlive@NScript@@VCIsVariableFalse@2@@NScript@@QAE@ABVCIsThingAlive@1@ABVCIsVariableFalse@1@@Z
 6519	land0611p	00e337c0	?ResetRandomSpeechTime@CQ_AmbushTradersScript@@QAEXXZ	open	?ResetRandomSpeechTime@CV_ArcheryCompetitionScript@NScript@@QAEXXZ
-6527	land0611v	004bffc0	?ClearMeshEffect_004bffc0@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	open	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z || ?ClearMeshEffect@CTCGraphicAppearance@@QAEXPAX@Z || _Forward
+6527	land0611v	004bffc0	?ClearMeshEffect_004bffc0@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	open	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
 6528	land0611v	005e9a60	?KillThing@CTCTavernGameSpotTheAddition@@QAEXPAVCThing@@@Z	partial	?KillThing@CTCTavernGame@@QAEXPAVCThing@@@Z || ?KillThing@CTCTavernGameCardBase@@QAEXPAVCThing@@@Z
 6529	land0611w	00ef7ab0	??1CIsThingAlive@N_00ef7ab0@@QAE@XZ	open	??1CIsThingConscious@NScript@@UAE@XZ || ??1CIsThingStored@NScript@@UAE@XZ
 6530	land0611x	00b5a3f0	?CEngineScreenEffectColourFilter_DoRender@@YIXPAVCEngineScreenEffectColourFilter@@@Z	open	?ApplyColourFilter@CEngineScreenEffectColourFilter@@AAEXXZ
@@ -4841,7 +4841,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6555	land0711e	00645605	?ClearDisplay@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	open	?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
 6556	land0711e	00645821	?ClearDisplay@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ	open	?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ
 6558	land0711e	0129ba3c	?g_NormaliseEpsilon@@3MB	open	?DELTA_NOTIONAL_ZERO@@3MB
-6559	land0711e	004bffc0	?ClearMeshEffect_004bffc0@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	open	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z || ?ClearMeshEffect@CTCGraphicAppearance@@QAEXPAX@Z || _Forward
+6559	land0711e	004bffc0	?ClearMeshEffect_004bffc0@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	open	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
 6560	land0711e	0143e90c	?pGlobalScriptDef@@3PAVCScriptDef@@A	open	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A
 6561	land0711f	00dd9a50	?ResetCells@CV_ChapelOfEvilScript@@QAEXXZ	open	?ResetCells@CQ_PrisonEscapeRescueMotherScript@NScript@@QAEXXZ
 6566	land0711f	0065f8ca	??$IS_THING_ALIVE@UCIntelligentPointerBuilding@@@@YI_NABUCIntelligentPointerBuilding@@@Z;	open	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingBuilding@@@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@@Z

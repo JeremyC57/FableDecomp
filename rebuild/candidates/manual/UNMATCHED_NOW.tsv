@@ -170,7 +170,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00a43e30	CVertexBufferWin32_SizeofElements	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	240			
 00a57030	C2DLineF::Intersects2D	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	272			callee-saved / scratch register choice: a use-weight tie (esi > edi > ebx > ebp preference); moves one use between expre
 00a57140	C2DLineF::GetPointOnInfiniteLine	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	96			
-00a571a0	C2DLineF::GetPointOnLine	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: From 00A57210 the optional output tests and temporary x87 values differ. The public const leaf and optional output pointee types agree with both donors.	original	656			x87 operand/evaluation order: VC7.1 canonicalises commutative operands and reassociates sums by operand memory class; kn
 00a5a9d0	std::transform<const C3DVector*, std::back_insert_iterator<std::vector<C2DVector> >, (anonymous namespace)::CTransformWorldCoordsToPlaneCoords>	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	208			
 00a60410	GFRemoveComments	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	256			
 00a64ef0	CMemoryAllocatorVariableSize::RemoveFromTree	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	368			callee-saved / scratch register choice: a use-weight tie (esi > edi > ebx > ebp preference); moves one use between expre

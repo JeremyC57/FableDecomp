@@ -125,7 +125,7 @@ address	name	set	length	note
 00a43ed0	FUN_00a43ed0	UNMATCHED	5	landed 2026-12-11 batches/2026-12-11_landing_c32v_r1 (was: Codex pass 32, owner 2026-12-10)
 00a43ee0	FUN_00a43ee0	UNMATCHED	49	Codex pass 32 (owner 2026-12-10)
 00a44420	GFIsPointInTriangle	UNMATCHED	432	landed 2026-12-11 batches/2026-12-11_landing_c32v_r2 (was: Codex pass 32, owner 2026-12-10)
-00a571a0	C2DLineF::GetPointOnLine	UNMATCHED	656	Codex pass 32 (owner 2026-12-10)
+00a571a0	C2DLineF::GetPointOnLine	UNMATCHED	656	landed 2026-12-11 batches/2026-12-11_landing_c32x_d6bn (was: Codex pass 32, owner 2026-12-10)
 00a64ef0	CMemoryAllocatorVariableSize::RemoveFromTree	UNMATCHED	368	Codex pass 32 (owner 2026-12-10)
 00a68690	CVolumeTexture::InitialiseSlicesFromTextureList	UNMATCHED	640	landed 2026-12-11 batches/2026-12-11_landing_c32w_c2 (was: Codex pass 32, owner 2026-12-10)
 00a68de0	CVolumeTexture::LoadFromDataStream	UNMATCHED	1904	landed 2026-12-11 batches/2026-12-11_landing_c32w_c2 (was: Codex pass 32, owner 2026-12-10)

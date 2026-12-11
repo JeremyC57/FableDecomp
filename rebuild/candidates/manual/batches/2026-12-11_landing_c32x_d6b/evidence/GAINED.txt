@@ -1,0 +1,6 @@
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GFFastSqrt@@YIMM@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	27	-	n	n	??_0C2DVector@@QAEABV0@M@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetMagnitude@C2DVector@@QBEMXZ
+# gained holds: 0

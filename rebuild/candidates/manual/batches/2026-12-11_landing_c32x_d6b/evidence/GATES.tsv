@@ -1,0 +1,2 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00a57140	MATCH	PASS	-	?GetPointOnInfiniteLine@C2DLineF@@QBE?AVC2DVector@@ABV2@@Z	egor,fablewin	-	genuine	genuine	-	-	0	0	-	-	?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z	GetPointOnInfiniteLine

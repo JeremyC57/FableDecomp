@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00a571a0	RELOCATION_MATCH	-	?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

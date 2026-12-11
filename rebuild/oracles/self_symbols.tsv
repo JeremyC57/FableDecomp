@@ -30019,3 +30019,5 @@ address	symbol	status	leaf_given
 009c5890	??0CFileInstaller@@QAE@XZ	RELOCATION_MATCH	??0CFileInstaller@@QAE@XZ
 009c5b60	??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z
 0079eaa0	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ	RELOCATION_MATCH	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ
+00a57140	?GetPointOnInfiniteLine@C2DLineF@@QBE?AVC2DVector@@ABV2@@Z	MATCH	?GetPointOnInfiniteLine@C2DLineF@@QBE?AVC2DVector@@ABV2@@Z
+00a571a0	?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z	RELOCATION_MATCH	?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z

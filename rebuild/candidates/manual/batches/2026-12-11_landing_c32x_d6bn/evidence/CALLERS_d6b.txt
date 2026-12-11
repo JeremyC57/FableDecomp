@@ -1,0 +1,16 @@
+# CALLERS_d6b: retail callers of 0x00A571A0 (6 calls: 0x00A57430 GetDist x4, 0x00A57730 GetDist, 0x00A57770 GetSquaredDist) and of 0x00A57140 (0x00A571A0 itself, 0x00A87960 CSBIAgents::Process x3, 0x00A880C0 CSBCCorridor::Process); landed HEAD sources compiled with fx/cc.sh vc71rtm, llvm-nm for both members. engine/C2DLineF.h declares both out of line (no inline body).
+== C2DLineF_GetDist_00a57430.obj
+         U ?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z
+== C2DLineF_GetDist_00a57730.obj
+         U ?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z
+== C2DLineF_GetSquaredDist_00a57770.obj
+         U ?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z
+== CSBCCorridor_Process_00a880c0.obj
+         U ?GetPointOnInfiniteLine@C2DLineF@@QBE?AVC2DVector@@ABV2@@Z
+== CSBIAgents_Process_00a87960.obj
+         U ?GetPointOnInfiniteLine@C2DLineF@@QBE?AVC2DVector@@ABV2@@Z
+# the owner (run d6b) and thin row (run d6bn) copies
+00a57140.obj sel 1 size 90 c0a7b023a3df
+00a571a0.obj sel 1 size 90 c0a7b023a3df
+00a57140.obj sel 1 size 654 c3a6e416af7e
+00a571a0.obj sel 1 size 654 c3a6e416af7e

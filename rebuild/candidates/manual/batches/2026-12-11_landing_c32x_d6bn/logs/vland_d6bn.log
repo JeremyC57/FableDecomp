@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a571a0   RELOCATION_MATCH PASS   GetPointOnLine
+
+WINS: 1
+  00a571a0 RELOCATION_MATCH C2DLineF::?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  C2DLineF_GetPointOnLine_00a571a0

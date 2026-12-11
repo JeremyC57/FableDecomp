@@ -1,0 +1,3 @@
+DUP ?GetPointOnInfiniteLine@C2DLineF@@QBE?AVC2DVector@@ABV2@@Z [('00a571a0.obj', 1, 90), ('00a57140.obj', 1, 90)]
+DUP ?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z [('00a571a0.obj', 1, 654), ('00a57140.obj', 1, 654)]
+definers 2 duplicates 2

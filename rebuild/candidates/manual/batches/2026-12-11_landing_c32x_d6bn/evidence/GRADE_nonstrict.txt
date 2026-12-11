@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+00a571a0   RELOCATION_MATCH PASS   GetPointOnLine
+WINS: 1
+  00a571a0 RELOCATION_MATCH C2DLineF::?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z
+EXIT 0

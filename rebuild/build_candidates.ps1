@@ -413428,6 +413428,13 @@ $catalog = @(
         TestSource = '00/53/NUISystemCScrollingViewport_ProcessEvent_0053e9a0_test.cpp'
         PassPattern = '0053e9a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a571a0'
+        Module = 'C2DLineF'
+        Source = '00/a5/C2DLineF_GetPointOnLine_00a571a0.cpp'
+        TestSource = '00/a5/C2DLineF_GetPointOnLine_00a571a0_test.cpp'
+        PassPattern = '00a571a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
