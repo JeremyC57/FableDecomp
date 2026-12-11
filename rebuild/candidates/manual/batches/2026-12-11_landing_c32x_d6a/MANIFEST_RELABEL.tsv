@@ -1,0 +1,2 @@
+address	module	name	manifest_name_now	manifest_module_now
+0090ebe0	CMessageEventManager	FindMostRecentMessage<CFilter_Bind3<CMessageEventFilter_IsOfType, CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange>, CMessageEventFilter_ThingSearchFilter<CThingFilter_IsValidGossipee> >>	FindMessage	_global

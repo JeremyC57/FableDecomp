@@ -1,0 +1,2 @@
+address	module	name	length
+0090ebe0	CMessageEventManager	FindMostRecentMessage<CFilter_Bind3<CMessageEventFilter_IsOfType, CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange>, CMessageEventFilter_ThingSearchFilter<CThingFilter_IsValidGossipee> >>	208

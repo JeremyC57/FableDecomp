@@ -1,0 +1,5 @@
+symbol	target	witness
+??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z	006af1c0	0090ebe0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	0090ebe0
+??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z	006a76b0	0090ebe0
+??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z	0090c900	0090ebe0

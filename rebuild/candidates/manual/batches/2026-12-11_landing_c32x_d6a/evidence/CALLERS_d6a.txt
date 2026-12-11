@@ -1,0 +1,5 @@
+# CALLERS_d6a: retail callers of 0x0090EBE0 (tools/xrefs.py: 1 call @0x0090E6BF in 0x0090E5D0 CAIStateGroupBanditGossip::Update); its landed HEAD source compiled with fx/cc.sh vc71rtm (/O2 /Oy + its // Flags:), llvm-nm for the leaf, and the copies' selection / size / sha1 (relocation fields zeroed)
+00000000 T ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@@@@Z
+0090ebe0.obj sel 2 size 208 dbc5bb4a847f
+CAIStateGroupBanditGossip_Update_0090e5d0.obj sel 2 size 208 dbc5bb4a847f
+definers 2 duplicates 0

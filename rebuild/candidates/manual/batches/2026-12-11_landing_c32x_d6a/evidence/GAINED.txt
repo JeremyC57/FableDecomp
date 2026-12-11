@@ -1,0 +1,16 @@
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTypeFlags@CThing@@QBEKXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetTypeFlags@CThingAICreature@@SIKXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QBEABVCMessageEvent@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAEAAU01@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$GFDebugPDynamicCast@PAVCThing@@PAVCThingAICreature@@@@YIPAVCThingAICreature@@PAVCThing@@PAV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	69	-	n	n	??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@QBE_NABVCMessageEvent@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	69	-	n	n	??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@QBE_NABVCMessageEvent@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	112	-	n	n	??$?RVCMessageEvent@@@?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@@@QBE_NABVCMessageEvent@@@Z
+# gained holds: 0

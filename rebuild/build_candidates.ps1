@@ -413435,6 +413435,13 @@ $catalog = @(
         TestSource = '00/a5/C2DLineF_GetPointOnLine_00a571a0_test.cpp'
         PassPattern = '00a571a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0090ebe0'
+        Module = 'CMessageEventManager'
+        Source = '00/90/CMessageEventManager_FindMostRecentMessageCFilterBind3CMessageEventFi_0090ebe0.cpp'
+        TestSource = '00/90/CMessageEventManager_FindMostRecentMessageCFilterBind3CMessageEventFi_0090ebe0_test.cpp'
+        PassPattern = '0090ebe0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
