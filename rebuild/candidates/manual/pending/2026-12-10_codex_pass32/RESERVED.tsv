@@ -211,7 +211,7 @@ address	name	set	length	note
 00e200b0	NScript::CQR_EscortTraderScript::?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	T1B	339	Codex pass 32 (owner 2026-12-10)
 00e8d2d0	NScript::CV_GhostGrannyNecklaceScript::?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ	T1B	3275	Codex pass 32 (owner 2026-12-10)
 00eea240	NScript::CExpression_FollowScript::?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ	T1B	384	Codex pass 32 (owner 2026-12-10)
-0099a410	CInitBaseClass::~CInitBaseClass	BAKED	29	Codex pass 32 (owner 2026-12-10)
+0099a410	CInitBaseClass::~CInitBaseClass	BAKED	29	landed 2026-12-11 batches/2026-12-11_landing_c32w_h12_cbaseclass (was: Codex pass 32, owner 2026-12-10)
 00c16580	CVtable_012b2ab0::CVtable_012b2ab0	BAKED	29	Codex pass 32 (owner 2026-12-10)
 00c22a00	CBankArray::~CBankArray	BAKED	32	Codex pass 32 (owner 2026-12-10)
 00cd3f40	CEngineSubPrimitiveBase::operator_new	BAKED	12	Codex pass 32 (owner 2026-12-10)

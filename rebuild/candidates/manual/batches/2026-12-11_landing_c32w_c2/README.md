@@ -26,9 +26,10 @@ the run-wide evidence files still show its lines.
   of `struct`. The row graded and its test passed after the change.
 
 ## Table
-Three adds: `?AddDependentThing@CCreatureActionBase@@QAEXAAVCThing@@@Z` 0x00871CC0, `?UpdateCoins@CTCTavernGameCoinBase@@QAEXM@Z` 0x008EF520,
-`?AtRest@CTCTavernGameCoinBase@@QAE_NM@Z` 0x008EF1B0. The fourth, `?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ` 0x008EF2F0, was already
-bound (a duplicate add; nothing changed).
+Four bindings, written by vland --land from the compiled objects: `?AddDependentThing@CCreatureActionBase@@QAEXAAVCThing@@@Z` 0x00871CC0,
+`?UpdateCoins@CTCTavernGameCoinBase@@QAEXM@Z` 0x008EF520, `?AtRest@CTCTavernGameCoinBase@@QAE_NM@Z` 0x008EF1B0 and
+`?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ` 0x008EF2F0 (witness 0x00871A80 / 0x007D2FF0). The wrapper's apply_table pass over the same
+four TABLE_CHANGES lines then read them as duplicates and wrote nothing (its log shows the last MISS line only).
 
 ## Names, flags and the function list
 - MANIFEST_RELABEL applied (0x00871A80's module to NCreatureAction::CActionEventTriggerParticle).

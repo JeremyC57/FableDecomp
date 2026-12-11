@@ -24,13 +24,15 @@ PassPattern was set between pre and land; h12 carries one NF532-4 identity waive
 stand-in witness line (CBasicStringChar::Append) that the port made unreproducible.
 
 ## Bucket A after C32W (104 rows; `../verify/ROWS_C32.tsv`)
-46 landed (C32V 26, C32W 17 new + rows the catalog already held), 58 open. The open rows' deciding gates are in AGENT_HELD.tsv:
-tracker units 24, pk_all NEQ 9 (incl. 0x007FF2F0), vtgate2 5 (CScriptThing slot owners), test 4, strong extra 4, naming 4, Codex holds 3,
+44 landed (C32V 26, C32W 17 new rows + 0x0099A410's Codex row replacing the baked one; counted from the pass 32 RESERVED.tsv notes), 60 open.
+Buckets B / C / D: 0 landed. The open rows' deciding gates are in AGENT_HELD.tsv: tracker units 24, pk_all NEQ 9 (incl. 0x007FF2F0), vtgate2 5 (CScriptThing slot owners), test 4, strong extra 4, naming 4, Codex holds 3,
 bounds 2, asm 1 (0x00ADE080) + 0x00BF4570, 0x00D67890 (vtgate2 no-RTTI), 0x008F12D0 (LNK2005 + reloc), 0x00A868C0 (caller unit).
 
 ## Rulings (coordinator, 2026-12-11)
 - **R-TUMATE: keep** the CCharString / CTexture owners as header-inline ports (bytes and gates pass); each port's README carries the
   caveat that FableWin names lib_char_string.obj / lib_texture.obj (the retail owners may be non-inline TU-mates). Revisit if a TU model lands.
+  The same caveat holds for CBaseClass (h12): the ported 0x0099A2E0 object's pick-any `??_GCBaseClass` took the 30-byte form of 0x004371F0,
+  where HEAD's had the 31-byte form of its retail TU-mate 0x0099A470, evidence that retail's BaseClass TU saw `~CBaseClass` out of line.
 - **R-VT-SLOTDEBT: no debt.** The next agent builds a CScriptThing slot-owner respell unit (PDB names for the 15 stand-in slot selves of
   vftable 0x01238C8C), then the five CScriptThing rows (0x00E200B0, 0x00EEA240, 0x00E2EC30, 0x00CFBDF0, 0x00D27D20) re-run vtgate2.
 - **R-VT-NORTTI: check by relocation pair** with `vtnortti.py` (R56-1 precedent) for 0x00D67890's CEntityScriptBinding / CSpawnedFunc vftables.

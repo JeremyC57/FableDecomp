@@ -53,10 +53,10 @@ New Codex rows, R56-2 route: c32w_c1 (10; three offset-relocation adds dropped, 
 (0x00766DD0, the test switch taken out of the row and a test that links the row object). Every record: tracker exactly the expected moves,
 multi-target lines 20 -> 20.
 
-Bucket A: 46 landed, 58 open (`c32w/AGENT_HELD.tsv`). Rulings: R-TUMATE keep, R-VT-SLOTDEBT slot-owner unit, R-VT-NORTTI vtnortti.py,
+Bucket A: 44 landed, 60 open (`c32w/AGENT_HELD.tsv`); buckets B / C / D 0 landed. Rulings: R-TUMATE keep, R-VT-SLOTDEBT slot-owner unit, R-VT-NORTTI vtnortti.py,
 R-PK-GSELF-2 0x007FF2F0 through as debt (`c32w/README.md`).
 
 ## Next
-One agent at a time: C32X on the 58 open bucket A rows (CScriptThing slot-owner unit, tracker units, pk_all, 0x00D67890 by vtnortti,
+One agent at a time: C32X on the 60 open bucket A rows (CScriptThing slot-owner unit, tracker units, pk_all, 0x00D67890 by vtnortti,
 0x008F12D0's opt-in + 0x008F0B20 port, the 0x00A868C0 caller unit, tests, bounds, naming), then buckets B, C and D, then the rows that do
 not byte-match.
