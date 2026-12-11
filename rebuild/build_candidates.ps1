@@ -413414,6 +413414,13 @@ $catalog = @(
         TestSource = '00/8f/CTCTavernGameCardBase_UpdateHighlightedCard_008f18c0_test.cpp'
         PassPattern = '008f18c0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0054e6f0'
+        Module = 'NUISystem::CViewport'
+        Source = '00/54/NUISystemCViewport_Draw_0054e6f0.cpp'
+        TestSource = '00/54/NUISystemCViewport_Draw_0054e6f0_test.cpp'
+        PassPattern = '0054e6f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

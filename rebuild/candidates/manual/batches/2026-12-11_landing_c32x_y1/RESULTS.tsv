@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004fab10	ACCEPT	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS

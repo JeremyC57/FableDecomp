@@ -9776,7 +9776,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0054e5a0	GetSize	CMovie	__thiscall	C2DVector	1	CMovie *	1	yes	accepted									
 0054e5d0	GetDataFromDef	NUISystem::CViewport	__thiscall	void	1	CParticleEffect *	1	yes	accepted									
 0054e640	Initialise	NUISystem::CViewport	__thiscall	void	1	CSprite *	1	yes	accepted									
-0054e6f0	NUISystem::CScrollingViewport::vfunc_2	NUISystem::CScrollingViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0054e6f0	Draw	NUISystem::CViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0054e980	FakeChildDying	NUISystem::CViewport	__thiscall	void	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
 0054ea00	CViewport	NUISystem::CViewport	__thiscall	undefined	2	CViewport *,long	0	yes	accepted									
 0054ea60	CViewport	NUISystem::CViewport	unknown	undefined	0		0			discovered	gapscan							

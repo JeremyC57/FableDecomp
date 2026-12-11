@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+0054e6f0   RELOCATION_MATCH PASS   Draw
+WINS: 1
+  0054e6f0 RELOCATION_MATCH NUISystem::CViewport::?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+EXIT 0

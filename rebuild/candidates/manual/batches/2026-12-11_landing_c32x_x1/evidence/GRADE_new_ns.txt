@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0041a7e0   MATCH            PASS   C2DBoxF
+
+WINS: 1
+  0041a7e0 MATCH C2DBoxF::??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z
+EXIT 0

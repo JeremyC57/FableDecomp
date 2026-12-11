@@ -1,57 +1,42 @@
-
+// Behaviour test for 0x004FAB10 C2DBoxI::ContainsPoint(const C2DCoordI&) const (C32X, run y1). It replaces the landed test, which called a
+// local model through inline assembly. This test declares the member out of line (FABLE_RETAIL_UPDATE_NEAREST_INTERESTING) and links the
+// row object, which emits the shared in-class body as its pick-any COMDAT. Every point of a grid around a set of boxes (including empty and
+// inverted boxes and the extreme long values) is checked against the rule: lower bounds included, upper bounds excluded, on both axes.
+#define FABLE_RETAIL_UPDATE_NEAREST_INTERESTING
+#include "engine/C2DBoxI.h"
 #include <stdio.h>
+#include <limits.h>
 
-struct C2DPointI { int x; int y; };
-class C2DBoxI { public:
-    int minX; int minY; int maxX; int maxY;
-    int ContainsPoint(const C2DPointI* coordI) const;
-};
-
-int C2DBoxI::ContainsPoint(const C2DPointI* coordI) const
+static bool expected(const C2DBoxI& box, long x, long y)
 {
-    int x = coordI->x;
-    if (x >= minX && x < maxX)
-    {
-        int y = coordI->y;
-        if (y >= minY && y < maxY)
-            return 1;
-    }
-    return 0;
-}
-
-static int call_contains(const C2DBoxI* box, const C2DPointI* pt)
-{
-    int result;
-    void* pbox = (void*)box;
-    void* ppt  = (void*)pt;
-    __asm {
-        mov ecx, pbox
-        mov eax, ppt
-        push eax
-        call C2DBoxI::ContainsPoint
-        mov result, eax
-    }
-    return result;
+    return x >= box.TLX && x < box.BRX && y >= box.TLY && y < box.BRY;
 }
 
 int main()
 {
-    C2DBoxI box; box.minX = 10; box.minY = 20; box.maxX = 30; box.maxY = 40;
-    C2DPointI a; a.x = 15; a.y = 25; /* inside */
-    C2DPointI b; b.x = 5;  b.y = 25; /* x too small */
-    C2DPointI c; c.x = 30; c.y = 25; /* x at max (exclusive) */
-    C2DPointI d; d.x = 15; d.y = 10; /* y too small */
-    C2DPointI e; e.x = 15; e.y = 40; /* y at max (exclusive) */
-    C2DPointI f; f.x = 10; f.y = 20; /* mins inclusive */
-
-    int ok = 1;
-    if (call_contains(&box, &a) != 1) ok = 0;
-    if (call_contains(&box, &b) != 0) ok = 0;
-    if (call_contains(&box, &c) != 0) ok = 0;
-    if (call_contains(&box, &d) != 0) ok = 0;
-    if (call_contains(&box, &e) != 0) ok = 0;
-    if (call_contains(&box, &f) != 1) ok = 0;
-
-    if (ok) { printf("OK_0x004fab10\n"); return 0; }
-    printf("BAD\n"); return 1;
+    static const long boxes[][4] = {
+        {10, 20, 30, 40}, {-5, -7, 5, 7}, {0, 0, 0, 0}, {3, 3, 4, 4}, {8, 2, 2, 8},
+        {LONG_MIN, LONG_MIN, LONG_MAX, LONG_MAX}, {-1, LONG_MIN, 1, -LONG_MAX}};
+    static const long extra[] = {LONG_MIN, LONG_MIN + 1, -LONG_MAX, LONG_MAX - 1, LONG_MAX};
+    unsigned long cases = 0;
+    for (unsigned b = 0; b < sizeof(boxes) / sizeof(boxes[0]); ++b) {
+        C2DBoxI box;
+        box.TLX = boxes[b][0]; box.TLY = boxes[b][1]; box.BRX = boxes[b][2]; box.BRY = boxes[b][3];
+        long xs[64], ys[64]; unsigned nx = 0, ny = 0;
+        for (long d = -2; d <= 2; ++d) {
+            xs[nx++] = box.TLX + d; xs[nx++] = box.BRX + d; ys[ny++] = box.TLY + d; ys[ny++] = box.BRY + d;
+        }
+        for (unsigned e = 0; e < sizeof(extra) / sizeof(extra[0]); ++e) { xs[nx++] = extra[e]; ys[ny++] = extra[e]; }
+        for (unsigned i = 0; i < nx; ++i)
+            for (unsigned j = 0; j < ny; ++j) {
+                C2DCoordI p; p.X = xs[i]; p.Y = ys[j];
+                if (box.ContainsPoint(p) != expected(box, p.X, p.Y)) {
+                    printf("BAD box %u x %ld y %ld\n", b, p.X, p.Y);
+                    return 1;
+                }
+                ++cases;
+            }
+    }
+    printf("%lu cases\nOK_0x004fab10\n", cases);
+    return 0;
 }

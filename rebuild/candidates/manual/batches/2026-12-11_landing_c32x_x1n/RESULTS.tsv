@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0054e6f0	RELOCATION_MATCH	-	?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

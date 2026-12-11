@@ -30013,3 +30013,5 @@ address	symbol	status	leaf_given
 008f0b20	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	RELOCATION_MATCH	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z
 008f12d0	?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	RELOCATION_MATCH	?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z
 008f18c0	?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ	RELOCATION_MATCH	?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ
+0041a7e0	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	MATCH	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z
+0054e6f0	?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	RELOCATION_MATCH	?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z

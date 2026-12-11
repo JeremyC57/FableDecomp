@@ -1,0 +1,8 @@
+symbol	target	witness
+?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA	013b8768	0054e6f0
+?BackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	013b8770	0054e6f0
+?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	013b876c	0054e6f0
+?DefaultBackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	01375cd8	0054e6f0
+?DefaultBackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	01375cd4	0054e6f0
+?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	0054e6f0
+??3@YAXPAX@Z	00bfe9bc	0054e6f0

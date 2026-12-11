@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0041a7e0	ACCEPT	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS

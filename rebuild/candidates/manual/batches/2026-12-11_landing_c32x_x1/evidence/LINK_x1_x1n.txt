@@ -1,0 +1,12 @@
+# COMDAT copies of ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z (selection, size, sha1 of bytes with relocation fields zeroed): x1 new owner, x1n, three landed includers (compiled at HEAD with their own flags), HEAD owner (plain grade object)
+0041a7e0.obj sel 2 size 39 c700ca6e7023
+0054e6f0.obj sel 2 size 39 c700ca6e7023
+0064822a.obj sel 2 size 39 c700ca6e7023
+00648820.obj sel 2 size 39 c700ca6e7023
+0064ccb3.obj sel 2 size 39 c700ca6e7023
+0041a7e0.obj sel 1 size 39 c700ca6e7023
+# x1 new owner + x1n + the three includers
+definers 5 duplicates 0
+# HEAD owner + the three includers (before this batch)
+DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z [('0041a7e0.obj', 1, 39), ('0064822a.obj', 2, 39), ('00648820.obj', 2, 39), ('0064ccb3.obj', 2, 39)]
+definers 4 duplicates 1

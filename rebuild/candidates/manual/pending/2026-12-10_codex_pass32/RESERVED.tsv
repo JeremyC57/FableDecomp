@@ -9,7 +9,7 @@ address	name	set	length	note
 00507070	CWorldMap::BuildStaticMapGenerationVisibilityInfo	UNMATCHED	1440	Codex pass 32 (owner 2026-12-10)
 00509a20	CWorldMap::GetMapNavigationAreaUpdateInfo	UNMATCHED	3120	Codex pass 32 (owner 2026-12-10)
 0053e9a0	NUISystem::CScrollingViewport::NUISystem::CScrollingViewport::vfunc_1	UNMATCHED	592	Codex pass 32 (owner 2026-12-10)
-0054e6f0	NUISystem::CScrollingViewport::NUISystem::CScrollingViewport::vfunc_2	UNMATCHED	656	Codex pass 32 (owner 2026-12-10)
+0054e6f0	NUISystem::CScrollingViewport::NUISystem::CScrollingViewport::vfunc_2	UNMATCHED	656	landed 2026-12-11 batches/2026-12-11_landing_c32x_x1n (was: Codex pass 32, owner 2026-12-10)
 00589402	CTCInventory::GetStyleCardsListUIComponent	UNMATCHED	1582	Codex pass 32 (owner 2026-12-10)
 00590f0b	CTCInventory::GetItemsListUIComponentPC	UNMATCHED	2907	Codex pass 32 (owner 2026-12-10)
 0059fc17	CTCInventoryTrade::AlreadyHaveSpecial	UNMATCHED	716	Codex pass 32 (owner 2026-12-10)

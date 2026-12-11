@@ -1,0 +1,11 @@
+# COMDAT copies of ?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z (selection, size, sha1 with relocation fields zeroed): y1 new owner, y1n, two landed PASS31 includers (compiled at HEAD with their own flags), HEAD owner
+004fab10.obj sel 2 size 41 e65dda22bc2c
+0053e9a0.obj sel 2 size 41 e65dda22bc2c
+0082e3d0.obj sel 2 size 41 e65dda22bc2c
+0082e420.obj sel 2 size 41 e65dda22bc2c
+004fab10.obj sel 1 size 41 e65dda22bc2c
+# y1 new owner + y1n + the two includers
+definers 4 duplicates 0
+# HEAD owner + the two includers (before this batch)
+DUP ?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z [('004fab10.obj', 1, 41), ('0082e3d0.obj', 2, 41), ('0082e420.obj', 2, 41)]
+definers 3 duplicates 1

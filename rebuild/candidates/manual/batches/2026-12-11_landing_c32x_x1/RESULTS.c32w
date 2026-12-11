@@ -1,0 +1,2 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+0041a7e0	OK	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	MATCH	HEADER_POLICY	MATCH	MATCH	PASS

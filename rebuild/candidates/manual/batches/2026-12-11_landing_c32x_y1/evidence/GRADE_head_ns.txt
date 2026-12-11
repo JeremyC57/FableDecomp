@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004fab10   MATCH            PASS   ContainsPoint
+
+WINS: 1
+  004fab10 MATCH C2DBoxI::?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z
+EXIT 0
