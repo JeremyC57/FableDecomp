@@ -1,0 +1,16 @@
+symbol	target	witness
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	00871a80
+?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	006a1440	00871a80
+??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	00669580	00871a80
+?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	00669d30	00871a80
+?HasHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z	004be170	00871a80
+?HasDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z	004be2c0	00871a80
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00871a80
+?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	006e0880	00871a80
+?AddDependentThing@CCreatureActionBase@@QAEXAAVCThing@@@Z	00871cc0	00871a80
+?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z	004c0560	00871a80
+?SetEmitterPosition@CTCDParticleEmitter@@QAEXABVC3DVector@@@Z	006e0500	00871a80
+?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	004c08c0	00871a80
+?SetEmitterOrientation@CTCDParticleEmitter@@QAEXABVCRightHandedSet@@@Z	006e0480	00871a80
+??0CRightHandedSet@@QAE@ABV0@@Z	0049cf80	00871a80
+?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	006e0be0	00871a80

@@ -26090,7 +26090,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008717a0	Dispatch	NCreatureAction::CActionEventExplosion	__thiscall	void	2	CActionEventExplosion *,CCreatureActionBase *	1	yes	accepted									
 008718b0	Dispatch	NCreatureAction::CActionEventAddObject	__thiscall	void	2	CActionEventAddObject *,CCreatureActionBase *	1	yes	accepted									
 00871a10	Dispatch	NCreatureAction::CActionEventRemoveObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00871a80	Dispatch	CActionEventTriggerParticle	__thiscall	void	2	CActionEventTriggerParticle *,CCreatureActionBase *	1	yes	accepted									
+00871a80	Dispatch	NCreatureAction::CActionEventTriggerParticle	__thiscall	void	2	CActionEventTriggerParticle *,CCreatureActionBase *	1	yes	accepted									
+00871cb0	FUN_00871cb0	_global	unknown	undefined	0		0			discovered	boundary							
 00871cc0	AddDependentThing	CCreatureActionBase	__thiscall	void	2	CCreatureActionBase *,CThing *	1	yes	accepted									
 00871d30	GetZCoord	NCameraModes::CStringAndCageBase	__thiscall	void	1	CTCLook *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\87\CTCLook_UpdateLookTimer_00871d30.cpp
 00871d50	UpdateCageRadius	NCameraModes::CStringAndCageBase	unknown	undefined	0		0	yes	accepted									
@@ -37770,6 +37771,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a68910	GetAsTextureList	CVolumeTexture	unknown	undefined	0		0	yes	accepted									
 00a68ae0	SaveToDataStream	CVolumeTexture	unknown	undefined	0		0			discovered	gapscan							
 00a68de0	LoadFromDataStream	CVolumeTexture	unknown	undefined	0		0			discovered	gapscan							
+00a69180	FUN_00a69180	_global	unknown	undefined	0		0			discovered	boundary							
 00a69550	Unswizzle	CVolumeTexture	__thiscall	void	4	CPaintMapDialog *,CCharString *,CGuiWindowBox *,float	1	yes	accepted									
 00a69590	`scalar deleting destructor'	CVolumeTexture	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
 00a695c0	CVolumeTexture	CVolumeTexture	__thiscall	undefined	1	CTargetPoint *	0	yes	accepted									

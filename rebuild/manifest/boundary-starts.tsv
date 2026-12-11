@@ -92,6 +92,7 @@ address	module	name	length	evidence
 0083cd70	CThingSwitch	vfunc_19	220	code 200 B; oracle 220 B incl. jump table to 0x0083CE4C; RTTI vtable slot 19 of .?AVCThingSwitch@@; code ends +0xC8, table to +0xDC
 0083ce50	_global	FUN_0083ce50	11	code 11 B; unreferenced: *this = 0, returns this, ret 4
 0083ce60	CCountedPointer	CCountedPointer	20	code 20 B; unreferenced copy-ctor shape: *this = *arg, ++arg->refcount(+4), returns this
+00871cb0	_global	FUN_00871cb0	11	C32V (Account A, 2026-12-11): tail start of row 00871a80: function_partition/UNREFERENCED_INCOMPLETE_01.tsv lists 00871cb0 size 11 status MISSING (manifest_row no); manifest-gaps.tsv: host 00871a80 (Dispatch, manifest length 571, trimmed 547) gap 00871cb0 of 11 B; the row grades at its own 547 B, ending at 0x00871CA3, then padding to 0x00871CB0 (C32V ROWS_C32 extent CODE / GAP)
 0092b110	CAIStateGroup_ApprenticeHero	Update	276	code 256 B; oracle 276 B incl. jump table to 0x0092B224; code ret at +0xFF, table to +0x114
 0092b230	_global	FUN_0092b230	11	code 11 B; unreferenced: *this = arg, returns this (iterator/pointer ctor shape), ret 4
 0092b240	_global	FUN_0092b240	9	code 9 B; unreferenced: *this = **this, returns this (list iterator ++ shape)
@@ -127,6 +128,7 @@ address	module	name	length	evidence
 00a64470	CMemoryAllocatorVariableSize	GetPTreeRoot	7	code 7 B; unreferenced getter of this+0xC34 (PDB PTreeRoot @3124)
 00a64480	_global	FUN_00a64480	27	code 27 B; unreferenced static: returns 1 when arg is NULL or arg->+0x1C==1 (Permanent chunk test)
 00a644a0	_global	FUN_00a644a0	22	code 22 B; unreferenced self-tail-recursive counter: ecx=chunk, edx=count, counts +0x1C==1 along +0x10 links (fastcall-shaped register args)
+00a69180	_global	FUN_00a69180	855	C32V (Account A, 2026-12-11): tail start of row 00a68de0: function_partition/UNREFERENCED_INCOMPLETE_02.tsv lists 00a69180 size 855 status MISSING (manifest_row no); no manifest-gaps.tsv line (the host's manifest length runs to the next start); the row grades at its own 919 B, ending at 0x00A69177, then padding to 0x00A69180 (C32V ROWS_C32 extent CODE / UNLISTED)
 00aab9c0	CSoundEmitterLH	vfunc_16	5	code 5 B; 5-byte vcall thunk jmp [eax+3Ch]
 00aaba00	CSoundEmitterLH	vfunc_1	12	code 12 B; RTTI vtable slot 1 of .?AVCSoundEmitterLH@@ (vt 0x129E6EC; base CASoundEmitter slot is _purecall)
 00aaba10	CSoundEmitterLH	vfunc_2	13	code 13 B; RTTI vtable slot 2 of .?AVCSoundEmitterLH@@ (vt 0x129E6EC; base CASoundEmitter slot is _purecall)

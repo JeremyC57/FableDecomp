@@ -1,0 +1,23 @@
+addr       parity           behav  name
+009fb110   RELOCATION_MATCH PASS   SaveToDataStream
+00a68690   RELOCATION_MATCH PASS   InitialiseSlicesFromTextureList
+00a68de0   RELOCATION_MATCH PASS   LoadFromDataStream
+00871a80   RELOCATION_MATCH PASS   Dispatch
+007d2ff0   RELOCATION_MATCH PASS   FrameUpdate
+00de4710   RELOCATION_MATCH PASS   DisappearFollowers
+
+WINS: 6
+  009fb110 RELOCATION_MATCH CTexture::?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z
+  00a68690 RELOCATION_MATCH CVolumeTexture::?InitialiseSlicesFromTextureList@CVolumeTexture@@QAE_NPAVCTexture@@J@Z
+  00a68de0 RELOCATION_MATCH CVolumeTexture::?LoadFromDataStream@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+  00871a80 RELOCATION_MATCH NCreatureAction::CActionEventTriggerParticle::?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+  007d2ff0 RELOCATION_MATCH CTCTavernGameCoinGolf::?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ
+  00de4710 RELOCATION_MATCH NScript::CQ_RansomVictimScript::?DisappearFollowers@CQ_RansomVictimScript@NScript@@QAEXXZ
+
+LANDED 6 wins into src/compiled + tests + catalog + oracle
+  CTexture_SaveToDataStream_009fb110
+  CVolumeTexture_InitialiseSlicesFromTextureList_00a68690
+  CVolumeTexture_LoadFromDataStream_00a68de0
+  NCreatureActionCActionEventTriggerParticle_Dispatch_00871a80
+  CTCTavernGameCoinGolf_FrameUpdate_007d2ff0
+  NScriptCQRansomVictimScript_DisappearFollowers_00de4710

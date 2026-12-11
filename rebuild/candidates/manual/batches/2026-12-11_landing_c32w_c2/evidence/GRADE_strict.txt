@@ -1,0 +1,17 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+007d2ff0   RELOCATION_MATCH PASS   FrameUpdate
+00871a80   RELOCATION_MATCH PASS   Dispatch
+009fb110   RELOCATION_MATCH PASS   SaveToDataStream
+00a68690   RELOCATION_MATCH PASS   InitialiseSlicesFromTextureList
+00a68de0   RELOCATION_MATCH PASS   LoadFromDataStream
+00d67890   RELOCATION_MATCH PASS   Main
+00de4710   RELOCATION_MATCH PASS   DisappearFollowers
+WINS: 7
+  007d2ff0 RELOCATION_MATCH CTCTavernGameCoinGolf::?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ
+  00871a80 RELOCATION_MATCH NCreatureAction::CActionEventTriggerParticle::?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+  009fb110 RELOCATION_MATCH CTexture::?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z
+  00a68690 RELOCATION_MATCH CVolumeTexture::?InitialiseSlicesFromTextureList@CVolumeTexture@@QAE_NPAVCTexture@@J@Z
+  00a68de0 RELOCATION_MATCH CVolumeTexture::?LoadFromDataStream@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+  00d67890 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsWillScript::?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ
+  00de4710 RELOCATION_MATCH NScript::CQ_RansomVictimScript::?DisappearFollowers@CQ_RansomVictimScript@NScript@@QAEXXZ
+EXIT 0

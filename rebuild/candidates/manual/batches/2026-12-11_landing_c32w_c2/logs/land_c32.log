@@ -1,0 +1,26 @@
+rows 6
+total 64426 {'agree_unverified': 3323, 'agree_std': 5659, 'agree_pdb': 34442, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_c2_oracle.tsv
+bounds added 2
+== c2
+keypayload: 1 texts changed
+vland rc=0
+WINS: 6
+LANDED 6 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ	008ef2f0	007d2ff0	C32V: relocation of the new row 007d2ff0 (reloc_identity pair; no binding at HEAD) multi-target before 20 after 20 new [] 
+objcheck bad 0 of 6
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+009fb110   RELOCATION_MATCH PASS   SaveToDataStream
+00a68690   RELOCATION_MATCH PASS   InitialiseSlicesFromTextureList
+00a68de0   RELOCATION_MATCH PASS   LoadFromDataStream
+00871a80   RELOCATION_MATCH PASS   Dispatch
+007d2ff0   RELOCATION_MATCH PASS   FrameUpdate
+00de4710   RELOCATION_MATCH PASS   DisappearFollowers
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 5 expected moves; agree_pdb 34447, agree_std 5659
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_c2/lc_t/REPORT_post.md
+LANDED_OK_C32_c2

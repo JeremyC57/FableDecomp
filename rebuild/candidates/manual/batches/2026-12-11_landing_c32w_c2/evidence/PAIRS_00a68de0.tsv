@@ -1,0 +1,12 @@
+symbol	target	witness
+?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z	00993ca0	00a68de0
+?Initialise@CPixelFormat@@QAEXABVCPixelFormatInit@@@Z	009e3640	00a68de0
+?Initialise@CVolumeTexture@@QAE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@Z	00a68370	00a68de0
+?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z	00a685e0	00a68de0
+?IsCompressed@CPixelFormat@@QBE_NXZ	009e3940	00a68de0
+?GetLevelByteLength@CVolumeTexture@@QBEJJ@Z	00a681f0	00a68de0
+?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	009e3830	00a68de0
+?GetByteColourDepth@CPixelFormat@@QBEKXZ	009e3800	00a68de0
+__allmul	00bfeb50	00a68de0
+??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z	005136b0	00a68de0
+_free	00bfea14	00a68de0

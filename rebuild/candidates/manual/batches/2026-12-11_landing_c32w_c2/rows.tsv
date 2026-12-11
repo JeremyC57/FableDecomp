@@ -1,0 +1,7 @@
+address	module	name	length
+009fb110	CTexture	SaveToDataStream	732
+00a68690	CVolumeTexture	InitialiseSlicesFromTextureList	626
+00a68de0	CVolumeTexture	LoadFromDataStream	919
+00871a80	NCreatureAction::CActionEventTriggerParticle	Dispatch	547
+007d2ff0	CTCTavernGameCoinGolf	FrameUpdate	1192
+00de4710	NScript::CQ_RansomVictimScript	DisappearFollowers	1428

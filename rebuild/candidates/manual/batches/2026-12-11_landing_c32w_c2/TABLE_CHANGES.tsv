@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?AddDependentThing@CCreatureActionBase@@QAEXAAVCThing@@@Z	00871cc0	00871a80	C32V: relocation of the new row 00871a80 (reloc_identity pair; no binding at HEAD)
+add	?UpdateCoins@CTCTavernGameCoinBase@@QAEXM@Z	008ef520	007d2ff0	C32V: relocation of the new row 007d2ff0 (reloc_identity pair; no binding at HEAD)
+add	?AtRest@CTCTavernGameCoinBase@@QAE_NM@Z	008ef1b0	007d2ff0	C32V: relocation of the new row 007d2ff0 (reloc_identity pair; no binding at HEAD)
+add	?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ	008ef2f0	007d2ff0	C32V: relocation of the new row 007d2ff0 (reloc_identity pair; no binding at HEAD)

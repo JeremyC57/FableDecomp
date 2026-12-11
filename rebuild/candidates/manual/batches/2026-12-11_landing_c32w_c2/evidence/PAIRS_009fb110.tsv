@@ -1,0 +1,10 @@
+symbol	target	witness
+?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	009e3830	009fb110
+?GetInit@CPixelFormat@@QBE?AVCPixelFormatInit@@XZ	009e3870	009fb110
+?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	009fa450	009fb110
+?IsCompressed@CPixelFormat@@QBE_NXZ	009e3940	009fb110
+?GetColourDepth@CPixelFormat@@QBEKXZ	009e3820	009fb110
+?GetByteColourDepth@CPixelFormat@@QBEKXZ	009e3800	009fb110
+__allmul	00bfeb50	009fb110
+??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z	005136b0	009fb110
+_free	00bfea14	009fb110

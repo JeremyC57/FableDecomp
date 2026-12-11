@@ -1,0 +1,7 @@
+address	class	verdict	reason	headers
+009fb110	CTexture	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00a68690	CVolumeTexture	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00a68de0	CVolumeTexture	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00871a80	NCreatureAction::CActionEventTriggerParticle	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+007d2ff0	CTCTavernGameCoinGolf	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00de4710	NScript::CQ_RansomVictimScript	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test header-instance	none

@@ -1,0 +1,10 @@
+address	old	new	spellings_new
+007d2ff0	-	agree_pdb	?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ (self)
+00871a80	-	agree_pdb	?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z (self)
+0099a410	split_fixable	split_fixable	??1CInitBaseClass@@QAE@XZ (004e59e1) || ??1CInitBaseClass@@UAE@XZ (009a5800,self) || ?Release_0099a410@Part@@QAEXXZ (00419352) || ?outer@FableDestVal_004e0a1f_t@@QAIXXZ (004e0a1f)
+009fb110	-	agree_pdb	?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z (self)
+00a68690	-	agree_pdb	?InitialiseSlicesFromTextureList@CVolumeTexture@@QAE_NPAVCTexture@@J@Z (self)
+00a68de0	-	agree_pdb	?LoadFromDataStream@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z (self)
+00d67890	-	agree_pdb	?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ (self)
+00d68ae0	-	agree_pdb	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ (00d67890)
+012d1f4c	-	agree_pdb	??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@ (00d67890)

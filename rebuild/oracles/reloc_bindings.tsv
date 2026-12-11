@@ -42189,3 +42189,7 @@ _IID_IDirectSound	012ac644	00c56f70
 ?MIN_HEIGHT_TO_KEEP_ABOVE_GROUND_IN_FLIGHT@@3MB	0129cb48	00a18fc0
 ?SetSecuritySweepTaskAsAcceptedByThing@CTCVillage@@QAE_NAAVCVillageTaskSecuritySweep@@ABVCThing@@@Z	00658586	0093fcd0
 ??$GetPBestLeafThing@VCIsFreeHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsFreeHopscotchBoard@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00941c40	00941900
+?AddDependentThing@CCreatureActionBase@@QAEXAAVCThing@@@Z	00871cc0	00871a80
+?AtRest@CTCTavernGameCoinBase@@QAE_NM@Z	008ef1b0	007d2ff0
+?UpdateCoins@CTCTavernGameCoinBase@@QAEXM@Z	008ef520	007d2ff0
+?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ	008ef2f0	007d2ff0

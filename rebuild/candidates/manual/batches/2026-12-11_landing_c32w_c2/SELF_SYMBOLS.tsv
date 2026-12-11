@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given
+009fb110	?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z
+00a68690	?InitialiseSlicesFromTextureList@CVolumeTexture@@QAE_NPAVCTexture@@J@Z	RELOCATION_MATCH	?InitialiseSlicesFromTextureList@CVolumeTexture@@QAE_NPAVCTexture@@J@Z
+00a68de0	?LoadFromDataStream@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	?LoadFromDataStream@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+00871a80	?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	RELOCATION_MATCH	?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+007d2ff0	?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ
+00de4710	?DisappearFollowers@CQ_RansomVictimScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DisappearFollowers@CQ_RansomVictimScript@NScript@@QAEXXZ

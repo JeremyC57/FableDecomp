@@ -1,0 +1,16 @@
+row	owner	owner_unit
+007d2ff0	007d4bd0	h9_getsubdef
+00871a80	00669580	h9_getsubdef
+009fb110	009f9d80	h10_ctexture
+009fb110	009f9db0	h10_ctexture
+009fb110	009f9de0	h10_ctexture
+009fb110	009f9df0	h10_ctexture
+009fb110	009f9e80	h10_ctexture
+009fb110	009fa450	h10_ctexture
+00a68690	004372a0	h10_ctexture
+00a68690	004372c0	h10_ctexture
+00a68690	0099fdb0	h5_gfgettopbit
+00a68690	009fccf0	h11_cvolume
+00a68690	00a68370	h11_cvolume
+00a68de0	00a685e0	h11_cvolume
+00de4710	00cd23b9	h13_isvalid

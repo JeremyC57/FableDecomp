@@ -1,0 +1,3 @@
+start	length	name	evidence
+00871cb0	11	FUN_00871cb0	tail start of row 00871a80: function_partition/UNREFERENCED_INCOMPLETE_01.tsv lists 00871cb0 size 11 status MISSING (manifest_row no); manifest-gaps.tsv: host 00871a80 (Dispatch, manifest length 571, trimmed 547) gap 00871cb0 of 11 B; the row grades at its own 547 B, ending at 0x00871CA3, then padding to 0x00871CB0 (C32V ROWS_C32 extent CODE / GAP)
+00a69180	855	FUN_00a69180	tail start of row 00a68de0: function_partition/UNREFERENCED_INCOMPLETE_02.tsv lists 00a69180 size 855 status MISSING (manifest_row no); no manifest-gaps.tsv line (the host's manifest length runs to the next start); the row grades at its own 919 B, ending at 0x00A69177, then padding to 0x00A69180 (C32V ROWS_C32 extent CODE / UNLISTED)

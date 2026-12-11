@@ -1,0 +1,3 @@
+00a68690.obj ??_7CVolume@@6B@ retail 0129c840 slots 1 OK notes 0
+  0 OK 009fcd10 ??_ECVolume@@UAEPAXI@Z ??_G bytes EQ (45)
+GATE2 OK

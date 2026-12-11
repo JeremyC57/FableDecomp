@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+009fb110	RELOCATION_MATCH	-	?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00a68690	RELOCATION_MATCH	-	?InitialiseSlicesFromTextureList@CVolumeTexture@@QAE_NPAVCTexture@@J@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00a68de0	RELOCATION_MATCH	-	?LoadFromDataStream@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00871a80	RELOCATION_MATCH	-	?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+007d2ff0	RELOCATION_MATCH	-	?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00de4710	RELOCATION_MATCH	-	?DisappearFollowers@CQ_RansomVictimScript@NScript@@QAEXXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

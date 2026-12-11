@@ -413228,6 +413228,49 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a36a80_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009fb110'
+        Module = 'CTexture'
+        Source = '00/9f/CTexture_SaveToDataStream_009fb110.cpp'
+        TestSource = '00/9f/CTexture_SaveToDataStream_009fb110_test.cpp'
+        PassPattern = '009fb110_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a68690'
+        Module = 'CVolumeTexture'
+        Source = '00/a6/CVolumeTexture_InitialiseSlicesFromTextureList_00a68690.cpp'
+        TestSource = '00/a6/CVolumeTexture_InitialiseSlicesFromTextureList_00a68690_test.cpp'
+        PassPattern = '00a68690_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a68de0'
+        Module = 'CVolumeTexture'
+        Source = '00/a6/CVolumeTexture_LoadFromDataStream_00a68de0.cpp'
+        TestSource = '00/a6/CVolumeTexture_LoadFromDataStream_00a68de0_test.cpp'
+        PassPattern = '00a68de0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00871a80'
+        Module = 'NCreatureAction::CActionEventTriggerParticle'
+        Source = '00/87/NCreatureActionCActionEventTriggerParticle_Dispatch_00871a80.cpp'
+        TestSource = '00/87/NCreatureActionCActionEventTriggerParticle_Dispatch_00871a80_test.cpp'
+        PassPattern = '00871a80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007d2ff0'
+        Module = 'CTCTavernGameCoinGolf'
+        Source = '00/7d/CTCTavernGameCoinGolf_FrameUpdate_007d2ff0.cpp'
+        TestSource = '00/7d/CTCTavernGameCoinGolf_FrameUpdate_007d2ff0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '007d2ff0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00de4710'
+        Module = 'NScript::CQ_RansomVictimScript'
+        Source = '00/de/NScriptCQRansomVictimScript_DisappearFollowers_00de4710.cpp'
+        TestSource = '00/de/NScriptCQRansomVictimScript_DisappearFollowers_00de4710_test.cpp'
+        PassPattern = '00de4710_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

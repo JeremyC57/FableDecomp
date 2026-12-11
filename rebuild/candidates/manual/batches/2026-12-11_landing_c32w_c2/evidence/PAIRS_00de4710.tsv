@@ -1,0 +1,12 @@
+symbol	target	witness
+?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00de4710
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	00de4710
+??1CCharString@@QAE@XZ	0099eae0	00de4710
+??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	007e72a0	00de4710
+?resize@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXIABVCScriptGameResourceObjectScriptedThingBase@@@Z	00cd3ccb	00de4710
+??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	007e74d0	00de4710
+?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	00cd23b9	00de4710
+?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	00cd2770	00de4710
+_free	00bfea14	00de4710
+??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ	00cd319b	00de4710
+??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	008ac970	00de4710

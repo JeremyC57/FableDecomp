@@ -106,7 +106,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 007c5110	GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBase>,std::GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBase>,std::allocator<CIntelligentPointer<CThingCreatureBase>_>_>,CFilter_Bind2<CThingFilter_IsNot,CThingFilter_In2DRange>_>	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	704			
 007c81f0	CTCHitOnCollision::OnCollision	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The iterator tag and hit_direction stack positions differ from 0x007C8210.	original	800			basic-block placement: case order in the source, positive nested ifs vs early returns, merged `case N:`/`default:` label
 007d00f0	CTCTavernGameShoveHaPenny::FrameUpdate	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: frame 0x28 instead of 0x2c; local-slot layout differs	original	1024			frame-slot assignment: dead-argument-slot homing and slot sharing follow the callee's visibility -- give the address-tak
-007d2ff0	CTCTavernGameCoinGolf::FrameUpdate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1200			
 007d3f80	CTCTavernGameCoinGolf::OnInitialActivate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1168			
 007d75a0	CTCTavernGameCardPairs::GetRandomCard	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 465 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: emitted copy differs; bytes OK; vftables 85/85; ??4CDefClassBase 102 NEW (HEAD 004321f0/00f2a250 emit 77); ??0CCardDef 18 row-written copy of landed 007d7a00 (51); row optimize/inlin) | egod e08: DIFFER(268v465)	original	704			basic-block placement: case order in the source, positive nested ifs vs early returns, merged `case N:`/`default:` label
 007db5c0	CTCTavernGameCardBlackjack::Split	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	224			
@@ -128,7 +127,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 0084e810	NCameraModes::CBase::AddSubComponent	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	240			
 00856310	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	608			
 00858e00	`anonymousnamespace'::GetHelperPointNamesFromStrikeEventName	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	576			
-00871a80	CActionEventTriggerParticle::Dispatch	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	576			(graded only in the batch STATUS, no header residue) callee-saved / scratch register choice: a use-weight tie (esi > edi
 008722d0	ParticleMorph_UpdatePositionWithVelocity	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	432			
 00873690	CVertexBufferWin32_UpdateTransform	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	608			
 00875fb0	NCameraModes::DrawSquare	parked (in the pool)	not graded / unknown	UNMATCHED: parked	codex pass24 PARKED: The loop initializer is scheduled after two float stores where retail places it between them at 0x008760C0.	original	1328			
@@ -175,7 +173,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 009c8c00	NGameText::CDataBank::NGameText::CDataBank::vfunc_12	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	480			
 009f39a0	CSurface_CopySurfaceData	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	352			
 009f73c0	CVsyncCallbackTimer::OnPostSwapScreens	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	736			
-009fb110	CTexture::SaveToDataStream	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	736			
 00a04200	Math_NormalizeVector2D	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	384			
 00a0c6f0	CCamera::SetAngleYZ	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	320			
 00a10390	WordWrap_FindNextLineW	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	464			
@@ -195,8 +192,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00a5a9d0	std::transform<const C3DVector*, std::back_insert_iterator<std::vector<C2DVector> >, (anonymous namespace)::CTransformWorldCoordsToPlaneCoords>	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	208			
 00a60410	GFRemoveComments	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	256			
 00a64ef0	CMemoryAllocatorVariableSize::RemoveFromTree	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	368			callee-saved / scratch register choice: a use-weight tie (esi > edi > ebx > ebp preference); moves one use between expre
-00a68690	CVolumeTexture::InitialiseSlicesFromTextureList	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	640			
-00a68de0	CVolumeTexture::LoadFromDataStream	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(923v919)	gapscan	1904			
 00a74180	NavMesh_ProcessLine_Indices	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	480			
 00a7a0a0	CNavQuadTree::SetUpRegions	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1270v1222)	original	1232			
 00a7a8d0	CNavQuadTree::Initialise	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1680			basic-block placement: case order in the source, positive nested ifs vs early returns, merged `case N:`/`default:` label
@@ -272,7 +267,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00db3fa0	NScript::CQ_NewOakValeIntroScript::CNOVI_BookTrader::Main	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 4042 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: emitted copy differs; `#pragma inline_depth(0)` makes the object emit a ??1CIsThingConscious copy that differs from its landed row 0x00EF7AB0 (B 2026-11-24)) | DIFFER(4072v4042)	gapscan	4048			
 00dc93f0	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::Main	parked (in the pool)	differs at base: DIFFER(4485v4507)	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: reserved (acctB B24B, 2026-11-24; was: parked)))	DIFFER(4485v4507)	gapscan	4720			
 00ddd430	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2112v2044)	original	2048			
-00de4710	NScript::CQ_RansomVictimScript::DisappearFollowers	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1024v1428)	original	1440			
 00df5000	NScript::CQ_TentacleKrakenBossFightScript::PhaseOne	parked (in the pool)	differs at base: COMPILE_TIMEOUT	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: reserved (acctB B24E, 2026-11-24; was: parked)))	DIFFER(3039v3071)	original	3072			
 00e01900	CQ_TraderEscortScript::MakeTraderComment	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2641v2697)	original	2704			
 00e0ca50	NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly::Main	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 1223 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: emitted copy differs; bytes OK; ??4CScriptThing 51 v 74 leaf-referenced, no HEAD witness; g1 (no optimize toggles, noinline operator=) copy EQ 74 but leaf DIFFER(1090v1223); ESCALATE) | DIFFER(1276v1223)	original	1232			
