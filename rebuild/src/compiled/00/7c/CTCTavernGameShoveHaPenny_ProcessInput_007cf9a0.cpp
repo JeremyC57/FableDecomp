@@ -22,6 +22,12 @@
 //   fucompp; the joystick blend uses C2DVector's operator* / operator+ (the right operand is built first, 0x007CFBF4); the clamps are
 //   STLport std::max / std::min through references; GetGameState() as SetStateAfterYesNo's last argument (as the sibling 0x007D8570).
 //   The position state's frame time is computed before the def lookup and shares its slot with the clamp temporaries.
+// Coordinator fix (C32X, ruling R-LNK2005-HEADER, C32W form, 2026-12-11): the row defined GetSubDef<CTavernGameShoveHaPennyDef>
+//   as a strong explicit specialization, so the includers that emit the shared header body as a pick-any COMDAT (Codex pass 32
+//   row 0x007D00F0 FrameUpdate, and the owner 0x007D1260 after its port) gave LNK2005 in the full-definer link. The row now takes
+//   the body from engine/CDefClassBase_GetSubDef.h (the call stays out of line at inline score 174, as the old note says; the body is visible, so
+//   VC7.1 still sees that it does not capture the def slot); the object emits the one pick-any
+//   COMDAT like every includer (GOTCHAS nf86 / nf88). Was: a same-TU strong `template <>` definition.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -56,6 +62,7 @@
 #include "engine/CRightHandedSet.h"
 #include "engine/CTavernGameDef.h"
 #include "engine/CTavernGameShoveHaPennyDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CDefinitionManager.h"
 #include "engine/CTCTavernGame.h"
 #include "engine/CTCTavernGameCoinBase.h"
@@ -67,19 +74,8 @@
 #include "engine/CInputProcessGameBase.h"
 #include "engine/CInputProcessTavernGame.h"
 
-// GetSubDef<CTavernGameShoveHaPennyDef> 0x007D1260 (landed): defined in this TU as in retail's, so VC7.1 keeps it out of line
+// GetSubDef<CTavernGameShoveHaPennyDef> 0x007D1260 (landed): the shared header body, visible in this TU as in retail's, so VC7.1 keeps it out of line
 // and sees that it does not capture the def slot (the def pointer stays in ebp for the whole function).
-template <>
-bool CDefClassBase::GetSubDef<CTavernGameShoveHaPennyDef>(CDefPointer<const CTavernGameShoveHaPennyDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CTavernGameShoveHaPennyDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
 
 void CTCTavernGameShoveHaPenny::ProcessInput(const CInputEvent& event, CProcessedInput& processed_input,
                                              CInputProcessTavernGame* input_process)

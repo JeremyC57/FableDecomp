@@ -1,0 +1,7 @@
+== 007d1260
+NOTE	NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetSubDefShoveHaPenny@?A0x280b3f9e@@YAP8CDefClassBase@@BE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@ZXZ
+# gained holds: 0
+== 007cf7e0
+# gained holds: 0
+== 007cf9a0
+# gained holds: 0

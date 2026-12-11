@@ -1,0 +1,10 @@
+addr       parity           behav  name
+007d1260   RELOCATION_MATCH PASS   GetSubDef<CTavernGameShoveHaPennyDef>
+007cf7e0   RELOCATION_MATCH PASS   NewRound
+007cf9a0   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 3
+  007d1260 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z
+  007cf7e0 RELOCATION_MATCH CTCTavernGameShoveHaPenny::?NewRound@CTCTavernGameShoveHaPenny@@UAEXXZ
+  007cf9a0 RELOCATION_MATCH CTCTavernGameShoveHaPenny::?ProcessInput@CTCTavernGameShoveHaPenny@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z
+EXIT 0

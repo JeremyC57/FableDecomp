@@ -1,0 +1,4 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+007d1260	OK	??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z	??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z	RELOCATION_MATCH	HEADER_POLICY	RELOCATION_MATCH	RELOCATION_MATCH	PASS
+007cf7e0	OK	?NewRound@CTCTavernGameShoveHaPenny@@UAEXXZ	?NewRound@CTCTavernGameShoveHaPenny@@UAEXXZ	RELOCATION_MATCH	RELOCATION_MATCH	RELOCATION_MATCH	RELOCATION_MATCH	PASS
+007cf9a0	OK	?ProcessInput@CTCTavernGameShoveHaPenny@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	?ProcessInput@CTCTavernGameShoveHaPenny@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	RELOCATION_MATCH	RELOCATION_MATCH	RELOCATION_MATCH	RELOCATION_MATCH	PASS

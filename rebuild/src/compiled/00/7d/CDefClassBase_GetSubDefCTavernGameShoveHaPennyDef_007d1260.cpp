@@ -17,35 +17,29 @@
 //   GetPSubDefInfo; the manager's CDefPointer<CDefClassBase> temporary converts (template ctor, addref) into a local
 //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
 //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
-
-#include "fable_string.h"
+// Coordinator fix (C32X, ruling R-LNK2005-HEADER, 2026-12-11): the row defined GetSubDef<CTavernGameShoveHaPennyDef> as a strong explicit
+//   specialization over local CTavernGameDef / CTavernGameShoveHaPennyDef / CDefinitionManager models, so its same-TU includer Codex pass 32
+//   row 0x007D00F0 CTCTavernGameShoveHaPenny::FrameUpdate (which instantiates the shared engine/CDefClassBase_GetSubDef.h template as a
+//   pick-any COMDAT) gave a duplicate definition. The row now uses the shared headers and makes this object emit the template instance
+//   out of line through an anonymous-namespace helper, so it emits the one pick-any COMDAT like the includer (GOTCHAS nf86 / nf88; the
+//   w1 0x008F0B20 form). Was: the explicit specialization and local class models.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CSubDefClassBase.h"
-#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#include "fable_string.h"
+#include "engine/CTavernGameDef.h"
+#include "engine/CTavernGameShoveHaPennyDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 
-class CTavernGameDef : public CSubDefClassBase { };          // RTTI .?AVCTavernGameDef@@ : CSubDefClassBase (intermediate base)
-class CTavernGameShoveHaPennyDef : public CTavernGameDef {                    // RTTI .?AVCTavernGameShoveHaPennyDef@@ : CTavernGameDef
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CTavernGameShoveHaPennyDef", -1); }   // ?StatGetTypeName@CTavernGameShoveHaPennyDef@@SI?AVCCharString@@XZ (inline)
-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CTavernGameShoveHaPennyDef@@UAEXAAVCPersistContext@@@Z
-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z
-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ
-};
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-
-template <>
-bool CDefClassBase::GetSubDef<CTavernGameShoveHaPennyDef>(CDefPointer<const CTavernGameShoveHaPennyDef>* out) const
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared CDefClassBase::GetSubDef<CTavernGameShoveHaPennyDef> out of line as
+// a pick-any COMDAT (retail 0x007D1260 is that out-of-line copy). Internal to this TU; never called.
+bool (CDefClassBase::* ReferenceGetSubDefShoveHaPenny())(CDefPointer<const CTavernGameShoveHaPennyDef>*) const
 {
-    const CSubDefInfo* info = GetPSubDefInfo(CTavernGameShoveHaPennyDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
+    return &CDefClassBase::GetSubDef<CTavernGameShoveHaPennyDef>;
+}
 }

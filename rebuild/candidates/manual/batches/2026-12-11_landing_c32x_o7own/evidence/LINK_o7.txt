@@ -1,0 +1,25 @@
+# LINK_o7: every object that defines GetSubDef<CTavernGameShoveHaPennyDef> (retail callers of 0x007D1260: 0x007CF7E0, 0x007CF860, 0x007CF9A0, 0x007CFF40, 0x007D00F0, 0x007D04F0; source grep finds no other definer). Compiled with fx/cc.sh vc71rtm (0x007CF9A0 with /d2inlT116).
+# Objects built with fx/cc.sh from the handed-back sources: runs/o7own/rows/*.cpp (cmp-identical to the compiled copies), runs/o7/rows/007d00f0.cpp (graded object), HEAD sources for the other callers.
+# after (runs/o7own rows + Codex 0x007D00F0 + the three unchanged HEAD callers):
+007d00f0.obj sel 2 size 182 fe3f298e37ef
+own.obj sel 2 size 182 fe3f298e37ef
+007cf7e0.obj sel 2 size 182 fe3f298e37ef
+007cf9a0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_CalcScores_007cf860.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_GetAdditionalInfo_007cff40.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_OnInitialActivate_007d04f0.obj sel 2 size 182 fe3f298e37ef
+definers 7 duplicates 0
+# before (HEAD callers; HEAD 0x007D1260 is also selection 1):
+CTCTavernGameShoveHaPenny_CalcScores_007cf860.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_GetAdditionalInfo_007cff40.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_NewRound_007cf7e0.obj sel 1 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_OnInitialActivate_007d04f0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_ProcessInput_007cf9a0.obj sel 1 size 182 fe3f298e37ef
+DUP ??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z 
+definers 6 duplicates 1
+# GetSubDef<CTavernGameDef> (0x005ED4A0; 18 retail call sites): the four CTCTavernGame strong definers at HEAD vs 0x007D00F0 (DEBT, pre-existing via landed 0x007D2FF0):
+CTCTavernGame_FrameUpdate_005eb9e0.obj sel 1 size 182 fe3f298e37ef
+CTCTavernGame_GivePrize_005eb590.obj sel 1 size 182 fe3f298e37ef
+CTCTavernGame_OnInitialActivate_005ea650.obj sel 1 size 182 fe3f298e37ef
+CTCTavernGame_ProcessInput_005ec270.obj sel 1 size 182 fe3f298e37ef
+007d00f0.obj sel 2 size 182 fe3f298e37ef

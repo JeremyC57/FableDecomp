@@ -13,18 +13,25 @@
 //         CTavernGameShoveHaPennyDef::PositionCoinDepth +0x1c8 (engine/CTavernGameShoveHaPennyDef.h; the old local model called it PositionCoinMinimum).
 // Shape: the sub-def is copied once out of the escaped out slot (after the two board calls) into a holder that releases it
 //        (`dec [edi+4] ; jne`, no null test); the start position is a 3-float temporary.
-// GetSubDef<CTavernGameShoveHaPennyDef> 0x007D1260 (landed): its retail body in the TU (same-TU mod-ref, out of line)
+// GetSubDef<CTavernGameShoveHaPennyDef> 0x007D1260 (landed): its retail body in the TU (same-TU mod-ref, out of line), now from the shared header
 // Naming (NF159, 2026-11-20, q4271): ported onto engine/CTCTavernGameShoveHaPenny.h / CTavernGameShoveHaPennyDef.h (retail branches) from the
 //   local CTCTavernGameCoinBase / ShoveHaPenny / def stand-ins (the 0x007CF9A0 recipe): SetState is CTCTavernGame's
 //   (?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z, Ego_r.pdb 0x00647550 / FableWin.pdb 0x022D5AD0; was ?SetState@CTCTavernGameCoinBase@@QAEXJ@Z);
 //   15 is ETGS_POSITION_COIN. Own leaf: the virtual override (vtable 0x0126F2F4 slot 32; Ego_r.pdb 0x007CDD20 / FableWin.pdb 0x0273AEB0
 //   ?NewRound@CTCTavernGameShoveHaPenny@@UAEXXZ; was QAE).
+// Coordinator fix (C32X, ruling R-LNK2005-HEADER, C32W form, 2026-12-11): the row defined GetSubDef<CTavernGameShoveHaPennyDef>
+//   as a strong explicit specialization, so the includers that emit the shared header body as a pick-any COMDAT (Codex pass 32
+//   row 0x007D00F0 FrameUpdate, and the owner 0x007D1260 after its port) gave LNK2005 in the full-definer link. The row now takes
+//   the body from engine/CDefClassBase_GetSubDef.h with FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE (the old specialization was
+//   __declspec(noinline); the header's opt-in is the same body kept out of line and visible, so the caller keeps the def in a register); the object emits the one pick-any
+//   COMDAT like every includer (GOTCHAS nf86 / nf88). Was: a same-TU strong `template <>` definition.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -40,22 +47,12 @@
 #include "engine/CRightHandedSet.h"
 #include "engine/CTavernGameDef.h"
 #include "engine/CTavernGameShoveHaPennyDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CDefinitionManager.h"
 #include "engine/CTCTavernGame.h"
 #include "engine/CTCTavernGameCoinBase.h"
 #include "engine/CTCTavernGameShoveHaPenny.h"
 
-template <>
-__declspec(noinline) bool CDefClassBase::GetSubDef<CTavernGameShoveHaPennyDef>(CDefPointer<const CTavernGameShoveHaPennyDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CTavernGameShoveHaPennyDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
 
 void CTCTavernGameShoveHaPenny::NewRound()
 {
