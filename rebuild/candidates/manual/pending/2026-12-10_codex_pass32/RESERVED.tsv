@@ -52,7 +52,7 @@ address	name	set	length	note
 007d2ff0	CTCTavernGameCoinGolf::FrameUpdate	UNMATCHED	1200	landed 2026-12-11 batches/2026-12-11_landing_c32w_c2 (was: Codex pass 32, owner 2026-12-10)
 007d3f80	CTCTavernGameCoinGolf::OnInitialActivate	UNMATCHED	1168	Codex pass 32 (owner 2026-12-10)
 007d75a0	CTCTavernGameCardPairs::GetRandomCard	UNMATCHED	704	Codex pass 32 (owner 2026-12-10)
-007db5c0	CTCTavernGameCardBlackjack::Split	UNMATCHED	224	Codex pass 32 (owner 2026-12-10)
+007db5c0	CTCTavernGameCardBlackjack::Split	UNMATCHED	224	landed 2026-12-11 batches/2026-12-11_landing_c32x_u1n (was: Codex pass 32, owner 2026-12-10)
 007e0f20	CTCAICreatureWillPowerIndicator::FrameUpdate	UNMATCHED	544	Codex pass 32 (owner 2026-12-10)
 007f6200	CTCTargetingAI::UpdatePBestEnemyCreatureForAttack	UNMATCHED	1472	Codex pass 32 (owner 2026-12-10)
 007f7ef0	_Find_if<CThing**,std::_Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>	UNMATCHED	464	Codex pass 32 (owner 2026-12-10)

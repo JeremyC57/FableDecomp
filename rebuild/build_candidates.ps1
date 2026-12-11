@@ -413386,6 +413386,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006a03a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '007db5c0'
+        Module = 'CTCTavernGameCardBlackjack'
+        Source = '00/7d/CTCTavernGameCardBlackjack_Split_007db5c0.cpp'
+        TestSource = '00/7d/CTCTavernGameCardBlackjack_Split_007db5c0_test.cpp'
+        PassPattern = '007db5c0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

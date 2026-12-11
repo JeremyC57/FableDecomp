@@ -30008,3 +30008,4 @@ address	symbol	status	leaf_given
 0062cbb0	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z
 007c81f0	?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z
 006a03a0	?Initialise@CCreatureAction_UseObject@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_UseObject@@UAEXXZ
+007db5c0	?Split@CTCTavernGameCardBlackjack@@QAEXXZ	RELOCATION_MATCH	?Split@CTCTavernGameCardBlackjack@@QAEXXZ

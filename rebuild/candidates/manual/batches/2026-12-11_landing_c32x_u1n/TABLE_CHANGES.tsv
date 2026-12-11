@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?insert@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@PAV32@ABV32@@Z	007dcb10	007db5c0	C32X: relocation of the new row 007db5c0 (reloc_identity pair; no binding at HEAD)
+add	?insert@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJABJ@Z	007dc750	007db5c0	C32X: relocation of the new row 007db5c0 (reloc_identity pair; no binding at HEAD)
+add	?ReorderCards@CTCTavernGameCardBlackjack@@QAEXXZ	007da810	007db5c0	C32X: relocation of the new row 007db5c0 (reloc_identity pair; no binding at HEAD)

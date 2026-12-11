@@ -1,0 +1,8 @@
+addr       parity           behav  name
+007db5c0   RELOCATION_MATCH PASS   Split
+
+WINS: 1
+  007db5c0 RELOCATION_MATCH CTCTavernGameCardBlackjack::?Split@CTCTavernGameCardBlackjack@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CTCTavernGameCardBlackjack_Split_007db5c0

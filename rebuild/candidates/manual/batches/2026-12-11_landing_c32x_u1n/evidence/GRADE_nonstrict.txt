@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+007db5c0   RELOCATION_MATCH PASS   Split
+WINS: 1
+  007db5c0 RELOCATION_MATCH CTCTavernGameCardBlackjack::?Split@CTCTavernGameCardBlackjack@@QAEXXZ
+EXIT 0

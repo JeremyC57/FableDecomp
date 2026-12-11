@@ -1,0 +1,5 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+007db5c0   RELOCATION_MATCH PASS   Split
+WINS: 1
+  007db5c0 RELOCATION_MATCH CTCTavernGameCardBlackjack::?Split@CTCTavernGameCardBlackjack@@QAEXXZ
+EXIT 0

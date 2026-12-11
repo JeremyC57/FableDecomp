@@ -1,0 +1,6 @@
+symbol	target	witness
+?insert@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@PAV32@ABV32@@Z	007dcb10	007db5c0
+?_M_insert_overflow@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@IAEXPAPAVCCard@@ABQAV3@ABU__true_type@2@I_N@Z	007d5d60	007db5c0
+_memmove	00bfeae6	007db5c0
+?insert@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJABJ@Z	007dc750	007db5c0
+?ReorderCards@CTCTavernGameCardBlackjack@@QAEXXZ	007da810	007db5c0

@@ -1,0 +1,2 @@
+address	old	new	spellings_new
+007dcb10	agree_std	split_unknown	?insert@?$vector@V?$vector@PAVCCard@@@std@@@std@@QAEPAV?$vector@PAVCCard@@@2@PAV32@ABV32@@Z (self) || ?insert@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEPAV?$vec (007db5c0)
