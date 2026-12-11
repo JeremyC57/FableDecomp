@@ -1,0 +1,5 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+004bffc0	RELOCATION_MATCH	PASS	-	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@Q	egor,fablewin	-	genuine	genuine	-	?ClearMeshEffect@CTCGraphicAppearance@@QAEXPAX@Z	1	0	-	-	?ReferenceClearHighlighted@?A0x92fdfd1b@@YAP8CTCGraphicAppearance@NGraphicAppearance@@AEXPAX@ZXZ	TailJmp_ClearMeshEffect_004bffc0
+00646709	HEADER_POLICY	-	SHARED_HEADER_AVAILABLE,SHARED_HEADER_AVAILABLE	Clear	-	-	genuine	genuine	-	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ	0	0	-	-	-	Clear
+0079eaa0	HEADER_POLICY	-	SHARED_HEADER_AVAILABLE,SHARED_HEADER_AVAILABLE,SHARED_HEADER_AVAILABLE	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ	egor,fablewin	-	genuine	genuine	-	-	0	0	-	-	-	FinalCleanup
+007cc120	HEADER_POLICY	-	SHARED_HEADER_AVAILABLE,SHARED_HEADER_AVAILABLE	RemoveEffectOnWeapon	-	-	genuine	genuine	-	?RemoveEffectOnWeapon@CTCMultiArrow@@QAEXPAVCThing@@@Z	0	0	-	-	-	RemoveEffectOnWeapon

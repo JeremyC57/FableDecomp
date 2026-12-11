@@ -1,0 +1,3 @@
+address	old	new	pdb_spelling	fix	spellings_new
+004bfae0	split_fixable	split_fixable	?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	other	?Kill@@YIXPAUCParticleSystem@@HH@Z (self) || ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z (007ce390)
+004bffc0	split_fixable	agree_pdb	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	other	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z (007ce390,self)

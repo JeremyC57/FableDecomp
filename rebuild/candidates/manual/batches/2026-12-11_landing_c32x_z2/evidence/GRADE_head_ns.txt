@@ -1,0 +1,20 @@
+addr       parity           behav  name
+004bffc0   WARN RELOC_NAME: _ForwardTarget_004bfe20 -> 004bfe20 labelled 'NGraphicAppearance::CTCGraphicAppearance::ClearMeshEffect'
+004bffc0   RELOCATION_MATCH PASS   TailJmp_ClearMeshEffect_004bffc0
+00646709   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00646709   WARN SHARED_HEADER_AVAILABLE CDrawHighlightingTargetingCursor (engine/NPlayerGui_CDrawHighlightingTargetingCursor.h)
+00646709   RELOCATION_MATCH PASS   Clear
+0079eaa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0079eaa0   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0079eaa0   WARN SHARED_HEADER_AVAILABLE CTCPhysicalShieldSpell (engine/CTCPhysicalShieldSpell.h)
+0079eaa0   RELOCATION_MATCH PASS   FinalCleanup
+007cc120   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007cc120   WARN SHARED_HEADER_AVAILABLE CTCMultiArrow (engine/CTCMultiArrow.h)
+007cc120   RELOCATION_MATCH PASS   RemoveEffectOnWeapon
+
+WINS: 4
+  004bffc0 RELOCATION_MATCH _global::_Forward
+  00646709 RELOCATION_MATCH NPlayerGui::CDrawHighlightingTargetingCursor::Clear
+  0079eaa0 RELOCATION_MATCH CTCPhysicalShieldSpell::?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ
+  007cc120 RELOCATION_MATCH CTCMultiArrow::RemoveEffectOnWeapon
+EXIT 0

@@ -9,7 +9,16 @@
 #define FABLE_RETAIL_CCOMPRESSORZLIB
 #define FABLE_RETAIL_CACOMPRESSOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
+// TU fix (C32X, 2026-12-11): + FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32 and FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE, as the destructor
+//   0x009C5170 of the same retail TU. Without the first
+//   this object emitted a 30-byte ??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z pick-any copy calling an out-of-line
+//   ??1?$CTBaseSingleton@VCFileInstaller@@@@UAE@XZ that no row defines; retail has one 31-byte copy at 0x009C5B60 with the empty
+//   destructor expanded (its vtable store). Without the second it emitted a 56-byte pick-any copy of
+//   ?clear@?$_List_base@VCActiveFile@CFileInstaller@@...@std@@QAEXXZ that differs from retail's 0x009C71A0 (pk_all NEQ; retail's TU calls
+//   both list clears out of line, 0x009C71A0 / 0x009C6CC0). The constructor body is unchanged.
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "engine/CFileInstaller.h"
 #include <process.h>
 #ifndef _MT

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009c5890   RELOCATION_MATCH PASS   CFileInstaller
+009c5b60   RELOCATION_MATCH PASS   `scalar deleting dtor'
+009c7900   RELOCATION_MATCH PASS   `scalar deleting dtor'
+
+WINS: 3
+  009c5890 RELOCATION_MATCH CFileInstaller::??0CFileInstaller@@QAE@XZ
+  009c5b60 RELOCATION_MATCH CTBaseSingleton<class CFileInstaller>::??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z
+  009c7900 RELOCATION_MATCH CFileInstaller::??_GCFileInstaller@@UAEPAXI@Z

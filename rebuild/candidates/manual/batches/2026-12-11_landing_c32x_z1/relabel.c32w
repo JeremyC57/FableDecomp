@@ -1,0 +1,3 @@
+address	module_now	name_now	module_new	name_new
+009c5b60	CTBaseSingleton<CFileInstaller>	`scalar deleting destructor'	CTBaseSingleton<class CFileInstaller>	`scalar deleting dtor'
+009c7900	CFileInstaller	`scalar_deleting_destructor'	CFileInstaller	`scalar deleting dtor'

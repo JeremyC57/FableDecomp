@@ -1,0 +1,10 @@
+addr       parity           behav  name
+009c5890   RELOCATION_MATCH PASS   CFileInstaller
+009c5b60   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009c5b60   HEADER_POLICY    -      `scalar deleting destructor'
+009c7900   WARN SHARED_HEADER_AVAILABLE CFileInstaller (engine/CFileInstaller.h)
+009c7900   HEADER_POLICY    -      `scalar_deleting_destructor'
+
+WINS: 1
+  009c5890 RELOCATION_MATCH CFileInstaller::??0CFileInstaller@@QAE@XZ
+EXIT 0

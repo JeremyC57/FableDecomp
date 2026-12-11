@@ -10696,7 +10696,7 @@ address	name	length	bytes
 0049c6f0	CThingSearchTools::GetAllThingMapsInArea	8	8b4904e9b8bd1900
 0049d9d0	CWorld::PeekMyPlayer	8	8b490ce998bffaff
 004ae990	CNetworkClient::Uninitialise	5	e9cbb94e00
-004bffc0	_global::TailJmp_ClearMeshEffect_004bffc0	5	e95bfeffff
+004bffc0	NGraphicAppearance::CTCGraphicAppearance::ClearHighlighted	5	e95bfeffff
 004da6f7	CCountedPointer<CTCLightningNode::CLightningBranch>::~CCountedPointer	5	e99ed2ffff
 004df48c	CObstacleNavigatorExternalInterface::GetConstantFPS	6	a150553701c3
 004df54f	std::vector<CSteeringAgent const*,std::allocator<CSteeringAgent const*> >::~vector	5	e900000000
@@ -11495,7 +11495,7 @@ address	name	length	bytes
 009c3100	CRenderManager::`scalar deleting destructor'	30	568bf1e8c8fefffff644240801740956e8a7b8230083c4048bc65ec20400
 009c65c0	CBufferChunk::`scalar deleting destructor'	30	568bf1e858fafffff644240801740956e8e783230083c4048bc65ec20400
 009c6ee0	_global::ScalarDeletingDtor_009c6ee0	30	568bf1e8f8fefffff644240801740956e8c77a230083c4048bc65ec20400
-009c7900	CFileInstaller::`scalar_deleting_destructor'	30	568bf1e868d8fffff644240801740956e8a770230083c4048bc65ec20400
+009c7900	CFileInstaller::`scalar deleting dtor'	30	568bf1e868d8fffff644240801740956e8a770230083c4048bc65ec20400
 009cb840	NGameText::CDataBank::`scalar_deleting_destructor'	30	568bf1e878cffffff644240801740956e86731230083c4048bc65ec20400
 009d81a0	CBankFileAsync::`scalar_deleting_destructor'	30	568bf1e8e8e2fffff644240801740956e80768220083c4048bc65ec20400
 009e16e0	CRenderManager2D::`scalar deleting destructor'	30	568bf1e8e818fefff644240801740956e8c7d2210083c4048bc65ec20400
@@ -19954,7 +19954,7 @@ address	name	length	bytes
 0081e250	CIDrawMap::ScalarDeletingDestructor	31	f644240401568bf1c70694242701740956e856073e0083c4048bc65ec20400
 008ee910	Mass::ScalarDeletingDestructor	31	f644240401568bf1c70630822801740956e89600310083c4048bc65ec20400
 00987d10	CShaderBase::ScalarDeletingDestructor	31	f644240401568bf1c70630a02901740956e8966c270083c4048bc65ec20400
-009c5b60	CTBaseSingleton<CFileInstaller>::`scalar deleting destructor'	31	f644240401568bf1c70614b42901740956e8468e230083c4048bc65ec20400
+009c5b60	CTBaseSingleton<class CFileInstaller>::`scalar deleting dtor'	31	f644240401568bf1c70614b42901740956e8468e230083c4048bc65ec20400
 009d5110	CMovableResource::`scalar deleting destructor'	31	f644240401568bf1c70660b82901740956e89698220083c4048bc65ec20400
 009d5140	CFailedAllocationHandler::ScalarDeletingDestructor	31	f644240401568bf1c70674b82901740956e86698220083c4048bc65ec20400
 009edb70	CTBaseSingleton<CConsole>::`scalar deleting destructor'	31	f644240401568bf1c7064cc42901740956e8360e210083c4048bc65ec20400

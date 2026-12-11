@@ -1,0 +1,12 @@
+addr       parity           behav  name
+009c5890   RELOCATION_MATCH PASS   CFileInstaller
+009c5b60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009c7900   WARN RELOC_NAME: ??1CFileInstaller@@UAE@XZ -> 009c5170 labelled 'CPatchTesselationEdgeStrip_DestructorHelper'
+009c7900   WARN STANDIN_LEAF ??_GCFileInstaller@@UAEPAXI@Z (catalog CFileInstaller::`scalar_deleting_destructor'; names another function)
+009c7900   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  009c5890 RELOCATION_MATCH CFileInstaller::??0CFileInstaller@@QAE@XZ
+  009c5b60 RELOCATION_MATCH CTBaseSingleton<CFileInstaller>::??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z
+  009c7900 RELOCATION_MATCH CFileInstaller::??_GCFileInstaller@@UAEPAXI@Z
+EXIT 0

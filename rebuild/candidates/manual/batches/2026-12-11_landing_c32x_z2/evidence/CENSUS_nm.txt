@@ -1,0 +1,42 @@
+# CENSUS_nm: every landed rebuild/src/compiled source (base a851b52337) naming RemoveTintColour or ClearMeshEffect, except this run's four rows,
+# compiled with fx/cc.sh vc71rtm (+ its // Flags:), llvm-nm lines for either member (U = referenced, T = defined)
+== CTCBerserk_CleanupAbility_0078cd80.obj
+         U ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCBurntEffect_FinalCleanup_007cd930.obj
+         U ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCCreatureTintEffect_FinalCleanup_007cf040.obj
+         U ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCElectrocutedEffect_FinalCleanup_007ce390.obj
+         U ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+         U ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCElectrocutedEffect_OnKill_007ce3c0.obj
+         U ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+         U ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCElectrocutedEffect_OnRemove_007ce3f0.obj
+         U ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+         U ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCFlashOnHit_CTCFlashOnHit_007e3420.obj
+         U ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCFlashOnHit_FrameUpdate_007e33b0.obj
+         U ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCOracleMinigame_UpdateTints_007e6450.obj
+         U ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCTavernGameCardBase_TurnCardsBack_008f17d0.obj
+         U ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== CTCTavernGameSpotTheAddition_FrameUpdate_007d8e20.obj
+         U ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_CTCGraphicAppearanceAnimatedMesh_0077b250.obj
+== NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_CTCGraphicAppearanceStaticMeshFadeOutOnProximity_0077be40.obj
+== NGraphicAppearanceCTCGraphicAppearanceStaticMesh_CTCGraphicAppearanceStaticMesh_0077b9b0.obj
+== NGraphicAppearanceCTCGraphicAppearance_ClearAllMeshEffects_004bff60.obj
+         U ?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== NGraphicAppearanceCTCGraphicAppearance_ClearMeshEffect_004bfe20.obj
+00000000 T ?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== NGraphicAppearanceCTCGraphicAppearance_GetPMeshEffect_004bcf50.obj
+== NGraphicAppearanceCTCGraphicAppearance_GetTintColour_004bd040.obj
+== NGraphicAppearanceCTCGraphicAppearance_SetPMeshEffect_004c0240.obj
+         U ?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+== stdRbtree_equalrange_004c4080.obj
+== stdRbtreevoidpairvoidconstNGraphicAppearanceCTCGraphicAppearanceCMeshEffectPrior_erase_004c4c70.obj
+# the namespace-less spellings:
+0

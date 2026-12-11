@@ -2638,7 +2638,7 @@ address	symbol	status	leaf_given
 004bfb40	?SetLightingChannel@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitiveThemeChannelDesc@@_N1@Z	RELOCATION_MATCH	SetLightingChannel
 004bfce0	?CatchMessage@CTCGraphicAppearance@NGraphicAppearance@@QAEXPBUCMessage@@@Z	RELOCATION_MATCH	CatchMessage
 004bfe20	?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	RELOCATION_MATCH	ClearMeshEffect
-004bffc0	_Forward	RELOCATION_MATCH	_Forward
+004bffc0	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	RELOCATION_MATCH	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
 004bffd0	?SetActivePersistenceFlags@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	RELOCATION_MATCH	SetActivePersistenceFlags
 004c0000	?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z	RELOCATION_MATCH	?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z
 004c0050	?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z	RELOCATION_MATCH	AddPersistentPrimitive
@@ -6867,7 +6867,7 @@ address	symbol	status	leaf_given
 006463f0	?DetachTarget@@YIXPAUS@@@Z	RELOCATION_MATCH	DetachTarget
 006463ff	?Update@CQuestInfoElementBar@@QAE_NXZ	RELOCATION_MATCH	Update
 00646567	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ
-00646709	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	Clear
+00646709	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ
 00646c44	?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	RELOCATION_MATCH	DrawStatBarOnLeft
 00646d90	?GetCurrentChange@CMultiStatBar@@QAEJXZ	MATCH	GetCurrentChange
 00646dbd	?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	RELOCATION_MATCH	DrawStatBarOnLeft
@@ -11315,7 +11315,7 @@ address	symbol	status	leaf_given
 007cbee0	?NotifyOwnerProperty136@CFlashPropertySender136@@QAEXXZ	RELOCATION_MATCH	CFlash_
 007cbf20	?SetAICast@CTCMultiArrow@@QAEXJ@Z	MATCH	SetAICast
 007cbf50	?GetPerArrowDamageMultiplier@CTCMultiArrow@@QBEMXZ	MATCH	GetDamageMultiplier
-007cc120	?RemoveEffectOnWeapon@CTCMultiArrow@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	RemoveEffectOnWeapon
+007cc120	?RemoveEffectOnWeapon@CTCMultiArrow@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	?RemoveEffectOnWeapon@CTCMultiArrow@@QAEXPAVCThing@@@Z
 007cc2b0	?CreateAmmoEffect@CTCMultiArrow@@IAEXXZ	RELOCATION_MATCH	?CreateAmmoEffect@CTCMultiArrow@@IAEXXZ
 007cc410	?FinalCleanup@CTCMultiArrow@@IAEXXZ	RELOCATION_MATCH	?FinalCleanup@CTCMultiArrow@@IAEXXZ
 007cc850	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesMultiArrowDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesMultiArrowDef@@@@QAEXXZ
@@ -17870,7 +17870,7 @@ address	symbol	status	leaf_given
 009c76d0	?DeallocateMemory@?$CArray@USStringPair8@@@@QAEXXZ	RELOCATION_MATCH	DeallocateMemory
 009c7730	??0?$list@VCActiveFile@CFileInstaller@@V?$allocator@VCActiveFile@CFileInstaller@@@std@@@std@@QAE@ABV?$allocator@VCActiveFile@CFileInstaller@@@1@@Z	RELOCATION_MATCH	??0?$list@VCActiveFile@CFileInstaller@@
 009c7760	??1list_T_009c7760@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_009c7760@std@@
-009c7900	?ScalarDeletingDestructor@CFileInstaller@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009c7900	??_GCFileInstaller@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFileInstaller@@UAEPAXI@Z
 009c79d0	?GetDataFormatVersion@CDataBank@@QAEHXZ	MATCH	GetDataFormatVersion
 009c7d60	?Unload@CDataBankGroupEntry@@QAEXXZ	MATCH	Unload
 009c7d90	?Sizeof@CTextEntry@NGameText@@UBEKXZ	RELOCATION_MATCH	Sizeof
@@ -30016,3 +30016,6 @@ address	symbol	status	leaf_given
 0041a7e0	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	MATCH	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z
 0054e6f0	?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	RELOCATION_MATCH	?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
 0053e9a0	?ProcessEvent@CScrollingViewport@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ProcessEvent@CScrollingViewport@NUISystem@@UAEXW4EEvent@2@@Z
+009c5890	??0CFileInstaller@@QAE@XZ	RELOCATION_MATCH	??0CFileInstaller@@QAE@XZ
+009c5b60	??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z
+0079eaa0	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ	RELOCATION_MATCH	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ

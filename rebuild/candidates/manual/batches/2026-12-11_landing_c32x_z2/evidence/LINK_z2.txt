@@ -1,0 +1,9 @@
+# LINK_z2: deflink over the four new z2 objects (lvw_new_ns) plus the landed 0x0064BFBA object (HEAD source, compiled with fx/cc.sh vc71rtm /O2 /Oy), the one landed includer of the ORIGINAL_CURSOR_HELPERS inline ClearHighlighted
+DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [('007cc120.obj', 2, 60), ('0079eaa0.obj', 2, 60), ('bfba.obj', 1, 60)]
+definers 5 duplicates 1
+# ClearHighlighted COMDATs (selection, size, sha1 with relocation fields zeroed)
+004bffc0.obj sel 2 size 5 1c6805f0905b
+bfba.obj sel 2 size 5 1c6805f0905b
+# Same check on the HEAD objects (lvw_head_ns): the LowerBound duplicate above is pre-existing (0x0064BFBA's strict copy vs the callers' pick-any copies; not touched by z2)
+DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [('007cc120.obj', 2, 60), ('0079eaa0.obj', 2, 60), ('bfba.obj', 1, 60)]
+definers 5 duplicates 1

@@ -5042,7 +5042,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004bfd10	CatchMessage	NGraphicAppearance::CTCGraphicAppearance	__thiscall	void	2	CTCGraphicAppearance *,CMessageOnSetThingOwner *	1	yes	accepted									
 004bfe20	ClearMeshEffect	NGraphicAppearance::CTCGraphicAppearance	__thiscall	void	2	CTCGraphicAppearance *,void *	1	yes	accepted									
 004bff60	RemoveAllMeshEffectsInheritedFromCarrier	NGraphicAppearance::CTCGraphicAppearance	unknown	undefined	0		0	yes	accepted									
-004bffc0	TailJmp_ClearMeshEffect_004bffc0	_global	__thiscall	void	2	CTCGraphicAppearance *,void *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CTCGraphicAppearance_ClearMeshEffect_004bffc0.cpp
+004bffc0	ClearHighlighted	NGraphicAppearance::CTCGraphicAppearance	__thiscall	void	2	CTCGraphicAppearance *,void *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CTCGraphicAppearance_ClearMeshEffect_004bffc0.cpp
 004bffd0	SetActivePersistenceFlags	NGraphicAppearance::CTCGraphicAppearance	__thiscall	void	2	CTCGraphicAppearance *,ulong	1	yes	accepted									
 004c0000	UnregisterComponent	NGraphicAppearance::CTCGraphicAppearance	__thiscall	void	2	CTCGraphicAppearance *,CAGraphicAppearanceComponent *	1	yes	accepted									
 004c0050	AddPersistentPrimitive	NGraphicAppearance::CTCGraphicAppearance	unknown	undefined	0		0	yes	accepted									
@@ -34366,7 +34366,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009c5690	ThreadMain	CFileInstaller	__thiscall	void	1	CFileInstaller *	1	yes	accepted									
 009c5870	BeginThread	CFileInstaller	unknown	undefined	0		0	unmeasured	accepted									
 009c5890	CFileInstaller	CFileInstaller	__thiscall	undefined	1	CFileInstaller *	0	yes	accepted									
-009c5b60	`scalar deleting destructor'	CTBaseSingleton<CFileInstaller>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+009c5b60	`scalar deleting dtor'	CTBaseSingleton<class CFileInstaller>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 009c5be0	Dtor_CCharStringBase_009c5be0	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009c5be0.cpp
 009c5d40	CCountedPointer_Release_009c5d40	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009c5d40.cpp
 009c5ec0	fill<CFileInstaller::CBufferChunk*,CFileInstaller::CBufferChunk>	std	__fastcall	void	3	CObjectFamilyEntry *,CObjectFamilyEntry *,CObjectFamilyEntry *	1	yes	accepted									
@@ -34419,7 +34419,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009c7730	list	std::list	unknown	undefined	0		0	yes	review-medium									
 009c7760	~list	std::list<T_009c7760>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CActiveFile_OnReadFinished_009c7760.cpp
 009c7850	resize	std::vector<CFileInstaller::CBufferChunk>	__thiscall	void	2	vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>,std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>_>_> *,uint	1	yes	accepted									
-009c7900	`scalar_deleting_destructor'	CFileInstaller	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CLandscapeBackgroundPatch_vectordeletingdestructor_009c7900.cpp
+009c7900	`scalar deleting dtor'	CFileInstaller	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CLandscapeBackgroundPatch_vectordeletingdestructor_009c7900.cpp
 009c7980	ConstructString	NGameText	__fastcall	bool	2	CWideString *,CWideString *	1	yes	accepted									
 009c79d0	GetDataFormatVersion	NGameText::CDataBank	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 009c79e0	GetEnumerationType	NGameText::CDataBank	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

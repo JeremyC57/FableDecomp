@@ -2435,7 +2435,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CTCFireballSpell@@6B@	0126e964	007c8760
 ??_7CTCCreatureGeneratorCreator@@6B@	0126eb3c	007c9720
 ?OnReadFinishedBase@@YIXPAUCActiveFile@@@Z	007cbb80	007cbc20
-?RemoveTintColour@CTCGraphicAppearance@@QAEXPAX@Z	004bfae0	007cc120
 ??_7CTCMultiArrow@@6B@	0126ed7c	007cc7d0
 ?Init@CTCMultiArrow@@QAEXXZ	007cc4d0	007cc7d0
 ?LeaveGame@CTCTavernGameCoinBase@@UAEXXZ	008ef110	007cf460
@@ -24788,7 +24787,6 @@ _g_emptyWideStringData	0129a8e0	0099bdb0
 ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@AAEXPAU?$_Rb_tree_node@PAVCComponent@NUISystem@@@2@@Z	00534c60	00534c60
 ?_M_erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@Z	00623560	0061a500
 ?_M_erase@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@2@@Z	00630a10	00630a10
-?ClearMeshEffect@CTCGraphicAppearance@@QAEXPAX@Z	004bffc0	00646709
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@2@@Z	00696900	00696900
 ?__find@@YIPAUCIntelligentPointerThing@@PAU1@0ABQAVCThing@@ABUrandom_access_iterator_tag@@@Z	006e66e0	006e5790
 ?push_back@CPeopleVector@@QAEXABUCIntelligentPointerThing@@@Z	004ad520	006e5790

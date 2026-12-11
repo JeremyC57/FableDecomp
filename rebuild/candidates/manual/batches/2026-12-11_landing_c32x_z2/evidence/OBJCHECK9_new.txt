@@ -1,0 +1,3 @@
+00646709 ['leaf:Clear']
+007cc120 ['leaf:RemoveEffectOnWeapon']
+objcheck bad 2 of 4

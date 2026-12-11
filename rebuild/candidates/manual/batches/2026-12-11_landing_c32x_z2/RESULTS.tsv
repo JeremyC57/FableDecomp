@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+004bffc0	ACCEPT	_Forward	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+00646709	ACCEPT	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+0079eaa0	ACCEPT	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+007cc120	ACCEPT	?RemoveEffectOnWeapon@CTCMultiArrow@@QAEXPAVCThing@@@Z	?RemoveEffectOnWeapon@CTCMultiArrow@@QAEXPAVCThing@@@Z	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS

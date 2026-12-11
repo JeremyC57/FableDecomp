@@ -318,16 +318,18 @@ public:
     // Retail opt-in (chunk 867, row 0x0064BFBA NPlayerGui::CDrawHighlightingTargetingCursor::Draw): FableWin.pdb
     // ?SetAsHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXMMABVCRGBColour@@_N1W4EAppearanceMeshEffectPriority@2@PAX@Z (out of
     // line at 0x004C04C0: the two widths, the colour by reference, two bools, the priority and the owner key pushed) and
-    // ?ClearMeshEffect@..@@QAEXPAX@Z (0x004BFFC0, the owner key). Declarations only; no layout change.
+    // ?ClearMeshEffect@..@@QAEXPAX@Z (0x004BFE20, the owner key; 0x004BFFC0 is ClearHighlighted, its five-byte forwarder). Declarations
+    // only; no layout change.
     void SetAsHighlighted(float widthWorldSpace, float widthScreenSpace, const CRGBColour& colour, bool, bool,
                           EAppearanceMeshEffectPriority priority, void* owner);   // 0x004C04C0
-    void ClearMeshEffect(void* owner);                        // 0x004BFFC0
+    void ClearMeshEffect(void* owner);                        // 0x004BFE20
 #ifdef FABLE_RETAIL_CARD_HIGHLIGHT_UPDATE_PASS32
-    // The original public helper is a five-byte retail forwarder at 004BFFC0.
+    // The original public helper is a five-byte retail forwarder at 004BFFC0 (row 0x004BFFC0; jmp to ClearMeshEffect 0x004BFE20).
     void ClearHighlighted(void* owner);
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_GRAPHIC_APPEARANCE_NEW; }
 #elif defined(FABLE_RETAIL_CTCGRAPHICAPPEARANCE_ORIGINAL_CURSOR_HELPERS)
-    // Both original TPI records; donor01D07EF0 forwards key to01D06DF0; native004BFFC0 remains the external callee.
+    // Both original TPI records; donor01D07EF0 forwards key to01D06DF0; native004BFFC0 remains the external callee
+    // (row 0x004BFFC0 emits this inline body as its pick-any COMDAT).
     void ClearHighlighted(void* key) { ClearMeshEffect(key); }
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_GRAPHIC_APPEARANCE_NEW; }
 #endif

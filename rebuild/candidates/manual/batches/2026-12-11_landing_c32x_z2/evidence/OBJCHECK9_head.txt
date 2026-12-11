@@ -1,0 +1,4 @@
+004bffc0 ['leaf:_Forward']
+00646709 ['leaf:Clear']
+007cc120 ['leaf:RemoveEffectOnWeapon']
+objcheck bad 3 of 4

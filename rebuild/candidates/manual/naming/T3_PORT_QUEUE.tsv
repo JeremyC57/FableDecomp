@@ -316,7 +316,6 @@ tracker	0x00DFDE30	SELF PORT, callers already agree on ??0?$vector@VCScriptThing
 nf296	0x006925A0	4-byte owner body (defines ?M@C_006925a0@@; the table also binds a CCombatActionBase spelling): identity research, likely shared	NF296
 nf296	0x00662170	13-byte owner body (defines CPixelShader_CountReferences): identity research	NF296
 nf296	0x00661E70	12-byte owner body (CTCPhysicsStandard_CanCollideWithLandscape): identity research	NF296
-nf296	0x004BFFC0	5-byte jmp owner (_Forward): identity research	NF296
 nf296	0x00CB7D60	owner defines CScriptManager::FindScriptBinding; donor body is IsEntityScriptBound: self port / identity	NF296
 nf296	0x0073A840	owner defines func_0073a840: self port	NF296
 nf296	0x005DAA00	owner on stand-in class CTCWeapon_Getters: self port	NF296
@@ -331,7 +330,6 @@ nf296	0x00a62050	entry 393: unit 3. Local CShaderDataBank (binder ??_G; donor ~C
 nf296	0x0077cca0	entry 499: unit 3. Local CTCHighlightItem (binder OnSetInLimbo; the donor one calls it): Update -> protected DoStopRunning (Ego_r + FableWin IAE). Left: 0x0077D140 binds the public ?DoStopRunning@CTCHighlightItem@@QAEXXZ (access fix, with the owner); (skipped-port) 0x0077CDE0 declares DoHighlightAct	NF296 done-partial
 nf296	0x00661e70	entry 607: unit 4. Local CThingCreatureBase: IsCollidingWithLandscape -> IsAbortingCurrentAction (Ego_r + FableWin QBE; 12-byte body; donor CCreatureAction_ScorpionCharge::FinishAction calls it). Left: 0x00843C10 IsBusy (skipped-held: NF295 entry). Self row 0x00661E70 defines ?CTCPhysicsStandard_Can	NF296 done-partial
 nf296	0x0048db13	entry 663: unit 4. Local CWorld: IsInSpecialMode (QAE) -> IsPerformingRegionLoad const (Ego_r + FableWin QBE; 22 bytes; donor CSubtitleRenderer::IsAllowedToSetText calls it). Left: 0x0064401C (skipped-held: NF295 entry).	NF296 done-partial
-nf296	0x004bffc0	entry 484: unit 4. Local NGraphicAppearance::CTCGraphicAppearance: ClearMeshEffect_004bffc0 -> ClearHighlighted (Ego_r + FableWin QAE; 5-byte jmp body; donor CTCTavernGameSpotTheAddition::FrameUpdate / CTCTavernGameCardBase::TurnCardsBack call it). Left (skipped-port): 0x0079EAA0 / 0x00646709 declar	NF296 done-partial
 nf296	0x0073a840	entry 455: unit 4. Local CTCCreatureModeManager: RestartCurrentMode / UpdateFrontMode / OnUnsheatheFinished -> RefreshCurrentMode (Ego_r + FableWin QAE; each donor caller calls it; CTCBerserk OnKill / OnRemove through the donor FinalCleanup, inlined in retail) in 9 rows (the table listed 3). 0x0069F	NF296 done-partial
 nf296	0x0073a8a0	entry 456: unit 4. Local CTCCreatureModeManager: HasMode(unsigned long) (QAE) -> IsModeActive const (Ego_r + FableWin QBE_NK; donor CTCKrakenTentacle::GetShouldStrike / CCreatureAction_JackFall::FinishAction call it). Left: 0x009624D0 (skipped-held: NF297 holds its lock; HasMode(long), _NJ), 0x00962	NF296 done-partial
 nf296	0x0065914b	entry 574: unit 4. Local CTCVillage: IsCrimeHandled / IsDeedHandled -> HasCrimeBeenReported (Ego_r + FableWin QAE_NJ; donor CTCCreatureOpinionOfHero::ReportAllCrimes and CAIStateGroup_MinionReactToCrime::IsRunnable call it). Left: 0x00930A70 (T3_PORT_QUEUE row: not touched).	NF296 done-partial

@@ -7,9 +7,12 @@
 //   forwarders), as for CTCDivineWrath / CTCUnholyPower / CTCBulletTime; Ego_r.pdb `?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ`.
 //   The catalog's "CThing_OnDestroy" is descriptive.
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inline GetInterface: 0x5B = CTCGraphicAppearance,
-//   bitset word +0x28 bit 27; 0x10 = the sound player, word +0x20 bit 16), CTCGraphicAppearance::ClearMeshEffect(void* key)
+//   bitset word +0x28 bit 27; 0x10 = the sound player, word +0x20 bit 16), NGraphicAppearance::CTCGraphicAppearance::ClearHighlighted(void* key)
 //   0x004BFFC0 (key = this, as CTCMultiArrow::RemoveEffectOnWeapon), CTCSoundPlayer::StopAttachedSound(unsigned long) 0x0066ADD0.
 // Layout: Ego_r.pdb = retail: LoopingSound +0x40, Pausable +0x44.
+// Callee respell (C32X, 2026-12-11, unit RESPELL:004bffc0): the call to 0x004BFFC0 was spelt ?ClearMeshEffect@CTCGraphicAppearance@@QAEXPAX@Z
+//   (no namespace; the real ClearMeshEffect is 0x004BFE20); now the PDB name of 0x004BFFC0,
+//   ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z (Ego_r + FableWin), the spelling the table binds there.
 // Shape: the appearance through the out-parameter GetInterface; `Pausable = false` then the inline StopSound(LoopingSound)
 //   (the sound id is read into ebx before the flag store, the lookup re-reads the caster); the out-of-line StopSound at
 //   0x0079DDB0 (called by the landed Pause) is inlined here.
@@ -43,10 +46,12 @@ public:
     }
 };
 
+namespace NGraphicAppearance {
 class CTCGraphicAppearance {                             // interface 0x5B
 public:
-    void ClearMeshEffect(void* key);                     // 0x004BFFC0
+    void ClearHighlighted(void* key);                    // 0x004BFFC0
 };
+}
 
 class CTCSoundPlayer {                                   // interface 0x10
 public:
@@ -76,9 +81,9 @@ protected:
 
 void CTCPhysicalShieldSpell::FinalCleanup()
 {
-    CTCGraphicAppearance* appearance;
+    NGraphicAppearance::CTCGraphicAppearance* appearance;
     if (ParentThing->GetInterface(&appearance, 0x5b))
-        appearance->ClearMeshEffect(this);
+        appearance->ClearHighlighted(this);
     Pausable = false;
     StopSound(LoopingSound);
 }

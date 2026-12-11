@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+009c5890	ACCEPT	??0CFileInstaller@@QAE@XZ	??0CFileInstaller@@QAE@XZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+009c5b60	ACCEPT	??_GCTBaseSingleton@@UAEPAXI@Z	??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+009c7900	ACCEPT	?ScalarDeletingDestructor@CFileInstaller@@QAEPAXI@Z	??_GCFileInstaller@@UAEPAXI@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

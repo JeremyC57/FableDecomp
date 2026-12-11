@@ -1,0 +1,25 @@
+# COMDAT copies (selection, size, sha1 with relocation fields zeroed): z1 ctor 009c5890, z1 009c5b60, z1 thin row 009c7900, v1n destructor 009c5170 (the Codex source, compiled here with fx/cc.sh /O2 /Oy)
+## ??_GCFileInstaller@@UAEPAXI@Z
+009c5890.obj sel 2 size 30 6cfd6ed8ca17
+009c5b60.obj absent
+009c7900.obj sel 2 size 30 6cfd6ed8ca17
+dtor.obj sel 2 size 30 6cfd6ed8ca17
+## ??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z
+009c5890.obj sel 2 size 31 78bd52438f10
+009c5b60.obj sel 2 size 31 78bd52438f10
+009c7900.obj sel 2 size 31 78bd52438f10
+dtor.obj sel 2 size 31 78bd52438f10
+## ??_7?$CTBaseSingleton@VCFileInstaller@@@@6B@
+009c5890.obj sel 2 size 4 9069ca78e745
+009c5b60.obj sel 2 size 4 9069ca78e745
+009c7900.obj sel 2 size 4 9069ca78e745
+dtor.obj sel 2 size 4 9069ca78e745
+## ??_7CFileInstaller@@6B@
+009c5890.obj sel 2 size 4 9069ca78e745
+009c5b60.obj absent
+009c7900.obj sel 2 size 4 9069ca78e745
+dtor.obj sel 2 size 4 9069ca78e745
+# link: z1 ctor + z1 009c5b60 + v1n destructor (one object per TU; the thin row 009c7900 is the ctor TU again, Option S)
+definers 3 duplicates 0
+# link: z1 thin row 009c7900 + z1 009c5b60 + v1n destructor
+definers 3 duplicates 0

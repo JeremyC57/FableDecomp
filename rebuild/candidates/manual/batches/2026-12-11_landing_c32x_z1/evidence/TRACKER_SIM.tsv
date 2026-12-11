@@ -1,0 +1,5 @@
+address	old	new	pdb_spelling	fix	spellings_new
+009c5170	-	agree_pdb	??1CFileInstaller@@UAE@XZ	other	??1CFileInstaller@@UAE@XZ (009c7900)
+009c5b60	agree_std	agree_pdb	??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z	other	??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z (self)
+009c7900	rtti_identified	agree_pdb	??_GCFileInstaller@@UAEPAXI@Z	other	??_GCFileInstaller@@UAEPAXI@Z (self)
+0129b414	-	agree_pdb	??_7?$CTBaseSingleton@VCFileInstaller@@@@6B@	other	??_7?$CTBaseSingleton@VCFileInstaller@@@@6B@ (009c5b60)

@@ -1,0 +1,2 @@
+address	module_now	name_now	module_new	name_new
+004bffc0	_global	TailJmp_ClearMeshEffect_004bffc0	NGraphicAppearance::CTCGraphicAppearance	ClearHighlighted

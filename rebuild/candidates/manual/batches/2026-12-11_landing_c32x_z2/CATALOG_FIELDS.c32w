@@ -1,0 +1,2 @@
+address	field	new	old	note
+004bffc0	auto_re_name	NGraphicAppearance::CTCGraphicAppearance::ClearHighlighted	_global::TailJmp_ClearMeshEffect_004bffc0	rebuild/oracles/auto-re-candidates.tsv name column; PDB name of 0x004BFFC0 (Ego_r + FableWin ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z; reloc_bindings already binds it here, witness 0x007CE390); the old label named the callee 0x004BFE20, not this function

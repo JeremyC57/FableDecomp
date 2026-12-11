@@ -75255,7 +75255,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004bffc0'
-        Module = '_global'
+        Module = 'NGraphicAppearance::CTCGraphicAppearance'
         Source = '00/4b/CTCGraphicAppearance_ClearMeshEffect_004bffc0.cpp'
         TestSource = '00/4b/CTCGraphicAppearance_ClearMeshEffect_004bffc0_test.cpp'
         PassPattern = 'PASS_004bffc0'
@@ -139903,7 +139903,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009c5b60'
-        Module = 'CTBaseSingleton<CFileInstaller>'
+        Module = 'CTBaseSingleton<class CFileInstaller>'
         Source = '00/9c/CTBaseSingleton_ScalarDeletingDestructor_009c5b60.cpp'
         TestSource = '00/9c/CTBaseSingleton_ScalarDeletingDestructor_009c5b60_test.cpp'
         PassPattern = '009c5b60_TEST PASS'

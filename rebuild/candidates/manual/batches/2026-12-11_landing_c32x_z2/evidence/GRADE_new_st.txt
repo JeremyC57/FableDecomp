@@ -1,0 +1,16 @@
+addr       parity           behav  name
+004bffc0   RELOCATION_MATCH PASS   TailJmp_ClearMeshEffect_004bffc0
+00646709   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00646709   WARN SHARED_HEADER_AVAILABLE CDrawHighlightingTargetingCursor (engine/NPlayerGui_CDrawHighlightingTargetingCursor.h)
+00646709   HEADER_POLICY    -      Clear
+0079eaa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0079eaa0   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0079eaa0   WARN SHARED_HEADER_AVAILABLE CTCPhysicalShieldSpell (engine/CTCPhysicalShieldSpell.h)
+0079eaa0   HEADER_POLICY    -      FinalCleanup
+007cc120   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007cc120   WARN SHARED_HEADER_AVAILABLE CTCMultiArrow (engine/CTCMultiArrow.h)
+007cc120   HEADER_POLICY    -      RemoveEffectOnWeapon
+
+WINS: 1
+  004bffc0 RELOCATION_MATCH _global::?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+EXIT 0

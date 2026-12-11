@@ -1,0 +1,7 @@
+# leaf ??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CTBaseSingleton@VCFileInstaller@@@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingleton@VCFileInstaller@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0ProbeFileInstallerSingleton@?A0x0644aa95@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?ReferenceFileInstallerSingletonVtable@?A0x0644aa95@@YAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GProbeFileInstallerSingleton@?A0x0644aa95@@UAEPAXI@Z

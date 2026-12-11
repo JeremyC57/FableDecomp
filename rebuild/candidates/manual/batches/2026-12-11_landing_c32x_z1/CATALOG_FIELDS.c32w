@@ -1,0 +1,2 @@
+address	field	new	old	note
+009c7900	auto_re_name	CFileInstaller::`scalar deleting destructor'	CFileInstaller::`scalar_deleting_destructor'	rebuild/oracles/auto-re-candidates.tsv name column; the underscore label raises STANDIN_LEAF on a real ??_G leaf (GOTCHAS NF424); standin_leaf.standin() returns None with the new label (checked)

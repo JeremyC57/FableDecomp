@@ -3,9 +3,13 @@
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CC120, length 102 bytes (`ret 4`).
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface, type 0x5B = bit 27 of CThing+0x28),
-// CTCGraphicAppearance::ClearMeshEffect(void* key) @ 0x004BFFC0 and RemoveTintColour(void* owner) @ 0x004BFAE0 (key = this).
+// NGraphicAppearance::CTCGraphicAppearance::ClearHighlighted(void* key) @ 0x004BFFC0 and RemoveTintColour(void* owner) @ 0x004BFAE0 (key = this).
 // Layout: PDB CTCMultiArrow (0x4C; retail 0x48 with a 12-byte vector): RemovedEffect +0x20 (PDB offset).
 // Shape: IS_ALIVE `&&` the out-pointer GetInterface; RemovedEffect set on every path past the first test.
+// Callee respell (C32X, 2026-12-11, unit RESPELL:004bffc0): the class is NGraphicAppearance::CTCGraphicAppearance (PDB), so both calls
+//   take the namespace: 0x004BFFC0 was spelt ?ClearMeshEffect@CTCGraphicAppearance@@QAEXPAX@Z (the real ClearMeshEffect is 0x004BFE20), now
+//   its PDB name ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z; 0x004BFAE0 is
+//   ?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z (Ego_r + FableWin; bound, witness 0x007CE390).
 #include "fable_compiler.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -43,10 +47,12 @@ template<class T> struct CRetailVector {        // STLport vector<T> (12 bytes)
     unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
     T& operator[](unsigned long n) const { return *(begin() + n); }
 };
+namespace NGraphicAppearance {
 struct CTCGraphicAppearance {
-    void ClearMeshEffect(void* key);            // 0x004BFFC0
+    void ClearHighlighted(void* key);           // 0x004BFFC0
     void RemoveTintColour(void* owner);         // 0x004BFAE0
 };
+}
 class CTCMultiArrow { public:
     virtual void v00();
     CThing* ParentThing;                        // +0x04 (CTCBase)
@@ -63,9 +69,9 @@ class CTCMultiArrow { public:
 void CTCMultiArrow::RemoveEffectOnWeapon(CThing* weapon)
 {
     if (!RemovedEffect) {
-        CTCGraphicAppearance* appearance;
+        NGraphicAppearance::CTCGraphicAppearance* appearance;
         if (weapon && !(weapon->m_flags91 & 1) && weapon->GetInterface(&appearance, 0x5b)) {
-            appearance->ClearMeshEffect(this);
+            appearance->ClearHighlighted(this);
             appearance->RemoveTintColour(this);
         }
         RemovedEffect = true;

@@ -1,0 +1,3 @@
+address	old_leaf	new_leaf	basis
+009c5b60	??_GCTBaseSingleton@@UAEPAXI@Z	??_G?$CTBaseSingleton@VCFileInstaller@@@@UAEPAXI@Z	the symbol the new object emits (strict leaf gate)
+009c7900	`scalar_deleting_destructor'	??_GCFileInstaller@@UAEPAXI@Z	the symbol the new object emits (strict leaf gate)
