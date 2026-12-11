@@ -1,0 +1,5 @@
+address	module	name	length
+007ff2f0	CTCNamedUserActionPoints	OnCreate	360
+00985a60	CAIStateGroup_OpinionReactionRoot	MarriageCommentUpdate	752
+00986830	CAIStateGroup_OpinionReactionRoot	BackAwayUpdate	733
+00c780c0	CFloatReverbParameterTranslator	UpdateDiffusion	133

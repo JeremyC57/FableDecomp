@@ -1,0 +1,3 @@
+address	old	new	pdb_spelling	fix	spellings_new
+007ff2f0	-	agree_pdb	?OnCreate@CTCNamedUserActionPoints@@UAEXXZ	other	?OnCreate@CTCNamedUserActionPoints@@UAEXXZ (self)
+012bf158	-	agree_descriptive			_sc_fDefaultShortReverbInputGain (00c780c0)

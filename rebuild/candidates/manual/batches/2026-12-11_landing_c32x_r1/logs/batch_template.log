@@ -1,0 +1,9 @@
+== r1
+keypayload: 2 texts changed
+vland rc=0
+WINS: 4
+LANDED 4 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	_sc_fDefaultShortReverbInputGain	012bf158	00c780c0	C32X: relocation of the new row 00c780c0 (reloc_identity pair; no binding at HEAD); the array's own a multi-target before 20 after 20 new [] 
+objcheck bad 1 of 4
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

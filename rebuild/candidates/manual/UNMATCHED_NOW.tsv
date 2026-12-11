@@ -112,7 +112,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 007f6200	CTCTargetingAI::UpdatePBestEnemyCreatureForAttack	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The old enemy and receiver occupy opposite frame words near 007F621C. The later component-selection paths retain additional differences.	original	1472			
 007f7ef0	_Find_if<CThing**,std::_Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	464			
 007fa26c	CTCActionUseBuyHouse::OnCreate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	36			
-007ff2f0	CTCGraphicAppearance_InitDummyObjectsWithNames	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	688			
 00807c30	std_remove_if_ByPredicate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	752			
 00807f20	std_find_if_EnemyFilter	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	512			
 00816410	NHitLocations::CPhysicalPrimitiveCylinder::GetClosestPointToPos2D	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1169v1174)	gapscan	1184			
@@ -243,7 +242,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c733d0	CAudioSource::ApplySoftware	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	610			
 00c75050	CQ_GuildTrainingSkillScript_InitializePrimeHashTables	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	240			
 00c755b0	CQ_GuildTrainingSkillScript_InitializeSkillSlots	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	192			
-00c780c0	Audio_Channel_ComputeEnvelope_Amplitude	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	144			
 00cb2590	ImeUI_FormatCompStringDisplay	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	224			
 00cbf7fe	PlayCutsceneSound	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	465			
 00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2821v2755)	gapscan	2768			

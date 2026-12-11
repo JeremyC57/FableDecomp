@@ -1,0 +1,13 @@
+symbol	target	witness
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	007ff2f0
+??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	007ff2f0
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	007ff2f0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	007ff2f0
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	007ff2f0
+_memmove	00bfeae6	007ff2f0
+?GetAllDummyObjectNames@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	004bdb40	007ff2f0
+??0CCharString@@QAE@ABV0@@Z	0099ec30	007ff2f0
+?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	00433530	007ff2f0
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990	007ff2f0
+??1CCharString@@QAE@XZ	0099eae0	007ff2f0
+_free	00bfea14	007ff2f0

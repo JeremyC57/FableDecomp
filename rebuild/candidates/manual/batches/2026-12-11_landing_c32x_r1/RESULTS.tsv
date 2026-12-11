@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+007ff2f0	RELOCATION_MATCH	-	?OnCreate@CTCNamedUserActionPoints@@UAEXXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00985a60	RELOCATION_MATCH	-	?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00986830	RELOCATION_MATCH	-	?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00c780c0	RELOCATION_MATCH	-	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

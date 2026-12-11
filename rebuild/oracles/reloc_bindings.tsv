@@ -42192,3 +42192,4 @@ _IID_IDirectSound	012ac644	00c56f70
 ?AtRest@CTCTavernGameCoinBase@@QAE_NM@Z	008ef1b0	007d2ff0
 ?UpdateCoins@CTCTavernGameCoinBase@@QAEXM@Z	008ef520	007d2ff0
 ?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ	008ef2f0	007d2ff0
+_sc_fDefaultShortReverbInputGain	012bf158	00c780c0

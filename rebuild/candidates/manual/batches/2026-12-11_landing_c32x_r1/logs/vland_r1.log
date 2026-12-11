@@ -1,0 +1,18 @@
+addr       parity           behav  name
+007ff2f0   RELOCATION_MATCH PASS   OnCreate
+00985a60   RELOCATION_MATCH PASS   MarriageCommentUpdate
+00986830   WARN RELOC_NAME: ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z -> 007c2930 labelled 'CIntelligentPointer<const CThing>::CIntelligentPointer'
+00986830   RELOCATION_MATCH PASS   BackAwayUpdate
+00c780c0   RELOCATION_MATCH PASS   UpdateDiffusion
+
+WINS: 4
+  007ff2f0 RELOCATION_MATCH CTCNamedUserActionPoints::?OnCreate@CTCNamedUserActionPoints@@UAEXXZ
+  00985a60 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986830 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00c780c0 RELOCATION_MATCH CFloatReverbParameterTranslator::?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z
+
+LANDED 4 wins into src/compiled + tests + catalog + oracle
+  CTCNamedUserActionPoints_OnCreate_007ff2f0
+  CAIStateGroupOpinionReactionRoot_MarriageCommentUpdate_00985a60
+  CAIStateGroupOpinionReactionRoot_BackAwayUpdate_00986830
+  CFloatReverbParameterTranslator_UpdateDiffusion_00c780c0

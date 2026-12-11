@@ -3193,6 +3193,7 @@ va	section	kind	evidence
 0x012BF088	.rdata	bound	_sc_fDefaultShortReverbCrossfeedGainMatrix (witness 00c75ce0)
 0x012BF0C8	.rdata	bound	??_7CVtable_012bf0c8@@6B@ (witness 00c77440)
 0x012BF138	.rdata	bound	_sc_fDefaultLongReverbInputDelay (witness 00c78150)
+0x012BF158	.rdata	bound	_sc_fDefaultShortReverbInputGain (witness 00c780c0)
 0x012BF178	.rdata	bound	_sc_fDefaultShortReverbInputDelay (witness 00c77c80)
 0x012BF1C4	.rdata	bound	??_7COggVorbisStream@@6B@ (witness 00c88780)
 0x012BF1DC	.rdata	bound	??_7CVtable_012bf1dc@@6B@ (witness 00c888f0)

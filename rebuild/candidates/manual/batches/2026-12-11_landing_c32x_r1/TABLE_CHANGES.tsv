@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	_sc_fDefaultShortReverbInputGain	012bf158	00c780c0	C32X: relocation of the new row 00c780c0 (reloc_identity pair; no binding at HEAD); the array's own address: retail 0x00C780CB `mov edi,0x012BF158` is the object's DIR32 with addend 0. The row's other pair (0x012BF150, retail 0x00C780FE `fmul [eax+0x012BF150]`) is the same symbol with addend -8 (object `fmul -8[eax]`), an interior reference into the landed _sc_fDefaultLongReverbInputDelay [2][4] span 0x012BF138..0x012BF157: dropped from pairs/, no table line (C32X)

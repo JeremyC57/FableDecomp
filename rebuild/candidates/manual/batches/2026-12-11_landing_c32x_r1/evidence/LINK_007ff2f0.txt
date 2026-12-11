@@ -1,0 +1,2 @@
+DUP ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z [('004133a0.obj', 1, 30), ('004509f8.obj', 1, 28), ('004b75e0.obj', 1, 30), ('004b77e0.obj', 1, 30), ('006f8fa0.obj', 1, 30), ('0073d7a0.obj', 1, 30), ('0077e0a0.obj', 1, 30), ('009a9940.obj', 1, 30), ('00a3f730.obj', 1, 30), ('00a6e570.obj', 1, 30)]
+definers 26 duplicates 1

@@ -29989,3 +29989,7 @@ address	symbol	status	leaf_given
 006e7b40	??0CScriptThing@@QAE@XZ	RELOCATION_MATCH	??0CScriptThing@@QAE@XZ
 00b66c10	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	RELOCATION_MATCH	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z
 00766dd0	?FrameUpdate@CTCObjectAugmentations@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCObjectAugmentations@@UAEXXZ
+007ff2f0	?OnCreate@CTCNamedUserActionPoints@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCNamedUserActionPoints@@UAEXXZ
+00985a60	?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	RELOCATION_MATCH	?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+00986830	?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	RELOCATION_MATCH	?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+00c780c0	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	RELOCATION_MATCH	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z

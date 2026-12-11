@@ -1,0 +1,5 @@
+address	class	verdict	reason	headers
+007ff2f0	CTCNamedUserActionPoints	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00985a60	CAIStateGroup_OpinionReactionRoot	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test body-copy (the repo-contract test never runs the row's code: RULINGS_NEEDED R-HOSTMODEL)	none
+00986830	CAIStateGroup_OpinionReactionRoot	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test body-copy (the repo-contract test never runs the row's code: RULINGS_NEEDED R-HOSTMODEL)	none
+00c780c0	CFloatReverbParameterTranslator	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none

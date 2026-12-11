@@ -23725,7 +23725,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007fefe0	GetFullNamedActionPoint	CTCNamedUserActionPoints	__thiscall	bool	5	CTCNamedUserActionPoints *,CThing *,CCharString,long *,long	1	yes	accepted									
 007ff0c0	IsActionPointIndexBlocked	CTCNamedUserActionPoints	__thiscall	bool	5	CTCNamedUserActionPoints *,CThing *,C3DVector *,CRightHandedSet *,long	1	yes	accepted									
 007ff190	GetFreeNamedActionPoint	CTCNamedUserActionPoints	__thiscall	bool	8	CTCNamedUserActionPoints *,CThing *,C3DVector *,CRightHandedSet *,CCharString,long *,long,bool	1	yes	accepted									
-007ff2f0	CTCGraphicAppearance_InitDummyObjectsWithNames	_global	unknown	undefined	0		0	yes	accepted									
+007ff2f0	OnCreate	CTCNamedUserActionPoints	unknown	undefined	0		0	yes	accepted									
+007ff460	FUN_007ff460	_global	unknown	undefined	0		0			discovered	boundary							
 007ff5a0	__find_if<std::pair<EClothingSuitPart, bool> *, CIsSuitPartType>	std	unknown	undefined	0		0			discovered	gapscan							
 007ff7d0	Create	CTCDHeroSuit	__fastcall	CThing *	2	long,C3DVector *	1	yes	accepted									
 007ff8a0	OnCreate	CTCDHeroSuit	unknown	undefined	0		0	yes	accepted									
@@ -33045,10 +33046,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00985440	HeroImitationPlayUpdate	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
 009857d0	HeroTitleAtHeroUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0	yes	accepted									
 009859a0	HeroTitleToSelfUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0	yes	accepted									
+00985d50	FUN_00985d50	_global	unknown	undefined	0		0			discovered	boundary							
 00985f40	WifeClothingUpdate	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	2	CAIStateGroup_OpinionReactionRoot *,EOpinionAttitudeType	1	yes	accepted									
 00986210	CallingChildrenIsRunnable	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
 009863e0	CommentAboutHeroIsRunnable	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
 00986510	MarriageCommentIsRunnable	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
+00986b10	FUN_00986b10	_global	unknown	undefined	0		0			discovered	boundary							
 00986c30	operator()<CThingAICreature const>	CThingCompare_Nearest	__thiscall	CThingMarker *	3	CThingCompare_Nearest *,CThingMarker *,CThingMarker *	1	yes	accepted									
 00986d90	GetPBestThing<CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsAlliedWithFaction >, CThingCompare_Nearest, const CThingAICreature>	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,CFilter_Bind2<CThingFilter_IsNot,CThingFilter_IsAlliedWithFaction> *,CThingCompare_Nearest *,CThingAICreature * *	1	yes	accepted									
 00986e30	GetPFirstThing<CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >, const CThingAICreature>	CThingSearchTools	__thiscall	bool	3	CThingSearchTools *,CFilter_Bind3<CThingFilter_IsNot,CThingFilter_IsCreatureType,CThingFilter_In2DRange> *,CThingAICreature * *	1	yes	accepted									
@@ -47780,7 +47783,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c77d90	PanToGains	CFloatReverbParameterTranslator	unknown	undefined	0		0	yes	accepted									
 00c77fc0	UpdateEchoTime	CFloatReverbParameterTranslator	unknown	undefined	0		0	yes	accepted									
 00c78040	UpdateModulationDepth	CFloatReverbParameterTranslator	unknown	undefined	0		0	yes	accepted									
-00c780c0	Audio_Channel_ComputeEnvelope_Amplitude	_global	unknown	undefined	0		0	yes	accepted									
+00c780c0	UpdateDiffusion	CFloatReverbParameterTranslator	unknown	undefined	0		0	yes	accepted									
 00c78150	UpdateSize	CFloatReverbParameterTranslator	unknown	undefined	0		0	yes	accepted									
 00c783b0	UpdateReverbPan	CFloatReverbParameterTranslator	__thiscall	void	2	CKilledThing *,CTCHeroStats *	1	yes	accepted									
 00c783f0	Translate	CFloatReverbParameterTranslator	unknown	undefined	0		0	yes	accepted									
@@ -58649,3 +58652,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d45dd0	NScript::CQ_GuildTrainingScript::RunTutorials	NScript::CQ_GuildTrainingScript	unknown	undefined	0		0			discovered	function_partition							
 0052ad00	CThingMarker::Alloc	CThingMarker	unknown	undefined	0		0			discovered	function_partition							
 0062d190	EAUseProjectileWeaponThirdPerson	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00985a60	MarriageCommentUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
+00986830	BackAwayUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							

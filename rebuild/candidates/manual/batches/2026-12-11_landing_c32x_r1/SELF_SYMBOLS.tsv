@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+007ff2f0	?OnCreate@CTCNamedUserActionPoints@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCNamedUserActionPoints@@UAEXXZ
+00985a60	?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	RELOCATION_MATCH	?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+00986830	?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	RELOCATION_MATCH	?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+00c780c0	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	RELOCATION_MATCH	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z

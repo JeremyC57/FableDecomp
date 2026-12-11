@@ -1,0 +1,2 @@
+address	symbol	basis	note
+012bf158	_sc_fDefaultShortReverbInputGain	one-source:gamecoda-sdk	Original GameCODA CODAApi.lib (.\Release\FloatReverbParameterTranslator.obj) and CODAApiDbg.lib (.\Debug\FloatReverbParameterTranslator.obj) both carry the symbol _sc_fDefaultShortReverbInputGain; the new row 0x00C780C0 (UpdateDiffusion) DIR32 at 0x00C780CB (addend 0) resolves to 0x012BF158. The [4][2] table spans 0x012BF158..0x012BF177, ending at the landed _sc_fDefaultShortReverbInputDelay (0x012BF178). No PDB set names it.

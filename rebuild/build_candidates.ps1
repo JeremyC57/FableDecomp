@@ -413278,6 +413278,34 @@ $catalog = @(
         TestSource = '00/76/CTCObjectAugmentations_FrameUpdate_00766dd0_test.cpp'
         PassPattern = '00766dd0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '007ff2f0'
+        Module = 'CTCNamedUserActionPoints'
+        Source = '00/7f/CTCNamedUserActionPoints_OnCreate_007ff2f0.cpp'
+        TestSource = '00/7f/CTCNamedUserActionPoints_OnCreate_007ff2f0_test.cpp'
+        PassPattern = '007ff2f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00985a60'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_MarriageCommentUpdate_00985a60.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_MarriageCommentUpdate_00985a60_test.cpp'
+        PassPattern = '00985a60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00986830'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_BackAwayUpdate_00986830.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_BackAwayUpdate_00986830_test.cpp'
+        PassPattern = '00986830_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c780c0'
+        Module = 'CFloatReverbParameterTranslator'
+        Source = '00/c7/CFloatReverbParameterTranslator_UpdateDiffusion_00c780c0.cpp'
+        TestSource = '00/c7/CFloatReverbParameterTranslator_UpdateDiffusion_00c780c0_test.cpp'
+        PassPattern = '00c780c0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
