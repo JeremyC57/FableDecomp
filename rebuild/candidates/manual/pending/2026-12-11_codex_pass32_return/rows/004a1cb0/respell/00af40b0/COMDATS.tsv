@@ -1,0 +1,5 @@
+symbol	size	retail_owner	verification
+??C?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QBEPAVCPSCBase@NParticleEngine@@XZ	3		no address in the supplied binding, self or spelling tables
+?begin@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@XZ	3		no address in the supplied binding, self or spelling tables
+?end@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@XZ	4		no address in the supplied binding, self or spelling tables
+?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z	71	00af40b0	exact after full relocation

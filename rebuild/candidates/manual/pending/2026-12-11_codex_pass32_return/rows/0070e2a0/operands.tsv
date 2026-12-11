@@ -1,0 +1,16 @@
+offset	kind	addend	target	symbol	evidence
+001d	20	00000000	0070d940	?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z	bound
+0074	20	00000000	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+008f	20	00000000	0070d940	?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z	bound
+00e6	20	00000000	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0110	20	00000000	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+012e	20	00000000	00786870	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	bound
+0157	20	00000000	00bfe9bc	??3@YAXPAX@Z	bound
+016f	20	00000000	00786870	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	bound
+018f	20	00000000	00a3c350	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	bound
+01b1	20	00000000	00bfe9bc	??3@YAXPAX@Z	bound
+01de	20	00000000	00bfe9bc	??3@YAXPAX@Z	bound
+01ed	20	00000000	00786870	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	bound
+020d	20	00000000	00a3c350	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	bound
+022f	20	00000000	00bfe9bc	??3@YAXPAX@Z	bound
+025c	20	00000000	00bfe9bc	??3@YAXPAX@Z	bound

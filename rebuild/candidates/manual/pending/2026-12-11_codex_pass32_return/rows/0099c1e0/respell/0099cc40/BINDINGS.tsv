@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	0099cc40	??0CWideStringData@@QAE@PBGJ@Z	??0CWideStringData@@QAE@PBGJ@Z
+operand	0099cc62	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z

@@ -1,0 +1,13 @@
+section_symbol	field_symbol	field_target
+?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	?g_helperCameraFocal_013bac4c@NCameraModes@@3UCCharString@1@B	013bac4c
+?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	?GetHelperPoint@CTCGraphicAppearance@NCameraModes@@QBE_NABUCCharString@2@HIAAUC3DVector@2@M@Z	004c0560
+?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	?g_helperFocal_013bac48@NCameraModes@@3UCCharString@1@B	013bac48
+?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	?GetHelperPoint@CTCGraphicAppearance@NCameraModes@@QBE_NABUCCharString@2@HIAAUC3DVector@2@M@Z	004c0560
+?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	?GetFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	004c1060
+?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	?GetPItem@CBaseIntelligentPointer@NCameraModes@@QAEPAUCThing@2@XZ	00a01b50
+?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	?GetPItem@CBaseIntelligentPointer@NCameraModes@@QAEPAUCThing@2@XZ	00a01b50
+?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	?GetPItem@CBaseIntelligentPointer@NCameraModes@@QAEPAUCThing@2@XZ	00a01b50
+?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	?GetPItem@CBaseIntelligentPointer@NCameraModes@@QAEPAUCThing@2@XZ	00a01b50
+?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	__real@401921fb60000000	0124f2b8
+?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	?GetPItem@CBaseIntelligentPointer@NCameraModes@@QAEPAUCThing@2@XZ	00a01b50
+?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	004c12d0

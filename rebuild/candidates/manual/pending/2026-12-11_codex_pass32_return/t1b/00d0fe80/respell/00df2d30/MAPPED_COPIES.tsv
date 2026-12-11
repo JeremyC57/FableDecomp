@@ -1,0 +1,6 @@
+symbol	target	bytes	operands	masked_differences
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	006e70a0	36	3	0
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	25	3	10
+??0CScriptGameResourceObjectBase@@QAE@XZ	006e7a60	18	2	0
+??0CScriptGameResourceObjectMovieBase@@QAE@XZ	006e7b60	26	2	0
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	006e7bd0	46	4	27

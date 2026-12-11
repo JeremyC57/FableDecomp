@@ -1,0 +1,1 @@
+0001:00000190       ??1CLipSyncDataBank@@UAE@XZ 0000000000401190     00a42ce0.obj

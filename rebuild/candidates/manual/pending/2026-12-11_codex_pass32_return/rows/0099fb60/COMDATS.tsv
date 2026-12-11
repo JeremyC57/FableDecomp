@@ -1,0 +1,29 @@
+symbol	extent	address	check
+?IncRef@CCharStringData@@QAEXXZ	4		No assigned address in registry
+?DecRef@CCharStringData@@QAEXXZ	4		No assigned address in registry
+?GetRefs@CCharStringData@@QBEJXZ	4		No assigned address in registry
+?InitMemory@CCharString@@SIXXZ	7		No assigned address in registry
+??0CCharString@@QAE@XZ	15	0099e4b0	Fully rebound
+??0?$CBasicString@D@@QAE@PBDK@Z	59	009a05e0	Fully rebound
+?Append@?$CBasicString@D@@QAEXPBD@Z	36		No assigned address in registry
+?PeekData@?$CBasicString@D@@QBEPBDXZ	3		No assigned address in registry
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9		No assigned address in registry
+?empty@?$vector@JV?$allocator@J@std@@@std@@QBE_NXZ	11		No assigned address in registry
+?DeallocateData@?$CBasicString@D@@IAEXXZ	26		No assigned address in registry
+?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	3		No assigned address in registry
+?GetAsCharArray@CCharString@@QBEPBDXZ	15	00403a10	Fully rebound
+??1?$CBasicString@D@@QAE@XZ	44	009a0190	Fully rebound
+??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z	12	0040f220	Fully rebound
+??0CCharStringData@@QAE@PBD@Z	26		No assigned address in registry
+??0CCharStringData@@QAE@PBDJ@Z	66		No assigned address in registry
+??1CCharStringData@@QAE@XZ	44	009a0430	Fully rebound
+??_GCCharStringData@@QAEPAXI@Z	66		No assigned address in registry
+?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z	124	0099ea60	Fully rebound
+?UnassignString@CCharString@@IAEXXZ	87	0099e9b0	Fully rebound
+??1CCharString@@QAE@XZ	12	0099eae0	Fully rebound
+?SetString@CCharString@@IAEXABV1@@Z	38		No assigned address in registry
+??0CCharString@@QAE@ABV0@@Z	61	0099ec30	Fully rebound
+??4CCharString@@QAEABV0@ABV0@@Z	40	0099efb0	Fully rebound
+?MakeOwnCopyOfData@CCharString@@IAEXXZ	78	0099eaf0	Fully rebound
+??YCCharString@@QAEABV0@PBD@Z	122	0099f100	Fully rebound
+??YCCharString@@QAEABV0@ABV0@@Z	96	0099f0a0	Fully rebound

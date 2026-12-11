@@ -1,0 +1,11 @@
+# 00DDD430 CPrisonRaceStartingGuard::Main
+
+VC7.1 13.10.3077 with /O2 /Oy /W3 matches all 2,044 bytes. Four INT3 bytes follow the function at 00DDDC2C before CQ_PrisonRaceScript::Alloc at 00DDDC30. Ego_r and FableWin name this private method. The landed guard allocator at 00DDC500 installs its table at 012DCA48. CQ_PrisonRaceScript::Main registers that allocator with the PrisonRaceStartingGuard name at 00DDB046.
+
+The FableWin procedure has an outer constant-false prefix at +0x4A4, the frame increment and the cancellation check. The timer statements use the real assignment at +0x71C and comparison at +0x726. Ordinary inline definitions for the timer assignment and GetTime match. Its separate constructor and destructor match retail's 23 and 20 bytes. Two ordinary map assignments reproduce both 80-byte copies' inlined operations through the shared scripted-thing assignment. The row calls the map destructor at 00CDBFB0 under its map spelling.
+
+The 103 direct operands include 91 registered operands and 12 string operands. Seven distinct strings appear in NEW_NAMES.tsv. Each resolves against retail. VTABLE.tsv records 34 verified slots across three tables, including three canonical scalar deleting destructor selections. MOVIE_COPIES.tsv additionally compares each of those deleting bodies. The base and scripted-thing deleting copies match. The MovieBase deleting destructor at 006E7BD0 is 46 bytes against retail's 87. Its complete destructor at 006E7B80 is 25 bytes against 66. Both movie cleanups in Main call the counted-pointer destructor directly at 006E7AB0. The complete MovieBase dtor has no direct leaf reference. Thirteen other address-mapped weak copies match, including the scripted-thing assignments and counted-pointer ReleaseData.
+
+The independently graded ordinary complete movie body restores its 66-byte copy and changes Main to 2012 bytes with two calls to that complete destructor. Testing out-of-class, late, forced and implicit definitions with the original shared release body and depth variants did not yield both the retail leaf and the native helper. The inline gate remains open.
+
+The expanded fixture checks both introductions, hero targeting, the healing exception, timer resets, recovery movement, frame retries and cancellation cleanup. Both VC7.1 /Od and VC7.1/LLD standalone executions passed 4,608 cases.

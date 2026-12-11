@@ -1,0 +1,4 @@
+va	symbol	size	fields	distinct_targets	rebound_sha256
+005b9641	?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	1455	55	39	2bcbf69e26560fe72692a0781f4881ea7a330ca2a26ae6ba1bfb8459fa4124ae
+005b37f7	?InitialiseMannequin@CTCInventoryClothing@@AAEXXZ	760	35	19	b061ba1c797be71d5a0da5636e94debb9cd3680ff94733dd014d939e2091ce47
+005b3e4e	?GlobalUpdate@CTCInventoryClothing@@UAEX_N@Z	543	27	22	a88c52e6c6b332099f56fd78e6043dca0d5e0af9ed635e6ef7a1ca175411f2dc

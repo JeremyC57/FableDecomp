@@ -1,0 +1,17 @@
+mode	symbol	object
+standalone	?AddSubComponent@CBase@NCameraModes@@QAEXV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@_N@Z	fixture.obj
+standalone	?UpdateSubComponents@CBase@NCameraModes@@UAEXXZ	original-0084d2c0.obj
+linked	?AddSubComponent@CBase@NCameraModes@@QAEXV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@_N@Z	0084e810.obj
+linked	?UpdateSubComponents@CBase@NCameraModes@@UAEXXZ	original-0084d2c0.obj
+linked	??$__find_if@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@VCIsOfType@NCameraModes@@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@0VCIsOfType@NCameraModes@@ABUrandom_access_iterator_tag@0@@Z	0084e810.obj
+linked	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@ABV3@ABU__false_type@2@I_N@Z	0084e810.obj
+linked	??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0084e810.obj
+linked	?erase@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV3@@Z	0084e810.obj
+linked	??$__uninitialized_copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABU__false_type@0@@Z	0084e810.obj
+ports-first	?AddSubComponent@CBase@NCameraModes@@QAEXV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@_N@Z	0084e810.obj
+ports-first	?UpdateSubComponents@CBase@NCameraModes@@UAEXXZ	original-0084d2c0.obj
+ports-first	??$__find_if@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@VCIsOfType@NCameraModes@@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@0VCIsOfType@NCameraModes@@ABUrandom_access_iterator_tag@0@@Z	0084e810.obj
+ports-first	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@ABV3@ABU__false_type@2@I_N@Z	0084e810.obj
+ports-first	??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0084f330.obj
+ports-first	?erase@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV3@@Z	0084f570.obj
+ports-first	??$__uninitialized_copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABU__false_type@0@@Z	0084eb90.obj

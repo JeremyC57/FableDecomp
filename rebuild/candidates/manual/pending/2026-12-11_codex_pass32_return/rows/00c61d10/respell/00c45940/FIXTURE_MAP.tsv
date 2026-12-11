@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetLevel@CAmbientCube@@QBEMXZ	00c45940_test.obj
+linked	?GetLevel@CAmbientCube@@QBEMXZ	00c45940.obj

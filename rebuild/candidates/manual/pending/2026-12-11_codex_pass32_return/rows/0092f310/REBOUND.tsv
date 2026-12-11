@@ -1,0 +1,9 @@
+va	symbol	size	fields	distinct_targets	rebound_sha256
+0092f310	?GetGossipPhrase@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NAAK@Z	1945	108	37	3b8f9d9d06df8a188f03ce64b376537762028bcbe76b356fb695f8e54fb62e0a
+00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	40	0	0	3538aba2bf10b5c18df2ecfcefb32ca1ab44a96369aa4a04c68f43f2a69b047d
+004faee0	?GetDialogueVoice@CTCTalk@@QBE?AVCCharString@@XZ	22	1	1	8bdf7cff834f5546308e6bc91ab0ba9f489c9df51da5095851d48f430a974625
+008ae510	?GetGossip@CTCAIScratchpad@@SIPBV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@VCCharString@@@Z	66	7	4	7485c0c4d664a8feceda80ca6b95f00ed0b54091ff1d022e21605e1133c18204
+008ae970	?GetGossipFactions@CTCAIScratchpad@@SIPBV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@VCCharString@@@Z	66	7	4	ae3c254ccdb12a1a8a7d037c73ecb2a7611c35089b2a27dd3c3f812efb4a78e8
+004b8ff0	??$__find@PBVCCharString@@V1@@std@@YIPBVCCharString@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	427	7	1	08e2cc5fcbb05daae27a9e6b5fdf65141e628e6952eb5df6070f30672c392731
+007acc90	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@1@ABVCCharString@@@Z	112	2	1	937b8dd96fc16e5666d08517d7acc1ed4ab43f8b51030cd704ab85e11cd56341
+00429950	??M?$CBasicString@D@@QBE_NABV0@@Z	88	0	0	97a98a38bd651167d1adfe1b73d237f38b434c184695e270968b714a421e7486

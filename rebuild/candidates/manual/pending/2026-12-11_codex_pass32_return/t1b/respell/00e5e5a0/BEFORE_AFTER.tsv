@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	extent	stock_vs_retail	port_vs_retail	old_operands	new_operands	changed_functions_vtables_excluding_data_name
+00e5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	1580/1580	EQ	EQ	5	5	none

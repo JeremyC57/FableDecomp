@@ -1,0 +1,17 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00b31d10	00b31d1a	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	6	0	0143b8e0	0143b8e0
+00b32660	00b32661	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	6	0	01436e60	01436e60
+00b32660	00b32715	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	6	0	0143b8e0	0143b8e0
+00b32660	00b3271e	?CurrentRenderFrame@CEngineInternalPrimitiveBase@@0GA	?CurrentRenderFrame@CEngineInternalPrimitiveBase@@0GA	6	0	0143b8d8	0143b8d8
+00b32660	00b32756	?GPVideoOptions@NEngineInternal@@3PBVCEngineVideoOptions@@B	?GPVideoOptions@NEngineInternal@@3PBVCEngineVideoOptions@@B	6	0	01436eb0	01436eb0
+00b32660	00b32765	?GPEngine@NEngineInternal@@3PAVCEngine@@A	?GPEngine@NEngineInternal@@3PAVCEngine@@A	6	0	01436ea4	01436ea4
+00b32660	00b3276b	?PeekVideoOptionsDef@CEngine@@QAEABVCEngineVideoOptionsDef@@W4EEngineVideoOptionQuality@@@Z	?PeekVideoOptionsDef@CEngine@@QAEABVCEngineVideoOptionsDef@@W4EEngineVideoOptionQuality@@@Z	20	0	00b244f0	00b244f0
+00b32660	00b3277a	?GPVideoOptions@NEngineInternal@@3PBVCEngineVideoOptions@@B	?GPVideoOptions@NEngineInternal@@3PBVCEngineVideoOptions@@B	6	0	01436eb0	01436eb0
+00b32660	00b32783	?GPEngine@NEngineInternal@@3PAVCEngine@@A	?GPEngine@NEngineInternal@@3PAVCEngine@@A	6	0	01436ea4	01436ea4
+00b32660	00b32789	?PeekVideoOptionsDef@CEngine@@QAEABVCEngineVideoOptionsDef@@W4EEngineVideoOptionQuality@@@Z	?PeekVideoOptionsDef@CEngine@@QAEABVCEngineVideoOptionsDef@@W4EEngineVideoOptionQuality@@@Z	20	0	00b244f0	00b244f0
+00b32660	00b32798	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	6	0	01436e1c	01436e1c
+00b32660	00b327a2	?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	20	0	009bedc0	009bedc0
+00b32660	00b327c0	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	6	0	01436ea0	01436ea0
+00b32660	00b327d3	__ftol2	__ftol2	20	0	00bfea70	00bfea70
+00b32660	00b327e5	__real@4f800000	__real@4f800000	6	0	0122dcb4	0122dcb4
+00b32660	00b327f3	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	6	0	01436ea0	01436ea0

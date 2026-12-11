@@ -1,0 +1,57 @@
+owner	symbol	offset	target	emitted	identity
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x4	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x11	0xbfe9bc	??3@YAXPAX@Z	registered
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x4	0xf18b5601	??1CBaseClass@@UAE@XZ	open
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x11	0x26dedb6d	??3@YAXPAX@Z	open
+0x6e7b40	??0CScriptThing@@QAE@XZ	0x4	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0x6e7b40	??0CScriptThing@@QAE@XZ	0xc	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4abe90	??0CScriptThing@@QAE@ABV0@@Z	0x8	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x3e	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ	0x8	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0x4abe60	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	0xd	0x1ce8ce8b	??_7CScriptThing@@6B@	open
+0x7044d0	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z	0x28	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x3d	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x4a	0xbfe9bc	??3@YAXPAX@Z	registered
+0x704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	0x2e	0xbfe9bc	??3@YAXPAX@Z	registered
+0x8ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	0x2f	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0xe	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x15	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x28	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x88	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0xa4	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0xc4	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0xd8	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x11b	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x122	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x14e	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x162	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x197	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x1c1	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x1d5	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x203	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x22d	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x241	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x267	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x27b	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x296	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x2a5	0x12e3814	??_C@_0CD@PDOFGMKO@OBJECT_QUEST_CARD_ASSASSIN_ATTAC@	literal identical
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x2ae	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x2d8	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x2e1	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x2fb	0x99efb0	??4CCharString@@QAEABV0@ABV0@@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x304	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x30b	0xe38290	?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x328	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x33a	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x33f	0x125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x355	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x370	0x143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x38d	0x125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x392	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x3a7	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x3b0	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xe39140	?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	0x3b9	0x4aa840	??1CScriptThing@@UAE@XZ	registered

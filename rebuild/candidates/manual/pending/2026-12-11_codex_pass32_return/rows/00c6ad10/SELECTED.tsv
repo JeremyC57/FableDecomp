@@ -1,0 +1,6 @@
+function	object
+mmxMixUnaligned	00c6ad10.obj
+mmxMixFadeUnaligned	00c6ad10.obj
+MixSourceDiscreteMultichannel	00c6ad10.obj
+MixSourceDiscreteMultichannelFade	00c6ad10.obj
+ProcessReverbMixMultichannel	00c5c880.obj

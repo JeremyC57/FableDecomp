@@ -1,0 +1,9 @@
+form	bytes	relocations	different	push_back_calls	map_sort_calls
+body-getdef	1181	39	443	3	0
+body-inline	1181	39	443	3	0
+body-defcast	1181	39	443	3	0
+body-get	1193	39	434	3	0
+body-bodyreset	1181	39	443	3	0
+body-getdirect	1181	39	443	3	0
+body-derefformal	1181	39	443	3	0
+body-valuetype	1181	39	443	3	0

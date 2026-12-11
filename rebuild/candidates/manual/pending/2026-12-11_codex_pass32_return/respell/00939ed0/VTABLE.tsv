@@ -1,0 +1,3 @@
+site	slot	target	symbol	selection
+01231c4c	0	0044aa60	??_E?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z	??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z
+0128b77c	11	00939ed0	?IsRunnable@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAE_NXZ	Native state group dispatch

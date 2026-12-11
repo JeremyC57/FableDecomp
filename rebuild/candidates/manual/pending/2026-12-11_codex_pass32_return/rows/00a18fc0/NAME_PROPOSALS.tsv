@@ -1,0 +1,3 @@
+address	symbol	evidence
+00a18fc0	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	Ego_r 00B840F0 and FableWin 031A5720, Ego_d lib_navigator_flyer.obj. Retail CNavigatorFlyer vtable 0129CB54 slot 4.
+0129cb48	?MIN_HEIGHT_TO_KEEP_ABOVE_GROUND_IN_FLIGHT@@3MB	Ego_d and FableWin S_LDATA32 type 2447; FableWin segment 3 offset 004C7A1C equals 044DCA1C used by the two altitude clamps. Retail 0129CB48 contains the float 0.1.

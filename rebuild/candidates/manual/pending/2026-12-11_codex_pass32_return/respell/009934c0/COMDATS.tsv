@@ -1,0 +1,13 @@
+symbol	bytes	address	grade
+??0?$CCountedPointer@VCASoundBank@@@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+??1?$CCountedPointer@VCASoundBank@@@@QAE@XZ	53		NO_REGISTERED_ADDRESS
+??0?$CCountedPointer@VCLipSyncDataBank@@@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+??1?$CCountedPointer@VCLipSyncDataBank@@@@QAE@XZ	53		NO_REGISTERED_ADDRESS
+??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ	8		NO_REGISTERED_ADDRESS
+??R?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@QBE_NABU?$pair@JVCRegisteredBank@CASoundManager@@@std@@0@Z	24		NO_REGISTERED_ADDRESS
+??4?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEAAU01@ABU01@@Z	29		NO_REGISTERED_ADDRESS
+??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	97	009922f0	EQUAL
+??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z	29		NO_REGISTERED_ADDRESS
+??$__pop_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@H@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00U10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@PAH@Z	98	00992db0	EQUAL
+??$__make_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@U12@H@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@0PAH@Z	182	00992e20	EQUAL
+??$make_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	17		NO_REGISTERED_ADDRESS

@@ -1,0 +1,63 @@
+symbol	bytes	raw_candidates	operand_compatible	selected	first_candidates
+??0C3DVector@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+??0C3DVector@@QAE@MMM@Z	25	60	60		004014e0,004048a0,004a8b10,0050dff0,0050e040,0063edf0
+??GC3DVector@@QBE?BV0@ABV0@@Z	35	2	2		00486ee0,00c40fe0
+??HC3DVector@@QBE?BV0@ABV0@@Z	35	2	2		00486f10,00c40fb0
+??DC3DVector@@QBE?BV0@M@Z	35	1	1	00486eb0	00486eb0
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	31	3	3		00486e30,00c25770,00c40250
+??2@YAPAXIPAX@Z	5	1	1	00405c10	00405c10
+??0__true_type@std@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+?__copy_trivial@std@@YIPAXPBX0PAX@Z	30	17	17	00405ba0	00405ba0,00410d40,0055df10,005673e0,006b25c0,007b46b0
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18	2	2		00405c30,0055df30
+?IsDead@CThing@@QBE_NXZ	9	1	1	00406140	00406140
+?GetTypeFlags@CThing@@QBEKXZ	4	7	7		00404410,0042d58a,00434960,004a91d0,006e7e80,00befd80
+?StatGetInterfaceType@CTCCameraCollision@@SI?AW4ETCInterfaceType@@XZ	6	2	2		007e3220,00874ed0
+?StatGetInterfaceType@CTCHitLocations@@SI?AW4ETCInterfaceType@@XZ	6	1	1	006a9400	006a9400
+??0CMeshIntersectionData@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+?begin@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@$$CBVCThing@@@@XZ	3	2224	2224		00403550,00403560,00403590,004035b0,004035c0,004037d0
+?end@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@$$CBVCThing@@@@XZ	4	752	752		00403740,00405fa0,00406170,0040d440,0040d4e0,0040d4f0
+?begin@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QBEPBQBVCThing@@XZ	3	2224	2224		00403550,00403560,00403590,004035b0,004035c0,004037d0
+?end@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QBEPBQBVCThing@@XZ	4	752	752		00403740,00405fa0,00406170,0040d440,0040d4e0,0040d4f0
+??0?$allocator@PBVCThing@@@std@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+??1?$allocator@PBVCThing@@@std@@QAE@XZ	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ	5	28944	230		00428b4f,00429cdf,0042a9d6,0043cca0,0043f030,0043fb33
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	752	752		00403740,00405fa0,00406170,0040d440,0040d4e0,0040d4f0
+??1?$_STLP_alloc_proxy@PAPBVCThing@@PBV1@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+?deallocate@?$allocator@PBVCThing@@@std@@QAEXPAPBVCThing@@I@Z	18	667	667		00404260,0040d7a0,0040d9b0,0040da20,0040daa0,0040db70
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	1	1	004061c0	004061c0
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	1	1	004061d0	004061d0
+??0?$allocator@PBVCThing@@@std@@QAE@ABV01@@Z	5	1283	1283		004038f0,004039f0,00406875,0040d9f0,0040dbf0,0040dc00
+??$_Construct@PBVCThing@@PBV1@@std@@YIXPAPBVCThing@@ABQBV1@@Z	9	134	134		0040dd30,00419e70,004292b7,00429305,0042930e,00436420
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	2224	2224		00403550,00403560,00403590,004035b0,004035c0,004037d0
+?size@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QBEIXZ	9	123	123		0040d450,0040d460,0040da50,0040fb63,004197e0,004288d7
+?_M_set@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@00@Z	23	407	407		0040d970,0040d9d0,0040da60,0040daf0,0040e060,0040e940
+?allocate@?$allocator@PBVCThing@@@std@@QAEPAPBVCThing@@IPBX@Z	28	107	107		0040d990,0040da80,0040dfb0,00419e90,004363f0,0043de90
+??C?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ	5	28944	230		00428b4f,00429cdf,0042a9d6,0043cca0,0043f030,0043fb33
+??$max@I@std@@YIABIABI0@Z	15	2	2		00406240,009d19e0
+??$fill_n@PAPBVCThing@@IPBV1@@std@@YIPAPBVCThing@@PAPBV1@IABQBV1@@Z	30	97	97		00436450,0043e060,0043e080,0043f4f0,0043f540,0044afa0
+??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@H@Z	12	34	31		0048c730,004aa4d0,004cbc50,006555ac,00655794,0065e8e1
+??$__destroy_aux@PAPBVCThing@@@std@@YIXPAPBVCThing@@0ABU__true_type@0@@Z	3	36980	36980		0040145a,004014d5,004016a3,004016e0,00401c64,00401ca1
+??1?$_Vector_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	14	1369	1369		0040e050,0040f2c0,0040f2d0,0040f340,0040f350,0040f380
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	1	1	0040f070	0040f070
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	1	1	0040f080	0040f080
+??0?$_STLP_alloc_proxy@PAPBVCThing@@PBV1@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@PAPBVCThing@@@Z	11	853	853		00404230,0040da40,0040dc30,0040f3f0,0040f400,0040f410
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	4	4	004365b0	0040f020,004365b0,005dfa50,006804c0
+??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	36	16	16	0069ce20	0048c740,004ab8f0,004cc340,00655d04,0065f8ca,0066c1e0
+??$__destroy@PAPBVCThing@@PBV1@@std@@YIXPAPBVCThing@@00@Z	3	36980	36980		0040145a,004014d5,004016a3,004016e0,00401c64,00401ca1
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	1	1	00410410	00410410
+??0?$_Vector_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z	15	960	960		0040f2f0,00410450,00410530,00410540,004105d0,00410ea0
+??$_Destroy@PAPBVCThing@@@std@@YIXPAPBVCThing@@0@Z	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+?_M_clear@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXXZ	14	1369	1369		0040e050,0040f2c0,0040f2d0,0040f340,0040f350,0040f380
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	1	1	00410de0	00410de0
+??0?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z	15	960	960		0040f2f0,00410450,00410530,00410540,004105d0,00410ea0
+??1?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	14	1369	1369		0040e050,0040f2c0,0040f2d0,0040f340,0040f350,0040f380
+?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	216	72	72	0049c370	00436ac0,004408a0,00440990,0044be80,0048d0d0,0049c370
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	1	1	004118c0	004118c0
+?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z	50	75	1	0049c450	0049c450
+??$PeekTC@$$CBVCTCCameraCollision@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCCameraCollision@@@Z	112	18	7		0052a670,0052a6e0,0052a750,0052a7c0,0052a830,0052a8a0
+??$PeekTC@$$CBVCTCHitLocations@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHitLocations@@@Z	112	18	7		0052a670,0052a6e0,0052a750,0052a7c0,0052a830,0052a8a0
+??$PeekTC@$$CBVCTCCameraCollision@@@CThing@@QBE_NPAPBVCTCCameraCollision@@@Z	73	1	1	00878080	00878080
+??$PeekTC@$$CBVCTCHitLocations@@@CThing@@QBE_NPAPBVCTCHitLocations@@@Z	68	2	1	006ae7e0	006ae7e0
+?GetThingPointIntersectionFromTo@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2PAPBVCThing@@_NW4ELOSTest@12@@Z	1264	1	1	008771a0	008771a0
+?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z	1023	1	1	00877840	00877840
+?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@12@_N@Z	215	1	1	00877c40	00877c40

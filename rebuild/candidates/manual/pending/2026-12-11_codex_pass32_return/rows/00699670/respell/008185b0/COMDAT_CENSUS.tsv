@@ -1,0 +1,77 @@
+symbol	bytes	raw_candidates	operand_compatible	selected	first_candidates
+??2@YAPAXIPAX@Z	5	1	1	00405c10	00405c10
+??0__true_type@std@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+??0__false_type@std@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+??0forward_iterator_tag@std@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+??0bidirectional_iterator_tag@std@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+?__copy_trivial@std@@YIPAXPBX0PAX@Z	30	17	17	00405ba0	00405ba0,00410d40,0055df10,005673e0,006b25c0,007b46b0
+?GFSin@@YINM@Z	15	1	1	0057a2f0	0057a2f0
+?GFCos@@YINM@Z	15	1	1	0057a300	0057a300
+?GetValue@CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0xcdbb3d21@@QBEMM@Z	43	1	1	00814b50	00814b50
+?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ	3	2224	2224		00403550,00403560,00403590,004035b0,004035c0,004037d0
+?end@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ	4	752	752		00403740,00405fa0,00406170,0040d440,0040d4e0,0040d4f0
+??0?$allocator@M@std@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+??1?$allocator@M@std@@QAE@XZ	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+?begin@?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QAEPAU?$pair@MM@2@XZ	3	2224	2224		00403550,00403560,00403590,004035b0,004035c0,004037d0
+?end@?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QAEPAU?$pair@MM@2@XZ	4	752	752		00403740,00405fa0,00406170,0040d440,0040d4e0,0040d4f0
+??0?$allocator@U?$pair@MM@std@@@std@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+??1?$allocator@U?$pair@MM@std@@@std@@QAE@XZ	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+??0?$pair@_NM@std@@QAE@XZ	13	1	1	0078aba0	0078aba0
+?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ	9	123	123		0040d450,0040d460,0040da50,0040fb63,004197e0,004288d7
+??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+??1?$_STLP_alloc_proxy@PAU?$pair@MM@std@@U12@V?$allocator@U?$pair@MM@std@@@2@@std@@QAE@XZ	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+??0?$allocator@M@std@@QAE@ABV01@@Z	5	1283	1283		004038f0,004039f0,00406875,0040d9f0,0040dbf0,0040dc00
+?allocate@?$allocator@M@std@@QAEPAMIPBX@Z	28	107	107		0040d990,0040da80,0040dfb0,00419e90,004363f0,0043de90
+??0?$allocator@U?$pair@MM@std@@@std@@QAE@ABV01@@Z	5	1283	1283		004038f0,004039f0,00406875,0040d9f0,0040dbf0,0040dc00
+?deallocate@?$__malloc_alloc@$0A@@std@@SIXPAXI@Z	8	46	5		00404a70,009f1fc0,00a00e54,00a00f44,00a010f4
+??$__uninitialized_copy@M@std@@YIPAMPBM0PAMABU__true_type@0@@Z	30	160	160		0040df30,0040ec90,00410040,004100e0,00410cb0,00436430
+??$_Construct@MM@std@@YIXPAMABM@Z	9	134	134		0040dd30,00419e70,004292b7,00429305,0042930e,00436420
+??$__copy_ptrs@PAMPAM@std@@YIPAMPAM00ABU__true_type@0@@Z	30	160	160		0040df30,0040ec90,00410040,004100e0,00410cb0,00436430
+??$_Destroy@M@std@@YIXPAM@Z	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+?_M_set@?$vector@MV?$allocator@M@std@@@std@@IAEXPAM00@Z	23	407	407		0040d970,0040d9d0,0040da60,0040daf0,0040e060,0040e940
+?size@?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QBEIXZ	9	115	115		004061b0,00418fa8,0043c450,0043ce80,00447540,0049ac30
+?_M_set@?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@IAEXPAU?$pair@MM@2@00@Z	23	407	407		0040d970,0040d9d0,0040da60,0040daf0,0040e060,0040e940
+?allocate@?$allocator@U?$pair@MM@std@@@std@@QAEPAU?$pair@MM@2@IPBX@Z	28	101	101		0043ceb0,0043df10,00447e70,0049acf0,004a81a0,004cb360
+??0?$pair@MM@std@@QAE@ABM0@Z	22	70	70		0048b110,004b70a0,004c1a60,004c62a0,004cb200,004cef00
+??0?$pair@MM@std@@QAE@ABU01@@Z	19	119	119		00405c90,00405cd0,004297f6,00429809,0042981c,0042d760
+??$max@I@std@@YIABIABI0@Z	15	2	2		00406240,009d19e0
+??$fill_n@PAMIM@std@@YIPAMPAMIABM@Z	30	97	97	0043e060	00436450,0043e060,0043e080,0043f4f0,0043f540,0044afa0
+??$__copy@PAU?$pair@MM@std@@PAU12@H@std@@YIPAU?$pair@MM@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	39	36	36		0043e030,004cb4a0,0050e6e0,00526df0,006388a0,0066dee0
+??$__destroy_aux@PAM@std@@YIXPAM0ABU__true_type@0@@Z	3	36980	36980		0040145a,004014d5,004016a3,004016e0,00401c64,00401ca1
+??$_Destroy@U?$pair@MM@std@@@std@@YIXPAU?$pair@MM@0@@Z	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+??0random_access_iterator_tag@std@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM@Z	42	11	11		0050f0e0,0050f110,0050f7f0,0050f8b0,00638a40,00764200
+?get_allocator@?$vector@MV?$allocator@M@std@@@std@@QBE?AV?$allocator@M@2@XZ	7	618	618		0040f2e0,00419e80,0041ba90,0041bac0,0041d1c1,00428d5b
+??0?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@PAM@Z	11	853	853		00404230,0040da40,0040dc30,0040f3f0,0040f400,0040f410
+?deallocate@?$allocator@M@std@@QAEXPAMI@Z	18	667	667		00404260,0040d7a0,0040d9b0,0040da20,0040daa0,0040db70
+??0?$_STLP_alloc_proxy@PAU?$pair@MM@std@@U12@V?$allocator@U?$pair@MM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@MM@std@@@1@PAU?$pair@MM@1@@Z	11	853	853		00404230,0040da40,0040dc30,0040f3f0,0040f400,0040f410
+?deallocate@?$allocator@U?$pair@MM@std@@@std@@QAEXPAU?$pair@MM@2@I@Z	18	667	667		00404260,0040d7a0,0040d9b0,0040da20,0040daa0,0040db70
+??$make_pair@MM@std@@YA?AU?$pair@MM@0@ABM0@Z	22	28	28		0056cb80,006126e0,006c4990,006d34d0,006da460,006da480
+??$_Construct@U?$pair@MM@std@@U12@@std@@YIXPAU?$pair@MM@0@ABU10@@Z	15	81	81		0043dc40,004cbae0,004cf850,00511eb0,00526e80,00547880
+??$__copy_ptrs@PAU?$pair@MM@std@@PAU12@@std@@YIPAU?$pair@MM@0@PAU10@00ABU__false_type@0@@Z	38	39	39		0043f3d0,004cba70,00510f30,00527a50,00638b30,0066e0a0
+??$__uninitialized_copy@PAU?$pair@MM@std@@PAU12@@std@@YIPAU?$pair@MM@0@PAU10@00ABU__false_type@0@@Z	44	49	49		0043dcb0,004cbaf0,004cbb50,004cf8c0,004cf920,00527c70
+??$__uninitialized_fill_n@PAU?$pair@MM@std@@IU12@@std@@YIPAU?$pair@MM@0@PAU10@IABU10@ABU__false_type@0@@Z	40	42	42		0043dce0,004cbb20,004cf8f0,00513a80,00526e90,005478c0
+??$__destroy@PAMM@std@@YIXPAM00@Z	3	36980	36980		0040145a,004014d5,004016a3,004016e0,00401c64,00401ca1
+??$__destroy_aux@PAU?$pair@MM@std@@@std@@YIXPAU?$pair@MM@0@0ABU__false_type@0@@Z	3	36980	36980		0040145a,004014d5,004016a3,004016e0,00401c64,00401ca1
+??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@@Z	15	960	960		0040f2f0,00410450,00410530,00410540,004105d0,00410ea0
+??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z	56	22	22		004104f0,00419f10,004b7e00,004cd9d0,0050fa40,0050fce0
+??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ	14	1369	1369		0040e050,0040f2c0,0040f2d0,0040f340,0040f350,0040f380
+??0?$_Vector_base@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@MM@std@@@1@@Z	15	960	960		0040f2f0,00410450,00410530,00410540,004105d0,00410ea0
+??1?$_Vector_base@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QAE@XZ	14	1369	1369		0040e050,0040f2c0,0040f2d0,0040f340,0040f350,0040f380
+??$_Destroy@PAM@std@@YIXPAM0@Z	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+?_M_clear@?$vector@MV?$allocator@M@std@@@std@@IAEXXZ	14	1369	1369	00440070	0040e050,0040f2c0,0040f2d0,0040f340,0040f350,0040f380
+??$__destroy@PAU?$pair@MM@std@@U12@@std@@YIXPAU?$pair@MM@0@00@Z	3	36980	36980		0040145a,004014d5,004016a3,004016e0,00401c64,00401ca1
+??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@@Z	15	960	960		0040f2f0,00410450,00410530,00410540,004105d0,00410ea0
+??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z	95	11	11		004b9620,00514160,00514350,00535470,0056d490,007dc350
+??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ	14	1369	1369	0041971e	0040e050,0040f2c0,0040f2d0,0040f340,0040f350,0040f380
+??0?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@MM@std@@@1@@Z	15	960	960		0040f2f0,00410450,00410530,00410540,004105d0,00410ea0
+?_M_insert_overflow@?$vector@MV?$allocator@M@std@@@std@@IAEXPAMABMABU__true_type@2@I_N@Z	216	72	72	004408a0	00436ac0,004408a0,00440990,0044be80,0048d0d0,0049c370
+??$_Destroy@PAU?$pair@MM@std@@@std@@YIXPAU?$pair@MM@0@0@Z	1	71105	71105		00401010,00401041,00401066,0040117c,004011a9,004011b4
+?_M_clear@?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@IAEXXZ	14	1369	1369		0040e050,0040f2c0,0040f2d0,0040f340,0040f350,0040f380
+?push_back@?$vector@MV?$allocator@M@std@@@std@@QAEXABM@Z	50	75	1	00568850	00568850
+??1?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QAE@XZ	14	1369	1369		0040e050,0040f2c0,0040f2d0,0040f340,0040f350,0040f380
+?erase@?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QAEPAU?$pair@MM@2@PAU32@0@Z	59	28	28		00440e00,004cc870,00515c20,00529f50,00639050,0066e210
+?_M_insert_overflow@?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@IAEXPAU?$pair@MM@2@ABU32@ABU__false_type@2@I_N@Z	259	39	39		004416e0,004ccce0,004d1250,0052a960,005479a0,00618550
+?push_back@?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QAEXABU?$pair@MM@2@@Z	58	33	33		004428b0,004cd2f0,004d1870,00547b00,006181a0,00618d50
+?clear@?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@QAEXXZ	43	21	21		00441640,004ccbe0,00517970,006394e0,006b5b50,006c85e0
+??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0xcdbb3d21@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0xcdbb3d21@@JJ@Z	1360	1	1	008185b0	008185b0

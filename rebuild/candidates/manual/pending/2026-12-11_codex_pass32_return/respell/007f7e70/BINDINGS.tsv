@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+007f7e70	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQAVCThing@@@Z	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z	self

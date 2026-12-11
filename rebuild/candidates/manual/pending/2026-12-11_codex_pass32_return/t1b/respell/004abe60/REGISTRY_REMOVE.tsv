@@ -1,0 +1,3 @@
+address	old_symbol	proof
+004abe60	?MsgWhoKilledMe@CScriptThing@@QAEPAV1@PAV1@@Z	FableWin 018C6E60; native CScriptThing RTTI slot 19; value-returning const virtual on shared class.
+004abe90	?HandleNull@CScriptThing@@QAEXPAV1@@Z	Only stock 004ABE60 binds this spelling. Its original null arm invokes the CScriptThing copy at 004ABE6F.

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "engine/CV_AssassinAttacksScript.h",
+    "old_text": "    void InitialiseRegionSpecificInfo();",
+    "new_text": "#ifdef FABLE_RETAIL_CV_ASSASSINATTACKSSCRIPT_DEATH_WATCH_PASS32\n    void WatchForAssassinDead(CScriptThing assassin); // 00E39140\n#endif\n    void InitialiseRegionSpecificInfo();"
+  },
+  {
+    "file": "engine/CQ_AmbushTradersScript.h",
+    "old_text": "    bool QuestFailed;",
+    "new_text": "#ifdef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_DEATH_WATCH_PASS32\n    void WatchForEnemyDeath(CScriptThing enemy); // 00F08590\n    void EntityCountDecrease(CCharString defName); // 00F088E0\n#endif\n    bool QuestFailed;"
+  }
+]

@@ -1,0 +1,5 @@
+# NCreatureMode::CModeScorpionKingTailPlunge::OnActivate at 008D9E30
+
+Ego_r 0081B540 and FableWin 02853680 identify the virtual mode member. The source restores GetSubDef<CScorpionKingBattleDef> and GetSubDef<CSpecialEffectsDef> with their const pointer output types, and the const NGraphicAppearance::CTCGraphicAppearance::GetDummyObject reference arguments. It reuses the real shared 100-byte GetEffectFromString map lookup. The battle definition's timer at +0x44 is TailPlungeTime. The subsequent time fields are SpikeTime and SpikeDecisionTime. BINDINGS.tsv records the three changed direct operands.
+
+Stock VC7.1 /O2 /Oy emits the original 689-byte leaf with 42 applied operands. Both 182-byte sub-def lookups match independently. Eleven mapped functions match after applying all operands. The four-byte CIntelligentPointer<CThing> vtable resolves to the retail deleting destructor at 004A9710, as recorded in VTABLE.tsv. The standalone and separately linked fixtures each pass 48 cases and 1,084 checks, including missing and successful lookups, dummy selection, output state and definition reference counts.

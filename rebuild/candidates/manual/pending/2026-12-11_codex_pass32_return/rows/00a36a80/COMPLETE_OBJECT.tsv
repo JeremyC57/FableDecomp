@@ -1,0 +1,24 @@
+name	extent	known_targets
+?GFFastOneOverSqrt@@YIMM@Z	82	
+?GFSqr@@YIMM@Z	11	
+??0C3DVector@@QAE@MMM@Z	25	
+?Initialise@C3DVector@@QAEXMMM@Z	23	0043ce90
+?Normalise@C3DVector@@QAEAAV1@XZ	144	
+??0CMatrix3x4@@QAE@XZ	3	
+?SetMultiply@CMatrix3x4@@QAEXABV1@0@Z	312	
+?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z	86	
+?GetTranslation@CMatrix3x4@@QBE?AVC3DVector@@XZ	24	
+?GetPosition@C3DDummyObject@@QBE?AVC3DVector@@XZ	24	
+?PeekTransform@C3DDummyObject@@QBEABVCMatrix3x4@@XZ	3	
+??0forward_iterator_tag@std@@QAE@XZ	3	
+??0bidirectional_iterator_tag@std@@QAE@XZ	3	
+?PeekData@?$CBasicString@D@@QBEPBDXZ	3	
+?GetLength@?$CBasicString@D@@QBEKXZ	4	
+??C?$CCountedPointer@$$CBVC3DMeshStats@@@@QBEPBVC3DMeshStats@@XZ	3	
+??$__advance@PBU?$pair@KVC3DDummyObject@@@std@@J@std@@YIXAAPBU?$pair@KVC3DDummyObject@@@0@JABUrandom_access_iterator_tag@0@@Z	12	
+??0random_access_iterator_tag@std@@QAE@XZ	3	
+?GetLength@CCharString@@QBEJXZ	11	00403a00
+?GetAsCharArray@CCharString@@QBEPBDXZ	15	00403a10
+??$advance@PBU?$pair@KVC3DDummyObject@@@std@@J@std@@YIXAAPBU?$pair@KVC3DDummyObject@@@0@J@Z	10	
+?GetCRC@CCharString@@QBEKXZ	46	00404310
+?GetDummyObjectPositionAnimated@C3DMeshObject@@QBEXABVCCharString@@JABVC3DAnimationBlendState@@1MAAVC3DAnimationManager@@AAVC3DVector@@33_N@Z	747	00a36a80

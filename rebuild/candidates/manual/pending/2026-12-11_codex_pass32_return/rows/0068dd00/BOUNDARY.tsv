@@ -1,0 +1,3 @@
+address	bytes	meaning
+0068e2bc	c2 08 00	ret 8, end of ProcessInput
+0068e2bf	cc	alignment before next procedure

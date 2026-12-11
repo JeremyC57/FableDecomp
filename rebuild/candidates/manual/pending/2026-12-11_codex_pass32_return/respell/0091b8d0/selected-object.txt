@@ -1,0 +1,1 @@
+0001:00000020       ?_M_create_node@?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEPAU?$_List_node@PAVCTCPerceiveThing@@@2@ABQAVCTCPerceiveThing@@@Z 0000000000401020     0091b8d0.obj

@@ -1,0 +1,13 @@
+address	symbol	sources
+00b47310	?SetupShaderSpotLight@CEngineLightingManager@@QAEXXZ	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+00bf5c20	?GetForegroundVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+00bf5c60	?GetForegroundSpotLightVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+00bf5ca0	?GetForegroundShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+00bf5cd0	?GetForegroundBumpShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+00bf5d00	?GetForegroundSpotShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+00bf3860	?ClipPatch@CEngineLandscapePatch@@AAE_NXZ	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+0139c590	?MappingDirectionToUVLocalisationTableIndexForU@CEngineLandscapePatch@@0PAJA	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+0139c5a4	?MappingDirectionToUVLocalisationTableIndexForV@CEngineLandscapePatch@@0PAJA	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+0139c5d8	?PositionToTextureUVTransformU@CEngineLandscapePatch@@0PAVC3DVector@@A	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+0139c614	?PositionToTextureUVTransformV@CEngineLandscapePatch@@0PAVC3DVector@@A	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.
+00bf44a0	?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	Ego_r, FableWin — mapped to retail by the exact relocation in 00BF4570.

@@ -1,0 +1,1 @@
+T3 nf302 reserves the translation unit for 004C12D0. Only the 385-byte source comparison for the historical double constant is shown. Its historical strong GetCameraFocalPos definition and other non-native helpers preclude using this object in the pool.

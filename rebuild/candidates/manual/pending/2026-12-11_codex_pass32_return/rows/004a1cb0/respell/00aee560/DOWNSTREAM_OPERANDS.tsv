@@ -1,0 +1,4 @@
+section	field	symbol	target	verified
+00aee560	00aee5fa	__real@3f800000	0122ded8	True
+00aee560	00aee865	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	00af08d0	True
+00aee560	00aee893	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z	00af40b0	True

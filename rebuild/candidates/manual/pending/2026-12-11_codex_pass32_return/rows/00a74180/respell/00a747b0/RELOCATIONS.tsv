@@ -1,0 +1,2 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00a747b0	00a747e8	?FastCompare@CCharString@@QBE_NABV1@@Z	?FastCompare@CCharString@@QBE_NABV1@@Z	20	0	009e6530	009e6530

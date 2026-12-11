@@ -1,0 +1,9 @@
+symbol	bytes	raw_candidates	operand_compatible	selected	first_candidates
+??0C3DVector@NCameraModes@@QAE@XZ	3	1219	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580
+??0C3DVector@NCameraModes@@QAE@MMM@Z	25	60	60		004014e0,004048a0,004a8b10,0050dff0,0050e040,0063edf0
+??0C3DVector@NCameraModes@@QAE@ABU01@@Z	25	27	27		004346b0,00487000,004c6370,0050dd90,00526940,005270d0
+??DC3DVector@NCameraModes@@QBE?AU01@M@Z	37	0	0		
+??HC3DVector@NCameraModes@@QBE?AU01@ABU01@@Z	37	0	0		
+?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	116	1	1	004c12d0	004c12d0
+?GetPItem@CBaseIntelligentPointer@NCameraModes@@QAEPAUCThing@2@XZ	33	0	0		
+?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	385	2	2	00853830	00853830,00853ba0

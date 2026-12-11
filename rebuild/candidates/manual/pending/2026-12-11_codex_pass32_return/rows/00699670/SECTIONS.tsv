@@ -1,0 +1,13 @@
+symbol	bytes	address
+??2@YAPAXIPAX@Z	5	00405c10
+?__copy_trivial@std@@YIPAXPBX0PAX@Z	30	00405ba0
+?IsDead@CThing@@QBE_NXZ	9	00406140
+?GFCos@@YINM@Z	15	0057a300
+??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z	21	00436380
+??$__uninitialized_copy@PAVC3DVector@@PAV1@@std@@YIPAVC3DVector@@PAV1@00ABU__false_type@0@@Z	50	0066ddf0
+?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	216	0049c370
+?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z	50	0049c450
+??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	14	004dcfbb
+?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	270	0066e370
+?push_back@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXABVC3DVector@@@Z	64	0066e630
+?UpdateHeightLimits@CGameCameraManager@@AAEXXZ	761	00699670

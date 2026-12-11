@@ -1,0 +1,2 @@
+offset	native_target	stock	typed
+0x13	004ab8b0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@PAVCMessageEventFilter_IsOfType@@@Z	??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z

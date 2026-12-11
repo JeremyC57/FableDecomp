@@ -1,0 +1,24 @@
+native_field	compiled_offset	native_target	compiled_symbol	evidence
+00701096	0086	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered symbol and retail target
+007010d1	00c1	013ca828	?GDefStringTable@@3VCDefStringTable@@A	registered symbol and retail target
+007010d6	00c6	009d49b0	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	registered symbol and retail target
+007010dc	00cc	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	registered symbol and retail target
+007010ec	00dc	006b93d0	?GetPFaction@CFactionManager@@QBEPAVCFaction@@ABVCCharString@@@Z	registered symbol and retail target
+007010f7	00e7	0099eae0	??1CCharString@@QAE@XZ	registered symbol and retail target
+00701119	0109	0076c7f0	?IsAlliedWithFaction@CTCEnemy@@QBE_NPBVCFaction@@@Z	registered symbol and retail target
+00701131	0121	0076c7f0	?IsAlliedWithFaction@CTCEnemy@@QBE_NPBVCFaction@@@Z	registered symbol and retail target
+00701163	0153	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered symbol and retail target
+00701196	0186	0049d870	?GetFrame@CWorld@@SIJXZ	registered symbol and retail target
+007011d2	01c2	004538eb	??0COpinionSet@@QAE@XZ	registered symbol and retail target
+007011f8	01e8	00701010	?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	registered symbol and retail target
+00701204	01f4	00701840	?GetThingAttitudeToPlayer@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@@Z	registered symbol and retail target
+00701227	0217	00700ae0	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	registered symbol and retail target
+0070128d	027d	0049d870	?GetFrame@CWorld@@SIJXZ	registered symbol and retail target
+00701302	02f2	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	registered symbol and retail target
+0070130a	02fa	0049d9d0	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	registered symbol and retail target
+00701311	0301	00487dc0	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	registered symbol and retail target
+007013b5	03a5	006cf810	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	registered symbol and retail target
+007013e6	03d6	0122dedc	__real@00000000	COFF literal and identical retail IEEE bits
+007014d0	04c0	01230a5c	__real@3c23d70a	COFF literal and identical retail IEEE bits
+00701545	0535	006cf810	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	registered symbol and retail target
+00701575	0565	00bfea14	_free	registered symbol and retail target

@@ -1,0 +1,15 @@
+site	vtable_or_record	slot	target	field
+00605dda	012390f0	13	004ae8c0	PeekWorldMap
+00605e25	012390f0	13	004ae8c0	PeekWorldMap
+00605ed9	012390f0	13	004ae8c0	PeekWorldMap
+00605ee9	012390f0	12	004ae8b0	GetWorldMap
+00605f7b	012390f0	13	004ae8c0	PeekWorldMap
+00605f8a	012390f0	12	004ae8b0	GetWorldMap
+00605fac	CCPPointerInfo::DeleteFunc		00428b10	counted component deleter
+00605fc7	CCPPointerInfo::DeleteFunc		00428b10	counted component deleter
+00606072	012390f0	13	004ae8c0	PeekWorldMap
+00606082	012390f0	12	004ae8b0	GetWorldMap
+00606114	012390f0	13	004ae8c0	PeekWorldMap
+00606123	012390f0	12	004ae8b0	GetWorldMap
+00606145	CCPPointerInfo::DeleteFunc		00428b10	counted component deleter
+00606160	CCPPointerInfo::DeleteFunc		00428b10	counted component deleter

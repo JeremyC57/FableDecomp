@@ -1,0 +1,63 @@
+symbol	size	retail_owner	verification
+?GFFastOneOverSqrt@@YIMM@Z	82		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@MMM@Z	25		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+??GC3DVector@@QBE?BV0@ABV0@@Z	35		no address in the supplied binding, self or spelling tables
+??HC3DVector@@QBE?BV0@ABV0@@Z	35		no address in the supplied binding, self or spelling tables
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	31		no address in the supplied binding, self or spelling tables
+?Dot@C3DVector@@QBE?BMABV1@@Z	27		no address in the supplied binding, self or spelling tables
+?Normalise@C3DVector@@QAEAAV1@XZ	144		no address in the supplied binding, self or spelling tables
+??0__false_type@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??0forward_iterator_tag@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??0bidirectional_iterator_tag@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18		no address in the supplied binding, self or spelling tables
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	4		no address in the supplied binding, self or spelling tables
+?GetTypeFlags@CThing@@QBEKXZ	4		no address in the supplied binding, self or spelling tables
+?PeekPCurrentAction@CThingCreatureBase@@QBEPBVCCreatureActionBase@@XZ	7		no address in the supplied binding, self or spelling tables
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4		no address in the supplied binding, self or spelling tables
+?IsBlocked@CHitParameters@@QBE_NXZ	4		no address in the supplied binding, self or spelling tables
+?IsHitNegated@CHitParameters@@QBE_NXZ	4		no address in the supplied binding, self or spelling tables
+?SetBlockable@CHitParameters@@QAEX_N@Z	13		no address in the supplied binding, self or spelling tables
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	5		no address in the supplied binding, self or spelling tables
+?StatGetInterfaceType@CTCSolidToThing@@SI?AW4ETCInterfaceType@@XZ	6		no address in the supplied binding, self or spelling tables
+??0?$allocator@W4EObjectAugmentationType@@@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??1?$allocator@W4EObjectAugmentationType@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+??0?$CDefPointer@$$CBVCMaterialDef@@@@QAE@W4ENullDef@@@Z	11		no address in the supplied binding, self or spelling tables
+?begin@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEPAPAVCThingGameObject@@XZ	3		no address in the supplied binding, self or spelling tables
+?end@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEPAPAVCThingGameObject@@XZ	4		no address in the supplied binding, self or spelling tables
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		no address in the supplied binding, self or spelling tables
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z	5		no address in the supplied binding, self or spelling tables
+?Release@?$CDefPointer@$$CBVCMaterialDef@@@@QAEXXZ	27		no address in the supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAW4EObjectAugmentationType@@W41@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@W4EObjectAugmentationType@@@std@@QAEXPAW4EObjectAugmentationType@@I@Z	18		no address in the supplied binding, self or spelling tables
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		no address in the supplied binding, self or spelling tables
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		no address in the supplied binding, self or spelling tables
+??0?$allocator@W4EObjectAugmentationType@@@std@@QAE@ABV01@@Z	5		no address in the supplied binding, self or spelling tables
+??$GFDebugDynamicCast@VCThing@@VCThingGameObject@@@@YIPAVCThingGameObject@@PAVCThing@@PAV0@@Z	3		no address in the supplied binding, self or spelling tables
+??$GFDebugDynamicCast@VCThing@@VCThingCreatureBase@@@@YIPAVCThingCreatureBase@@PAVCThing@@PAV0@@Z	3		no address in the supplied binding, self or spelling tables
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		no address in the supplied binding, self or spelling tables
+??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	112	007c8130	exact after full relocation
+??$_Destroy@W4EObjectAugmentationType@@@std@@YAXPAW4EObjectAugmentationType@@@Z	1		no address in the supplied binding, self or spelling tables
+??0random_access_iterator_tag@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	32	004a96f0	exact after full relocation
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	30	004a9710	exact after full relocation
+??1?$CDefPointer@$$CBVCMaterialDef@@@@QAE@XZ	27		no address in the supplied binding, self or spelling tables
+??1?$_Vector_base@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		no address in the supplied binding, self or spelling tables
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		no address in the supplied binding, self or spelling tables
+??0?$_STLP_alloc_proxy@PAW4EObjectAugmentationType@@W41@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@ABV?$allocator@W4EObjectAugmentationType@@@1@PAW4EObjectAugmentationType@@@Z	11		no address in the supplied binding, self or spelling tables
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	exact after full relocation
+??$find@PAPAVCThingGameObject@@PAV1@@std@@YAPAPAVCThingGameObject@@PAPAV1@0ABQAV1@@Z	26		no address in the supplied binding, self or spelling tables
+??$__destroy_aux@PAW4EObjectAugmentationType@@@std@@YAXPAW4EObjectAugmentationType@@0ABU__false_type@0@@Z	1		no address in the supplied binding, self or spelling tables
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		no address in the supplied binding, self or spelling tables
+??0?$_Vector_base@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@ABV?$allocator@W4EObjectAugmentationType@@@1@@Z	15		no address in the supplied binding, self or spelling tables
+??$__destroy@PAW4EObjectAugmentationType@@W41@@std@@YAXPAW4EObjectAugmentationType@@00@Z	1		no address in the supplied binding, self or spelling tables
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	exact after full relocation
+??0?$vector@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@ABV?$allocator@W4EObjectAugmentationType@@@1@@Z	15		no address in the supplied binding, self or spelling tables
+??$_Destroy@PAW4EObjectAugmentationType@@@std@@YAXPAW4EObjectAugmentationType@@0@Z	1		no address in the supplied binding, self or spelling tables
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	exact after full relocation
+??1?$vector@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??$GetTC@VCTCSolidToThing@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCSolidToThing@@@Z	112		no address in the supplied binding, self or spelling tables
+??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	178	00789238	exact after full relocation
+??$GetTC@VCTCSolidToThing@@@CThing@@QAE_NPAPAVCTCSolidToThing@@@Z	69		no address in the supplied binding, self or spelling tables
+?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z	768	007c81f0	exact after full relocation

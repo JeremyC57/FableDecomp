@@ -1,0 +1,10 @@
+owner	symbol	offset	target	emitted	identity
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x4	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x11	0xbfe9bc	??3@YAXPAX@Z	registered
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x4	0xf18b5601	??1CBaseClass@@UAE@XZ	open
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x11	0x26dedb6d	??3@YAXPAX@Z	open
+0x4abe90	??0CScriptThing@@QAE@ABV0@@Z	0x8	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x3d	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x4a	0xbfe9bc	??3@YAXPAX@Z	registered

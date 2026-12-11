@@ -1,0 +1,5 @@
+mode	linker	cases	result
+standalone	ms	3840	PASS
+linked	ms	3840	PASS
+standalone	lld	3840	PASS
+linked	lld	3840	PASS

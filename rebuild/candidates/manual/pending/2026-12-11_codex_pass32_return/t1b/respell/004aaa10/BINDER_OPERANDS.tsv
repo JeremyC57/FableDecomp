@@ -1,0 +1,3 @@
+variant	function	offset	symbol
+base	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ	0xd	?NullString@CScriptThing@@2VCCharString@@A
+port	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ	0xd	?NullString@CScriptThing@@1VCCharString@@A

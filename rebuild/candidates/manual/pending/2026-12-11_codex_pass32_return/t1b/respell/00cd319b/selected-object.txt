@@ -1,0 +1,1 @@
+0001:00000001       ??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ 0000000000401001     00cd319b.obj

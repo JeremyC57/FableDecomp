@@ -1,0 +1,14 @@
+symbol	bytes	address	grade
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18		NO_REGISTERED_ADDRESS
+?StatGetInterfaceType@CTCPerceiveThing@@SI?AW4ETCInterfaceType@@XZ	6		NO_REGISTERED_ADDRESS
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		NO_REGISTERED_ADDRESS
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		NO_REGISTERED_ADDRESS
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		NO_REGISTERED_ADDRESS
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		NO_REGISTERED_ADDRESS
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	EQUAL
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		NO_REGISTERED_ADDRESS
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	EQUAL
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	EQUAL
+??$GetTC@$$CBVCTCPerceiveThing@@@CThing@@QAE_NW4ETCInterfaceType@@PAPBVCTCPerceiveThing@@@Z	112		NO_REGISTERED_ADDRESS

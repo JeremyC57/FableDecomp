@@ -1,0 +1,9 @@
+helper	operand	target	symbol	identity
+009a4400	0x1f	00bfe9bc	??3@YAXPAX@Z	bound
+009c9fc0	0x1f	00bfe9bc	??3@YAXPAX@Z	bound
+00b49810	0x4	013d2880	?GEnableSIMD@@3_NA	bound
+00bdd3e0	0x27	00bf3a40	??1CEngineLandscapePatch@@UAE@XZ	bound
+00bdd3e0	0x39	00bf36e0	??_VCEngineLandscapePatch@@SIXPAXPAVCMovableResource@@@Z	bound
+00bdd3e0	0x48	00bf3a40	??1CEngineLandscapePatch@@UAE@XZ	bound
+00bdd3e0	0x56	00bf36a0	??3CEngineLandscapePatch@@SIXPAXPAVCMovableResource@@@Z	bound
+009a4440	0x2e	00bfe9bc	??3@YAXPAX@Z	bound

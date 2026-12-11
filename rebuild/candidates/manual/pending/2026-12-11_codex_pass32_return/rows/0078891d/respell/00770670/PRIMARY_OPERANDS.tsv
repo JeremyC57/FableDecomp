@@ -1,0 +1,2 @@
+retail_field	object_offset	symbol	target	addend	evidence
+00770688	0x18	_free	00bfea14	0	equal masked body and site

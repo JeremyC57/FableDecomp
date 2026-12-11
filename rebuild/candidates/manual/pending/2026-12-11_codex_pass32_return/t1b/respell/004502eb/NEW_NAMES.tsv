@@ -1,0 +1,2 @@
+address	spelling	evidence
+004502eb	??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z	STLport allocator proxy constructor; empty allocator argument and pointer value; 00d032f0 +13a and exact 11-byte owner

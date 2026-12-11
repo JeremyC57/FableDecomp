@@ -1,0 +1,4 @@
+address	mangled_leaf	catalog_name
+00bc7660	?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	CEnginePrimitiveManagerText::Render2DPrimitive
+00bc7a50	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z	CEngineSubPrimitiveText::CEngineSubPrimitiveText
+0041c0e0	??4CGraphicFrame@@QAEABV0@ABV0@@Z	CGraphicFrame::operator=

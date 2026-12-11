@@ -1,0 +1,37 @@
+owner	symbol	offset	target	emitted	identity
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0xd	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0x14	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0x4aa980	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	0x8	0x143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	registered
+0x704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	0x2e	0xbfe9bc	??3@YAXPAX@Z	registered
+0x6e7b40	??0CScriptThing@@QAE@XZ	0x4	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0x6e7b40	??0CScriptThing@@QAE@XZ	0xc	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x4	0x238c8c06	??1CScriptThing@@UAE@XZ	open
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x11	0x8468b08	??3@YAXPAX@Z	open
+0x8ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	0x2f	0xbfe9bc	??3@YAXPAX@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x1c	0xcbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x2f	0xf35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x49	0xcbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x54	0xf35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x63	0x12d26c0	??_C@_0BE@PEAOALCH@HTG_AmbushPointCond?$AA@	literal identical
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x6c	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x8b	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x92	0x12d26c0	??_C@_0BE@PEAOALCH@HTG_AmbushPointCond?$AA@	literal identical
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x9b	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0xbe	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0xc7	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0xd1	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0xeb	0xf35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x100	0x143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x122	0xf35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x15b	0xbfe9bc	??3@YAXPAX@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x1a7	0xbfe9bc	??3@YAXPAX@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x1f5	0xbfe9bc	??3@YAXPAX@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x20d	0xf35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x227	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x22e	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x243	0x143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x253	0xd736b0	?SpawnEnemies@CQ_HangingTreeGoodScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x29c	0xf35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x2a5	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x2ae	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xd73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	0x2b7	0x4aa840	??1CScriptThing@@UAE@XZ	registered

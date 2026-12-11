@@ -1,0 +1,5 @@
+# CScriptThing::NullString atexit destructor
+
+The landed 10-byte reconstruction uses a guessed global object, an unrelated Invoke method and a guessed exported self. The 29-byte initializer at 01224C50 registers its own local compiler-generated destructor _$E2. The two original PDBs independently name the atexit destructor at Ego_r 0101E9F0 and FableWin 04012C50. The retail initializer's registration operand points to 0122AE60. At that location its data operand selects 0143E8EC and its tail transfer selects CCharString::~CCharString, 0099EAE0.
+
+The corrected row selects the original owner's _$E2 using Option S, the established model used by 27 existing initializer/destructor rows in 01/22. The initializer source remains the sole definition of the static. Fresh VC7.1 3077 grades reproduce the original ten-byte leaf at its full extent. Its companion _$E1 is the same 29-byte function as the initializer unit. The selected leaf's two COFF operands specify the PDB-proven data and destructor. No other extern function or vtable definition is introduced.

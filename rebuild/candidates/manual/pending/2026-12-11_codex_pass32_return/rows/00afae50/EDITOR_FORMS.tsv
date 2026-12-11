@@ -1,0 +1,25 @@
+form	length	fields	diff	first	mnemonics
+editor-default-000	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-default-001	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-default-010	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-default-011	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-default-100	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-default-101	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-default-110	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-default-111	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-FABLE_RETAIL_C3DVECTOR_ACCURATE_SQUARE_GROUPS_PASS23-000	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-FABLE_RETAIL_C3DVECTOR_ACCURATE_SQUARE_GROUPS_PASS23-001	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-FABLE_RETAIL_C3DVECTOR_ACCURATE_SQUARE_GROUPS_PASS23-010	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-FABLE_RETAIL_C3DVECTOR_ACCURATE_SQUARE_GROUPS_PASS23-011	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-FABLE_RETAIL_C3DVECTOR_ACCURATE_SQUARE_GROUPS_PASS23-100	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-FABLE_RETAIL_C3DVECTOR_ACCURATE_SQUARE_GROUPS_PASS23-101	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-FABLE_RETAIL_C3DVECTOR_ACCURATE_SQUARE_GROUPS_PASS23-110	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-FABLE_RETAIL_C3DVECTOR_ACCURATE_SQUARE_GROUPS_PASS23-111	2405	55	125	0x15,0x3a,0x3d,0x6b	735
+editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-000	failed	"(PosixPath('/tmp/pass32-sprite-bound/editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-000.cpp'), ""editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-000.cpp\r\nZ:\\tmp\\fable-pass32-live-include\\engine\\C3DVector.h(662) : error C3861: 'GFRoot': identifier not found, even with argument-dependent lookup\r\n"")"
+editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-001	failed	"(PosixPath('/tmp/pass32-sprite-bound/editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-001.cpp'), ""editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-001.cpp\r\nZ:\\tmp\\fable-pass32-live-include\\engine\\C3DVector.h(662) : error C3861: 'GFRoot': identifier not found, even with argument-dependent lookup\r\n"")"
+editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-010	failed	"(PosixPath('/tmp/pass32-sprite-bound/editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-010.cpp'), ""editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-010.cpp\r\nZ:\\tmp\\fable-pass32-live-include\\engine\\C3DVector.h(662) : error C3861: 'GFRoot': identifier not found, even with argument-dependent lookup\r\n"")"
+editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-011	failed	"(PosixPath('/tmp/pass32-sprite-bound/editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-011.cpp'), ""editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-011.cpp\r\nZ:\\tmp\\fable-pass32-live-include\\engine\\C3DVector.h(662) : error C3861: 'GFRoot': identifier not found, even with argument-dependent lookup\r\n"")"
+editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-100	failed	"(PosixPath('/tmp/pass32-sprite-bound/editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-100.cpp'), ""editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-100.cpp\r\nZ:\\tmp\\fable-pass32-live-include\\engine\\C3DVector.h(662) : error C3861: 'GFRoot': identifier not found, even with argument-dependent lookup\r\n"")"
+editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-101	failed	"(PosixPath('/tmp/pass32-sprite-bound/editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-101.cpp'), ""editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-101.cpp\r\nZ:\\tmp\\fable-pass32-live-include\\engine\\C3DVector.h(662) : error C3861: 'GFRoot': identifier not found, even with argument-dependent lookup\r\n"")"
+editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-110	failed	"(PosixPath('/tmp/pass32-sprite-bound/editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-110.cpp'), ""editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-110.cpp\r\nZ:\\tmp\\fable-pass32-live-include\\engine\\C3DVector.h(662) : error C3861: 'GFRoot': identifier not found, even with argument-dependent lookup\r\n"")"
+editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-111	failed	"(PosixPath('/tmp/pass32-sprite-bound/editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-111.cpp'), ""editor-FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30-111.cpp\r\nZ:\\tmp\\fable-pass32-live-include\\engine\\C3DVector.h(662) : error C3861: 'GFRoot': identifier not found, even with argument-dependent lookup\r\n"")"

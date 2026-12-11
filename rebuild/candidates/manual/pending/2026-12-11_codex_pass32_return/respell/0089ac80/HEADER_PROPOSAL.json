@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CWorldMap.h",
+    "old_text": "    // Ego_r.pdb / FableWin.pdb CWorldMap::ELoadType (nested;",
+    "new_text": "#ifdef FABLE_RETAIL_CWORLDMAP_LEVELSCRIPTNAME_PASS32\n    // Ego_r 004D0580. The 004FCFC0 owner returns CMapInfo::LevelScriptName.\n    const CCharString& GetLevelScriptName(long map) const;\n#endif\n    // Ego_r.pdb / FableWin.pdb CWorldMap::ELoadType (nested;"
+  }
+]

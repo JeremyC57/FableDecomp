@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+007f6bf0	??$GetCompareValueForThing@VCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEMPAVCThingAICreature@@@Z	??$GetCompareValueForThing@VCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingCreatureBase@@@Z	self

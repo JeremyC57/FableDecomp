@@ -1,0 +1,152 @@
+owner	symbol	offset	target	emitted	identity
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0xd	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0x14	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	0x7	0xcdd4f0	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ	registered
+0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	0xf	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	0x17	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	0x1f	0xa44620	??1CSuspendableProcessMicrothread@@MAE@XZ	registered
+0x6e7b40	??0CScriptThing@@QAE@XZ	0x4	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0x6e7b40	??0CScriptThing@@QAE@XZ	0xc	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x3e	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe2ad30	??_G?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@UAEPAXI@Z	0x4	0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	registered
+0xe2ad30	??_G?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@UAEPAXI@Z	0x11	0xbfe9bc	??3@YAXPAX@Z	registered
+0x7044d0	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z	0x28	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x3d	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x4a	0xbfe9bc	??3@YAXPAX@Z	registered
+0x704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	0x2e	0xbfe9bc	??3@YAXPAX@Z	registered
+0x8ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	0x2f	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x12	0xbfea1a	??2@YAPAXI@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x27	0x12e2828	??_C@_0M@FAJLJADD@AS_Ambusher?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x30	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x42	0x12e2820	??_7?$CEntityScriptBinding@VCV_AmbushScamScript@NScript@@@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x47	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x51	0xe2bb60	?Alloc@CAS_Ambusher@CV_AmbushScamScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x66	0xcb8230	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x7b	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x82	0xbfea1a	??2@YAPAXI@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x92	0x12e2810	??_C@_0N@EAGKDADG@AS_Trickster?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x9b	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0xb0	0x12e2820	??_7?$CEntityScriptBinding@VCV_AmbushScamScript@NScript@@@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0xb5	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0xbf	0xe2bc90	?Alloc@CAS_Trickster@CV_AmbushScamScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0xd2	0xcb8230	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0xe7	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0xee	0xbfea1a	??2@YAPAXI@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0xfe	0x12e2804	??_C@_08KIOOJEKB@AS_Buddy?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x107	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x11c	0x12e2820	??_7?$CEntityScriptBinding@VCV_AmbushScamScript@NScript@@@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x121	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x12b	0xe2bec0	?Alloc@CAS_Buddy@CV_AmbushScamScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x13e	0xcb8230	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x153	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x15a	0xcb8930	?PostAddScriptedEntities@CScriptBase@@QAEXXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x16e	0x99e4b0	??0CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x177	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x180	0x12dcef8	??_C@_0L@GPNDJDDA@Witchwood2?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x18c	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x199	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x1b3	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x1ba	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x1eb	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x20b	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x227	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x22c	0x12dcef8	??_C@_0L@GPNDJDDA@Witchwood2?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x23e	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x252	0x12dcef8	??_C@_0L@GPNDJDDA@Witchwood2?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x257	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x26a	0x12ca3dc	??_C@_0BG@IKMDIBB@REGION_ENTRANCE_POINT?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x273	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x2c9	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x2e8	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x305	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x31b	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x324	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x335	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x33a	0x12dcef8	??_C@_0L@GPNDJDDA@Witchwood2?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x366	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x37d	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x395	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x3c0	0x12dcef8	??_C@_0L@GPNDJDDA@Witchwood2?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x3c5	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x3e9	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x3f2	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x40b	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x410	0x12e27f4	??_C@_0P@IENEMIBC@FromWitchwood1?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x427	0x12e27f4	??_C@_0P@IENEMIBC@FromWitchwood1?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x42c	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x451	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x478	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x494	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x4a8	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x4b1	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x4c0	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x4d3	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x4ed	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x52b	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x53a	0x12e27e0	??_C@_0BB@OFINJMHB@V_AmbushScamGood?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x543	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x55c	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x569	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x578	0x12e27cc	??_C@_0BB@HOAICBLO@V_AmbushScamEvil?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x581	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x59a	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x5a8	0x143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x5b8	0xbfea1a	??2@YAPAXI@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x5ca	0x12e27b4	??_C@_0BG@FLFGMOGC@WatchForQuestFinished?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x5d3	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x5e3	0xcdd450	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x5e9	0x12e24b4	??_7?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x5f0	0xe2ba50	?WatchForQuestFinished@CV_AmbushScamScript@NScript@@QAEXXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x5fe	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x607	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x610	0xcb7e50	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x619	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x62a	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x631	0xbfea1a	??2@YAPAXI@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x641	0x12e2798	??_C@_0BJ@HGEFJLPI@WatchForRegionTransition?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x64a	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x65a	0xcdd450	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x660	0x12e24b4	??_7?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x667	0xe2b9d0	?WatchForRegionTransition@CV_AmbushScamScript@NScript@@QAEXXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x675	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x67e	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x687	0xcb7e50	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x690	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x69e	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x6a5	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x6d4	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x6e3	0xe2eac0	?TricksterApproach@CV_AmbushScamScript@NScript@@QAEXXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x6f5	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x704	0xe2f170	?SpringAmbush@CV_AmbushScamScript@NScript@@QAEXXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x717	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x729	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x745	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x759	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x762	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x771	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x780	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x7ac	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x7c2	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x7d8	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x803	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x812	0xe2bac0	?AssignMoralityEtcForGoodEnding@CV_AmbushScamScript@NScript@@QAEXXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x81b	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x82a	0xe2bb10	?AssignMoralityEtcForEvilEnding@CV_AmbushScamScript@NScript@@QAEXXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x852	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x872	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x881	0x12dcef8	??_C@_0L@GPNDJDDA@Witchwood2?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x88a	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x8a5	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x8b3	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x8be	0x12e27e0	??_C@_0BB@OFINJMHB@V_AmbushScamGood?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x8c5	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x8d0	0x12e27cc	??_C@_0BB@HOAICBLO@V_AmbushScamEvil?$AA@	literal identical
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x8d9	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x8f3	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x917	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x920	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	0x929	0x99eae0	??1CCharString@@QAE@XZ	registered

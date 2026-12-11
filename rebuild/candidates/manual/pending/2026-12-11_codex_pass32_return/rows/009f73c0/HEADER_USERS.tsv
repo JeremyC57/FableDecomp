@@ -1,0 +1,48 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+004166e2	CMainGameComponent_GetGameTimeOfNextPresentCompletion_004166e2.cpp	RETAIL_MATCH	104	5	UNCHANGED	/O2 /Oy /W3
+0042ebb6	CNewFrontendGameComponent_Shutdown_0042ebb6.cpp	RETAIL_MATCH	198	17	UNCHANGED	/O2 /Oy /W3
+009bef20	CDisplayManager_BeginRender_009bef20.cpp	RETAIL_MATCH	41	1	UNCHANGED	/O2 /Oy /W3
+009bf350	CDisplayManager_BlitRenderTargetSurfaceToTexture_009bf350.cpp	RETAIL_MATCH	310	15	UNCHANGED	/O2 /Oy /W3
+009be420	CDisplayManager_ClearRenderTarget_009be420.cpp	RETAIL_MATCH	109	3	UNCHANGED	/O2 /Oy /W3
+009bf7e0	CDisplayManager_CreateDevice_009bf7e0.cpp	RETAIL_MATCH	846	18	UNCHANGED	/O2 /Oy /W3 /EHsc
+009bef50	CDisplayManager_EndRender_009bef50.cpp	RETAIL_MATCH	43	1	UNCHANGED	/O2 /Oy /W3
+009bf2d0	CDisplayManager_FlipToGDISurface_009bf2d0.cpp	RETAIL_MATCH	128	1	UNCHANGED	/O2 /Oy /W3
+009bf500	CDisplayManager_PreDeviceReset_009bf500.cpp	RETAIL_MATCH	66	3	UNCHANGED	/O2 /Oy /W3
+009bfb30	CDisplayManager_ResetDevice_009bfb30.cpp	RETAIL_MATCH	830	23	UNCHANGED	/O2 /Oy /W3
+009bef80	CDisplayManager_SetViewportInteger_009bef80.cpp	RETAIL_MATCH	479	4	UNCHANGED	/O2 /Oy /W3
+009beeb0	CDisplayManager_SwapScreens_009beeb0.cpp	RETAIL_MATCH	97	1	UNCHANGED	/O2 /Oy /W3
+009c01c0	CDisplayManager_CDisplayManager_009c01c0.cpp	RETAIL_MATCH	268	22	UNCHANGED	/O2 /Oy /W3
+009c0e50	CDisplayManager_Init_009c0e50.cpp	RETAIL_MATCH	500	17	UNCHANGED	/O2 /Oy /W3
+009c1e70	CTCMapwho_OnDie_009c1e70.cpp	RETAIL_MATCH	23	2	UNCHANGED	/O2 /Oy /W3
+009d8cf0	CRenderManager2D_ClearRenderTarget_009d8cf0.cpp	RETAIL_MATCH	3385	72	UNCHANGED	/O2 /Oy /W3 /GS
+009d9c80	CRenderManager2D_DrawBufferedPolys_009d9c80.cpp	RETAIL_MATCH	3435	93	UNCHANGED	/O2 /Oy /W3
+009da9f0	CRenderManager2D_Render2DDrawList_009da9f0.cpp	RETAIL_MATCH	3344	127	UNCHANGED	/O2 /Oy /W3
+009f3230	CSurface_InitialiseAsImage_009f3230.cpp	RETAIL_MATCH	107	2	UNCHANGED	/O2 /Oy /W3
+009f4590	CSurface_SaveAsTGA_009f4590.cpp	RETAIL_MATCH	864	20	UNCHANGED	/O2 /Oy /W3 /O2 /Oy /Gr /GS
+009fa780	CTexture_BltToRenderTargetWithGPU_009fa780.cpp	RETAIL_MATCH	2028	40	UNCHANGED	/O2 /Oy /W3 /GS
+009faf70	CTexture_GenerateMipmapsWithGPU_009faf70.cpp	RETAIL_MATCH	407	24	UNCHANGED	/O2 /Oy /W3
+009f7020	CVsyncCallbackTimerInfo_CVsyncCallbackTimerInfo_009f7020.cpp	RETAIL_MATCH	46	4	UNCHANGED	/O2 /Oy /W3
+009f7050	CVsyncCallbackTimer_GetInfo_009f7050.cpp	RETAIL_MATCH	138	8	UNCHANGED	/O2 /Oy /W3
+009f7a30	STLListbase_Listbase_009f7a30.cpp	RETAIL_MATCH	102	1	UNCHANGED	/O2 /Oy /W3
+009f7830	STLListbase_clear_009f7830.cpp	RETAIL_MATCH	92	1	UNCHANGED	/O2 /Oy /W3
+009f7810	STLListiteratorCVsyncCallbackTimerCPendingQuerySTLConsttraitsCVsyncCallbackTimer_Listiterator_009f7810.cpp	RETAIL_MATCH	28	1	UNCHANGED	/O2 /Oy /W3
+009f77f0	STLListiteratorCVsyncCallbackTimerCPendingQuerySTLNonconsttraitsCVsyncCallbackTi_Listiterator_009f77f0.cpp	RETAIL_MATCH	28	1	UNCHANGED	/O2 /Oy /W3
+009f7780	STLListiterator_operator_009f7780.cpp	RETAIL_MATCH	22	1	UNCHANGED	/O2 /Oy /W3
+009f78f0	STLListiterator_operator_009f78f0.cpp	RETAIL_MATCH	22	1	UNCHANGED	/O2 /Oy /W3
+009f7890	STL_Construct_009f7890.cpp	RETAIL_MATCH	82	1	UNCHANGED	/O2 /Oy /W3 /Od
+009f7b60	STL_distance_009f7b60.cpp	RETAIL_MATCH	66	2	UNCHANGED	/O2 /Oy /W3
+009f7d70	STL_distance_009f7d70.cpp	RETAIL_MATCH	66	2	UNCHANGED	/O2 /Oy /W3
+009f76f0	STLallocator_allocate_009f76f0.cpp	RETAIL_MATCH	57	1	UNCHANGED	/O2 /Oy /W3
+009f7ad0	STLlist_Mcreatenode_009f7ad0.cpp	RETAIL_MATCH	137	2	UNCHANGED	/O2 /Oy /W3
+009f79d0	STLlist_erase_009f79d0.cpp	RETAIL_MATCH	88	2	UNCHANGED	/O2 /Oy /W3
+009f7c50	STLlist_popback_009f7c50.cpp	RETAIL_MATCH	129	5	UNCHANGED	/O2 /Oy /W3
+009f7ec0	STLlist_pushback_009f7ec0.cpp	RETAIL_MATCH	117	3	UNCHANGED	/O2 /Oy /W3
+009f7e40	STLlist_pushfront_009f7e40.cpp	RETAIL_MATCH	119	3	UNCHANGED	/O2 /Oy /W3
+009f7dc0	STLlist_size_009f7dc0.cpp	RETAIL_MATCH	115	4	UNCHANGED	/O2 /Oy /W3
+009f7760	stdListiteratorCVsyncCallbackTimerCPendingQuerystdNonconsttraitsCVsyncCallbackTi_Listiterator_009f7760.cpp	RETAIL_MATCH	30	1	UNCHANGED	/O2 /Oy /W3
+009f77b0	stdSTLPallocproxy_STLPallocproxy_009f77b0.cpp	RETAIL_MATCH	24	0	UNCHANGED	/O2 /Oy /W3
+009f7d10	stdlist_insert_009f7d10.cpp	RETAIL_MATCH	94	2	UNCHANGED	/O2 /Oy /W3
+00a058c0	CRenderStateManager_RealiseRenderState_00a058c0.cpp	RETAIL_MATCH	167	0	UNCHANGED	/O2 /Oy /W3
+00a04630	CRenderStateManager_SetupRenderStates_00a04630.cpp	RETAIL_MATCH	4609	8	UNCHANGED	/O2 /Oy /W3
+00a63150	CVertexBufferWin32_Initialise_00a63150.cpp	RETAIL_MATCH	165	1	UNCHANGED	/O2 /Oy /W3
+00ac1f70	CIndexBuffer_Initialise_00ac1f70.cpp	RETAIL_MATCH	62	1	UNCHANGED	/O2 /Oy /W3

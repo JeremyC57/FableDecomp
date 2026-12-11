@@ -1,0 +1,17 @@
+target	symbol	extent	operands	differences
+0099a540	??0CFileInformation@@QAE@XZ	28	3	0
+00401630	??1CDiskFileWin32@@UAE@XZ	30	4	0
+00401670	?GetLength@CDiskFileWin32@@UBEJXZ	4	0	0
+004016b0	??_GCDiskFileWin32@@UAEPAXI@Z	51	5	0
+00a3a360	??_GCWADBankStateBlock@@UAEPAXI@Z	31	2	0
+00a3a2f0	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z	11	0	0
+00a00920	??_GCBankStateBlock@@UAEPAXI@Z	31	2	0
+00a63320	??_GCBankStateBlock@@UAEPAXI@Z	31	2	0
+00a3a360	??_GCBankStateBlock@@UAEPAXI@Z	31	2	0
+009fcca0	??_GCBankStateBlock@@UAEPAXI@Z	31	2	0
+00a61f70	??_GCBankStateBlock@@UAEPAXI@Z	31	2	0
+00a5ee70	??_GCBankStateBlock@@UAEPAXI@Z	31	2	0
+00b43b30	??_GCBankStateBlock@@UAEPAXI@Z	31	2	0
+00a3a380	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z	78	2	0
+004122d0	?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXIABD@Z	85	2	0
+00412880	?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXI@Z	25	1	0

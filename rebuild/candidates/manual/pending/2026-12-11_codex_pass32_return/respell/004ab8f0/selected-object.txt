@@ -1,0 +1,1 @@
+0001:00000000       ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z 0000000000401000     004ab8f0.obj

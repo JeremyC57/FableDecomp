@@ -1,0 +1,6 @@
+kind	field	before_symbol	after_symbol
+self	00c36430	?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXABVC3DVector@@@Z	?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z
+operand	00c36432	__real@447a0000	__real@447a0000
+operand	00c36450	?UpdateLevel@CAmbientCube@@QAEXM@Z	?UpdateLevel@CAmbientCube@@QAEXM@Z
+operand	00c36467	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z
+operand	00c3646e	?OnActivate@CActionSummonerLightningAttackTarget@@QAEXXZ	?UpdateEmitters@CAmbientZone@@QAEXXZ

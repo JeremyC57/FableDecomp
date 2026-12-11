@@ -1,0 +1,3 @@
+# Attack-target ranking
+
+FableWin 02538390 and Ego_r give GetCompareValueForThing<CThingCreatureBase>(CThingCreatureBase&) const. The proven CreatureBase comparator at retail 007F6F20 calls 007F6BF0 twice at +3A and +46. The earlier owner used the AI type and a pointer. The original spelling uses the source-table locals, including seperation in the score. The bool virtual is IsPlayerCharacter in the shared CThingCreatureBase table at retail slot 77, confirmed by the FableWin virtual call and order. Each fixture uses both reference instantiations and both comparators in 2,048 configurations, exercising null, dead, equal scores, weights, virtual dispatch and last-attacker ownership.

@@ -1,0 +1,4 @@
+variant	function	offset	symbol
+base	?GlobalMethodTailThunk_0122ae60@@YIXXZ	0x1	?g_AutoTinyThunkObject_0143e8ec@@3UAutoTinyThunkTarget@@A
+port	_$E1	0x8	?NullString@CScriptThing@@1VCCharString@@A
+port	_$E2	0x1	?NullString@CScriptThing@@1VCCharString@@A

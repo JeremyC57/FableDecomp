@@ -1,0 +1,3 @@
+address	symbol	sources
+00c6e050	?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z	GameCODA 2.10 Win32 release and debug SalRenderPan.obj name the slot and the 369-byte release body. All 13 operand names and offsets agree. Retail panner vtables 012BED90, 012B8A78 and 012B8AB4 share this slot.
+0143bc2c	?g_pSal@@3PAVCSalPlatform@@A	First absolute reference in the original debug and release SDK SetPosition and the retail 00C6E050. The caller and UpdateFilters each observe the same SDK platform and output-channel field.

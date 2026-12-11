@@ -1,0 +1,7 @@
+0x11	?Get@CUserProfileManager@@SIAAV1@XZ
+0x31	__real@bf800000
+0x3c	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ
+0x4e	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z
+0x55	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ
+0x5c	?GetPos@CThing@@QBEABVC3DVector@@XZ
+0x88	__real@401921fb60000000

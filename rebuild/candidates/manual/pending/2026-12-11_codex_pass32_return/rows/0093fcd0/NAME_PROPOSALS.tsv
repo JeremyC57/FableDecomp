@@ -1,0 +1,3 @@
+address	symbol	evidence
+0093fcd0	?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ	Ego_d ai_state_group_vt_security_sweep.obj, Ego_r and FableWin procedures; retail class table 0128BAA0 slot 12.
+00661600	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ	Ego_r 0053C6B0, FableWin 01DA3270, stock CTCGuard::FrameUpdate call, and equivalent shared inline copy in the sweep.

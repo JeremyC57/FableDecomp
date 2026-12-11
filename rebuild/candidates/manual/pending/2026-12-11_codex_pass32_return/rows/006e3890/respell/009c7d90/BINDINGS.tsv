@@ -1,0 +1,7 @@
+kind	field	before_symbol	after_symbol
+self	009c7d90	?Sizeof@CTextEntry@NGameText@@UBEKXZ	?Sizeof@CTextEntry@NGameText@@QBEKXZ
+operand	009c7d98	?Sizeof@CCharString@@QBEKXZ	?Sizeof@CCharString@@QBEKXZ
+operand	009c7da5	?Sizeof@CCharString@@QBEKXZ	?Sizeof@CCharString@@QBEKXZ
+operand	009c7db1	?Sizeof@CCharString@@QBEKXZ	?Sizeof@CCharString@@QBEKXZ
+operand	009c7dbd	?Sizeof@CWideString@@QBEKXZ	?Sizeof@CWideString@@QBEKXZ
+operand	009c7dd9	?Sizeof@CBankFileAsyncData@@QBEKXZ	?Sizeof@CBankFileAsyncData@@QBEKXZ

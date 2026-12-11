@@ -1,0 +1,3 @@
+target	role	old_symbol	new_symbol	evidence
+005e20c0	self	?__insertion_sort@@YIXPAVCCharString@@0U?$less@VCCharString@@@@@Z	??$__insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z	The shared-header specialization is selected and all bytes resolve to the native owner.
+005e1a40	operand	?__linear_insert@@YIXPAVCCharString@@0V1@U?$less@VCCharString@@@@@Z	??$__linear_insert@PAVCCharString@@V1@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0V1@U?$less@VCCharString@@@0@@Z	STLport CCharString specialization; the typed call selects the independently byte-matched physical owner at 005e1a40.

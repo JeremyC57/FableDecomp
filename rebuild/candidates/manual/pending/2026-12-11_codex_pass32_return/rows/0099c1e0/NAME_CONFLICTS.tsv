@@ -1,0 +1,33 @@
+target	witness	reason
+0129a8e0	0099af00	?g_FableEmptyWideString_0129A8E0@@3PAGA -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099af07 from both rebuilt COFF objects.
+0129a8e0	0099af10	?g_FableEmptyWideString_0129A8E0@@3PAGA -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099af17 from both rebuilt COFF objects.
+0129a8e0	0099af20	?g_FableEmptyWideString_0129A8E0@@3PAGA -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099af2b from both rebuilt COFF objects.
+0129a8e0	0099af20	?g_FableEmptyWideString_0129A8E0@@3PAGA -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099af3a from both rebuilt COFF objects.
+0129a8e0	0099af70	?g_FableEmptyWideString_0129A8E0@@3PAGA -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099af7b from both rebuilt COFF objects.
+0129a8e0	0099af70	?g_FableEmptyWideString_0129A8E0@@3PAGA -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099af8a from both rebuilt COFF objects.
+0099b070	0099b070	?FindCharPos@CWideString@@QBEJJ@Z -> ?FindCharPos@CWideString@@QBEJG@Z; verified at 0099b070 from both rebuilt COFF objects.
+0129a8e0	0099b070	?g_emptyWideString@@3PAGA -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099b07a from both rebuilt COFF objects.
+0129a8e0	0099b070	?g_emptyWideString@@3PAGA -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099b09b from both rebuilt COFF objects.
+0099c670	0099b3c0	?_M_range_initialize@CBasicStringW@@QAEXPBG0ABUforward_iterator_tag@@@Z -> ??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z; verified at 0099b404 from both rebuilt COFF objects.
+0099c670	0099b560	?_M_range_initialize@CBasicStringW@@QAEXPBG0ABUforward_iterator_tag@@@Z -> ??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z; verified at 0099b5b5 from both rebuilt COFF objects.
+0129a8e0	0099b8d0	?g_FableEmptyWideString@@3PAGA -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099b8e8 from both rebuilt COFF objects.
+0099c7e0	0099b8d0	?_M_append@CWideBasicString@@QAEAAU1@PBG0ABUforward_iterator_tag@@@Z -> ??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z; verified at 0099b914 from both rebuilt COFF objects.
+0099c7e0	0099b940	@FableWideStringAppendRange_0099C7E0@20 -> ??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z; verified at 0099b974 from both rebuilt COFF objects.
+0099b3c0	0099b940	?AllocStringData@CWideString@@AAEPAVCWideStringData@@PBGJ@Z -> ?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z; verified at 0099b993 from both rebuilt COFF objects.
+0099c990	0099b9a0	?reserve@CWideBasicString@@QAEXI@Z -> ?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z; verified at 0099ba00 from both rebuilt COFF objects.
+005123a0	0099b9a0	?UninitFillN@CWideBasicString@@SIPAGPAGIABG@Z -> ??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z; verified at 0099ba12 from both rebuilt COFF objects.
+0099c550	0099b9a0	?_M_throw_length_error@CWideBasicString@@QBEXXZ -> ?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ; verified at 0099ba37 from both rebuilt COFF objects.
+0099b3c0	0099b9a0	?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z -> ?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z; verified at 0099ba5a from both rebuilt COFF objects.
+0099bdb0	0099bdb0	?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z -> ?GetSubString@CWideString@@QBE?AV1@KK@Z; verified at 0099bdb0 from both rebuilt COFF objects.
+0129a8e0	0099bdb0	_g_emptyWideStringData -> ??_C@_11LOCGONAA@?$AA?$AA@; verified at 0099bdc8 from both rebuilt COFF objects.
+0099c670	0099be70	Current HEAD supplies private TU copies with placeholder STLport/copy-on-write names. The corrected original wide class and STLport types emit byte-checked owner bodies. The leaf itself retains its existing direct fields.
+0099c670	0099bf30	Current HEAD supplies private TU copies with placeholder STLport/copy-on-write names. The corrected original wide class and STLport types emit byte-checked owner bodies. The leaf itself retains its existing direct fields.
+0099c670	0099bff0	Current HEAD supplies private TU copies with placeholder STLport/copy-on-write names. The corrected original wide class and STLport types emit byte-checked owner bodies. The leaf itself retains its existing direct fields.
+0099c670	0099c120	Current HEAD supplies private TU copies with placeholder STLport/copy-on-write names. The corrected original wide class and STLport types emit byte-checked owner bodies. The leaf itself retains its existing direct fields.
+0099c670	0099c670	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z -> ??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z; verified at 0099c670 from both rebuilt COFF objects.
+0099c550	0099c670	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ -> ?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ; verified at 0099c6cd from both rebuilt COFF objects.
+0099c550	0099c990	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ -> ?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ; verified at 0099c9a3 from both rebuilt COFF objects.
+0099c670	0099ca40	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z -> ??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z; verified at 0099ca62 from both rebuilt COFF objects.
+0099c550	0099cb00	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ -> ?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ; verified at 0099cb8c from both rebuilt COFF objects.
+0099c670	0099cc40	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z -> ??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z; verified at 0099cc62 from both rebuilt COFF objects.
+0099c550	0099cc80	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ -> ?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ; verified at 0099cd08 from both rebuilt COFF objects.

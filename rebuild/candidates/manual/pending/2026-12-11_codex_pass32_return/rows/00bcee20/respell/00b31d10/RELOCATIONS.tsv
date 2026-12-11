@@ -1,0 +1,2 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00b31d10	00b31d1a	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	6	0	0143b8e0	0143b8e0

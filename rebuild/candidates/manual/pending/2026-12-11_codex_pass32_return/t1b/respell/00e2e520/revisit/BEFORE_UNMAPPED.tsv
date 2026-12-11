@@ -1,0 +1,7 @@
+symbol	emitted_length
+??8CBasicStringChar@@QBE_NPBD@Z	20
+??8CCharString@@QBE_NPBD@Z	54
+?GetDataString@CScriptThing@@QBEABVCCharString@@XZ	21
+?MsgIsHitBy@CScriptThing@@QBE_NABVCCharString@@@Z	20
+?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@QBE_NABVCCharString@@@Z	23
+??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ	53

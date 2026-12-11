@@ -1,0 +1,4 @@
+candidate	size	fields	first_difference	overlap_differences
+lifetimes	14366	660	32	10610
+prefix	14622	676	225	11084
+equal_extent	14510	667	270	9907

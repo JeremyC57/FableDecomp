@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z	00c61cf0_test.obj
+linked	?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z	00c61cf0.obj

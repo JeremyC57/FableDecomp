@@ -1,0 +1,4 @@
+symbol	slot	target	selected	identity	native_width
+??_7CScriptGameResourceObjectBaseDtor@@6B@	0	006e70a0	??_GCScriptGameResourceObjectBaseDtor@@UAEPAXI@Z	unchecked	2
+??_7CScriptGameResourceObjectMovieBase@@6B@	0	006e7bd0	?b000@CBaseObject@@UAEXXZ	unchecked	2
+??_7CScriptGameResourceObjectMovieBase@@6B@	1	0099a400	?m001@CScriptGameResourceObjectMovieBase@@UAEXXZ	unchecked	2

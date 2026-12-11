@@ -1,0 +1,12 @@
+site	target	symbol
+00e20600+018	012c32f0	??_7CIsThingAlive@NScript@@6B@
+00e20600+02c	004abe90	??0CScriptThing@@QAE@ABV0@@Z
+00e20600+043	004abe90	??0CScriptThing@@QAE@ABV0@@Z
+00e20600+05f	00e24760	??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABVCIsThingAlive@1@0@Z
+00e20600+06e	00f35b10	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00e20600+080	012e1b70	??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@
+00e20600+085	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ
+00e20600+091	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ
+00e20600+096	012c2ff4	??_7CPredicateBase@NScript@@6B@
+00e20600+0b0	004aa840	??1CScriptThing@@UAE@XZ
+00e20600+0ca	004aa840	??1CScriptThing@@UAE@XZ

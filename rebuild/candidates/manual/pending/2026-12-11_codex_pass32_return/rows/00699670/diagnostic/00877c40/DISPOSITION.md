@@ -1,0 +1,1 @@
+T3 nf303 lists the 00877C40 owner and nf310 explicitly reserves the binder. This diagnostic checks the real const overload, the STLport vector signature and both genuine TU companions without staging a replacement. The native blocks are 215, 1,264 and 1,023 bytes respectively. All 62 emitted functions have retail matches under /Gr.

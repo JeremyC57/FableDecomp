@@ -1,0 +1,2 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00bb6420	00bb6431	?IsBusy@CVertexBufferBase@@QBE_NXZ	?IsBusy@CVertexBufferBase@@QBE_NXZ	20	0	00ac20c0	00ac20c0

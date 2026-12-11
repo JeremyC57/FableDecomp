@@ -1,0 +1,2 @@
+0001:00000050       ??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z 0000000000401050     00a43670.obj
+00a43670_TEST PASS

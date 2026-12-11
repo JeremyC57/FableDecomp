@@ -1,0 +1,3 @@
+vtable_target	symbol	object_extent	retail_extent	overlap_differences	native_operands
+004a9710	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	30	30	0	+4=00a01c10 ??1CBaseIntelligentPointer@@UAE@XZ, +11=00bfe9bc ??3@YAXPAX@Z
+004d6931	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	28	28	0	+4=00a01c10 ??1CBaseIntelligentPointer@@UAE@XZ, +11=00bfe9bc ??3@YAXPAX@Z

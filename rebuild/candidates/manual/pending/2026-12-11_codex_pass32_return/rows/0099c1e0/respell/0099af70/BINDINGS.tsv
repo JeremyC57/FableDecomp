@@ -1,0 +1,5 @@
+kind	field	before_symbol	after_symbol
+self	0099af70	??MCWideString@@QBE_NABV0@@Z	??MCWideString@@QBE_NABV0@@Z
+operand	0099af7b	?g_FableEmptyWideString_0129A8E0@@3PAGA	??_C@_11LOCGONAA@?$AA?$AA@
+operand	0099af8a	?g_FableEmptyWideString_0129A8E0@@3PAGA	??_C@_11LOCGONAA@?$AA?$AA@
+operand	0099af95	_wcscmp	_wcscmp

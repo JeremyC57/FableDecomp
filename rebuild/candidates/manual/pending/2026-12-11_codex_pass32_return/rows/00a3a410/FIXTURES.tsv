@@ -1,0 +1,5 @@
+mode	linker	cases	result
+standalone	lld	7776	PASS
+standalone	ms	7776	PASS
+linked	lld	7776	PASS
+linked	ms	7776	PASS

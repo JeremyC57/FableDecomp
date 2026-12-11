@@ -1,0 +1,10 @@
+raw_value	occurrence	role
+012deaac	00df9a77	factory vptr store
+012deaac	00df9ada	factory vptr store
+012de878	00df6054	Main binding registration
+012de878	00df60c4	Main binding registration
+012de878	00df613a	Main binding registration
+012de878	00df61b0	Main binding registration
+012de878	00df6220	Main binding registration
+00df99f0	012de87c	binding vtable slot 1
+00df9b50	012deaac	active-entity vtable slot 0

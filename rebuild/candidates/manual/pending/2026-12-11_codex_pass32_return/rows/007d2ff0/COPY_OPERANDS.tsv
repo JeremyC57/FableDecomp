@@ -1,0 +1,9 @@
+owner	COFF_offset	target	symbol	validated_by
+005ed4a0	+0008	01243da0	??_C@_0P@BAGNNJCA@CTavernGameDef?$AA@	Retail data equal to COFF bytes
+005ed4a0	+0011	0099ebf0	??0CCharString@@QAE@PBDJ@Z	Native callee present under the same name in packet bindings
+005ed4a0	+0028	0099eae0	??1CCharString@@QAE@XZ	Native callee present under the same name in packet bindings
+005ed4a0	+003c	009ada10	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	Native callee present under the same name in packet bindings
+007d4bd0	+0008	01243d3c	??_C@_0BH@LOBFKPMC@CTavernGameCoinGolfDef?$AA@	Retail data equal to COFF bytes
+007d4bd0	+0011	0099ebf0	??0CCharString@@QAE@PBDJ@Z	Native callee present under the same name in packet bindings
+007d4bd0	+0028	0099eae0	??1CCharString@@QAE@XZ	Native callee present under the same name in packet bindings
+007d4bd0	+003c	009ada10	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	Native callee present under the same name in packet bindings

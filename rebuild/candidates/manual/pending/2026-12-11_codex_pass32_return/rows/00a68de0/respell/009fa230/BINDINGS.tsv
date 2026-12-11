@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+009fa230	?InitialiseFromPreallocatedTexture@CTexturePreallocatedView@@QAE_NPAUFableLifecycleTexture@@@Z	?InitialiseFromPreallocatedTexture@CTexture@@QAE_NPAUIDirect3DTexture9@@@Z	self
+009f9ee0	?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	?CalcByteLength@CTexture@@AAEXXZ	call

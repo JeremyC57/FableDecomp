@@ -1,0 +1,37 @@
+owner	symbol	offset	target	emitted	identity
+0xcddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	0xa	0x12c2ff4	??_7CPredicateBase@NScript@@6B@	registered
+0xcddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	0x12	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	0xd	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0x4aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	0x14	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xef7ab0	??1CIsThingConscious@NScript@@UAE@XZ	0x8	0x2c2fe807	??_7CIsThingConscious@NScript@@6B@	open
+0xef7ab0	??1CIsThingConscious@NScript@@UAE@XZ	0xd	0x8c8c06c7	??1CScriptThing@@UAE@XZ	open
+0xef7ab0	??1CIsThingConscious@NScript@@UAE@XZ	0x13	0x8508468b	??_7CPredicateBase@NScript@@6B@	open
+0x4115a0	??8?$CBasicString@D@@QBE_NPBD@Z	0x7	0xa48df22b	?Compare@?$CBasicString@D@@KIJPBD0@Z	open
+0xcddb10	??_GCIsThingConscious@NScript@@UAEPAXI@Z	0x8	0x12c2fe8	??_7CIsThingConscious@NScript@@6B@	registered
+0xcddb10	??_GCIsThingConscious@NScript@@UAEPAXI@Z	0xd	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xcddb10	??_GCIsThingConscious@NScript@@UAEPAXI@Z	0x18	0x12c2ff4	??_7CPredicateBase@NScript@@6B@	registered
+0xcddb10	??_GCIsThingConscious@NScript@@UAEPAXI@Z	0x20	0xbfe9bc	??3@YAXPAX@Z	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x13	0x12c2fe8	??_7CIsThingConscious@NScript@@6B@	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x21	0x4abe90	??0CScriptThing@@QAE@ABV0@@Z	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x2d	0xcb7920	?SetPredicate@CScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x3a	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x49	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x7a	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0xb2	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0xc7	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0xd0	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0xeb	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0xf0	0x12694d4	??_C@_0BN@OMBPNAKB@OBJECT_CHEST_REWARD_ON_DEATH?$AA@	literal identical
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x106	0x12694d4	??_C@_0BN@OMBPNAKB@OBJECT_CHEST_REWARD_ON_DEATH?$AA@	literal identical
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x10b	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x11c	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x128	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x17b	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x199	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x1b4	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x1d2	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x1f2	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x21b	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x235	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x262	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	0x26b	0x4aa840	??1CScriptThing@@UAE@XZ	registered

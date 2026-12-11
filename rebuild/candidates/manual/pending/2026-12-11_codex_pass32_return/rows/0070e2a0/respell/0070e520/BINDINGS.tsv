@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+0070e520	?UpdateCachedAnims@CAnimateThing@@QAEXXZ	?UpdateCachedAnims@CAnimateThing@@ABEXXZ	self
+013b86c9	?g_ValidateAnimationStates@@3_NA	?EnableAnimationLoadingStallReductionTechnique@NGlobalConsole@@3_NA	operand
+0070c770	?ValidateAnimationStates@CMeshDataBankAnimationAccess@@QAI_NPBVC3DAnimationBlendState@@@Z	?IsAnimStateBlendValid@?A0x7424724f@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z	operand

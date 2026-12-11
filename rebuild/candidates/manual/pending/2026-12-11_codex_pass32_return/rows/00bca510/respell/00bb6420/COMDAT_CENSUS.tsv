@@ -1,0 +1,3 @@
+symbol	bytes	masked_candidates	target_correct_candidates	aligned_candidates	selected	first_aligned
+?IsInitialised@CVertexBufferBase@@QBE_NXZ	11	10	10	10		006427b0,006bd7d0,0070f640,00987ea0,009e9c60,00a000e0,00a5f220,00a63550,00c35130,00c55840
+?IsBusy@CEngineParticleSimulationRenderData@@UBE_NXZ	44	1	1	0	00bb6420	

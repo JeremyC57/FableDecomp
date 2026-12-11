@@ -1,0 +1,5 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00c0b510	00c0b51f	__real@40490fdb	__real@40490fdb	6	0	0128f604	0128f604
+00c0b510	00c0b52c	__real@40c90fdb	__real@40c90fdb	6	0	0128f608	0128f608
+00c0b510	00c0b534	__real@c0490fdb	__real@c0490fdb	6	0	012b1eb8	012b1eb8
+00c0b510	00c0b541	__real@40c90fdb	__real@40c90fdb	6	0	0128f608	0128f608

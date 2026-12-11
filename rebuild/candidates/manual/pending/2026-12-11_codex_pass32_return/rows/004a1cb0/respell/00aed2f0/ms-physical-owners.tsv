@@ -1,0 +1,3 @@
+symbol	object
+?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z	00aed2f0.obj
+?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NAAVC3DBoundingSphere@@MABV?$CParticleUpdateParameters@KK@2@@Z	00af3fb0.obj

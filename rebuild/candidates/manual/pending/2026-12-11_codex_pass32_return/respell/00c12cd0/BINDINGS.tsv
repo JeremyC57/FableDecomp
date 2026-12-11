@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c12cd0	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	self
+00c12940	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBVCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	relocation

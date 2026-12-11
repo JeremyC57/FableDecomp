@@ -1,0 +1,5 @@
+retail_table	slot	referenced	selected	target
+012b4160	0	__purecall	__purecall	00bfea08
+012b4160	1	??_ECGridCursorVisitor@@UAEPAXI@Z	??_GCGridCursorVisitor@@UAEPAXI@Z	00c2ac50
+012b51e0	0	?Visit@CGridFractionVisitor@@UAEXPAX@Z	?Visit@CGridFractionVisitor@@UAEXPAX@Z	00c36cb0
+012b51e0	1	??_ECGridFractionVisitor@@UAEPAXI@Z	??_GCGridFractionVisitor@@UAEPAXI@Z	00c37410

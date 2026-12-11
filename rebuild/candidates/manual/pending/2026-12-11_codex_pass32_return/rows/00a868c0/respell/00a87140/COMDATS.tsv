@@ -1,0 +1,15 @@
+symbol	size	retail_owner	verification
+??0__true_type@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??1CIPhysicsFacesSegmentBase@@UAE@XZ	7		no address in the supplied binding, self or spelling tables
+??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z	31	00a85f90	exact after full relocation
+??1?$allocator@G@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@G@std@@QAEXPAGI@Z	18		no address in the supplied binding, self or spelling tables
+??$__destroy_aux@PAG@std@@YAXPAG0ABU__true_type@0@@Z	1		no address in the supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+??$__destroy@PAGG@std@@YAXPAG00@Z	1		no address in the supplied binding, self or spelling tables
+??1?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??$_Destroy@PAG@std@@YAXPAG0@Z	1		no address in the supplied binding, self or spelling tables
+??1?$vector@GV?$allocator@G@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??1?$CArray@G@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??1CPhysicsFacesSegmentLeaf@@MAE@XZ	33	00a87140	exact after full relocation
+??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z	30	00a87120	exact after full relocation

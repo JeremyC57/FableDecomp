@@ -1,0 +1,2 @@
+target	old	new	evidence
+00a3c350	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABUCCountedPointer@@@Z	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	Both PDB public records. Calls from 0070E2A0 forward the returned morph by const reference. The correct extent is 81 bytes, including the final ret 4 at 00A3C39E. Fifteen CC bytes follow.

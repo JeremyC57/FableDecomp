@@ -1,0 +1,32 @@
+symbol	bytes	address	grade
+?GetString@CDefString@@QBE?AVCCharString@@XZ	25	00415d70	EQUAL
+?AddRef@CIVCountedPointeeBase@@QBEXXZ	4		NO_REGISTERED_ADDRESS
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18		NO_REGISTERED_ADDRESS
+?Get@CMainGameComponent@@SIPAV1@XZ	6		NO_REGISTERED_ADDRESS
+?StatGetInterfaceType@CTCWeapon@@SI?AW4ETCInterfaceType@@XZ	6		NO_REGISTERED_ADDRESS
+??0?$CDefPointer@$$CBVCThingShotDef@@@@QAE@W4ENullDef@@@Z	11		NO_REGISTERED_ADDRESS
+??0?$CDefPointer@$$CBVCThingShotDef@@@@QAE@ABV0@@Z	20		NO_REGISTERED_ADDRESS
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ	3		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCThingShotDef@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCShotDefinitionBase@NThingShot@@@@YIPAVCTCShotDefinitionBase@NThingShot@@PAVCTCBase@@PAV01@@Z	3		NO_REGISTERED_ADDRESS
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ	3		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		NO_REGISTERED_ADDRESS
+??BCDefString@@QBE?AVCCharString@@XZ	25	00415dd0	EQUAL
+??1?$CDefPointer@$$CBVCThingShotDef@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??C?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ	3		NO_REGISTERED_ADDRESS
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		NO_REGISTERED_ADDRESS
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		NO_REGISTERED_ADDRESS
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	004365b0	EQUAL
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingShotDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	52		NO_REGISTERED_ADDRESS
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		NO_REGISTERED_ADDRESS
+??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	108	0078b230	EQUAL
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	EQUAL
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	EQUAL
+??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCWeapon@@@Z	112		NO_REGISTERED_ADDRESS
+??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z	69		NO_REGISTERED_ADDRESS

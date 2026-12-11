@@ -1,0 +1,7 @@
+# 00450c72
+
+The stock owner T::Init described three zero stores. The sole native call at 00D0F019 passes the allocator temporary to construct the watcher’s KilledCreatures. The FableWin public operation constructs std::vector<unsigned long>. The 3077 candidate supplies the public STLport allocator-taking constructor and the real-object test checks all three initialized members using prefilled storage. The shared _Vector_base allocator constructor independently emits all fifteen bytes. Switching the watcher declaration to the base constructor preserves its full normalized leaf and changes that one relocation. Both physical spellings are compatible with the native operand. The public spelling is a proposal pending independent symbol ownership evidence.
+
+VC7.1 RTM produced 15 matching bytes on the current shared headers. The standalone and separately linked /Od fixtures passed. The linked map names the production object under selected-object.txt. The stock packed binding table maps no competing helper emitted here. EMITTED_SYMBOLS.tsv includes every emitted function, including unmapped template copies. The object emits no vtable. The stock registry contains no descriptive entry for this address.
+
+Both MS LINK and LLD select this exact constructor with the owners first. With the callers first, both select the competing constructor in the proposed CheckAnyBanditsKilled port; fourteen of its first fifteen bytes differ. This introduction of a same-name collision holds the combined public-constructor package. See 00d0ee70/PHYSICAL_OWNERS.tsv.

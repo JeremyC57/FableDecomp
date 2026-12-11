@@ -1,0 +1,7 @@
+address	meaning
+00cf4ec0	entry
+00cf667c	ret
+00cf667d	three-byte alignment before tables
+00cf6680	14 early conversation cases
+00cf66b8	7 late conversation cases
+00cf66d4	12 CC alignment bytes then next procedure at 00cf66e0

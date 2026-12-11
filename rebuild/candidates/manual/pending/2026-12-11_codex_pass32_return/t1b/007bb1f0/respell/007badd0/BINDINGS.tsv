@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+PORT_SELF	?GetDeedType@CTCTrespasser@@QAEJJ@Z	?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	007badd0	007badd0

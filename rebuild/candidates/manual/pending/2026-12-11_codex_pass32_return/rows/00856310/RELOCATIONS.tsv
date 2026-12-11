@@ -1,0 +1,5 @@
+owner	offset	target	symbol
+00856310	+0001	0137574b	?GEnableCombatWeaponTrailExtension@NGlobalConsole@@3_NA
+00856310	+0016	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ
+00856310	+006f	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB
+00856310	+0084	0122dee0	__real@bf800000

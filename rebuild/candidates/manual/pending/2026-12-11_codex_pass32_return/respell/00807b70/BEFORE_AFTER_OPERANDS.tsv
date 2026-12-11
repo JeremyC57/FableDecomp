@@ -1,0 +1,7 @@
+offset	native_target	stock	typed
+0x23	00a01b50	?GetPItem@CBaseIntelligentPointer@N00807b70@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+0x2e	00a01b50	?GetPItem@CBaseIntelligentPointer@N00807b70@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+0x3e	00a01b50	?GetPItem@CBaseIntelligentPointer@N00807b70@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+0x49	0076d2f0	?AreThingsEnemies@CTCEnemy@N00807b70@@SI_NPAUCThing@2@0@Z	?AreThingsEnemies@CTCEnemy@@SI_NABVCThing@@0@Z
+0x54	00a01b50	?GetPItem@CBaseIntelligentPointer@N00807b70@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+0x5c	00a01b90	?SetPItem@CBaseIntelligentPointer@N00807b70@@QAEXPAUCThing@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z

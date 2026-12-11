@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00d34d10	?UninitFillN_CElement12_004abe90_00d34d10@@YIPAUCElement12_004abe90@@PAU1@KABU1@@Z	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z	self
+004abe90	??0CElement12_004abe90@@QAE@ABU0@@Z	??0CScriptThing@@QAE@ABV0@@Z	copy construction

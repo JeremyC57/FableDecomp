@@ -1,0 +1,7 @@
+link_order	assassin	ambush	msg	copy	result
+lld-owners-first	-	-	-	-	rejected, see link log
+lld-watches-first	-	-	-	-	rejected, see link log
+lld-watches-alone	assassin.obj	ambush.obj	assassin.obj	assassin.obj	0 004ABE60 with 00E39140/00F08590 PASS (248 full watch and interruption scenarios, handle counts)
+ms-owners-first	-	-	-	-	rejected, see link log
+ms-watches-first	-	-	-	-	rejected, see link log
+ms-watches-alone	assassin.obj	ambush.obj	assassin.obj	assassin.obj	0 004ABE60 with 00E39140/00F08590 PASS (248 full watch and interruption scenarios, handle counts)

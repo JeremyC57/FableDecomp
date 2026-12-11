@@ -1,0 +1,6 @@
+symbol	size	retail_owner	verification
+??D?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QBEAAUCPendingQuery@CVsyncCallbackTimer@@XZ	19		no address in the supplied binding, self or spelling tables
+??F?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEAAU01@XZ	22	009f7780	exact after full relocation
+??0?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@PAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@1@@Z	28	009f77f0	exact after full relocation
+?end@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE?AU?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@2@XZ	38	009f7970	exact after full relocation
+?back@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEAAUCPendingQuery@CVsyncCallbackTimer@@XZ	47	009f7c20	exact after full relocation

@@ -1,0 +1,3 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+009f77f0	009f77ff	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	20	0	0041c780	0041c780
+009f7910	009f792b	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	20	0	0041c780	0041c780

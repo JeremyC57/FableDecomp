@@ -1,0 +1,14 @@
+address	stock_source	text_and_relocations	matching_primary_length	emitted_functions	extra_flags
+004378f0	CPlayerGui_AddPerceivingThing_004378f0.cpp	SAME	11	2	
+00437900	CPlayerGui_RemovePerceivingThing_00437900.cpp	SAME	11	2	
+0043b570	CPlayerGui_CPlayerGui_0043b570.cpp	SAME	3661	480	
+00441c20	NPlayerGuiCDrawPerceivers_CDrawPerceivers_00441c20.cpp	SAME	75	19	
+00442d30	CLandscapeBackgroundPatch_vectordeletingdestructor_00442d30.cpp	SAME	30	19	
+00443820	CTCMapwho_OnDie_00443820.cpp	SAME	23	19	
+0078809b	CTCMeleeTrap_InitialiseAnimation_0078809b.cpp	SAME	253	45	
+00788198	CTCMeleeTrap_InitialiseContinuousPlay_00788198.cpp	SAME	21	1	
+00788406	CTCMeleeTrap_TriggerTrap_00788406.cpp	SAME	239	28	
+007884f5	CTCMeleeTrap_ResetTrap_007884f5.cpp	SAME	96	27	
+00788aef	CTCMeleeTrap_UpdateTrap_00788aef.cpp	SAME	27	3	/O2 /Oy /W3 /O1
+00788b0a	CTCMeleeTrap_UpdateTrap_00788b0a.cpp	SAME	16	1	
+00789341	CTCMeleeTrap_GetClassTypeName_00789341.cpp	SAME	23	1	

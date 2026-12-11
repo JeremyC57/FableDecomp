@@ -1,0 +1,84 @@
+object	symbol	bytes	address	grade
+0059fc17	??0__false_type@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	?__stl_throw_out_of_range@std@@YAXPBD@Z	18		NO_REGISTERED_ADDRESS
+0059fc17	?Compare@?$CBasicString@D@@KIJPBD0@Z	40	00411570	RELOCATION_MATCH
+0059fc17	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4		NO_REGISTERED_ADDRESS
+0059fc17	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4		NO_REGISTERED_ADDRESS
+0059fc17	?StatGetInterfaceType@CTCHero@@SI?AW4ETCInterfaceType@@XZ	6		NO_REGISTERED_ADDRESS
+0059fc17	?GetHeroTitleDefIndex@CTCHero@@QBEJXZ	4		NO_REGISTERED_ADDRESS
+0059fc17	?StatGetInterfaceType@CTCHeroAttachableAppearanceModifiers@@SI?AW4ETCInterfaceType@@XZ	6		NO_REGISTERED_ADDRESS
+0059fc17	?StatGetInterfaceType@CTCHeroMorph@@SI?AW4ETCInterfaceType@@XZ	6		NO_REGISTERED_ADDRESS
+0059fc17	?StatGetTypeName@CHeroTitleDef@@SI?AVCCharString@@XZ	19		NO_REGISTERED_ADDRESS
+0059fc17	??8?$CBasicString@D@@QBE_NABV0@@Z	34	004a93c0	RELOCATION_MATCH
+0059fc17	?IsConflicting@CTattooDef@@QBE_NABV1@@Z	44	0059b679	RELOCATION_MATCH
+0059fc17	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		NO_REGISTERED_ADDRESS
+0059fc17	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@W4ENullDef@@@Z	8		NO_REGISTERED_ADDRESS
+0059fc17	?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	??0?$CDefPointer@$$CBVCHeroTitleDef@@@@QAE@W4ENullDef@@@Z	8		NO_REGISTERED_ADDRESS
+0059fc17	?size@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QBEIXZ	9		NO_REGISTERED_ADDRESS
+0059fc17	?empty@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QBE_NXZ	11		NO_REGISTERED_ADDRESS
+0059fc17	??0?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	??1?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+0059fc17	?IsNull@?$CDefPointer@$$CBVCHairCardDef@@@@QBE_NXZ	8		NO_REGISTERED_ADDRESS
+0059fc17	?IsNull@?$CDefPointer@$$CBVCTattooDef@@@@QBE_NXZ	8		NO_REGISTERED_ADDRESS
+0059fc17	??1?$_STLP_alloc_proxy@PAV?$CDefPointer@$$CBVCTattooDef@@@@V1@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+0059fc17	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ	24		NO_REGISTERED_ADDRESS
+0059fc17	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	24		NO_REGISTERED_ADDRESS
+0059fc17	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	24		NO_REGISTERED_ADDRESS
+0059fc17	?Release@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXXZ	24		NO_REGISTERED_ADDRESS
+0059fc17	?begin@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCTattooDef@@@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	?deallocate@?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@I@Z	22		NO_REGISTERED_ADDRESS
+0059fc17	?Get@?$CDefPointer@$$CBVCHairCardDef@@@@QBEPBVCHairCardDef@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	?Release@?$CDefPointer@$$CBVCHairCardDef@@@@QAEXXZ	24		NO_REGISTERED_ADDRESS
+0059fc17	?Get@?$CDefPointer@$$CBVCTattooDef@@@@QBEPBVCTattooDef@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	?Release@?$CDefPointer@$$CBVCTattooDef@@@@QAEXXZ	24		NO_REGISTERED_ADDRESS
+0059fc17	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	11		NO_REGISTERED_ADDRESS
+0059fc17	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	11		NO_REGISTERED_ADDRESS
+0059fc17	??0?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@QAE@ABV01@@Z	5		NO_REGISTERED_ADDRESS
+0059fc17	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	??$__destroy@PAV?$CDefPointer@$$CBVCTattooDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCTattooDef@@@@00@Z	21		NO_REGISTERED_ADDRESS
+0059fc17	??8CCharString@@QBE_NABV0@@Z	37		NO_REGISTERED_ADDRESS
+0059fc17	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	RELOCATION_MATCH
+0059fc17	??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ	24		NO_REGISTERED_ADDRESS
+0059fc17	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	24		NO_REGISTERED_ADDRESS
+0059fc17	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	24		NO_REGISTERED_ADDRESS
+0059fc17	??1?$CDefPointer@$$CBVCHeroTitleDef@@@@QAE@XZ	24		NO_REGISTERED_ADDRESS
+0059fc17	??A?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAEAAV?$CDefPointer@$$CBVCTattooDef@@@@I@Z	15		NO_REGISTERED_ADDRESS
+0059fc17	??1?$_Vector_base@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ	14		NO_REGISTERED_ADDRESS
+0059fc17	??1?$CDefPointer@$$CBVCHairCardDef@@@@QAE@XZ	24		NO_REGISTERED_ADDRESS
+0059fc17	??C?$CDefPointer@$$CBVCHairCardDef@@@@QBEPBVCHairCardDef@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	??1?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ	24		NO_REGISTERED_ADDRESS
+0059fc17	??C?$CDefPointer@$$CBVCTattooDef@@@@QBEPBVCTattooDef@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	??D?$CDefPointer@$$CBVCTattooDef@@@@QBEABVCTattooDef@@XZ	3		NO_REGISTERED_ADDRESS
+0059fc17	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	16		NO_REGISTERED_ADDRESS
+0059fc17	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	16		NO_REGISTERED_ADDRESS
+0059fc17	??0?$_STLP_alloc_proxy@PAV?$CDefPointer@$$CBVCTattooDef@@@@V1@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@ABV?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@1@PAV?$CDefPointer@$$CBVCTattooDef@@@@@Z	14		NO_REGISTERED_ADDRESS
+0059fc17	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	50		NO_REGISTERED_ADDRESS
+0059fc17	??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z	23		NO_REGISTERED_ADDRESS
+0059fc17	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	50		NO_REGISTERED_ADDRESS
+0059fc17	??$_Destroy@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCTattooDef@@@@0@Z	21		NO_REGISTERED_ADDRESS
+0059fc17	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	98	0042af3c	RELOCATION_MATCH
+0059fc17	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	162	005b1e5a	RELOCATION_MATCH
+0059fc17	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ	35	00581353	RELOCATION_MATCH
+0059fc17	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	36		NO_REGISTERED_ADDRESS
+0059fc17	??0?$_Vector_base@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@ABV?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@1@@Z	15		NO_REGISTERED_ADDRESS
+0059fc17	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	RELOCATION_MATCH
+0059fc17	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	RELOCATION_MATCH
+0059fc17	??0?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@ABV?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@1@@Z	15		NO_REGISTERED_ADDRESS
+0059fc17	??$GetTC@VCTCHeroAttachableAppearanceModifiers@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroAttachableAppearanceModifiers@@@Z	73		NO_REGISTERED_ADDRESS
+0059fc17	??$GetTC@VCTCHeroMorph@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroMorph@@@Z	73		NO_REGISTERED_ADDRESS
+0059fc17	??$GetTC@VCTCHero@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHero@@@Z	73		NO_REGISTERED_ADDRESS
+0059fc17	??$GetTC@VCTCHeroAttachableAppearanceModifiers@@@CThing@@QAE_NPAPAVCTCHeroAttachableAppearanceModifiers@@@Z	75		NO_REGISTERED_ADDRESS
+0059fc17	??$GetTC@VCTCHeroMorph@@@CThing@@QAE_NPAPAVCTCHeroMorph@@@Z	75		NO_REGISTERED_ADDRESS
+0059fc17	??$GetTC@VCTCHero@@@CThing@@QAE_NPAPAVCTCHero@@@Z	75		NO_REGISTERED_ADDRESS
+0059fc17	?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	716	0059fc17	RELOCATION_MATCH
+0059b679	?IsConflicting@CTattooDef@@QBE_NABV1@@Z	44	0059b679	RELOCATION_MATCH
+00706000	?begin@?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QBEPBVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@XZ	3		NO_REGISTERED_ADDRESS
+00706000	?end@?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QBEPBVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@XZ	4		NO_REGISTERED_ADDRESS
+00706000	?begin@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@QBEPBV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@2@XZ	3		NO_REGISTERED_ADDRESS
+00706000	??A?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@QBEABV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@1@I@Z	15		NO_REGISTERED_ADDRESS
+00706000	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z	53	00706000	RELOCATION_MATCH

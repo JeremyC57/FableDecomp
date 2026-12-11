@@ -1,0 +1,3 @@
+target	role	old	new	evidence
+00723c20	self	?GetFacingVector@CTCPhysicsStandard@@QAE?AVC3DVector@@M@Z	?GetFacingVector@CTCPhysicsStandard@@UBE?AVC3DVector@@M@Z	Ego_r 0073ab10 and FableWin 02526dd0, retail vtable 01265f84 slot 69, 94-byte corrected owner
+007239c0	00723980 virtual callee	SetFacingAnglesFromRHSet	SetRHSet	FableWin 02526cd3 references slot displacement 013c, retail 00723980 references slot 75 at displacement 012c, actual slot 74 resolves to 007238e0

@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1b9c0	?GetLevel@CChickenSign@@QAEMXZ	?GetGain@CSoundPlayParameters@@QBEMXZ	self

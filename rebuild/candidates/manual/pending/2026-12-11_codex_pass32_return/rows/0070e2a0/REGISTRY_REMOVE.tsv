@@ -1,0 +1,3 @@
+address	registered_guess	proven_replacement	evidence
+00710900	??1CHitLocation@@QAE@XZ	??1C3DAnimationTransitionState@@UAE@XZ	FableWin 01E96070 in animate_thing.obj, native 007108E0+4, RTTI table 01265144 and full 59-byte implicit destructor.
+013b86c9	?g_ValidateAnimationStates@@3_NA	?EnableAnimationLoadingStallReductionTechnique@NGlobalConsole@@3_NA	FableWin 01E981E8 reads 04ABD099, public section 0004:512153. Retail 0070E53F reads 013B86C9 before the same four validation calls. Ego_r and FableWin publish the same name.

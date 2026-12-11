@@ -1,0 +1,4 @@
+address	symbol	evidence
+006ff9a0	??0CReactionFrequencyTraits_LinearTime@@QAE@MM@Z	Matching FableWin call sites 01FEFCE0, 01FEFDA1. retail class RTTI vtable 01264B64, stores MinWait and the difference of the two floats.
+006fee20	??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z	Matching FableWin call sites 01FF1056, 01FF10EA, 01FF1288, 01FF131F. retail class RTTI vtable 01264B94 and matching count, two floats and bool.
+005d8167	?TransferIn@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCStringParser@@AAK@Z	Matching FableWin call sites 01FF0ACE. the typed wrapper reads through CPersistTraitsSLONG and shares the retail signed-long implementation.

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/NUISystem_CMouseCursor.h",
+    "old_text": "#ifdef FABLE_RETAIL_CMOUSECURSOR_GETPOSITION",
+    "new_text": "#ifdef FABLE_RETAIL_CMOUSECURSOR_GETSIZE_PASS32\n    virtual C2DVector GetSize() const; // Original primary table slot 23, 0055C600.\n#endif\n#ifdef FABLE_RETAIL_CMOUSECURSOR_GETPOSITION"
+  }
+]

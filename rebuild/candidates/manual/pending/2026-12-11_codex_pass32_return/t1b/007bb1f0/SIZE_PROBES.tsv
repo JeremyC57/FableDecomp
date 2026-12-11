@@ -1,0 +1,16 @@
+scope	changed_external_sections	FrameUpdate_extent	GetAllThings_extent	thing_scalar_extent	creature_scalar_extent
+ctor_inst	0	960	179	30	30
+ctor_spec	1	960	179	30	30
+deleting_spec	0	960	179	30	30
+dtor_inst	0	960	179	30	30
+s_ai_tracker	1	960	179	30	30
+s_end_end	12	960	102	28	28
+s_fb_thing	0	960	179	30	30
+s_filter_end	13	960	102	28	28
+s_filter_inst	1	960	179	30	30
+s_frame_filter	1	800	179	30	30
+s_inst_end	12	960	102	28	28
+s_thing_ai	3	960	179	30	30
+s_top_fb	0	960	179	30	30
+s_top_tracker	3	960	179	30	30
+s_tracker_frame	3	960	179	30	30

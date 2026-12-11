@@ -1,0 +1,17 @@
+retail_field	object_offset	symbol	target	addend	evidence
+00788933	0x16	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	0	retail direct call in ordinal order
+0078894c	0x2f	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	0	retail direct call in ordinal order
+00788970	0x53	?GetAllTrailsLastWeaponTrailPoints@CTCWeaponTrail@@QBEXAAV?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@@Z	0076ea60	0	retail direct call in ordinal order
+00788994	0x77	??$transform@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@2@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0V10@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@Z	007896af	0	retail direct call in ordinal order
+007889af	0x92	??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@Z	007896e6	0	retail direct call in ordinal order
+007889f8	0xdb	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0	retail direct call in ordinal order
+00788a01	0xe4	__ftol2	00bfea70	0	retail direct call in ordinal order
+00788a0c	0xef	__ftol2	00bfea70	0	retail direct call in ordinal order
+00788a16	0xf9	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	0	retail direct call in ordinal order
+00788a2c	0x10f	__ftol2	00bfea70	0	retail direct call in ordinal order
+00788a39	0x11c	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	00434740	0	retail direct call in ordinal order
+00788a41	0x124	??$GetAllThingsInRoughArea@VCThingGameObject@@V?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0x7ff071bd@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0x7ff071bd@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@AAV?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z	0078971d	0	retail direct call in ordinal order
+00788a91	0x17d	?ProcessPossibleStrike@CTCMeleeTrap@@AAEXMMABU?$pair@VC3DVector@@V1@@std@@0AAVCThing@@@Z	00788617	0	retail direct call in ordinal order
+00788acd	0x1b7	_free	00bfea14	0	retail direct call in ordinal order
+00788adb	0x1c5	_free	00bfea14	0	retail direct call in ordinal order
+00788ae4	0x1ce	??1?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ	007898cc	0	retail direct call in ordinal order

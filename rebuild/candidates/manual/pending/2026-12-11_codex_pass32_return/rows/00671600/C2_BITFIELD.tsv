@@ -1,0 +1,6 @@
+owning_byte	stored_bit	operation	inputs	output
++0148	7	mask existing flags	old byte, 0x7f	C2 temporary 383
++0148	7	shift new flag	source-local bool temp, 7	C2 temporary 455
++0148	7	combine	383, 455	C2 temporary 386
+inline-control +0148	7	shift new flag	source local temp, 7	C2 temporary 456
+inline-control +0148	7	combine	456, 383	C2 temporary 386; both x86 operands in native order, but different stack frame

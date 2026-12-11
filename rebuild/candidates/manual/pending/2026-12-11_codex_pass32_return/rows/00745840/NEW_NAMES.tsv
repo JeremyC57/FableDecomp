@@ -1,0 +1,2 @@
+address	symbol	sources
+00745840	?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	Ego_r 00758430 and FableWin 0258C490. Retail slot 11 calls the line and text constructors, and references the original CThingManager::DrawPerceptionDebug.

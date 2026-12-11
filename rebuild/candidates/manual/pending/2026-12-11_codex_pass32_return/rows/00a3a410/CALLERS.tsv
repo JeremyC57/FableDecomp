@@ -1,0 +1,3 @@
+address	symbol	call_instruction	target	proof
+00502170	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z	0050226e	00a3a410	Current headers recompile the complete original 383-byte caller with all 27 masked fields. This native REL32 reaches the exact AddFile symbol.
+00502170	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z	00502287	00a3a410	Current headers recompile the complete original 383-byte caller with all 27 masked fields. This native REL32 reaches the exact AddFile symbol.

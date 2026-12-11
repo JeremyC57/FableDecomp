@@ -1,0 +1,32 @@
+symbol	size	retail_owner	verification
+??0__true_type@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?InitIndexBuffer@C3DPrimitive2@@AAE_NAAVCIndexBuffer@@KK@Z	53		no address in the supplied binding, self or spelling tables
+??0?$scoped_ptr@VCIndexBuffer@@@boost@@QAE@PAVCIndexBuffer@@@Z	11		no address in the supplied binding, self or spelling tables
+?swap@?$scoped_ptr@VCIndexBuffer@@@boost@@QAEXAAV12@@Z	17		no address in the supplied binding, self or spelling tables
+??D?$scoped_ptr@VCIndexBuffer@@@boost@@QBEAAVCIndexBuffer@@XZ	3		no address in the supplied binding, self or spelling tables
+??C?$scoped_ptr@VCIndexBuffer@@@boost@@QBEPAVCIndexBuffer@@XZ	3		no address in the supplied binding, self or spelling tables
+?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ	3		no address in the supplied binding, self or spelling tables
+??0?$allocator@K@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??1?$allocator@K@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@K@std@@QAEXPAKI@Z	18		no address in the supplied binding, self or spelling tables
+?allocate@?$allocator@K@std@@QAEPAKIPBX@Z	28		no address in the supplied binding, self or spelling tables
+??0?$allocator@K@std@@QAE@ABV01@@Z	5		no address in the supplied binding, self or spelling tables
+??$checked_delete@VCIndexBuffer@@@boost@@YAXPAVCIndexBuffer@@@Z	15		no address in the supplied binding, self or spelling tables
+??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z	1		no address in the supplied binding, self or spelling tables
+??$fill_n@PAKIK@std@@YAPAKPAKIABK@Z	29		no address in the supplied binding, self or spelling tables
+??1?$scoped_ptr@VCIndexBuffer@@@boost@@QAE@XZ	13		no address in the supplied binding, self or spelling tables
+?reset@?$scoped_ptr@VCIndexBuffer@@@boost@@QAEXPAVCIndexBuffer@@@Z	29		no address in the supplied binding, self or spelling tables
+??A?$CArray@K@@QAEAAKI@Z	12		no address in the supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z	11		no address in the supplied binding, self or spelling tables
+??$__destroy@PAKK@std@@YAXPAK00@Z	1		no address in the supplied binding, self or spelling tables
+??$__uninitialized_fill_n@PAKIK@std@@YAPAKPAKIABKABU__true_type@0@@Z	29		no address in the supplied binding, self or spelling tables
+??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z	56	004cd9d0	exact after full relocation
+??$_Destroy@PAK@std@@YAXPAK0@Z	1		no address in the supplied binding, self or spelling tables
+??$uninitialized_fill_n@PAKIK@std@@YAPAKPAKIABK@Z	29		no address in the supplied binding, self or spelling tables
+??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0?$vector@KV?$allocator@K@std@@@std@@QAE@I@Z	98	00a96100	exact after full relocation
+??1?$CArray@K@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0?$CArray@K@@QAE@I@Z	19		no address in the supplied binding, self or spelling tables
+?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ	496	00a90260	exact after full relocation

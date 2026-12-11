@@ -1,0 +1,10 @@
+address	leaf	catalog_name
+007f6d70	??0CThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@QAE@ABVCThingAICreature@@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@_N@Z	CThingFilter_IsValidAttackTargetForCreature::CThingFilter_IsValidAttackTargetForCreature
+007f6df0	??RCThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@QBE_NABVCThingCreatureBase@@@Z	CThingFilter_IsValidAttackTargetForCreature::operator()
+007f7040	??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@@@VCThingCompare_BestCreatureToAttack@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@@@ABVCThingCompare_BestCreatureToAttack@@PAPAVCThingAICreature@@@Z	CThingSearchTools::GetPBestLeafThing
+006a7570	??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NABVCThingCreatureBase@@@Z	CThingFilter_IsAICreatureWillingToAttack::operator()
+007f6bf0	??$GetCompareValueForThing@VCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingCreatureBase@@@Z	CThingCompare_BestCreatureToAttack::GetCompareValueForThing
+007f6cb0	??$GetCompareValueForThing@VCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingAICreature@@@Z	CThingCompare_BestCreatureToAttack::GetCompareValueForThing
+007f6f20	??$?RVCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingCreatureBase@@PAV1@0@Z	CThingCompare_BestCreatureToAttack::operator()
+007f6fd0	??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z	CThingCompare_BestCreatureToAttack::operator()
+007f6200	?UpdatePBestEnemyCreatureForAttack@CTCTargetingAI@@QAEX_N@Z	CTCTargetingAI::UpdatePBestEnemyCreatureForAttack

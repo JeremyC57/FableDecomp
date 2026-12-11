@@ -1,0 +1,7 @@
+address	site	target_or_size	symbol
+00447a40	+000f	012318c8	??_7CInputTypeMouseButtonEvent@@6B@
+00447a40	FULL	33	??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z
+004088e0	+000f	004085f0	?ResetAssignedInputs@CUserProfileManager@@QAEXXZ
+004088e0	FULL	23	?GetAssignedInputsPassive@CUserProfileManager@@QAEABV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@XZ
+004481d0	+000f	009ad9e0	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z
+004481d0	FULL	108	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCControlsDef@@@@@Z

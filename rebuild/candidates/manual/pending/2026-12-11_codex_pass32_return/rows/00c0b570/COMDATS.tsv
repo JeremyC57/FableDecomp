@@ -1,0 +1,5 @@
+symbol	bytes	retail_owner	result
+??0C3DVector@@QAE@MMM@Z	25		inline only; no unique callable retail address recovered
+??0CMatrix3x4@@QAE@XZ	3		inline only; no unique callable retail address recovered
+?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z	86	006b4cc0	unique raw body with padding at both ends; no native entry reference found
+?SetTarget@CRampedParam@@QAEXMMM@Z	435	00c0b570	full bytes and operands verified

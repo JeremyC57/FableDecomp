@@ -1,0 +1,55 @@
+va	offset	retail_field	target	type	addend	symbol	binding_basis
+007d00f0	000a	007d00fa	005eb9e0	20	0	?FrameUpdate@CTCTavernGame@@UAEXXZ	retail symbol registry
+007d00f0	002d	007d011d	007d1260	20	0	??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z	retail symbol registry
+007d00f0	004e	007d013e	005e9b10	20	0	?HideMesh@CTCTavernGame@@SIXPAVCThing@@@Z	retail symbol registry
+007d00f0	0059	007d0149	005e9b10	20	0	?HideMesh@CTCTavernGame@@SIXPAVCThing@@@Z	retail symbol registry
+007d00f0	0064	007d0154	005e9b10	20	0	?HideMesh@CTCTavernGame@@SIXPAVCThing@@@Z	retail symbol registry
+007d00f0	008b	007d017b	0122dedc	6	0	__real@00000000	literal data in retail and COFF
+007d00f0	00a0	007d0190	01237f08	6	0	__real@3e22f983	literal data in retail and COFF
+007d00f0	00a6	007d0196	0122dedc	6	0	__real@00000000	literal data in retail and COFF
+007d00f0	00b7	007d01a7	0122ded8	6	0	__real@3f800000	literal data in retail and COFF
+007d00f0	00ca	007d01ba	01237f00	6	0	__real@3ff0000000000000	literal data in retail and COFF
+007d00f0	00cf	007d01bf	00bfeb28	20	0	__CIfmod	retail symbol registry
+007d00f0	00d5	007d01c5	0122dedc	6	0	__real@00000000	literal data in retail and COFF
+007d00f0	00e2	007d01d2	0122ded8	6	0	__real@3f800000	literal data in retail and COFF
+007d00f0	0121	007d0211	0122f59c	6	0	__real@3f000000	literal data in retail and COFF
+007d00f0	0133	007d0223	005eabc0	20	0	?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	retail symbol registry
+007d00f0	0143	007d0233	005e9b10	20	0	?HideMesh@CTCTavernGame@@SIXPAVCThing@@@Z	retail symbol registry
+007d00f0	015c	007d024c	0125a15c	6	0	__real@3d4ccccd	literal data in retail and COFF
+007d00f0	018b	007d027b	005eabc0	20	0	?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	retail symbol registry
+007d00f0	01a8	007d0298	0125a15c	6	0	__real@3d4ccccd	literal data in retail and COFF
+007d00f0	01c7	007d02b7	005eabc0	20	0	?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	retail symbol registry
+007d00f0	01da	007d02ca	01375550	6	0	?ConstantFPS@CMainGameComponent@@1JA	retail symbol registry
+007d00f0	01e5	007d02d5	0122ded8	6	0	__real@3f800000	literal data in retail and COFF
+007d00f0	01eb	007d02db	012305a0	6	0	__real@3e4ccccd	literal data in retail and COFF
+007d00f0	01fb	007d02eb	008ef520	20	0	?UpdateCoins@CTCTavernGameCoinBase@@QAEXM@Z	retail symbol registry
+007d00f0	0207	007d02f7	008ef910	20	0	?UpdateCoinSounds@CTCTavernGameCoinBase@@QAEX_N@Z	retail symbol registry
+007d00f0	020f	007d02ff	00bfea70	20	0	__ftol2	retail symbol registry
+007d00f0	021a	007d030a	007cf860	20	0	?CalcScores@CTCTavernGameShoveHaPenny@@QAEXXZ	retail symbol registry
+007d00f0	0231	007d0321	0125603c	6	0	??_C@_0CE@DCDNBFPH@TAVERN_GAME_OBJECT_SELECTION_CHA@	literal data in retail and COFF
+007d00f0	023a	007d032a	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	retail symbol registry
+007d00f0	0246	007d0336	005ea950	20	0	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	retail symbol registry
+007d00f0	024f	007d033f	0099eae0	20	0	??1CCharString@@QAE@XZ	retail symbol registry
+007d00f0	025d	007d034d	008ef1b0	20	0	?AtRest@CTCTavernGameCoinBase@@QAE_NM@Z	retail symbol registry
+007d00f0	02ae	007d039e	005ed4a0	20	0	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	retail symbol registry
+007d00f0	02b8	007d03a8	0126f1e0	6	0	??_C@_0BF@GECGOIEA@TAVERN_GAME_WIN_GAME?$AA@	literal data in retail and COFF
+007d00f0	02bf	007d03af	0126f1c8	6	0	??_C@_0BG@FHPCKDIB@TAVERN_GAME_LOSE_GAME?$AA@	literal data in retail and COFF
+007d00f0	02cb	007d03bb	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	retail symbol registry
+007d00f0	02d7	007d03c7	005ea950	20	0	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	retail symbol registry
+007d00f0	02e0	007d03d0	0099eae0	20	0	??1CCharString@@QAE@XZ	retail symbol registry
+007d00f0	030d	007d03fd	005e9e70	20	0	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	retail symbol registry
+007d00f0	0319	007d0409	005e9e70	20	0	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	retail symbol registry
+007d00f0	0320	007d0410	005eb080	20	0	?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z	retail symbol registry
+007d00f0	0351	007d0441	0122f59c	6	0	__real@3f000000	literal data in retail and COFF
+007d00f0	0369	007d0459	008efa00	20	0	?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC3DVector@@@Z	retail symbol registry
+007d00f0	03ba	007d04aa	005e9b20	20	0	?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z	retail symbol registry
+007d00f0	03d5	007d04c5	008ef910	20	0	?UpdateCoinSounds@CTCTavernGameCoinBase@@QAEX_N@Z	retail symbol registry
+007d00f0	03dc	007d04cc	008ef2f0	20	0	?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ	retail symbol registry
+005ed4a0	0008	005ed4a8	01243da0	6	0	??_C@_0P@BAGNNJCA@CTavernGameDef?$AA@	literal data in retail and COFF
+005ed4a0	0011	005ed4b1	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	retail symbol registry
+005ed4a0	0028	005ed4c8	0099eae0	20	0	??1CCharString@@QAE@XZ	retail symbol registry
+005ed4a0	003c	005ed4dc	009ada10	20	0	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	retail symbol registry
+007d1260	0008	007d1268	01243d54	6	0	??_C@_0BL@MLBDJKHA@CTavernGameShoveHaPennyDef?$AA@	literal data in retail and COFF
+007d1260	0011	007d1271	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	retail symbol registry
+007d1260	0028	007d1288	0099eae0	20	0	??1CCharString@@QAE@XZ	retail symbol registry
+007d1260	003c	007d129c	009ada10	20	0	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	retail symbol registry

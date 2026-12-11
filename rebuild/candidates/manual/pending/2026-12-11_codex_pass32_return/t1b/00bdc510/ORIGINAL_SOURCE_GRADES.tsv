@@ -1,0 +1,109 @@
+source	bytes	operands	mismatches	first	width_first	height_first	retail_offsets_1e5_through_1f0
+original_implicit_original_implicit_0	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+original_implicit_original_implicit_1	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_original_implicit_2	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+original_implicit_original_implicit_3	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_original_implicit_4	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_original_implicit_5	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+original_implicit_original_implicit_6	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+original_implicit_original_implicit_7	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_original_implicit_8	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+original_implicit_sum_0	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_sum_1	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_sum_2	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_sum_3	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_sum_4	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_sum_5	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_sum_6	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_sum_7	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_sum_8	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+original_implicit_group_0	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+original_implicit_group_1	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+original_implicit_group_2	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+original_implicit_group_3	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	-1	489	000000008b7e100faf7e0c85
+original_implicit_group_4	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+original_implicit_group_5	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+original_implicit_group_6	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+original_implicit_group_7	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	-1	489	000000008b7e100faf7e0c85
+original_implicit_group_8	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_original_implicit_0	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_original_implicit_1	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_original_implicit_2	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_original_implicit_3	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_original_implicit_4	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_original_implicit_5	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_original_implicit_6	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_original_implicit_7	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_original_implicit_8	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_sum_0	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_sum_1	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_sum_2	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_sum_3	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_sum_4	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_sum_5	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_sum_6	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_sum_7	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_sum_8	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_0	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_1	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_2	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_3	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	-1	489	000000008b7e100faf7e0c85
+direct_group_4	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_5	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_6	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_7	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	-1	489	000000008b7e100faf7e0c85
+direct_group_8	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_left_original_implicit_0	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_left_original_implicit_1	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_original_implicit_2	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_left_original_implicit_3	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_original_implicit_4	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_original_implicit_5	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_left_original_implicit_6	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_left_original_implicit_7	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_original_implicit_8	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_left_sum_0	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_sum_1	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_sum_2	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_sum_3	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_sum_4	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_sum_5	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_sum_6	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_sum_7	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_sum_8	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_left_group_0	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_left_group_1	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_left_group_2	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_left_group_3	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	-1	489	000000008b7e100faf7e0c85
+direct_left_group_4	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_left_group_5	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_left_group_6	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_left_group_7	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	-1	489	000000008b7e100faf7e0c85
+direct_left_group_8	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_components_original_implicit_0	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_group_components_original_implicit_1	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_original_implicit_2	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_group_components_original_implicit_3	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_original_implicit_4	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_original_implicit_5	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_group_components_original_implicit_6	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_group_components_original_implicit_7	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_original_implicit_8	1134	23	0		-1	487	00008b7e100faf7e0c85ff75
+direct_group_components_sum_0	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_sum_1	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_sum_2	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_sum_3	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_sum_4	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_sum_5	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_sum_6	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_sum_7	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_sum_8	1134	23	2	0x1e9,0x1ed	487	-1	00008b7e0c0faf7e1085ff75
+direct_group_components_group_0	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_components_group_1	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_components_group_2	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_components_group_3	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	-1	489	000000008b7e100faf7e0c85
+direct_group_components_group_4	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_components_group_5	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_components_group_6	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085
+direct_group_components_group_7	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	-1	489	000000008b7e100faf7e0c85
+direct_group_components_group_8	1134	23	275	0x87,0x122,0x123,0x124,0x125,0x126	489	-1	000000008b7e0c0faf7e1085

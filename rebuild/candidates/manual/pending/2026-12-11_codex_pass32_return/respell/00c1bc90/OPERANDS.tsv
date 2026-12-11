@@ -1,0 +1,15 @@
+offset	target	kind	addend	symbol	evidence
+00d	00c1bb20	20	0	?SetGain@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+019	00c1bb40	20	0	?SetPitch@CSoundPlayParameters@@QAEXM@Z	existing retail binding
+022	00c1bb60	20	0	?SetPitchVar@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+027	0139c96c	6	0	?g_defaultRangeMin@@3MA	existing retail binding
+02f	00c1bb80	20	0	?SetMinDist@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+035	0139c970	6	0	?g_defaultRangeMax@@3MA	existing retail binding
+03d	00c1bba0	20	0	?SetMaxDist@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+046	00c1bbc0	20	0	?SetPriority@CSoundPlayParameters@@QAEXI@Z	existing retail binding
+04d	00c1bbd0	20	0	?SetLoopCount@CSoundPlayParameters@@QAEXH@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+054	00c1bbe0	20	0	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+05b	00c1bbf0	20	0	?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+062	00c1bc00	20	0	?SetGroup@CSoundPlayParameters@@QAEXI@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+069	00c1bc10	20	0	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+073	00c1bc70	20	0	?SetProbability@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv

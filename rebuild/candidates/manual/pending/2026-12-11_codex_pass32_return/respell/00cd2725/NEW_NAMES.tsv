@@ -1,0 +1,2 @@
+address	symbol	sources
+00cd2725	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	STLport nontrivial range destructor, typed from FableWin FollowerHandles, the exact 35-byte vector destructor and the independently landed typed vector erase.

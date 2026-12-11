@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c203c0	?TransferOut@@YIXPAUCPersistTraitsLong@@HPAVCPersistContext@@@Z	?SetGain@CSoundPlayParameterOverride@@QAEXM@Z	self
+00c1bb20	?Method@SubObj@@QAEXPAVCPersistContext@@@Z	?SetGain@CSoundPlayParameters@@QAEXM@Z	relocation

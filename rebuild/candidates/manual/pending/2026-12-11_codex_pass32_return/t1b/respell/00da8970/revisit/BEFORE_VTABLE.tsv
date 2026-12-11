@@ -1,0 +1,4 @@
+class	vtable	slot	emitted_count	retail_count	target	emitted	selected	expected	identity
+CBaseClass	0x1231710	0	1	1	0x4371f0	??_ECBaseClass@@UAEPAXI@Z	??_GCBaseClass@@UAEPAXI@Z	??_GCBaseClass@@UAEPAXI@Z	proved
+CScriptThing	0x1238c8c	0	2	79	0x4ab170	??_ECScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	proved
+CScriptThing	0x1238c8c	1	2	79	0x4aa8b0	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetName@CScriptThing@@UBEABVCCharString@@XZ	open

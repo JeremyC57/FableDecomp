@@ -1,0 +1,25 @@
+offset	target	kind	addend	symbol	evidence
+003	01211cc8	6	0	__ehhandler$?Add16BitDriver@CVtable012b2ab0@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+01e	0143bb14	6	0	?g_lock_0143bb14@@3VPKCCriticalSection@@A	existing retail binding
+027	00c0ffc0	20	0	??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z	existing retail binding
+061	00c2d820	20	0	?SamplesToBytes@CAudioFormat@@QAEKK@Z	existing retail binding
+075	00c2d820	20	0	?SamplesToBytes@CAudioFormat@@QAEKK@Z	existing retail binding
+0ab	00c0e770	20	0	?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0b6	00c1bd10	20	0	??0CSoundPlayParameters@@QAE@XZ	existing retail binding
+0c6	00c1bb20	20	0	?SetGain@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0d3	00c1bb40	20	0	?SetPitch@CSoundPlayParameters@@QAEXM@Z	existing retail binding
+0e0	00c1bb60	20	0	?SetPitchVar@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0ed	00c1bb80	20	0	?SetMinDist@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0fa	00c1bba0	20	0	?SetMaxDist@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+107	00c1bbc0	20	0	?SetPriority@CSoundPlayParameters@@QAEXI@Z	existing retail binding
+114	00c1bbd0	20	0	?SetLoopCount@CSoundPlayParameters@@QAEXH@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+124	00c1bbe0	20	0	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+134	00c1bbf0	20	0	?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+141	00c1bc00	20	0	?SetGroup@CSoundPlayParameters@@QAEXI@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+150	00c1bc10	20	0	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+15d	00c1bc70	20	0	?SetProbability@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+16b	00c0e870	20	0	?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABVCSoundPlayParameters@@@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+17e	00c0ffe0	20	0	??1PKCProtectionInstance@@QAE@XZ	existing retail binding
+18e	00000000	6	0	__except_list	existing retail binding

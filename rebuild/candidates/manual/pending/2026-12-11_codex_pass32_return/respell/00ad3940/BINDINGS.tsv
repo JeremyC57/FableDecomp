@@ -1,0 +1,3 @@
+owner	site	target	previous	canonical
+00ad3940	SELF	00ad3940	?IsTurningBody@CTCLook@@QAE_NUArg@@@Z	?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z
+00ad3940	+000e	00514c10	?helper2@CTCLook@@QAE_NPAULoc@@PAUArg@@@Z	?insert_unique@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@std@@_N@2@ABK@Z

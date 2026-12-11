@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1bad0	?CanCollideWithThingsOneWay@CTCPhysicsStandard@@QAEJXZ	?GetInterruptable@CSoundPlayParameters@@QBE_NXZ	self

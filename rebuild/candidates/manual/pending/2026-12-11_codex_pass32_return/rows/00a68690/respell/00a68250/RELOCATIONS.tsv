@@ -1,0 +1,4 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00a68250	00a68254	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	20	0	009a4ec0	009a4ec0
+00a68250	00a6826e	?GD3DFormats@@3QBVCD3DFormatInfo@@B	?GD3DFormats@@3QBVCD3DFormatInfo@@B	6	0	0129ba40	0129ba40
+00a68250	00a68293	_D3DXCreateVolumeTexture@36	_D3DXCreateVolumeTexture@36	20	0	00bfeff2	00bfeff2

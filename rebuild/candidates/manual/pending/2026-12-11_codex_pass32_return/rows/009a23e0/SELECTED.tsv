@@ -1,0 +1,17 @@
+mode	symbol	owner
+standalone	?GFUpdateFontTextureCache@?A0x8876ff9d@@YIXXZ	test.obj
+standalone	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	009fa450.obj
+standalone	?Unlock@CTexture@@QAEXK@Z	009f9de0.obj
+standalone	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	009a4ec0.obj
+standalone	?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z	00a0aa70.obj
+linked	?GFUpdateFontTextureCache@?A0x8d39f8d6@@YIXXZ	009a23e0.obj
+linked	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	009fa450.obj
+linked	?Unlock@CTexture@@QAEXK@Z	009f9de0.obj
+linked	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	009a4ec0.obj
+linked	?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z	00a0aa70.obj
+joined	?GFUpdateFontTextureCache@?A0x15d15ff4@@YIXXZ	lib_streaming_font_bank.obj
+joined	?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z	lib_streaming_font_bank.obj
+joined	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	009fa450.obj
+joined	?Unlock@CTexture@@QAEXK@Z	009f9de0.obj
+joined	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	009a4ec0.obj
+joined	?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z	00a0aa70.obj

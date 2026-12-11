@@ -1,0 +1,20 @@
+symbol	size	native	result
+_fabsf	7		no mapped retail owner
+?fabs@@YAMM@Z	7	00415a10	retail bytes and operands verified
+?GFFastOneOverSqrt@@YIMM@Z	82		no mapped retail owner
+?GFSqr@@YIMM@Z	11		no mapped retail owner
+??9C3DVector@@QBE_NABV0@@Z	78		no mapped retail owner
+??0C3DVector@@QAE@MMM@Z	25		no mapped retail owner
+?Initialise@C3DVector@@QAEXMMM@Z	23	0043ce90	retail bytes and operands verified
+??GC3DVector@@QBE?BV0@ABV0@@Z	35		no mapped retail owner
+??HC3DVector@@QBE?BV0@ABV0@@Z	35		no mapped retail owner
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	31		no mapped retail owner
+?GetSquaredMagnitude2D@C3DVector@@QBEMXZ	20		no mapped retail owner
+??XC3DVector@@QAEABV0@M@Z	33		no mapped retail owner
+?Normalise@C3DVector@@QAEAAV1@XZ	144		no mapped retail owner
+??0C2DVector@@QAE@ABVC3DVector@@@Z	19		no mapped retail owner
+?GFGet2DDistanceSquared@@YIMABVC2DVector@@0@Z	25		no mapped retail owner
+?FindPosZAtIncludingThemes@CNavigatorBase@@IBEMABVC3DVector@@_N@Z	8		no mapped retail owner
+?GetThemeHeightAt@CNavigatorBase@@IBEMABVC3DVector@@@Z	8		no mapped retail owner
+?PeekNavigatorRadius@CNavigatorBase@@IBEMXZ	11		no mapped retail owner
+?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	1125	00a18fc0	retail bytes and operands verified

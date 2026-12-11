@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c203e0	?CBrainOutput_SetAsPumpCombatActions@@YIXPAVCBrainOutput@@HJ@Z	?SetPitch@CSoundPlayParameterOverride@@QAEXM@Z	self
+00c1bb40	?Set@SubObj@@QAEXJ@Z	?SetPitch@CSoundPlayParameters@@QAEXM@Z	relocation

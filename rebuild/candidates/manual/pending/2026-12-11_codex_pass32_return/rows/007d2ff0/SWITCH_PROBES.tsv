@@ -1,0 +1,8 @@
+candidate	bytes	relocations	matching_offset_bytes	instruction_similarity
+first switch with second if	1188	53	909	0.961
+sww000	1192	53	1192	1.0
+sww010	1192	53	1192	1.0
+sww011	1192	53	1192	1.0
+sww100	1192	53	860	0.961
+sww110	1192	53	860	0.961
+sww111	1192	53	860	0.961

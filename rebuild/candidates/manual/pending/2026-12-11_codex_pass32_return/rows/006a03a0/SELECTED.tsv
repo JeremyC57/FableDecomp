@@ -1,0 +1,7 @@
+mode	symbol	selected_object
+subject-first	?Initialise@CCreatureAction_UseObject@@UAEXXZ	006a03a0.obj
+subject-first	??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	005e3a50.obj
+subject-first	?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	00661cc0.obj
+services-first	?Initialise@CCreatureAction_UseObject@@UAEXXZ	006a03a0.obj
+services-first	??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	005e3a50.obj
+services-first	?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	00661cc0.obj

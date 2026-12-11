@@ -1,0 +1,2 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+009fa230	009fa270	?CalcByteLength@CTexture@@AAEXXZ	?CalcByteLength@CTexture@@AAEXXZ	20	0	009f9ee0	009f9ee0

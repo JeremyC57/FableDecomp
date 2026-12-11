@@ -1,0 +1,3 @@
+retail_field	object_offset	symbol	target	addend	evidence
+007898db	0xf	??$__destroy_aux@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@0ABU__false_type@0@@Z	00770670	0	equal masked body and site
+007898e7	0x1b	_free	00bfea14	0	equal masked body and site

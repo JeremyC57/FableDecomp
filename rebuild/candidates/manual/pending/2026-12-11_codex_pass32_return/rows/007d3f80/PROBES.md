@@ -1,0 +1,9 @@
+# CTCTavernGameCoinGolf::OnInitialActivate
+
+The two marker passes were reconstructed from the retail function. Both game symbol sets supply the activation method and member types. The editor provides call-order evidence for GetRight, GetForward, the vector subtraction and dot products, the three definition strings, and the physical component success checks. This version matches the 1,153-byte extent and all 34 field positions. The previous trial had eight differing bytes. They reverse operands of commutative x87 products in the two projections. The first loop differs at +0x20D and +0x210. The second differs at +0x359, +0x35A, +0x35B, +0x35C, +0x35F and +0x362.
+
+The source preserves the original marker search order, relative positions, flag lifetimes and chalk-ring creation. Grouping the vector library's cross terms reduces the residue. Separating the nested goal test, using the actual error reporting shapes, and including adjacent original members have not removed it. Full verification is pending.
+
+The retained trial now differs at just +0x352 and +0x355. FableWin 01B409F0 calls the const-vector-returning cross operator at 01B40A20. Returning its value as C3DVector from GetRight and using the original operator formal reproduces the entire first projection and all but one multiplication in the second. The remaining difference reverses the memory loads for a commutative product. The 1,153-byte extent and 34 relocation positions still agree. No catalog names changed.
+
+Compiling the real PositionMesh and FindObstacles bodies with six other original coin game members preserved the same two-byte difference. A build against the full STLport 4.6.2 list yielded the same 1,153 bytes and the same discrepancy. Parenthesizing the operands at the two projection call sites also retained the residue. Both original projection loops call the same member subtraction, dot product and orientation accessors.

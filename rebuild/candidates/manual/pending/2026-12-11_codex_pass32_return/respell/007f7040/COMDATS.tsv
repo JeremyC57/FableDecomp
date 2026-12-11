@@ -1,0 +1,13 @@
+symbol	bytes	address	grade
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	EQUAL
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	EQUAL
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	EQUAL
+?IsAlive@CThing@@QBE_NXZ	14		NO_REGISTERED_ADDRESS
+?StatGetType@CThingAICreature@@SIJXZ	6		NO_REGISTERED_ADDRESS
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ	6		NO_REGISTERED_ADDRESS
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ	9		NO_REGISTERED_ADDRESS
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		NO_REGISTERED_ADDRESS
+??$?RVCThingAICreature@@@?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xfec892ed@@@@QBE_NABVCThingAICreature@@@Z	50		NO_REGISTERED_ADDRESS
+?IsIncludedInThingScans@CThing@@QBE_NXZ	36	0048bc40	EQUAL
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	13		NO_REGISTERED_ADDRESS
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	11		NO_REGISTERED_ADDRESS

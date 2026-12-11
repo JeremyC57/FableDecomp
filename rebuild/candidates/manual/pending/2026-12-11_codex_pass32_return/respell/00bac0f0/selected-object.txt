@@ -1,0 +1,1 @@
+0001:00000020       ?RenderNonsortedPrimitives@CEnginePrimitiveManagerRepeatedZSprites@@UAEXXZ 0000000000401020     00bac0f0.obj

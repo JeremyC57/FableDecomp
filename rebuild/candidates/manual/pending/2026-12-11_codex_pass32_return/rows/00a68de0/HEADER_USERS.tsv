@@ -1,0 +1,17 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+009da9f0	CRenderManager2D_Render2DDrawList_009da9f0.cpp	RETAIL_MATCH	3344	127	UNCHANGED	/O2 /Oy /W3
+009e3800	CPixelFormat_GetByteColourDepth_009e3800.cpp	RETAIL_MATCH	22	1	UNCHANGED	/O2 /Oy /W3
+009e3830	CPixelFormat_InitialiseD3DFormat_009e3830.cpp	RETAIL_MATCH	50	1	UNCHANGED	/O2 /Oy /W3
+009f4120	CSurface_SetPixel_009f4120.cpp	RETAIL_MATCH	110	4	UNCHANGED	/O2 /Oy /W3
+009f9ee0	CTexture_CalcByteLength_009f9ee0.cpp	RETAIL_MATCH	143	2	UNCHANGED	/O2 /Oy /W3
+009f9e80	CTexture_GetLevelByteLength_009f9e80.cpp	RETAIL_MATCH	82	2	UNCHANGED	/O2 /Oy /W3
+009f9df0	CTexture_GetNoLevels_009f9df0.cpp	RETAIL_MATCH	9	0	UNCHANGED	/O2 /Oy /W3
+009f9d80	CTexture_GetPixelFormat_009f9d80.cpp	RETAIL_MATCH	44	1	UNCHANGED	/O2 /Oy /W3
+009fa230	CTexture_InitialiseFromPreallocatedTexture_009fa230.cpp	RETAIL_MATCH	74	1	UNCHANGED	/O2 /Oy /W3
+009fa280	CTexture_Initialise_009fa280.cpp	RETAIL_MATCH	181	3	UNCHANGED	/O2 /Oy /W3
+009f9f70	CTexture_Uninitialise_009f9f70.cpp	RETAIL_MATCH	34	0	UNCHANGED	/O2 /Oy /W3
+00a697a0	CManagedTextureData_CreateTexture_00a697a0.cpp	RETAIL_MATCH	100	2	UNCHANGED	/O2 /Oy /W3
+00a685e0	CVolumeTexture_Lock_00a685e0.cpp	RETAIL_MATCH	167	2	UNCHANGED	/O2 /Oy /W3
+00a68ae0	CVolumeTexture_SaveToDataStream_00a68ae0.cpp	RETAIL_MATCH	753	15	UNCHANGED	/O2 /Oy /W3
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3
+012243b0	global_EDefaultUncompressedPFormat_012243b0.cpp	RETAIL_MATCH	13	2	UNCHANGED	/O2 /Oy /W3

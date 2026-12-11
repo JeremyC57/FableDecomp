@@ -1,0 +1,5 @@
+retail_table	slot	referenced	selected	target
+012b50c4	0	__purecall	__purecall	00bfea08
+012b50c4	1	??_ECAmbientEmitterVisitor@@UAEPAXI@Z	??_GCAmbientEmitterVisitor@@UAEPAXI@Z	00c36700
+012b50d4	0	?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z	?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z	00c36230
+012b50d4	1	??_ECAmbientEmitterUpdateVisitor@@UAEPAXI@Z	??_GCAmbientEmitterUpdateVisitor@@UAEPAXI@Z	00c366e0

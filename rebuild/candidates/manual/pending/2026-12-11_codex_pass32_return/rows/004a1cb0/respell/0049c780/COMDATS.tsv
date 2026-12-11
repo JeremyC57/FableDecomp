@@ -1,0 +1,6 @@
+symbol	size	retail_owner	verification
+?begin@?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEPAVCClassTypeInfo@@XZ	3		no address in the supplied binding, self or spelling tables
+??A?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEAAVCClassTypeInfo@@I@Z	15		no address in the supplied binding, self or spelling tables
+?GetTypeList@CClassFactory@@IAEAAV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@K@Z	16		no address in the supplied binding, self or spelling tables
+?GetTypeList@CThingManager@@QAEAAV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@E@Z	17		no address in the supplied binding, self or spelling tables
+?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	20	0049c780	exact after full relocation

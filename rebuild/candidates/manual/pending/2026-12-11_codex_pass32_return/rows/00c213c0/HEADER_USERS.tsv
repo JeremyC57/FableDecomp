@@ -1,0 +1,13 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3
+00c10a90	CSoundEventManager_EnableHRTFHemisphereMirroring_00c10a90.cpp	RETAIL_MATCH	105	8	UNCHANGED	/O2 /Oy /W3 /EHsc
+00c10c80	gapscan_sub00c10c80_00c10c80.cpp	RETAIL_MATCH	13	0	UNCHANGED	/O2 /Oy /W3
+00c10b30	unattributed_Add00c10b30_00c10b30.cpp	RETAIL_MATCH	100	8	UNCHANGED	/O2 /Oy /W3 /EHsc
+00c20ee0	CSoundEvent_GetMode_00c20ee0.cpp	RETAIL_MATCH	11	1	UNCHANGED	/O2 /Oy /W3
+00c21c20	CSoundEvent_Initialise_00c21c20.cpp	RETAIL_MATCH	268	7	UNCHANGED	/O2 /Oy /W3
+00c20eb0	CSoundEvent_Set2DPosition_00c20eb0.cpp	RETAIL_MATCH	38	2	UNCHANGED	/O2 /Oy /W3
+00c20e50	CSoundEvent_Set3DPosition_00c20e50.cpp	RETAIL_MATCH	38	2	UNCHANGED	/O2 /Oy /W3
+00c20c50	CSoundEvent_SetParam70_00c20c50.cpp	RETAIL_MATCH	38	2	UNCHANGED	/O2 /Oy /W3
+00c20c80	CSoundEvent_SetUserGain_00c20c80.cpp	RETAIL_MATCH	38	2	UNCHANGED	/O2 /Oy /W3
+00c21a50	CSoundEvent_Update_00c21a50.cpp	RETAIL_MATCH	325	16	UNCHANGED	/O2 /Oy /W3
+00c34600	CQuadHolder_GetValue_00c34600.cpp	RETAIL_MATCH	33	0	UNCHANGED	/O2 /Oy /W3

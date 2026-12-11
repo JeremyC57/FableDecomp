@@ -1,0 +1,13 @@
+address	symbol_or_literal	basis
+007d2ff0	?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	Ego_r 007D02E0, FableWin 027411F0, vtable 0126F49C slot 9.
+0122ded8	__real@3f800000	Literal bytes checked against retail pool: 0000803f
+0126f428	__real@3da8f5c2	Literal bytes checked against retail pool: c2f5a83d
+01237f08	__real@3e22f983	Literal bytes checked against retail pool: 83f9223e
+0122dedc	__real@00000000	Literal bytes checked against retail pool: 00000000
+01237f00	__real@3ff0000000000000	Literal bytes checked against retail pool: 000000000000f03f
+0122f59c	__real@3f000000	Literal bytes checked against retail pool: 0000003f
+012305a0	__real@3e4ccccd	Literal bytes checked against retail pool: cdcc4c3e
+0126f3c8	__real@3f666666	Literal bytes checked against retail pool: 6666663f
+0126f1c8	??_C@_0BG@FHPCKDIB@TAVERN_GAME_LOSE_GAME?$AA@	Literal bytes checked against retail pool: 'TAVERN_GAME_LOSE_GAME'
+0126f1e0	??_C@_0BF@GECGOIEA@TAVERN_GAME_WIN_GAME?$AA@	Literal bytes checked against retail pool: 'TAVERN_GAME_WIN_GAME'
+0126f414	??_C@_0BE@GONOIMEB@TAVERN_GAME_CORRECT?$AA@	Literal bytes checked against retail pool: 'TAVERN_GAME_CORRECT'

@@ -1,0 +1,7 @@
+address	site	target	symbol	emitted_symbol
+007f6cb0	+0018	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	?GetPos@CThing@@QBEABVC3DVector@@XZ
+007f6cb0	+0021	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	?GetPos@CThing@@QBEABVC3DVector@@XZ
+007f6cb0	+0047	0122ded8	__real@3f800000	__real@3f800000
+007f6cb0	+004d	0122ded8	__real@3f800000	__real@3f800000
+007f6cb0	+0074	00662430	?IsInMeleeAsAttacked@CThingCreatureBase@@QBE_NXZ	?IsInMeleeAsAttacked@CThingCreatureBase@@QBE_NXZ
+007f6cb0	+0090	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ

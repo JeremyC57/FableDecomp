@@ -1,0 +1,5 @@
+address	site	target_or_size	symbol	emitted_symbol
+00485815	+000b	01231d3c	??_C@_0N@IFBGKOGI@CCreatureDef?$AA@	??_C@_0N@IFBGKOGI@CCreatureDef?$AA@
+00485815	+0013	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00485815	+0028	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00485815	+003a	009ada10	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z

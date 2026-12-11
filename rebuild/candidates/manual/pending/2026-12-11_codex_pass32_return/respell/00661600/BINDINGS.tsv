@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+self	?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ	00661600	00661600

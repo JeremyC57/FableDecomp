@@ -1,0 +1,5 @@
+symbol	size	retail_owner	verification
+?GetConstantFPS@CMainGameComponent@@SIJXZ	6		no address in the supplied binding, self or spelling tables
+?erase@?$set@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAEIABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	5		no address in the supplied binding, self or spelling tables
+??$GFDebugPDynamicCast@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAUCRadialBlurEntry@23@@@YIPAUCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@PAUCStackEntry@12@PAU012@@Z	3		no address in the supplied binding, self or spelling tables
+?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z	59	00881820	exact after full relocation

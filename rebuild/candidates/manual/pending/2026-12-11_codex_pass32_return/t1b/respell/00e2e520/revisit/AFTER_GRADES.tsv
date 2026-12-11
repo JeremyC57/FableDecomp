@@ -1,0 +1,11 @@
+retail	symbol	size	operand_count	mismatches	equal
+0x4aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ	18	1	0	True
+0x4aab30	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	17	0	0	True
+0x4aad60	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	20	0	0	True
+0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	40	0	0	True
+0x4aa840	??1CScriptThing@@UAE@XZ	66	3	0	True
+0x4aaaf0	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	17	0	0	True
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	87	4	0	True
+0x4ab130	?IsAlive@CScriptThing@@UBE_NXZ	28	0	0	True
+0x4115a0	??8?$CBasicString@D@@QBE_NPBD@Z	88	0	0	True
+0xe2e520	?WatchForHeroAttack@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	726	34	0	True

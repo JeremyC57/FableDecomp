@@ -1,0 +1,13 @@
+retail	symbol	size	operand_count	mismatches	equal
+0x4aa980	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	18	1	0	True
+0x4ab130	?IsAlive@CScriptThing@@UBE_NXZ	30	0	24	False
+0x6e70a0	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	36	3	0	True
+0xe241b0	??1CIsThingAlive@NScript@@UAE@XZ	14	2	6	False
+0xcdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	39	3	13	False
+0x6e7a60	??0CScriptGameResourceObjectBase@@QAE@XZ	18	2	0	True
+0x6e7b40	??0CScriptThing@@QAE@XZ	26	2	0	True
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	30	2	17	False
+0x7e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	26	2	0	True
+0x7e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	66	3	0	True
+0x7e7520	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	87	4	0	True
+0xd71b30	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	1453	65	0	True

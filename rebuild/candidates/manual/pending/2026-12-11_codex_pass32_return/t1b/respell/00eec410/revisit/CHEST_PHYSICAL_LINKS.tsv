@@ -1,0 +1,5 @@
+order	main	complete_predicate	scalar_predicate	result
+lld-chest-first	chest.obj	-	chest.obj	00EEC410 PASS (765 real quest paths, predicate references, cancellation, item transfer and tutorials)
+lld-clone-first	chest.obj	clone.obj	clone.obj	00EEC410 PASS (765 real quest paths, predicate references, cancellation, item transfer and tutorials)
+ms-chest-first	chest.obj	-	chest.obj	00EEC410 PASS (765 real quest paths, predicate references, cancellation, item transfer and tutorials)
+ms-clone-first	chest.obj	clone.obj	clone.obj	00EEC410 PASS (765 real quest paths, predicate references, cancellation, item transfer and tutorials)

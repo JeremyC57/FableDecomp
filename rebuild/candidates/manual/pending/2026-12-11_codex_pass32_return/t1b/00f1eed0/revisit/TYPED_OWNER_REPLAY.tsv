@@ -1,0 +1,3 @@
+configuration	retail_extent	object_extent	mismatches	first_native_site	relocations	same_relocations_as_verified_object	same_leaf_as_verified_object
+replay	9262	9262	1	0xf1ffba	321	True	True
+shared	9262	9262	286	0xf1f03e	322	False	False

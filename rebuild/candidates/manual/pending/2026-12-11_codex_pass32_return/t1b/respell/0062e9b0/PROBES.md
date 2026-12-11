@@ -1,0 +1,5 @@
+# Shared anonymous class declaration
+
+The owner source 0062E9B0 formerly declared the world_event anonymous class and its reference constructor, Clone and Initialise slots locally. The new CWorld event handler at 0062D190 uses the same class. Moved the declaration and size assertion into the new opt-in CCreatureAction_HeroRangedWeaponUseDummy.h. All four pre-existing function definitions stay in the native owner. Its three thin row files continue to include this owner. Source-wide exact-base grep found one direct definition, this owner, plus the three preprocessor inclusions.
+
+BEFORE_AFTER.tsv compares the stock include/tree to the ported owner using /O2 /Oy /W3 and VC7.1 RTM. The per-symbol comparison covers all emitted external functions and tables, plus their normalized relocation lists. All selected leaves were also compared to the native image. The reference parameter and TU-local namespace are unchanged, so the header port adds zero name splits or table bindings. The checked-in behavior test accompanies this source.

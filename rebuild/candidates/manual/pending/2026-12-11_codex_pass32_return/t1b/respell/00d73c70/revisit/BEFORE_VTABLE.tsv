@@ -1,0 +1,8 @@
+class	vtable	slot	emitted_count	retail_count	target	emitted	selected	expected	identity
+CScriptThing	0x1238c8c	0	7	79	0x4ab170	??_ECScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	proved
+CScriptThing	0x1238c8c	1	7	79	0x4aa8b0	?v1@CScriptThing@@UAEXXZ	?v1@CScriptThing@@UAEXXZ	?GetName@CScriptThing@@UBEABVCCharString@@XZ	open
+CScriptThing	0x1238c8c	2	7	79	0x4aa8d0	?v2@CScriptThing@@UAEXXZ	?v2@CScriptThing@@UAEXXZ	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	open
+CScriptThing	0x1238c8c	3	7	79	0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	proved
+CScriptThing	0x1238c8c	4	7	79	0x4aa930	?v4@CScriptThing@@UAEXXZ	?v4@CScriptThing@@UAEXXZ	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z	open
+CScriptThing	0x1238c8c	5	7	79	0x4aa940	?v5@CScriptThing@@UAEXXZ	?v5@CScriptThing@@UAEXXZ	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ	open
+CScriptThing	0x1238c8c	6	7	79	0x4aa980	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	proved

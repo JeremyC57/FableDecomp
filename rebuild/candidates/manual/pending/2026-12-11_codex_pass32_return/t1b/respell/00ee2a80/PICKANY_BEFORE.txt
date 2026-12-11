@@ -1,0 +1,5 @@
+EQ  00411570 40 ?Compare_00411570@@YIJPBD0@Z 
+EQ  006e7b40 26 ??0CScriptThing@@QAE@XZ 
+EQ  004aa8d0 42 ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ 
+NEQ 004ab130 21 ?IsAlive@CScriptThing@@UBE_NXZ not referenced by the leaf
+EQ  004ab150 28 ?IsNull@CScriptThing@@UBE_NXZ 

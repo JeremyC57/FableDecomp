@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CActiveEntityScriptBase.h",
+    "old_text": "class CActiveEntityScriptBase : public CSpawnedFuncBase {\npublic:",
+    "new_text": "#if defined(FABLE_RETAIL_ACTIVE_ENTITY_BASE_CLEANUP_PASS32) && defined(_MSC_VER)\n// Inline-budget: 00DF9B50 expands both member destructors and the base destructor.\nclass __declspec(novtable) CActiveEntityScriptBase : public CSpawnedFuncBase {\n#else\nclass CActiveEntityScriptBase : public CSpawnedFuncBase {\n#endif\npublic:\n#ifdef FABLE_RETAIL_ACTIVE_ENTITY_BASE_CLEANUP_PASS32\n    // This TU's externally defined constructor still installs the native base vtable.\n    FABLE_FORCEINLINE virtual ~CActiveEntityScriptBase() {}\n#endif"
+  }
+]

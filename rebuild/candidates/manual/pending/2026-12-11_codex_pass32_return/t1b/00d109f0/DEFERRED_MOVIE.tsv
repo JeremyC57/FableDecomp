@@ -1,0 +1,19 @@
+source	extent	overlap_differences	operands	movie_dtor_calls	counted_movie_dtor_calls	movie_vtable_operands	emitted_dtor_extent
+FABLE_FORCEINLINE_after_0	3894	2378	218		451,d55	2f0,44c,a6a,d50	31
+FABLE_FORCEINLINE_after_1	3894	2378	218		451,d55	2f0,44c,a6a,d50	31
+FABLE_FORCEINLINE_before_0	3894	2378	218		451,d55	2f0,44c,a6a,d50	31
+FABLE_FORCEINLINE_before_1	3894	2378	218		451,d55	2f0,44c,a6a,d50	31
+FABLE_FORCEINLINE_class_0	3894	2378	218		451,d55	2f0,44c,a6a,d50	31
+FABLE_FORCEINLINE_class_1	3894	2378	218		451,d55	2f0,44c,a6a,d50	31
+inline_after_0	3866	2358	215	d4d	451	2f0,44c,a64	31
+inline_after_1	3866	2358	215	d4d	451	2f0,44c,a64	31
+inline_before_0	3866	2358	215	d4d	451	2f0,44c,a64	31
+inline_before_1	3866	2358	215	d4d	451	2f0,44c,a64	31
+inline_class_0	3866	2358	215	d4d	451	2f0,44c,a64	31
+inline_class_1	3866	2358	215	d4d	451	2f0,44c,a64	31
+ordinary_after_0	3866	2358	215	d4d	451	2f0,44c,a64	31
+ordinary_after_1	3866	2358	215	d4d	451	2f0,44c,a64	31
+ordinary_before_0	3866	2358	215	d4d	451	2f0,44c,a64	31
+ordinary_before_1	3866	2358	215	d4d	451	2f0,44c,a64	31
+ordinary_class_0	3866	2358	215	d4d	451	2f0,44c,a64	31
+ordinary_class_1	3866	2358	215	d4d	451	2f0,44c,a64	31

@@ -1,0 +1,19 @@
+symbol	bytes	raw_candidates	first_candidates
+??4CBaseClass@@QAEAAV0@ABV0@@Z	5	1283	004038f0,004039f0,00406875,0040d9f0,0040dbf0,0040dc00,0040dc10,0040dc60
+??0CBaseClass@@QAE@ABV0@@Z	11	149	0040d5d0,0040d670,004371e0,0043c420,0043c910,0043cb40,0044aa10,0048a3f0
+??_GCBaseClass@@UAEPAXI@Z	30	2371	0040ec50,00412b00,00413230,004133a0,00415050,004192b0,0041bb00,0041c760
+??2@YAPAXIPAX@Z	5	1	00405c10
+??0forward_iterator_tag@std@@QAE@XZ	3	1219	00403810,00404870,004048e0,0040d4a0,0040d540,0040d580,0040d6e0,0040d720
+??0bidirectional_iterator_tag@std@@QAE@XZ	3	1219	00403810,00404870,004048e0,0040d4a0,0040d540,0040d580,0040d6e0,0040d720
+??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z	25	266	00418fbc,0041ba30,00428905,00428928,004476c0,004a7af0,004b6960,0050b8b0
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	53	732	00403700,00403750,00403790,00403cb0,00403d70,004057a0,00405900,0040dca0
+??4CScriptThing@@QAEAAV0@ABV0@@Z	25	1	00a5e730
+??0CScriptThing@@QAE@ABV0@@Z	33	2	004abe90,00bed2f0
+??_GCScriptThing@@UAEPAXI@Z	30	2371	0040ec50,00412b00,00413230,004133a0,00415050,004192b0,0041bb00,0041c760
+??0random_access_iterator_tag@std@@QAE@XZ	3	1219	00403810,00404870,004048e0,0040d4a0,0040d540,0040d580,0040d6e0,0040d720
+??$fill@PAVCScriptThing@@V1@@std@@YAXPAVCScriptThing@@0ABV1@@Z	42	0	
+??$_Construct@VCScriptThing@@V1@@std@@YAXPAVCScriptThing@@ABV1@@Z	37	0	
+??$__copy_backward@PAVCScriptThing@@PAV1@H@std@@YAPAVCScriptThing@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	78	0	
+??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YAPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z	57	0	
+??$__copy_backward_ptrs@PAVCScriptThing@@PAV1@@std@@YAPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z	73	0	
+?_M_fill_insert@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXPAVCScriptThing@@IABV3@@Z	474	0	

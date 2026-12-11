@@ -1,0 +1,21 @@
+address	symbol	sources
+00c4d740	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+00c4d960	?GetError@CSalOpenAL@@QAEHXZ	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+00c558a0	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+00c57550	?SourceI@CSalOpenAL@@QAEXIHH@Z	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+00c72510	?SourceF@CSalOpenAL@@QAEXIHM@Z	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+00c72e00	?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+00c73380	?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+00c733d0	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+00c880a0	?CalcParams@CSalOpenAL3DVoice@@QAEXPBVCCoda3DSource@@I@Z	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+0122ded8	__real@3f800000	COFF literal bytes and retail address, validated in audit_openal.py and RESOLVED.tsv.
+0122dedc	__real@00000000	COFF literal bytes and retail address, validated in audit_openal.py and RESOLVED.tsv.
+01254da8	__real@3f4ccccd	COFF literal bytes and retail address, validated in audit_openal.py and RESOLVED.tsv.
+012b877c	??_C@_0BB@HECKLDLI@alGetProcAddress?$AA@	COFF literal bytes and retail address, validated in audit_openal.py and RESOLVED.tsv.
+012b87e8	??_C@_0L@LHBFAADC@alGetError?$AA@	COFF literal bytes and retail address, validated in audit_openal.py and RESOLVED.tsv.
+012b8b80	??_C@_06GEDADCOJ@EAXSet?$AA@	COFF literal bytes and retail address, validated in audit_openal.py and RESOLVED.tsv.
+012b8e58	??_C@_09DFBNOMEL@alSourcei?$AA@	COFF literal bytes and retail address, validated in audit_openal.py and RESOLVED.tsv.
+012bee14	??_C@_09LCIFPAIE@alSourcef?$AA@	COFF literal bytes and retail address, validated in audit_openal.py and RESOLVED.tsv.
+012beea0	?SAL_EAX30_BufferProperties@@3U_GUID@@B	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+0143bc2c	?g_pSal@@3PAVCSalPlatform@@A	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.
+0143bdb0	?g_OpenAL@@3VCSalOpenAL@@A	GameCODA 2.10 debug and release methods, same release COFF operand names and positions, fully rebound retail and typed caller or table. See rows/00c733d0/PROBES.md.

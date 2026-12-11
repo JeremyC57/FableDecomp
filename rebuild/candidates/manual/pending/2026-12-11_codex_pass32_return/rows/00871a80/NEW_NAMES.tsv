@@ -1,0 +1,51 @@
+address	symbol	evidence
+004014a0	?Calc@CCRC@@SIKKPBXK@Z	Ego_r 00401920, FableWin 0186D2D0. Actual native operand at 00669d58 in 00871a80.
+00403a00	?GetLength@CCharString@@QBEJXZ	Ego_r 004037A0, FableWin 0186D390. Fully applied retail COFF section in 008d9530.
+00403a10	?GetAsCharArray@CCharString@@QBEPBDXZ	Ego_r 004037B0, FableWin 0186C770. Fully applied retail COFF section in 008d9530.
+00404310	?GetCRC@CCharString@@QBEKXZ	Ego_r 00403C00, FableWin 0186D2A0. Fully applied retail COFF section in 008d9530.
+0040dce0	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	FableWin 018962E0. Fully applied retail COFF section in 008d9530.
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	Ego_r 0040C540, FableWin 018965B0. Fully applied retail COFF section in 008d9530.
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	Ego_r 0040CEB0, FableWin 018963A0. Fully applied retail COFF section in 008d9530.
+0049cf80	??0CRightHandedSet@@QAE@ABV0@@Z	Ego_r 00428FE0, FableWin 018C4620. Actual native operand at 00871c3b in 00871a80.
+004a96f0	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	Ego_r 004B1FB0, FableWin 01B54DD0. Fully applied retail COFF section in 008d9e30.
+004a9760	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	FableWin 01B54E40. Fully applied retail COFF section in 008d9e30.
+004acb50	??$GetTCDriver@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z	Ego_r 00429DF0, FableWin 018FFD40. Fully applied retail COFF section in 00871a80.
+004be170	?HasHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z	Ego_r 004C23F0, FableWin 01D0E040. Actual native operand at 00871b30 in 00871a80.
+004be2c0	?HasDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z	Ego_r 004C2540, FableWin 01D0E2F0. Actual native operand at 00871b46 in 00871a80.
+004c0560	?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z	Ego_r 004C1780, FableWin 01D0C5D0. Actual native operand at 00871ba7 in 00871a80.
+004c08c0	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	Ego_r 004C1B40, FableWin 01D0CEB0. Actual native operand at 00871be5 in 00871a80.
+004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	Ego_r 004C9070, FableWin 01CF3C00. Actual native operand at 00871b4f in 00871a80.
+005da7f0	?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ	Ego_r 0063A620, FableWin 0239AD60. Actual native operand at 008d95c5 in 008d9530.
+00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	Ego_r 00526490, FableWin 01DA97D0. Fully applied retail COFF section in 008d9e30.
+00669d30	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	Ego_r 00526CA0, FableWin 01D89A40. Fully applied retail COFF section in 008d9e30.
+00692150	?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ	Ego_r 00518B60, FableWin 01DB3460. Action vtable 0125C0D8 slot 2.
+006953e0	?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z	Ego_r 0051B8E0, FableWin 01DB33C0. Action vtable 0125C0D8 slot 3.
+00695450	??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z	Ego_r 0051B940. Action vtable 0125C0D8 slot 0. FableWin 01DB35A0 uses the vector deleting destructor.
+006a1440	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	Ego_r 006C5CE0, FableWin 022168A0. Actual native operand at 00871ac2 in 00871a80.
+006a15a0	?IsThingCarryingMeleeWeapon@CTCCarrying@@SI_NABVCThing@@@Z	Ego_r 006C6040, FableWin 02214C70. Actual native operand at 008d9545 in 008d9530.
+006e0480	?SetEmitterOrientation@CTCDParticleEmitter@@QAEXABVCRightHandedSet@@@Z	Ego_r 00534990, FableWin 01D66BF0. Actual native operand at 00871c01 in 00871a80.
+006e0500	?SetEmitterPosition@CTCDParticleEmitter@@QAEXABVC3DVector@@@Z	Ego_r 00534A10, FableWin 01D66DE0. Actual native operand at 00871bbb in 00871a80.
+006e0880	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	Ego_r 00534C30, FableWin 01D623B0. Actual native operand at 00871b58 in 00871a80.
+006e0be0	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	Ego_r 00535290, FableWin 01D67F80. Actual native operand at 00871c65 in 00871a80.
+0073aac0	?OnActivate@CModeBase@CTCCreatureModeManager@@UAEXXZ	Ego_r 00751510, FableWin 024C17D0. Actual native operand at 008d9e98 in 008d9e30.
+0073ac50	?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ	Ego_r 007516E0, FableWin 024C19D0. Actual native operand at 008d9632 in 008d9530.
+0073dff0	?SetCurrentGroupName@CAnimFilterOfGroup@@QAEXABVCCharString@@@Z	FableWin 01DD3450. Fully applied retail COFF section in 008d9530.
+00870e00	?SetDataFromString@CActionEventTriggerParticle@NCreatureAction@@MAE_NABVCCharString@@@Z	Ego_r 00811780, FableWin 028360F0. Action vtable 0125C0D8 slot 4.
+00871a80	?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	Ego_r 00812650, FableWin 028364A0. Action vtable 0125C0D8 slot 1.
+00871cc0	?AddDependentThing@CCreatureActionBase@@QAEXAAVCThing@@@Z	Ego_r 008128A0, FableWin 02837120. Actual native operand at 00871b6c in 00871a80.
+008c5a50	??$GetSubDef@VCScorpionKingBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCScorpionKingBattleDef@@@@@Z	Ego_r 008253F0, FableWin 0286CE90. Fully applied retail COFF section in 008d9e30.
+008d9530	?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ	Ego_r 0081AF00, FableWin 02845C70. Fully applied retail COFF section in 008d9530.
+008d9e30	?OnActivate@CModeScorpionKingTailPlunge@NCreatureMode@@UAEXXZ	Ego_r 0081B540, FableWin 02853680. Fully applied retail COFF section in 008d9e30.
+0099e4b0	??0CCharString@@QAE@XZ	Ego_r 00AF9D80, FableWin 02F60F40. Actual native operand at 008d953d in 008d9530.
+0099e900	??9CCharString@@QBE_NABV0@@Z	Ego_r 00AFA230, FableWin 02F618D0. Actual native operand at 008d9601 in 008d9530.
+0099eae0	??1CCharString@@QAE@XZ	Ego_r 00AFA3F0, FableWin 02F60F80. Actual native operand at 006695a8 in 00871a80.
+0099ebf0	??0CCharString@@QAE@PBDJ@Z	Ego_r 00AFA5B0, FableWin 02F60FA0. Actual native operand at 00669591 in 00871a80.
+0099ec30	??0CCharString@@QAE@ABV0@@Z	Ego_r 00AFA5F0, FableWin 02F60FE0. Actual native operand at 008d95f3 in 008d9530.
+0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	Ego_r 00AFA810, FableWin 02F61830. Actual native operand at 0073dffd in 008d9530.
+0099efe0	??4CCharString@@QAEABV0@PBD@Z	Ego_r 00AFA840, FableWin 02F61860. Actual native operand at 008d95e6 in 008d9530.
+009ada10	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	Ego_r 00B05970, FableWin 030620E0. Actual native operand at 006695bc in 00871a80.
+00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	Ego_r 00B4C7A0, FableWin 030F4D10. Actual native operand at 004a96f4 in 008d9e30.
+00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	Ego_r 00B4C7E0, FableWin 030F5130. Actual native operand at 004a9768 in 008d9e30.
+00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	Ego_r 00B4C820, FableWin 030F5470. Actual native operand at 004a9706 in 008d9e30.
+00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	Ego_r 00B4C8A0, FableWin 030F4D80. Actual native operand at 004a9714 in 008d9e30.
+00bfea70	__ftol2	Ego_r 00C960C6, FableWin 035834D6. Actual native operand at 008d9e5d in 008d9e30.

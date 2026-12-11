@@ -1,0 +1,7 @@
+# 0041C260 CGraphicInfoFrame::GetFrame
+
+The landed self symbol uses a non-const receiver (QAE). FableWin S_PUB32 identifies the const receiver (QBE) at 01D2DAD0. Its first argument is CGraphicFrame&, followed by two unsigned long values. The existing verified table has a single non-const self witness. The relocation-binding table has no callers bound to the old name. The LOCKS and T3 search for 0041C260 found no entry.
+
+The shared CGraphicInfo.h defines the const member for existing inline callers. A declaration-only row emits no owner symbol. The new default-off option provides its definition as a strong external symbol from the same body. Compiling on the combined pass32 header tree gives 567/567 in the owner and the same 567 bytes in the foreground object's independently emitted inline copy. RELOCATIONS.tsv verifies all sixteen operands in the owner and all twelve operands in its six address-mapped inline bodies. COMDATS.tsv records all emitted functions. The owner object emits no vftables.
+
+The executable test calls the production method. It covers the flag-4 allocation prohibition, allocation and load, successful forced loads, cached frame assignment, cached reference counts, mipmap touch and suppression, the narrower mip request, in-flight duplicate loads, failure of a forced fetch and an existing frame resource with empty frame data. Both the source-linked /Od build and the separately linked /O2 owner print 0041c260_TEST PASS.

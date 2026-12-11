@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CQ_TraderConflictEvilScript.h",
+    "old_text": "    void UpdateLiveEnemies();                                            // 0x00DF9E00\n    void PlayCutscene(CCharString);                                      // 0x00DF9B80",
+    "new_text": "    void UpdateLiveEnemies();                                            // 0x00DF9B80\n    void PlayCutscene(CCharString);                                      // 0x00DF9E00"
+  }
+]

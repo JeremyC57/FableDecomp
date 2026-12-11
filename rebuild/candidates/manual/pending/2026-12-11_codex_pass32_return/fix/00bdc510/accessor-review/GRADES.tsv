@@ -1,0 +1,5 @@
+source_form	compiled_bytes	retail_bytes	relocations	differing_offsets
+combined baseline	1134	1134	23	+0x1e9,+0x1ed
+debug	1134	1134	23	+0x1e9,+0x1ed
+dead_arm	1134	1134	23	+0x1e9,+0x1ed
+dead_report	1134	1134	23	+0x1e9,+0x1ed

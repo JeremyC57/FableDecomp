@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00992220	?Reset@CCountedPointer_00991e10@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	self
+00991e10	?Destroy_00991e10@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z	binding

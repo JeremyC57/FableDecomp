@@ -1,0 +1,3 @@
+mode	symbol	owner
+standalone	?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z	test.obj
+linked	?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z	004112a0.obj

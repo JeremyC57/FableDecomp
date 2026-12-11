@@ -1,0 +1,25 @@
+symbol	bytes	retail_owner	result
+??0__false_type@std@@QAE@XZ	3		inline only; no unique callable retail address recovered
+??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@ABV0@@Z	25		inline only; no unique callable retail address recovered
+??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ	53	009a4400	full bytes and operands verified
+??0?$allocator@VCTextTag@NGameText@@@std@@QAE@XZ	3		inline only; no unique callable retail address recovered
+??1?$allocator@VCTextTag@NGameText@@@std@@QAE@XZ	1		inline only; no unique callable retail address recovered
+??1?$_STLP_alloc_proxy@PAVCTextTag@NGameText@@V12@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAE@XZ	1		inline only; no unique callable retail address recovered
+?deallocate@?$allocator@VCTextTag@NGameText@@@std@@QAEXPAVCTextTag@NGameText@@I@Z	18		inline only; no unique callable retail address recovered
+??0?$allocator@VCTextTag@NGameText@@@std@@QAE@ABV01@@Z	5		inline only; no unique callable retail address recovered
+??1CTextTag@NGameText@@QAE@XZ	8		inline only; no unique callable retail address recovered
+??1?$_Vector_base@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAE@XZ	14		inline only; no unique callable retail address recovered
+??0?$_STLP_alloc_proxy@PAVCTextTag@NGameText@@V12@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAE@ABV?$allocator@VCTextTag@NGameText@@@1@PAVCTextTag@NGameText@@@Z	11		inline only; no unique callable retail address recovered
+??_GCTextTag@NGameText@@QAEPAXI@Z	33		inline only; no unique callable retail address recovered
+??0?$_Vector_base@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAE@ABV?$allocator@VCTextTag@NGameText@@@1@@Z	15		inline only; no unique callable retail address recovered
+??$_Destroy@VCTextTag@NGameText@@@std@@YIXPAVCTextTag@NGameText@@@Z	8		inline only; no unique callable retail address recovered
+??0?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAE@ABV?$allocator@VCTextTag@NGameText@@@1@@Z	15		inline only; no unique callable retail address recovered
+??$__destroy_aux@PAVCTextTag@NGameText@@@std@@YIXPAVCTextTag@NGameText@@0ABU__false_type@0@@Z	36		inline only; no unique callable retail address recovered
+??$__destroy@PAVCTextTag@NGameText@@V12@@std@@YIXPAVCTextTag@NGameText@@00@Z	36		inline only; no unique callable retail address recovered
+??$_Destroy@PAVCTextTag@NGameText@@@std@@YIXPAVCTextTag@NGameText@@0@Z	34		inline only; no unique callable retail address recovered
+??1?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAE@XZ	50		inline only; no unique callable retail address recovered
+??1?$CArray@VCTextTag@NGameText@@@@QAE@XZ	50		inline only; no unique callable retail address recovered
+??0?$CArray@VCTextTag@NGameText@@@@QAE@XZ	13		inline only; no unique callable retail address recovered
+??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	106	009c8250	full bytes and operands verified
+??_GCTextEntry@NGameText@@UAEPAXI@Z	30	009cb330	full bytes and operands verified
+??1CTextEntry@NGameText@@UAE@XZ	137	009cb350	full bytes and operands verified

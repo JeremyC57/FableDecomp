@@ -1,0 +1,10 @@
+address	symbol	bytes	result	role
+00434740	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	44	EQ	copy
+0078945e	??4?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@QAEAAV01@ABQBVCThing@@@Z	20	EQ	copy
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	EQ	copy
+007898cc	??1?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ	35	EQ	copy
+007896af	??$transform@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@2@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0V10@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@Z	55	EQ	copy
+007896e6	??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@Z	55	EQ	copy
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	EQ	copy
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	8	DIFFER	copy
+0078891d	?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z	473	DIFFER	primary

@@ -1,0 +1,8 @@
+address	leaf	catalog_name
+007f7ef0	??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z	std::__find_if<CThing**, std::unary_negate<CIsTriggerActivated> >
+007f7c10	??$__find_if@PAPAVCThing@@VCIsTriggerActivated@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUrandom_access_iterator_tag@0@@Z	std::__find_if<CThing**, CIsTriggerActivated>
+007f7e70	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z	std::unary_negate<CIsTriggerActivated>::operator()
+007f7b20	??RCIsTriggerActivated@@QBE_NPBVCThing@@@Z	CIsTriggerActivated::operator()
+007f7870	?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ	CTCActivationReceptorBase::FrameUpdate
+007f80a0	??$find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@@Z	std::find_if<CThing**, std::unary_negate<CIsTriggerActivated> >
+007f7ed0	??$find_if@PAPAVCThing@@VCIsTriggerActivated@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@@Z	std::find_if<CThing**, CIsTriggerActivated>

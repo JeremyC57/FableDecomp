@@ -1,0 +1,3 @@
+# CTCPhysicsBase::DrawGetPhysicsDebugInfo
+
+The FableWin and Ego_r procedures and GDisplayPhysicsDebug data witness are recorded in rows/006a64d0/PROBES.md. Both PDBs specify a public const virtual with a non-const CThingPhysicalDebugInfo reference. The original descriptor was a non-const virtual taking SPhysicsStateFlags*; it came from the earlier descriptive reconstruction. All five retail slot displacements are preserved by the shared header. The original full source and this one compile to identical 100-byte code sections, with the sole DIR32 relocation naming GDisplayPhysicsDebug. No recorded landed relocation names the prior function self. See BINDINGS.tsv, OPERANDS.tsv and comparison.txt.

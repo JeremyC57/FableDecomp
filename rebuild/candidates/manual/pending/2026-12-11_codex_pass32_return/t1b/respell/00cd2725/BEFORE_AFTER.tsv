@@ -1,0 +1,3 @@
+variant	bytes	mismatches	relocations	defined_vtables	leaf
+before	28	0	0	0	??$__destroy_aux@PAVCScriptRecord16@@@std@@YIXPAVCScriptRecord16@@0ABU__false_type@0@@Z
+after	28	0	0	0	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z

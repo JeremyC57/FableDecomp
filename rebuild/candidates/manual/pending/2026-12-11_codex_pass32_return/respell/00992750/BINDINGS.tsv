@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00992750	??$__uninitialized_copy@PAU?$pair@JVCSoundBankRecord@@@std@@PAU12@@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABU__false_type@0@@Z	self

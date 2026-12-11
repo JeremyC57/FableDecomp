@@ -1,0 +1,20 @@
+offset	target	kind	addend	symbol	evidence
+002	00000000	6	0	__except_list	existing retail binding
+009	01212a98	6	0	__ehhandler$?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z	VC7.1 exception handler for this owner; unchanged operand site
+011	00000000	6	0	__except_list	existing retail binding
+029	0139c900	6	0	?_afxPchNil@@3PADA	existing retail binding
+032	012b26fc	6	0	??_C@_0DG@GICFCEDM@d?3?2dev?2audio?2ver_fable_1?45_b?2lib@	complete pooled literal verified
+043	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+048	0122e028	6	0	??_C@_01ODHLEDKK@?$CI?$AA@	complete pooled literal verified
+04f	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+05b	00c0df00	20	0	??6CString@@QAIAAV0@J@Z	existing retail binding
+060	012b1ae4	6	0	??_C@_04OJEGKOEN@?$CJ?5?3?5?$AA@	complete pooled literal verified
+067	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+06c	012b3814	6	0	??_C@_08KJPBNJGC@Overflow?$AA@	complete pooled literal verified
+073	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+078	0129b208	6	0	??_C@_01EEMJAFIK@?6?$AA@	complete pooled literal verified
+07f	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+084	0143bb2c	6	0	?g_pfnAssertHook@@3P6IXPBD@ZA	existing retail binding
+09f	00c0ba40	20	0	??1CString@@QAE@XZ	existing retail binding
+0a8	00c16750	20	0	??0CDebugBreak@@QAE@XZ	existing retail binding
+0d4	00000000	6	0	__except_list	existing retail binding

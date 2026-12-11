@@ -1,0 +1,21 @@
+# OpenInventory
+
+FableWin calls CTCBase::GetParentThing at 02311067 before calling CThing::GetPlayer. The source restores that accessor and the original typed GetTC chain. VC7.1 now retains the trade object in ESI throughout this method. The selected object has 1,488 bytes and 72 relocation fields. The retail function has 1,482 bytes.
+
+The FableWin debug symbols put sellable, buyable and all_items in the same lexical scope. Applying SCOPES.diff moves the last two vector lifetimes into a nested block as a diagnostic. The resulting object reuses the retail stack slots and matches all instruction groups apart from the zero used with GetHighlightedItem and a duplicate entry test for the normal shop's buyable loop. BOUNDARIES.tsv records the differing instructions. Both versions retain the six-byte length difference.
+
+The linked debug success check at FableWin 02311234 invokes CDebugManager::DoErrorMessage at 02311335 with source line 1494 and the original expression. Both release and GAME_COMP_DEBUG paths compile with VC7.1. The original CThing::GetTC overload, CVectorMap::Find and STLport LowerBound retain the same retail receiver placement. A single object containing InitialiseBuyableItems, InitialiseSellableItems, ConstructNormalShopList, ConstructSpecialShopList, RefreshEntriesAmountsAndAvailabilities and ResetInventoryTradeItems produces the same OpenInventory body.
+
+### Inventory category accessors
+
+Retail 005BCAE3 tail-jumps to CCategory::GetHighlightedItem at 005BC988. The method reads HighlightedItemIndex at +24h. Its 20-byte neighbor 005BC99C reads SelectedItemIndex at +20h and is CCategory::GetSelectedItem. FableWin shows both index names in the original bounds-check strings. Both original debug accessors call CItem::GetItemType, and the Ego_r procedures have the same order and 20-byte spacing.
+
+Two physical callers independently require the selected accessor. IsItemSelected at 005BCA87 calls 005BC99C at 005BCAA3, and GetAllSelectedItems at 005BEAF5 calls it at 005BEB28. FableWin names their selected-item calls at 02368074 and 02368008. The earlier catalog assigned the second caller's operand to GetHighlightedItem. The corrected shared CCategory header, root name ledgers and NAMING_HANDOFF.tsv use the two original names. category.py recompiles the five separate native procedures in their original base-inventory translation unit and verifies all 236 bytes and five relocation fields. CATEGORY_LOCALS.txt gives the retained local names from FableWin module stream 272.
+
+operands.py pairs each original x86 instruction containing a direct call, absolute data address or pushed literal with the corresponding compiled instruction and checks width, opcode, COFF relocation type and original addend. OPERANDS.tsv covers all 72 fields and 42 distinct targets, including six byte strings and three uses of the 500.0f literal. This check accommodates the six-byte change in loop-entry code. The known surrounding instruction differences remain in PRIMARY.tsv and BOUNDARIES.tsv.
+
+Ego_d line 1490 covers all three vector constructions in one 39-byte line record at +0201. FableWin constructs sellable, buyable and all_items consecutively at 023111FB, 0231120A and 02311216. The selected source declares all three vectors on that one line. The nested lifetime test remains diagnostic.
+
+Compiling the original item-card accessors with OpenInventory changes the cleanup code. Either accessor alone yields 1,481 bytes and both produce 1,468. The retail cleanup in each special shop still fetches the pointer, tests it and conditionally releases the object. Instruction comparison shows the shorter builds lose parts of that sequence and still duplicate the ordinary shop’s entry test. The 1,488-byte source retains both cleanups.
+
+The two Get accessors for normal-shop card filtering return Object directly at FableWin 0234EEFF and 0234EF10. The special-shop IsNull checks compare Object with zero at 0214D5F8 and 0214D613. Both destructors call the pointer Release, which delegates to CIVCountedPointeeBase::Release at 018727C0 and then clears Object. Building those members in the complete CDefPointer declaration retains 1,488 bytes and 72 fields. The reconstructed base GetPDef assertion and the complete inventory category getter declarations also retain the six-byte difference.

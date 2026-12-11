@@ -1,0 +1,3 @@
+target	symbol	extent	operands	differences
+00856310	?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis@?A0xd4d33775@@YIXAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABVCThing@@@Z	600	4	0
+008591e0	?PerformPossibleDamageAction@CCombatActionBase@@IAEXM@Z	1146	43	0

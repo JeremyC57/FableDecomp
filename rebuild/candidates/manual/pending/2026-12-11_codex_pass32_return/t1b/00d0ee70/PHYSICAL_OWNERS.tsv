@@ -1,0 +1,13 @@
+link	owner	native_extent	selected_object	unequal_nonrelocated_bytes	operands_checked
+lld-owners_first	00450c72	15	00450c72.obj	0	0
+lld-owners_first	004502eb	11	004502eb.obj	0	0
+lld-owners_first	0046496f	52	0046496f.obj	0	1
+lld-callers_first	00450c72	15	boast.obj	14	0
+lld-callers_first	004502eb	11	sibling.obj	0	0
+lld-callers_first	0046496f	52	0046496f.obj	0	1
+ms-owners_first	00450c72	15	00450c72.obj	0	0
+ms-owners_first	004502eb	11	004502eb.obj	0	0
+ms-owners_first	0046496f	52	0046496f.obj	0	1
+ms-callers_first	00450c72	15	boast.obj	14	0
+ms-callers_first	004502eb	11	sibling.obj	0	0
+ms-callers_first	0046496f	52	0046496f.obj	0	1

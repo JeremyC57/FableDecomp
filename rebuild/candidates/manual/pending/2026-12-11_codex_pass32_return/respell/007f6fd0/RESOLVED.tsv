@@ -1,0 +1,3 @@
+address	site	target	symbol	emitted_symbol
+007f6fd0	+003b	007f6cb0	??$GetCompareValueForThing@VCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingAICreature@@@Z	??$GetCompareValueForThing@VCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingAICreature@@@Z
+007f6fd0	+0047	007f6cb0	??$GetCompareValueForThing@VCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingAICreature@@@Z	??$GetCompareValueForThing@VCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingAICreature@@@Z

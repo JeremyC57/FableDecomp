@@ -1,0 +1,10 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+004cd9d0	STLVectorbase_Vectorbase_004cd9d0.cpp	RETAIL_MATCH	56	1	UNCHANGED	/O2 /Oy /W3
+00a8f9e0	C3DPrimitive2_UploadToIndexBuffer_00a8f9e0.cpp	RETAIL_MATCH	773	7	UNCHANGED	/O2 /Oy /W3
+00a92900	C3DPrimitive2_LoadBinary_00a92900.cpp	RETAIL_MATCH	2274	40	UNCHANGED	/O2 /Oy /W3
+00a96100	STLvectorunsignedlong_vector_00a96100.cpp	RETAIL_MATCH	98	1	UNCHANGED	/O2 /Oy /W3
+00ac1ec0	CIndexBuffer_CIndexBuffer_00ac1ec0.cpp	RETAIL_MATCH	17	1	UNCHANGED	/O2 /Oy /W3
+00ac1f10	CIndexBuffer_GetSize_00ac1f10.cpp	RETAIL_MATCH	24	0	UNCHANGED	/O2 /Oy /W3
+00ac1f70	CIndexBuffer_Initialise_00ac1f70.cpp	RETAIL_MATCH	62	1	UNCHANGED	/O2 /Oy /W3
+00ac1fb0	CIndexBuffer_Lock_00ac1fb0.cpp	RETAIL_MATCH	95	2	UNCHANGED	/O2 /Oy /W3
+00ac1f00	CIndexBuffer_Unlock_00ac1f00.cpp	RETAIL_MATCH	10	0	UNCHANGED	/O2 /Oy /W3

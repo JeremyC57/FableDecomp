@@ -1,0 +1,6 @@
+retail	symbol	size	operand_count	mismatches	equal
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	30	2	0	True
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	30	2	22	False
+0x704430	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z	25	0	0	True
+0x4abe90	??0CScriptThing@@QAE@ABV0@@Z	33	1	0	True
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	87	4	0	True

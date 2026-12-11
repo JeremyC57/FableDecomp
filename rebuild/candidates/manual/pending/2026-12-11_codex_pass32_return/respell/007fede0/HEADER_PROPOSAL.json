@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CTCUserActionPointBase.h",
+    "old_text": "    void SetActionPointAsFree(long index);",
+    "new_text": "#ifdef FABLE_RETAIL_VISITED_CTCUSERACTIONPOINTBASE_PASS32\n    // Slot 28 is pure in the base and implemented by both action-point components.\n    virtual bool IsActionPointIndexBlocked(CThing&, C3DVector&, CRightHandedSet&, long) const = 0;\nprotected:\n    void UpdateBlockedActionPoints();\npublic:\n#endif\n    void SetActionPointAsFree(long index);"
+  }
+]

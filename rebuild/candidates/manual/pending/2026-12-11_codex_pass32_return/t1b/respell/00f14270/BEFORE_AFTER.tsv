@@ -1,0 +1,3 @@
+version	decorated_symbol	bytes	instructions	jump_table_bytes	local_operands	relocated_byte_differences
+before	?GetFanfareMusic@CQ_ArenaScript@@QAEJJ@Z	136	96	40	11	0
+after	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z	136	96	40	11	0

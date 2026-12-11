@@ -1,0 +1,16 @@
+address	registered_self	registered_reloc_owners
+00e01900	none	00e01760: ?MakeTraderComment@CQ_TraderEscortScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ETraderComment@12@@Z
+0122d70e	none	none
+01244db4	none	none
+012676d4	none	none
+012d790c	none	none
+012dd464	none	none
+012df38c	none	none
+012df414	none	none
+012df46c	none	none
+012df484	none	none
+012df4a0	none	none
+012df4b8	none	none
+012df4cc	none	none
+012df4e8	none	none
+0143e8ec	none	00e39140: ?NullString@CScriptThing@@2VCCharString@@A

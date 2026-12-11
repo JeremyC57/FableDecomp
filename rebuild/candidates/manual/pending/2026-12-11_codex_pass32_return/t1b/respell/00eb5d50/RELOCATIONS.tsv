@@ -1,0 +1,59 @@
+offset	target	symbol	identity
+0xe	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0x1b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x36	0099eae0	??1CCharString@@QAE@XZ	bound
+0x45	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x56	0099a380	??0CBaseObject@@IAE@XZ	bound
+0x5d	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x69	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	bound
+0x76	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x94	0099eae0	??1CCharString@@QAE@XZ	bound
+0xbc	0099f830	?GFIntToCharString@@YI?AVCCharString@@J@Z	bound
+0xd0	012f03ec	??_C@_0BN@NJJJJIMP@TEXT_QST_B07_HENCHMAN_THANKS?$AA@	literal identical
+0xd9	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0xe4	0099f570	??H@YI?AVCCharString@@ABV0@0@Z	bound
+0xed	0099eae0	??1CCharString@@QAE@XZ	bound
+0xf6	0099eae0	??1CCharString@@QAE@XZ	bound
+0xff	0099eae0	??1CCharString@@QAE@XZ	bound
+0x122	0122dedc	__real@00000000	literal identical
+0x138	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x15f	0099e4c0	??BCCharString@@QBEPBDXZ	bound
+0x193	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x1a9	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x1b6	0099eae0	??1CCharString@@QAE@XZ	bound
+0x1cb	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+0x1dc	0099eae0	??1CCharString@@QAE@XZ	bound
+0x1f1	0099eae0	??1CCharString@@QAE@XZ	bound
+0x206	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	bound
+0x212	0126008c	??_7CScriptGameResourceObjectBase@@6B@	bound
+0x217	0099a430	??1CBaseObject@@MAE@XZ	bound
+0x220	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0x229	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x246	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0x24f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x26f	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0x278	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x29c	00eb07d0	?HasHeroEnflamedEntity@CV_MurderTwistFinalScript@NScript@@QAE_NABVCScriptThing@@@Z	bound
+0x2bb	0099eae0	??1CCharString@@QAE@XZ	bound
+0x2cc	0099eae0	??1CCharString@@QAE@XZ	bound
+0x2da	0099eae0	??1CCharString@@QAE@XZ	bound
+0x2ed	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x2fe	0099a380	??0CBaseObject@@IAE@XZ	bound
+0x305	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x311	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	bound
+0x31e	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x33c	0099eae0	??1CCharString@@QAE@XZ	bound
+0x372	0122dedc	__real@00000000	literal identical
+0x388	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x3b4	012f03c4	??_C@_0CF@JGEPLMPO@TEXT_QST_B07_HENCHMAN_DOUBLE_CRO@	literal identical
+0x3bd	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x3c4	0099e4c0	??BCCharString@@QBEPBDXZ	bound
+0x3e2	0099eae0	??1CCharString@@QAE@XZ	bound
+0x3eb	0099eae0	??1CCharString@@QAE@XZ	bound
+0x40b	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x421	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x43c	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+0x45b	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+0x484	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	bound
+0x490	0126008c	??_7CScriptGameResourceObjectBase@@6B@	bound
+0x495	0099a430	??1CBaseObject@@MAE@XZ	bound

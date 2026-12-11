@@ -1,0 +1,6 @@
+symbol	bytes	address	grade
+??1?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAEXPAU?$_List_node@PAVCTCPerceiveThing@@@2@I@Z	18		NO_REGISTERED_ADDRESS
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCTCPerceiveThing@@@std@@U12@V?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@2@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+?clear@?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAEXXZ	47	0091b860	EQUAL
+??1?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ	62	0091b910	EQUAL

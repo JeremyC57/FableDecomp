@@ -1,0 +1,1 @@
+0001:00000000       ?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ 0000000000401000     00c23dd0.obj

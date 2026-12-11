@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CASoundBank.h",
+    "old_text": "    virtual void SetSourceLugPath(const CWideString&)=0;",
+    "new_text": "    virtual void SetSourceLugPath(const CWideString&)=0;\n#ifdef FABLE_RETAIL_SOUND_BANK_ATMOS_FLAG_PASS32\n    // These intervening abstract slots preserve the order in the TLC base vtable.\n    // Only slot 8 is used by RegisterAtmosSoundBank. The TLC PDBs omit this interface.\n    virtual class CUnprovenValue_00a0ba20 UnprovenSlot04_00a0ba20(long, long) = 0;\n    virtual bool vfunc_5(long, long) = 0;\n    virtual float GetSampleLength(long sample) = 0;\n    virtual void vfunc_7(long) = 0;\n    virtual void SetAtmos() = 0; // Descriptive: CSoundBankLH slot 8 sets its atmosphere flag.\n#endif"
+  }
+]

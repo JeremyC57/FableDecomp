@@ -1,0 +1,13 @@
+symbol	extent	address	result
+??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	44	00434740	Fully rebound
+??2@YAPAXIPAX@Z	5	00405c10	Fully rebound
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	Fully rebound
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	Fully rebound
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	Fully rebound
+?GetMapwhoArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z	66	00436500	Fully rebound
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	004365b0	Fully rebound
+??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	62	004ab490	Fully rebound
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	Fully rebound
+??0?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z	32	004ac030	Fully rebound
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	Fully rebound
+??$GetAllThingsInRoughArea@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	556	0079bf30	Fully rebound

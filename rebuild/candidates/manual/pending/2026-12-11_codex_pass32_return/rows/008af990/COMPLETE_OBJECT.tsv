@@ -1,0 +1,99 @@
+name	extent	known_targets
+?GetType@CClass@@QBEKXZ	5	
+??2@YAPAXIPAX@Z	5	00405c10
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0
+?_M_decr@_List_iterator_base@std@@QAEXXZ	8	0041c7b0
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18	
+?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	44	004292c0
+??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	22	0041c830
+?Get@CMainGameComponent@@SIPAV1@XZ	6	
+?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ	4	
+?GetOpinionReactionManager@CWorld@@QAEAAVCOpinionReactionManager@@XZ	4	
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ	4	
+?GFRandom@@YIKKPAK@Z	47	004cdae0
+?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z	44	00681500
+?IsDecapitate@CEventHitThing@NEntityEvents@@QBE_NXZ	4	
+?StatGetType@CEventHitThing@NEntityEvents@@SI?AW4EEventType@2@XZ	6	
+?StatGetType@CEventExpressionPerformedTo@NEntityEvents@@SI?AW4EEventType@2@XZ	6	
+??RCEventFilter_None@NEntityEvents@@QBE_NPBVCEventBase@1@@Z	5	
+?StatGetInterfaceType@CTCEntityEvents@@SI?AW4ETCInterfaceType@@XZ	6	
+??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z	11	
+?find@?$map@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Const_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@2@ABK@Z	22	
+??0?$allocator@U?$_List_node@PBVCMessageEvent@@@std@@@std@@QAE@XZ	3	
+??1?$allocator@U?$_List_node@PBVCMessageEvent@@@std@@@std@@QAE@XZ	1	
+?allocate@?$allocator@U?$_List_node@PBVCMessageEvent@@@std@@@std@@QAEPAU?$_List_node@PBVCMessageEvent@@@2@IPBX@Z	31	
+?deallocate@?$allocator@U?$_List_node@PBVCMessageEvent@@@std@@@std@@QAEXPAU?$_List_node@PBVCMessageEvent@@@2@I@Z	18	
+??0?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	
+??D?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QBEABVCMessageEvent@@XZ	6	
+??E?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAEAAU01@XZ	9	
+??0?$allocator@PBVCMessageEvent@@@std@@QAE@XZ	3	
+??1?$allocator@PBVCMessageEvent@@@std@@QAE@XZ	1	
+??D?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QBEABU?$pair@$$CB_KPAVCThingCreatureBase@@@1@XZ	6	
+??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ	62	006ef790
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	
+?Get@?$CDefPointer@$$CBVCCombatDialogueDef@@@@QBEPBVCCombatDialogueDef@@XZ	3	
+??0?$allocator@U?$_List_node@PBVCMessageEvent@@@std@@@std@@QAE@ABV01@@Z	5	
+??0?$_List_iterator@PBVCMessageEvent@@U?$_Const_traits@PBVCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	
+??0?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	
+??D?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Const_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QBEABU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@1@XZ	6	
+??0?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@1@@Z	11	
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	
+??9?$reverse_iterator@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@@std@@QBE_NABV01@@Z	22	
+??0?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@ABV0@@Z	25	
+??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ	53	
+??C?$CCountedPointer@VCEventBase@NEntityEvents@@@@QBEPAVCEventBase@NEntityEvents@@XZ	3	
+?Get@?$CCountedPointer@VCEventBase@NEntityEvents@@@@QBEPAVCEventBase@NEntityEvents@@XZ	3	
+??0?$reverse_iterator@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@@std@@QAE@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@1@@Z	11	
+??D?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QBEABV?$CCountedPointer@VCEventBase@NEntityEvents@@@@XZ	6	
+??F?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAEAAU01@XZ	10	
+??0?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCEntityEvents@@@@YIPBVCTCEntityEvents@@PBVCTCBase@@PBV0@@Z	3	
+??E?$_List_iterator@PBVCMessageEvent@@U?$_Const_traits@PBVCMessageEvent@@@std@@@std@@QAEAAU01@XZ	9	
+?clear@?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXXZ	39	00493911
+?_M_create_node@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@PBVCMessageEvent@@@2@ABQBVCMessageEvent@@@Z	26	00493a40
+?insert@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@U32@ABQBVCMessageEvent@@@Z	37	00493c7d
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PBVCMessageEvent@@@std@@U12@V?$allocator@U?$_List_node@PBVCMessageEvent@@@std@@@2@@std@@QAE@XZ	1	
+??C?$CDefPointer@$$CBVCCombatDialogueDef@@@@QBEPBVCCombatDialogueDef@@XZ	3	
+?begin@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ	13	
+?end@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ	11	
+?begin@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Const_traits@PBVCMessageEvent@@@std@@@2@XZ	13	
+?end@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@XZ	11	
+?end@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Const_traits@PBVCMessageEvent@@@std@@@2@XZ	11	
+??0?$_STLP_alloc_proxy@PAU?$_List_node@PBVCMessageEvent@@@std@@U12@V?$allocator@U?$_List_node@PBVCMessageEvent@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PBVCMessageEvent@@@std@@@1@PAU?$_List_node@PBVCMessageEvent@@@1@@Z	11	
+??C?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Const_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QBEPBU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@1@XZ	6	
+?begin@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@2@XZ	14	
+?end@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@2@XZ	11	
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	004365b0
+??D?$reverse_iterator@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@@std@@QBEABV?$CCountedPointer@VCEventBase@NEntityEvents@@@@XZ	9	
+??E?$reverse_iterator@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@@std@@QAEAAV01@XZ	10	
+?begin@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@2@XZ	13	
+?end@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@2@XZ	11	
+??$__distance@U?$_List_iterator@PBVCMessageEvent@@U?$_Const_traits@PBVCMessageEvent@@@std@@@std@@@std@@YAHABU?$_List_iterator@PBVCMessageEvent@@U?$_Const_traits@PBVCMessageEvent@@@std@@@0@0ABUinput_iterator_tag@0@@Z	26	
+??0?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@ABV?$allocator@PBVCMessageEvent@@@1@@Z	27	00493bc2
+??1?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@XZ	23	00493bdd
+?push_back@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXABQBVCMessageEvent@@@Z	26	00493d16
+?IsSpeechGroupAllowed@CombatDialogueManager@@QBE_NK@Z	51	008af1e0
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	34	
+?begin@?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@2@XZ	14	
+?end@?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@2@XZ	11	
+??0?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@ABV?$allocator@PBVCMessageEvent@@@1@@Z	32	
+??1?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@XZ	62	
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	
+??$distance@U?$_List_iterator@PBVCMessageEvent@@U?$_Const_traits@PBVCMessageEvent@@@std@@@std@@@std@@YAHABU?$_List_iterator@PBVCMessageEvent@@U?$_Const_traits@PBVCMessageEvent@@@std@@@0@0@Z	26	
+?rbegin@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QBE?AV?$reverse_iterator@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@@2@XZ	11	
+?rend@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QBE?AV?$reverse_iterator@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@@2@XZ	13	
+?GetTC@CThing@@QBEABVCTCBase@@W4ETCInterfaceType@@@Z	45	
+?size@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QBEIXZ	16	
+??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBE?BJABVCMessageEventFilter_IsOfType@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	81	00493eab
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0
+??$GetEvent@VCEventHitThing@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitThing@NEntityEvents@@ABVCEventFilter_None@2@@Z	126	008af020
+??$GetEvent@VCEventExpressionPerformedTo@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventExpressionPerformedTo@NEntityEvents@@ABVCEventFilter_None@2@@Z	126	008af0a0
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0
+??$PeekTC@$$CBVCTCEntityEvents@@@CThing@@QBE_NPAPBVCTCEntityEvents@@@Z	67	
+?GetBestSpeechForCreature@CombatDialogueManager@@QBEKABVCThingCreatureBase@@0ABVCCombatManager@@@Z	688	008af990

@@ -1,0 +1,4 @@
+checked_push_va	string_va	original_line	expression
+03907cd2	045eab80	529	idx < SCRIPT_DEF_VARIABLE(EscortTraderRewardObjectPerfect).size()
+03907ea7	045eab08	537	GetMasterData()->OrchardFarmTraderEscortCounter >= 0
+03910340	045ea51c	1113	exit.IsAlive()

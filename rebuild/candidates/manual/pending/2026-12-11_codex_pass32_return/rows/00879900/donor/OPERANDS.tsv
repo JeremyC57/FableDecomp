@@ -1,0 +1,86 @@
+compiled_offset	retail_field	native_target	coff_type	coff_addend	symbol	basis
+001e	0087991e	0084f1b0	20	0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	registered native target
+003d	0087993d	004365b0	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered native target
+0077	00879977	0040d2a0	20	0	?Get@CUserProfileManager@@SIAAV1@XZ	registered native target
+009c	0087999c	0040d2a0	20	0	?Get@CUserProfileManager@@SIAAV1@XZ	registered native target
+00c1	008799c1	013baf98	6	0	?InvertY@CProjectileWeapon@NCameraModes@@0_NA	FableWin/Ego_d static and donor line 441
+00cf	008799cf	0122dee0	6	0	__real@bf800000	float contents
+00da	008799da	0084f1b0	20	0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	registered native target
+00f7	008799f7	004365b0	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered native target
+011e	00879a1e	01266308	6	0	__real@40900000	float contents
+0152	00879a52	0040d2a0	20	0	?Get@CUserProfileManager@@SIAAV1@XZ	registered native target
+016a	00879a6a	0122dedc	6	0	__real@00000000	float contents
+0179	00879a79	0122dedc	6	0	__real@00000000	float contents
+0181	00879a81	0122ded8	6	0	__real@3f800000	float contents
+0190	00879a90	0122ded8	6	0	__real@3f800000	float contents
+0198	00879a98	012777f8	6	0	_HEIGHT_MIN	registered native target
+01d0	00879ad0	0122dedc	6	0	__real@00000000	float contents
+0203	00879b03	004365b0	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered native target
+0227	00879b27	00815420	20	0	?GetBoundingSphere@CTCHitLocations@@QBEXAAVC3DVector@@AAM_N@Z	registered native target
+022e	00879b2e	0084f1b0	20	0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	registered native target
+0235	00879b35	004c73d0	20	0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered native target
+029a	00879b9a	0084f1b0	20	0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	registered native target
+02a1	00879ba1	004c73d0	20	0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered native target
+02cf	00879bcf	0122dedc	6	0	__real@00000000	float contents
+02d7	00879bd7	0122dedc	6	0	__real@00000000	float contents
+02e5	00879be5	00a14440	20	0	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	registered native target
+0320	00879c20	0122dedc	6	0	__real@00000000	float contents
+0401	00879d01	00879680	20	0	?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z	registered native target
+0411	00879d11	00879680	20	0	?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z	registered native target
+0429	00879d29	00879070	20	0	?GetHeightParamForPostionWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@M@Z	registered native target
+043e	00879d3e	00879070	20	0	?GetHeightParamForPostionWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@M@Z	registered native target
+0480	00879d80	0122ded8	6	0	__real@3f800000	float contents
+0499	00879d99	0122dedc	6	0	__real@00000000	float contents
+04c9	00879dc9	008798c0	20	0	?GetPhiForTargetedThing@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@@Z	registered native target
+04da	00879dda	00879560	20	0	?GetHeightParamForTargetedThingWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@M@Z	registered native target
+04e6	00879de6	012777f4	6	0	__real@40400000	float contents
+04f0	00879df0	0123078c	6	0	__real@3e800000	float contents
+0502	00879e02	012777f4	6	0	__real@40400000	float contents
+050a	00879e0a	0123078c	6	0	__real@3e800000	float contents
+052a	00879e2a	012305a0	6	0	__real@3e4ccccd	float contents
+0553	00879e53	012305a0	6	0	__real@3e4ccccd	float contents
+0567	00879e67	012305a0	6	0	__real@3e4ccccd	float contents
+0577	00879e77	012305a0	6	0	__real@3e4ccccd	float contents
+0648	00879f48	00878be0	20	0	?GetPosFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	registered native target
+0656	00879f56	00878db0	20	0	?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	registered native target
+0681	00879f81	0049c450	20	0	?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z	FableWin 029CB713 and real pointer-vector push_back COMDAT
+0726	0087a026	0084d080	20	0	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	registered native target
+072d	0087a02d	00877840	20	0	?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z	registered native target
+0783	0087a083	00bfea14	20	0	_free	registered native target
+07e3	0087a0e3	012305a0	6	0	__real@3e4ccccd	float contents
+080c	0087a10c	012305a0	6	0	__real@3e4ccccd	float contents
+0824	0087a124	012305a0	6	0	__real@3e4ccccd	float contents
+083c	0087a13c	012305a0	6	0	__real@3e4ccccd	float contents
+0848	0087a148	0122dedc	6	0	__real@00000000	float contents
+0869	0087a169	0122ded8	6	0	__real@3f800000	float contents
+089a	0087a19a	0122dedc	6	0	__real@00000000	float contents
+08b5	0087a1b5	0122ded8	6	0	__real@3f800000	float contents
+08da	0087a1da	00878be0	20	0	?GetPosFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	registered native target
+08e8	0087a1e8	00878db0	20	0	?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	registered native target
+0912	0087a212	0129ba3c	6	0	?DELTA_NOTIONAL_ZERO@@3MB	registered native target
+0918	0087a218	0129ba3c	6	0	?DELTA_NOTIONAL_ZERO@@3MB	registered native target
+092a	0087a22a	00a14440	20	0	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	registered native target
+0931	0087a231	0084f1b0	20	0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	registered native target
+0950	0087a250	004365b0	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered native target
+0966	0087a266	00802390	20	0	?GetMaxTargetingDistance@CTCTargetingPlayer@@QBEMXZ	registered native target
+0a74	0087a374	00789ba0	20	0	?IsUsingProjectileTargetingAnalogueZoom@CTCHeroRangedAttacks@@QBE_NXZ	FableWin 029CBB96 and original procedure 024F9860
+0a7f	0087a37f	00789a50	20	0	?GetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QBEMXZ	registered native target
+0a89	0087a389	01277864	6	0	__real@3e638e39	float contents
+0a93	0087a393	0122dedc	6	0	__real@00000000	float contents
+0aa8	0087a3a8	01277864	6	0	__real@3e638e39	float contents
+0ab2	0087a3b2	01277864	6	0	__real@3e638e39	float contents
+0ac2	0087a3c2	012777f4	6	0	__real@40400000	float contents
+0aee	0087a3ee	0123078c	6	0	__real@3e800000	float contents
+0b23	0087a423	00a14440	20	0	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	registered native target
+0b71	0087a471	01246050	6	0	__real@c0000000	float contents
+0b9d	0087a49d	01238010	6	0	__real@3fd0000000000000	float contents
+0be5	0087a4e5	0084f1b0	20	0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	registered native target
+0bec	0087a4ec	004c73d0	20	0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered native target
+0c28	0087a528	0084f1b0	20	0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	registered native target
+0c38	0087a538	00bfea70	20	0	__ftol2	registered native target
+0c46	0087a546	00bfea70	20	0	__ftol2	registered native target
+0c75	0087a575	0084d050	20	0	?GetWorld@CBase@NCameraModes@@IBEABVCWorld@@XZ	registered native target
+0c92	0087a592	0087a7c0	20	0	??$GetAllThingsInRoughArea@$$CBVCThingCreatureBase@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	FableWin line 664 and Ego_d original-object template
+0cd1	0087a5d1	0084d080	20	0	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	registered native target
+0cd8	0087a5d8	00877840	20	0	?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z	registered native target
+0d49	0087a649	00bfea14	20	0	_free	registered native target

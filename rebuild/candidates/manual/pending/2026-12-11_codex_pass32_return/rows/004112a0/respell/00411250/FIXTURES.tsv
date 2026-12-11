@@ -1,0 +1,5 @@
+linker	mode	vftable	adapter	parser	result
+lld	linked	test.obj	adapter.obj	parser.obj	1944 parser cases
+lld	source	test.obj	test.obj	parser.obj	1944 parser cases
+ms	linked	test.obj	adapter.obj	parser.obj	1944 parser cases
+ms	source	test.obj	test.obj	parser.obj	1944 parser cases

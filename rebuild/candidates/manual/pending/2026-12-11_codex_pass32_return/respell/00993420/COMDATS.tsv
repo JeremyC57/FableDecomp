@@ -1,0 +1,8 @@
+symbol	bytes	address	grade
+??0?$CCountedPointer@VCASoundBank@@@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+??1?$CCountedPointer@VCASoundBank@@@@QAE@XZ	53		NO_REGISTERED_ADDRESS
+??0?$CCountedPointer@VCLipSyncDataBank@@@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+??1?$CCountedPointer@VCLipSyncDataBank@@@@QAE@XZ	53		NO_REGISTERED_ADDRESS
+??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ	8		NO_REGISTERED_ADDRESS
+??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	97	009922f0	EQUAL
+??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z	29		NO_REGISTERED_ADDRESS

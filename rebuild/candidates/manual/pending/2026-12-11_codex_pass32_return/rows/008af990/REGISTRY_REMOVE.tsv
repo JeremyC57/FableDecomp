@@ -1,0 +1,12 @@
+target	previous	canonical
+006ef790	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ
+008e52f0	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@QAEXMPAVC3DVector@@PAJJ@Z	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z
+00493eab	??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QAEJABVCMessageEventFilter_IsOfType@@AAUCMessagePtrList@@@Z	??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBE?BJABVCMessageEventFilter_IsOfType@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z
+00493d16	?ListPushFrontWrapper_00493d16@ListWrapper_00493d16@@QAEXK@Z	?push_back@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXABQBVCMessageEvent@@@Z
+00493c7d	?ListNode_Insert_AtPosition@@YGPAPAUInsertNode_00493c7d@@PAPAU1@PAU1@K@Z	?insert@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@U32@ABQBVCMessageEvent@@@Z
+00493a40	?Buynode@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	?_M_create_node@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@PBVCMessageEvent@@@2@ABQBVCMessageEvent@@@Z
+00493a40	?AllocateInsertNode_00493c7d@@YGPAUInsertNode_00493c7d@@K@Z	?_M_create_node@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@PBVCMessageEvent@@@2@ABQBVCMessageEvent@@@Z
+00493c7d	?InsertBefore@ListWrapper_00493d16@@QAEXPAKUListIterator_00493d16@@K@Z	?insert@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@U32@ABQBVCMessageEvent@@@Z
+00493d16	?push_back@CMessagePtrList@@QAEXABQAVCMessageEvent@@@Z	?push_back@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXABQBVCMessageEvent@@@Z
+006ef790	??ECAttackerIterator@@QAEAAU0@XZ	??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ
+012786a8	?g_fStepBasedMovementStepSize@@3MA	__real@3e19999a

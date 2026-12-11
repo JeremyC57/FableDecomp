@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+009f9ee0	?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	?CalcByteLength@CTexture@@AAEXXZ	self
+009e3830	?Initialise@CPixelFormatByteLengthView@@QAEXI@Z	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	call
+009e3820	?GetColourDepth@CPixelFormatByteLengthView@@QBEIXZ	?GetColourDepth@CPixelFormat@@QBEKXZ	call

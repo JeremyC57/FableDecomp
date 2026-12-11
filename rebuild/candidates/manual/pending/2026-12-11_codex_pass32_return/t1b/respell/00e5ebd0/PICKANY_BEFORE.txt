@@ -1,0 +1,7 @@
+EQ  00704430 25 ??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z 
+EQ  00403a00 11 ?GetLength@CCharString@@QBEJXZ 
+EQ  004abe90 33 ??0CScriptThing@@QAE@ABV0@@Z 
+EQ  004ab130 28 ?IsAlive@CScriptThing@@UBE_NXZ 
+EQ  008aae20 22 ??8CScriptThing@@QBE_NABV0@@Z 
+EQ  004aa900 42 ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ 
+EQ  00cd1fb1 15 ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z 

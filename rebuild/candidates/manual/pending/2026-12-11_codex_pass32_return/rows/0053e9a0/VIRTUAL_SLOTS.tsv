@@ -1,0 +1,7 @@
+table	slot	address	symbol
+012468ac	1	0053e9a0	?ProcessEvent@CScrollingViewport@NUISystem@@UAEXW4EEvent@2@@Z
+012468d4	122	0052eec0	?GetTargetRelativeRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+012468d4	123	0052ecc0	?GetTargetRelativeRenderZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+012468d4	143	0053eda0	?ScrollChildren@CScrollingViewport@NUISystem@@UAEX_N@Z
+0124c22c	16	0055c5d0	?GetPosition@CMouseCursor@NUISystem@@UBE?AVC2DVector@@XZ
+0124c22c	23	0055c600	?GetSize@CMouseCursor@NUISystem@@UBE?AVC2DVector@@XZ

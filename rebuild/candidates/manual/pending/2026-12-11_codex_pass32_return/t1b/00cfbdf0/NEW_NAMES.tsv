@@ -1,0 +1,8 @@
+address	symbol	sources
+0122d70e	??_C@_00CNPNBAHC@?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012c7bd4	??_C@_0BO@MAEIIMFF@TEXT_QST_B03_GHOST_NEAR_GRAVE?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012c7bf4	??_C@_0CD@FAPHFKEN@TEXT_QST_B03_GHOST_MALE_NEAR_GRA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012c7c18	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012c7c28	??_C@_09MFBBAEME@SpotTaken?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012c7c34	??_C@_08NAIFJCHH@GhostPos?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+00cdf130	?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ	Ego_r PUB32 355220 and FableWin PUB32 859496; 012C32F0 slot 1, retail 16-byte allocation, original vptr, CScriptThing copy, CPredicateBase result.

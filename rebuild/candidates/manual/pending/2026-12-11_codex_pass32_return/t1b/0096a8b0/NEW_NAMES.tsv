@@ -1,0 +1,4 @@
+address	symbol	sources
+0096a8b0	?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	Ego_r 0001:5826496 and FableWin 0002:21748544 S_PUB32; retail class vtable 0128D5EC +4 -> 0096A8B0; both original module procedure records.
+0129672c	??_C@_0CA@PDPIPFNC@OBJECT_HERO_ARENA_SPEAR_TRAP_01?$AA@	Ego_r S_PUB32 flags = none, addr = 0002:578628; complete NUL-terminated retail string at this VA is byte-identical to the compiler COFF literal, and FableWin original initializer uses its same string at the corresponding call.
+01296708	??_C@_0CB@OABHFDJN@OBJECT_HERO_ARENA_BLADES_TRAP_01@	Ego_r S_PUB32 flags = none, addr = 0002:578592; complete NUL-terminated retail string at this VA is byte-identical to the compiler COFF literal, and FableWin original initializer uses its same string at the corresponding call.

@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c20400	?TransferOut@CPersistTraits_long@@QAEXPAX@Z	?SetPitchVar@CSoundPlayParameterOverride@@QAEXM@Z	self
+00c1bb60	?Write@PersistWriter@@QAEXPAX@Z	?SetPitchVar@CSoundPlayParameters@@QAEXM@Z	relocation

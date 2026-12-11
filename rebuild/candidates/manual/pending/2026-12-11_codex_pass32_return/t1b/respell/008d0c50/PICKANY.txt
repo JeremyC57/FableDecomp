@@ -1,0 +1,2 @@
+EQ  00411570 40 ?Compare_00411570@@YIJPBD0@Z 
+EQ  004aa8b0 18 ?GetName@CScriptThing@@UBEABVCCharString@@XZ 

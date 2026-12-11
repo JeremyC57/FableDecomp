@@ -1,0 +1,3 @@
+symbol	bytes	address
+?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	116	004c12d0
+?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	385	00853830

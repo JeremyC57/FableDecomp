@@ -1,0 +1,5 @@
+target	old_symbol	new_symbol	role
+008d9530	?FrameUpdate@CModeBerserk@@QAEXXZ	?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ	self
+006a1440	?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	call
+005da7f0	?GetWeaponClass@WeaponMethods@@QBEJXZ	?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ	call
+0073ac50	?BaseFrameUpdate@CModeBerserk@@QAEXXZ	?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ	call

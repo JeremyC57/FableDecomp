@@ -1,0 +1,3 @@
+mode	symbol	object
+source	?SetTarget@CRampedParam@@QAEXMMM@Z	00c0b570_test.obj
+linked	?SetTarget@CRampedParam@@QAEXMMM@Z	00c0b570.obj

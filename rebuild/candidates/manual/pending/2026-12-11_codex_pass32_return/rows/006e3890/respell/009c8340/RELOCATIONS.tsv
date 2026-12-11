@@ -1,0 +1,17 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+0041b9c0	0041b9d5	?ListRemove@CResource@@AAEXXZ	?ListRemove@CResource@@AAEXXZ	20	0	009fbfb0	009fbfb0
+0041b9c0	0041b9e7	?ListInsert@CResource@@AAEXPAV1@0@Z	?ListInsert@CResource@@AAEXPAV1@0@Z	20	0	009fbf90	009fbf90
+009a4400	009a441f	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+009c9fc0	009c9fdf	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+009c8340	009c8363	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	20	0	009d58d0	009d58d0
+009c8340	009c8369	?TextLoadingPriority@@3JA	?TextLoadingPriority@@3JA	6	0	01396314	01396314
+009c8340	009c8376	?GetEntryDataSize@CBankFile@@QBEKK@Z	?GetEntryDataSize@CBankFile@@QBEKK@Z	20	0	009cc240	009cc240
+009c8340	009c8385	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	20	0	009d6100	009d6100
+009c8340	009c838c	??2@YAPAXI@Z	??2@YAPAXI@Z	20	0	00bfea1a	00bfea1a
+009c8340	009c83a0	??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	20	0	009c8250	009c8250
+009c8340	009c83c8	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	20	0	009fc380	009fc380
+009c8340	009c83d4	?MakeFreeSpace@CResourceList@@QAE_NK@Z	?MakeFreeSpace@CResourceList@@QAE_NK@Z	20	0	009fc4f0	009fc4f0
+009c8340	009c83f6	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+009c8340	009c8426	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+009c8340	009c8441	?ListRemove@CResource@@AAEXXZ	?ListRemove@CResource@@AAEXXZ	20	0	009fbfb0	009fbfb0
+009c8340	009c8453	?ListInsert@CResource@@AAEXPAV1@0@Z	?ListInsert@CResource@@AAEXPAV1@0@Z	20	0	009fbf90	009fbf90

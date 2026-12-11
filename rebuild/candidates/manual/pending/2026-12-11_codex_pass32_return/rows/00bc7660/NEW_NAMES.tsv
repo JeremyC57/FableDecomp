@@ -1,0 +1,4 @@
+target	symbol	evidence
+00bc7660	?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	Ego_r 00A7D140 / FableWin 02EBF350 and Ego_d module Engine_Primitive_Manager_Text. Native RTTI vtable 012A68B0 slot 10.
+00bc7a50	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z	FableWin 02EBF220; debug renderer 02EBF350+6E passes the reference cast to the internal text parent. Native 00BC7660+43 calls this owner.
+0041c0e0	??4CGraphicFrame@@QAEABV0@ABV0@@Z	FableWin ui_sprite.obj 01D2DD20, const CGraphicFrame& return; exact selected 106-byte copy and port at 0041C0E0.

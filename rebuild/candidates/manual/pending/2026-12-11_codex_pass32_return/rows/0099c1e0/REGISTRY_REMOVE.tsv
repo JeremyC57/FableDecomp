@@ -1,0 +1,10 @@
+address	registered_guess	proven_replacement	evidence
+0099af00	??BCWideString@@QBEPBGXZ	??BCWideString@@QBEPBGXZ	Ego_r 00B02200, FableWin 02F656E0 publishes ??BCWideString@@QBEPB_WXZ. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ	?GetAsCharArray@CWideString@@QBEPBGXZ	Ego_r 00B02220, FableWin 02F658A0 publishes ?GetAsCharArray@CWideString@@QBEPB_WXZ. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099b3c0	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	Ego_r 00B029B0, FableWin 02F66EA0 publishes ?AllocStringData@CWideString@@IAEPAVCWideStringData@@PB_WJ@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099b6b0	??0CWideString@@QAE@PBG@Z	??0CWideString@@QAE@PBG@Z	Ego_r 00B02C10, FableWin 02F65650 publishes ??0CWideString@@QAE@PB_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099b940	??YCWideString@@QAEABV0@PBG@Z	??YCWideString@@QAEABV0@PBG@Z	Ego_r 00B02E70, FableWin 02F65F20 publishes ??YCWideString@@QAEABV0@PB_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099b9a0	??YCWideString@@QAEABV0@G@Z	??YCWideString@@QAEABV0@G@Z	Ego_r 00B02F20, FableWin 02F65F90 publishes ??YCWideString@@QAEABV0@_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099bf30	??H@YI?AVCWideString@@ABV0@PBG@Z	??H@YI?AVCWideString@@ABV0@PBG@Z	Ego_r 00B03360, FableWin 02F67720 publishes ??H@YI?AVCWideString@@ABV0@PB_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099c120	??H@YI?AVCWideString@@ABV0@G@Z	??H@YI?AVCWideString@@ABV0@G@Z	Ego_r 00B03400, FableWin 02F67910 publishes ??H@YI?AVCWideString@@ABV0@_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099cc40	??0CWideStringData@@QAE@PBGJ@Z	??0CWideStringData@@QAE@PBGJ@Z	FableWin 02F696B0 publishes ??0CWideStringData@@QAE@PB_WJ@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.

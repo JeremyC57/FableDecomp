@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+004a96f0	??0CIntelligentPointer@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	operand
+008c7a70	?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z	operand

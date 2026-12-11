@@ -1,0 +1,2 @@
+address	name	evidence
+00cdd420	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	Original FableWin vtable slot 6 at 0003:6230644 directly resolves to original public 03b0a350.

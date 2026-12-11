@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+009937d0	?Insert@?$CVectorMap@JVCSoundBankRecord@@V?$CKeyPairCompareLess@JVCSoundBankRecord@@@@@@QAEXABJABVCSoundBankRecord@@@Z	?Insert@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXABJABVCRegisteredBank@CASoundManager@@@Z	self

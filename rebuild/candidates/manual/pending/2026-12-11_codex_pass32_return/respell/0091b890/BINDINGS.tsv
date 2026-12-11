@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+0091b890	??$for_each@V?$CListIterator@PAVCTCPerceiveThing@@@@V?$mem_fun_t@XVCTCPerceiveThing@@@std@@@std@@YI?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@V?$CListIterator@PAVCTCPerceiveThing@@@@0V10@@Z	??$for_each@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@V?$mem_fun_t@XVCTCPerceiveThing@@@2@@std@@YI?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@0@0V10@@Z	self

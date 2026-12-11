@@ -1,0 +1,2 @@
+owner	call	target	result
+008591e0	008594e7	00856310	Original caller rebuilt in the same combat_action_base.cpp TU; the +0308 relocation is the exact anonymous symbol defined in its own COFF. See caller/GRADES.tsv.

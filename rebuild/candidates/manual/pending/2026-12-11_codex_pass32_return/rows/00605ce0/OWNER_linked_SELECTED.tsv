@@ -1,0 +1,5 @@
+symbol	object
+??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	0050e540.obj
+?SetItemAsPickedUp@CTCHeroReceiveItems@@QAEXJ@Z	007cb850.obj
+?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00ba6ef0.obj
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990.obj

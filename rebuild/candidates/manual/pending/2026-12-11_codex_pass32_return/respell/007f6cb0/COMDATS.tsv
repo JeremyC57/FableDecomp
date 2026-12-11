@@ -1,0 +1,13 @@
+symbol	bytes	address	grade
+?GetTypeFlags@CThing@@QBEKXZ	4		NO_REGISTERED_ADDRESS
+_sqrtf	7		NO_REGISTERED_ADDRESS
+?sqrt@@YAMM@Z	7		NO_REGISTERED_ADDRESS
+?GFRoot@@YIMM@Z	9		NO_REGISTERED_ADDRESS
+?GFFastSqrt@@YIMM@Z	9		NO_REGISTERED_ADDRESS
+?GetMagnitude2D@C3DVector@@QBEMXZ	22		NO_REGISTERED_ADDRESS
+??0C3DVector@@QAE@MMM@Z	25		NO_REGISTERED_ADDRESS
+??GC3DVector@@QBE?BV0@ABV0@@Z	35		NO_REGISTERED_ADDRESS
+?GetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@ABEPAVCThingCreatureBase@@XZ	5		NO_REGISTERED_ADDRESS
+??$GFDebugPDynamicCast@PAVCThingAICreature@@PAVCThingCreatureBase@@@@YIPAVCThingCreatureBase@@PAVCThingAICreature@@PAV0@@Z	3		NO_REGISTERED_ADDRESS
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	5		NO_REGISTERED_ADDRESS
+?GetPLastAttackedByCreature@CThingCreatureBase@@QBEPAV1@XZ	11		NO_REGISTERED_ADDRESS

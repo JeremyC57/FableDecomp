@@ -1,0 +1,5 @@
+target	old	new
+00a42ce0	??1CLipSyncDataBank@@UAE@XZ	??1CLipSyncDataBank@@UAE@XZ
+00a438e0	?__copy@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a43a00	?_Destroy@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@@@Z	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+009d6490	??1CBankFile@N_009d6490@@UAE@XZ	??1CBankFileAsync@@UAE@XZ

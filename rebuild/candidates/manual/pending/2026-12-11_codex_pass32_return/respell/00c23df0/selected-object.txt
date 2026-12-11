@@ -1,0 +1,1 @@
+0001:00000000       ?GetReadIndex@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QBEJXZ 0000000000401000     00c23df0.obj

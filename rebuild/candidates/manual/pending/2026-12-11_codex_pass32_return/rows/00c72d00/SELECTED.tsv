@@ -1,0 +1,6 @@
+symbol	production_object
+?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z	00c72d00.obj
+?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z	00c72a40.obj
+?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	platform:00c4d740.obj
+?CheckError@CSalOpenAL@@QAEHXZ	00c72a40.obj
+?SourceI@CSalOpenAL@@QAEXIHH@Z	00c72d00.obj

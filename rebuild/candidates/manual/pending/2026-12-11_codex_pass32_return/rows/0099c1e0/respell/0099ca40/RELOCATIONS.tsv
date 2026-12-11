@@ -1,0 +1,2 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+0099ca40	0099ca62	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z	20	0	0099c670	0099c670

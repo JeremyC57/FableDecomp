@@ -1,0 +1,2 @@
+address	registered_guess	proven_replacement	evidence
+00805920	??RCTargetPointFilter_FurtherFromPosThan@@QBE_NABUCTargetPoint@@@Z	??RCTargetPointFilter_FurtherFromPosThan@?A0x679bfd01@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	Editor module 262 declares the predicate in the targeting translation unit and takes const NPlayerTargeting::CTargetPoint&. The retail calls are at 00807138 and 00807D99. The TU hash follows the existing 00804020 binder.

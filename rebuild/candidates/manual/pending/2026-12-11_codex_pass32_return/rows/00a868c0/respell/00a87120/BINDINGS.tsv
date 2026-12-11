@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00a87120	?CPhysicsFacesSegmentLeaf_scalar_deleting_destructor@@YIPAXPAUCPhysicsFacesSegmentLeaf@@HI@Z	??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z	self
+00a87140	?CPhysicsFacesSegmentLeaf_dtor@@YIXPAUCPhysicsFacesSegmentLeaf@@@Z	??1CPhysicsFacesSegmentLeaf@@MAE@XZ	call

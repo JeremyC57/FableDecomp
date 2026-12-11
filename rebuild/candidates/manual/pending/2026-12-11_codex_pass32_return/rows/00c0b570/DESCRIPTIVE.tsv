@@ -1,0 +1,3 @@
+address	symbol	basis	note
+00c0b570	?SetTarget@CRampedParam@@QAEXMMM@Z	native ramp, caller and full recompilation	Six retail calls pass three floats and the full 34h CRampedParam layout. Its two-argument wrapper 00C0B880 and the shared CFader.h signature agree. The independently rebased 435-byte owner computes a smooth scalar or angle ramp. The libpk name is descriptive.
+00c0b510	?SetImmediate@CRampedParam@@QAEXM@Z	native ramp, caller and full recompilation	Native snap branch and independent 91-byte owner restore both current and target, wrap an angle once, and clear the entire rate/duration/Taylor-coefficient state. C3A970 now calls this shared owner.

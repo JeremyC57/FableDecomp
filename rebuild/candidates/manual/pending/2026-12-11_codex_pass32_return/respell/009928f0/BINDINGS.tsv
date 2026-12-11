@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+009928f0	??$__unguarded_linear_insert@PAU?$pair@JVCSoundBankRecord@@@std@@U12@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@U10@UCSoundBankEntryLess@@@Z	??$__unguarded_linear_insert@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@U10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	self
+00992630	??4CSoundBankRecord@@QAEAAV0@ABV0@@Z	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z	binding
+00992510	??1CSoundBankRecord@@QAE@XZ	??1CRegisteredBank@CASoundManager@@QAE@XZ	binding

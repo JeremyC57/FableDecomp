@@ -1,0 +1,36 @@
+native_instruction	slot	receiver	native_slot_target	declaration
+0xd0ee9f	72	CGameScriptInterfaceBase	008a7d60	virtual CScriptThing GetThingWithScriptName(const CCharString&) const = 0;                          
+0xd0eea9	64	CScriptThing	004ab000	?IsOpenDoor@CScriptThing@@UBE_NXZ
+0xd0eed2	field +4	CCPPointerInfo		DeleteFunc(Data) after RefCount reaches zero
+0xd0ef05	7	CGameScriptInterfaceBase	006e7410	virtual void NewScriptFrame() const = 0;                                                            
+0xd0ef5b	11	CGameScriptInterfaceBase	0088e2a0	virtual bool IsLevelLoaded(const CCharString&) const = 0;                                           
+0xd0efa0	11	CGameScriptInterfaceBase	0088e2a0	virtual bool IsLevelLoaded(const CCharString&) const = 0;                                           
+0xd0efbd	7	CGameScriptInterfaceBase	006e7410	virtual void NewScriptFrame() const = 0;                                                            
+0xd0efe9	11	CGameScriptInterfaceBase	0088e2a0	virtual bool IsLevelLoaded(const CCharString&) const = 0;                                           
+0xd0f023	70	CGameScriptInterfaceBase	00891ca0	virtual CScriptThing& GetHero() = 0;                                                                
+0xd0f032	55	CScriptThing	004aaee0	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z
+0xd0f085	70	CGameScriptInterfaceBase	00891ca0	virtual CScriptThing& GetHero() = 0;                                                                
+0xd0f08f	231	CGameScriptInterfaceBase	008a80f0	virtual bool GetFollowingEntityList(const CScriptThing&, std::vector<CScriptThing,std::allocator<CScriptThing> >&) const = 0;
+0xd0f0de	55	CScriptThing	004aaee0	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z
+0xd0f158	232	CGameScriptInterfaceBase	008a8260	virtual bool GetHeroSummonedCreaturesList(std::vector<CScriptThing,std::allocator<CScriptThing> >&) const = 0;
+0xd0f1a0	55	CScriptThing	004aaee0	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z
+0xd0f24a	7	CGameScriptInterfaceBase	006e7410	virtual void NewScriptFrame() const = 0;                                                            
+0xd0f295	0	CScriptThing	004ab170	??_GCScriptThing@@UAEPAXI@Z
+0xd0f2d5	0	CScriptThing	004ab170	??_GCScriptThing@@UAEPAXI@Z
+0xd0f33f	370	CGameScriptInterfaceBase	0089b110	virtual void StartMovieSequence(const CCharString&, CScriptGameResourceObjectMovieBase&) = 0;       
+0xd0f357	379	CGameScriptInterfaceBase	00890ab0	virtual void PauseAllNonScriptedEntities(bool) = 0;                                                 
+0xd0f388	70	CGameScriptInterfaceBase	00891ca0	virtual CScriptThing& GetHero() = 0;                                                                
+0xd0f392	8	CGameScriptInterfaceBase	0089b5b0	virtual bool StartScriptingEntity(const CScriptThing&, CScriptGameResourceObjectScriptedThingBase&, EScriptAIPriority) = 0;
+0xd0f3b6	373	CGameScriptInterfaceBase	00890820	virtual bool FadeScreenOut(float, float, CRGBColour) = 0;                                           
+0xd0f3c6	376	CGameScriptInterfaceBase	0088e4f0	virtual void Pause(float) const = 0;                                                                
+0xd0f422	72	CGameScriptInterfaceBase	008a7d60	virtual CScriptThing GetThingWithScriptName(const CCharString&) const = 0;                          
+0xd0f42c	108	CGameScriptInterfaceBase	008910d0	virtual void RemoveThing(const CScriptThing&, bool, bool) const = 0;                                
+0xd0f45b	379	CGameScriptInterfaceBase	00890ab0	virtual void PauseAllNonScriptedEntities(bool) = 0;                                                 
+0xd0f4aa	75	CGameScriptInterfaceBase	008a8570	virtual long GetAllThingsWithScriptName(const CCharString&, std::vector<CScriptThing,std::allocator<CScriptThing> >&) const = 0;
+0xd0f4f6	70	CGameScriptInterfaceBase	00891ca0	virtual CScriptThing& GetHero() = 0;                                                                
+0xd0f505	451	CGameScriptInterfaceBase	008a0260	virtual void GiveThingBestEnemyTarget(const CScriptThing&, const CScriptThing&) const = 0;          
+0xd0f57d	72	CGameScriptInterfaceBase	008a7d60	virtual CScriptThing GetThingWithScriptName(const CCharString&) const = 0;                          
+0xd0f592	6	CScriptThing	004aa980	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+0xd0f5a3	91	CGameScriptInterfaceBase	008a9100	virtual CScriptThing CreateCreature(const CCharString&, const C3DVector&, const CCharString&, bool) const = 0;
+0xd0f5d2	70	CGameScriptInterfaceBase	00891ca0	virtual CScriptThing& GetHero() = 0;                                                                
+0xd0f5e1	451	CGameScriptInterfaceBase	008a0260	virtual void GiveThingBestEnemyTarget(const CScriptThing&, const CScriptThing&) const = 0;          

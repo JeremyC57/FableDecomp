@@ -1,0 +1,5 @@
+address	site	target	symbol	emitted_symbol
+0091b860	+0016	00bfea14	_free	_free
+0091b8f0	+000c	00bfea0e	_malloc	_malloc
+0091b910	+0016	00bfea14	_free	_free
+0091b910	+0034	00bfea14	_free	_free

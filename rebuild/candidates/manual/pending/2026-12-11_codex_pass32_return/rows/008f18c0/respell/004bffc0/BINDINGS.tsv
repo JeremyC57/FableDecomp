@@ -1,0 +1,3 @@
+address	symbol	role
+004bffc0	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	SELF replaces _Forward
+004bfe20	?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	REL32 replaces _ForwardTarget_004bfe20

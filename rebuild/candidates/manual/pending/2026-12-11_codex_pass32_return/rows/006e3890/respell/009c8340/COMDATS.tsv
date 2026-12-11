@@ -1,0 +1,14 @@
+symbol	bytes	retail_owner	result
+?Release@CIVCountedPointeeBase@@QBEJXZ	17	00403610	full bytes and operands verified
+?GetCurrentFrame@CResourceList@@QBEKXZ	4		inline only; no unique callable retail address recovered
+?TouchResource@CResource@@QAEXXZ	54	0041b9c0	full bytes and operands verified
+?GetResourceList@CResourceBank@@QAEAAVCResourceList@@XZ	4		inline only; no unique callable retail address recovered
+??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ	53	009a4400	full bytes and operands verified
+??C?$CIVCountedPointer@VCTextEntry@NGameText@@@@QBEPAVCTextEntry@NGameText@@XZ	3		inline only; no unique callable retail address recovered
+??D?$CIVCountedPointer@VCTextEntry@NGameText@@@@QBEAAVCTextEntry@NGameText@@XZ	3		inline only; no unique callable retail address recovered
+?IsNull@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QBE_NXZ	10		inline only; no unique callable retail address recovered
+??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ	53	009c9fc0	full bytes and operands verified
+??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ	3		inline only; no unique callable retail address recovered
+?Release@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXXZ	27		inline only; no unique callable retail address recovered
+?Reset@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXPAVCTextEntry@NGameText@@@Z	45		inline only; no unique callable retail address recovered
+?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z	296	009c8340	full bytes and operands verified

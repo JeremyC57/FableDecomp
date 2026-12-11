@@ -1,0 +1,13 @@
+slot	address	target	incumbent_or_registered_spelling
+0	012b3674	00c21d50	?GetAddr@T@@QAEPAUSub@@XZ
+1	012b3678	00c20fd0	
+2	012b367c	00c20ff0	
+3	012b3680	00c21000	
+4	012b3684	00c21010	
+5	012b3688	00c212f0	
+6	012b368c	00c21310	
+7	012b3690	00c21360	?ApplyPan@CSoundEvent@@QAEXPAUCSoundEventManager@@M@Z
+8	012b3694	00c21330	?GetRecordFlag@CSoundEvent@@QBE_NJ@Z
+9	012b3698	00c21380	?GetGain@CSoundEvent@@QAEMPAUCSoundEventManager@@PAJ@Z
+10	012b369c	00c213b0	?ForwardIgnoringArgs_00c213b0@CClass_00c213b0@@QAEXJ@Z
+11	012b36a0	00c20fe0	

@@ -1,0 +1,10 @@
+field	symbol	target
+00b0c936	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50
+00b0c958	_free	00bfea14
+00b0c964	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50
+00b0c971	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50
+00b0c97c	?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z	00aee240
+00b0c989	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50
+00b0c990	?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	00aeeba0
+00b0c999	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50
+00b0c9a0	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	00aee560

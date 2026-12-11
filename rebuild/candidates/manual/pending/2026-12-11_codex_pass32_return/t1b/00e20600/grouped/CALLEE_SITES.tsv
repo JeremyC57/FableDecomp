@@ -1,0 +1,15 @@
+retail_call	checked_call	decorated
+00e208d9	0390811b	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
+00e20911	039081fb	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e20c97	03908ad5	?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@NScript@@QAE_NXZ
+00e20cbd	03908b35	?GetRandomSpeech@CTraderToEscort@CQR_EscortTraderScript@NScript@@AAE?AVCCharString@@XZ
+00e20ff6	0390927c	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e21668	0390a2ae	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e221bb	0390bcc9	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
+00e2240a	0390c19f	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e2252f	0390c3c9	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e225ac	0390c516	?ExpressionEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
+00e2276c	0390c974	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e22780	0390c9a5	?InFinalRegion@CQR_EscortTraderScript@NScript@@QAE_NXZ
+00e22f2f	03910bda	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
+00e2336c	0390dd29	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z

@@ -1,0 +1,6 @@
+symbol	size	retail_owner	verification
+??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z	19		no address in the supplied binding, self or spelling tables
+?GetNoLevels@CTexture@@QBEJXZ	9	009f9df0	exact after full relocation
+?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ	44	009f9d80	exact after full relocation
+?GetLevelByteLength@CTexture@@QBEJJ@Z	82	009f9e80	exact after full relocation
+?CalcByteLength@CTexture@@AAEXXZ	143	009f9ee0	exact after full relocation

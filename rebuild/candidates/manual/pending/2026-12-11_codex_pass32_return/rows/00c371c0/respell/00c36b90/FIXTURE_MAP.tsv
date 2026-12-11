@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z	00c36b90_test.obj
+linked	?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z	00c36b90.obj

@@ -1,0 +1,16 @@
+0x13	?GetBoundingBoxXEdge@CPhysicsMeshObject@@QBE?AVC3DVector@@XZ
+0x21	?GetBoundingBoxYEdge@CPhysicsMeshObject@@QBE?AVC3DVector@@XZ
+0xb7	?GFastOneOverSqrtTable@@3PAKA
+0xe4	__real@40400000
+0xfd	__real@3f000000
+0x157	?GFastOneOverSqrtTable@@3PAKA
+0x186	__real@40400000
+0x19a	__real@3f000000
+0x1b0	__real@00000000
+0x209	__real@3f000000
+0x210	__ftol2
+0x23f	__real@40400000
+0x251	?GetPointIntersectionFromTo@CPhysicsMeshObject@@QBE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z
+0x28f	__real@3e800000
+0x299	__real@401921fb60000000
+0x30c	?GetPointIntersectionFromTo@CPhysicsMeshObject@@QBE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z

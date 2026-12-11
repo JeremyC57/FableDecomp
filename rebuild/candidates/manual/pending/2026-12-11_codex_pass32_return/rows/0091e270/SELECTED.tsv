@@ -1,0 +1,17 @@
+mode	symbol	owner
+standalone	?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ	test.obj
+standalone	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	0091e480.obj
+standalone	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0.obj
+standalone	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+standalone	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	007446a0.obj
+standalone	?GetGiveUpChaseRadius@CTCPerceiveThing@@QBEMXZ	00744460.obj
+standalone	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+standalone	?GFInitMaths@@YIXXZ	00a0db60.obj
+linked	?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ	0091e270.obj
+linked	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	0091e480.obj
+linked	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0.obj
+linked	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+linked	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	007446a0.obj
+linked	?GetGiveUpChaseRadius@CTCPerceiveThing@@QBEMXZ	00744460.obj
+linked	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+linked	?GFInitMaths@@YIXXZ	00a0db60.obj

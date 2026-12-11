@@ -1,0 +1,10 @@
+retail	symbol	size	operand_count	mismatches	equal
+0xe95380	?Return@TRetVoid@@QAEXXZ	1	0	0	True
+0xcddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	31	2	0	True
+0x4aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	42	2	0	True
+0xef7ab0	??1CIsThingConscious@NScript@@UAE@XZ	25	3	12	False
+0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	40	0	0	True
+0x4ab130	?IsAlive@CScriptThing@@UBE_NXZ	28	0	0	True
+0xcddb10	??_GCIsThingConscious@NScript@@UAEPAXI@Z	45	4	0	True
+0x4115a0	??8?$CBasicString@D@@QBE_NPBD@Z	88	0	0	True
+0xeec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	629	24	0	True

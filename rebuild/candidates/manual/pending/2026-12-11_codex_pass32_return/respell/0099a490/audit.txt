@@ -1,0 +1,20 @@
+0099a490  ??_GCInitBaseClass@@UAEPAXI@Z
+Object SHA-256 9413d4f8b72e638dfa8af3fb28bca8357b1df4be644864a979de52660c128c86
+  0099a2e2 DIR32 01231710 ??_7CBaseClass@@6B@
+0099a2e0 7/7 resolved bytes ??1CBaseClass@@UAE@XZ
+  0099a49c DIR32 0129a7cc ??_7CInitBaseClass@@6B@
+  0099a4a4 DIR32 013bca14 ?GNoInitClassesInitialised@@3KA
+  0099a4b2 DIR32 01231710 ??_7CBaseClass@@6B@
+  0099a4ba REL32 00bfe9bc ??3@YAXPAX@Z
+0099a490 55/55 resolved bytes ??_GCInitBaseClass@@UAEPAXI@Z
+  004371f4 REL32 0099a2e0 ??1CBaseClass@@UAE@XZ
+  00437201 REL32 00bfe9bc ??3@YAXPAX@Z
+004371f0 30/30 resolved bytes ??_GCBaseClass@@UAEPAXI@Z
+  weak ??_ECInitBaseClass@@UAEPAXI@Z defaults to ??_GCInitBaseClass@@UAEPAXI@Z (SEARCH_LIBRARY)
+  0129a7cc DIR32 0099a490 ??_GCInitBaseClass@@UAEPAXI@Z
+  0129a7d0 DIR32 0099a340 ?Validate@CInitBaseClass@@UBEXXZ
+0129a7cc 8/8 resolved bytes ??_7CInitBaseClass@@6B@
+  weak ??_ECBaseClass@@UAEPAXI@Z defaults to ??_GCBaseClass@@UAEPAXI@Z (SEARCH_LIBRARY)
+  01231710 DIR32 004371f0 ??_GCBaseClass@@UAEPAXI@Z
+01231710 4/4 resolved bytes ??_7CBaseClass@@6B@
+2 mapped pick-any comparisons passed.

@@ -1,0 +1,5 @@
+symbol	retail	emitted	length	relocations	differences	native_and_emitted
+?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xdf6010	6493	6493	277	1	[('0xdf6f0c', '0x7', '0x38')]
+?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0x4aa900	42	42	2	0	[]
+??8?$CBasicString@D@@QBE_NPBD@Z	0x4115a0	88	88	0	0	[]
+??1CSpawnedFuncBase@@UAE@XZ	0xcdd4c0	35	35	4	0	[]

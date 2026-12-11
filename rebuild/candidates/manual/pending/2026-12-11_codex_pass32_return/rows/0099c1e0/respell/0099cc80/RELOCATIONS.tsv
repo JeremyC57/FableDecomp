@@ -1,0 +1,10 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+0099c550	0099c551	??_C@_0N@GOPDCEEB@basic_string?$AA@	??_C@_0N@GOPDCEEB@basic_string?$AA@	6	0	0124c5b0	0124c5b0
+0099c550	0099c556	_puts	_puts	20	0	00bfeaf2	00bfeaf2
+0099c550	0099c55e	_abort	_abort	20	0	00bfeaec	00bfeaec
+0099cb00	0099cb4c	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	20	0	0099c990	0099c990
+0099cb00	0099cb63	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	20	0	005123a0	005123a0
+0099cb00	0099cb8c	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	20	0	0099c550	0099c550
+0099cc80	0099cccf	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	20	0	0099c990	0099c990
+0099cc80	0099cce1	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	20	0	005123a0	005123a0
+0099cc80	0099cd08	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	20	0	0099c550	0099c550

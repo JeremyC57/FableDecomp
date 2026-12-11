@@ -1,0 +1,3 @@
+address	bytes	meaning
+007a7bc6	c3	ret, end of CreateStartUpEffect
+007a7bc7	cc cc cc cc cc cc cc cc cc	alignment before OnKill at 007a7bd0

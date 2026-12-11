@@ -1,0 +1,5 @@
+caller	operand	target	old	corrected
+00878b60	+000f	01238e00	_ONE_OVER_360	__real@3b360b61
+00878ce0	+001d	01238e00	_s_oneOver360	__real@3b360b61
+00b314e0	+00a8	01238e00	?g_TurnsPerDegree@@3MB	__real@3b360b61
+00b314e0	+00d7	01238e00	?g_TurnsPerDegree@@3MB	__real@3b360b61

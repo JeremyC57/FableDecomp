@@ -1,0 +1,2 @@
+EQ  00704430 25 ??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z 
+EQ  004abe90 33 ??0CScriptThing@@QAE@ABV0@@Z 

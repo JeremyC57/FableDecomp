@@ -1,0 +1,6 @@
+kind	field	before_symbol	after_symbol
+self	0099b560	?MakeOwnCopyOfData@CWideString@@IAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ
+operand	0099b578	??2@YAPAXI@Z	??2@YAPAXI@Z
+operand	0099b5b5	?_M_range_initialize@CBasicStringW@@QAEXPBG0ABUforward_iterator_tag@@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z
+operand	0099b5c3	?UnassignString@CWideString@@IAEXXZ	?UnassignString@CWideString@@IAEXXZ
+operand	0099b5d4	?UnassignString@CWideString@@IAEXXZ	?UnassignString@CWideString@@IAEXXZ

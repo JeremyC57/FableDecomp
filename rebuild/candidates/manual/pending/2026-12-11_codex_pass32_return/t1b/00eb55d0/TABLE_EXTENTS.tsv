@@ -1,0 +1,3 @@
+table	slots	next_table	evidence
+012c2ff4	3	012c3000	CPersonalScriptMainScript table begins at 012C3000 (native 00CDDBC0 store).
+012c32f0	3	012c32fc	CKG_Gate table follows. Slots 0/1 are 00CDF240 scalar destructor and 00CDF260 CKG_Gate::Main.

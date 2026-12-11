@@ -1,0 +1,7 @@
+name	extent	known_targets
+?AddReference@CGraphicFrameData@@QAEXXZ	3	
+??1?$CCountedPointer@VCTexture@@@@QAE@XZ	53	0041bc90
+??1CGraphicFrameData@@QAE@XZ	60	0041bdb0
+??_GCGraphicFrameData@@QAEPAXI@Z	85	0041bdf0
+?Release@CGraphicFrameData@@QAEXXZ	78	0041c090
+??4CGraphicFrame@@QAEABV0@ABV0@@Z	106	0041c0e0

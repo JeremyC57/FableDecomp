@@ -1,0 +1,3 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+01224900	01224901	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	6	0	0143b8e0	0143b8e0
+01224900	01224906	??0CEngineInterpolationInfo@@QAE@XZ	??0CEngineInterpolationInfo@@QAE@XZ	20	0	0042fa30	0042fa30

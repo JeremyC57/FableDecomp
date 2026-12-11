@@ -1,0 +1,8 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00a85f90	00a85f9a	??_7CIPhysicsFacesSegmentBase@@6B@	??_7CIPhysicsFacesSegmentBase@@6B@	6	0	0129de70	0129de70
+00a85f90	00a85fa2	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+00a87140	00a87145	??_7CPhysicsFacesSegmentLeaf@@6B@	??_7CPhysicsFacesSegmentLeaf@@6B@	6	0	0129dea4	0129dea4
+00a87140	00a87152	_free	_free	20	0	00bfea14	00bfea14
+00a87140	00a8715b	??_7CIPhysicsFacesSegmentBase@@6B@	??_7CIPhysicsFacesSegmentBase@@6B@	6	0	0129de70	0129de70
+00a87120	00a87124	??1CPhysicsFacesSegmentLeaf@@MAE@XZ	??1CPhysicsFacesSegmentLeaf@@MAE@XZ	20	0	00a87140	00a87140
+00a87120	00a87131	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc

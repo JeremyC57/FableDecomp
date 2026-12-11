@@ -1,0 +1,7 @@
+[
+  {
+    "file": "stlport/fable_containers.h",
+    "old_text": "#ifdef FABLE_RETAIL_STLP_BIND2ND\n// Per-TU opt-in",
+    "new_text": "#ifdef FABLE_RETAIL_STLP_PAIR_EQUALITY_PASS32\n// STLport pair equality, instantiated by the inventory map region-pair lookup.\nnamespace std {\ntemplate<class T, class U>\ninline bool operator==(const pair<T, U>& lhs, const pair<T, U>& rhs)\n{\n    return lhs.first == rhs.first && lhs.second == rhs.second;\n}\n}\n#endif\n\n#ifdef FABLE_RETAIL_STLP_BIND2ND\n// Per-TU opt-in"
+  }
+]

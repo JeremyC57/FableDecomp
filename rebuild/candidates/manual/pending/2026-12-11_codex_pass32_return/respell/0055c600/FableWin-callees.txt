@@ -1,0 +1,6 @@
+22bd880 01d2e2a0 ?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ
+22bd889 01ae5507 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+22bd890 01b1097d ?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ
+22bd8a1 01ae5507 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+22bd8a8 01b1097d ?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ
+22bd8bd 01898e60 ??0C2DVector@@QAE@ABV0@@Z

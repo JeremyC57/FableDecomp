@@ -1,0 +1,11 @@
+address	symbol	evidence
+00c0b570	?SetTarget@CRampedParam@@QAEXMMM@Z	Six retail calls pass three floats and the full 34h CRampedParam layout. Its two-argument wrapper 00C0B880 and the shared CFader.h signature agree. The independently rebased 435-byte owner computes a smooth scalar or angle ramp. The libpk name is descriptive.
+00c0b510	?SetImmediate@CRampedParam@@QAEXM@Z	Native snap branch and independent 91-byte owner restore both current and target, wrap an angle once, and clear the entire rate/duration/Taylor-coefficient state. C3A970 now calls this shared owner.
+01266300	__real@3a83126f	Positive 0.001f duration cutoff. The linked bytes are 6F 12 83 3A at 01266300.
+0128f604	__real@40490fdb	Single-precision pi comparison; bits DB 0F 49 40 in the linked constant pool.
+0128f608	__real@40c90fdb	Single-precision 2*pi; the two wrap directions use the same merged constant.
+012b1eb8	__real@c0490fdb	Single-precision -pi boundary.
+0122f59c	__real@3f000000	Taylor integration factor 0.5f.
+0125a4dc	_kOctaveScale	Existing registered private noise-owner name for a shared 1/3 literal. Ramp uses the same pool address for its cubic integral.
+0125d640	__real@3e2aaaab	Taylor coefficient factor 1/6; bytes AB AA 2A 3E. Other private names identify this literal in other owners.
+0122dedc	__real@00000000	Zero rhs component and affine terms, shared positive-zero literal.

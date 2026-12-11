@@ -1,0 +1,7 @@
+probe	bytes	retail_bytes	result
+packet shared source	1736	1705	DIFFER
+prior local class model	1699	1705	DIFFER
+original setup, separate finished tests, shared aim frame	1699	1705	DIFFER
+original GetFrame lifetime and typed queries	1705	1705	MATCH
+original bow and charging arms, named animation-entry references	1705	1705	MATCH
+ordinary scope, no synthetic loop	1705	1705	MATCH

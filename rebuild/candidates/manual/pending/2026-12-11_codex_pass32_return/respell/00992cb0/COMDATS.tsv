@@ -1,0 +1,12 @@
+symbol	bytes	address	grade
+??0?$CCountedPointer@VCASoundBank@@@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+??1?$CCountedPointer@VCASoundBank@@@@QAE@XZ	53		NO_REGISTERED_ADDRESS
+??0?$CCountedPointer@VCLipSyncDataBank@@@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+??1?$CCountedPointer@VCLipSyncDataBank@@@@QAE@XZ	53		NO_REGISTERED_ADDRESS
+??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ	8		NO_REGISTERED_ADDRESS
+??R?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@QBE_NABU?$pair@JVCRegisteredBank@CASoundManager@@@std@@0@Z	24		NO_REGISTERED_ADDRESS
+??4?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEAAU01@ABU01@@Z	29		NO_REGISTERED_ADDRESS
+??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	97	009922f0	EQUAL
+??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z	29		NO_REGISTERED_ADDRESS
+??$swap@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@std@@YIXAAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0@Z	78		NO_REGISTERED_ADDRESS
+??$iter_swap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0@Z	78		NO_REGISTERED_ADDRESS

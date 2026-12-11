@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	extent	stock_vs_retail	port_vs_retail	old_operands	new_operands	changed_functions_vtables_excluding_data_name
+00e2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	2357/2357	EQ	EQ	2	2	none

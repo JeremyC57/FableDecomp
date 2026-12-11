@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+008fcf60	?CPixelShader_CountReferences@@YIKPAVCPixelShader@@@Z	?GetThingManager@CAIStateGroupBase@@IBEAAVCThingManager@@XZ	self

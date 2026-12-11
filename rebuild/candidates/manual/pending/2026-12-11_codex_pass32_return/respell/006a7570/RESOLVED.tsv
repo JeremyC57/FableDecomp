@@ -1,0 +1,2 @@
+address	site	target_or_size	symbol	emitted_symbol
+006a7570	+0007	008648a0	?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z	?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z

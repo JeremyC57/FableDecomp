@@ -1,0 +1,34 @@
+offset	target	kind	addend	symbol	evidence
+003	01212ca2	6	0	__ehhandler$??0CSoundEventSet@@QAE@JJJ@Z	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+032	012b3ec8	6	0	??_7CVtable_012b3ec8@@6B@	existing retail binding
+037	00c194f0	20	0	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	existing retail binding
+04c	00c239b0	20	0	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+05f	00c23c10	20	0	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+06f	00c23c10	20	0	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+07d	00c23c10	20	0	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+08e	00c23c10	20	0	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+09f	00c23c10	20	0	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0b0	00c23c10	20	0	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0c1	00c252d0	20	0	??0CVtable_012b3f10@@QAE@PAX@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0d2	00c25370	20	0	??0CVtable_012b3f58@@QAE@PAX@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0e6	00c25410	20	0	??0CVtable_012b3ac8@@QAE@PAX@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0fd	00c25410	20	0	??0CVtable_012b3ac8@@QAE@PAX@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+114	00c25410	20	0	??0CVtable_012b3ac8@@QAE@PAX@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+12b	00c25460	20	0	??0CVtable_012b3b10@@QAE@PAX@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+140	00c23e00	20	0	??0CTable_00c23e00@@QAE@J@Z	existing retail binding
+153	00c23c10	20	0	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+164	00c254b0	20	0	??0CVtable_012b3b58@@QAE@PAX@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+181	012b3ba8	6	0	??_7CVtable_012b3ba8@@6B@	existing retail binding
+186	00c194f0	20	0	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	existing retail binding
+1a3	012b3860	6	0	??_7CVtable_012b3860@@6B@	existing retail binding
+1a8	00c194f0	20	0	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	existing retail binding
+1c5	012b38a8	6	0	??_7CVtable_012b38a8@@6B@	existing retail binding
+1ca	00c194f0	20	0	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	existing retail binding
+1e7	012b38f0	6	0	??_7CVtable_012b38f0@@6B@	existing retail binding
+1ec	00c194f0	20	0	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	existing retail binding
+1fd	00c24050	20	0	??0CTable_00c24050@@QAE@J@Z	existing retail binding
+219	00c28ae0	20	0	??0PKCHandleBasedMemoryPool@@QAE@XZ	existing retail binding
+22c	00c28240	20	0	?Initialise@PKCHandleBasedMemoryPool@@QAE_NKK@Z	existing retail binding
+23d	00000000	6	0	__except_list	existing retail binding

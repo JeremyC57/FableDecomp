@@ -1,0 +1,21 @@
+offset	target	symbol	identity
+0x01b	012c32f0	??_7CIsThingAlive@NScript@@6B@	bound
+0x020	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+0x02c	00f35b10	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	bound
+0x035	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	bound
+0x044	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x057	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	bound
+0x062	00cd2770	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	bound
+0x081	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x0a0	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x0b0	00eb03a0	?DoesAssassinTrustHero@CV_MurderTwistFinalScript@NScript@@QAE_NXZ	bound
+0x0d0	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x0df	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x0ee	00eb5750	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	bound
+0x0f7	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x11b	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x126	00eb5d50	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	FableWin original named call; both original PUBLIC32
+0x135	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x149	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x154	00eb6200	?AttackHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	FableWin original named call; both original PUBLIC32
+0x163	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound

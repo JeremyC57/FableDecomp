@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c20420	?SetScale@CPKVoiceParams@@QAEXM@Z	?SetProbability@CSoundPlayParameterOverride@@QAEXM@Z	self
+00c1bc70	?Set_00c1bc70@CPKParamSlot_00c1bb80@@QAEXM@Z	?SetProbability@CSoundPlayParameters@@QAEXM@Z	relocation

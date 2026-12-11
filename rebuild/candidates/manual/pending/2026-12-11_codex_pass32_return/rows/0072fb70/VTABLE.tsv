@@ -1,0 +1,5 @@
+class	table	slot	native	name
+CTCDummyVillager	01266cdc	9	0072fb70	?FrameUpdate@CTCDummyVillager@@UAEXXZ
+CAIGameCameraBase	0125c1f4	3	00697040	IsPosInViewingFrustrum
+CAIGameCameraBase	0125c1f4	6	00697070	IsLineOfSightToPos
+CTCPhysicsBase	0125d2c4	32	006b1070	ResetRHSet

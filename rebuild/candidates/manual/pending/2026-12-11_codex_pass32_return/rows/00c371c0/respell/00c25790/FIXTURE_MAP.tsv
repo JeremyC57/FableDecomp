@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetXY@CVector3@@QBE?AVC2DVector@@XZ	00c25790_test.obj
+linked	?GetXY@CVector3@@QBE?AVC2DVector@@XZ	00c25790.obj

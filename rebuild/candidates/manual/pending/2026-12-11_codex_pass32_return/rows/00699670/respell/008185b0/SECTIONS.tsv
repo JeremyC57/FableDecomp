@@ -1,0 +1,13 @@
+symbol	bytes	address
+??2@YAPAXIPAX@Z	5	00405c10
+?__copy_trivial@std@@YIPAXPBX0PAX@Z	30	00405ba0
+?GFSin@@YINM@Z	15	0057a2f0
+?GFCos@@YINM@Z	15	0057a300
+?GetValue@CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0xcdbb3d21@@QBEMM@Z	43	00814b50
+??0?$pair@_NM@std@@QAE@XZ	13	0078aba0
+??$fill_n@PAMIM@std@@YIPAMPAMIABM@Z	30	0043e060
+?_M_clear@?$vector@MV?$allocator@M@std@@@std@@IAEXXZ	14	00440070
+??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ	14	0041971e
+?_M_insert_overflow@?$vector@MV?$allocator@M@std@@@std@@IAEXPAMABMABU__true_type@2@I_N@Z	216	004408a0
+?push_back@?$vector@MV?$allocator@M@std@@@std@@QAEXABM@Z	50	00568850
+??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0xcdbb3d21@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0xcdbb3d21@@JJ@Z	1360	008185b0

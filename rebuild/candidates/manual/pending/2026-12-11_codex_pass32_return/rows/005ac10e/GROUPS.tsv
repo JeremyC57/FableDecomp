@@ -1,0 +1,16 @@
+variant	len	fields	diff	first
+0059d9ad-before	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+0059d9ad-after	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+0059d9ad-decl	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+0059c0c6-before	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+0059c0c6-after	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+0059c0c6-decl	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+005a6ca1-before	4545	207	2820	0x1,0x2,0x3,0x4,0x5,0x6
+005a6ca1-after	4545	207	2820	0x1,0x2,0x3,0x4,0x5,0x6
+005a6ca1-decl	4545	207	2820	0x1,0x2,0x3,0x4,0x5,0x6
+0059e4d7-before	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+0059e4d7-after	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+0059e4d7-decl	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+005aceda-before	failed	"h(94) : NUISystem::CComponent'\r\nZ:\\tmp\\pass32-buy-inventory\\005aceda-before.cpp(474) : error C2027: use of undefined type 'CComponent'\r\n        Z:\\tmp\\fable-pass32-live-include\\engine\\CTCInventory.h(556) : see declaration of 'CComponent'\r\nZ:\\tmp\\pass32-buy-inventory\\005aceda-before.cpp(474) : fatal error C1003: error count exceeds 100; stopping compilation\r\n"")"
+005aceda-after	failed	"\r\n        could be 'Z:\\tmp\\fable-pass32-live-include\\engine\\CTCInventory.h(556) : CComponent'\r\n        or       'Z:\\tmp\\fable-pass32-live-include\\engine\\NUISystem_CComponent.h(94) : NUISystem::CComponent'\r\nZ:\\tmp\\pass32-buy-inventory\\005aceda-after.cpp(442) : error C3861: 'FABLE_RETAIL_ASSERT_ARM': identifier not found, even with argument-dependent lookup\r\n"")"
+005aceda-decl	failed	"/pass32-buy-inventory/005aceda-decl.cpp'), ""005aceda-decl.cpp\r\nZ:\\tmp\\pass32-buy-inventory\\005aceda-decl.cpp(179) : error C2440: '=' : cannot convert from 'CTCInventoryTrade::EInventoryCategoryIdentifier' to 'NInventory::EInventoryCategoryIdentifier'\r\n        Conversion to enumeration type requires an explicit cast (static_cast, C-style cast or function-style cast)\r\n"")"

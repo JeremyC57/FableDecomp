@@ -1,0 +1,3 @@
+operand	native_operand	table_base	addend	symbol
+00c780cc	012bf158	012bf158	0	_sc_fDefaultShortReverbInputGain
+00c78100	012bf150	012bf158	-8	_sc_fDefaultShortReverbInputGain

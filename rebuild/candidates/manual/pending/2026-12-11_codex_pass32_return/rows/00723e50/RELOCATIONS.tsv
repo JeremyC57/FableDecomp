@@ -1,0 +1,8 @@
+coff_offset	retail_operand	symbol	kind	addend	target	proof
+0x1b	0x723e6f	__real@3e800000	6	0	0x123078c	PDB public plus native IEEE value or named original table
+0x21	0x723e75	__real@0000000000000000	6	0	0x122ed70	PDB public plus native IEEE value or named original table
+0x36	0x723e86	__real@401921fb60000000	6	0	0x124f2b8	PDB public plus native IEEE value or named original table
+0x4c	0x723e9c	__real@0000000000000000	6	0	0x122ed70	PDB public plus native IEEE value or named original table
+0xb4	0x723f04	?GFastOneOverSqrtTable@@3PAKA	6	0	0x13ce558	PDB public plus native IEEE value or named original table
+0xd8	0x723f28	__real@40400000	6	0	0x122ded4	PDB public plus native IEEE value or named original table
+0xe2	0x723f32	__real@3f000000	6	0	0x122f59c	PDB public plus native IEEE value or named original table

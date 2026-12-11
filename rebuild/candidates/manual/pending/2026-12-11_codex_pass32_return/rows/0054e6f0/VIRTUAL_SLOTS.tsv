@@ -1,0 +1,12 @@
+owner	table	slot	address	registered_names
+NUISystem::CViewport	01249a5c	2	0054e6f0	?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+NUISystem::CViewport	01249a5c	101	0052f190	?IsIndependent@CComponent@NUISystem@@UBE_NXZ
+NUISystem::CViewport	01249a5c	104	0052f1c0	?IsLayerIndependent@CComponent@NUISystem@@UBE_NXZ
+NUISystem::CViewport	01249a5c	105	0052f1d0	?IsDrawFromViewport@CComponent@NUISystem@@UBE_NXZ
+NUISystem::CScrollingViewport	012468d4	2	0054e6f0	?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+NUISystem::CScrollingViewport	012468d4	101	0052f190	?IsIndependent@CComponent@NUISystem@@UBE_NXZ
+NUISystem::CScrollingViewport	012468d4	104	0052f1c0	?IsLayerIndependent@CComponent@NUISystem@@UBE_NXZ
+NUISystem::CScrollingViewport	012468d4	105	0052f1d0	?IsDrawFromViewport@CComponent@NUISystem@@UBE_NXZ
+NUISystem::CManager	01230134	36	0041e3b2	?GetLayer@CManager@NUISystem@@UAE?AW4EEngine2DLayer@@J@Z
+CEngine	012a0f3c	23	00b23bc0	?SetPersistentPrimitive@CEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z
+CEngine	012a0f3c	28	00b23c50	?SetChildPrimitive@CEngine@@UAEXAAVCEnginePrimitiveHandle@@KABVCEnginePrimitive@@K@Z

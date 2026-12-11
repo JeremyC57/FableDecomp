@@ -1,0 +1,7 @@
+address	site	target	symbol	emitted_symbol
+00410de0	+0010	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	??_C@_06CBNGNPJL@bitset?$AA@
+00410de0	+0015	00bfeaf2	_puts	_puts
+00410de0	+001d	00bfeaec	_abort	_abort
+004118c0	+000e	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	??_C@_06CBNGNPJL@bitset?$AA@
+004118c0	+0013	00bfeaf2	_puts	_puts
+004118c0	+001b	00bfeaec	_abort	_abort

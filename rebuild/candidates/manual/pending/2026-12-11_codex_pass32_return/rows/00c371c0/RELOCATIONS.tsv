@@ -1,0 +1,9 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00c371c0	00c371d2	?UpdateRadius@CGridCursor@@QAEXXZ	?UpdateRadius@CGridCursor@@QAEXXZ	20	0	00c37050	00c37050
+00c371c0	00c371fb	?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z	?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z	20	0	00c36b90	00c36b90
+00c371c0	00c3722b	??9C3DVector@@QBI_NABV0@@Z	??9C3DVector@@QBI_NABV0@@Z	20	0	00c25730	00c25730
+00c371c0	00c37243	?GetXY@CVector3@@QBE?AVC2DVector@@XZ	?GetXY@CVector3@@QBE?AVC2DVector@@XZ	20	0	00c25790	00c25790
+00c371c0	00c37261	?GetXY@CVector3@@QBE?AVC2DVector@@XZ	?GetXY@CVector3@@QBE?AVC2DVector@@XZ	20	0	00c25790	00c25790
+00c371c0	00c3727e	??8@YI_NABVC2DVector@@0@Z	??8@YI_NABVC2DVector@@0@Z	20	0	00c46dc0	00c46dc0
+00c371c0	00c372a6	?UpdateCell@CGridCursor@@QAEXJ@Z	?UpdateCell@CGridCursor@@QAEXJ@Z	20	0	00c36ea0	00c36ea0
+00c371c0	00c372b4	?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z	?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z	20	0	00c36fb0	00c36fb0

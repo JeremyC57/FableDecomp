@@ -1,0 +1,40 @@
+offset	target	symbol	identity
+0x02a	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x04b	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x055	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x092	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x0fc	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x12f	00686d90	?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ	bound
+0x136	007bb660	??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	two original PUB32, FableWin caller and corrected native 179-byte template owner
+0x13d	0126de88	??_C@_0BK@KNJKIDIJ@OPINION_SOURCE_TRESPASSER?$AA@	Ego_r pooled PUB32 and matching 26-byte retail literal
+0x14d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x157	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	bound
+0x169	00700780	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	bound
+0x175	0099eae0	??1CCharString@@QAE@XZ	bound
+0x19a	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x1c2	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x1cc	006c6990	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	bound
+0x1d8	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	bound
+0x1e5	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	bound
+0x1ea	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	bound
+0x1f3	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x1fe	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	bound
+0x207	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	bound
+0x20e	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x21d	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x231	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x255	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x2a1	007badd0	?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	two original PUB32, FableWin caller and corrected native 44-byte owner
+0x2a8	007bb150	?SeeIfAnyOccupantsKnowAboutDeed@CTCTrespasser@@AAE_NJW4EOpinionDeedType@@@Z	bound
+0x2b3	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x2cb	01375550	?ConstantFPS@CMainGameComponent@@1JA	bound
+0x2d0	0049d870	?GetFrame@CWorld@@SIJXZ	bound
+0x304	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x343	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x34c	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x355	007badd0	?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	two original PUB32, FableWin caller and corrected native 44-byte owner
+0x35d	006c6990	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	bound
+0x375	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x380	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x395	01375550	?ConstantFPS@CMainGameComponent@@1JA	bound
+0x3a2	0049d870	?GetFrame@CWorld@@SIJXZ	bound

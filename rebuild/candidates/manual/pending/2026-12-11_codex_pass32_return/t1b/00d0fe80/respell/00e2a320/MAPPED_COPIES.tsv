@@ -1,0 +1,17 @@
+symbol	target	bytes	operands	masked_differences
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	006e70a0	36	3	0
+??_GCPredicateBase@NScript@@UAEPAXI@Z	00cddb40	31	2	0
+??_GCIsThingAlive@NScript@@UAEPAXI@Z	00cdf160	30	2	19
+??0CTimer@@QAE@XZ	00cd4450	23	1	0
+??1CTimer@@QAE@XZ	00cd4470	20	1	0
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	25	3	10
+??0CScriptGameResourceObjectBase@@QAE@XZ	006e7a60	18	2	0
+?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ	007e70e0	53	1	0
+?ShareData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@PAVCCPPointerInfo@@@Z	008aa8e0	67	1	0
+??0CScriptGameResourceObjectMovieBase@@QAE@XZ	006e7b60	26	2	0
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	006e7bd0	46	4	27
+??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	008ab1e0	72	1	0
+??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	007e72a0	26	2	0
+??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	007e74d0	66	3	0
+??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z	008abd10	80	2	0
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	007e7520	87	4	0

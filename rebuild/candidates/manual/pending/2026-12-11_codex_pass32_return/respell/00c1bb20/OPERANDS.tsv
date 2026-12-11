@@ -1,0 +1,3 @@
+offset	target	kind	addend	symbol	evidence
+007	0125a160	6	0	__real@42fe0000	native dispatch or independently recompiled owner; see BINDINGS.tsv
+00e	00bfea70	20	0	__ftol2	existing retail binding

@@ -1,0 +1,14 @@
+coff	bytes	operands
+??0forward_iterator_tag@std@@QAE@XZ	3	0
+??0bidirectional_iterator_tag@std@@QAE@XZ	3	0
+?IsBinary@CPersistContext@@QBE_NXZ	22	0
+?begin@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@XZ	3	0
+?end@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@XZ	4	0
+??$__value_type@W4ENavigatorType@@@std@@YIPAW4ENavigatorType@@PBW41@@Z	3	0
+??0?$equal_to@W4ENavigatorType@@@std@@QAE@XZ	3	0
+??0random_access_iterator_tag@std@@QAE@XZ	3	0
+??$__equal_to@W4ENavigatorType@@@std@@YI?AU?$equal_to@W4ENavigatorType@@@0@PAW4ENavigatorType@@@Z	3	0
+??$adjacent_find@PAW4ENavigatorType@@@std@@YIPAW4ENavigatorType@@PAW41@0@Z	12	1
+??$unique_copy@PAW4ENavigatorType@@PAW41@@std@@YIPAW4ENavigatorType@@PAW41@00@Z	34	1
+??$unique@PAW4ENavigatorType@@@std@@YIPAW4ENavigatorType@@PAW41@0@Z	45	2
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	1449	73

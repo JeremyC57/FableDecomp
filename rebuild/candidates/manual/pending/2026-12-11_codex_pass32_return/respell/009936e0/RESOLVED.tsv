@@ -1,0 +1,3 @@
+address	site	target_or_size	symbol
+009936e0	+001f	009922f0	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+009936e0	+003d	00993310	?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@ABU32@ABU__false_type@2@I_N@Z

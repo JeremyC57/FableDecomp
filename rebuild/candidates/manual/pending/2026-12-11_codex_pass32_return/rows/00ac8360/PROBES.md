@@ -1,0 +1,9 @@
+# CVertexPairContraction::IsIllegal at 00AC8360
+
+The hand-authored contraction walk calls CleanUp and tests both original unsigned vertex indices against one CIndexList. Ego_d names index_list, c_sub and sub. The FableWin editor procedure calls HasIndex and AddIndex for each index. The optimized retail function ends at 00AC8536 with nine bytes of alignment before the next entry. Its 471 bytes and eleven relocation fields match, including both exits that destroy the temporary set.
+
+The original const HasIndex returns true on a successful search and otherwise returns false. That spelling reproduces its separate 37-byte body. AddIndex emits the 24-byte owner at 00AD3940. The ordinary optimizer with /Gr /d2inlT64 expands the first tree walk, calls the second const find and keeps the original 66-byte CIndexList destructor. The immediately lower inline threshold leaves a short destructor. The immediately higher distinct outcome expands the second search. The candidate uses the shared set, array and class definitions. HEADER_PATCHES.json records its scoped declarations and the const tree search inline choice.
+
+RESOLVED.tsv also checks the retail Optimise caller, the 188-byte cleanup, and the private node insertion and balancing functions. COMDATS.tsv lists all emitted functions and identifies each available retail mapping. No virtual table is emitted. SELECTED.tsv verifies which implementation was exercised. Both standalone and linked builds passed 4,096 generated contraction scenarios. The independent oracle checks duplicate indices, reversed pairs, self-pairs, high unsigned values and the pair array after cleanup.
+
+The node insertion, hinted insertion and AddIndex historical owner ports are in respell/00513940, respell/00ad28e0 and respell/00ad3940. NEW_NAMES.tsv and REGISTRY_REMOVE.tsv record the supporting evidence. Historical erase and insertion callers and independent owner fixtures remain in progress.

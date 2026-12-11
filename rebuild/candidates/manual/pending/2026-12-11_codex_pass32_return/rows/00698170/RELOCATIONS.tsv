@@ -1,0 +1,10 @@
+operand_va	symbol	symbol_address	addend	target	evidence
+0069817a	?GetFOV@CCamera@@QBEMXZ	00a0beb0	0	00a0beb0	NAMES_TO_USE/NAME_ANSWERS/reloc_bindings
+006981de	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	0	0129ba3c	NAMES_TO_USE/NAME_ANSWERS/reloc_bindings
+0069820d	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	0	0129ba3c	NAMES_TO_USE/NAME_ANSWERS/reloc_bindings
+00698246	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	00a14440	0	00a14440	NAMES_TO_USE/NAME_ANSWERS/reloc_bindings
+00698291	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	00a14440	0	00a14440	NAMES_TO_USE/NAME_ANSWERS/reloc_bindings
+006982e9	?IsPosInViewingFrustrum@CTools@NCameraModes@@QBE_NABVC3DVector@@00M@Z	00875120	0	00875120	NAMES_TO_USE/NAME_ANSWERS/reloc_bindings
+00698340	?IsPosInViewingFrustrum@CTools@NCameraModes@@QBE_NABVC3DVector@@00M@Z	00875120	0	00875120	NAMES_TO_USE/NAME_ANSWERS/reloc_bindings
+00698397	?IsPosInViewingFrustrum@CTools@NCameraModes@@QBE_NABVC3DVector@@00M@Z	00875120	0	00875120	NAMES_TO_USE/NAME_ANSWERS/reloc_bindings
+006983ee	?IsPosInViewingFrustrum@CTools@NCameraModes@@QBE_NABVC3DVector@@00M@Z	00875120	0	00875120	NAMES_TO_USE/NAME_ANSWERS/reloc_bindings

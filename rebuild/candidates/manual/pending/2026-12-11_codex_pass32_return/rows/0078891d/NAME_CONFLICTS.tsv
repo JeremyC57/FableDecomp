@@ -1,0 +1,3 @@
+target	witness	reason
+0076ea60	0076ea60	Held witness in T3_PORT_QUEUE nf310. Stock declaration uses CPointPairVectorVector. FableWin calls the shared vector-of-vectors signature.
+0078971d	0078971d	Held witness in T3_PORT_QUEUE nf311. Stock declaration uses CThingSearchTools_Calls, Filters and ThingVector. Ego_r and FableWin agree on the four-filter CThingSearchTools specialization.

@@ -1,0 +1,42 @@
+offset	target	kind	addend	symbol	evidence
+003	01212efb	6	0	__ehhandler$??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+025	012b3a94	6	0	??_7?$PKCFrallocStatic@VCSoundEvent@@@@6B@	native dispatch or independently recompiled owner; see BINDINGS.tsv
+04c	00bfeb22	20	0	??_U@YAPAXI@Z	existing retail binding
+061	00c207f0	6	0	??1CSoundEvent@@QAE@XZ	existing retail binding
+066	00c21ba0	6	0	??0CSoundEvent@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+077	00f3fb96	20	0	??_L@YGXPAXIHP6EX0@Z1@Z	existing retail binding
+096	0139c900	6	0	?_afxPchNil@@3PADA	existing retail binding
+09f	012b26fc	6	0	??_C@_0DG@GICFCEDM@d?3?2dev?2audio?2ver_fable_1?45_b?2lib@	complete pooled literal verified
+0b0	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+0b5	0122e028	6	0	??_C@_01ODHLEDKK@?$CI?$AA@	complete pooled literal verified
+0bc	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+0c8	00c0df00	20	0	??6CString@@QAIAAV0@J@Z	existing retail binding
+0cd	012b1ae4	6	0	??_C@_04OJEGKOEN@?$CJ?5?3?5?$AA@	complete pooled literal verified
+0d4	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+0d9	012b3a78	6	0	??_C@_0BK@MJIEFJMM@Memory?5allocation?5failure?$AA@	complete pooled literal verified
+0e0	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+0e5	0129b208	6	0	??_C@_01EEMJAFIK@?6?$AA@	complete pooled literal verified
+0ec	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+0f1	0143bb2c	6	0	?g_pfnAssertHook@@3P6IXPBD@ZA	existing retail binding
+108	00c0ba40	20	0	??1CString@@QAE@XZ	existing retail binding
+111	00c16750	20	0	??0CDebugBreak@@QAE@XZ	existing retail binding
+11d	00bfeb22	20	0	??_U@YAPAXI@Z	existing retail binding
+130	0139c900	6	0	?_afxPchNil@@3PADA	existing retail binding
+139	012b26fc	6	0	??_C@_0DG@GICFCEDM@d?3?2dev?2audio?2ver_fable_1?45_b?2lib@	complete pooled literal verified
+14a	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+14f	0122e028	6	0	??_C@_01ODHLEDKK@?$CI?$AA@	complete pooled literal verified
+156	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+162	00c0df00	20	0	??6CString@@QAIAAV0@J@Z	existing retail binding
+167	012b1ae4	6	0	??_C@_04OJEGKOEN@?$CJ?5?3?5?$AA@	complete pooled literal verified
+16e	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+173	012b3a78	6	0	??_C@_0BK@MJIEFJMM@Memory?5allocation?5failure?$AA@	complete pooled literal verified
+17a	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+17f	0129b208	6	0	??_C@_01EEMJAFIK@?6?$AA@	complete pooled literal verified
+186	00c0dec0	20	0	??6CString@@QAIAAV0@PBD@Z	existing retail binding
+18b	0143bb2c	6	0	?g_pfnAssertHook@@3P6IXPBD@ZA	existing retail binding
+1a2	00c0ba40	20	0	??1CString@@QAE@XZ	existing retail binding
+1ab	00c16750	20	0	??0CDebugBreak@@QAE@XZ	existing retail binding
+1c1	00c22840	20	0	?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+1df	00000000	6	0	__except_list	existing retail binding

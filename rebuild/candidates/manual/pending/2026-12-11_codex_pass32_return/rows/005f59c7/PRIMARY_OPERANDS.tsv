@@ -1,0 +1,170 @@
+retail_instruction	compiled_offset	retail_target	compiled_symbol	evidence
+005f59da	0013	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	registry
+005f59e9	0022	0124efa8	??_C@_0M@CJFIGKEH@PC_UI_FRAME?$AA@	literal PC_UI_FRAME
+005f59f1	002a	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f5a04	003d	005ee3b3	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	registry
+005f5a13	004c	00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	registry
+005f5a2c	0065	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registry
+005f5a4a	0083	00593235	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ	registry
+005f5a55	008e	00593235	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ	registry
+005f5a8f	00c8	005bf482	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	registry
+005f5abc	00f5	006869d0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	registry
+005f5ac3	00fc	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	registry
+005f5ad5	010e	005da240	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z	registry
+005f5aef	0128	006869d0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	registry
+005f5af6	012f	005f81be	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	registry
+005f5b4e	0187	005947b6	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	registry
+005f5b9d	01d6	012303f4	??_C@_0M@MIDDFJC@PC_SUB_LIST?$AA@	literal PC_SUB_LIST
+005f5ba5	01de	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f5bb2	01eb	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registry
+005f5bbc	01f5	0099eae0	??1CCharString@@QAE@XZ	registry
+005f5bc3	01fc	012520dc	??_C@_0CL@DNBEBLDA@PC_EXPRESSIONS_ITEMS_CONTAINMENT@	literal PC_EXPRESSIONS_ITEMS_CONTAINMENT_CONTAINER
+005f5bcb	0204	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f5bd8	0211	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registry
+005f5be1	021a	00429c15	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registry
+005f5be9	0222	0099eae0	??1CCharString@@QAE@XZ	registry
+005f5bfe	0237	012520bc	??_C@_0BO@MICOFILD@PC_POSITION_DUMMY_BOTTOM_LEFT?$AA@	literal PC_POSITION_DUMMY_BOTTOM_LEFT
+005f5c06	023f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f5c13	024c	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registry
+005f5c1c	0255	00429c15	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registry
+005f5c24	025d	0099eae0	??1CCharString@@QAE@XZ	registry
+005f5c68	02a1	0099f830	?GFIntToCharString@@YI?AVCCharString@@J@Z	registry
+005f5c6e	02a7	0125209c	??_C@_0CA@EJADIEIM@PC_EXPRESSION_ITEM_CONTAINMENT_?$AA@	literal PC_EXPRESSION_ITEM_CONTAINMENT_
+005f5c76	02af	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	registry
+005f5c7e	02b7	0099eae0	??1CCharString@@QAE@XZ	registry
+005f5c8c	02c5	0099ec30	??0CCharString@@QAE@ABV0@@Z	registry
+005f5ca3	02dc	00bfea1a	??2@YAPAXI@Z	registry
+005f5caf	02e8	0042be50	??0CAction@NUISystem@@QAE@XZ	registry
+005f5cbc	02f5	0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registry
+005f5cd9	0312	0053fde0	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registry
+005f5ce0	0319	00bfea1a	??2@YAPAXI@Z	registry
+005f5cf1	032a	0122f844	??_7CActionParamULONG@NUISystem@@6B@	registry
+005f5d10	0349	0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registry
+005f5d25	035e	00bfea1a	??2@YAPAXI@Z	registry
+005f5d31	036a	0042be50	??0CAction@NUISystem@@QAE@XZ	registry
+005f5d3e	0377	0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registry
+005f5d56	038f	0053fde0	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registry
+005f5d5d	0396	00bfea1a	??2@YAPAXI@Z	registry
+005f5d6e	03a7	0122f844	??_7CActionParamULONG@NUISystem@@6B@	registry
+005f5d8d	03c6	0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registry
+005f5da2	03db	00bfea1a	??2@YAPAXI@Z	registry
+005f5dae	03e7	0042be50	??0CAction@NUISystem@@QAE@XZ	registry
+005f5dbb	03f4	0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registry
+005f5dd7	0410	0053fde0	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registry
+005f5dde	0417	00bfea1a	??2@YAPAXI@Z	registry
+005f5df2	042b	0122f844	??_7CActionParamULONG@NUISystem@@6B@	registry
+005f5e0d	0446	0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registry
+005f5e33	046c	01250220	??_C@_0CE@IFGMKGAA@PC_EXPRESSION_ITEM_INSIDE_CONTAI@	literal PC_EXPRESSION_ITEM_INSIDE_CONTAINER
+005f5e3b	0474	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f5e48	0481	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registry
+005f5e51	048a	00429c15	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registry
+005f5e59	0492	0099eae0	??1CCharString@@QAE@XZ	registry
+005f5e74	04ad	01250244	??_C@_0DE@OPEMBCFE@PC_EXPRESSION_ITEM_ASSIGNMENT_IC@	literal PC_EXPRESSION_ITEM_ASSIGNMENT_ICON_INSIDE_CONTAINER
+005f5e7c	04b5	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f5e89	04c2	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registry
+005f5e92	04cb	00429c15	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registry
+005f5e9a	04d3	0099eae0	??1CCharString@@QAE@XZ	registry
+005f5ea9	04e2	012501f4	??_C@_0CK@FINBLHMB@PC_EXPRESSION_ITEM_ASSIGNMENT_IC@	literal PC_EXPRESSION_ITEM_ASSIGNMENT_ICON_SPRITE
+005f5eb1	04ea	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f5edd	0516	00581fa4	?GetQuickAccessItemGraphicIndex@CTCInventory@@QBEJJ@Z	registry
+005f5ef1	052a	00bfea1a	??2@YAPAXI@Z	registry
+005f5efd	0536	0042be50	??0CAction@NUISystem@@QAE@XZ	registry
+005f5f0a	0543	0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registry
+005f5f26	055f	0053fde0	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registry
+005f5f2d	0566	00bfea1a	??2@YAPAXI@Z	registry
+005f5f3e	0577	0122f844	??_7CActionParamULONG@NUISystem@@6B@	registry
+005f5f59	0592	0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registry
+005f5f6f	05a8	00bfea1a	??2@YAPAXI@Z	registry
+005f5f7b	05b4	0042be50	??0CAction@NUISystem@@QAE@XZ	registry
+005f5f88	05c1	0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registry
+005f5fac	05e5	0053fde0	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registry
+005f5fb3	05ec	00bfea1a	??2@YAPAXI@Z	registry
+005f5fc4	05fd	0122f844	??_7CActionParamULONG@NUISystem@@6B@	registry
+005f5fe3	061c	0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registry
+005f5ff8	0631	00bfea1a	??2@YAPAXI@Z	registry
+005f6004	063d	0042be50	??0CAction@NUISystem@@QAE@XZ	registry
+005f6011	064a	0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registry
+005f6021	065a	00bfea1a	??2@YAPAXI@Z	registry
+005f603e	0677	012366f4	??_7CActionParamSLONG@NUISystem@@6B@	registry
+005f6059	0692	0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registry
+005f6060	0699	00bfea1a	??2@YAPAXI@Z	registry
+005f6071	06aa	012366f4	??_7CActionParamSLONG@NUISystem@@6B@	registry
+005f608c	06c5	0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registry
+005f609b	06d4	0053fdb0	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@@Z	registry
+005f60c0	06f9	00429160	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registry
+005f60c8	0701	00429160	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registry
+005f60d0	0709	00429160	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registry
+005f60d8	0711	004291de	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registry
+005f60e0	0719	00429160	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registry
+005f60e8	0721	00429160	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registry
+005f60f0	0729	00429160	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registry
+005f60fb	0731	0099eae0	??1CCharString@@QAE@XZ	registry
+005f6126	0758	01256c68	??_C@_0BF@FGNLHEGB@PC_TITLE_EXPRESSIONS?$AA@	literal PC_TITLE_EXPRESSIONS
+005f612e	0760	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f613b	076d	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registry
+005f6144	0776	00429c15	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registry
+005f614c	077e	0099eae0	??1CCharString@@QAE@XZ	registry
+005f6156	0788	013b8c60	?TITLE_NAME@?A0x6c110088@@3VCCharString@@A	initializer 0121AE9C
+005f6191	07c2	00686d60	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	registry
+005f619f	07cd	0099aed0	??0CWideString@@QAE@XZ	registry
+005f61a5	07d4	01256dd8	??_C@_0BF@ODIKBJCN@TEXT_GUI_MENU_SOCIAL?$AA@	literal TEXT_GUI_MENU_SOCIAL
+005f61ad	07dc	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f61bd	07eb	009c95e0	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	registry
+005f61c6	07f4	0099b7d0	??4CWideString@@QAEABV0@ABV0@@Z	registry
+005f61ce	07fc	0099b510	??1CWideString@@QAE@XZ	registry
+005f61d6	0804	0099eae0	??1CCharString@@QAE@XZ	registry
+005f61dc	080b	01256da8	??_C@_0CN@OHBHJDKN@TEXT_GUI_MENUGUIDE_SKILLS_EXPRES@	literal TEXT_GUI_MENUGUIDE_SKILLS_EXPRESSIONS_SOCIAL
+005f61e4	0813	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f61ea	081a	01256f3c	??_C@_0BI@NFCECPA@PC_RING_PIC_EXPR_SOCIAL?$AA@	literal PC_RING_PIC_EXPR_SOCIAL
+005f61f2	0822	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f620e	083e	005f45b5	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	
+005f6216	0846	0099eae0	??1CCharString@@QAE@XZ	registry
+005f621e	084e	0099eae0	??1CCharString@@QAE@XZ	registry
+005f6224	0855	01253cf0	??_C@_0BF@BDAABHNC@TEXT_GUI_MENU_RENOWN?$AA@	literal TEXT_GUI_MENU_RENOWN
+005f622c	085d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f623c	086c	009c95e0	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	registry
+005f6245	0875	0099b7d0	??4CWideString@@QAEABV0@ABV0@@Z	registry
+005f624d	087d	0099b510	??1CWideString@@QAE@XZ	registry
+005f6255	0885	0099eae0	??1CCharString@@QAE@XZ	registry
+005f625b	088c	01256d60	??_C@_0CN@BHJNJNFC@TEXT_GUI_MENUGUIDE_SKILLS_EXPRES@	literal TEXT_GUI_MENUGUIDE_SKILLS_EXPRESSIONS_RENOWN
+005f6263	0894	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f6269	089b	01256f24	??_C@_0BI@PNNIEMAP@PC_RING_PIC_EXPR_RENOWN?$AA@	literal PC_RING_PIC_EXPR_RENOWN
+005f6271	08a3	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f628d	08bf	005f45b5	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	
+005f6295	08c7	0099eae0	??1CCharString@@QAE@XZ	registry
+005f629d	08cf	0099eae0	??1CCharString@@QAE@XZ	registry
+005f62a3	08d6	01256d30	??_C@_0BI@LJPOBHAD@TEXT_GUI_MENU_ALIGNMENT?$AA@	literal TEXT_GUI_MENU_ALIGNMENT
+005f62ab	08de	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f62bb	08ed	009c95e0	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	registry
+005f62c4	08f6	0099b7d0	??4CWideString@@QAEABV0@ABV0@@Z	registry
+005f62cc	08fe	0099b510	??1CWideString@@QAE@XZ	registry
+005f62d4	0906	0099eae0	??1CCharString@@QAE@XZ	registry
+005f62da	090d	01256d00	??_C@_0DA@BHBJJDLP@TEXT_GUI_MENUGUIDE_SKILLS_EXPRES@	literal TEXT_GUI_MENUGUIDE_SKILLS_EXPRESSIONS_ALIGNMENT
+005f62e2	0915	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f62e8	091c	01256f08	??_C@_0BL@ONOIGPPH@PC_RING_PIC_EXPR_ALIGNMENT?$AA@	literal PC_RING_PIC_EXPR_ALIGNMENT
+005f62f0	0924	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f630c	0940	005f45b5	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	
+005f6314	0948	0099eae0	??1CCharString@@QAE@XZ	registry
+005f631c	0950	0099eae0	??1CCharString@@QAE@XZ	registry
+005f6322	0957	01256ccc	??_C@_0BG@BODDFJJM@TEXT_GUI_MENU_STEALTH?$AA@	literal TEXT_GUI_MENU_STEALTH
+005f632a	095f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f633a	096e	009c95e0	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	registry
+005f6343	0977	0099b7d0	??4CWideString@@QAEABV0@ABV0@@Z	registry
+005f634b	097f	0099b510	??1CWideString@@QAE@XZ	registry
+005f6353	0987	0099eae0	??1CCharString@@QAE@XZ	registry
+005f6359	098e	01256c9c	??_C@_0CO@PDIPEHDG@TEXT_GUI_MENUGUIDE_SKILLS_EXPRES@	literal TEXT_GUI_MENUGUIDE_SKILLS_EXPRESSIONS_STEALTH
+005f6361	0996	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f6367	099d	01256eec	??_C@_0BJ@OGLPCPKO@PC_RING_PIC_EXPR_STEALTH?$AA@	literal PC_RING_PIC_EXPR_STEALTH
+005f636f	09a5	0099ebf0	??0CCharString@@QAE@PBDJ@Z	registry
+005f638b	09c1	005f45b5	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	
+005f6393	09c9	0099eae0	??1CCharString@@QAE@XZ	registry
+005f639b	09d1	0099eae0	??1CCharString@@QAE@XZ	registry
+005f63a3	09d9	0099b510	??1CWideString@@QAE@XZ	registry
+005f63ab	09e1	004291de	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registry
+005f63b3	09e9	004291de	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registry
+005f63bb	09f1	004291de	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registry
+005f63c8	09fe	00bfea14	_free	registry
+005f63d6	0a0c	00bfea14	_free	registry
+005f63e4	0a1a	00bfea14	_free	registry
+005f63f2	0a28	00bfea14	_free	registry
+005f6400	0a36	00bfea14	_free	registry

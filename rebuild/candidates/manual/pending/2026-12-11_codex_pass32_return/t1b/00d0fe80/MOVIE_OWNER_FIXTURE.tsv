@@ -1,0 +1,8 @@
+symbol	native	extent	offset	operand_symbol	target
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	66	1f	??3@YAXPAX@Z	00bfe9bc
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	66	36	??_7CScriptGameResourceObjectBase@@6B@	0126008c
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	66	3e	??1CBaseObject@@MAE@XZ	0099a430
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	006e7bd0	87	1f	??3@YAXPAX@Z	00bfe9bc
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	006e7bd0	87	38	??_7CScriptGameResourceObjectBase@@6B@	0126008c
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	006e7bd0	87	3d	??1CBaseObject@@MAE@XZ	0099a430
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	006e7bd0	87	4a	??3@YAXPAX@Z	00bfe9bc

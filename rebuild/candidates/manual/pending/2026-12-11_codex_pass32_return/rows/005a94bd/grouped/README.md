@@ -1,0 +1,9 @@
+# OpenInventory
+
+The exact primary uses the original source's three vector declarations on one line at function scope, the signed comparison with the highlighted index, and the same buyable and sellable erase loops. FableWin 0231148D calls GetHighlightedItem and line 1525 compares its stored long with zero. The two ordinary-shop loops start the original buyable and sellable iterators. The first uses buyable.begin(), buyable.end() and buyable.erase(it); the second uses sellable. The two branches call Get on their tattoo and hair-card definition pointers.
+
+The single VC7.1 translation unit includes the actual typed InitialiseBuyableItems, the complete ConstructNormalShopList and the header's inline definition of vector<pair<long,long> >::erase. These three definitions suffice to restore the 1,482-byte primary. Code-generation controls in CONTEXT.tsv record trials with the three bodies isolated. The exact build emits the original test of the signed highlighted index and shares the loop-footer comparison at the buyable-loop entry. The earlier diagnostic scope is unnecessary.
+
+The original lookup and stock initializer are inline companions in this reconstruction. The object reproduces all 917 bytes and all 34 operands of InitialiseBuyableItems. Its GetMenuBranchFromDefIndex has all 897 masked bytes equal. The normal shop-list companion remains 9,436 bytes against 9,469 in retail. It requires a separate owner check. The seven file-local UI strings carry the native initializer text. The grouped helpers have inline linkage so they can be audited as selectable copies.
+
+Run verify.py with the lane's compiler runner and retail executable. It rebuilds the original source, reads actual COFF addends and accepts only a byte-identical rebound body. The 72 operands resolve to 42 distinct native destinations. See PRIMARY.tsv and OPERANDS.tsv. The mapped copies are listed in PICKANY.log. Behavior and final selectable-copy checks remain open.

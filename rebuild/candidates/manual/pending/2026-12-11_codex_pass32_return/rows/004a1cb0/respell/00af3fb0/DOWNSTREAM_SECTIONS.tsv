@@ -1,0 +1,2 @@
+symbol	target	bytes	fields	masked_differences
+?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NAAVC3DBoundingSphere@@MABV?$CParticleUpdateParameters@KK@2@@Z	00af3fb0	85	0	0

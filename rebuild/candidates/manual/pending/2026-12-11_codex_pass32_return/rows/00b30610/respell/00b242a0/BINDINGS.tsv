@@ -1,0 +1,5 @@
+kind	field	before_symbol	after_symbol
+self	00b242a0	?ClipBox@CEngine@@QAE_NABVC3DBoundingBox@@@Z	?ClipBox@CEngine@@UBE_NABVC3DBoundingBox@@@Z
+operand	00b242ac	?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z	?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z
+operand	00b242b6	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A
+operand	00b242bb	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z

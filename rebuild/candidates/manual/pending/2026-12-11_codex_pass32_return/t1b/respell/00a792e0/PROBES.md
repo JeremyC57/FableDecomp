@@ -1,0 +1,1 @@
+The current branch owner and port both match all 238 retail leaf bytes. The leaf symbol and relocation offsets are unchanged. The BlockedNode operand now uses the private static spelling, proved by both original PDB publics. See 00a7a0a0/BLOCKEDNODE_PORTS.tsv for before/after helper and vtable checks and 00a7a0a0/PORT_TESTS.tsv for the original fixture.

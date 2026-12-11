@@ -1,0 +1,4 @@
+symbol	bytes	raw_candidates	first_candidates	conclusion
+??0C3DVector@@QAE@MMM@Z	25	60	004014e0,004048a0,004a8b10,0050dff0,0050e040,0063edf0,00642720,006619a0,00668880,006a4b10,006f8bc0,0070bbf0,00736b40,00737220,00745e20	no independent native incoming call for this out-of-line copy
+??0CMatrix3x4@@QAE@XZ	3	1219	00403810,00404870,004048e0,0040d4a0,0040d540,0040d580,0040d6e0,0040d720,0040d780,0040d950,00410449,004134b0,00415b20,00415d60,00418fd5	no independent native incoming call for this out-of-line copy
+?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z	86	1	006b4cc0	unique complete 86-byte retail body, padding on both ends; no direct call/jump or absolute pointer to this detached copy

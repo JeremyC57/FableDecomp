@@ -1,0 +1,14 @@
+offset	symbol	retail_target	basis	checked_value
++0010	?GetPos@CThing@@QBEABVC3DVector@@XZ	0x4c73d0	packet/PDB binding	0x4c73d0
++00bc	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	0x8f0b20	packet/PDB binding	0x8f0b20
++00d1	__real@3f000000	0x122f59c	float pool	0000003f
++00e2	__real@3f000000	0x122f59c	float pool	0000003f
++010a	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0x40f020	physical COMDAT identity	0x40f020
++0129	?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	0x4bffc0	packet/PDB binding	0x4bffc0
++0165	?GetPos@CThing@@QBEABVC3DVector@@XZ	0x4c73d0	packet/PDB binding	0x4c73d0
++027b	??_C@_0CE@DCDNBFPH@TAVERN_GAME_OBJECT_SELECTION_CHA@	0x125603c	literal section bytes	TAVERN_GAME_OBJECT_SELECTION_CHANGE
++0284	??0CCharString@@QAE@PBDJ@Z	0x99ebf0	packet/PDB binding	0x99ebf0
++0290	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	0x5ea950	packet/PDB binding	0x5ea950
++0299	??1CCharString@@QAE@XZ	0x99eae0	packet/PDB binding	0x99eae0
++02c1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0x40f020	physical COMDAT identity	0x40f020
++02ea	?SetAsHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXMMABVCRGBColour@@_N1W4EAppearanceMeshEffectPriority@2@PAX@Z	0x4c04c0	packet/PDB binding	0x4c04c0

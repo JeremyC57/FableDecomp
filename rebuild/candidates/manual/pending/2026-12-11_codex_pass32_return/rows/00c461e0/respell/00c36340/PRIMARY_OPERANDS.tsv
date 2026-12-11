@@ -1,0 +1,6 @@
+field	symbol	target
+00c36343	__ehhandler$?UpdateEmitters@CAmbientZone@@QAEXXZ	0121443f
+00c36349	__except_list	00000000
+00c36351	__except_list	00000000
+00c36359	??_7CAmbientEmitterUpdateVisitor@@6B@	012b50d4
+00c36379	__except_list	00000000

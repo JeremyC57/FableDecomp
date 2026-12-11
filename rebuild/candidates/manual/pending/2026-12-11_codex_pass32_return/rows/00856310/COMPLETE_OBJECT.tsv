@@ -1,0 +1,13 @@
+name	extent	known_targets
+_fabsf	7	
+?fabs@@YAMM@Z	7	00415a10
+??0C3DVector@@QAE@MMM@Z	25	
+??GC3DVector@@QBE?BV0@ABV0@@Z	35	
+??HC3DVector@@QBE?BV0@ABV0@@Z	35	
+??DC3DVector@@QBE?BV0@M@Z	35	
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	31	
+?GetSquaredMagnitude2D@C3DVector@@QBEMXZ	20	
+?Dot@C3DVector@@QBE?BMABV1@@Z	27	
+?begin@?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@V1@@2@XZ	3	
+?end@?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@V1@@2@XZ	4	
+?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis@?A0xb3bb2fef@@YIXAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABVCThing@@@Z	600	00856310

@@ -1,0 +1,4 @@
+variant	length	expected_extent	masked_differences	relocations
+stock	645	645	0	28
+shared public destructor	645	645	0	28
+shared base destructor	645	645	0	28

@@ -1,0 +1,12 @@
+0x25	??$GetSubDef@VCShipDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShipDef@@@@@Z
+0x6a	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+0x6f	?GetFrame@CWorld@@SIJXZ
+0xda	__real@3d888889
+0xe0	__real@401921fb60000000
+0xee	?Rotate@CRightHandedSet@@QAEXABVC3DVector@@M@Z
+0x104	__real@3d888889
+0x14c	__real@401921fb60000000
+0x15a	?Rotate@CRightHandedSet@@QAEXABVC3DVector@@M@Z
+0x167	__real@3d888889
+0x16d	__real@401921fb60000000
+0x19e	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ

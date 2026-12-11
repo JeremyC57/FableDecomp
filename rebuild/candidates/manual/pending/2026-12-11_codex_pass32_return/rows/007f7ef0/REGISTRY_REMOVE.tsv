@@ -1,0 +1,4 @@
+address	registered_guess	proven_replacement	evidence
+007f7ef0	?FindIfNotActivated@@YIPAPAVCThing@@PAPAV1@0UCNotTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z	??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z	Former 007f7870 operand. See respell/007f7870/BINDINGS.tsv and rows/007f7ef0/PROBES.md.
+007f7c10	?FindIfActivated@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z	??$__find_if@PAPAVCThing@@VCIsTriggerActivated@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUrandom_access_iterator_tag@0@@Z	Former 007f7870 operand. See respell/007f7870/BINDINGS.tsv and rows/007f7ef0/PROBES.md.
+007f7e70	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQAVCThing@@@Z	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z	Former 007f7e70 self. See respell/007f7e70/BINDINGS.tsv and rows/007f7ef0/PROBES.md.

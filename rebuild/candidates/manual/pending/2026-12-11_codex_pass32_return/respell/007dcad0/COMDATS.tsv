@@ -1,0 +1,37 @@
+symbol	bytes	address	grade
+??2@YAPAXIPAX@Z	5	00405c10	RELOCATION_MATCH
+??0__true_type@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??0__false_type@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		NO_REGISTERED_ADDRESS
+?size@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QBEIXZ	24		NO_REGISTERED_ADDRESS
+?_M_set@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@00@Z	23		NO_REGISTERED_ADDRESS
+?allocate@?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@std@@QAEPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@IPBX@Z	31		NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@std@@QAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@I@Z	18		NO_REGISTERED_ADDRESS
+?size@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QBEIXZ	9		NO_REGISTERED_ADDRESS
+??1?$allocator@PAVCCard@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+??1?$_STLP_alloc_proxy@PAPAVCCard@@PAV1@V?$allocator@PAVCCard@@@std@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+??0?$allocator@PAVCCard@@@std@@QAE@ABV01@@Z	5		NO_REGISTERED_ADDRESS
+?allocate@?$allocator@PAVCCard@@@std@@QAEPAPAVCCard@@IPBX@Z	28		NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@PAVCCard@@@std@@QAEXPAPAVCCard@@I@Z	18		NO_REGISTERED_ADDRESS
+??$max@I@std@@YAABIABI0@Z	17		NO_REGISTERED_ADDRESS
+??$__uninitialized_copy@PAVCCard@@@std@@YAPAPAVCCard@@PBQAV1@0PAPAV1@ABU__true_type@0@@Z	40		NO_REGISTERED_ADDRESS
+??$__destroy_aux@PAPAVCCard@@@std@@YAXPAPAVCCard@@0ABU__true_type@0@@Z	1		NO_REGISTERED_ADDRESS
+?get_allocator@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QBE?AV?$allocator@PAVCCard@@@2@XZ	7		NO_REGISTERED_ADDRESS
+??1?$_Vector_base@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@XZ	14		NO_REGISTERED_ADDRESS
+??0?$_STLP_alloc_proxy@PAPAVCCard@@PAV1@V?$allocator@PAVCCard@@@std@@@std@@QAE@ABV?$allocator@PAVCCard@@@1@PAPAVCCard@@@Z	11		NO_REGISTERED_ADDRESS
+??$__destroy@PAPAVCCard@@PAV1@@std@@YAXPAPAVCCard@@00@Z	1		NO_REGISTERED_ADDRESS
+??0?$_Vector_base@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@IABV?$allocator@PAVCCard@@@1@@Z	56		NO_REGISTERED_ADDRESS
+??$_Destroy@PAPAVCCard@@@std@@YAXPAPAVCCard@@0@Z	1		NO_REGISTERED_ADDRESS
+??0?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@ABV01@@Z	95	007dc350	RELOCATION_MATCH
+??1?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@XZ	14		NO_REGISTERED_ADDRESS
+??$_Construct@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V12@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@ABV10@@Z	19		NO_REGISTERED_ADDRESS
+??$__uninitialized_copy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABU__false_type@0@@Z	115	007dc500	RELOCATION_MATCH
+??$__uninitialized_fill_n@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@IV12@@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z	127	007dc580	RELOCATION_MATCH
+??_G?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEPAXI@Z	40		NO_REGISTERED_ADDRESS
+??$_Destroy@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@@Z	20		NO_REGISTERED_ADDRESS
+??$__destroy_aux@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@0ABU__false_type@0@@Z	41		NO_REGISTERED_ADDRESS
+??$__destroy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V12@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@00@Z	41		NO_REGISTERED_ADDRESS
+??$_Destroy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@0@Z	41		NO_REGISTERED_ADDRESS
+?_M_clear@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXXZ	57	007dc930	RELOCATION_MATCH
+?_M_insert_overflow@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z	203	007dc9a0	RELOCATION_MATCH
+?push_back@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEXABV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@@Z	59	007dcad0	RELOCATION_MATCH

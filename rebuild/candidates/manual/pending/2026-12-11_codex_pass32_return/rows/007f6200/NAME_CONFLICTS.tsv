@@ -1,0 +1,4 @@
+target	witness	reason
+007f7040	nf378	T3 records the original anonymous namespace token ?A0xca0d66cb. Both PDBs agree on this token. The compiler generates a different token for each independently compiled path. The verified same-TU definition and both spellings are recorded in the receipts.
+006a7eb0	nf312	The predicate now uses the original const reference operator. Prior pointer-argument caller is removed in the supplied 007f6df0 RESPELL. The old self port remains separately queued.
+006a7580	nf312	The supplied predicate now uses the original reference operator. Prior pointer-argument caller is removed in 007f6df0. The historical self port remains separately queued.

@@ -1,0 +1,40 @@
+symbol	bytes	address	grade
+??2@YAPAXIPAX@Z	5	00405c10	EQUAL
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	EQUAL
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	EQUAL
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	EQUAL
+?GetRegionID@CNavRegion@@QBEJXZ	3		NO_REGISTERED_ADDRESS
+?GetRegionConnectedTo@CNavRegionConnection@@QBEAAVCNavRegion@@ABV2@@Z	14		NO_REGISTERED_ADDRESS
+?empty@?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QBE_NXZ	14		NO_REGISTERED_ADDRESS
+??0?$allocator@PBVCNavRegion@@@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??1?$allocator@PBVCNavRegion@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+??D?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QBEABV?$CCountedPointer@VCNavRegionConnection@@@@XZ	6		NO_REGISTERED_ADDRESS
+??E?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEAAU01@XZ	9		NO_REGISTERED_ADDRESS
+??C?$CCountedPointer@VCNavRegionConnection@@@@QBEPAVCNavRegionConnection@@XZ	3		NO_REGISTERED_ADDRESS
+??0?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		NO_REGISTERED_ADDRESS
+??D?$_List_iterator@PBVCNavRegion@@U?$_Nonconst_traits@PBVCNavRegion@@@std@@@std@@QBEAAPBVCNavRegion@@XZ	6		NO_REGISTERED_ADDRESS
+??0?$allocator@U?$_List_node@PBVCNavRegion@@@std@@@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??1?$allocator@U?$_List_node@PBVCNavRegion@@@std@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+?allocate@?$allocator@U?$_List_node@PBVCNavRegion@@@std@@@std@@QAEPAU?$_List_node@PBVCNavRegion@@@2@IPBX@Z	31		NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@U?$_List_node@PBVCNavRegion@@@std@@@std@@QAEXPAU?$_List_node@PBVCNavRegion@@@2@I@Z	18		NO_REGISTERED_ADDRESS
+??0?$_List_iterator@PBVCNavRegion@@U?$_Nonconst_traits@PBVCNavRegion@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		NO_REGISTERED_ADDRESS
+??0?$allocator@U?$_List_node@PBVCNavRegion@@@std@@@std@@QAE@ABV01@@Z	5		NO_REGISTERED_ADDRESS
+??$_Destroy@PBVCNavRegion@@@std@@YAXPAPBVCNavRegion@@@Z	1		NO_REGISTERED_ADDRESS
+?begin@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@2@XZ	13		NO_REGISTERED_ADDRESS
+?end@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@2@XZ	11		NO_REGISTERED_ADDRESS
+?begin@?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAE?AU?$_List_iterator@PBVCNavRegion@@U?$_Nonconst_traits@PBVCNavRegion@@@std@@@2@XZ	13		NO_REGISTERED_ADDRESS
+?end@?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAE?AU?$_List_iterator@PBVCNavRegion@@U?$_Nonconst_traits@PBVCNavRegion@@@std@@@2@XZ	11		NO_REGISTERED_ADDRESS
+?erase@?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAE?AU?$_List_iterator@PBVCNavRegion@@U?$_Nonconst_traits@PBVCNavRegion@@@std@@@2@U32@@Z	34		NO_REGISTERED_ADDRESS
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PBVCNavRegion@@@std@@U12@V?$allocator@U?$_List_node@PBVCNavRegion@@@std@@@2@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+?_M_create_node@?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@IAEPAU?$_List_node@PBVCNavRegion@@@2@ABQBVCNavRegion@@@Z	28		NO_REGISTERED_ADDRESS
+?clear@?$_List_base@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAEXXZ	47		NO_REGISTERED_ADDRESS
+??0?$_STLP_alloc_proxy@PAU?$_List_node@PBVCNavRegion@@@std@@U12@V?$allocator@U?$_List_node@PBVCNavRegion@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PBVCNavRegion@@@std@@@1@PAU?$_List_node@PBVCNavRegion@@@1@@Z	11		NO_REGISTERED_ADDRESS
+?front@?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAEAAPBVCNavRegion@@XZ	8		NO_REGISTERED_ADDRESS
+?pop_front@?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAEXXZ	22		NO_REGISTERED_ADDRESS
+?insert@?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAE?AU?$_List_iterator@PBVCNavRegion@@U?$_Nonconst_traits@PBVCNavRegion@@@std@@@2@U32@ABQBVCNavRegion@@@Z	53		NO_REGISTERED_ADDRESS
+??0?$_List_base@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAE@ABV?$allocator@PBVCNavRegion@@@1@@Z	32		NO_REGISTERED_ADDRESS
+??1?$_List_base@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAE@XZ	62		NO_REGISTERED_ADDRESS
+??0?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAE@ABV?$allocator@PBVCNavRegion@@@1@@Z	32		NO_REGISTERED_ADDRESS
+??1?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAE@XZ	5		NO_REGISTERED_ADDRESS
+?push_back@?$list@PBVCNavRegion@@V?$allocator@PBVCNavRegion@@@std@@@std@@QAEXABQBVCNavRegion@@@Z	45		NO_REGISTERED_ADDRESS
+?IsConnectedToRegion@CNavRegion@@QBE_NABV1@@Z	298	00a77780	EQUAL

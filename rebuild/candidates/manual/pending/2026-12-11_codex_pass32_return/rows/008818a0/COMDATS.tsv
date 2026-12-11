@@ -1,0 +1,20 @@
+symbol	size	retail_owner	verification
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	exact after full relocation
+??0_List_iterator_base@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	exact after full relocation
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	exact after full relocation
+??0CRGBFloatColour@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?Initialise@CRGBFloatColour@@QAEXMMMM@Z	30		no address in the supplied binding, self or spelling tables
+?SetToDefault@CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXXZ	31		no address in the supplied binding, self or spelling tables
+?GetConstantFPS@CMainGameComponent@@SIJXZ	6		no address in the supplied binding, self or spelling tables
+?erase@?$set@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAEIABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	5		no address in the supplied binding, self or spelling tables
+??0?$_List_iterator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??D?$_List_iterator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QBEAAUCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@XZ	6		no address in the supplied binding, self or spelling tables
+??E?$_List_iterator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEAAU01@XZ	9		no address in the supplied binding, self or spelling tables
+??0?$_List_iterator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		no address in the supplied binding, self or spelling tables
+??$GFDebugPDynamicCast@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAUCScreenFilterEntry@23@@@YIPAUCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@PAUCStackEntry@12@PAU012@@Z	3		no address in the supplied binding, self or spelling tables
+??$GFLimit@MHM@@YIXAAMABHABM@Z	40		no address in the supplied binding, self or spelling tables
+??0CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAE@XZ	33		no address in the supplied binding, self or spelling tables
+?begin@?$list@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE?AU?$_List_iterator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@XZ	13		no address in the supplied binding, self or spelling tables
+?end@?$list@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE?AU?$_List_iterator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@XZ	11		no address in the supplied binding, self or spelling tables
+?DeleteScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z	410	008818a0	exact after full relocation

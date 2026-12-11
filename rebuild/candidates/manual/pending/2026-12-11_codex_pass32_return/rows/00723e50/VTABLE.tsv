@@ -1,0 +1,5 @@
+table	slot	function	target	proof
+0x1265f84	63	GetFacingAngleXY	0x723b30	incoming or consumed existing virtual table; leaf emits none
+0x1265f84	77	SetRHSetAsFlushOnNormal	0x723e50	incoming or consumed existing virtual table; leaf emits none
+0x1265f84	78	SetRHSetAsFlushOnGround	0x723a10	incoming or consumed existing virtual table; leaf emits none
+0x1265f84	95	UpdateOldRHSet	0x723930	incoming or consumed existing virtual table; leaf emits none

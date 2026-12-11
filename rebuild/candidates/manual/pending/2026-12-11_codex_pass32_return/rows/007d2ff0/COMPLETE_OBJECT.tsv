@@ -1,0 +1,47 @@
+name	extent	known_targets
+@fmodf@8	16	
+@sqrtf@4	9	
+?fmod@@YAMMM@Z	14	
+??0C3DVector@@QAE@MMM@Z	25	
+?GFArcTan@@YIMNN@Z	19	
+?GET_ROUNDED_ANGLE@@YIMM@Z	78	
+?GetAngleXY@C2DVector@@QBEMXZ	86	
+??0C2DVector@@QAE@MM@Z	18	
+??HC2DVector@@QBE?AV0@ABV0@@Z	26	
+??GC2DVector@@QBE?AV0@ABV0@@Z	26	
+??DC2DVector@@QBE?BV0@M@Z	25	
+??KC2DVector@@QBE?BV0@M@Z	31	
+?GetMagnitude@C2DVector@@QBEMXZ	22	
+?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	
+?StatGetTypeName@CTavernGameDef@@SI?AVCCharString@@XZ	19	
+?StatGetTypeName@CTavernGameCoinGolfDef@@SI?AVCCharString@@XZ	19	
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4	
+?GetGameState@CTCTavernGame@@QAE?AW4ETavernGameStates@1@XZ	7	
+?GetConstantFPS@CMainGameComponent@@SIJXZ	6	
+??0?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAE@W4ENullDef@@@Z	11	
+??0?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@W4ENullDef@@@Z	11	
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3	
+?Get@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QBEPBVCTavernGameCoinGolfDef@@XZ	3	
+?Release@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAEXXZ	27	007d4b30
+?Get@?$CDefPointer@$$CBVCTavernGameDef@@@@QBEPBVCTavernGameDef@@XZ	3	
+?Release@?$CDefPointer@$$CBVCTavernGameDef@@@@QAEXXZ	27	005ecf70
+?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	27	
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	27	
+?Assign@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@AAEXPAVCDefPointeeBase@@@Z	48	
+?Assign@?$CDefPointer@$$CBVCTavernGameDef@@@@AAEXPAVCDefPointeeBase@@@Z	48	
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3	
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3	
+??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ	3	
+??1?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAE@XZ	27	007d4b70
+??C?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QBEPBVCTavernGameCoinGolfDef@@XZ	3	
+??1?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ	27	005ed330
+??C?$CDefPointer@$$CBVCTavernGameDef@@@@QBEPBVCTavernGameDef@@XZ	3	
+??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	27	
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	27	
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z	20	
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTavernGameDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	50	
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	50	
+?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ	4	
+??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	182	005ed4a0
+??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z	182	007d4bd0
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	1192	007d2ff0

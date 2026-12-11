@@ -1,0 +1,7 @@
+link_order	assassin	ambush	msg	copy	result
+lld-siblings-first	assassin.obj	ambush.obj	siblings.obj	siblings.obj	0 004ABE60 with 00E39140/00F08590 PASS (248 full watch and interruption scenarios, handle counts)
+lld-assassin-first	assassin.obj	ambush.obj	assassin.obj	assassin.obj	0 004ABE60 with 00E39140/00F08590 PASS (248 full watch and interruption scenarios, handle counts)
+lld-ambush-first	assassin.obj	ambush.obj	ambush.obj	ambush.obj	0 004ABE60 with 00E39140/00F08590 PASS (248 full watch and interruption scenarios, handle counts)
+ms-siblings-first	assassin.obj	ambush.obj	siblings.obj	siblings.obj	0 004ABE60 with 00E39140/00F08590 PASS (248 full watch and interruption scenarios, handle counts)
+ms-assassin-first	assassin.obj	ambush.obj	assassin.obj	assassin.obj	0 004ABE60 with 00E39140/00F08590 PASS (248 full watch and interruption scenarios, handle counts)
+ms-ambush-first	assassin.obj	ambush.obj	ambush.obj	ambush.obj	0 004ABE60 with 00E39140/00F08590 PASS (248 full watch and interruption scenarios, handle counts)

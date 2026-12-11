@@ -1,0 +1,176 @@
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#if !defined(FABLE_TEST_LINK_SUBJECT) && !defined(FABLE_AMBIENT_PORT)
+#include "00c61d10.cpp"
+#else
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#define FABLE_RETAIL_AMBIENT_EVENT_PASS32
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CAmbientEvent.h"
+#endif
+void CGridCursorItems::Slot0() {}
+void CGridCursorItems::Slot1() {}
+void CGridCursorItems::Slot2() {}
+void CGridCursorItems::Slot3() {}
+void CGridCursorItems::Slot4() {}
+void CGridCursorItems::Slot5() {}
+void CGridCursorItems::Slot6() {}
+void CGridCursorItems::Slot7() {}
+void CGridCursorItems::Slot8() {}
+void CGridCursorItems::Slot9() {}
+void CGridCursorItems::ForEach(CGridCursorVisitor*) {}
+
+
+static unsigned long checks, errors, plays, callbackCount;
+static unsigned long sample, randomCalls;
+static CAmbientEmitter* currentEmitter;
+static CAmbientEvent* currentEvent;
+static CSequenceItem region;
+static float expectedVolume, expectedZ, expectedX, expectedY;
+static unsigned short wantGainMask, wantPitchMask, wantGain, wantPitch;
+static CSoundEventManager* expectedManager;
+static int values[4];
+static void checkAt(bool condition, int line) {
+    ++checks;
+    if (!condition) {
+        if (errors < 6) printf("case %lu check %lu line %d\n", sample, checks,line);
+        ++errors;
+    }
+}
+#define check(value) checkAt((value), __LINE__)
+static int __cdecl controlledRandom() {
+    check(randomCalls < 4);
+    return values[randomCalls++ & 3];
+}
+extern "C" int (__cdecl* _imp__rand)() = controlledRandom;
+float g_defaultRangeMin=1.0f, g_defaultRangeMax=30.0f;
+CSoundPosition::CSoundPosition() : Relative(true) {
+    Position.X=150; Position.Y=151; Position.Z=152;
+}
+CAmbientCube::CAmbientCube(float) {}
+unsigned long CPKArray::GetCapacity() const { return Capacity; }
+unsigned long CPKArray::GetCount() const { return Count; }
+unsigned long CPKArray::GetRandom() {
+    check(this == &currentEmitter->Cells);
+    return sample & 15;
+}
+CSequenceItem* CAmbientScene::Lookup(unsigned long item) {
+    check(this == currentEmitter->Zone->Scene && item == (sample & 15));
+    return &region;
+}
+float CAmbientEmitter::GetVolume() const {
+    check(this == currentEmitter);
+    return expectedVolume;
+}
+float CFloatPair::GetX() const { return X; }
+class Probe : public CGridHeightProvider {
+public:
+    float GetHeight(CGridCellKey key) {
+        ++callbackCount;
+        check(key.X==region.Offset.X+currentEmitter->Zone->Scene->Grid.CellOrigin.Coordinates.X);
+        check(key.Y==region.Offset.Y+currentEmitter->Zone->Scene->Grid.CellOrigin.Coordinates.Y);
+        return (float)(sample % 19) - 9.25f;
+    }
+    long GetTrackId(CGridCellKey) { check(false); return 0; }
+};
+static void applyExpected(const PKCFlagPatch& patch) {
+    unsigned short both=wantGainMask | patch.GainMask;
+    wantGain=(unsigned short)((wantGain & wantGainMask) | (both & patch.GainValue));
+    wantGainMask=both;
+    both=wantPitchMask | patch.PitchMask;
+    wantPitch=(unsigned char)((wantPitch & wantPitchMask) | (both & patch.PitchValue));
+    wantPitchMask=both;
+}
+static void fill(PKCFlagPatch& patch,unsigned int variant) {
+    unsigned int seed = (sample+1) * (variant+1);
+    patch.GainMask=(unsigned short)(seed*53); patch.GainValue=(unsigned short)(seed*2051);
+    patch.PitchMask=(unsigned short)(seed*13); patch.PitchValue=(unsigned short)(seed*101);
+}
+long CSoundEventManager::Play(long sound,long flags,const CPKVoiceParams* params) {
+    ++plays;
+    check(this==expectedManager && flags==0 && sound==(long)currentEvent->SoundDefinition);
+    check(params->EmitterId==0x45 && params->Is3D==1);
+    check(fabs(params->Gain - expectedVolume*(currentEvent->Random?1.0f:currentEmitter->Zone->Cube.m_level.m_value)) < 0.000001f);
+    check(params->UserData==0 && params->Pitch==1.0f && params->Pan==0 && params->WhichCallbacks==0);
+    check(fabs(params->Position.Position.X-expectedX)<0.0001);
+    check(fabs(params->Position.Position.Y-expectedY)<0.0001);
+    check(fabs(params->Position.Position.Z-expectedZ)<0.0001);
+    check(!params->Position.Relative);
+    PKCDeferredBank* bank=currentEmitter->Definition->Parent->Parent;
+    check(params->Unrecovered48==bank->RangeStart && params->Unrecovered4c==bank->RangeEnd);
+    unsigned long bits=currentEmitter->Zone->Scene->Grid.World->UseDistanceRange ? 0x20c : 0x200;
+    check(params->Overrides.WhichParams==bits);
+    check(params->Overrides.WhichGainSendFaders==wantGainMask && params->Overrides.WhichPitchSendFaders==wantPitchMask);
+    check(params->Overrides.Params.GetGainSendFaders()==wantGain && params->Overrides.Params.GetPitchSendFaders()==wantPitch);
+    check(fabs(params->Overrides.Params.GetProbability()-1.0f) < 0.00002f);
+    if (bits & 4) {
+        check(fabs(params->Overrides.Params.GetMinDist()-(13.0f*10000.0f/65535.0f)) < 0.00001f);
+        check(fabs(params->Overrides.Params.GetMaxDist()-(45.0f*10000.0f/65535.0f)) < 0.00001f);
+    }
+    return 732;
+}
+union ManagerImage { unsigned long align; unsigned char bytes[sizeof(CSoundEventManager)]; };
+int main() {
+    Probe provider;
+    ManagerImage manager;
+    CAmbientScene scene;
+    CAmbientZone zone = { &scene, {0}, {0,0}, {0}, {0,0}, CAmbientCube(0), 1.0f };
+    CAmbientEmitter emitter;
+    CAmbientDef definition;
+    CAmbientBankLayer layer;
+    PKCDeferredBank bank;
+    CGridCursorWorld world;
+    CGridListenerHolder device;
+    CGridListenerLink system;
+    expectedManager=reinterpret_cast<CSoundEventManager*>(manager.bytes);
+    world.Link=&system; system.Holder=&device;
+    device.Listener=reinterpret_cast<CGridListener*>(manager.bytes);
+    emitter.Zone=&zone; emitter.Definition=&definition; definition.Parent=&layer; layer.Parent=&bank;
+    scene.Grid.World=&world;
+    currentEmitter=&emitter;
+    for (sample=0;sample<4096;++sample) {
+        CAmbientEvent event(&bank,(sample & 1)!=0);
+        currentEvent=&event;
+        emitter.Cells.Count=(sample&2)?4:0; emitter.Cells.Capacity=(sample&4)?8:4;
+        expectedVolume=(sample&8)?((sample&16)?1.25f:0.01f):((sample&16)?-1.0f:0.0f);
+        zone.Cube.m_level.m_bAngle=false; zone.Cube.m_level.m_value=(sample%7)*0.25f;
+        zone.DistanceRange.X=2;zone.DistanceRange.Y=7;
+        zone.HeightRange.X=(sample%17)-8.0f;zone.HeightRange.Y=(sample%29)-14.0f;
+        region.Offset.X=(sample%13)-3.25f;region.Offset.Y=(sample%23)-7.5f;
+        scene.Grid.CellOrigin.Coordinates.X=(sample%7)-3.0f;scene.Grid.CellOrigin.Coordinates.Y=(sample%9)-4.0f;
+        scene.Grid.CellSize=(sample%11)*1.25f;
+        world.Provider=(sample&32)?&provider:0;world.ProviderDisabled=(sample&64)!=0;world.UseDistanceRange=(sample&128)!=0;
+        world.Disabled=(sample&256)!=0;
+        bank.RangeStart=(long)(0x7f000100u+sample);bank.RangeEnd=-(long)sample-100;
+        fill(bank.BasePatch,0);fill(bank.NormalPatch,1);fill(bank.AlternatePatch,2);fill(layer.Patch,3);fill(definition.Patch,4);
+        wantGain=wantPitch=wantGainMask=wantPitchMask=0;
+        applyExpected(bank.BasePatch);applyExpected(bank.AlternatePatch);applyExpected(layer.Patch);applyExpected(definition.Patch);
+        values[0]=(sample&512)?32767:(sample&1024)?16384:0;
+        values[1]=(sample&2048)?127:224;
+        values[2]=(sample*53)%32768;values[3]=(sample*97)%32768;
+        unsigned int start=event.Random?1:0;
+        float unit=1.0f/32767.0f;
+        expectedX=region.Offset.X+scene.Grid.CellOrigin.Coordinates.X+scene.Grid.CellSize*(values[start]*unit);
+        expectedY=region.Offset.Y+scene.Grid.CellOrigin.Coordinates.Y+scene.Grid.CellSize*(values[start+1]*unit);
+        bool height=world.Provider && !world.ProviderDisabled;
+        expectedZ=(height?float(sample%19)-9.25f:0.0f) + zone.HeightRange.X
+                  + (zone.HeightRange.Y-zone.HeightRange.X)*(values[start+2]*unit);
+        bool gated=event.Random && (unsigned long)((double)(emitter.Cells.Capacity*values[0])*unit)>=emitter.Cells.Count;
+        bool play=emitter.Cells.Count && !gated && expectedVolume>0;
+        randomCalls=plays=callbackCount=0;
+        event.Trigger(&emitter);
+        check(plays==(play?1u:0u) && callbackCount==unsigned(play && height));
+        check(randomCalls==unsigned((emitter.Cells.Count && event.Random)?1:0)+(play?3:0));
+        check(event.DueTime==0 && event.Handle==-1);
+    }
+    printf("4096 ambient event paths, %lu checks, %lu failures\n",checks,errors);
+    return errors!=0;
+}

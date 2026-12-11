@@ -1,0 +1,16 @@
+budget	scope	depth	size	operands	differences	actor_constructor_calls	movie_destructor_calls
+10	plain	0	3864	214	1866	3	1
+11	plain	0	3864	214	1866	3	1
+13	plain	0	3864	214	1866	3	1
+14	plain	0	3864	214	1866	3	1
+15	plain	0	3890	216	0	3	0
+17	plain	0	3938	217	1797	0	0
+16	second	0	3890	216	0	3	0
+16	second	1	3938	217	1797	0	0
+16	second	2	3938	217	1797	0	0
+16	second	3	3938	217	1797	0	0
+16	second	4	3938	217	1797	0	0
+13	decl	0	3826	212	2959	6	1
+14	decl	0	3826	212	2959	6	1
+15	decl	0	3842	214	2945	6	0
+16	decl	0	3842	214	2945	6	0

@@ -1,0 +1,5 @@
+field	symbol	target
+00c36432	__real@447a0000	01252370
+00c36450	?UpdateLevel@CAmbientCube@@QAEXM@Z	00c45980
+00c36467	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	00c461e0
+00c3646e	?UpdateEmitters@CAmbientZone@@QAEXXZ	00c36340

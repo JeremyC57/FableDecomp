@@ -1,0 +1,95 @@
+symbol	bytes	mapped_addresses	matching_addresses	registration
+??0C2DCoordI@@QAE@JJ@Z	18			NO_BINDING
+?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ	37			NO_BINDING
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4			NO_BINDING
+??0__true_type@std@@QAE@XZ	3			NO_BINDING
+??0__false_type@std@@QAE@XZ	3			NO_BINDING
+?__stl_throw_out_of_range@std@@YAXPBD@Z	15			NO_BINDING
+?IsDead@CThing@@QBE_NXZ	9			NO_BINDING
+?GetThingSearchTools@CWorld@@QAEAAVCThingSearchTools@@XZ	4			NO_BINDING
+??0CThingFilter_IsNotList@@QAE@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	15			NO_BINDING
+??0CThingFilter_HasTC@@QAE@W4ETCInterfaceType@@@Z	11			NO_BINDING
+??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	44	00434740	00434740	MAPPED
+?StatGetInterfaceType@CTCWeaponTrail@@SI?AW4ETCInterfaceType@@XZ	4			NO_BINDING
+?begin@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@XZ	3			NO_BINDING
+?end@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@XZ	4			NO_BINDING
+?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ	3			NO_BINDING
+?end@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ	4			NO_BINDING
+??D?$CDefPointer@$$CBVCTrapDef@@@@QBEABVCTrapDef@@XZ	3			NO_BINDING
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3			NO_BINDING
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4			NO_BINDING
+??0?$allocator@PBVCThing@@@std@@QAE@XZ	3			NO_BINDING
+??1?$allocator@PBVCThing@@@std@@QAE@XZ	1			NO_BINDING
+?begin@?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAEPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@2@XZ	3			NO_BINDING
+?end@?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAEPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@2@XZ	4			NO_BINDING
+??0?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@QAE@XZ	3			NO_BINDING
+??1?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@QAE@XZ	1			NO_BINDING
+?begin@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEPAPAVCThingGameObject@@XZ	3			NO_BINDING
+?end@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEPAPAVCThingGameObject@@XZ	4			NO_BINDING
+??0?$allocator@PAVCThingGameObject@@@std@@QAE@XZ	3			NO_BINDING
+??1?$allocator@PAVCThingGameObject@@@std@@QAE@XZ	1			NO_BINDING
+?size@?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QBEIXZ	12			NO_BINDING
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	5			NO_BINDING
+?begin@?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@V1@@2@XZ	3			NO_BINDING
+??1?$_STLP_alloc_proxy@PAPBVCThing@@PBV1@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	1			NO_BINDING
+??1?$_STLP_alloc_proxy@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V12@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ	1			NO_BINDING
+??1?$_STLP_alloc_proxy@PAPAVCThingGameObject@@PAV1@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ	1			NO_BINDING
+?_S_whichword@?$_Base_bitset@$08@std@@SIII@Z	6			NO_BINDING
+?_S_whichbit@?$_Base_bitset@$08@std@@SIII@Z	6			NO_BINDING
+?deallocate@?$allocator@PBVCThing@@@std@@QAEXPAPBVCThing@@I@Z	20			NO_BINDING
+?deallocate@?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@QAEXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@2@I@Z	20			NO_BINDING
+?deallocate@?$allocator@PAVCThingGameObject@@@std@@QAEXPAPAVCThingGameObject@@I@Z	20			NO_BINDING
+??0?$allocator@PBVCThing@@@std@@QAE@ABV01@@Z	5			NO_BINDING
+??0?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@QAE@ABV01@@Z	5			NO_BINDING
+??0?$allocator@PAVCThingGameObject@@@std@@QAE@ABV01@@Z	5			NO_BINDING
+??$IS_THING_ALIVE@PAVCThingGameObject@@@@YI_NABQAVCThingGameObject@@@Z	21			NO_BINDING
+??0?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@QAE@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@1@@Z	11			NO_BINDING
+??4?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@QAEAAV01@ABQBVCThing@@@Z	20	0078945e	0078945e	MAPPED
+??D?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@QAEAAV01@XZ	3			NO_BINDING
+??E?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@QAEAAV01@XZ	3			NO_BINDING
+??0?$unary_negate@VCThingFilter_HasTC@@@std@@QAE@ABVCThingFilter_HasTC@@@Z	13			NO_BINDING
+??0?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0x7ff071bd@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@QAE@ABVCThingFilter_IsNotList@@ABVCThingFilter_IsAbleToBeAttacked@?A0x7ff071bd@@ABV?$unary_negate@VCThingFilter_HasTC@@@std@@ABVCThingFilter_IsAffectedByTraps@3@@Z	32			NO_BINDING
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCWeaponTrail@@@@YIPAVCTCWeaponTrail@@PAVCTCBase@@PAV0@@Z	3			NO_BINDING
+??$__destroy@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V12@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@00@Z	15			NO_BINDING
+??$__destroy_aux@PAPBVCThing@@@std@@YIXPAPBVCThing@@0ABU__true_type@0@@Z	3			NO_BINDING
+??$__destroy_aux@PAPAVCThingGameObject@@@std@@YIXPAPAVCThingGameObject@@0ABU__true_type@0@@Z	3			NO_BINDING
+?GetTrapDef@CTCTrapBase@@IBEABVCTrapDef@@XZ	4			NO_BINDING
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	0040f020	MAPPED
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	5			NO_BINDING
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	34			NO_BINDING
+??A?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAEAAU?$pair@VC3DVector@@V1@@1@I@Z	15			NO_BINDING
+?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z	9			NO_BINDING
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13			NO_BINDING
+??1?$_Vector_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	14			NO_BINDING
+??1?$_Vector_base@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ	14			NO_BINDING
+??1?$_Vector_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ	14			NO_BINDING
+??0?$_STLP_alloc_proxy@PAPBVCThing@@PBV1@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@PAPBVCThing@@@Z	11			NO_BINDING
+??0?$_STLP_alloc_proxy@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V12@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@ABV?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@1@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@1@@Z	11			NO_BINDING
+??0?$_STLP_alloc_proxy@PAPAVCThingGameObject@@PAV1@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingGameObject@@@1@PAPAVCThingGameObject@@@Z	11			NO_BINDING
+??$back_inserter@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@0@@Z	5			NO_BINDING
+??$not1@VCThingFilter_HasTC@@@std@@YI?AV?$unary_negate@VCThingFilter_HasTC@@@0@ABVCThingFilter_HasTC@@@Z	7			NO_BINDING
+??$GFFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0x7ff071bd@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@YI?AV?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0x7ff071bd@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@ABVCThingFilter_IsNotList@@ABVCThingFilter_IsAbleToBeAttacked@?A0x7ff071bd@@ABV?$unary_negate@VCThingFilter_HasTC@@@std@@ABVCThingFilter_IsAffectedByTraps@3@@Z	28			NO_BINDING
+??$_Destroy@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@0@Z	13			NO_BINDING
+??$__destroy@PAPBVCThing@@PBV1@@std@@YIXPAPBVCThing@@00@Z	3			NO_BINDING
+??$__destroy@PAPAVCThingGameObject@@PAV1@@std@@YIXPAPAVCThingGameObject@@00@Z	3			NO_BINDING
+?GetTC@CThing@@QAEAAVCTCBase@@W4ETCInterfaceType@@@Z	40			NO_BINDING
+??RCGetThingFromIntelligentPointer@?A0x7ff071bd@@QBEPBVCThing@@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z	12			NO_BINDING
+??RCGetThingFromIntelligentPointer@?A0x7ff071bd@@QBEPBVCThing@@ABV?$CIntelligentPointer@VCThing@@@@@Z	12			NO_BINDING
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	33			NO_BINDING
+??1?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ	35	007898cc	007898cc	MAPPED
+??0?$_Vector_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z	15			NO_BINDING
+??0?$_Vector_base@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@ABV?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@1@@Z	15			NO_BINDING
+??0?$_Vector_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingGameObject@@@1@@Z	15			NO_BINDING
+??$transform@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@2@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0V10@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@Z	55	007896af	007896af	MAPPED
+??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0x7ff071bd@@@Z	55	007896e6	007896e6	MAPPED
+??$_Destroy@PAPBVCThing@@@std@@YIXPAPBVCThing@@0@Z	1			NO_BINDING
+??$_Destroy@PAPAVCThingGameObject@@@std@@YIXPAPAVCThingGameObject@@0@Z	1			NO_BINDING
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	00410de0	MAPPED
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	8	004118c0		MAPPED
+??0?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z	15			NO_BINDING
+??1?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	14			NO_BINDING
+??0?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@ABV?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@1@@Z	15			NO_BINDING
+??0?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingGameObject@@@1@@Z	15			NO_BINDING
+??1?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ	14			NO_BINDING
+??$GetTC@VCTCWeaponTrail@@@CThing@@QAE_NPAPAVCTCWeaponTrail@@@Z	75			NO_BINDING
+?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z	473	0078891d		MAPPED

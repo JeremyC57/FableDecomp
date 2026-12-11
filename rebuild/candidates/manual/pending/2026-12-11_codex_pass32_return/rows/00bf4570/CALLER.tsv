@@ -1,0 +1,2 @@
+owner	extent	relocations	masked_differences	call_operand_va	resolved_target	evidence
+00bdc2d0	237/237	5	0	00bdc3a5	00bf4570	Landed CEngineLandscapeMap::RenderForeground recompiled on the final combined tree. Its E8 operand at 00BDC3A5 resolves to the PDB-named patch member.

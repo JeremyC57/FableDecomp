@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c165a0	??0CVtable012b2ab0@@QAE@PAX@Z	??0CVtable012b2ab0@@QAE@PAX@Z	self
+00c0edf0	??0CHelper_00c0edf0@@QAE@PAX@Z	??0CScriptHost@@QAE@PAX@Z	relocation

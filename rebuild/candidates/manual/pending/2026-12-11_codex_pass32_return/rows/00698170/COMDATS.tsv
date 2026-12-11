@@ -1,0 +1,18 @@
+symbol	length	retail_owner	result
+_fabsf	7		no mapped target in the binding, self or spelling tables
+?fabs@@YAMM@Z	7	00415a10	exact after relocation
+??0C3DVector@@QAE@XZ	3		no mapped target in the binding, self or spelling tables
+??0C3DVector@@QAE@MMM@Z	25		no mapped target in the binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no mapped target in the binding, self or spelling tables
+??GC3DVector@@QBE?BV0@ABV0@@Z	35		no mapped target in the binding, self or spelling tables
+??HC3DVector@@QBE?BV0@ABV0@@Z	35		no mapped target in the binding, self or spelling tables
+??DC3DVector@@QBE?BV0@M@Z	35		no mapped target in the binding, self or spelling tables
+??TC3DVector@@QBE?BV0@ABV0@@Z	57		no mapped target in the binding, self or spelling tables
+?Cross@C3DVector@@QBE?BV1@ABV1@@Z	57	00c25860	exact after relocation
+?GetCamera@CGameCameraManager@@QBEABVCCamera@@XZ	4		no mapped target in the binding, self or spelling tables
+?GetCameraTools@CGameCameraManager@@QBEABVCTools@NCameraModes@@XZ	4		no mapped target in the binding, self or spelling tables
+?GetPosition@CBase@NCameraModes@@QBEABVC3DVector@@XZ	4		no mapped target in the binding, self or spelling tables
+?GetObservedPos@CBase@NCameraModes@@QBEABVC3DVector@@XZ	4		no mapped target in the binding, self or spelling tables
+?Get@?$CCountedPointer@VCBase@NCameraModes@@@@QBEPAVCBase@NCameraModes@@XZ	3		no mapped target in the binding, self or spelling tables
+?GetCameraMode@CGameCameraManager@@QBEPBVCBase@NCameraModes@@XZ	7		no mapped target in the binding, self or spelling tables
+?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z	693	00698170	exact after relocation

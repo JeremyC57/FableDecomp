@@ -1,0 +1,13 @@
+field	symbol	target
+00c37053	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ	0121458f
+00c37059	__except_list	00000000
+00c37061	__except_list	00000000
+00c3706c	?GetMaxRadius@CGridCursor@@QAEMXZ	00c37000
+00c37093	??1CRegionSnapshot@@QAE@XZ	00c463a0
+00c37099	??3@YAXPAX@Z	00bfe9bc
+00c370a2	__real@00000000	0122dedc
+00c370d0	??0CRegionMap@@QAE@MM@Z	00c467d0
+00c370df	??2@YAPAXI@Z	00bfea1a
+00c370fb	??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z	00c46400
+00c37113	??1CRegionMap@@QAE@XZ	00c46860
+00c3711f	__except_list	00000000

@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	extent	stock_vs_retail	port_vs_retail	old_operands	new_operands	changed_functions_vtables_excluding_data_name
+00e2e520	?WatchForHeroAttack@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	?WatchForHeroAttack@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	726/726	EQ	EQ	3	3	none

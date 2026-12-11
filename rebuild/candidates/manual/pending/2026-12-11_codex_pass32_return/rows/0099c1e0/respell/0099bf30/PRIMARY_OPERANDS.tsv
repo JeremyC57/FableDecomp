@@ -1,0 +1,10 @@
+field	symbol	target
+0099bf34	?NoStrings@CWideString@@1JA	013bca20
+0099bf4c	?NoStrings@CWideString@@1JA	013bca20
+0099bf6d	??YCWideString@@QAEABV0@PBG@Z	0099b940
+0099bf7d	?NoStrings@CWideString@@1JA	013bca20
+0099bf8a	?NoStrings@CWideString@@1JA	013bca20
+0099bf9d	?UnassignString@CWideString@@IAEXXZ	0099b4d0
+0099bfc3	_free	00bfea14
+0099bfcc	??3@YAXPAX@Z	00bfe9bc
+0099bfd5	?NoStrings@CWideString@@1JA	013bca20

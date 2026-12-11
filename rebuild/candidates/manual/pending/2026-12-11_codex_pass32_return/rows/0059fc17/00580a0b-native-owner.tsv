@@ -1,0 +1,3 @@
+owner	offset	target_or_size	symbol
+00580a0b	+000d	0057f9bf	?Dtor_0057f9bf@CFlash@@QAEXH@Z
+00580a0b	FULL	29	?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z

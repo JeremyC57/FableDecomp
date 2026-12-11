@@ -1,0 +1,15 @@
+field	symbol	target
+00c36eb6	?Restart@CGridCursor@@QAEXXZ	00c36db0
+00c36ec1	?Begin@CGridCursor@@QAEXPAUCVector3@@@Z	00c36e00
+00c36ecb	?GetCount@CRegionSnapshot@@QBEKXZ	00c463b0
+00c36ee0	?GetXY@CVector3@@QBE?AVC2DVector@@XZ	00c25790
+00c36ef9	?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z	00c463c0
+00c36f07	?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z	00c46e70
+00c36f13	?FindTrack@CGridCursorWorld@@QAEPAUCSequenceTrack@@ABUCGridCellKey@@@Z	00c2a340
+00c36f27	?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ	00c46eb0
+00c36f4b	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z	00c2a390
+00c36f68	?Play@CSequenceTrack@@QAEXABVC3DVector@@M@Z	00c36220
+00c36f78	?GetCellFlag@CRegionSnapshot@@QBEJK@Z	00c463e0
+00c36f84	?Finish@CSequenceTrack@@QAEXK@Z	00c36490
+00c36f8d	?GetCount@CRegionSnapshot@@QBEKXZ	00c463b0
+00c36f9c	?End@CGridCursor@@QAEXXZ	00c36e50

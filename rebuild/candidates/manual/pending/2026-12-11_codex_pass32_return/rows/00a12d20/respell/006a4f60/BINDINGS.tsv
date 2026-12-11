@@ -1,0 +1,3 @@
+owner	site	target	previous	canonical
+006a4f60	SELF	006a4f60	?GetNavCollisionLineList@CThingPhysical@@QAEXPAUSCollisionLineList@@J@Z	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+006a4f60	+0035	00a12d20	?BuildCollisionLines@CPhysicsMeshObject@@QAEXPAUSCollisionLineList@@J@Z	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z

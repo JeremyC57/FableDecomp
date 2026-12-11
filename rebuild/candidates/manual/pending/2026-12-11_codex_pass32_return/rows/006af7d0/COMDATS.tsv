@@ -1,0 +1,10 @@
+symbol	size	retail_owner	verification
+??0C3DVector@@QAE@MMM@Z	25		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+??HC3DVector@@QBE?BV0@ABV0@@Z	35		no address in the supplied binding, self or spelling tables
+??DC3DVector@@QBE?BV0@M@Z	35		no address in the supplied binding, self or spelling tables
+??TC3DVector@@QBE?BV0@ABV0@@Z	57		no address in the supplied binding, self or spelling tables
+?Dot@C3DVector@@QBE?BMABV1@@Z	27		no address in the supplied binding, self or spelling tables
+?Cross@C3DVector@@QBE?BV1@ABV1@@Z	57	00c25860	exact after full relocation
+??ZC3DVector@@QAEABV0@ABV0@@Z	33		no address in the supplied binding, self or spelling tables
+?ImpulseRespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z	612	006af7d0	exact after full relocation

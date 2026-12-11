@@ -1,0 +1,9 @@
+target	symbol	extent	operands	differences
+0049ce00	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	55	0	0
+005ecf70	?Release@?$CDefPointer@$$CBVCTavernGameDef@@@@QAEXXZ	27	0	0
+005ed330	??1?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ	27	0	0
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0	0
+008f27a0	??$GetSubDef@VCTavernGameCardBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	182	4	0
+008f0b20	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	92	1	0
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	3	0
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	3	0

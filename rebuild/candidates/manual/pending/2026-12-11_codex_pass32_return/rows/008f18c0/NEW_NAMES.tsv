@@ -1,0 +1,4 @@
+address	symbol_or_literal	basis
+008f18c0	?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ	Ego_r 009174C0, FableWin 02AF3640, virtual slot 61, same tc_tavern_game_card_base object
+0122f59c	0.5f	3f000000 at the fixed retail pool address, twice in the width and height arithmetic. FableWin contains the same numeric factor.
+0125603c	"TAVERN_GAME_OBJECT_SELECTION_CHANGE"	Exact NUL-terminated COFF section compared to retail at 0125603C.

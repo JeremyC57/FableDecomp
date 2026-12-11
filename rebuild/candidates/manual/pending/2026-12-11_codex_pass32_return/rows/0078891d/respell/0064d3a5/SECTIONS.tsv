@@ -1,0 +1,5 @@
+symbol	bytes	address
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0
+?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	53	0064d3a5

@@ -1,0 +1,49 @@
+call	target	nearest_catalogued_entry	incumbent_symbols
+00c20752	00c20720	00c20750	?GetActivePlayer@CSoundEvent@@QAEPAUCSoundPlayer@@XZ
+00c207a2	00c20720	00c20750	?GetActivePlayer@CSoundEvent@@QAEPAUCSoundPlayer@@XZ
+00c207c2	00c20720	00c207c0	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+00c207f8	00c20720	00c207c0	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+00c20812	00c20720	00c207c0	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+00c20855	00c20720	00c20850	?WaitForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20887	00c20720	00c20880	?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c208e6	00c20720	00c20880	?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20925	00c20720	00c20920	?StopWaitingForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20957	00c20720	00c20950	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@@Z
+00c209c7	00c20720	00c209c0	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z
+00c20a2a	00c20720	00c20a20	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@PAUCPhysicalPlayer@@@Z
+00c20b06	00c20720	00c20b00	?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20b57	00c20720	00c20b50	?StopPhysical@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z
+00c20bb5	00c20720	00c20bb0	?StopVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20be2	00c20720	00c20be0	?GetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSEventLevel@@@Z
+00c20c55	00c20720	00c20be0	?GetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSEventLevel@@@Z
+00c20c85	00c20720	00c20be0	?GetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSEventLevel@@@Z
+00c20cb2	00c20720	00c20be0	?GetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSEventLevel@@@Z
+00c20ce6	00c20720	00c20ce0	?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z
+00c20df6	00c20720	00c20df0	?ResetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20e55	00c20720	00c20df0	?ResetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20e85	00c20720	00c20e80	?MarkIfMatches@CSoundEvent@@QAEXJJ@Z
+00c20eb5	00c20720	00c20e80	?MarkIfMatches@CSoundEvent@@QAEXJJ@Z
+00c20ee2	00c20720	00c20e80	?MarkIfMatches@CSoundEvent@@QAEXJJ@Z
+00c20ef2	00c20720	00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ
+00c20f22	00c20720	00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ
+00c20f42	00c20720	00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ
+00c20f62	00c20720	00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ
+00c21012	00c20720	00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ
+00c21065	00c20720	00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ
+00c21565	00c20720	00c213c0	
+00c21590	00c20720	00c213c0	
+00c215a9	00c20720	00c213c0	
+00c215c2	00c20720	00c213c0	
+00c215db	00c20720	00c213c0	
+00c215f4	00c20720	00c213c0	
+00c21626	00c20720	00c213c0	
+00c2164d	00c20720	00c213c0	
+00c216d6	00c20720	00c213c0	
+00c21706	00c20720	00c213c0	
+00c21756	00c20720	00c21750	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+00c2179e	00c20720	00c21750	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+00c21a26	00c20720	00c21a20	?ActivateThemeDensityDisplay@CThemeDisplay_00c21a20@@QAEXJ@Z
+00c21a59	00c20720	00c21a20	?ActivateThemeDensityDisplay@CThemeDisplay_00c21a20@@QAEXJ@Z
+00c21b30	00c20720	00c21a20	?ActivateThemeDensityDisplay@CThemeDisplay_00c21a20@@QAEXJ@Z
+00c21c03	00c20720	00c21ba0	??0CScriptModuleBase@@QAE@XZ
+00c21c27	00c20720	00c21c20	?Initialize@Object@Row00c21c20@@QAEXPAUOwner@2@IIIPAVCSoundSample@@JJJIPBXPBII_N44E@Z

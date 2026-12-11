@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z	00c2a390_test.obj
+linked	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z	00c2a390.obj

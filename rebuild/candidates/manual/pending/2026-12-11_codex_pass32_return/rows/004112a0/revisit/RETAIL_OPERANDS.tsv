@@ -1,0 +1,48 @@
+object_field	native_field	native_target	emitted_symbol	comparison	evidence
++0008	+0008	0122e02c	??_C@_0BE@EIGJHNPL@CActionInputControl?$AA@	EQ	retail literal 'CActionInputControl'
++0011	+0011	0099ebf0	??0CCharString@@QAE@PBDJ@Z	EQ	binding tables
++0021	+0021	009b9e00	?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	EQ	binding tables
++002c	+002c	0099eae0	??1CCharString@@QAE@XZ	EQ	binding tables
++0042	+0042	009ba790	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	EQ	binding tables
++004d	+004d	0122d70e	??_C@_00CNPNBAHC@?$AA@	EQ	retail literal ''
++0052	+0052	0122e028	??_C@_01ODHLEDKK@?$CI?$AA@	EQ	retail literal '('
++0067	+0067	0122e028	??_C@_01ODHLEDKK@?$CI?$AA@	EQ	retail literal '('
++006c	+006c	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	EQ	binding tables
++007d	+007d	0099eae0	??1CCharString@@QAE@XZ	EQ	binding tables
++0095	+0095	009e2590	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	EQ	binding tables
++00ab	+00ab	009ba790	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	EQ	binding tables
++00b6	+00b6	0122d70e	??_C@_00CNPNBAHC@?$AA@	EQ	retail literal ''
++00bb	+00bb	0122e024	??_C@_01IHBHIGKO@?0?$AA@	EQ	retail literal ','
++00d0	+00d0	0122e024	??_C@_01IHBHIGKO@?0?$AA@	EQ	retail literal ','
++00d5	+00d5	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	EQ	binding tables
++00e6	+00e6	0099eae0	??1CCharString@@QAE@XZ	EQ	binding tables
++00fe	+00fe	009e2590	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	EQ	binding tables
++0115	+0115	009ba790	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	EQ	binding tables
++0120	+0120	0122d70e	??_C@_00CNPNBAHC@?$AA@	EQ	retail literal ''
++0125	+0125	0122e024	??_C@_01IHBHIGKO@?0?$AA@	EQ	retail literal ','
++013a	+013a	0122e024	??_C@_01IHBHIGKO@?0?$AA@	EQ	retail literal ','
++013f	+013f	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	EQ	binding tables
++0150	+0150	0099eae0	??1CCharString@@QAE@XZ	EQ	binding tables
++016b	+016b	0122e0bc	??_C@_0DJ@OIOGAMPO@Unknown?5controller?5type?5specifie@	EQ	retail literal 'Unknown controller type specified in CActionInputControl'
++0174	+0174	0099ebf0	??0CCharString@@QAE@PBDJ@Z	EQ	binding tables
++0183	+0183	009baa90	?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z	EQ	binding tables
++018c	+018c	0099eae0	??1CCharString@@QAE@XZ	EQ	binding tables
++01a6	+01a6	009e2590	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	EQ	binding tables
++01bf	+01bf	009e2590	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	EQ	binding tables
++01d8	+01d8	009e2590	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	EQ	binding tables
++01e6	+01e6	0122e024	??_C@_01IHBHIGKO@?0?$AA@	EQ	retail literal ','
++01ef	+01ef	0099ebf0	??0CCharString@@QAE@PBDJ@Z	EQ	binding tables
++01fb	+01fb	009b9e00	?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	EQ	binding tables
++0206	+0206	0099eae0	??1CCharString@@QAE@XZ	EQ	binding tables
++022d	+022d	009e81e0	?TransferIn@?$CPersistTraits@VC2DVector@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVC2DVector@@@Z	EQ	binding tables
++0239	+0239	009ba790	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	EQ	binding tables
++0246	+0246	0122d70e	??_C@_00CNPNBAHC@?$AA@	EQ	retail literal ''
++024b	+024b	0122e020	??_C@_01PKGAHCOL@?$CJ?$AA@	EQ	retail literal ')'
++0262	+0262	0099eae0	??1CCharString@@QAE@XZ	EQ	binding tables
++0273	+0271	0122e020	??_C@_01PKGAHCOL@?$CJ?$AA@	EQ	retail literal ')'
++0278	+0276	004115a0	?Compare@?$CBasicString@D@@KIJPBD0@Z	DIFFER	differs in native call
++028b	+0283	0099eae0	??1CCharString@@QAE@XZ	EQ	binding tables
++029c	+0294	0122e094	??_C@_0CI@GFNDMHFF@Unknown?5command?5for?5CActionInput@	EQ	retail literal 'Unknown command for CActionInputControl'
++02a5	+029d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	EQ	binding tables
++02b4	+02ac	009baa90	?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z	EQ	binding tables
++02bd	+02b5	0099eae0	??1CCharString@@QAE@XZ	EQ	binding tables

@@ -1,0 +1,1 @@
+0001:00000000       ?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ 0000000000401000     004df4a3.obj

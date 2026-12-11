@@ -1,0 +1,73 @@
+compiled_offset	retail_field	native_target	coff_type	coff_addend	symbol	basis
+0010	005a94cd	0041d122	20	0	?OnOpenMenus@CManager@NUISystem@@SIXXZ	registered native target
+0016	005a94d3	013b8394	6	0	?PSoundManager@@3PAVCASoundManager@@A	registered native target
+0020	005a94dd	01237584	6	0	__real@43fa0000	float contents
+003b	005a94f8	01237584	6	0	__real@43fa0000	float contents
+0041	005a94fe	013b8394	6	0	?PSoundManager@@3PAVCASoundManager@@A	registered native target
+005c	005a9519	01237584	6	0	__real@43fa0000	float contents
+0062	005a951f	013b8394	6	0	?PSoundManager@@3PAVCASoundManager@@A	registered native target
+007f	005a953c	013b86a0	6	0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	registered native target
+0094	005a9551	0041e5f2	20	0	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	registered native target
+00a0	005a955d	004c7a30	20	0	?GetPlayer@CThing@@QAEAAVCPlayer@@XZ	registered native target
+00a7	005a9564	00487dc0	20	0	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	registered native target
+00b8	005a9575	0042ade5	20	0	?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEXXZ	registered native target
+00c3	005a9580	0042ade5	20	0	?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEXXZ	registered native target
+00d8	005a9595	013b8790	6	0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	registered native target
+00dd	005a959a	00437cd0	20	0	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	registered native target
+00e4	005a95a1	0066e7bd	20	0	?GetCurrentScreen@CManager@NHeroInformationScreens@@QAEPBVCBase@2@XZ	registered native target
+00f7	005a95b4	013b8790	6	0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	registered native target
+00fe	005a95bb	00437cd0	20	0	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	registered native target
+0105	005a95c2	0066e799	20	0	?SelectScreenOfType@CManager@NHeroInformationScreens@@QAEXW4EScreenType@2@@Z	registered native target
+010c	005a95c9	005bd4ea	20	0	?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ	registered native target
+014d	005a960a	005bc58f	20	0	?SetInventoryAnimRenderBox@CTCInventoryBase@NInventory@@QAEXABVC2DBoxF@@@Z	registered native target
+0174	005a9631	0059d9ad	20	0	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	registered native target
+01ab	005a9668	005bc4c4	20	0	?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	registered native target
+01b9	005a9676	00410de0	20	0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	registered native target
+01ce	005a968b	0040f020	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered native target
+01f7	005a96b4	00772490	20	0	?IsBarberShop@CTCShop@@QBE_NXZ	registered native target
+0203	005a96c0	00772510	20	0	?IsTattooShop@CTCShop@@QBE_NXZ	registered native target
+020f	005a96cc	00772590	20	0	?IsTitleShop@CTCShop@@QBE_NXZ	registered native target
+021a	005a96d7	0059d820	20	0	?InitialiseSellableItems@CTCInventoryTrade@@QAEXXZ	registered native target
+0225	005a96e2	005bf482	20	0	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	registered native target
+0230	005a96ed	005a30a1	20	0	?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	registered native target
+023b	005a96f8	005bf482	20	0	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	registered native target
+0242	005a96ff	005bcae3	20	0	?GetHighlightedItem@CTCInventoryBase@NInventory@@IBEJXZ	registered native target
+0250	005a970b	005be284	20	0	?SetNumberOfSelectedItemOwned@CTCInventoryBase@NInventory@@IAEXJ@Z	registered native target
+026c	005a9729	0041e5f2	20	0	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	registered native target
+0278	005a9735	0041e5f2	20	0	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	registered native target
+0288	005a9745	00772490	20	0	?IsBarberShop@CTCShop@@QBE_NXZ	registered native target
+029b	005a9758	005d9a10	20	0	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	registered native target
+02a9	005a9766	00593139	20	0	?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z	registered native target
+02d6	005a9793	01253788	6	0	??_C@_0P@ELLCGNPJ@UI_BARBER_MENU?$AA@	literal contents
+02e0	005a979d	00772510	20	0	?IsTattooShop@CTCShop@@QBE_NXZ	registered native target
+02f3	005a97b0	005d9aa0	20	0	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	registered native target
+0301	005a97be	00593139	20	0	?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z	registered native target
+032e	005a97eb	01253774	6	0	??_C@_0BB@NIMGBGMA@UI_TATOOIST_MENU?$AA@	literal contents
+0338	005a97f5	00772590	20	0	?IsTitleShop@CTCShop@@QBE_NXZ	registered native target
+0343	005a9800	01253760	6	0	??_C@_0BC@IKIEIKCN@UI_TITLESHOP_MENU?$AA@	literal contents
+034b	005a9808	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	registered native target
+035a	005a9817	005a29f4	20	0	?ConstructSpecialShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAVCCharString@@@Z	registered native target
+0367	005a9824	0099eae0	20	0	??1CCharString@@QAE@XZ	registered native target
+0388	005a983f	005d9aa0	20	0	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	registered native target
+039a	005a9851	005d9a10	20	0	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	registered native target
+03fd	005a98b4	00593139	20	0	?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z	registered native target
+0423	005a98da	005d9aa0	20	0	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	registered native target
+0436	005a98ed	005d9a10	20	0	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	registered native target
+049a	005a9951	00593139	20	0	?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z	registered native target
+04b9	005a9970	005a04f7	20	0	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	registered native target
+04f4	005a99ab	00486024	20	0	?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z	registered native target
+04fc	005a99b3	00772590	20	0	?IsTitleShop@CTCShop@@QBE_NXZ	registered native target
+050c	005a99c3	00772510	20	0	?IsTattooShop@CTCShop@@QBE_NXZ	registered native target
+051c	005a99d3	00772490	20	0	?IsBarberShop@CTCShop@@QBE_NXZ	registered native target
+0533	005a99ea	01253298	6	0	??_C@_0BK@BHKOLHDE@UI_TRADING_MENU_BUY_ENTRY?$AA@	literal contents
+0538	005a99ef	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	registered native target
+0549	005a9a00	0059db82	20	0	?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	registered native target
+055c	005a9a13	01253458	6	0	??_C@_0BL@LMGIBLFH@UI_TRADING_MENU_SELL_ENTRY?$AA@	literal contents
+0561	005a9a18	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	registered native target
+0572	005a9a29	0059db82	20	0	?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	registered native target
+0585	005a9a3c	0125323c	6	0	??_C@_0BN@HPGJKHIL@UI_TRADING_MENU_WANTED_ENTRY?$AA@	literal contents
+058a	005a9a41	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	registered native target
+059b	005a9a52	0059db82	20	0	?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	registered native target
+05aa	005a9a61	00bfea14	20	0	_free	registered native target
+05b8	005a9a6f	00bfea14	20	0	_free	registered native target
+05c6	005a9a7d	00bfea14	20	0	_free	registered native target

@@ -1,0 +1,8 @@
+address	compiled	retail	unequal_overlap	fields	symbol
+00e0b160	4587	4584	2099	269	?Main@CQ_UndeadRisingScript@NScript@@UAEXXZ
+00e0c970	145	145	0	6	?Alloc@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e0ca10	4	4	0	0	?GetParentScript@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@UBEPAVCScriptBase@@XZ
+00e0ca20	1	1	0	0	?Init@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ
+00e0ca30	30	30	0	2	??_GCUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@UAEPAXI@Z
+00e0ca50	1223	1223	0	57	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ
+008ab980	51	74	36	1	??4CScriptThing@@QAEAAV0@ABV0@@Z

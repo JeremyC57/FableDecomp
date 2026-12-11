@@ -1,0 +1,2 @@
+address	registered_guess	proven_replacement	evidence
+00bf3700	?Init@C@@QAEXHGG@Z	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	Ego_r 00A37B20, FableWin 02DF9440, original 28-byte owner port and sole direct caller 00BDC7A9.

@@ -1,0 +1,6 @@
+address	base_self	landed_refs_under_base_self	disposition
+00cdd410	?Hook@T@@QAEXXZ	0	replaced shared placeholder with original public OnPredicateFail
+00cdd420	?Hook@T@@QAEXXZ	0	replaced shared placeholder with original public OnInterrupted
+00d67890	no landed self	0	original Main plus class vtable slot 2
+00d68ae0	no landed self	0	original DoMission plus named function creation
+012d1f4c	no registered datum	0	original two-slot CEntityScriptBinding vtable

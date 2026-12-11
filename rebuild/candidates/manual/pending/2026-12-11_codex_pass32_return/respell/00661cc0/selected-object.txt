@@ -1,0 +1,1 @@
+0001:00000000       ?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ 0000000000401000     00661cc0.obj

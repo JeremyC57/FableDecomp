@@ -1,0 +1,3 @@
+address	bytes	meaning
+00754b87	c2 08 00	ret 8, end of OnAppearanceDraw
+00754b8a	cc cc cc cc cc cc	alignment before next procedure at 00754b90

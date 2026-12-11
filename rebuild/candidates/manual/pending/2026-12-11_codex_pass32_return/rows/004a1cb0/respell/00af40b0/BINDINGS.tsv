@@ -1,0 +1,2 @@
+kind	field	before_symbol	after_symbol
+self	00af40b0	?PreparePrimitives@CParticleSystem@@QAEXMPAVCEnginePrimitivePrepareInfo@@PAVCEnginePrimitiveHandle@@@Z	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z

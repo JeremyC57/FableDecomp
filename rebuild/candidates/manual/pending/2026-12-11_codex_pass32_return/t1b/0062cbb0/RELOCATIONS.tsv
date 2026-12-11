@@ -1,0 +1,40 @@
+offset	target	symbol	identity
+0x001	013b83c4	?GDummyBool@@3_NA	Ego_r and FableWin PUB32; original World event bool
+0x02e	0052b270	??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	bound
+0x045	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x04e	004c9b80	?Kill@CThing@@QAEX_N@Z	bound
+0x067	00bfea14	_free	bound
+0x072	00449970	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	bound
+0x079	00487dc0	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	bound
+0x095	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x09c	01259bc4	??_C@_0L@NFMENOKG@ArenaSpawn?$AA@	literal identical
+0x0b1	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x0bf	0099ec30	??0CCharString@@QAE@ABV0@@Z	bound
+0x0d1	0062e840	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	Ego_r and FableWin PUB32; original World event specialization
+0x0da	0099eae0	??1CCharString@@QAE@XZ	bound
+0x0e3	0099eae0	??1CCharString@@QAE@XZ	bound
+0x0fd	0049d810	?GetWorldSeed@CWorld@@QBEPAKXZ	bound
+0x114	00497890	?GFROR13@@YIJK@Z	bound
+0x126	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x13d	01259bb0	??_C@_0BD@JCJPMEHP@CREATURE_HORNET_01?$AA@	literal identical
+0x14a	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x157	009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	bound
+0x162	0099eae0	??1CCharString@@QAE@XZ	bound
+0x169	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x172	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x179	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x182	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x198	0099ec30	??0CCharString@@QAE@ABV0@@Z	bound
+0x1a6	0099ec30	??0CCharString@@QAE@ABV0@@Z	bound
+0x1d2	00833800	?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z	bound
+0x1dd	0099eae0	??1CCharString@@QAE@XZ	bound
+0x1e6	0099eae0	??1CCharString@@QAE@XZ	bound
+0x1ef	0099eae0	??1CCharString@@QAE@XZ	bound
+0x1f8	0099eae0	??1CCharString@@QAE@XZ	bound
+0x227	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x23f	0049d810	?GetWorldSeed@CWorld@@QBEPAKXZ	bound
+0x24b	004978a0	?GFFloatRandom@@YIMMPAK@Z	bound
+0x251	01254da8	__real@3f4ccccd	literal identical
+0x267	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x26f	006cb6e0	?GetNearbyWanderPosition@CTCCreatureNavigation@@QBE_NABVC3DVector@@MAAV2@_N@Z	bound
+0x290	00bfea14	_free	bound

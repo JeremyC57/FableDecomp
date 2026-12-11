@@ -1,0 +1,6 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+009f9d80	009f9d9f	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	20	0	009e3830	009e3830
+009f9e80	009f9eb1	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	20	0	009e3830	009e3830
+009f9e80	009f9eba	?GetColourDepth@CPixelFormat@@QBEKXZ	?GetColourDepth@CPixelFormat@@QBEKXZ	20	0	009e3820	009e3820
+009f9ee0	009f9f37	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	20	0	009e3830	009e3830
+009f9ee0	009f9f43	?GetColourDepth@CPixelFormat@@QBEKXZ	?GetColourDepth@CPixelFormat@@QBEKXZ	20	0	009e3820	009e3820

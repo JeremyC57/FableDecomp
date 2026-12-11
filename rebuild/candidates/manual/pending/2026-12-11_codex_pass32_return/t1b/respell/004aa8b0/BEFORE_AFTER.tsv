@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	extent	stock_vs_retail	port_vs_retail	old_operands	new_operands	changed_functions_vtables_excluding_data_name
+004aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ	?GetName@CScriptThing@@UBEABVCCharString@@XZ	18/18	EQ	EQ	1	1	none

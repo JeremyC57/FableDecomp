@@ -1,0 +1,14 @@
+symbol	bytes	mapped_addresses	matching_addresses	registration
+??0__false_type@std@@QAE@XZ	3			NO_BINDING
+??1?$allocator@U?$pair@VC3DVector@@V1@@std@@@std@@QAE@XZ	1			NO_BINDING
+?deallocate@?$allocator@U?$pair@VC3DVector@@V1@@std@@@std@@QAEXPAU?$pair@VC3DVector@@V1@@2@I@Z	18			NO_BINDING
+??$_Destroy@U?$pair@VC3DVector@@V1@@std@@@std@@YIXPAU?$pair@VC3DVector@@V1@@0@@Z	1			NO_BINDING
+??1?$_STLP_alloc_proxy@PAU?$pair@VC3DVector@@V1@@std@@U12@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAE@XZ	1			NO_BINDING
+??$__destroy_aux@PAU?$pair@VC3DVector@@V1@@std@@@std@@YIXPAU?$pair@VC3DVector@@V1@@0@0ABU__false_type@0@@Z	3			NO_BINDING
+??1?$_Vector_base@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAE@XZ	14			NO_BINDING
+??$__destroy@PAU?$pair@VC3DVector@@V1@@std@@U12@@std@@YIXPAU?$pair@VC3DVector@@V1@@0@00@Z	3			NO_BINDING
+??$_Destroy@PAU?$pair@VC3DVector@@V1@@std@@@std@@YIXPAU?$pair@VC3DVector@@V1@@0@0@Z	1			NO_BINDING
+??1?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAE@XZ	14			NO_BINDING
+??_G?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAEPAXI@Z	40			NO_BINDING
+??$_Destroy@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@@Z	14			NO_BINDING
+??$__destroy_aux@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@0ABU__false_type@0@@Z	43	00770670	00770670	MAPPED

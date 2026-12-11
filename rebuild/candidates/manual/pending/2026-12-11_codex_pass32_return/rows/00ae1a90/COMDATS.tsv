@@ -1,0 +1,35 @@
+symbol	bytes	address	grade
+?SatisfyMinMaxDistanceConstraints@CParticleSimulation@@AAEXPBVCParticleMinMaxDistanceConstraint@@K@Z	3		NO_REGISTERED_ADDRESS
+?SatisfyUnbendConstraints@CParticleSimulation@@AAEXPBVCParticleUnbendConstraint@@K@Z	3		NO_REGISTERED_ADDRESS
+?SatisfySphereCollisionConstraints@CParticleSimulation@@AAEXPBVCParticleSphereCollisionConstraint@@K@Z	3		NO_REGISTERED_ADDRESS
+??2@YAPAXIPAX@Z	5	00405c10	EQUAL
+??0__false_type@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??0forward_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??0bidirectional_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+?empty@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@QBE_NXZ	11		NO_REGISTERED_ADDRESS
+?begin@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@QAEPAVCLoopBegin@CParticleProgram@@XZ	3		NO_REGISTERED_ADDRESS
+?end@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@QAEPAVCLoopBegin@CParticleProgram@@XZ	4		NO_REGISTERED_ADDRESS
+??$_Destroy@VCLoopBegin@CParticleProgram@@@std@@YAXPAVCLoopBegin@CParticleProgram@@@Z	1		NO_REGISTERED_ADDRESS
+??$_Construct@VCLoopBegin@CParticleProgram@@V12@@std@@YAXPAVCLoopBegin@CParticleProgram@@ABV12@@Z	23		NO_REGISTERED_ADDRESS
+?size@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@QBEIXZ	9		NO_REGISTERED_ADDRESS
+?_M_set@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@IAEXPAVCLoopBegin@CParticleProgram@@00@Z	23		NO_REGISTERED_ADDRESS
+?allocate@?$allocator@VCLoopBegin@CParticleProgram@@@std@@QAEPAVCLoopBegin@CParticleProgram@@IPBX@Z	28		NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@VCLoopBegin@CParticleProgram@@@std@@QAEXPAVCLoopBegin@CParticleProgram@@I@Z	18		NO_REGISTERED_ADDRESS
+??$max@I@std@@YAABIABI0@Z	17		NO_REGISTERED_ADDRESS
+??$__uninitialized_copy@PAVCLoopBegin@CParticleProgram@@PAV12@@std@@YAPAVCLoopBegin@CParticleProgram@@PAV12@00ABU__false_type@0@@Z	43		NO_REGISTERED_ADDRESS
+??$__uninitialized_fill_n@PAVCLoopBegin@CParticleProgram@@IV12@@std@@YAPAVCLoopBegin@CParticleProgram@@PAV12@IABV12@ABU__false_type@0@@Z	39		NO_REGISTERED_ADDRESS
+??$__copy@PAVCLoopBegin@CParticleProgram@@PAV12@H@std@@YIPAVCLoopBegin@CParticleProgram@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	39		NO_REGISTERED_ADDRESS
+??$__destroy_aux@PAVCLoopBegin@CParticleProgram@@@std@@YAXPAVCLoopBegin@CParticleProgram@@0ABU__false_type@0@@Z	1		NO_REGISTERED_ADDRESS
+??0random_access_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+?back@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@QAEAAVCLoopBegin@CParticleProgram@@XZ	7		NO_REGISTERED_ADDRESS
+?pop_back@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@QAEXXZ	5		NO_REGISTERED_ADDRESS
+??$__copy_ptrs@PAVCLoopBegin@CParticleProgram@@PAV12@@std@@YAPAVCLoopBegin@CParticleProgram@@PAV12@00ABU__false_type@0@@Z	52		NO_REGISTERED_ADDRESS
+??$__destroy@PAVCLoopBegin@CParticleProgram@@V12@@std@@YAXPAVCLoopBegin@CParticleProgram@@00@Z	1		NO_REGISTERED_ADDRESS
+??$_Destroy@PAVCLoopBegin@CParticleProgram@@@std@@YAXPAVCLoopBegin@CParticleProgram@@0@Z	1		NO_REGISTERED_ADDRESS
+?_M_clear@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@IAEXXZ	14		NO_REGISTERED_ADDRESS
+?erase@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@QAEPAVCLoopBegin@CParticleProgram@@PAV34@0@Z	59		NO_REGISTERED_ADDRESS
+?_M_insert_overflow@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@IAEXPAVCLoopBegin@CParticleProgram@@ABV34@ABU__false_type@2@I_N@Z	259	00ae64c0	EQUAL
+?clear@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@QAEXXZ	43		NO_REGISTERED_ADDRESS
+?push_back@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@QAEXABVCLoopBegin@CParticleProgram@@@Z	58		NO_REGISTERED_ADDRESS
+?push_back@?$CArray@VCLoopBegin@CParticleProgram@@@@QAEXABVCLoopBegin@CParticleProgram@@@Z	58		NO_REGISTERED_ADDRESS
+?ExecuteProgram@CParticleProgram@@ABEXAAVCParticleSimulation@@@Z	292	00ae1a90	EQUAL

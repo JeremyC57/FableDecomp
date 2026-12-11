@@ -1,0 +1,10 @@
+build	candidate_root	piece	value	root_priority	piece_priority	allowed_reg_numbers	chosen_reg_number
+old PC	3	20	zero	71	86	[4, 7, 8]	7
+old PC	57	57	scaled item offset	63	63	[4, 8]	8
+old PC	3	21	zero	71	-106	[7, 8]	7
+restored PC	3	22	zero	71	86	[4, 7, 8]	7
+restored PC	57	57	scaled item offset	63	63	[4, 8]	8
+restored PC	3	23	zero	71	-106	[7, 8]	7
+non-PC	55	55	scaled item offset	67	67	[4, 7, 8]	7
+non-PC	1	25	zero	39	54	[4, 8]	8
+non-PC	1	28	zero	39	-102	[7, 8]	7

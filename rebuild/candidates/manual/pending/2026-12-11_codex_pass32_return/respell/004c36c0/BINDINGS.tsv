@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+0042a34e	?Helper_0042a34e@@YAPAXPAXPAPAX11@Z	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z	direct call at 004c36d6

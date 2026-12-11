@@ -1,0 +1,7 @@
+mode	symbol	selected_object
+linked	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a18fc0.obj
+linked	?GetNodeAt@CNavigatorManager@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@E@Z	test.obj
+linked	?IsInSameMap@CNavigatorManager@@QBE_NABVC2DVector@@0@Z	test.obj
+linked-managers	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a18fc0.obj
+linked-managers	?GetNodeAt@CNavigatorManager@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@E@Z	00a14f70.obj
+linked-managers	?IsInSameMap@CNavigatorManager@@QBE_NABVC2DVector@@0@Z	00a14fd0.obj

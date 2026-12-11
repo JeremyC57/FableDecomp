@@ -1,0 +1,1 @@
+0001:00000000       ?clear@?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAEXXZ 0000000000401000     0091b860.obj

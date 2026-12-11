@@ -1,0 +1,58 @@
+offset	target	symbol	identity
+0x021	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x038	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x049	012dff50	??_C@_0BC@FOJEABPP@UndeadRisingGrave?$AA@	literal identical
+0x052	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x070	0099eae0	??1CCharString@@QAE@XZ	bound
+0x079	0099a2d0	??0CBaseClass@@QAE@XZ	bound
+0x07f	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x089	01238c8c	??_7CScriptThing@@6B@	bound
+0x09f	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x0c2	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x0cc	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x0e1	012dfeb4	??_C@_0BL@DCGOGLEL@UndeadRisingZombieAttacker?$AA@	literal identical
+0x0ea	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x0f1	0127d594	??_C@_0CB@DHBBELHM@CREATURE_OK_UNDEAD_SOLDIER_SWORD@	literal identical
+0x0fa	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x107	0143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	bound
+0x134	008ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	bound
+0x13d	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x146	0099eae0	??1CCharString@@QAE@XZ	bound
+0x14d	0099eae0	??1CCharString@@QAE@XZ	bound
+0x182	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x192	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x1a0	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x1cb	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x1da	012dff50	??_C@_0BC@FOJEABPP@UndeadRisingGrave?$AA@	literal identical
+0x1e3	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x227	00bfe9bc	??3@YAXPAX@Z	bound
+0x243	01238c8c	??_7CScriptThing@@6B@	bound
+0x263	00bfe9bc	??3@YAXPAX@Z	bound
+0x277	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x280	0099eae0	??1CCharString@@QAE@XZ	bound
+0x286	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x2ab	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x2b3	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x2cd	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x2e9	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x2f8	012dfeb4	??_C@_0BL@DCGOGLEL@UndeadRisingZombieAttacker?$AA@	literal identical
+0x301	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x308	0127d594	??_C@_0CB@DHBBELHM@CREATURE_OK_UNDEAD_SOLDIER_SWORD@	literal identical
+0x311	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x31e	0143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	bound
+0x370	00bfe9bc	??3@YAXPAX@Z	bound
+0x38a	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x393	0099eae0	??1CCharString@@QAE@XZ	bound
+0x39c	0099eae0	??1CCharString@@QAE@XZ	bound
+0x3d1	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x3db	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x3f1	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x3fb	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x41e	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x427	00cd4470	??1CTimer@@QAE@XZ	bound
+0x430	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x439	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x46d	00bfe9bc	??3@YAXPAX@Z	bound
+0x481	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x4a7	00bfe9bc	??3@YAXPAX@Z	bound
+0x4bb	0099a2e0	??1CBaseClass@@UAE@XZ	bound

@@ -1,0 +1,71 @@
+original_reports	length	fields	diff	first
+original-errors100	11240	343	9491	0xb,0xc,0xd
+original-errors101	11320	346	9420	0x7,0xb,0xc
+original-errors110	11288	343	32	0x3c4,0x3c8,0x3ca
+original-errors111	11320	346	9282	0x7,0x1a,0x118
+original-errors120	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors121	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors200	11240	343	9491	0xb,0xc,0xd
+original-errors201	11320	346	9420	0x7,0xb,0xc
+original-errors210	11288	343	32	0x3c4,0x3c8,0x3ca
+original-errors211	11320	346	9282	0x7,0x1a,0x118
+original-errors220	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors221	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors300	11240	343	9489	0xb,0xc,0xd
+original-errors301	11320	346	9423	0x7,0xb,0xc
+original-errors310	11288	343	32	0x3c4,0x3c8,0x3ca
+original-errors311	11320	346	9282	0x7,0x1a,0x118
+original-errors320	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors321	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors400	11240	343	9491	0xb,0xc,0xd
+original-errors401	11320	346	9420	0x7,0xb,0xc
+original-errors410	11288	343	32	0x3c4,0x3c8,0x3ca
+original-errors411	11320	346	9282	0x7,0x1a,0x118
+original-errors420	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors421	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors500	11240	343	9489	0xb,0xc,0xd
+original-errors501	11320	346	9423	0x7,0xb,0xc
+original-errors510	11288	343	32	0x3c4,0x3c8,0x3ca
+original-errors511	11320	346	9282	0x7,0x1a,0x118
+original-errors520	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors521	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors600	11240	343	9489	0xb,0xc,0xd
+original-errors601	11320	346	9423	0x7,0xb,0xc
+original-errors610	11288	343	32	0x3c4,0x3c8,0x3ca
+original-errors611	11320	346	9282	0x7,0x1a,0x118
+original-errors620	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors621	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors700	11240	343	9487	0xb,0xc,0xd
+original-errors701	11320	346	9421	0x7,0xb,0xc
+original-errors710	11288	343	32	0x3c4,0x3c8,0x3ca
+original-errors711	11320	346	9282	0x7,0x1a,0x118
+original-errors720	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"
+original-errors721	0	0	99999	"mesh.cpp
+Z:\tmp\fable-pass32-live-include\engine\CEnginePrimitiveEnums.h(123) : warning C4146: unary minus operator applied to unsigned type, result still unsigned
+"

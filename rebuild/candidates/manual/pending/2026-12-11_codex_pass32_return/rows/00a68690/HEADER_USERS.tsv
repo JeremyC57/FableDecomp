@@ -1,0 +1,18 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+00b687d0	CEngineLandscapeRenderer_BuildThemes_00b687d0.cpp	RETAIL_MATCH	1483	15	UNCHANGED	/O2 /Oy /W3
+00b947e0	CEngineSceneMap_Update_00b947e0.cpp	RETAIL_MATCH	246	3	UNCHANGED	/O2 /Oy /W3
+0099fdb0	global_GFGetTopBit_0099fdb0.cpp	RETAIL_MATCH	123	0	UNCHANGED	/O2 /Oy /W3
+009fa620	CTexture_GetNextValidDimensions_009fa620.cpp	RETAIL_MATCH	351	1	UNCHANGED	/O2 /Oy /W3 /d2inlT180
+00b2cb40	CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2cb40.cpp	RETAIL_MATCH	1637	67	UNCHANGED	/O2 /Oy /W3
+00b2aef0	CEngineSurfaceCompositionManager_GetDimensionsAndAdjustMipmapLevel_00b2aef0.cpp	RETAIL_MATCH	93	0	UNCHANGED	/O2 /Oy /W3
+00b2b050	CEngineSurfaceCompositionManager_IsNearlyIdentical_00b2b050.cpp	RETAIL_MATCH	197	2	UNCHANGED	/O2 /Oy /W3
+00b2d330	CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp	RETAIL_MATCH	1723	57	UNCHANGED	/O2 /Oy /W3
+00b54310	CEngineWeatherRenderer_RenderMist_00b54310.cpp	RETAIL_MATCH	1234	54	UNCHANGED	/O2 /Oy /W3
+00b54890	CEngineWeatherRenderer_RenderRain_00b54890.cpp	RETAIL_MATCH	1431	50	UNCHANGED	/O2 /Oy /W3
+00a699d0	CManagedTextureData_CreateVolumeTexture_00a699d0.cpp	RETAIL_MATCH	169	6	UNCHANGED	/O2 /Oy /W3
+00a69550	CVolumeTexture_ForwardToVolumeLevel_00a69550.cpp	RETAIL_MATCH	63	5	UNCHANGED	/O2 /Oy /W3
+00a68910	CVolumeTexture_GetAsTextureList_00a68910.cpp	RETAIL_MATCH	452	18	UNCHANGED	/O2 /Oy /W3
+00a685e0	CVolumeTexture_Lock_00a685e0.cpp	RETAIL_MATCH	167	2	UNCHANGED	/O2 /Oy /W3
+00a68ae0	CVolumeTexture_SaveToDataStream_00a68ae0.cpp	RETAIL_MATCH	753	15	UNCHANGED	/O2 /Oy /W3
+009fd9b0	CGraphicDataBank_LoadVolumeGraphic_009fd9b0.cpp	RETAIL_MATCH	462	21	UNCHANGED	/O2 /Oy /W3
+009fcd40	CVolumeTexture_ForwardToVolumeLevel_009fcd40.cpp	RETAIL_MATCH	63	5	UNCHANGED	/O2 /Oy /W3

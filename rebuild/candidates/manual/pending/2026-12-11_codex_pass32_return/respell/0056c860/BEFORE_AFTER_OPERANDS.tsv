@@ -1,0 +1,4 @@
+offset	native_target	stock	typed
+0x4	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ
+0x11	01237f1c	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+0x16	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z

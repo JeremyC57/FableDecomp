@@ -1,0 +1,21 @@
+order	fixture	selected_symbol	object
+lld-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	owner.obj
+lld-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	initialise.obj
+lld-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	loadscene.obj
+lld-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z	framestart.obj
+lld-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	??_ECEngineLandscapePatch@@UAEPAXI@Z	owner.obj
+lld-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	owner.obj
+lld-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	initialise.obj
+lld-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	loadscene.obj
+lld-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z	framestart.obj
+lld-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	??_ECEngineLandscapePatch@@UAEPAXI@Z	deleting.obj
+ms-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	owner.obj
+ms-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	initialise.obj
+ms-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	loadscene.obj
+ms-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z	framestart.obj
+ms-caller-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	??_ECEngineLandscapePatch@@UAEPAXI@Z	owner.obj
+ms-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	owner.obj
+ms-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	initialise.obj
+ms-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	loadscene.obj
+ms-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z	framestart.obj
+ms-owner-first	00bdc510_TEST PASS (16 scalar/SSE grids; two original renderer callers)	??_ECEngineLandscapePatch@@UAEPAXI@Z	deleting.obj

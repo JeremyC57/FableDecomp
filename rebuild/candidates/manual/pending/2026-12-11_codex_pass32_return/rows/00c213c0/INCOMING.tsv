@@ -1,0 +1,3 @@
+call	target	nearest_catalogued_entry	incumbent_symbols
+00c21a63	00c213c0	00c21a20	?ActivateThemeDensityDisplay@CThemeDisplay_00c21a20@@QAEXJ@Z
+00c21d04	00c213c0	00c21c20	?Initialize@Object@Row00c21c20@@QAEXPAUOwner@2@IIIPAVCSoundSample@@JJJIPBXPBII_N44E@Z

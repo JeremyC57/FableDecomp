@@ -1,0 +1,3 @@
+build	symbol	extent	operands	masked_differences	emitted_code_sections
+before	?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z	440	14	0	11
+after	?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z	440	14	0	11

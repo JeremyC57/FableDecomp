@@ -1,0 +1,7 @@
+offset	target	original	corrected
++0003	01212a63	__ehhandler$??0CScriptModuleBase@@QAE@XZ	__ehhandler$??0CSoundEvent@@QAE@XZ
++0023	012b3674	??_7CScriptModuleBase@@6B@	??_7CSoundEvent@@6B@
++003c	00c34320	??0COcclusion_00c21ba0@@QAE@XZ	??0CQuadHolder@@QAE@XZ
++0043	012b37dc	??_7CListener_00c21ba0@@6B@	??_7CVirtualPlayer@@6B@
++0064	00c20720	?Init@CScriptModuleBase@@QAEXJ@Z	?CheckState@CSoundEvent@@QAEXJ@Z
+FULL	123	??0CScriptModuleBase@@QAE@XZ	??0CSoundEvent@@QAE@XZ

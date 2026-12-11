@@ -1,0 +1,4 @@
+field	symbol	target
+0099b949	?MakeOwnCopyOfData@CWideString@@IAEXXZ	0099b560
+0099b974	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z	0099c7e0
+0099b993	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	0099b3c0

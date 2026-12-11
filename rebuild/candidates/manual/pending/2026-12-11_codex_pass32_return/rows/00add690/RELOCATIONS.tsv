@@ -1,0 +1,11 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00add690	00add695	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc
+00add690	00add761	__real@3f000000	__real@3f000000	6	0	0122f59c	0122f59c
+00add690	00add779	__real@3f000000	__real@3f000000	6	0	0122f59c	0122f59c
+00add690	00add78e	__real@3f000000	__real@3f000000	6	0	0122f59c	0122f59c
+00add690	00add79c	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc
+00add920	00add930	?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z	?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z	20	0	00add690	00add690
+00add920	00add93e	__real@3e800000	__real@3e800000	6	0	0123078c	0123078c
+00add920	00add946	__real@3e800000	__real@3e800000	6	0	0123078c	0123078c
+00add920	00add977	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc
+00add920	00addb94	__real@3fe8000000000000	__real@3fe8000000000000	6	0	0129f0b0	0129f0b0

@@ -1,0 +1,7 @@
+symbol	bytes	address	grade
+?ReleaseData@?$CCountedPointer@VCASoundBank@@@@QAEXXZ	44	0042f9a0	EQUAL
+?ShareData@?$CCountedPointer@VCASoundBank@@@@QAEXPAVCASoundBank@@PAVCCPPointerInfo@@@Z	38		NO_REGISTERED_ADDRESS
+?ReleaseData@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXXZ	44		NO_REGISTERED_ADDRESS
+?ShareData@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@PAVCCPPointerInfo@@@Z	38		NO_REGISTERED_ADDRESS
+??4?$CCountedPointer@VCASoundBank@@@@QAEAAV0@ABV0@@Z	23		NO_REGISTERED_ADDRESS
+??4?$CCountedPointer@VCLipSyncDataBank@@@@QAEAAV0@ABV0@@Z	23		NO_REGISTERED_ADDRESS

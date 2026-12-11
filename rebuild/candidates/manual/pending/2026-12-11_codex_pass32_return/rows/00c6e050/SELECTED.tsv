@@ -1,0 +1,4 @@
+address	symbol	production_object
+00c6e050	?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z	00c6e050.obj
+00c6de60	?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z	00c6de60.obj
+00c6dea0	?UpdateFilters@CSalRenderPan@@AAEX_N@Z	00c6de60.obj

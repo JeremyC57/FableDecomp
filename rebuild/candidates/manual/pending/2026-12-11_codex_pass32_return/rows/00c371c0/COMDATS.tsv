@@ -1,0 +1,6 @@
+symbol	bytes	retail_owner	result
+??0C3DVector@@QAE@XZ	3		inline only; no unique callable retail address recovered
+??0C2DVector@@QAE@ABV0@@Z	19		inline only; no unique callable retail address recovered
+?GetHorizontalCell@@YA?AVC2DVector@@ABUCVector3@@@Z	30		row-local inlined helper; no retail call binding
+??0CVector3@@QAE@XZ	3		inline only; no unique callable retail address recovered
+?Update@CGridCursor@@QAEXJ@Z	255	00c371c0	full bytes and operands verified

@@ -1,0 +1,13 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00c0b4c0	00c0b4c6	_kPi	_kPi	6	0	0128f604	0128f604
+00c0b4c0	00c0b4d7	_kTwoPi	_kTwoPi	6	0	0128f608	0128f608
+00c0b4c0	00c0b4e0	_kMinusPi	_kMinusPi	6	0	012b1eb8	012b1eb8
+00c0b4c0	00c0b4f1	_kTwoPi	_kTwoPi	6	0	0128f608	0128f608
+00c0b730	00c0b73b	_kPi	_kPi	6	0	0128f604	0128f604
+00c0b730	00c0b748	_kTwoPi	_kTwoPi	6	0	0128f608	0128f608
+00c0b730	00c0b74f	_kMinusPi	_kMinusPi	6	0	012b1eb8	012b1eb8
+00c0b730	00c0b75c	_kTwoPi	_kTwoPi	6	0	0128f608	0128f608
+00c45940	00c45952	_kPi	_kPi	6	0	0128f604	0128f604
+00c45940	00c4595f	_kTwoPi	_kTwoPi	6	0	0128f608	0128f608
+00c45940	00c45966	_kMinusPi	_kMinusPi	6	0	012b1eb8	012b1eb8
+00c45940	00c45973	_kTwoPi	_kTwoPi	6	0	0128f608	0128f608

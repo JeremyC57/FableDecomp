@@ -1,0 +1,3 @@
+variant	bytes	mismatches	relocations	defined_vtables	leaf
+before	42	0	1	0	?UninitFillN_CElement12_004abe90_00d34d10@@YIPAUCElement12_004abe90@@PAU1@KABU1@@Z
+after	42	0	1	0	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z

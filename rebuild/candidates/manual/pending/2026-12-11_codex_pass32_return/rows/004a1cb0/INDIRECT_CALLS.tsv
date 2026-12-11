@@ -1,0 +1,8 @@
+site	method_or_example_override	slot	example_native_vtable	example_native_target
+004a1d59	CTCPhysicsBase::GetPhysicsMeshInfo	93	0125d2c4	006b13b0
+004a1d8f	CTCPhysicsBase::GetRHSet() const	72	0125d2c4	006b1290
+004a1e05	CTCPhysicsBase::GetPhysicsMeshInfo	93	0125d2c4	006b13b0
+004a20e7	CPhysicsMesh through CIVCountedPointeeBase::Delete	1	0129dc68	0042d930
+004a2178	CEngine::SetPersistentPrimitive	23	012a0f3c	00b23bc0
+004a2186	CThingBuildingDef through CIVCountedPointeeBase::Delete	1	01233144	0042d930
+004a21d4	CGameCameraManager::PreparePrimitivesForRendering	2	0125c754	006992a0

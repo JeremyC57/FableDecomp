@@ -1,0 +1,2 @@
+target	old	new	evidence
+00710900	??1CHitLocation@@QAE@XZ	??1C3DAnimationTransitionState@@UAE@XZ	FableWin 01E96070 in animate_thing.obj. Native RTTI for table 01265144 and its deleting destructor 007108E0 establish the direct call. Both intrusive members are released in reverse declaration order at +0C and +08. The earlier CHitLocation owner disagrees with that direct call.

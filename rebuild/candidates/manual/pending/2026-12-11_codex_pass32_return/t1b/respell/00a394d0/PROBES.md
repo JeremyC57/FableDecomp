@@ -1,0 +1,7 @@
+# 00A394D0 STLport owner
+
+The native script directly calls this owner at 00EE924B. FableWin records its local entries as an unsigned-long set (local record in procedure 4465296, TPI 0x8F3E). The same typed set goes to CScriptGameInterfaceBase::DebugGetAllTextEntriesForTargetedThing in virtual slot 596. The STLport 4.6.2 set/tree definitions explain the subobject role and the shared header emits the exact decorated symbol in NEW_NAMES.tsv.
+
+The constructor allocates a 20-byte red sentinel, clears its parent, makes both children point to the sentinel, and sets the count to zero. Both the landed owner and typed replacement match all 56 bytes. The _malloc relocation at 0x0C resolves to 00BFEA0E in each. The stock CUnprovenKey_00a394d0 spelling is isolated to the landed source at this address. No other landed default object registers an operand for this stock owner, and the T3 queue has no row for it. The retail TEXT direct-call scan found the script as sole caller. The packet script object binds the replacement under its typed name.
+
+The original and typed standalone behavior fixtures pass. The script fixture links the actual compiled Main to these owners and exercises 75 paths and a null-header release. Microsoft LINK/Wine and LLD/Wibo both select the candidate when linked owner-first. Caller-first selects the script's identical base destructor. Both orders select the dedicated constructor. See ../../00ee91e0/naming-revisit/PHYSICAL_LINKS.tsv for four link maps and results.

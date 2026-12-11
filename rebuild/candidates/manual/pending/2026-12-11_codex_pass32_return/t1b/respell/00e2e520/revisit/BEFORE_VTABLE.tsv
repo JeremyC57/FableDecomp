@@ -1,0 +1,2 @@
+class	vtable	slot	emitted_count	retail_count	target	emitted	selected	expected	identity
+CScriptThing	0x1238c8c	0	1	79	0x4ab170	??_ECScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	proved

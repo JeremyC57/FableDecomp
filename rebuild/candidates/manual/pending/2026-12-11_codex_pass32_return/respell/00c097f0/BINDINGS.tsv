@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c097f0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCVtable012b2ab0@@QAEPAXI@Z	self
+00c16580	?CLandscapeBackgroundPatch_dtor_00c16580@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CVtable012b2ab0@@QAE@XZ	relocation

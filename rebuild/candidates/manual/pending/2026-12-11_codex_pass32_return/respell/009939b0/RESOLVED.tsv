@@ -1,0 +1,3 @@
+address	site	target_or_size	symbol
+009939b0	+003f	00993860	??$__introsort_loop@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@HV?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00HV?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+009939b0	+0049	00993730	??$__final_insertion_sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z

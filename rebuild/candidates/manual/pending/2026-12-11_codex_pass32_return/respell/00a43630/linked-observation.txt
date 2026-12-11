@@ -1,0 +1,2 @@
+0001:00000010       ??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z 0000000000401010     00a43630.obj
+00a43630_TEST PASS

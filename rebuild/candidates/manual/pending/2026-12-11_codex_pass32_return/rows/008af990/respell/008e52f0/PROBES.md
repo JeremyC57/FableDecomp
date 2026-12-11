@@ -1,0 +1,3 @@
+# CTCPhysicsStandard::CalculateNoStepsForStepBasedMovement
+
+FableWin 02AE1800 records the protected const method, float speed, C3DVector& velocity_step, long& no_interaction_steps, long no_steps_already_performed, local const float PHYSICS_SINGLE_STEP_DISTANCE and local fraction. Ego_r confirms the reference formals and fraction. Both the ratio and the initial speed check reference pooled 0.15f. The other three operands are 1.0f, the signed float-to-long runtime helper, and DELTA_NOTIONAL_ZERO. The true body occupies 128 bytes. The scalar and vector outcomes pass over the two thresholds, negative, zero and positive step counts, and signed vectors in 630 cases per linker and fixture mode.

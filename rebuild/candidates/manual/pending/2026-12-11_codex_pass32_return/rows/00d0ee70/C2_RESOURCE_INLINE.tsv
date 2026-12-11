@@ -1,0 +1,15 @@
+threshold	event	callee	body_bytes	estimated_frequency	score	decision
+59	44	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	53	1.0	50	expanded
+59	50	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	53	1.0	50	expanded
+59	53	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	66	1.0	63	called
+59	55	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	66	1.0	63	called
+59	184	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	66	0.41198729	72	called
+59	186	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	66	0.41198729	72	called
+64	45	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	53	1.0	50	expanded
+64	51	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	53	1.0	50	expanded
+64	54	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	66	1.0	63	expanded
+64	55	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	53	1.0	50	expanded
+64	58	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	66	1.0	63	expanded
+64	59	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	53	1.0	50	expanded
+64	189	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	66	0.41198729	72	called
+64	191	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	66	0.41198729	72	called

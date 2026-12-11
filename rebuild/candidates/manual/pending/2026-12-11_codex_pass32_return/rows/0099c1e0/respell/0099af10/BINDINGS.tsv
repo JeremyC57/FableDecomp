@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ	?GetAsCharArray@CWideString@@QBEPBGXZ
+operand	0099af17	?g_FableEmptyWideString_0129A8E0@@3PAGA	??_C@_11LOCGONAA@?$AA?$AA@

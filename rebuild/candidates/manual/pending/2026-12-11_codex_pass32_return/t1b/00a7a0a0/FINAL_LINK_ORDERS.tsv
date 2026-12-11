@@ -1,0 +1,9 @@
+linker	order	fixture_exit	initializer	copy_ctor	insert_dispatch
+LLD	row_only	0	00a7a0a0.obj	00a7a0a0.obj	00a7a0a0.obj
+LLD	row_first	0	00a7a0a0.obj	00a7a0a0.obj	00a7a0a0.obj
+LLD	owners_first	0	00a7a0a0.obj	00a83110_owner.obj	00a80e90_owner.obj
+LLD	omit_row	EXPECTED LINK FAILURE			
+MSLINK	row_only	0	00a7a0a0.obj	00a7a0a0.obj	00a7a0a0.obj
+MSLINK	row_first	0	00a7a0a0.obj	00a7a0a0.obj	00a7a0a0.obj
+MSLINK	owners_first	0	00a7a0a0.obj	00a83110_owner.obj	00a80e90_owner.obj
+MSLINK	omit_row	EXPECTED LINK FAILURE			

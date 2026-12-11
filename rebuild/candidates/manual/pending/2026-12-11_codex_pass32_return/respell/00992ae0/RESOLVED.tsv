@@ -1,0 +1,6 @@
+address	site	target_or_size	symbol
+00992ae0	+004d	0099ec30	??0CCharString@@QAE@ABV0@@Z
+00992ae0	+0059	0099ec30	??0CCharString@@QAE@ABV0@@Z
+00992ae0	+0065	0099ec30	??0CCharString@@QAE@ABV0@@Z
+00992ae0	+0071	0099ec30	??0CCharString@@QAE@ABV0@@Z
+00992ae0	+0078	009928f0	??$__unguarded_linear_insert@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@U10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z

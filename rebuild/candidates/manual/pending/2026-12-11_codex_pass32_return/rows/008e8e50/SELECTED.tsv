@@ -1,0 +1,9 @@
+mode	symbol	object
+standalone	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z	test.obj
+standalone	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	normalise.obj
+linked	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z	008e8e50.obj
+linked	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	normalise.obj
+caller-owner	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z	008e8ff0.obj
+caller-owner	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	normalise.obj
+caller-owner	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVCThing@@W4EMovementType@@@Z	008e8ff0.obj
+caller-owner	?GetFacingVector@CTCPhysicsBase@@UBE?AVC3DVector@@XZ	facing.obj

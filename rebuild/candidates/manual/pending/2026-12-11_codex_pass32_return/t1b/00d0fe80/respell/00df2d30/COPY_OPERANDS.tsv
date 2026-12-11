@@ -1,0 +1,8 @@
+owner	target	offset	operand	destination	identity
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	006e70a0	0005	??_7CScriptGameResourceObjectBase@@6B@	0126008c	bound
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	006e70a0	000a	??1CBaseObject@@MAE@XZ	0099a430	bound
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	006e70a0	0017	??3@YAXPAX@Z	00bfe9bc	bound
+??0CScriptGameResourceObjectBase@@QAE@XZ	006e7a60	0004	??0CBaseObject@@IAE@XZ	0099a380	bound
+??0CScriptGameResourceObjectBase@@QAE@XZ	006e7a60	000a	??_7CScriptGameResourceObjectBase@@6B@	0126008c	bound
+??0CScriptGameResourceObjectMovieBase@@QAE@XZ	006e7b60	0004	??0CBaseObject@@IAE@XZ	0099a380	bound
+??0CScriptGameResourceObjectMovieBase@@QAE@XZ	006e7b60	000c	??_7CScriptGameResourceObjectMovieBase@@6B@	01260ef4	bound

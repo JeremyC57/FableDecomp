@@ -1,0 +1,17 @@
+symbol	bytes	mapped_addresses	matching_addresses	registration
+??2@YAPAXIPAX@Z	5	00405c10	00405c10	MAPPED
+??0__true_type@std@@QAE@XZ	3			NO_BINDING
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40			NO_BINDING
+??$_Construct@PBVCThing@@PBV1@@std@@YAXPAPBVCThing@@ABQBV1@@Z	17			NO_BINDING
+?size@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QBEIXZ	9			NO_BINDING
+?_M_set@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@00@Z	23			NO_BINDING
+?allocate@?$allocator@PBVCThing@@@std@@QAEPAPBVCThing@@IPBX@Z	28			NO_BINDING
+?deallocate@?$allocator@PBVCThing@@@std@@QAEXPAPBVCThing@@I@Z	18			NO_BINDING
+??$max@I@std@@YAABIABI0@Z	17			NO_BINDING
+??$fill_n@PAPBVCThing@@IPBV1@@std@@YAPAPBVCThing@@PAPBV1@IABQBV1@@Z	29			NO_BINDING
+??$__destroy_aux@PAPBVCThing@@@std@@YAXPAPBVCThing@@0ABU__true_type@0@@Z	1			NO_BINDING
+??$__destroy@PAPBVCThing@@PBV1@@std@@YAXPAPBVCThing@@00@Z	1			NO_BINDING
+??$_Destroy@PAPBVCThing@@@std@@YAXPAPBVCThing@@0@Z	1			NO_BINDING
+?_M_clear@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXXZ	14			NO_BINDING
+?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	216	0049c370	0049c370	MAPPED
+?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z	50	0049c450	0049c450	MAPPED

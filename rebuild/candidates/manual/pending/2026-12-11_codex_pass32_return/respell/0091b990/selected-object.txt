@@ -1,0 +1,1 @@
+0001:00000040       ??0?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@ABV?$allocator@PAVCTCPerceiveThing@@@1@@Z 0000000000401040     0091b990.obj

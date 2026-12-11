@@ -1,0 +1,11 @@
+symbol	object
+?MsgOnLevelUnloaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0089ac80.obj
+?MsgOnBoastsMade@CGameScriptInterface@@UBE_NAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@@Z	008a9ae0.obj
+?UpdateRegionsCorrespondances@CTCInventoryMap@@AAEXJJ@Z	005fc0c0.obj
+?GetLevelScriptName@CWorldMap@@QBEABVCCharString@@J@Z	004fcfc0.obj
+??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z	006af1c0.obj
+??RCMessageEventFilter_OccuredBetween@@QBE_NABVCMessageEvent@@@Z	006af180.obj
+?_M_insert_overflow@?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@IAEXPAU?$pair@JVCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z	0074fce0.obj
+??$__uninitialized_copy@PAU?$pair@JVCCharString@@@std@@PAU12@@std@@YIPAU?$pair@JVCCharString@@@0@PAU10@00ABU__false_type@0@@Z	0074f4f0.obj
+??$__uninitialized_fill_n@PAU?$pair@JVCCharString@@@std@@IU12@@std@@YIPAU?$pair@JVCCharString@@@0@PAU10@IABU10@ABU__false_type@0@@Z	0074f530.obj
+??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	00605ce0.obj

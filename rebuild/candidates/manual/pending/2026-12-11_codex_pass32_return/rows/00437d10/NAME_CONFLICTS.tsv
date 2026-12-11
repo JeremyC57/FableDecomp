@@ -1,0 +1,3 @@
+target	witness	reason
+0099af00	00437d10	NF460 r460b reserves the native-wide versus rebuild spelling at 0099AF00. FormatStringForArea uses the registered unsigned-short spelling. FableWin at 01A82E0E calls the correct conversion member.
+0099b4d0	0099bf30	Existing NF299 names the stock operator+ same-TU copies. The fixture confirms the selected physical wide-string owners in LINKED_EDGES.tsv; production ports are outside that reserved unit.

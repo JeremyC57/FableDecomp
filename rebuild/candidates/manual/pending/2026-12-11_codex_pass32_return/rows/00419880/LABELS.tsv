@@ -1,0 +1,3 @@
+address	leaf	catalog_name
+00419880	?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z	NGlobalConsole::GetAbilityEnumFromString
+00419ee0	??8CCharString@@QBE_NPBD@Z	CCharString::operator==

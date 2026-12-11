@@ -1,0 +1,2 @@
+retail_field	object_offset	symbol	target	addend	evidence
+0049c47b	0x2b	?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	0049c370	0	equal masked body and site

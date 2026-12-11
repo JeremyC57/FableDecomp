@@ -1,0 +1,2 @@
+0001:00000050       ??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z 0000000000401050     00a43a00.obj
+00a43a00_TEST PASS

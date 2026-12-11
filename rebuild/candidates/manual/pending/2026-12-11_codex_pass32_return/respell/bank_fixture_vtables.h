@@ -1,0 +1,35 @@
+// Test-only. Unexercised bank operations terminate the fixture if entered.
+extern "C" void __cdecl unexpected_bank_call() { abort(); }
+#pragma comment(linker, "/alternatename:?AddEntryMultipleFiles@CBankFile@@UAEXABVCCharString@@KABV?$CArray@VCCharString@@@@V?$CCountedPointer@VCBankStateBlock@@@@@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?AdjustUpdateEntries@CBankFile@@MAEKXZ=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?Close@CBankFileAsync@@UAEXXZ=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?GetDataFormatVersion@CLipSyncDataBank@@UAEKXZ=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?GetEnumerationType@CBankFile@@MBE?AVCCharString@@K@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?GetEnumerationType@CLipSyncDataBank@@MBE?AVCCharString@@K@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?IsDiskFile@CBankFile@@MAE_NKK@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?IsDiskFile@CLipSyncDataBank@@MAE_NKK@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?NotifyBankOpened@CBankFile@@MAEXXZ=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?NotifyBankSize@CLipSyncDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?NotifyEntryAdded@CBankFile@@MAEXKKABV?$CArray@D@@@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?NotifyEntryAdded@CLipSyncDataBank@@MAEXKKABV?$CArray@D@@@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?NotifyEntryRemoved@CBankFile@@MAEXK@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?NotifyPostEntriesLoaded@CBankFile@@MAEXXZ=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?OpenFileReadOnly@CBankFile@@UAE_NABVCWideString@@K@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?OpenFileReadOnly@CBankFileAsync@@UAE_NABVCWideString@@K@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?OpenFileReadWrite@CBankFile@@UAEXABVCWideString@@KK@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?OpenReadOnly@CBankFile@@UAE_NABVCCharString@@K@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?OpenReadOnly@CBankFileAsync@@UAE_NABVCCharString@@K@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?OpenReadWrite@CBankFile@@UAEXABVCCharString@@KK@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?OpenReadWrite@CBankFileAsync@@UAEXABVCCharString@@KK@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?Update@CBankFile@@UAEXXZ=_unexpected_bank_call")
+#pragma comment(linker, "/alternatename:?Update@CLipSyncDataBank@@UAEXXZ=_unexpected_bank_call")
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}

@@ -1,0 +1,3 @@
+target	role	old_symbol	new_symbol	evidence
+006cdb10	self	_CGroundNavigatorExternalInterface_GetForwardNavigationWidthExtension	?GetForwardNavigationWidthExtension@CGroundNavigatorExternalInterface@@UBEMXZ	FableWin 02477580 loads __real@40200000 at 040A1314 (S_PUB32 section 3:574228); native table 0125EC9C slot 22, own 7-byte body and IEEE single-precision payload match. Both original PDBs name the const virtual member.
+01241d68	operand	?g_value_01241d68@@3MA	__real@40200000	FableWin 02477580 loads __real@40200000 at 040A1314 (S_PUB32 section 3:574228); native table 0125EC9C slot 22, own 7-byte body and IEEE single-precision payload match. Both original PDBs name the const virtual member.

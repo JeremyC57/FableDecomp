@@ -1,0 +1,10 @@
+EQ  004aa8b0 18 ?GetName@CScriptThing@@UBEABVCCharString@@XZ 
+EQ  004aa8d0 42 ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ 
+EQ  004ab150 28 ?IsNull@CScriptThing@@UBE_NXZ 
+NEQ 004115a0 20 ??8?$CBasicString@D@@QBE_NPBD@Z not referenced by the leaf
+EQ  00704430 25 ??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z 
+EQ  006e7b40 26 ??0CScriptThing@@QAE@XZ 
+EQ  004aa840 66 ??1CScriptThing@@UAE@XZ 
+EQ  007044d0 67 ?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z 
+EQ  00704580 72 ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z 
+EQ  008ab980 74 ??4CScriptThing@@QAEAAV0@ABV0@@Z 

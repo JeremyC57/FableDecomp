@@ -1,0 +1,8 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+004ac530	004ac566	_malloc	_malloc	20	0	00bfea0e	00bfea0e
+004ac530	004ac599	_memmove	_memmove	20	0	00bfeae6	00bfeae6
+004ac530	004ac5d1	_memmove	_memmove	20	0	00bfeae6	00bfeae6
+004ac530	004ac5e6	_free	_free	20	0	00bfea14	00bfea14
+004ad220	004ad24b	?_M_insert_overflow@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXPAPAVCThingBuilding@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXPAPAVCThingBuilding@@ABQAV3@ABU__true_type@2@I_N@Z	20	0	004ac530	004ac530
+004ad700	004ad705	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	20	0	0049c780	0049c780
+004ad700	004ad768	?_M_insert_overflow@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXPAPAVCThingBuilding@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXPAPAVCThingBuilding@@ABQAV3@ABU__true_type@2@I_N@Z	20	0	004ac530	004ac530

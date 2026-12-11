@@ -1,0 +1,13 @@
+section	field	symbol	target	verified
+00aecd70	00aecdcd	__real@3f800000	0122ded8	True
+00aecd70	00aecdee	__real@3f800000	0122ded8	True
+00aecd70	00aecdf7	__real@00000000	0122dedc	True
+00aed2f0	00aed324	?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z	00aecd70	True
+00aed2f0	00aed372	__real@00000000	0122dedc	True
+00aed2f0	00aed3de	__real@00000000	0122dedc	True
+00aed2f0	00aed44b	__real@00000000	0122dedc	True
+00aed2f0	00aed507	__real@00000000	0122dedc	True
+00aed2f0	00aed523	?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NAAVC3DBoundingSphere@@MABV?$CParticleUpdateParameters@KK@2@@Z	00af3fb0	True
+00aed2f0	00aed533	?GetPosition@CParticleEmitter@NParticleEngine@@QBE?AVC3DVector@@XZ	006e1b10	True
+00aed2f0	00aed5a3	?AddToBounds@C3DBoundingSphere@@QAEXABVC3DVector@@M@Z	00addd80	True
+00aed2f0	00aed5be	__real@00000000	0122dedc	True

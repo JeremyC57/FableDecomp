@@ -1,0 +1,8 @@
+symbol	size	registry
+?GetName@C3DSkeletalBoneMorph@@QBEABVCCharString@@XZ	3	no stock retail mapping
+?GetScaling@C3DSkeletalBoneMorph@@QBEABVC3DVector@@XZ	4	no stock retail mapping
+?GetBoneMorphs@C3DSkeletalMorphTarget@@QBEABV?$CArray@VC3DSkeletalBoneMorph@@@@XZ	4	no stock retail mapping
+?size@?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QBEIXZ	25	no stock retail mapping
+?begin@?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QBEPBVC3DSkeletalBoneMorph@@XZ	3	no stock retail mapping
+??A?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QBEABVC3DSkeletalBoneMorph@@I@Z	15	no stock retail mapping
+??A?$CArray@VC3DSkeletalBoneMorph@@@@QBEABVC3DSkeletalBoneMorph@@I@Z	15	no stock retail mapping

@@ -1,0 +1,7 @@
+form	bytes	relocations	different	push_back_calls	map_sort_calls
+natural-plain	1247	39	504	2	0
+natural-outer_valid	1247	39	504	2	0
+natural-default_ctor	1247	39	504	2	0
+explicit-plain	1193	39	434	3	0
+explicit-outer_valid	1193	39	434	3	0
+explicit-default_ctor	1193	39	434	3	0

@@ -1,0 +1,7 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00ae94a0	00ae94bf	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+00aec7c0	00aec7ec	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+00aec7c0	00aec803	_free	_free	20	0	00bfea14	00bfea14
+00aeb550	00aeb5ad	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+00aeb550	00aeb5bc	_free	_free	20	0	00bfea14	00bfea14
+00aeb550	00aeb5e0	?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	20	0	00aeeba0	00aeeba0

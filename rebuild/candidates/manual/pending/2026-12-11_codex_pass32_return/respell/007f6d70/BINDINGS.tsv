@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+007f6d70	??0CThingFilter_IsValidAttackTargetForCreature@@QAE@PAVCThingAICreature@@PAU?$vector@PBVCThing@@@@_N@Z	??0CThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@QAE@ABVCThingAICreature@@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@_N@Z	self

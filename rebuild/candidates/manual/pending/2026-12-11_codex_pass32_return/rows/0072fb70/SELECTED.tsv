@@ -1,0 +1,9 @@
+order	symbol	object
+subject-first	?FrameUpdate@CTCDummyVillager@@UAEXXZ	0072fb70.obj
+subject-first	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	004ab8f0.obj
+subject-first	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z	0072fb70.obj
+subject-first	??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z	007304f0.obj
+owners-first	?FrameUpdate@CTCDummyVillager@@UAEXXZ	0072fb70.obj
+owners-first	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	004ab8f0.obj
+owners-first	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z	0062e7e0.obj
+owners-first	??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z	007304f0.obj

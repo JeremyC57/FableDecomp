@@ -1,0 +1,5 @@
+symbol	bytes	sdk_raw_code	registered_address
+?Clear@CFloatCyclicBuffer@@QAEXXZ	29	identical	
+?Create@CFloatCyclicBuffer@@QAEXPAMI@Z	23	identical	
+_FloatClearSamples	9	identical	
+?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z	236	identical	0xc69a70

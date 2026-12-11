@@ -1,0 +1,2 @@
+address	old_symbol	canonical_symbol	evidence
+007304f0	??$random_shuffle@PAPAVCUnprovenElement_007304f0@@@std@@YIXPAPAVCUnprovenElement_007304f0@@0@Z	??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z	FableWin FrameUpdate +0606 calls two-argument std::random_shuffle on vector<CThingMarker*>::iterator. Ego_d records shuffled_markers type 26844 and i type 2688B. Retail STLport uses CThingMarker** as its unchecked iterator. The 0072FDCE call and its 64-byte instantiation with rand at 00BFEB16 establish the retail spelling.

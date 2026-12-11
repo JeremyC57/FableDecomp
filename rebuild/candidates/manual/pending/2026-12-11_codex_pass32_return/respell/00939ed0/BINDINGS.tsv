@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00939ed0	?IsRunnable@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAE_NXZ	?IsRunnable@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAE_NXZ	self
+01231c4c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	operand
+00744830	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ	operand

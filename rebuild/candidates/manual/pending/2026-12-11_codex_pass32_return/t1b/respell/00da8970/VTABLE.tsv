@@ -1,0 +1,4 @@
+table	retail	emitted_slots	retail_code_pointer_slots	stop_value	slot	target	emitted_symbol	resolved_symbol	native_identity
+??_7CBaseClass@@6B@	01231710	1	1	0132dd58	0	004371f0	??_ECBaseClass@@UAEPAXI@Z	??_GCBaseClass@@UAEPAXI@Z	canonical
+??_7CScriptThing@@6B@	01238c8c	2	79	74746553	0	004ab170	??_ECScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	canonical
+??_7CScriptThing@@6B@	01238c8c	2	79	74746553	1	004aa8b0	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	unverified inherited slot

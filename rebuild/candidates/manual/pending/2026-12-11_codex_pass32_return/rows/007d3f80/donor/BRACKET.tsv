@@ -1,0 +1,5 @@
+short_circuit_return	named_cast_result	bytes	fields	different_bytes	offsets
+0	0	1153	34	2	20D,210
+1	0	1153	34	16	1FF,200,201,202,20D,210,212,213,214,215,359,35A,35B,35C,35F,362
+0	1	1153	34	4	359,35A,35B,35C
+1	1	1153	34	0	

@@ -1,0 +1,17 @@
+downcast_input	frame_viewport_argument	total_order	for_scope	bytes	fields	different	offsets
+plist_component	pviewport	items,clothes,weapons	block	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+PTop_Level_List	pviewport	items,clothes,weapons	block	3532	210	0	
+plist_component	pviewport_component	items,clothes,weapons	block	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+PTop_Level_List	pviewport_component	items,clothes,weapons	block	3532	210	0	
+plist_component	pviewport	clothes,weapons,items	block	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+PTop_Level_List	pviewport	clothes,weapons,items	block	3532	210	0	
+plist_component	pviewport_component	clothes,weapons,items	block	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+PTop_Level_List	pviewport_component	clothes,weapons,items	block	3532	210	0	
+plist_component	pviewport	items,clothes,weapons	for-wrapper	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+PTop_Level_List	pviewport	items,clothes,weapons	for-wrapper	3532	210	0	
+plist_component	pviewport_component	items,clothes,weapons	for-wrapper	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+PTop_Level_List	pviewport_component	items,clothes,weapons	for-wrapper	3532	210	0	
+plist_component	pviewport	clothes,weapons,items	for-wrapper	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+PTop_Level_List	pviewport	clothes,weapons,items	for-wrapper	3532	210	0	
+plist_component	pviewport_component	clothes,weapons,items	for-wrapper	3532	210	4	0xa4b,0xa4c,0xa4e,0xa4f
+PTop_Level_List	pviewport_component	clothes,weapons,items	for-wrapper	3532	210	0	

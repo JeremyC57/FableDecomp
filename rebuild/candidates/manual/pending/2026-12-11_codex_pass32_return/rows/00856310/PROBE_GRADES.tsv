@@ -1,0 +1,37 @@
+projection	dot_form	extent	differences	first_difference_or_extent
+double negative one before dot	ordered XYZ	598	435	15
+double negative one before dot	original scope	598	435	15
+double negative one before dot	ordered YXZ	598	430	15
+double negative one before dot	ordered ZYX	598	430	15
+double negative one before dot	XY then Z	598	435	15
+double negative one before dot	grouped	598	430	15
+float negative one before dot	ordered XYZ	598	434	15
+float negative one before dot	original scope	600	0	600
+float negative one before dot	ordered YXZ	600	10	130
+float negative one before dot	ordered ZYX	600	10	130
+float negative one before dot	XY then Z	598	434	15
+float negative one before dot	grouped	600	10	130
+float negative one after dot	ordered XYZ	598	434	15
+float negative one after dot	original scope	600	0	600
+float negative one after dot	ordered YXZ	600	10	130
+float negative one after dot	ordered ZYX	600	10	130
+float negative one after dot	XY then Z	598	434	15
+float negative one after dot	grouped	600	10	130
+unary minus	ordered XYZ	594	414	15
+unary minus	original scope	594	414	15
+unary minus	ordered YXZ	596	410	15
+unary minus	ordered ZYX	596	410	15
+unary minus	XY then Z	594	414	15
+unary minus	grouped	596	410	15
+double negative one after dot	ordered XYZ	598	435	15
+double negative one after dot	original scope	598	435	15
+double negative one after dot	ordered YXZ	598	430	15
+double negative one after dot	ordered ZYX	598	430	15
+double negative one after dot	XY then Z	598	435	15
+double negative one after dot	grouped	598	430	15
+integer negative one before dot	ordered XYZ	598	434	15
+integer negative one before dot	original scope	600	0	600
+integer negative one before dot	ordered YXZ	600	10	130
+integer negative one before dot	ordered ZYX	600	10	130
+integer negative one before dot	XY then Z	598	434	15
+integer negative one before dot	grouped	600	10	130

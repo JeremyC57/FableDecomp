@@ -1,0 +1,6 @@
+address	name	evidence
+00d67890	?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ	FableWin 03772EA0 S_GPROC32 and 012D1E08 game script vtable slot 2.
+012d1f4c	??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@	FableWin PUB32 0003:6230684 names the entity binding vtable. Both donor slots map to landed retail slots.
+00d68ae0	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	FableWin 03775090 PUB32, named DoMission string and member function address used in same constructor at retail 00D67B02.
+00cdd410	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	Original FableWin vtable slot 5 at 0003:6230644 directly resolves to original public 03b0a340.
+00cdd420	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	Original FableWin vtable slot 6 at 0003:6230644 directly resolves to original public 03b0a350.

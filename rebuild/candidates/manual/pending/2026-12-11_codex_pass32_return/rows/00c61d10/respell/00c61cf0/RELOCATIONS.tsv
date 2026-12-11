@@ -1,0 +1,2 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00c61cf0	00c61cf6	?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z	?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z	20	0	00c61ce0	00c61ce0

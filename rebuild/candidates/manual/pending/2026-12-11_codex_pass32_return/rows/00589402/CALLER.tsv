@@ -1,0 +1,5 @@
+caller	offset	value	symbol
+0058a729	+0004	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+0058a729	+0011	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+0058a729	+0032	00589402	?GetStyleCardsListUIComponentPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
+0058a729	FULL	58	?ConstructStyleCardsScreenPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z

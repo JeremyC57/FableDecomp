@@ -1,0 +1,43 @@
+source	extent	overlap_differences	operands	movie_dtor_calls	counted_movie_dtor_calls	movie_vtable_operands	emitted_dtor_extent
+depth0_after_ctor_0	3874	2361	216		44a,d43	2e9,a58	19
+depth0_after_ctor_1	3874	2361	216		44a,d43	2e9,a58	19
+depth0_after_header_0	3874	2361	216		44a,d43	2e9,a58	19
+depth0_after_header_1	3874	2361	216		44a,d43	2e9,a58	19
+depth0_after_member_0	3530	2546	212	3b6,be8			25
+depth0_after_member_1	3530	2546	212	3b6,be8			25
+depth16_after_ctor_0	3864	1513	214	d4b	449	2f0,a62	25
+depth16_after_ctor_1	3864	1513	214	d4b	449	2f0,a62	25
+depth16_after_header_0	3864	1513	214	d4b	449	2f0,a62	25
+depth16_after_header_1	3864	1513	214	d4b	449	2f0,a62	25
+depth16_after_member_0	3864	1513	214	d4b	449	2f0,a62	25
+depth16_after_member_1	3864	1513	214	d4b	449	2f0,a62	25
+depth1_after_ctor_0	3858	2348	215	d43	44a	2e9,a58	25
+depth1_after_ctor_1	3858	2348	215	d43	44a	2e9,a58	25
+depth1_after_header_0	3858	2348	215	d43	44a	2e9,a58	25
+depth1_after_header_1	3858	2348	215	d43	44a	2e9,a58	25
+depth1_after_member_0	3864	1752	217	d4b	44b	2f2,a62	25
+depth1_after_member_1	3864	1752	217	d4b	44b	2f2,a62	25
+depth255_after_ctor_0	3864	1513	214	d4b	449	2f0,a62	25
+depth255_after_ctor_1	3864	1513	214	d4b	449	2f0,a62	25
+depth255_after_header_0	3864	1513	214	d4b	449	2f0,a62	25
+depth255_after_header_1	3864	1513	214	d4b	449	2f0,a62	25
+depth255_after_member_0	3864	1513	214	d4b	449	2f0,a62	25
+depth255_after_member_1	3864	1513	214	d4b	449	2f0,a62	25
+depth2_after_ctor_0	3864	1513	214	d4b	449	2f0,a62	25
+depth2_after_ctor_1	3864	1513	214	d4b	449	2f0,a62	25
+depth2_after_header_0	3864	1513	214	d4b	449	2f0,a62	25
+depth2_after_header_1	3864	1513	214	d4b	449	2f0,a62	25
+depth2_after_member_0	3864	1513	214	d4b	449	2f0,a62	25
+depth2_after_member_1	3864	1513	214	d4b	449	2f0,a62	25
+depth4_after_ctor_0	3864	1513	214	d4b	449	2f0,a62	25
+depth4_after_ctor_1	3864	1513	214	d4b	449	2f0,a62	25
+depth4_after_header_0	3864	1513	214	d4b	449	2f0,a62	25
+depth4_after_header_1	3864	1513	214	d4b	449	2f0,a62	25
+depth4_after_member_0	3864	1513	214	d4b	449	2f0,a62	25
+depth4_after_member_1	3864	1513	214	d4b	449	2f0,a62	25
+size_after_ctor_0	3864	1513	214	d4b	449	2f0,a62	25
+size_after_ctor_1	3864	1513	214	d4b	449	2f0,a62	25
+size_after_header_0	3864	1513	214	d4b	449	2f0,a62	25
+size_after_header_1	3864	1513	214	d4b	449	2f0,a62	25
+size_after_member_0 failed
+size_after_member_1 failed

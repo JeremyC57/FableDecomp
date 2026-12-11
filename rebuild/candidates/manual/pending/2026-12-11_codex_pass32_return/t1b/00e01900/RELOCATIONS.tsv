@@ -1,0 +1,169 @@
+offset	target	symbol	identity
+0x020	01238c8c	??_7CScriptThing@@6B@	bound
+0x049	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x056	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x068	012df414	??_C@_0P@IOMDIFB@DarkwoodTrader?$AA@	literal identical
+0x071	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x0c3	00bfe9bc	??3@YAXPAX@Z	bound
+0x0dd	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x0e6	0099eae0	??1CCharString@@QAE@XZ	bound
+0x0ff	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x108	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x126	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x135	012df414	??_C@_0P@IOMDIFB@DarkwoodTrader?$AA@	literal identical
+0x13e	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x161	0099eae0	??1CCharString@@QAE@XZ	bound
+0x168	012df414	??_C@_0P@IOMDIFB@DarkwoodTrader?$AA@	literal identical
+0x171	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x194	0099eae0	??1CCharString@@QAE@XZ	bound
+0x1b0	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x1bd	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x1c6	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x1cf	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x1e4	006e7b40	??0CScriptThing@@QAE@XZ	bound
+0x1ee	008ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	bound
+0x1f7	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x1fc	012676d4	??_C@_06BPLBNIJD@SCARED?$AA@	literal identical
+0x20a	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x211	0099e960	??9CCharString@@QBE_NPBD@Z	bound
+0x21c	0099eae0	??1CCharString@@QAE@XZ	bound
+0x227	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x239	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+0x247	008ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	bound
+0x255	008ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	bound
+0x25e	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x26d	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x272	012df4e8	??_C@_0BB@CEAJIFIM@ROCK_TROLL_CLOSE?$AA@	literal identical
+0x289	012df4e8	??_C@_0BB@CEAJIFIM@ROCK_TROLL_CLOSE?$AA@	literal identical
+0x28e	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	bound
+0x2a5	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x2b4	012df4cc	??_C@_0BL@OBLIDDNK@EARTH_TROLL_OFFSCREEN_ROAR?$AA@	literal identical
+0x2bd	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x2c4	012df38c	??_C@_0BB@GHECLBCH@RockTrollTrigger?$AA@	literal identical
+0x2cd	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x2fe	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x307	0099eae0	??1CCharString@@QAE@XZ	bound
+0x310	0099eae0	??1CCharString@@QAE@XZ	bound
+0x359	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	bound
+0x368	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x38a	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	bound
+0x399	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x3cf	01244db4	??_C@_01IDAFKMJL@_?$AA@	literal identical
+0x3dd	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x3e3	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x3ec	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x3f7	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x402	0099f570	??H@YI?AVCCharString@@ABV0@0@Z	bound
+0x416	0099eae0	??1CCharString@@QAE@XZ	bound
+0x41f	0099eae0	??1CCharString@@QAE@XZ	bound
+0x428	0099eae0	??1CCharString@@QAE@XZ	bound
+0x431	0099eae0	??1CCharString@@QAE@XZ	bound
+0x44d	012df4b8	??_C@_0BD@FCELGAGC@_INTRO_RESPONSE_NO?$AA@	literal identical
+0x45b	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x461	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x46a	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x475	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x489	0099eae0	??1CCharString@@QAE@XZ	bound
+0x492	0099eae0	??1CCharString@@QAE@XZ	bound
+0x49b	0099eae0	??1CCharString@@QAE@XZ	bound
+0x4b7	012df4a0	??_C@_0BF@JENDCHNE@_INTRO_RESPONSE_OATH?$AA@	literal identical
+0x4c5	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x4cb	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x4d4	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x4df	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x4f3	0099eae0	??1CCharString@@QAE@XZ	bound
+0x4fc	0099eae0	??1CCharString@@QAE@XZ	bound
+0x505	0099eae0	??1CCharString@@QAE@XZ	bound
+0x521	012df484	??_C@_0BJ@PCGNIOBF@_INTRO_RESPONSE_BAD_NEWS?$AA@	literal identical
+0x52f	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x535	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x53e	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x549	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x55d	0099eae0	??1CCharString@@QAE@XZ	bound
+0x566	0099eae0	??1CCharString@@QAE@XZ	bound
+0x56f	0099eae0	??1CCharString@@QAE@XZ	bound
+0x58b	012df46c	??_C@_0BH@BMEDNLDO@_INTRO_RESPONSE_REWARD?$AA@	literal identical
+0x59a	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x5bf	01244db4	??_C@_01IDAFKMJL@_?$AA@	literal identical
+0x5cd	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x5d3	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x5dc	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x5e7	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x5f2	0099f570	??H@YI?AVCCharString@@ABV0@0@Z	bound
+0x606	0099eae0	??1CCharString@@QAE@XZ	bound
+0x60f	0099eae0	??1CCharString@@QAE@XZ	bound
+0x618	0099eae0	??1CCharString@@QAE@XZ	bound
+0x621	0099eae0	??1CCharString@@QAE@XZ	bound
+0x63d	012df4b8	??_C@_0BD@FCELGAGC@_INTRO_RESPONSE_NO?$AA@	literal identical
+0x64b	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x651	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x65a	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x665	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x679	0099eae0	??1CCharString@@QAE@XZ	bound
+0x682	0099eae0	??1CCharString@@QAE@XZ	bound
+0x68b	0099eae0	??1CCharString@@QAE@XZ	bound
+0x6a7	012df46c	??_C@_0BH@BMEDNLDO@_INTRO_RESPONSE_REWARD?$AA@	literal identical
+0x6b5	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x6be	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x6c4	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x6cf	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x6e3	0099eae0	??1CCharString@@QAE@XZ	bound
+0x6ec	0099eae0	??1CCharString@@QAE@XZ	bound
+0x6f5	0099eae0	??1CCharString@@QAE@XZ	bound
+0x6fa	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	bound
+0x706	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x71c	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x725	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x72e	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x740	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x757	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x760	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x7a9	0143e8ec	?NullString@CScriptThing@@1VCCharString@@A	Ego_r and FableWin PUB32; Ego_d protected member
+0x7b2	0099ec30	??0CCharString@@QAE@ABV0@@Z	bound
+0x7df	01244db4	??_C@_01IDAFKMJL@_?$AA@	literal identical
+0x7e9	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x7f2	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x7fd	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x808	0099f570	??H@YI?AVCCharString@@ABV0@0@Z	bound
+0x81c	0099eae0	??1CCharString@@QAE@XZ	bound
+0x825	0099eae0	??1CCharString@@QAE@XZ	bound
+0x82e	0099eae0	??1CCharString@@QAE@XZ	bound
+0x837	0099eae0	??1CCharString@@QAE@XZ	bound
+0x849	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x858	012df414	??_C@_0P@IOMDIFB@DarkwoodTrader?$AA@	literal identical
+0x861	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x884	0099eae0	??1CCharString@@QAE@XZ	bound
+0x88d	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	bound
+0x8b0	012dd464	??_C@_09DFJMNPNH@_RESPONSE?$AA@	literal identical
+0x8b6	01244db4	??_C@_01IDAFKMJL@_?$AA@	literal identical
+0x8cc	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x8d2	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x8db	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x8e6	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x8f1	0099f570	??H@YI?AVCCharString@@ABV0@0@Z	bound
+0x8fc	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0x929	0099eae0	??1CCharString@@QAE@XZ	bound
+0x93a	0099eae0	??1CCharString@@QAE@XZ	bound
+0x94b	0099eae0	??1CCharString@@QAE@XZ	bound
+0x95c	0099eae0	??1CCharString@@QAE@XZ	bound
+0x96a	0099eae0	??1CCharString@@QAE@XZ	bound
+0x97d	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x98a	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x993	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x9cc	012dd464	??_C@_09DFJMNPNH@_RESPONSE?$AA@	literal identical
+0x9d2	01244db4	??_C@_01IDAFKMJL@_?$AA@	literal identical
+0x9e0	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x9e6	012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0x9ef	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x9fa	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0xa05	0099f570	??H@YI?AVCCharString@@ABV0@0@Z	bound
+0xa10	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	bound
+0xa24	0099eae0	??1CCharString@@QAE@XZ	bound
+0xa2d	0099eae0	??1CCharString@@QAE@XZ	bound
+0xa36	0099eae0	??1CCharString@@QAE@XZ	bound
+0xa3f	0099eae0	??1CCharString@@QAE@XZ	bound
+0xa48	0099eae0	??1CCharString@@QAE@XZ	bound
+0xa51	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xa57	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	bound
+0xa63	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0xa79	004aa840	??1CScriptThing@@UAE@XZ	bound

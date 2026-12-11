@@ -1,0 +1,5 @@
+link_order	selected_address	verified_real_caller_operands	result
+lld-fanfare	0x401000	2	00F14270 PASS (65,538 native dispatches including every case and signed extremes)
+lld-playwave	0x408050	2	00F14270 PASS (65,538 native dispatches including every case and signed extremes)
+ms-fanfare	0x401000	2	00F14270 PASS (65,538 native dispatches including every case and signed extremes)
+ms-playwave	0x408050	2	00F14270 PASS (65,538 native dispatches including every case and signed extremes)

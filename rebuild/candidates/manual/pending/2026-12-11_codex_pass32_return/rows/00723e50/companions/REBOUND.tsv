@@ -1,0 +1,9 @@
+va	slot	symbol	bytes	fields	rebound_sha256
+00723980	32	?ResetRHSet@CTCPhysicsStandard@@UAEXABVCRightHandedSet@@@Z	59	0	ce7ccfa96909705ce72a3289491fa6a806e4cc8d18500e8ce152310dbe2269f2
+00723b30	63	?GetFacingAngleXY@CTCPhysicsStandard@@UBEMXZ	87	7	a0241a4bbe2f4ab16058c5f842938de6e97e6f1859d626e0d41cb73c0d9ea2f3
+00723c20	69	?GetFacingVector@CTCPhysicsStandard@@UBE?AVC3DVector@@M@Z	94	0	6a599cb4ee4a2274e2f58e4b9e84b06cc08bb038a5e606816efb8e827754af9e
+00723c00	70	?GetFacingVector@CTCPhysicsStandard@@UBE?AVC3DVector@@XZ	24	0	69112e843ca0262ad04df092c887d54c83d37dec9df3eb967f9dbce46bc535ed
+007238e0	74	?SetFacingAnglesFromRHSet@CTCPhysicsStandard@@UAEXABVCRightHandedSet@@@Z	65	1	a1eca5e321dac6dc6c7df68165bb59b57f8e2bd346ee0d98b284330590c66bf5
+007239c0	75	?SetRHSet@CTCPhysicsStandard@@UAEXABVCRightHandedSet@@@Z	65	1	d89fdd380999f5e2710a88e2cad0cd6543f52e21cfb6bfc1d39aa862de43839a
+00723a10	78	?SetRHSetAsFlushOnGround@CTCPhysicsStandard@@UAEXXZ	49	2	fa8d2768609ef4f34414304c6b9e2ce5dbc032d89f630f679e97669769bada95
+00723930	95	?UpdateOldRHSet@CTCPhysicsStandard@@MAEXXZ	71	2	e71588cd84cc0f96b3eea8a3cbb77416a274d8c6d8a42cf3ac92d6e3b690b585

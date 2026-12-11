@@ -1,0 +1,2 @@
+retail_displacement	symbol_va	addend	symbol	evidence
+0143b934	0143b8e0	84	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	InterpolationSetList[0].WFInterpolate at +0x4C + 8. Both PUB32 records name the private static at the base address. The indexed retail operand adds 12 times InterpolationSet.

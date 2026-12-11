@@ -1,0 +1,213 @@
+offset	operand_va	target	kind	coff_symbol	evidence
+004c	00daae1c	0143e8f8	DIR32	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	known retail target
+0096	00daae66	012d8200	DIR32	??_C@_0CP@CLHKEKDD@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_FEMALE_10
+00a5	00daae75	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+00ce	00daae9e	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+00e9	00daaeb9	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+00f2	00daaec2	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+00f9	00daaec9	012d81d0	DIR32	??_C@_0CP@CJDMPEGK@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_FEMALE_20
+0102	00daaed2	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0118	00daaee8	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+0133	00daaf03	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+013c	00daaf0c	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0143	00daaf13	012d81a0	DIR32	??_C@_0CP@CIPOJOFN@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_FEMALE_30
+014c	00daaf1c	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0162	00daaf32	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+017d	00daaf4d	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0186	00daaf56	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+018d	00daaf5d	012d8170	DIR32	??_C@_0CP@CNLBIINI@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_FEMALE_40
+0196	00daaf66	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+01ac	00daaf7c	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+01c7	00daaf97	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+01d0	00daafa0	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+01d7	00daafa7	012d8140	DIR32	??_C@_0CP@CMHDOCOP@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_FEMALE_50
+01e0	00daafb0	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+01f6	00daafc6	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+0211	00daafe1	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+021a	00daafea	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0221	00daaff1	012d8110	DIR32	??_C@_0CP@CODFFMLG@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_FEMALE_60
+022a	00daaffa	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0240	00dab010	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+025b	00dab02b	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0264	00dab034	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+026b	00dab03b	012d80e0	DIR32	??_C@_0CN@EEFDCHMI@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_MALE_10
+0274	00dab044	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0298	00dab068	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+02b3	00dab083	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+02bc	00dab08c	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+02c3	00dab093	012d80b0	DIR32	??_C@_0CN@EGBFJJJB@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_MALE_20
+02cc	00dab09c	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+02e2	00dab0b2	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+02fd	00dab0cd	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0306	00dab0d6	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+030d	00dab0dd	012d8080	DIR32	??_C@_0CN@EHNHPDKG@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_MALE_30
+0316	00dab0e6	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+032c	00dab0fc	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+0347	00dab117	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0350	00dab120	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0357	00dab127	012d8050	DIR32	??_C@_0CN@ECJIOFCD@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_MALE_40
+0360	00dab130	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0376	00dab146	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+0391	00dab161	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+039a	00dab16a	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+03a1	00dab171	012d8020	DIR32	??_C@_0CN@EDFKIPBE@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_MALE_50
+03aa	00dab17a	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+03c0	00dab190	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+03db	00dab1ab	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+03e4	00dab1b4	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+03eb	00dab1bb	012d7ff0	DIR32	??_C@_0CN@EBBMDBEN@TEXT_QST_048_VILLAGER_DONE_BAD_D@	TEXT_QST_048_VILLAGER_DONE_BAD_DEEDS_MALE_60
+03f4	00dab1c4	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+040a	00dab1da	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+0425	00dab1f5	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+042e	00dab1fe	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0435	00dab205	012d7fc0	DIR32	??_C@_0DA@JMAALIAL@TEXT_QST_048_VILLAGER_DONE_BOTH_@	TEXT_QST_048_VILLAGER_DONE_BOTH_DEEDS_FEMALE_10
+043e	00dab20e	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0462	00dab232	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+047d	00dab24d	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0486	00dab256	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+048d	00dab25d	012d7f90	DIR32	??_C@_0DA@JOEGAGFC@TEXT_QST_048_VILLAGER_DONE_BOTH_@	TEXT_QST_048_VILLAGER_DONE_BOTH_DEEDS_FEMALE_20
+0496	00dab266	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+04ac	00dab27c	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+04c7	00dab297	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+04d0	00dab2a0	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+04d7	00dab2a7	012d7f60	DIR32	??_C@_0DA@JPIEGMGF@TEXT_QST_048_VILLAGER_DONE_BOTH_@	TEXT_QST_048_VILLAGER_DONE_BOTH_DEEDS_FEMALE_30
+04e0	00dab2b0	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+04f6	00dab2c6	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+0511	00dab2e1	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+051a	00dab2ea	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0521	00dab2f1	012d7f30	DIR32	??_C@_0DA@JKMLHKOA@TEXT_QST_048_VILLAGER_DONE_BOTH_@	TEXT_QST_048_VILLAGER_DONE_BOTH_DEEDS_FEMALE_40
+052a	00dab2fa	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0540	00dab310	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+055b	00dab32b	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0564	00dab334	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+056b	00dab33b	012d7f00	DIR32	??_C@_0CO@DNPIONLD@TEXT_QST_048_VILLAGER_DONE_BOTH_@	TEXT_QST_048_VILLAGER_DONE_BOTH_DEEDS_MALE_10
+0574	00dab344	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0598	00dab368	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+05b3	00dab383	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+05bc	00dab38c	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+05c3	00dab393	012d7ed0	DIR32	??_C@_0CO@DPLOFDOK@TEXT_QST_048_VILLAGER_DONE_BOTH_@	TEXT_QST_048_VILLAGER_DONE_BOTH_DEEDS_MALE_20
+05cc	00dab39c	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+05e2	00dab3b2	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+05fd	00dab3cd	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0606	00dab3d6	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+060d	00dab3dd	012d7ea0	DIR32	??_C@_0CO@DOHMDJNN@TEXT_QST_048_VILLAGER_DONE_BOTH_@	TEXT_QST_048_VILLAGER_DONE_BOTH_DEEDS_MALE_30
+0616	00dab3e6	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+062c	00dab3fc	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+0647	00dab417	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0650	00dab420	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0657	00dab427	012d7e70	DIR32	??_C@_0CO@DLDDCPFI@TEXT_QST_048_VILLAGER_DONE_BOTH_@	TEXT_QST_048_VILLAGER_DONE_BOTH_DEEDS_MALE_40
+0660	00dab430	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0676	00dab446	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+0691	00dab461	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+069a	00dab46a	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+06a1	00dab471	012d7e40	DIR32	??_C@_0DA@LEGPOGAC@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_FEMALE_10
+06aa	00dab47a	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+06ce	00dab49e	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+06e9	00dab4b9	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+06f2	00dab4c2	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+06f9	00dab4c9	012d7e10	DIR32	??_C@_0DA@LGCJFIFL@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_FEMALE_20
+0702	00dab4d2	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0718	00dab4e8	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	known retail target
+0733	00dab503	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+073c	00dab50c	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0743	00dab513	012d7de0	DIR32	??_C@_0DA@LHOLDCGM@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_FEMALE_30
+074c	00dab51c	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+075d	00dab52d	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0778	00dab548	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0781	00dab551	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0788	00dab558	012d7db0	DIR32	??_C@_0DA@LCKECEOJ@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_FEMALE_40
+0791	00dab561	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+07a2	00dab572	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+07bd	00dab58d	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+07c6	00dab596	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+07cd	00dab59d	012d7d80	DIR32	??_C@_0DA@LDGGEONO@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_FEMALE_50
+07d6	00dab5a6	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+07e7	00dab5b7	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0802	00dab5d2	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+080b	00dab5db	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0812	00dab5e2	012d7d50	DIR32	??_C@_0DA@LBCAPAIH@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_FEMALE_60
+081b	00dab5eb	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+082c	00dab5fc	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0847	00dab617	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0850	00dab620	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0857	00dab627	012d7d20	DIR32	??_C@_0CO@GILDOKG@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_MALE_10
+0860	00dab630	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+087f	00dab64f	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+089a	00dab66a	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+08a3	00dab673	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+08aa	00dab67a	012d7cf0	DIR32	??_C@_0CO@EMNIAPP@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_MALE_20
+08b3	00dab683	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+08c4	00dab694	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+08df	00dab6af	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+08e8	00dab6b8	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+08ef	00dab6bf	012d7cc0	DIR32	??_C@_0CO@FAPOKMI@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_MALE_30
+08f8	00dab6c8	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0909	00dab6d9	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0924	00dab6f4	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+092d	00dab6fd	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0934	00dab704	012d7c90	DIR32	??_C@_0CO@EAPMEN@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_MALE_40
+093d	00dab70d	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+094e	00dab71e	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0969	00dab739	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0972	00dab742	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0979	00dab749	012d7c60	DIR32	??_C@_0CO@BICJGHK@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_MALE_50
+0982	00dab752	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0993	00dab763	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+09ae	00dab77e	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+09b7	00dab787	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+09be	00dab78e	012d7c30	DIR32	??_C@_0CO@DMECICD@TEXT_QST_048_VILLAGER_DONE_GOOD_@	TEXT_QST_048_VILLAGER_DONE_GOOD_DEEDS_MALE_60
+09c7	00dab797	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+09d8	00dab7a8	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+09f3	00dab7c3	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+09fc	00dab7cc	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0a03	00dab7d3	012d7c00	DIR32	??_C@_0CO@DKPGGJHM@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_FEMALE_10
+0a0c	00dab7dc	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0a2b	00dab7fb	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0a46	00dab816	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0a4f	00dab81f	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0a56	00dab826	012d7bd0	DIR32	??_C@_0CO@DILANHCF@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_FEMALE_20
+0a5f	00dab82f	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0a70	00dab840	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0a8b	00dab85b	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0a94	00dab864	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0a9b	00dab86b	012d7ba0	DIR32	??_C@_0CO@DJHCLNBC@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_FEMALE_30
+0aa4	00dab874	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0ab5	00dab885	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0ad0	00dab8a0	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0ad9	00dab8a9	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0ae0	00dab8b0	012d7b70	DIR32	??_C@_0CO@DMDNKLJH@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_FEMALE_40
+0ae9	00dab8b9	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0afa	00dab8ca	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0b15	00dab8e5	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0b1e	00dab8ee	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0b25	00dab8f5	012d7b40	DIR32	??_C@_0CO@DNPPMBKA@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_FEMALE_50
+0b2e	00dab8fe	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0b3f	00dab90f	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0b5a	00dab92a	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0b63	00dab933	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0b6a	00dab93a	012d7b14	DIR32	??_C@_0CM@GEENAJNH@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_MALE_10
+0b73	00dab943	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0b92	00dab962	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0bad	00dab97d	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0bb6	00dab986	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0bbd	00dab98d	012d7ae8	DIR32	??_C@_0CM@GGALLHIO@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_MALE_20
+0bc6	00dab996	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0bd7	00dab9a7	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0bf2	00dab9c2	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0bfb	00dab9cb	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0c02	00dab9d2	012d7abc	DIR32	??_C@_0CM@GHMJNNLJ@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_MALE_30
+0c0b	00dab9db	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0c1c	00dab9ec	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0c37	00daba07	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0c40	00daba10	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0c47	00daba17	012d7a90	DIR32	??_C@_0CM@GCIGMLDM@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_MALE_40
+0c50	00daba20	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0c61	00daba31	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0c7c	00daba4c	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0c85	00daba55	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0c8c	00daba5c	012d7a64	DIR32	??_C@_0CM@GDEEKBAL@TEXT_QST_048_VILLAGER_DONE_NO_DE@	TEXT_QST_048_VILLAGER_DONE_NO_DEEDS_MALE_50
+0c95	00daba65	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	known retail target
+0ca6	00daba76	0044b110	REL32	??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z	known retail target
+0cb7	00daba87	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target
+0cd5	00dabaa5	00433530	REL32	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	known retail target
+0cde	00dabaae	0099eae0	REL32	??1CCharString@@QAE@XZ	known retail target

@@ -1,0 +1,32 @@
+symbol	size	retail_owner	verification
+??2@YAPAXIPAX@Z	5	00405c10	exact after full relocation
+??0__true_type@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		no address in the supplied binding, self or spelling tables
+?GetShortestDistanceFromPoint@CPlane@@QBEMABVC3DVector@@@Z	30	00a42120	Unique full original code sequence. The native 00B30610 owner independently emits the identical bytes.
+?GetA@C3DTriangle2@@QBEKXZ	4		no address in the supplied binding, self or spelling tables
+?GetB@C3DTriangle2@@QBEKXZ	5		no address in the supplied binding, self or spelling tables
+?GetC@C3DTriangle2@@QBEKXZ	5		no address in the supplied binding, self or spelling tables
+?size@?$vector@GV?$allocator@G@std@@@std@@QBEIXZ	8		no address in the supplied binding, self or spelling tables
+?begin@?$vector@GV?$allocator@G@std@@@std@@QAEPAGXZ	3		no address in the supplied binding, self or spelling tables
+?begin@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEPAVC3DTriangle2@@XZ	3		no address in the supplied binding, self or spelling tables
+?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ	3		no address in the supplied binding, self or spelling tables
+??$_Construct@GG@std@@YAXPAGABG@Z	19		no address in the supplied binding, self or spelling tables
+?_M_set@?$vector@GV?$allocator@G@std@@@std@@IAEXPAG00@Z	23		no address in the supplied binding, self or spelling tables
+?allocate@?$allocator@G@std@@QAEPAGIPBX@Z	27	0050b550	exact after full relocation
+?deallocate@?$allocator@G@std@@QAEXPAGI@Z	18		no address in the supplied binding, self or spelling tables
+??$max@I@std@@YAABIABI0@Z	17		no address in the supplied binding, self or spelling tables
+??$fill_n@PAGIG@std@@YAPAGPAGIABG@Z	31		no address in the supplied binding, self or spelling tables
+??$__destroy_aux@PAG@std@@YAXPAG0ABU__true_type@0@@Z	1		no address in the supplied binding, self or spelling tables
+??A?$vector@GV?$allocator@G@std@@@std@@QAEAAGI@Z	12		no address in the supplied binding, self or spelling tables
+??A?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEAAVC3DTriangle2@@I@Z	15		no address in the supplied binding, self or spelling tables
+??A?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAVC3DVector@@I@Z	15		no address in the supplied binding, self or spelling tables
+??$__destroy@PAGG@std@@YAXPAG00@Z	1		no address in the supplied binding, self or spelling tables
+??A?$CArray@G@@QBEABGI@Z	12	00a86fb0	exact after full relocation
+??A?$CArray@VC3DTriangle2@@@@QBEABVC3DTriangle2@@I@Z	15		no address in the supplied binding, self or spelling tables
+??A?$CArray@VC3DVector@@@@QBEABVC3DVector@@I@Z	15		no address in the supplied binding, self or spelling tables
+??$_Destroy@PAG@std@@YAXPAG0@Z	1		no address in the supplied binding, self or spelling tables
+?_M_clear@?$vector@GV?$allocator@G@std@@@std@@IAEXXZ	14		no address in the supplied binding, self or spelling tables
+?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	209	005135d0	exact after full relocation
+?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z	52	009b4a20	exact after full relocation
+?push_back@?$CArray@G@@QAEXABG@Z	52	009b4a20	exact after full relocation
+?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z	585	00a868c0	exact after full relocation

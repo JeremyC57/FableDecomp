@@ -1,0 +1,57 @@
+object	symbol	size	native	result
+006a03a0.obj	??0__false_type@std@@QAE@XZ	3		No mapped retail owner
+006a03a0.obj	@fabsf@4	9		No mapped retail owner
+006a03a0.obj	??0C2DCoordI@@QAE@JJ@Z	18		No mapped retail owner
+006a03a0.obj	??0C3DVector@@QAE@XZ	3		No mapped retail owner
+006a03a0.obj	??0C3DVector@@QAE@MMM@Z	25		No mapped retail owner
+006a03a0.obj	??GC3DVector@@QBE?BV0@ABV0@@Z	35		No mapped retail owner
+006a03a0.obj	?GetSquaredMagnitude2D@C3DVector@@QBEMXZ	20		No mapped retail owner
+006a03a0.obj	?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ	37		No mapped retail owner
+006a03a0.obj	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	4		No mapped retail owner
+006a03a0.obj	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ	4		No mapped retail owner
+006a03a0.obj	??0CRightHandedSet@@QAE@XZ	3		No mapped retail owner
+006a03a0.obj	?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ	3		No mapped retail owner
+006a03a0.obj	?end@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ	4		No mapped retail owner
+006a03a0.obj	?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEIXZ	9		No mapped retail owner
+006a03a0.obj	?empty@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBE_NXZ	11		No mapped retail owner
+006a03a0.obj	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@I@Z	12	00429a79	Verified code and resolved operands
+006a03a0.obj	??0?$allocator@VCCharString@@@std@@QAE@XZ	3		No mapped retail owner
+006a03a0.obj	??1?$allocator@VCCharString@@@std@@QAE@XZ	1		No mapped retail owner
+006a03a0.obj	?Compare@?$CBasicString@D@@KIJPBD0@Z	40	00411570	Verified code and resolved operands
+006a03a0.obj	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	5		No mapped retail owner
+006a03a0.obj	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	5		No mapped retail owner
+006a03a0.obj	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	1		No mapped retail owner
+006a03a0.obj	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	18		No mapped retail owner
+006a03a0.obj	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	5		No mapped retail owner
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	004133a0	Verified code and resolved operands
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	004509f8	Unreferenced /O2 copy; native /Os owner checked separately
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	004b75e0	Verified code and resolved operands
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	004b77e0	Verified code and resolved operands
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	006f8fa0	Verified code and resolved operands
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	0073d7a0	Verified code and resolved operands
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	0077e0a0	Verified code and resolved operands
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	009a9940	Verified code and resolved operands
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	00a3f730	Verified code and resolved operands
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	00a6e570	Verified code and resolved operands
+006a03a0.obj	??_GCCharString@@QAEPAXI@Z	30	00cd22a4	Unreferenced /O2 copy; native /Os owner checked separately
+006a03a0.obj	??8?$CBasicString@D@@QBE_NABV0@@Z	34	004a93c0	Verified code and resolved operands
+006a03a0.obj	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	5		No mapped retail owner
+006a03a0.obj	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	5		No mapped retail owner
+006a03a0.obj	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	14		No mapped retail owner
+006a03a0.obj	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	11		No mapped retail owner
+006a03a0.obj	??$_Destroy@VCCharString@@@std@@YIXPAVCCharString@@@Z	5		No mapped retail owner
+006a03a0.obj	??8CCharString@@QBE_NABV0@@Z	56		No mapped retail owner
+006a03a0.obj	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	15		No mapped retail owner
+006a03a0.obj	??$__destroy_aux@PAVCCharString@@@std@@YIXPAVCCharString@@0ABU__false_type@0@@Z	35		No mapped retail owner
+006a03a0.obj	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	15	00414de0	Verified code and resolved operands
+006a03a0.obj	??$__destroy@PAVCCharString@@V1@@std@@YIXPAVCCharString@@00@Z	35		No mapped retail owner
+006a03a0.obj	??$_Destroy@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	33	00414e00	Verified code and resolved operands
+006a03a0.obj	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	49	00414ea0	Verified code and resolved operands
+006a03a0.obj	?Initialise@CCreatureAction_UseObject@@UAEXXZ	825	006a03a0	Verified code and resolved operands
+005e3a50.obj	??$__lg@H@std@@YIHH@Z	16		No mapped retail owner
+005e3a50.obj	??$__less@VCCharString@@@std@@YI?AU?$less@VCCharString@@@0@PAVCCharString@@@Z	3		No mapped retail owner
+005e3a50.obj	??$__final_insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z	64		No mapped retail owner
+005e3a50.obj	??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	115	005e3a50	Verified code and resolved operands
+00661cc0.obj	?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	7	00661cc0	Verified code and resolved operands
+004509f8.obj	??_GCCharString@@QAEPAXI@Z	28	004509f8	Verified native /Os owner including both relocations
+00cd22a4.obj	??_GCCharString@@QAEPAXI@Z	28	00cd22a4	Verified native /Os owner including both relocations

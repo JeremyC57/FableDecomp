@@ -1,0 +1,2 @@
+target	old	new	evidence
+00a68250	?CreateTexture@CVolumeTexture@@QAE_NABUC3DVectorI@@KKABVCPixelFormat@@JJ@Z	?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z	Only the landed self names the old symbol. Ego_r 00BE9720, FableWin 0332E920, full body match and ret 18h.

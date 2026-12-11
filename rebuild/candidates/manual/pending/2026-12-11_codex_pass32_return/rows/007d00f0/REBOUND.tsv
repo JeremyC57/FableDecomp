@@ -1,0 +1,4 @@
+va	symbol	size	fields	distinct_targets	rebound_sha256
+007d00f0	?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ	1016	46	30	0b630ca7d189783ccf2d926f902d89e50746d15fbcd2ae62c626515674260990
+005ed4a0	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	182	4	4	84522df8f455b27f0bfd4b353c1e82b8bc07cb2d1d674670c6c5910d818bd04e
+007d1260	??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z	182	4	4	99b6a6da5eab6473f1fa6212d6ce39923c75c41d3331f912e76359f7685921ea

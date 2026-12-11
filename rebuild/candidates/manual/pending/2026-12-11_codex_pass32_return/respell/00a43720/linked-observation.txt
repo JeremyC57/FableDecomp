@@ -1,0 +1,2 @@
+0001:00000010       ??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z 0000000000401010     00a43720.obj
+00a43720_TEST PASS

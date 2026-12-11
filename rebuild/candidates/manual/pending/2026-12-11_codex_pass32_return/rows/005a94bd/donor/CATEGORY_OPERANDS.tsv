@@ -1,0 +1,6 @@
+caller	retail_field	symbol	native_target	coff_addend	coff_type
+005bcae3	005bcaf7	?GetHighlightedItem@CCategory@NInventory@@QBEJXZ	005bc988	0	20
+005bca87	005bcaa4	?GetSelectedItem@CCategory@NInventory@@QBEJXZ	005bc99c	0	20
+005beaf5	005beb09	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z	00440590	0	20
+005beaf5	005beb29	?GetSelectedItem@CCategory@NInventory@@QBEJXZ	005bc99c	0	20
+005beaf5	005beb37	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	00485ff3	0	20

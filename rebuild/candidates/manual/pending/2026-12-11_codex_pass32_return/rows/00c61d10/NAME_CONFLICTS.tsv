@@ -1,0 +1,19 @@
+target	witness	reason
+00c61ce0	00c61cf0	Verified COFF 00c61cf6: ?GetContext@CPKVoiceHandle@@QAEPAVCPKVoiceContext@@PAVCAmbientEmitter@@@Z -> ?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z
+00c61ce0	00c61ce0	Verified COFF 00c61ce0: _Getter_TripleDeref@4 -> ?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z
+00c14a80	00c14a80	Verified COFF 00c14a80: ?ApplyTo@PKCDeferredBank@@QAEAAUPKCPlaybackState@@AAU2@_N1@Z -> ?ApplyTo@PKCDeferredBank@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c2c670	00c14a80	Verified COFF 00c14a8d: ?ApplyTo@PKCFlagPatch@@QBEAAUPKCPlaybackState@@AAU2@@Z -> ?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
+00c2c670	00c14a80	Verified COFF 00c14aa7: ?ApplyTo@PKCFlagPatch@@QBEAAUPKCPlaybackState@@AAU2@@Z -> ?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
+00c27d40	00c27d40	Verified COFF 00c27d40: ?MergeWordC@CMaskedChickenSign@@QAEXGG@Z -> ?MergeGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c1baa0	00c27d40	Verified COFF 00c27d51: ?GetWordC@CChickenSign@@QBEGXZ -> ?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ
+00c27ba0	00c27d40	Verified COFF 00c27d6c: ?SetWordC@CMaskedChickenSign@@QAEXGG@Z -> ?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c2c670	00c2c670	Verified COFF 00c2c670: ?ApplyTo@CFlagOverride@@QBEAAVCFlagState@@AAV2@@Z -> ?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
+00c27d40	00c2c670	Verified COFF 00c2c689: ?SetGroupA@CFlagState@@QAEXGG@Z -> ?MergeGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27d80	00c2c670	Verified COFF 00c2c69e: ?SetGroupB@CFlagState@@QAEXGG@Z -> ?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c2c7b0	00c2c7b0	Verified COFF 00c2c7b0: ?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z -> ?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c14a80	00c2c7b0	Verified COFF 00c2c7c7: ?Add@CRegistryParent_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z -> ?ApplyTo@PKCDeferredBank@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c2c670	00c2c7b0	Verified COFF 00c2c7d0: ?Add@CItemList_00c2c7b0@@QAEXPAUCRegisteredItem@@@Z -> ?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
+00c2a390	00c2a390	Verified COFF 00c2a390: ?Evaluate@CHeightSource@@QAEMABUSPosition2D@@@Z -> ?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z
+00c383d0	00c383d0	Verified COFF 00c383d0: ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z -> ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c2c7b0	00c383d0	Verified COFF 00c383e7: ?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z -> ?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c2c670	00c383d0	Verified COFF 00c383f0: ?Add@CItemList_00c383d0@@QAEXPAUCRegisteredItem@@@Z -> ?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z

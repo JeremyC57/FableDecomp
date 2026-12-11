@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c22520	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ	self
+00c22a00	??1CBankArray@@QAE@XZ	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	relocation
+00c23ba0	??1CVtable_012b3a94@@QAE@XZ	??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ	relocation

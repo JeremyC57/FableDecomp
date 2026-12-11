@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CASoundManager.h",
+    "old_text": "class CASoundManager : public CBaseClassNonCopyable {",
+    "new_text": "#ifdef FABLE_RETAIL_REGISTERED_BANK_UNPROVEN_KEYS_PASS32\n// Descriptive: retained key markers of the landed, unreferenced swap bodies\n// 009928A0 and 00992A90. Both copy the same four-byte key with a CRegisteredBank.\n// Neither call sites nor data pointers identify the key type at either address.\nclass CUnprovenKey_009928a0 { public: unsigned long Value; };\nclass CUnprovenKey_00992a90 { public: unsigned long Value; };\n#endif\nclass CASoundManager : public CBaseClassNonCopyable {"
+  }
+]

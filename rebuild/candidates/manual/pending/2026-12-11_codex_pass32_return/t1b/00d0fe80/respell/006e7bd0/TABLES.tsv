@@ -1,0 +1,5 @@
+object	vtable	slot	target	operand	resolved
+006e7bd0	??_7CScriptGameResourceObjectBase@@6B@	0	006e70a0	??_ECScriptGameResourceObjectBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+006e7bd0	??_7CScriptGameResourceObjectBase@@6B@	1	0099a400	?Validate@CBaseObject@@UBEXXZ	?Validate@CBaseObject@@UBEXXZ
+006e7bd0	??_7CScriptGameResourceObjectMovieBase@@6B@	0	006e7bd0	??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+006e7bd0	??_7CScriptGameResourceObjectMovieBase@@6B@	1	0099a400	?Validate@CBaseObject@@UBEXXZ	?Validate@CBaseObject@@UBEXXZ

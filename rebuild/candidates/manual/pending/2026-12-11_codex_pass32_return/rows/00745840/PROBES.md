@@ -1,0 +1,5 @@
+# Perception debug drawing
+
+The assigned vfunc_11 is DrawPreparePrimitivesForRendering. Ego_r 00758430 and FableWin 0258C490 identify the original member and its single reference parameter. The four render cases allocate list entries and call the engine at vtable slot 23. The first three draw line-of-sight or awareness lines. The fourth displays the perception flags and remaining awareness time. The original GetDebugRenderHandles accessor at FableWin 0258CCF0 returns the list at retail offset 0x194. Patch 417 exposes it under a row-specific opt-in.
+
+The hand-authored primary first compiled to 1,078 bytes. Making the original line constructor visible with the existing shared header switch reduced it to 1,068 bytes and reproduced retail. The emitted primary has 52 fields referring to 30 distinct targets. Eight debug strings were checked against both the COFF pool and retail, including the case-sensitive indirect-awareness label. All field bytes were rebound and the complete primary compared equal. Separate caller, vtable, linker and behavioral checks are pending.

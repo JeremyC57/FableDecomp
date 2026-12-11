@@ -1,0 +1,3 @@
+mode	symbol	object
+source	?UnloadResource@CTextEntry@NGameText@@UAE_NXZ	009c7e00_test.obj
+linked	?UnloadResource@CTextEntry@NGameText@@UAE_NXZ	009c7e00.obj

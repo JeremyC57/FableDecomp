@@ -1,0 +1,4 @@
+probe	vector_block_candidates	zero_priority	list_priority	bank_priority	total_blocks	zero_register
+donor	4	48	69	56	100	EBX
+early_positive_empty	5	63	69	56	99	EDI
+deref_positive_bank_both	7	94	66	56	99	ESI

@@ -1,0 +1,3 @@
+owner	offset	target	old_symbol	new_symbol
+00c6dea0	08f	0143bc2c	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c6dea0	133	0143bc2c	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A

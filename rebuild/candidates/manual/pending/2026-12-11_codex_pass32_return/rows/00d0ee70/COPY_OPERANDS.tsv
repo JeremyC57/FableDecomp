@@ -1,0 +1,28 @@
+owner	coff_field	target	symbol	basis
+006e70a0	0005	0126008c	??_7CScriptGameResourceObjectBase@@6B@	registry target
+006e70a0	000a	0099a430	??1CBaseObject@@MAE@XZ	registry target
+006e70a0	0017	00bfe9bc	??3@YAXPAX@Z	registry target
+006e7b80	0007	ff1c74c0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	fixed operand recorded
+006e7b80	000d	38830c46	??_7CScriptGameResourceObjectBase@@6B@	fixed operand recorded
+006e7b80	0015	50ff0848	??1CBaseObject@@MAE@XZ	fixed operand recorded
+006e7a60	0004	0099a380	??0CBaseObject@@IAE@XZ	registry target
+006e7a60	000a	0126008c	??_7CScriptGameResourceObjectBase@@6B@	registry target
+004aa840	0005	01238c8c	??_7CScriptThing@@6B@	registry target
+004aa840	0025	00bfe9bc	??3@YAXPAX@Z	registry target
+004aa840	003e	0099a2e0	??1CBaseClass@@UAE@XZ	registry target
+004ab170	0005	01238c8c	??_7CScriptThing@@6B@	registry target
+004ab170	0025	00bfe9bc	??3@YAXPAX@Z	registry target
+004ab170	003d	0099a2e0	??1CBaseClass@@UAE@XZ	registry target
+004ab170	004a	00bfe9bc	??3@YAXPAX@Z	registry target
+006e7b60	0004	0099a380	??0CBaseObject@@IAE@XZ	registry target
+006e7b60	000c	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	registry target
+006e7bd0	0007	ff1c74c0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	fixed operand recorded
+006e7bd0	000f	75003883	??_7CScriptGameResourceObjectBase@@6B@	fixed operand recorded
+006e7bd0	0014	ff08488b	??1CBaseObject@@MAE@XZ	fixed operand recorded
+006e7bd0	0021	c4830051	??3@YAXPAX@Z	fixed operand recorded
+007e72a0	0004	0099a380	??0CBaseObject@@IAE@XZ	registry target
+007e72a0	000c	0127094c	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	registry target
+007e7520	0004	c0850c46	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	fixed operand recorded
+007e7520	0011	8b127500	??3@YAXPAX@Z	fixed operand recorded
+0045019a	0008	00bfea14	_free	registry target
+008ac970	0027	00bfea14	_free	registry target

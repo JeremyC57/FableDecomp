@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+self	00c3a970	??0CInterpolatedFloat@@QAE@MM@Z	??0CInterpolatedFloat@@QAE@MM@Z
+operand	00c3a97a	?Reset@CInterpolatedFloat@@QAEXM@Z	?SetImmediate@CRampedParam@@QAEXM@Z
+operand	00c3a98b	?SetTarget@CInterpolatedFloat@@QAEXMM@Z	?SetTarget@CInterpolatedFloat@@QAEXMM@Z

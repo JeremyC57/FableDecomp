@@ -1,0 +1,10 @@
+slot	base_table	target_at_0129c9dc	declaration	evidence
+0	0129c9ac:00a0bd80	00a0bdf0	~CASoundBank	Scalar deleting destructor of both RTTI owners.
+1	0129c9ac:00bfea08	00a0b630	LoadCompiledBank	Existing shared header. Derived slot opens the compiled bank.
+2	0129c9ac:00bfea08	00a0b6c0	UnloadCompiledBank	Existing shared header. Derived slot closes the bank.
+3	0129c9ac:00bfea08	00a0b6e0	SetSourceLugPath	Existing shared header. CMainGameComponent::InitSound passes its source path.
+4	0129c9ac:00bfea08	00a0ba20	UnprovenSlot04_00a0ba20	Landed CSoundBankLH model's descriptive method and result type. Derived body zeroes an eight-byte hidden result and pops three words, including the hidden output pointer. The registration function never calls this slot.
+5	0129c9ac:00bfea08	00a0b8d0	vfunc_5	Unresolved catalogue slot retained. The derived body returns true and pops two argument words. The registration function never calls this slot.
+6	0129c9ac:00bfea08	00a0b900	GetSampleLength	Existing descriptive name of the landed derived method. It takes a sample index and returns its float duration. The registration function never calls this slot.
+7	0129c9ac:00bfea08	00a0b980	vfunc_7	Unresolved catalogue slot retained. The derived body returns without side effects and pops one argument word. The registration function never calls this slot.
+8	0129c9ac:00bfea08	00a0b990	SetAtmos	The landed atmospheric registration uses this descriptive name. The derived target sets byte +1C to one and returns. The slot has no direct relocation. No exact spelling appears in the supplied TLC name sets.

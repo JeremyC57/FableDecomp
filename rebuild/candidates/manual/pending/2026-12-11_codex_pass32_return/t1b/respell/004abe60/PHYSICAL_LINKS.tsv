@@ -1,0 +1,5 @@
+link_order	msg_source	copy_source	result
+lld-msg-first	msg.obj	copy.obj	004ABE60/004ABE90 PASS (null copy, verified slot 19, 128 virtual replies and complete-handle copies)
+lld-copy-first	msg.obj	copy.obj	004ABE60/004ABE90 PASS (null copy, verified slot 19, 128 virtual replies and complete-handle copies)
+ms-msg-first	msg.obj	copy.obj	004ABE60/004ABE90 PASS (null copy, verified slot 19, 128 virtual replies and complete-handle copies)
+ms-copy-first	msg.obj	copy.obj	004ABE60/004ABE90 PASS (null copy, verified slot 19, 128 virtual replies and complete-handle copies)

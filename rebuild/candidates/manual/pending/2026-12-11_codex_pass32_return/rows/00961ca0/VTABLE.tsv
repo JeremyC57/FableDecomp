@@ -1,0 +1,4 @@
+site	slot	target	symbol	selection
+01238c6c	0	004a9710	??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+0128cb18	11	00961ca0	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ	Original state group slot
+01271ee8	29	004debfc	?GetPBestEnemyCreatureForAttack@CTCTargetingBase@@UBEPAVCThingCreatureBase@@XZ	Original targeting dispatch

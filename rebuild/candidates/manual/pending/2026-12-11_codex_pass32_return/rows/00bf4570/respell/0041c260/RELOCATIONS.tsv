@@ -1,0 +1,29 @@
+operand_va	symbol	symbol_va	object_addend	target_va	result	basis
+0x41b9d5	?ListRemove@CResource@@AAEXXZ	0x9fbfb0	0x0	0x9fbfb0	PASS	PROVEN, answer key, binding
+0x41b9e7	?ListInsert@CResource@@AAEXPAV1@0@Z	0x9fbf90	0x0	0x9fbf90	PASS	PROVEN, answer key, binding
+0x41bb4f	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41bcaf	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41bdbb	?Uninitialise@CGraphicFrameData@@QAEXXZ	0x9fcba0	0x0	0x9fcba0	PASS	PROVEN, answer key, binding, landed self
+0x41bddc	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41bdfa	?Uninitialise@CGraphicFrameData@@QAEXXZ	0x9fcba0	0x0	0x9fcba0	PASS	PROVEN, answer key, binding, landed self
+0x41be1a	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41be38	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41c09e	?Uninitialise@CGraphicFrameData@@QAEXXZ	0x9fcba0	0x0	0x9fcba0	PASS	PROVEN, answer key, binding, landed self
+0x41c0be	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41c0d5	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41c2cd	?ListRemove@CResource@@AAEXXZ	0x9fbfb0	0x0	0x9fbfb0	PASS	PROVEN, answer key, binding
+0x41c2df	?ListInsert@CResource@@AAEXPAV1@0@Z	0x9fbf90	0x0	0x9fbf90	PASS	PROVEN, answer key, binding
+0x41c309	?ListRemove@CResource@@AAEXXZ	0x9fbfb0	0x0	0x9fbfb0	PASS	PROVEN, answer key, binding
+0x41c31b	?ListInsert@CResource@@AAEXPAV1@0@Z	0x9fbf90	0x0	0x9fbf90	PASS	PROVEN, answer key, binding
+0x41c34a	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	0x9fde80	0x0	0x9fde80	PASS	PROVEN, answer key, binding
+0x41c36c	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	0x9fde80	0x0	0x9fde80	PASS	PROVEN, answer key, binding
+0x41c390	?Uninitialise@CGraphicFrameData@@QAEXXZ	0x9fcba0	0x0	0x9fcba0	PASS	PROVEN, answer key, binding, landed self
+0x41c3af	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41c3be	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41c3dd	??2@YAPAXI@Z	0xbfea1a	0x0	0xbfea1a	PASS	PROVEN, answer key, binding
+0x41c3ec	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	0x9fe380	0x0	0x9fe380	PASS	PROVEN, answer key, binding
+0x41c416	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	0x9fde80	0x0	0x9fde80	PASS	PROVEN, answer key, binding
+0x41c423	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z	0x9ff6b0	0x0	0x9ff6b0	PASS	answer key, binding, landed self
+0x41c445	?Uninitialise@CGraphicFrameData@@QAEXXZ	0x9fcba0	0x0	0x9fcba0	PASS	PROVEN, answer key, binding, landed self
+0x41c464	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding
+0x41c473	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, answer key, binding

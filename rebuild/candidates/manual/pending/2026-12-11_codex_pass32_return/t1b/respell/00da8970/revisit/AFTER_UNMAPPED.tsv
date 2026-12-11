@@ -1,0 +1,9 @@
+symbol	emitted_length
+??0CScriptThingVector@@QAE@XZ	13
+?size@CScriptThingVector@@QBEIXZ	24
+??ACScriptThingVector@@QAEAAVCScriptThing@@I@Z	15
+??0CBaseClass@@QAE@ABV0@@Z	11
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	53
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	3
+?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ	10
+??$DestroyRange@VCScriptThing@@@@YAXPAVCScriptThing@@0@Z	34

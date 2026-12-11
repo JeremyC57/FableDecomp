@@ -1,0 +1,20 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+00667310	CThingCreatureBase_OnCollision_00667310.cpp	RETAIL_MATCH	310	12	UNCHANGED	/O2 /Oy /W3
+00789238	CHitParameters_CHitParameters_00789238.cpp	RETAIL_MATCH	178	3	UNCHANGED	/O2 /Oy /W3
+00789358	CHitParameters_CHitParameters_00789358.cpp	RETAIL_MATCH	63	4	UNCHANGED	/O2 /Oy /W3
+0078d250	CTCBerserk_FrameUpdate_0078d250.cpp	RETAIL_MATCH	1729	62	UNCHANGED	/O2 /Oy /W3
+0078971d	GetAllThingsInRoughAreaCThingGameObjectstdvectorCThingGameObjectstdallocatorCThi_CThingFilterIsAffectedByTraps_0078971d.cpp	RETAIL_MATCH	390	16	UNCHANGED	/O2 /Oy /W3 /O1 /Oy-
+0078915c	stdvector_pushback_0078915c.cpp	RETAIL_MATCH	49	1	UNCHANGED	/O2 /Oy /W3
+007c3220	CTCDrainLife_DoDrain_007c3220.cpp	RETAIL_MATCH	1138	42	UNCHANGED	/O2 /Oy /W3 /Gr
+007c81b0	CTCHitOnCollision_CTCHitOnCollision_007c81b0.cpp	RETAIL_MATCH	56	2	UNCHANGED	/O2 /Oy /W3
+007c8560	CTCHitOnCollision_CTCHitOnCollision_007c8560.cpp	RETAIL_MATCH	27	2	UNCHANGED	/O2 /Oy /W3
+007c8520	CTCHitOnCollision_GetClassTypeName_007c8520.cpp	RETAIL_MATCH	25	2	UNCHANGED	/O2 /Oy /W3
+007c8510	CTCHitOnCollision_GetInterfaceType_007c8510.cpp	RETAIL_MATCH	6	0	UNCHANGED	/O2 /Oy /W3
+007c81a0	CTCHitOnCollision_OnRemove_007c81a0.cpp	RETAIL_MATCH	11	1	UNCHANGED	/O2 /Oy /W3
+007c8540	CTCHitOnCollision_scalardeletingdestructor_007c8540.cpp	RETAIL_MATCH	30	2	UNCHANGED	/O2 /Oy /W3
+007c8130	global_Find007c8130_007c8130.cpp	RETAIL_MATCH	112	0	UNCHANGED	/O2 /Oy /W3
+007e2600	CTCElectrocuteOnTouch_OnHit_007e2600.cpp	RETAIL_MATCH	219	11	UNCHANGED	/O2 /Oy /W3
+00854dd0	CCreatureActionSpiritAttack_PerformAction_00854dd0.cpp	RETAIL_MATCH	720	32	UNCHANGED	/O2 /Oy /W3
+00868ca0	CHitParameters_AddDamageWithAttribute_00868ca0.cpp	RETAIL_MATCH	60	2	UNCHANGED	/O2 /Oy /W3
+00868ce0	CHitParameters_SetWeapon_00868ce0.cpp	RETAIL_MATCH	360	14	UNCHANGED	/O2 /Oy /W3
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3

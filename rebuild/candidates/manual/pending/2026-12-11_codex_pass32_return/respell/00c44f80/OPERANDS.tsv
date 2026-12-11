@@ -1,0 +1,15 @@
+offset	target	kind	addend	symbol	evidence
+003	012153e9	6	0	__ehhandler$??1CAmbientEmitter@@QAE@XZ	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+029	00c44b80	20	0	?ReleaseSounds@CAmbientEmitter@@QAEXXZ	existing retail binding
+030	00c44d30	20	0	?ClearEvents@CAmbientEmitter@@QAEXXZ	existing retail binding
+04b	00c61bd0	20	0	??1CLast_00c44f80@@QAE@XZ	existing retail binding
+058	012b7ce8	6	0	??_7CContainerB_00c44f80@@6B@	existing retail binding
+065	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+06b	012b1ab0	6	0	??_7CRoot_00c44f80@@6B@	existing retail binding
+078	012b7ca0	6	0	??_7CContainerA_00c44f80@@6B@	existing retail binding
+085	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+08e	012b1ab0	6	0	??_7CRoot_00c44f80@@6B@	existing retail binding
+093	00c22a00	20	0	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0a0	00000000	6	0	__except_list	existing retail binding

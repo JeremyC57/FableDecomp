@@ -1,0 +1,24 @@
+symbol	bytes	address	grade
+?AddRef@CIVCountedPointeeBase@@QBEXXZ	4		NO_REGISTERED_ADDRESS
+?StatGetTypeName@CCreatureDef@@SI?AVCCharString@@XZ	19		NO_REGISTERED_ADDRESS
+??RCThingFilter_IsAICreatureAwareOfMoreGenerous@?A0x152103ac@@QBE_NABVCThingCreatureBase@@@Z	16		NO_REGISTERED_ADDRESS
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z	20		NO_REGISTERED_ADDRESS
+??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@W4ENullDef@@@Z	11		NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ	3		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		NO_REGISTERED_ADDRESS
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		NO_REGISTERED_ADDRESS
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3		NO_REGISTERED_ADDRESS
+??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ	3		NO_REGISTERED_ADDRESS
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z	20		NO_REGISTERED_ADDRESS
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	52		NO_REGISTERED_ADDRESS
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ	19		NO_REGISTERED_ADDRESS
+??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	162	00485815	EQUAL

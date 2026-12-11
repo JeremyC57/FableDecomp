@@ -1,0 +1,5 @@
+mode	symbol	owner
+standalone	?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	test.obj
+standalone	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2.obj
+linked	?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	0054e6f0.obj
+linked	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2.obj

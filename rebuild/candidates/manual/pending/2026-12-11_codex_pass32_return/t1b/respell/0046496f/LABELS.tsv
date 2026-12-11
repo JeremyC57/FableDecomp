@@ -1,0 +1,2 @@
+address	leaf	catalog
+0046496f	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	std::vector<unsigned long, std::allocator<unsigned long> >::erase

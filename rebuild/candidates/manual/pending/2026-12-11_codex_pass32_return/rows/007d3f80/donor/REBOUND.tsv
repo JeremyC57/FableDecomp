@@ -1,0 +1,35 @@
+compiled_offset	retail_field	target	coff_type	addend	symbol	evidence
+0009	007d3f89	005ea650	20	0	?OnInitialActivate@CTCTavernGame@@UAEXXZ	registered native target
+0021	007d3fa1	007d4bd0	20	0	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z	registered native target
+0029	007d3fa9	004c73d0	20	0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered native target
+0081	007d4001	004c73d0	20	0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered native target
+009e	007d401e	008efb00	20	0	?FindObstacles@CTCTavernGameCoinBase@@QAEXXZ	registered native target
+00c3	007d4043	004365b0	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered native target
+00db	007d405b	0126f478	6	0	??_C@_0BH@NEHNNBNK@COIN_GOLF_START_MARKER?$AA@	compiled and native marker string
+00e8	007d4068	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	registered native target
+00f2	007d4072	0044c6b0	20	0	?Get@CGameDefinitionManager@@SIAAV1@XZ	registered native target
+00f9	007d4079	009ad410	20	0	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	registered native target
+0106	007d4086	0099eae0	20	0	??1CCharString@@QAE@XZ	registered native target
+010d	007d408d	0126f460	6	0	??_C@_0BG@HKOKAJEF@COIN_GOLF_GOAL_MARKER?$AA@	compiled and native marker string
+0116	007d4096	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	registered native target
+0120	007d40a0	0044c6b0	20	0	?Get@CGameDefinitionManager@@SIAAV1@XZ	registered native target
+0127	007d40a7	009ad410	20	0	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	registered native target
+0134	007d40b4	0099eae0	20	0	??1CCharString@@QAE@XZ	registered native target
+013b	007d40bb	0126f448	6	0	??_C@_0BG@IJHJBKIG@COIN_GOLF_GOAL_OBJECT?$AA@	compiled and native marker string
+0144	007d40c4	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	registered native target
+014e	007d40ce	0044c6b0	20	0	?Get@CGameDefinitionManager@@SIAAV1@XZ	registered native target
+0155	007d40d5	009ad410	20	0	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	registered native target
+0162	007d40e2	0099eae0	20	0	??1CCharString@@QAE@XZ	registered native target
+018a	007d410a	00a01b50	20	0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered native target
+019e	007d411e	00a01b50	20	0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered native target
+01b7	007d4137	00a01b50	20	0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered native target
+01d4	007d4154	0040f020	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered native target
+0273	007d41f3	00a01b50	20	0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered native target
+02e4	007d4264	00a01b50	20	0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered native target
+02f8	007d4278	00a01b50	20	0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered native target
+0311	007d4291	00a01b50	20	0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered native target
+032e	007d42ae	0040f020	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	registered native target
+03cd	007d434d	00a01b50	20	0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered native target
+0414	007d4394	005ea9b0	20	0	?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	registered native target
+0443	007d43c3	005eabc0	20	0	?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	registered native target
+0464	007d43e4	007d2cc0	20	0	?EnableCourse@CTCTavernGameCoinGolf@@QAEXJ@Z	registered native target

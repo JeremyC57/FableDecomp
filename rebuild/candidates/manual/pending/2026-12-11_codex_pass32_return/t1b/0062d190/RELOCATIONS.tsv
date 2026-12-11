@@ -1,0 +1,20 @@
+offset	target	symbol	identity
+0x017	0049d850	?GetPlayer@CWorld@@IAEPAVCPlayer@@K@Z	bound
+0x020	00634160	?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z	bound
+0x034	0049d850	?GetPlayer@CWorld@@IAEPAVCPlayer@@K@Z	bound
+0x049	00633be0	?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ	bound
+0x059	00487dc0	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	bound
+0x092	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x0aa	00664d00	?IsBlocking@CThingCreatureBase@@QBE_NXZ	bound
+0x0ba	006a1440	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	bound
+0x0ca	0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x76dd1441@@QAE@AAVCThingCreatureBase@@@Z	registered name with TU-local hash
+0x0d2	00662210	?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z	bound
+0x0dd	0062e900	??1CCombatActionBase@@UAE@XZ	bound
+0x0ee	0040dce0	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	bound
+0x11d	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x133	005daa40	?IsProjectileWeapon@CTCWeapon@@QBE_NXZ	bound
+0x154	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x17f	005c05c0	??$IS_THING_ALIVE@PAVCThingCreatureBase@@@@YI_NABQAVCThingCreatureBase@@@Z	bound
+0x1a9	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x1c5	01375751	?GUsePCProjectileWeaponThirdPersonAimingMode@NGlobalConsole@@3_NA	Ego_d PUB32
+0x1db	006345c0	?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z	bound

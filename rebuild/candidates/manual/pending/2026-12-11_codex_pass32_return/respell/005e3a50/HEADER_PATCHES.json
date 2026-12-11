@@ -1,0 +1,12 @@
+[
+  {
+    "file": "stlport/fable_containers.h",
+    "old_text": "template<class _RandomAccessIter,class _Tp,class _Compare>\nvoid __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first,_RandomAccessIter __last,_Tp*,_Compare __comp);\ntemplate<class _RandomAccessIter,class _Compare>\ninline void __unguarded_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {\n    __unguarded_insertion_sort_aux(__first,__last,(typename iterator_traits<_RandomAccessIter>::value_type*)0,__comp);\n}\ntemplate<class _RandomAccessIter,class _Compare>\ninline void __final_insertion_sort",
+    "new_text": "template<class _RandomAccessIter,class _Tp,class _Compare>\nvoid __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first,_RandomAccessIter __last,_Tp*,_Compare __comp);\n#ifdef FABLE_RETAIL_STLP_SORT2_CHARSTRING_PASS32\ntemplate<class _RandomAccessIter,class _Compare>\nvoid __fastcall __unguarded_insertion_sort(_RandomAccessIter,_RandomAccessIter,_Compare);\n#else\ntemplate<class _RandomAccessIter,class _Compare>\ninline void __unguarded_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {\n    __unguarded_insertion_sort_aux(__first,__last,(typename iterator_traits<_RandomAccessIter>::value_type*)0,__comp);\n}\n#endif\ntemplate<class _RandomAccessIter,class _Compare>\ninline void __final_insertion_sort"
+  },
+  {
+    "file": "stlport/fable_containers.h",
+    "old_text": "#ifdef FABLE_RETAIL_STLP_SORT2\n// Retail opt-in (chunk 849",
+    "new_text": "#ifdef FABLE_RETAIL_STLP_SORT2_CHARSTRING_PASS32\n// STLport _algo.c two-argument sort. Native 005E3A50 calls all three\n// CCharString range helpers and shares the inline final insertion sort above.\ntemplate<class _Tp> inline less<_Tp> __less(_Tp*) {\n    less<_Tp> __comp;\n    return __comp;\n}\ntemplate<class _RandomAccessIter>\nvoid sort(_RandomAccessIter __first,_RandomAccessIter __last) {\n    typedef typename iterator_traits<_RandomAccessIter>::value_type _Value;\n    if(__first!=__last) {\n        __introsort_loop(__first,__last,(_Value*)0,__lg(__last-__first)*2,__less((_Value*)0));\n        __final_insertion_sort(__first,__last,__less((_Value*)0));\n    }\n}\n#endif\n#ifdef FABLE_RETAIL_STLP_SORT2\n// Retail opt-in (chunk 849"
+  }
+]

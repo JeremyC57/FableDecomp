@@ -1,0 +1,9 @@
+address	symbol	sources
+00da8bf0	?Main@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	FableWin/Ego_r private virtual Main and native slot 1 of Alloc 00DA60A0.
+012d7930	??_C@_0L@JLNHLBKE@MinionHere?$AA@	VC7.1 COFF literal, exact native contents and NUL at this operand.
+0122d70e	??_C@_00CNPNBAHC@?$AA@	VC7.1 COFF literal, exact native contents and NUL at this operand.
+012cba0c	??_C@_0BM@ENNGFIDD@SUMMON_CREATURE_SUMMON_EVIL?$AA@	VC7.1 COFF literal, exact native contents and NUL at this operand.
+012d7300	??_C@_0N@OMEOLPPM@MinionEscort?$AA@	VC7.1 COFF literal, exact native contents and NUL at this operand.
+012cb9f4	??_C@_0BH@LAOJIJNH@CREATURE_MINION_WARDOG?$AA@	VC7.1 COFF literal, exact native contents and NUL at this operand.
+012d791c	??_C@_0BD@ICLMBHJJ@MinionSummonerHere?$AA@	VC7.1 COFF literal, exact native contents and NUL at this operand.
+012c7ddc	??_C@_0BL@KBMMDFHO@CREATURE_MINION_DREADWINGS?$AA@	VC7.1 COFF literal, exact native contents and NUL at this operand.

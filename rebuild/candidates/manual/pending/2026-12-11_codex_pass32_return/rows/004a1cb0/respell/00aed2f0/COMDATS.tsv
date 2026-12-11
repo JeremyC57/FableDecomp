@@ -1,0 +1,9 @@
+symbol	size	retail_owner	verification
+??0C3DVector@@QAE@MMM@Z	25		no address in the supplied binding, self or spelling tables
+??0C3DBoundingSphere@@QAE@XZ	16		no address in the supplied binding, self or spelling tables
+?Set@C3DBoundingSphere@@QAEXABVC3DVector@@M@Z	34		no address in the supplied binding, self or spelling tables
+?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ	12		no address in the supplied binding, self or spelling tables
+?UpdateSystemsVisibility@CParticleEmitter@NParticleEngine@@QAEXM@Z	87		no address in the supplied binding, self or spelling tables
+?BuildBoundingSphere@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@M@Z	274		no address in the supplied binding, self or spelling tables
+?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z	142	00aecd70	exact after full relocation
+?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z	778	00aed2f0	exact after full relocation

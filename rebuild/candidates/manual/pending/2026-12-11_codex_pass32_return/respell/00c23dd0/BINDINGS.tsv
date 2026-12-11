@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c23dd0	?GetNextRegionOnRouteTo@@YIJPAVCWorldMap@@@Z	?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ	self
+00c23df0	?CWorldMap_helper_00c23df0@@YIJPAVCWorldMap@@@Z	?GetReadIndex@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QBEJXZ	relocation

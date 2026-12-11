@@ -1,0 +1,3 @@
+symbol	target	bytes	fields	masked_differences
+??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z	00af0880	79	0	0
+?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	00aee560	854	3	0

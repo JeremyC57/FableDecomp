@@ -1,0 +1,6 @@
+target	symbol	extent	operands	differences
+0043ce90	?Initialise@C3DVector@@QAEXMMM@Z	23	0	0
+00403a00	?GetLength@CCharString@@QBEJXZ	11	0	0
+00403a10	?GetAsCharArray@CCharString@@QBEPBDXZ	15	1	0
+00404310	?GetCRC@CCharString@@QBEKXZ	46	3	0
+00a36a80	?GetDummyObjectPositionAnimated@C3DMeshObject@@QBEXABVCCharString@@JABVC3DAnimationBlendState@@1MAAVC3DAnimationManager@@AAVC3DVector@@33_N@Z	747	10	0

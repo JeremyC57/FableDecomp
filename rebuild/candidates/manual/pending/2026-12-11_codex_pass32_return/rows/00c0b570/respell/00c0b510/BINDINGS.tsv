@@ -1,0 +1,6 @@
+kind	field	before_symbol	after_symbol
+self	00c0b510	?SetImmediate@CRampedParam@@QAEXM@Z	?SetImmediate@CRampedParam@@QAEXM@Z
+operand	00c0b51f	_kPi	__real@40490fdb
+operand	00c0b52c	_kTwoPi	__real@40c90fdb
+operand	00c0b534	_kMinusPi	__real@c0490fdb
+operand	00c0b541	_kTwoPi	__real@40c90fdb

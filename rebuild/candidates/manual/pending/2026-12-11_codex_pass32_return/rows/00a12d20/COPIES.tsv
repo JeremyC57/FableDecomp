@@ -1,0 +1,6 @@
+retail	extent	relocations	symbol	result
+00405c10	5	0	??2@YAPAXIPAX@Z	EQ
+00a13490	56	0	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z	EQ
+00a134d0	52	0	??$__uninitialized_fill_n@PAVC2DLineF@@IV1@@std@@YIPAVC2DLineF@@PAV1@IABV1@ABU__false_type@0@@Z	EQ
+00a13800	209	5	?_M_insert_overflow@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IAEXPAVC2DLineF@@ABV3@ABU__false_type@2@I_N@Z	EQ
+00a13930	70	1	?push_back@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXABVC2DLineF@@@Z	EQ

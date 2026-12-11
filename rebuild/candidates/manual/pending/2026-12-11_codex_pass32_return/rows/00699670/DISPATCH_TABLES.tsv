@@ -1,0 +1,86 @@
+class	table	slot	symbol	native	source	rtti	linkage
+CWorld	012390f0	0	??_ECWorld@@UAEPAXI@Z	004ae8d0	shared CWorld virtual declaration, isolated fixture	RTTI export	
+CWorld	012390f0	1	?PostLoadInit@CWorld@@MAEXXZ	0049d970	shared CWorld virtual declaration, isolated fixture	RTTI export	registered
+CWorld	012390f0	2	?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z	0049e220	shared CWorld virtual declaration, isolated fixture	RTTI export	
+CWorld	012390f0	3	?GetThingManager@CWorld@@UAEAAVCThingManager@@XZ	0049e1b0	shared CWorld virtual declaration, isolated fixture	RTTI export	registered
+CWorld	012390f0	4	?PeekThingManager@CWorld@@UBEABVCThingManager@@XZ	0049e1c0	shared CWorld virtual declaration, isolated fixture	RTTI export	registered
+CWorld	012390f0	5	?GetCurrentRenderCamera@CWorld@@UBE?AVCCamera@@ABVCInterpolationInfo@@@Z	0049da00	shared CWorld virtual declaration, isolated fixture	RTTI export	
+CWorld	012390f0	6	?GetCurrentRenderCamera@CWorld@@UBE?AVCCamera@@XZ	0049da60	shared CWorld virtual declaration, isolated fixture	RTTI export	
+CWorld	012390f0	7	?PostInit@CWorld@@UAEXAAVCDisplayEngine@@@Z	004a6550	shared CWorld virtual declaration, isolated fixture	RTTI export	
+CWorld	012390f0	8	?GetGameLODCentre@CWorld@@UBE?AVC3DVector@@XZ	0049dbe0	shared CWorld virtual declaration, isolated fixture	RTTI export	registered
+CWorld	012390f0	9	?Init@CWorld@@UAEXXZ	004a6e30	shared CWorld virtual declaration, isolated fixture	RTTI export	
+CWorld	012390f0	10	?Uninitialise@CWorld@@UAEXXZ	004a2e90	shared CWorld virtual declaration, isolated fixture	RTTI export	
+CWorld	012390f0	11	?PreparePrimitivesForEngine@CWorld@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	004a1cb0	shared CWorld virtual declaration, isolated fixture	RTTI export	
+CWorld	012390f0	12	?GetWorldMap@CWorld@@UAEAAVCWorldMap@@XZ	004ae8b0	shared CWorld virtual declaration, isolated fixture	RTTI export	registered
+CWorld	012390f0	13	?PeekWorldMap@CWorld@@UBEABVCWorldMap@@XZ	004ae8c0	shared CWorld virtual declaration, isolated fixture	RTTI export	registered
+CThingGameObject	01244f7c	0	??_ECThingGameObject@@UAEPAXI@Z	005298c0	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	1	?Validate@CBaseObject@@UBEXXZ	0099a400	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	2	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	006a4ba0	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	3	?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z	006a5af0	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	4	?ConstructFromLevelScript@CThingGameObject@@UAE_NPBD@Z	00838930	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	5	?ConstructAlreadyExistingThingFromLevelScript@CThing@@UAE_NPBD@Z	004c72b0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	6	?ConstructFromGameStateScript@CThing@@UAE_NPBD@Z	004c72c0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	7	?CopyGameState@CThingGameObject@@UAEXABVCThing@@@Z	00838940	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	8	?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	native CThingVillage ctor COFF	RTTI export	registered
+CThingGameObject	01244f7c	9	?InitialActivate@CThingGameObject@@MAEXXZ	008389e0	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	10	?OnInitialActivate@CThing@@UAEXXZ	004c97b0	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	11	?OnDie@CThingPhysical@@MAEXXZ	006a4cf0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	12	?OnKill@CThing@@MAEXXZ	004c7cf0	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	13	?PreOnKill@CThing@@MAE_NXZ	004cd1b0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	14	?OnSetInLimbo@CThing@@MAEX_N@Z	004cd1c0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	15	?CreateFromDef@CThing@@MAEXABVCThingBaseDef@@@Z	004ca930	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	16	?ConstructFromBinarySave@CThing@@UAEXAAVCMemoryDataInputStream@@ABVCSerialiseInfo@1@@Z	004ca390	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	17	?IsToBePlacedInMap@CThing@@UBE_NXZ	004c7b80	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	18	?ValidateThing@CThing@@UBE_NAAVCCharString@@@Z	004c7470	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	19	?WorldUpdate@CThingGameObject@@UAE_NXZ	00838ba0	native CThingVillage ctor COFF	RTTI export	registered
+CThingGameObject	01244f7c	20	?WorldUpdateBulletTime@CThing@@UAEXXZ	004c8ba0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	21	?RenderUpdate@CThing@@UAE_NPBVCInterpolationInfo@@@Z	004c7460	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	22	?IsEntitySerialisable@CThing@@UBE_NXZ	004c7870	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	23	?GetChecksum@CThing@@UBEKXZ	004c7da0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	24	?GetInfo@CThing@@UBEXPAVCThingInfo@@@Z	004c7b00	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	25	?DrawGetEditDrawInfo@CThingPhysical@@UBE_NMPAVCEditEngineDrawInfo@@@Z	006a4e90	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	26	?DrawUpdate@CThing@@UAEXPBVCInterpolationInfo@@@Z	004cd1d0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	27	?DrawIsDrawable@CThing@@UBE_NXZ	004c7790	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	28	?SetAsDrawable@CThing@@UAEX_N@Z	004c8e50	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	29	?DrawIsEditDrawable@CThing@@UBE_NXZ	004c77b0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	30	?DrawIsInDrawList@CThing@@UBE_NXZ	004cd1e0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	31	?DrawGetPhysicsMesh@CThing@@UBEKXZ	004cd1f0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	32	?DrawIsShowingFacingDirection@CThing@@UBE_NXZ	004cd200	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	33	?DrawIsDisplayingInformation@CThing@@UBE_NXZ	004cd210	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	34	?DrawGetThingDisplayInformation@CThing@@UBE_NPAVCThingDrawInformation@@@Z	004cd220	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	35	?DrawGetPhysicsDebugInfo@CThingPhysical@@UBE_NAAVCThingPhysicalDebugInfo@@@Z	006a4e70	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	36	?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	006a64d0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	37	?SetThingStandingOn@CThingGameObject@@UAEXPAVCThing@@@Z	005298e0	native CThingVillage ctor COFF	RTTI export	registered
+CThingGameObject	01244f7c	38	?GetThingStandingOn@CThingGameObject@@UAEPAVCThing@@XZ	00529940	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	39	?GetThingStandingOn@CThingGameObject@@UBEPBVCThing@@XZ	00529930	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	40	?GetFloorMaterial@CThing@@UBEJXZ	004cd270	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	41	?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00839080	native CThingVillage ctor COFF	RTTI export	registered
+CThingGameObject	01244f7c	42	?OnNonKillingLevelUnload@CThing@@UAEXXZ	004cd280	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	43	?OnLevelUnload@CThing@@UAEXXZ	004c77d0	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	44	?IsFrameUpdated@CThing@@UBE_NXZ	004c7bf0	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	45	?SetPositionUsingBrain@CThing@@UAEXXZ	004cd290	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	46	?IsSolidToThing@CThingPhysical@@UBE_NPBV1@@Z	00529720	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	47	?IsAffectedByDamage@CThingPhysical@@UBE_NXZ	00529730	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	48	?GetProperties@CThingPhysical@@UBEKXZ	00529740	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	49	?IsCrop@CThingPhysical@@UBE_NXZ	00529750	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	50	?IsHidden@CThingPhysical@@UBE_NXZ	00529760	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	51	?IsTargetedByPlayer@CThingPhysical@@UBE_NJ@Z	00529770	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	52	?SetTargetedByPlayer@CThingPhysical@@UAEXJ@Z	00529780	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	53	?ClearTargetedByPlayer@CThingPhysical@@UAEXJ@Z	00529790	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	54	?IsFragile@CThingPhysical@@UBE_NXZ	005297a0	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	55	?CanBlockNavigatingCreature@CThingPhysical@@UBE_NXZ	006a4d90	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	56	?CanBlockUpperLevelNavigatingCreature@CThingPhysical@@UBE_NXZ	005297b0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	57	?UseHighDetailQuadTree@CThingPhysical@@UBE_NXZ	005297c0	native CThingVillage ctor COFF		
+CThingGameObject	01244f7c	58	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	005297f0	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	59	?ModifyHealth@CThingPhysical@@UAEXM_N@Z	006a68f0	native CThingVillage ctor COFF		registered
+CThingGameObject	01244f7c	60	?DrawIsTargeted@CThingGameObject@@UBE_NXZ	00838990	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	61	?IsUsingTriggerRadius@CThingGameObject@@UBE_NXZ	00529830	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	62	?GetTriggerRadius@CThingGameObject@@UBEMXZ	00529840	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	63	?SetTriggerRadius@CThingGameObject@@UAEXM@Z	00529850	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	64	?IsCover@CThingGameObject@@UBE_NXZ	00529860	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	65	?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z	00839940	native CThingVillage ctor COFF	RTTI export	registered
+CThingGameObject	01244f7c	66	?IsGameObject@CThingGameObject@@UBE_NXZ	00529870	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	67	?IsIndestructible@CThingGameObject@@UBE_NXZ	00529880	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	68	?ForceAnim@CThingGameObject@@UAEXJ_N@Z	005298a0	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	69	?ForceAnim@CThingGameObject@@UAEXABVCCharString@@_N@Z	00529890	native CThingVillage ctor COFF	RTTI export	
+CThingGameObject	01244f7c	70	?GetMaterialOnHitByMelee@CThingGameObject@@UBEJXZ	005298b0	native CThingVillage ctor COFF	RTTI export	

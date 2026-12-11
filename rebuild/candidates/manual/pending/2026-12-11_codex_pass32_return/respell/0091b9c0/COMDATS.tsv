@@ -1,0 +1,8 @@
+symbol	bytes	address	grade
+??2@YAPAXIPAX@Z	5	00405c10	EQUAL
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	EQUAL
+??0?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		NO_REGISTERED_ADDRESS
+?allocate@?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAEPAU?$_List_node@PAVCTCPerceiveThing@@@2@IPBX@Z	31		NO_REGISTERED_ADDRESS
+?end@?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE?AU?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@2@XZ	11		NO_REGISTERED_ADDRESS
+?_M_create_node@?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEPAU?$_List_node@PAVCTCPerceiveThing@@@2@ABQAVCTCPerceiveThing@@@Z	28	0091b8d0	EQUAL
+?insert@?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE?AU?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@2@U32@ABQAVCTCPerceiveThing@@@Z	53	0091b950	EQUAL

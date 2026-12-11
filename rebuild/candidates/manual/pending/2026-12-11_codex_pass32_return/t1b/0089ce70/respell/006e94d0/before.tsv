@@ -1,0 +1,15 @@
+0x24	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z
+0x50	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z
+0x69	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z
+0x7d	_MOVE_TO_PRONG_NAV_PROXIMITY
+0x8c	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z
+0x96	_MOVE_TO_PRONG_NAV_PROXIMITY
+0xa1	?GetPos@CThing@@QBEABVC3DVector@@XZ
+0xaa	?GetPos@CThing@@QBEABVC3DVector@@XZ
+0x112	?DELTA_NOTIONAL_ZERO@@3MB
+0x125	__real@3f800000
+0x13f	__real@00000000
+0x14b	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z
+0x15a	?GetAttackerProngVector@CCombatRing@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z
+0x17d	?GetProngSeparationHalfAngle@CCombatRing@CDefendingCombatantInfo@@QBEMXZ
+0x183	?TWO_PI@@3NB

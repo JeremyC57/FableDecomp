@@ -1,0 +1,3 @@
+The landed setter used a literal address and the old test exercised an allocator. Ego_d gives the argument name c. Ego_r and FableWin both give the exact protected static member spelling. The setter now forwards c to PClass.Reset. See NEW_NAMES.tsv and the nf366 hold in NAME_CONFLICTS.tsv.
+
+The 3077 object matched all twelve bytes. Resolving the DIR32 and REL32 operands recovered exactly the PClass address and Reset entry. No vtable or mapped inline copy was emitted. Both the standalone /Od test and the /Od test linked against the real /O2 subject passed for a non-null manager and a null manager.

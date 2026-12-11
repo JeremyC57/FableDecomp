@@ -1,0 +1,93 @@
+native_field	compiled_offset	native_target	compiled_symbol	evidence
+00509a3f	001f	00bfea0e	_malloc	Registered symbol and native target
+00509a62	0042	0099ec30	??0CCharString@@QAE@ABV0@@Z	Registered symbol and native target
+00509a99	0079	00516200	??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z	Ego_r 004e4b60, FableWin 01ccad70 and matching original world_map.obj call
+00509aa2	0082	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+00509abe	009e	0051cae0	??$__copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	Registered symbol and native target
+00509acf	00af	0051cd80	??$__destroy_aux@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0ABU__false_type@0@@Z	Registered symbol and native target
+00509af3	00d3	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	Registered symbol and native target
+00509afd	00dd	0063e590	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z	Registered symbol and native target
+00509b06	00e6	006a4f10	?GetNoNavCollisionLineLists@CThingPhysical@@QBEJXZ	Registered symbol and native target
+00509b3d	011d	0051d870	?resize@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEXI@Z	Registered symbol and native target
+00509b79	0159	00bfea0e	_malloc	Registered symbol and native target
+00509bc5	01a5	006a4f60	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	Ego_r 00683fe0, FableWin 01f21d20 and matching original world_map.obj call
+00509be8	01c8	00517480	??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	Complete 122-byte native STLport back-insert copy, including its allocation operand
+00509c2a	020a	00bfea0e	_malloc	Registered symbol and native target
+00509c4f	022f	005152c0	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	Registered symbol and native target
+00509c8c	026c	00bfea0e	_malloc	Registered symbol and native target
+00509cb2	0292	0051a810	??$__uninitialized_copy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z	Registered symbol and native target
+00509cc4	02a4	005199e0	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z	Registered symbol and native target
+00509ce1	02c1	00519ef0	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z	Registered symbol and native target
+00509cef	02cf	00bfea14	_free	Registered symbol and native target
+00509d1c	02fc	00bfea14	_free	Registered symbol and native target
+00509d36	0316	00bfea14	_free	Registered symbol and native target
+00509d54	0334	00bfea14	_free	Registered symbol and native target
+00509d96	0376	006a4f60	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	Ego_r 00683fe0, FableWin 01f21d20 and matching original world_map.obj call
+00509db9	0399	004bdb40	?GetAllDummyObjectNames@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	Registered symbol and native target
+00509df8	03d8	0099ec70	?GetSubString@CCharString@@QBE?AV1@KK@Z	Registered symbol and native target
+00509e03	03e3	0122d70e	??_C@_00CNPNBAHC@?$AA@	Literal length and contents agree at the native and COFF locations
+00509e08	03e8	01244db8	??_C@_0N@BOGHLIK@ACTION_POINT?$AA@	Literal length and contents agree at the native and COFF locations
+00509e33	0413	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+00509e44	0424	013bac9c	?ACTION_POINT@@3VCCharString@@B	Registered symbol and native target
+00509e51	0431	01244db8	??_C@_0N@BOGHLIK@ACTION_POINT?$AA@	Literal length and contents agree at the native and COFF locations
+00509e56	0436	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z	Registered symbol and native target
+00509e77	0457	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	Registered symbol and native target
+00509eb0	0490	004c08c0	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	Registered symbol and native target
+00509ec4	04a4	00bfea70	__ftol2	Registered symbol and native target
+00509ed2	04b2	00bfea70	__ftol2	Registered symbol and native target
+00509f1d	04fd	0063e590	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z	Registered symbol and native target
+00509f66	0546	00517ba0	?_M_insert_overflow@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@IAEXPAVCNavigationPosition@@ABV3@ABU__false_type@2@I_N@Z	Registered symbol and native target
+00509fad	058d	006b0850	?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ	Registered symbol and native target
+00509fcc	05ac	00a11820	?GetAllHelperPointNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	Ego_r 00b7f2c0, FableWin 031d19c0 and matching original world_map.obj call
+00509fd5	05b5	0099e4b0	??0CCharString@@QAE@XZ	Registered symbol and native target
+00509fda	05ba	013bac94	?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B	Registered symbol and native target
+0050a031	0611	0099ec70	?GetSubString@CCharString@@QBE?AV1@KK@Z	Registered symbol and native target
+0050a039	0619	013bac94	?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B	Registered symbol and native target
+0050a056	0636	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	Registered symbol and native target
+0050a082	0662	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+0050a09a	067a	0099e900	??9CCharString@@QBE_NABV0@@Z	Registered symbol and native target
+0050a0a8	0688	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	Registered symbol and native target
+0050a0d0	06b0	00a11760	?GetHelperPointPositionStatic@CPhysicsMeshObject@@QBE?AVC3DVector@@ABVCCharString@@J@Z	Registered symbol and native target
+0050a0e6	06c6	00bfea70	__ftol2	Registered symbol and native target
+0050a0f1	06d1	00bfea70	__ftol2	Registered symbol and native target
+0050a123	0703	013bac94	?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B	Registered symbol and native target
+0050a14c	072c	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	Registered symbol and native target
+0050a1c3	07a3	00bfea0e	_malloc	Registered symbol and native target
+0050a1e3	07c3	00510f60	??$__uninitialized_copy@PAVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@00ABU__false_type@0@@Z	Registered symbol and native target
+0050a214	07f4	00bfea14	_free	Registered symbol and native target
+0050a233	0813	0122d70e	??_C@_00CNPNBAHC@?$AA@	Literal length and contents agree at the native and COFF locations
+0050a23f	081f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	Registered symbol and native target
+0050a253	0833	00404720	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	Registered symbol and native target
+0050a25f	083f	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+0050a264	0844	01244db4	??_C@_01IDAFKMJL@_?$AA@	Literal length and contents agree at the native and COFF locations
+0050a269	0849	013bac94	?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B	Registered symbol and native target
+0050a275	0855	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	Registered symbol and native target
+0050a282	0862	009b9ba0	?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z	Registered symbol and native target
+0050a28e	086e	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+0050a29a	087a	009ba540	?ReadAsInteger@CStringParser@@QAEJXZ	Registered symbol and native target
+0050a2a3	0883	01244db4	??_C@_01IDAFKMJL@_?$AA@	Literal length and contents agree at the native and COFF locations
+0050a2ad	088d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	Registered symbol and native target
+0050a2be	089e	009b9ba0	?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z	Registered symbol and native target
+0050a2c7	08a7	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+0050a2d3	08b3	009ba540	?ReadAsInteger@CStringParser@@QAEJXZ	Registered symbol and native target
+0050a33b	091b	00bfea0e	_malloc	Registered symbol and native target
+0050a367	0947	00510f60	??$__uninitialized_copy@PAVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@00ABU__false_type@0@@Z	Registered symbol and native target
+0050a397	0977	00bfea14	_free	Registered symbol and native target
+0050a3ca	09aa	00bfea14	_free	Registered symbol and native target
+0050a3f1	09d1	00bfea14	_free	Registered symbol and native target
+0050a400	09e0	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+0050a40c	09ec	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+0050a418	09f8	0099a2e0	??1CBaseClass@@UAE@XZ	Registered symbol and native target
+0050a438	0a18	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+0050a44b	0a2b	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+0050a460	0a40	00bfea14	_free	Registered symbol and native target
+0050a46f	0a4f	00a127d0	??1CPhysicsMeshObject@@UAE@XZ	Registered symbol and native target
+0050a483	0a63	0099eae0	??1CCharString@@QAE@XZ	Registered symbol and native target
+0050a498	0a78	00bfea14	_free	Registered symbol and native target
+0050a4f7	0ad7	00bfeae6	_memmove	Registered symbol and native target
+0050a513	0af3	00485f3a	?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z	Registered symbol and native target
+0050a52c	0b0c	004fc4d0	?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z	Registered symbol and native target
+0050a57a	0b5a	0081f3d0	?IsPassableAt@CMap@@QBE_NABVC2DCoordI@@@Z	Registered symbol and native target
+0050a5a1	0b81	0081f4b0	?IsPrefNavAt@CMap@@QBE_NABVC2DCoordI@@@Z	Registered symbol and native target
+0050a626	0c06	00bfea14	_free	Registered symbol and native target
+0050a63c	0c1c	00bfea14	_free	Registered symbol and native target

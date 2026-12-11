@@ -1,0 +1,9 @@
+build	symbol	object
+standalone	?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	test.obj
+standalone	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z	00706000.obj
+linked	?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17.obj
+linked	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z	00706000.obj
+callers	?IsWearingClothingItem@CGameScriptInterface@@UBE_NABVCScriptThing@@ABVCCharString@@@Z	0089b2b0.obj
+callers	?IsWearingHairstyle@CGameScriptInterface@@UBE_NAAVCScriptThing@@ABVCCharString@@@Z	0089b530.obj
+callers	?IsConflicting@CTattooDef@@QBE_NABV1@@Z	0059b679.obj
+callers	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z	00706000.obj

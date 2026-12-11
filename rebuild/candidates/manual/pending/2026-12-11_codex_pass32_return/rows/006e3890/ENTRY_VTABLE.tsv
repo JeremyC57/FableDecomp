@@ -1,0 +1,11 @@
+table	slot	symbol	native_target	proof
+0129b4a4	0	??_ECTextEntry@NGameText@@UAEPAXI@Z	009cb330	Original constructor COFF table; weak deleting alias resolves to scalar 009CB330
+0129b4a4	1	?Delete@CIVCountedPointeeBase@@UBEXXZ	0042d930	Original constructor COFF, retail slot and PDB member
+0129b4a4	2	?UnloadResource@CTextEntry@NGameText@@UAE_NXZ	009c7e00	Original constructor COFF, retail slot and PDB member
+0129b4a4	3	?GetUnloadableMemory@CResource@@UBEKXZ	009fbef0	Original constructor COFF, retail slot and PDB member
+0129b4a4	4	?IsResourceLoaded@CResource@@UBE_NXZ	0042d950	Original constructor COFF, retail slot and PDB member
+0129b4a4	5	?OnResourceLoaded@CResource@@UAEXXZ	0042d960	Original constructor COFF, retail slot and PDB member
+0129b4a4	6	?CanAbortResourceLoad@CResource@@UBE_NJ@Z	0042d970	Original constructor COFF, retail slot and PDB member
+0129b4a4	7	?OnResourceLoadAborted@CResource@@UAEXXZ	0042d980	Original constructor COFF, retail slot and PDB member
+0129b4a4	8	?GetDebugMemoryInUse@CResource@@UBEKXZ	009fbf00	Original constructor COFF, retail slot and PDB member
+0129b4a4	9	?ResetDebugMemoryInUse@CResource@@UAEXXZ	009fbf10	Original constructor COFF, retail slot and PDB member

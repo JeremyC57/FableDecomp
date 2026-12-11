@@ -1,0 +1,2 @@
+address	symbol	sources
+00d34d10	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z	STLport 4.6.2 _vector.c _M_fill_insert, call at 00D34C66, vector size_type unsigned int, visible 12-byte CScriptThing elements, native 004ABE90 copy-constructor call. Proposed with the held 00D34B30 parent.

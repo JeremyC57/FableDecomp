@@ -1,0 +1,3 @@
+target	old	new	evidence
+0143e900	?g_pMusicTypeSymbolMap@@3PAVCSymbolMap@@A	?AtmosMusicType@@3PAVCSymbolMap@@A	FableWin PlayCutsceneSound; Ego_r and FableWin PUBLIC32; NEW_NAMES.tsv.
+0143e8fd	?g_CutsceneMusicOverridden@@3_NA	?GlobalCutsceneOverridingMusic@@3_NA	FableWin PlayCutsceneSound; Ego_r and FableWin PUBLIC32; NEW_NAMES.tsv.

@@ -1,0 +1,5 @@
+target	witness	reason
+007c0ad0	nf308	Existing T3_PORT_QUEUE reserves the global CreateShot and alternate CDefPointer binder ports. This row emits the proven NThingShot overload.
+007c0e80	nf308	Existing global CreateShot binder at 008c89d0 is reserved by T3. The adjacent owner port here repairs its read of GEnableShots.
+0078b230	nf303	The prior self used GetDef_0078b230. This existing T3 census port is reserved. Both shot objects emit the proven CThingShotDef instance and all 108 bytes agree.
+007c0690	008c0900	nf308 reserves the global CTCShotDefinitionBase stand-in at 008c0900. The two shot overloads use its proven namespace and counted-parameter types.

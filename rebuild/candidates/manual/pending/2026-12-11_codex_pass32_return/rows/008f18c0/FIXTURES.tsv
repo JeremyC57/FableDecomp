@@ -1,0 +1,5 @@
+mode	linker	cases	result
+standalone	lld	5544	PASS
+standalone	ms	5544	PASS
+linked	lld	5544	PASS
+linked	ms	5544	PASS

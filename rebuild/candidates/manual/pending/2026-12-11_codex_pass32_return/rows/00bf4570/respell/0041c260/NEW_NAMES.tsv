@@ -1,0 +1,2 @@
+address	symbol	sources
+0041c260	?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z	FableWin.pdb S_PUB32 01D2DAD0 and its debug body, with all 567 bytes and all 16 release operands reproduced in both the 00BF4570 caller object and the recompiled owner. One original PDB name set.

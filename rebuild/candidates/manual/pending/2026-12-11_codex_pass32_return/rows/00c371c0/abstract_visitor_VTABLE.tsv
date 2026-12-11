@@ -1,0 +1,3 @@
+slot	operand	target	selected
+0	012b4160	00bfea08	purecall
+1	012b4164	00c2ac50	CGridCursorVisitor scalar deleting destructor

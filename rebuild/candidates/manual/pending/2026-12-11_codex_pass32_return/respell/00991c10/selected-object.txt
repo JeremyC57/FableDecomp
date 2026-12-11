@@ -1,0 +1,1 @@
+0001:00000080       ?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z 0000000000401080     00991c10.obj

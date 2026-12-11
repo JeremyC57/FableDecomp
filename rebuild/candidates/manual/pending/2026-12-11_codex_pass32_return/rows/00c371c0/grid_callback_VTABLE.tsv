@@ -1,0 +1,3 @@
+slot	operand	target	selected
+0	012b4178	00c2a470	CVtable_012b4178::Invoke(CGridCursor*)
+1	012b417c	00c2abe0	existing scalar deleting destructor

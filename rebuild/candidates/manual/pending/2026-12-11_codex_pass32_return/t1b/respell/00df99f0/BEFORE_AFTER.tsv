@@ -1,0 +1,13 @@
+offset	stock_symbol	typed_symbol
+primary	?CreateActiveEntityScript@CEntityScriptBinding@EntityScriptBinding_00df99f0@@QAE?AV?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@@PAVCScriptThing@@II@Z	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+0x3f	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ
+0x4e	??2@YAPAXI@Z	??2@YAPAXI@Z
+0x78	??0CActiveEntityScriptBase@EntityScriptBinding_00df99f0@@QAE@PAVCScriptThing@@III@Z	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z
+0x87	??_7CActiveEntityScript@EntityScriptBinding_00df99f0@@6B@	??_7?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@6B@
+0x8f	?ShareData@?$CCountedPointer@VCEntityScriptBase@@@@QAEXPAVCEntityScriptBase@@PAVCCPPointerInfo@@@Z	?ShareData@?$CCountedPointer@VCEntityScriptBase@@@@QAEXPAVCEntityScriptBase@@PAVCCPPointerInfo@@@Z
+0x9f	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@Z	??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@PAVCActiveEntityScriptBase@@@Z
+0xa8	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ
+0xbb	??2@YAPAXI@Z	??2@YAPAXI@Z
+0xe4	??0CActiveEntityScriptBase@EntityScriptBinding_00df99f0@@QAE@PAVCScriptThing@@III@Z	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z
+0xea	??_7CActiveEntityScript@EntityScriptBinding_00df99f0@@6B@	??_7?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@6B@
+0x100	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@Z	??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@PAVCActiveEntityScriptBase@@@Z

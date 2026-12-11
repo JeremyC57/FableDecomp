@@ -1,0 +1,7 @@
+build	evidence
+retail caller	00754485 and 007547F3 target 00642390
+retail owner	00642390 (47 bytes) writes Type at +0, constructs PrimitiveHandle at +4 and writes BankIndex at +0C; ret 8.
+FableWin caller	025B3DF1 and 025B40F9 target the constructor through 017C6F5A.
+FableWin owner	01E0A840 writes Type at +0, constructs the handle at +4 and writes BankIndex at +10; ret 8.
+FableWin and Ego_r publics	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z
+catalog owner	NGraphicAppearanceCPrimitive_CPrimitive_00642390.cpp cites the original decorated name and records a shortened leaf.

@@ -1,0 +1,3 @@
+mode	symbol	object
+source	?IsBusy@CVertexBufferBase@@QBE_NXZ	00ac20c0_test.obj
+linked	?IsBusy@CVertexBufferBase@@QBE_NXZ	00ac20c0.obj

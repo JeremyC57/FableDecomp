@@ -1,0 +1,5 @@
+mode	linker	cases	result
+standalone	lld	12	PASS
+standalone	ms	12	PASS
+linked	lld	12	PASS
+linked	ms	12	PASS

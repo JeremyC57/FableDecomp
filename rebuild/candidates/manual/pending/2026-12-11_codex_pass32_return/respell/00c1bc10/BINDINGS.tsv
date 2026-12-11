@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1bc10	?SetLooped@CSoundPlayParameters@@QAEX_N@Z	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z	self

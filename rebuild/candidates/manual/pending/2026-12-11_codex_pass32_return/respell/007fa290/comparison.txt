@@ -1,0 +1,1 @@
+130 exact leaf bytes and 1 relocation records compared to stock, including addends. Each changed operand is checked against its retail target. The old and new STLport caller target the same 116-byte native owner.

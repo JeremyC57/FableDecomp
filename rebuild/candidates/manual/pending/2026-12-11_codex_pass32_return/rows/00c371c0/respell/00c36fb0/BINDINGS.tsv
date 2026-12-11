@@ -1,0 +1,7 @@
+kind	field	before_symbol	after_symbol
+self	00c36fb0	?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z	?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+operand	00c36fb3	__ehhandler$?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+operand	00c36fb9	__except_list	__except_list
+operand	00c36fc1	__except_list	__except_list
+operand	00c36fd4	??0CVtable_012b51e0@@QAE@PAX@Z	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z
+operand	00c36ff3	__except_list	__except_list

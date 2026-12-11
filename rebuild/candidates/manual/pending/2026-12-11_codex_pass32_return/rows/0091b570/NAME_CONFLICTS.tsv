@@ -1,0 +1,2 @@
+target	witness	reason
+008fcf60	flatten2	Existing T3 shared-name CPixelShader cluster. The actual state-group accessor is proven by the caller and both original methods.

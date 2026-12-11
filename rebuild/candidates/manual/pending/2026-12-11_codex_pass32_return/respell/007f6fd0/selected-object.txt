@@ -1,0 +1,1 @@
+0001:00000000       ??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z 0000000000401000     007f6fd0.obj

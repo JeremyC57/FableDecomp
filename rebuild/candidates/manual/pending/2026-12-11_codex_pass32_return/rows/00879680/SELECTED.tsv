@@ -1,0 +1,9 @@
+mode	symbol	owner
+standalone	?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z	test.obj
+standalone	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0.obj
+standalone	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+standalone	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+linked	?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z	00879680.obj
+linked	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0.obj
+linked	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+linked	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj

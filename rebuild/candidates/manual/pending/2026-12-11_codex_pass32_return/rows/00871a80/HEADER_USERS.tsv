@@ -1,0 +1,18 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+004365b0	CVectorMap_LowerBound_004365b0.cpp	RETAIL_MATCH	60	0	UNCHANGED	/O2 /Oy /W3
+004c08c0	NGraphicAppearanceCTCGraphicAppearance_GetDummyObject_004c08c0.cpp	RETAIL_MATCH	953	31	UNCHANGED	/O2 /Oy /W3 /O2 /Oy /Gr
+00669580	CDefClassBase_GetSubDefCSpecialEffectsDef_00669580.cpp	RETAIL_MATCH	182	4	UNCHANGED	/O2 /Oy /W3
+00669d30	CSpecialEffectsDef_GetEffectFromString_00669d30.cpp	RETAIL_MATCH	100	3	UNCHANGED	/O2 /Oy /W3
+006953e0	NCreatureActionCActionEventTriggerParticle_Alloc_006953e0.cpp	RETAIL_MATCH	26	2	UNCHANGED	/O2 /Oy /W3
+00692120	NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120.cpp	RETAIL_MATCH	38	4	UNCHANGED	/O2 /Oy /W3
+00692150	NCreatureActionCActionEventTriggerParticle_GetHook_00692150.cpp	RETAIL_MATCH	25	2	UNCHANGED	/O2 /Oy /W3
+00695450	NCreatureActionCActionEventTriggerParticle_scalardeletingdestructor_00695450.cpp	RETAIL_MATCH	48	4	UNCHANGED	/O2 /Oy /W3
+006a1440	CTCCarrying_GetThingInPrimarySlot_006a1440.cpp	RETAIL_MATCH	71	1	UNCHANGED	/O2 /Oy /W3
+00871cc0	CCreatureActionBase_AddDependentThing_00871cc0.cpp	RETAIL_MATCH	69	5	UNCHANGED	/O2 /Oy /W3
+00871430	NCreatureActionCActionEventShot_Dispatch_00871430.cpp	RETAIL_MATCH	871	25	UNCHANGED	/O2 /Oy /W3
+00870e00	NCreatureActionCActionEventTriggerParticle_SetDataFromString_00870e00.cpp	RETAIL_MATCH	438	26	UNCHANGED	/O2 /Oy /W3
+008d9530	CModeBerserk_FrameUpdate_008d9530.cpp	RETAIL_MATCH	278	16	UNCHANGED	/O2 /Oy /W3
+008ddd70	NCreatureModeCModeGuildmasterPowerUpHeal_OnActivate_008ddd70.cpp	RETAIL_MATCH	565	29	UNCHANGED	/O2 /Oy /W3
+008d9e30	NCreatureModeCModeScorpionKingTailPlunge_OnActivate_008d9e30.cpp	RETAIL_MATCH	689	42	UNCHANGED	/O2 /Oy /W3
+008f3100	CCreatureActionDragonLandFireball_PerformAction_008f3100.cpp	RETAIL_MATCH	513	32	UNCHANGED	/O2 /Oy /W3
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3

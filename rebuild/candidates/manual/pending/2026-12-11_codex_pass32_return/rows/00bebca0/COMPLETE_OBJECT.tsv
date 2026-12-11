@@ -1,0 +1,28 @@
+name	extent	known_targets
+?GetReflectionMapBankIndex@C3DMeshMaterial@@QBEKXZ	4	
+?Release@CIVCountedPointeeBase@@QBEJXZ	19	
+?GetCurrentFrame@CResourceList@@QBEKXZ	4	
+?TouchResource@CResource@@QAEXXZ	54	0041b9c0
+?GetCurrentFrame@CResourceBank@@QBEKXZ	4	
+?GetTexture@CGraphicFrameData@@QBEPAVCTexture@@XZ	4	
+?GetTexture@CGraphicFrame@@QBEPAVCTexture@@XZ	6	
+?IsInitialised@CGraphicFrame@@QBE_NXZ	10	
+?PeekInfoFrame@CGraphicInfo@@QBEPBVCGraphicInfoFrame@@K@Z	15	
+?GetBank@CGraphicInfo@@QBEPAVCGraphicDataBank@@XZ	4	
+?GetBank@CGraphicInfoFrame@@ABEPAVCGraphicDataBank@@XZ	7	
+??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z	14	
+?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ	25	
+??C?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ	3	
+?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ	10	
+??C?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ	3	
+?IsNull@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBE_NXZ	10	
+?Get@?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ	3	
+?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	27	
+?GetCurrentLoadedMipmapLevel@CGraphicInfoFrame@@QBEJXZ	16	
+?TouchTexture@CManagedTexture@@QAEXXZ	59	
+?TouchFrame@CGraphicInfoFrame@@QBEXK@Z	189	
+?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z	60	
+?PeekGraphicInfoFrame@CGraphicDataBank@@QBEPBVCGraphicInfoFrame@@KK@Z	112	
+?Reset@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXPAVCFrameData@CGraphicInfoFrame@@@Z	45	
+?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	417	00b66c10
+?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z	484	00bebca0

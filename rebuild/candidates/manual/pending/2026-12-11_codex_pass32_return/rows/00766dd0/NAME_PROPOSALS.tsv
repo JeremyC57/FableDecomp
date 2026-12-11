@@ -1,0 +1,4 @@
+address	symbol	evidence
+00766dd0	?FrameUpdate@CTCObjectAugmentations@@UAEXXZ	Ego_r 00775F30, FableWin 025EFE80, Ego_d tc_object_augmentations.obj, retail slot 9 of 0126A3A4.
+004ac0f0	?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z	Existing landed self and 006C3E80 agree. The FableWin component calls vector<CIntelligentPointer<CThing> >::clear; STLport range erase is its native call. Physical owner and operands match.
+004aa610	??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	The existing 004AC0F0 owner calls this STLport random-access __copy template. Its corrected selectable body matches all 60 bytes, including GetPItem and SetPItem.

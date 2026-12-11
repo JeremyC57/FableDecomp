@@ -1,0 +1,5 @@
+# CHitParameters nine-argument constructor at 00789238
+
+The original member takes NHitLocations::CHitLocation* followed by CThing*, CThing*, two const C3DVector references and four bools. Both PDBs contain that decorated name. The legacy source both declares an unrelated global struct CHitLocation and binds the map and intelligent pointers through local stand-ins. The corrected source uses the project class and the original STLport map and CIntelligentPointer<CThing> owners. BINDINGS.tsv records the self and the independently derived before/after target for every changed operand.
+
+The native range is 178 bytes and all three relocation fields resolve correctly. The independent fixture constructs onto previously filled storage and checks argument propagation, all boolean defaults, correctly initialized map/vector slots, both pointer objects and the supplied position and direction. All 128 combinations pass in included-source and linked mode. In the parent, the original constructor body is emitted and contributes the same bytes and relocations.

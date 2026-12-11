@@ -1,0 +1,6 @@
+target	caller_operand_offset	present_object_symbol	status
+00a394d0	0x06c	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@K@1@@Z	typed port, 56/56 and malloc
+004d0740	0x09a	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	open, native 66-byte complete destructor
+004cff70	0x1bb	?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ	typed clear 51/51; T3_PORT_QUEUE.tsv line 1242
+004cffb0	0x1c4	??1?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@XZ	typed port, 14/14 and free
+004d0e20	0x1f3	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	open, separate native 66-byte complete destructor

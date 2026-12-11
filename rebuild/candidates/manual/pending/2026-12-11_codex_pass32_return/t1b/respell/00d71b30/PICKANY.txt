@@ -1,0 +1,7 @@
+EQ  004aa980 18 ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ 
+NEQ 004ab130 30 ?IsAlive@CScriptThing@@UBE_NXZ not referenced by the leaf
+NEQ 00e241b0 14 ??1CIsThingAlive@NScript@@UAE@XZ not referenced by the leaf
+EQ  006e7a60 18 ??0CScriptGameResourceObjectBase@@QAE@XZ 
+EQ  006e7b40 26 ??0CScriptThing@@QAE@XZ 
+EQ  007e72a0 26 ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ 
+EQ  007e74d0 66 ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ 

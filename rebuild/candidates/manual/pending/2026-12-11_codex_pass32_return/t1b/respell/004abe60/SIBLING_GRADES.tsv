@@ -1,0 +1,6 @@
+address	prefix	extent	operands	exact_bytes
+0x4abec0	?MsgWhoHitMe	57	1	57
+0x4abe60	?MsgWhoKilledMe	40	1	40
+0x4abe90	??0CScriptThing@@QAE@ABV0	33	1	33
+0x4aa840	??1CScriptThing	66	3	66
+0x4ab170	??_GCScriptThing	87	4	87

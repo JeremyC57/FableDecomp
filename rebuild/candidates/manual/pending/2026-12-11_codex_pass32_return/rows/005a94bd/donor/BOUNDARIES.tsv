@@ -1,0 +1,4 @@
+retail_va	retail_sequence	compiled_sequence
+005a9703	test eax,eax	xor ebx,ebx / cmp eax,ebx
+005a9715	xor ebx,ebx	zero assignment already executed
+005a982d	mov edi,[ebp-30h] / jmp loop test	mov eax,[ebp-30h] / cmp eax,[ebp-2ch] / mov edi,eax / je exit

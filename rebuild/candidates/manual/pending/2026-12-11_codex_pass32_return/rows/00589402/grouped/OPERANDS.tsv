@@ -1,0 +1,88 @@
+offset	native_operand	native_target	kind	coff_symbol	evidence
+000d	0058940f	0041e5f2	REL32	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	registered native target
+001c	0058941e	0124efa8	DIR32	??_C@_0M@CJFIGKEH@PC_UI_FRAME?$AA@	literal 'PC_UI_FRAME'
+0021	00589423	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+005b	0058945d	005bf482	REL32	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	registered native target
+0067	00589469	005d9970	REL32	?IsBook@CTCInventoryItem@@SI_NJ@Z	registered native target
+0074	00589476	00593139	REL32	?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z	registered native target
+00a2	005894a4	005d9830	REL32	?IsExpression@CTCInventoryItem@@SI_NJ@Z	registered native target
+00b5	005894b7	005d96f0	REL32	?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z	registered native target
+00dd	005894df	005d9a10	REL32	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	registered native target
+00eb	005894ed	005d9aa0	REL32	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	registered native target
+0102	00589504	00581765	REL32	?IsInvalidCustomTattoo@CTattooDef@@QBE_NXZ	registered native target
+0114	00589516	005947b6	REL32	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	registered native target
+0160	00589562	006869d0	REL32	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	registered native target
+0167	00589569	009ad9e0	REL32	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	registered native target
+017a	0058957c	0057ff92	REL32	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	registered native target
+01a4	005895a6	005947b6	REL32	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	registered native target
+01e1	005895e3	005d9a10	REL32	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	registered native target
+01ef	005895f1	005d9aa0	REL32	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	registered native target
+0206	00589608	00581765	REL32	?IsInvalidCustomTattoo@CTattooDef@@QBE_NXZ	registered native target
+0218	0058961a	005947b6	REL32	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	registered native target
+026c	0058966e	0099aed0	REL32	??0CWideString@@QAE@XZ	registered native target
+0278	0058967a	01250da8	DIR32	??_C@_0BH@KIKGPLH@PC_MENU_ENTRY_HAIRCUTS?$AA@	literal 'PC_MENU_ENTRY_HAIRCUTS'
+027d	0058967f	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0289	0058968b	01250d94	DIR32	??_C@_0BC@DEDJBLGC@PC_HAIRCUTS_TITLE?$AA@	literal 'PC_HAIRCUTS_TITLE'
+0293	00589695	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+02a8	005896aa	0058315b	REL32	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z	registered native target
+02b0	005896b2	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+02bc	005896be	01250d80	DIR32	??_C@_0BD@CFFCMKFG@PC_HAIRCUTS_BUTTON?$AA@	literal 'PC_HAIRCUTS_BUTTON'
+02c1	005896c3	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+02d4	005896d6	01250d6c	DIR32	??_C@_0BB@IMKBABAL@PC_TEXT_HAIRCUTS?$AA@	literal 'PC_TEXT_HAIRCUTS'
+02d9	005896db	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+02f3	005896f5	0099b7d0	REL32	??4CWideString@@QAEABV0@ABV0@@Z	registered native target
+02fb	005896fd	005cc772	REL32	?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ	registered native target
+0304	00589706	0099b8d0	REL32	??YCWideString@@QAEABV0@ABV0@@Z	registered native target
+030c	0058970e	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0317	00589719	00405f00	REL32	?GFIntToWideString@@YI?AVCWideString@@J@Z	registered native target
+0320	00589722	0099b8d0	REL32	??YCWideString@@QAEABV0@ABV0@@Z	registered native target
+0328	0058972a	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0347	00589749	01250af8	DIR32	??_C@_0BF@GMIPIGFH@PC_HAIRCUTS_SUBTITLE?$AA@	literal 'PC_HAIRCUTS_SUBTITLE'
+034c	0058974e	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0374	00589776	01250d50	DIR32	??_C@_0BK@OGGFFEED@PC_MENU_ENTRY_FACIAL_HAIR?$AA@	literal 'PC_MENU_ENTRY_FACIAL_HAIR'
+0379	0058977b	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0385	00589787	01250d38	DIR32	??_C@_0BF@DJHLBFPO@PC_FACIAL_HAIR_TITLE?$AA@	literal 'PC_FACIAL_HAIR_TITLE'
+038f	00589791	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+03a4	005897a6	0058315b	REL32	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z	registered native target
+03ac	005897ae	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+03b8	005897ba	01250d20	DIR32	??_C@_0BG@NMOGFHDH@PC_FACIAL_HAIR_BUTTON?$AA@	literal 'PC_FACIAL_HAIR_BUTTON'
+03bd	005897bf	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+03ce	005897d0	01250d0c	DIR32	??_C@_0BE@HNODOMNI@PC_TEXT_FACIAL_HAIR?$AA@	literal 'PC_TEXT_FACIAL_HAIR'
+03d6	005897d8	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+03f1	005897f3	0099b7d0	REL32	??4CWideString@@QAEABV0@ABV0@@Z	registered native target
+03f9	005897fb	005cc772	REL32	?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ	registered native target
+0402	00589804	0099b8d0	REL32	??YCWideString@@QAEABV0@ABV0@@Z	registered native target
+040a	0058980c	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0415	00589817	00405f00	REL32	?GFIntToWideString@@YI?AVCWideString@@J@Z	registered native target
+041e	00589820	0099b8d0	REL32	??YCWideString@@QAEABV0@ABV0@@Z	registered native target
+0426	00589828	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0442	00589844	01250ab4	DIR32	??_C@_0BI@JONHMKPM@PC_FACIAL_HAIR_SUBTITLE?$AA@	literal 'PC_FACIAL_HAIR_SUBTITLE'
+0447	00589849	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+046f	00589871	01250cf4	DIR32	??_C@_0BG@HHJJFPJI@PC_MENU_ENTRY_TATTOOS?$AA@	literal 'PC_MENU_ENTRY_TATTOOS'
+0474	00589876	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0480	00589882	01250ce0	DIR32	??_C@_0BB@BKLFIOFJ@PC_TATTOOS_TITLE?$AA@	literal 'PC_TATTOOS_TITLE'
+048a	0058988c	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+049f	005898a1	0058315b	REL32	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z	registered native target
+04a7	005898a9	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+04b3	005898b5	01250ccc	DIR32	??_C@_0BC@JEHHKPOH@PC_TATTOOS_BUTTON?$AA@	literal 'PC_TATTOOS_BUTTON'
+04b8	005898ba	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+04c9	005898cb	01250cbc	DIR32	??_C@_0BA@IPCFDHEI@PC_TEXT_TATTOOS?$AA@	literal 'PC_TEXT_TATTOOS'
+04d1	005898d3	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+04ec	005898ee	0099b7d0	REL32	??4CWideString@@QAEABV0@ABV0@@Z	registered native target
+04f4	005898f6	005cc772	REL32	?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ	registered native target
+04fd	005898ff	0099b8d0	REL32	??YCWideString@@QAEABV0@ABV0@@Z	registered native target
+0505	00589907	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0510	00589912	00405f00	REL32	?GFIntToWideString@@YI?AVCWideString@@J@Z	registered native target
+0519	0058991b	0099b8d0	REL32	??YCWideString@@QAEABV0@ABV0@@Z	registered native target
+0521	00589923	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+053d	0058993f	01250a7c	DIR32	??_C@_0BE@KMIJDNFM@PC_TATTOOS_SUBTITLE?$AA@	literal 'PC_TATTOOS_SUBTITLE'
+0542	00589944	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0565	00589967	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0572	00589974	00bfea14	REL32	_free	registered native target
+0580	00589982	00bfea14	REL32	_free	registered native target
+058e	00589990	00bfea14	REL32	_free	registered native target
+059c	0058999e	00bfea14	REL32	_free	registered native target
+05b3	005899b5	006869d0	REL32	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	registered native target
+05ba	005899bc	009ad9e0	REL32	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	registered native target
+05d1	005899d3	0057ff92	REL32	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	registered native target
+05fb	005899fd	005947b6	REL32	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	registered native target

@@ -1,0 +1,1 @@
+0001:00000000       ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z 0000000000401000     00822df0.obj

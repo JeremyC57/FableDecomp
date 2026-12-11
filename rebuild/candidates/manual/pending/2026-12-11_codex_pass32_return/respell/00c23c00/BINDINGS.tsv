@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c23c00	?GetNextCirclePoint_b@CAIStateGroup_HoverHornetQueen@@QAEJXZ	?GetReadIndex@?$PKCFrallocStatic@VCSoundEvent@@@@QBEJXZ	self

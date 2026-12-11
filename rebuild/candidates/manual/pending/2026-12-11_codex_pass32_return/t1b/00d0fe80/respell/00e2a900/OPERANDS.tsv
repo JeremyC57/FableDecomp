@@ -1,0 +1,25 @@
+caller	offset	field	target	operand	evidence
+00e2a900	000e	00e2a90e	0099a380	??0CBaseObject@@IAE@XZ	bound
+00e2a900	001d	00e2a91d	0127094c	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	bound
+00e2a900	0044	00e2a944	01255174	??_C@_04OFENBKHB@HERO?$AA@	retail literal
+00e2a900	004d	00e2a94d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a900	005c	00e2a95c	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+00e2a900	006a	00e2a96a	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+00e2a900	009f	00e2a99f	00bfe9bc	??3@YAXPAX@Z	bound
+00e2a900	00bf	00e2a9bf	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a900	00e1	00e2a9e1	0099a380	??0CBaseObject@@IAE@XZ	bound
+00e2a900	00e8	00e2a9e8	0122d70e	??_C@_00CNPNBAHC@?$AA@	retail literal
+00e2a900	00f4	00e2a9f4	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	bound
+00e2a900	0101	00e2aa01	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a900	011f	00e2aa1f	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a900	0143	00e2aa43	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	bound
+00e2a900	0158	00e2aa58	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	bound
+00e2a900	0164	00e2aa64	0126008c	??_7CScriptGameResourceObjectBase@@6B@	bound
+00e2a900	0169	00e2aa69	0099a430	??1CBaseObject@@MAE@XZ	bound
+00e2a900	0180	00e2aa80	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	bound
+00e2a900	0197	00e2aa97	009aace0	?clear@?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ	bound
+00e2a900	019e	00e2aa9e	00cd3699	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	bound
+00e2a900	01c0	00e2aac0	00bfe9bc	??3@YAXPAX@Z	bound
+00e2a900	01d7	00e2aad7	0126008c	??_7CScriptGameResourceObjectBase@@6B@	bound
+00e2a900	01dc	00e2aadc	0099a430	??1CBaseObject@@MAE@XZ	bound
+00e2a900	01e5	00e2aae5	0099eae0	??1CCharString@@QAE@XZ	bound

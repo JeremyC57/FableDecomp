@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	00c2a470	?Invoke@CVtable_012b4178@@UAEXPAUCUnprovenTarget_00c371c0@@@Z	?Invoke@CVtable_012b4178@@UAEXPAUCGridCursor@@@Z
+operand	00c2a47a	?Update@CUnprovenTarget_00c371c0@@QAEXJ@Z	?Update@CGridCursor@@QAEXJ@Z

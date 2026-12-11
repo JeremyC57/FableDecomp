@@ -1,0 +1,6 @@
+reconstruction	bytes	fields	differing_overlap	notes
+shared checked subscript and nontrivial dispatch tag	1659	54	1011	Selected production candidate.
+shared checked subscript and vendor dispatch tag	1665	54	687	Rebuild vendor_dispatch_tag.cpp with the same flags. The extra tag initialization is absent in retail.
+full STLport with checked index and vendor tag	1665	54	687	All masked instruction bytes, field offsets and COFF target names equal the shared-header diagnostic.
+group with LoadFromFile, InitialiseLines, destructor	1665	54	687	Two source orders on the vendor headers. The equivalent shared group kept the 1659-byte control.
+ordinary fast CArray append and expanded first pair copy	1729	55	948	Same first 22 instruction mnemonics after InitialiseLines. One extra allocator and list-insert pair replaces the retail pair-copy call.

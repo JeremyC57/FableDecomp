@@ -1,0 +1,4 @@
+address	mangled_leaf	catalog_name
+00752b00	?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z	CTCLook::SetHeadLooking
+00751fc0	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z	CTCLook::IsWithinYZHeadRange
+00799350	?GetFriendlynessIndicator@CTCShopKeeper@@QAE?AVCCharString@@XZ	CTCShopKeeper::GetFriendlynessIndicator

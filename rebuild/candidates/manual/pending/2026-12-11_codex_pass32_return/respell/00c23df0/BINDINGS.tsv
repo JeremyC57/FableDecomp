@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c23df0	?GetNextCirclePoint@CAIStateGroup_HoverHornetQueen@@QAEJXZ	?GetReadIndex@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QBEJXZ	self

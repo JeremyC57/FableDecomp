@@ -1,0 +1,8 @@
+symbol	extent
+??0__true_type@std@@QAE@XZ	3
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40
+??$__copy_ptrs@PAKPAK@std@@YAPAKPAK00ABU__true_type@0@@Z	40
+??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z	1
+??$__destroy@PAKK@std@@YAXPAK00@Z	1
+??$_Destroy@PAK@std@@YAXPAK0@Z	1
+?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	52

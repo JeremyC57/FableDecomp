@@ -1,0 +1,5 @@
+category_body	push_back	primary_bytes	fields	masked_differences_over_overlap
+1	ordinary	2907	185	0
+1	noinline	2907	185	0
+1	declaration	2912	186	1903
+0	ordinary	2912	186	1903

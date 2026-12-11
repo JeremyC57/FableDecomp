@@ -1,0 +1,7 @@
+490 code symbols examined before and after the respell. All raw code and relocation offsets, kinds and addends agree. Only the recorded symbol names change.
+74778 leaf bytes, 4602 relocations, 0 pre-existing unequal unmasked bytes.
++01e8 0143e8fd ?GlobalCutsceneOverridingMusic@@3_NA
++9302 0143e900 ?AtmosMusicType@@3PAVCSymbolMap@@A
++9390 0143e900 ?AtmosMusicType@@3PAVCSymbolMap@@A
++12294 0143e8fd ?GlobalCutsceneOverridingMusic@@3_NA
++122ad 0143e8fd ?GlobalCutsceneOverridingMusic@@3_NA

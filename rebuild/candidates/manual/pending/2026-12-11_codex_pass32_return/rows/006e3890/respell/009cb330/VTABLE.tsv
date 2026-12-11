@@ -1,0 +1,11 @@
+retail_table	slot	referenced	selected	target
+0129b4a4	0	??_ECTextEntry@NGameText@@UAEPAXI@Z	??_GCTextEntry@NGameText@@UAEPAXI@Z	009cb330
+0129b4a4	1	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UBEXXZ	0042d930
+0129b4a4	2	?UnloadResource@CTextEntry@NGameText@@UAE_NXZ	?UnloadResource@CTextEntry@NGameText@@UAE_NXZ	009c7e00
+0129b4a4	3	?GetUnloadableMemory@CResource@@UBEKXZ	?GetUnloadableMemory@CResource@@UBEKXZ	009fbef0
+0129b4a4	4	?IsResourceLoaded@CResource@@UBE_NXZ	?IsResourceLoaded@CResource@@UBE_NXZ	0042d950
+0129b4a4	5	?OnResourceLoaded@CResource@@UAEXXZ	?OnResourceLoaded@CResource@@UAEXXZ	0042d960
+0129b4a4	6	?CanAbortResourceLoad@CResource@@UBE_NJ@Z	?CanAbortResourceLoad@CResource@@UBE_NJ@Z	0042d970
+0129b4a4	7	?OnResourceLoadAborted@CResource@@UAEXXZ	?OnResourceLoadAborted@CResource@@UAEXXZ	0042d980
+0129b4a4	8	?GetDebugMemoryInUse@CResource@@UBEKXZ	?GetDebugMemoryInUse@CResource@@UBEKXZ	009fbf00
+0129b4a4	9	?ResetDebugMemoryInUse@CResource@@UAEXXZ	?ResetDebugMemoryInUse@CResource@@UAEXXZ	009fbf10

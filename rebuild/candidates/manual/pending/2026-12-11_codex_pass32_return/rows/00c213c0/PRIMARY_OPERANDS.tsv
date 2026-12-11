@@ -1,0 +1,9 @@
+field	symbol	target
+00c21428	?GetMode@CSoundEvent@@QAEJXZ	00c20ee0
+00c21440	?GetMode@CSoundEvent@@QAEJXZ	00c20ee0
+00c21483	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	00c34600
+00c214d8	?SetUserGain@CSoundEvent@@QAEXM@Z	00c20c80
+00c214f6	?SetUserPitch@CSoundEvent@@QAEXM@Z	00c20c50
+00c21507	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	00c34600
+00c21527	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z	00c20e50
+00c21551	?Set2DPosition@CSoundEvent@@QAEXM@Z	00c20eb0

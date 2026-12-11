@@ -1,0 +1,4 @@
+owner	site	target	previous	canonical
+007dcad0	SELF	007dcad0	?PushBack_CElement12_007dc350_007dcad0@CRetailVector_CElement12_007dc350@@QAEXABUCElement12_007dc350@@@Z	?push_back@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEXABV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@@Z
+007dcad0	+0015	007dc350	??0CElement12_007dc350@@QAE@ABU0@@Z	??0?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@ABV01@@Z
+007dcad0	+0033	007dc9a0	?InsertGrow@CRetailVector_CElement12_007dc350@@QAEXPAUCElement12_007dc350@@ABU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z

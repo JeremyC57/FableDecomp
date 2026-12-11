@@ -1,0 +1,10 @@
+source	object_or_callsite	native_or_donor_va	owner	origin
+fablewin_obj_functions.tsv	Debug\register_scripts.obj	038afd50	NScript::CQ_TraderConflictEvilScript::PlayCutscene	?PlayCutscene@CQ_TraderConflictEvilScript@NScript@@QAEXVCCharString@@@Z
+fablewin_obj_functions.tsv	Debug\register_scripts.obj	038aff50	NScript::CQ_TraderConflictEvilScript::UpdateLiveEnemies	?UpdateLiveEnemies@CQ_TraderConflictEvilScript@NScript@@QAEXXZ
+egor_obj_functions.tsv	.\Release\register_scripts.obj	00e388c0	NScript::CQ_TraderConflictEvilScript::UpdateLiveEnemies	?UpdateLiveEnemies@CQ_TraderConflictEvilScript@NScript@@QAEXXZ
+egor_obj_functions.tsv	.\Release\register_scripts.obj	00d992d0	NScript::CQ_TraderConflictEvilScript::PlayCutscene	folded public: ?PlayCutscene@CQ_HeroSoulsNostroScript@NScript@@QAEXVCCharString@@@Z; Ego_r source record gives the TraderConflictEvil owner
+retail Main E8	00df6494	00df9b80	UpdateLiveEnemies	resolved native relative call operand
+retail Main E8	00df6575	00df9e00	PlayCutscene	resolved native relative call operand
+retail Main E8	00df6bec	00df9b80	UpdateLiveEnemies	resolved native relative call operand
+retail Main E8	00df7296	00df9b80	UpdateLiveEnemies	resolved native relative call operand
+retail Main E8	00df763b	00df9e00	PlayCutscene	resolved native relative call operand

@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c1bb20	?IsRunnable@CAIStateGroup_CreatureGoUnderground@@QAEDM@Z	?SetGain@CSoundPlayParameters@@QAEXM@Z	self
+0125a160	__real@3f000000	__real@42fe0000	relocation

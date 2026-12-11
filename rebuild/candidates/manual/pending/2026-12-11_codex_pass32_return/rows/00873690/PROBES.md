@@ -1,0 +1,19 @@
+# Held first-person camera update
+
+603/603 bytes, 15 verified operand values, five different bytes at offsets +1FF through +203. These are the same two instructions in a different order. Retail pushes the pitch argument before storing the negated X coordinate of new_perp at ESP+3C. The candidate stores the coordinate at ESP+38 before the push. Both reference the same address. The row is held.
+
+Ego_r 00861460 and FableWin 029D23A0 name the function NCameraModes::CFirstPerson::Update. Retail vtable 012776AC, slot 1, points to 00873690. The function returns at 008738EA and five CC bytes precede 008738F0. The manifest’s vertex-buffer label is stale. The private class-header overlay uses the public virtual overrides from both PDBs and the complete seven-member leaf layout. The remaining base and math definitions come from the combined header tree.
+
+The 603-byte packet draft had 80 differing bytes. The original named locals, separate constant_offset vector, actual stick smoothing template, GetCameraManager/GetObservedThing access, both real CrossWithUp operations, GFSin/GFCos in turns, and original vector sums recovered every instruction. The shared grouped scalar component option shortened the final discrepancy from 31 bytes to five. GDB traces of the real VC7.1 backend put the affected call in the fourth scheduler region. The plain cross-product form and grouped negation both produced 83-tuple regions ending at different instructions. All component groupings of scale and vector addition were tested as diagnostics. No forced instruction sequencing was used.
+
+RELOCATIONS.tsv decodes all 15 operands, including the exact canonical double 401921FB60000000 (single-precision 2π promoted to double) at 0124F2B8. The double is publicly named in both PDBs. The earlier landed uses at 008185B0 and 00853830 require coordinated respelling if this row lands. No global or common header proposal has been merged for the held row.
+
+## Continuation on the staged headers
+
+The source and selected-object VC7.1 fixtures now pass 192 combinations each. The tests check both stick axes, the inherited camera-manager and tools receivers, pitch limits, yaw, non-unit and level object axes, negative and positive radii, the rotation axis and pitch argument, both normalisation calls and both output positions. The selected-object map is included.
+
+The FableWin CrossWithUp at 01FA1780 calls the three-float constructor at 018A0BE0. Its arguments are the previous Y, negated X and floating zero. The constructor stores X, Y and Z in order. FableWin setters at 02200060 and 0283A030 copy exactly three words. The two debug pitch comparison constants are doubles precisely equal to the float-rounded turns used by the PC object.
+
+A new trace of the retained 603-byte source examined the fourth VC7.1 scheduler region. At cycle 229, the FSTP and PUSH are both ready. The FSTP has priority 2049, the PUSH 2048, and the LEA for the second argument 2048. The target instead emits the PUSH first. Testing the original constructors, direct versus copy initialization, conversion and grouped arithmetic at the call sites, vector packing and implicit copy, components’ explicit float conversions, trig formula forms, and source-level assertion variants left the five-byte residue or increased it. Processor targets G5, G6, G7 and GB and CodeView modes Z7 and Zd also preserve the same five unequal bytes. These probes did not yield an instruction-level substitute. The 0124F2B8 literal is already present in the merged naming ledger.
+
+Compiling with the original rotation at 00A13C60, accurate vector normalization at 00A14440 and axis-angle matrix at 00A55F90, in both source orders and with the call boundaries checked, preserved the remaining five-byte scheduling difference or made the primary less similar.

@@ -1,0 +1,55 @@
+owner	symbol	offset	target	emitted	identity
+0x4aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	0xd	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0x4aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	0x14	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x3e	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x3d	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x4a	0xbfe9bc	??3@YAXPAX@Z	registered
+0x6e7b40	??0CScriptThing@@QAE@XZ	0x4	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0x6e7b40	??0CScriptThing@@QAE@XZ	0xc	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x7044d0	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z	0x28	0xbfe9bc	??3@YAXPAX@Z	registered
+0x704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	0x2e	0xbfe9bc	??3@YAXPAX@Z	registered
+0x8ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	0x2f	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x14	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x1e	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x2b	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x60	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0xba	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0xd9	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0xf5	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x109	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x136	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x13f	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x158	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x15d	0x12ed5fc	??_C@_0BI@OFPONFJD@BUILDING_BS_SLUM_INN_01?$AA@	literal identical
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x189	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x198	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x1b0	0x12ed5fc	??_C@_0BI@OFPONFJD@BUILDING_BS_SLUM_INN_01?$AA@	literal identical
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x1b5	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x1ef	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x1fe	0x12d42ec	??_C@_09JDELMJFJ@BriarRose?$AA@	literal identical
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x20a	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x228	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x22f	0x12ed5dc	??_C@_0BF@DEGKAOIA@TrophiesIntroWatcher?$AA@	literal identical
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x238	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x256	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x25f	0x4ab130	?IsAlive@CScriptThing@@UBE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x270	0x4ab130	?IsAlive@CScriptThing@@UBE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x27f	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x296	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x2ad	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x2db	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x2f2	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x303	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x30c	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x31d	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x333	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x35a	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x376	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x38a	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x39b	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x3a4	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xe9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	0x3ad	0x4aa840	??1CScriptThing@@UAE@XZ	registered

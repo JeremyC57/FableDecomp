@@ -1,0 +1,6 @@
+address	symbol	evidence
+013bd808	?GFontTextureCacheUpdateMask@?A0x8d39f8d6@@3PAEA	Ego_r and FableWin lib_streaming_font_bank.obj agree on the identifier and type. See rows/009a23e0/PROBES.md for the rebased operands, the 3722-byte Render caller, and the physical upload tests.
+013bda24	?textureCacheMem@?A0x8d39f8d6@@3PAEA	Ego_r and FableWin lib_streaming_font_bank.obj agree on the identifier and type. See rows/009a23e0/PROBES.md for the rebased operands, the 3722-byte Render caller, and the physical upload tests.
+0138e070	?GFontTextureBytesPerPixel@?A0x8d39f8d6@@3JA	Ego_r and FableWin lib_streaming_font_bank.obj agree on the identifier and type. See rows/009a23e0/PROBES.md for the rebased operands, the 3722-byte Render caller, and the physical upload tests.
+013c5a70	?GFontTextureCacheUpdateFlag@?A0x8d39f8d6@@3_NA	Ego_r and FableWin lib_streaming_font_bank.obj agree on the identifier and type. See rows/009a23e0/PROBES.md for the rebased operands, the 3722-byte Render caller, and the physical upload tests.
+009a23e0	?GFUpdateFontTextureCache@?A0x8d39f8d6@@YIXXZ	Ego_r and FableWin lib_streaming_font_bank.obj agree on the identifier and type. See rows/009a23e0/PROBES.md for the rebased operands, the 3722-byte Render caller, and the physical upload tests.

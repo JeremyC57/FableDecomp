@@ -1,0 +1,8 @@
+symbol	extent	address	result
+?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ	44	00419108	Fully rebound
+??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ	5	004194b5	Fully rebound
+?GetBackBufferWidth@CUIScreenUnitConverter@NUISystem@@SIMXZ	23	0041cc14	Fully rebound
+?GetBackBufferHeight@CUIScreenUnitConverter@NUISystem@@SIMXZ	23	0041cc2b	Fully rebound
+??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	39	0041a7e0	Fully rebound
+??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	34	004371a0	Fully rebound
+??0?$CCountedPointer@VCGraphicDataBank@@@@QAE@ABV0@@Z	25	0041ba30	Fully rebound

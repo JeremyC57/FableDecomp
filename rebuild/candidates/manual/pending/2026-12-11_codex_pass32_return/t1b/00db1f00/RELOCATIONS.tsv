@@ -1,0 +1,133 @@
+offset	target	symbol	identity
+0x012	012c2fe8	??_7CIsThingConscious@NScript@@6B@	bound
+0x024	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+0x030	00f35b10	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	bound
+0x03d	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x04c	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x05d	0099a380	??0CBaseObject@@IAE@XZ	bound
+0x06b	0127094c	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	bound
+0x078	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	bound
+0x085	00cd2770	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	bound
+0x0ab	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x0ce	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x0dd	012d82e8	??_C@_0BA@BAPLBOMD@NOVI_AffairWife?$AA@	literal identical
+0x0e6	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x104	0099eae0	??1CCharString@@QAE@XZ	bound
+0x10b	012d830c	??_C@_0P@OFNCGAAG@NOVI_AffairMan?$AA@	literal identical
+0x114	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x132	0099eae0	??1CCharString@@QAE@XZ	bound
+0x139	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x167	00cbe45c	?IsDistanceFromThingToPositionOver@@YI_NABVCScriptThing@@ABVC3DVector@@M@Z	bound
+0x176	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x1a1	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	bound
+0x1af	00cbe45c	?IsDistanceFromThingToPositionOver@@YI_NABVCScriptThing@@ABVC3DVector@@M@Z	bound
+0x1bf	01238c8c	??_7CScriptThing@@6B@	bound
+0x1db	00bfe9bc	??3@YAXPAX@Z	bound
+0x1ef	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x202	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x220	007e72f0	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z	bound
+0x229	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x23c	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x24d	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x258	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x26c	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x27f	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0x288	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x2a7	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0x2b0	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x2d2	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0x2db	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x319	0099eae0	??1CCharString@@QAE@XZ	bound
+0x32e	0099eae0	??1CCharString@@QAE@XZ	bound
+0x343	0099eae0	??1CCharString@@QAE@XZ	bound
+0x356	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x374	006e7b60	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	bound
+0x37b	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x384	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x3a5	0099eae0	??1CCharString@@QAE@XZ	bound
+0x3bd	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	bound
+0x3ca	00cd2770	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	bound
+0x3ed	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x410	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x42b	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	bound
+0x43b	0122dedc	__real@00000000	literal identical
+0x451	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x467	012d8c78	??_C@_0CA@ODGIKOND@TEXT_QST_048_AFFAIRWOMAN_ON_HIT?$AA@	literal identical
+0x477	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	bound
+0x480	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x493	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x4a4	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x4af	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x4c1	00daea70	?AddBadDeed@CQ_NewOakValeIntroScript@NScript@@QAEXW4EBadDeeds@12@@Z	bound
+0x4e3	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+0x4ea	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0x4f6	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x50e	0099eae0	??1CCharString@@QAE@XZ	bound
+0x51d	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x538	007e7400	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	bound
+0x541	007e7360	?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	bound
+0x54a	006e7b60	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	bound
+0x551	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x55a	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x578	0099eae0	??1CCharString@@QAE@XZ	bound
+0x5b0	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	bound
+0x5bd	00cd2770	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	bound
+0x5e0	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x603	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x621	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	bound
+0x631	0122dedc	__real@00000000	literal identical
+0x64a	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x660	012d8c58	??_C@_0BO@FEFFJOPE@TEXT_QST_048_AFFAIRWOMAN_BUSY?$AA@	literal identical
+0x670	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	bound
+0x679	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x68c	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x69d	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x6a8	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x6e2	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+0x6f8	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x703	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x712	012d8c48	??_C@_0N@DKGEAHNN@RECEIVE_KISS?$AA@	literal identical
+0x71b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x723	01375748	?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA	bound
+0x73e	007e73d0	?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z	bound
+0x747	0099eae0	??1CCharString@@QAE@XZ	bound
+0x767	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x772	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x781	012d8c3c	??_C@_0M@KBDDBIA@RECEIVE_HUG?$AA@	literal identical
+0x78a	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x794	01375748	?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA	bound
+0x7ad	007e73d0	?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z	bound
+0x7b6	0099eae0	??1CCharString@@QAE@XZ	bound
+0x7d0	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	bound
+0x7e7	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x80c	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+0x829	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+0x843	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+0x85d	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+0x869	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x878	012d8c24	??_C@_0BH@DEBBGAIK@AffairWomanRunOffPoint?$AA@	literal identical
+0x881	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x89f	0099eae0	??1CCharString@@QAE@XZ	bound
+0x8bf	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+0x8d5	0143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	bound
+0x90c	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	bound
+0x91a	00cbe45c	?IsDistanceFromThingToPositionOver@@YI_NABVCScriptThing@@ABVC3DVector@@M@Z	bound
+0x928	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x93f	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x960	007e72f0	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z	bound
+0x969	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x97c	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x98d	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+0x998	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x9b6	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	bound
+0x9c4	00cbe45c	?IsDistanceFromThingToPositionOver@@YI_NABVCScriptThing@@ABVC3DVector@@M@Z	bound
+0x9d2	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x9e1	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x9f2	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	bound
+0x9ff	00cd2770	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	bound
+0xa2b	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0xa51	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0xa70	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xa79	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xa82	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xa8b	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound

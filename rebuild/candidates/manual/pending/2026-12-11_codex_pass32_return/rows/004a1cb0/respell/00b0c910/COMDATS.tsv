@@ -1,0 +1,13 @@
+symbol	size	retail_owner	verification
+?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ	11		no address in the supplied binding, self or spelling tables
+?IsInitialised@CParticleEmitter@NParticleEngine@@QBE_NXZ	6		no address in the supplied binding, self or spelling tables
+??Citerator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@XZ	6		no address in the supplied binding, self or spelling tables
+??Eiterator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QAEAAU01@XZ	9		no address in the supplied binding, self or spelling tables
+??9iterator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBE_NABU01@@Z	22		no address in the supplied binding, self or spelling tables
+??0iterator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QAE@PAU?$SListNode@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	11		no address in the supplied binding, self or spelling tables
+?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ	5		no address in the supplied binding, self or spelling tables
+?begin@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBE?AUiterator@1@XZ	13		no address in the supplied binding, self or spelling tables
+?end@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBE?AUiterator@1@XZ	11		no address in the supplied binding, self or spelling tables
+?erase@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QAE?AUiterator@1@U21@@Z	45		no address in the supplied binding, self or spelling tables
+?Get@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ	5		no address in the supplied binding, self or spelling tables
+?PreparePrimitives@CPSCUpdateNormal@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	174	00b0c910	exact after full relocation

@@ -1,0 +1,7 @@
+experiment	cases	bound_objects	fewest_rebound_differences	distinct_bound_sections
+owners	16	16	23	1
+conversion	256	128	23	5
+roots	192	192	23	4
+magnitude	384	384	23	12
+callsite	216	216	23	4
+heading	320	312	23	2

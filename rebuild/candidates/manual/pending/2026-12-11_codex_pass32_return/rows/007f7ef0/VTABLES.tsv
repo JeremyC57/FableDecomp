@@ -1,0 +1,6 @@
+table	rtti	slot	frame	activate_slot28	deactivate_slot29
+012413ec	.?AVCTCActivationReceptorCreatureGenerator@@	9	007f7870	007f7650	007f75b0
+0124146c	.?AVCTCActivationReceptorDoor@@	9	007f7870	007f8120	007f8140
+012414ec	.?AVCTCActivationReceptorRelay@@	9	007f7870	007f81c0	007f81e0
+01242084	.?AVCTCActivationReceptorChest@@	9	007f7870	007ffc70	007ffcd0
+01271f7c	.?AVCTCActivationReceptorBase@@	9	007f7870	00bfea08	00bfea08

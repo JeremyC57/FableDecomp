@@ -1,0 +1,4 @@
+offset	native_target	stock	typed
+0xe	00bfea0e	_malloc	_malloc
+0x21	00405ba0	?__copy_trivial@std@@YIPAXPBX0PAX@Z	?__copy_trivial@std@@YIPAXPBX0PAX@Z
+0x37	00405ba0	?__copy_trivial@std@@YIPAXPBX0PAX@Z	?__copy_trivial@std@@YIPAXPBX0PAX@Z

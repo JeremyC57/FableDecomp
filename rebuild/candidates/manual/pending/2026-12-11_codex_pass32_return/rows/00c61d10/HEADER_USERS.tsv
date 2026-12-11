@@ -1,0 +1,14 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3
+00c10a30	CPKVoiceParams_CPKVoiceParams_00c10a30.cpp	RETAIL_MATCH	57	2	UNCHANGED	/O2 /Oy /W3
+00c13140	CSoundEventManager_Play_00c13140.cpp	RETAIL_MATCH	122	8	UNCHANGED	/O2 /Oy /W3 /EHsc
+00c2a390	CHeightSource_Evaluate_00c2a390.cpp	RETAIL_MATCH	55	1	UNCHANGED	/O2 /Oy /W3
+00c203a0	CMessageListOwner00c203a0_CMessageListOwner00c203a0_00c203a0.cpp	RETAIL_MATCH	27	1	UNCHANGED	/O2 /Oy /W3
+00c36c70	CAmbientScene_Lookup_00c36c70.cpp	RETAIL_MATCH	8	1	UNCHANGED	/O2 /Oy /W3
+00c45940	CAmbientCube_GetLevel_00c45940.cpp	RETAIL_MATCH	56	4	UNCHANGED	/O2 /Oy /W3
+00c44bd0	CAmbientEmitter_ProcessEvents_00c44bd0.cpp	RETAIL_MATCH	100	3	UNCHANGED	/O2 /Oy /W3 /Oa
+00c46da0	SPosition2D_Add_00c46da0.cpp	RETAIL_MATCH	22	0	UNCHANGED	/O2 /Oy /W3
+00c621b0	CAmbientChannel_Update_00c621b0.cpp	RETAIL_MATCH	363	12	UNCHANGED	/O2 /Oy /W3
+00c62530	CAmbientTrigger_Play_00c62530.cpp	RETAIL_MATCH	354	18	UNCHANGED	/O2 /Oy /W3
+00c61c00	CPKArray_GetRandom_00c61c00.cpp	RETAIL_MATCH	78	4	UNCHANGED	/O2 /Oy /W3
+00c61cf0	CPKVoiceHandle_GetEventManager_00c61cf0.cpp	RETAIL_MATCH	19	1	UNCHANGED	/O2 /Oy /W3

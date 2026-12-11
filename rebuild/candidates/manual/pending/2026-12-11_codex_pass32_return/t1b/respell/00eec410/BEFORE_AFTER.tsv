@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	extent	stock_vs_retail	port_vs_retail	old_operands	new_operands	changed_functions_vtables_excluding_data_name
+00eec410	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	629/629	EQ	EQ	2	2	?DefNameOf@@YA?AVCCharString@@ABVCScriptThing@@@Z || ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ

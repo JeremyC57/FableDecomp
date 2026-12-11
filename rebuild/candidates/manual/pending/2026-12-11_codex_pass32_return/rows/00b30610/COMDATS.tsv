@@ -1,0 +1,7 @@
+symbol	bytes	retail_owner	result
+??0C3DVector@@QAE@XZ	3		inline only; no unique callable retail address recovered
+??0C3DVector@@QAE@MMM@Z	25		inline only; no unique callable retail address recovered
+?TransformPoint@CMatrix3x4@@QBEXABVC3DVector@@AAV2@@Z	90	00a10f00	full bytes and operands verified
+?GetShortestDistanceFromPoint@CPlane@@QBEMABVC3DVector@@@Z	30	00a42120	full bytes and operands verified
+??_H@YGXPAXIHP6EPAX0@Z@Z	48	004038c0	full bytes and operands verified
+?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	710	00b30610	full bytes and operands verified

@@ -1,0 +1,2 @@
+address	symbol	basis	evidence
+007c8130	??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	vendor STLport 4.6.2 plus native/data-flow	The retail 112-byte std::__find pointer specialization and all 27,489 search cases agree. Both VC10 donors use their vendor _Find spelling. The exact STLport specialization spelling is absent from the supplied original PDB name tables.

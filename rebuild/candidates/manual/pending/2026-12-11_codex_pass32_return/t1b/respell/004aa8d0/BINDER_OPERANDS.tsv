@@ -1,0 +1,3 @@
+variant	function	offset	symbol
+base	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	0xd	?NullString@CScriptThing@@2VCCharString@@A
+port	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	0xd	?NullString@CScriptThing@@1VCCharString@@A

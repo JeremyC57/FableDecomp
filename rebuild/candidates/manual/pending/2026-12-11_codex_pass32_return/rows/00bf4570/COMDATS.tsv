@@ -1,0 +1,123 @@
+symbol	size	retail_owner	verification
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z	46		no target in supplied binding, self or spelling tables
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z	37		no target in supplied binding, self or spelling tables
+?GetD3DTexture@CTexture@@QBEPAUIDirect3DTexture9@@XZ	3		no target in supplied binding, self or spelling tables
+?SelectVertexBuffer@CRenderManagerCore@@QAEXKPAVCVertexBufferWin32@@@Z	73		no target in supplied binding, self or spelling tables
+?SelectIndexBuffer@CRenderManagerCore@@QAEXPAVCIndexBuffer@@K@Z	53		no target in supplied binding, self or spelling tables
+?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z	69		no target in supplied binding, self or spelling tables
+?FlushRender@CRenderManagerCore@@QAEXXZ	121		no target in supplied binding, self or spelling tables
+??0CRenderStateScopedCaptureBlock@@QAE@XZ	54		no target in supplied binding, self or spelling tables
+??1CRenderStateScopedCaptureBlock@@QAE@XZ	11		no target in supplied binding, self or spelling tables
+?GFSqr@@YIMM@Z	11		no target in supplied binding, self or spelling tables
+??0C3DVector@@QAE@XZ	3		no target in supplied binding, self or spelling tables
+??0C3DVector@@QAE@MMM@Z	25		no target in supplied binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no target in supplied binding, self or spelling tables
+?Initialise@C3DVector@@QAEXMMM@Z	23	0043ce90	RELOCATION_MATCH
+??GC3DVector@@QBE?BV0@ABV0@@Z	35		no target in supplied binding, self or spelling tables
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	31		no target in supplied binding, self or spelling tables
+?Dot@C3DVector@@QBE?BMABV1@@Z	27		no target in supplied binding, self or spelling tables
+?GFFloatToLongNear@@YIJM@Z	15		no target in supplied binding, self or spelling tables
+?InitialiseFromColour@C4DVector@@QAEXABVCRGBFloatColour@@@Z	29		no target in supplied binding, self or spelling tables
+??0C4DVector@@QAE@ABVCRGBFloatColour@@@Z	31		no target in supplied binding, self or spelling tables
+??0CMatrix3x4@@QAE@W4EMatrix34Init@@@Z	55		no target in supplied binding, self or spelling tables
+?SetTranslateOnly@CMatrix3x4@@QAEXABVC3DVector@@@Z	24		no target in supplied binding, self or spelling tables
+?Get@CShaderRenderManager@@SIAAV1@XZ	6		no target in supplied binding, self or spelling tables
+?SetVertexShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z	48		no target in supplied binding, self or spelling tables
+?SetPixelShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z	48		no target in supplied binding, self or spelling tables
+?GetMaximumLights@CShaderRenderManager@@QAEJXZ	6		no target in supplied binding, self or spelling tables
+??0CScopedShadersEnable@@QAE@_N0@Z	105	009d8ad0	RELOCATION_MATCH
+??1CScopedShadersEnable@@QAE@XZ	66	009d8b40	RELOCATION_MATCH
+?GetSettings@CEngineLandscapeRenderer@@QAEABUCLandscapeSettings@1@XZ	7		no target in supplied binding, self or spelling tables
+?GetForegroundPixelShader@CEngineLandscapeRenderer@@QAEAAVCPixelShader@@XZ	7		no target in supplied binding, self or spelling tables
+?GetForegroundShadowedPixelShader@CEngineLandscapeRenderer@@QAEAAVCPixelShader@@XZ	7		no target in supplied binding, self or spelling tables
+?GetForegroundBumpShadowedPixelShader@CEngineLandscapeRenderer@@QAEAAVCPixelShader@@XZ	7		no target in supplied binding, self or spelling tables
+?GetForegroundBlendTable@CEngineLandscapeRenderer@@QAEAAVCTexture@@J@Z	14		no target in supplied binding, self or spelling tables
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ	13		no target in supplied binding, self or spelling tables
+??_H@YGXPAXIHP6EPAX0@Z@Z	48	004038c0	RELOCATION_MATCH
+?PeekGlobalShadowMode@CEngineLightingManager@@QBE?AW4ELightingManagerShadowMode@@XZ	7		no target in supplied binding, self or spelling tables
+?SetEnableFadedShadowFactor@CEngineLightingManager@@QAEX_N@Z	46		no target in supplied binding, self or spelling tables
+?SetCurrentEnvironmentThemeChannel@CEngineLightingManager@@QAEXABVCEnginePrimitiveThemeChannelDesc@@@Z	82		no target in supplied binding, self or spelling tables
+?PeekPrimitiveDiffuseColour@CEngineLightingManager@@QBEABVCRGBFloatColour@@XZ	4		no target in supplied binding, self or spelling tables
+?PeekPrimitiveFogColour@CEngineLightingManager@@QBEABVCRGBFloatColour@@XZ	4		no target in supplied binding, self or spelling tables
+?SetSelfIlluminationAmbient@CEngineLightingManager@@QAEXJ@Z	28		no target in supplied binding, self or spelling tables
+?RestoreDefaultPrimitiveParameters@CEngineLightingManager@@QAEXXZ	135		no target in supplied binding, self or spelling tables
+?GetNormal@CPlane@@QBEABVC3DVector@@XZ	3		no target in supplied binding, self or spelling tables
+?GetDistance@CPlane@@QBEMXZ	4		no target in supplied binding, self or spelling tables
+?PeekMinCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ	3		no target in supplied binding, self or spelling tables
+?PeekMaxCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ	4		no target in supplied binding, self or spelling tables
+??0CColorBufferDepthPackParameters@CEngineShadowRenderer@@QAE@JJJ@Z	25		no target in supplied binding, self or spelling tables
+?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ	22	00b38890	RELOCATION_MATCH
+?Release@CIVCountedPointeeBase@@QBEJXZ	17		no target in supplied binding, self or spelling tables
+?GetCurrentFrame@CResourceList@@QBEKXZ	4		no target in supplied binding, self or spelling tables
+?TouchResource@CResource@@QAEXXZ	54	0041b9c0	RELOCATION_MATCH
+?GetCurrentFrame@CResourceBank@@QBEKXZ	4		no target in supplied binding, self or spelling tables
+?AddReference@CGraphicFrameData@@QAEXXZ	3		no target in supplied binding, self or spelling tables
+?IsInitialised@CGraphicFrame@@QBE_NXZ	10		no target in supplied binding, self or spelling tables
+??0CGraphicFrame@@QAE@XZ	9		no target in supplied binding, self or spelling tables
+?GetBank@CGraphicInfoFrame@@ABEPAVCGraphicDataBank@@XZ	7		no target in supplied binding, self or spelling tables
+?ClipWorldSpaceBoundingBox@CEngineCamera@@QBE_NABVC3DBoundingBox@@@Z	143		no target in supplied binding, self or spelling tables
+?PeekCameraPos@CEngineCamera@@QBEABVC3DVector@@XZ	4		no target in supplied binding, self or spelling tables
+?PeekWorldPosition@CEngineMap@@QBEABVC3DVector@@XZ	4		no target in supplied binding, self or spelling tables
+?PeekSelfIllumination@CLandscapeLayerMesh@@QAEMXZ	4		no target in supplied binding, self or spelling tables
+?PeekBumpMap@CLandscapeLayerMesh@@QBEPBVCGraphicInfoFrame@@XZ	4		no target in supplied binding, self or spelling tables
+?PeekForegroundTexture@CLandscapeLayerMesh@@QBEPBVCGraphicInfoFrame@@XZ	4		no target in supplied binding, self or spelling tables
+?PeekBumpMapIndex@CLandscapeLayerMesh@@QBEJXZ	4		no target in supplied binding, self or spelling tables
+?PeekForegroundTextureIndex@CLandscapeLayerMesh@@QBEJXZ	4		no target in supplied binding, self or spelling tables
+?PeekMappingDirection@CLandscapeLayerMesh@@QBE?AW4LANDSCAPE_TEXTURE_MAPPING_DIRECTION@@XZ	4		no target in supplied binding, self or spelling tables
+?GetForegroundVertexBuffer@CLandscapeLayerMesh@@QBEPAVCVertexBufferWin32@@XZ	4		no target in supplied binding, self or spelling tables
+?GetIndexBuffer@CLandscapeLayerMesh@@QBEPAVCIndexBuffer@@XZ	4		no target in supplied binding, self or spelling tables
+?PeekVertexCount@CLandscapeLayerMesh@@QBEJXZ	5		no target in supplied binding, self or spelling tables
+?PeekPolyCountIncDegenerates@CLandscapeLayerMesh@@QBEJXZ	5		no target in supplied binding, self or spelling tables
+?GetNext@CLandscapeLayerMesh@@QAEPAV1@XZ	4		no target in supplied binding, self or spelling tables
+?ClipPatch@CEngineLandscapePatch@@AAE_NXZ	140	00bf3860	RELOCATION_MATCH
+?PeekEngineMap@CEngineLandscapeMap@@QBEPBVCEngineMap@@XZ	4		no target in supplied binding, self or spelling tables
+?size@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QBEIXZ	9		no target in supplied binding, self or spelling tables
+?begin@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@XZ	3		no target in supplied binding, self or spelling tables
+?Get@?$CCountedPointer@VCTexture@@@@QBEPAVCTexture@@XZ	3		no target in supplied binding, self or spelling tables
+??C?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ	3		no target in supplied binding, self or spelling tables
+?Get@?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ	3		no target in supplied binding, self or spelling tables
+??C?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ	3		no target in supplied binding, self or spelling tables
+?Get@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ	3		no target in supplied binding, self or spelling tables
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ	10		no target in supplied binding, self or spelling tables
+?GetZeroSizeArray@?$CArray@VCVertexShaderConstant@@@@AAEPAVCVertexShaderConstant@@XZ	3		no target in supplied binding, self or spelling tables
+?ReleaseData@?$CCountedPointer@VCTexture@@@@QAEXXZ	53	0041bb30	RELOCATION_MATCH
+?CastToBase@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@AAEPAVCIVCountedPointeeBase@@PAVCFrameData@CGraphicInfoFrame@@@Z	7		no target in supplied binding, self or spelling tables
+?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	27		no target in supplied binding, self or spelling tables
+?begin@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEPAVCVertexShaderConstant@@XZ	3		no target in supplied binding, self or spelling tables
+?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ	3		no target in supplied binding, self or spelling tables
+??$GFLimit@MMM@@YIXAAMABM1@Z	40	0048dae0	RELOCATION_MATCH
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z	102		no target in supplied binding, self or spelling tables
+?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z	79	009a0cf0	RELOCATION_MATCH
+?SetPixelShaderConstant@CShaderRenderManager@@QAEXKABVC4DVector@@@Z	53		no target in supplied binding, self or spelling tables
+?GetTexture@CGraphicFrameData@@QBEPAVCTexture@@XZ	4		no target in supplied binding, self or spelling tables
+?GetTexture@CGraphicFrame@@QBEPAVCTexture@@XZ	6		no target in supplied binding, self or spelling tables
+?IsLoading@CFrameData@CGraphicInfoFrame@@QBE_NXZ	11		no target in supplied binding, self or spelling tables
+?TouchTexture@CManagedTexture@@QAEXXZ	59		no target in supplied binding, self or spelling tables
+?TouchFrame@CGraphicInfoFrame@@QBEXK@Z	197		no target in supplied binding, self or spelling tables
+?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	282	00b49810	RELOCATION_MATCH
+??1?$CCountedPointer@VCTexture@@@@QAE@XZ	53	0041bc90	RELOCATION_MATCH
+?Reset@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXPAVCFrameData@CGraphicInfoFrame@@@Z	45		no target in supplied binding, self or spelling tables
+?front@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEAAVCVertexShaderConstant@@XZ	3		no target in supplied binding, self or spelling tables
+??A?$vector@EV?$allocator@E@std@@@std@@QAEAAEI@Z	9		no target in supplied binding, self or spelling tables
+?SetZBufferWriteEnable@CRenderStateManager@@QAEX_N@Z	113		no target in supplied binding, self or spelling tables
+?SetSourceAlphaBlendMode@CRenderStateManager@@QAEXW4ALPHA_BLEND_MODE@@@Z	114		no target in supplied binding, self or spelling tables
+?SetDestAlphaBlendMode@CRenderStateManager@@QAEXW4ALPHA_BLEND_MODE@@@Z	114		no target in supplied binding, self or spelling tables
+?SetAlphaBlendEnable@CRenderStateManager@@QAEX_N@Z	113		no target in supplied binding, self or spelling tables
+?SetAlphaTestEnable@CRenderStateManager@@QAEX_N@Z	113		no target in supplied binding, self or spelling tables
+?SetAlphaTestFunc@CRenderStateManager@@QAEXW4ALPHA_TEST_FUNC@@@Z	114		no target in supplied binding, self or spelling tables
+?SetAlphaRef@CRenderStateManager@@QAEXK@Z	107		no target in supplied binding, self or spelling tables
+?SetTextureUVModeU@CRenderStateManager@@QAEXJW4TEXTURE_UV_MODE@@@Z	123		no target in supplied binding, self or spelling tables
+?SetTextureUVModeV@CRenderStateManager@@QAEXJW4TEXTURE_UV_MODE@@@Z	123		no target in supplied binding, self or spelling tables
+?ClipBoundingBox@CShadowClipVolume@@QBE_NABVC3DBoundingBox@@@Z	494	00b9c2e0	RELOCATION_MATCH
+??1CGraphicFrameData@@QAE@XZ	60	0041bdb0	RELOCATION_MATCH
+??_GCGraphicFrameData@@QAEPAXI@Z	85	0041bdf0	RELOCATION_MATCH
+?GetAsCArray@?$CArray@VCVertexShaderConstant@@@@QAEPAVCVertexShaderConstant@@XZ	17		no target in supplied binding, self or spelling tables
+??A?$CArray@E@@QAEAAEI@Z	9		no target in supplied binding, self or spelling tables
+?PrepareForRender@CShaderRenderManager@@QAEXK@Z	411	009e1280	RELOCATION_MATCH
+?GetForgroundTextureLODNeeded@CEngineLandscapeRenderer@@QAEJJ@Z	17		no target in supplied binding, self or spelling tables
+?Release@CGraphicFrameData@@QAEXXZ	78	0041c090	RELOCATION_MATCH
+?ReleaseData@CGraphicFrame@@AAEXXZ	94		no target in supplied binding, self or spelling tables
+??4CGraphicFrame@@QAEABV0@ABV0@@Z	106		no target in supplied binding, self or spelling tables
+?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z	567	0041c260	RELOCATION_MATCH
+??1CGraphicFrame@@QAE@XZ	94		no target in supplied binding, self or spelling tables
+?RenderForeground@CEngineLandscapePatch@@QAEXXZ	4880	00bf4570	RELOCATION_MATCH

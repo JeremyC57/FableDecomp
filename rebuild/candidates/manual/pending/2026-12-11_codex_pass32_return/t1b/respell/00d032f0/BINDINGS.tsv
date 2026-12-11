@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+candidate rebind	??0?$_STLP_alloc_proxy@K@@QAE@ABU?$allocator@K@@PAK@Z	??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z	004502eb	00d032f0
+candidate rebind	??1ThingIDVector@@QAE@XZ	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	0045151c	00d032f0
+candidate rebind	?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00d032f0
+candidate rebind	?erase@ThingIDVector@@QAEPAKPAK0@Z	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	0046496f	00d032f0

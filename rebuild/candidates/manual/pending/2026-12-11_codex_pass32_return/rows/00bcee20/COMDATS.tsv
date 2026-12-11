@@ -1,0 +1,18 @@
+symbol	size	retail_owner	verification
+_sqrtf	7		no address in the supplied binding, self or spelling tables
+?sqrt@@YAMM@Z	7		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@MMM@Z	25		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+??GC3DVector@@QBE?BV0@ABV0@@Z	35		no address in the supplied binding, self or spelling tables
+??HC3DVector@@QBE?BV0@ABV0@@Z	35		no address in the supplied binding, self or spelling tables
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	31		no address in the supplied binding, self or spelling tables
+?GetMagnitude@C3DVector@@QBEMXZ	33	00c25970	exact after full relocation
+??0CMatrix3x4@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z	86		no address in the supplied binding, self or spelling tables
+?SetCenterDiag@C3DBoundingBox@@QAEXABVC3DVector@@0@Z	120		no address in the supplied binding, self or spelling tables
+?GetCenter@C3DBoundingSphere@@QBE?BVC3DVector@@XZ	23		no address in the supplied binding, self or spelling tables
+??0C3DBoundingSphere@@QAE@ABV0@@Z	31		no address in the supplied binding, self or spelling tables
+?GetCurrentInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ	14		no address in the supplied binding, self or spelling tables
+?GetBoundingSphere@C3DMeshInfo@@QBE?AVC3DBoundingSphere@@XZ	30		no address in the supplied binding, self or spelling tables
+?GetBoundingRadiusAnimated@CEnginePrimitiveRenderer@@QBEMABVC3DMeshInfo@@M@Z	55		no address in the supplied binding, self or spelling tables
+?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z	351	00bcee20	exact after full relocation

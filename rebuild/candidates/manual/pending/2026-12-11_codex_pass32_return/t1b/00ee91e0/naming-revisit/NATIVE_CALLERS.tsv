@@ -1,0 +1,42 @@
+target	site	opcode	previous_landed	landed_owner
+004cf810	004cf826	call	004cf810	std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long>>::_M_erase
+004cf810	004cff82	call	004cff70	_global::RbTree_Clear_004cff70
+004cf810	004d0752	call	004d0740	CRetailTree_erase004cf810::~CRetailTree_erase004cf810
+004cf810	004d0e32	call	004d0e20	CRetailTree_erase004cf810::~CRetailTree_erase004cf810
+004cf810	004d1d66	call	004d1d50	CCRCSymbolMap::~CCRCSymbolMap
+004cf810	008a0ccb	call	008a0cb0	CGameScriptInterface::DebugGetAllTextEntriesForTargetedThing
+004cf810	008ac512	call	008ac500	_global::RbTree_Clear_008ac500
+004cf810	009c89b1	call	009c8990	NGameText::CDataBank::GetAllTextEntriesForNarrator
+004cf810	00a3856d	call	00a38550	CCRCSymbolMap::Clear
+004cf810	00a3903c	call	00a39010	CCRCSymbolMap::LoadFromFile
+004cf810	00ac846c	call	00ac82a0	<not covered by landed function>
+004cf810	00ac84b7	call	00ac82a0	<not covered by landed function>
+004cf810	00ac84fe	call	00ac82a0	<not covered by landed function>
+004cf810	00ac891a	call	00ac8840	QuadricOptimiserInternals::COptimisedPrimitive::GetRemainingVertices
+004cf810	00ac89e9	call	00ac8960	QuadricOptimiserInternals::CIndexList::GetIntersection
+004cf810	00ac9491	call	00ac92c0	QuadricOptimiserInternals::COptimisedPrimitive::ComputeContraction
+004cf810	00ac951b	call	00ac92c0	QuadricOptimiserInternals::COptimisedPrimitive::ComputeContraction
+004cf810	00ac9be8	call	00ac99f0	<not covered by landed function>
+004cf810	00ac9c48	call	00ac99f0	<not covered by landed function>
+004cf810	00ac9ca8	call	00ac99f0	<not covered by landed function>
+004cf810	00aca339	call	00aca2b0	QuadricOptimiserInternals::CIndexList::GetUnion
+004cf810	00aca409	call	00aca380	QuadricOptimiserInternals::CIndexList::GetSymmetricDifference
+004cf810	00acd46d	call	00acd0e0	QuadricOptimiserInternals::COptimisedPrimitive::DetectFoldOver
+004cf810	00acd4ba	call	00acd0e0	QuadricOptimiserInternals::COptimisedPrimitive::DetectFoldOver
+004cf810	00ad3742	call	00ad3720	std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::operator=
+004cf810	00ad3912	call	00ad3900	QuadricOptimiserInternals::CIndexList::Clear
+004cf810	00ad4a12	call	00ad4a00	QuadricOptimiserInternals::CIndexList::~CIndexList
+004cf810	00ad4a89	call	00ad4a70	QuadricOptimiserInternals::CUniqueVertex::~CUniqueVertex
+004cf810	00ad4ac1	call	00ad4a70	QuadricOptimiserInternals::CUniqueVertex::~CUniqueVertex
+004cf810	00ad71d0	call	00ad71b0	QuadricOptimiserInternals::COptimisedVertex::Kill
+004cf810	00ad749b	call	00ad7400	CWound::Kill
+004cf810	00ae67e2	call	00ae67d0	std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>::`scalar deleting destructor'
+004cf810	00ae7162	call	00ae7150	CRetailTree_erase004cf810::~CRetailTree_erase004cf810
+004cf810	00ae7707	call	00ae76e0	std::__destroy_aux<std::set<unsigned long,std::less<unsigned long>,std::allocator<unsigned long> >*>
+004cf810	00ae791c	call	00ae7880	std::vector::vector
+004cf810	00b2c3a8	call	00b2c010	CEngineSurfaceCompositionManager::PreloadCompletedBank
+004cff70	00ee939a	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main
+004cffb0	00ee93a3	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main
+004d0740	00ee9279	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main
+004d0e20	00ee93d2	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main
+00a394d0	00ee924b	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main

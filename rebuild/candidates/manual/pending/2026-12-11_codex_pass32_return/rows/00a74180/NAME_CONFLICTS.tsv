@@ -1,0 +1,2 @@
+target	witness	reason
+00a747b0	00a74180	The packet marks the invented CNavLineMapValue specialization PROVEN. That type appears in the prior landed TU, but the two original methods call CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >::LowerBound. Native stride 20 and the typed 91-byte strong object agree. The old code also used CCharString::operator< at the folded 009E6530; FableWin 030FC1D0 calls the actual FastCompare instead. Both replacements are in the strong-owner BINDINGS.tsv.

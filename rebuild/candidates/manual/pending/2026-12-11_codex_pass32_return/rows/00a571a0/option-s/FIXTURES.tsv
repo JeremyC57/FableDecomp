@@ -1,0 +1,13 @@
+linker	tested	configuration	infinite_line_provider	line_provider	result
+lld	00a57140	catalog	00a57140.obj		42320 projections
+lld	00a57140	source	00a57140-source.obj	00a57140-source.obj	42320 projections
+lld	00a571a0	catalog	00a571a0.obj	00a571a0.obj	1826 degenerate, 13690 wide radius, 7441 before, 4731 after, 5080 interior
+lld	00a571a0	source	00a571a0-source.obj	00a571a0-source.obj	1826 degenerate, 13690 wide radius, 7441 before, 4731 after, 5080 interior
+lld	00a571a0	secondary-first	00a571a0:00a571a0.obj	00a571a0:00a571a0.obj	1826 degenerate, 13690 wide radius, 7441 before, 4731 after, 5080 interior
+lld	00a571a0	owner-first	00a57140:00a57140.obj	00a57140:00a57140.obj	1826 degenerate, 13690 wide radius, 7441 before, 4731 after, 5080 interior
+ms	00a57140	catalog	00a57140.obj		42320 projections
+ms	00a57140	source	00a57140-source.obj	00a57140-source.obj	42320 projections
+ms	00a571a0	catalog	00a571a0.obj	00a571a0.obj	1826 degenerate, 13690 wide radius, 7441 before, 4731 after, 5080 interior
+ms	00a571a0	source	00a571a0-source.obj	00a571a0-source.obj	1826 degenerate, 13690 wide radius, 7441 before, 4731 after, 5080 interior
+ms	00a571a0	secondary-first	00a571a0:00a571a0.obj	00a571a0:00a571a0.obj	1826 degenerate, 13690 wide radius, 7441 before, 4731 after, 5080 interior
+ms	00a571a0	owner-first	00a57140:00a57140.obj	00a57140:00a57140.obj	1826 degenerate, 13690 wide radius, 7441 before, 4731 after, 5080 interior

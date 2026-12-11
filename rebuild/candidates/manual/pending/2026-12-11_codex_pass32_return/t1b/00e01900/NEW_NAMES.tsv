@@ -1,0 +1,15 @@
+address	symbol	sources
+0122d70e	??_C@_00CNPNBAHC@?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+01244db4	??_C@_01IDAFKMJL@_?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012676d4	??_C@_06BPLBNIJD@SCARED?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012dd464	??_C@_09DFJMNPNH@_RESPONSE?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012df38c	??_C@_0BB@GHECLBCH@RockTrollTrigger?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012df414	??_C@_0P@IOMDIFB@DarkwoodTrader?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012df46c	??_C@_0BH@BMEDNLDO@_INTRO_RESPONSE_REWARD?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012df484	??_C@_0BJ@PCGNIOBF@_INTRO_RESPONSE_BAD_NEWS?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012df4a0	??_C@_0BF@JENDCHNE@_INTRO_RESPONSE_OATH?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012df4b8	??_C@_0BD@FCELGAGC@_INTRO_RESPONSE_NO?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012df4cc	??_C@_0BL@OBLIDDNK@EARTH_TROLL_OFFSCREEN_ROAR?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+012df4e8	??_C@_0BB@CEAJIFIM@ROCK_TROLL_CLOSE?$AA@	VC7.1 COFF literal with exactly the same NUL-terminated bytes at the retail DIR32 target.
+0143e8ec	?NullString@CScriptThing@@1VCCharString@@A	Ego_r and FableWin PUBLIC32, Ego_d 0xBCD2 protected LF_STMEMBER. The existing shared-header migration covers the previously public spelling.

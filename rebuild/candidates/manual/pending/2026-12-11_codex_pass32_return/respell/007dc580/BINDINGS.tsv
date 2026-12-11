@@ -1,0 +1,4 @@
+owner	site	target	previous	canonical
+007dc580	SELF	007dc580	??$__uninitialized_fill_n@PAV?$vector@PAVCCard@@@std@@IV12@@std@@YIPAV?$vector@PAVCCard@@@0@PAV10@IABV10@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@IV12@@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z
+007dc580	+0036	00bfea0e	_malloc	_malloc
+007dc580	+005b	00bfeae6	_memmove	_memmove

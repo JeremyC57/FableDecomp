@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1baa0	?GetWordC@CChickenSign@@QBEGXZ	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ	self

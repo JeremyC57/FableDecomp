@@ -1,0 +1,6 @@
+field	symbol	target
+009c7d98	?Sizeof@CCharString@@QBEKXZ	0099e500
+009c7da5	?Sizeof@CCharString@@QBEKXZ	0099e500
+009c7db1	?Sizeof@CCharString@@QBEKXZ	0099e500
+009c7dbd	?Sizeof@CWideString@@QBEKXZ	0099b2a0
+009c7dd9	?Sizeof@CBankFileAsyncData@@QBEKXZ	009d5620

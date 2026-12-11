@@ -1,0 +1,7 @@
+kind	field	before_symbol	after_symbol
+self	0099b9a0	??YCWideString@@QAEABV0@G@Z	??YCWideString@@QAEABV0@G@Z
+operand	0099b9b2	?MakeOwnCopyOfData@CWideString@@IAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ
+operand	0099ba00	?reserve@CWideBasicString@@QAEXI@Z	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z
+operand	0099ba12	?UninitFillN@CWideBasicString@@SIPAGPAGIABG@Z	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z
+operand	0099ba37	?_M_throw_length_error@CWideBasicString@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ
+operand	0099ba5a	?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z

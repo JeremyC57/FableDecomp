@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c23be0	?GetNextRegionOnRouteTo@@YIJPAVCWorldMap@@@Z	?Take@?$PKCFrallocStatic@VCSoundEvent@@@@UAEPAVCSoundEvent@@XZ	self
+00c23c00	?CWorldMap_helper@@YIJPAVCWorldMap@@@Z	?GetReadIndex@?$PKCFrallocStatic@VCSoundEvent@@@@QBEJXZ	relocation

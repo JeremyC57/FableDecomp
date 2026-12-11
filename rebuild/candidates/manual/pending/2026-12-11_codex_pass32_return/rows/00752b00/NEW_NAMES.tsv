@@ -1,0 +1,9 @@
+target	symbol	evidence
+00752b00	?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z	FableWin 025B0440, Ego_r and Ego_d layouts. Private thiscall method with two boolean arguments.
+00751fc0	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z	FableWin 025B4D10 and Ego_r 00763AB0, private non-const bool method with float angle.
+0122dedc	__real@00000000	Previously settled by 006AF7D0 and its 0089D340 port. GFGetSign uses 0.0f.
+0122f59c	__real@3f000000	0.5f, original halving of the signed turn range.
+01238e00	__real@3b360b61	Previously settled by the camera rows and three binder ports. This TU divides the degree ranges by 360.0f.
+0126663c	__real@3f0ccccd	FableWin 025B0440+025B,+0261 multiplies the half range by 1.1f. Shop 0269E970 first initializes the original local const float NEUTRAL_ZONE (module 283); its optimized 00799350 uses this same pool at +004D.
+0125d1e0	__real@3ee66666	FableWin 025B0440+0279,+027F multiplies the half range by 0.9f. Both const multipliers are folded to 0.45f.
+012305a0	__real@3e4ccccd	FableWin 0269E970 initializes original local const float LIKE_ZONE from the 0.2f literal; port operand in 00799350.

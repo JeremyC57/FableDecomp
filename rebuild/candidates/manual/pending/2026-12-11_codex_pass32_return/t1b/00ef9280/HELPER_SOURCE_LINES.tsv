@@ -1,0 +1,11 @@
+symbol	section:offset	object	file	line_start	line_end
+?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ	2:37129168	Debug\register_scripts.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\fablescripting\joss_script_test.hpp	18	141
+?Main@CSCRIPT_NAME_HERO@Cjoss_test_scriptsScript@NScript@@EAEXXZ	2:37138144	Debug\register_scripts.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\fablescripting\joss_script_test.hpp	148	179
+??1CScriptThing@@UAE@XZ	2:1268816	debug\global_console.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\fablescripting\script_thing.hpp	32	32
+?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	2:1278976	debug\global_console.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\fablescripting\script_thing.hpp	68	68
+?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	2:1280384	debug\global_console.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\fablescripting\script_thing.hpp	71	71
+?IsAlive@CScriptThing@@UBE_NXZ	2:1304048	debug\global_console.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\fablescripting\script_thing.hpp	124	124
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	2:1448592	debug\global_console.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\bbblibrary\lib_counted_pointer.hpp	71	71
+?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ	2:1510384	debug\global_console.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\bbblibrary\lib_counted_pointer.hpp	143	160
+??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	2:17009520	debug\game_script_thing_manager.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\bbblibrary\lib_counted_pointer.hpp	77	77
+?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z	2:17013568	debug\game_script_thing_manager.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\bbblibrary\lib_counted_pointer.hpp	167	185

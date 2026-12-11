@@ -1,0 +1,7 @@
+original_build	function_or_site	original_va	observation
+FableWin	CScriptThing::GetDataString	018c5090	Calls PImp.IsNull at +2B and PImp.operator-> at +161. The null branch calls CDebugManager::DoErrorMessage for script_thing.hpp line 49 before returning NullString.
+FableWin	CScriptThing::MsgWhoKilledMe	018c6e60	Calls PImp.IsNull at +2B. The null branch calls CDebugManager::DoErrorMessage for script_thing.hpp line 65 before copying *this.
+FableWin	shared literal	0402a778	This script thing is not valid! (line info at 0402A7A0, empty condition at 0401A250)
+FableWin	CQ_TraderConflictEvilScript::Main	038acfb0	The guarded for prolog precedes nine native loops at offsets 0759, 0BA5, 12A2, 1303, 1425, 174E, 1A14, 1E36 and 2160.
+FableWin	first inner distance	038aea70	Vector operator[] on the original j and i indices supplies EDX and ECX respectively. Virtual slot 1 supplies GetName followed by CCharString::operator==(const char*).
+FableWin	second inner distance	038aeeb0	Same argument identities and virtual string equality as the first inner distance.

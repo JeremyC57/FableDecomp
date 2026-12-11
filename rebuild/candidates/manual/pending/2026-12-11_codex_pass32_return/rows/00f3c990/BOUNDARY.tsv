@@ -1,0 +1,5 @@
+address	meaning
+00f3c990	entry
+00f3cf44	ret 1Ch
+00f3cf47	nine CC padding bytes
+00f3cf50	CalcSectionPolyMask entry

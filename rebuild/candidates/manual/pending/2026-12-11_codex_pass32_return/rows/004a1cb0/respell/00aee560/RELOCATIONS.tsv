@@ -1,0 +1,4 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00aee560	00aee5fa	__real@3f800000	__real@3f800000	6	0	0122ded8	0122ded8
+00aee560	00aee865	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	20	0	00af08d0	00af08d0
+00aee560	00aee893	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z	20	0	00af40b0	00af40b0

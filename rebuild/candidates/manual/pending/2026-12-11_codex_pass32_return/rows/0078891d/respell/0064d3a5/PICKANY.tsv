@@ -1,0 +1,5 @@
+address	symbol	bytes	result	role
+0041c780	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	EQ	copy
+0041c7a0	?_M_incr@_List_iterator_base@std@@QAEXXZ	7	EQ	copy
+0041c7c0	??9_List_iterator_base@std@@QBE_NABU01@@Z	22	EQ	copy
+0064d3a5	?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	53	EQ	primary

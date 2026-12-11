@@ -1,0 +1,24 @@
+symbol	bytes	raw_candidates	operand_compatible	selected	first_candidates
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18	2	2		00405c30,0055df30
+?Release@CIVCountedPointeeBase@@QBEJXZ	17	1	1	00403610	00403610
+?SetReplaceable@CTCEmoteIcon@@QAEX_N@Z	10	4	4		0049ce70,006e27a0,00732ee0,00ca7e80
+?StatGetInterfaceType@CTCEmoteIcon@@SI?AW4ETCInterfaceType@@XZ	6	4	4		004c7280,0071b0d0,0073a460,00741460
+?Get@CMainGameComponent@@SIPAV1@XZ	6	94	1	00405ee0	00405ee0
+??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ	3	2224	2224		00403550,00403560,00403590,004035b0,004035c0,004037d0,004037f0,00403800
+?Get@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ	3	2224	2224		00403550,00403560,00403590,004035b0,004035c0,004037d0,004037f0,00403800
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	752	752		00403740,00405fa0,00406170,0040d440,0040d4e0,0040d4f0,0040d570,0040d770
+?Release@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAEXXZ	27	422	422		00403e20,004044d0,0040d850,0040d8b0,0040d8d0,0040e090,0040f230,0040f270
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	1	1	004061c0	004061c0
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	1	1	004061d0	004061d0
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	2224	2224		00403550,00403560,00403590,004035b0,004035c0,004037d0,004037f0,00403800
+?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ	4	662	662		0040ef20,00487460,0048da05,0049e350,004ae8b0,004ae8c0,004af070,0056e526
+??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ	27	422	422		00403e20,004044d0,0040d850,0040d8b0,0040d8d0,0040e090,0040f230,0040f270
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	1	1	0040f070	0040f070
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	1	1	0040f080	0040f080
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	4	4	0040f020	0040f020,004365b0,005dfa50,006804c0
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	1	1	00410410	00410410
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	1	1	00410de0	00410de0
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	1	1	004118c0	004118c0
+??$GetTC@VCTCEmoteIcon@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCEmoteIcon@@@Z	112	18	11		004411a0,004ba9c0,00517090,0052a5b0,005ed620,0062e680,00669fa0,006a0b40
+??$GetTC@VCTCEmoteIcon@@@CThing@@QAE_NPAPAVCTCEmoteIcon@@@Z	67	2	1	004ccfd0	004ccfd0
+?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z	529	1	1	006e3890	006e3890

@@ -1,0 +1,112 @@
+table	retail	emitted_slots	retail_code_pointer_slots	stop_value	slot	target	emitted_symbol	resolved_symbol	native_identity
+??_7CScriptGameResourceObjectBase@@6B@	0126008c	2	2	00000000	0	006e70a0	??_ECScriptGameResourceObjectBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	canonical
+??_7CScriptGameResourceObjectBase@@6B@	0126008c	2	2	00000000	1	0099a400	?Validate@CBaseObject@@UBEXXZ	?Validate@CBaseObject@@UBEXXZ	canonical
+??_7CIsThingAlive@NScript@@6B@	012c32f0	2	10	65485f51	0	00cdf120	?v00@CPredicateBase@NScript@@UAEXXZ	?v00@CPredicateBase@NScript@@UAEXXZ	unverified inherited slot
+??_7CIsThingAlive@NScript@@6B@	012c32f0	2	10	65485f51	1	00cdf130	??_ECIsThingAlive@NScript@@UAEPAXI@Z	??_GCIsThingAlive@NScript@@UAEPAXI@Z	unverified inherited slot
+??_7CPredicateBase@NScript@@6B@	012c2ff4	1	3	00cde330	0	00bfea08	?v00@CPredicateBase@NScript@@UAEXXZ	?v00@CPredicateBase@NScript@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	0	004ab170	??_ECScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	canonical
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	1	004aa8b0	?s001@CScriptThing@@UBEXXZ	?s001@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	2	004aa8d0	?s002@CScriptThing@@UBEXXZ	?s002@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	3	004aa900	?GetDataString@CScriptThing@@UBEABVCCharString@@XZ	?GetDataString@CScriptThing@@UBEABVCCharString@@XZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	4	004aa930	?s004@CScriptThing@@UBEXXZ	?s004@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	5	004aa940	?s005@CScriptThing@@UBEXXZ	?s005@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	6	004aa980	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	canonical
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	7	004aa9a0	?s007@CScriptThing@@UBEXXZ	?s007@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	8	004aa9e0	?s008@CScriptThing@@UBEXXZ	?s008@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	9	004aaa10	?s009@CScriptThing@@UBEXXZ	?s009@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	10	004aaa40	?s010@CScriptThing@@UBEXXZ	?s010@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	11	004aaa60	?s011@CScriptThing@@UBEXXZ	?s011@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	12	004aaa70	?s012@CScriptThing@@UBEXXZ	?s012@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	13	004aaa90	?s013@CScriptThing@@UBEXXZ	?s013@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	14	004aaaa0	?s014@CScriptThing@@UBEXXZ	?s014@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	15	004aaab0	?s015@CScriptThing@@UBEXXZ	?s015@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	16	004aaac0	?s016@CScriptThing@@UBEXXZ	?s016@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	17	004aaad0	?s017@CScriptThing@@UBEXXZ	?s017@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	18	004aaaf0	?s018@CScriptThing@@UBEXXZ	?s018@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	19	004abe60	?s019@CScriptThing@@UBEXXZ	?s019@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	20	004aab10	?s020@CScriptThing@@UBEXXZ	?s020@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	21	004aab30	?s021@CScriptThing@@UBEXXZ	?s021@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	22	004aab50	?s022@CScriptThing@@UBEXXZ	?s022@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	23	004aab70	?s023@CScriptThing@@UBEXXZ	?s023@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	24	004aab90	?s024@CScriptThing@@UBEXXZ	?s024@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	25	004aabb0	?s025@CScriptThing@@UBEXXZ	?s025@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	26	004abec0	?s026@CScriptThing@@UBEXXZ	?s026@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	27	004aabd0	?s027@CScriptThing@@UBEXXZ	?s027@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	28	004abf00	?s028@CScriptThing@@UBEXXZ	?s028@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	29	004aabf0	?s029@CScriptThing@@UBEXXZ	?s029@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	30	004abf40	?s030@CScriptThing@@UBEXXZ	?s030@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	31	004aac10	?s031@CScriptThing@@UBEXXZ	?s031@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	32	004aac20	?s032@CScriptThing@@UBEXXZ	?s032@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	33	004abf80	?s033@CScriptThing@@UBEXXZ	?s033@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	34	004aac40	?s034@CScriptThing@@UBEXXZ	?s034@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	35	004aac60	?s035@CScriptThing@@UBEXXZ	?s035@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	36	004aac80	?s036@CScriptThing@@UBEXXZ	?s036@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	37	004aaca0	?s037@CScriptThing@@UBEXXZ	?s037@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	38	004aacc0	?s038@CScriptThing@@UBEXXZ	?s038@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	39	004aace0	?s039@CScriptThing@@UBEXXZ	?s039@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	40	004aad00	?s040@CScriptThing@@UBEXXZ	?s040@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	41	004aad20	?s041@CScriptThing@@UBEXXZ	?s041@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	42	004aad40	?s042@CScriptThing@@UBEXXZ	?s042@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	43	004aad60	?s043@CScriptThing@@UBEXXZ	?s043@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	44	004aad80	?s044@CScriptThing@@UBEXXZ	?s044@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	45	004aada0	?s045@CScriptThing@@UBEXXZ	?s045@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	46	004aadc0	?s046@CScriptThing@@UBEXXZ	?s046@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	47	004aade0	?s047@CScriptThing@@UBEXXZ	?s047@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	48	004aae00	?s048@CScriptThing@@UBEXXZ	?s048@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	49	004aae20	?s049@CScriptThing@@UBEXXZ	?s049@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	50	004aae40	?s050@CScriptThing@@UBEXXZ	?s050@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	51	004aae60	?s051@CScriptThing@@UBEXXZ	?s051@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	52	004aae80	?s052@CScriptThing@@UBEXXZ	?s052@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	53	004aaea0	?s053@CScriptThing@@UBEXXZ	?s053@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	54	004aaec0	?s054@CScriptThing@@UBEXXZ	?s054@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	55	004aaee0	?s055@CScriptThing@@UBEXXZ	?s055@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	56	004aaf00	?s056@CScriptThing@@UBEXXZ	?s056@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	57	004aaf20	?s057@CScriptThing@@UBEXXZ	?s057@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	58	004aaf40	?s058@CScriptThing@@UBEXXZ	?s058@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	59	004aaf60	?s059@CScriptThing@@UBEXXZ	?s059@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	60	004aaf80	?s060@CScriptThing@@UBEXXZ	?s060@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	61	004aafa0	?s061@CScriptThing@@UBEXXZ	?s061@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	62	004aafc0	?s062@CScriptThing@@UBEXXZ	?s062@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	63	004aafe0	?s063@CScriptThing@@UBEXXZ	?s063@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	64	004ab000	?s064@CScriptThing@@UBEXXZ	?s064@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	65	004ab020	?s065@CScriptThing@@UBEXXZ	?s065@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	66	004ab040	?s066@CScriptThing@@UBEXXZ	?s066@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	67	004ab060	?s067@CScriptThing@@UBEXXZ	?s067@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	68	004ab080	?s068@CScriptThing@@UBEXXZ	?s068@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	69	004ab0a0	?s069@CScriptThing@@UBEXXZ	?s069@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	70	004ab0c0	?s070@CScriptThing@@UBEXXZ	?s070@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	71	004ab0e0	?s071@CScriptThing@@UBEXXZ	?s071@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	72	004ab0f0	?s072@CScriptThing@@UBEXXZ	?s072@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	73	004ab100	?s073@CScriptThing@@UBEXXZ	?s073@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	74	004ab110	?s074@CScriptThing@@UBEXXZ	?s074@CScriptThing@@UBEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	76	79	74746553	75	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	0	007e7520	??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	1	007e72c0	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	2	007e72d0	?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	3	007e72e0	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	4	007e72f0	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	5	007e7300	?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z	?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	6	007e7310	?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z	?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	7	007e7320	?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z	?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	8	007e7330	?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	9	007e7340	?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z	?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	10	007e7360	?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	11	007e7370	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	12	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	13	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	14	007e7380	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	15	007e73a0	?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z	?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	16	007e73b0	?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	17	007e73c0	?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z	?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	18	007e73d0	?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z	?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	19	007e73e0	?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z	?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	20	007e73f0	?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z	?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	21	007e7400	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	22	007e7410	?ClearAllActionsIncludingLoopingAnimations@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	?ClearAllActionsIncludingLoopingAnimations@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	23	007e7420	?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z	?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	24	007e7430	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	25	007e7440	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	26	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	27	007e7460	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	28	007e7470	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z	canonical
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	30	30	00000000	29	007e7480	?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	canonical

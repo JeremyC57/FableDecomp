@@ -1,0 +1,5 @@
+target	old	new
+00a42da0	?Close@CLipSyncDataBank@@QAEXXZ	?Close@CLipSyncDataBank@@UAEXXZ
+00a438e0	?__copy@@YIPAUSEntry_00a42da0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a43a00	?Destroy_00a43a00@@YIXPAUSEntry_00a42da0@@0ABUSAllocatorTag_00a42da0@@@Z	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+009ce360	?Close_009ce360@CBankFile@@QAEXXZ	?Close@CBankFile@@UAEXXZ

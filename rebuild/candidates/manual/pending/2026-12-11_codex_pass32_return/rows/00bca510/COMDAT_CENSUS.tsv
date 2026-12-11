@@ -1,0 +1,13 @@
+symbol	bytes	masked_candidates	target_correct_candidates	aligned_candidates	selected	first_aligned
+?GetGenericObject@CEngineTreeFilerBase@@IAEPAXK@Z	17	2	2	2	00bc9b10	00bc9b10,00bc9dc0
+?SetGenericObject@CEngineTreeFilerBase@@IAEXKPAX@Z	18	2	2	2	00bc9af0	00bc9af0,00bc9da0
+?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	66	1	1	1	00bc9b30	00bc9b30
+?GetKey@CEngineVertexBufferPool@@QAEXPAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	45	1	1	1	00bc9c00	00bc9c00
+?AddNewResource@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@IAEXPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAK@Z	40	1	1	1	00bc9d30	00bc9d30
+?GetEntry@?$CEngineTreeFiler@VCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@@QAEPAVCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@K@Z	17	2	2	2	00bc9dc0	00bc9b10,00bc9dc0
+?SetEntry@?$CEngineTreeFiler@VCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@@QAEXKPAVCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@Z	18	2	2	2	00bc9da0	00bc9af0,00bc9da0
+??0CListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAE@XZ	16	336	336	0	00bc9de0	
+?FindID@CEngineTreeFilerBase@@QAEKPAK@Z	115	1	1	1	00bc9b80	00bc9b80
+?AddKey@CEngineTreeFilerBase@@QAEKPAK@Z	125	1	1	1	00bc9fb0	00bc9fb0
+?GetResource@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@IAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAK@Z	247	1	1	1	00bca210	00bca210
+?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z	398	1	1	1	00bca510	00bca510

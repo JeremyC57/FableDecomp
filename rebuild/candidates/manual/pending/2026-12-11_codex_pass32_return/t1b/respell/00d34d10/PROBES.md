@@ -1,0 +1,5 @@
+# 00D34D10 – uninitialized_fill_n
+
+Retained owner port for the unresolved spelling in 00D34B30. STLport 4.6.2 vector::_M_fill_insert calls the public uninitialized_fill_n helper with a CScriptThing output pointer, the vector size_type (unsigned int), and a const CScriptThing reference. Native 00D34C66 is this call. The result iterates in 12-byte elements and constructs each at 004ABE90. Both original PDBs name that copy constructor. This establishes the emitted STLport template specialization and its signature.
+
+BEFORE_AFTER.tsv compares both exact 42-byte leaves. RELOCATIONS.tsv records the sole operand at +0x18 in both objects. The real CScriptThing copy constructor replaces the placeholder class name. BINDINGS.tsv records both binding changes. Both objects emit the same five-byte placement-new body and no vtables. The native behavior fixture checks a zero count, undersized surround buffers protected by canaries, construction count and element values. This is a proposed local port with a still-unmatched parent row.

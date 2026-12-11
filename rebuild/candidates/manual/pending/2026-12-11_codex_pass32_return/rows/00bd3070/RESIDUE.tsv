@@ -1,0 +1,33 @@
+retail_va	retail_instruction	compiled_instruction	different_bytes
+00bd3433	test eax, esi	test esi, eax	1
+00bd3437	or esi, eax	or eax, esi	1
+00bd3439	mov dword ptr [edx + 8], esi	mov dword ptr [edx + 8], eax	1
+00bd3734	test esi, eax	test eax, esi	1
+00bd3738	or eax, esi	or esi, eax	1
+00bd373a	mov dword ptr [edx + 8], eax	mov dword ptr [edx + 8], esi	1
+00bd37ab	test esi, eax	test eax, esi	1
+00bd37af	or eax, esi	or esi, eax	1
+00bd37b1	mov dword ptr [edx + 8], eax	mov dword ptr [edx + 8], esi	1
+00bd381b	test esi, eax	test eax, esi	1
+00bd381f	or eax, esi	or esi, eax	1
+00bd3821	mov dword ptr [edx + 8], eax	mov dword ptr [edx + 8], esi	1
+00bd3888	test esi, eax	test eax, esi	1
+00bd388c	or eax, esi	or esi, eax	1
+00bd388e	mov dword ptr [edx + 8], eax	mov dword ptr [edx + 8], esi	1
+00bd38f5	test esi, eax	test eax, esi	1
+00bd38f9	or eax, esi	or esi, eax	1
+00bd38fb	mov dword ptr [edx + 8], eax	mov dword ptr [edx + 8], esi	1
+00bd43b2	test eax, edi	test edi, eax	1
+00bd43b6	or edi, eax	or eax, edi	1
+00bd43b8	mov dword ptr [edx + 8], edi	mov dword ptr [edx + 8], eax	1
+00bd441f	test eax, edi	test edi, eax	1
+00bd4423	or edi, eax	or eax, edi	1
+00bd4425	mov dword ptr [edx + 8], edi	mov dword ptr [edx + 8], eax	1
+00bd448c	test eax, edi	test edi, eax	1
+00bd4490	or edi, eax	or eax, edi	1
+00bd4492	mov dword ptr [edx + 8], edi	mov dword ptr [edx + 8], eax	1
+00bd4c30	test edi, eax	test eax, edi	1
+00bd4c34	or eax, edi	or edi, eax	1
+00bd4c36	mov dword ptr [edx + 8], eax	mov dword ptr [edx + 8], edi	1
+00bd5712	cmp dword ptr [ecx + esi], eax	cmp dword ptr [esi + ecx], eax	1
+00bd5718	mov dword ptr [ecx + esi], eax	mov dword ptr [esi + ecx], eax	1

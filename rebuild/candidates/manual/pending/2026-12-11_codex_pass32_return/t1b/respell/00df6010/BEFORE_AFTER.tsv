@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	extent	stock_vs_retail	port_vs_retail	old_operands	new_operands	changed_functions_vtables_excluding_data_name
+00df6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	6493/6493	EQ	EQ	2	2	none

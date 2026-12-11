@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00ba6ef0	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAUCRetailVector_dword@@@Z	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	self
+00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	operand

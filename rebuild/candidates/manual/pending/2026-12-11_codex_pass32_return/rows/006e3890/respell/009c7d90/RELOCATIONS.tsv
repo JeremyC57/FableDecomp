@@ -1,0 +1,8 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+009c9c90	009c9c91	?Sizeof@CBankFileAsyncData@@QBEKXZ	?Sizeof@CBankFileAsyncData@@QBEKXZ	20	0	009d5620	009d5620
+009ca110	009ca117	?Sizeof@CBankFileAsyncData@@QBEKXZ	?Sizeof@CBankFileAsyncData@@QBEKXZ	20	0	009d5620	009d5620
+009c7d90	009c7d98	?Sizeof@CCharString@@QBEKXZ	?Sizeof@CCharString@@QBEKXZ	20	0	0099e500	0099e500
+009c7d90	009c7da5	?Sizeof@CCharString@@QBEKXZ	?Sizeof@CCharString@@QBEKXZ	20	0	0099e500	0099e500
+009c7d90	009c7db1	?Sizeof@CCharString@@QBEKXZ	?Sizeof@CCharString@@QBEKXZ	20	0	0099e500	0099e500
+009c7d90	009c7dbd	?Sizeof@CWideString@@QBEKXZ	?Sizeof@CWideString@@QBEKXZ	20	0	0099b2a0	0099b2a0
+009c7d90	009c7dd9	?Sizeof@CBankFileAsyncData@@QBEKXZ	?Sizeof@CBankFileAsyncData@@QBEKXZ	20	0	009d5620	009d5620

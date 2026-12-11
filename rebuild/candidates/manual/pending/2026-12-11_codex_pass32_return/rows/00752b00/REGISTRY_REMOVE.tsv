@@ -1,0 +1,4 @@
+target	previous	canonical
+00751fc0	?IsWithinYZHeadRange@CTCLook@@QAEJM@Z	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z
+0126663c	?g_shopNeutralThreshold@@3MB	__real@3f0ccccd
+012305a0	?g_shopLikesThreshold@@3MB	__real@3e4ccccd

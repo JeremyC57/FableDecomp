@@ -1,0 +1,3 @@
+target	symbol	evidence
+0122ded4	__real@40400000	IEEE-754 float literal 3 in the Newton refinement of GFFastOneOverSqrt, exact native bits 40400000.
+0122f59c	__real@3f000000	IEEE-754 float literal 0.5 in the Newton refinement of GFFastOneOverSqrt, exact native bits 3f000000.

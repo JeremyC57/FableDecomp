@@ -1,0 +1,6 @@
+kind	field	before_symbol	after_symbol
+self	00c36b90	?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z	?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z
+operand	00c36b97	__real@3f800000	__real@3f800000
+operand	00c36bd5	__imp__floor	__imp__floor
+operand	00c36bea	__imp__floor	__imp__floor
+operand	00c36c0f	__imp__floor	__imp__floor

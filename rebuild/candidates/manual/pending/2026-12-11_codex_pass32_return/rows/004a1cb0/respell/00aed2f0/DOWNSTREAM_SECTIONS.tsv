@@ -1,0 +1,3 @@
+symbol	target	bytes	fields	masked_differences
+?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z	00aecd70	142	3	0
+?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z	00aed2f0	778	9	0

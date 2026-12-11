@@ -1,0 +1,3 @@
+NEQ 00405c10 8 ??2@YAPAXIPAX@Z not referenced by the leaf
+NEQ 00cd2613 41 ??$__uninitialized_fill_n@PAVCScriptGameResourceObjectScriptedThingBase@@IV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@IABV1@ABU__false_type@0@@Z LEAF-REFERENCED
+NEQ 00cd25e8 46 ??$__uninitialized_copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z LEAF-REFERENCED

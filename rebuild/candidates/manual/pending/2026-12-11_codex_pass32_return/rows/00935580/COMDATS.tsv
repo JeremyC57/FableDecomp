@@ -1,0 +1,5 @@
+symbol	extent	address	result
+??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z	21	0043dbf0	Fully rebound
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	004365b0	Fully rebound
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	Fully rebound
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	Fully rebound

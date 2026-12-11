@@ -1,0 +1,13 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+004cd9d0	004cd9ef	_malloc	_malloc	20	0	00bfea0e	00bfea0e
+00a96100	00a9612a	_malloc	_malloc	20	0	00bfea0e	00bfea0e
+00a90260	00a9026d	?GetSize@CIndexBuffer@@QBEJXZ	?GetSize@CIndexBuffer@@QBEJXZ	20	0	00ac1f10	00ac1f10
+00a90260	00a9027e	??0?$vector@KV?$allocator@K@std@@@std@@QAE@I@Z	??0?$vector@KV?$allocator@K@std@@@std@@QAE@I@Z	20	0	00a96100	00a96100
+00a90260	00a902f1	??2@YAPAXI@Z	??2@YAPAXI@Z	20	0	00bfea1a	00bfea1a
+00a90260	00a902ff	??0CIndexBuffer@@QAE@XZ	??0CIndexBuffer@@QAE@XZ	20	0	00ac1ec0	00ac1ec0
+00a90260	00a90338	?Initialise@CIndexBuffer@@QAEXKKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z	?Initialise@CIndexBuffer@@QAEXKKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z	20	0	00ac1f70	00ac1f70
+00a90260	00a90348	?Lock@CIndexBuffer@@QAEPAEKKK@Z	?Lock@CIndexBuffer@@QAEPAEKKK@Z	20	0	00ac1fb0	00ac1fb0
+00a90260	00a90356	?Lock@CIndexBuffer@@QAEPAEKKK@Z	?Lock@CIndexBuffer@@QAEPAEKKK@Z	20	0	00ac1fb0	00ac1fb0
+00a90260	00a903dd	?Unlock@CIndexBuffer@@QAEXXZ	?Unlock@CIndexBuffer@@QAEXXZ	20	0	00ac1f00	00ac1f00
+00a90260	00a903e5	?Unlock@CIndexBuffer@@QAEXXZ	?Unlock@CIndexBuffer@@QAEXXZ	20	0	00ac1f00	00ac1f00
+00a90260	00a90443	_free	_free	20	0	00bfea14	00bfea14

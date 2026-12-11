@@ -1,0 +1,6 @@
+address	symbol	sources
+0122d820	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	The native pool contains UTF-16LE space and NUL. Four operands bind it.
+01231728	??_C@_13LBAGMAIH@?$AA?6?$AA?$AA@	The native pool contains UTF-16LE newline and NUL. Two operands bind it.
+0043c3f0	??0CWParsedItem@@QAE@XZ	Unique 15-byte section when the CWideString default constructor at 0099AED0 is rebound. The debug player_gui TU emits both CWParsedItem special members consecutively; its constructor is called at 01A82E26.
+0043c400	??1CWParsedItem@@QAE@XZ	Unique 8-byte section after binding CWideString::~CWideString. Immediately follows the default constructor. The editor calls 01A83250.
+004371d0	?GetWidth@C2DBoxF@@QBEMXZ	Unique complete six-byte section in the retail image. The editor calls the corresponding 01A66530 method twice outside the assertion.

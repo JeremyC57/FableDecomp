@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+007aa9e0	?GetValidTeleportPos@CTCAssassinRush@@QAE?AVC3DVector@@PBVCThing@@@Z	?GetValidTeleportPos@CTCAssassinRush@@AAE?AVC3DVector@@PBVCTCPhysicsBase@@@Z	self
+007aa880	?FindValidTeleportPos@CTCAssassinRush@@QAE_NABVC3DVector@@0PAUCWorldMapRef@@PBVCThing@@M@Z	?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z	operand

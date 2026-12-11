@@ -1,0 +1,6 @@
+target	instruction	containing_function	disposition
+00a12d20	004bd506	NGraphicAppearance::CTCGraphicAppearance::DrawNavigationMesh	Native call; no row under the earlier spelling in supplied landed binder table.
+00a12d20	006a4f94	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	Rebuilt and verified in respell/006a4f60.
+006a4f60	00509bc4	CWorldMap::GetMapNavigationAreaUpdateInfo	Assigned 00509a20; shared declaration already canonical.
+006a4f60	00509d95	CWorldMap::GetMapNavigationAreaUpdateInfo	Assigned 00509a20; shared declaration already canonical.
+00a73d70	00a12d2e	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	This row.

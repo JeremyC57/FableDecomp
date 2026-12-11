@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+009825f0	?Evaluate@CAIFilter_NoOtherYellForHelp@@UAE_NXZ	??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ	self
+004ab8b0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@PAVCMessageEventFilter_IsOfType@@@Z	??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z	operand

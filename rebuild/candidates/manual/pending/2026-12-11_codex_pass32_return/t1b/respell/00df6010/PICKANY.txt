@@ -1,0 +1,11 @@
+NEQ 004aa900 45 ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ not referenced by the leaf
+NEQ 004115a0 20 ??8?$CBasicString@D@@QBE_NPBD@Z not referenced by the leaf
+EQ  00704430 25 ??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z 
+EQ  00cd1fb1 15 ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z 
+EQ  00cdd4f0 53 ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ 
+EQ  004aa840 66 ??1CScriptThing@@UAE@XZ 
+EQ  004abe90 33 ??0CScriptThing@@QAE@ABV0@@Z 
+EQ  008aae20 22 ??8CScriptThing@@QBE_NABV0@@Z 
+NEQ 00cdd4c0 76 ??1CSpawnedFuncBase@@UAE@XZ not referenced by the leaf
+EQ  008ac5a0 15 ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z 
+EQ  008ac970 50 ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ 

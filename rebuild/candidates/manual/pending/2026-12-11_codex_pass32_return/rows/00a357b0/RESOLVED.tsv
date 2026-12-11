@@ -1,0 +1,17 @@
+object	native	offset	target_or_size	symbol
+00a357b0.obj	00a357b0	FULL	318	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z
+0049ce00.obj	0049ce00	FULL	55	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ
+004bc800.obj	004bc800	+0017	0099a2d0	??0CBaseClass@@QAE@XZ
+004bc800.obj	004bc800	+002e	01230a5c	__real@3c23d70a
+004bc800.obj	004bc800	+0043	01239860	??_7C3DMeshObject@@6B@
+004bc800.obj	004bc800	+006a	004bbf00	?GetRenderPositionForThing@NGraphicAppearance@@YI?AVC3DVector@@ABVCThing@@M@Z
+004bc800.obj	004bc800	+0074	00a357b0	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z
+004bc800.obj	004bc800	+0096	01239860	??_7C3DMeshObject@@6B@
+004bc800.obj	004bc800	+00b2	00bfe9bc	??3@YAXPAX@Z
+004bc800.obj	004bc800	+00c6	0099a2e0	??1CBaseClass@@UAE@XZ
+004bc800.obj	004bc800	FULL	217	?GetPositionMatrix@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVCMatrix3x4@@M@Z
+00a36e70.obj	00a36e70	+0004	0099a2d0	??0CBaseClass@@QAE@XZ
+00a36e70.obj	00a36e70	+0010	01239860	??_7C3DMeshObject@@6B@
+00a36e70.obj	00a36e70	+0028	00a36010	?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z
+00a36e70.obj	00a36e70	+003e	00a357b0	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z
+00a36e70.obj	00a36e70	FULL	72	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z

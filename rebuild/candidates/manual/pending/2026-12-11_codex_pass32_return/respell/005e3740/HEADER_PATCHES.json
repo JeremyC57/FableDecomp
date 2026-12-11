@@ -1,0 +1,7 @@
+[
+  {
+    "file": "stlport/fable_containers.h",
+    "old_text": "#ifdef FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE\ntemplate<class _Tp,class _Compare>",
+    "new_text": "#if defined(FABLE_RETAIL_STLP_MEDIAN_DECL_PASS32)\n// Native CCharString introsort calls the separately compiled median at 005E0580.\ntemplate<class _Tp,class _Compare>\nconst _Tp& FABLE_STLP_FASTCALL __median(const _Tp&,const _Tp&,const _Tp&,_Compare);\n#elif defined(FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE)\ntemplate<class _Tp,class _Compare>"
+  }
+]

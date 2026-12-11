@@ -1,0 +1,49 @@
+offset	target	kind	addend	symbol	evidence
+003	01211777	6	0	__ehhandler$?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBVCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+01e	0143bb14	6	0	?g_lock_0143bb14@@3VPKCCriticalSection@@A	existing retail binding
+027	00c0ffc0	20	0	??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z	existing retail binding
+036	00c1bd10	20	0	??0CSoundPlayParameters@@QAE@XZ	existing retail binding
+06e	00c1bc90	20	0	?Initialise@CSoundPlayParameters@@QAEXXZ	existing retail binding
+081	00c20580	20	0	?ApplyTo@CSoundPlayParameterOverride@@QBEXAAVCSoundPlayParameters@@@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+08a	00c1bb00	20	0	?GetProbability@CSoundPlayParameters@@QBEMXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+090	0122dedc	6	0	__real@00000000	stock name retained
+0a1	01440124	6	0	__imp__rand	existing retail binding
+0b9	0129c81c	6	0	__real@38000100	stock name retained
+0c5	00c1bb00	20	0	?GetProbability@CSoundPlayParameters@@QBEMXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0e0	00c1ba80	20	0	?GetPriority@CSoundPlayParameters@@QBEIXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0ea	00c1bad0	20	0	?GetInterruptable@CSoundPlayParameters@@QBE_NXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0fb	00c1bac0	20	0	?GetGroup@CSoundPlayParameters@@QBEIXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+113	00c11230	20	0	?CheckExisting@CSoundEventManager@@QAEJPAUCSample@@PAUCDriver@@JJJJ@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+124	00c1ba80	20	0	?GetPriority@CSoundPlayParameters@@QBEIXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+133	00c1bbc0	20	0	?SetPriority@CSoundPlayParameters@@QAEXI@Z	existing retail binding
+13d	00c1ba80	20	0	?GetPriority@CSoundPlayParameters@@QBEIXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+145	00c11f00	20	0	?AcquireEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z	existing retail binding
+15c	00c0ffe0	20	0	??1PKCProtectionInstance@@QAE@XZ	existing retail binding
+16d	00000000	6	0	__except_list	existing retail binding
+1a6	00c1b9c0	20	0	?GetGain@CSoundPlayParameters@@QBEMXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+1b0	01440124	6	0	__imp__rand	existing retail binding
+1ca	0129c81c	6	0	__real@38000100	stock name retained
+1d0	0122ded8	6	0	__real@3f800000	stock name retained
+1dc	00c1ba00	20	0	?GetPitchVar@CSoundPlayParameters@@QBEMXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+1f3	00c1b9e0	20	0	?GetPitch@CSoundPlayParameters@@QBEMXZ	existing retail binding
+207	00c1baa0	20	0	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+215	00c1bab0	20	0	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+231	00c108a0	20	0	??0SPKPlaybackRequest@@QAE@XZ	existing retail binding
+248	00c1ba70	20	0	?GetMaxDist@CSoundPlayParameters@@QBEMXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+255	00c1ba60	20	0	?GetMinDist@CSoundPlayParameters@@QBEMXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+28e	00c1ba90	20	0	?GetLoopCount@CSoundPlayParameters@@QBEHXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+2c4	00c1bae0	20	0	?GetStreamed@CSoundPlayParameters@@QBE_NXZ	existing retail binding
+2cc	00c27b90	20	0	?GetTrackBit2@CPKVoiceParams@@QBE_NXZ	existing retail binding
+2d4	00c27b80	20	0	?GetTrackBit1@CPKVoiceParams@@QBE_NXZ	existing retail binding
+2dc	00c27b70	20	0	?GetTrackBit0@CPKVoiceParams@@QBE_NXZ	existing retail binding
+2f5	00c1bad0	20	0	?GetInterruptable@CSoundPlayParameters@@QBE_NXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+306	00c1bac0	20	0	?GetGroup@CSoundPlayParameters@@QBEIXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+320	00c1ba80	20	0	?GetPriority@CSoundPlayParameters@@QBEIXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+32e	00c21c20	20	0	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+335	00c20840	20	0	?IsActive@CSoundEvent@@QBEJXZ	existing retail binding
+34e	00c0ffe0	20	0	??1PKCProtectionInstance@@QAE@XZ	existing retail binding
+35f	00000000	6	0	__except_list	existing retail binding
+376	00c0ffe0	20	0	??1PKCProtectionInstance@@QAE@XZ	existing retail binding
+386	00000000	6	0	__except_list	existing retail binding

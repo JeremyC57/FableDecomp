@@ -1,0 +1,6 @@
+target	old_self_or_binding	original_spelling	staged_port
+00a3a2c0	?CWADBankStateBlock_GetDefault@@YGXH@Z	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	respell/00a3a2c0/00a3a2c0.cpp
+00a3a2d0	?CWADBankStateBlock_CreateCRC@@YIHXZ	?CreateCRC@CWADBankStateBlock@@UAEKXZ	respell/00a3a2d0/00a3a2d0.cpp
+00a3a2e0	?Set@CWADBankStateBlock@@QAEXPBVCBankStateBlock@@@Z	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	respell/00a3a2e0/00a3a2e0.cpp
+00a3a380	??0CCountedPointer_00a3a2f0@@QAE@PAX@Z	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z	respell/00a3a380/00a3a380.cpp
+00a3a2f0	?Destroy_00a3a2f0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z	respell/00a3a2f0/00a3a2f0.cpp

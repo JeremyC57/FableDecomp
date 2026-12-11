@@ -1,0 +1,4 @@
+field	symbol	target
+00b242ac	?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z	00adebc0
+00b242b6	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	01436ea0
+00b242bb	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	00b30610

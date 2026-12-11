@@ -1,0 +1,9 @@
+offset	target	kind	addend	symbol	evidence
+003	01211789	6	0	__ehhandler$?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+01c	0143bb14	6	0	?g_lock_0143bb14@@3VPKCCriticalSection@@A	existing retail binding
+025	00c0ffc0	20	0	??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z	existing retail binding
+050	00c12940	20	0	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBVCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+063	00c0ffe0	20	0	??1PKCProtectionInstance@@QAE@XZ	existing retail binding
+071	00000000	6	0	__except_list	existing retail binding

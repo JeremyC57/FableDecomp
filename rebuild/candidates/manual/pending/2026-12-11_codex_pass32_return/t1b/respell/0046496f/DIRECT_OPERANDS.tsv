@@ -1,0 +1,2 @@
+object_offset	native_operand	native_target	symbol
+0x1f	0x46498e	0xbfeae6	_memmove

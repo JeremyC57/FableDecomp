@@ -1,0 +1,3 @@
+target	old	new
+007fa290	?__unguarded_insertion_sort_aux@std@@YIXPAPAVCThing@@00VCThingCompare_BestForTargeting2@@@Z	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@00VCThingCompare_BestForTargeting2@@@Z
+007fa0e0	?__unguarded_linear_insert@std@@YIXPAPAVCThing@@PAV2@VCThingCompare_BestForTargeting2@@@Z	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@Z

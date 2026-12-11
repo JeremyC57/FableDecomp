@@ -1,0 +1,6 @@
+target	caller	prior_symbol	selected_symbol
+00c36db0	00c36ea0	?Restart@CSequencePlayer_00c36ea0@@QAEXXZ	?Restart@CGridCursor@@QAEXXZ
+00c36e00	00c36ea0	?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z	?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+00c2a340	00c36ea0	?FindTrack@CSequenceOwner@@QAEPAUCSequenceTrack@@ABUCSequenceKey@@@Z	?FindTrack@CGridCursorWorld@@QAEPAUCSequenceTrack@@ABUCGridCellKey@@@Z
+00c2a390	00c36ea0	?GetTrackTime@CSequenceOwner@@QAEMABUCSequenceKey@@@Z	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z
+00c36e50	00c36ea0	?End@CSequencePlayer_00c36ea0@@QAEXXZ	?End@CGridCursor@@QAEXXZ

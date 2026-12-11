@@ -1,0 +1,29 @@
+symbol	size	retail_owner	verification
+??0forward_iterator_tag@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0bidirectional_iterator_tag@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@ABU01@@Z	30	009f7760	exact after full relocation
+??D?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QBEAAUCPendingQuery@CVsyncCallbackTimer@@XZ	19		no address in the supplied binding, self or spelling tables
+??F?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEAAU01@XZ	22	009f7780	exact after full relocation
+?deallocate@?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXPAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@2@I@Z	31		no address in the supplied binding, self or spelling tables
+??0?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@PAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@1@@Z	28	009f77f0	exact after full relocation
+??0?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Const_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@PAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@1@@Z	28	009f7810	exact after full relocation
+?allocate@?$__malloc_alloc@$0A@@std@@SAPAXI@Z	26		no address in the supplied binding, self or spelling tables
+??$_Destroy@UCPendingQuery@CVsyncCallbackTimer@@@std@@YAXPAUCPendingQuery@CVsyncCallbackTimer@@@Z	5		no address in the supplied binding, self or spelling tables
+??$_Construct@UCPendingQuery@CVsyncCallbackTimer@@U12@@std@@YAXPAUCPendingQuery@CVsyncCallbackTimer@@ABU12@@Z	76		no address in the supplied binding, self or spelling tables
+??E?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Const_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEAAU01@XZ	22		no address in the supplied binding, self or spelling tables
+?begin@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE?AU?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@2@XZ	40	009f7910	exact after full relocation
+?begin@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QBE?AU?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Const_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@2@XZ	40	009f7940	exact after full relocation
+?end@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE?AU?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@2@XZ	38	009f7970	exact after full relocation
+?end@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QBE?AU?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Const_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@2@XZ	38	009f79a0	exact after full relocation
+?erase@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE?AU?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@2@U32@@Z	88	009f79d0	exact after full relocation
+?allocate@?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEPAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@2@IPBX@Z	57	009f76f0	exact after full relocation
+??$__distance@U?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Const_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@@std@@YAHABU?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Const_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@0@0ABUinput_iterator_tag@0@@Z	66	009f7b60	exact after full relocation
+?back@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEAAUCPendingQuery@CVsyncCallbackTimer@@XZ	47	009f7c20	exact after full relocation
+?pop_back@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXXZ	129	009f7c50	exact after full relocation
+?_M_create_node@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@IAEPAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@2@ABUCPendingQuery@CVsyncCallbackTimer@@@Z	137	009f7ad0	exact after full relocation
+??$distance@U?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Const_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@@std@@YAHABU?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Const_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@0@0@Z	66	009f7d70	exact after full relocation
+?size@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QBEIXZ	115	009f7dc0	exact after full relocation
+?insert@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE?AU?$_List_iterator@UCPendingQuery@CVsyncCallbackTimer@@U?$_Nonconst_traits@UCPendingQuery@CVsyncCallbackTimer@@@std@@@2@U32@ABUCPendingQuery@CVsyncCallbackTimer@@@Z	94	009f7d10	exact after full relocation
+?push_back@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z	117	009f7ec0	exact after full relocation
+?push_front@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z	119	009f7e40	exact after full relocation
+?OnPostSwapScreens@CVsyncCallbackTimer@@QAEXXZ	732	009f73c0	exact after full relocation

@@ -1,0 +1,5 @@
+address	symbol	sources
+00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	Both original register_scripts.obj procedures and PUBLIC32. Native 012F036C slot 1.
+00eb5d50	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	Both PUBLIC32 and FableWin +0x227 in the new Main.
+00eb6200	?AttackHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	Both PUBLIC32 and FableWin +0x26F in the new Main.
+00cdf130	?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ	Both original PUBLIC32 and native CIsThingAlive vtable 012C32F0 slot 1, allocating 0x10 bytes for a copied predicate.

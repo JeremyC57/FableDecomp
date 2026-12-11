@@ -1,0 +1,11 @@
+address	symbol	sources
+00d9c680	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	Original Ego_r and FableWin procedure, 012D6B64 slot 1, registered factory 00D9C560.
+0122d70e	??_C@_00CNPNBAHC@?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+0122dedc	__real@00000000	Retail IEEE float literal and VC7.1 floating literal operand. Existing constant-pool owner history is recorded in CENSUS.tsv.
+0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+0126c3a4	??_C@_0N@OIAJGMA@FACTION_HERO?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+0128f21c	??_C@_0CN@JMLPPECH@ST_OPINION_DISAPPROVAL_POINTING_@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+0128f2ac	??_C@_0CC@MEMKILHG@ST_OPINION_DISAPPROVAL_SHAKE_FIS@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+0128f2d0	??_C@_0CN@MIMMMINI@ST_OPINION_DISAPPROVAL_DISMISSIN@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012d6b80	??_C@_0BK@CNFKDNNO@TEXT_QST_035_FARMER_ASIDE?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012d6b9c	??_C@_0BJ@OHGNCGPH@TEXT_QST_035_FARMER_CHAT?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.

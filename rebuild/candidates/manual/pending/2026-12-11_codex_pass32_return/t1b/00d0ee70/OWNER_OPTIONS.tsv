@@ -1,0 +1,4 @@
+native_target	candidate	alternative	reason
+00450c72	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	Both exact 15-byte constructors reproduce the same full caller with a single symbol substitution.
+0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ	FirstAreaMassacre uses one of these cleanup layers at two sites.
+0045151c	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ	Both possibilities reproduce all 645 bytes of the CheckAnyBanditsKilled caller. The distinct first-area address has the same machine behavior.

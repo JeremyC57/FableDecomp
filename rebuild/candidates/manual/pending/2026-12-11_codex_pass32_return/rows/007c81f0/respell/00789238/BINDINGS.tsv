@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00789238	??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N333@Z	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	self
+00453554	??0CDamageMap@@QAE@XZ	??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	call
+004a96f0	??0CIntelligentPointer@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	call

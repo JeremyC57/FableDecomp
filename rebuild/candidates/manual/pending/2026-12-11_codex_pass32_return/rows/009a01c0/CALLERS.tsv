@@ -1,0 +1,5 @@
+address	symbol	extent	callsite
+0099ef90	?Reserve@CCharString@@QAEXJ@Z	24	0099ef9f
+009a0460	?Append@?$CBasicString@D@@QAEXDK@Z	115	009a046f
+009a04e0	?Append@?$CBasicString@D@@QAEXPBDK@Z	107	009a04f0
+009a06b0	?Insert@?$CBasicString@D@@QAEXKPAD@Z	196	009a0704

@@ -1,0 +1,11 @@
+symbol	bytes	retail_owner	result
+??0CVertexCompressionParams@@QAE@XZ	33	009e27b0	full bytes and operands verified
+??0CVertexBufferBase@@IAE@XZ	61	009e27e0	full bytes and operands verified
+??1CVertexBufferBase@@UAE@XZ	5		inline only; no unique callable retail address recovered
+??0CVertexBufferWin32@@QAE@XZ	61	00a8e160	full bytes and operands verified
+??1CVertexBufferWin32@@UAE@XZ	22	00b564c0	full bytes and operands verified
+??_GCVertexBufferWin32@@UAEPAXI@Z	43	009e2890	full bytes and operands verified
+??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ	64	00bf3250	full bytes and operands verified
+??_GCVertexBufferBase@@UAEPAXI@Z	30	009e2b20	full bytes and operands verified
+?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	183	00bf3380	full bytes and operands verified
+??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z	30	00bf3490	full bytes and operands verified

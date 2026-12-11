@@ -1,0 +1,4 @@
+address	symbol	sources
+00df99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	Distinctly named FableWin vtable + resolved original public, native slot and typed caller at 012DE878
+00df9b50	??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z	Distinctly named FableWin vtable + resolved original public, native slot and typed caller at 00DF99F0
+012deaac	??_7?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@6B@	Distinctly named FableWin vtable + resolved original public, native slot and typed caller at 00DF99F0

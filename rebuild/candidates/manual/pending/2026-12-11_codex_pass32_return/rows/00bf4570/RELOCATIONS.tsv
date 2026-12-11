@@ -1,0 +1,209 @@
+operand_va	symbol	symbol_va	object_addend	target_va	result	basis
+0xbf4588	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	0x13cb508	0x0	0x13cb508	PASS	PROVEN_LANDED_WRONG, binding
+0xbf45aa	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x390	0x13bc800	PASS	PROVEN, binding
+0xbf45b8	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x0	0x13bc470	PASS	PROVEN, binding
+0xbf45bd	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ	0x987fe0	0x0	0x987fe0	PASS	PROVEN, binding
+0xbf45c2	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x391	0x13bc801	PASS	PROVEN, binding
+0xbf45cf	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x0	0x13bc470	PASS	PROVEN, binding
+0xbf45d4	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ	0x988110	0x0	0x988110	PASS	PROVEN_LANDED_WRONG, binding
+0xbf45db	?ClipPatch@CEngineLandscapePatch@@AAE_NXZ	0xbf3860	0x0	0xbf3860	PASS	FIX9 retail call 0x00BF45DA; PDB name sets (private), PROVEN, landed self
+0xbf45e5	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x390	0x13bc800	PASS	PROVEN, binding
+0xbf45ee	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x0	0x13bc470	PASS	PROVEN, binding
+0xbf45f5	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ	0x987fe0	0x0	0x987fe0	PASS	PROVEN, binding
+0xbf45fc	?DisableVertexShaders@CShaderRenderManager@@QAEXXZ	0x9880e0	0x0	0x9880e0	PASS	PROVEN, binding
+0xbf4606	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x391	0x13bc801	PASS	PROVEN, binding
+0xbf460f	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x0	0x13bc470	PASS	PROVEN, binding
+0xbf4616	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ	0x988110	0x0	0x988110	PASS	PROVEN_LANDED_WRONG, binding
+0xbf461c	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	0x13cb508	0x0	0x13cb508	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4621	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	0xa05840	0x0	0xa05840	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4630	?DisablePixelShaders@CShaderRenderManager@@QAEXXZ	0x988190	0x0	0x988190	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4636	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	0x13cb508	0x0	0x13cb508	PASS	PROVEN_LANDED_WRONG, binding
+0xbf463b	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	0xa05840	0x0	0xa05840	PASS	PROVEN_LANDED_WRONG, binding
+0xbf464b	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf466f	?GetLightsInArea@CEngineLightingManager@@QAEPAVCEngineLocalLightArray@@ABVC3DBoundingBox@@JABVCEnginePrimitiveThemeChannelDesc@@@Z	0xb46280	0x0	0xb46280	PASS	PROVEN, binding
+0xbf4675	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf467f	?SetupShaderPointLights@CEngineLightingManager@@QAEXABVCEngineLocalLightArray@@@Z	0xb44f20	0x0	0xb44f20	PASS	PROVEN, binding
+0xbf4685	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4692	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf4699	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC4DVector@@@Z	0x989ab0	0x0	0x989ab0	PASS	PROVEN, binding
+0xbf469e	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	0x1436ea0	0x0	0x1436ea0	PASS	PROVEN, binding
+0xbf473f	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf4753	?SetWorldTransform@CShaderRenderManager@@QAEXABVCMatrix3x4@@@Z	0x9881f0	0x0	0x9881f0	PASS	PROVEN, binding
+0xbf4759	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	0x1436e60	0x0	0x1436e60	PASS	PROVEN, binding
+0xbf4771	??0CShadowRendererSceneData@@QAE@ABV0@@Z	0xb38600	0x0	0xb38600	PASS	PROVEN, binding, landed self
+0xbf478b	?GEnableSIMD@@3_NA	0x13d2880	0x0	0x13d2880	PASS	PROVEN_LANDED_WRONG, binding
+0xbf490c	__real@00000000	0x122dedc	0x0	0x122dedc	PASS	literal 0.0
+0xbf4922	__real@00000000	0x122dedc	0x0	0x122dedc	PASS	literal 0.0
+0xbf4939	__real@00000000	0x122dedc	0x0	0x122dedc	PASS	literal 0.0
+0xbf4974	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf4982	?SetupShaderSpotLight@CEngineLightingManager@@QAEXXZ	0xb47310	0x0	0xb47310	PASS	FIX9 no-argument overload; Ego_r.pdb 009bc980 + FableWin.pdb spelling; new header opt-in FABLE_RETAIL_CENGINELIGHTINGMANAGER_SETUPSHADERSPOTLIGHT_NOARGS, PROVEN, landed self
+0xbf4992	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf49b4	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	0x1436e60	0x0	0x1436e60	PASS	PROVEN, binding
+0xbf49dc	?SetupShadowFuncRenderStates@CEngineShadowRenderer@@QAEXJABUCColorBufferDepthPackParameters@1@@Z	0xb50510	0x0	0xb50510	PASS	PROVEN, binding
+0xbf49e4	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf4a1e	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4a24	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	0x1396dc8	0x0	0x1396dc8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4a94	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4a9a	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	0x1396dc8	0x0	0x1396dc8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4afe	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4b07	__real@3e000000	0x123095c	0x0	0x123095c	PASS	literal 0.125
+0xbf4b0c	__ftol2	0xbfea70	0x0	0xbfea70	PASS	PROVEN, binding
+0xbf4b25	__real@3e000000	0x123095c	0x0	0x123095c	PASS	literal 0.125
+0xbf4b2a	__ftol2	0xbfea70	0x0	0xbfea70	PASS	PROVEN, binding
+0xbf4b5f	__real@3e000000	0x123095c	0x0	0x123095c	PASS	literal 0.125
+0xbf4b64	__ftol2	0xbfea70	0x0	0xbfea70	PASS	PROVEN, binding
+0xbf4be4	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4c51	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4c57	?D3DAlphaFuncModeTable@CRenderStateManager@@0PAKA	0x1396dd8	0x10	0x1396de8	PASS	binding
+0xbf4cbf	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4d27	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4d2d	?D3DAlphaBlendModeTable@CRenderStateManager@@0PAKA	0x1396f68	0x10	0x1396f78	PASS	binding
+0xbf4d95	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4d9b	?D3DAlphaBlendModeTable@CRenderStateManager@@0PAKA	0x1396f68	0x4	0x1396f6c	PASS	binding
+0xbf4e03	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4e6b	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4e95	__real@42c80000	0x1230a08	0x0	0x1230a08	PASS	literal 100.0
+0xbf4ea7	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf4ecc	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf4ed1	?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ	0xb46c80	0x0	0xb46c80	PASS	PROVEN, binding
+0xbf4ed6	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf4f1b	$L20157	0xbf586c	0x0	0xbf586c	PASS	internal switch entry
+0xbf4f21	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4f2d	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf4f33	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	0x988140	0x0	0x988140	PASS	PROVEN, binding
+0xbf4f42	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4f47	?GetForegroundSpotShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	0xbf5d00	0x0	0xbf5d00	PASS	FIX9 retail call 0x00BF4F46; PDB name sets (fablewin and/or egor names TSV), PROVEN
+0xbf4f52	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4f5e	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf4f64	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	0x988140	0x0	0x988140	PASS	PROVEN, binding
+0xbf4f70	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4f78	?GetForegroundBumpShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	0xbf5cd0	0x0	0xbf5cd0	PASS	FIX9 retail call 0x00BF4F77; PDB name sets (fablewin and/or egor names TSV), PROVEN
+0xbf4f7e	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf4f84	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	0x988020	0x0	0x988020	PASS	PROVEN, binding
+0xbf4fa5	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf4fdd	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf4fea	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf4fef	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	0x988140	0x0	0x988140	PASS	PROVEN, binding
+0xbf4ffb	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5003	?GetForegroundShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	0xbf5ca0	0x0	0xbf5ca0	PASS	FIX9 retail call 0x00BF5002; PDB name sets (fablewin and/or egor names TSV), PROVEN
+0xbf500b	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5018	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf501d	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	0x988140	0x0	0x988140	PASS	PROVEN, binding
+0xbf5029	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5031	?GetForegroundVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	0xbf5c20	0x0	0xbf5c20	PASS	FIX9 retail call 0x00BF5030; PDB name sets (fablewin_pdb_names.tsv and/or egor_pdb_names.tsv); landed self row 00bf5c20, PROVEN
+0xbf5039	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5046	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf504b	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	0x988140	0x0	0x988140	PASS	PROVEN, binding
+0xbf5057	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf505f	?GetForegroundSpotLightVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	0xbf5c60	0x0	0xbf5c60	PASS	FIX9 retail call 0x00BF505E; PDB name sets (fablewin and/or egor names TSV), PROVEN
+0xbf5065	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf506b	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	0x988020	0x0	0x988020	PASS	PROVEN, binding
+0xbf5070	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf508f	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf50d4	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf50da	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf512e	?MappingDirectionToUVLocalisationTableIndexForU@CEngineLandscapePatch@@0PAJA	0x139c590	0x0	0x139c590	PASS	FIX9 retail 0x00BF512B [eax*4+0x139C590]; FableWin.pdb publics (static member, one PDB)
+0xbf5139	?MappingDirectionToUVLocalisationTableIndexForV@CEngineLandscapePatch@@0PAJA	0x139c5a4	0x0	0x139c5a4	PASS	FIX9 retail 0x00BF5136; FableWin.pdb publics (static member, one PDB)
+0xbf5144	?PositionToTextureUVTransformU@CEngineLandscapePatch@@0PAVC3DVector@@A	0x139c5d8	0x0	0x139c5d8	PASS	FIX9 retail 0x00BF5141; FableWin.pdb publics (static member, one PDB)
+0xbf514b	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf5151	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z	0x989a60	0x0	0x989a60	PASS	PROVEN, binding
+0xbf5163	?PositionToTextureUVTransformV@CEngineLandscapePatch@@0PAVC3DVector@@A	0x139c614	0x0	0x139c614	PASS	FIX9 retail 0x00BF5160; FableWin.pdb publics (static member, one PDB)
+0xbf516a	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf5171	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z	0x989a60	0x0	0x989a60	PASS	PROVEN, binding
+0xbf51c7	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf51d5	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z	0x989a60	0x0	0x989a60	PASS	PROVEN, binding
+0xbf51da	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf524a	?ListRemove@CResource@@AAEXXZ	0x9fbfb0	0x0	0x9fbfb0	PASS	PROVEN, binding
+0xbf525c	?ListInsert@CResource@@AAEXPAV1@0@Z	0x9fbf90	0x0	0x9fbf90	PASS	PROVEN, binding
+0xbf5286	?ListRemove@CResource@@AAEXXZ	0x9fbfb0	0x0	0x9fbfb0	PASS	PROVEN, binding
+0xbf5298	?ListInsert@CResource@@AAEXPAV1@0@Z	0x9fbf90	0x0	0x9fbf90	PASS	PROVEN, binding
+0xbf52c1	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	0x9fde80	0x0	0x9fde80	PASS	PROVEN, binding
+0xbf52dd	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf532e	?Uninitialise@CGraphicFrameData@@QAEXXZ	0x9fcba0	0x0	0x9fcba0	PASS	PROVEN, binding, landed self
+0xbf534d	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, binding
+0xbf535c	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, binding
+0xbf5369	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	0x1436ea8	0x0	0x1436ea8	PASS	PROVEN_LANDED_WRONG, binding
+0xbf53d5	?ListRemove@CResource@@AAEXXZ	0x9fbfb0	0x0	0x9fbfb0	PASS	PROVEN, binding
+0xbf53e7	?ListInsert@CResource@@AAEXPAV1@0@Z	0x9fbf90	0x0	0x9fbf90	PASS	PROVEN, binding
+0xbf5411	?ListRemove@CResource@@AAEXXZ	0x9fbfb0	0x0	0x9fbfb0	PASS	PROVEN, binding
+0xbf5423	?ListInsert@CResource@@AAEXPAV1@0@Z	0x9fbf90	0x0	0x9fbf90	PASS	PROVEN, binding
+0xbf544d	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	0x9fde80	0x0	0x9fde80	PASS	PROVEN, binding
+0xbf5469	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5499	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf54b4	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf54f2	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5517	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	0x1436e14	0x0	0x1436e14	PASS	PROVEN, binding
+0xbf555e	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	0x98b930	0x0	0x98b930	PASS	PROVEN, binding
+0xbf556e	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	0x988a20	0x0	0x988a20	PASS	PROVEN_LANDED_WRONG, binding
+0xbf557a	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	0x989bf0	0x0	0x989bf0	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5588	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	0x989640	0x0	0x989640	PASS	PROVEN, binding, landed self
+0xbf5594	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	0x989760	0x0	0x989760	PASS	PROVEN, binding, landed self
+0xbf55a3	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	0x9897c0	0x0	0x9897c0	PASS	PROVEN, binding, landed self
+0xbf55b1	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ	0x98a760	0x0	0x98a760	PASS	PROVEN_LANDED_WRONG, binding
+0xbf55bf	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ	0x98a540	0x0	0x98a540	PASS	PROVEN, binding, landed self
+0xbf55cb	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	0x988a50	0x0	0x988a50	PASS	PROVEN, binding, landed self
+0xbf55d7	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	0x989700	0x0	0x989700	PASS	PROVEN, binding
+0xbf55ea	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf55f0	?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXKKKK@Z	0xa0ad40	0x0	0xa0ad40	PASS	PROVEN, binding
+0xbf560b	?Uninitialise@CGraphicFrameData@@QAEXXZ	0x9fcba0	0x0	0x9fcba0	PASS	PROVEN, binding, landed self
+0xbf562a	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, binding
+0xbf5639	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, binding
+0xbf5654	??2@YAPAXI@Z	0xbfea1a	0x0	0xbfea1a	PASS	PROVEN, binding
+0xbf5663	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	0x9fe380	0x0	0x9fe380	PASS	PROVEN, binding
+0xbf568a	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	0x9fde80	0x0	0x9fde80	PASS	PROVEN, binding
+0xbf5698	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf569d	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf56c3	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5723	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf574c	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	0x1436e18	0x0	0x1436e18	PASS	PROVEN_LANDED_WRONG, binding
+0xbf57c4	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	0x1436e9c	0x0	0x1436e9c	PASS	PROVEN, binding
+0xbf57c9	?DisablePointLights@CEngineLightingManager@@QAEXXZ	0xb44d50	0x0	0xb44d50	PASS	PROVEN, binding, landed self
+0xbf57d2	?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	0xbf44a0	0x0	0xbf44a0	PASS	FIX9 retail call 0x00BF57D1; FableWin.pdb 02dfb4a0 + Ego_r.pdb 00a39180; no target binding exists (FIX9; FIX8 FLAGS read the address column), PROVEN, landed self
+0xbf57dc	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x390	0x13bc800	PASS	PROVEN, binding
+0xbf57e5	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x0	0x13bc470	PASS	PROVEN, binding
+0xbf57ec	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ	0x987fe0	0x0	0x987fe0	PASS	PROVEN, binding
+0xbf57f5	??2@YAPAXI@Z	0xbfea1a	0x0	0xbfea1a	PASS	PROVEN, binding
+0xbf5804	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	0x9fe380	0x0	0x9fe380	PASS	PROVEN, binding
+0xbf5831	?DisableVertexShaders@CShaderRenderManager@@QAEXXZ	0x9880e0	0x0	0x9880e0	PASS	PROVEN, binding
+0xbf583b	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x391	0x13bc801	PASS	PROVEN, binding
+0xbf5844	?SingletonInstance@CShaderRenderManager@@0V1@A	0x13bc470	0x0	0x13bc470	PASS	PROVEN, binding
+0xbf584b	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ	0x988110	0x0	0x988110	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5852	?DisablePixelShaders@CShaderRenderManager@@QAEXXZ	0x988190	0x0	0x988190	PASS	PROVEN_LANDED_WRONG, binding
+0xbf5858	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	0x13cb508	0x0	0x13cb508	PASS	PROVEN_LANDED_WRONG, binding
+0xbf585d	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	0xa05840	0x0	0xa05840	PASS	PROVEN_LANDED_WRONG, binding
+0xbf586c	$L14730	0xbf5009	0x0	0xbf5009	PASS	internal switch entry
+0xbf5870	$L14731	0xbf5037	0x0	0xbf5037	PASS	internal switch entry
+0xbf5874	$L14729	0xbf4fdc	0x0	0xbf4fdc	PASS	internal switch entry
+0xbf5878	$L14727	0xbf4f50	0x0	0xbf4f50	PASS	internal switch entry
+0xbf587c	$L14726	0xbf4f1f	0x0	0xbf4f1f	PASS	internal switch entry
+0xbf3862	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	0x1436ea0	0x0	0x1436ea0	PASS	PROVEN, binding
+0xbf387c	__real@00000000	0x122dedc	0x0	0x122dedc	PASS	literal 0.0
+0xbf3893	__real@00000000	0x122dedc	0x0	0x122dedc	PASS	literal 0.0
+0xbf38aa	__real@00000000	0x122dedc	0x0	0x122dedc	PASS	literal 0.0
+0xb3889c	??0CShadowRendererSceneData@@QAE@ABV0@@Z	0xb38600	0x0	0xb38600	PASS	PROVEN, binding, landed self
+0x41bb4f	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, binding
+0x41bcaf	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, binding
+0xb9c2fa	?GEnableSIMD@@3_NA	0x13d2880	0x0	0x13d2880	PASS	PROVEN_LANDED_WRONG, binding
+0xb9c452	__real@00000000	0x122dedc	0x0	0x122dedc	PASS	literal 0.0
+0xb9c468	__real@00000000	0x122dedc	0x0	0x122dedc	PASS	literal 0.0
+0xb9c47f	__real@00000000	0x122dedc	0x0	0x122dedc	PASS	literal 0.0
+0x41bdfa	?Uninitialise@CGraphicFrameData@@QAEXXZ	0x9fcba0	0x0	0x9fcba0	PASS	PROVEN, binding, landed self
+0x41be1a	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, binding
+0x41be38	??3@YAXPAX@Z	0xbfe9bc	0x0	0xbfe9bc	PASS	PROVEN, binding
+0x9e12c2	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	0x98b930	0x0	0x98b930	PASS	PROVEN, binding
+0x9e12d2	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	0x988a20	0x0	0x988a20	PASS	PROVEN_LANDED_WRONG, binding
+0x9e12e2	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	0x989bf0	0x0	0x989bf0	PASS	PROVEN_LANDED_WRONG, binding
+0x9e12fb	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	0x98a8e0	0x0	0x98a8e0	PASS	binding
+0x9e1312	?UpdateWorldSpaceTextureTransform@CShaderRenderManager@@AAEXXZ	0x9894b0	0x0	0x9894b0	PASS	binding
+0x9e132a	?UpdateObjectSpaceTextureTransform@CShaderRenderManager@@AAEXXZ	0x989230	0x0	0x989230	PASS	binding
+0x9e1341	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	0x989640	0x0	0x989640	PASS	PROVEN, binding, landed self
+0x9e135a	?UpdateObjectSpaceFogTransform@CShaderRenderManager@@AAEXXZ	0x989540	0x0	0x989540	PASS	binding
+0x9e136a	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	0x989760	0x0	0x989760	PASS	PROVEN, binding, landed self
+0x9e137d	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	0x9897c0	0x0	0x9897c0	PASS	PROVEN, binding, landed self
+0x9e138f	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ	0x98a760	0x0	0x98a760	PASS	PROVEN_LANDED_WRONG, binding
+0x9e13a7	?UpdateObjectSpaceLighting@CShaderRenderManager@@AAEXK@Z	0x989cb0	0x0	0x989cb0	PASS	binding
+0x9e13c0	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ	0x98a540	0x0	0x98a540	PASS	PROVEN, binding, landed self
+0x9e13d6	?UpdateLocalisedSphereMapping@CShaderRenderManager@@AAEXXZ	0x988e80	0x0	0x988e80	PASS	binding, landed self
+0x9e13ec	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	0x988290	0x0	0x988290	PASS	binding, landed self
+0x9e13fd	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	0x988a50	0x0	0x988a50	PASS	PROVEN, binding, landed self
+0x9e1412	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	0x989700	0x0	0x989700	PASS	PROVEN, binding

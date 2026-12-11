@@ -1,0 +1,3 @@
+retail	symbol	size	fields	targets	rebound_sha256
+00589402	?GetStyleCardsListUIComponentPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z	1582	87	39	cca1249f1a475d1f82f37bdd61d5f65275efa0f461a7c4a871eae333e52be4bc
+0058315b	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z	1399	79	26	697ef8aba8d203c3d585e146ec9129ac22ee3728079c234394962cd03acf2ae4

@@ -1,0 +1,17 @@
+0x19	?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+0x22	?DELTA_NOTIONAL_ZERO@@3MB
+0x41	?GetCombatRadius@CThingCreatureBase@@QBEMXZ
+0x7b	__real@3f000000
+0x87	__real@3f000000
+0xac	__real@3f800000
+0xd6	__real@00000000
+0x100	__real@3f000000
+0x1da	__real@00000000
+0x1ea	__real@00000000
+0x241	??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x12b4edc3@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x12b4edc3@@JJ@Z
+0x276	__real@401921fb60000000
+0x2f6	__real@401921fb60000000
+0x44b	?DELTA_NOTIONAL_ZERO@@3MB
+0x451	?DELTA_NOTIONAL_ZERO@@3MB
+0x463	?AccurateNormalise@C3DVector@@QAEAAV1@XZ
+0x485	_free

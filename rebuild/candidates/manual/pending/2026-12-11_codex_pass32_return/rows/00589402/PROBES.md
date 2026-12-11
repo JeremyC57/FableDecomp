@@ -1,0 +1,7 @@
+The correct owner is CTCInventory::GetStyleCardsListUIComponentPC. FableWin 02146D8A calls the PC entry builder three times, checks invalid custom tattoos in both switch arms, and finds PC_UI_FRAME before constructing the vectors. Retail does all three. The separate non-PC member at 005850FD corresponds to FableWin 02124B99 and Ego_r 005FCF94. The PC member is Ego_r 005FDC3F. The existing 0058A729 caller uses the correct PC method and the answer table agrees.
+
+The [grouped source and rebound proofs](grouped/PROBES.md) supersede the earlier primary grade below.
+
+ORIGINAL_LOCALS.txt was extracted directly from Ego_d for the PC member. Unlike the packet's non-PC procedure, the PC member has pframe. The /Od calls show the paired presence test for the two definition pointers, both GetSubDef success assertions, both invalid-tattoo tests, and the two-step title lookup and checked cast. Restoring this form reproduces all 1,582 bytes of extent, including the cold release code placed after the return. The remaining 65 bytes exchange ESI and EDI in the item pass. The three UI setter sequences now agree, including the reused caller argument slot. The compiled body remains open.
+
+Compiling ConstructStyleEntryPC in the same translation unit reproduced its 1,399 bytes and 79 fields. The PC list retained the same 65 register differences. The original debug code emits a constant false guard ahead of each for loop. Restoring those guards, scoping the iterator around a while loop, and using the positive expression-category guard also retained the same 65 differences.

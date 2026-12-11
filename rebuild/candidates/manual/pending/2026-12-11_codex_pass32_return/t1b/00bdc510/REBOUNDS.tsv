@@ -1,0 +1,2 @@
+address	old_length	new_length	evidence
+00bdc510	1131	1134	Returns at 00BDC97D after pop ebx / add esp,3Ch. Following bytes at 00BDC97E are INT3 padding.

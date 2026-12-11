@@ -1,0 +1,2 @@
+caller	original_operand	object_offset	target	emitted_symbol	caller_bytes	caller_masked_differences
+00d038e0	0xd040e4	0x804	0xd0ee70	?CheckForFirstAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	2419	0

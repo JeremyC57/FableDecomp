@@ -1,0 +1,14 @@
+field	symbol	target
+00aeb33b	??3@YAXPAX@Z	00bfe9bc
+00aeb351	_free	00bfea14
+00aeb37c	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z	00aed2f0
+00aeb398	?Insert@CParticleEmitterList@NParticleEngine@@AAE_NAAV?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@ABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@J@Z	00aeb190
+00aeb3d4	?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z	00aed140
+00aeb3dc	?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z	00aed1e0
+00aeb410	??3@YAXPAX@Z	00bfe9bc
+00aeb41f	_free	00bfea14
+00aeb441	?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ	00aee8c0
+00aeb454	?erase@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@U32@@Z	00aec7c0
+00aeb465	?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z	00aed140
+00aeb46d	?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z	00aed1e0
+00aeb478	?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z	00aee240

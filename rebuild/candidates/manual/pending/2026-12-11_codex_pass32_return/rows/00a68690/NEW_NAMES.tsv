@@ -1,0 +1,4 @@
+address	symbol	basis
+00a68690	?InitialiseSlicesFromTextureList@CVolumeTexture@@QAE_NPAVCTexture@@J@Z	Ego_r 00BE9B50 and FableWin 0332AC30 identify the bool member and CTexture*, long parameters. Ego_d lib_volume_texture.obj supplies the local names and scopes.
+00a68250	?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z	Ego_r 00BE9720 and FableWin 0332E920 have this protected signature. The standalone owner and the copy needed by 00A68690 match all 80 bytes.
+00bfeff2	_D3DXCreateVolumeTexture@36	Ego_r and FableWin publics both contain the exact SDK spelling. The retail six-byte thunk jumps through IAT 014405D4, d3dx9_25.dll!D3DXCreateVolumeTexture. library_signatures.tsv marks the unique import high-confidence.

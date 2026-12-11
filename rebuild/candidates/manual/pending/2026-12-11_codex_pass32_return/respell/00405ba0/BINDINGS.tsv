@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00405ba0	?Std_Move_Backward@@YIPAXPAX00@Z	?__copy_trivial@std@@YIPAXPBX0PAX@Z	self

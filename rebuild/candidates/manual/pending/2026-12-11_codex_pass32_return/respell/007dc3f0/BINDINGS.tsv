@@ -1,0 +1,7 @@
+owner	site	target	previous	canonical
+007dc3f0	SELF	007dc3f0	??4?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEAAV01@ABV01@@Z
+007dc3f0	+0039	00bfea0e	_malloc	_malloc
+007dc3f0	+005c	00bfeae6	_memmove	_memmove
+007dc3f0	+006b	00bfea14	_free	_free
+007dc3f0	+00b2	00bfeae6	_memmove	_memmove
+007dc3f0	+00db	00bfeae6	_memmove	_memmove

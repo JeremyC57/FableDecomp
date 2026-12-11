@@ -1,0 +1,6 @@
+kind	field	before_symbol	after_symbol
+self	00a74360	?CalculateNavigationLineInfo@CPhysicsMesh@@AAEXXZ	?CalculateNavigationLineInfo@CPhysicsMesh@@AAEXXZ
+operand	00a74369	?CalculateNumberOfNavigationLineLevels@CPhysicsMesh@@ABEJXZ	?CalculateNumberOfNavigationLineLevels@CPhysicsMesh@@ABEJXZ
+operand	00a74399	?resize@CLineArrayVector@@QAEXKABUCLineArray@@@Z	?resize@CLineArrayVector@@QAEXKABUCLineArray@@@Z
+operand	00a743ce	?erase@CLineArray@@QAEPAVC2DLineF@@PAV2@0@Z	?erase@CLineArray@@QAEPAVC2DLineF@@PAV2@0@Z
+operand	00a743f5	?ProcessNavigationLines@CPhysicsMesh@@QAEXXZ	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ

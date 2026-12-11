@@ -1,0 +1,8 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+0050b550	0050b55c	_malloc	_malloc	20	0	00bfea0e	00bfea0e
+0099c550	0099c551	??_C@_0N@GOPDCEEB@basic_string?$AA@	??_C@_0N@GOPDCEEB@basic_string?$AA@	6	0	0124c5b0	0124c5b0
+0099c550	0099c556	_puts	_puts	20	0	00bfeaf2	00bfeaf2
+0099c550	0099c55e	_abort	_abort	20	0	00bfeaec	00bfeaec
+0099c670	0099c695	_malloc	_malloc	20	0	00bfea0e	00bfea0e
+0099c670	0099c6b3	_memmove	_memmove	20	0	00bfeae6	00bfeae6
+0099c670	0099c6cd	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	20	0	0099c550	0099c550

@@ -1,0 +1,3 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00bcee20	00bcee46	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	6	84	0143b8e0	0143b934
+00bcee20	00bcee71	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A	6	0	01436e80	01436e80

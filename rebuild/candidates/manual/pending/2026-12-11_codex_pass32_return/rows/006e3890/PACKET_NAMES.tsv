@@ -1,0 +1,22 @@
+target	verdict	final	evidence
+006e3890	PROVEN	?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z	Full established spelling verified against native field and packet
+013b86a0	PROVEN_LANDED_WRONG	?PMainGameComponent@CMainGameComponent@@1PAV1@A	Full established spelling verified against native field and packet
+009cc210	PROVEN	?GetEntryDataType@CBankFile@@QBEKK@Z	Full established spelling verified against native field and packet
+013b86da	NOT_NAMED_YET	?ForceSynchronousTextLoading@NGlobalConsole@@3_NA	Resolved in NEW_NAMES.tsv
+009c9070	PROVEN	?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z	Full established spelling verified against native field and packet
+009c9280	PROVEN	?GetTextEntryFromGroup@CDataBank@NGameText@@QBEPBVCTextEntry@2@KABVCCharString@@AA_NPAJ_N@Z	Full established spelling verified against native field and packet
+013b8394	REGISTERED_GUESS	?PSoundManager@@3PAVCASoundManager@@A	Retained registered descriptive guess
+009917e0	REGISTERED_GUESS	?GetPSoundBank@CASoundManager@@QBEPAVCASoundBank@@ABVCCharString@@@Z	Retained registered descriptive guess
+01239ed4	NOT_NAMED_YET	??_C@_04HHBFPGHA@SND_?$AA@	Resolved in NEW_NAMES.tsv
+0099f690	PROVEN	??H@YI?AVCCharString@@PBDABV0@@Z	Full established spelling verified against native field and packet
+00a01920	PROVEN	?GetSoundIndexFromSymbol@CASoundBank@@QBEJABVCCharString@@@Z	Full established spelling verified against native field and packet
+0099eae0	PROVEN_LANDED_WRONG	??1CCharString@@QAE@XZ	Full established spelling verified against native field and packet
+006e3580	PROVEN	?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@AAVCASoundBank@@J_NABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@11@Z	Full established spelling verified against native field and packet
+013b86d9	NOT_NAMED_YET	?DebugTalkUseEmoteIconText@NGlobalConsole@@3_NA	Resolved in NEW_NAMES.tsv
+0040f020	PROVEN	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	Full established spelling verified against native field and packet
+009c7a40	PROVEN	?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ	Full established spelling verified against native field and packet
+0099b220	PROVEN	?GetLength@CWideString@@QBEJXZ	Full established spelling verified against native field and packet
+0122ee58	NOT_NAMED_YET	__real@3dcccccd	Resolved in NEW_NAMES.tsv
+0057ef86	PROVEN	??$GFLimitReturn@M@@YIABMABM00@Z	Full established spelling verified against native field and packet
+0071ac70	PROVEN_LANDED_WRONG	?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z	Full established spelling verified against native field and packet
+0099b510	PROVEN_LANDED_WRONG	??1CWideString@@QAE@XZ	Full established spelling verified against native field and packet

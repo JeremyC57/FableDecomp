@@ -1,0 +1,6 @@
+address	symbol	evidence
+00710900	??1C3DAnimationTransitionState@@UAE@XZ	FableWin 01E96070 in animate_thing.obj. Native 007108E0 calls this 59-byte destructor.
+013b86c9	?EnableAnimationLoadingStallReductionTechnique@NGlobalConsole@@3_NA	FableWin 01E981E8 reads the exact data public 0004:512153. Retail reads 013B86C9 in the matching expression.
+0070c770	?IsAnimStateBlendValid@?A0x22a65229@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z	Ego_r 005757F0 and FableWin 01E98010. The rebuilt caller and exact 131-byte native owner share the actual TU-local symbol.
+0070e520	?UpdateCachedAnims@CAnimateThing@@ABEXXZ	Ego_r 00577810 and FableWin 01E981C0. Private const, with the same four original animation validity checks.
+0070e680	?GetPMeshAnims@CAnimateThing@@QBEXPAPAVC3DAnimationBlendState@@0@Z	FableWin 01E94590 and Ego_r 00577C40. The const public accessor returns addresses of both cached blend states.

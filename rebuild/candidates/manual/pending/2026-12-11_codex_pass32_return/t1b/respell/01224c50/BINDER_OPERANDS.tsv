@@ -1,0 +1,5 @@
+variant	function	offset	symbol
+base	_$E1	0x8	?NullString@CScriptThing@@2VCCharString@@A
+base	_$E2	0x1	?NullString@CScriptThing@@2VCCharString@@A
+port	_$E1	0x8	?NullString@CScriptThing@@1VCCharString@@A
+port	_$E2	0x1	?NullString@CScriptThing@@1VCCharString@@A

@@ -1,0 +1,11 @@
+0x2	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A
+0x16	?GPEngine@NEngineInternal@@3PAVCEngine@@A
+0x2e	?TWO_PI@@3NB
+0x3c	__real@3f800000
+0x42	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A
+0x55	__real@3f800000
+0x69	?ClothMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A
+0x6e	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A
+0x84	?ClothMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A
+0x89	?ClearStaticParticleSims@CEngineClothSimulationMeshBase@@SIXXZ
+0x1a7	?ClothMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A

@@ -1,0 +1,3 @@
+target	old	new
+006afbf0	?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z	?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z
+013b83c5	?g_bPhysicsStateFlagsEnabled@@3_NA	?GDisplayPhysicsDebug@@3_NA

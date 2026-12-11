@@ -1,0 +1,5 @@
+target	old_symbol	new_symbol	role
+00807b70	??$remove_copy_if@PAUCTargetPoint@NPlayerTargeting@N00807b70@@PAU123@UCTargetPointIsNotEnemyOfThing@3@@N00807b70@@YIPAUCTargetPoint@NPlayerTargeting@0@PAU120@00UCTargetPointIsNotEnemyOfThing@0@@Z	??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@VCTargetPointIsNotEnemyOfThing@?A0x679bfd01@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00VCTargetPointIsNotEnemyOfThing@?A0x679bfd01@@@Z	self
+00a01b50	?GetPItem@CBaseIntelligentPointer@N00807b70@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	operand
+0076d2f0	?AreThingsEnemies@CTCEnemy@N00807b70@@SI_NPAUCThing@2@0@Z	?AreThingsEnemies@CTCEnemy@@SI_NABVCThing@@0@Z	operand
+00a01b90	?SetPItem@CBaseIntelligentPointer@N00807b70@@QAEXPAUCThing@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	operand

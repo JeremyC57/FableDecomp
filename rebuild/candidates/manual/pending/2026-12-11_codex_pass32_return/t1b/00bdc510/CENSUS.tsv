@@ -1,0 +1,4 @@
+target	caller	retail_instruction	new_symbol
+00bdc510	00b684f0	00b68595	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ
+00bdc510	00b68610	00b68795	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ
+00bf3700	00bdc510	00bdc7a9	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z

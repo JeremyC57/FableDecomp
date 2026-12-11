@@ -1,0 +1,43 @@
+offset	target	symbol	identity
+0x03e	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x054	007ee540	?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	bound
+0x068	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x092	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x0b2	00bfea0e	_malloc	bound
+0x0cc	0057ae53	?GetWivesInMarriageState@CTCHeroStats@@QBEXAAV?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@W4EMarriageState@@@Z	bound
+0x118	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x12e	007ee540	?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	bound
+0x165	0057ac89	?PeekMarriageInfo@CTCHeroStats@@QBE_N_KAAVCHeroMarriageInfo@@@Z	bound
+0x18a	00685bc0	??1?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE@XZ	bound
+0x197	0095edf0	?TurnToFace@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	bound
+0x1a2	01299f38	??_C@_0BO@IBAACLGP@TEXT_AI_OPINION_ACT_MARRIAGE_?$AA@	literal identical
+0x1ab	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x1ba	00985d3c	$L8629	same-section label
+0x1bf	01299f2c	??_C@_0M@HNCDHEGN@JUSTMARRIED?$AA@	literal identical
+0x1c6	01299f24	??_C@_04PPKKIECM@GOOD?$AA@	literal identical
+0x1cd	01299f20	??_C@_03KOLNNKD@BAD?$AA@	literal identical
+0x1d4	01299f14	??_C@_0M@FCGAJBEM@HADCHILDREN?$AA@	literal identical
+0x1db	01299f08	??_C@_08DLGHKKPK@DIVORCED?$AA@	literal identical
+0x1e4	0099f100	??YCCharString@@QAEABV0@PBD@Z	bound
+0x1e9	01299efc	??_C@_0M@KNHDLJDO@_ABOUT_HERO?$AA@	literal identical
+0x1f2	0099f100	??YCCharString@@QAEABV0@PBD@Z	bound
+0x200	0095ed80	?WaitForTextToLoadThenSpeak@CAIStateGroup_OpinionReactionRoot@@AAE?AW4EAIActionReturn@@ABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@@Z	bound
+0x20e	0099eae0	??1CCharString@@QAE@XZ	bound
+0x222	01299aac	??_C@_0CL@EIFLIPPP@ST_OPINION_NEUTRAL_POINTING_CALL@	literal identical
+0x22b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x238	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	bound
+0x241	01237f1c	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	bound
+0x246	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x24e	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	bound
+0x276	008424f0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	bound
+0x27e	0097dcb0	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z	bound
+0x289	00693ef0	??1CCreatureActionBase@@UAE@XZ	bound
+0x292	0099eae0	??1CCharString@@QAE@XZ	bound
+0x2a3	0097e200	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	bound
+0x2b0	006e28a0	?IsTalking@CTCTalk@@QBE_NXZ	bound
+0x2bf	0099eae0	??1CCharString@@QAE@XZ	bound
+0x2dc	00985c1e	$L7091	same-section label
+0x2e0	00985c2c	$L7095	same-section label
+0x2e4	00985c25	$L7093	same-section label
+0x2e8	00985c33	$L7097	same-section label
+0x2ec	00985c3a	$L7099	same-section label

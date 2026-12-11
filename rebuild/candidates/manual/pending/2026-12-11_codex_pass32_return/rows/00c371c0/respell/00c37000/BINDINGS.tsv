@@ -1,0 +1,7 @@
+kind	field	before_symbol	after_symbol
+self	00c37000	?GetMaxValue@CVoiceSet@@QAEMXZ	?GetMaxRadius@CGridCursor@@QAEMXZ
+operand	00c37003	__ehhandler$?GetMaxValue@CVoiceSet@@QAEMXZ	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+operand	00c37009	__except_list	__except_list
+operand	00c37011	__except_list	__except_list
+operand	00c3701e	??0CMaxValueVisitor@@QAE@XZ	??0CMaxValueVisitor@@QAE@XZ
+operand	00c37042	__except_list	__except_list

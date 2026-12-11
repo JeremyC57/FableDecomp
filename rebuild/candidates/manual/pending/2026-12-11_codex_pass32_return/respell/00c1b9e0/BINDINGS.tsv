@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1b9e0	?GetFloatTLX@CGraphicFrameData@@QAEMXZ	?GetPitch@CSoundPlayParameters@@QBEMXZ	self

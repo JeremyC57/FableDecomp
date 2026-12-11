@@ -1,0 +1,9 @@
+combination	link	fixture	original_ctor_or_error
+row-load	PASS	PASS	row.obj
+load-row	PASS	PASS	load.obj
+all_weak_first	PASS	PASS	row.obj
+all_weak_last	PASS	PASS	load.obj
+strong_first	FAIL		lld-link: error: duplicate symbol: public: __thiscall CNavRegion::CNavRegion(long, long)
+strong_last	FAIL		lld-link: error: duplicate symbol: public: __thiscall CNavRegion::CNavRegion(long, long)
+archive_first	PASS	PASS	load.obj
+archive_last	PASS	PASS	row.obj

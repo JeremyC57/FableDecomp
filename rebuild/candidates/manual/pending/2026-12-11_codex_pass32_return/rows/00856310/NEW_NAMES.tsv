@@ -1,0 +1,3 @@
+target	symbol	evidence
+0137574b	?GEnableCombatWeaponTrailExtension@NGlobalConsole@@3_NA	FableWin 02821A70+2A directly reads its bool at 04A40A2A. Both public symbol sets name the global. The release load is 00856310.
+0122dee0	__real@bf800000	Retail single precision -1.0 in the projection numerator. The FableWin donor multiplies by negative one after Dot. Other pass32 rows bind the same literal.

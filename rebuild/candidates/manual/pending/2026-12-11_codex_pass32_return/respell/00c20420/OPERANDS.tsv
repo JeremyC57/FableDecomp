@@ -1,0 +1,2 @@
+offset	target	kind	addend	symbol	evidence
+00c	00c1bc70	20	0	?SetProbability@CSoundPlayParameters@@QAEXM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv

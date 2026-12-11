@@ -1,0 +1,1 @@
+No mapped function COMDAT other than the subject.

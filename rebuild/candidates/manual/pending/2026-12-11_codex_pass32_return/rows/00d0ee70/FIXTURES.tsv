@@ -1,0 +1,5 @@
+mode	linker	cases	result
+standalone	lld	23040	PASS
+linked	lld	23040	PASS
+standalone	ms	23040	PASS
+linked	ms	23040	PASS

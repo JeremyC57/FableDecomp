@@ -1,0 +1,5 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+0099af10	0099af17	??_C@_11LOCGONAA@?$AA?$AA@	??_C@_11LOCGONAA@?$AA?$AA@	6	0	0129a8e0	0129a8e0
+0099b070	0099b07a	??_C@_11LOCGONAA@?$AA?$AA@	??_C@_11LOCGONAA@?$AA?$AA@	6	0	0129a8e0	0129a8e0
+0099b070	0099b089	_wcschr	_wcschr	20	0	00bfed8e	00bfed8e
+0099b070	0099b09b	??_C@_11LOCGONAA@?$AA?$AA@	??_C@_11LOCGONAA@?$AA?$AA@	6	0	0129a8e0	0129a8e0

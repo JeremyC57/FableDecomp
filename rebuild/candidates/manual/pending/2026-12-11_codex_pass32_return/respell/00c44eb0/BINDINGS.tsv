@@ -1,0 +1,5 @@
+target	old_symbol	new_symbol	role
+00c44eb0	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z	self
+00c23c10	??0CPart8_00c44eb0@@QAE@J@Z	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	relocation
+00c45660	??0CPart20_00c44eb0@@QAE@PAUCPart8_00c44eb0@@@Z	??0CVtable_012b7ca0@@QAE@PAX@Z	relocation
+00c194f0	??0CNode_00c44eb0@@QAE@J@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	relocation

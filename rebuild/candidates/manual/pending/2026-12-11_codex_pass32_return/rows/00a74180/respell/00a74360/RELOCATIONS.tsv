@@ -1,0 +1,5 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00a74360	00a74369	?CalculateNumberOfNavigationLineLevels@CPhysicsMesh@@ABEJXZ	?CalculateNumberOfNavigationLineLevels@CPhysicsMesh@@ABEJXZ	20	0	00a73db0	00a73db0
+00a74360	00a74399	?resize@CLineArrayVector@@QAEXKABUCLineArray@@@Z	?resize@CLineArrayVector@@QAEXKABUCLineArray@@@Z	20	0	00a75230	00a75230
+00a74360	00a743ce	?erase@CLineArray@@QAEPAVC2DLineF@@PAV2@0@Z	?erase@CLineArray@@QAEPAVC2DLineF@@PAV2@0@Z	20	0	00a748e0	00a748e0
+00a74360	00a743f5	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ	20	0	00a74180	00a74180

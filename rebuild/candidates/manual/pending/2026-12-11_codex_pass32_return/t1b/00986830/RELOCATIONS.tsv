@@ -1,0 +1,37 @@
+offset	target	symbol	identity
+0x018	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x021	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x02a	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x058	01299878	__real@40a00000	literal identical
+0x06a	0095edf0	?TurnToFace@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	bound
+0x075	01299ff4	??_C@_0DB@FANALJON@TEXT_AI_OPINION_ACT_BACKING_AWAY@	literal identical
+0x07e	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x08c	0095ed80	?WaitForTextToLoadThenSpeak@CAIStateGroup_OpinionReactionRoot@@AAE?AW4EAIActionReturn@@ABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@@Z	bound
+0x09b	0099eae0	??1CCharString@@QAE@XZ	bound
+0x0d0	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x0ef	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x0f6	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x0ff	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x146	013ce558	?GFastOneOverSqrtTable@@3PAKA	bound
+0x17c	0122ded4	__real@40400000	literal identical
+0x18b	0122f59c	__real@3f000000	literal identical
+0x1af	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x1b9	006cb780	?GetNearbyDirectedPosition@CTCCreatureNavigation@@QBE_NABVC3DVector@@M0MAAV2@@Z	bound
+0x1c8	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x1d5	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+0x1dc	01299fcc	??_C@_0CG@CLFKHNHJ@ST_OPINION_FEAR_WALK_EDGING_BACK@	literal identical
+0x1e7	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x201	008b7f80	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z	bound
+0x20a	01299fcc	??_C@_0CG@CLFKHNHJ@ST_OPINION_FEAR_WALK_EDGING_BACK@	literal identical
+0x213	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x22c	008b7ff0	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@_N@Z	bound
+0x234	0097db70	?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z	bound
+0x243	0062e900	??1CCombatActionBase@@UAE@XZ	bound
+0x24c	0099eae0	??1CCharString@@QAE@XZ	bound
+0x260	0128f1d4	??_C@_0CI@IDOEFJLH@ST_OPINION_FEAR_REACTION_SHRINKI@	literal identical
+0x269	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x285	007c2930	??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z	bound
+0x29f	008424f0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	bound
+0x2a7	0097dcb0	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z	bound
+0x2b6	00693ef0	??1CCreatureActionBase@@UAE@XZ	bound
+0x2bf	0099eae0	??1CCharString@@QAE@XZ	bound

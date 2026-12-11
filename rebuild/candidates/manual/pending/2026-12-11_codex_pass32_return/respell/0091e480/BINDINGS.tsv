@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+0091e270	?IsTargetFleeing@CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods@@QAE_NXZ	?IsEnemyRunningAway@CAIStateGroup_HoverAttack@@IBE_NXZ	operand

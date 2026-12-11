@@ -1,0 +1,9 @@
+va	symbol	size	fields	distinct_targets	rebound_sha256
+005b9641	?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	1455	55	39	2bcbf69e26560fe72692a0781f4881ea7a330ca2a26ae6ba1bfb8459fa4124ae
+005ba124	??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z	25	0	0	909f0997791cc7695e02e33fefddfc5fd9b782b41f205befe34e759abf4bcf8e
+005ba0cc	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	44	1	1	5b068f7b22e8523ad7a24a1a7d4d981eb2327eb194e367efa31e6e6a40b5be6a
+005ba0f8	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	44	1	1	aa1d5b23817938f98953038dd54d01ed49c80f2ab0ef6271039dfeca32682780
+005bc0d3	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ	35	2	2	288008f84003f99e87c02e9bbd78608f611831d5881b2efec3f8eb30aa269575
+005bc2d7	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	35	2	2	3830c2055e2e78bef1fb8c953062c775c08cd762639c7f58e4f273335537a727
+005bbf80	??$__destroy_aux@PAVCEngineTextureMorph@@@std@@YIXPAVCEngineTextureMorph@@0ABU__false_type@0@@Z	29	1	1	e13783d71cce117066c18d0215f5df6c057c7725309e562d514d8640ccacef5e
+005bc29e	??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z	29	1	1	b3536d310ef35064a4047bb88eb085332dbac8bf15d2aee98f85fab727fabb7f

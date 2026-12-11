@@ -1,0 +1,5 @@
+address	site	target_or_size	symbol
+00992a90	+0019	009922f0	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+00992a90	+0028	00992630	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z
+00992a90	+003a	00992630	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z
+00992a90	+0043	00992510	??1CRegisteredBank@CASoundManager@@QAE@XZ

@@ -1,0 +1,6 @@
+1 code symbols examined before and after the respell. All raw code and relocation offsets, kinds and addends agree. Only the recorded symbol names change.
+100 leaf bytes, 12 relocations, 0 pre-existing unequal unmasked bytes.
++0007 0143e900 ?AtmosMusicType@@3PAVCSymbolMap@@A
++0022 0143e900 ?AtmosMusicType@@3PAVCSymbolMap@@A
++002a 0143e900 ?AtmosMusicType@@3PAVCSymbolMap@@A
++0048 0143e900 ?AtmosMusicType@@3PAVCSymbolMap@@A

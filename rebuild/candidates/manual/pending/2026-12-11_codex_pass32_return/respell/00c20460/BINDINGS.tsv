@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c20460	?SetAsPumpCombatActions@CBrainOutput@@QAEXH@Z	?SetInterruptable@CSoundPlayParameterOverride@@QAEX_N@Z	self
+00c1bc10	?DoPump@Member@@QAEXH@Z	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z	relocation

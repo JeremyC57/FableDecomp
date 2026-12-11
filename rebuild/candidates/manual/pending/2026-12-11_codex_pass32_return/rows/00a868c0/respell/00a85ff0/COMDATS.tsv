@@ -1,0 +1,35 @@
+symbol	size	retail_owner	verification
+??0__true_type@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+??0CPlane@@QAE@ABV0@@Z	31		no address in the supplied binding, self or spelling tables
+??0CPlane@@QAE@XZ	3	0063ec80	exact after full relocation
+??1CIPhysicsFacesSegmentBase@@UAE@XZ	7		no address in the supplied binding, self or spelling tables
+??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z	31	00a85f90	exact after full relocation
+??0CIPhysicsFacesSegmentBase@@QAE@XZ	9		no address in the supplied binding, self or spelling tables
+??1CPhysicsFacesSegmentBranch@@MAE@XZ	59	00a85ff0	exact after full relocation
+?begin@?$vector@GV?$allocator@G@std@@@std@@QAEPAGXZ	3		no address in the supplied binding, self or spelling tables
+?end@?$vector@GV?$allocator@G@std@@@std@@QAEPAGXZ	4		no address in the supplied binding, self or spelling tables
+??0?$allocator@G@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??1?$allocator@G@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@G@std@@QAEXPAGI@Z	18		no address in the supplied binding, self or spelling tables
+??0?$allocator@G@std@@QAE@ABV01@@Z	5		no address in the supplied binding, self or spelling tables
+??$__copy_ptrs@PAGPAG@std@@YAPAGPAG00ABU__true_type@0@@Z	40		no address in the supplied binding, self or spelling tables
+??$__destroy_aux@PAG@std@@YAXPAG0ABU__true_type@0@@Z	1		no address in the supplied binding, self or spelling tables
+??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z	79	00a86f60	exact after full relocation
+??1?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@PAG@Z	11		no address in the supplied binding, self or spelling tables
+??$__destroy@PAGG@std@@YAXPAG00@Z	1		no address in the supplied binding, self or spelling tables
+??0?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z	15		no address in the supplied binding, self or spelling tables
+??$_Destroy@PAG@std@@YAXPAG0@Z	1		no address in the supplied binding, self or spelling tables
+??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z	15		no address in the supplied binding, self or spelling tables
+??1?$vector@GV?$allocator@G@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+?erase@?$vector@GV?$allocator@G@std@@@std@@QAEPAGPAG0@Z	58		no address in the supplied binding, self or spelling tables
+??0?$CArray@G@@QAE@XZ	13		no address in the supplied binding, self or spelling tables
+??1?$CArray@G@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+?clear@?$vector@GV?$allocator@G@std@@@std@@QAEXXZ	41		no address in the supplied binding, self or spelling tables
+??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z	28	00a86b10	exact after full relocation
+??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z	30	00a87120	exact after full relocation
+??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z	409	00a86b30	exact after full relocation

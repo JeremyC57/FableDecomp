@@ -1,0 +1,55 @@
+offset	target	symbol	identity
+0x018	0099a2d0	??0CBaseClass@@QAE@XZ	bound
+0x021	01238c8c	??_7CScriptThing@@6B@	bound
+0x037	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+0x04c	0099a2d0	??0CBaseClass@@QAE@XZ	bound
+0x061	0099e4b0	??0CCharString@@QAE@XZ	bound
+0x068	012e2810	??_C@_0N@EAGKDADG@AS_Trickster?$AA@	literal identical
+0x071	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x095	0099eae0	??1CCharString@@QAE@XZ	bound
+0x0b3	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x0ed	00bfe9bc	??3@YAXPAX@Z	bound
+0x127	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x148	0143e8ec	?NullString@CScriptThing@@1VCCharString@@A	Ego_r and FableWin PUB32; Ego_d protected member
+0x151	0099ec30	??0CCharString@@QAE@ABV0@@Z	bound
+0x16e	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x173	012e2b54	??_C@_04PCFBEJFA@Good?$AA@	literal identical
+0x19f	0099eae0	??1CCharString@@QAE@XZ	bound
+0x1cb	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x1da	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x1df	012e2b4c	??_C@_04GJNEPEJP@Evil?$AA@	literal identical
+0x20b	0099eae0	??1CCharString@@QAE@XZ	bound
+0x236	01238c8c	??_7CScriptThing@@6B@	bound
+0x243	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x25b	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+0x264	0099eae0	??1CCharString@@QAE@XZ	bound
+0x28a	00bfe9bc	??3@YAXPAX@Z	bound
+0x29e	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x2c8	00bfea14	_free	bound
+0x2d4	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x2e2	01238c8c	??_7CScriptThing@@6B@	bound
+0x30d	012e2b54	??_C@_04PCFBEJFA@Good?$AA@	literal identical
+0x312	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	bound
+0x330	012e2b4c	??_C@_04GJNEPEJP@Evil?$AA@	literal identical
+0x335	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	bound
+0x35c	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+0x365	0099eae0	??1CCharString@@QAE@XZ	bound
+0x38b	00bfe9bc	??3@YAXPAX@Z	bound
+0x39f	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x3d4	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x3f4	01238c8c	??_7CScriptThing@@6B@	bound
+0x409	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x424	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+0x42d	0099eae0	??1CCharString@@QAE@XZ	bound
+0x436	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x43f	008ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	bound
+0x448	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x451	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x47c	0099eae0	??1CCharString@@QAE@XZ	bound
+0x4a2	00bfe9bc	??3@YAXPAX@Z	bound
+0x4b6	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x4de	00bfea14	_free	bound
+0x4ea	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x4f8	01238c8c	??_7CScriptThing@@6B@	bound
+0x514	00bfe9bc	??3@YAXPAX@Z	bound
+0x528	0099a2e0	??1CBaseClass@@UAE@XZ	bound

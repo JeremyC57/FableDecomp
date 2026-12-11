@@ -1,0 +1,16 @@
+offset	target	symbol	identity
+0x064	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	bound
+0x07d	007446a0	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	bound
+0x08c	00643b3b	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ	bound
+0x09d	00744440	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	bound
+0x0a8	00744450	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ	bound
+0x0cc	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x0d5	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x11f	00744950	?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ	bound
+0x12a	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x133	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	bound
+0x1a1	013ce558	?GFastOneOverSqrtTable@@3PAKA	bound
+0x1cf	0122ded4	__real@40400000	literal identical
+0x1d9	0122f59c	__real@3f000000	literal identical
+0x202	007445d0	?GetFOV@CTCPerceiveThing@@QBEMXZ	bound
+0x208	0124f2b8	__real@401921fb60000000	literal identical

@@ -1,0 +1,7 @@
+address	set	grade	true_extent	body	operands	pick_any	vtables	behavior
+00d0ee70	UNMATCHED	DIFFER	1989	1950 bytes; scoped controls 1973 and 1982	81/81 emitted direct and data operands aligned; 3 native-only cleanup calls; 35 indirect calls audited	12 equal and 4 unequal unreferenced mapped copies	113/113 native slots across four tables	VC7.1 standalone PASS; 1,568 production-linked cancellation cases PASS
+0046496f	RESPELL	RELOCATION_MATCH	52	52/52, 0 differing bytes	one memmove target	none mapped	none	standalone and linked production PASS
+004502eb	RESPELL	MATCH	11	11/11, 0 differing bytes	none	none mapped	none	standalone and linked production PASS
+00450c72	RESPELL	PUBLIC_BASE_AMBIGUITY	15	15/15, equivalent public and base bodies	none	00d032f0 competing public constructor differs	none	standalone and linked production PASS
+00d032f0	RESPELL	OWNER_SELECTION_HOLD	645	645/645, 0 differing bytes in either destructor-layer control	28/28 listed; cleanup 0045151c ambiguous	005156d0 clear NEQ; competing 00450c72 public ctor differs	none	stock standalone fixture PASS
+00f1eed0	UNMATCHED	DIFFER	9262	one SIB in replay; 286 differing positions on stock shared headers	321 replay; 322 shared headers	18 EQ, 1 unused NEQ in replay	113/113 slots	VC7.1 standalone PASS

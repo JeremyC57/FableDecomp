@@ -1,0 +1,11 @@
+## Oakvale Intro register_scripts.obj comparison
+
+The selected primary now matches all 3,306 bytes and 212 bound operands in the factory and production RegisterScripts builds. The source, replay, provenance and current integration gates are in t1b/00daadd0/grouped/PROBES.md. The experiments below record earlier builds.
+
+Both PDBs identify the virtual function as `NScript::CQ_NewOakValeIntroScript::Init`. FableWin.pdb puts the inline-marked function in `Debug\register_scripts.obj`. The checked executable calls the same vector append operation 42 times, once per string literal. The retail executable expands all 42 appends, calls the copy constructor for the first 22 and calls `std::_Construct<CCharString,CCharString>` at 0044B110 for the last 20. The transition is inside the six `VillagerSpeechFemaleGood` appends.
+
+`probe.py` compiles the inline class and original `Alloc` factory with stock VC7.1. Alone, the factory emits an Init with 42 out-of-line appends and 1,757 bytes. With the real `CV_TalentlessBardScript::ProcessSongsMorality` (00EDA9B0) and `ProcessSongsRenown` (00EDAAD0) from the same original object, the compiler expands all 42 appends and calls the copy constructor at all 42 sites. The resulting 3,406-byte function agrees through offset 1,879 when the COFF operands are masked. `GRADES.tsv` records both builds.
+
+The separate `budget/probe.py` diagnostic rebuilds a 3,054-byte function with the first 2,797 bytes matching retail after binding all 178 operands in that prefix. It checks each named call and global against its retail address and compares each literal's complete contents at the target address. The first 35 appends have the retail expansion pattern. Seven late calls to `push_back` account for the shorter tail. This diagnostic uses stock VC7.1 with a per-function optimization pragma, /Og-, /d2vol6, a brace scope for each append and an explicit null guard on the placement construction. Those source choices are diagnostic assumptions. The checked executable supplies the original names, literal order and argument types. `budget/GRADE.tsv` and `budget/PREFIX_OPERANDS.tsv` are the reproducible results.
+
+The row remains DIFFER. The existing shared headers and production source stay authoritative for the canonical grade.

@@ -1,0 +1,5 @@
+address	stock_source	after_verification
+00cb21a0	global_strtoul_00cb21a0.cpp	143 bytes, same private parser compiled with the locale setter
+00cb37a0	global_CheckInputLocale_00cb37a0.cpp	280 bytes and 28 fields, actual writer exercised in linked test
+00cb38e0	global_ImeUiRenderUI_00cb38e0.cpp	2644 bytes and 158 fields, orientation reference ported
+00cb48a0	global_ImeUiProcessMessage_00cb48a0.cpp	2160 bytes and 137 fields, actual caller exercised in linked test

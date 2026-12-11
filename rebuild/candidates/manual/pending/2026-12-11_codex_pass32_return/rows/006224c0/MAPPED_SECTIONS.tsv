@@ -1,0 +1,104 @@
+address	candidate_bytes	fields	differing_bytes_in_overlap	first_offsets	symbol
+00405c10	5	0	0		??2@YAPAXIPAX@Z
+0041c780	11	0	0		??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0041c7a0	7	0	0		?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	22	0	0		??9_List_iterator_base@std@@QBE_NABU01@@Z
+0048514c	23	0	0		??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YIPAPAVCComponent@NUISystem@@PAPAV12@IABQAV12@@Z
+004292c0	44	0	0		?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0041c820	16	0	0		??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+0041c830	22	0	0		??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+0042d9a0	36	3	0		??_GCDefPointeeBase@@UAEPAXI@Z
+00415d70	25	2	0		?GetString@CDefString@@QBE?AVCCharString@@XZ
+0052e470	35	3	0		?ConvertX@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+0052e4d0	35	3	0		?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+0052e580	80	5	0		?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z
+00405f00	62	5	0		?GFIntToWideString@@YI?AVCWideString@@J@Z
+004038c0	48	0	0		??_H@YGXPAXIHP6EPAX0@Z@Z
+00401400	49	0	0		??_I@YGXPAXIHP6EX0@Z@Z
+0041ba30	25	0	0		??0?$CCountedPointer@VCGraphicDataBank@@@@QAE@ABV0@@Z
+00419108	53	1	22	+9,+13,+1a,+1b,+1d,+1e,+24,+25	?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ
+004291de	53	1	22	+9,+13,+1a,+1b,+1d,+1e,+24,+25	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ
+00428b10	11	0	0		?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+00429160	53	1	22	+9,+13,+1a,+1b,+1d,+1e,+24,+25	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ
+0042925c	53	1	22	+9,+13,+1a,+1b,+1d,+1e,+24,+25	?ReleaseData@?$CCountedPointer@VCText@NUISystem@@@@QAEXXZ
+00429288	53	1	22	+9,+13,+1a,+1b,+1d,+1e,+24,+25	?ReleaseData@?$CCountedPointer@VCList@NUISystem@@@@QAEXXZ
+00411570	40	0	0		?Compare@?$CBasicString@D@@KIJPBD0@Z
+0040dce0	21	0	0		??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+004a9730	37	4	0		??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+006a2ba0	37	4	0		??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+0080dec0	37	4	0		??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+0080e1a0	37	4	0		??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+004a9710	30	2	0		??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+00429460	67	1	61	+1,+2,+3,+4,+5,+6,+7,+8	?ShareData@?$CCountedPointer@VCText@NUISystem@@@@QAEXPAVCText@NUISystem@@PAVCCPPointerInfo@@@Z
+00429486	67	1	61	+1,+2,+3,+4,+5,+6,+7,+8	?ShareData@?$CCountedPointer@VCList@NUISystem@@@@QAEXPAVCList@NUISystem@@PAVCCPPointerInfo@@@Z
+00429cfb	62	0	58	+0,+1,+2,+3,+4,+5,+6,+7	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+004294e2	64	0	42	+1,+5,+a,+d,+12,+16,+19,+1a	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0042a944	29	1	0		??0?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABU01@@Z
+004a93c0	34	1	0		??8?$CBasicString@D@@QBE_NABV0@@Z
+004a96f0	32	3	0		??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+004194b5	53	1	48	+0,+1,+2,+3,+4,+5,+6,+7	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+00429c15	78	2	53	+c,+14,+15,+16,+17,+18,+19,+1a	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z
+00429c53	53	1	48	+0,+1,+2,+3,+4,+5,+6,+7	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+00429c6f	103	3	87	+3,+4,+5,+6,+7,+8,+9,+a	?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z
+00429b72	53	1	41	+0,+1,+2,+3,+4,+5,+6,+7	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+00429d8e	53	1	49	+0,+1,+2,+3,+4,+5,+6,+7	??1?$CCountedPointer@VCList@NUISystem@@@@QAE@XZ
+004365b0	60	0	0		?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0040f020	60	0	0		?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0042a2ca	70	1	61	+4,+5,+6,+7,+8,+9,+a,+b	??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCText@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+0042a2db	70	1	61	+4,+5,+6,+7,+8,+9,+a,+b	??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCList@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+004a9cb0	51	2	0		?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z
+004cc340	36	2	0		??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+006235f0	79	0	0		??F?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+0050e190	79	0	0		??F?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAEAAU01@XZ
+0042b312	98	1	0		??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z
+0061a260	84	5	0		?IsQuestCardAvailable@CTCInventoryQuests@@QBE_NABVCTCQuestCard@@@Z
+0042ab01	32	1	22	+3,+4,+5,+6,+7,+8,+a,+b	??0?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z
+0042ab58	32	1	23	+3,+4,+5,+6,+7,+8,+9,+a	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+00429fbe	28	1	21	+7,+8,+9,+a,+b,+c,+d,+e	?_M_create_node@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@ABQAVCActionParam@NUISystem@@@Z
+0042a141	47	1	32	+b,+c,+d,+e,+f,+10,+11,+12	?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ
+0042a168	47	1	32	+b,+c,+d,+e,+f,+10,+11,+12	?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+00623560	51	2	0		?_M_erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@Z
+0050fa40	56	1	0		??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+0042bdf0	46	2	32	+a,+b,+c,+d,+e,+f,+10,+11	?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z
+00410de0	63	3	0		?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004ac140	66	2	0		??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ
+0042aadc	53	1	48	+0,+1,+2,+7,+8,+9,+a,+b	?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@ABQAVCActionParam@NUISystem@@@Z
+0042ab1c	62	2	51	+1,+2,+3,+4,+5,+6,+7,+8	??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ
+0042ab33	53	1	48	+0,+1,+2,+7,+8,+9,+a,+b	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+0042ab73	62	2	51	+1,+2,+3,+4,+5,+6,+7,+8	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+00436ac0	216	4	0		?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+00512da0	180	3	0		?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@_N@2@ABJ@Z
+00514160	95	2	0		??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+00cd2d0b	14	1	0		??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+004ac1d0	50	1	0		?_M_clear@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXXZ
+00624240	191	3	0		?_M_insert@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@2@0@Z
+0042cb08	202	5	173	+0,+2,+3,+4,+5,+6,+7,+8	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCUIState@NUISystem@@@2@0@Z
+0042cee3	180	3	161	+0,+2,+3,+4,+5,+7,+8,+9	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z
+00485dbc	137	5	0		?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z
+00486024	49	1	0		?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z
+004118c0	58	3	0		?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+004ac8a0	66	2	0		??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+0042b646	45	1	40	+0,+2,+3,+4,+5,+a,+b,+c	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+0042b687	45	1	40	+0,+2,+3,+4,+5,+a,+b,+c	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+004406d0	50	1	0		??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+00436c80	50	1	0		?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z
+005157f0	54	1	0		??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+00517810	54	1	0		??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+00514230	40	1	0		?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@2@ABJ@Z
+0053fd00	20	2	9	+3,+4,+5,+6,+b,+c,+d,+e	??1CAction@NUISystem@@QAE@XZ
+00624620	180	3	0		?insert_unique@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@_N@2@ABU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@2@@Z
+004ac940	266	9	145	+55,+56,+57,+58,+59,+5a,+5b,+5d	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+0042d2c6	518	12	463	+0,+1,+2,+3,+4,+5,+6,+7	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z
+0042be50	64	2	55	+0,+2,+3,+4,+5,+6,+7,+8	??0CAction@NUISystem@@QAE@XZ
+004ad520	82	5	0		?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z
+0042d4d3	31	1	21	+0,+1,+7,+8,+a,+b,+c,+d	?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z
+00429f43	34	3	16	+6,+7,+8,+9,+a,+f,+10,+11	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z
+00518e80	19	0	18	+0,+1,+3,+4,+5,+6,+7,+8	??0?$map@VCCharString@@VC2DVector@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@4@@std@@QAE@ABV01@@Z
+0051a110	158	8	0		??1CRegion@@QAE@XZ
+00430300	33	3	0		??1CParentDefClassBase@@UAE@XZ
+0042aa29	78	2	52	+c,+14,+15,+16,+17,+18,+19,+1a	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z
+0051a900	166	6	32	+66,+67,+68,+69,+6a,+6b,+6c,+6d	??0CRegion@@QAE@ABV0@@Z
+0051cf10	283	7	75	+be,+c2,+c3,+c5,+c6,+c7,+c8,+c9	?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ABU__false_type@2@I_N@Z
+0051d200	59	2	0		?push_back@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXABVCRegion@@@Z
+0061e6d0	12356	513	0		?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@3@W4QuestScreenType@@2@Z
+006224c0	1338	66	0		?OpenInventoryPC@CTCInventoryQuests@@UAEXXZ

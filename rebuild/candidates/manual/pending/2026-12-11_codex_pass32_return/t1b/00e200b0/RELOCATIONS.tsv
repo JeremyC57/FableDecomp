@@ -1,0 +1,15 @@
+offset	target	symbol	identity
+0x007	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x013	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x01c	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x03f	0099eae0	??1CCharString@@QAE@XZ	bound
+0x06e	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x07f	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x091	01238c8c	??_7CScriptThing@@6B@	bound
+0x0b5	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x0c7	01238c8c	??_7CScriptThing@@6B@	bound
+0x101	01238c8c	??_7CScriptThing@@6B@	bound
+0x11d	00bfe9bc	??3@YAXPAX@Z	bound
+0x131	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x13f	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x148	004aa840	??1CScriptThing@@UAE@XZ	bound

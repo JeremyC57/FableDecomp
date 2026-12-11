@@ -1,0 +1,9 @@
+offset	target	symbol	identity
+0x025	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	bound
+0x03b	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x058	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	bound
+0x063	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x082	00d6bb80	?SpawnEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	bound
+0x08e	012d22d4	??_C@_0BL@DNBHCEFN@CREATURE_BS_GUARD_CROSSBOW?$AA@	literal identical
+0x093	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x0a3	00d6bb80	?SpawnEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	bound

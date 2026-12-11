@@ -1,0 +1,27 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+006b83f0	CEnvironmentSpellEffectInterpolator_ScreenFilterFadeOut_006b83f0.cpp	RETAIL_MATCH	24	1	UNCHANGED	/O2 /Oy /W3
+006b85d0	CEnvironmentSpellEffectInterpolator_ScreenFilterFadeTo_006b85d0.cpp	RETAIL_MATCH	102	1	UNCHANGED	/O2 /Oy /W3 /Gr
+006b42f0	CEnvironment_RenderUpdate_006b42f0.cpp	RETAIL_MATCH	1543	31	UNCHANGED	/O2 /Oy /W3
+006b32a0	CEnvironment_UpdateInterpolation_006b32a0.cpp	RETAIL_MATCH	11	1	UNCHANGED	/O2 /Oy /W3
+0079d360	CTCBulletTime_CTCBulletTime_0079d360.cpp	RETAIL_MATCH	1115	66	UNCHANGED	/O2 /Oy /W3
+0079c750	CTCBulletTime_PlayCreatureOnHitEffect_0079c750.cpp	RETAIL_MATCH	298	15	UNCHANGED	/O2 /Oy /W3
+0079d7e0	CTCBulletTime_UnPause_0079d7e0.cpp	RETAIL_MATCH	732	35	UNCHANGED	/O2 /Oy /W3
+00882fe0	CEnvironmentSpellEffectInterfaceCScreenFilterParams_LerpTo_00882fe0.cpp	RETAIL_MATCH	316	3	UNCHANGED	/O2 /Oy /W3
+00883f10	CRetailList00883f10_BuyNode_00883f10.cpp	RETAIL_MATCH	88	3	UNCHANGED	/O2 /Oy /W3
+00884770	CRetailTree00884490_operator_00884770.cpp	RETAIL_MATCH	178	2	UNCHANGED	/O2 /Oy /W3 /Gr
+008842d0	CRetailTreeerase008834f0_CRetailTreeerase008834f0_008842d0.cpp	RETAIL_MATCH	66	2	UNCHANGED	/O2 /Oy /W3 /Gr
+00882000	NScreenEffectCScreenEffectPriorityStackCDisplacementProcess_OnErase_00882000.cpp	RETAIL_MATCH	3	0	UNCHANGED	/O2 /Oy /W3
+008826e0	NScreenEffectCScreenEffectPriorityStackCRadialBlurProcess_OnErase_008826e0.cpp	RETAIL_MATCH	3	0	UNCHANGED	/O2 /Oy /W3
+00884b60	NScreenEffectCScreenEffectPriorityStackCScreenFilterEntry_CScreenFilterEntry_00884b60.cpp	RETAIL_MATCH	83	4	UNCHANGED	/O2 /Oy /W3 /Gr
+00880f50	NScreenEffectCScreenEffectPriorityStackCScreenFilterProcess_OnErase_00880f50.cpp	RETAIL_MATCH	12	1	UNCHANGED	/O2 /Oy /W3
+00881780	NScreenEffectCScreenEffectPriorityStack_InsertDisplacementEntry_00881780.cpp	RETAIL_MATCH	157	5	UNCHANGED	/O2 /Oy /W3
+00881690	NScreenEffectCScreenEffectPriorityStack_InsertRadialBlurEntry_00881690.cpp	RETAIL_MATCH	229	6	UNCHANGED	/O2 /Oy /W3
+00881c90	NScreenEffectCScreenEffectPriorityStack_InsertScreenFilterEntry_00881c90.cpp	RETAIL_MATCH	874	30	UNCHANGED	/O2 /Oy /W3 /Gr
+00881a40	NScreenEffectCScreenEffectPriorityStack_ScreenFilterSetFlags_00881a40.cpp	RETAIL_MATCH	581	24	UNCHANGED	/O2 /Oy /W3
+00884c70	STLmap_operator_00884c70.cpp	RETAIL_MATCH	207	10	UNCHANGED	/O2 /Oy /W3 /Gr
+00884710	stdRbtreeNScreenEffectCScreenEffectPriorityStackCStackEntryNScreenEffectCScreenE_erase_00884710.cpp	RETAIL_MATCH	83	3	UNCHANGED	/O2 /Oy /W3
+00883d20	stdRbtree_Rbtree_00883d20.cpp	RETAIL_MATCH	56	1	UNCHANGED	/O2 /Oy /W3
+00883860	stdRbtree_find_00883860.cpp	RETAIL_MATCH	71	0	UNCHANGED	/O2 /Oy /W3
+00882ef0	std_distance_00882ef0.cpp	RETAIL_MATCH	78	0	UNCHANGED	/O2 /Oy /W3
+008834f0	unattributed_FreeTreeCTreeOwner008834f0_008834f0.cpp	RETAIL_MATCH	59	3	UNCHANGED	/O2 /Oy /W3 /Gr
+008a9880	CGameScriptInterface_ScreenFilterFadeTo_008a9880.cpp	RETAIL_MATCH	363	12	UNCHANGED	/O2 /Oy /W3 /Gr

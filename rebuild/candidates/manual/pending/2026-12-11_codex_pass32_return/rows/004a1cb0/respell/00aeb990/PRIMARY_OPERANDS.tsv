@@ -1,0 +1,9 @@
+field	symbol	target
+00aeb991	?RenderingEnabled@NParticleEngine@@3_NA	0139950c
+00aeb9ca	?StartFrame@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00aeb550
+00aeb9d1	_malloc	00bfea0e
+00aeb9f3	?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAV?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@JABVCEnginePrimitivePrepareInfo@@@Z	00aeb2d0
+00aeba2a	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	00aee560
+00aeba39	?clear@?$_List_base@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXXZ	00aec840
+00aeba3f	_free	00bfea14
+00aeba6a	?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z	00aee940

@@ -1,0 +1,120 @@
+offset	target	symbol	identity
+0x01e	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x032	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x043	012d26f8	??_C@_09LOHCEFJN@HTG_Guard?$AA@	literal identical
+0x058	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x076	0099eae0	??1CCharString@@QAE@XZ	bound
+0x07d	012d270c	??_C@_0N@DCFJILA@HTG_Prisoner?$AA@	literal identical
+0x086	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x0a4	0099eae0	??1CCharString@@QAE@XZ	bound
+0x0ad	0099a2d0	??0CBaseClass@@QAE@XZ	bound
+0x0b4	012d2ed8	??_C@_0BB@JLCONABI@HTG_TalkingPoint?$AA@	literal identical
+0x0c0	01238c8c	??_7CScriptThing@@6B@	bound
+0x0cd	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x116	00bfe9bc	??3@YAXPAX@Z	bound
+0x130	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x139	0099eae0	??1CCharString@@QAE@XZ	bound
+0x142	00cbed00	?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	bound
+0x15b	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x186	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x1a0	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	bound
+0x1b3	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x1cd	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	bound
+0x1d8	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x1e9	00cbed48	?AreAllThingsInVectorAlive@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	bound
+0x1f4	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x20f	008ac9d0	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@0@Z	bound
+0x216	012d26f8	??_C@_09LOHCEFJN@HTG_Guard?$AA@	literal identical
+0x21f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x23d	0099eae0	??1CCharString@@QAE@XZ	bound
+0x267	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x27c	0143e8ec	?NullString@CScriptThing@@1VCCharString@@A	Ego_r and FableWin PUB32; Ego_d protected member
+0x285	0099ec30	??0CCharString@@QAE@ABV0@@Z	bound
+0x29a	0099e7f0	?GFCharStringToInt@@YIJABVCCharString@@@Z	bound
+0x2a5	0099eae0	??1CCharString@@QAE@XZ	bound
+0x2b8	00d77314	$L8224	same-section label
+0x2f8	012d2eb0	??_C@_0CH@MJLHNHHG@TEXT_QST_030_BSJ_CONVERSATION_GU@	literal identical
+0x304	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x32e	0099eae0	??1CCharString@@QAE@XZ	bound
+0x335	012d2e88	??_C@_0CH@NLACHIJI@TEXT_QST_030_BSJ_CONVERSATION_GU@	literal identical
+0x341	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x36b	0099eae0	??1CCharString@@QAE@XZ	bound
+0x37c	012d2e60	??_C@_0CH@OCJKIELF@TEXT_QST_030_BSJ_CONVERSATION_GU@	literal identical
+0x388	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x3f2	012d2e38	??_C@_0CH@BIGLAMCE@TEXT_QST_030_DFO_CONVERSATION_GU@	literal identical
+0x3fe	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x43c	0099eae0	??1CCharString@@QAE@XZ	bound
+0x443	012d2e0c	??_C@_0CJ@LADAIPEO@TEXT_QST_030_DFO_CONVERSATION_PR@	literal identical
+0x44f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x47a	0099eae0	??1CCharString@@QAE@XZ	bound
+0x48b	012d2de4	??_C@_0CH@DDEGFPOH@TEXT_QST_030_DFO_CONVERSATION_GU@	literal identical
+0x494	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x4f8	012d2dbc	??_C@_0CH@ONBDOGIP@TEXT_QST_030_DFT_CONVERSATION_GU@	literal identical
+0x504	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x52b	0099eae0	??1CCharString@@QAE@XZ	bound
+0x532	012d2d94	??_C@_0CH@PPKGEJGB@TEXT_QST_030_DFT_CONVERSATION_GU@	literal identical
+0x53b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x55f	0099eae0	??1CCharString@@QAE@XZ	bound
+0x570	012d2d6c	??_C@_0CH@MGDOLFEM@TEXT_QST_030_DFT_CONVERSATION_GU@	literal identical
+0x57c	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x5e6	012d2d44	??_C@_0CG@CCMHGKEL@TEXT_QST_030_GW_CONVERSATION_GUA@	literal identical
+0x5ef	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x613	0099eae0	??1CCharString@@QAE@XZ	bound
+0x61a	012d2d1c	??_C@_0CG@DAHCMFKF@TEXT_QST_030_GW_CONVERSATION_GUA@	literal identical
+0x626	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x650	0099eae0	??1CCharString@@QAE@XZ	bound
+0x661	012d2cf4	??_C@_0CG@JOKDJII@TEXT_QST_030_GW_CONVERSATION_GUA@	literal identical
+0x66a	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x69e	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x6b3	0143e8ec	?NullString@CScriptThing@@1VCCharString@@A	Ego_r and FableWin PUB32; Ego_d protected member
+0x6bc	0099ec30	??0CCharString@@QAE@ABV0@@Z	bound
+0x6d1	0099e7f0	?GFCharStringToInt@@YIJABVCCharString@@@Z	bound
+0x6dc	0099eae0	??1CCharString@@QAE@XZ	bound
+0x6ef	00d77324	$L8225	same-section label
+0x71b	012d2cc8	??_C@_0CK@LHHHDMKB@TEXT_QST_030_BSJ_CONVERSATION_GU@	literal identical
+0x727	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x752	0099eae0	??1CCharString@@QAE@XZ	bound
+0x759	012d2c98	??_C@_0CN@NDGONNIH@TEXT_QST_030_BSJ_CONVERSATION_PR@	literal identical
+0x762	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x7b6	012d2c6c	??_C@_0CK@DFOGEEIF@TEXT_QST_030_DFO_CONVERSATION_GU@	literal identical
+0x7c2	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x800	0099eae0	??1CCharString@@QAE@XZ	bound
+0x807	012d2c3c	??_C@_0CN@IMMEGDBF@TEXT_QST_030_DFO_CONVERSATION_PR@	literal identical
+0x810	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x861	012d2c10	??_C@_0CK@BKIEBEJJ@TEXT_QST_030_DFT_CONVERSATION_GU@	literal identical
+0x86a	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x8a2	0099eae0	??1CCharString@@QAE@XZ	bound
+0x8a9	012d2be0	??_C@_0CN@IAPPGEAO@TEXT_QST_030_DFT_CONVERSATION_PR@	literal identical
+0x8b2	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x903	012d2bb4	??_C@_0CJ@KLECPBNN@TEXT_QST_030_GW_CONVERSATION_GUA@	literal identical
+0x90c	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x931	0099eae0	??1CCharString@@QAE@XZ	bound
+0x938	012d2b8c	??_C@_0CI@HABAHEEJ@TEXT_QST_030_GW_CONVERSATION_PRI@	literal identical
+0x941	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x966	0099eae0	??1CCharString@@QAE@XZ	bound
+0x980	012d2ed8	??_C@_0BB@JLCONABI@HTG_TalkingPoint?$AA@	literal identical
+0x98c	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x9d5	00bfe9bc	??3@YAXPAX@Z	bound
+0x9f4	01238c8c	??_7CScriptThing@@6B@	bound
+0xa10	00bfe9bc	??3@YAXPAX@Z	bound
+0xa24	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0xa2d	0099eae0	??1CCharString@@QAE@XZ	bound
+0xa36	00cbed00	?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	bound
+0xa45	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0xa4e	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xa57	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xa60	008ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	bound
+0xa76	01238c8c	??_7CScriptThing@@6B@	bound
+0xa96	00bfe9bc	??3@YAXPAX@Z	bound
+0xaaa	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0xad0	00bfe9bc	??3@YAXPAX@Z	bound
+0xae4	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0xb10	00bfea14	_free	bound
+0xb24	00d76aac	$L6721	same-section label
+0xb28	00d76ba6	$L6730	same-section label
+0xb2c	00d76cac	$L6739	same-section label
+0xb30	00d76d9a	$L6748	same-section label
+0xb34	00d76ee3	$L6766	same-section label
+0xb38	00d76f7e	$L6772	same-section label
+0xb3c	00d77029	$L6778	same-section label
+0xb40	00d770cb	$L6784	same-section label

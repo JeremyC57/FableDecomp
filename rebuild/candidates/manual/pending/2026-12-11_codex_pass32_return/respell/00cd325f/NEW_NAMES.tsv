@@ -1,0 +1,3 @@
+address	symbol	sources
+00cd325f	?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ	The independently reconstructed typed _M_insert_overflow makes the protected _M_clear call immediately before _M_set. Shared STLport vector header and multiple protected instantiations corroborate its access and signature.
+00cd2725	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	STLport nontrivial range destructor, typed from FableWin FollowerHandles, the exact 35-byte vector destructor and the independently landed typed vector erase.

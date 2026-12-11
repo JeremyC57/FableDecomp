@@ -1,0 +1,4 @@
+address	symbol	sources
+006bb350	?GetTimeFrom24HourClock@CGameTimeManager@@QBEMJ@Z	Ego_r and FableWin both publish this name. The 51-byte precursor matches all three bound float operands, and the debug editor calls it four times from the matching overload.
+0122dc88	__real@3d2aaaab	Both public symbol sets record this IEEE single constant. The standalone clock conversion and the matched parent load its 1/24 value at this retail address.
+0125bb08	__real@3c888889	VC7.1 produces this COFF symbol for the single-precision 1/60 multiplier. All four uses in the matched clock query and the standalone conversion resolve to this exact IEEE value and address.

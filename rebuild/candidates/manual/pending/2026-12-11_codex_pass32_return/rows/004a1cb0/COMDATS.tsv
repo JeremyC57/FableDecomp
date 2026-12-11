@@ -1,0 +1,87 @@
+symbol	size	retail_owner	verification
+??2@YAPAXIPAX@Z	5	00405c10	exact after full relocation
+??0__true_type@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		no address in the supplied binding, self or spelling tables
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	exact after full relocation
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	exact after full relocation
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	exact after full relocation
+??RCThingFilter_None@@QBE_NABVCThing@@@Z	5		no address in the supplied binding, self or spelling tables
+?AddRef@CIVCountedPointeeBase@@QBEXXZ	4		no address in the supplied binding, self or spelling tables
+?Release@CIVCountedPointeeBase@@QBEJXZ	8		no address in the supplied binding, self or spelling tables
+?GetDefGlobalIndex@CThing@@QBEKXZ	8		no address in the supplied binding, self or spelling tables
+?IsAlive@CThing@@QBE_NXZ	14		no address in the supplied binding, self or spelling tables
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	4		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@MMM@Z	25		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+??TC3DVector@@QBE?BV0@ABV0@@Z	57		no address in the supplied binding, self or spelling tables
+?StatGetType@CThingBuilding@@SIJXZ	6		no address in the supplied binding, self or spelling tables
+?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ	4		no address in the supplied binding, self or spelling tables
+?HasPhysicsMeshObject@CTCPhysicsBase@@QBE_NXZ	15		no address in the supplied binding, self or spelling tables
+?GetDeterminant@CMatrix3x4@@QBEMXZ	55		no address in the supplied binding, self or spelling tables
+??0CMatrix3x4@@QAE@W4EMatrix34Init@@@Z	55		no address in the supplied binding, self or spelling tables
+?PreScale@CMatrix3x4@@QAEXM@Z	91		no address in the supplied binding, self or spelling tables
+?PostTranslate@CMatrix3x4@@QAEXABVC3DVector@@@Z	33		no address in the supplied binding, self or spelling tables
+?SetInverse@CMatrix3x4@@QAEXABV1@@Z	305		no address in the supplied binding, self or spelling tables
+?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ	4		no address in the supplied binding, self or spelling tables
+?GetUp@CRightHandedSet@@QBEABVC3DVector@@XZ	3		no address in the supplied binding, self or spelling tables
+?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	55	0049ce00	exact after full relocation
+??0C3DBoundingSphere@@QAE@ABVC3DVector@@M@Z	32		no address in the supplied binding, self or spelling tables
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ	13		no address in the supplied binding, self or spelling tables
+??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z	29		no address in the supplied binding, self or spelling tables
+?GetBoundingBox@CPhysicsMesh@@QBEABVC3DBoundingBox@@XZ	7		no address in the supplied binding, self or spelling tables
+??0C3DBoundingSphere@@QAE@ABV0@@Z	31		no address in the supplied binding, self or spelling tables
+??0C3DBoundingBox@@QAE@ABV0@@Z	43		no address in the supplied binding, self or spelling tables
+??C?$scoped_ptr@VCEnvironment@@@boost@@QBEPAVCEnvironment@@XZ	3		no address in the supplied binding, self or spelling tables
+??D?$scoped_ptr@VCThingSearchTools@@@boost@@QBEAAVCThingSearchTools@@XZ	3		no address in the supplied binding, self or spelling tables
+??C?$scoped_ptr@VCThingManager@@@boost@@QBEPAVCThingManager@@XZ	3		no address in the supplied binding, self or spelling tables
+??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z	12		no address in the supplied binding, self or spelling tables
+??0?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@ABV0@@Z	20		no address in the supplied binding, self or spelling tables
+??C?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QBEPBVCPhysicsMesh@@XZ	3		no address in the supplied binding, self or spelling tables
+?size@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QBEIXZ	9		no address in the supplied binding, self or spelling tables
+??A?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAEAAPAVCThingBuilding@@I@Z	12		no address in the supplied binding, self or spelling tables
+??0?$allocator@PAVCThingBuilding@@@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??1?$allocator@PAVCThingBuilding@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+??0?$CDefPointer@$$CBVCThingBuildingDef@@@@QAE@W4ENullDef@@@Z	11		no address in the supplied binding, self or spelling tables
+?Release@?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAEXXZ	27		no address in the supplied binding, self or spelling tables
+?Get@?$CDefPointer@$$CBVCThingBuildingDef@@@@QBEPBVCThingBuildingDef@@XZ	3		no address in the supplied binding, self or spelling tables
+?Release@?$CDefPointer@$$CBVCThingBuildingDef@@@@QAEXXZ	27		no address in the supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAPAVCThingBuilding@@PAV1@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@PAVCThingBuilding@@@std@@QAEXPAPAVCThingBuilding@@I@Z	18		no address in the supplied binding, self or spelling tables
+??0?$allocator@PAVCThingBuilding@@@std@@QAE@ABV01@@Z	5		no address in the supplied binding, self or spelling tables
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ	6		no address in the supplied binding, self or spelling tables
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ	9		no address in the supplied binding, self or spelling tables
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ	3		no address in the supplied binding, self or spelling tables
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		no address in the supplied binding, self or spelling tables
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	27		no address in the supplied binding, self or spelling tables
+??$_Construct@PAVCThingBuilding@@PAV1@@std@@YAXPAPAVCThingBuilding@@ABQAV1@@Z	17		no address in the supplied binding, self or spelling tables
+?_M_set@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXPAPAVCThingBuilding@@00@Z	23		no address in the supplied binding, self or spelling tables
+?allocate@?$allocator@PAVCThingBuilding@@@std@@QAEPAPAVCThingBuilding@@IPBX@Z	28		no address in the supplied binding, self or spelling tables
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		no address in the supplied binding, self or spelling tables
+??$max@I@std@@YAABIABI0@Z	17		no address in the supplied binding, self or spelling tables
+??$fill_n@PAPAVCThingBuilding@@IPAV1@@std@@YAPAPAVCThingBuilding@@PAPAV1@IABQAV1@@Z	29		no address in the supplied binding, self or spelling tables
+??$__destroy_aux@PAPAVCThingBuilding@@@std@@YAXPAPAVCThingBuilding@@0ABU__true_type@0@@Z	1		no address in the supplied binding, self or spelling tables
+?GetThingSearchTools@CWorld@@QAEAAVCThingSearchTools@@XZ	4		no address in the supplied binding, self or spelling tables
+?IsIncludedInThingScans@CThing@@QBE_NXZ	36	0048bc40	exact after full relocation
+??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z	127	0049d000	exact after full relocation
+??1?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ	27		no address in the supplied binding, self or spelling tables
+??1?$CDefPointer@$$CBVCThingBuildingDef@@@@QAE@XZ	27		no address in the supplied binding, self or spelling tables
+??C?$CDefPointer@$$CBVCThingBuildingDef@@@@QBEPBVCThingBuildingDef@@XZ	3		no address in the supplied binding, self or spelling tables
+??1?$_Vector_base@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0?$_STLP_alloc_proxy@PAPAVCThingBuilding@@PAV1@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAE@ABV?$allocator@PAVCThingBuilding@@@1@PAPAVCThingBuilding@@@Z	11		no address in the supplied binding, self or spelling tables
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	13		no address in the supplied binding, self or spelling tables
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	11		no address in the supplied binding, self or spelling tables
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	27		no address in the supplied binding, self or spelling tables
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBuildingDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	52		no address in the supplied binding, self or spelling tables
+??$__destroy@PAPAVCThingBuilding@@PAV1@@std@@YAXPAPAVCThingBuilding@@00@Z	1		no address in the supplied binding, self or spelling tables
+?GetMesh@CPhysicsMeshObject@@QBE?AV?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@XZ	19		no address in the supplied binding, self or spelling tables
+??0?$_Vector_base@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAE@ABV?$allocator@PAVCThingBuilding@@@1@@Z	15		no address in the supplied binding, self or spelling tables
+??$GetDef@VCThingBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBuildingDef@@@@@Z	108	004ab840	exact after full relocation
+??$_Destroy@PAPAVCThingBuilding@@@std@@YAXPAPAVCThingBuilding@@0@Z	1		no address in the supplied binding, self or spelling tables
+?_M_clear@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXXZ	14		no address in the supplied binding, self or spelling tables
+??0?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAE@ABV?$allocator@PAVCThingBuilding@@@1@@Z	15		no address in the supplied binding, self or spelling tables
+??1?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+?_M_insert_overflow@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXPAPAVCThingBuilding@@ABQAV3@ABU__true_type@2@I_N@Z	216	004ac530	exact after full relocation
+?push_back@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAEXABQAVCThingBuilding@@@Z	50	004ad220	exact after full relocation
+??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z	121	004ad700	exact after full relocation
+?PreparePrimitivesForEngine@CWorld@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	1330	004a1cb0	exact after full relocation

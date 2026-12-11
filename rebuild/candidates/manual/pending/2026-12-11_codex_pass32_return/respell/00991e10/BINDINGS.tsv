@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00991e10	@DeleteIfSet@4	?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z	self

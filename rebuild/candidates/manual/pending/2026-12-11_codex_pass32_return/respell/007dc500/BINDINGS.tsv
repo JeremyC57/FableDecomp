@@ -1,0 +1,4 @@
+owner	site	target	previous	canonical
+007dc500	SELF	007dc500	??$__uninitialized_copy@PBV?$vector@PAVCCard@@@std@@PAV12@@std@@YIPAV?$vector@PAVCCard@@@0@PBV10@0PAV10@ABU__false_type@0@@Z	??$__uninitialized_copy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABU__false_type@0@@Z
+007dc500	+0033	00bfea0e	_malloc	_malloc
+007dc500	+0054	00bfeae6	_memmove	_memmove

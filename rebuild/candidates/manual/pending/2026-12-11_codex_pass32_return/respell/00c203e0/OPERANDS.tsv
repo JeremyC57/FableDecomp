@@ -1,0 +1,2 @@
+offset	target	kind	addend	symbol	evidence
+00c	00c1bb40	20	0	?SetPitch@CSoundPlayParameters@@QAEXM@Z	existing retail binding

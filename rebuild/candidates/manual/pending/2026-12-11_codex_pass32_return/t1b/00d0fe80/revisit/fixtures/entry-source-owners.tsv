@@ -1,0 +1,3 @@
+symbol	object
+?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	thread.obj
+?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	test.obj

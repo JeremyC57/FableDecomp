@@ -1,0 +1,25 @@
+object	vftable	retail_table	slot	symbol	retail_target	verified_by
+00a3a410	??_7CBankStateBlock@@6B@	0x129c82c	0	??_ECBankStateBlock@@UAEPAXI@Z	0x9fcca0	COFF weak external resolves to the byte-checked ??_GCBankStateBlock@@UAEPAXI@Z
+00a3a410	??_7CBankStateBlock@@6B@	0x129c82c	1	__purecall	0xbfea08	Native PE operand and PDB/registered target
+00a3a410	??_7CBankStateBlock@@6B@	0x129c82c	2	__purecall	0xbfea08	Native PE operand and PDB/registered target
+00a3a410	??_7CBankStateBlock@@6B@	0x129c82c	3	__purecall	0xbfea08	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	0	??_ECDiskFileWin32@@UAEPAXI@Z	0x4016b0	COFF weak external resolves to the byte-checked ??_GCDiskFileWin32@@UAEPAXI@Z
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	1	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	0x99a6a0	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	2	?Close@CDiskFileWin32@@UAEXXZ	0x99a920	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	3	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	0x99a960	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	4	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	0x99aa90	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	5	?SetPosition@CDiskFileWin32@@UAEXJ@Z	0x99abf0	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	6	?MovePosition@CDiskFileWin32@@UAEXJ@Z	0x99ac90	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	7	?GetPosition@CDiskFileWin32@@UBEJXZ	0x99abd0	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	8	?SetLength@CDiskFileWin32@@UAEXJ@Z	0x99a560	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	9	?GetLength@CDiskFileWin32@@UBEJXZ	0x401670	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	10	?IsOpen@CDiskFileWin32@@UBE_NXZ	0x401680	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	11	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	0x401690	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	12	?IsIOFinished@CAFile@@UBE_NXZ	0x401650	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	13	?GetAlignment@CAFile@@UBEJXZ	0x401660	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	14	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	0x99ae00	Native PE operand and PDB/registered target
+00a3a410	??_7CDiskFileWin32@@6B@	0x122d06c	15	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	0x99a5a0	Native PE operand and PDB/registered target
+00a3a410	??_7CWADBankStateBlock@@6B@	0x129cfd0	0	??_ECWADBankStateBlock@@UAEPAXI@Z	0xa3a360	COFF weak external resolves to the byte-checked ??_GCWADBankStateBlock@@UAEPAXI@Z
+00a3a410	??_7CWADBankStateBlock@@6B@	0x129cfd0	1	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	0xa3a2c0	Native PE operand and PDB/registered target
+00a3a410	??_7CWADBankStateBlock@@6B@	0x129cfd0	2	?CreateCRC@CWADBankStateBlock@@UAEKXZ	0xa3a2d0	Native PE operand and PDB/registered target
+00a3a410	??_7CWADBankStateBlock@@6B@	0x129cfd0	3	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	0xa3a2e0	Native PE operand and PDB/registered target

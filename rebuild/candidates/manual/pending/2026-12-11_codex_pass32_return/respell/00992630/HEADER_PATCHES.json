@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CASoundManager.h",
+    "old_text": "        CRegisteredBank(const CRegisteredBank&);",
+    "new_text": "        CRegisteredBank(const CRegisteredBank&);\n#ifdef FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32\n        CRegisteredBank& operator=(const CRegisteredBank&); // Anniversary 360 public.\n#endif"
+  }
+]

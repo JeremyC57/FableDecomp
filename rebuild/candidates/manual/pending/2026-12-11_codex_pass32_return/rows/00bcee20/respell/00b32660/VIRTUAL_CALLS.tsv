@@ -1,0 +1,3 @@
+class	native_dispatch	native_table	native_slot	native_target	FableWin_dispatch	FableWin_table	FableWin_slot	FableWin_target	member
+CEnginePrimitiveManager	00b32739	012a53e8	3	00bacd90	02da8971	0446b614	3	02e17600	?FrameStart@CEnginePrimitiveManager@@UAEXXZ
+CEngineClothRenderer	00b32752	012a56ec	1	00bb1ef0	02da8991	04478668	1	02e73410	?FrameStart@CEngineClothRenderer@@UAEXXZ

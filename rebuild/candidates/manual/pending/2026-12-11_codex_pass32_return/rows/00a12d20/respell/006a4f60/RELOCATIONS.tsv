@@ -1,0 +1,4 @@
+function	offset	retail_target	coff_symbol
+006a4f60	0x22	006b0850	?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ
+006a4f60	0x35	00a12d20	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+006a4f60	0x3e	00a127d0	??1CPhysicsMeshObject@@UAE@XZ

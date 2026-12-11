@@ -1,0 +1,3 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00c27d40	00c27d51	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ	20	0	00c1baa0	00c1baa0
+00c27d40	00c27d6c	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	20	0	00c27ba0	00c27ba0

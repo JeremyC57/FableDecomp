@@ -1,0 +1,17 @@
+symbol	size	retail_owner	verification
+??0?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??1?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@QAE@XZ	11		no address in the supplied binding, self or spelling tables
+??0?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??1?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@XZ	11		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXPAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@2@I@Z	31		no address in the supplied binding, self or spelling tables
+??0?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@ABV01@@Z	16		no address in the supplied binding, self or spelling tables
+?allocate@?$__malloc_alloc@$0A@@std@@SAPAXI@Z	26		no address in the supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@U12@V?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@2@@std@@QAE@XZ	11		no address in the supplied binding, self or spelling tables
+?clear@?$_List_base@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXXZ	92	009f7830	exact after full relocation
+??0?$_STLP_alloc_proxy@PAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@U12@V?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@1@PAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@1@@Z	24	009f77b0	exact after full relocation
+?allocate@?$allocator@U?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEPAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@2@IPBX@Z	57	009f76f0	exact after full relocation
+??0?$_List_base@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@ABV?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@1@@Z	102	009f7a30	exact after full relocation
+??1?$_List_base@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@XZ	47		no address in the supplied binding, self or spelling tables
+??0?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@ABV?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@1@@Z	102		no address in the supplied binding, self or spelling tables
+??1?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAE@XZ	47		no address in the supplied binding, self or spelling tables
+??0CVsyncCallbackTimer@@QAE@XZ	354	009f70e0	exact after full relocation

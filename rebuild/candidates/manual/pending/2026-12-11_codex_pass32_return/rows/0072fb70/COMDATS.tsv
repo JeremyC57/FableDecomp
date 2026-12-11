@@ -1,0 +1,123 @@
+object	symbol	size	native	result
+0072fb70.obj	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4		No mapped native owner
+0072fb70.obj	?Release@CIVCountedPointeeBase@@QBEJXZ	8		No mapped native owner
+0072fb70.obj	??2@YAPAXIPAX@Z	5	00405c10	Verified bytes and resolved operands
+0072fb70.obj	??0__true_type@std@@QAE@XZ	3		No mapped native owner
+0072fb70.obj	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		No mapped native owner
+0072fb70.obj	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	Verified bytes and resolved operands
+0072fb70.obj	?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	Verified bytes and resolved operands
+0072fb70.obj	??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	Verified bytes and resolved operands
+0072fb70.obj	?__stl_throw_out_of_range@std@@YAXPBD@Z	18		No mapped native owner
+0072fb70.obj	?GetDefGlobalIndex@CThing@@QBEKXZ	8		No mapped native owner
+0072fb70.obj	?IsDead@CThing@@QBE_NXZ	12		No mapped native owner
+0072fb70.obj	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	4		No mapped native owner
+0072fb70.obj	_sqrtf	7		No mapped native owner
+0072fb70.obj	??0C3DVector@@QAE@XZ	3		No mapped native owner
+0072fb70.obj	??0C3DVector@@QAE@MMM@Z	25		No mapped native owner
+0072fb70.obj	??0C3DVector@@QAE@ABV0@@Z	25		No mapped native owner
+0072fb70.obj	??GC3DVector@@QBE?BV0@ABV0@@Z	35		No mapped native owner
+0072fb70.obj	?GetMagnitude@C3DVector@@QBEMXZ	33	00c25970	Verified bytes and resolved operands
+0072fb70.obj	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4		No mapped native owner
+0072fb70.obj	?PeekVillageMarkers@CTCVillage@@QBEABV?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@XZ	4		No mapped native owner
+0072fb70.obj	?StatGetInterfaceType@CTCVillageMember@@SI?AW4ETCInterfaceType@@XZ	6		No mapped native owner
+0072fb70.obj	?GetGameCamera@CWorld@@QAEPAVCAIGameCameraBase@@XZ	4		No mapped native owner
+0072fb70.obj	?GetGameTimeManager@CWorld@@QAEAAVCGameTimeManager@@XZ	4		No mapped native owner
+0072fb70.obj	?GetDayCount@CGameTimeManager@@QBEJXZ	4		No mapped native owner
+0072fb70.obj	?StatGetTypeName@CCreatureDef@@SI?AVCCharString@@XZ	19		No mapped native owner
+0072fb70.obj	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	46	00487050	Verified bytes and resolved operands
+0072fb70.obj	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@W4ENullDef@@@Z	11		No mapped native owner
+0072fb70.obj	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	5		No mapped native owner
+0072fb70.obj	??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	5		No mapped native owner
+0072fb70.obj	?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ	3		No mapped native owner
+0072fb70.obj	??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@W4ENullDef@@@Z	11		No mapped native owner
+0072fb70.obj	?begin@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEPAPAVCThingMarker@@XZ	3		No mapped native owner
+0072fb70.obj	?end@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEPAPAVCThingMarker@@XZ	4		No mapped native owner
+0072fb70.obj	??0?$allocator@PAVCThingMarker@@@std@@QAE@XZ	3		No mapped native owner
+0072fb70.obj	??1?$allocator@PAVCThingMarker@@@std@@QAE@XZ	1		No mapped native owner
+0072fb70.obj	??E?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEAAU01@XZ	9		No mapped native owner
+0072fb70.obj	?Get@?$CIntelligentPointer@VCThingMarker@@@@QBEPAVCThingMarker@@XZ	5		No mapped native owner
+0072fb70.obj	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		No mapped native owner
+0072fb70.obj	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3		No mapped native owner
+0072fb70.obj	?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ	27		No mapped native owner
+0072fb70.obj	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	27		No mapped native owner
+0072fb70.obj	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	27		No mapped native owner
+0072fb70.obj	?Get@?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ	3		No mapped native owner
+0072fb70.obj	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	27		No mapped native owner
+0072fb70.obj	??0?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		No mapped native owner
+0072fb70.obj	??D?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThingMarker@@@@XZ	6		No mapped native owner
+0072fb70.obj	??1?$_STLP_alloc_proxy@PAPAVCThingMarker@@PAV1@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ	1		No mapped native owner
+0072fb70.obj	?deallocate@?$allocator@PAVCThingMarker@@@std@@QAEXPAPAVCThingMarker@@I@Z	18		No mapped native owner
+0072fb70.obj	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		No mapped native owner
+0072fb70.obj	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		No mapped native owner
+0072fb70.obj	??0?$allocator@PAVCThingMarker@@@std@@QAE@ABV01@@Z	5		No mapped native owner
+0072fb70.obj	??$IS_THING_ALIVE@PAVCThingMarker@@@@YI_NABQAVCThingMarker@@@Z	21		No mapped native owner
+0072fb70.obj	??$_Construct@PAVCThingMarker@@PAV1@@std@@YAXPAPAVCThingMarker@@ABQAV1@@Z	17		No mapped native owner
+0072fb70.obj	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		No mapped native owner
+0072fb70.obj	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		No mapped native owner
+0072fb70.obj	?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		No mapped native owner
+0072fb70.obj	?size@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QBEIXZ	9		No mapped native owner
+0072fb70.obj	?_M_set@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXPAPAVCThingMarker@@00@Z	23		No mapped native owner
+0072fb70.obj	?allocate@?$allocator@PAVCThingMarker@@@std@@QAEPAPAVCThingMarker@@IPBX@Z	28		No mapped native owner
+0072fb70.obj	??$?9VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@H@Z	12		No mapped native owner
+0072fb70.obj	??$max@I@std@@YAABIABI0@Z	17		No mapped native owner
+0072fb70.obj	??$fill_n@PAPAVCThingMarker@@IPAV1@@std@@YAPAPAVCThingMarker@@PAPAV1@IABQAV1@@Z	29		No mapped native owner
+0072fb70.obj	??$__destroy_aux@PAPAVCThingMarker@@@std@@YAXPAPAVCThingMarker@@0ABU__true_type@0@@Z	1		No mapped native owner
+0072fb70.obj	??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ	27		No mapped native owner
+0072fb70.obj	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3		No mapped native owner
+0072fb70.obj	?begin@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@2@XZ	13		No mapped native owner
+0072fb70.obj	?end@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@2@XZ	11		No mapped native owner
+0072fb70.obj	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	27		No mapped native owner
+0072fb70.obj	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	27		No mapped native owner
+0072fb70.obj	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	27		No mapped native owner
+0072fb70.obj	??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ	3		No mapped native owner
+0072fb70.obj	??C?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@VCThingMarker@@@@XZ	6		No mapped native owner
+0072fb70.obj	??1?$_Vector_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ	14		No mapped native owner
+0072fb70.obj	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		No mapped native owner
+0072fb70.obj	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		No mapped native owner
+0072fb70.obj	??0?$_STLP_alloc_proxy@PAPAVCThingMarker@@PAV1@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@ABV?$allocator@PAVCThingMarker@@@1@PAPAVCThingMarker@@@Z	11		No mapped native owner
+0072fb70.obj	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	Verified bytes and resolved operands
+0072fb70.obj	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	52		No mapped native owner
+0072fb70.obj	??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z	20		No mapped native owner
+0072fb70.obj	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	52		No mapped native owner
+0072fb70.obj	??$IS_THING_DEAD@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	36	007304c0	Verified bytes and resolved operands
+0072fb70.obj	??$__destroy@PAPAVCThingMarker@@PAV1@@std@@YAXPAPAVCThingMarker@@00@Z	1		No mapped native owner
+0072fb70.obj	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	98	0042af3c	Verified bytes and resolved operands
+0072fb70.obj	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	162	00485815	Verified bytes and resolved operands
+0072fb70.obj	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		No mapped native owner
+0072fb70.obj	??0?$_Vector_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@ABV?$allocator@PAVCThingMarker@@@1@@Z	15		No mapped native owner
+0072fb70.obj	??$_Destroy@PAPAVCThingMarker@@@std@@YAXPAPAVCThingMarker@@0@Z	1		No mapped native owner
+0072fb70.obj	?_M_clear@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXXZ	14		No mapped native owner
+0072fb70.obj	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	Verified bytes and resolved operands
+0072fb70.obj	??0?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@ABV?$allocator@PAVCThingMarker@@@1@@Z	15		No mapped native owner
+0072fb70.obj	??1?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ	14		No mapped native owner
+0072fb70.obj	?_M_insert_overflow@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXPAPAVCThingMarker@@ABQAV3@ABU__true_type@2@I_N@Z	216	0062e190	Verified bytes and resolved operands
+0072fb70.obj	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	Verified bytes and resolved operands
+0072fb70.obj	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z	50	0062e7e0	Verified bytes and resolved operands
+0072fb70.obj	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCVillageMember@@@Z	112		No mapped native owner
+0072fb70.obj	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z	67		No mapped native owner
+0072fb70.obj	?FrameUpdate@CTCDummyVillager@@UAEXXZ	1278	0072fb70	Verified bytes and resolved operands
+004ab8f0.obj	?IsDead@CThing@@QBE_NXZ	12		No mapped native owner
+004ab8f0.obj	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	5		No mapped native owner
+004ab8f0.obj	??$?9VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@H@Z	12		No mapped native owner
+004ab8f0.obj	??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	5		No mapped native owner
+004ab8f0.obj	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	36	004ab8f0	Verified bytes and resolved operands
+0062e7e0.obj	??2@YAPAXIPAX@Z	5	00405c10	Verified bytes and resolved operands
+0062e7e0.obj	??0__true_type@std@@QAE@XZ	3		No mapped native owner
+0062e7e0.obj	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		No mapped native owner
+0062e7e0.obj	??$_Construct@PAVCThingMarker@@PAV1@@std@@YAXPAPAVCThingMarker@@ABQAV1@@Z	17		No mapped native owner
+0062e7e0.obj	?size@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QBEIXZ	9		No mapped native owner
+0062e7e0.obj	?_M_set@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXPAPAVCThingMarker@@00@Z	23		No mapped native owner
+0062e7e0.obj	?allocate@?$allocator@PAVCThingMarker@@@std@@QAEPAPAVCThingMarker@@IPBX@Z	28		No mapped native owner
+0062e7e0.obj	?deallocate@?$allocator@PAVCThingMarker@@@std@@QAEXPAPAVCThingMarker@@I@Z	18		No mapped native owner
+0062e7e0.obj	??$max@I@std@@YAABIABI0@Z	17		No mapped native owner
+0062e7e0.obj	??$fill_n@PAPAVCThingMarker@@IPAV1@@std@@YAPAPAVCThingMarker@@PAPAV1@IABQAV1@@Z	29		No mapped native owner
+0062e7e0.obj	??$__destroy_aux@PAPAVCThingMarker@@@std@@YAXPAPAVCThingMarker@@0ABU__true_type@0@@Z	1		No mapped native owner
+0062e7e0.obj	??$__destroy@PAPAVCThingMarker@@PAV1@@std@@YAXPAPAVCThingMarker@@00@Z	1		No mapped native owner
+0062e7e0.obj	??$_Destroy@PAPAVCThingMarker@@@std@@YAXPAPAVCThingMarker@@0@Z	1		No mapped native owner
+0062e7e0.obj	?_M_clear@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXXZ	14		No mapped native owner
+0062e7e0.obj	?_M_insert_overflow@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXPAPAVCThingMarker@@ABQAV3@ABU__true_type@2@I_N@Z	216	0062e190	Verified bytes and resolved operands
+0062e7e0.obj	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z	50	0062e7e0	Verified bytes and resolved operands
+007304f0.obj	??$__random_number@H@std@@YIHH@Z	15		No mapped native owner
+007304f0.obj	??$__iter_swap@PAPAVCThingMarker@@PAPAV1@PAV1@@std@@YIXPAPAVCThingMarker@@00@Z	13		No mapped native owner
+007304f0.obj	??$iter_swap@PAPAVCThingMarker@@PAPAV1@@std@@YIXPAPAVCThingMarker@@0@Z	11		No mapped native owner
+007304f0.obj	??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z	64	007304f0	Verified bytes and resolved operands

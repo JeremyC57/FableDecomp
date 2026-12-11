@@ -1,0 +1,20 @@
+address	file	flags	base_leaf	port_leaf	extent	base_vs_retail	port_vs_retail	base_vs_port_normalized_leaf	code_and_tables_before	code_and_tables_after	other_changes
+00a15140	CNavigatorManager_GetNextNeighbour_00a15140.cpp		?GetNextNeighbour@CNavigatorManager@@QAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@PA_N@Z	?GetNextNeighbour@CNavigatorManager@@QAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@PA_N@Z	731	0	0	same	7	7	
+00a15890	CNavigatorManager_OutputWorld_00a15890.cpp		?OutputWorld@CNavigatorManager@@QAEXABVC2DVector@@E@Z	?OutputWorld@CNavigatorManager@@QAEXABVC2DVector@@E@Z	1973	0	0	same	103	103	
+00a472f0	CNavigatorBase_GetNextNeighbour_00a472f0.cpp		?GetNextNeighbour@CNavigatorBase@@QAEPAVCANavQuadTreeNode@@PBV2@0ABVC2DVector@@@Z	?GetNextNeighbour@CNavigatorBase@@QAEPAVCANavQuadTreeNode@@PBV2@0ABVC2DVector@@@Z	708	0	0	same	7	8	
+00a75c20	CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp		??1CNavQuadTreeNode@@UAE@XZ	??1CNavQuadTreeNode@@UAE@XZ	123	0	0	same	6	7	
+00a75ca0	CNavQuadTreeNode_SetTLNode_00a75ca0.cpp		?SetTLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z	?SetTLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z	57	0	0	same	1	2	
+00a75ce0	CNavQuadTreeNode_SetTRNode_00a75ce0.cpp		?SetTRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z	?SetTRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z	57	0	0	same	1	2	
+00a75d20	CNavQuadTreeNode_SetBLNode_00a75d20.cpp		?SetBLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z	?SetBLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z	57	0	0	same	1	2	
+00a75d60	CNavQuadTreeNode_SetBRNode_00a75d60.cpp		?SetBRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z	?SetBRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z	57	0	0	same	1	2	
+00a76060	CNavQuadTreeNode_RemoveRegionZero_00a76060.cpp		?RemoveRegionZero@CNavQuadTreeNode@@MAE_NXZ	?RemoveRegionZero@CNavQuadTreeNode@@MAE_NXZ	347	0	0	same	1	2	
+00a76340	CNavQuadTree_SetBlockedNode_00a76340.cpp		?SetBlockedNode@CNavQuadTree@@SIXMMJJ@Z	?SetBlockedNode@CNavQuadTree@@SIXMMJJ@Z	33	0	0	same	1	1	
+00a76770	CNavQuadTreeNode_GetLeafNodeAt_00a76770.cpp		?GetLeafNodeAt@CNavQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z	?GetLeafNodeAt@CNavQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z	321	0	0	same	7	7	
+00a770b0	CNavQuadTree_GetNodeAt_00a770b0.cpp		?GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z	?GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z	533	0	0	same	12	12	
+00a78b20	CNavQuadTree_SaveToFile_00a78b20.cpp		?SaveToFile@CNavQuadTree@@QBEXAAVCAFile@@@Z	?SaveToFile@CNavQuadTree@@QBEXAAVCAFile@@@Z	678	0	0	same	63	63	
+00a792e0	CNavQuadTree_ClearNodes_00a792e0.cpp		?ClearNodes@CNavQuadTree@@AAEXXZ	?ClearNodes@CNavQuadTree@@AAEXXZ	238	0	0	same	14	14	
+00a79b30	CNavQuadTreeNode_Initialise_00a79b30.cpp		?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	1381	0	0	same	91	91	
+00a7af60	CNavQuadTree_LoadFromFile_00a7af60.cpp	/Gr	?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z	?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z	2503	0	0	same	316	316	
+00a7cb50	STL_foreach_00a7cb50.cpp		??$for_each@PAPAVCANavQuadTreeNode@@VCDeleteNavNode@@@std@@YI?AVCDeleteNavNode@@PAPAVCANavQuadTreeNode@@0V1@@Z	??$for_each@PAPAVCANavQuadTreeNode@@VCDeleteNavNode@@@std@@YI?AVCDeleteNavNode@@PAPAVCANavQuadTreeNode@@0V1@@Z	51	0	0	same	3	4	
+012243d0	CNavQuadTree_EBlockedNode_012243d0.cpp		_$E1	_$E1	76	0	0	same	12	12	
+0122aad0	ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_0122aad0.cpp		?Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs_CEntry_const@@YIXXZ	?Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs_CEntry_const@@YIXXZ	20	0	0	same	6	6	

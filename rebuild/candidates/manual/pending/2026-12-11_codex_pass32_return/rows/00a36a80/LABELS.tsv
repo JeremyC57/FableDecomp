@@ -1,0 +1,2 @@
+address	mangled_leaf	catalog_name
+00a36a80	?GetDummyObjectPositionAnimated@C3DMeshObject@@QBEXABVCCharString@@JABVC3DAnimationBlendState@@1MAAVC3DAnimationManager@@AAVC3DVector@@33_N@Z	C3DMeshObject::GetDummyObjectPositionAnimated

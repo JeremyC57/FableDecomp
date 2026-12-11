@@ -1,0 +1,3 @@
+case	retail_size	compiled_size	fields	unequal_overlap	first_differences	compiled_or_rebound_sha256
+original	1482	1488	72	542	0005,012e,0134,013f,0145,0148	4820c81e4d50ba14ae96be633d43434ad9939c0c5cdcc7ade21ebb6d1cd1283e
+lifetime-diagnostic	1482	1488	72	516	0246,0247,0248,0249,024a,024b	a99e96dbe5b2950ef31abd25b83193dcc6c55934e8e7f5474aa419e6ab7499f1

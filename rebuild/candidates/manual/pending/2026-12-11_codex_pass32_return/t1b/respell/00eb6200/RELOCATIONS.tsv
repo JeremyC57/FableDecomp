@@ -1,0 +1,5 @@
+offset	target	symbol	identity
+0x49	01231710	??_7CBaseClass@@6B@	bound
+0x4f	01238c8c	??_7CScriptThing@@6B@	bound
+0x90	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	bound
+0x9e	00cd2770	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	bound

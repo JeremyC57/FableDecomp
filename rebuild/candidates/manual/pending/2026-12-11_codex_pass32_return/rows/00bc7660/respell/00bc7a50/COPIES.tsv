@@ -1,0 +1,5 @@
+target	symbol	extent	operands
+004048e0	??0CRGBColour@@QAE@XZ	3	0
+00b98a50	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	34	2
+00b9c110	??_GCEngineSubPrimitiveBase@@UAEPAXI@Z	28	2
+00bc7a80	??_GCEngineSubPrimitiveText@@UAEPAXI@Z	38	3

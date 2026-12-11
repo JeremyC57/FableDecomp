@@ -1,0 +1,6 @@
+table	slot	native_target	symbol	Ego_r	FableWin	FableWin_symbol
+0125c0d8	0	00695450	??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z	0051b940	01db35a0	??_ECActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z
+0125c0d8	1	00871a80	?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	00812650	028364a0	?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+0125c0d8	2	00692150	?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ	00518b60	01db3460	?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ
+0125c0d8	3	006953e0	?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z	0051b8e0	01db33c0	?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+0125c0d8	4	00870e00	?SetDataFromString@CActionEventTriggerParticle@NCreatureAction@@MAE_NABVCCharString@@@Z	00811780	028360f0	?SetDataFromString@CActionEventTriggerParticle@NCreatureAction@@MAE_NABVCCharString@@@Z

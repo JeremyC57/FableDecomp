@@ -1,0 +1,3 @@
+variant	bytes	mismatches	relocations	defined_vtables	leaf
+before	35	0	2	0	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z
+after	35	0	2	0	??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ

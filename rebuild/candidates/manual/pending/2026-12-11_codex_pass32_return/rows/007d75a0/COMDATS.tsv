@@ -1,0 +1,54 @@
+symbol	object_bytes	native	native_bytes	grade
+??0__false_type@std@@QAE@XZ	3			NO_REGISTERED_ADDRESS
+??0CDefString@@QAE@XZ	9	0042d9d0	9	RELOCATION_MATCH
+?Release@CIVCountedPointeeBase@@QBEJXZ	17			NO_REGISTERED_ADDRESS
+??1CDefPointeeBase@@UAE@XZ	11			NO_REGISTERED_ADDRESS
+??_GCDefPointeeBase@@UAEPAXI@Z	36	0042d9a0	36	RELOCATION_MATCH
+??1CDefClassBase@@UAE@XZ	11			NO_REGISTERED_ADDRESS
+??0CDefPointeeBase@@QAE@XZ	18	0042d910	18	RELOCATION_MATCH
+?GFRandom@@YIKKPAK@Z	47	004cdae0	47	RELOCATION_MATCH
+??4?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEAAV0@ABV0@@Z	19			NO_REGISTERED_ADDRESS
+??4CIVCountedPointeeBase@@QAEAAV0@ABV0@@Z	15			NO_REGISTERED_ADDRESS
+?begin@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEPAPAVCCard@@XZ	3			NO_REGISTERED_ADDRESS
+?end@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEPAPAVCCard@@XZ	4			NO_REGISTERED_ADDRESS
+??A?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEAAPAVCCard@@I@Z	12			NO_REGISTERED_ADDRESS
+??0?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAE@W4ENullDef@@@Z	11			NO_REGISTERED_ADDRESS
+?begin@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEPBVCCardDef@@XZ	3			NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QBEPBVCTavernGameCardBaseDef@@XZ	3			NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAEXXZ	27			NO_REGISTERED_ADDRESS
+??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ	3			NO_REGISTERED_ADDRESS
+??1?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ	1			NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@I@Z	18			NO_REGISTERED_ADDRESS
+??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@ABV01@@Z	5			NO_REGISTERED_ADDRESS
+??$_Destroy@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@@Z	1			NO_REGISTERED_ADDRESS
+??0CDefClassBase@@AAE@XZ	29	0042d9e0	29	RELOCATION_MATCH
+??_GCDefClassBase@@UAEPAXI@Z	36	0042dab0	36	RELOCATION_MATCH
+??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z	27	006313a0	27	RELOCATION_MATCH
+??4CResource@@QAEAAV0@ABV0@@Z	45	00431f60	45	RELOCATION_MATCH
+??A?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEABVCCardDef@@I@Z	14			NO_REGISTERED_ADDRESS
+??1?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAE@XZ	27			NO_REGISTERED_ADDRESS
+??C?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QBEPBVCTavernGameCardBaseDef@@XZ	3			NO_REGISTERED_ADDRESS
+??1?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ	1			NO_REGISTERED_ADDRESS
+??0?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@1@@Z	11			NO_REGISTERED_ADDRESS
+??$__destroy_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0ABU__false_type@0@@Z	1			NO_REGISTERED_ADDRESS
+??4CDefPointeeBase@@QAEAAV0@ABV0@@Z	45			NO_REGISTERED_ADDRESS
+??1?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ	14			NO_REGISTERED_ADDRESS
+??0?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@@Z	15			NO_REGISTERED_ADDRESS
+??$__destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00@Z	1			NO_REGISTERED_ADDRESS
+??4CDefClassBase@@QAEAAV0@ABV0@@Z	102	00431f10	77	DIFFER
+??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@@Z	15			NO_REGISTERED_ADDRESS
+??$_Destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0@Z	1			NO_REGISTERED_ADDRESS
+??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	49	00431ed0	49	RELOCATION_MATCH
+??1?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ	14			NO_REGISTERED_ADDRESS
+??0?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ	13			NO_REGISTERED_ADDRESS
+??1?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ	14			NO_REGISTERED_ADDRESS
+??4CCardDef@@QAEAAV0@ABV0@@Z	63	007d79c0	63	RELOCATION_MATCH
+??0?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAE@XZ	16			NO_REGISTERED_ADDRESS
+??1?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAE@XZ	14			NO_REGISTERED_ADDRESS
+??1CParentDefClassBase@@UAE@XZ	33	00430300	33	RELOCATION_MATCH
+??1CCardDef@@UAE@XZ	5	007d7950	33	DIFFER
+??0CParentDefClassBase@@QAE@XZ	51	00430370	51	RELOCATION_MATCH
+??_GCParentDefClassBase@@UAEPAXI@Z	54	004303f0	54	RELOCATION_MATCH
+??0CCardDef@@QAE@XZ	18	007d7a00	51	DIFFER
+??_GCCardDef@@UAEPAXI@Z	28	004ec0d4	28	RELOCATION_MATCH
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	465	007d75a0	465	RELOCATION_MATCH

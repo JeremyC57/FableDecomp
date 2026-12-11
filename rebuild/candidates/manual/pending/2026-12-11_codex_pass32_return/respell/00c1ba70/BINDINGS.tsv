@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1ba70	?GetMaximum@CUnprovenPackedParameterRange@@QBEMXZ	?GetMaxDist@CSoundPlayParameters@@QBEMXZ	self

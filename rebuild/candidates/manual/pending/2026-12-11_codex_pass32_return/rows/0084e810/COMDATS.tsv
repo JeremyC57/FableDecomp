@@ -1,0 +1,41 @@
+symbol	bytes	address	grade
+??2@YAPAXIPAX@Z	5	00405c10	RELOCATION_MATCH
+??0__false_type@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??0forward_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??0bidirectional_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??0CIsOfType@NCameraModes@@QAE@W4ESubComponentType@1@@Z	11		NO_REGISTERED_ADDRESS
+?begin@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ	3		NO_REGISTERED_ADDRESS
+?end@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ	4		NO_REGISTERED_ADDRESS
+??1?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QAE@XZ	53		NO_REGISTERED_ADDRESS
+??C?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QBEPAVCSubComponentBase@NCameraModes@@XZ	3		NO_REGISTERED_ADDRESS
+?Get@?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QBEPAVCSubComponentBase@NCameraModes@@XZ	3		NO_REGISTERED_ADDRESS
+??_G?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QAEPAXI@Z	73		NO_REGISTERED_ADDRESS
+?size@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QBEIXZ	9		NO_REGISTERED_ADDRESS
+?_M_set@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@00@Z	23		NO_REGISTERED_ADDRESS
+?allocate@?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@IPBX@Z	28		NO_REGISTERED_ADDRESS
+??0?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@QAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@I@Z	18		NO_REGISTERED_ADDRESS
+??$max@I@std@@YIABIABI0@Z	15		NO_REGISTERED_ADDRESS
+?ReleaseData@?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QAEXXZ	53		NO_REGISTERED_ADDRESS
+??0random_access_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??RCIsOfType@NCameraModes@@QAE_NAAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@Z	25		NO_REGISTERED_ADDRESS
+??$_Construct@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V1@@std@@YIXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@ABV1@@Z	21		NO_REGISTERED_ADDRESS
+??$_Destroy@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@YIXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@Z	53		NO_REGISTERED_ADDRESS
+??$__uninitialized_copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABU__false_type@0@@Z	50	0084eb90	RELOCATION_MATCH
+??$__uninitialized_fill_n@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@IV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@IABV1@ABU__false_type@0@@Z	46	0084ebd0	RELOCATION_MATCH
+??$__find_if@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@VCIsOfType@NCameraModes@@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@0VCIsOfType@NCameraModes@@ABUrandom_access_iterator_tag@0@@Z	162	0084f010	RELOCATION_MATCH
+?ShareData@?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QAEXPAVCSubComponentBase@NCameraModes@@PAVCCPPointerInfo@@@Z	67	0084ed70	RELOCATION_MATCH
+??$__destroy_aux@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@YIXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@0ABU__false_type@0@@Z	76	0056dbf0	RELOCATION_MATCH
+??$find_if@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@VCIsOfType@NCameraModes@@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@0VCIsOfType@NCameraModes@@@Z	18		NO_REGISTERED_ADDRESS
+??4?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QAEAAV0@ABV0@@Z	72		NO_REGISTERED_ADDRESS
+??$__destroy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V1@@std@@YIXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@00@Z	15		NO_REGISTERED_ADDRESS
+?HasSubComponent@CBase@NCameraModes@@QAE_NW4ESubComponentType@2@@Z	40	0084e0b0	RELOCATION_MATCH
+??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	115	0084f330	RELOCATION_MATCH
+??$_Destroy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@YIXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@0@Z	13		NO_REGISTERED_ADDRESS
+??$__copy_ptrs@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABU__false_type@0@@Z	20		NO_REGISTERED_ADDRESS
+?_M_clear@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@IAEXXZ	37		NO_REGISTERED_ADDRESS
+?erase@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV3@@Z	97	0084f570	RELOCATION_MATCH
+?_M_insert_overflow@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@ABV3@ABU__false_type@2@I_N@Z	218	0084fab0	RELOCATION_MATCH
+?RemoveSubComponent@CBase@NCameraModes@@QAEXW4ESubComponentType@2@@Z	36	0084e360	RELOCATION_MATCH
+?push_back@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@Z	64		NO_REGISTERED_ADDRESS
+?AddSubComponent@CBase@NCameraModes@@QAEXV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@_N@Z	176	0084e810	RELOCATION_MATCH

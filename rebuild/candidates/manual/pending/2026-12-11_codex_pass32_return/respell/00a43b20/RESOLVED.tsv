@@ -1,0 +1,12 @@
+address	operand	target_or_size	kind	addend_or_count	symbol
+00405c10	FULL	5		0	??2@YAPAXIPAX@Z
+00a43500	FULL	47		0	??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z
+00a43630	FULL	51		0	??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z
+00a43a00	FULL	50		0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+00a43b20	+0036	00bfea0e	20	0	_malloc
+00a43b20	+0050	00a43630	20	0	??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z
+00a43b20	+0088	00a43500	20	0	??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z
+00a43b20	+00a4	00a43630	20	0	??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z
+00a43b20	+00b5	00a43a00	20	0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+00a43b20	+00c1	00bfea14	20	0	_free
+00a43b20	FULL	223		6	?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z

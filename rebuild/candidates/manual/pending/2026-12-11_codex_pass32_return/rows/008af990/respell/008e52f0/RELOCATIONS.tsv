@@ -1,0 +1,6 @@
+owner	offset	target	symbol
+008e52f0	+0006	012786a8	__real@3e19999a
+008e52f0	+0013	012786a8	__real@3e19999a
+008e52f0	+001d	0122ded8	__real@3f800000
+008e52f0	+0028	00bfea70	__ftol2
+008e52f0	+005b	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB

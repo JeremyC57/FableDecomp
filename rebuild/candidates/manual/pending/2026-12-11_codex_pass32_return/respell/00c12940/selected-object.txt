@@ -1,0 +1,1 @@
+ 0001:00000000       ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBVCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z 0000000000401000     00c12940.obj

@@ -1,0 +1,18 @@
+symbol	bytes	address	grade
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	25		NO_REGISTERED_ADDRESS
+?ConvertFromOld@COldFileFormatHeightMapCell3@@QAEXPBVCOldFileFormatHeightMapCell2@@@Z	37		NO_REGISTERED_ADDRESS
+??0?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+??C?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QBEPAVCOldFileFormatHeightMapCell3@@XZ	3		NO_REGISTERED_ADDRESS
+??0?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAE@XZ	16		NO_REGISTERED_ADDRESS
+?get@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QBEPAVCOldFileFormatHeightMapCell2@@XZ	3		NO_REGISTERED_ADDRESS
+?GetClassVersionNumber@?$CBaseSerialise@VCOldFileFormatHeightMapCell1@@$00@@SIGXZ	5		NO_REGISTERED_ADDRESS
+?ReleaseData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QAEXXZ	53	00823d80	RELOCATION_MATCH
+?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z	8	00822df0	RELOCATION_MATCH
+?ReleaseData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAEXXZ	53	00823f30	RELOCATION_MATCH
+?ShareData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAEXPAVCOldFileFormatHeightMapCell2@@PAVCCPPointerInfo@@@Z	67	008232c0	RELOCATION_MATCH
+?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatHeightMapCell2@@VCOldFileFormatHeightMapCell1@@@@SIGXZ	5		NO_REGISTERED_ADDRESS
+??0?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QAE@PAVCOldFileFormatHeightMapCell3@@@Z	78	00824340	RELOCATION_MATCH
+??1?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@QAE@XZ	53	00823e90	RELOCATION_MATCH
+??1?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAE@XZ	53	00824090	RELOCATION_MATCH
+??4?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@QAEAAV0@ABV0@@Z	72		NO_REGISTERED_ADDRESS
+?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z	263	00825e00	RELOCATION_MATCH

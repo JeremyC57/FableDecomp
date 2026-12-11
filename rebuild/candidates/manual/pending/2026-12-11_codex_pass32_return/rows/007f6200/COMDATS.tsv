@@ -1,0 +1,154 @@
+symbol	bytes	address	grade
+?AddRef@CIVCountedPointeeBase@@QBEXXZ	4		NO_REGISTERED_ADDRESS
+??2@YAPAXIPAX@Z	5	00405c10	EQUAL
+??0__true_type@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		NO_REGISTERED_ADDRESS
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	EQUAL
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	EQUAL
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	EQUAL
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18		NO_REGISTERED_ADDRESS
+?GetUniqueID@CThing@@QBE_KXZ	7		NO_REGISTERED_ADDRESS
+?IsDead@CThing@@QBE_NXZ	9		NO_REGISTERED_ADDRESS
+?IsAlive@CThing@@QBE_NXZ	14		NO_REGISTERED_ADDRESS
+?GetTypeFlags@CThing@@QBEKXZ	4		NO_REGISTERED_ADDRESS
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ	5		NO_REGISTERED_ADDRESS
+_sqrtf	7		NO_REGISTERED_ADDRESS
+?sqrt@@YAMM@Z	7		NO_REGISTERED_ADDRESS
+?GFRoot@@YIMM@Z	9		NO_REGISTERED_ADDRESS
+?GFFastSqrt@@YIMM@Z	9		NO_REGISTERED_ADDRESS
+?GetMagnitude2D@C3DVector@@QBEMXZ	22		NO_REGISTERED_ADDRESS
+??0C3DVector@@QAE@MMM@Z	25		NO_REGISTERED_ADDRESS
+??0C3DVector@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+??GC3DVector@@QBE?BV0@ABV0@@Z	35		NO_REGISTERED_ADDRESS
+?StatGetType@CThingAICreature@@SIJXZ	6		NO_REGISTERED_ADDRESS
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4		NO_REGISTERED_ADDRESS
+?StatGetInterfaceType@CTCTurncoat@@SI?AW4ETCInterfaceType@@XZ	6		NO_REGISTERED_ADDRESS
+?StatGetInterfaceType@CTCPerceiveThing@@SI?AW4ETCInterfaceType@@XZ	6		NO_REGISTERED_ADDRESS
+?Get@CMainGameComponent@@SIPAV1@XZ	6		NO_REGISTERED_ADDRESS
+?GetConstantFPS@CMainGameComponent@@SIJXZ	6		NO_REGISTERED_ADDRESS
+?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ	4		NO_REGISTERED_ADDRESS
+??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z	32		NO_REGISTERED_ADDRESS
+??0CThingFilter_IsNot@@QAE@ABVCThing@@@Z	11		NO_REGISTERED_ADDRESS
+??0CThingFilter_EnemyCreature@@QAE@ABVCThing@@@Z	11		NO_REGISTERED_ADDRESS
+??0CThingFilter_IsNotList@@QAE@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	18		NO_REGISTERED_ADDRESS
+?StatGetTypeName@CCreatureDef@@SI?AVCCharString@@XZ	19		NO_REGISTERED_ADDRESS
+??0CThingFilter_IsAICreatureWillingToAttack@@QAE@ABVCThingAICreature@@@Z	11		NO_REGISTERED_ADDRESS
+??0CThingFilter_IsAICreatureAwareOfMoreGenerous@?A0xb0f09630@@QAE@PBVCThingAICreature@@@Z	11		NO_REGISTERED_ADDRESS
+??RCThingFilter_IsAICreatureAwareOfMoreGenerous@?A0xb0f09630@@QBE_NABVCThingCreatureBase@@@Z	16		NO_REGISTERED_ADDRESS
+??0CThingCompare_BestCreatureToAttack@@QAE@ABVCThingCreatureBase@@PBVCThing@@MMMM@Z	46		NO_REGISTERED_ADDRESS
+?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ	25	00643b3b	EQUAL
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z	20		NO_REGISTERED_ADDRESS
+?empty@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE_NXZ	14		NO_REGISTERED_ADDRESS
+??0?$allocator@PBVCThing@@@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??1?$allocator@PBVCThing@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@W4ENullDef@@@Z	11		NO_REGISTERED_ADDRESS
+??E?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAU01@XZ	9		NO_REGISTERED_ADDRESS
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?GetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@ABEPAVCThingCreatureBase@@XZ	5		NO_REGISTERED_ADDRESS
+?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPAVCThingCreatureBase@@@Z	5		NO_REGISTERED_ADDRESS
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	5		NO_REGISTERED_ADDRESS
+?GetPointer@?$CIntelligentPointer@VCThingPlayerCreature@@@@ABEPAVCThingPlayerCreature@@XZ	5		NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCTargetingDef@@@@QBEPBVCTargetingDef@@XZ	3		NO_REGISTERED_ADDRESS
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ	3		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ	3		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		NO_REGISTERED_ADDRESS
+??D?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ	6		NO_REGISTERED_ADDRESS
+??E?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAU01@XZ	9		NO_REGISTERED_ADDRESS
+??1?$_STLP_alloc_proxy@PAPBVCThing@@PBV1@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@PBVCThing@@@std@@QAEXPAPBVCThing@@I@Z	18		NO_REGISTERED_ADDRESS
+??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		NO_REGISTERED_ADDRESS
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+??0?$allocator@PBVCThing@@@std@@QAE@ABV01@@Z	5		NO_REGISTERED_ADDRESS
+??$GFDebugDynamicCast@VCThing@@$$CBVCThingAICreature@@@@YIPBVCThingAICreature@@PAVCThing@@PBV0@@Z	3		NO_REGISTERED_ADDRESS
+??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z	21	0043dbd0	EQUAL
+??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@PBVCBaseObject@@@Z	19		NO_REGISTERED_ADDRESS
+??$IS_THING_ALIVE@PAVCThingCreatureBase@@@@YI_NABQAVCThingCreatureBase@@@Z	21	005c05c0	EQUAL
+??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z	21	00436380	EQUAL
+??$GFDebugPDynamicCast@PBVCThing@@PBVCThingCreatureBase@@@@YIPBVCThingCreatureBase@@PBVCThing@@PBV0@@Z	3		NO_REGISTERED_ADDRESS
+??$_Construct@PBVCThing@@PBV1@@std@@YAXPAPBVCThing@@ABQBV1@@Z	17		NO_REGISTERED_ADDRESS
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		NO_REGISTERED_ADDRESS
+?size@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QBEIXZ	9		NO_REGISTERED_ADDRESS
+?_M_set@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@00@Z	23		NO_REGISTERED_ADDRESS
+?allocate@?$allocator@PBVCThing@@@std@@QAEPAPBVCThing@@IPBX@Z	28		NO_REGISTERED_ADDRESS
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		NO_REGISTERED_ADDRESS
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		NO_REGISTERED_ADDRESS
+??0?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@@@QAE@ABVCThingFilter_In2DRange@@ABVCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@@Z	18		NO_REGISTERED_ADDRESS
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ	6		NO_REGISTERED_ADDRESS
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ	9		NO_REGISTERED_ADDRESS
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		NO_REGISTERED_ADDRESS
+??$max@I@std@@YAABIABI0@Z	17		NO_REGISTERED_ADDRESS
+??$fill_n@PAPBVCThing@@IPBV1@@std@@YAPAPBVCThing@@PAPBV1@IABQBV1@@Z	29		NO_REGISTERED_ADDRESS
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCTurncoat@@@@YIPBVCTCTurncoat@@PBVCTCBase@@PBV0@@Z	3		NO_REGISTERED_ADDRESS
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCPerceiveThing@@@@YIPBVCTCPerceiveThing@@PBVCTCBase@@PBV0@@Z	3		NO_REGISTERED_ADDRESS
+??$GFDebugPDynamicCast@PAVCThingCreatureBase@@PAV1@@@YIPAVCThingCreatureBase@@PAV0@0@Z	3		NO_REGISTERED_ADDRESS
+??$__destroy_aux@PAPBVCThing@@@std@@YAXPAPBVCThing@@0ABU__true_type@0@@Z	1		NO_REGISTERED_ADDRESS
+??$GFDebugPDynamicCast@PAVCThingAICreature@@PAVCThingCreatureBase@@@@YIPAVCThingCreatureBase@@PAVCThingAICreature@@PAV0@@Z	3		NO_REGISTERED_ADDRESS
+?IsIncludedInThingScans@CThing@@QBE_NXZ	36	0048bc40	EQUAL
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3		NO_REGISTERED_ADDRESS
+??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	32	00668b60	EQUAL
+??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	28	004d6915	EQUAL
+??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ	5		NO_REGISTERED_ADDRESS
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	5		NO_REGISTERED_ADDRESS
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	5		NO_REGISTERED_ADDRESS
+??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z	26	00668b80	EQUAL
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	5		NO_REGISTERED_ADDRESS
+?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ	5		NO_REGISTERED_ADDRESS
+??D?$CDefPointer@$$CBVCTargetingDef@@@@QBEABVCTargetingDef@@XZ	3		NO_REGISTERED_ADDRESS
+?begin@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ	13		NO_REGISTERED_ADDRESS
+?end@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ	11		NO_REGISTERED_ADDRESS
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ	6		NO_REGISTERED_ADDRESS
+??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ	3		NO_REGISTERED_ADDRESS
+??C?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEPAV?$CIntelligentPointer@VCThing@@@@XZ	6		NO_REGISTERED_ADDRESS
+?begin@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ	13		NO_REGISTERED_ADDRESS
+?end@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ	11		NO_REGISTERED_ADDRESS
+??1?$_Vector_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	14		NO_REGISTERED_ADDRESS
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		NO_REGISTERED_ADDRESS
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		NO_REGISTERED_ADDRESS
+??0?$_STLP_alloc_proxy@PAPBVCThing@@PBV1@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@PAPBVCThing@@@Z	11		NO_REGISTERED_ADDRESS
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	004365b0	EQUAL
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z	20		NO_REGISTERED_ADDRESS
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	52		NO_REGISTERED_ADDRESS
+??$GFFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@@@YI?AV?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@@@ABVCThingFilter_In2DRange@@ABVCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@@Z	14		NO_REGISTERED_ADDRESS
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	13		NO_REGISTERED_ADDRESS
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	11		NO_REGISTERED_ADDRESS
+??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z	12		NO_REGISTERED_ADDRESS
+??$__destroy@PAPBVCThing@@PBV1@@std@@YAXPAPBVCThing@@00@Z	1		NO_REGISTERED_ADDRESS
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ	19		NO_REGISTERED_ADDRESS
+?GetPLastAttackedByCreature@CThingCreatureBase@@QBEPAV1@XZ	11		NO_REGISTERED_ADDRESS
+?GetPPlayerCharacter@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	8		NO_REGISTERED_ADDRESS
+?GetTargetingDef@CTCTargetingBase@@IBEABVCTargetingDef@@XZ	4		NO_REGISTERED_ADDRESS
+??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	162	00485815	EQUAL
+??0CThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@QAE@ABVCThingAICreature@@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@_N@Z	125	007f6d70	EQUAL
+??RCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@QBE_NABVCThingCreatureBase@@@Z	239	007f6df0	EQUAL
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	34		NO_REGISTERED_ADDRESS
+?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ	24	00615220	EQUAL
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		NO_REGISTERED_ADDRESS
+??0?$_Vector_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z	15		NO_REGISTERED_ADDRESS
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	36	006961f0	EQUAL
+??$?RVCThingPlayerCreature@@@?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@@@QBE_NABVCThingPlayerCreature@@@Z	50		NO_REGISTERED_ADDRESS
+??$_Destroy@PAPBVCThing@@@std@@YAXPAPBVCThing@@0@Z	1		NO_REGISTERED_ADDRESS
+?_M_clear@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXXZ	14		NO_REGISTERED_ADDRESS
+??$?RVCThingAICreature@@@?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@@@QBE_NABVCThingAICreature@@@Z	50		NO_REGISTERED_ADDRESS
+??$GetCompareValueForThing@VCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingCreatureBase@@@Z	179	007f6bf0	EQUAL
+??$GetCompareValueForThing@VCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingAICreature@@@Z	179	007f6cb0	EQUAL
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	EQUAL
+??0?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z	15		NO_REGISTERED_ADDRESS
+??1?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	14		NO_REGISTERED_ADDRESS
+?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	216	0049c370	EQUAL
+??$?RVCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingCreatureBase@@PAV1@0@Z	110	007f6f20	EQUAL
+??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z	110	007f6fd0	EQUAL
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	EQUAL
+?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z	50		NO_REGISTERED_ADDRESS
+??$PeekTC@$$CBVCTCTurncoat@@@CThing@@QBE_NPAPBVCTCTurncoat@@@Z	71		NO_REGISTERED_ADDRESS
+??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z	70		NO_REGISTERED_ADDRESS
+??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@@@VCThingCompare_BestCreatureToAttack@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xb0f09630@@@@ABVCThingCompare_BestCreatureToAttack@@PAPAVCThingAICreature@@@Z	135	007f7040	EQUAL

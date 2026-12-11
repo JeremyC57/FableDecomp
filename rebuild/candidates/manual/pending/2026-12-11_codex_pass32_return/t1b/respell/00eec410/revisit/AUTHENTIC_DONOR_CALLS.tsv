@@ -1,0 +1,56 @@
+instruction	original_target
+0x3ade6c4	indirect eax
+0x3ade6ca	??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+0x3ade6e6	?SetPredicate@CScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+0x3ade6f5	??1CIsThingConscious@NScript@@UAE@XZ
+0x3ade70d	indirect eax
+0x3ade712	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3ade721	?Return@TRetVoid@@QAEXXZ
+0x3ade747	indirect eax
+0x3ade773	indirect eax
+0x3ade77f	??1CCharString@@QAE@XZ
+0x3ade7a0	indirect eax
+0x3ade7ac	?IsAlive@CScriptThing@@UBE_NXZ
+0x3ade7bf	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3ade7ce	?Return@TRetVoid@@QAEXXZ
+0x3ade7dd	??1CScriptThing@@UAE@XZ
+0x3ade7e7	literal 'OBJECT_CHEST_REWARD_ON_DEATH'
+0x3ade7f3	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+0x3ade808	??8CCharString@@QBE_NPBD@Z
+0x3ade817	??1CCharString@@QAE@XZ
+0x3ade827	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3ade836	?Return@TRetVoid@@QAEXXZ
+0x3ade845	??1CScriptThing@@UAE@XZ
+0x3ade86d	indirect eax
+0x3ade88b	indirect eax
+0x3ade8a1	indirect eax
+0x3ade8bb	indirect eax
+0x3ade8c0	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3ade8cf	?Return@TRetVoid@@QAEXXZ
+0x3ade8de	??1CScriptThing@@UAE@XZ
+0x3ade8ed	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3ade8fc	?Return@TRetVoid@@QAEXXZ
+0x3ade90b	??1CScriptThing@@UAE@XZ
+0x3ade924	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3ade933	?Return@TRetVoid@@QAEXXZ
+0x3ade942	??1CScriptThing@@UAE@XZ
+0x3ade960	indirect eax
+0x3ade970	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3ade97f	?Return@TRetVoid@@QAEXXZ
+0x3ade98e	??1CScriptThing@@UAE@XZ
+0x3ade9b0	indirect eax
+0x3ade9c0	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3ade9cf	?Return@TRetVoid@@QAEXXZ
+0x3ade9de	??1CScriptThing@@UAE@XZ
+0x3ade9fe	indirect eax
+0x3adea18	indirect eax
+0x3adea1d	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3adea2c	?Return@TRetVoid@@QAEXXZ
+0x3adea3b	??1CScriptThing@@UAE@XZ
+0x3adea4a	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+0x3adea59	?Return@TRetVoid@@QAEXXZ
+0x3adea68	??1CScriptThing@@UAE@XZ
+0x3adea89	indirect eax
+0x3adeab2	indirect eax
+0x3adeabb	??1CCharString@@QAE@XZ
+0x3adeaca	??1CScriptThing@@UAE@XZ

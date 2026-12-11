@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00992940	??$_Push_heap@PAU?$pair@JUCSoundBankRecord@N00992940@@@N00992940@@HU12@U?$CKeyPairCompareLess@JUCSoundBankRecord@N00992940@@@2@@N00992940@@YIXPAU?$pair@JUCSoundBankRecord@N00992940@@@0@HHU10@U?$CKeyPairCompareLess@JUCSoundBankRecord@N00992940@@@0@@Z	??$__push_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	self
+00992630	??4CSoundBankRecord@N00992940@@QAEAAU01@ABU01@@Z	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z	binding
+00992510	??1CSoundBankRecord@N00992940@@QAE@XZ	??1CRegisteredBank@CASoundManager@@QAE@XZ	binding

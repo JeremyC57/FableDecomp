@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	extent	stock_vs_retail	port_vs_retail	old_operands	new_operands	changed_functions_vtables_excluding_data_name
+00d71b30	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	1453/1453	EQ	EQ	2	2	none

@@ -1,0 +1,56 @@
+offset	target	symbol	identity
+0x02a	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	bound
+0x039	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	bound
+0x050	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x062	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x072	012d7930	??_C@_0L@JLNHLBKE@MinionHere?$AA@	literal identical
+0x087	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x0a5	0099eae0	??1CCharString@@QAE@XZ	bound
+0x0d3	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x134	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	bound
+0x148	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	bound
+0x173	0099eae0	??1CCharString@@QAE@XZ	bound
+0x188	0099eae0	??1CCharString@@QAE@XZ	bound
+0x19b	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x1aa	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x1b3	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x1ba	012cba0c	??_C@_0BM@ENNGFIDD@SUMMON_CREATURE_SUMMON_EVIL?$AA@	literal identical
+0x1c3	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x1fd	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x206	0099eae0	??1CCharString@@QAE@XZ	bound
+0x20f	0099eae0	??1CCharString@@QAE@XZ	bound
+0x226	012d7300	??_C@_0N@OMEOLPPM@MinionEscort?$AA@	literal identical
+0x22f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x236	012cb9f4	??_C@_0BH@LAOJIJNH@CREATURE_MINION_WARDOG?$AA@	literal identical
+0x23f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x275	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x27e	0099eae0	??1CCharString@@QAE@XZ	bound
+0x287	0099eae0	??1CCharString@@QAE@XZ	bound
+0x2c2	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x2dd	008ac9d0	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@0@Z	bound
+0x2e4	012d791c	??_C@_0BD@ICLMBHJJ@MinionSummonerHere?$AA@	literal identical
+0x2ed	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x30b	0099eae0	??1CCharString@@QAE@XZ	bound
+0x336	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x397	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	bound
+0x3ab	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	bound
+0x3d6	0099eae0	??1CCharString@@QAE@XZ	bound
+0x3eb	0099eae0	??1CCharString@@QAE@XZ	bound
+0x3fe	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x40d	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x416	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x41d	012cba0c	??_C@_0BM@ENNGFIDD@SUMMON_CREATURE_SUMMON_EVIL?$AA@	literal identical
+0x426	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x460	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x469	0099eae0	??1CCharString@@QAE@XZ	bound
+0x472	0099eae0	??1CCharString@@QAE@XZ	bound
+0x489	012d7300	??_C@_0N@OMEOLPPM@MinionEscort?$AA@	literal identical
+0x492	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x499	012c7ddc	??_C@_0BL@KBMMDFHO@CREATURE_MINION_DREADWINGS?$AA@	literal identical
+0x4a2	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x4d8	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x4e1	0099eae0	??1CCharString@@QAE@XZ	bound
+0x4ea	0099eae0	??1CCharString@@QAE@XZ	bound
+0x525	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x555	008ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	bound
+0x598	00bfea14	_free	bound

@@ -1,0 +1,7 @@
+symbol	size	retail_owner	verification
+??0CLineArray@@QAE@XZ	13		no address in the supplied binding, self or spelling tables
+?clear@CLineArray@@QAEXXZ	13		no address in the supplied binding, self or spelling tables
+?begin@CLineArrayVector@@QAEPAUCLineArray@@XZ	3		no address in the supplied binding, self or spelling tables
+?size@CLineArrayVector@@QBEJXZ	24		no address in the supplied binding, self or spelling tables
+??ACLineArrayVector@@QAEAAUCLineArray@@J@Z	15		no address in the supplied binding, self or spelling tables
+?CalculateNavigationLineInfo@CPhysicsMesh@@AAEXXZ	160	00a74360	exact after full relocation

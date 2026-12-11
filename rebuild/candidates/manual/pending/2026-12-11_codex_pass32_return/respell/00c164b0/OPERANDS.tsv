@@ -1,0 +1,14 @@
+offset	target	kind	addend	symbol	evidence
+003	01211cda	6	0	__ehhandler$?RemoveDriver@CVtable012b2ab0@@UAEHPAVCDriver@LHA@@@Z	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+01c	0143bb14	6	0	?g_lock_0143bb14@@3VPKCCriticalSection@@A	existing retail binding
+025	00c0ffc0	20	0	??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z	existing retail binding
+046	00c0ffe0	20	0	??1PKCProtectionInstance@@QAE@XZ	existing retail binding
+055	00000000	6	0	__except_list	existing retail binding
+078	00c0ffe0	20	0	??1PKCProtectionInstance@@QAE@XZ	existing retail binding
+088	00000000	6	0	__except_list	existing retail binding
+094	00c0ead0	20	0	?DeleteDriver@CScriptHost@@QAEXPAUCDriver@@@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+09d	00c0ec10	20	0	?DestroyOwner@CScriptHost@@QAEXPAUCSample@@@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+0ae	00c0ffe0	20	0	??1PKCProtectionInstance@@QAE@XZ	existing retail binding
+0bd	00000000	6	0	__except_list	existing retail binding

@@ -1,0 +1,4 @@
+target	symbol	evidence
+00a12d20	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	Ego_r 00B80AF0 and FableWin 031D2880. Both public const methods accept vector<C2DLineF>& and signed long.
+006a4f60	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	Ego_r 00683FE0 and FableWin 01F21D20. The original local is object and the input is list.
+00a73d70	?GetNavigationLines@CPhysicsMesh@@QBEABV?$CArray@VC2DLineF@@@@J@Z	Ego_r 00C126A0 and FableWin 033C76A0. The public const method returns const CArray<C2DLineF>&.

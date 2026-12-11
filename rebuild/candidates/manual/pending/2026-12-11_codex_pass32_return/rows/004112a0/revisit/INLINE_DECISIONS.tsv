@@ -1,0 +1,6 @@
+context	site_order	symbol	callee_bytes	global_counter	frequency_raw	cost	threshold_T	threshold_S	expanded
+CCharString standalone	0	??8?$CBasicString@D@@QBE_NPBD@Z	19	17	50000000	14	250	9	1
+parser	1	??8?$CBasicString@D@@QBE_NPBD@Z	19	196	50000000	11	250	9	1
+parser	2	??8?$CBasicString@D@@QBE_NPBD@Z	19	230	50000000	11	250	9	1
+parser	3	??8?$CBasicString@D@@QBE_NPBD@Z	19	265	50000000	11	250	9	1
+parser	4	??8?$CBasicString@D@@QBE_NPBD@Z	19	345	50000000	11	250	9	1

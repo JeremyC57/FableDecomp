@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00992b80	??$__adjust_heap@PAU?$pair@JVCSoundBankRecord@@@std@@HU12@V?$CKeyPairCompareLess@JVCSoundBankRecord@@@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@HHU10@V?$CKeyPairCompareLess@JVCSoundBankRecord@@@@@Z	??$__adjust_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	binding

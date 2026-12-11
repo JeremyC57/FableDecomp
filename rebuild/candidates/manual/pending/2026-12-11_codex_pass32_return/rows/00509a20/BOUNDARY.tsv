@@ -1,0 +1,3 @@
+address	bytes	meaning
+0050a64d	c2 10 00	return and pop four arguments
+0050a650	8b 44 24 04	GetMapNavigationAreaInit begins immediately after the return

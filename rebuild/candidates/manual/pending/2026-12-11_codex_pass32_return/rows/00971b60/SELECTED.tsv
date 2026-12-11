@@ -1,0 +1,11 @@
+mode	symbol	object
+standalone	?GetDistantPos@CAIStateGroup_JackOfBladesBase@@IAEXAAVC3DVector@@@Z	test.obj
+standalone	?RotateXY@C3DVector@@QAEXM@Z	00a14040.obj
+standalone	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+standalone	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+standalone	?GFInitMaths@@YIXXZ	00a0db60.obj
+linked	?GetDistantPos@CAIStateGroup_JackOfBladesBase@@IAEXAAVC3DVector@@@Z	00971b60.obj
+linked	?RotateXY@C3DVector@@QAEXM@Z	00a14040.obj
+linked	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+linked	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+linked	?GFInitMaths@@YIXXZ	00a0db60.obj

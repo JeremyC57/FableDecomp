@@ -1,0 +1,16 @@
+operand	symbol	kind	addend	retail_target	proof
+0x8736a0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	20	0	0xa01b50	both PDBs and native caller
+0x8736b1	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	20	0	0x84d080	both PDBs and native caller
+0x8736bd	__real@3f000000	6	0	0x122f59c	exact IEEE literal, 0000003f
+0x8736c9	__real@3f000000	6	0	0x122f59c	exact IEEE literal, 0000003f
+0x8736e5	__real@3f2aaaab	6	0	0x12544ac	exact IEEE literal, abaa2a3f
+0x8736f9	__real@3f2aaaab	6	0	0x12544ac	exact IEEE literal, abaa2a3f
+0x873713	__real@3c23d70a	6	0	0x1230a5c	exact IEEE literal, 0ad7233c
+0x87372b	__real@3ccccccd	6	0	0x126f42c	exact IEEE literal, cdcccc3c
+0x873741	__real@be71c71c	6	0	0x1277638	exact IEEE literal, 1cc771be
+0x87375c	__real@3e0e38e4	6	0	0x1277634	exact IEEE literal, e4380e3e
+0x873791	__real@401921fb60000000	6	0	0x124f2b8	exact IEEE literal, 00000060fb211940
+0x8737af	__real@00000000	6	0	0x122dedc	exact IEEE literal, 00000000
+0x8737f8	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	20	0	0xa14440	both PDBs and native caller
+0x87389e	?Rotate@C3DVector@@QAEXABV1@M@Z	20	0	0xa13c60	both PDBs and native caller
+0x8738a7	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	20	0	0xa14440	both PDBs and native caller

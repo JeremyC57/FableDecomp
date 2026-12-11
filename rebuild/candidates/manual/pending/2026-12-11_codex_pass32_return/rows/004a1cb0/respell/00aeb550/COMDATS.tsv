@@ -1,0 +1,23 @@
+symbol	size	retail_owner	verification
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	exact after full relocation
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	exact after full relocation
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	exact after full relocation
+?GetAlwaysUpdate@CParticleEmitter@NParticleEngine@@QBE_NXZ	9		no address in the supplied binding, self or spelling tables
+?IsInitialised@CParticleEmitter@NParticleEngine@@QBE_NXZ	6		no address in the supplied binding, self or spelling tables
+?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ	11		no address in the supplied binding, self or spelling tables
+??0?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@ABU01@@Z	13		no address in the supplied binding, self or spelling tables
+??D?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@XZ	6		no address in the supplied binding, self or spelling tables
+??E?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEAAU01@XZ	9		no address in the supplied binding, self or spelling tables
+?Get@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ	3		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@2@I@Z	18		no address in the supplied binding, self or spelling tables
+??0?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		no address in the supplied binding, self or spelling tables
+??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	53	00ae94a0	exact after full relocation
+?begin@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@XZ	13		no address in the supplied binding, self or spelling tables
+?end@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@XZ	11		no address in the supplied binding, self or spelling tables
+??_G?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEPAXI@Z	73		no address in the supplied binding, self or spelling tables
+?Begin@CParticleEmitterList@NParticleEngine@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@XZ	13		no address in the supplied binding, self or spelling tables
+?End@CParticleEmitterList@NParticleEngine@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@XZ	11		no address in the supplied binding, self or spelling tables
+??$_Destroy@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z	55		no address in the supplied binding, self or spelling tables
+?erase@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@U32@@Z	85	00aec7c0	exact after full relocation
+?Erase@CParticleEmitterList@NParticleEngine@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@U34@@Z	26		no address in the supplied binding, self or spelling tables
+?StartFrame@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	168	00aeb550	exact after full relocation

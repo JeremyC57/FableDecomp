@@ -1,0 +1,11 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+00adebc0	C3DBoundingBox_CalculateMatrix_00adebc0.cpp	RETAIL_MATCH	242	12	UNCHANGED	/O2 /Oy /W3
+00b242a0	CEngine_ClipBox_00b242a0.cpp	RETAIL_MATCH	37	3	UNCHANGED	/O2 /Oy /W3
+00b24150	CEngine_ClipSphere_00b24150.cpp	RETAIL_MATCH	327	1	UNCHANGED	/O2 /Oy /W3
+00b30480	CEngineCamera_ClipSphere_00b30480.cpp	RETAIL_MATCH	397	0	UNCHANGED	/O2 /Oy /W3
+00b308e0	CEngineCamera_ClipWorldSpaceBoundingBox_00b308e0.cpp	RETAIL_MATCH	616	12	UNCHANGED	/O2 /Oy /W3
+00b51f60	CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp	RETAIL_MATCH	292	2	UNCHANGED	/O2 /Oy /W3
+00b54890	CEngineWeatherRenderer_RenderRain_00b54890.cpp	RETAIL_MATCH	1431	50	UNCHANGED	/O2 /Oy /W3
+00b54e30	CEngineWeatherRenderer_RenderSnow_00b54e30.cpp	RETAIL_MATCH	1901	53	UNCHANGED	/O2 /Oy /W3
+00b8df50	CEngineOcclusionManager_FrameEnd_00b8df50.cpp	RETAIL_MATCH	1626	45	UNCHANGED	/O2 /Oy /W3
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3

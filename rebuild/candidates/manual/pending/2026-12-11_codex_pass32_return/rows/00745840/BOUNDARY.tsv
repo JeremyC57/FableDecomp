@@ -1,0 +1,3 @@
+address	bytes	meaning
+00745c69	c2 04 00	ret 4
+00745c6c	cc cc cc cc	alignment before CTCPerceiveThing::FrameUpdate at 00745c70

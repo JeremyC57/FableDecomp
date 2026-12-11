@@ -1,0 +1,11 @@
+0x9	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ
+0x10	?GetPos@CThing@@QBEABVC3DVector@@XZ
+0x7c	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+0x87	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+0xbe	__real@401921fb60000000
+0x1c3	__real@00000000
+0x1e7	__real@00000000
+0x208	__real@00000000
+0x238	__real@00000000
+0x346	__real@00000000
+0x356	__real@3f800000

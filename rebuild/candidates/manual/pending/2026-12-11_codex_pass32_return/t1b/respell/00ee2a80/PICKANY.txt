@@ -1,0 +1,6 @@
+EQ  00411570 40 ?Compare_00411570@@YIJPBD0@Z 
+EQ  004aa840 66 ??1CScriptThing@@UAE@XZ 
+EQ  004aa8d0 42 ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ 
+EQ  004ab150 28 ?IsNull@CScriptThing@@UBE_NXZ 
+EQ  004ab130 28 ?IsAlive@CScriptThing@@UBE_NXZ 
+EQ  006e7b40 26 ??0CScriptThing@@QAE@XZ 

@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00b31d10	?StoreToGlobal_0143b8e0@CBlock112@@QBEXXZ	?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z	self
+0143b8e0	?g_block_0143b8e0@@3USBlock112@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	data

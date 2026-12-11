@@ -1,0 +1,9 @@
+offset	target	symbol
+00d	0049c770	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ
+054	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+063	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+070	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ
+07d	0123e7e0	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+082	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+08f	006604eb	?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+098	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ

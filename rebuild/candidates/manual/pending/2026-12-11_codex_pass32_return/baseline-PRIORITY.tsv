@@ -1,0 +1,15 @@
+address	set	grade	compiled/target	unequal_bytes_in_overlap	leaf
+00be6f70	NEIGHBOUR	BYTES_EQUAL	2654/2654	0	?Render@CLandscapeBackgroundPatch@@AAE_N_N@Z
+00bdc510	FIX	DIFFER	1134/1134	2	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ
+00bf4570	FIX	DIFFER	4896/4880	3842	?RenderForeground@CEngineLandscapePatch@@QAEXXZ
+00e200b0	T1B	DIFFER	266/339	197	?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+00eea240	T1B	DIFFER	270/384	207	?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ
+0062d190	T1B	COMPILE_FAILED			
+0062cbb0	T1B	DIFFER	671/673	35	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z
+00986830	T1B	DIFFER	730/733	398	?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+00985a60	T1B	DIFFER	752/752	422	?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+00d767f0	T1B	DIFFER	2884/2884	41	?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
+00d0fe80	T1B	DIFFER	2870/2921	1173	?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
+00e8d2d0	T1B	COMPILE_FAILED			
+00d109f0	T1B	DIFFER	3860/3890	2697	?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
+00d27d20	T1B	DIFFER	4683/4683	141	?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ

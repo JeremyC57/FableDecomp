@@ -1,0 +1,4 @@
+function	field	target_or_size	symbol
+00658d07	+0006	00686a80	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+00658d07	+0032	006bb390	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z
+00658d07	FULL	86	?IsNightTime@CTCVillage@@QBE_NXZ

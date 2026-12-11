@@ -1,0 +1,9 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3
+00c0b380	CAudioParamBlock_SetSlot_00c0b380.cpp	RETAIL_MATCH	149	10	UNCHANGED	/O2 /Oy /W3 /EHsc
+00c0b510	CRampedParam_SetImmediate_00c0b510.cpp	RETAIL_MATCH	91	4	UNCHANGED	/O2 /Oy /W3
+00c0b880	CRampedParam_SetTarget_00c0b880.cpp	RETAIL_MATCH	20	1	UNCHANGED	/O2 /Oy /W3
+00c0b7b0	CRampedParam_Update_00c0b7b0.cpp	RETAIL_MATCH	167	3	UNCHANGED	/O2 /Oy /W3
+00c0b4c0	global_WrapAngle_00c0b4c0.cpp	RETAIL_MATCH	63	4	UNCHANGED	/O2 /Oy /W3
+00c1bf00	global_BuildViewMatrix_00c1bf00.cpp	RETAIL_MATCH	174	5	UNCHANGED	/O2 /Oy /W3 /Gr /d2inlT1
+00c1d1c0	global_InvertMatrix3x4_00c1d1c0.cpp	RETAIL_MATCH	347	4	UNCHANGED	/O2 /Oy /W3

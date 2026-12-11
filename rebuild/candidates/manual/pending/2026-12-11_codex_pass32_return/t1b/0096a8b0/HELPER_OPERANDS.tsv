@@ -1,0 +1,55 @@
+helper	length	offset	target	symbol	check
+00405c10	5				no relocation
+00434740	44				no relocation
+0040dce0	21				no relocation
+004a96f0	32	0x4	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	bound
+004a96f0	32	0x11	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	bound
+004a96f0	32	0x16	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	bound
+004a9730	37	0x4	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	bound
+004a9730	37	0xe	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	bound
+004a9730	37	0x13	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+004a9730	37	0x1b	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	bound
+004aa140	66	0x17	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	bound
+004aa140	66	0x1f	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	bound
+004aa140	66	0x24	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+004aa140	66	0x2c	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	bound
+004aa190	62	0x17	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	bound
+004aa190	62	0x1f	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	bound
+004aa190	62	0x24	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+004aa190	62	0x2c	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	bound
+00436ac0	216	0x36	00bfea0e	_malloc	bound
+00436ac0	216	0x69	00bfeae6	_memmove	bound
+00436ac0	216	0xa1	00bfeae6	_memmove	bound
+00436ac0	216	0xb6	00bfea14	_free	bound
+004ac1d0	50	0x27	00bfea14	_free	bound
+00436c80	50	0x2b	00436ac0	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	bound
+004ac940	265	0x38	00bfea0e	_malloc	bound
+004ac940	265	0x60	004aa140	??$__uninitialized_copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABU__false_type@0@@Z	bound
+004ac940	265	0x72	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	bound
+004ac940	265	0x7c	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	bound
+004ac940	265	0x81	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+004ac940	265	0x89	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	bound
+004ac940	265	0xa1	004aa190	??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThing@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@IABV1@ABU__false_type@0@@Z	bound
+004ac940	265	0xbb	004aa140	??$__uninitialized_copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABU__false_type@0@@Z	bound
+004ac940	265	0xe7	00bfea14	_free	bound
+0096bcb0	583	0x1b	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	bound
+0096bcb0	583	0x21	013b89a8	?NoLookups@CThingSearchTools@@2KA	bound
+0096bcb0	583	0x27	013b89b0	?SearchID@CThingSearchTools@@2KA	bound
+0096bcb0	583	0x2f	013b89a8	?NoLookups@CThingSearchTools@@2KA	bound
+0096bcb0	583	0x35	013b89ac	?NoThingsScanned@CThingSearchTools@@2KA	bound
+0096bcb0	583	0x3f	013b89b0	?SearchID@CThingSearchTools@@2KA	bound
+0096bcb0	583	0x6b	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	bound
+0096bcb0	583	0x70	013ba848	?MaxLayers@NThingMap@@3JA	bound
+0096bcb0	583	0x88	0137dadc	?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B	bound with COFF addend 0x4
+0096bcb0	583	0x145	013b89b0	?SearchID@CThingSearchTools@@2KA	bound
+0096bcb0	583	0x162	006a70b0	??RCThingFilter_HasDefGlobalIndex@@QBE_NABVCThing@@@Z	bound
+0096bcb0	583	0x190	00436ac0	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	bound
+0096bcb0	583	0x1dc	013ba848	?MaxLayers@NThingMap@@3JA	bound
+0096bcb0	583	0x231	00bfeae6	_memmove	bound
+004ad520	82	0x13	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	bound
+004ad520	82	0x1d	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	bound
+004ad520	82	0x22	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	bound
+004ad520	82	0x2a	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	bound
+004ad520	82	0x49	004ac940	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z	bound
+004a9710	30	0x4	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	bound
+004a9710	30	0x11	00bfe9bc	??3@YAXPAX@Z	bound

@@ -1,0 +1,4 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00b242a0	00b242ac	?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z	?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z	20	0	00adebc0	00adebc0
+00b242a0	00b242b6	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	6	0	01436ea0	01436ea0
+00b242a0	00b242bb	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	20	0	00b30610	00b30610

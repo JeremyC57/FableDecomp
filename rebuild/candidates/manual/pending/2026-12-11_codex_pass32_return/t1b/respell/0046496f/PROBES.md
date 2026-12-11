@@ -1,0 +1,5 @@
+# 0046496f
+
+The stock owner used a one-argument stand-in template. The adjacent SecondAreaMassacre caller already binds the two-argument STLport specialization. FirstAreaMassacre calls it three times, and the ported CheckAnyBanditsKilled caller binds it once. The existing shared unsigned-long erase-copy opt-in expands the pointer copy. The real object fixture exercised an empty container and every valid first/last iterator pair at sizes one through eight, including empty, middle, tail and complete ranges. The single native operand targets memmove at 00BFEAE6.
+
+VC7.1 RTM produced 52 matching bytes on the current shared headers. The standalone and separately linked /Od fixtures passed. The linked map names the production object under selected-object.txt. The stock packed binding table maps no competing helper emitted here. EMITTED_SYMBOLS.tsv includes every emitted function, including unmapped template copies. The object emits no vtable. The stock registry contains no descriptive entry for this address.

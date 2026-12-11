@@ -1,0 +1,14 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+0099c550	0099c551	??_C@_0N@GOPDCEEB@basic_string?$AA@	??_C@_0N@GOPDCEEB@basic_string?$AA@	6	0	0124c5b0	0124c5b0
+0099c550	0099c556	_puts	_puts	20	0	00bfeaf2	00bfeaf2
+0099c550	0099c55e	_abort	_abort	20	0	00bfeaec	00bfeaec
+0099cb00	0099cb4c	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	20	0	0099c990	0099c990
+0099cb00	0099cb63	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	20	0	005123a0	005123a0
+0099cb00	0099cb8c	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	20	0	0099c550	0099c550
+0099b4d0	0099b4f5	_free	_free	20	0	00bfea14	00bfea14
+0099b4d0	0099b4fe	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+0099b9a0	0099b9b2	?MakeOwnCopyOfData@CWideString@@IAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ	20	0	0099b560	0099b560
+0099b9a0	0099ba00	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	20	0	0099c990	0099c990
+0099b9a0	0099ba12	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	20	0	005123a0	005123a0
+0099b9a0	0099ba37	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	20	0	0099c550	0099c550
+0099b9a0	0099ba5a	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	20	0	0099b3c0	0099b3c0

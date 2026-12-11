@@ -1,0 +1,5 @@
+address	symbol	label
+0062cbb0	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	CWorld::EATempWorldEventForWhateverYouWant
+0062e840	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	CThingSearchTools::GetAllThings<CThingMarker, std::vector<CThingMarker*>, CThingFilter_HasScriptName>
+013b83c4	?GDummyBool@@3_NA	GDummyBool
+0062e190	?_M_insert_overflow@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXPAPAVCThingMarker@@ABQAV3@ABU__true_type@2@I_N@Z	std::vector<CThingMarker*>::_M_insert_overflow (POD overload)

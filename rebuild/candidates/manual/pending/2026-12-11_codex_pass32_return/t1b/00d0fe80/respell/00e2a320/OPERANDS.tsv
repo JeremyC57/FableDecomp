@@ -1,0 +1,78 @@
+caller	offset	field	target	operand	evidence
+00e2a320	001b	00e2a33b	012c32f0	??_7CIsThingAlive@NScript@@6B@	bound
+00e2a320	0020	00e2a340	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+00e2a320	002c	00e2a34c	00f35b10	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	bound
+00e2a320	0035	00e2a355	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	bound
+00e2a320	0044	00e2a364	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	0055	00e2a375	0099a380	??0CBaseObject@@IAE@XZ	bound
+00e2a320	0061	00e2a381	0127094c	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	bound
+00e2a320	006e	00e2a38e	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	bound
+00e2a320	007b	00e2a39b	00cd2770	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	bound
+00e2a320	009e	00e2a3be	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	00c1	00e2a3e1	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	00d0	00e2a3f0	01258ab0	??_C@_0BD@PKOJAOF@HUD_ORB_QUEST_CORE?$AA@	retail literal
+00e2a320	00d9	00e2a3f9	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a320	00f3	00e2a413	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a320	00fa	00e2a41a	012c7d28	??_C@_0O@OLPNOFGE@MK_OW_SCYTHE3?$AA@	retail literal
+00e2a320	0103	00e2a423	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a320	0131	00e2a451	004aa840	??1CScriptThing@@UAE@XZ	bound
+00e2a320	013a	00e2a45a	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a320	0140	00e2a460	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+00e2a320	0155	00e2a475	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	0176	00e2a496	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	bound
+00e2a320	0180	00e2a4a0	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+00e2a320	0194	00e2a4b4	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	01be	00e2a4de	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+00e2a320	01e6	00e2a506	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	bound
+00e2a320	01f5	00e2a515	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	0206	00e2a526	0099a380	??0CBaseObject@@IAE@XZ	bound
+00e2a320	020f	00e2a52f	0122d70e	??_C@_00CNPNBAHC@?$AA@	retail literal
+00e2a320	021b	00e2a53b	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	bound
+00e2a320	0228	00e2a548	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a320	0246	00e2a566	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a320	0269	00e2a589	012cc544	??_C@_06HLIJPJBO@SCYTHE?$AA@	retail literal
+00e2a320	0272	00e2a592	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a320	0287	00e2a5a7	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+00e2a320	028e	00e2a5ae	008abd10	??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z	bound
+00e2a320	0297	00e2a5b7	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a320	02a3	00e2a5c3	012e2414	??_C@_0BC@EODBGFPP@CS_ORACLE_AWAKENS?$AA@	retail literal
+00e2a320	02a8	00e2a5c8	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a320	02b0	00e2a5d0	00e2a900	?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString@@_N@Z	bound
+00e2a320	02dd	00e2a5fd	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	bound
+00e2a320	02e9	00e2a609	0126008c	??_7CScriptGameResourceObjectBase@@6B@	bound
+00e2a320	02ee	00e2a60e	0099a430	??1CBaseObject@@MAE@XZ	bound
+00e2a320	02f5	00e2a615	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	retail literal
+00e2a320	02fe	00e2a61e	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a320	031c	00e2a63c	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	retail literal
+00e2a320	0325	00e2a645	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a320	0346	00e2a666	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	retail literal
+00e2a320	034f	00e2a66f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a320	038c	00e2a6ac	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a320	03a1	00e2a6c1	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a320	03b6	00e2a6d6	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a320	03c9	00e2a6e9	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	03da	00e2a6fa	0099a380	??0CBaseObject@@IAE@XZ	bound
+00e2a320	03e3	00e2a703	0122d70e	??_C@_00CNPNBAHC@?$AA@	retail literal
+00e2a320	03ef	00e2a70f	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	bound
+00e2a320	03fc	00e2a71c	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00e2a320	041a	00e2a73a	0099eae0	??1CCharString@@QAE@XZ	bound
+00e2a320	043d	00e2a75d	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	bound
+00e2a320	044d	00e2a76d	0122dedc	__real@00000000	native numeric literal
+00e2a320	0463	00e2a783	004aa840	??1CScriptThing@@UAE@XZ	bound
+00e2a320	0479	00e2a799	012e23f0	??_C@_0CE@IOLHKNKK@TEXT_QST_B03_SCYTHE_ON_HIT_RETUR@	retail literal
+00e2a320	0489	00e2a7a9	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	bound
+00e2a320	0492	00e2a7b2	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+00e2a320	04ab	00e2a7cb	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	04bc	00e2a7dc	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	bound
+00e2a320	04c7	00e2a7e7	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	0519	00e2a839	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+00e2a320	052c	00e2a84c	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00e2a320	053e	00e2a85e	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+00e2a320	0550	00e2a870	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+00e2a320	055e	00e2a87e	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+00e2a320	0570	00e2a890	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+00e2a320	057e	00e2a89e	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+00e2a320	0594	00e2a8b4	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+00e2a320	05c1	00e2a8e1	006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	bound
+00e2a320	05ca	00e2a8ea	00cd4470	??1CTimer@@QAE@XZ	bound
+00e2a320	05d3	00e2a8f3	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound

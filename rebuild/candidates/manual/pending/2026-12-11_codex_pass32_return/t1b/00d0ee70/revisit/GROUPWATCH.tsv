@@ -1,0 +1,45 @@
+configuration	first_bytes	first_differing_overlap	second_bytes	second_differing_overlap	hostage_bytes	hostage_differing_overlap	king_bytes	king_differing_overlap
+groupwatch_kingfirst_second_hostage_kingFalse	1957	1566	2118	1345	2741	1656	3864	1513
+groupwatch_kingfirst_second_hostage_kingTrue	1966	1585	2142	1546	2741	1656	3864	1513
+groupwatch_kingking_hostage_second_firstFalse	1957	1566	2118	1345	2741	1656	3864	1513
+groupwatch_kingking_hostage_second_firstTrue	1966	1585	2142	1546	2741	1656	3864	1513
+groupwatch_kingfirst_hostage_kingFalse	1957	1566			2741	1656	3864	1513
+groupwatch_kingfirst_hostage_kingTrue	1966	1585			2741	1656	3864	1513
+groupwatch_kingfirst_kingFalse	1957	1566					3864	1513
+groupwatch_kingfirst_kingTrue	1966	1585					3864	1513
+groupwatch_kingking_firstFalse	1957	1566					3864	1513
+groupwatch_kingking_firstTrue	1966	1585					3864	1513
+groupwatch_kingfirst_hostageFalse	1957	1566			2741	1656		
+groupwatch_kingfirst_hostageTrue	1966	1585			2741	1656		
+groupwatch_kinghostage_firstFalse	1957	1566			2741	1656		
+groupwatch_kinghostage_firstTrue	1966	1585			2741	1656		
+groupwatch_kingsecond_hostage_kingFalse			2118	1345	2741	1656	3864	1513
+groupwatch_kingsecond_hostage_kingTrue			2142	1546	2741	1656	3864	1513
+groupwatch_kinghostage_kingFalse					2741	1656	3864	1513
+groupwatch_kinghostage_kingTrue					2741	1656	3864	1513
+groupwatch_kingkingFalse							3864	1513
+groupwatch_kingkingTrue							3864	1513
+groupwatch_kinghostageFalse					2741	1656		
+groupwatch_kinghostageTrue					2741	1656		
+groupwatch_hostagefirst_second_hostage_kingFalse	1934	1295	2166	1370	2870	1173	3848	2072
+groupwatch_hostagefirst_second_hostage_kingTrue	1934	751	2190	1561	2870	1173	3848	2072
+groupwatch_hostageking_hostage_second_firstFalse	1934	1295	2166	1370	2870	1173	3848	2072
+groupwatch_hostageking_hostage_second_firstTrue	1934	751	2190	1561	2870	1173	3848	2072
+groupwatch_hostagefirst_hostage_kingFalse	1934	1295			2870	1173	3848	2072
+groupwatch_hostagefirst_hostage_kingTrue	1934	751			2870	1173	3848	2072
+groupwatch_hostagefirst_kingFalse	1934	1295					3848	2072
+groupwatch_hostagefirst_kingTrue	1934	751					3848	2072
+groupwatch_hostageking_firstFalse	1934	1295					3848	2072
+groupwatch_hostageking_firstTrue	1934	751					3848	2072
+groupwatch_hostagefirst_hostageFalse	1934	1295			2870	1173		
+groupwatch_hostagefirst_hostageTrue	1934	751			2870	1173		
+groupwatch_hostagehostage_firstFalse	1934	1295			2870	1173		
+groupwatch_hostagehostage_firstTrue	1934	751			2870	1173		
+groupwatch_hostagesecond_hostage_kingFalse			2166	1370	2870	1173	3848	2072
+groupwatch_hostagesecond_hostage_kingTrue			2190	1561	2870	1173	3848	2072
+groupwatch_hostagehostage_kingFalse					2870	1173	3848	2072
+groupwatch_hostagehostage_kingTrue					2870	1173	3848	2072
+groupwatch_hostagekingFalse							3848	2072
+groupwatch_hostagekingTrue							3848	2072
+groupwatch_hostagehostageFalse					2870	1173		
+groupwatch_hostagehostageTrue					2870	1173		

@@ -1,0 +1,7 @@
+address	role	target	old_symbol	new_symbol
+008fcf60	self	008fcf60	?CPixelShader_CountReferences@@YIKPAVCPixelShader@@@Z	?GetThingManager@CAIStateGroupBase@@IBEAAVCThingManager@@XZ
+0091b890	self	0091b890	??$for_each@V?$CListIterator@PAVCTCPerceiveThing@@@@V?$mem_fun_t@XVCTCPerceiveThing@@@std@@@std@@YI?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@V?$CListIterator@PAVCTCPerceiveThing@@@@0V10@@Z	??$for_each@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@V?$mem_fun_t@XVCTCPerceiveThing@@@2@@std@@YI?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@0@0V10@@Z
+0091b910	self	0091b910	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ
+0091b860	self	0091b860	?Clear@List@@QAEXXZ	?clear@?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAEXXZ
+0091b8f0	self	0091b8f0	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	??0?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@ABV?$allocator@PAVCTCPerceiveThing@@@1@@Z
+0091b990	self	0091b990	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	??0?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@ABV?$allocator@PAVCTCPerceiveThing@@@1@@Z

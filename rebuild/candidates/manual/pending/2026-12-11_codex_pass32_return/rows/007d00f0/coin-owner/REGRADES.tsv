@@ -1,0 +1,4 @@
+row	code_symbols	code_bytes	operands_checked	result
+008efa00	14	250	8	owner is byte equal, all physical operands rebound
+007cf7e0	22	670	1	all code sections identical to stock and retail calls target 008efa00
+007d2ef0	6	306	1	all code sections identical to stock and retail calls target 008efa00

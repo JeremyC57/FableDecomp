@@ -1,0 +1,13 @@
+field	symbol	target
+009c8363	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	009d58d0
+009c8369	?TextLoadingPriority@@3JA	01396314
+009c8376	?GetEntryDataSize@CBankFile@@QBEKK@Z	009cc240
+009c8385	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	009d6100
+009c838c	??2@YAPAXI@Z	00bfea1a
+009c83a0	??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	009c8250
+009c83c8	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	009fc380
+009c83d4	?MakeFreeSpace@CResourceList@@QAE_NK@Z	009fc4f0
+009c83f6	??3@YAXPAX@Z	00bfe9bc
+009c8426	??3@YAXPAX@Z	00bfe9bc
+009c8441	?ListRemove@CResource@@AAEXXZ	009fbfb0
+009c8453	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90

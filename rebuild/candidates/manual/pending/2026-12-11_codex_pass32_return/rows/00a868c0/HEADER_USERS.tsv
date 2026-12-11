@@ -1,0 +1,16 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+005135d0	stdvectorunsignedshortstdallocatorunsignedshort_Minsertoverflow_005135d0.cpp	RETAIL_MATCH	209	4	UNCHANGED	/O2 /Oy /W3
+009b4a20	STLvectorunsignedshort_pushback_009b4a20.cpp	RETAIL_MATCH	52	1	UNCHANGED	/O2 /Oy /W3
+00a86110	CIPhysicsFacesSegmentBase_CalculateDividingPlane_00a86110.cpp	RETAIL_MATCH	1967	21	UNCHANGED	/O2 /Oy /W3
+00a86cd0	CIPhysicsFacesSegmentBase_Create_00a86cd0.cpp	RETAIL_MATCH	331	10	UNCHANGED	/O2 /Oy /W3
+00a85f90	CIPhysicsFacesSegmentBase_ScalarDeletingDestructor_00a85f90.cpp	RETAIL_MATCH	31	2	UNCHANGED	/O2 /Oy /W3
+00a85ff0	CPhysicsFacesSegmentBranch_CPhysicsFacesSegmentBranch_00a85ff0.cpp	RETAIL_MATCH	59	2	UNCHANGED	/O2 /Oy /W3
+00a86b30	CPhysicsFacesSegmentBranch_CPhysicsFacesSegmentBranch_00a86b30.cpp	RETAIL_MATCH	409	15	UNCHANGED	/O2 /Oy /W3
+00a86030	CPhysicsFacesSegmentBranch_GetPossibleCollisionSet_00a86030.cpp	RETAIL_MATCH	181	0	UNCHANGED	/O2 /Oy /W3
+00a86f10	CPhysicsFacesSegmentBranch_HasChildren_00a86f10.cpp	RETAIL_MATCH	3	0	UNCHANGED	/O2 /Oy /W3
+00a85fb0	CPhysicsFacesSegmentBranch_Sizeof_00a85fb0.cpp	RETAIL_MATCH	29	0	UNCHANGED	/O2 /Oy /W3
+00a86f60	CPhysicsFacesSegmentBranch_scalardeletingdestructor_00a86f60.cpp	RETAIL_MATCH	79	3	UNCHANGED	/O2 /Oy /W3
+00a87140	CPhysicsFacesSegmentLeaf_CPhysicsFacesSegmentLeaf_00a87140.cpp	RETAIL_MATCH	33	3	UNCHANGED	/O2 /Oy /W3
+00a87110	CPhysicsFacesSegmentLeaf_HasChildren_00a87110.cpp	RETAIL_MATCH	3	0	UNCHANGED	/O2 /Oy /W3
+00a87120	CPhysicsFacesSegmentLeaf_scalardeletingdestructor_00a87120.cpp	RETAIL_MATCH	30	2	UNCHANGED	/O2 /Oy /W3
+00f3d980	CTriangleStripifier2_BuildRings_00f3d980.cpp	RETAIL_MATCH	1947	26	UNCHANGED	/O2 /Oy /W3 /Gr /d2inlT70

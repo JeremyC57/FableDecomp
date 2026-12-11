@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c27d80	?MergeByteD@CMaskedChickenSign@@QAEXGG@Z	?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	self
+00c1bab0	?GetGroup@CSoundPlayParameters@@QBEGXZ	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	relocation
+00c27bf0	?SetByteD@CMaskedChickenSign@@QAEXGE@Z	?SetPitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	relocation

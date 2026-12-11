@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00cd325f	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ	self
+00cd2725	?AutoTinyFinishRead_00cd2725@@YIXPAX0PAD@Z	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	operand

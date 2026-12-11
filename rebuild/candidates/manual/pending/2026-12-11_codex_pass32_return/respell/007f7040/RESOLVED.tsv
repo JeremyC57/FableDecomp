@@ -1,0 +1,5 @@
+address	site	target_or_size	symbol	emitted_symbol
+007f7040	+0008	0049c780	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z
+007f7040	+0046	006a76b0	??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z	??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z
+007f7040	+0057	007f6df0	??RCThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@QBE_NABVCThingCreatureBase@@@Z	??RCThingFilter_IsValidAttackTargetForCreature@?A0xfec892ed@@QBE_NABVCThingCreatureBase@@@Z
+007f7040	+0066	007f6fd0	??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z	??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z

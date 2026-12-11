@@ -1,0 +1,5 @@
+mode	linker	cases	result
+standalone	lld	4608	PASS
+standalone	ms	4608	PASS
+linked	lld	4608	PASS
+linked	ms	4608	PASS

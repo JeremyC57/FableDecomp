@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	extent	stock_vs_retail	port_vs_retail	old_operands	new_operands	changed_functions_vtables_excluding_data_name
+00e9cb20	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	953/953	EQ	EQ	2	2	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ || ?IsAlive@CScriptThing@@UBE_NXZ || ?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ

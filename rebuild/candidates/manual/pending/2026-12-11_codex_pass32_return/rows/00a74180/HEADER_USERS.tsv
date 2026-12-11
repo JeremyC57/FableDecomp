@@ -1,0 +1,17 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+004375e0	CPlayerGui_GetAbilityButtonScale_004375e0.cpp	RETAIL_MATCH	9	0	UNCHANGED	/O2 /Oy /W3
+0088f4a0	CGameScriptInterface_EnableDecals_0088f4a0.cpp	RETAIL_MATCH	33	1	UNCHANGED	/O2 /Oy /W3
+00a13490	std_uninitializedcopyC2DLineFC2DLineF_00a13490.cpp	RETAIL_MATCH	56	0	UNCHANGED	/O2 /Oy /W3 /Gr
+00a42470	CPlane_GetIntersectionWithTriangle_00a42470.cpp	RETAIL_MATCH	750	14	UNCHANGED	/O2 /Oy /W3
+00a6d0e0	CPhysicsMesh_GetHelperDataFromFileData_00a6d0e0.cpp	RETAIL_MATCH	984	27	UNCHANGED	/O2 /Oy /W3 /Gr
+00a74ea0	CArrayC2DLineF_DeallocateUnusedMemory_00a74ea0.cpp	RETAIL_MATCH	173	5	UNCHANGED	/O2 /Oy /W3
+00a74360	CPhysicsMesh_CalculateNavigationLineInfo_00a74360.cpp	RETAIL_MATCH	160	4	UNCHANGED	/O2 /Oy /W3
+00a73db0	CPhysicsMesh_CalculateNumberOfNavigationLineLevels_00a73db0.cpp	RETAIL_MATCH	153	7	UNCHANGED	/O2 /Oy /W3
+00a73e50	CPhysicsMesh_GenerateLineListFromBaseline_00a73e50.cpp	RETAIL_MATCH	811	10	UNCHANGED	/O2 /Oy /W3 /Gr
+00a73d10	CPhysicsMesh_GetNavigationLevelAt_00a73d10.cpp	RETAIL_MATCH	88	1	UNCHANGED	/O2 /Oy /W3
+00a73d70	CPhysicsMesh_GetNavigationLines_00a73d70.cpp	RETAIL_MATCH	52	0	UNCHANGED	/O2 /Oy /W3
+00a747b0	CVectorMapCCharStringCNavLineMapValueCCompareStringCNavLineMapValue_LowerBound_00a747b0.cpp	RETAIL_MATCH	91	1	UNCHANGED	/O2 /Oy /W3
+00a73cf0	CWorldMap_DrawGetNoMaps_00a73cf0.cpp	RETAIL_MATCH	25	0	UNCHANGED	/O2 /Oy /W3
+00a744b0	std_copyC3DTriangle2C3DTriangle2int_00a744b0.cpp	RETAIL_MATCH	70	0	UNCHANGED	/O2 /Oy /W3
+00a74560	std_copybackward_00a74560.cpp	RETAIL_MATCH	68	0	UNCHANGED	/O2 /Oy /W3
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3

@@ -1,0 +1,2 @@
+target	old	new	evidence
+0041c260	?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z	?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z	FableWin original 01D2DAD0, verified in two release objects. Only self affected.

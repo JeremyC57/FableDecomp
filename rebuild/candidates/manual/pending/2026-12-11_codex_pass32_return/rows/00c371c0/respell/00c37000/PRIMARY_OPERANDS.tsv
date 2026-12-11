@@ -1,0 +1,6 @@
+field	symbol	target
+00c37003	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ	01214572
+00c37009	__except_list	00000000
+00c37011	__except_list	00000000
+00c3701e	??0CMaxValueVisitor@@QAE@XZ	00c36da0
+00c37042	__except_list	00000000

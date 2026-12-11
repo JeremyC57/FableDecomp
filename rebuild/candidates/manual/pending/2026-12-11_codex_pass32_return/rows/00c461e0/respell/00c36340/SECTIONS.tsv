@@ -1,0 +1,9 @@
+section	start	bytes	evidence
+4	012b50c4	8	native owner / typed callee
+6	00c36700	31	native owner / typed callee
+8	00c366d0	7	native owner / typed callee
+13	012b50d4	8	native owner / typed callee
+15	00c366e0	30	native owner / typed callee
+17	00c36340	65	native owner / typed callee
+18	01214437	18	COFF dependency
+19	0136e314	36	COFF dependency

@@ -1,0 +1,6 @@
+kind	field	before_symbol	after_symbol
+self	00c45940	?GetLevel@CAmbientCube@@QBEMXZ	?GetLevel@CAmbientCube@@QBEMXZ
+operand	00c45952	__real@40490fdb	_kPi
+operand	00c4595f	__real@40c90fdb	_kTwoPi
+operand	00c45966	__real@c0490fdb	_kMinusPi
+operand	00c45973	__real@40c90fdb	_kTwoPi

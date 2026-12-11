@@ -1,0 +1,3 @@
+owner	retail_call	retail_operand	retail_destination	canonical_symbol
+arena_main	0xf12946	0xf12947	0xf14270	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z
+playwave	0xf20ea0	0xf20ea1	0xf14270	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z

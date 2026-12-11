@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+respell self	?erase@?$vector@K@std@@QAEPAKPAK0@Z	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	0046496f	0046496f

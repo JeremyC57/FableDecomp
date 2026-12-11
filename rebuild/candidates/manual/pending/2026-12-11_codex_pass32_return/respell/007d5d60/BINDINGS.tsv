@@ -1,0 +1,6 @@
+owner	site	target	previous	canonical
+007d5d60	SELF	007d5d60	?_M_insert_overflow@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@IAEXPAPAVCCard@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@IAEXPAPAVCCard@@ABQAV3@ABU__true_type@2@I_N@Z
+007d5d60	+0036	00bfea0e	_malloc	_malloc
+007d5d60	+0069	00bfeae6	_memmove	_memmove
+007d5d60	+00a1	00bfeae6	_memmove	_memmove
+007d5d60	+00b6	00bfea14	_free	_free

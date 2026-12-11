@@ -1,0 +1,247 @@
+family	variant	Main_length_and_positional_differences	assignment_operand_offsets	assignment_length_and_positional_differences
+probe	erasersa1	1151/738	['0x124', '0x342']	74/0
+probe	erasersa0	1151/738	['0x124', '0x342']	74/0
+probe	erasersa0t85	1221/767	['0x124', '0x344']	74/0
+probe	erasersa1t85	1221/767	['0x124', '0x344']	74/0
+probe	blockrsa0	1151/738	['0x124', '0x342']	74/0
+probe	blockrsa1t85	1221/767	['0x124', '0x344']	74/0
+probe	blockrsa0t85	1221/767	['0x124', '0x344']	74/0
+probe	blockrsa1	1151/738	['0x124', '0x342']	74/0
+probe	blocka0t85	1221/767	['0x124', '0x344']	74/0
+probe	blocka0	1151/738	['0x124', '0x342']	74/0
+probe	blocka1	1151/738	['0x124', '0x342']	74/0
+probe	blocka1t85	1221/767	['0x124', '0x344']	74/0
+probe	blocks0	1151/738	['0x124', '0x342']	74/0
+probe	blocks0t85	1221/767	['0x124', '0x344']	74/0
+probe	blocks1	1151/738	['0x124', '0x342']	74/0
+probe	blocks1t85	1221/767	['0x124', '0x344']	74/0
+probe	blockr0	1151/738	['0x124', '0x342']	74/0
+probe	blockr0t85	1221/767	['0x124', '0x344']	74/0
+probe	blockr1	1151/738	['0x124', '0x342']	74/0
+probe	blockr1t85	1221/767	['0x124', '0x344']	74/0
+probe	insidersa0	1151/738	['0x124', '0x342']	74/0
+probe	insidersa0t85	1221/767	['0x124', '0x344']	74/0
+probe	insidersa1t85	1221/767	['0x124', '0x344']	74/0
+probe	insidersa1	1151/738	['0x124', '0x342']	74/0
+probe	insidea0	1151/738	['0x124', '0x342']	74/0
+probe	insidea0t85	1221/767	['0x124', '0x344']	74/0
+probe	insides0	1151/738	['0x124', '0x342']	74/0
+probe	insidea1	1151/738	['0x124', '0x342']	74/0
+probe	insidea1t85	1221/767	['0x124', '0x344']	74/0
+probe	insides1	1151/738	['0x124', '0x342']	74/0
+probe	insides0t85	1221/767	['0x124', '0x344']	74/0
+probe	insides1t85	1221/767	['0x124', '0x344']	74/0
+probe	insider0	1151/738	['0x124', '0x342']	74/0
+probe	insider0t85	1221/767	['0x124', '0x344']	74/0
+probe	insider1	1151/738	['0x124', '0x342']	74/0
+probe	insider1t85	1221/767	['0x124', '0x344']	74/0
+probe	conjrsa0t85	1221/767	['0x124', '0x344']	74/0
+probe	conjrsa0	1151/738	['0x124', '0x342']	74/0
+probe	conjrsa1	1151/738	['0x124', '0x342']	74/0
+probe	conja0t85	1221/767	['0x124', '0x344']	74/0
+probe	conja1	1151/738	['0x124', '0x342']	74/0
+probe	conjrsa1t85	1221/767	['0x124', '0x344']	74/0
+probe	conja0	1151/738	['0x124', '0x342']	74/0
+probe	conja1t85	1221/767	['0x124', '0x344']	74/0
+probe	conjs0	1151/738	['0x124', '0x342']	74/0
+probe	conjs1	1151/738	['0x124', '0x342']	74/0
+probe	conjs0t85	1221/767	['0x124', '0x344']	74/0
+probe	conjs1t85	1221/767	['0x124', '0x344']	74/0
+probe	conjr0	1151/738	['0x124', '0x342']	74/0
+probe	conjr1	1151/738	['0x124', '0x342']	74/0
+probe	conjr0t85	1221/767	['0x124', '0x344']	74/0
+probe	conjr1t85	1221/767	['0x124', '0x344']	74/0
+probe	docrsa0	1151/738	['0x124', '0x342']	74/0
+probe	docrsa0t85	1221/767	['0x124', '0x344']	74/0
+probe	docrsa1t85	1221/767	['0x124', '0x344']	74/0
+probe	docrsa1	1151/738	['0x124', '0x342']	74/0
+probe	doca0	1151/738	['0x124', '0x342']	74/0
+probe	doca0t85	1221/767	['0x124', '0x344']	74/0
+probe	doca1	1151/738	['0x124', '0x342']	74/0
+probe	doca1t85	1221/767	['0x124', '0x344']	74/0
+probe	docs0t85	1221/767	['0x124', '0x344']	74/0
+probe	docs1	1151/738	['0x124', '0x342']	74/0
+probe	docs1t85	1221/767	['0x124', '0x344']	74/0
+probe	docs0	1151/738	['0x124', '0x342']	74/0
+probe	docr1	1151/738	['0x124', '0x342']	74/0
+probe	docr0t85	1221/767	['0x124', '0x344']	74/0
+probe	docr0	1151/738	['0x124', '0x342']	74/0
+probe	docr1t85	1221/767	['0x124', '0x344']	74/0
+budget	outvol4	1042/706	[]	-
+budget	outvol2	978/577	['0x11d', '0x202', '0x2db']	29/19
+budget	outvol1	853/583	['0x104', '0x1d8', '0x29d']	25/16
+budget	outvol3	1020/676	[]	-
+budget	outvol6	1042/706	[]	-
+budget	outvol5	1042/706	[]	-
+budget	outvol8	1275/852	[]	-
+budget	outvol7	1153/780	[]	-
+budget	outvol9	1275/852	[]	-
+budget	outvol10	1275/852	[]	-
+budget	outvol12	1275/852	[]	-
+budget	outvol14	1275/852	[]	-
+budget	outvol25	1275/852	[]	-
+budget	outvol16	1275/852	[]	-
+budget	outvol20	1275/852	[]	-
+budget	outvol32	1275/852	[]	-
+budget	outvol64	1275/852	[]	-
+budget	outvol45	1275/852	[]	-
+budget	outinlS2	1151/738	['0x124', '0x342']	74/0
+budget	outinlS3	1151/738	['0x124', '0x342']	74/0
+budget	outvol100	1275/852	[]	-
+budget	outinlS1	1151/738	['0x124', '0x342']	74/0
+budget	outinlS4	1151/738	['0x124', '0x342']	74/0
+budget	outinlS7	1151/738	['0x124', '0x342']	74/0
+budget	outinlS5	1151/738	['0x124', '0x342']	74/0
+budget	outinlS10	1184/803	['0x120', '0x35a']	74/0
+budget	outinlS15	1184/803	['0x120', '0x35a']	74/0
+budget	outinlS30	1184/803	['0x120', '0x35a']	74/0
+budget	outinlS20	1184/803	['0x120', '0x35a']	74/0
+budget	outinlS45	1184/803	['0x120', '0x35a']	74/0
+budget	outinlS60	1446/849	['0x120', '0x3bb']	74/0
+budget	outinlS100	1715/904	[]	74/0
+budget	outinlS80	1715/904	[]	74/0
+budget	classvol1	853/583	['0x104', '0x1d8', '0x29d']	25/16
+budget	outinlS140	1715/904	[]	74/0
+budget	classvol2	978/577	['0x11d', '0x202', '0x2db']	29/19
+budget	classvol3	1020/676	[]	-
+budget	classvol4	1042/706	[]	-
+budget	classvol5	1042/706	[]	-
+budget	classvol6	1042/706	[]	-
+budget	classvol7	1153/780	[]	-
+budget	classvol8	1275/852	[]	-
+budget	classvol9	1275/852	[]	-
+budget	classvol12	1275/852	[]	-
+budget	classvol10	1275/852	[]	-
+budget	classvol14	1275/852	[]	-
+budget	classvol20	1275/852	[]	-
+budget	classvol25	1275/852	[]	-
+budget	classvol16	1275/852	[]	-
+budget	classvol45	1275/852	[]	-
+budget	classvol32	1275/852	[]	-
+budget	classvol64	1275/852	[]	-
+budget	classvol100	1275/852	[]	-
+budget	classinlS3	1154/811	[]	-
+budget	classinlS2	1154/811	[]	-
+budget	classinlS1	1154/811	[]	-
+budget	classinlS4	1154/811	[]	-
+budget	classinlS5	1154/811	[]	-
+budget	classinlS7	1154/811	[]	-
+budget	classinlS10	1154/811	[]	-
+budget	classinlS15	1154/811	[]	-
+budget	classinlS20	1154/811	[]	-
+budget	classinlS30	1154/811	[]	-
+budget	classinlS45	1154/811	[]	-
+budget	classinlS80	1254/854	['0x38b']	25/16
+budget	classinlS60	1254/854	['0x38b']	25/16
+budget	classinlS140	1254/854	['0x38b']	25/16
+budget	classinlS100	1254/854	['0x38b']	25/16
+order	donor0	1151/738	['0x124', '0x342']	74/0
+order	donor85	1221/767	['0x124', '0x344']	74/0
+order	donor74	1151/738	['0x124', '0x342']	74/0
+order	donor80	1167/633	['0x124', '0x352']	74/0
+order	donor89	1296/803	['0x124']	74/0
+order	donor95	1296/803	['0x124']	74/0
+order	all_out_of_class0	1151/738	['0x124', '0x342']	74/0
+order	all_out_of_class80	1167/633	['0x124', '0x352']	74/0
+order	all_out_of_class74	1151/738	['0x124', '0x342']	74/0
+order	all_out_of_class95	1296/803	['0x124']	74/0
+order	all_inline0	1154/811	[]	-
+order	all_out_of_class85	1221/767	['0x124', '0x344']	74/0
+order	all_out_of_class89	1296/803	['0x124']	74/0
+order	all_inline74	1154/811	[]	-
+order	all_inline80	1154/811	[]	-
+order	all_inline89	1222/840	[]	-
+order	all_inline85	1222/840	[]	-
+order	all_inline95	1222/840	[]	-
+scoped	token0_1_1	1287/757	[]	74/0
+scoped	token0_2_0	1287/757	[]	74/0
+scoped	force	1287/757	[]	74/0
+scoped	token0_1_0	1287/757	[]	74/0
+scoped	token0_3_0	1287/757	[]	74/0
+scoped	token0_2_1	1287/757	[]	74/0
+scoped	token0_3_1	1287/757	[]	74/0
+scoped	token0_4_0	1287/757	[]	74/0
+scoped	token0_4_1	1287/757	[]	74/0
+scoped	token0_8_0	1287/757	[]	74/0
+scoped	token0_8_1	1287/757	[]	74/0
+scoped	token0_9_0	1287/757	[]	74/0
+scoped	token0_9_1	1287/757	[]	74/0
+scoped	token0_10_0	1203/797	['0x11c']	74/0
+scoped	token0_10_1	1287/757	[]	74/0
+scoped	token1_2_0	1287/757	[]	74/0
+scoped	token1_2_1	1287/757	[]	74/0
+scoped	token1_3_1	1287/757	[]	74/0
+scoped	token1_3_0	1287/757	[]	74/0
+scoped	token1_4_0	1287/757	[]	74/0
+scoped	token1_8_0	1287/757	[]	74/0
+scoped	token1_4_1	1287/757	[]	74/0
+scoped	token1_8_1	1287/757	[]	74/0
+scoped	token1_9_0	1287/757	[]	74/0
+scoped	token1_10_0	1203/797	['0x11c']	74/0
+scoped	token1_9_1	1287/757	[]	74/0
+scoped	token1_10_1	1287/757	[]	74/0
+scoped	token2_3_0	1287/757	[]	74/0
+scoped	token2_4_0	1287/757	[]	74/0
+scoped	token2_3_1	1287/757	[]	74/0
+scoped	token2_4_1	1287/757	[]	74/0
+scoped	token2_8_0	1287/757	[]	74/0
+scoped	token2_8_1	1287/757	[]	74/0
+scoped	token2_9_0	1287/757	[]	74/0
+scoped	token2_9_1	1287/757	[]	74/0
+scoped	token2_10_1	1287/757	[]	74/0
+scoped	token3_4_1	1287/757	[]	74/0
+scoped	token2_10_0	1203/797	['0x11c']	74/0
+scoped	token3_8_0	1287/757	[]	74/0
+scoped	token3_4_0	1287/757	[]	74/0
+scoped	token3_9_0	1287/757	[]	74/0
+scoped	token3_10_0	1203/797	['0x11c']	74/0
+scoped	token3_8_1	1287/757	[]	74/0
+scoped	token3_9_1	1287/757	[]	74/0
+scoped	token3_10_1	1287/757	[]	74/0
+scoped	token4_8_1	1287/757	[]	74/0
+scoped	token4_8_0	1287/757	[]	74/0
+scoped	token4_9_0	1287/757	[]	74/0
+scoped	token4_9_1	1287/757	[]	74/0
+scoped	token4_10_1	1287/757	[]	74/0
+scoped	token4_10_0	1203/797	['0x11c']	74/0
+scoped	token8_9_0	1287/757	[]	74/0
+scoped	token8_9_1	1287/757	[]	74/0
+scoped	token8_10_1	1287/757	[]	74/0
+scoped	token8_10_0	1203/797	['0x11c']	74/0
+scoped	token9_10_1	1287/757	[]	74/0
+scoped	token9_10_0	1203/797	['0x11c']	74/0
+nested	nested1_9	1203/797	['0x11c']	74/0
+nested	nested1_8	1203/797	['0x11c']	74/0
+nested	nested1_10	1203/797	['0x11c']	74/0
+nested	nested1_11	1203/797	['0x11c']	74/0
+nested	nested2_8	1203/797	['0x11c']	74/0
+nested	nested1_12	1203/797	['0x11c']	74/0
+nested	nested2_9	1203/797	['0x11c']	74/0
+nested	nested2_10	1203/797	['0x11c']	74/0
+nested	nested2_11	1203/797	['0x11c']	74/0
+nested	nested3_9	1203/797	['0x11c']	74/0
+nested	nested2_12	1203/797	['0x11c']	74/0
+nested	nested3_8	1203/797	['0x11c']	74/0
+nested	nested3_10	1203/797	['0x11c']	74/0
+nested	nested3_11	1203/797	['0x11c']	74/0
+nested	nested3_12	1203/797	['0x11c']	74/0
+nested	nested4_8	1203/797	['0x11c']	74/0
+nested	nested4_9	1203/797	['0x11c']	74/0
+nested	nested4_10	1203/797	['0x11c']	74/0
+nested	nested4_11	1203/797	['0x11c']	74/0
+nested	nested4_12	1203/797	['0x11c']	74/0
+nested	nested5_8	1203/797	['0x11c']	74/0
+nested	nested5_9	1203/797	['0x11c']	74/0
+nested	nested5_10	1203/797	['0x11c']	74/0
+nested	nested5_12	1203/797	['0x11c']	74/0
+nested	nested5_11	1203/797	['0x11c']	74/0
+nested	nested6_8	1203/797	['0x11c']	74/0
+nested	nested6_9	1203/797	['0x11c']	74/0
+nested	nested6_10	1203/797	['0x11c']	74/0
+nested	nested6_11	1203/797	['0x11c']	74/0
+nested	nested6_12	1203/797	['0x11c']	74/0
+nested	nested7_8	1203/797	['0x11c']	74/0
+nested	nested7_9	1203/797	['0x11c']	74/0
+nested	nested7_10	1203/797	['0x11c']	74/0
+nested	nested7_11	1203/797	['0x11c']	74/0
+nested	nested7_12	1203/797	['0x11c']	74/0

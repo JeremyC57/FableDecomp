@@ -1,0 +1,17 @@
+native_field	compiled_offset	native_target	compiled_symbol	evidence
+00f3c99a	000a	0139c8a8	___security_cookie	catalog
+00f3c9e5	0055	00bfeae6	_memmove	catalog
+00f3ca11	0081	00bfeae6	_memmove	catalog
+00f3ca36	00a6	00451583	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	catalog
+00f3ca4f	00bf	00451583	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	catalog
+00f3ca6b	00db	00512630	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z	catalog
+00f3cda7	0417	00bfea0e	_malloc	catalog
+00f3cdc7	0437	00bfeae6	_memmove	catalog
+00f3cde4	0454	00bfea14	_free	catalog
+00f3ce4c	04bc	00bfea0e	_malloc	catalog
+00f3ce6c	04dc	00bfeae6	_memmove	catalog
+00f3ce8f	04ff	00bfea14	_free	catalog
+00f3cf10	0580	00bfea14	_free	catalog
+00f3cf1d	058d	00bfea14	_free	catalog
+00f3cf2e	059e	00bfea14	_free	catalog
+00f3cf3a	05aa	00bfe9f9	@__security_check_cookie@4	catalog

@@ -1,0 +1,9 @@
+field	symbol	target
+009c8254	??0CResource@@QAE@XZ	009fbec0
+009c825d	??_7CTextEntry@NGameText@@6B@	0129b4a4
+009c8262	??0CCharString@@QAE@XZ	0099e4b0
+009c826a	??0CCharString@@QAE@XZ	0099e4b0
+009c8272	??0CCharString@@QAE@XZ	0099e4b0
+009c827a	??0CWideString@@QAE@XZ	0099aed0
+009c82a8	?Sizeof@CTextEntry@NGameText@@QBEKXZ	009c7d90
+009c82b0	?SetResourceSize@CResource@@QAEXK@Z	009fbf20

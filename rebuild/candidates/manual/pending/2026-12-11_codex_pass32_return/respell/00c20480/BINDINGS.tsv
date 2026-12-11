@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c20480	?SetMinDistance@CPKVoiceParams@@QAEXM@Z	?SetMinDist@CSoundPlayParameterOverride@@QAEXM@Z	self
+00c1bb80	?Set_00c1bb80@CPKParamSlot_00c1bb80@@QAEXM@Z	?SetMinDist@CSoundPlayParameters@@QAEXM@Z	relocation

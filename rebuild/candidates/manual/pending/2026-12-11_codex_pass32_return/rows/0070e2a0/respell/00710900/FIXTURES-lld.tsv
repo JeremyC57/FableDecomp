@@ -1,0 +1,4 @@
+linker	mode	complete	scalar	result
+lld	separate	00710900.obj	007108e0.obj	1296 transition release cases, 0 errors
+lld	scalar	00710900.obj	test.obj	1296 transition release cases, 0 errors
+lld	complete	test.obj	007108e0.obj	1296 transition release cases, 0 errors

@@ -1,0 +1,9 @@
+# Stock compiler reconstruction of the hero-souls vector insertion
+
+The public STLport member at 00F277F0 now matches all 493 bytes and 15 relocation fields. The 57-byte element copy constructor also matches. The retail copy uses the two CCharString fields in the order CreatureType, Location. The two placement loops call 00F27060. The named local copy in the capacity check expands inline.
+
+The stock VC7.1 speed inliner gives the local constructor a cost of 49. Each placement-loop constructor costs 52. With /d2inlS45 the compiler accepts costs below 50 before checking the frequency threshold. /d2inlT1 leaves the two loop calls outlined. The original random-access copy, dispatch and fill loops, the placement-construction opt-in and the uninitialized-copy opt-in reproduce the surrounding STLport operations. The original empty tag is value-initialized for the separately compiled protected overflow owner. Making the overflow implementation visible lets the optimizer remove the tag initialization and shortens the body by five bytes. These settings reproduce the inline decisions. The retail compiler settings remain unknown.
+
+Both fixture builds use the landed 325-byte overflow member at 00F27A10. The source and selected production-object fixtures each passed 10,260 cases, including zero insertions and source aliases. BOUND.tsv records the operands and FIXTURE_MAP.tsv records the selections. Set the lane environment and run check.py and test.py with the pass32 directory on PYTHONPATH.
+
+The scalar deleting destructor selected through the element vtable still builds to 54 bytes. Its original owner at 00F270B0 is 30 bytes and remains on the T3 naming queue. The prior address-specific two-PDB handoff is in ../held/00f270b0. The primary stays on selectable-copy hold. The public insertion and protected overflow spellings remain as already documented in the parent directory.

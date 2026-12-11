@@ -1,0 +1,9 @@
+# CTriangleStripifier2::FillInPolygons at 00F3C990
+
+The VC7.1 /O2 /Oy /GS primary matches all 1,463 bytes, 476 instructions and 16 fields across seven distinct targets. PRIMARY_OPERANDS.tsv includes the cookie, its checker, both vector fill overloads and the CRT memory calls. The cookie at 0139C8A8 is the same compiler-generated symbol used by 0068DD00. The return at 00F3CF44 precedes nine alignment bytes and the adjacent CalcSectionPolyMask.
+
+FableWin names the original lib_triangle_stripifier2.obj routine at 03321ED0. Both nested rotation loops start t1 at 2, descend through 1, and start t2 at t1 minus one. They compare the original two positions, save the third short, and rotate from the end. The outer loop increments times_rotated. At 0332236C a later uncached vertex skips to the next polygon candidate immediately. These control-flow and expression changes naturally reproduce the native 8-byte-aligned stack with its 0x6C frame. A simple direct-storage CArray subscript leaves one differing SIB byte at 00F3CB2C. The existing shared original vector-forwarding CArray indexer reproduces it. No local alignment attributes are required.
+
+PDB_LOCALS.txt includes both short arrays, both sets of rotation variables, and the debug-only msk and sec_poly_count. FableWin's validation calls CalcSectionPolyMask with the input arrays, checks the positive section size, then checks both output sizes. The game release compiles out this block. Its three predicates are preserved in the source. The native retail decompilation agrees with both rotation passes and the two separate output-vector growth paths.
+
+The existing FindBestStartVertex translation unit at 00F3E120 contains an older definition of FillInPolygons. Its source grouping, the caller, and selectable helper ownership remain open for the integration pass.

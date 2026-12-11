@@ -1,0 +1,6 @@
+name	extent	known_targets
+?Get@?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ	3	
+??C?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ	3	
+?GetHeadTurnRangeYZUp@CTCLook@@ABEMXZ	13	
+?GetHeadTurnRangeYZDown@CTCLook@@ABEMXZ	13	
+?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z	58	00751fc0

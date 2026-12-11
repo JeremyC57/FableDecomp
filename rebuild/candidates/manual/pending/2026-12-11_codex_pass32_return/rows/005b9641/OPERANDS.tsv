@@ -1,0 +1,64 @@
+va	offset	retail_field	target	type	addend	symbol	binding_basis
+005b9641	0030	005b9671	00410de0	20	0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	retail symbol registry
+005b9641	0048	005b9689	0040f020	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	retail symbol registry
+005b9641	0060	005b96a1	004c2dd0	20	0	??0C3DAnimationBlendState@@QAE@XZ	retail symbol registry
+005b9641	0075	005b96b6	0070b460	20	0	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	retail symbol registry
+005b9641	007c	005b96bd	0070e650	20	0	?GetInterpolatedMeshAnim@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@M@Z	retail symbol registry
+005b9641	0085	005b96c6	01230018	6	0	??_C@_0BD@HLIOEIDB@UI_MISC_THINGS_DEF?$AA@	literal data in retail and COFF
+005b9641	0090	005b96d1	0099ebf0	20	0	??0CCharString@@QAE@PBDJ@Z	retail symbol registry
+005b9641	009b	005b96dc	0044c6b0	20	0	?Get@CGameDefinitionManager@@SIAAV1@XZ	retail symbol registry
+005b9641	00a2	005b96e3	009ad390	20	0	?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	retail symbol registry
+005b9641	00ac	005b96ed	0099eae0	20	0	??1CCharString@@QAE@XZ	retail symbol registry
+005b9641	00b6	005b96f7	0044c6b0	20	0	?Get@CGameDefinitionManager@@SIAAV1@XZ	retail symbol registry
+005b9641	00bd	005b96fe	0042b312	20	0	??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z	retail symbol registry
+005b9641	00dc	005b971d	0052e580	20	0	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	retail symbol registry
+005b9641	00e5	005b9726	0041e5f2	20	0	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	retail symbol registry
+005b9641	00ec	005b972d	0041cf47	20	0	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	retail symbol registry
+005b9641	0104	005b9745	0041e5f2	20	0	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	retail symbol registry
+005b9641	010b	005b974c	0041cf47	20	0	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	retail symbol registry
+005b9641	0119	005b975a	0041e5f2	20	0	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	retail symbol registry
+005b9641	0120	005b9761	0041cf47	20	0	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	retail symbol registry
+005b9641	01e6	005b9827	0122dee0	6	0	__real@bf800000	literal data in retail and COFF
+005b9641	01fe	005b983f	00487050	20	0	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	retail symbol registry
+005b9641	020b	005b984c	005508d0	20	0	??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z	retail symbol registry
+005b9641	022a	005b986b	00410de0	20	0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	retail symbol registry
+005b9641	0243	005b9884	004365b0	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	retail symbol registry
+005b9641	026f	005b98b0	00410de0	20	0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	retail symbol registry
+005b9641	0288	005b98c9	004365b0	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	retail symbol registry
+005b9641	02a4	005b98e5	00786870	20	0	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	Ego_r/FableWin getter and retained 44-byte owner
+005b9641	02ad	005b98ee	005ba124	20	0	??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z	25-byte typed converting constructor
+005b9641	02b9	005b98fa	00a3c350	20	0	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	Ego_r/FableWin setter and retained 81-byte owner
+005b9641	02c1	005b9902	005ba0cc	20	0	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	44-byte const counted-pointer destructor
+005b9641	02c9	005b990a	005ba0f8	20	0	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	44-byte mutable counted-pointer destructor
+005b9641	02d1	005b9912	004ad460	20	0	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	retail symbol registry
+005b9641	02e5	005b9926	00410de0	20	0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	retail symbol registry
+005b9641	02fe	005b993f	004365b0	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	retail symbol registry
+005b9641	031d	005b995e	00706860	20	0	?GetHiddenMaterialNames@CTCHeroAttachableAppearanceModifiers@@QBE_NAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	retail symbol registry
+005b9641	032d	005b996e	00410de0	20	0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	retail symbol registry
+005b9641	0346	005b9987	004365b0	20	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	retail symbol registry
+005b9641	0388	005b99c9	00707b10	20	0	?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@@Z	Ego_r/FableWin and named stock owner 00707B10
+005b9641	03a9	005b99ea	005ba765	20	0	??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z	MATCHED_HELPERS.tsv typed 19-byte search forwarder
+005b9641	03ba	005b99fb	005ba778	20	0	??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z	MATCHED_HELPERS.tsv typed 19-byte search forwarder
+005b9641	03c7	005b9a08	004292c0	20	0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	retail symbol registry
+005b9641	03d5	005b9a16	005bbaf9	20	0	?erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@@Z	005BBAF9 removes one tree node and destroys pair<const long,CEnginePrimitiveHandle> at 004DD728
+005b9641	03dd	005b9a1e	004292c0	20	0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	retail symbol registry
+005b9641	0449	005b9a8a	005bc1b0	20	0	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	FableWin 01E1DE13 and named retail owner 005BC1B0
+005b9641	046e	005b9aaf	005bbfd6	20	0	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	005BBFD6 looks up or inserts the long key and returns the mapped CEnginePrimitiveHandle
+005b9641	0486	005b9ac7	005bc216	20	0	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	retail symbol registry
+005b9641	0509	005b9b4a	005bc1b0	20	0	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	FableWin 01E1DE13 and named retail owner 005BC1B0
+005b9641	052b	005b9b6c	005bbfd6	20	0	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	005BBFD6 looks up or inserts the long key and returns the mapped CEnginePrimitiveHandle
+005b9641	0540	005b9b81	005bc216	20	0	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	retail symbol registry
+005b9641	0566	005b9ba7	005bc2d7	20	0	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	35-byte owner destroying the vector of mesh/morph pairs
+005b9641	0574	005b9bb5	00bfea14	20	0	_free	retail symbol registry
+005b9641	057d	005b9bbe	004ac8f0	20	0	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	retail symbol registry
+005b9641	0585	005b9bc6	005bc0d3	20	0	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ	retail symbol registry
+005b9641	058d	005b9bce	0099a2e0	20	0	??1CBaseClass@@UAE@XZ	retail symbol registry
+005b9641	05a1	005b9be2	004c2df0	20	0	??1C3DAnimationBlendState@@UAE@XZ	retail symbol registry
+005ba0cc	001e	005ba0ea	00bfe9bc	20	0	??3@YAXPAX@Z	retail symbol registry
+005ba0f8	001e	005ba116	00bfe9bc	20	0	??3@YAXPAX@Z	retail symbol registry
+005bc0d3	000f	005bc0e2	005bbf80	20	0	??$__destroy_aux@PAVCEngineTextureMorph@@@std@@YIXPAVCEngineTextureMorph@@0ABU__false_type@0@@Z	retail symbol registry
+005bc0d3	001b	005bc0ee	00bfea14	20	0	_free	retail symbol registry
+005bc2d7	000f	005bc2e6	005bc29e	20	0	??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z	29-byte STLport destruction of the 24-byte mesh/morph pair range
+005bc2d7	001b	005bc2f2	00bfea14	20	0	_free	retail symbol registry
+005bbf80	000d	005bbf8d	005bbbce	20	0	??_GCEngineTextureMorph@@QAEPAXI@Z	005BBBCE deleting destructor for the 20-byte CEngineTextureMorph
+005bc29e	000d	005bc2ab	005bc277	20	0	??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z	005BC277 deleting destructor for the pair element

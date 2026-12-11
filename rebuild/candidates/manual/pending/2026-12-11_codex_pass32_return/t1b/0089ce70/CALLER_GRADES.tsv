@@ -1,0 +1,29 @@
+witness	retail_bytes	before_diff	after_diff	pool_sites	additional_comdat_change	fixture	disposition
+00697f80	490	0	0	1	False	PASS test-result.log	aligned pool migration
+006e94d0	426	0	0	1	False	PASS test-result.log	aligned pool migration
+007348c0	920	0	0	1	False	PASS linked-result.log	aligned pool migration
+0074a5d0	1065	0	0	1	False	PASS test-result.log	aligned pool migration
+0074e140	245	0	0	1	False	PASS test-result.log	aligned pool migration
+007877e0	487	0	0	3	False	PASS linked-result.log	aligned pool migration
+00803540	1108	0	0	1	False	PASS linked-result.log	aligned pool migration
+0080d300	1097	0	0	1	False	PASS test-result.log	aligned pool migration
+00816410	1174	0	0	2	False	PASS test-result.log	aligned pool migration
+008185b0	1360	0	0	5	False	PASS (4,041 via linked subject) direct-result.log	aligned pool migration
+00853830	385	0	0	1	False	PASS test-result.log	T3 hold
+00853ba0	385	0	0	1	False	PASS test-result.log	aligned pool migration
+00872af0	971	0	0	1	False	PASS test-result.log	aligned pool migration
+00875b10	838	0	0	1	False	PASS test-result.log	aligned pool migration
+008764e0	1340	0	0	1	False	PASS test-result.log	aligned pool migration
+00879070	1251	0	0	3	False	PASS test-result.log	aligned pool migration
+0087aa10	1504	0	0	10	False	PASS test-result.log	aligned pool migration
+0087aff0	1522	0	0	10	False	PASS test-result.log	aligned pool migration
+0087bd70	451	0	0	1	False	PASS test-result.log	aligned pool migration
+0087c6b0	146	0	0	2	False	PASS test-result.log	aligned pool migration
+0087d590	1215	0	0	1	False	PASS linked-result.log	aligned pool migration
+0089bdf0	387	0	0	1	False	PASS test-result.log	aligned pool migration
+008fc050	984	0	0	2	False	PASS linked-result.log	aligned pool migration
+0097a1b0	1143	0	0	1	False	PASS test-result.log	aligned pool migration
+00a0c450	288	0	0	2	True	PASS test-result.log	leaf equal; 75→69 InitialiseFromAngles equals landed sibling COMDATs (ANGLE_COPIES.tsv)
+00a55f90	259	0	0	1	False	PASS test-result.log	aligned pool migration
+00b16410	1671	0	0	3	False	PASS linked-result.log	T3 hold
+00b81820	433	0	0	1	False	PASS test-result.log	aligned pool migration

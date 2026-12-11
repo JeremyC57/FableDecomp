@@ -1,0 +1,12 @@
+symbol	size	retail_owner	verification
+_sqrtf	7		no address in the supplied binding, self or spelling tables
+?sqrt@@YAMM@Z	7		no address in the supplied binding, self or spelling tables
+?GFRoot@@YIMM@Z	9		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@MMM@Z	25		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+??GC3DVector@@QBE?BV0@ABV0@@Z	35		no address in the supplied binding, self or spelling tables
+??DC3DVector@@QBE?BV0@M@Z	35		no address in the supplied binding, self or spelling tables
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	31		no address in the supplied binding, self or spelling tables
+??YC3DVector@@QAEABV0@ABV0@@Z	33		no address in the supplied binding, self or spelling tables
+?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z	648	00add690	exact after full relocation
+?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@JM@Z	690	00add920	exact after full relocation

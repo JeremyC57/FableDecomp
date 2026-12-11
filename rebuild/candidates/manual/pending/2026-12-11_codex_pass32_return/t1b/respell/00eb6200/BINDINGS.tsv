@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+replace	?Init@CMurderTwistSheriff@@QAEXXZ	?AttackHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	00eb6200	00eb6200

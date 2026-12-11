@@ -1,0 +1,6 @@
+class	retail_vtable	slot	member	FableWin_mfunction	Ego_r_mfunction	retail_target	native_dispatch
+CDataOutputStream	0129a6e0	0	__vecDelDtor	0xafa2	0xb2e3	00996f00	
+CDataOutputStream	0129a6e0	1	SetPosition	0xb6d4	0xb9f2	00bfea08	
+CDataOutputStream	0129a6e0	2	GetPosition	0xb6d7	0xb9f5	00bfea08	
+CDataOutputStream	0129a6e0	3	Close	0xb6d3	0xb9f1	00bfea08	
+CDataOutputStream	0129a6e0	4	Write	0xaf7f	0xb2c0	00bfea08	009FB1CD, 009FB28B, 009FB3A2

@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c09380	??1CSoundSystem@@UAE@XZ	??1CSoundSystem@@UAE@XZ	self
+00c16580	??1CHelper_00c09380@@QAE@XZ	??1CVtable012b2ab0@@QAE@XZ	relocation

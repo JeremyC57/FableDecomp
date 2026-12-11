@@ -1,0 +1,3 @@
+address	operand	target_or_size	kind	addend_or_count	symbol
+00405c10	FULL	5		0	??2@YAPAXIPAX@Z
+00a43500	FULL	47		0	??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z

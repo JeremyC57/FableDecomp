@@ -1,0 +1,6 @@
+symbol	bytes	retail_owner	result
+??0CFloatPair@@QAE@MM@Z	18	00c46290	Exact complete native function
+?Interpolate@CFloatPair@@QBEMM@Z	14	00c462b0	Exact complete native function
+??0CFloatQuad@@QAE@MMMM@Z	32	00c462c0	Exact complete native function
+?Interpolate@CFloatQuad@@QBEMMM@Z	51	00c462e0	Exact complete native function
+?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	163	00c461e0	Exact complete native function

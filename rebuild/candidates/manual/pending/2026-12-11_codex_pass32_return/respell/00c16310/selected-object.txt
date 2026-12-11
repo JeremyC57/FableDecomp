@@ -1,0 +1,1 @@
+0001:00000000       ?Add16BitDriver@CVtable012b2ab0@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z 0000000000401000     00c16310.obj

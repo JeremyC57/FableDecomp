@@ -1,0 +1,241 @@
+configuration	object_length	masked_differences	difference_sites	all_277_operand_spellings_preserved
+0000	6493	1	['0xdf6e40']	True
+0001	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+0002	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+0003	6493	1	['0xdf6e40']	True
+0004	6493	1	['0xdf6e40']	True
+0005	6493	1	['0xdf6e40']	True
+0010	6493	2	['0xdf66ba', '0xdf66c1']	True
+0011	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+0012	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+0013	6493	2	['0xdf66ba', '0xdf66c1']	True
+0014	6493	2	['0xdf66ba', '0xdf66c1']	True
+0015	6493	2	['0xdf66ba', '0xdf66c1']	True
+0100	6493	1	['0xdf6e40']	True
+0101	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+0102	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+0103	6493	1	['0xdf6e40']	True
+0104	6493	1	['0xdf6e40']	True
+0105	6493	1	['0xdf6e40']	True
+0110	6493	2	['0xdf66ba', '0xdf66c1']	True
+0111	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+0112	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+0113	6493	2	['0xdf66ba', '0xdf66c1']	True
+0114	6493	2	['0xdf66ba', '0xdf66c1']	True
+0115	6493	2	['0xdf66ba', '0xdf66c1']	True
+1000	6493	1	['0xdf6e40']	True
+1001	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+1002	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+1003	6493	1	['0xdf6e40']	True
+1004	6493	1	['0xdf6e40']	True
+1005	6493	1	['0xdf6e40']	True
+1010	6493	2	['0xdf66ba', '0xdf66c1']	True
+1011	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+1012	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+1013	6493	2	['0xdf66ba', '0xdf66c1']	True
+1014	6493	2	['0xdf66ba', '0xdf66c1']	True
+1015	6493	2	['0xdf66ba', '0xdf66c1']	True
+1100	6493	1	['0xdf6e40']	True
+1101	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+1102	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+1103	6493	1	['0xdf6e40']	True
+1104	6493	1	['0xdf6e40']	True
+1105	6493	1	['0xdf6e40']	True
+1110	6493	2	['0xdf66ba', '0xdf66c1']	True
+1111	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+1112	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+1113	6493	2	['0xdf66ba', '0xdf66c1']	True
+1114	6493	2	['0xdf66ba', '0xdf66c1']	True
+1115	6493	2	['0xdf66ba', '0xdf66c1']	True
+2000	6493	1	['0xdf6f0c']	True
+2001	6493	2	['0xdf6e40', '0xdf6f09']	True
+2002	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+2003	6493	1	['0xdf6f0c']	True
+2004	6493	1	['0xdf6f0c']	True
+2005	6493	1	['0xdf6f0c']	True
+2010	6493	2	['0xdf66ba', '0xdf66c1']	True
+2011	6493	4	['0xdf66ba', '0xdf66c1', '0xdf6e40', '0xdf6f09']	True
+2012	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+2013	6493	2	['0xdf66ba', '0xdf66c1']	True
+2014	6493	2	['0xdf66ba', '0xdf66c1']	True
+2015	6493	2	['0xdf66ba', '0xdf66c1']	True
+2100	6493	1	['0xdf6f0c']	True
+2101	6493	2	['0xdf6e40', '0xdf6f09']	True
+2102	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+2103	6493	1	['0xdf6f0c']	True
+2104	6493	1	['0xdf6f0c']	True
+2105	6493	1	['0xdf6f0c']	True
+2110	6493	2	['0xdf66ba', '0xdf66c1']	True
+2111	6493	4	['0xdf66ba', '0xdf66c1', '0xdf6e40', '0xdf6f09']	True
+2112	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+2113	6493	2	['0xdf66ba', '0xdf66c1']	True
+2114	6493	2	['0xdf66ba', '0xdf66c1']	True
+2115	6493	2	['0xdf66ba', '0xdf66c1']	True
+3000	6493	1	['0xdf6e40']	True
+3001	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+3002	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+3003	6493	1	['0xdf6e40']	True
+3004	6493	1	['0xdf6e40']	True
+3005	6493	1	['0xdf6e40']	True
+3010	6493	2	['0xdf66ba', '0xdf66c1']	True
+3011	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+3012	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+3013	6493	2	['0xdf66ba', '0xdf66c1']	True
+3014	6493	2	['0xdf66ba', '0xdf66c1']	True
+3015	6493	2	['0xdf66ba', '0xdf66c1']	True
+3100	6493	1	['0xdf6e40']	True
+3101	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+3102	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+3103	6493	1	['0xdf6e40']	True
+3104	6493	1	['0xdf6e40']	True
+3105	6493	1	['0xdf6e40']	True
+3110	6493	2	['0xdf66ba', '0xdf66c1']	True
+3111	6493	4	['0xdf6f09', '0xdf6f0c', '0xdf7159', '0xdf715c']	True
+3112	6477	2417	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+3113	6493	2	['0xdf66ba', '0xdf66c1']	True
+3114	6493	2	['0xdf66ba', '0xdf66c1']	True
+3115	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_00000	6493	1	['0xdf6e40']	True
+form_00001	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_00010	6493	1	['0xdf6f0c']	True
+form_00011	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_00020	6477	2214	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_00021	6477	2280	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_00100	6493	1	['0xdf6e40']	True
+form_00101	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_00110	6493	1	['0xdf6f0c']	True
+form_00111	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_00120	6477	2214	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_00121	6477	2280	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_00200	6493	1	['0xdf6e40']	True
+form_00201	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_00210	6493	1	['0xdf6f0c']	True
+form_00211	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_00220	6477	2214	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_00221	6477	2280	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_00300	6493	1	['0xdf6e40']	True
+form_00301	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_00310	6493	1	['0xdf6f0c']	True
+form_00311	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_00320	6477	2214	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_00321	6477	2280	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_01000	6493	1	['0xdf6e40']	True
+form_01001	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_01010	6493	1	['0xdf6f0c']	True
+form_01011	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_01020	6477	2214	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_01021	6477	2280	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_01100	6493	1	['0xdf6e40']	True
+form_01101	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_01110	6493	1	['0xdf6f0c']	True
+form_01111	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_01120	6477	2214	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_01121	6477	2280	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_01200	6493	1	['0xdf6e40']	True
+form_01201	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_01210	6493	1	['0xdf6f0c']	True
+form_01211	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_01220	6477	2214	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_01221	6477	2280	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_01300	6493	1	['0xdf6e40']	True
+form_01301	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_01310	6493	1	['0xdf6f0c']	True
+form_01311	6493	91	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_01320	6477	2214	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_01321	6477	2280	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_10000	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_10001	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_10010	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_10011	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_10020	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_10021	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_10100	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_10101	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_10110	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_10111	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_10120	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_10121	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_10200	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_10201	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_10210	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_10211	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_10220	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_10221	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_10300	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_10301	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_10310	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_10311	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_10320	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_10321	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_11000	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_11001	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_11010	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_11011	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_11020	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_11021	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_11100	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_11101	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_11110	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_11111	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_11120	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_11121	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_11200	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_11201	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_11210	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_11211	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_11220	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_11221	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_11300	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_11301	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_11310	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_11311	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_11320	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_11321	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_20000	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_20001	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_20010	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_20011	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_20020	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_20021	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_20100	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_20101	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_20110	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_20111	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_20120	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_20121	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_20200	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_20201	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_20210	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_20211	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_20220	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_20221	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_20300	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_20301	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_20310	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_20311	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_20320	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_20321	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_21000	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_21001	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_21010	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_21011	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_21020	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_21021	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_21100	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_21101	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_21110	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_21111	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_21120	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_21121	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_21200	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_21201	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_21210	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_21211	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_21220	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_21221	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False
+form_21300	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_21301	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_21310	6493	2	['0xdf66ba', '0xdf66c1']	True
+form_21311	6493	92	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf6306']	True
+form_21320	6477	2216	['0xdf62c3', '0xdf630a', '0xdf6461', '0xdf648e']	False
+form_21321	6477	2282	['0xdf62bf', '0xdf62c0', '0xdf62c2', '0xdf62c3']	False

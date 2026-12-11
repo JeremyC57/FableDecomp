@@ -1,0 +1,3 @@
+mode	selected_symbol
+standalone	0001:00000000       ?CheckState@CSoundEvent@@QAEXJ@Z 0000000000401000     00c20720_test.obj
+linked	0001:000001b0       ?CheckState@CSoundEvent@@QAEXJ@Z 00000000004011b0     diagnostic.obj

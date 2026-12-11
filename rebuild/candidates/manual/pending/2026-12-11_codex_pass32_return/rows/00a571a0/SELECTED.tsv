@@ -1,0 +1,5 @@
+mode	symbol	object
+standalone	?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z	test.obj
+standalone	?GetPointOnInfiniteLine@C2DLineF@@QBE?AVC2DVector@@ABV2@@Z	infinite.obj
+linked	?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z	paired.obj
+linked	?GetPointOnInfiniteLine@C2DLineF@@QBE?AVC2DVector@@ABV2@@Z	paired.obj

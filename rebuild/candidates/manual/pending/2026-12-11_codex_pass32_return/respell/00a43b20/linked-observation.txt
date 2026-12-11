@@ -1,0 +1,2 @@
+0001:00000150       ?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z 0000000000401150     00a43b20.obj
+00a43b20_TEST PASS

@@ -1,0 +1,12 @@
+symbol	size	retail_owner	verification
+??0forward_iterator_tag@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??1?$allocator@G@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+??0?$allocator@G@std@@QAE@ABV01@@Z	5		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@G@std@@QAEXPAGI@Z	18		no address in the supplied binding, self or spelling tables
+??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0@Z	23		no address in the supplied binding, self or spelling tables
+?_M_deallocate_block@?$_String_base@GV?$allocator@G@std@@@std@@QAEXXZ	14		no address in the supplied binding, self or spelling tables
+??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@PAG@Z	11		no address in the supplied binding, self or spelling tables
+??0?$_String_base@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z	15		no address in the supplied binding, self or spelling tables
+??1?$_String_base@GV?$allocator@G@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@PBGIABV?$allocator@G@1@@Z	44	0099ca40	exact after full relocation

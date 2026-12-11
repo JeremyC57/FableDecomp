@@ -1,0 +1,11 @@
+address	symbol	evidence
+00a68de0	?LoadFromDataStream@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z	Ego_r 00BEA360 and FableWin 0332D160. See BINDINGS.tsv and RELOCATIONS.tsv for the object fields.
+009e3800	?GetByteColourDepth@CPixelFormat@@QBEKXZ	Ego_r 00B356B0 and FableWin 0308E900. See BINDINGS.tsv and RELOCATIONS.tsv for the object fields.
+009e3830	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	Ego_r 00B356E0 and FableWin 0308CA90. See BINDINGS.tsv and RELOCATIONS.tsv for the object fields.
+009e3820	?GetColourDepth@CPixelFormat@@QBEKXZ	Ego_r 00B356D0 and FableWin 0308EC20. See BINDINGS.tsv and RELOCATIONS.tsv for the object fields.
+009f9ee0	?CalcByteLength@CTexture@@AAEXXZ	Ego_r 00B6A320 and FableWin 030DBD80. See BINDINGS.tsv and RELOCATIONS.tsv for the object fields.
+009fa230	?InitialiseFromPreallocatedTexture@CTexture@@QAE_NPAUIDirect3DTexture9@@@Z	Ego_r 00B6A540 and FableWin 030DA030. See BINDINGS.tsv and RELOCATIONS.tsv for the object fields.
+009fa280	?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z	Ego_r 00B6A590 and FableWin 030DA090. See BINDINGS.tsv and RELOCATIONS.tsv for the object fields.
+009f9f70	?Uninitialise@CTexture@@QAEXXZ	Ego_r 00B69E70 and FableWin 030DE280. See BINDINGS.tsv and RELOCATIONS.tsv for the object fields.
+00a69510	?LoadFromFile@CVolumeTexture@@QAEXAAVCAFile@@@Z	Ego_r 00BEAA80 and FableWin 0332C580. See BINDINGS.tsv and RELOCATIONS.tsv for the object fields.
+0129ba40	?GD3DFormats@@3QBVCD3DFormatInfo@@B	Existing registered table. BitDepth is +8, so the exact 009E3808 data operand is 0129BA48.

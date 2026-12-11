@@ -1,0 +1,46 @@
+symbol	bytes	address	grade
+?GFFastOneOverSqrt@@YIMM@Z	82		UNMAPPED
+??0C3DVector@@QAE@MMM@Z	25		UNMAPPED
+??0C3DVector@@QAE@ABV0@@Z	25		UNMAPPED
+??GC3DVector@@QBE?BV0@ABV0@@Z	37		UNMAPPED
+??TC3DVector@@QBE?BV0@ABV0@@Z	57		UNMAPPED
+?Dot@C3DVector@@QBE?BMABV1@@Z	27		UNMAPPED
+?Normalise@C3DVector@@QAEAAV1@XZ	144		UNMAPPED
+?IsNonZero@C3DVector@@QBE_NXZ	60		UNMAPPED
+?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	44	004292c0	RELOCATION_MATCH
+??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	22	0041c830	RELOCATION_MATCH
+?GetUniqueVertexIndex@COptimisedFace@QuadricOptimiserInternals@@QBEKK@Z	11		UNMAPPED
+??0?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAE@XZ	9		UNMAPPED
+??D?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QBEABKXZ	6		UNMAPPED
+??E?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAEAAU01@XZ	62	00ad0a30	RELOCATION_MATCH
+?size@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ	25		UNMAPPED
+?begin@?$vector@VCOptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QBEPBVCOptimisedVertex@QuadricOptimiserInternals@@XZ	3		UNMAPPED
+?begin@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCOptimisedFace@QuadricOptimiserInternals@@XZ	3		UNMAPPED
+?begin@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCOptimisedEdge@QuadricOptimiserInternals@@XZ	3		UNMAPPED
+?end@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCOptimisedEdge@QuadricOptimiserInternals@@XZ	4		UNMAPPED
+??1?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAE@XZ	1		UNMAPPED
+?deallocate@?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAEXPAU?$_Rb_tree_node@K@2@I@Z	18		UNMAPPED
+??0?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAE@PAU?$_Rb_tree_node@K@1@@Z	11		UNMAPPED
+?begin@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCUniqueVertex@QuadricOptimiserInternals@@XZ	3		UNMAPPED
+??$_Destroy@K@std@@YAXPAK@Z	1		UNMAPPED
+??A?$CArray@VCOptimisedVertex@QuadricOptimiserInternals@@@@QBEABVCOptimisedVertex@QuadricOptimiserInternals@@I@Z	17		UNMAPPED
+??A?$CArray@VCOptimisedFace@QuadricOptimiserInternals@@@@QAEAAVCOptimisedFace@QuadricOptimiserInternals@@I@Z	15		UNMAPPED
+?clear@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEXXZ	13		UNMAPPED
+?begin@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@XZ	14		UNMAPPED
+?end@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@XZ	11		UNMAPPED
+??A?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEAAVCUniqueVertex@QuadricOptimiserInternals@@I@Z	14		UNMAPPED
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@K@std@@U12@V?$allocator@U?$_Rb_tree_node@K@std@@@2@@std@@QAE@XZ	1		UNMAPPED
+?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	51	004cf810	RELOCATION_MATCH
+?GetFaceNormal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABVCOptimisedFace@2@@Z	350	00ac7cb0	RELOCATION_MATCH
+?begin@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@XZ	14		UNMAPPED
+?end@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@XZ	11		UNMAPPED
+?At@?$CArray@VCUniqueVertex@QuadricOptimiserInternals@@@@QAEAAVCUniqueVertex@QuadricOptimiserInternals@@I@Z	14		UNMAPPED
+?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ	51		UNMAPPED
+??1?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@XZ	14		UNMAPPED
+?Begin@CIndexList@QuadricOptimiserInternals@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@XZ	14		UNMAPPED
+?End@CIndexList@QuadricOptimiserInternals@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@XZ	11		UNMAPPED
+??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ	66		UNMAPPED
+??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	66		UNMAPPED
+??0CIndexList@QuadricOptimiserInternals@@QAE@ABV01@@Z	19		UNMAPPED
+??1CIndexList@QuadricOptimiserInternals@@QAE@XZ	66	00ad4a00	RELOCATION_MATCH
+?FindAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ	745	00ac9a60	RELOCATION_MATCH

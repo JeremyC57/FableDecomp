@@ -1,0 +1,1 @@
+0001:00000000       ??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z 0000000000401000     00cd2725.obj

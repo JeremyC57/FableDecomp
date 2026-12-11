@@ -1,0 +1,26 @@
+symbol	size	retail_owner	verification
+?Release@CIVCountedPointeeBase@@QBEJXZ	17		no target in supplied binding, self or spelling tables
+?GetCurrentFrame@CResourceList@@QBEKXZ	4		no target in supplied binding, self or spelling tables
+?TouchResource@CResource@@QAEXXZ	54	0041b9c0	RELOCATION_MATCH
+?GetCurrentFrame@CResourceBank@@QBEKXZ	4		no target in supplied binding, self or spelling tables
+?AddReference@CGraphicFrameData@@QAEXXZ	3		no target in supplied binding, self or spelling tables
+?IsInitialised@CGraphicFrame@@QBE_NXZ	10		no target in supplied binding, self or spelling tables
+?GetBank@CGraphicInfoFrame@@ABEPAVCGraphicDataBank@@XZ	7		no target in supplied binding, self or spelling tables
+??C?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ	3		no target in supplied binding, self or spelling tables
+?Get@?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ	3		no target in supplied binding, self or spelling tables
+??C?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ	3		no target in supplied binding, self or spelling tables
+?Get@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ	3		no target in supplied binding, self or spelling tables
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ	10		no target in supplied binding, self or spelling tables
+?ReleaseData@?$CCountedPointer@VCTexture@@@@QAEXXZ	53	0041bb30	RELOCATION_MATCH
+?CastToBase@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@AAEPAVCIVCountedPointeeBase@@PAVCFrameData@CGraphicInfoFrame@@@Z	7		no target in supplied binding, self or spelling tables
+?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	27		no target in supplied binding, self or spelling tables
+?IsLoading@CFrameData@CGraphicInfoFrame@@QBE_NXZ	11		no target in supplied binding, self or spelling tables
+?TouchTexture@CManagedTexture@@QAEXXZ	59		no target in supplied binding, self or spelling tables
+?TouchFrame@CGraphicInfoFrame@@QBEXK@Z	197		no target in supplied binding, self or spelling tables
+??1?$CCountedPointer@VCTexture@@@@QAE@XZ	53	0041bc90	RELOCATION_MATCH
+?Reset@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXPAVCFrameData@CGraphicInfoFrame@@@Z	45		no target in supplied binding, self or spelling tables
+??1CGraphicFrameData@@QAE@XZ	60	0041bdb0	RELOCATION_MATCH
+??_GCGraphicFrameData@@QAEPAXI@Z	85	0041bdf0	RELOCATION_MATCH
+?Release@CGraphicFrameData@@QAEXXZ	78	0041c090	RELOCATION_MATCH
+??4CGraphicFrame@@QAEABV0@ABV0@@Z	106		no target in supplied binding, self or spelling tables
+?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z	567	0041c260	RELOCATION_MATCH

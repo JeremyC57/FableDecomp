@@ -1,0 +1,6 @@
+callee	compiled_caller	frequency	size	savings	unweighted_cost	accepted
+??0CScriptThing@@QAE@ABV0@@Z	??$_Construct@VCScriptThing@@V1@@std@@YAXPAVCScriptThing@@ABV1@@Z	50000000	33	5,0,0,0,0,0,0	28	0
+??0CScriptThing@@QAE@ABV0@@Z	??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YAPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z	250000000	33	5,0,0,0,0,0,0	28	0
+??0CScriptThing@@QAE@ABV0@@Z	?_M_fill_insert@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXPAVCScriptThing@@IABV3@@Z	25000000	33	8,0,0,0,0,2,0	25	1
+??0CScriptThing@@QAE@ABV0@@Z	?_M_fill_insert@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXPAVCScriptThing@@IABV3@@Z	250000000	33	5,0,0,0,0,0,0	28	0
+??0CScriptThing@@QAE@ABV0@@Z	?_M_fill_insert@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXPAVCScriptThing@@IABV3@@Z	250000000	33	5,0,0,0,0,0,0	28	0

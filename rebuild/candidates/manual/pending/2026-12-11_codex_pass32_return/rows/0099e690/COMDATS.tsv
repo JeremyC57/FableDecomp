@@ -1,0 +1,7 @@
+symbol	length	owner	observation
+?PeekData@?$CBasicString@D@@QBEPBDXZ	3		unmapped helper; no registered retail owner
+?GetLength@?$CBasicString@D@@QBEKXZ	4		unmapped helper; no registered retail owner
+?GetLength@CCharString@@QBEJXZ	11	00403a00	all bytes and operands equal
+?GetAsCharArray@CCharString@@QBEPBDXZ	15	00403a10	all bytes and operands equal
+?GetChar@CCharString@@QBEDJ@Z	33		unmapped helper; no registered retail owner
+?GFCharStringToFloat@@YIMABVCCharString@@@Z	180	0099e690	all bytes and operands equal

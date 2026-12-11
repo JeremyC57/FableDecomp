@@ -1,0 +1,217 @@
+offset	target	symbol	identity
+0x00d	012c8388	??_C@_0P@FJDHPLCO@BanditCampBoss?$AA@	literal identical
+0x016	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x036	0099eae0	??1CCharString@@QAE@XZ	bound
+0x04f	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x05e	012c8388	??_C@_0P@FJDHPLCO@BanditCampBoss?$AA@	literal identical
+0x067	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x087	0099eae0	??1CCharString@@QAE@XZ	bound
+0x094	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x0e6	012c9c98	??_C@_0L@HPFIKOPP@Gate3Inner?$AA@	literal identical
+0x0ef	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x11e	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x127	0099eae0	??1CCharString@@QAE@XZ	bound
+0x13c	0099a2d0	??0CBaseClass@@QAE@XZ	bound
+0x149	01238c8c	??_7CScriptThing@@6B@	bound
+0x162	012c89c0	??_C@_0L@GLBMPJHO@BanditKing?$AA@	literal identical
+0x16b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x172	012c9c88	??_C@_0BA@HECLNNPH@BanditKingSpawn?$AA@	literal identical
+0x17b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x182	012c9c6c	??_C@_0BK@FNADNADD@CREATURE_BOSS_BANDIT_KING?$AA@	literal identical
+0x18b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x1d9	00704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	bound
+0x1e5	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x1ee	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x1f7	0099eae0	??1CCharString@@QAE@XZ	bound
+0x200	0099eae0	??1CCharString@@QAE@XZ	bound
+0x209	0099eae0	??1CCharString@@QAE@XZ	bound
+0x212	0099a380	??0CBaseObject@@IAE@XZ	bound
+0x217	0127094c	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	bound
+0x22c	0099a380	??0CBaseObject@@IAE@XZ	bound
+0x270	00bfea0e	_malloc	bound
+0x296	01255174	??_C@_04OFENBKHB@HERO?$AA@	literal identical
+0x2a2	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x2b0	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+0x2be	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+0x2cb	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	bound
+0x2d4	0099eae0	??1CCharString@@QAE@XZ	bound
+0x2dd	0099a380	??0CBaseObject@@IAE@XZ	bound
+0x2e4	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x2f0	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	bound
+0x300	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x31e	0099eae0	??1CCharString@@QAE@XZ	bound
+0x34e	012c9c50	??_C@_0BK@CEANCKAK@CS_BANDITKING_INTRO_BLACK?$AA@	literal identical
+0x357	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x368	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	bound
+0x371	0099eae0	??1CCharString@@QAE@XZ	bound
+0x384	01255174	??_C@_04OFENBKHB@HERO?$AA@	literal identical
+0x38d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x39b	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+0x3a9	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+0x3b6	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	bound
+0x3bf	0099eae0	??1CCharString@@QAE@XZ	bound
+0x3c6	012c9c48	??_C@_04DFNOAPAF@KING?$AA@	literal identical
+0x3cf	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x3dd	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+0x3eb	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+0x3f8	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	bound
+0x401	0099eae0	??1CCharString@@QAE@XZ	bound
+0x408	012c9c34	??_C@_0BE@GCNDJHCM@CS_BANDITKING_INTRO?$AA@	literal identical
+0x411	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x423	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	bound
+0x42c	0099eae0	??1CCharString@@QAE@XZ	bound
+0x44c	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	bound
+0x458	0126008c	??_7CScriptGameResourceObjectBase@@6B@	bound
+0x45d	0099a430	??1CBaseObject@@MAE@XZ	bound
+0x466	00cdbfb0	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	bound
+0x46f	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+0x478	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+0x48e	0123078c	__real@3e800000	literal identical
+0x493	00bfea70	__ftol2	bound
+0x49a	012c9c1c	??_C@_0BG@PBOGJIFB@Q_BanditCamp_Barriers?$AA@	literal identical
+0x4a7	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x4c0	0099eae0	??1CCharString@@QAE@XZ	bound
+0x4c7	012c9c0c	??_C@_0O@DPCDFHEG@InvisibleWall?$AA@	literal identical
+0x4dc	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x4fa	0099eae0	??1CCharString@@QAE@XZ	bound
+0x523	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x567	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x5a8	0099a380	??0CBaseObject@@IAE@XZ	bound
+0x5be	0127094c	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	bound
+0x5d2	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x5e0	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x60e	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x62b	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x633	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x649	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x653	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x665	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+0x67b	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+0x689	00cd2770	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	bound
+0x68f	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x6a1	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+0x6b5	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x6be	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x6c5	012c9490	??_C@_0BJ@INOOHIHK@HUD_QUEST_ICON_TWINBLADE?$AA@	literal identical
+0x6ce	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x732	0099eae0	??1CCharString@@QAE@XZ	bound
+0x73b	0099eae0	??1CCharString@@QAE@XZ	bound
+0x771	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x7c3	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x7d2	012c9c1c	??_C@_0BG@PBOGJIFB@Q_BanditCamp_Barriers?$AA@	literal identical
+0x7db	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x7f5	0099eae0	??1CCharString@@QAE@XZ	bound
+0x849	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	bound
+0x858	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x86e	012c9c00	??_C@_0L@CMFPDCBK@HeroSister?$AA@	literal identical
+0x87d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x884	012c9c88	??_C@_0BA@HECLNNPH@BanditKingSpawn?$AA@	literal identical
+0x88d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x894	012c9bf0	??_C@_0BA@PLPAGGGM@CREATURE_SISTER?$AA@	literal identical
+0x89d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x8e7	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x8f0	0099eae0	??1CCharString@@QAE@XZ	bound
+0x8f9	0099eae0	??1CCharString@@QAE@XZ	bound
+0x902	0099eae0	??1CCharString@@QAE@XZ	bound
+0x912	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	bound
+0x91e	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	bound
+0x927	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	bound
+0x97a	00cdbf70	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	bound
+0x981	012c9c48	??_C@_04DFNOAPAF@KING?$AA@	literal identical
+0x98a	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x998	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+0x9a9	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+0x9b9	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	bound
+0x9c2	0099eae0	??1CCharString@@QAE@XZ	bound
+0x9c9	01255174	??_C@_04OFENBKHB@HERO?$AA@	literal identical
+0x9d2	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x9e0	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+0x9f1	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+0xa01	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	bound
+0xa0a	0099eae0	??1CCharString@@QAE@XZ	bound
+0xa11	012c9be8	??_C@_06JNPJNFBM@SISTER?$AA@	literal identical
+0xa1a	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xa28	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+0xa36	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+0xa43	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	bound
+0xa4c	0099eae0	??1CCharString@@QAE@XZ	bound
+0xa55	0099a380	??0CBaseObject@@IAE@XZ	bound
+0xa5c	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xa68	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	bound
+0xa75	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xa93	0099eae0	??1CCharString@@QAE@XZ	bound
+0xab6	012c9bd0	??_C@_0BG@PDJLMBKN@CS_BANDITKING_THERESA?$AA@	literal identical
+0xabf	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xad1	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	bound
+0xada	0099eae0	??1CCharString@@QAE@XZ	bound
+0xae1	012c9ba8	??_C@_0CI@KPKAIFIE@Data?2Video?23_theresa_flashback_c@	literal identical
+0xaea	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xb03	0099eae0	??1CCharString@@QAE@XZ	bound
+0xb0a	012c9c48	??_C@_04DFNOAPAF@KING?$AA@	literal identical
+0xb17	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xb25	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+0xb36	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+0xb46	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	bound
+0xb4f	0099eae0	??1CCharString@@QAE@XZ	bound
+0xb56	01255174	??_C@_04OFENBKHB@HERO?$AA@	literal identical
+0xb5f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xb6d	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+0xb7e	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+0xb8e	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	bound
+0xb97	0099eae0	??1CCharString@@QAE@XZ	bound
+0xb9e	012c9be8	??_C@_06JNPJNFBM@SISTER?$AA@	literal identical
+0xba7	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xbb5	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	bound
+0xbc3	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	bound
+0xbd0	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	bound
+0xbd9	0099eae0	??1CCharString@@QAE@XZ	bound
+0xbe0	012c9b8c	??_C@_0BK@GBPFBHAG@CS_BANDITKING_THERESA_END?$AA@	literal identical
+0xbe9	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xbfb	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	bound
+0xc04	0099eae0	??1CCharString@@QAE@XZ	bound
+0xc17	012c89b0	??_C@_0N@LAFABDBM@CROWDBANDITS?$AA@	literal identical
+0xc20	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xc27	012c9c98	??_C@_0L@HPFIKOPP@Gate3Inner?$AA@	literal identical
+0xc30	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xc72	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xc7b	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xc84	0099eae0	??1CCharString@@QAE@XZ	bound
+0xc8d	0099eae0	??1CCharString@@QAE@XZ	bound
+0xc94	012c89b0	??_C@_0N@LAFABDBM@CROWDBANDITS?$AA@	literal identical
+0xc9d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xca4	012c9c98	??_C@_0L@HPFIKOPP@Gate3Inner?$AA@	literal identical
+0xcad	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xcef	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xcf8	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xd01	0099eae0	??1CCharString@@QAE@XZ	bound
+0xd0a	0099eae0	??1CCharString@@QAE@XZ	bound
+0xd1f	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	bound
+0xd2a	00bfea70	__ftol2	bound
+0xd4b	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	bound
+0xd57	0126008c	??_7CScriptGameResourceObjectBase@@6B@	bound
+0xd5c	0099a430	??1CBaseObject@@MAE@XZ	bound
+0xd65	00cdbfb0	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	bound
+0xd6e	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+0xd7a	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+0xd86	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	bound
+0xd96	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xdb8	012c9c98	??_C@_0L@HPFIKOPP@Gate3Inner?$AA@	literal identical
+0xdc1	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xde9	004aa840	??1CScriptThing@@UAE@XZ	bound
+0xdf2	0099eae0	??1CCharString@@QAE@XZ	bound
+0xe17	012c8b5c	??_C@_0BG@OHHKCKCB@BanditCampResidential?$AA@	literal identical
+0xe20	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xe40	0099eae0	??1CCharString@@QAE@XZ	bound
+0xe5b	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0xe6a	012c8b5c	??_C@_0BG@OHHKCKCB@BanditCampResidential?$AA@	literal identical
+0xe73	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0xe93	0099eae0	??1CCharString@@QAE@XZ	bound
+0xea0	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0xeb0	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0xeba	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	bound
+0xeca	00bfea70	__ftol2	bound
+0xed8	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	bound
+0xee5	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0xeee	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	bound
+0xf1a	008ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	bound
+0xf23	004aa840	??1CScriptThing@@UAE@XZ	bound

@@ -1,0 +1,2 @@
+offset	target	kind	addend	symbol	evidence
+009	00c1ba20	20	0	?EncodeFixed16@@YGJM@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv

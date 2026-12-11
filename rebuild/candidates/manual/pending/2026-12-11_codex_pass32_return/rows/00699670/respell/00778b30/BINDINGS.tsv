@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	00778b30	?Add@CPointerListOwner_00778b30@@QAEXPBUCListItem@@@Z	?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z
+operand	00778b60	?InsertGrow@?$CRetailVector@PAUCListItem@@@@QAEXPAPAUCListItem@@ABQAU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z

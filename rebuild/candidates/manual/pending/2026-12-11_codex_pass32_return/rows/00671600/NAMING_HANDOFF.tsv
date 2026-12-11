@@ -1,0 +1,3 @@
+target	candidate	evidence
+00671600	?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	Exact class member in both PDB builds. Native CThingCreatureDef vtable 0125B2DC, slot 18.
+00672210	??$__copy_backward_ptrs@PAW4ENavigatorType@@PAW41@@std@@YIPAW4ENavigatorType@@PAW41@00ABU__false_type@0@@Z	Physical 006721C0 relocates the complete navigator iterator specialization here. The new typed owner matches all 36 bytes without operands, selected by MS and LLD in the creature fixture. The stale self used long pointers.

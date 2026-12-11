@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c44f80	??1CAmbientEmitter@@QAE@XZ	??1CAmbientEmitter@@QAE@XZ	self
+00c22a00	??1CBankArray@@QAE@XZ	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	relocation

@@ -1,0 +1,9 @@
+symbol	production_object
+?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	00c64420.obj
+?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	00c64420.obj
+?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	00c64420.obj
+?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	00c64420.obj
+?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z	00c64420.obj
+?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z	00c683c0.obj
+?DeleteChangesList@CEAXListener@@QAEXXZ	00c60410.obj
+?CommitEAX3@CEAXListener@@AAEHXZ	00c67f60.obj

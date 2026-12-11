@@ -1,0 +1,37 @@
+address	operand	target_or_size	kind	addend_or_count	symbol
+00a438e0	FULL	88		0	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a43a00	FULL	50		0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+00a42c00	+001c	00a438e0	20	0	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a42c00	+0030	00a43a00	20	0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+00a42c00	FULL	62		2	?CloseData@CLipSyncDataBank@@AAEXXZ
+00a42ce0	+0009	0129d3d4	6	0	??_7CLipSyncDataBank@@6B@
+00a42ce0	+0022	00a438e0	20	0	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a42ce0	+0036	00a43a00	20	0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+00a42ce0	+0065	00bfe9bc	20	0	??3@YAXPAX@Z
+00a42ce0	+0092	00a43a00	20	0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+00a42ce0	+00a2	00bfea14	20	0	_free
+00a42ce0	+00ac	009d6490	20	0	??1CBankFileAsync@@UAE@XZ
+00a42ce0	FULL	180		7	??1CLipSyncDataBank@@UAE@XZ
+00a43fd0	+0004	00a42ce0	20	0	??1CLipSyncDataBank@@UAE@XZ
+00a43fd0	+0011	00bfe9bc	20	0	??3@YAXPAX@Z
+00a43fd0	FULL	30		2	??_GCLipSyncDataBank@@UAEPAXI@Z
+0129d3d4	slot 0	00a43fd0	DIR32	0	??_GCLipSyncDataBank@@UAEPAXI@Z
+0129d3d4	slot 1	009d56c0	DIR32	0	?OpenReadOnly@CBankFileAsync@@UAE_NABVCCharString@@K@Z
+0129d3d4	slot 2	009d51d0	DIR32	0	?OpenReadWrite@CBankFileAsync@@UAEXABVCCharString@@KK@Z
+0129d3d4	slot 3	009d5820	DIR32	0	?OpenFileReadOnly@CBankFileAsync@@UAE_NABVCWideString@@K@Z
+0129d3d4	slot 4	009d5200	DIR32	0	?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z
+0129d3d4	slot 5	00a42da0	DIR32	0	?Close@CLipSyncDataBank@@UAEXXZ
+0129d3d4	slot 6	009ce5e0	DIR32	0	?AddEntryMultipleFiles@CBankFile@@UAEXABVCCharString@@KABV?$CArray@VCCharString@@@@V?$CCountedPointer@VCBankStateBlock@@@@@Z
+0129d3d4	slot 7	00a427a0	DIR32	0	?Update@CLipSyncDataBank@@UAEXXZ
+0129d3d4	slot 8	00a42790	DIR32	0	?GetDataFormatVersion@CLipSyncDataBank@@UAEKXZ
+0129d3d4	slot 9	009cba70	DIR32	0	?AdjustUpdateEntries@CBankFile@@MAEKXZ
+0129d3d4	slot 10	00a42e70	DIR32	0	?NotifyBankSize@CLipSyncDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+0129d3d4	slot 11	009cbc00	DIR32	0	?NotifyBankOpened@CBankFile@@MAEXXZ
+0129d3d4	slot 12	00a42df0	DIR32	0	?NotifyEntryAdded@CLipSyncDataBank@@MAEXKKABV?$CArray@D@@@Z
+0129d3d4	slot 13	009cbc10	DIR32	0	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z
+0129d3d4	slot 14	009cbc30	DIR32	0	?NotifyEntryRemoved@CBankFile@@MAEXK@Z
+0129d3d4	slot 15	0050b440	DIR32	0	?NotifyPostEntriesLoaded@CBankFile@@MAEXXZ
+0129d3d4	slot 16	00a42940	DIR32	0	?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+0129d3d4	slot 17	00a427c0	DIR32	0	?IsDiskFile@CLipSyncDataBank@@MAE_NKK@Z
+0129d3d4	slot 18	009cbc50	DIR32	0	?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+0129d3d4	slot 19	00a427e0	DIR32	0	?GetEnumerationType@CLipSyncDataBank@@MBE?AVCCharString@@K@Z

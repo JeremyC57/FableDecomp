@@ -1,0 +1,4 @@
+offset	target	kind	addend	symbol	evidence
+009	012b3820	6	0	??_7?$PKCFrallocStatic@UPKCTRRedblackNode@@@@6B@	native dispatch or independently recompiled owner; see BINDINGS.tsv
+00e	00bfeb1c	20	0	??_V@YAXPAX@Z	existing retail binding
+017	00bfeb1c	20	0	??_V@YAXPAX@Z	existing retail binding

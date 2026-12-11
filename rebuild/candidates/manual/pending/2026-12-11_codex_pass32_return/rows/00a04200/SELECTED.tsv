@@ -1,0 +1,5 @@
+mode	symbol	object
+standalone	?GetJoystickPosition@CInputEvent@@QBE?AVC2DVector@@XZ	test.obj
+standalone	?TransformControllerInputFromRadiallyToRectangularlyLimited@?A0x	test.obj
+linked	?GetJoystickPosition@CInputEvent@@QBE?AVC2DVector@@XZ	00a043a0.obj
+linked	?TransformControllerInputFromRadiallyToRectangularlyLimited@?A0x	00a043a0.obj

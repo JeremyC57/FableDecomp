@@ -1,0 +1,3 @@
+address	site	target	symbol	emitted_symbol
+0091b8d0	+0003	00bfea0e	_malloc	_malloc
+0091b950	+0003	00bfea0e	_malloc	_malloc

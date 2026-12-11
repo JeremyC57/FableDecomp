@@ -1,0 +1,4 @@
+target	site	owner	evidence
+00bc7660	012a68d8	CEnginePrimitiveManagerText vtable	Slot 10; no direct E8 reference in the native code section.
+00bc7a50	00bc76a3	00bc7660	Only direct E8 to the constructor in native code. Corrected constructor and source caller both compiled.
+0041c0e0	none	selectable CGraphicFrame::operator=	No direct E8 native caller and no registered landed caller. The renderer inlines its body and also emits its 106-byte selectable copy.

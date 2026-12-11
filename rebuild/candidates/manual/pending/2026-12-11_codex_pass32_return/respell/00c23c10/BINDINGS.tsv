@@ -1,0 +1,6 @@
+target	old_symbol	new_symbol	role
+00c23c10	??0CEventSubscription_00c23c10@@QAE@K@Z	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	self
+01212f20	__ehhandler$??0CEventSubscription_00c23c10@@QAE@K@Z	__ehhandler$??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	relocation
+012b3820	??_7CEventSubscription_00c23c10@@6B@	??_7?$PKCFrallocStatic@UPKCTRRedblackNode@@@@6B@	relocation
+0143bb2c	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA	relocation
+00c22920	?InitEntry@CEventSubscription_00c23c10@@QAEXPAUSEntry_00c23c10@@@Z	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z	relocation

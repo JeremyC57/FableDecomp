@@ -1,0 +1,3 @@
+address	name	evidence
+00bdc510	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	Ego_r Engine_Landscape_Map.obj 009B5CD0 and FableWin 02CC7860 PUB32. The two landed links are at 00B684F0+0xA6 and 00B68610+0x186.
+00bf3700	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	Ego_r Engine_Landscape_Patch.obj 00A37B20 and FableWin 02DF9440 PUB32. Direct caller at 00BDC7A9 and the complete 28-byte retail body agree.

@@ -1,0 +1,4 @@
+binary	reference	target	value	source
+FableWin	01D9E186 FMUL qword	04071768	0x401921fb60000000	GFCos +6 reads segment 3:378728, original PUB32 110120 __real@401921fb60000000
+Ego_r	PUB32 88788	0002:125784	__real@401921fb60000000	original float-constant pooling public
+Fable.exe	0089D076 FMUL qword	0124F2B8	0x401921fb60000000	0089CE70+0x208 COFF relocation field, same as original GFCos

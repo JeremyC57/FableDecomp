@@ -1,0 +1,5 @@
+linker	mode	cases	result
+ms	standalone	256	PASS
+ms	linked	256	PASS
+lld	standalone	256	PASS
+lld	linked	256	PASS

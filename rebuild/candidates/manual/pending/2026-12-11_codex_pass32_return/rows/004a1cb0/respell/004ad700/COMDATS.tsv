@@ -1,0 +1,30 @@
+symbol	size	retail_owner	verification
+??2@YAPAXIPAX@Z	5	00405c10	exact after full relocation
+??0__true_type@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		no address in the supplied binding, self or spelling tables
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	exact after full relocation
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	exact after full relocation
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	exact after full relocation
+??RCThingFilter_None@@QBE_NABVCThing@@@Z	5		no address in the supplied binding, self or spelling tables
+?IsAlive@CThing@@QBE_NXZ	14		no address in the supplied binding, self or spelling tables
+?StatGetType@CThingBuilding@@SIJXZ	6		no address in the supplied binding, self or spelling tables
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ	6		no address in the supplied binding, self or spelling tables
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ	9		no address in the supplied binding, self or spelling tables
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		no address in the supplied binding, self or spelling tables
+??$_Construct@PAVCThingBuilding@@PAV1@@std@@YAXPAPAVCThingBuilding@@ABQAV1@@Z	17		no address in the supplied binding, self or spelling tables
+?size@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QBEIXZ	9		no address in the supplied binding, self or spelling tables
+?_M_set@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXPAPAVCThingBuilding@@00@Z	23		no address in the supplied binding, self or spelling tables
+?allocate@?$allocator@PAVCThingBuilding@@@std@@QAEPAPAVCThingBuilding@@IPBX@Z	28		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@PAVCThingBuilding@@@std@@QAEXPAPAVCThingBuilding@@I@Z	18		no address in the supplied binding, self or spelling tables
+??$max@I@std@@YAABIABI0@Z	17		no address in the supplied binding, self or spelling tables
+??$fill_n@PAPAVCThingBuilding@@IPAV1@@std@@YAPAPAVCThingBuilding@@PAPAV1@IABQAV1@@Z	29		no address in the supplied binding, self or spelling tables
+??$__destroy_aux@PAPAVCThingBuilding@@@std@@YAXPAPAVCThingBuilding@@0ABU__true_type@0@@Z	1		no address in the supplied binding, self or spelling tables
+?IsIncludedInThingScans@CThing@@QBE_NXZ	36	0048bc40	exact after full relocation
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	13		no address in the supplied binding, self or spelling tables
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	11		no address in the supplied binding, self or spelling tables
+??$__destroy@PAPAVCThingBuilding@@PAV1@@std@@YAXPAPAVCThingBuilding@@00@Z	1		no address in the supplied binding, self or spelling tables
+??$_Destroy@PAPAVCThingBuilding@@@std@@YAXPAPAVCThingBuilding@@0@Z	1		no address in the supplied binding, self or spelling tables
+?_M_clear@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXXZ	14		no address in the supplied binding, self or spelling tables
+?_M_insert_overflow@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@IAEXPAPAVCThingBuilding@@ABQAV3@ABU__true_type@2@I_N@Z	216	004ac530	exact after full relocation
+?push_back@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAEXABQAVCThingBuilding@@@Z	50	004ad220	exact after full relocation
+??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z	121	004ad700	exact after full relocation

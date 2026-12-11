@@ -1,0 +1,3 @@
+build	symbol	extent	operands	masked_differences	emitted_code_sections
+before	?Init@C@@QAEXHGG@Z	28	0	0	1
+after	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	28	0	0	1

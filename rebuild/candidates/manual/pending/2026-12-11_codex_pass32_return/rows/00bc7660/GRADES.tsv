@@ -1,0 +1,8 @@
+target	symbol	extent	operands	differences
+0041b9c0	?TouchResource@CResource@@QAEXXZ	54	2	0
+0041bc90	??1?$CCountedPointer@VCTexture@@@@QAE@XZ	53	1	0
+0041bdb0	??1CGraphicFrameData@@QAE@XZ	60	2	0
+0041bdf0	??_GCGraphicFrameData@@QAEPAXI@Z	85	3	0
+0041c090	?Release@CGraphicFrameData@@QAEXXZ	78	3	0
+0041c0e0	??4CGraphicFrame@@QAEABV0@ABV0@@Z	106	3	0
+00bc7660	?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	692	22	0

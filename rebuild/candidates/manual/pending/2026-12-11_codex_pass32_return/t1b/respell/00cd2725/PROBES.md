@@ -1,0 +1,5 @@
+# 00CD2725 – std::__destroy_aux for scripted-thing handles
+
+The previous self symbol used a descriptive CScriptRecord16. The original DisappearFollowers debugger identifies FollowerHandles as a vector of CScriptGameResourceObjectScriptedThingBase. The native vector destructor at 00CD319B passes its bounds to this routine using fastcall and a const __false_type tag. The independently landed typed vector erase at 00CD3228 passes the same specialization. The native loop calls a virtual destructor with the no-deallocation flag and advances by the original handle's 16-byte size. The shared STLport template emits the same 28 bytes and requires no relocation or vtable. Other 16-byte polymorphic types could share this code. The row records the verified scripted-handle spelling.
+
+The replacement covers the descriptive self and the two fabricated caller spellings at 00CD319B and 00CD325F. The typed caller at 00CD3228 already agrees. The fixture exercises all subranges of vectors of lengths zero through nine and checks the exact destruction order. The linked test calls the optimized production object.

@@ -1,0 +1,9 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+004a96f0	004a96f4	??0CBaseIntelligentPointer@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	20	0	00a01b10	00a01b10
+004a96f0	004a9701	??_7?$CIntelligentPointer@VCThing@@@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	6	0	01238c6c	01238c6c
+004a96f0	004a9706	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	20	0	00a01b90	00a01b90
+004a9710	004a9714	??1CBaseIntelligentPointer@@UAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	20	0	00a01c10	00a01c10
+004a9710	004a9721	??3@YAXPAX@Z	??3@YAXPAX@Z	20	0	00bfe9bc	00bfe9bc
+00789238	007892b6	??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	20	0	00453554	00453554
+00789238	007892d3	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	20	0	004a96f0	004a96f0
+00789238	007892de	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	20	0	004a96f0	004a96f0

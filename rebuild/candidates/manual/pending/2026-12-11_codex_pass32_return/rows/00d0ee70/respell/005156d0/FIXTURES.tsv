@@ -1,0 +1,5 @@
+linker	mode	cases	result
+ms	standalone	2145	PASS
+ms	linked	2145	PASS
+lld	standalone	2145	PASS
+lld	linked	2145	PASS

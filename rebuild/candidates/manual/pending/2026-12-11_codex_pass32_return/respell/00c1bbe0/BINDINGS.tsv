@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1bbe0	?SetFadeIn@CSoundPlayParameters@@QAEXG@Z	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z	self

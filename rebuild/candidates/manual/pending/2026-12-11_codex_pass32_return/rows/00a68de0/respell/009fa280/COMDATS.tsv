@@ -1,0 +1,8 @@
+symbol	size	retail_owner	verification
+?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ	13		no address in the supplied binding, self or spelling tables
+?CalcDefaultMipMapCount@CTexture@@CIJABVC2DExtentsI@@@Z	35		no address in the supplied binding, self or spelling tables
+?Uninitialise@CTexture@@QAEXXZ	34	009f9f70	exact after full relocation
+?GetD3DDevice@CDisplayManager@@QAEPAUIDirect3DDevice9@@XZ	4		no address in the supplied binding, self or spelling tables
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ	3		no address in the supplied binding, self or spelling tables
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ	4		no address in the supplied binding, self or spelling tables
+?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z	181	009fa280	exact after full relocation

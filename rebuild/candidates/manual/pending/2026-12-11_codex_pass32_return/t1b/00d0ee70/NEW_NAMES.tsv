@@ -1,0 +1,4 @@
+address	spelling	evidence
+0046496f	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	STLport 4.6.2 range erase; native tail memmove at 0046498d; FableWin clear of vector<unsigned long> and landed 00d0f640 shared caller
+004502eb	??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z	STLport allocator proxy constructor; empty allocator argument and pointer value; 00d032f0 +13a and exact 11-byte owner
+00450c72	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	Proposed public constructor. FableWin creates KilledCreatures. STLport uses a default allocator reference. The identically shaped base constructor remains a viable alternative.

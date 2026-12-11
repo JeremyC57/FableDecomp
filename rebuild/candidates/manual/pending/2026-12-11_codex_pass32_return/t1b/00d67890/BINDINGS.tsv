@@ -1,0 +1,6 @@
+symbol	target	witness
+?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ	00d67890	00d67890
+??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@	012d1f4c	00d67890
+?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	00d68ae0	00d67890
+?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	00cdd410	00d67890
+?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	00cdd420	00d67890

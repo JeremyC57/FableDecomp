@@ -1,0 +1,3 @@
+unit	symbol_count	symbol_bytes	operands	result
+owner	11	660	33	all sections and identities equal; entire COFF equivalent after its 4-byte timestamp
+scalar	5	212	17	all sections and identities equal; entire COFF equivalent after its 4-byte timestamp

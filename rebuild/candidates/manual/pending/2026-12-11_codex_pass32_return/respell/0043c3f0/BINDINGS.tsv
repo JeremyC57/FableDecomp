@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+0043c3f0	??0CStringOwner_0043c3f0@@QAE@XZ	??0CWParsedItem@@QAE@XZ	self
+0099aed0	??0CCharStringMember@N_0099aed0@@QAE@XZ	??0CWideString@@QAE@XZ	operand

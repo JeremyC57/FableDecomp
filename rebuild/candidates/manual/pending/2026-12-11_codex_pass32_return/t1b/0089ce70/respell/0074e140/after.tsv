@@ -1,0 +1,12 @@
+0x22	__real@3f800000
+0x2c	__real@3f000000
+0x42	__real@3f800000
+0x50	__real@3d2aaaab
+0x66	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+0x6d	?GetWorldSeed@CWorld@@QBEPAKXZ
+0x79	?GFFloatRandom@@YIMMPAK@Z
+0x83	__real@3f000000
+0x9f	__real@0000000000000000
+0xab	__real@401921fb60000000
+0xc7	__real@0000000000000000
+0xd2	?AdjustTrajectoryVector@CTCContainerRewardHero@@IBEXJAAVC3DVector@@@Z

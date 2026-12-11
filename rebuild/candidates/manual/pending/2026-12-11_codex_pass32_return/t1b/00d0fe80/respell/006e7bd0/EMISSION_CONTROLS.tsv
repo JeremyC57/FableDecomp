@@ -1,0 +1,10 @@
+shape	scalar_bytes	scalar_equal	complete_bytes	complete_equal
+current	46	False	absent	-
+qualified_tail	87	True	66	True
+qualified_first	87	True	66	True
+local_scope	87	True	66	True
+temporary_heap	46	False	absent	-
+scoped_anon	87	True	66	True
+qualified_anon	87	True	66	True
+qualified_explicit	87	True	66	True
+factory	87	True	66	True

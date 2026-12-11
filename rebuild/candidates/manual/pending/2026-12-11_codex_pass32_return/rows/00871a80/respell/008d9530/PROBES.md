@@ -1,0 +1,5 @@
+# NCreatureMode::CModeBerserk::FrameUpdate at 008D9530
+
+Ego_r 0081AF00 and FableWin 02845C70 identify the virtual derived mode member. Both PDB type records place the CAnimFilterOfGroup Filter member in CModeBerserk. The debug body accesses it through GetCurrentGroupName, then uses the carried thing and the typed weapon component to obtain EWeaponClass. BINDINGS.tsv records the corrected strong self and the calls to CTCCarrying::GetThingInPrimarySlot, CTCWeapon::GetWeaponClass and CTCCreatureModeManager::CModeBase::FrameUpdate. Shared optional declarations for the derived class and filter getter are in BERSERK_HEADER_DELTA.json in the parent directory.
+
+At stock VC7.1 /O2 /Oy the 278-byte body, 16 operands and eight additional mapped functions match retail. All 30 applicable relocation fields resolve to the original targets. The object emits no vtable. The native fixture exercises weapon class and animation group selection, mode activation/deactivation and base update, with 28 cases and 231 checks passing in both link modes.

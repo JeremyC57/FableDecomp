@@ -1,0 +1,13 @@
+address	native_bytes	leaf_relocations	mapped_equal_selectables	selectable_relocations	vtable_slots
+0091b570	498	32	22	38	1
+008fcf60	7	0	0	0	0
+0091b890	60	0	2	0	0
+0091b910	62	2	1	1	0
+0091b860	47	1	0	0	0
+0091b8d0	28	1	1	0	0
+0091b8f0	32	1	0	0	0
+0091b950	53	1	3	1	0
+0091b990	32	1	3	4	0
+0091b9b0	5	1	2	3	0
+0091b9c0	45	1	4	2	0
+0091b9f0	70	1	3	6	0

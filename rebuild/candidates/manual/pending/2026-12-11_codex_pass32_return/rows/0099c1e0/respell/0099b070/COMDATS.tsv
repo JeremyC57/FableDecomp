@@ -1,0 +1,5 @@
+symbol	size	retail_owner	verification
+?c_str@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEPBGXZ	3		no address in the supplied binding, self or spelling tables
+?PeekStringData@CWideStringData@@QAEPBGXZ	3		no address in the supplied binding, self or spelling tables
+?GetAsCharArray@CWideString@@QBEPBGXZ	15	0099af10	exact after full relocation
+?FindCharPos@CWideString@@QBEJG@Z	72	0099b070	exact after full relocation

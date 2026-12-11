@@ -1,0 +1,3 @@
+address	symbol	sources
+00808930	??$find_if@PAVCTargetPoint@NPlayerTargeting@@VCTargetPointIsNotEnemyOfThing@?A0x679bfd01@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCTargetPointIsNotEnemyOfThing@?A0x679bfd01@@@Z	Original targeting caller type and physical STLport dispatch, see respell/00804020/RESOLVED.tsv. Anonymous hash uses the existing 00804020 binder.
+008094a0	??$remove_if@PAVCTargetPoint@NPlayerTargeting@@VCTargetPointIsNotEnemyOfThing@?A0x679bfd01@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCTargetPointIsNotEnemyOfThing@?A0x679bfd01@@@Z	Original targeting caller type and physical STLport dispatch, see respell/00804020/RESOLVED.tsv. Anonymous hash uses the existing 00804020 binder.

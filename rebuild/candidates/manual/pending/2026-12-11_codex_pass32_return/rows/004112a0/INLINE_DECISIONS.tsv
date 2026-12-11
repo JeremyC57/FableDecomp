@@ -1,0 +1,14 @@
+callee	size_so_far	frequency	unweighted_cost	weighted_cost	score	accepted
+??8CCharString@@QBE_NPBD@Z	204	500000000	31	31	22	1
+??8?$CBasicString@D@@QBE_NPBD@Z	204	250000000	80	80	103	1
+?TransferIn@?$CPersistTraits@W4EGameAction@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAW4EGameAction@@@Z	233	25000000	19	19		1
+??8CCharString@@QBE_NPBD@Z	239	250000000	31	31	24	1
+??8?$CBasicString@D@@QBE_NPBD@Z	239	125000000	80	80	120	1
+?TransferIn@?$CPersistTraits@W4EControllerType@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAW4EControllerType@@@Z	268	12500000	19	19		1
+??8CCharString@@QBE_NPBD@Z	275	125000000	31	31	28	1
+??8?$CBasicString@D@@QBE_NPBD@Z	275	62500000	80	80	140	1
+?TransferIn@?$CPersistTraits@W4EInputKey@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAW4EInputKey@@@Z	307	1562500	19	19		1
+?TransferIn@?$CPersistTraits@W4EXboxControllerButton@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAW4EXboxControllerButton@@@Z	317	1562500	19	19		1
+?TransferIn@?$CPersistTraits@W4EMouseButtonControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAW4EMouseButtonControl@@@Z	327	1562500	19	19		1
+??8CCharString@@QBE_NPBD@Z	356	46875000	31	31	36	1
+??8?$CBasicString@D@@QBE_NPBD@Z	356	50000000	80	80	147	0

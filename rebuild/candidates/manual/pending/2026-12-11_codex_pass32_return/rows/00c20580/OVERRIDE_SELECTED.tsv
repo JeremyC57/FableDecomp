@@ -1,0 +1,16 @@
+address	symbol	production_object
+00c203c0	?SetGain@CSoundPlayParameterOverride@@QAEXM@Z	00c203c0.obj
+00c203e0	?SetPitch@CSoundPlayParameterOverride@@QAEXM@Z	00c203e0.obj
+00c20400	?SetPitchVar@CSoundPlayParameterOverride@@QAEXM@Z	00c20400.obj
+00c20420	?SetProbability@CSoundPlayParameterOverride@@QAEXM@Z	00c20420.obj
+00c20440	?SetLoopCount@CSoundPlayParameterOverride@@QAEXH@Z	00c20440.obj
+00c20460	?SetInterruptable@CSoundPlayParameterOverride@@QAEX_N@Z	00c20460.obj
+00c20480	?SetMinDist@CSoundPlayParameterOverride@@QAEXM@Z	00c20480.obj
+00c204a0	?SetMaxDist@CSoundPlayParameterOverride@@QAEXM@Z	00c204a0.obj
+00c204c0	?SetPriority@CSoundPlayParameterOverride@@QAEXI@Z	00c204c0.obj
+00c20560	?SetGroup@CSoundPlayParameterOverride@@QAEXI@Z	00c20560.obj
+00c27ba0	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27ba0.obj
+00c27bf0	?SetPitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27bf0.obj
+00c27bc0	?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z	00c27bc0.obj
+00c27d80	?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27d80.obj
+00c27c10	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z	00c27c10.obj

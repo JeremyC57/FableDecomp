@@ -1,0 +1,4 @@
+address	role	object_extent	retail_extent	operands	mismatches	symbol
+00bdc510	shared final	1134	1134	23	0	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ
+00bdc2d0	adjacent renderer	237	237	5	0	?RenderForeground@CEngineLandscapeMap@@QAEXXZ
+00be6f70	fragile patch renderer	2654	2654	71	0	?Render@CLandscapeBackgroundPatch@@AAE_N_N@Z

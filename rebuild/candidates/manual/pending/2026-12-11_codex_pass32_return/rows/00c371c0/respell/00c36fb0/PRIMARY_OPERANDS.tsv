@@ -1,0 +1,6 @@
+field	symbol	target
+00c36fb3	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z	01214560
+00c36fb9	__except_list	00000000
+00c36fc1	__except_list	00000000
+00c36fd4	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	00c36d80
+00c36ff3	__except_list	00000000

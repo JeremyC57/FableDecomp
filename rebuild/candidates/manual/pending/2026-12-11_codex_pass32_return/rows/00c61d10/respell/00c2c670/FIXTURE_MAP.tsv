@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z	00c2c670_test.obj
+linked	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z	00c2c670.obj

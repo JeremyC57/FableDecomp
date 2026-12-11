@@ -1,0 +1,2 @@
+site	retail_target	before	after	basis
+00a043a9	00a04200	?TransformControllerInputFromRadiallyToRectangularlyLimited@@YI?AVC2DVector@@ABV1@@Z	?TransformControllerInputFromRadiallyToRectangularlyLimited@?A0x85b157f0@@YI?AVC2DVector@@ABV2@@Z	Both PDBs specify the original helper in the file anonymous namespace. Compiler TU hash varies with the file name.

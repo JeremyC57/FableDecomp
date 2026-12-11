@@ -1,0 +1,2 @@
+address	operand	target_or_size	kind	addend_or_count	symbol
+00a43a00	FULL	50		0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z

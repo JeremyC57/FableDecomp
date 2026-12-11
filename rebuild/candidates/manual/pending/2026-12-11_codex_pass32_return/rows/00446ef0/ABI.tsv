@@ -1,0 +1,15 @@
+form	bytes	relocations	different	push_back_calls	map_sort_calls
+entry-tu	1232	44	979	3	0
+entry-aux	1232	44	979	3	0
+entry-vis	1232	44	979	3	0
+entry-decl	1232	44	979	3	0
+entry-gr_vis	1232	44	979	3	0
+entry-each	1232	44	979	3	0
+entry-erase	1232	44	979	3	0
+actions-tu	1260	44	715	2	0
+actions-aux	1260	44	715	2	0
+actions-vis	1260	44	715	2	0
+actions-decl	1260	44	718	2	0
+actions-gr_vis	1260	44	715	2	0
+actions-each	1260	44	715	2	0
+actions-erase	1260	44	715	2	0

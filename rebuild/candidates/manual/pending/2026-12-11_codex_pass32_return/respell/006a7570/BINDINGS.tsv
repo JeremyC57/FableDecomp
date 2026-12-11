@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+006a7570	?Cons_val@@YIXPAUAlloc@@PAUPair@@1@Z	??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NABVCThingCreatureBase@@@Z	self

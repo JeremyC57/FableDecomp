@@ -1,0 +1,61 @@
+form	length	fields	diff	first	fpu
+helper-base-none0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-base-none1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-base-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS230	1681	47	19	0x3d6,0x3d7,0x3d8	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-base-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS231	1681	47	19	0x3d6,0x3d7,0x3d8	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-base-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X0	1681	47	19	0x3d6,0x3d7,0x3d8	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-base-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X1	1681	47	19	0x3d6,0x3d7,0x3d8	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-base-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-base-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-base-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-base-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-none0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-none1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS230	1681	47	19	0x3d6,0x3d7,0x3d8	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS231	1681	47	19	0x3d6,0x3d7,0x3d8	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X0	1681	47	19	0x3d6,0x3d7,0x3d8	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X1	1681	47	19	0x3d6,0x3d7,0x3d8	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-direct-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-none0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-none1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS230	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS231	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-reverse-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-none0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-none1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS230	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS231	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB0	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-leftcopy-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB1	1681	47	2	0x5f9,0x5fc	dword ptr [ebp + 0x44]; dword ptr [ebp + 0x3c]
+helper-rightcopy-none0	1683	47	1405	0x7,0x1a,0x1b	
+helper-rightcopy-none1	1683	47	1405	0x7,0x1a,0x1b	
+helper-rightcopy-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS230	1683	47	1405	0x7,0x1a,0x1b	
+helper-rightcopy-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS231	1683	47	1405	0x7,0x1a,0x1b	
+helper-rightcopy-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X0	1683	47	1405	0x7,0x1a,0x1b	
+helper-rightcopy-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X1	1683	47	1405	0x7,0x1a,0x1b	
+helper-rightcopy-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD0	1683	47	1405	0x7,0x1a,0x1b	
+helper-rightcopy-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD1	1683	47	1405	0x7,0x1a,0x1b	
+helper-rightcopy-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB0	1683	47	1405	0x7,0x1a,0x1b	
+helper-rightcopy-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB1	1683	47	1405	0x7,0x1a,0x1b	
+helper-assign-none0	1691	47	1418	0x7,0x1a,0x1b	
+helper-assign-none1	1691	47	1418	0x7,0x1a,0x1b	
+helper-assign-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS230	1691	47	1418	0x7,0x1a,0x1b	
+helper-assign-FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS231	1691	47	1418	0x7,0x1a,0x1b	
+helper-assign-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X0	1691	47	1418	0x7,0x1a,0x1b	
+helper-assign-FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X1	1691	47	1418	0x7,0x1a,0x1b	
+helper-assign-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD0	1697	47	1409	0x7,0x1a,0x1b	
+helper-assign-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD1	1697	47	1409	0x7,0x1a,0x1b	
+helper-assign-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB0	1691	47	1418	0x7,0x1a,0x1b	
+helper-assign-FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB1	1691	47	1418	0x7,0x1a,0x1b	

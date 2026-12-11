@@ -1,0 +1,20 @@
+address	registered_self	registered_reloc_owners
+00f1eed0	none	00f0fb70: ?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ
+0122d70e	none	none
+01238e00	none	00878b60: _ONE_OVER_360 || 00878ce0: _s_oneOver360 || 00b314e0: ?g_TurnsPerDegree@@3MB
+01259bc4	none	none
+01296378	none	none
+012c780c	none	none
+012f8ec4	none	none
+012f8ef4	none	none
+012fa5b4	none	none
+012fa5d8	none	none
+012fa608	none	none
+012fa634	none	none
+012fa654	none	none
+012fa680	none	none
+012fa6ac	none	none
+012fa6d8	none	none
+012fa708	none	none
+012fa720	none	none
+0143e8ec	none	00e39140: ?NullString@CScriptThing@@2VCCharString@@A

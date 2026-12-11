@@ -1,0 +1,15 @@
+address	symbol	sources
+00c64420	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	Release and debug GameCODA PC library, argument types and named call sites. The retail source and caller reproduce all bytes. See rows/00c64420/PROBES.md.
+00c645d0	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	Release and debug GameCODA PC library, argument types and named call sites. The retail source and caller reproduce all bytes. See rows/00c64420/PROBES.md.
+00c64630	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	Release and debug GameCODA PC library, argument types and named call sites. The retail source and caller reproduce all bytes. See rows/00c64420/PROBES.md.
+00c646e0	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	Release and debug GameCODA PC library, argument types and named call sites. The retail source and caller reproduce all bytes. See rows/00c64420/PROBES.md.
+00c67ae0	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z	Release and debug GameCODA PC library, argument types and named call sites. The retail source and caller reproduce all bytes. See rows/00c64420/PROBES.md.
+00c683c0	?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z	Release and debug GameCODA PC library, argument types and named call sites. The retail source and caller reproduce all bytes. See rows/00c64420/PROBES.md.
+00c60410	?DeleteChangesList@CEAXListener@@QAEXXZ	Release and debug GameCODA PC library, argument types and named call sites. The retail source and caller reproduce all bytes. See rows/00c64420/PROBES.md.
+00c67f60	?CommitEAX3@CEAXListener@@AAEHXZ	Release and debug GameCODA PC library, argument types and named call sites. The retail source and caller reproduce all bytes. See rows/00c64420/PROBES.md.
+012b9468	_EAXPROPERTYID_EAX40_FXSlot0	GameCODA 2.10 eaxguids.obj 16-byte named data object, original relocations and identical 16 bytes in the game. See rows/00c64420/GUIDS.tsv.
+012b9478	_EAXPROPERTYID_EAX40_FXSlot1	GameCODA 2.10 eaxguids.obj 16-byte named data object, original relocations and identical 16 bytes in the game. See rows/00c64420/GUIDS.tsv.
+012b9488	_EAXPROPERTYID_EAX40_FXSlot2	GameCODA 2.10 eaxguids.obj 16-byte named data object, original relocations and identical 16 bytes in the game. See rows/00c64420/GUIDS.tsv.
+012b9498	_EAXPROPERTYID_EAX40_FXSlot3	GameCODA 2.10 eaxguids.obj 16-byte named data object, original relocations and identical 16 bytes in the game. See rows/00c64420/GUIDS.tsv.
+012b9438	_EAX_NULL_GUID	GameCODA 2.10 eaxguids.obj 16-byte named data object, original relocations and identical 16 bytes in the game. See rows/00c64420/GUIDS.tsv.
+012b94b8	_EAX_REVERB_EFFECT	GameCODA 2.10 eaxguids.obj 16-byte named data object, original relocations and identical 16 bytes in the game. See rows/00c64420/GUIDS.tsv.

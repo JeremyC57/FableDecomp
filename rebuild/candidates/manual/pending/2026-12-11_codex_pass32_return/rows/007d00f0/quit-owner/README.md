@@ -1,0 +1,7 @@
+# The tavern quit flag at 013BAE1C
+
+The original name is `CTCAIScratchpad::QuitTavernGame`, a public static bool. Both original PDBs record `?QuitTavernGame@CTCAIScratchpad@@2_NA` as S_PUB32. FableWin SetStateAfterOK at 022D62E0 reads that member at 04ABDF5C. The corresponding retail path at 005EB080 reads 013BAE1C, which is also the byte accessed by the retail script getter and setter at 0088FB10 and 0088FB00.
+
+The two reconstructed owners in tavern-state.cpp use the original enum, subtitle renderer, font accessor and scratchpad class. OWNERS.tsv covers all 74 bytes and two fields at 005E9B20 and all 256 bytes and 18 fields at 005EB080. The sound and empty-string fields were checked against both the COFF contribution and the retail data. The same source with the shared class and the original GetText in the ShoveHaPenny translation unit leaves 38 differences in the assigned primary.
+
+LEGACY_FIELDS.tsv identifies 36 retail operand fields in 13 existing functions, including all four older global names. reproduce.py rebuilds every legacy object, inspects each relocation kind, verifies the zero addend, and reads its fixed-address retail instruction. For the typed owners it creates a temporary private copy of the shared CTCAIScratchpad header and adds the static bool. This is a proposed coordinated naming correction. The working branch registry and existing owners have not been edited for this flag.

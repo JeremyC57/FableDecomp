@@ -1,0 +1,7 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+008818a0	008818bb	?erase@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAEIABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	?erase@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAEIABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	20	0	00884710	00884710
+008818a0	00881953	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc
+008818a0	0088196e	__real@3f800000	__real@3f800000	6	0	0122ded8	0122ded8
+008818a0	00881994	?LerpTo@CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAE?AU12@ABU12@M@Z	?LerpTo@CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAE?AU12@ABU12@M@Z	20	0	00882fe0	00882fe0
+008818a0	00881a20	?ConstantFPS@CMainGameComponent@@1JA	?ConstantFPS@CMainGameComponent@@1JA	6	0	01375550	01375550
+008818a0	00881a29	__ftol2	__ftol2	20	0	00bfea70	00bfea70

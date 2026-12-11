@@ -1,0 +1,5 @@
+address	symbol	basis
+0122dedc	__real@00000000	Ego_r and FableWin publics. The retail pool holds IEEE single positive zero and 00ADD690 loads it twice. The prior binding was corrected with the 0089D340 RESPELL accompanying 006AF7D0.
+0122f59c	__real@3f000000	Ego_r and FableWin publics. All three center coordinates multiply by this exact single-precision 0.5 value.
+0123078c	__real@3e800000	Ego_r and FableWin publics. The AccurateBuildFromPoints initialization uses this exact single-precision 0.25 value.
+0129f0b0	__real@3fe8000000000000	Ego_r and FableWin publics. The retail bytes are 000000000000E83F, double 0.75. FableWin 0338B154 multiplies by the same double at 0417CF10.

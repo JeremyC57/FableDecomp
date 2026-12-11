@@ -1,0 +1,9 @@
+# Combat strike helper names
+
+FableWin's combat_action_base.obj at 028220B0 and Ego_r at 008386C0 both name the same five parameters and two scoped helper_point_name strings. The FableWin procedure calls StartsWith for each start identifier, checks the end prefix on the assertion path, erases the selected prefix and appends the lower-case suffix. Its legacy branch passes the two fixed strings to vector::push_back. Both donors place this function in an anonymous namespace.
+
+The previous draft missed sixteen stack operands. The shared string, vector and StartsWith headers produce the correct 575-byte leaf. Omitting the debug assertion or changing its release wrapper has no effect. The owner's default vector growth implementation emits a differing 280-byte copy. With growth declared only the exact sixteen stack displacements from the prior draft return. Compiling with the same uninitialized-copy opt-in as the existing 00433530 overflow owner restores the correct stack allocation and the full 316-byte growth routine at once. The return occupies offsets 572–574 and one INT3 byte precedes the next owner.
+
+The audit reconstructs all 44 leaf operands individually, including the four prefix objects, five NUL-terminated literals and CCharString::NullChar. The six registry-mapped functions match, and the row emits no vtables. All three landed callers at 00859040, 00859A70 and 0085B720 bind the same signature after normalizing their anonymous-namespace hash under the naming rules.
+
+The behavior fixture checks both modern start/end prefixes, mixed-case suffixes, an empty suffix, both legacy pairs, weapon precedence, and accumulation into an existing result vector. The input stays unchanged. Its separately compiled mode links the actual anonymous-namespace procedure from the production object. The debug assertion callback aborts if it is reached.

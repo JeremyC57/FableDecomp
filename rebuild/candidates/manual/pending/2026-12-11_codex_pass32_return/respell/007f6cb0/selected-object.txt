@@ -1,0 +1,1 @@
+0001:00000020       ??$GetCompareValueForThing@VCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingAICreature@@@Z 0000000000401020     007f6cb0.obj

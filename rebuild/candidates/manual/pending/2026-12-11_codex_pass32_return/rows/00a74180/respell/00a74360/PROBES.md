@@ -1,0 +1,3 @@
+# CPhysicsMesh::CalculateNavigationLineInfo, retail 00A74360
+
+The incoming native call at 00A743F4 resolves to 00A74180. The old source declared a public ProcessNavigationLines and emitted its decorated name. Both original PDBs name the target private CalculateLayeredNavigationLineInfo. BINDINGS.tsv records the before/after objects; all 160 bytes and all four native operands stay exact. The preexisting resize/erase container spellings are preserved. Independent fixture builds cover 1,024 level-count and prior-state combinations with 9,121 checks each. A separately linked full integration additionally calls the production 00A74180 and exercises actual geometry and face deletion.

@@ -1,0 +1,13 @@
+linker	configuration	coverage	result
+lld	linked-row-first	quest branches, cast-map holds, movie callback	PASS
+lld	linked-owners-first	quest branches, cast-map holds, movie callback	PASS
+lld	standalone-row-first	quest branches, cast-map holds, movie callback	PASS
+ms	linked-row-first	quest branches, cast-map holds, movie callback	PASS
+ms	linked-owners-first	quest branches, cast-map holds, movie callback	PASS
+ms	standalone-row-first	quest branches, cast-map holds, movie callback	PASS
+lld	source-entry	4160 physical active-thread region and cancellation cases	PASS
+lld	linked-entry	4160 physical active-thread region and cancellation cases	PASS
+ms	movie-selection-row-first	4369 regular or scalar calls, 0 through 16 references, all 256 scalar flag values	PASS
+ms	movie-selection-owner-first	4369 regular or scalar calls, 0 through 16 references, all 256 scalar flag values	PASS
+lld	movie-selection-row-first	4369 regular or scalar calls, 0 through 16 references, all 256 scalar flag values	PASS
+lld	movie-selection-owner-first	4369 regular or scalar calls, 0 through 16 references, all 256 scalar flag values	PASS

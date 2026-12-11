@@ -1,0 +1,3 @@
+address	symbol	evidence
+00a44420	?GFIsPointInTriangle@@YI_NABVC3DVector@@0000@Z	Ego_r 00B99B80 and FableWin 0320CC20 lib_vector_tools.obj, 236-byte Ego_d debug proc. Existing strong name confirmed by 00A17A38 and 00A18206 callers.
+0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	Ego_d PUB32, shared C2DVector.h, native bytes 17 B7 D1 38 and all three data operands 00A444DB, 00A44544 and 00A445A9.

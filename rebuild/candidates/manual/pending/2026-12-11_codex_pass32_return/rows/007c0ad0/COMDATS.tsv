@@ -1,0 +1,44 @@
+symbol	bytes	address	grade
+?GetString@CDefString@@QBE?AVCCharString@@XZ	25	00415d70	EQUAL
+??0C3DVector@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+?AddRef@CIVCountedPointeeBase@@QBEXXZ	4		NO_REGISTERED_ADDRESS
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18		NO_REGISTERED_ADDRESS
+?IsDead@CThing@@QBE_NXZ	12		NO_REGISTERED_ADDRESS
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	4		NO_REGISTERED_ADDRESS
+?SetScriptName@CThing@@QAEXABVCCharString@@@Z	8		NO_REGISTERED_ADDRESS
+?GetScriptName@CThing@@QBEABVCCharString@@XZ	4		NO_REGISTERED_ADDRESS
+?GetNumber@CPlayer@@QBEJXZ	4		NO_REGISTERED_ADDRESS
+?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ	6		NO_REGISTERED_ADDRESS
+?Get@CMainGameComponent@@SIPAV1@XZ	6		NO_REGISTERED_ADDRESS
+??0CRightHandedSet@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??1CThingAICreatureInit@@QAE@XZ	20	004fad50	EQUAL
+?Compare@?$CBasicString@D@@KIJPBD0@Z	40	00411570	EQUAL
+??0?$CDefPointer@$$CBVCThingShotDef@@@@QAE@W4ENullDef@@@Z	11		NO_REGISTERED_ADDRESS
+??0?$CDefPointer@$$CBVCThingShotDef@@@@QAE@ABV0@@Z	20		NO_REGISTERED_ADDRESS
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ	3		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCThingShotDef@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	21	0040dce0	EQUAL
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCShotDefinitionBase@NThingShot@@@@YIPAVCTCShotDefinitionBase@NThingShot@@PAVCTCBase@@PAV01@@Z	3		NO_REGISTERED_ADDRESS
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		NO_REGISTERED_ADDRESS
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ	3		NO_REGISTERED_ADDRESS
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	27		NO_REGISTERED_ADDRESS
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3		NO_REGISTERED_ADDRESS
+??8?$CBasicString@D@@QBE_NPBD@Z	88	004115a0	EQUAL
+??8CCharString@@QBE_NPBD@Z	39		NO_REGISTERED_ADDRESS
+??BCDefString@@QBE?AVCCharString@@XZ	25	00415dd0	EQUAL
+??1?$CDefPointer@$$CBVCThingShotDef@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??C?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ	3		NO_REGISTERED_ADDRESS
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		NO_REGISTERED_ADDRESS
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		NO_REGISTERED_ADDRESS
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	EQUAL
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	27		NO_REGISTERED_ADDRESS
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingShotDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	52		NO_REGISTERED_ADDRESS
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		NO_REGISTERED_ADDRESS
+??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	108	0078b230	EQUAL
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	EQUAL
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	EQUAL
+??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureModeManager@@@Z	112		NO_REGISTERED_ADDRESS
+??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z	70		NO_REGISTERED_ADDRESS

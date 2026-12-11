@@ -1,0 +1,186 @@
+offset	operand_va	target	kind	coff_symbol	evidence
+0014	00590f1f	0041e5f2	REL32	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	registered native target
+0023	00590f2e	0124efa8	DIR32	??_C@_0M@CJFIGKEH@PC_UI_FRAME?$AA@	literal PC_UI_FRAME
+002b	00590f36	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+003e	00590f49	00593235	REL32	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ	registered native target
+0049	00590f54	00593235	REL32	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ	registered native target
+008c	00590f97	005bf482	REL32	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	registered native target
+0098	00590fa3	005d9970	REL32	?IsBook@CTCInventoryItem@@SI_NJ@Z	registered native target
+00a5	00590fb0	00593139	REL32	?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z	registered native target
+00cb	00590fd6	013b86a0	DIR32	?PMainGameComponent@CMainGameComponent@@1PAV1@A	registered native target
+00e0	00590feb	00415fbc	REL32	?PeekDefinitionManager@CMainGameComponent@@QBEABVCGameDefinitionManager@@XZ	registered native target
+00e7	00590ff2	0042b040	REL32	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	registered native target
+00fb	00591006	005936c2	REL32	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z	registered native target
+010e	00591019	005d9830	REL32	?IsExpression@CTCInventoryItem@@SI_NJ@Z	registered native target
+0124	0059102f	005d9a10	REL32	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	registered native target
+0132	0059103d	005d9aa0	REL32	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	registered native target
+0151	0059105c	005d96f0	REL32	?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z	registered native target
+0181	0059108c	005947b6	REL32	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	registered native target
+01f6	00591101	012303f4	DIR32	??_C@_0M@MIDDFJC@PC_SUB_LIST?$AA@	literal PC_SUB_LIST
+01fe	00591109	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+020b	00591116	0041db1d	REL32	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registered native target
+0215	00591120	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+021c	00591127	012520dc	DIR32	??_C@_0CL@DNBEBLDA@PC_EXPRESSIONS_ITEMS_CONTAINMENT@	literal PC_EXPRESSIONS_ITEMS_CONTAINMENT_CONTAINER
+0224	0059112f	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0231	0059113c	0041db1d	REL32	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registered native target
+023a	00591145	00429c15	REL32	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registered native target
+0242	0059114d	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0257	00591162	012520bc	DIR32	??_C@_0BO@MICOFILD@PC_POSITION_DUMMY_BOTTOM_LEFT?$AA@	literal PC_POSITION_DUMMY_BOTTOM_LEFT
+025f	0059116a	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+026c	00591177	0041db1d	REL32	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registered native target
+0275	00591180	00429c15	REL32	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registered native target
+027d	00591188	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+02c1	005911cc	0099f830	REL32	?GFIntToCharString@@YI?AVCCharString@@J@Z	registered native target
+02c7	005911d2	0125209c	DIR32	??_C@_0CA@EJADIEIM@PC_EXPRESSION_ITEM_CONTAINMENT_?$AA@	literal PC_EXPRESSION_ITEM_CONTAINMENT_
+02cf	005911da	0099f690	REL32	??H@YI?AVCCharString@@PBDABV0@@Z	registered native target
+02d7	005911e2	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+02e5	005911f0	0099ec30	REL32	??0CCharString@@QAE@ABV0@@Z	registered native target
+02fc	00591207	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+0308	00591213	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+036e	00591279	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+038e	00591299	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+0395	005912a0	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+03a7	005912b2	0122f844	DIR32	??_7CActionParamULONG@NUISystem@@6B@	registered native target
+03c5	005912d0	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+03da	005912e5	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+03e6	005912f1	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+03f3	005912fe	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+0407	00591312	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+040e	00591319	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+0420	0059132b	0122f844	DIR32	??_7CActionParamULONG@NUISystem@@6B@	registered native target
+043e	00591349	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+0453	0059135e	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+045f	0059136a	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+046c	00591377	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+0484	0059138f	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+048b	00591396	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+04a0	005913ab	0122f844	DIR32	??_7CActionParamULONG@NUISystem@@6B@	registered native target
+04ba	005913c5	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+04e1	005913ec	01250220	DIR32	??_C@_0CE@IFGMKGAA@PC_EXPRESSION_ITEM_INSIDE_CONTAI@	literal PC_EXPRESSION_ITEM_INSIDE_CONTAINER
+04e9	005913f4	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+04f6	00591401	0041db1d	REL32	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registered native target
+04ff	0059140a	00429c15	REL32	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registered native target
+0507	00591412	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0523	0059142e	01250244	DIR32	??_C@_0DE@OPEMBCFE@PC_EXPRESSION_ITEM_ASSIGNMENT_IC@	literal PC_EXPRESSION_ITEM_ASSIGNMENT_ICON_INSIDE_CONTAINER
+052b	00591436	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0538	00591443	0041db1d	REL32	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registered native target
+0541	0059144c	00429c15	REL32	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registered native target
+0549	00591454	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0558	00591463	012501f4	DIR32	??_C@_0CK@FINBLHMB@PC_EXPRESSION_ITEM_ASSIGNMENT_IC@	literal PC_EXPRESSION_ITEM_ASSIGNMENT_ICON_SPRITE
+0560	0059146b	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+058b	00591496	00581fa4	REL32	?GetQuickAccessItemGraphicIndex@CTCInventory@@QBEJJ@Z	registered native target
+059f	005914aa	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+05ab	005914b6	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+05b8	005914c3	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+05d4	005914df	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+05db	005914e6	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+05f0	005914fb	0122f844	DIR32	??_7CActionParamULONG@NUISystem@@6B@	registered native target
+060a	00591515	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+0620	0059152b	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+062c	00591537	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+0639	00591544	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+065d	00591568	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+0664	0059156f	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+0676	00591581	0122f844	DIR32	??_7CActionParamULONG@NUISystem@@6B@	registered native target
+0694	0059159f	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+06a9	005915b4	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+06b5	005915c0	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+06c2	005915cd	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+06d2	005915dd	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+06f0	005915fb	012366f4	DIR32	??_7CActionParamSLONG@NUISystem@@6B@	registered native target
+070a	00591615	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+0711	0059161c	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+0726	00591631	012366f4	DIR32	??_7CActionParamSLONG@NUISystem@@6B@	registered native target
+0740	0059164b	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+074f	0059165a	0053fdb0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@@Z	registered native target
+0775	00591680	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+077d	00591688	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+0785	00591690	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+078d	00591698	004291de	REL32	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registered native target
+0795	005916a0	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+079d	005916a8	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+07a5	005916b0	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+07b2	005916bd	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+07d6	005916e1	01252024	DIR32	??_C@_0O@NLAAFLAH@PC_ITEM_TITLE?$AA@	literal PC_ITEM_TITLE
+07de	005916e9	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+07eb	005916f6	0041db1d	REL32	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registered native target
+07f4	005916ff	00429c15	REL32	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registered native target
+07fc	00591707	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0806	00591711	013b8b4c	DIR32	?TITLE_NAME@?A0xc3eb3460@@3VCCharString@@A	original named static with initializer 0121A8C1
+083e	00591749	013b86a0	DIR32	?PMainGameComponent@CMainGameComponent@@1PAV1@A	registered native target
+084c	00591757	0099aed0	REL32	??0CWideString@@QAE@XZ	registered native target
+0853	0059175e	01251fa4	DIR32	??_C@_0BH@PJOOLCEO@TEXT_GUI_MENU_TROPHIES?$AA@	literal TEXT_GUI_MENU_TROPHIES
+085b	00591766	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+086b	00591776	009c95e0	REL32	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	registered native target
+0874	0059177f	0099b7d0	REL32	??4CWideString@@QAEABV0@ABV0@@Z	registered native target
+087c	00591787	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0884	0059178f	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+088b	00591796	01251f80	DIR32	??_C@_0CC@KMCHKELN@TEXT_GUI_MENUGUIDE_ITEMS_TROPHIE@	literal TEXT_GUI_MENUGUIDE_ITEMS_TROPHIES
+0893	0059179e	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+089a	005917a5	01252084	DIR32	??_C@_0BF@EJDENAMI@PC_RING_PIC_TROPHIES?$AA@	literal PC_RING_PIC_TROPHIES
+08a2	005917ad	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+08be	005917c9	005907ab	REL32	?ConstructItemCategoryListPC@CTCInventory@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4_N@Z	checked caller, named native category entry
+08c6	005917d1	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+08ce	005917d9	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+08d5	005917e0	01251f50	DIR32	??_C@_0BG@KHKNEOGG@TEXT_GUI_MENU_POTIONS?$AA@	literal TEXT_GUI_MENU_POTIONS
+08dd	005917e8	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+08ed	005917f8	009c95e0	REL32	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	registered native target
+08f6	00591801	0099b7d0	REL32	??4CWideString@@QAEABV0@ABV0@@Z	registered native target
+08fe	00591809	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0906	00591811	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+090d	00591818	01251f28	DIR32	??_C@_0CG@DIHCOBCB@TEXT_GUI_MENUGUIDE_ITEMS_MAGICPO@	literal TEXT_GUI_MENUGUIDE_ITEMS_MAGICPOTIONS
+0915	00591820	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+091c	00591827	01252070	DIR32	??_C@_0BE@KNFHOKBM@PC_RING_PIC_POTIONS?$AA@	literal PC_RING_PIC_POTIONS
+0924	0059182f	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0940	0059184b	005907ab	REL32	?ConstructItemCategoryListPC@CTCInventory@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4_N@Z	checked caller, named native category entry
+0948	00591853	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0950	0059185b	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0957	00591862	01251f00	DIR32	??_C@_0BE@NKKLDHNM@TEXT_GUI_MENU_GIFTS?$AA@	literal TEXT_GUI_MENU_GIFTS
+095f	0059186a	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+096f	0059187a	009c95e0	REL32	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	registered native target
+0978	00591883	0099b7d0	REL32	??4CWideString@@QAEABV0@ABV0@@Z	registered native target
+0980	0059188b	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0988	00591893	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+098f	0059189a	01251ee0	DIR32	??_C@_0BP@HCGNFCPI@TEXT_GUI_MENUGUIDE_ITEMS_GIFTS?$AA@	literal TEXT_GUI_MENUGUIDE_ITEMS_GIFTS
+0997	005918a2	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+099e	005918a9	0125205c	DIR32	??_C@_0BC@NPMLNKMC@PC_RING_PIC_GIFTS?$AA@	literal PC_RING_PIC_GIFTS
+09a6	005918b1	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+09c3	005918ce	005907ab	REL32	?ConstructItemCategoryListPC@CTCInventory@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4_N@Z	checked caller, named native category entry
+09cb	005918d6	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+09d3	005918de	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+09da	005918e5	01251eb4	DIR32	??_C@_0BG@BLMBBEPO@TEXT_GUI_MENU_PRODUCE?$AA@	literal TEXT_GUI_MENU_PRODUCE
+09e2	005918ed	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+09f2	005918fd	009c95e0	REL32	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	registered native target
+09fb	00591906	0099b7d0	REL32	??4CWideString@@QAEABV0@ABV0@@Z	registered native target
+0a03	0059190e	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0a0b	00591916	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0a12	0059191d	01251e90	DIR32	??_C@_0CB@NHPBMIEJ@TEXT_GUI_MENUGUIDE_ITEMS_PRODUCE@	literal TEXT_GUI_MENUGUIDE_ITEMS_PRODUCE
+0a1a	00591925	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0a21	0059192c	01252048	DIR32	??_C@_0BE@BBDLLAIE@PC_RING_PIC_PRODUCE?$AA@	literal PC_RING_PIC_PRODUCE
+0a29	00591934	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0a45	00591950	005907ab	REL32	?ConstructItemCategoryListPC@CTCInventory@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4_N@Z	checked caller, named native category entry
+0a4d	00591958	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0a55	00591960	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0a5c	00591967	01251e68	DIR32	??_C@_0BE@EKKIGJLH@TEXT_GUI_MENU_OTHER?$AA@	literal TEXT_GUI_MENU_OTHER
+0a64	0059196f	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0a74	0059197f	009c95e0	REL32	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	registered native target
+0a7d	00591988	0099b7d0	REL32	??4CWideString@@QAEABV0@ABV0@@Z	registered native target
+0a85	00591990	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0a8d	00591998	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0a94	0059199f	01251e48	DIR32	??_C@_0CA@PIHCKCGF@TEXT_GUI_MENUGUIDE_ITEMS_OTHERS?$AA@	literal TEXT_GUI_MENUGUIDE_ITEMS_OTHERS
+0a9c	005919a7	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0aa3	005919ae	01252034	DIR32	??_C@_0BD@DONDNNFP@PC_RING_PIC_OTHERS?$AA@	literal PC_RING_PIC_OTHERS
+0aab	005919b6	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0ac7	005919d2	005907ab	REL32	?ConstructItemCategoryListPC@CTCInventory@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4_N@Z	checked caller, named native category entry
+0acf	005919da	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0ad7	005919e2	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0adf	005919ea	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+0ae7	005919f2	004291de	REL32	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registered native target
+0aef	005919fa	004291de	REL32	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registered native target
+0af7	00591a02	004291de	REL32	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registered native target
+0b04	00591a0f	00bfea14	REL32	_free	registered native target
+0b12	00591a1d	00bfea14	REL32	_free	registered native target
+0b20	00591a2b	00bfea14	REL32	_free	registered native target
+0b2e	00591a39	00bfea14	REL32	_free	registered native target
+0b3c	00591a47	00bfea14	REL32	_free	registered native target
+0b4a	00591a55	00bfea14	REL32	_free	registered native target

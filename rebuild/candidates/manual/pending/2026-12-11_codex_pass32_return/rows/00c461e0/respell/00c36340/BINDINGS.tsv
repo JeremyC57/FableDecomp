@@ -1,0 +1,7 @@
+kind	field	before_symbol	after_symbol
+self	00c36340	?OnActivate@CActivator_00c36340@@QAEXXZ	?UpdateEmitters@CAmbientZone@@QAEXXZ
+operand	00c36343	__ehhandler$?OnActivate@CActivator_00c36340@@QAEXXZ	__ehhandler$?UpdateEmitters@CAmbientZone@@QAEXXZ
+operand	00c36349	__except_list	__except_list
+operand	00c36351	__except_list	__except_list
+operand	00c36359	??_7CParam_012b50d4@@6B@	??_7CAmbientEmitterUpdateVisitor@@6B@
+operand	00c36379	__except_list	__except_list

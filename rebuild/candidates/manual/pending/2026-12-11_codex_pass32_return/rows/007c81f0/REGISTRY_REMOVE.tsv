@@ -1,0 +1,2 @@
+address	registered_guess	proven_replacement	evidence
+00789238	??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N333@Z	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	Both PDBs and all 178 retail bytes identify the class NHitLocations::CHitLocation. The isolated owner and first-party caller tests pass in both link modes.

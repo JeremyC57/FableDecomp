@@ -1,0 +1,4 @@
+address	bytes	meaning
+0070158a	c2 10 00	return and pop four arguments
+0070158d	cc cc cc	alignment
+00701590	83 ec	COpinionReactionManager::GetReactionMatchStrength begins

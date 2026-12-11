@@ -1,0 +1,16 @@
+target	old_symbol	new_symbol	witness	role
+00992220	?Reset@CCountedPointer_00991e10@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	00992220	self
+009922f0	??0CSoundBankRecord@FableHeap_00992b80@@QAE@ABU01@@Z	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	00992b80	binding
+009922f0	??0CSoundBankRecord@@QAE@ABV0@@Z	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	009930c0	binding
+009922f0	??0SRecord@@QAE@ABU0@@Z	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	009922f0	self
+00992510	??1CSoundBankRecord@FableHeap_00992b80@@QAE@XZ	??1CRegisteredBank@CASoundManager@@QAE@XZ	00992b80	binding
+00992510	??1CSoundBankRecord@N00992940@@QAE@XZ	??1CRegisteredBank@CASoundManager@@QAE@XZ	00992940	binding
+00992510	??1CSoundBankRecord@@QAE@XZ	??1CRegisteredBank@CASoundManager@@QAE@XZ	009928f0	binding
+00992510	@InnerDtor_00992510@4	??1CRegisteredBank@CASoundManager@@QAE@XZ	009926f0	binding
+00992510	??1CSoundBankRecord@@QAE@XZ	??1CRegisteredBank@CASoundManager@@QAE@XZ	00992510	self
+00993310	?_M_insert_overflow@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@IAEXPAU?$pair@JVCSoundBankRecord@@@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@ABU32@ABU__false_type@2@I_N@Z	009936e0	binding
+00993310	?_M_insert_overflow@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEXPAU?$pair@JVCSoundBankRecord@@@2@ABU32@ABV__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@ABU32@ABU__false_type@2@I_N@Z	00991c10	binding
+00993310	?_M_insert_overflow@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@IAEXPAU?$pair@JVCSoundBankRecord@@@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@ABU32@ABU__false_type@2@I_N@Z	00993310	self
+009939b0	?GuiSetBoolTarget@@YIXPAXH_N@Z	??$sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	00993a10	binding
+009939b0	??$sort@PAU?$pair@JVCSoundBankRecord@@@std@@VCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0VCSoundBankEntryLess@@@Z	??$sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	00991c10	binding
+009939b0	?Sort_SElement36_009939b0@@YIXPAUSElement36@@0USCompare@@@Z	??$sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	009939b0	self

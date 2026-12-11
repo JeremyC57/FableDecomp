@@ -1,0 +1,3 @@
+# CActiveEntityScript<CQ_TraderConflictEvilScript> deleting destructor
+
+The historical 48-byte function used a translation-unit-local scalar cleanup stand-in. ORIGINAL_VTABLE.tsv in the 00DF99F0 evidence identifies the concrete original class from all seven table members and the distinct FableWin ILT/public for slot 0. The regular VC7.1 scalar generated for the actual active-entity constructor is byte-equal and reproduces the four recorded operand identities. The factory and scalar owner objects can each supply this symbol. Both linkers exercised both choices through the original registered quest caller. Refer to 00DF99F0/PHYSICAL_LINKS.tsv for the four native runs. No T3 queue entry points directly to this address.

@@ -1,0 +1,113 @@
+offset	target	symbol	identity
+0x00f	012c32f0	??_7CIsThingAlive@NScript@@6B@	bound
+0x023	004abe90	??0CScriptThing@@QAE@ABV0@@Z	bound
+0x032	00f35b10	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	bound
+0x045	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x054	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x066	0099a2d0	??0CBaseClass@@QAE@XZ	bound
+0x071	01238c8c	??_7CScriptThing@@6B@	bound
+0x0a9	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x0cb	00704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	bound
+0x0d8	012c7c34	??_C@_08NAIFJCHH@GhostPos?$AA@	literal identical
+0x0e1	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x104	0099eae0	??1CCharString@@QAE@XZ	bound
+0x10b	012c7c28	??_C@_09MFBBAEME@SpotTaken?$AA@	literal identical
+0x114	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x12f	0099eae0	??1CCharString@@QAE@XZ	bound
+0x14a	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x151	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x162	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x170	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x1ab	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x1b3	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x1d1	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x1e0	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x1e9	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x1f0	012c7c18	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@	literal identical
+0x1f9	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x22f	01238c8c	??_7CScriptThing@@6B@	bound
+0x24b	00bfe9bc	??3@YAXPAX@Z	bound
+0x25f	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x268	0099eae0	??1CCharString@@QAE@XZ	bound
+0x271	0099eae0	??1CCharString@@QAE@XZ	bound
+0x277	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x28c	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x2ba	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	bound
+0x2d3	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x2e2	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x2eb	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x2f2	012c7c18	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@	literal identical
+0x2fb	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x331	01238c8c	??_7CScriptThing@@6B@	bound
+0x34d	00bfe9bc	??3@YAXPAX@Z	bound
+0x361	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x36a	0099eae0	??1CCharString@@QAE@XZ	bound
+0x373	0099eae0	??1CCharString@@QAE@XZ	bound
+0x3b1	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x3d7	0099f830	?GFIntToCharString@@YI?AVCCharString@@J@Z	bound
+0x3dd	012c7bf4	??_C@_0CD@FAPHFKEN@TEXT_QST_B03_GHOST_MALE_NEAR_GRA@	literal identical
+0x3e9	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x400	0099eae0	??1CCharString@@QAE@XZ	bound
+0x40e	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x434	0099f830	?GFIntToCharString@@YI?AVCCharString@@J@Z	bound
+0x43a	012c7bd4	??_C@_0BO@MAEIIMFF@TEXT_QST_B03_GHOST_NEAR_GRAVE?$AA@	literal identical
+0x446	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	bound
+0x45a	0099eae0	??1CCharString@@QAE@XZ	bound
+0x463	0099eae0	??1CCharString@@QAE@XZ	bound
+0x469	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x49d	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x4ac	0122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0x4b5	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x4bc	012c7c18	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@	literal identical
+0x4c5	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x4fc	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x505	0099eae0	??1CCharString@@QAE@XZ	bound
+0x50e	0099eae0	??1CCharString@@QAE@XZ	bound
+0x539	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x573	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x58f	00704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	bound
+0x596	012c7c34	??_C@_08NAIFJCHH@GhostPos?$AA@	literal identical
+0x59f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x5c3	012c7c28	??_C@_09MFBBAEME@SpotTaken?$AA@	literal identical
+0x5d7	0099e960	??9CCharString@@QBE_NPBD@Z	bound
+0x5e2	0099eae0	??1CCharString@@QAE@XZ	bound
+0x5ee	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x5f7	0099eae0	??1CCharString@@QAE@XZ	bound
+0x5fe	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x64f	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x65e	012c7c34	??_C@_08NAIFJCHH@GhostPos?$AA@	literal identical
+0x667	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x68a	0099eae0	??1CCharString@@QAE@XZ	bound
+0x68f	012c7c28	??_C@_09MFBBAEME@SpotTaken?$AA@	literal identical
+0x69d	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	bound
+0x6a4	0099e960	??9CCharString@@QBE_NPBD@Z	bound
+0x6af	0099eae0	??1CCharString@@QAE@XZ	bound
+0x6b6	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x6db	012c7c28	??_C@_09MFBBAEME@SpotTaken?$AA@	literal identical
+0x6e4	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x6ff	0099eae0	??1CCharString@@QAE@XZ	bound
+0x729	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x74b	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x752	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x76f	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x782	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x79e	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+0x7b4	01238c8c	??_7CScriptThing@@6B@	bound
+0x7d0	00bfe9bc	??3@YAXPAX@Z	bound
+0x7e4	0099a2e0	??1CBaseClass@@UAE@XZ	bound
+0x802	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x814	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x825	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x836	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x849	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x85f	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x870	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x883	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x895	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x8a6	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x8b9	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	bound
+0x8cf	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x8e3	004aa840	??1CScriptThing@@UAE@XZ	bound
+0x8ec	00cd4470	??1CTimer@@QAE@XZ	bound
+0x8f5	00cd4470	??1CTimer@@QAE@XZ	bound
+0x8fe	004aa840	??1CScriptThing@@UAE@XZ	bound

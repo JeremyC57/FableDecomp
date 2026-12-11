@@ -1,0 +1,27 @@
+offset	target	symbol	identity
+0x014	00bfea0e	_malloc	bound
+0x043	00bfea0e	_malloc	bound
+0x059	00a83110	??0CNavRegion@@QAE@ABV0@@Z	bound
+0x073	00a80a20	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ	bound
+0x07d	00bfea14	_free	bound
+0x09e	00a770b0	?GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z	bound
+0x0b7	00bfea0e	_malloc	bound
+0x11b	00bfea0e	_malloc	bound
+0x14b	00bfea0e	_malloc	bound
+0x161	00a83110	??0CNavRegion@@QAE@ABV0@@Z	bound
+0x17b	00a80a20	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ	bound
+0x185	00bfea14	_free	bound
+0x1a6	00bfea14	_free	bound
+0x1c4	00bfea14	_free	bound
+0x236	00bfea0e	_malloc	bound
+0x2ab	00bfea0e	_malloc	bound
+0x2d4	00bfea0e	_malloc	bound
+0x2f4	00bfea0e	_malloc	bound
+0x315	00a80e90	??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z	bound
+0x33a	00a80a20	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ	bound
+0x340	00bfea14	_free	bound
+0x357	00bfea14	_free	bound
+0x3a7	00bfea14	_free	bound
+0x3c5	00bfea14	_free	bound
+0x466	013d2d2c	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	Ego_r 0003:1277932 and FableWin 0004:1571468 private static PUB32
+0x47d	013d2d2c	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	Ego_r 0003:1277932 and FableWin 0004:1571468 private static PUB32

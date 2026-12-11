@@ -1,0 +1,3 @@
+# Attack-target ranking
+
+FableWin tc_targeting_ai.obj identifies the AI comparator and its T& score calls. The 007F7040 AI search calls its comparator at 007F6FD0. Both score calls in that body resolve to 007F6CB0. The original spelling uses the source-table locals, including seperation in the score. The bool virtual is IsPlayerCharacter in the shared CThingCreatureBase table at retail slot 77, confirmed by the FableWin virtual call and order. Each fixture uses both reference instantiations and both comparators in 2,048 configurations, exercising null, dead, equal scores, weights, virtual dispatch and last-attacker ownership.

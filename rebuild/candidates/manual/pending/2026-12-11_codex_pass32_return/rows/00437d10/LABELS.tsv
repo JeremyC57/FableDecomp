@@ -1,0 +1,5 @@
+address	leaf	catalog_name
+00437d10	?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	CPlayerGui::FormatStringForArea
+0043c3f0	??0CWParsedItem@@QAE@XZ	CWParsedItem::CWParsedItem
+0043c400	??1CWParsedItem@@QAE@XZ	CWParsedItem::~CWParsedItem
+004371d0	?GetWidth@C2DBoxF@@QBEMXZ	C2DBoxF::GetWidth

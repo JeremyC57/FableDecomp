@@ -1,0 +1,15 @@
+retail	symbol	size	operand_count	mismatches	equal
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	42	2	0	True
+0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	35	4	0	True
+0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	40	0	0	True
+0x6e7b40	??0CScriptThing@@QAE@XZ	26	2	0	True
+0x4aa840	??1CScriptThing@@UAE@XZ	66	3	0	True
+0x4115a0	??8?$CBasicString@D@@QBE_NPBD@Z	88	0	0	True
+0xe2bab0	?GetEntityScriptName@?$CEntityScriptBinding@VCV_AmbushScamScript@NScript@@@@UBEABVCCharString@@XZ	4	0	0	True
+0xe2ad20	?SuspendableProcess@?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@UAEXXZ	15	0	0	True
+0xe2ad30	??_G?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@UAEPAXI@Z	30	2	0	True
+0x7044d0	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z	67	1	0	True
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	87	4	0	True
+0x704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	72	1	0	True
+0x8ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	74	1	0	True
+0xe2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	2357	131	0	True

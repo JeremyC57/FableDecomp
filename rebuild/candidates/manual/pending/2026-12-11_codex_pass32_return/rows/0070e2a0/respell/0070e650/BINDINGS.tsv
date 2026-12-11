@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+0070e650	?GetInterpolatedMeshAnim@CAnimateThing@@QAEXPAVC3DAnimationBlendState@@M@Z	?GetInterpolatedMeshAnim@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@M@Z	self
+0070e520	?UpdateCachedAnims@CAnimateThing@@QAEXXZ	?UpdateCachedAnims@CAnimateThing@@ABEXXZ	operand

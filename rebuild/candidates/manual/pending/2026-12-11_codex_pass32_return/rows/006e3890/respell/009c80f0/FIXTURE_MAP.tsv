@@ -1,0 +1,3 @@
+mode	symbol	object
+source	?BeginLoading@CDataBankGroupEntry@NGameText@@ABEXKAAVCDataBank@2@@Z	009c80f0_test.obj
+linked	?BeginLoading@CDataBankGroupEntry@NGameText@@ABEXKAAVCDataBank@2@@Z	009c80f0.obj

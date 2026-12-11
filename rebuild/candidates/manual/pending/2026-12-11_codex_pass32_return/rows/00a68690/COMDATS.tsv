@@ -1,0 +1,25 @@
+symbol	size	retail_owner	verification
+??0C2DExtentsI@@QAE@JJ@Z	18		no address in the supplied binding, self or spelling tables
+??0C2DExtentsI@@QAE@ABV0@@Z	19		no address in the supplied binding, self or spelling tables
+??0C3DExtentsI@@QAE@JJJ@Z	25		no address in the supplied binding, self or spelling tables
+??0C3DExtentsI@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ	13		no address in the supplied binding, self or spelling tables
+??0CTexture@@QAE@ABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@@Z	63		no address in the supplied binding, self or spelling tables
+??1CTexture@@QAE@XZ	5		no address in the supplied binding, self or spelling tables
+?GetWidth@CTexture@@QBEKK@Z	26	004372a0	exact after full relocation
+?GetHeight@CTexture@@QBEKK@Z	27	004372c0	exact after full relocation
+??1CVolume@@UAE@XZ	24	009fccf0	exact after full relocation
+??_GCVolume@@UAEPAXI@Z	45	009fcd10	exact after full relocation
+?Unlock@CVolumeTexture@@QAEXK@Z	17		no address in the supplied binding, self or spelling tables
+?GetD3DDevice@CDisplayManager@@QAEPAUIDirect3DDevice9@@XZ	4		no address in the supplied binding, self or spelling tables
+?Get@CMemoryAllocator@@SIPAV1@XZ	6		no address in the supplied binding, self or spelling tables
+?GFGetTopBit@@YIKK@Z	123	0099fdb0	exact after full relocation
+?GFGetNextPowerOfTwo@@YIKK@Z	159		no address in the supplied binding, self or spelling tables
+?Sizeof@CVolumeTexture@@QBEKXZ	39		no address in the supplied binding, self or spelling tables
+?Swizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z	63	009fcd40	exact after full relocation
+?Unswizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z	63	00a69550	exact after full relocation
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ	3		no address in the supplied binding, self or spelling tables
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ	4		no address in the supplied binding, self or spelling tables
+?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z	80	00a68250	exact after full relocation
+?Initialise@CVolumeTexture@@QAE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@Z	613	00a68370	exact after full relocation
+?InitialiseSlicesFromTextureList@CVolumeTexture@@QAE_NPAVCTexture@@J@Z	626	00a68690	exact after full relocation

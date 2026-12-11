@@ -1,0 +1,5 @@
+target	site	owner	disposition
+00752b00	00753157	007530d0	The existing FrameUpdateHeadLookAtPos source already calls the private SetHeadLooking with the original signature.
+00751fc0	00752bdf	00752b00	Private bool range method, also present as a standalone owner port.
+0126663c	00752c9b	00752b00	The original 0.5f and 1.1f multiply into 0.55f.
+0126663c	0079939d	00799350	The shop threshold is the PDB local NEUTRAL_ZONE. Canonical literal and caller source are in respell.

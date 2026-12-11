@@ -1,0 +1,9 @@
+# CFanMarker::Main at 00CF4EC0
+
+The ordinary VC7.1 /O2 /Oy object reproduces all 6,164 bytes, 255 relocation fields and 79 distinct targets. The last return is at 00CF667C. Two tables contain all 14 early and seven late chat cases. PRIMARY_OPERANDS.tsv verifies both table-base fields and all 21 entries by COFF symbol offsets in Main.
+
+The FableWin register_scripts.obj record marks Main inline, and the real factory at 00CF4DF0 installs the class vtable. This source groups the factory, the inline script and the real 20-byte CTimer destructor. The timer and the factory also match their retail bodies. Both script scopes build their original movie and pause locals. Their four optimized movie cleanup paths call the counted release at 006E7AB0. The common timer cleanup at 00CF6633 calls 00CD4470. The earlier loop-2 OakVale exit still expands the timer cleanup, as it does at retail. The candidate uses ordinary inline declarations without depth directives or inline thresholds.
+
+The constructor declaration is the only shared header addition. The row uses the existing original reference layout of both script bases and the declared scripted-thing destructor. Ego_d records ChatLevel, the three differently capitalized fan names and handles, TRetVoid _Fail_Val, and one Conversation local in each switch. FableWin 0361D815 checks termination before the perpetual frame loop and 0361D8B3 checks again after each frame. The wait macro negates IsPerformingScriptTask twice in the debug binary. The final test after the perpetual loop remains in the debug source shape.
+
+An ordinary catalog integration must account for the existing strong CTimer destructor and CFanMarker factory in the shared pool. The three grouped bodies match physically. Selectable helpers, caller coverage and linked owner selection remain open in the primary-first pass.

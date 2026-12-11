@@ -1,0 +1,1 @@
+The stock and ported leaf each match all 78 retail bytes. The shared range dispatch now uses the public member template with the vendor struct __false_type. The original fixture passes, and both production-link orders are recorded by 00a7a0a0/FINAL_LINK_ORDERS.tsv.

@@ -1,0 +1,8 @@
+source	decoration	native_or_donor_address	evidence
+FableWin.pdb	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z	0364ee40	register_scripts.obj index 463, original 468-byte procedure
+Ego_r.pdb	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z	00ce5f30	register_scripts.obj index 364, original 136-byte procedure
+reloc_bindings.tsv	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z	00f14270	00F0FB70
+self_symbols.tsv	?GetFanfareMusic@CQ_ArenaScript@@QAEJJ@Z	00f14270	old sole self
+00f1eed0/NAMES_TO_USE.tsv	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z	00f14270	PROVEN_LANDED_WRONG
+OPEN.tsv	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z	00f14270	split_fixable / T3, original mismatched self
+T3_PORT_QUEUE.tsv / LOCKS.tsv	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z	00f14270	no address or name entry

@@ -1,0 +1,7 @@
+symbol
+??0C3DVector@@QAE@MMM@Z
+??0C3DBoundingSphere@@QAE@XZ
+?Set@C3DBoundingSphere@@QAEXABVC3DVector@@M@Z
+?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?UpdateSystemsVisibility@CParticleEmitter@NParticleEngine@@QAEXM@Z
+?BuildBoundingSphere@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@M@Z

@@ -1,0 +1,15 @@
+symbol	retail	extent	operand	target	operand_symbol	identity	bytes_after_end
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	0x6e7b80	66	0x1f	0xbfe9bc	??3@YAXPAX@Z	bound	cc cc cc cc cc cc
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	0x6e7b80	66	0x36	0x126008c	??_7CScriptGameResourceObjectBase@@6B@	bound	cc cc cc cc cc cc
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	0x6e7b80	66	0x3e	0x99a430	??1CBaseObject@@MAE@XZ	bound	cc cc cc cc cc cc
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	0x6e7bd0	87	0x1f	0xbfe9bc	??3@YAXPAX@Z	bound	cc cc cc cc cc cc
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	0x6e7bd0	87	0x38	0x126008c	??_7CScriptGameResourceObjectBase@@6B@	bound	cc cc cc cc cc cc
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	0x6e7bd0	87	0x3d	0x99a430	??1CBaseObject@@MAE@XZ	bound	cc cc cc cc cc cc
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	0x6e7bd0	87	0x4a	0xbfe9bc	??3@YAXPAX@Z	bound	cc cc cc cc cc cc
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	0x7e7520	87	0x1f	0xbfe9bc	??3@YAXPAX@Z	bound	cc cc cc cc cc cc
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	0x7e7520	87	0x38	0x126008c	??_7CScriptGameResourceObjectBase@@6B@	bound	cc cc cc cc cc cc
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	0x7e7520	87	0x3d	0x99a430	??1CBaseObject@@MAE@XZ	bound	cc cc cc cc cc cc
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	0x7e7520	87	0x4a	0xbfe9bc	??3@YAXPAX@Z	bound	cc cc cc cc cc cc
+??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0x7e74d0	66	0x1f	0xbfe9bc	??3@YAXPAX@Z	bound	cc cc cc cc cc cc
+??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0x7e74d0	66	0x36	0x126008c	??_7CScriptGameResourceObjectBase@@6B@	bound	cc cc cc cc cc cc
+??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0x7e74d0	66	0x3e	0x99a430	??1CBaseObject@@MAE@XZ	bound	cc cc cc cc cc cc

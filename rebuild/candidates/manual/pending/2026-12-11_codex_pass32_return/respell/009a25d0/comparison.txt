@@ -1,0 +1,1 @@
+3722 exact leaf bytes and 73 relocation records compared to stock, including addends. Each changed operand is checked against its retail target. All 25 code symbols retain identical raw bytes and fixups after name normalization.

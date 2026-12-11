@@ -1,0 +1,664 @@
+field_va	offset	kind	target	addend	symbol	evidence
+00e20618	+0018	DIR32	012c32f0	0	??_7CIsThingAlive@NScript@@6B@	registered symbol
+00e2062c	+002c	REL32	004abe90	0	??0CScriptThing@@QAE@ABV0@@Z	registered symbol
+00e20643	+0043	REL32	004abe90	0	??0CScriptThing@@QAE@ABV0@@Z	registered symbol
+00e2065f	+005f	REL32	00e24760	0	??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABVCIsThingAlive@1@0@Z	registered symbol
+00e2066e	+006e	REL32	00f35b10	0	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	registered symbol
+00e20680	+0080	DIR32	012e1b70	0	??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@	registered symbol
+00e20685	+0085	REL32	00e241b0	0	??1CIsThingAlive@NScript@@UAE@XZ	registered symbol
+00e20691	+0091	REL32	00e241b0	0	??1CIsThingAlive@NScript@@UAE@XZ	registered symbol
+00e20696	+0096	DIR32	012c2ff4	0	??_7CPredicateBase@NScript@@6B@	registered symbol
+00e206b0	+00b0	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e206ca	+00ca	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e206d9	+00d9	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e206ea	+00ea	REL32	0099a380	0	??0CBaseObject@@IAE@XZ	registered symbol
+00e206f0	+00f0	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e206fa	+00fa	DIR32	0127094c	0	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	registered symbol
+00e20719	+0119	REL32	0099a2d0	0	??0CBaseClass@@QAE@XZ	registered symbol
+00e2071f	+011f	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e20728	+0128	DIR32	01238c8c	0	??_7CScriptThing@@6B@	registered symbol
+00e2074e	+014e	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20762	+0162	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e20784	+0184	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20791	+0191	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e207a5	+01a5	REL32	00bfeb16	0	_rand	registered symbol
+00e207af	+01af	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e207c5	+01c5	REL32	00415d70	0	?GetString@CDefString@@QBE?AVCCharString@@XZ	registered symbol
+00e207d4	+01d4	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e207f0	+01f0	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e207fe	+01fe	REL32	00415d70	0	?GetString@CDefString@@QBE?AVCCharString@@XZ	registered symbol
+00e20811	+0211	REL32	0099efb0	0	??4CCharString@@QAEABV0@ABV0@@Z	registered symbol
+00e2081d	+021d	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e20835	+0235	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e2085c	+025c	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20866	+0266	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e2089c	+029c	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e208a9	+02a9	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e208af	+02af	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e208c1	+02c1	REL32	007e74d0	0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	registered symbol
+00e208da	+02da	REL32	00e242d0	0	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e208e1	+02e1	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20901	+0301	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20912	+0312	REL32	00e24090	0	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e2091e	+031e	REL32	0099a380	0	??0CBaseObject@@IAE@XZ	registered symbol
+00e20927	+0327	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e20939	+0339	DIR32	01260ef4	0	??_7CScriptGameResourceObjectMovieBase@@6B@	registered symbol
+00e2094c	+034c	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e20973	+0373	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e209bb	+03bb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e209d2	+03d2	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20a04	+0404	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20a1b	+041b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20a2c	+042c	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e20a39	+0439	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e20a5c	+045c	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20a7f	+047f	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20a9d	+049d	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e20aad	+04ad	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e20ac6	+04c6	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e20adc	+04dc	DIR32	012e1b54	0	??_C@_0BK@IBCHGAHD@TEXT_QST_053_TOTALLY_LOST?$AA@	COFF literal bytes
+00e20aec	+04ec	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e20af5	+04f5	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e20b0b	+050b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20b1c	+051c	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e20b27	+0527	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20b35	+0535	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e20b4e	+054e	DIR32	012ca510	0	??_C@_0BC@DOKPMNKA@REGION_EXIT_POINT?$AA@	COFF literal bytes
+00e20b5a	+055a	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e20b7f	+057f	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e20b88	+0588	REL32	004ab130	0	?IsAlive@CScriptThing@@UBE_NXZ	registered symbol
+00e20b97	+0597	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20ba8	+05a8	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e20bb3	+05b3	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20bc8	+05c8	DIR32	0143e8e0	0	?NullCoord@CScriptThing@@1VC3DVector@@A	registered symbol
+00e20be4	+05e4	REL32	007e72f0	0	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z	registered symbol
+00e20bf4	+05f4	REL32	00cbe2ff	0	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered symbol
+00e20c0b	+060b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20c23	+0623	REL32	00cbe2ff	0	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered symbol
+00e20c2e	+062e	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20c46	+0646	REL32	00cbe716	0	?FadeOutAndKillEntity@@YIXABVCScriptThing@@M_N1@Z	registered symbol
+00e20c56	+0656	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e20c6f	+066f	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e20c78	+0678	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e20c98	+0698	REL32	00e24260	0	?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@NScript@@QAE_NXZ	same direct calls in checked and retail Main, matching name in both PDBs
+00e20ca7	+06a7	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20cbe	+06be	REL32	00e23f30	0	?GetRandomSpeech@CTraderToEscort@CQR_EscortTraderScript@NScript@@AAE?AVCCharString@@XZ	same direct calls in checked and retail Main, matching name in both PDBs
+00e20d17	+0717	REL32	00e1feb0	0	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ	registered symbol
+00e20d23	+0723	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e20d45	+0745	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e20d63	+0763	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20d9e	+079e	DIR32	012e1b40	0	??_C@_0BB@OJPENPBA@TEXT_QST_053_HIT?$AA@	COFF literal bytes
+00e20daa	+07aa	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e20ddb	+07db	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e20de7	+07e7	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e20df3	+07f3	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e20e0e	+080e	REL32	00e1feb0	0	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ	registered symbol
+00e20e26	+0826	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20e41	+0841	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20e62	+0862	REL32	00cbe2ff	0	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered symbol
+00e20e71	+0871	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20eb6	+08b6	DIR32	012e1b28	0	??_C@_0BG@KNEBEEFJ@TEXT_QST_053_GREETING?$AA@	COFF literal bytes
+00e20ec2	+08c2	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e20ef3	+08f3	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e20f2f	+092f	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20f4c	+094c	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20f5d	+095d	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e20f76	+0976	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e20fb1	+09b1	DIR32	012e1b14	0	??_C@_0BE@BPHKJIEJ@TEXT_QST_053_HASTY1?$AA@	COFF literal bytes
+00e20fbd	+09bd	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e20fee	+09ee	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e20ff7	+09f7	REL32	00e24090	0	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e20ffe	+09fe	DIR32	0125d1c8	0	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	COFF literal bytes
+00e2100a	+0a0a	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21027	+0a27	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21048	+0a48	REL32	00cbe3ea	0	?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z	registered symbol
+00e21057	+0a57	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21068	+0a68	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e21075	+0a75	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e2107c	+0a7c	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e210a3	+0aa3	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e210c4	+0ac4	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e210e3	+0ae3	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21100	+0b00	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21111	+0b11	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e2111e	+0b1e	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e21141	+0b41	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21164	+0b64	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21178	+0b78	REL32	006e7b60	0	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	registered symbol
+00e2117f	+0b7f	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e2118b	+0b8b	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e211b2	+0bb2	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e211f4	+0bf4	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e21204	+0c04	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e2121d	+0c1d	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e21233	+0c33	DIR32	012e1afc	0	??_C@_0BG@NEKFCLAM@TEXT_QST_053_INTRO_01?$AA@	COFF literal bytes
+00e21243	+0c43	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e2124c	+0c4c	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e2125f	+0c5f	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21270	+0c70	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e2127b	+0c7b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21299	+0c99	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e212a9	+0ca9	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e212c2	+0cc2	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e212d8	+0cd8	DIR32	012e1ae4	0	??_C@_0BG@PPIIHIMP@TEXT_QST_053_INTRO_02?$AA@	COFF literal bytes
+00e212e8	+0ce8	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e212f1	+0cf1	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e2130b	+0d0b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2131c	+0d1c	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21327	+0d27	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21345	+0d45	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e21355	+0d55	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e2136e	+0d6e	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e21384	+0d84	DIR32	012e1acc	0	??_C@_0BG@OGJDEJIO@TEXT_QST_053_INTRO_03?$AA@	COFF literal bytes
+00e21394	+0d94	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e2139d	+0d9d	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e213b0	+0db0	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e213c1	+0dc1	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e213cc	+0dcc	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e213ea	+0dea	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e213fa	+0dfa	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e21413	+0e13	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e21429	+0e29	DIR32	012e1ab4	0	??_C@_0BG@KJNCNPEJ@TEXT_QST_053_INTRO_04?$AA@	COFF literal bytes
+00e21439	+0e39	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e21442	+0e42	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e2145b	+0e5b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2146c	+0e6c	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21477	+0e77	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21488	+0e88	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e21495	+0e95	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e214bb	+0ebb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e214de	+0ede	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21506	+0f06	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e2150f	+0f0f	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e2151c	+0f1c	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e2153f	+0f3f	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21562	+0f62	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21576	+0f76	REL32	00cd4450	0	??0CTimer@@QAE@XZ	registered symbol
+00e2157c	+0f7c	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e2159d	+0f9d	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e215ba	+0fba	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e215cb	+0fcb	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e215e8	+0fe8	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21623	+1023	DIR32	012e1aa0	0	??_C@_0BE@DEFHMLIK@TEXT_QST_053_HASTY2?$AA@	COFF literal bytes
+00e2162f	+102f	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21660	+1060	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21669	+1069	REL32	00e24090	0	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e21670	+1070	DIR32	0125d1c8	0	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	COFF literal bytes
+00e2167c	+107c	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21699	+1099	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e216a8	+10a8	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e216b7	+10b7	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e216c3	+10c3	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e216ca	+10ca	DIR32	012c216c	0	??_C@_0BL@BNHAPPCD@TEXT_OBJECT_HERO_ANSWER_NO?$AA@	COFF literal bytes
+00e216d6	+10d6	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e216dd	+10dd	DIR32	012c2188	0	??_C@_0BM@PDLFOFOK@TEXT_OBJECT_HERO_ANSWER_YES?$AA@	COFF literal bytes
+00e216e9	+10e9	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e216f0	+10f0	DIR32	012e1a80	0	??_C@_0BP@DEGNBIFO@TEXT_QST_053_QUEST_ON_QUESTION?$AA@	COFF literal bytes
+00e216fc	+10fc	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21735	+1135	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21741	+1141	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e2174d	+114d	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21759	+1159	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e2177b	+117b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2179b	+119b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e217ae	+11ae	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e217cd	+11cd	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e217de	+11de	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e217ef	+11ef	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e217fb	+11fb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2180a	+120a	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2181e	+121e	REL32	00cd4470	0	??1CTimer@@QAE@XZ	registered symbol
+00e21833	+1233	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21844	+1244	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e21851	+1251	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e2187b	+127b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2189e	+129e	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e218b2	+12b2	REL32	006e7b60	0	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	registered symbol
+00e218b9	+12b9	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e218c5	+12c5	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e218ec	+12ec	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21912	+1312	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e21922	+1322	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e2193b	+133b	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e21951	+1351	DIR32	012e1a68	0	??_C@_0BG@LAMJOOAI@TEXT_QST_053_INTRO_05?$AA@	COFF literal bytes
+00e21961	+1361	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e2196a	+136a	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e2197d	+137d	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2198e	+138e	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21999	+1399	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e219b7	+13b7	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e219c7	+13c7	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e219e0	+13e0	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e219f6	+13f6	DIR32	012e1a50	0	??_C@_0BF@EHCMNGBI@TEXT_QST_053_PLAN_01?$AA@	COFF literal bytes
+00e21a06	+1406	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e21a0f	+140f	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21a22	+1422	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21a33	+1433	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21a3e	+143e	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21a5c	+145c	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e21a6c	+146c	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e21a85	+1485	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e21a9b	+149b	DIR32	012e1a38	0	??_C@_0BF@GMABIFNL@TEXT_QST_053_PLAN_02?$AA@	COFF literal bytes
+00e21aab	+14ab	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e21ab4	+14b4	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21acb	+14cb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21adc	+14dc	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21ae7	+14e7	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21b05	+1505	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e21b15	+1515	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e21b2e	+152e	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e21b44	+1544	DIR32	012e1a20	0	??_C@_0BF@HFBKLEJK@TEXT_QST_053_PLAN_03?$AA@	COFF literal bytes
+00e21b54	+1554	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e21b5d	+155d	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21b70	+1570	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21b81	+1581	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21b8c	+158c	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21baa	+15aa	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e21bba	+15ba	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e21bd3	+15d3	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e21be9	+15e9	DIR32	012e1a08	0	??_C@_0BF@DKFLCCFN@TEXT_QST_053_PLAN_04?$AA@	COFF literal bytes
+00e21bf9	+15f9	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e21c02	+1602	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21c1b	+161b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21c2c	+162c	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21c37	+1637	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21c55	+1655	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e21c65	+1665	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e21c7e	+167e	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e21c94	+1694	DIR32	012e19f0	0	??_C@_0BF@CDEABDBM@TEXT_QST_053_PLAN_05?$AA@	COFF literal bytes
+00e21ca4	+16a4	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e21cad	+16ad	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21cc0	+16c0	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21cd1	+16d1	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e21cdc	+16dc	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21cec	+16ec	REL32	00e1feb0	0	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ	registered symbol
+00e21cf1	+16f1	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e21d08	+1708	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e21d24	+1724	DIR32	012e19cc	0	??_C@_0CB@DBIAGDOF@OBJECT_QUEST_ORCHARD_FARM_ESCORT@	COFF literal bytes
+00e21d30	+1730	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21d67	+1767	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21d73	+1773	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21d7a	+177a	DIR32	012ca87c	0	??_C@_09PBJCDPGO@Greatwood?$AA@	COFF literal bytes
+00e21d86	+1786	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21d8d	+178d	DIR32	012c5664	0	??_C@_0M@JKCENONM@OrchardFarm?$AA@	COFF literal bytes
+00e21d99	+1799	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21da0	+17a0	DIR32	012e19a0	0	??_C@_0CM@DEIBPEEP@TEXT_QUEST_ORCHARD_FARM_ESCORT_O@	COFF literal bytes
+00e21dac	+17ac	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21df1	+17f1	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21dfd	+17fd	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21e09	+1809	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21e15	+1815	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21e50	+1850	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e21e5d	+185d	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e21e76	+1876	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e21e93	+1893	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21ea2	+18a2	DIR32	0125d1c8	0	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	COFF literal bytes
+00e21eae	+18ae	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21ecb	+18cb	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21eda	+18da	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21eeb	+18eb	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e21ef8	+18f8	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e21f1b	+191b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21f3e	+193e	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e21f52	+1952	REL32	006e7b60	0	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	registered symbol
+00e21f59	+1959	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e21f65	+1965	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e21f8c	+198c	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e21fb2	+19b2	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e21fc2	+19c2	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e21fdb	+19db	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e21ff1	+19f1	DIR32	012e1988	0	??_C@_0BI@EPAFMAMB@TEXT_QST_053_WAITING_01?$AA@	COFF literal bytes
+00e22001	+1a01	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e2200a	+1a0a	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e2201d	+1a1d	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2202e	+1a2e	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e22039	+1a39	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2204a	+1a4a	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e22057	+1a57	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e2205f	+1a5f	REL32	00e1feb0	0	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ	registered symbol
+00e22078	+1a78	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e2208d	+1a8d	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e220c8	+1ac8	DIR32	012e1974	0	??_C@_0BE@CJFOOOKE@TEXT_QST_053_FOLLOW?$AA@	COFF literal bytes
+00e220d4	+1ad4	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22105	+1b05	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e2211a	+1b1a	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22129	+1b29	DIR32	012df0dc	0	??_C@_0BG@GAAECNNB@HUD_QUEST_ICON_TRADER?$AA@	COFF literal bytes
+00e22135	+1b35	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22188	+1b88	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e221bc	+1bbc	REL32	00e242d0	0	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e221c4	+1bc4	REL32	00e1feb0	0	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ	registered symbol
+00e221d9	+1bd9	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e221f6	+1bf6	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22213	+1c13	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22222	+1c22	DIR32	012ca510	0	??_C@_0BC@DOKPMNKA@REGION_EXIT_POINT?$AA@	COFF literal bytes
+00e2222e	+1c2e	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22261	+1c61	REL32	008ab980	0	??4CScriptThing@@QAEAAV0@ABV0@@Z	registered symbol
+00e2226d	+1c6d	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e22279	+1c79	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e2228d	+1c8d	REL32	00cbe512	0	?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z	registered symbol
+00e222aa	+1caa	REL32	00cbe512	0	?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z	registered symbol
+00e222ea	+1cea	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e22319	+1d19	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e22331	+1d31	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22340	+1d40	DIR32	012e1950	0	??_C@_0CE@MBEHKHAH@TEXT_QST_053_EXIT_PROXIMITY_WARN@	COFF literal bytes
+00e2234c	+1d4c	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22383	+1d83	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e223b6	+1db6	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e223c5	+1dc5	DIR32	012e192c	0	??_C@_0CD@IPELHLOO@TEXT_QST_053_EXIT_PROXIMITY_DETA@	COFF literal bytes
+00e223d1	+1dd1	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22402	+1e02	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e2240b	+1e0b	REL32	00e23eb0	0	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e2242e	+1e2e	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e2244a	+1e4a	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22459	+1e59	DIR32	012e190c	0	??_C@_0BP@DFCHKNGM@TEXT_QST_053_PROXIMITY_WARNING?$AA@	COFF literal bytes
+00e22465	+1e65	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22496	+1e96	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e2249b	+1e9b	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e224a7	+1ea7	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e224c0	+1ec0	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e224db	+1edb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e224ea	+1eea	DIR32	012e18ec	0	??_C@_0BO@DLPEEBPI@TEXT_QST_053_PROXIMITY_DETACH?$AA@	COFF literal bytes
+00e224f6	+1ef6	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22527	+1f27	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22530	+1f30	REL32	00e23eb0	0	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e2253a	+1f3a	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22553	+1f53	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22562	+1f62	DIR32	012e18d4	0	??_C@_0BF@OKDNLDIP@TEXT_QST_053_WAIT_01?$AA@	COFF literal bytes
+00e2256e	+1f6e	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e2259f	+1f9f	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e225ad	+1fad	REL32	00e24450	0	?ExpressionEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e225b5	+1fb5	REL32	00e1feb0	0	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ	registered symbol
+00e225cd	+1fcd	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22616	+2016	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2262f	+202f	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2263e	+203e	DIR32	012e18c0	0	??_C@_0BD@LPEJONJO@TEXT_QST_053_FOUND?$AA@	COFF literal bytes
+00e2264a	+204a	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e2267b	+207b	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22693	+2093	REL32	00e245e0	0	?TravellingWrongPath@CQR_EscortTraderScript@NScript@@QAE_NXZ	registered symbol
+00e226a2	+20a2	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e226bb	+20bb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e226d4	+20d4	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e226e3	+20e3	DIR32	012e18ac	0	??_C@_0BC@BGCNJDHC@TEXT_QST_053_LOST?$AA@	COFF literal bytes
+00e226ef	+20ef	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22720	+2120	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22727	+2127	DIR32	012e1890	0	??_C@_0BJ@GLLGMNAB@TEXT_QST_053_LOST_DETACH?$AA@	COFF literal bytes
+00e22733	+2133	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22764	+2164	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e2276d	+216d	REL32	00e23eb0	0	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e22781	+2181	REL32	00e24210	0	?InFinalRegion@CQR_EscortTraderScript@NScript@@QAE_NXZ	same direct calls in checked and retail Main, matching name in both PDBs
+00e22790	+2190	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e227a7	+21a7	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e227bc	+21bc	DIR32	012db254	0	??_C@_0BB@FGGOEJPN@FarmRearEntrance?$AA@	COFF literal bytes
+00e227c8	+21c8	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e227ec	+21ec	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e227f3	+21f3	DIR32	012e187c	0	??_C@_0BD@ODLMLKPP@OrchardFarmGoodHSP?$AA@	COFF literal bytes
+00e227ff	+21ff	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22823	+2223	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e2282a	+222a	DIR32	012e1868	0	??_C@_0BD@LFPGMMED@OrchardFarmEvilHSP?$AA@	COFF literal bytes
+00e22836	+2236	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e2285a	+225a	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22872	+2272	REL32	00cbe512	0	?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z	registered symbol
+00e2288e	+228e	REL32	00cbe512	0	?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z	registered symbol
+00e228ab	+22ab	REL32	006e7b40	0	??0CScriptThing@@QAE@XZ	registered symbol
+00e228b4	+22b4	REL32	006e7b40	0	??0CScriptThing@@QAE@XZ	registered symbol
+00e228bb	+22bb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e228d2	+22d2	DIR32	012e1854	0	??_C@_0BD@CILOMFG@M_ET_BlackGateHero?$AA@	COFF literal bytes
+00e228de	+22de	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22903	+2303	REL32	008ab980	0	??4CScriptThing@@QAEAAV0@ABV0@@Z	registered symbol
+00e2290f	+230f	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e2291b	+231b	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22922	+2322	DIR32	012e183c	0	??_C@_0BF@FIKEOKHP@M_ET_BlackGateTrader?$AA@	COFF literal bytes
+00e2292e	+232e	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22953	+2353	REL32	008ab980	0	??4CScriptThing@@QAEAAV0@ABV0@@Z	registered symbol
+00e2295f	+235f	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e2297a	+237a	DIR32	012e1828	0	??_C@_0BD@PGMLFJLL@M_ET_FrontDoorHero?$AA@	COFF literal bytes
+00e22986	+2386	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e229ab	+23ab	REL32	008ab980	0	??4CScriptThing@@QAEAAV0@ABV0@@Z	registered symbol
+00e229b7	+23b7	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e229c3	+23c3	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e229ca	+23ca	DIR32	012e1810	0	??_C@_0BF@IHPNEJN@M_ET_FrontDoorTrader?$AA@	COFF literal bytes
+00e229d6	+23d6	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e229fb	+23fb	REL32	008ab980	0	??4CScriptThing@@QAEAAV0@ABV0@@Z	registered symbol
+00e22a07	+2407	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e22a13	+2413	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22a55	+2455	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22a6c	+246c	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22a9f	+249f	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22ab6	+24b6	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22ae9	+24e9	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22b00	+2500	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22b19	+2519	REL32	004ab130	0	?IsAlive@CScriptThing@@UBE_NXZ	registered symbol
+00e22b28	+2528	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22b39	+2539	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e22b46	+2546	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e22b6b	+256b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22b8e	+258e	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22ba2	+25a2	REL32	006e7b60	0	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	registered symbol
+00e22ba9	+25a9	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e22bb5	+25b5	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22bdc	+25dc	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22c02	+2602	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e22c12	+2612	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e22c2b	+262b	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e22c41	+2641	DIR32	012e17e8	0	??_C@_0CG@MENKEKDJ@TEXT_QST_053_THE_BLACK_GATE_IS_C@	COFF literal bytes
+00e22c51	+2651	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e22c5a	+265a	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e22c6d	+266d	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22c7e	+267e	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e22c89	+2689	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22c9a	+269a	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e22ca7	+26a7	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e22cb5	+26b5	DIR32	012c5664	0	??_C@_0M@JKCENONM@OrchardFarm?$AA@	COFF literal bytes
+00e22cc1	+26c1	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22cc8	+26c8	DIR32	012c5650	0	??_C@_0BC@JMKJDBPC@GreatwoodEntrance?$AA@	COFF literal bytes
+00e22cd4	+26d4	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22cfd	+26fd	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22d09	+2709	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22d22	+2722	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e22d2b	+272b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22d4a	+274a	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e22d53	+2753	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e22d5c	+275c	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e22d65	+2765	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e22d6e	+276e	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e22d75	+2775	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22d84	+2784	DIR32	012e18c0	0	??_C@_0BD@LPEJONJO@TEXT_QST_053_FOUND?$AA@	COFF literal bytes
+00e22d90	+2790	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22dbd	+27bd	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22dcc	+27cc	REL32	00e1feb0	0	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ	registered symbol
+00e22ddd	+27dd	DIR32	0125d1c8	0	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	COFF literal bytes
+00e22de9	+27e9	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22e06	+2806	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22e15	+2815	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22e4c	+284c	DIR32	012e17d0	0	??_C@_0BG@JKJPKLEC@TEXT_QST_053_REMINDER?$AA@	COFF literal bytes
+00e22e58	+2858	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22e95	+2895	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22eb2	+28b2	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22ee9	+28e9	DIR32	012e1974	0	??_C@_0BE@CJFOOOKE@TEXT_QST_053_FOLLOW?$AA@	COFF literal bytes
+00e22ef5	+28f5	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22f22	+2922	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22f30	+2930	REL32	00e242d0	0	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e22f38	+2938	REL32	00e1feb0	0	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ	registered symbol
+00e22f3f	+293f	DIR32	0125d1c8	0	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	COFF literal bytes
+00e22f4b	+294b	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22f68	+2968	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22f77	+2977	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e22fae	+29ae	DIR32	012e17b8	0	??_C@_0BF@MBBAOAEM@TEXT_QST_053_WAIT_02?$AA@	COFF literal bytes
+00e22fb7	+29b7	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e22fde	+29de	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e22fe6	+29e6	REL32	00e1feb0	0	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ	registered symbol
+00e22ff5	+29f5	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2300d	+2a0d	DIR32	01238c8c	0	??_7CScriptThing@@6B@	registered symbol
+00e23029	+2a29	REL32	00bfe9bc	0	??3@YAXPAX@Z	registered symbol
+00e2303d	+2a3d	REL32	0099a2e0	0	??1CBaseClass@@UAE@XZ	registered symbol
+00e23043	+2a43	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e23072	+2a72	REL32	00bfe9bc	0	??3@YAXPAX@Z	registered symbol
+00e23089	+2a89	DIR32	0126008c	0	??_7CScriptGameResourceObjectBase@@6B@	registered symbol
+00e2308e	+2a8e	REL32	0099a430	0	??1CBaseObject@@MAE@XZ	registered symbol
+00e230b2	+2ab2	REL32	006e7ab0	0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	registered symbol
+00e230c4	+2ac4	DIR32	0126008c	0	??_7CScriptGameResourceObjectBase@@6B@	registered symbol
+00e230c9	+2ac9	REL32	0099a430	0	??1CBaseObject@@MAE@XZ	registered symbol
+00e230d2	+2ad2	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e230d8	+2ad8	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e230ee	+2aee	REL32	007e74d0	0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	registered symbol
+00e23110	+2b10	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e2311e	+2b1e	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e23137	+2b37	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e23145	+2b45	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e2315e	+2b5e	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e2316c	+2b6c	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e23172	+2b72	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered symbol
+00e23188	+2b88	REL32	007e74d0	0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	registered symbol
+00e231ac	+2bac	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e231ca	+2bca	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e231e8	+2be8	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e23206	+2c06	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e23224	+2c24	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e23242	+2c42	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e23260	+2c60	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e23271	+2c71	REL32	00cd4470	0	??1CTimer@@QAE@XZ	registered symbol
+00e2328f	+2c8f	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e232ad	+2cad	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e232b9	+2cb9	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e232c8	+2cc8	DIR32	012db528	0	??_C@_0BA@NCKJLOMC@OFFarmhouseDoor?$AA@	COFF literal bytes
+00e232d1	+2cd1	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e232ef	+2cef	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e23300	+2d00	REL32	004ab130	0	?IsAlive@CScriptThing@@UBE_NXZ	registered symbol
+00e2331f	+2d1f	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2336d	+2d6d	REL32	00e24090	0	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	same direct calls in checked and retail Main, matching name in both PDBs
+00e23382	+2d82	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23393	+2d93	REL32	00e24100	0	?GetSuccessType@CQR_EscortTraderScript@NScript@@QAE?AW4EscortTraderSuccessType@12@ABVCScriptThing@@@Z	registered symbol
+00e233ba	+2dba	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e233c7	+2dc7	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e233eb	+2deb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2340e	+2e0e	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2341d	+2e1d	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2343a	+2e3a	REL32	006e7b60	0	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	registered symbol
+00e23441	+2e41	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e2344a	+2e4a	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e2346b	+2e6b	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e23490	+2e90	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e234a0	+2ea0	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e234bd	+2ebd	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e234db	+2edb	DIR32	012e1798	0	??_C@_0CA@MKPJJHFJ@TEXT_QST_053_SUCCESS_PERFECT_01?$AA@	COFF literal bytes
+00e234eb	+2eeb	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e234f4	+2ef4	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e2350b	+2f0b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23518	+2f18	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23523	+2f23	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2353f	+2f3f	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e2355c	+2f5c	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e23577	+2f77	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e23587	+2f87	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e235a4	+2fa4	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e235be	+2fbe	DIR32	012e1778	0	??_C@_0CA@OBNEMEJK@TEXT_QST_053_SUCCESS_PERFECT_02?$AA@	COFF literal bytes
+00e235ce	+2fce	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e235d7	+2fd7	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e235eb	+2feb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e235fc	+2ffc	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23607	+3007	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23615	+3015	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e2367b	+307b	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e23684	+3084	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e23691	+3091	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e236bb	+30bb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e236de	+30de	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e236fd	+30fd	REL32	00cd23b9	0	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	registered symbol
+00e2370a	+310a	REL32	00cd2770	0	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	registered symbol
+00e2372d	+312d	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23750	+3150	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23761	+3161	REL32	004ab000	0	?IsOpenDoor@CScriptThing@@UBE_NXZ	registered symbol
+00e2377b	+317b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2378c	+318c	REL32	004ab000	0	?IsOpenDoor@CScriptThing@@UBE_NXZ	registered symbol
+00e23797	+3197	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e237a6	+31a6	DIR32	012e1768	0	??_C@_0N@MMAOJBOP@M_TraderExit?$AA@	COFF literal bytes
+00e237af	+31af	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e237d0	+31d0	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e237f5	+31f5	REL32	004aa980	0	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	registered symbol
+00e237ff	+31ff	REL32	007e72f0	0	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z	registered symbol
+00e23812	+3212	REL32	00cbe2ff	0	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered symbol
+00e2382b	+322b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23842	+3242	REL32	00cbe2ff	0	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered symbol
+00e2384d	+324d	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23868	+3268	REL32	00cbe716	0	?FadeOutAndKillEntity@@YIXABVCScriptThing@@M_N1@Z	registered symbol
+00e2387a	+327a	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e2389a	+329a	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e238a3	+32a3	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e238ac	+32ac	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e238b5	+32b5	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e238be	+32be	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e238c7	+32c7	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e238d0	+32d0	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e238d9	+32d9	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e238e2	+32e2	REL32	00cd4470	0	??1CTimer@@QAE@XZ	registered symbol
+00e238eb	+32eb	REL32	007e74d0	0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	registered symbol
+00e2390f	+330f	REL32	006e7b60	0	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	registered symbol
+00e23916	+3316	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e2391f	+331f	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e23940	+3340	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e23965	+3365	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e23975	+3375	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e23992	+3392	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e239ac	+33ac	DIR32	012e1748	0	??_C@_0BN@DHOHFHMC@TEXT_QST_053_SUCCESS_HIGH_01?$AA@	COFF literal bytes
+00e239bc	+33bc	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e239c5	+33c5	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e239db	+33db	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e239ec	+33ec	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e239f7	+33f7	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23a15	+3415	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e23a25	+3425	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e23a42	+3442	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e23a5c	+345c	DIR32	012e1728	0	??_C@_0BN@BMMKAEAB@TEXT_QST_053_SUCCESS_HIGH_02?$AA@	COFF literal bytes
+00e23a6c	+346c	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e23a75	+3475	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23a8b	+348b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23a9c	+349c	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23aa7	+34a7	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23ab5	+34b5	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e23afa	+34fa	REL32	006e7b60	0	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	registered symbol
+00e23b01	+3501	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e23b0a	+350a	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e23b2b	+352b	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e23b50	+3550	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e23b60	+3560	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e23b79	+3579	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e23b8f	+358f	DIR32	012e1708	0	??_C@_0BP@LNDABHHB@TEXT_QST_053_SUCCESS_MEDIUM_01?$AA@	COFF literal bytes
+00e23b9f	+359f	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e23ba8	+35a8	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23bbb	+35bb	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23bcc	+35cc	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23bd7	+35d7	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23bf4	+35f4	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol
+00e23c0f	+360f	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e23c1f	+361f	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e23c38	+3638	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e23c4e	+364e	DIR32	012e16e8	0	??_C@_0BP@JGBNEELC@TEXT_QST_053_SUCCESS_MEDIUM_02?$AA@	COFF literal bytes
+00e23c5e	+365e	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e23c67	+3667	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23c7b	+367b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23c8c	+368c	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23c97	+3697	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23ca5	+36a5	DIR32	0143e90c	0	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	registered symbol
+00e23cec	+36ec	REL32	006e7b60	0	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	registered symbol
+00e23cf3	+36f3	DIR32	0122d70e	0	??_C@_00CNPNBAHC@?$AA@	COFF literal bytes
+00e23cfc	+36fc	REL32	0099ebf0	0	??0CCharString@@QAE@PBDJ@Z	registered symbol
+00e23d1d	+371d	REL32	0099eae0	0	??1CCharString@@QAE@XZ	registered symbol
+00e23d43	+3743	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e23d53	+3753	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e23d6c	+376c	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e23d82	+3782	DIR32	012e16cc	0	??_C@_0BM@LLBKLACH@TEXT_QST_053_SUCCESS_LOW_01?$AA@	COFF literal bytes
+00e23d92	+3792	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e23d9b	+379b	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23dae	+37ae	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23dbf	+37bf	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23dca	+37ca	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23de8	+37e8	REL32	007e7490	0	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	registered symbol
+00e23df8	+37f8	DIR32	0122dedc	0	__real@00000000	COFF literal bytes
+00e23e11	+3811	REL32	004aa840	0	??1CScriptThing@@UAE@XZ	registered symbol
+00e23e2b	+382b	DIR32	012e16b0	0	??_C@_0BM@JADHODOE@TEXT_QST_053_SUCCESS_LOW_02?$AA@	COFF literal bytes
+00e23e3b	+383b	REL32	007e7390	0	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	registered symbol
+00e23e44	+3844	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23e5b	+385b	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23e6c	+386c	REL32	007e7450	0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	registered symbol
+00e23e77	+3877	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	registered symbol
+00e23e98	+3898	REL32	006e7b80	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	registered symbol

@@ -1,0 +1,7 @@
+table	retail	emitted_slots	retail_code_pointer_slots	stop_value	slot	target	emitted_symbol	resolved_symbol	native_identity
+??_7CPredicateBase@NScript@@6B@	012c2ff4	3	3	00cde330	0	00bfea08	__purecall	__purecall	canonical
+??_7CPredicateBase@NScript@@6B@	012c2ff4	3	3	00cde330	1	00bfea08	__purecall	__purecall	canonical
+??_7CPredicateBase@NScript@@6B@	012c2ff4	3	3	00cde330	2	00cddb40	??_ECPredicateBase@NScript@@UAEPAXI@Z	??_GCPredicateBase@NScript@@UAEPAXI@Z	canonical
+??_7CIsThingConscious@NScript@@6B@	012c2fe8	3	3	00bfea08	0	00cddab0	??RCIsThingConscious@NScript@@UBE_NXZ	??RCIsThingConscious@NScript@@UBE_NXZ	canonical
+??_7CIsThingConscious@NScript@@6B@	012c2fe8	3	3	00bfea08	1	00cddae0	?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ	?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ	canonical
+??_7CIsThingConscious@NScript@@6B@	012c2fe8	3	3	00bfea08	2	00cddb10	??_ECIsThingConscious@NScript@@UAEPAXI@Z	??_GCIsThingConscious@NScript@@UAEPAXI@Z	canonical

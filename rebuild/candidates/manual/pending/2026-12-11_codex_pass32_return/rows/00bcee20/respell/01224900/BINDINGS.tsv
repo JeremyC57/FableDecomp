@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+01224900	_$E1	_$E1	self
+0143b8e0	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@2VCEngineInterpolationInfo@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	data

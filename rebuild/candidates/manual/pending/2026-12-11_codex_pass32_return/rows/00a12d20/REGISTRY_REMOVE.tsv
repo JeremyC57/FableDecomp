@@ -1,0 +1,4 @@
+target	previous	canonical
+00a12d20	?BuildCollisionLines@CPhysicsMeshObject@@QAEXPAUSCollisionLineList@@J@Z	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+006a4f60	?GetNavCollisionLineList@CThingPhysical@@QAEXPAUSCollisionLineList@@J@Z	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+00a73d70	?GetNavigationLines@CPhysicsMesh@@QBEPBV?$CArray@VC2DLineF@@@@J@Z	?GetNavigationLines@CPhysicsMesh@@QBEABV?$CArray@VC2DLineF@@@@J@Z

@@ -1,0 +1,80 @@
+table	retail	emitted_slots	retail_code_pointer_slots	stop_value	slot	target	emitted_symbol	resolved_symbol	native_identity
+??_7CBaseClass@@6B@	01231710	1	1	0132dd58	0	004371f0	??_ECBaseClass@@UAEPAXI@Z	??_GCBaseClass@@UAEPAXI@Z	canonical
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	0	004ab170	??_ECScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	canonical
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	1	004aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ	?GetName@CScriptThing@@UBEABVCCharString@@XZ	canonical
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	2	004aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	canonical
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	3	004aa900	?t003@CScriptThing@@UAEXXZ	?t003@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	4	004aa930	?t004@CScriptThing@@UAEXXZ	?t004@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	5	004aa940	?t005@CScriptThing@@UAEXXZ	?t005@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	6	004aa980	?t006@CScriptThing@@UAEXXZ	?t006@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	7	004aa9a0	?t007@CScriptThing@@UAEXXZ	?t007@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	8	004aa9e0	?t008@CScriptThing@@UAEXXZ	?t008@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	9	004aaa10	?t009@CScriptThing@@UAEXXZ	?t009@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	10	004aaa40	?t010@CScriptThing@@UAEXXZ	?t010@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	11	004aaa60	?t011@CScriptThing@@UAEXXZ	?t011@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	12	004aaa70	?t012@CScriptThing@@UAEXXZ	?t012@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	13	004aaa90	?t013@CScriptThing@@UAEXXZ	?t013@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	14	004aaaa0	?t014@CScriptThing@@UAEXXZ	?t014@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	15	004aaab0	?t015@CScriptThing@@UAEXXZ	?t015@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	16	004aaac0	?t016@CScriptThing@@UAEXXZ	?t016@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	17	004aaad0	?t017@CScriptThing@@UAEXXZ	?t017@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	18	004aaaf0	?t018@CScriptThing@@UAEXXZ	?t018@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	19	004abe60	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	canonical
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	20	004aab10	?t020@CScriptThing@@UAEXXZ	?t020@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	21	004aab30	?t021@CScriptThing@@UAEXXZ	?t021@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	22	004aab50	?t022@CScriptThing@@UAEXXZ	?t022@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	23	004aab70	?t023@CScriptThing@@UAEXXZ	?t023@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	24	004aab90	?t024@CScriptThing@@UAEXXZ	?t024@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	25	004aabb0	?t025@CScriptThing@@UAEXXZ	?t025@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	26	004abec0	?t026@CScriptThing@@UAEXXZ	?t026@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	27	004aabd0	?t027@CScriptThing@@UAEXXZ	?t027@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	28	004abf00	?t028@CScriptThing@@UAEXXZ	?t028@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	29	004aabf0	?t029@CScriptThing@@UAEXXZ	?t029@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	30	004abf40	?t030@CScriptThing@@UAEXXZ	?t030@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	31	004aac10	?t031@CScriptThing@@UAEXXZ	?t031@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	32	004aac20	?t032@CScriptThing@@UAEXXZ	?t032@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	33	004abf80	?t033@CScriptThing@@UAEXXZ	?t033@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	34	004aac40	?t034@CScriptThing@@UAEXXZ	?t034@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	35	004aac60	?t035@CScriptThing@@UAEXXZ	?t035@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	36	004aac80	?t036@CScriptThing@@UAEXXZ	?t036@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	37	004aaca0	?t037@CScriptThing@@UAEXXZ	?t037@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	38	004aacc0	?t038@CScriptThing@@UAEXXZ	?t038@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	39	004aace0	?t039@CScriptThing@@UAEXXZ	?t039@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	40	004aad00	?t040@CScriptThing@@UAEXXZ	?t040@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	41	004aad20	?t041@CScriptThing@@UAEXXZ	?t041@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	42	004aad40	?t042@CScriptThing@@UAEXXZ	?t042@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	43	004aad60	?t043@CScriptThing@@UAEXXZ	?t043@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	44	004aad80	?t044@CScriptThing@@UAEXXZ	?t044@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	45	004aada0	?t045@CScriptThing@@UAEXXZ	?t045@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	46	004aadc0	?t046@CScriptThing@@UAEXXZ	?t046@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	47	004aade0	?t047@CScriptThing@@UAEXXZ	?t047@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	48	004aae00	?t048@CScriptThing@@UAEXXZ	?t048@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	49	004aae20	?t049@CScriptThing@@UAEXXZ	?t049@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	50	004aae40	?t050@CScriptThing@@UAEXXZ	?t050@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	51	004aae60	?t051@CScriptThing@@UAEXXZ	?t051@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	52	004aae80	?t052@CScriptThing@@UAEXXZ	?t052@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	53	004aaea0	?t053@CScriptThing@@UAEXXZ	?t053@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	54	004aaec0	?t054@CScriptThing@@UAEXXZ	?t054@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	55	004aaee0	?t055@CScriptThing@@UAEXXZ	?t055@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	56	004aaf00	?t056@CScriptThing@@UAEXXZ	?t056@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	57	004aaf20	?t057@CScriptThing@@UAEXXZ	?t057@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	58	004aaf40	?t058@CScriptThing@@UAEXXZ	?t058@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	59	004aaf60	?t059@CScriptThing@@UAEXXZ	?t059@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	60	004aaf80	?t060@CScriptThing@@UAEXXZ	?t060@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	61	004aafa0	?t061@CScriptThing@@UAEXXZ	?t061@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	62	004aafc0	?t062@CScriptThing@@UAEXXZ	?t062@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	63	004aafe0	?t063@CScriptThing@@UAEXXZ	?t063@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	64	004ab000	?t064@CScriptThing@@UAEXXZ	?t064@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	65	004ab020	?t065@CScriptThing@@UAEXXZ	?t065@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	66	004ab040	?t066@CScriptThing@@UAEXXZ	?t066@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	67	004ab060	?t067@CScriptThing@@UAEXXZ	?t067@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	68	004ab080	?t068@CScriptThing@@UAEXXZ	?t068@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	69	004ab0a0	?t069@CScriptThing@@UAEXXZ	?t069@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	70	004ab0c0	?t070@CScriptThing@@UAEXXZ	?t070@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	71	004ab0e0	?t071@CScriptThing@@UAEXXZ	?t071@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	72	004ab0f0	?t072@CScriptThing@@UAEXXZ	?t072@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	73	004ab100	?t073@CScriptThing@@UAEXXZ	?t073@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	74	004ab110	?t074@CScriptThing@@UAEXXZ	?t074@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	75	004ab130	?t075@CScriptThing@@UAEXXZ	?t075@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	76	004aa890	?t076@CScriptThing@@UAEXXZ	?t076@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	78	79	74746553	77	004ab150	?IsNull@CScriptThing@@UBE_NXZ	?IsNull@CScriptThing@@UBE_NXZ	canonical

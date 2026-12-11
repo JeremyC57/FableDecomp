@@ -1,0 +1,5 @@
+probe	bytes	retail_bytes	aligned_instructions	result
+packet	2220	2266		DIFFER
+shared transform with original axis locals	2258	2266	565	DIFFER
+attachment flag initializer plus local scale copy	2266	2266	434	DIFFER
+attachment flag initializer and live creature scale	2266	2266	591	MATCH

@@ -1,0 +1,4 @@
+table	slot	address	symbol
+01244aec	10	004fc050	?IsMapLoaded@CWorldMap@@UBE_NJ@Z
+01244aec	16	004fc0c0	?GetMapNumberAt@CWorldMap@@UBEJABVC3DVector@@@Z
+0125d2c4	90	00880730	?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z

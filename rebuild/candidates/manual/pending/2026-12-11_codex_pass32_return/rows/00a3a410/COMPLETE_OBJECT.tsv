@@ -1,0 +1,49 @@
+name	extent	known_targets
+??0__true_type@std@@QAE@XZ	3	
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	
+?_Destroy@std@@YAXPAD0@Z	1	
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	25	
+??0CBankStateBlock@@QAE@XZ	9	
+??0CFileInformation@@QAE@XZ	28	0099a540
+??1CDiskFileWin32@@UAE@XZ	30	00401630
+?GetLength@CDiskFileWin32@@UBEJXZ	4	00401670
+??_GCDiskFileWin32@@UAEPAXI@Z	51	004016b0
+??1CDataInputStream@@UAE@XZ	5	
+??1CMemoryDataInputStream@@UAE@XZ	5	
+??1CBankStateBlock@@UAE@XZ	7	
+??0CWADBankStateBlock@@QAE@XZ	9	
+??_GCWADBankStateBlock@@UAEPAXI@Z	31	00a3a360
+?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ	6	
+?begin@?$vector@PAVCBankFileEntryUpdateData@@V?$allocator@PAVCBankFileEntryUpdateData@@@std@@@std@@QBEPBQAVCBankFileEntryUpdateData@@XZ	3	
+?GetZeroSizeArray@?$CArray@D@@AAEPADXZ	3	
+?front@?$vector@DV?$allocator@D@std@@@std@@QAEAADXZ	3	
+??0?$allocator@D@std@@QAE@XZ	3	
+??1?$allocator@D@std@@QAE@XZ	1	
+?ReleaseData@?$CCountedPointer@VCWADBankStateBlock@@@@QAEXXZ	53	
+?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z	11	00a3a2f0
+?ReleaseData@?$CCountedPointer@VCBankStateBlock@@@@QAEXXZ	53	
+??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ	1	
+?begin@?$vector@DV?$allocator@D@std@@@std@@QAEPADXZ	3	
+?end@?$vector@DV?$allocator@D@std@@@std@@QAEPADXZ	4	
+?deallocate@?$allocator@D@std@@QAEXPADI@Z	18	
+??0?$allocator@D@std@@QAE@ABV01@@Z	5	
+??$?0VCWADBankStateBlock@@@?$CCountedPointer@VCBankStateBlock@@@@QAE@ABV?$CCountedPointer@VCWADBankStateBlock@@@@@Z	25	
+??$__copy_ptrs@PADPAD@std@@YAPADPAD00ABU__true_type@0@@Z	40	
+??_GCBankStateBlock@@UAEPAXI@Z	31	00a00920,00a63320,00a3a360,009fcca0,00a61f70,00a5ee70,00b43b30
+??A?$CArray@PAVCBankFileEntryUpdateData@@@@QBEABQAVCBankFileEntryUpdateData@@I@Z	12	
+?GetAsCArray@?$CArray@D@@QAEPADXZ	12	
+??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z	78	00a3a380
+??1?$CCountedPointer@VCWADBankStateBlock@@@@QAE@XZ	53	
+??1?$CCountedPointer@VCBankStateBlock@@@@QAE@XZ	53	
+??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ	14	
+?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z	58	
+??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z	11	
+?PeekEntryUpdateData@CBankFile@@QBEPBVCBankFileEntryUpdateData@@K@Z	13	
+??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ	14	
+?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXIABD@Z	85	004122d0
+??0?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z	15	
+??1?$CArray@D@@QAE@XZ	14	
+?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXI@Z	25	00412880
+??0?$vector@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z	15	
+??0?$CArray@D@@QAE@XZ	13	
+?AddFile@CWADBank@@QAEXABVCWideString@@@Z	920	00a3a410

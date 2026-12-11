@@ -1,0 +1,4 @@
+field	symbol	target
+0099cccf	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	0099c990
+0099cce1	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	005123a0
+0099cd08	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	0099c550

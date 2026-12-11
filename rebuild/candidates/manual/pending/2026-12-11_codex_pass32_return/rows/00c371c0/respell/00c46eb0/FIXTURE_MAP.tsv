@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ	00c46eb0_test.obj
+linked	?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ	00c46eb0.obj

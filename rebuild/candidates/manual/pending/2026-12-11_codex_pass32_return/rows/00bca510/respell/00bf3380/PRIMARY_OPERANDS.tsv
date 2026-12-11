@@ -1,0 +1,6 @@
+field	symbol	target
+00bf338e	??2@YAPAXI@Z	00bfea1a
+00bf33a0	??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0
+00bf33cf	??_7?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@6B@	012a81a0
+00bf3400	?Initialise@CVertexBufferWin32@@QAE_NW4EVertexType@@JJKW4EVertexBufferPool@@@Z	00a63150
+00bf340d	?ReleaseResources@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAEXXZ	00bf32b0

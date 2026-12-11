@@ -1,0 +1,10 @@
+linker	address	pass_pattern	result	cache	interpolation	refresh	get_interpolated	get_pointers	validate_blend	validate_state	scalar	complete
+lld	007108e0	CLandscapeBackgroundPatch_007108e0_TEST PASS	1296 transition release cases, 0 errors								007108e0.obj	test.obj
+lld	0070e680	PARITY_OK	8192 cache caller cases, 2354 accepted, 368 restored, 4096 unchanged, 0 errors	0070e680.obj	0070e680.obj	0070e680.obj	0070e680.obj	0070e680.obj	0070e680.obj	0070e680.obj	0070e680.obj	test.obj
+lld	0070e650	0070e650_TEST PASS	8192 cache caller cases, 2354 accepted, 368 restored, 4096 unchanged, 0 errors	0070e650.obj	0070e650.obj	0070e650.obj	0070e650.obj	0070e650.obj	0070e650.obj	0070e650.obj	0070e650.obj	test.obj
+lld	00710900	00710900_TEST PASS	1296 transition release cases, 0 errors	test.obj	test.obj	test.obj	test.obj	test.obj	test.obj	test.obj	test.obj	00710900.obj
+lld	0070e520	0070e520_TEST PASS	8192 cache caller cases, 2354 accepted, 368 restored, 4096 unchanged, 0 errors	0070e520.obj	0070e520.obj	0070e520.obj	0070e520.obj	0070e520.obj	0070e520.obj	0070e520.obj	0070e520.obj	test.obj
+lld	0070c770	0070c770_TEST PASS	8192 cache caller cases, 2354 accepted, 368 restored, 4096 unchanged, 0 errors	0070c770.obj	0070c770.obj	0070c770.obj	0070c770.obj	0070c770.obj	0070c770.obj	0070c770.obj	0070c770.obj	test.obj
+lld	0070bf50	0070bf50_TEST PASS	8192 cache caller cases, 2354 accepted, 368 restored, 4096 unchanged, 0 errors	0070bf50.obj	0070bf50.obj	0070bf50.obj	0070bf50.obj	0070bf50.obj	0070bf50.obj	0070bf50.obj	0070bf50.obj	test.obj
+lld	0070d940	0070d940_TEST PASS	4096 cache refreshes, 0 errors	0070d940.obj	0070d940.obj						0070d940.obj	test.obj
+lld	0070e2a0	0070e2a0_TEST PASS	4096 cache refreshes, 0 errors	0070e2a0.obj	0070e2a0.obj						0070e2a0.obj	test.obj

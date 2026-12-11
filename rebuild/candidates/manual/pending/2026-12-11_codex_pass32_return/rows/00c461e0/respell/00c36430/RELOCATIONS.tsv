@@ -1,0 +1,5 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00c36430	00c36432	__real@447a0000	__real@447a0000	6	0	01252370	01252370
+00c36430	00c36450	?UpdateLevel@CAmbientCube@@QAEXM@Z	?UpdateLevel@CAmbientCube@@QAEXM@Z	20	0	00c45980	00c45980
+00c36430	00c36467	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	20	0	00c461e0	00c461e0
+00c36430	00c3646e	?UpdateEmitters@CAmbientZone@@QAEXXZ	?UpdateEmitters@CAmbientZone@@QAEXXZ	20	0	00c36340	00c36340

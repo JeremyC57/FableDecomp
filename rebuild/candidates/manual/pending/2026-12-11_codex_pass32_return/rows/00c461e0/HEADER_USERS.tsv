@@ -1,0 +1,16 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3
+00c0b510	CRampedParam_SetImmediate_00c0b510.cpp	RETAIL_MATCH	91	4	UNCHANGED	/O2 /Oy /W3
+00c0b7b0	CRampedParam_Update_00c0b7b0.cpp	RETAIL_MATCH	167	3	UNCHANGED	/O2 /Oy /W3
+00c0b4c0	global_WrapAngle_00c0b4c0.cpp	RETAIL_MATCH	63	4	UNCHANGED	/O2 /Oy /W3
+00c1bd50	CFloatPair_GetY_00c1bd50.cpp	RETAIL_MATCH	4	0	UNCHANGED	/O2 /Oy /W3
+00c1d1c0	global_InvertMatrix3x4_00c1d1c0.cpp	RETAIL_MATCH	347	4	UNCHANGED	/O2 /Oy /W3
+00c257e0	global_operator_00c257e0.cpp	RETAIL_MATCH	33	0	UNCHANGED	/O2 /Oy /W3
+00c258a0	global_operator_00c258a0.cpp	RETAIL_MATCH	33	0	UNCHANGED	/O2 /Oy /W3
+00c36430	CActionSummonerLightningAttackTarget_InitParticleMorphs_00c36430.cpp	RETAIL_MATCH	71	4	UNCHANGED	/O2 /Oy /W3
+00c36cb0	unattributed_ForwardMember00c36cb0_00c36cb0.cpp	RETAIL_MATCH	16	1	UNCHANGED	/O2 /Oy /W3
+00c45f30	CAmbientCube_CAmbientCube_00c45f30.cpp	RETAIL_MATCH	682	10	UNCHANGED	/O2 /Oy /W3
+00c45940	CAmbientCube_GetLevel_00c45940.cpp	RETAIL_MATCH	56	4	UNCHANGED	/O2 /Oy /W3
+00c458d0	CAmbientCube_SetCentre_00c458d0.cpp	RETAIL_MATCH	63	1	UNCHANGED	/O2 /Oy /W3
+00c45980	CAmbientCube_UpdateLevel_00c45980.cpp	RETAIL_MATCH	11	1	UNCHANGED	/O2 /Oy /W3
+00c462e0	CFloatQuad_Interpolate_00c462e0.cpp	RETAIL_MATCH	51	0	UNCHANGED	/O2 /Oy /W3

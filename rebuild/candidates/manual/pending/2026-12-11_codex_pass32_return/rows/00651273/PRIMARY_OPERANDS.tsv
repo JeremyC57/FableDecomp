@@ -1,0 +1,48 @@
+native_field	compiled_offset	native_target	compiled_symbol	evidence
+00651284	0011	00438570	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	registered symbol and retail target
+00651294	0021	00443f90	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	registered symbol and retail target
+00651299	0026	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	registered symbol and retail target
+006512c8	0055	0122dcb4	__real@4f800000	COFF literal and identical retail IEEE bits
+006512ec	0079	0122dcb4	__real@4f800000	COFF literal and identical retail IEEE bits
+00651300	008d	01238164	__real@41800000	COFF literal and identical retail IEEE bits
+00651333	00c0	0122dcb4	__real@4f800000	COFF literal and identical retail IEEE bits
+00651352	00df	0122dcb4	__real@4f800000	COFF literal and identical retail IEEE bits
+0065136e	00fb	0122f59c	__real@3f000000	COFF literal and identical retail IEEE bits
+00651373	0100	00bfea70	__ftol2	registered symbol and retail target
+00651385	0112	0125a4dc	__real@3eaaaaab	COFF literal and identical retail IEEE bits
+0065138a	0117	00bfea70	__ftol2	registered symbol and retail target
+006513a0	012d	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	registered symbol and retail target
+006513d0	015d	01230014	__real@437f0000	COFF literal and identical retail IEEE bits
+006513d5	0162	00bfea70	__ftol2	registered symbol and retail target
+006513fa	0187	00493ac2	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z	registered symbol and retail target
+00651423	01b0	01230884	__real@41400000	COFF literal and identical retail IEEE bits
+00651439	01c6	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	registered symbol and retail target
+00651488	0215	01230014	__real@437f0000	COFF literal and identical retail IEEE bits
+0065148d	021a	00bfea70	__ftol2	registered symbol and retail target
+006514bb	0248	0041beb0	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z	registered symbol and retail target
+006514ee	027b	0125a6b4	__real@42400000	COFF literal and identical retail IEEE bits
+00651520	02ad	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	registered symbol and retail target
+0065153d	02ca	01230014	__real@437f0000	COFF literal and identical retail IEEE bits
+00651542	02cf	00bfea70	__ftol2	registered symbol and retail target
+00651570	02fd	0041beb0	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z	registered symbol and retail target
+006515e1	036e	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	registered symbol and retail target
+006515ef	037c	01230014	__real@437f0000	COFF literal and identical retail IEEE bits
+006515f7	0384	00bfea70	__ftol2	registered symbol and retail target
+00651625	03b2	0041beb0	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z	registered symbol and retail target
+00651671	03fe	0125a6b4	__real@42400000	COFF literal and identical retail IEEE bits
+006516db	0468	00bfea70	__ftol2	registered symbol and retail target
+006516fd	048a	00bfea70	__ftol2	registered symbol and retail target
+0065171f	04ac	00bfea70	__ftol2	registered symbol and retail target
+00651741	04ce	00bfea70	__ftol2	registered symbol and retail target
+0065177b	0508	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	registered symbol and retail target
+006517a2	052f	00bfea70	__ftol2	registered symbol and retail target
+006517d0	055d	0041beb0	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z	registered symbol and retail target
+00651803	0590	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	registered symbol and retail target
+00651843	05d0	0122dcb4	__real@4f800000	COFF literal and identical retail IEEE bits
+00651858	05e5	0125a4dc	__real@3eaaaaab	COFF literal and identical retail IEEE bits
+0065185d	05ea	00bfea70	__ftol2	registered symbol and retail target
+00651871	05fe	00bfea70	__ftol2	registered symbol and retail target
+0065188b	0618	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	registered symbol and retail target
+006518ae	063b	01230014	__real@437f0000	COFF literal and identical retail IEEE bits
+006518b3	0640	00bfea70	__ftol2	registered symbol and retail target
+006518d6	0663	00493ac2	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z	registered symbol and retail target

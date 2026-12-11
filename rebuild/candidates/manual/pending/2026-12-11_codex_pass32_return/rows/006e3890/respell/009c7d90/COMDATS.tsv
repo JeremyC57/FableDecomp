@@ -1,0 +1,8 @@
+symbol	bytes	retail_owner	result
+?Sizeof@?$CArray@VCTextTag@NGameText@@@@QBEKXZ	16	009c9eb0	full bytes and operands verified
+??D?$CCountedPointer@VCBankFileAsyncData@@@@QBEAAVCBankFileAsyncData@@XZ	3		inline only; no unique callable retail address recovered
+??$GFSizeof@VCBankFileAsyncData@@@@YIKAAVCBankFileAsyncData@@@Z	5	009c9c90	full bytes and operands verified
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ	10		inline only; no unique callable retail address recovered
+??$GFPIsNull@VCBankFileAsyncData@@@@YI_NABV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	10		inline only; no unique callable retail address recovered
+??$GFPSizeof@V?$CCountedPointer@VCBankFileAsyncData@@@@@@YIKABV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	21	009ca110	full bytes and operands verified
+?Sizeof@CTextEntry@NGameText@@QBEKXZ	99	009c7d90	full bytes and operands verified

@@ -1,0 +1,7 @@
+kind	field	before_symbol	after_symbol
+self	00bf3380	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAUCEngineDynamic3DResource@@PAKHJJKH@Z	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+operand	00bf338e	??2@YAPAXI@Z	??2@YAPAXI@Z
+operand	00bf33a0	??0CBaseClassNonCopyable@@IAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ
+operand	00bf33cf	??_7CEngineDynamic3DResource@@6B@	??_7?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@6B@
+operand	00bf3400	?Initialise@CVertexBufferWin32Native@@QAE_NHJJKH@Z	?Initialise@CVertexBufferWin32@@QAE_NW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+operand	00bf340d	?ReleaseResources@CEngineVertexBufferPool@@QAEXXZ	?ReleaseResources@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAEXXZ

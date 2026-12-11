@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetMaxRadius@CGridCursor@@QAEMXZ	00c37000_test.obj
+linked	?GetMaxRadius@CGridCursor@@QAEMXZ	00c37000.obj

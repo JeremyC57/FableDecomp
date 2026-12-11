@@ -1,0 +1,25 @@
+symbol	size	retail_owner	verification
+??0__false_type@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	5		no address in the supplied binding, self or spelling tables
+??0?$allocator@W4EObjectAugmentationType@@@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??1?$allocator@W4EObjectAugmentationType@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+??0?$CDefPointer@$$CBVCMaterialDef@@@@QAE@W4ENullDef@@@Z	11		no address in the supplied binding, self or spelling tables
+?Release@?$CDefPointer@$$CBVCMaterialDef@@@@QAEXXZ	27		no address in the supplied binding, self or spelling tables
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z	5		no address in the supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAW4EObjectAugmentationType@@W41@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@W4EObjectAugmentationType@@@std@@QAEXPAW4EObjectAugmentationType@@I@Z	18		no address in the supplied binding, self or spelling tables
+??0?$allocator@W4EObjectAugmentationType@@@std@@QAE@ABV01@@Z	5		no address in the supplied binding, self or spelling tables
+??$_Destroy@W4EObjectAugmentationType@@@std@@YAXPAW4EObjectAugmentationType@@@Z	1		no address in the supplied binding, self or spelling tables
+??1?$CDefPointer@$$CBVCMaterialDef@@@@QAE@XZ	27		no address in the supplied binding, self or spelling tables
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	32	004a96f0	exact after full relocation
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	30	004a9710	exact after full relocation
+??1?$_Vector_base@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0?$_STLP_alloc_proxy@PAW4EObjectAugmentationType@@W41@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@ABV?$allocator@W4EObjectAugmentationType@@@1@PAW4EObjectAugmentationType@@@Z	11		no address in the supplied binding, self or spelling tables
+??$__destroy_aux@PAW4EObjectAugmentationType@@@std@@YAXPAW4EObjectAugmentationType@@0ABU__false_type@0@@Z	1		no address in the supplied binding, self or spelling tables
+??0?$_Vector_base@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@ABV?$allocator@W4EObjectAugmentationType@@@1@@Z	15		no address in the supplied binding, self or spelling tables
+??$__destroy@PAW4EObjectAugmentationType@@W41@@std@@YAXPAW4EObjectAugmentationType@@00@Z	1		no address in the supplied binding, self or spelling tables
+??0?$vector@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@ABV?$allocator@W4EObjectAugmentationType@@@1@@Z	15		no address in the supplied binding, self or spelling tables
+??$_Destroy@PAW4EObjectAugmentationType@@@std@@YAXPAW4EObjectAugmentationType@@0@Z	1		no address in the supplied binding, self or spelling tables
+??1?$vector@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	178	00789238	exact after full relocation

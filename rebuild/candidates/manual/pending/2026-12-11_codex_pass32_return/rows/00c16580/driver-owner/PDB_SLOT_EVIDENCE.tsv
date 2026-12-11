@@ -1,0 +1,17 @@
+pdb	owner	class_tpi	field_list	slot	symbol	method_tpi	retail_table	retail_target
+Ego_r	LHA::CSystem	62c37	62c36	9	GetCustomDrivers	62c17	012b1e24	00c0a560
+Ego_r	LHA::CCustomDrivers	62d1c	62d1b	0	Add16BitDriver	62d10	012b2ab0	00c16310
+Ego_r	LHA::CCustomDrivers	62d1c	62d1b	1	RemoveDriver	62d12	012b2ab0	00c164b0
+Ego_r	LHA::CDriver	62d64	62d63	0	CalculateNumBytesToHold16BitData	62d57	012b33f0	00c1e280
+Ego_r	LHA::CDriver	62d64	62d63	1	SyncLoad16BitData	62d59	012b33f0	00c1e300
+Ego_r	LHA::CDriver	62d64	62d63	2	GetNumChannels	62d57	012b33f0	00c1e4d0
+Ego_r	LHA::CDriver	62d64	62d63	3	GetSampleRate	62d57	012b33f0	00c1e570
+Ego_r	LHA::CDriver	62d64	62d63	4	GetApproxDurationInSecs	62d5a	012b33f0	00c1e500
+FableWin	LHA::CSystem	70b63	70b62	9	GetCustomDrivers	70b43	012b1e24	00c0a560
+FableWin	LHA::CCustomDrivers	70c48	70c47	0	Add16BitDriver	70c3c	012b2ab0	00c16310
+FableWin	LHA::CCustomDrivers	70c48	70c47	1	RemoveDriver	70c3e	012b2ab0	00c164b0
+FableWin	LHA::CDriver	70c90	70c8f	0	CalculateNumBytesToHold16BitData	70c83	012b33f0	00c1e280
+FableWin	LHA::CDriver	70c90	70c8f	1	SyncLoad16BitData	70c85	012b33f0	00c1e300
+FableWin	LHA::CDriver	70c90	70c8f	2	GetNumChannels	70c83	012b33f0	00c1e4d0
+FableWin	LHA::CDriver	70c90	70c8f	3	GetSampleRate	70c83	012b33f0	00c1e570
+FableWin	LHA::CDriver	70c90	70c8f	4	GetApproxDurationInSecs	70c86	012b33f0	00c1e500

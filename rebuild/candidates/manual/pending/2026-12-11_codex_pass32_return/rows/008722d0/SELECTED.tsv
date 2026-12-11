@@ -1,0 +1,15 @@
+mode	symbol	object
+standalone	?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z	test.obj
+standalone	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0.obj
+standalone	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	0084d080.obj
+standalone	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+standalone	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+standalone	?IsDriftToMaxStringLength@CStringAndCageBase@NCameraModes@@MBE_NXZ	0069dde0.obj
+standalone	?IsDriftToMaxStringLength@CSACCombat@NCameraModes@@MBE_NXZ	00873480.obj
+linked	?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z	008722d0.obj
+linked	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0.obj
+linked	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	0084d080.obj
+linked	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+linked	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+linked	?IsDriftToMaxStringLength@CStringAndCageBase@NCameraModes@@MBE_NXZ	0069dde0.obj
+linked	?IsDriftToMaxStringLength@CSACCombat@NCameraModes@@MBE_NXZ	00873480.obj

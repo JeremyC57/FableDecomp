@@ -1,0 +1,5 @@
+# CVolumeTexture::CreateTexture
+
+The sole old self uses a public fabricated C3DVectorI signature. Store the protected signature from Ego_r 00BE9720 and FableWin 0332E920. The debug callee obtains GFGetSystemManager()->GetDisplayManager()->GetD3DDevice() and uses CPixelFormat::GetAsD3DPixelFormat. The row now uses the shared CVolumeTexture, C3DExtentsI, CPixelFormat, CSystemManager, CDisplayManager and D3D interfaces. BINDINGS.tsv gives the spelling delta. The before-state files preserve both original texts. No other landed binder names the old decoration.
+
+VC7.1 RTM /O2 /Oy /W3 gives 80/80. RELOCATIONS.tsv resolves all three operands, including the D3DX9_25.DLL import via its 00BFEFF2 thunk. The object emits no vtable and four unmapped inline helpers. The native test runs both from the standalone source and linked to the unchanged optimized object. It checks the device, dimensions, mip count, usage, format, pool, output address and bool conversion for positive, zero and failing HRESULTs.

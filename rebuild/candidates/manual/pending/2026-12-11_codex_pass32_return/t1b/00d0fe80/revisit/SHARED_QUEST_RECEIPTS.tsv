@@ -1,0 +1,13 @@
+method_order	watcher	method	bytes	operands	matches_saved_native_receipt
+hostage-king	absent	ProcessHostageCutscenes	2921	169	True
+hostage-king	absent	BanditKingMissionProcess	3890	216	True
+hostage-king	before	ProcessHostageCutscenes	2921	169	True
+hostage-king	before	BanditKingMissionProcess	3890	216	True
+hostage-king	after	ProcessHostageCutscenes	2921	169	True
+hostage-king	after	BanditKingMissionProcess	3890	216	True
+king-hostage	absent	ProcessHostageCutscenes	2921	169	True
+king-hostage	absent	BanditKingMissionProcess	3890	216	True
+king-hostage	before	ProcessHostageCutscenes	2921	169	True
+king-hostage	before	BanditKingMissionProcess	3890	216	True
+king-hostage	after	ProcessHostageCutscenes	2921	169	True
+king-hostage	after	BanditKingMissionProcess	3890	216	True

@@ -1,0 +1,8 @@
+address	site	target_or_size	symbol	emitted_symbol
+007f6df0	+0017	00864600	?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z	?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
+007f6df0	+0028	006a7550	??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z	??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z
+007f6df0	+0038	006a7570	??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NABVCThingCreatureBase@@@Z	??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NABVCThingCreatureBase@@@Z
+007f6df0	+0045	006a76a0	??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z	??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
+007f6df0	+0052	006a7eb0	??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z	??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z
+007f6df0	+005f	006a7580	??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z	??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z
+007f6df0	+0081	00485815	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z

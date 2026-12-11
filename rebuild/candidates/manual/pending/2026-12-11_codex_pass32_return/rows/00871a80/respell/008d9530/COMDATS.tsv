@@ -1,0 +1,29 @@
+symbol	size	retail_owner	verification
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18		no address in the supplied binding, self or spelling tables
+?IsDead@CThing@@QBE_NXZ	12		no address in the supplied binding, self or spelling tables
+?StatGetInterfaceType@CTCCarrying@@SI?AW4ETCInterfaceType@@XZ	6		no address in the supplied binding, self or spelling tables
+?StatGetInterfaceType@CTCWeapon@@SI?AW4ETCInterfaceType@@XZ	6		no address in the supplied binding, self or spelling tables
+?GetParentThing@CModeBase@CTCCreatureModeManager@@QAEAAVCThing@@XZ	4		no address in the supplied binding, self or spelling tables
+?GetCurrentGroupName@CAnimFilterOfGroup@@QBE?AVCCharString@@XZ	22		no address in the supplied binding, self or spelling tables
+?PeekData@?$CBasicString@D@@QBEPBDXZ	3		no address in the supplied binding, self or spelling tables
+?GetLength@?$CBasicString@D@@QBEKXZ	4		no address in the supplied binding, self or spelling tables
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		no address in the supplied binding, self or spelling tables
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		no address in the supplied binding, self or spelling tables
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		no address in the supplied binding, self or spelling tables
+??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	21	0040dce0	exact after full relocation
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		no address in the supplied binding, self or spelling tables
+?GetLength@CCharString@@QBEJXZ	11	00403a00	exact after full relocation
+?GetAsCharArray@CCharString@@QBEPBDXZ	15	00403a10	exact after full relocation
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		no address in the supplied binding, self or spelling tables
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		no address in the supplied binding, self or spelling tables
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	exact after full relocation
+?GetCRC@CCharString@@QBEKXZ	46	00404310	exact after full relocation
+?SetCurrentGroupName@CAnimFilterOfGroup@@QAEXABVCCharString@@@Z	77	0073dff0	exact after full relocation
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		no address in the supplied binding, self or spelling tables
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	exact after full relocation
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	exact after full relocation
+??$GetTC@VCTCCarrying@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCarrying@@@Z	112		no address in the supplied binding, self or spelling tables
+??$GetTC@VCTCWeapon@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCWeapon@@@Z	112		no address in the supplied binding, self or spelling tables
+??$GetTC@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@@Z	67		no address in the supplied binding, self or spelling tables
+??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z	69		no address in the supplied binding, self or spelling tables
+?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ	278	008d9530	exact after full relocation

@@ -1,0 +1,5 @@
+address	slot	retail_function	producer_symbol
+0122e010	0	0040f9b0	?Size@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEJXZ
+0122e010	1	00412c10	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXJ@Z
+0122e010	2	0040f9d0	?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+0122e010	3	00411250	?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z

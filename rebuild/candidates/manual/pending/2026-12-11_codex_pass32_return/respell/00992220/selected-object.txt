@@ -1,0 +1,1 @@
+0001:00000000       ?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z 0000000000401000     00992220.obj

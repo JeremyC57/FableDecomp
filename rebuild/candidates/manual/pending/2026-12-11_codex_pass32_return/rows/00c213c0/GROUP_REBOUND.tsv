@@ -1,0 +1,16 @@
+owner	field	target_or_size	symbol
+00c213c0	+0068	00c20ee0	?GetMode@CSoundEvent@@QAEJXZ
+00c213c0	+0080	00c20ee0	?GetMode@CSoundEvent@@QAEJXZ
+00c213c0	+00c3	00c34600	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ
+00c213c0	+0118	00c20c80	?SetUserGain@CSoundEvent@@QAEXM@Z
+00c213c0	+0136	00c20c50	?SetUserPitch@CSoundEvent@@QAEXM@Z
+00c213c0	+0147	00c34600	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ
+00c213c0	+0167	00c20e50	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z
+00c213c0	+0191	00c20eb0	?Set2DPosition@CSoundEvent@@QAEXM@Z
+00c213c0	FULL	415	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20ee0	+0003	00c20720	?CheckState@CSoundEvent@@QAEXJ@Z
+00c20ee0	FULL	11	?GetMode@CSoundEvent@@QAEJXZ
+00c20720	+000f	00c20744	same-section label
+00c20720	+0016	00c20740	same-section label
+00c20720	+0020	00c2073a	same-section label
+00c20720	FULL	43	?CheckState@CSoundEvent@@QAEXJ@Z

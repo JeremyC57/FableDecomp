@@ -1,0 +1,9 @@
+# CTCInventory::GetItemsListUIComponentPC at 00590F0B
+
+With the VC7.1 retail configuration, the five-list inventory builder matches all 2,907 native bytes after resolving 185 operands to 63 targets. Its rebound SHA-256 is `26d7a29ad67cc948e51643d0b6077044f73a19bcd41706b8cf2b34128e899ca7`. Run `rows/00590f0b/grouped/verify.py` with the pass32 verification environment to reproduce PRIMARY.tsv, OPERANDS.tsv and CONTEXT.tsv.
+
+The selected source places the original category builder, CTCInventory::ConstructItemCategoryListPC at 005907AB, in the same translation unit. The stock vector::push_back definition and the selected original definition-lookup templates are visible. Both the usual push_back and its visible out-of-line version reproduce the retail primary. With only the declaration visible, the compiler generates 2,912 bytes and 186 relocation fields. Removing the category definition also gives 2,912 bytes and 186 fields. The category builder in this group separately reproduces all 1,415 bytes after masking its 83 relocation fields.
+
+The native primary calls the category builder five times. Its decorated FableWin name is recorded in the parent directory's FableWin-callees.txt. Debug locals identify the is_a_spell guard and the hair, tattoo, and quick-access source scopes. The game uses the const GetQuickAccessItemGraphicIndex symbol at 00581FA4. The 24 literal references resolve against their actual null-terminated retail strings. The verifier checks the remaining registered targets and the original static TITLE_NAME. Its native initializer at 0121A8C1 passes the address 013B8B4C and the literal ITEMS TITLE to the ordinary CCharString constructor at 0099EBF0.
+
+This receipt covers the requested primary. Catalog ownership of the const quick-access entry, selection of weak definitions, and a final integrated link are separate outstanding verification gates.

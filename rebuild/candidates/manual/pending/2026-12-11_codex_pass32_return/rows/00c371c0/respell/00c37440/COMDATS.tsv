@@ -1,0 +1,9 @@
+symbol	bytes	retail_owner	result
+??1CGridCursorVisitor@@UAE@XZ	7		inline only; no unique callable retail address recovered
+??_GCGridCursorVisitor@@UAEPAXI@Z	31	00c2ac50	full bytes and operands verified
+??0CGridCursorVisitor@@QAE@XZ	9	00c2aaf0	full bytes and operands verified
+??1CMaxValueVisitor@@UAE@XZ	7	00c37430	full bytes and operands verified
+??0CMaxValueVisitor@@QAE@XZ	16	00c36da0	full bytes and operands verified
+??_GCMaxValueVisitor@@UAEPAXI@Z	30	00c37440	full bytes and operands verified
+?GetMaxRadius@CGridCursor@@QAEMXZ	74	00c37000	full bytes and operands verified
+__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ	10	01214572	full bytes and operands verified

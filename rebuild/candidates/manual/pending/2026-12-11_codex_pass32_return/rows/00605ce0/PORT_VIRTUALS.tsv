@@ -1,0 +1,7 @@
+table	slot	target	role
+012a50dc	2	00ba6ef0	renderer
+01260f0c	19	0089ac80	unloaded levels
+01260f0c	34	008a9ae0	boasts
+0127216c	28	00bfea08	pure action-point base
+01241f24	28	007ff0c0	named action points
+01241eac	28	007feaf0	single-user action points

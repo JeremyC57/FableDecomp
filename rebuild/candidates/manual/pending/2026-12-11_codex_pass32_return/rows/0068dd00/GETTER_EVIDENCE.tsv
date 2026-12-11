@@ -1,0 +1,7 @@
+build	evidence
+retail caller	0068E050 and 0068E0B7 both call 007EAC00
+retail owner	007EAC00 8b 41 0c 8b 40 30 c3 reads PActionUseDef at +0C and TutorialCategory at +30
+FableWin editor caller	021E4A02 and 021E4D3E both call the method public via thunk 0179C8F4
+FableWin PDB	0002:14356592 ?GetTutorialCategory@CTCActionUseBase@@QBE?AW4ETutorialCategory@@XZ
+Ego_r PDB	0001:4078448 ?GetTutorialCategory@CTCActionUseBase@@QBE?AW4ETutorialCategory@@XZ
+catalog owner	?M@C_007eac00@@QAEKXZ remains a stand-in for future owner rebind

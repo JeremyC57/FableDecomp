@@ -1,0 +1,3 @@
+field	symbol	target
+00c27d51	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ	00c1baa0
+00c27d6c	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27ba0

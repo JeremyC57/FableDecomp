@@ -1,0 +1,20 @@
+address	symbol	evidence
+0042fa30	??0CEngineInterpolationInfo@@QAE@XZ	Ego_r 0043CBF0, FableWin 01A3DE70. Applied COFF relocation at 01224906.
+009bedc0	?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	Ego_r 00B242A0, FableWin 03022ED0. Applied COFF relocation at 00b327a2.
+00b244f0	?PeekVideoOptionsDef@CEngine@@QAEABVCEngineVideoOptionsDef@@W4EEngineVideoOptionQuality@@@Z	Ego_r 009AEB40, FableWin 02CA1700. Applied COFF relocation at 00b32789.
+00b31d10	?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z	FableWin 02DA8B40, Ego_d Engine_Primitive_Renderer.obj 30-byte SetCurrentInterpolateInfo; FableWin calls this setter at 02DA891B. Verified compiled section in 00b32660.
+00b32660	?FrameStart@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentParams@@@Z	Ego_r 009D2AB0, FableWin 02DA8810. Verified compiled section in 00b32660.
+00bacd90	?FrameStart@CEnginePrimitiveManager@@UAEXXZ	Ego_r 00A444C0, FableWin 02E17600. FrameStart virtual dispatch and the raw retail/editor vtables agree.
+00bb1ef0	?FrameStart@CEngineClothRenderer@@UAEXXZ	Ego_r 00A67DB0, FableWin 02E73410. FrameStart virtual dispatch and the raw retail/editor vtables agree.
+00bcee20	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z	Ego_r 00A83550, FableWin 02E784F0. The five retail and FableWin vtables agree; VIRTUAL_CALLS.tsv.
+00bcef80	?CalcInterpolatedObjectTransform@CEngineInternalPrimitiveAnimatedMesh@@UBEXAAVCMatrix3x4@@M_N@Z	Ego_r 00A836E0, FableWin 02E787B0. The five retail and FableWin vtables agree; VIRTUAL_CALLS.tsv.
+00bcf670	?CalcInterpolatedObjectTransform@CEngineInternalPrimitive2DAnimatedMesh@@UBEXAAVCMatrix3x4@@M_N@Z	Ego_r 00A83F50, FableWin 02E79C10. The five retail and FableWin vtables agree; VIRTUAL_CALLS.tsv.
+00c25970	?GetMagnitude@C3DVector@@QBEMXZ	FableWin 01B52910. Verified compiled section in 00bcee20.
+01436e1c	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	Ego_r PUB32 0003:507252, FableWin PUB32 0004:557052. Applied COFF relocation at 00b32798.
+01436e60	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	Ego_r PUB32 0003:507320, FableWin PUB32 0004:557120. Applied COFF relocation at 00b32661.
+01436e80	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A	Ego_r PUB32 0003:507352, FableWin PUB32 0004:557152. Applied COFF relocation at 00bcee71.
+01436ea0	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	Ego_r PUB32 0003:507388, FableWin PUB32 0004:557188. Applied COFF relocation at 00b327f3.
+01436ea4	?GPEngine@NEngineInternal@@3PAVCEngine@@A	Ego_r PUB32 0003:507392, FableWin PUB32 0004:557192. Applied COFF relocation at 00b32783.
+01436eb0	?GPVideoOptions@NEngineInternal@@3PBVCEngineVideoOptions@@B	Ego_r PUB32 0003:507404, FableWin PUB32 0004:557204. Applied COFF relocation at 00b3277a.
+0143b8d8	?CurrentRenderFrame@CEngineInternalPrimitiveBase@@0GA	Ego_r PUB32 0003:524464, FableWin PUB32 0004:583072. Applied COFF relocation at 00b3271e.
+0143b8e0	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	Ego_r PUB32 0003:524472, FableWin PUB32 0004:583088. Applied COFF relocation at 00b32715.

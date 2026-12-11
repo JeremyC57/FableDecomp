@@ -1,0 +1,7 @@
+address	registered_self	registered_reloc_owners
+00de4710	none	00de0850: ?DisappearFollowers@CQ_RansomVictimScript@NScript@@QAEXXZ
+00cd2725	??$__destroy_aux@PAVCScriptRecord16@@@std@@YIXPAVCScriptRecord16@@0ABU__false_type@0@@Z	00cd319b: ?Consume_00cd2725@@YIXPAX0PAD@Z || 00cd3228: ??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z || 00cd325f: ?AutoTinyFinishRead_00cd2725@@YIXPAX0PAD@Z
+00cd319b	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	00cbfb7d: ??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ
+00cd325f	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	00cd36df: ?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXXZ
+00cd36df	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z	00cd378d: ?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z || 00cd3a79: ?InsertGrow@CRetailVector_CElement16_00905330@@QAEXPAUCElement16_00905330@@ABU2@ABUSScalarTag@@K_N@Z
+012dcee8	none	none

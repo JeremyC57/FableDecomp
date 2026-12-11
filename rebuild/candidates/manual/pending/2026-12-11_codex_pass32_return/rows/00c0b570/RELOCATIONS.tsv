@@ -1,0 +1,15 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00c0b570	00c0b579	__real@3a83126f	__real@3a83126f	6	0	01266300	01266300
+00c0b570	00c0b58d	?SetImmediate@CRampedParam@@QAEXM@Z	?SetImmediate@CRampedParam@@QAEXM@Z	20	0	00c0b510	00c0b510
+00c0b570	00c0b5a5	?WrapAngle@@YGMM@Z	?WrapAngle@@YGMM@Z	20	0	00c0b4c0	00c0b4c0
+00c0b570	00c0b5af	__real@40490fdb	__real@40490fdb	6	0	0128f604	0128f604
+00c0b570	00c0b5c0	__real@40c90fdb	__real@40c90fdb	6	0	0128f608	0128f608
+00c0b570	00c0b5ca	__real@c0490fdb	__real@c0490fdb	6	0	012b1eb8	012b1eb8
+00c0b570	00c0b5d9	__real@40c90fdb	__real@40c90fdb	6	0	0128f608	0128f608
+00c0b570	00c0b602	__real@3f000000	__real@3f000000	6	0	0122f59c	0122f59c
+00c0b570	00c0b61b	_kOctaveScale	_kOctaveScale	6	0	0125a4dc	0125a4dc
+00c0b570	00c0b638	__real@3e2aaaab	__real@3e2aaaab	6	0	0125d640	0125d640
+00c0b570	00c0b67b	?InvertMatrix3x4@@YIXPAVCMatrix3x4@@ABV1@@Z	?InvertMatrix3x4@@YIXPAVCMatrix3x4@@ABV1@@Z	20	0	00c1d1c0	00c1d1c0
+00c0b570	00c0b6b9	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc
+00c0b570	00c0b6dd	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc
+00c0b570	00c0b6ff	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc

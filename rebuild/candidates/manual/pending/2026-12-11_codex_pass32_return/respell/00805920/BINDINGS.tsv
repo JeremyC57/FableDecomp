@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00805920	??RCTargetPointFilter_FurtherFromPosThan@@QBE_NABUCTargetPoint@@@Z	??RCTargetPointFilter_FurtherFromPosThan@?A0x679bfd01@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	self

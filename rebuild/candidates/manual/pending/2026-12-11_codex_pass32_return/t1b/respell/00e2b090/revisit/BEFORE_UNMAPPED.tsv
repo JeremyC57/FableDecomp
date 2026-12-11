@@ -1,0 +1,11 @@
+symbol	emitted_length
+??4CBaseClass@@QAEAAV0@ABV0@@Z	5
+??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ	16
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	53
+??0CEntityScriptBindingBase@@QAE@XZ	3
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	3
+?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ	53
+??8CCharString@@QBE_NPBD@Z	53
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	3
+??0?$CEntityScriptBinding@VCV_AmbushScamScript@NScript@@@@QAE@ABVCCharString@@PAVCV_AmbushScamScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z	53
+??0?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_AmbushScamScript@NScript@@P823@AEXXZ@Z	46

@@ -1,0 +1,4 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+009fa280	009fa2d3	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	20	0	009a4ec0	009a4ec0
+009fa280	009fa2f0	?GD3DFormats@@3QBVCD3DFormatInfo@@B	?GD3DFormats@@3QBVCD3DFormatInfo@@B	6	0	0129ba40	0129ba40
+009fa280	009fa32b	?CalcByteLength@CTexture@@AAEXXZ	?CalcByteLength@CTexture@@AAEXXZ	20	0	009f9ee0	009f9ee0

@@ -1,0 +1,3 @@
+# Typed texture owner port
+
+The original landed source and fixture are preserved in before_source.txt and before_test.txt. BINDINGS.tsv comes from the old and new COFF relocation records. RELOCATIONS.tsv verifies resolved fields and any nonzero addends against the retail executable. COMDATS.tsv lists all emitted functions. The stock pickany result is in pickany.log. The shared texture fixture exercises all four mutually linked owner bodies. Native case counts are recorded in the individual run logs. The parent row’s NEW_NAMES.tsv, PROBES.md and SDK_VTABLES.tsv cover the PDB evidence and Direct3D dispatches.

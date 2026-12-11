@@ -1,0 +1,13 @@
+# CAmbientEvent::Trigger at 00C61D10
+
+VC7.1 RTM 13.10.3077 rebuilt the ordinary source against the combined headers with /O2 /Oy /W3. All 581 bytes through the native ret 4 at 00C61F52 match, including all 28 resolved COFF fields. The byte following the return is CC. The primary operand table separately records the two data fields of the 57-byte CPKVoiceParams constructor at 00C10A30. The empty C3DVector constructor is a three-byte fold with 1,219 candidate image locations.
+
+The native incoming call is at 00C44C16 in CAmbientEmitter::ProcessEvents. Its receiver is the popped 16-byte ambient event. The event's constructor and GetContext/GetEventManager support the event, emitter and sound-manager types. No PDB private symbol for this middleware routine was recovered. The original manifest label and earlier guessed aggregate names are superseded by the documented receiver and typed calls.
+
+The playback record's embedded position starts at +30. The selected world height and relative flag land at +38 and +3C. This preserves the bank's independent range words at +48 and +4C. GetTrackHeight uses the XY world key, the disabled-grid return and the provider's first native slot. The random gate multiplies before unsigned-to-float conversion and retains the native 2^32 correction.
+
+The standalone and directly linked owner fixtures each completed 4,096 event paths and 32,032 checks. They cover empty cells, random suppression, volume suppression, both level policies, distance overrides, two bank layers, provider/default height, four independently supplied rand results, the final manager arguments, and the retained position/range fields. Every one of the twelve concrete ports under respell also ran the source and selected-object fixture against this shared header tree. The total COFF check covered 20 resolved native code/data sections and 54 fields across all thirteen objects. Each port records its own before/after bindings, native operands and fixture logs. HEADER_USERS.tsv contains thirteen clean stock-owner rebuilds, including 00BE6F70.
+
+The root naming proposals are the nineteen entries in NEW_NAMES.tsv and the eighteen independently rebound owner/call fields in NAME_CONFLICTS.tsv. Scoped labels for merged floating-point literals can differ across source files. CALLER_NAME_CENSUS.tsv identifies six historical secondary sources whose old concrete calls still require individual source/fixture ports. It also distinguishes the old rand tracker pseudonym from the current stock source, which already imports rand.
+
+The current.cpp baseline documents the initially corrected field layout before selecting the final arithmetic shape. It has 73 differing byte positions. The directly named 00c61d10.cpp is the verified primary.

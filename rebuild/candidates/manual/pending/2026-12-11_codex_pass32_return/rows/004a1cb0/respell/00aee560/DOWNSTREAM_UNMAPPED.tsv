@@ -1,0 +1,9 @@
+symbol
+??0C2DVector@@QAE@MM@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+??0CEnginePrimitive@@IAE@W4EEnginePrimitiveType@@W4EEngineInterpolationSet@@@Z
+??0CMatrix3x4@@QAE@XZ
+?SetInverse@CMatrix3x4@@QAEXABV1@@Z
+?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?IsEmitter2D@CParticleEmitter@NParticleEngine@@QBE_NXZ

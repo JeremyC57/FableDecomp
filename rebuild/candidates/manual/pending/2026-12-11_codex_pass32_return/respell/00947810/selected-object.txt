@@ -1,0 +1,1 @@
+0001:00000000       ??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z 0000000000401000     00947810.obj

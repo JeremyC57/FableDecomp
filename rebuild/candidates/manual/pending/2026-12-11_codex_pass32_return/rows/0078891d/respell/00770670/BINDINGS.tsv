@@ -1,0 +1,2 @@
+kind	field	before_symbol	after_symbol
+self	00770670	?__destroy_aux@std@@YIXPAU?$CRetailVector@K@FableDestroy_00770670@@0ABU__false_type@@@Z	??$__destroy_aux@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@0ABU__false_type@0@@Z

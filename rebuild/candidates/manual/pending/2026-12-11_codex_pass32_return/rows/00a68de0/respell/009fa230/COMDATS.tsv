@@ -1,0 +1,3 @@
+symbol	size	retail_owner	verification
+?Uninitialise@CTexture@@QAEXXZ	34	009f9f70	exact after full relocation
+?InitialiseFromPreallocatedTexture@CTexture@@QAE_NPAUIDirect3DTexture9@@@Z	74	009fa230	exact after full relocation

@@ -1,0 +1,5 @@
+build	procedure	pdb_name_file_offset	locals
+Ego_d	GFDebugPDynamicCast<CTCBase *,CTCPhysicsBase *>	0x36f1e37	original_val,new_type,new_val
+Ego_d	GFDebugPDynamicCast<CTCBase const *,CTCThingOwner const *>	0x1413103	original_val,new_type,new_val
+FableWin	GFDebugPDynamicCast<CTCBase *,CTCPhysicsBase *>	0x36e2d7f	original_val,new_type,new_val
+FableWin	GFDebugPDynamicCast<CTCBase const *,CTCThingOwner const *>	0x1412bab	original_val,new_type,new_val

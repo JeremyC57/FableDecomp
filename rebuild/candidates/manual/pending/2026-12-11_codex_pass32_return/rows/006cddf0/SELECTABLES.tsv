@@ -1,0 +1,52 @@
+symbol	bytes	operands	registry_address	comparison
+_fabsf	7	0		unregistered
+_sqrtf	7	0		unregistered
+?fabs@@YAMM@Z	7	0	00415a10	equal
+?sqrt@@YAMM@Z	7	0		unregistered
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18	2		unregistered
+?GFFastSqrt@@YIMM@Z	9	0		unregistered
+??0C2DCoordI@@QAE@JJ@Z	18	0		unregistered
+?GFFastOneOverSqrt@@YIMM@Z	82	3		unregistered
+?GFSqr@@YIMM@Z	11	0		unregistered
+??0C3DVector@@QAE@MMM@Z	25	0		unregistered
+??0C3DVector@@QAE@ABV0@@Z	25	0		unregistered
+??GC3DVector@@QBE?BV0@ABV0@@Z	35	0		unregistered
+??HC3DVector@@QBE?BV0@ABV0@@Z	35	0		unregistered
+??DC3DVector@@QBE?BV0@M@Z	35	0		unregistered
+?GetSquaredMagnitude2D@C3DVector@@QBEMXZ	20	0		unregistered
+?GetMagnitude2D@C3DVector@@QBEMXZ	22	0		unregistered
+?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ	37	2		unregistered
+?Normalise@C3DVector@@QAEAAV1@XZ	144	3		unregistered
+??0C2DVector@@QAE@MM@Z	18	0		unregistered
+?Dot@C2DVector@@QBEMABV1@@Z	19	0		unregistered
+??0C2DVector@@QAE@ABVC3DVector@@@Z	19	0		unregistered
+??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	44	0	00434740	equal
+?GetType@CClass@@QBEKXZ	5	0		unregistered
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	4	0		unregistered
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ	4	0		unregistered
+?GetRadius@CTCPhysicsBase@@QBEMXZ	4	0		unregistered
+??0CThingFilter_IsNot@@QAE@ABVCThing@@@Z	11	0		unregistered
+?StatGetInterfaceType@CTCCreatureNavigation@@SI?AW4ETCInterfaceType@@XZ	6	0		unregistered
+?begin@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEPAPBVCThingCreatureBase@@XZ	3	0		unregistered
+?end@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEPAPBVCThingCreatureBase@@XZ	4	0		unregistered
+??0?$allocator@PBVCThingCreatureBase@@@std@@QAE@XZ	3	0		unregistered
+??1?$allocator@PBVCThingCreatureBase@@@std@@QAE@XZ	1	0		unregistered
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	0		unregistered
+?GetPointer@?$CIntelligentPointer@$$CBVCThing@@@@ABEPBVCThing@@XZ	5	1		unregistered
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	0		unregistered
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	0		unregistered
+??$max@J@std@@YAABJABJ0@Z	17	0		unregistered
+??$GFLimitLower@JJ@@YIXAAJABJ@Z	9	0		unregistered
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	0		unregistered
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCCreatureNavigation@@@@YIPBVCTCCreatureNavigation@@PBVCTCBase@@PBV0@@Z	3	0		unregistered
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ	5	1		unregistered
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	0		unregistered
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	0		unregistered
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0	004365b0	equal
+?GetPThingToNotAvoid@CTCCreatureNavigation@@QBEPBVCThing@@XZ	8	1		unregistered
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	34	1		unregistered
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	0		unregistered
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	3	00410de0	equal
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	3	004118c0	equal
+??$PeekTC@$$CBVCTCCreatureNavigation@@@CThing@@QBE_NPAPBVCTCCreatureNavigation@@@Z	68	1		unregistered
+?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	1044	29	006cddf0	equal

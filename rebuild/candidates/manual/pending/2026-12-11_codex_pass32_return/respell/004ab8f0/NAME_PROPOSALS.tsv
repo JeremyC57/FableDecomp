@@ -1,0 +1,2 @@
+address	old_symbol	canonical_symbol	evidence
+004ab8f0	?IsThingAlive_004ab8f0@@YI_NAAV?$CIntelligentPointer@VCThing@@@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	Both PDB public sets name the const-reference specialization. FableWin FrameUpdate +08CE calls this specialization. The retail 0072FFCA operand and the double GetPItem call identify this 36-byte owner.

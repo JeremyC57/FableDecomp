@@ -1,0 +1,5 @@
+address	symbol	bytes	relocations	differences
+0043ce90	?Initialise@C3DVector@@QAEXMMM@Z	23	0	0
+00403a00	?GetLength@CCharString@@QBEJXZ	11	0	0
+00403a10	?GetAsCharArray@CCharString@@QBEPBDXZ	15	1	0
+00404310	?GetCRC@CCharString@@QBEKXZ	46	3	0

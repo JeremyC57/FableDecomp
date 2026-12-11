@@ -1,0 +1,2 @@
+address	old_symbol	canonical_symbol	evidence
+0062e7e0	?PushBack_dword_0062e7e0@CRetailVector_dword@@QAEXABJ@Z	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z	Ego_r S_PUB32 0001:5478112 and FableWin S_PUB32 0002:12919600 name the const-reference overload. FableWin FrameUpdate +05A8 pushes CThingMarker* into shuffled_markers. The native 0072FDB9 call matches the STLport vector body and its marker-typed 0062E190 overflow owner.

@@ -1,0 +1,5 @@
+linker	configuration	regular_owner	scalar_owner	fixture
+lld	linked	006e7b80.obj	006e7bd0.obj	MovieBase passed 4403 cases
+lld	source	standalone.obj	standalone.obj	MovieBase passed 4403 cases
+ms	linked	006e7b80.obj	006e7bd0.obj	MovieBase passed 4403 cases
+ms	source	standalone.obj	standalone.obj	MovieBase passed 4403 cases

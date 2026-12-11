@@ -1,0 +1,25 @@
+form	size	fields	aligned_instructions	pre_call_difference	scalar_start	scalar_difference	error
+kernel-XYZ-0-0	2735	14	816	2	912	0	
+kernel-XYZ-0-1	2735	14	817	0	912	0	
+kernel-XYZ-1-0	2735	14	816	2	912	0	
+kernel-XYZ-1-1	2735	14	817	0	912	0	
+kernel-ZYX-0-0	2735	14	794	95	912	0	
+kernel-ZYX-0-1	2735	14	795	93	912	0	
+kernel-ZYX-1-0	2735	14	794	95	912	0	
+kernel-ZYX-1-1	2735	14	795	93	912	0	
+kernel-ZXY-0-0	2735	14	798	95	912	0	
+kernel-ZXY-0-1	2735	14	799	93	912	0	
+kernel-ZXY-1-0	2735	14	798	95	912	0	
+kernel-ZXY-1-1	2735	14	799	93	912	0	
+kernel-XZY-0-0	2735	14	798	95	912	0	
+kernel-XZY-0-1	2735	14	799	93	912	0	
+kernel-XZY-1-0	2735	14	798	95	912	0	
+kernel-XZY-1-1	2735	14	799	93	912	0	
+kernel-YXZ-0-0	2735	14	810	10	912	0	
+kernel-YXZ-0-1	2735	14	811	8	912	0	
+kernel-YXZ-1-0	2735	14	810	10	912	0	
+kernel-YXZ-1-1	2735	14	811	8	912	0	
+kernel-YZX-0-0	2735	14	810	10	912	0	
+kernel-YZX-0-1	2735	14	811	8	912	0	
+kernel-YZX-1-0	2735	14	810	10	912	0	
+kernel-YZX-1-1	2735	14	811	8	912	0	

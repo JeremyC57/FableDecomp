@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CLipSyncDataBank.h",
+    "old_text": "class CLipSyncDataBank : public CBankFileAsync {\npublic:\n",
+    "new_text": "class CLipSyncDataBank : public CBankFileAsync {\npublic:\n#ifdef FABLE_RETAIL_LIPSYNC_BANK_CLOSE\n    // FableWin 0310D120 and 0310D1A0. The retail bank exposes Close as a virtual override.\n    virtual void Close();\n#ifdef FABLE_RETAIL_LIPSYNC_BANK_DTOR\n    virtual ~CLipSyncDataBank(); // FableWin 0310D050, retail 00A42CE0.\n    // Both original PDBs and retail RTTI table 0129D3D4, slots 8, 10, 12, 16 and 19.\n    virtual unsigned long GetDataFormatVersion();\nprotected:\n    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);\n    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);\n    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long,\n                                         const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);\n    virtual CCharString GetEnumerationType(unsigned long) const;\npublic:\n#endif\nprivate:\n    void CloseData() { Entries.clear(); }\npublic:\n#endif\n"
+  }
+]

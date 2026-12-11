@@ -1,0 +1,7 @@
+# COpinionReactionManager::GetAttitudeOrReactionType
+
+The historical draft stopped after the faction guard and used a pointer signature. The retained implementation was hand authored against the shared headers, the retail control flow, and the original named parameters and locals. Both PDBs and the recursive retail call identify the private const method taking a const CThing reference and a pointer to const CTCOpinionSource. Its ordinary build matches all 1,405 bytes. PRIMARY_OPERANDS.tsv records all 23 operands, including the call back into the method. Rebinding gives SHA-256 79d13730c010e2ba0c8a53e9238b085a73964704b169414e56ce97664a7a4fcd.
+
+The first full version produced 1,296 bytes and called LowerBound at all four sites. Making the shared const LowerBound definition visible gave the two original calls and two inlined wife-component searches, reaching 1,405 bytes. The last ten differences were one x87 comparison. Writing the comparison as the existing category value less than the new match strength reproduced its load order and branch. The source uses the PDB-named local THRESHOLD. Its binary32 value is 0.01f at 01230A5C. Both public symbol tables contain the exact compiler pool spelling. The 00800000 catalogue code reference is a component presence bit within a TEST instruction.
+
+The component test uses the shared THING_TYPE_AI_CREATURE enumerator. Recompiling this named form with VC 7.1.3077 preserves all 1,405 bytes and 23 operand positions.

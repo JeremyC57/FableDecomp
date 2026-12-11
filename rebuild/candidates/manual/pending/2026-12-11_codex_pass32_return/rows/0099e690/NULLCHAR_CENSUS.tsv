@@ -1,0 +1,16 @@
+representative	recorded_symbol	status
+00403a10	?g_EmptyCharString_0129AAF4@@3PADA	corrected body in respell/00403a10
+00404720	?g_emptyLiteral_0129aaf4@@3PADA	pre-existing binder needs review
+004b7980	?g_emptyLiteral_0129aaf4@@3QBDB	pre-existing binder needs review
+004fb880	?g_CCharStringEmptyText@@3PADA	pre-existing binder needs review
+009d4f90	?g_emptyString@@3QBDB	pre-existing binder needs review
+00a63db0	?EmptyString@@3PADA	pre-existing binder needs review
+004380a0	?g_szEmpty@@3QBDB	pre-existing binder needs review
+00407e10	?g_EmptyCharString@@3PADA	pre-existing binder needs review
+009eb590	?EmptyString@X_009eb590@@3QBDB	pre-existing binder needs review
+00830150	?CUnprovenGlobal_0129aaf4@@3QBDB	pre-existing binder needs review
+00ae8d50	?NullChar@CCharString@@1DB	uses proven NullChar
+00501d30	?NullChar@CCharString@@2DB	pre-existing binder needs review
+009eb2c0	?g_emptyText_0129aaf4@@3QBDB	pre-existing binder needs review
+0073e1d0	?g_EmptyString@@3QBDB	pre-existing binder needs review
+005dcf70	?Empty@NErase005dcf70@@3QBDB	pre-existing binder needs review

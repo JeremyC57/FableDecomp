@@ -1,0 +1,10 @@
+address	operand	target_or_size	kind	addend_or_count	symbol
+00a438e0	FULL	88		0	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a43a00	FULL	50		0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+00a42c00	+001c	00a438e0	20	0	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a42c00	+0030	00a43a00	20	0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+00a42c00	FULL	62		2	?CloseData@CLipSyncDataBank@@AAEXXZ
+00a42da0	+001c	00a438e0	20	0	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a42da0	+0030	00a43a00	20	0	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+00a42da0	+003d	009ce360	20	0	?Close@CBankFile@@UAEXXZ
+00a42da0	FULL	69		3	?Close@CLipSyncDataBank@@UAEXXZ

@@ -1,0 +1,16 @@
+table	retail_table	slot	emitted_symbol	selected_symbol	retail_function
+??_7CIPhysicsFacesSegmentBase@@6B@	0129de70	0	__purecall	__purecall	00bfea08
+??_7CIPhysicsFacesSegmentBase@@6B@	0129de70	1	__purecall	__purecall	00bfea08
+??_7CIPhysicsFacesSegmentBase@@6B@	0129de70	2	__purecall	__purecall	00bfea08
+??_7CIPhysicsFacesSegmentBase@@6B@	0129de70	3	??_ECIPhysicsFacesSegmentBase@@UAEPAXI@Z	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z	00a85f90
+??_7CIPhysicsFacesSegmentBase@@6B@	0129de70	4	__purecall	__purecall	00bfea08
+??_7CPhysicsFacesSegmentBranch@@6B@	0129de88	0	?HasChildren@CPhysicsFacesSegmentBranch@@MBE_NXZ	?HasChildren@CPhysicsFacesSegmentBranch@@MBE_NXZ	00a86f10
+??_7CPhysicsFacesSegmentBranch@@6B@	0129de88	1	?Sizeof@CPhysicsFacesSegmentBranch@@MBEJXZ	?Sizeof@CPhysicsFacesSegmentBranch@@MBEJXZ	00a85fb0
+??_7CPhysicsFacesSegmentBranch@@6B@	0129de88	2	?GetNoFaces@CPhysicsFacesSegmentBranch@@MBEJXZ	?GetNoFaces@CPhysicsFacesSegmentBranch@@MBEJXZ	00a85fd0
+??_7CPhysicsFacesSegmentBranch@@6B@	0129de88	3	??_ECPhysicsFacesSegmentBranch@@MAEPAXI@Z	??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z	00a86f60
+??_7CPhysicsFacesSegmentBranch@@6B@	0129de88	4	?GetPossibleCollisionSet@CPhysicsFacesSegmentBranch@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z	?GetPossibleCollisionSet@CPhysicsFacesSegmentBranch@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z	00a86030
+??_7CPhysicsFacesSegmentLeaf@@6B@	0129dea4	0	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ	00a87110
+??_7CPhysicsFacesSegmentLeaf@@6B@	0129dea4	1	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ	00a86100
+??_7CPhysicsFacesSegmentLeaf@@6B@	0129dea4	2	?GetNoFaces@CPhysicsFacesSegmentLeaf@@MBEJXZ	?GetNoFaces@CPhysicsFacesSegmentLeaf@@MBEJXZ	00a860f0
+??_7CPhysicsFacesSegmentLeaf@@6B@	0129dea4	3	??_ECPhysicsFacesSegmentLeaf@@MAEPAXI@Z	??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z	00a87120
+??_7CPhysicsFacesSegmentLeaf@@6B@	0129dea4	4	?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z	?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z	00a86e20

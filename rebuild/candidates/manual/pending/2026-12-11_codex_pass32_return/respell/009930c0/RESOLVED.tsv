@@ -1,0 +1,7 @@
+address	site	target_or_size	symbol
+009930c0	+001c	009929c0	??$__copy_backward@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+009930c0	+002f	00992630	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z
+009930c0	+0038	00992510	??1CRegisteredBank@CASoundManager@@QAE@XZ
+009930c0	+0056	009922f0	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+009930c0	+005d	009928f0	??$__unguarded_linear_insert@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@U10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+009930c0	+0066	00992510	??1CRegisteredBank@CASoundManager@@QAE@XZ

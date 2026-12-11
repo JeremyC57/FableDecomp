@@ -1,0 +1,3 @@
+variant	offset	target	symbol
+before	0x18	004abe90	??0CElement12_004abe90@@QAE@ABU0@@Z
+after	0x18	004abe90	??0CScriptThing@@QAE@ABV0@@Z

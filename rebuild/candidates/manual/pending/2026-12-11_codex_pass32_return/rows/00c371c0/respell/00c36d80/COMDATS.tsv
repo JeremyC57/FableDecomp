@@ -1,0 +1,9 @@
+symbol	bytes	retail_owner	result
+??1CGridCursorVisitor@@UAE@XZ	7		inline only; no unique callable retail address recovered
+??_GCGridCursorVisitor@@UAEPAXI@Z	31	00c2ac50	full bytes and operands verified
+??0CGridCursorVisitor@@QAE@XZ	9	00c2aaf0	full bytes and operands verified
+??1CGridFractionVisitor@@UAE@XZ	7	00c37400	full bytes and operands verified
+??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	18	00c36d80	full bytes and operands verified
+??_GCGridFractionVisitor@@UAEPAXI@Z	30	00c37410	full bytes and operands verified
+?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z	77	00c36fb0	full bytes and operands verified
+__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z	10	01214560	full bytes and operands verified

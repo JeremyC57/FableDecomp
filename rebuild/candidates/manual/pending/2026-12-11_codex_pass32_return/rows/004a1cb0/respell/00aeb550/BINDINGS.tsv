@@ -1,0 +1,5 @@
+kind	field	before_symbol	after_symbol
+self	00aeb550	?StartFrame@CParticleEmitterManager@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	?StartFrame@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+operand	00aeb5ad	??3@YAXPAX@Z	??3@YAXPAX@Z
+operand	00aeb5bc	_free	_free
+operand	00aeb5e0	?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z

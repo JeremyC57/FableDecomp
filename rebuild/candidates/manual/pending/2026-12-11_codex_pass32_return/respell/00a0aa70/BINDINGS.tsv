@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00a0aa70	?M@C00a0aa70@@QAEXHH@Z	?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z	self

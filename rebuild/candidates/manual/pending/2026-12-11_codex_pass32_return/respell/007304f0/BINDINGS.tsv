@@ -1,0 +1,3 @@
+native	offset	target_or_size	symbol
+007304f0	+0018	00bfeb16	_rand
+007304f0	FULL	64	??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z

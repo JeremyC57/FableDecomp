@@ -1,0 +1,54 @@
+owner	COFF_offset	retail_instruction	target	symbol	evidence
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+000a	007d2ff9	005eb9e0	?FrameUpdate@CTCTavernGame@@UAEXXZ	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+002d	007d301c	007d4bd0	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0045	007d3034	005e9b10	?HideMesh@CTCTavernGame@@SIXPAVCThing@@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+007b	007d306a	005e9b10	?HideMesh@CTCTavernGame@@SIXPAVCThing@@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+009c	007d308a	0122ded8	__real@3f800000	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+00b0	007d309e	0126f428	__real@3da8f5c2	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+00ba	007d30a8	0126f428	__real@3da8f5c2	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+00fb	007d30e9	01237f08	__real@3e22f983	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0101	007d30ef	0122dedc	__real@00000000	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0112	007d3100	0122ded8	__real@3f800000	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0125	007d3113	01237f00	__real@3ff0000000000000	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+012a	007d3119	00bfeb28	__CIfmod	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0130	007d311e	0122dedc	__real@00000000	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+013d	007d312b	0122ded8	__real@3f800000	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0143	007d3131	0122f59c	__real@3f000000	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+017e	007d316d	005eabc0	?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0191	007d317f	01375550	?ConstantFPS@CMainGameComponent@@1JA	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+019c	007d318a	0122ded8	__real@3f800000	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+01a2	007d3190	012305a0	__real@3e4ccccd	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+01b4	007d31a3	008ef520	?UpdateCoins@CTCTavernGameCoinBase@@QAEXM@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+01dd	007d31cb	0126f3c8	__real@3f666666	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+020b	007d31fa	008ef910	?UpdateCoinSounds@CTCTavernGameCoinBase@@QAEX_N@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0223	007d3212	005ed4a0	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+024d	007d323b	0126f3c8	__real@3f666666	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+025b	007d324a	0126f1c8	??_C@_0BG@FHPCKDIB@TAVERN_GAME_LOSE_GAME?$AA@	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0268	007d3257	0099ebf0	??0CCharString@@QAE@PBDJ@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0274	007d3263	005ea950	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+027d	007d326c	0099eae0	??1CCharString@@QAE@XZ	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0291	007d3280	005e9e70	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+02a3	007d3292	005e9e70	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+02aa	007d3299	005eb080	?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+02ba	007d32a9	008ef1b0	?AtRest@CTCTavernGameCoinBase@@QAE_NM@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+02d3	007d32c1	0122ded8	__real@3f800000	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0326	007d3315	0126f1e0	??_C@_0BF@GECGOIEA@TAVERN_GAME_WIN_GAME?$AA@	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0333	007d3322	0099ebf0	??0CCharString@@QAE@PBDJ@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+033f	007d332e	005ea950	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0348	007d3337	0099eae0	??1CCharString@@QAE@XZ	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+035c	007d334b	005e9e70	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+036e	007d335d	005e9e70	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0375	007d3364	005eb080	?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+037f	007d336e	0126f414	??_C@_0BE@GONOIMEB@TAVERN_GAME_CORRECT?$AA@	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0388	007d3377	0099ebf0	??0CCharString@@QAE@PBDJ@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0394	007d3383	005ea950	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+039d	007d338c	0099eae0	??1CCharString@@QAE@XZ	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+03aa	007d3399	007d2ef0	?SetupForNewRound@CTCTavernGameCoinGolf@@AAEXXZ	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+03c7	007d33b6	0126f1c8	??_C@_0BG@FHPCKDIB@TAVERN_GAME_LOSE_GAME?$AA@	Literal bytes checked against retail pool
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+03d4	007d33c3	0099ebf0	??0CCharString@@QAE@PBDJ@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+03e0	007d33cf	005ea950	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+03e9	007d33d8	0099eae0	??1CCharString@@QAE@XZ	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+03fd	007d33ec	005e9e70	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+045a	007d3449	005e9b20	?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+0485	007d3474	008ef910	?UpdateCoinSounds@CTCTavernGameCoinBase@@QAEX_N@Z	Packet PDB/CRT target
+?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	+048c	007d347b	008ef2f0	?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ	Packet PDB/CRT target

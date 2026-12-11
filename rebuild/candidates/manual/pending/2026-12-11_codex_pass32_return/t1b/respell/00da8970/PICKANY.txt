@@ -1,0 +1,3 @@
+EQ  004aa900 42 ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ 
+EQ  008ac970 50 ??1CScriptThingVector@@QAE@XZ 
+EQ  004abe90 33 ??0CScriptThing@@QAE@ABV0@@Z 

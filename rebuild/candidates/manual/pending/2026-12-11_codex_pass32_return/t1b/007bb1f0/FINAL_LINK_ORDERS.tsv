@@ -1,0 +1,4 @@
+order	selected_scalar	selected_frame	selected_scan	cases
+scalar_owner.obj,scoped_final.obj	scalar_owner.obj	scoped_final.obj	scoped_final.obj	17022 PASS
+scoped_final.obj,scalar_owner.obj	scoped_final.obj	scoped_final.obj	scoped_final.obj	17022 PASS
+scoped_final.obj	scoped_final.obj	scoped_final.obj	scoped_final.obj	17022 PASS

@@ -1,0 +1,4 @@
+address	site	target_or_size	symbol
+00992940	+0043	00992630	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z
+00992940	+006c	00992630	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z
+00992940	+0075	00992510	??1CRegisteredBank@CASoundManager@@QAE@XZ

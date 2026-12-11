@@ -1,0 +1,19 @@
+caller	offset	field	target	operand	evidence
+00df2d30	0022	00df2d52	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00df2d30	0031	00df2d61	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	retail literal
+00df2d30	003a	00df2d6a	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00df2d30	0055	00df2d85	0099eae0	??1CCharString@@QAE@XZ	bound
+00df2d30	0064	00df2d94	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00df2d30	0075	00df2da5	0099a380	??0CBaseObject@@IAE@XZ	bound
+00df2d30	007e	00df2dae	0122d70e	??_C@_00CNPNBAHC@?$AA@	retail literal
+00df2d30	008a	00df2dba	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	bound
+00df2d30	0097	00df2dc7	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00df2d30	00b5	00df2de5	0099eae0	??1CCharString@@QAE@XZ	bound
+00df2d30	00ce	00df2dfe	01271d6c	??_C@_0BJ@EGLGLMH@OBJECT_LPDD_FIREHEART_01?$AA@	retail literal
+00df2d30	00db	00df2e0b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+00df2d30	00f4	00df2e24	0099eae0	??1CCharString@@QAE@XZ	bound
+00df2d30	0114	00df2e44	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	bound
+00df2d30	0120	00df2e50	0126008c	??_7CScriptGameResourceObjectBase@@6B@	bound
+00df2d30	0125	00df2e55	0099a430	??1CBaseObject@@MAE@XZ	bound
+00df2d30	013a	00df2e6a	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound
+00df2d30	014d	00df2e7d	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	bound

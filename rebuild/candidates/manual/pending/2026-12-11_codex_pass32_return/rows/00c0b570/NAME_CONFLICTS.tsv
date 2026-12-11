@@ -1,0 +1,2 @@
+target	witness	reason
+00c0b510	00c3a970	Had CInterpolatedFloat::Reset(float); the independently recompiled constructor now calls its actual CRampedParam base member. See before/after COFF.

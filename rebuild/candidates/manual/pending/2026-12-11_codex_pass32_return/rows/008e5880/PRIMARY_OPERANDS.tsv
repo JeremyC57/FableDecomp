@@ -1,0 +1,25 @@
+native_field	compiled_offset	native_target	compiled_symbol	evidence
+008e591b	009b	012786a8	__real@3e19999a	COFF literal and identical retail IEEE bits
+008e5928	00a8	012786a8	__real@3e19999a	COFF literal and identical retail IEEE bits
+008e592e	00ae	0122ded8	__real@3f800000	COFF literal and identical retail IEEE bits
+008e5935	00b5	00bfea70	__ftol2	registered symbol and retail target
+008e5961	00e1	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	registered symbol and retail target
+008e5a0c	018c	008e5750	?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z	registered symbol and retail target
+008e5a28	01a8	006b0610	?ModifyResponseForNearVerticalSlopes@CTCPhysicsBase@@IBEXAAVCPhysicsCollideResponse@@@Z	registered symbol and retail target
+008e5a2f	01af	006b0170	?IsPhysicsMeshTypeCylinder@CTCPhysicsBase@@QBE_NXZ	registered symbol and retail target
+008e5a50	01d0	006afa40	?ImpulseRespondToCollisonWithCylinder@CTCPhysicsBase@@IBE_NABVCPhysicsCollideResponse@@AAVC3DVector@@@Z	registered symbol and retail target
+008e5a82	0202	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	registered symbol and retail target
+008e5a88	0208	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	registered symbol and retail target
+008e5aa1	0221	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	registered symbol and retail target
+008e5af8	0278	006afe60	?RespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z	registered symbol and retail target
+008e5b48	02c8	008e52f0	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z	independently matched 128-byte shared owner
+008e5b55	02d5	00723ac0	?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z	registered symbol and retail target
+008e5bd0	0350	00686d20	?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ	registered symbol and retail target
+008e5bd7	0357	004fc600	?IsPosInMap@CWorldMap@@QBE_NABVC3DVector@@@Z	registered symbol and retail target
+008e5bf9	0379	00686d20	?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ	registered symbol and retail target
+008e5c00	0380	0063adf0	?GetStrongestEngineThemeAt@CWorldMap@@QBEJABVC3DVector@@AAJ@Z	registered symbol and retail target
+008e5c08	0388	006869d0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	registered symbol and retail target
+008e5c0f	038f	0063f3a0	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z	registered symbol and retail target
+008e5c42	03c2	006afe60	?RespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z	registered symbol and retail target
+008e5c92	0412	008e52f0	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z	independently matched 128-byte shared owner
+008e5d2d	04ad	006aff00	?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	registered symbol and retail target

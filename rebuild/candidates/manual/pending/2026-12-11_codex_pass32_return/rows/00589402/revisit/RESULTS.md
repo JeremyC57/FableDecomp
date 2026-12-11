@@ -1,0 +1,11 @@
+# PC style-card inventory
+
+The [grouped source and rebound proofs](../grouped/PROBES.md) supersede the earlier primary grade below.
+
+The PC PDB procedure at FableWin 02146D8A calls the appearance-definition success check in both arms of the category switch. The literal is “NOT db.IsNull() && db->GetSubDef(&pappearance_modifier_def)”. Its reporting code names tc_inventory.cpp lines 6459 and 6496. It checks each subtitle component before calling GFDebugPDynamicCast. The reconstructed source preserves those checks and the original COVERS_BODY_AREA_FACE, COVERS_BODY_AREA_MOUSTACHE and COVERS_BODY_AREA_HEAD values. The definition handles go through the recorded Release and Delete members.
+
+The same translation unit reconstructs the original CTattooDef::IsInvalidCustomTattoo, using CDiskFileWin32's CAFile base and the original CompareFiles static member. It matches all 428 bytes and all 40 fields at 00581765. The CAFile declaration is recorded in HEADERS.patch; the original row's HEADER_PATCHES.json supplies the PC list declaration if needed. The retail PC list at 00589402 measures 1,582 bytes. Its 87 fields resolve to 39 physical bases, including 16 literal fields. Sixty-five bytes exchange ESI and EDI during inventory classification. All other instruction bytes match.
+
+The unmodified VC7.1 allocator selects ESI for the zero piece at priority 86. It then removes ESI from the scaled item-offset candidate's allowed mask at priority 63. The separate non-PC method has index priority 67 and zero root priority 39. The allocator gives its index ESI. REGISTERS.tsv captures both decisions and the restored PC build. Register numbers 7 and 8 mean ESI and EDI respectively.
+
+The real STLport 4.6.2 vector, list, map, allocator and string headers reproduce the PC grade. The original GetAllItems, non-PC twin, ConstructStyleEntryPC, UI singleton, two string construction layers, tattoo validator, and ordinary appearance GetSubDef definitions were tested. The physical header and source changes preserve the same 65-byte residue. Passing title arguments as explicit CCharString temporaries shortens the procedure. Fully typed dead success reports introduce extra lifetime bookkeeping. The retained source uses the PC editor's diagnostic statements when GAME_COMP_DEBUG is defined.

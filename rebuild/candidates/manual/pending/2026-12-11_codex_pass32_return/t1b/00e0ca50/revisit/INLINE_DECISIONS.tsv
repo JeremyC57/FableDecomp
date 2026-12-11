@@ -1,0 +1,118 @@
+build	caller	callee	frequency_scaled_1e8	compiled_bytes	cost	score	threshold	expanded
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	6250000	20	14	44	74	1
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	6250000	66	60	188	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	6250000	66	60	188	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??4CScriptThing@@QAEAAV0@ABV0@@Z	6250000	51	43	135	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	6250000	66	60	188	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	3125000	20	14	76	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	3125000	66	60	325	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	3125000	66	60	325	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	1562500	20	14	140	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1562500	66	60	600	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1562500	66	60	600	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??4CScriptThing@@QAEAAV0@ABV0@@Z	135000000	51	43	39	74	1
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	135000000	66	60	54	74	1
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	67500000	20	14	14	74	1
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	67500000	66	60	64	74	1
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	67500000	66	60	64	74	1
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??4CScriptThing@@QAEAAV0@ABV0@@Z	29531250	51	43	57	74	1
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	29531250	66	60	80	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	14765625	20	14	25	74	1
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	14765625	66	60	109	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	14765625	66	60	109	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	1406250	20	14	154	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	1406250	20	14	154	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	74	0
+size:51	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	6250000	20	14	44	74	1
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	6250000	66	60	188	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	6250000	66	60	188	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??4CScriptThing@@QAEAAV0@ABV0@@Z	6250000	74	66	207	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	6250000	66	60	188	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	3125000	20	14	76	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	3125000	66	60	325	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	3125000	66	60	325	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	1562500	20	14	140	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1562500	66	60	600	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1562500	66	60	600	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??4CScriptThing@@QAEAAV0@ABV0@@Z	135000000	74	66	60	74	1
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	135000000	66	60	54	74	1
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	67500000	20	14	14	74	1
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	67500000	66	60	64	74	1
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	67500000	66	60	64	74	1
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??4CScriptThing@@QAEAAV0@ABV0@@Z	29531250	74	66	88	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	29531250	66	60	80	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	14765625	20	14	25	74	1
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	14765625	66	60	109	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	14765625	66	60	109	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	1406250	20	14	154	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	1406250	20	14	154	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	74	0
+speed:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	74	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	6250000	20	14	44	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	6250000	66	60	188	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	6250000	66	60	188	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??4CScriptThing@@QAEAAV0@ABV0@@Z	6250000	74	66	207	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	6250000	66	60	188	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	3125000	20	14	76	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	3125000	66	60	325	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	3125000	66	60	325	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	1562500	20	14	140	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1562500	66	60	600	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1562500	66	60	600	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??4CScriptThing@@QAEAAV0@ABV0@@Z	135000000	74	66	60	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	135000000	66	60	54	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	67500000	20	14	14	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	67500000	66	60	64	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	67500000	66	60	64	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??4CScriptThing@@QAEAAV0@ABV0@@Z	29531250	74	66	88	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	29531250	66	60	80	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	14765625	20	14	25	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	14765625	66	60	109	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	14765625	66	60	109	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	2812500	20	14	83	95	1
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	2812500	66	60	356	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	1406250	20	14	154	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CTimer@@QAE@XZ	1406250	20	14	154	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	95	0
+speed threshold 95:74	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	??1CScriptThing@@UAE@XZ	1406250	66	60	660	95	0

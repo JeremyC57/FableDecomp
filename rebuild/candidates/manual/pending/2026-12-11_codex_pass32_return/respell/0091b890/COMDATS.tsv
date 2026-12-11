@@ -1,0 +1,6 @@
+symbol	bytes	address	grade
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	EQUAL
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	EQUAL
+??D?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@QBEAAPAVCTCPerceiveThing@@XZ	6		NO_REGISTERED_ADDRESS
+??E?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@QAEAAU01@XZ	9		NO_REGISTERED_ADDRESS
+??R?$mem_fun_t@XVCTCPerceiveThing@@@std@@QBEXPAVCTCPerceiveThing@@@Z	11		NO_REGISTERED_ADDRESS

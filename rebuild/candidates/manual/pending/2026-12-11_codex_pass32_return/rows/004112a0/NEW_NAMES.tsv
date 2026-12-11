@@ -1,0 +1,3 @@
+address	symbol	evidence
+004112a0	?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z	Ego_r 0040D4E0 and FableWin 01898F80. Both public names have the three references. 00411250+3e now emits that exact symbol.
+00411250	?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	Ego_r 0040DB20 and FableWin 01898E90. The PDBs have a private virtual with context and parser references. The 0122E010 slot 3 points to this 72-byte function.

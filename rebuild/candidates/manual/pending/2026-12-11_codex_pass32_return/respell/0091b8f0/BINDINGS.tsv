@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+0091b8f0	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	??0?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@ABV?$allocator@PAVCTCPerceiveThing@@@1@@Z	self

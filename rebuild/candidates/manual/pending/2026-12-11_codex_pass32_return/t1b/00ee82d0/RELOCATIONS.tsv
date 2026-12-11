@@ -1,0 +1,12 @@
+offset	target	symbol	identity
+0x00e	00cb8930	?PostAddScriptedEntities@CScriptBase@@QAEXXZ	bound
+0x020	012d31e4	??_C@_06HLGPEMKM@OakBay?$AA@	literal identical
+0x029	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x047	0099eae0	??1CCharString@@QAE@XZ	bound
+0x05b	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x066	012d31e4	??_C@_06HLGPEMKM@OakBay?$AA@	literal identical
+0x06f	0099ebf0	??0CCharString@@QAE@PBDJ@Z	bound
+0x08d	0099eae0	??1CCharString@@QAE@XZ	bound
+0x098	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	bound
+0x0a6	00cbe87f	?AddLogbookStoryEntry@@YIXJ@Z	bound
+0x0ad	00ee8390	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	bound

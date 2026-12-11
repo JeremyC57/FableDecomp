@@ -1,0 +1,20 @@
+address	symbol	sources
+00419880	?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z	FableWin 018BEA40; module 540 has abilname and abil. All 16 original equality calls and comparisons are present.
+00419ee0	??8CCharString@@QBE_NPBD@Z	FableWin 01899D30 is invoked for every ability. The complete 39-byte retail owner binds the unique empty literal and 004115A0.
+0122d70e	??_C@_00CNPNBAHC@?$AA@	UTF-8/ASCII literal '' at its native comparison site.
+0122f1b4	??_C@_0BJ@HGAKBHAO@HERO_ABILITY_MULTI_ARROW?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_MULTI_ARROW' at its native comparison site.
+0122f1d0	??_C@_0BM@IHKBBHB@HERO_ABILITY_FIREBALL_SPELL?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_FIREBALL_SPELL' at its native comparison site.
+0122f1ec	??_C@_0BP@KBGNGAKC@HERO_ABILITY_GHOST_SWORD_SPELL?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_GHOST_SWORD_SPELL' at its native comparison site.
+0122f20c	??_C@_0BN@NAJEPFCM@HERO_ABILITY_HEAL_LIFE_SPELL?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_HEAL_LIFE_SPELL' at its native comparison site.
+0122f22c	??_C@_0BL@ELPDFIAP@HERO_ABILITY_ASSASSIN_RUSH?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_ASSASSIN_RUSH' at its native comparison site.
+0122f248	??_C@_0BL@JAEJMFJI@HERO_ABILITY_BATTLE_CHARGE?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_BATTLE_CHARGE' at its native comparison site.
+0122f264	??_C@_0BN@KJCIIJMF@HERO_ABILITY_LIGHTNING_SPELL?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_LIGHTNING_SPELL' at its native comparison site.
+0122f284	??_C@_0BK@NFGOHLAN@HERO_ABILITY_SUMMON_SPELL?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_SUMMON_SPELL' at its native comparison site.
+0122f2a0	??_C@_0BL@PFADFKPP@HERO_ABILITY_DOUBLE_STRIKE?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_DOUBLE_STRIKE' at its native comparison site.
+0122f2bc	??_C@_0BF@KPPGAOEP@HERO_ABILITY_BERSERK?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_BERSERK' at its native comparison site.
+0122f2d4	??_C@_0BO@LGCANBNA@HERO_ABILITY_DRAIN_LIFE_SPELL?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_DRAIN_LIFE_SPELL' at its native comparison site.
+0122f2f4	??_C@_0BM@FIBNBEFK@HERO_ABILITY_TURNCOAT_SPELL?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_TURNCOAT_SPELL' at its native comparison site.
+0122f310	??_C@_0CD@JDAMFNJI@HERO_ABILITY_PHYSICAL_SHIELD_SPE@	UTF-8/ASCII literal 'HERO_ABILITY_PHYSICAL_SHIELD_SPELL' at its native comparison site.
+0122f334	??_C@_0BL@BAJGJJF@HERO_ABILITY_ENFLAME_SPELL?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_ENFLAME_SPELL' at its native comparison site.
+0122f350	??_C@_0BI@LCANIBOL@HERO_ABILITY_TIME_SPELL?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_TIME_SPELL' at its native comparison site.
+0122f368	??_C@_0BI@GLPMHNKM@HERO_ABILITY_FORCE_PUSH?$AA@	UTF-8/ASCII literal 'HERO_ABILITY_FORCE_PUSH' at its native comparison site.

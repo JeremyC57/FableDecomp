@@ -1,0 +1,5 @@
+address	retail_bytes	object_bytes	unequal_overlapping_bytes	symbol
+00f270b0	30	54	14	??_GCHeroSoulsCreatureDef@@UAEPAXI@Z
+00f27a10	325	371	230	?_M_insert_overflow@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXPAVCHeroSoulsCreatureDef@@ABV3@ABU__false_type@2@I_N@Z
+00f27060	57	57	0	??0CHeroSoulsCreatureDef@@QAE@ABV0@@Z
+00f273b0	50	50	0	?_M_clear@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXXZ

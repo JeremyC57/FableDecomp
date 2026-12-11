@@ -1,0 +1,10 @@
+symbol	bytes	address	grade
+??0forward_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??0bidirectional_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ	8		NO_REGISTERED_ADDRESS
+??4?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEAAU01@ABU01@@Z	29		NO_REGISTERED_ADDRESS
+??R?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@QBE_NABU?$pair@JVCRegisteredBank@CASoundManager@@@std@@0@Z	24		NO_REGISTERED_ADDRESS
+??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z	29		NO_REGISTERED_ADDRESS
+??$__copy_backward@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	76	009929c0	EQUAL
+??0random_access_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??$copy_backward@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00@Z	20		NO_REGISTERED_ADDRESS

@@ -1,0 +1,168 @@
+#ifdef FABLE_TEST_LINK_SUBJECT
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY_NULLTEST
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_MINION_FOLLOW_UPDATE_PASS29
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONFOLLOWTHING
+#define FABLE_RETAIL_CTCREGIONFOLLOWER
+#define FABLE_RETAIL_CTCREGIONFOLLOWER_REGIONLOAD
+#define FABLE_RETAIL_CTHINGAICREATURE_REGIONLOAD
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DVECTOR_FROM3D
+#define FABLE_RETAIL_C2DVECTOR_GFGET2DDISTANCESQUARED
+#define FABLE_RETAIL_C2DVECTOR_ORIGINAL_DISTANCE_PASS26
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/GFRandom.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingPhysical.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CTCAIScratchpad.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_HasScriptName.h"
+#include "engine/CThingCompare_Nearest.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+
+#include "engine/CTCFollowed.h"
+#include "engine/CTCRegionFollower.h"
+#include "engine/C2DVector.h"
+#include "engine/GFSqr.h"
+#include "engine/ThingAlive.h"
+#include "engine/CAIStateGroup_MinionFollowThing.h"
+
+#include "engine/CPlayerManager.h"
+#include "engine/CPlayer.h"
+#include "engine/CThingPlayerCreature.h"
+
+#else
+#include "009216e0.cpp"
+#endif
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+extern "C" long LiveFollowStrings();
+extern "C" const char* FollowText(const CCharString*);
+static void check(bool ok) { if(!ok) abort(); }
+template<class T> T& at(void* p,unsigned n) { return *reinterpret_cast<T*>(static_cast<char*>(p)+n); }
+class FollowTest : public CAIStateGroup_MinionFollowThing {
+public:
+    bool Evaluate() {return IsRunnable();}
+};
+struct Component { ETCInterfaceType id; CTCBase* ptr; };
+extern "C" void RunnableEntry();
+#pragma comment(linker,"/alternatename:_RunnableEntry=?IsRunnable@CAIStateGroup_MinionFollowThing@@MAE_NXZ")
+static unsigned scenario,seenExpression,seenFollower,seenValid,seenSearch;
+static CThingPlayerCreature* controlled;
+static CThingAICreature* creature;
+static CThing* foundThing;
+static CTCFollowed* component;
+static CThingSearchTools* search;
+static CPlayer* player;
+static CPlayerManager* manager;
+static long liveBefore;
+CPlayer& CPlayerManager::GetMainPlayer() { check(this==manager); return *player; }
+CThingPlayerCreature* CPlayer::GetPControlledCreature() const { check(this==player);return controlled; }
+bool CAIStateGroup_MinionFollowThing::IsExpressionPerfomedTo(const CCharString& expr)
+{
+    ++seenExpression;
+    check(!strcmp(FollowText(&expr),"EXPRESSION_FOLLOW") && LiveFollowStrings()==liveBefore+1);
+    return (scenario&1)!=0;
+}
+bool CTCFollowed::IsFollower(const CThing* thing) const {
+    ++seenFollower;check(this==component && thing==creature && LiveFollowStrings()==liveBefore+1);
+    return (scenario&2)!=0;
+}
+bool CTCFollowed::IsCreatureValidFollower(const CThingAICreature& who,bool* reason) const {
+    ++seenValid;check(this==component && &who==creature && reason==0 && LiveFollowStrings()==liveBefore);
+    return (scenario&4)!=0;
+}
+const CThingSearchTools& CAIStateGroupBase::PeekThingSearchTools() const {return *search;}
+bool CThingFilter_HasScriptName::operator()(const CThing& who) const {
+    check(&who==foundThing);return strcmp(FollowText(&Name),"leader")==0;
+}
+template<class Filter,class T> bool CThingSearchTools::GetPFirstThing(const Filter& condition,T** out) const {
+    ++seenSearch;check(this==search && LiveFollowStrings()==liveBefore+2);
+    if(condition(*foundThing)) { *out=foundThing;return true; }
+    return false;
+}
+template bool CThingSearchTools::GetPFirstThing(const CThingFilter_HasScriptName&,CThing**) const;
+int main()
+{
+    unsigned calls=0,heroAccepted=0,scriptAccepted=0;
+    for(unsigned mask=0;mask<256;++mask) for(int mode=0;mode<10;++mode) {
+        unsigned ai[32]={0},brain[80]={0},playerBuf[180]={0},managerBuf[80]={0};
+        unsigned creatureBuf[256]={0},heroBuf[256]={0},followedBuf[64]={0},scratchBuf[128]={0},toolsBuf[16]={0};
+        unsigned otherBuf[64]={0};scenario=mask;
+        manager=reinterpret_cast<CPlayerManager*>(managerBuf);player=reinterpret_cast<CPlayer*>(playerBuf);
+        creature=reinterpret_cast<CThingAICreature*>(creatureBuf);foundThing=reinterpret_cast<CThing*>(otherBuf);
+        controlled=mask&8 ? reinterpret_cast<CThingPlayerCreature*>(heroBuf) : 0;
+        component=reinterpret_cast<CTCFollowed*>(followedBuf);search=reinterpret_cast<CThingSearchTools*>(toolsBuf);
+        void (*slots[14])()={0};slots[11]=RunnableEntry;at<void*>(ai,0)=slots;
+        at<void*>(ai,4)=brain;at<void*>(brain,0x20)=manager;at<void*>(brain,0x18)=creature;
+        at<bool>(ai,0x22)=(mask&16)!=0;at<int>(ai,0x24)=-2;
+        at<unsigned char>(heroBuf,0x91)=mask&32 ? 1 : 0;
+        Component heroEntry={static_cast<ETCInterfaceType>(0xbc),reinterpret_cast<CTCBase*>(followedBuf)};
+        Component scratchEntry={static_cast<ETCInterfaceType>(0xaa),reinterpret_cast<CTCBase*>(scratchBuf)};
+        at<unsigned>(heroBuf,0x34)=1u<<(0xbc%32);
+        at<unsigned>(creatureBuf,0x34)=1u<<(0xaa%32);
+        at<Component*>(heroBuf,0x44)=&heroEntry;at<Component*>(heroBuf,0x48)=&heroEntry+1;
+        at<Component*>(creatureBuf,0x44)=&scratchEntry;at<Component*>(creatureBuf,0x48)=&scratchEntry+1;
+        at<int>(scratchBuf,0x38)=mode;
+        CCharString* name=new(reinterpret_cast<unsigned char*>(scratchBuf)+0x50) CCharString(mask&64 ? "leader":"other",-1);
+        liveBefore=LiveFollowStrings();seenExpression=seenFollower=seenValid=seenSearch=0;
+        bool got=reinterpret_cast<FollowTest*>(ai)->Evaluate();
+        bool alive=(mask&8) && !(mask&32);
+        bool pre=(mask&1)||(mask&16)||(mask&2);
+        bool accepted=alive && pre && (mask&4);
+        bool searches=!accepted && (mode==6||mode==7);
+        bool fallback=searches && (mask&64);
+        check(got==(accepted||fallback) && at<bool>(ai,0x22)==bool((mask&16)||accepted) && at<int>(ai,0x24)==AI_MOVEMENT_WALKING);
+        check(seenExpression==unsigned(alive) && seenFollower==unsigned(alive && !(mask&1) && !(mask&16)));
+        check(seenValid==unsigned(alive&&pre) && seenSearch==unsigned(searches) && LiveFollowStrings()==liveBefore);
+        name->~CCharString();check(LiveFollowStrings()==0);
+        ++calls;heroAccepted+=accepted;scriptAccepted+=fallback;
+    }
+    printf("%u cases, %u hero-follow and %u script-target results\n009216e0_TEST PASS\n",calls,heroAccepted,scriptAccepted);
+    return 0;
+}

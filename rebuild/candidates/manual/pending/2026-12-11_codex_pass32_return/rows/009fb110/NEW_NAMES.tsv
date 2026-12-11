@@ -1,0 +1,5 @@
+address	symbol	evidence
+009fb110	?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z	Ego_r 00B6B2C0, FableWin 030DBF30, Ego_d lib_texture.obj and original incoming call 009FBB7B.
+009fbb60	?SaveToFile@CTexture@@QAEXAAVCAFile@@@Z	Ego_r 00B6BC90, FableWin 030DBE30; native constructs CFileDataOutputStream, calls the subject, and destroys the stream.
+009e3820	?GetColourDepth@CPixelFormat@@QBEKXZ	Ego_r 00B356D0 and FableWin 0308EC20. Corrects the strong CPixelFormatByteLengthView self and the 009F9EE0 binding via the companion 00A68DE0 port.
+0129ba40	?GD3DFormats@@3QBVCD3DFormatInfo@@B	Previously registered table. The +8 BitDepth field addend targets 0129BA48 in both old and new native objects.

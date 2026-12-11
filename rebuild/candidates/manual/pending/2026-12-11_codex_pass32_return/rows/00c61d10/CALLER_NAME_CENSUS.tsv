@@ -1,0 +1,28 @@
+target	prior_symbol	selected_symbol	owner	status
+00c2c670	?Add@CItemList_00c2c7b0@@QAEXPAUCRegisteredItem@@@Z	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z	00c2c7b0	source port and before/after binding in respell/00c2c7b0
+00c14a80	?Add@CRegistryParent_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	?ApplyTo@PKCDeferredBank@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	00c2c7b0	source port and before/after binding in respell/00c2c7b0
+00c45940	?Get@CScale_00c44dc0@@QAEMXZ	?GetLevel@CAmbientCube@@QBEMXZ	00c44dc0	historical caller binding; further source and test follow-up
+00c1bd50	?GetValue@CFractalSource_00c457e0@@QAEMXZ	?GetY@CFloatPair@@QBEMXZ	00c457e0	historical caller binding; further source and test follow-up
+01440124	?g_getCount@@3P6AHXZA	__imp__rand	00c62350	stock source already imports MSVCR71 rand; snapshot tracker has stale IAT pseudonym
+00c25790	?GetTimeImpl@CSequenceClock@@QBE?AUCSequenceTime@@XZ	?GetXY@CVector3@@QBE?AVC2DVector@@XZ	00c36ea0	previously checked in 00c371c0/respell/00c36ea0
+00c2a390	?GetTrackTime@CSequenceOwner@@QAEMABUCSequenceKey@@@Z	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z	00c36ea0	previously checked in 00c371c0/respell/00c36ea0
+00c383d0	?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	00c44ab0	historical caller binding; further source and test follow-up
+00c27d40	?SetGroupA@CFlagState@@QAEXGG@Z	?MergeGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c2c670	source port and before/after binding in respell/00c2c670
+00c27d80	?SetGroupB@CFlagState@@QAEXGG@Z	?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c2c670	source port and before/after binding in respell/00c2c670
+012b1eb8	?kMinusPi@CRampedParam@@2MB	_kMinusPi	00c2d520	Same pooled float bits. The source-local literal label can differ by translation unit.
+0128f604	?kPi@CRampedParam@@2MB	_kPi	00c2d520	Same pooled float bits. The source-local literal label can differ by translation unit.
+0128f608	?kTwoPi@CRampedParam@@2MB	_kTwoPi	00c2d520	Same pooled float bits. The source-local literal label can differ by translation unit.
+00c1baa0	?GetWordC@CChickenSign@@QBEGXZ	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ	00c27bc0	existing centralized port, see root owner ledger
+00c27ba0	?SetWordC@CMaskedChickenSign@@QAEXGG@Z	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27d40	source port and before/after binding in respell/00c27d40
+00c2c670	?Add@CItemList_00c383d0@@QAEXPAUCRegisteredItem@@@Z	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z	00c383d0	source port and before/after binding in respell/00c383d0
+00c45940	?GetScale@CPKScaleSource@@QAEMXZ	?GetLevel@CAmbientCube@@QBEMXZ	00c61f60	historical caller binding; further source and test follow-up
+00c2c670	?ApplyTo@PKCFlagPatch@@QBEAAUPKCPlaybackState@@AAU2@@Z	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z	00c14a80	source port and before/after binding in respell/00c14a80
+00c383d0	?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	00c62530	historical caller binding; further source and test follow-up
+00c27ba0	?SetPair0_00c27ba0@CPKVoiceParams@@QAEXGG@Z	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27c10	existing centralized port, see root owner ledger
+00c61ce0	?GetContext@CPKVoiceHandle@@QAEPAVCPKVoiceContext@@PAVCAmbientEmitter@@@Z	?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z	00c61cf0	source port and before/after binding in respell/00c61cf0
+00c2c7b0	?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	00c383d0	source port and before/after binding in respell/00c383d0
+00c1baa0	?GetFadeIn@CSoundPlayParameters@@QBEGXZ	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ	00c12940	existing centralized port, see root owner ledger
+0128f608	?g_TwoPi@@3MB	_kTwoPi	00b314e0	Same pooled float bits. The source-local literal label can differ by translation unit.
+0122dedc	?g_zero_0122dedc@@3MB	__real@00000000	0089d340	Same pooled float bits. The source-local literal label can differ by translation unit.
+0129c81c	?g_scale_0129c81c@@3MA	__real@38000100	00c62350	Same pooled float bits. The source-local literal label can differ by translation unit.
+00c383d0	?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	00c621b0	Current-head caller source directly passes the record with false, true. Further source and test follow-up.

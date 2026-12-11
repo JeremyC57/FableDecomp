@@ -1,0 +1,1 @@
+0001:00000030       ??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z 0000000000401030     00a438e0.obj

@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c204c0	?SetWordA@COverriddenChickenSign@@QAEXG@Z	?SetPriority@CSoundPlayParameterOverride@@QAEXI@Z	self
+00c1bbc0	?SetWordA@CChickenSign@@QAEXG@Z	?SetPriority@CSoundPlayParameters@@QAEXI@Z	relocation

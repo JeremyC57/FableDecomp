@@ -1,0 +1,6 @@
+shape	emitted	differing_overlap	first_offset	ulong_dtor_calls	thing_dtor_calls	ulong_base_cleanup_calls	operands
+vendor	1950	760	0xba	0	5	0	81
+vendor_noerase	1918	1167	0xba	0	5	0	80
+vendor_T59	1838	708	0xba	0	5	0	79
+vendor_T64	1838	708	0xba	0	5	0	79
+vendor_T90	2197	910	0x2d	0	4	0	86

@@ -1,0 +1,12 @@
+object	symbol	address	size	operands
+00419880.obj	?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z	00419880	1051	64
+00419880.obj	??8CCharString@@QBE_NPBD@Z	00419ee0	39	2
+00419880.obj	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	88	0
+00419880.obj	?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	40	0
+0099eae0.obj	??1CCharString@@QAE@XZ	0099eae0	12	2
+0099e9b0.obj	?UnassignString@CCharString@@IAEXXZ	0099e9b0	87	2
+009a0300.obj	?SetString@?$CBasicString@D@@IAEXPBDK@Z	009a0300	135	2
+009a0590.obj	??0?$CBasicString@D@@QAE@PBD@Z	009a0590	72	1
+0099ebf0.obj	??0CCharString@@QAE@PBDJ@Z	0099ebf0	61	3
+0099ea60.obj	?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z	0099ea60	124	3
+004115a0.obj	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	88	0

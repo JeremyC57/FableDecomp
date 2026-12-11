@@ -1,0 +1,3 @@
+owner	symbol	extent	operand_count	site	target_symbol
+0059fee3	?AddBuyItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z	1556	90	0059ff5a	?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z
+005a3734	?RefreshBuyPossibilityNumbers@CTCInventoryTrade@@AAEXXZ	1811	112	005a38e0	?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z

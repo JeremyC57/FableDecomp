@@ -1,0 +1,17 @@
+# C2DLineF::GetPointOnLine at 00A571A0
+
+The original lib_line.obj contains the current member and GetPointOnInfiniteLine. Ego_r 00BAF040 and FableWin 0324CEA0 give the current public const signature. The Ego_d locals are along_line, to_point, line_length, dist and dist_off_line. The editor divides along_line in place, then takes its dot product with to_point. The unusual far-end return subtracts both line length and radius. Retail ends at 00A5742D, with two padding bytes before GetDist.
+
+The per-row .cpp defines only the assigned method. Built alone, it reaches 654 bytes and differs in register allocation near the sole out-of-line call. Retail preserves EDX across that call. Giving VC7.1 the genuine non-inline definition of GetPointOnInfiniteLine from its original translation unit yields the exact register allocation. Source ordering, const changes, predicate ordering and visible inline/noinline alternatives were graded. The .cpp contains no duplicate strong definition.
+
+PAIR.json names the exact existing 90-byte owner. audit_point_on_line.py compiles the two sources once, verifies both complete sections and links the shared object once. RESOLVED.tsv also covers all six calls from the three native GetDist/GetSquaredDist owners, including the five same-section switch fields in the 764-byte GetDist. Both /Od fixtures pass 32,768 cases, covering the five output paths and both independent optional pointers. The double-precision oracle uses axis-perpendicular inputs for the exact zero-side test.
+
+The original per-row control loses EDX across the out-of-line call. The ordinary catalog proposal and independent-selection proofs are in option-s/.
+
+## Ordinary catalog integration
+
+The installable source and test files are under `option-s/rebuild` at their catalog paths. `option-s/catalog-entry.ps1` adds the new 00A571A0 entry, reusing the existing 00A57140 catalog entry. The 00A57140 source holds both original non-inline member definitions in ascending retail address order. The 00A571A0 source uses the repository's Option S include and declares its own full leaf name. Each normal candidate compile produces both exact sections. The archive and source fixtures require the standard /O2 /Oy /W3 options. No additional compiler flags or shared header edits are required.
+
+The repository's s_unit_check.py ran with the current catalog plus this entry, with both COFF definitions verified. For both source paths, all emitted external sections have identical masked bytes and relocation names. The 654-byte member resolves all eight fields, including the 90-byte projection member and the three distinct float literal addresses. The official pick-any tool grades the other member EQ in both directions. No virtual table is emitted. The earlier RESOLVED.tsv also records the original six direct call sites across three separate GetDist/GetSquaredDist owners.
+
+Microsoft LINK and LLD both passed the ordinary independent catalog test and the source-included test for each address. Each linker also passed both archive orders. With both catalog objects available as libraries, the linker selects the first library for both members, and the second archive is unnecessary. Neither linker requires duplicate-symbol overrides. The direct projection fixture runs 42,320 nondegenerate cases. The finite-line fixture runs 32,768 cases including all five native return paths. The twelve map traces and results are in `option-s/FIXTURES.tsv`.

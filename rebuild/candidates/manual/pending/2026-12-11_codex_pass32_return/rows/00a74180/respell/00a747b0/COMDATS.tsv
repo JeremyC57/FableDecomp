@@ -1,0 +1,5 @@
+symbol	size	retail_owner	verification
+?begin@?$vector@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VC3DHelperPoint@@@2@XZ	3		no address in the supplied binding, self or spelling tables
+?size@?$vector@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@2@@std@@QBEIXZ	25		no address in the supplied binding, self or spelling tables
+??R?$CCompareString@VC3DHelperPoint@@@@QBE_NABVCCharString@@0@Z	17		no address in the supplied binding, self or spelling tables
+?LowerBound@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QAEPAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@ABVCCharString@@@Z	91	00a747b0	exact after full relocation

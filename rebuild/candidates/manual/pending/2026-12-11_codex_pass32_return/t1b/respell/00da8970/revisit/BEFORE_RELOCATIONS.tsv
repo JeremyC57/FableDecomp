@@ -1,0 +1,42 @@
+owner	symbol	offset	target	emitted	identity
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0xd	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0x14	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x4	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x11	0xbfe9bc	??3@YAXPAX@Z	registered
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x4	0xf18b5601	??1CBaseClass@@UAE@XZ	open
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x11	0x26dedb6d	??3@YAXPAX@Z	open
+0x8ac970	??1CScriptThingVector@@QAE@XZ	0x27	0xbfea14	_free	registered
+0x4abe90	??0CScriptThing@@QAE@ABV0@@Z	0x8	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x4	0x238c8c06	??1CScriptThing@@UAE@XZ	open
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x11	0x8468b08	??3@YAXPAX@Z	open
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x5a	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x81	0xbfeb16	_rand	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x91	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0xba	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0xc3	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0xde	0x1244db4	??_C@_01IDAFKMJL@_?$AA@	literal identical
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0xe8	0x12d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0xf1	0x99f690	??H@YI?AVCCharString@@PBDABV0@@Z	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0xfc	0x99f600	??H@YI?AVCCharString@@ABV0@PBD@Z	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x107	0x99f570	??H@YI?AVCCharString@@ABV0@0@Z	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x11c	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x125	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x12e	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x137	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x146	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x153	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x15c	0x8ac970	??1CScriptThingVector@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x165	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x1c0	0x1244db4	??_C@_01IDAFKMJL@_?$AA@	literal identical
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x1ce	0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x1d4	0x12d790c	??_C@_0O@PGOKMEHE@TEXT_QST_067_?$AA@	literal identical
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x1dd	0x99f690	??H@YI?AVCCharString@@PBDABV0@@Z	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x1e8	0x99f600	??H@YI?AVCCharString@@ABV0@PBD@Z	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x1f3	0x99f570	??H@YI?AVCCharString@@ABV0@0@Z	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x207	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x210	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x219	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x222	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x22b	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x258	0xbfea14	_free	registered
+0xda8970	?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z	0x264	0x99eae0	??1CCharString@@QAE@XZ	registered

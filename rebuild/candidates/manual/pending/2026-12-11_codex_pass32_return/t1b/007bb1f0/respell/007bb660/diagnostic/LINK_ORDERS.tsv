@@ -1,0 +1,4 @@
+order	selected_scalar	selected_scan	cases
+scalar_owner.obj,protected.obj,strong-pair.obj	scalar_owner.obj	protected.obj	17022 PASS
+protected.obj,strong-pair.obj,scalar_owner.obj	protected.obj	protected.obj	17022 PASS
+strong-pair.obj,protected.obj	protected.obj	protected.obj	17022 PASS

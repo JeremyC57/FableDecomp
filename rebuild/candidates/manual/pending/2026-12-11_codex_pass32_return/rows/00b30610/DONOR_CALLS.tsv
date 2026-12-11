@@ -1,0 +1,5 @@
+debug_site	target	symbol
+02dc186c	018768f0	compiler vector construction
+02dc1896	018a0be0	C3DVector(float,float,float)
+02dc189f	01d129f0	CMatrix3x4::TransformPoint(const C3DVector&,C3DVector&) const
+02dc1a55	02dc4070	CPlane::GetShortestDistanceFromPoint(const C3DVector&) const

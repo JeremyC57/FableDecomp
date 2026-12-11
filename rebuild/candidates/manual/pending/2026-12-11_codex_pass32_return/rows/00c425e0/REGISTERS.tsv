@@ -1,0 +1,8 @@
+source	expression	register	chosen_from
+01-separate.cpp	division arithmetic	ECX	EAX
+01-separate.cpp	format creation output pointer	EDX	EDX
+01-separate.cpp	initialization format pointer	EAX	EAX
+01-separate.cpp	conversion destination	ECX	ECX
+00c425e0.cpp	format creation output pointer	EAX	EAX
+00c425e0.cpp	initialization format pointer	ECX	ECX
+00c425e0.cpp	conversion destination	EDX	EDX

@@ -1,0 +1,8 @@
+symbol	extent	address	result
+??4?$CIntelligentPointer@VCThingPlayerCreature@@@@QAEAAV0@ABV0@@Z	26	0048bd20	Fully rebound
+??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@PAVCThingPlayerCreature@@@Z	32	0048bd00	Fully rebound
+??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z	30	0044aa60	Fully rebound
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	Fully rebound
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	36	0048c740	Fully rebound
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	Fully rebound
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	Fully rebound

@@ -1,0 +1,5 @@
+target	old_symbol	new_symbol	role
+00c164b0	?HandleDeath@CTCMapwhoHost_00c164b0@@QAEJPAUCDeathEvent_00c164b0@@@Z	?RemoveDriver@CVtable012b2ab0@@UAEHPAVCDriver@LHA@@@Z	self
+01211cda	__ehhandler$?HandleDeath@CTCMapwhoHost_00c164b0@@QAEJPAUCDeathEvent_00c164b0@@@Z	__ehhandler$?RemoveDriver@CVtable012b2ab0@@UAEHPAVCDriver@LHA@@@Z	relocation
+00c0ead0	?OnDie@CTCMapwho_00c164b0@@QAEXPAUCDeathEvent_00c164b0@@@Z	?DeleteDriver@CScriptHost@@QAEXPAUCDriver@@@Z	relocation
+00c0ec10	?ClearEntry@CTCMapwho_00c164b0@@QAEXPAUCMapwhoEntry_00c164b0@@@Z	?DestroyOwner@CScriptHost@@QAEXPAUCSample@@@Z	relocation

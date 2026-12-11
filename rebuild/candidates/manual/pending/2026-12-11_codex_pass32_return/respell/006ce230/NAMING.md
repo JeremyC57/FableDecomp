@@ -1,0 +1,7 @@
+# Creature-result vector ownership
+
+Both FableWin and Ego_r publish the class-allocator spelling of vector<const CThingCreatureBase*>::reserve. The registered candidate declared allocator as a struct. The native caller at 006CDF5C calls the whole 106-byte reserve on the creature-result vector. Retail calls its two internal helpers at 006CE25B and 006CE264.
+
+The authenticated STLport 4.6.2 source, stlport/stl/_vector.c lines 43–56, passes _M_start and _M_finish directly into the member template. The source declares _M_clear and _M_allocate_and_copy protected in stlport/stl/_vector.h after line 491. For this pointer element the iterators are const CThingCreatureBase**. This differs from the const-qualified slot type used by the earlier allocation trial. No raw instruction chooses between const and mutable iterator forms. The independently compiled 65-byte and 14-byte implementations now agree with the vendor definition, caller and retail operands. The reference STLport archive SHA-256 is 003d7afdb075cb10461a4b35d267f6894315c9e8192e1242edc02d98a68db65c.
+
+Each before/after comparison is in the corresponding respell directory. The only direct calls or jumps to each of these three addresses are the three sites above. The 4,352 growth cases in each 006CDDF0 fixture exercise both paths, including preservation of live element pointers when allocation relocates a nonempty range. Name removals are address-specific. The separate 006CE210 and 006CE220 outer/base destructor and constructor identities remain under review.

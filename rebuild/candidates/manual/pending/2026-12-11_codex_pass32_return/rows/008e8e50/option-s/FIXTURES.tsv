@@ -1,0 +1,13 @@
+linker	entry	mode	both_selected_from	result
+lld	008e8e50	catalog	008e8e50.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+lld	008e8e50	source	008e8e50-source.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+lld	008e8e50	owner-first	008e8e50:008e8e50.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+lld	008e8e50	secondary-first	008e8ff0:008e8ff0.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+lld	008e8ff0	catalog	008e8ff0.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+lld	008e8ff0	source	008e8ff0-source.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+ms	008e8e50	catalog	008e8e50.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+ms	008e8e50	source	008e8e50-source.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+ms	008e8e50	owner-first	008e8e50:008e8e50.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+ms	008e8e50	secondary-first	008e8ff0:008e8ff0.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+ms	008e8ff0	catalog	008e8ff0.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted
+ms	008e8ff0	source	008e8ff0-source.obj	16214 strafe selections; idle=1420 forward=2393 back=1764 left=4985 right=5652; 141 lateral rounding ties omitted

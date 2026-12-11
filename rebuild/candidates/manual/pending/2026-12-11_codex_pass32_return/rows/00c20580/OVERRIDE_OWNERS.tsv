@@ -1,0 +1,16 @@
+address	extent	symbol
+00c203c0	23	?SetGain@CSoundPlayParameterOverride@@QAEXM@Z
+00c203e0	23	?SetPitch@CSoundPlayParameterOverride@@QAEXM@Z
+00c20400	26	?SetPitchVar@CSoundPlayParameterOverride@@QAEXM@Z
+00c20420	26	?SetProbability@CSoundPlayParameterOverride@@QAEXM@Z
+00c20440	23	?SetLoopCount@CSoundPlayParameterOverride@@QAEXH@Z
+00c20460	26	?SetInterruptable@CSoundPlayParameterOverride@@QAEX_N@Z
+00c20480	23	?SetMinDist@CSoundPlayParameterOverride@@QAEXM@Z
+00c204a0	23	?SetMaxDist@CSoundPlayParameterOverride@@QAEXM@Z
+00c204c0	23	?SetPriority@CSoundPlayParameterOverride@@QAEXI@Z
+00c20560	23	?SetGroup@CSoundPlayParameterOverride@@QAEXI@Z
+00c27ba0	25	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27bf0	25	?SetPitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27bc0	38	?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z
+00c27d80	53	?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27c10	296	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z

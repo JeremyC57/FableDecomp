@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c1bb00	?GetFloatTLX@CGraphicFrameData@@QAEMXZ	?GetProbability@CSoundPlayParameters@@QBEMXZ	self
+012b3230	?kTexScale_c1bb00@@3MB	__real@37800080	relocation

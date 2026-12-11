@@ -1,0 +1,10 @@
+address	site	target_or_size	symbol
+01292cfc	emitted slot 0	00945d60	??_G?$CIntelligentPointer@$$CBVCThingBuilding@@@@UAEPAXI@Z
+00947810	+0004	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ
+00947810	+000e	01292cfc	??_7?$CIntelligentPointer@$$CBVCThingBuilding@@@@6B@
+00947810	+0013	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00947810	+001b	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+00947810	FULL	37	??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+00945d60	+0004	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ
+00945d60	+0011	00bfe9bc	??3@YAXPAX@Z
+00945d60	FULL	30	??_G?$CIntelligentPointer@$$CBVCThingBuilding@@@@UAEPAXI@Z

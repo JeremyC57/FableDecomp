@@ -1,0 +1,3 @@
+address	symbol	sources
+00c780c0	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	GameCODA 2.10 release and debug FloatReverbParameterTranslator.obj identify the method. Its authored 133-byte code and both calls in the 405-byte Translate are byte-identical to the SDK and retail after binding. See rows/00c780c0/RESOLVED.tsv.
+012bf158	_sc_fDefaultShortReverbInputGain	The SDK local static array is named in its debug and release objects. The eight floats in both objects are identical to retail 012BF158. The second reference at 00C78100 has COFF addend -8. Both operands refer to the array at 012BF158.

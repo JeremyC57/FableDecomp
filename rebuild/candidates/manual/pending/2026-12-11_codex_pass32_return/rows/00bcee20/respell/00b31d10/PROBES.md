@@ -1,0 +1,3 @@
+# CEngineInternalPrimitiveBase::SetCurrentInterpolateInfo
+
+The landed source treated ECX as a CBlock112 this pointer and copied to g_block_0143b8e0. The original ECX value is a fastcall const CEngineInterpolationInfo reference. FableWin 02DA8B40 and Ego_d Engine_Primitive_Renderer.obj identify a 30-byte debug setter. Its argument in ECX, 28-dword copy and private static destination agree with all 19 native bytes. FableWin FrameStart directly calls this setter at 02DA891B. The independent strong owner and FrameStart's emitted inline copy both reproduce 00B31D10 with the private data binding. The fixture runs 256 distinct 112-byte patterns including self-assignment and passes 512 checks in each mode.

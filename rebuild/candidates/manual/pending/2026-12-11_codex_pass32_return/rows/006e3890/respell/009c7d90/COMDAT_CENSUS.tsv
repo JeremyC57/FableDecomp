@@ -1,0 +1,8 @@
+symbol	bytes	raw_candidates	operand_compatible	selected	first_candidates
+?Sizeof@?$CArray@VCTextTag@NGameText@@@@QBEKXZ	16	1	1	009c9eb0	009c9eb0
+??D?$CCountedPointer@VCBankFileAsyncData@@@@QBEAAVCBankFileAsyncData@@XZ	3	2224	2224		00403550,00403560,00403590,004035b0,004035c0,004037d0,004037f0,00403800
+??$GFSizeof@VCBankFileAsyncData@@@@YIKAAVCBankFileAsyncData@@@Z	5	28944	1	009c9c90	009c9c90
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ	10	117	117		00403570,004035d0,0040d660,0040d6b0,004132b0,004132d0,0041b950,00434990
+??$GFPIsNull@VCBankFileAsyncData@@@@YI_NABV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	10	117	117		00403570,004035d0,0040d660,0040d6b0,004132b0,004132d0,0041b950,00434990
+??$GFPSizeof@V?$CCountedPointer@VCBankFileAsyncData@@@@@@YIKABV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	21	6	1	009ca110	009ca110
+?Sizeof@CTextEntry@NGameText@@QBEKXZ	99	1	1	009c7d90	009c7d90

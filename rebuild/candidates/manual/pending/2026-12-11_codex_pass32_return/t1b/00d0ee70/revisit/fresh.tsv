@@ -1,0 +1,16 @@
+shape	emitted	differing_overlap	first_offset	ulong_dtor_calls	thing_dtor_calls	ulong_base_cleanup_calls	operands
+hand	1950	760	0xba	0	5	0	81
+global_scope	1950	760	0xba	0	5	0	81
+body_scope	1950	760	0xba	0	5	0	81
+plain	2552	975	0x2d	0	1	0	87
+sibling_before_full	1950	760	0xba	0	5	0	81
+sibling_before_ordinary	1950	760	0xba	0	5	0	81
+sibling_after_full	1950	760	0xba	0	5	0	81
+sibling_after_ordinary	1950	760	0xba	0	5	0	81
+opaque_base	1932	783	0xba	0	3	4	81
+base_visible	1950	760	0xba	0	5	0	81
+after_sibling_threshold59	1838	708	0xba	0	5	0	79
+after_sibling_threshold64	1838	708	0xba	0	5	0	79
+after_sibling_threshold70	1838	708	0xba	0	5	0	79
+after_sibling_threshold80	1998	759	0xba	0	5	0	82
+after_sibling_threshold90	2197	910	0x2d	0	4	0	86

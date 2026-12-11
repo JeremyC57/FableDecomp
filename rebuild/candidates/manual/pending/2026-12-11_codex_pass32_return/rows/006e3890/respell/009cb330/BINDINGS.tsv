@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+self	009cb330	?CTextEntry_scalar_deleting_destructor@@YIPAXPAUCTextEntry@@HI@Z	??_GCTextEntry@NGameText@@UAEPAXI@Z
+operand	009cb334	?CTextEntry_dtor@@YIXPAUCTextEntry@@@Z	??1CTextEntry@NGameText@@UAE@XZ
+operand	009cb341	??3@YAXPAX@Z	??3@YAXPAX@Z

@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c16580	?ClearAllChildPrimitives@CEnginePrimitiveRenderer@@QAEXXZ	??1CVtable012b2ab0@@QAE@XZ	self
+012b2ab0	[literal vtable address]	??_7CVtable012b2ab0@@6B@	relocation

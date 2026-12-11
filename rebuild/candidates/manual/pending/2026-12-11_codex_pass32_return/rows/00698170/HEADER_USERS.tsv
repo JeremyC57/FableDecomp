@@ -1,0 +1,24 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+0049ed80	CWorld_ConsoleSetFreeCameraLookVector_0049ed80.cpp	RETAIL_MATCH	310	10	UNCHANGED	/O2 /Oy /W3
+004bc1a0	NGraphicAppearance_DrawRHSet_004bc1a0.cpp	RETAIL_MATCH	406	3	UNCHANGED	/O2 /Oy /W3
+00a0c1b0	CCamera_MoveSideways_00a0c1b0.cpp	RETAIL_MATCH	152	0	UNCHANGED	/O2 /Oy /W3
+00a23190	CRightHandedSet_Interpolate_00a23190.cpp	RETAIL_MATCH	1508	34	UNCHANGED	/O2 /Oy /W3
+00a8f1b0	C3DPrimitive2_ConvertToVBFormatStaticBump_00a8f1b0.cpp	RETAIL_MATCH	1469	5	UNCHANGED	/O2 /Oy /W3
+00aaf1e0	C3DKeyframe_InitialiseFromMatrix_00aaf1e0.cpp	RETAIL_MATCH	904	12	UNCHANGED	/O2 /Oy /W3
+00ac7300	QuadricOptimiserInternalsCOptimisedPrimitive_FindTextureTangent_00ac7300.cpp	RETAIL_MATCH	1091	11	UNCHANGED	/O2 /Oy /W3
+00787ae0	CDefClassBase_GetSubDefCShipDef_00787ae0.cpp	RETAIL_MATCH	182	4	UNCHANGED	/O2 /Oy /W3
+00aed090	NParticleEngineCParticleEmitter_Set2DPosition_00aed090.cpp	RETAIL_MATCH	167	0	UNCHANGED	/O2 /Oy /W3
+00aede60	NParticleEngineCParticleEmitter_SetOrientation_00aede60.cpp	RETAIL_MATCH	796	4	UNCHANGED	/O2 /Oy /W3
+00aeeba0	NParticleEngineCParticleEmitter_StartFrame_00aeeba0.cpp	RETAIL_MATCH	890	6	UNCHANGED	/O2 /Oy /W3 /d2inlT262
+00b0cad0	NParticleEngineCPSCUpdateNormal_UpdateAddParticle_00b0cad0.cpp	RETAIL_MATCH	2191	51	UNCHANGED	/O2 /Oy /W3 /d2inlT400
+00b0dc20	NParticleEngineCPSCUpdateNormal_Update_00b0dc20.cpp	RETAIL_MATCH	5602	87	UNCHANGED	/O2 /Oy /W3 /d2inlT200
+00b2fd60	CEngineCamera_SetupGamut_00b2fd60.cpp	RETAIL_MATCH	1812	14	UNCHANGED	/O2 /Oy /W3
+00b31160	CEngineCamera_ProcessDebugScript_00b31160.cpp	RETAIL_MATCH	886	14	UNCHANGED	/O2 /Oy /W3
+00b30b50	CEngineCamera_SetCameraState_00b30b50.cpp	RETAIL_MATCH	1499	20	UNCHANGED	/O2 /Oy /W3
+007bee40	NThingShotCTCShotDefinitionBase_UpdateFacingDirection_007bee40.cpp	RETAIL_MATCH	344	7	UNCHANGED	/O2 /Oy /W3
+007d04f0	CTCTavernGameShoveHaPenny_OnInitialActivate_007d04f0.cpp	RETAIL_MATCH	851	15	UNCHANGED	/O2 /Oy /W3
+00803540	CTCTargetingPlayer_UpdateTargetedPositionRandomWalk_00803540.cpp	RETAIL_MATCH	1108	26	UNCHANGED	/O2 /Oy /W3
+00852e10	NCameraModesCScriptModuleFOVZoomStayRelative_CScriptModuleFOVZoomStayRelative_00852e10.cpp	RETAIL_MATCH	445	13	UNCHANGED	/O2 /Oy /W3
+00873e10	NCameraModesCPCMouseLook_Update_00873e10.cpp	RETAIL_MATCH	2386	82	UNCHANGED	/O2 /Oy /W3
+00875fb0	NCameraModes_DrawSquare_00875fb0.cpp	RETAIL_MATCH	1315	20	UNCHANGED	/O2 /Oy /W3
+008f45f0	CCreatureActionDragonSwoop_FrameUpdate_008f45f0.cpp	RETAIL_MATCH	493	14	UNCHANGED	/O2 /Oy /W3 /d2inlS80

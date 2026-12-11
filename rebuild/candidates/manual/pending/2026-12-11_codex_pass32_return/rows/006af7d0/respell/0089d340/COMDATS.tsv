@@ -1,0 +1,16 @@
+symbol	size	retail_owner	verification
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18		no address in the supplied binding, self or spelling tables
+?StatGetInterfaceType@CTCPerceiveThing@@SI?AW4ETCInterfaceType@@XZ	6		no address in the supplied binding, self or spelling tables
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		no address in the supplied binding, self or spelling tables
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		no address in the supplied binding, self or spelling tables
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		no address in the supplied binding, self or spelling tables
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		no address in the supplied binding, self or spelling tables
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		no address in the supplied binding, self or spelling tables
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		no address in the supplied binding, self or spelling tables
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	004365b0	exact after full relocation
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		no address in the supplied binding, self or spelling tables
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	exact after full relocation
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	exact after full relocation
+??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCPerceiveThing@@@Z	112		no address in the supplied binding, self or spelling tables
+??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z	70		no address in the supplied binding, self or spelling tables
+?EntityGetHearingRadius@CGameScriptInterface@@UBEMABVCScriptThing@@@Z	94	0089d340	exact after full relocation

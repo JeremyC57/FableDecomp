@@ -1,0 +1,2 @@
+NEQ 00ef7ab0 25 ??1CIsThingConscious@NScript@@UAE@XZ not referenced by the leaf
+NEQ 004115a0 20 ??8?$CBasicString@D@@QBE_NPBD@Z not referenced by the leaf

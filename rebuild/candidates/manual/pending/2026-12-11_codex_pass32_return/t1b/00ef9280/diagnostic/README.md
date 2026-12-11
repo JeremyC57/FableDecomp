@@ -1,0 +1,3 @@
+# Instrumented comparison only
+
+The enclosing directory now contains a stock-compiler match. This earlier comparison object was generated from the 2,622-byte reconstruction while a debugger set the compiler's inlining result to true at one call site. The selected site is CScriptThing::operator= in the JIM acquisition, reported at frequency 22,949,219 in INLINE_SITES.tsv. Each of the remaining plain-inline decisions was left to the normal VC7.1 13.10.3077 compiler. All 3,158 bytes match after relocation masking and all 134 operands resolve in RELOCATIONS.tsv. The audited image still emits the additional two-slot binding table without an established retail address. This object is evidence for the remaining cause and cannot be used as a recovery candidate.

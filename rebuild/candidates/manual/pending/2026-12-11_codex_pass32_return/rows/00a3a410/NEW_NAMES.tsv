@@ -1,0 +1,8 @@
+address	canonical_symbol_or_literal	evidence
+00a3a2c0	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	lib_wad_bank PDB symbols and original state-block virtual slot 1
+00a3a2d0	?CreateCRC@CWADBankStateBlock@@UAEKXZ	lib_wad_bank PDB symbols and original state-block virtual slot 2
+00a3a2e0	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	lib_wad_bank PDB symbols and original state-block virtual slot 3
+00a3a2f0	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z	FableWin typed template and fixed function address stored by the 00A3A380 production constructor
+00a3a380	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z	FableWin line 12, original Ego_d module, typed constructor COMDAT identical and fixed direct call
+0129cfd0	??_7CWADBankStateBlock@@6B@	Retail RTTI and all four independently checked virtual table operands
+0122d70e	""""""	The NUL byte in the COFF section matches the NUL byte at the native argument.

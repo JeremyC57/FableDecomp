@@ -1,0 +1,12 @@
+[
+  {
+    "file": "engine/CQ_HangingTreeGoodScript.h",
+    "old_text": "    class CHTG_Prisoner : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };",
+    "new_text": "#ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_PASS32\n    class CHTG_Prisoner;\n#else\n    class CHTG_Prisoner : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };\n#endif"
+  },
+  {
+    "file": "engine/CQ_HangingTreeGoodScript.h",
+    "old_text": "#if defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT) && defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_GUARD)",
+    "new_text": "#ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_PASS32\n// FableWin TPI 12BC8. ParentClass is a protected reference at +0x14.\nnamespace NScript {\nclass CQ_HangingTreeGoodScript::CHTG_Prisoner : public CEntityScriptBase {\nprotected:\n    CQ_HangingTreeGoodScript& ParentClass;\n    CQ_SunnyvaleMasterData* PMasterData;\npublic:\n    CHTG_Prisoner(CQ_HangingTreeGoodScript&, CScriptDataBase*, const CScriptThing&);\n    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&, CScriptDataBase*, const CScriptThing&);\n    virtual CScriptBase* GetParentScript() const;\n    CQ_SunnyvaleMasterData* GetMasterData();\nprivate:\n    CScriptThing ChopBlockMarker;\n    bool ReturningToParty;\n    bool GuardsCalledAfterMe;\n    virtual void Init();\n    virtual void OnPredicateFail();\n    virtual void Main();\n};\nFABLE_STATIC_ASSERT_AT(32171, sizeof(CQ_HangingTreeGoodScript::CHTG_Prisoner) == 0x2c);\n}\n#endif\n\n#if defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT) && defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_GUARD)"
+  }
+]

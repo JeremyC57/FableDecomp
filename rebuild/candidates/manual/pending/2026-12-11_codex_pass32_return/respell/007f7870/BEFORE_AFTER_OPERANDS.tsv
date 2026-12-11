@@ -1,0 +1,9 @@
+offset	kind	addend	target	stock	typed
++0025	20	0	0049d870	?GetFrame@CWorld@@SIJXZ	?GetFrame@CWorld@@SIJXZ
++0050	6	0	007f7920	$L531	$L8520
++0065	20	0	007f7ef0	?FindIfNotActivated@@YIPAPAVCThing@@PAPAV1@0UCNotTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z	??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z
++0087	20	0	007f7c10	?FindIfActivated@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z	??$__find_if@PAPAVCThing@@VCIsTriggerActivated@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUrandom_access_iterator_tag@0@@Z
++00b0	6	0	007f78c4	$L409	$L4821
++00b4	6	0	007f78e6	$L413	$L4850
++00b8	6	0	007f78e6	$L413	$L4850
++00bc	6	0	007f78c4	$L409	$L4821

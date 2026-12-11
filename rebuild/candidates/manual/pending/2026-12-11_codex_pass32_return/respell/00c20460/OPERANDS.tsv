@@ -1,0 +1,2 @@
+offset	target	kind	addend	symbol	evidence
+00c	00c1bc10	20	0	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv

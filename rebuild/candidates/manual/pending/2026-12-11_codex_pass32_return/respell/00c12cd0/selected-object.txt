@@ -1,0 +1,1 @@
+ 0001:00000390       ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z 0000000000401390     00c12cd0.obj

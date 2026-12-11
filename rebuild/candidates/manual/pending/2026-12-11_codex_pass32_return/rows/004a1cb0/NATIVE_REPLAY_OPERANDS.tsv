@@ -1,0 +1,16 @@
+native_operand	symbol	target
+004a1ccc	?IsEnvironmentRequiringWeatherMasks@CEnvironment@@QBE_NXZ	006b2c00
+004a1cf6	??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z	004ad700
+004a1d0f	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	00443f90
+004a1d3c	??$GetDef@VCThingBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBuildingDef@@@@@Z	004ab840
+004a1d83	?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z	006af640
+004a1e65	__real@3c23d70a	01230a5c
+004a1f19	__real@3f800000	0122ded8
+004a2080	?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ	006b0850
+004a20f2	??1CPhysicsMeshObject@@UAE@XZ	00a127d0
+004a2154	??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z	0049d000
+004a219f	_free	00bfea14
+004a21b4	?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	0051eab0
+004a21b9	?PrepareParticlePrimitives@NGlobalConsole@@3_NA	013756ec
+004a21c3	?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ	00aeaaf0
+004a21ca	?PreparePrimitives@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00aeb990

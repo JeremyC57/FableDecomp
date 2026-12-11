@@ -1,0 +1,7 @@
+symbol	size	retail_owner	verification
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ	13		no address in the supplied binding, self or spelling tables
+??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z	29		no address in the supplied binding, self or spelling tables
+??0C3DVector@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+??0C3DBoundingSphere@@QAE@ABV0@@Z	31		no address in the supplied binding, self or spelling tables
+??0C3DBoundingBox@@QAE@ABV0@@Z	43		no address in the supplied binding, self or spelling tables
+??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z	127	0049d000	exact after full relocation

@@ -1,0 +1,8 @@
+symbol	bytes	mapped_addresses	matching_addresses	registration
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	5			NO_BINDING
+??4?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@QAEAAV01@ABQBVCThing@@@Z	20	0078945e	0078945e	MAPPED
+??D?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@QAEAAV01@XZ	3			NO_BINDING
+??E?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@QAEAAV01@XZ	3			NO_BINDING
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	5			NO_BINDING
+??RCGetThingFromIntelligentPointer@?A0x3e49c52d@@QBEPBVCThing@@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z	12			NO_BINDING
+??$transform@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@2@VCGetThingFromIntelligentPointer@?A0x3e49c52d@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0V10@VCGetThingFromIntelligentPointer@?A0x3e49c52d@@@Z	55	007896af	007896af	MAPPED

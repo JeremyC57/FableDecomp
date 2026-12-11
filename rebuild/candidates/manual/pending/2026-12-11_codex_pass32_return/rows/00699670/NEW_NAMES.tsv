@@ -1,0 +1,11 @@
+address	symbol	evidence
+00699670	?UpdateHeightLimits@CGameCameraManager@@AAEXXZ	FableWin 021F56D0 and Ego_r 006C04A0. The exact native Update caller 0069B790 calls this private member at 0069B7E1.
+0049c370	?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	Native fields 00699708 and 00778B60. FableWin UpdateHeightLimits pushes a const CThing pointer. Native 00518900 supplies the same vector owner. 216-byte emitted body, four fields and all resolved targets match. The raw body folds with many specializations.
+0066e370	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	Both genuine camera sample pushes call this specialization. Emitted 270-byte section includes its two correctly bound C3DVector uninitialized copies.
+0066ddf0	??$__uninitialized_copy@PAVC3DVector@@PAV1@@std@@YIPAVC3DVector@@PAV1@00ABU__false_type@0@@Z	Native 0066E370 and emitted vector<C3DVector> growth identify the exact 50-byte element-copy specialization.
+0122dedc	__real@00000000	Compiler literal for 0.0f in the original upward vector, double-checked against the retail little-endian float and generated data.
+01238e00	__real@3b360b61	Reciprocal of 360.0f emitted for the degrees-to-turns calculation. Native data bytes 61 0b 36 3b. FableWin retains division by 360 at this site.
+0124f2b8	__real@401921fb60000000	FableWin GFCos 01D9E180 reads __real@401921fb60000000. Retail has the same IEEE double value of single-precision two pi. All five numerical-roots caller fields now use the compiler literal.
+004ae8c0	?PeekWorldMap@CWorld@@UBEABVCWorldMap@@XZ	CWorld table 012390f0 slot 13; both the retail dword and actual C++ declaration establish the target. The stock callee also recompiles as recorded in HEADER_USERS.tsv.
+00529930	?GetThingStandingOn@CThingGameObject@@UBEPBVCThing@@XZ	CThingGameObject table 01244f7c slot 39; both the retail dword and actual C++ declaration establish the target. The stock callee also recompiles as recorded in HEADER_USERS.tsv.
+00778b30	?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z	Ego_r and FableWin publish this signature; Ego_r records FamilyMembers at +0xC with std::vector<const CThing*>. Native 00832260 also calls this method.

@@ -1,0 +1,12 @@
+retail	symbol	size	operand_count	mismatches	equal
+0x4aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	42	2	0	True
+0x4ab150	?IsNull@CScriptThing@@UBE_NXZ	28	0	0	True
+0x4115a0	??8?$CBasicString@D@@QBE_NPBD@Z	20	1	12	False
+0x4aa840	??1CScriptThing@@UAE@XZ	66	3	0	True
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	87	4	0	True
+0x4ab130	?IsAlive@CScriptThing@@UBE_NXZ	28	0	0	True
+0x6e7b40	??0CScriptThing@@QAE@XZ	26	2	0	True
+0x7044d0	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z	67	1	0	True
+0x704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	72	1	0	True
+0x8ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z	74	1	0	True
+0xedbd80	?WatchForInsideTemple@CV_TempleOfLightScript@NScript@@QAEXXZ	650	23	0	True

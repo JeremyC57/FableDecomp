@@ -1,0 +1,3 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00c383d0	00c383e7	?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	20	0	00c2c7b0	00c2c7b0
+00c383d0	00c383f0	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z	20	0	00c2c670	00c2c670

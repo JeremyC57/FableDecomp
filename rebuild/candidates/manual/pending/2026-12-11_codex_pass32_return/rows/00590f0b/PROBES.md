@@ -1,0 +1,11 @@
+# CTCInventory::GetItemsListUIComponentPC at 00590F0B
+
+The later [grouped verification](grouped/PROBES.md) reproduces the exact primary. The measurements below record the earlier standalone candidate.
+
+The hand-authored primary builds to 2,912 bytes and 958 instructions. The retail procedure uses 2,907 bytes and 950 instructions. The selected definition uses the existing original CThingObjectDef GetDef and CAbilityDef GetSubDef template bodies. Both definition-lookup calls and the source-level releases of the four local handles agree with the original FableWin function in tc_inventory.obj. The most compact packet baseline was 2,831 bytes.
+
+The original local is_a_spell guards both the expression check and the scoped hair and tattoo handles. The donor uses the reference returned by GetQuickAccessItems, checks both the sprite component and its checked cast, and builds five list titles through the const data-bank reference. The source restores those calls and local names. The 22 native immediate minus-one pushes are measurable. The selected build uses only two such pushes and keeps the sentinel in EBX across several calls. It also emits an extra direct cleanup call in the quick-access empty-slot arm. The 2,916-byte declaration-only GetSubDef comparison restores the 22 immediate pushes and 185 fields. It keeps the text bank in EBX after the slot loop, whereas the game explicitly stores the bank in the reused this slot at 00591753.
+
+Both entry-client helper orders, the actual const quick-access icon member, the real 005907AB category builder, complete shared-header body combinations, and the three observed constant-false loop prologues were regraded. The raw compiler results and instruction alignments are in GRADES.tsv. Frame-pointer, register-passing and speed/size options were checked separately. A diagnostic volatile bank pointer also changed the instruction and relocation counts, leaving the primary open. The hand-authored candidate uses the original const reference.
+
+FableWin and Ego_r record the original const spelling of GetQuickAccessItemGraphicIndex at 00581FA4. The catalog owner is nonconst. The physical 45-byte historical owner and separate caller ownership require review in a later verification pass. The primary symbols here use the const declaration.

@@ -1,0 +1,6 @@
+section	start	bytes	evidence
+3	00c46290	18	All original image bytes, including resolved fields
+5	00c462b0	14	All original image bytes, including resolved fields
+7	00c462c0	32	All original image bytes, including resolved fields
+9	00c462e0	51	All original image bytes, including resolved fields
+11	00c461e0	163	All original image bytes, including resolved fields

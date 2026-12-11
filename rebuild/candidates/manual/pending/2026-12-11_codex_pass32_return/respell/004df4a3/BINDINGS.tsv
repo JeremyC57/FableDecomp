@@ -1,0 +1,3 @@
+target	role	old_symbol	new_symbol	evidence
+004df4a3	self	_CObstacleNavigatorExternalInterface_GetForwardNavigationWidthExtension	?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ	FableWin 01BBF8A4 loads __real@40200000 at 040A1314 (S_PUB32 section 3:574228); native table 01241D04 slot 22, own 7-byte body and IEEE single-precision payload match. Both original PDBs name the const virtual member.
+01241d68	operand	?g_value_01241d68@@3MA	__real@40200000	FableWin 01BBF8A4 loads __real@40200000 at 040A1314 (S_PUB32 section 3:574228); native table 01241D04 slot 22, own 7-byte body and IEEE single-precision payload match. Both original PDBs name the const virtual member.

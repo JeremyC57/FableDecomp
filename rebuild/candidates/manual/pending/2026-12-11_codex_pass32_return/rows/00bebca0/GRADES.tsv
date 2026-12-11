@@ -1,0 +1,4 @@
+target	symbol	extent	operands	differences
+0041b9c0	?TouchResource@CResource@@QAEXXZ	54	2	0
+00b66c10	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	417	10	0
+00bebca0	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z	484	10	0

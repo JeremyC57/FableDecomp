@@ -1,0 +1,8 @@
+target	symbol	extent	operands	differences
+007d4b30	?Release@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAEXXZ	27	0	0
+005ecf70	?Release@?$CDefPointer@$$CBVCTavernGameDef@@@@QAEXXZ	27	0	0
+007d4b70	??1?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAE@XZ	27	0	0
+005ed330	??1?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ	27	0	0
+005ed4a0	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	182	4	0
+007d4bd0	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z	182	4	0
+007d2ff0	?FrameUpdate@CTCTavernGameCoinGolf@@UAEXXZ	1192	53	0

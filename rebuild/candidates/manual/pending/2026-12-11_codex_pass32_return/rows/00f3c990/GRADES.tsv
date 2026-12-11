@@ -1,0 +1,6 @@
+probe	bytes	instructions	matching_instructions	result
+packet shape /GS	1427	445	191	DIFFER
+diagnostic packet with aligned polys_added	1404	458	296	DIFFER
+restored loops and skip using direct-storage CArray indexing	1463	476	475	DIFFER at 00F3CB2C only
+existing vector-forwarding original CArray indexer	1463	476	476	MATCH
+formatted source with complete stripifier class and debug checks	1463	476	476	MATCH

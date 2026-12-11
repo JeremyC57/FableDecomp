@@ -1,0 +1,17 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00bc9d30	00bc9d4d	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0	00ac20d0	00ac20d0
+00bc9b80	00bc9bb6	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	20	0	00bc9b30	00bc9b30
+00bc9fb0	00bc9fe8	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	20	0	00bc9b30	00bc9b30
+00bc9fb0	00bca022	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	20	0	00bf3030	00bf3030
+00bca210	00bca24e	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	20	0	00bc9b30	00bc9b30
+00bca210	00bca289	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	20	0	00bf3030	00bf3030
+00bca210	00bca2a3	??2@YAPAXI@Z	??2@YAPAXI@Z	20	0	00bfea1a	00bfea1a
+00bca210	00bca2c7	?IsBusy@CVertexBufferBase@@QBE_NXZ	?IsBusy@CVertexBufferBase@@QBE_NXZ	20	0	00ac20c0	00ac20c0
+00bca210	00bca2e3	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0	00ac20d0	00ac20d0
+00bca510	00bca598	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	20	0	00bc9b30	00bc9b30
+00bca510	00bca5d6	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	20	0	00bf3030	00bf3030
+00bca510	00bca5f0	??2@YAPAXI@Z	??2@YAPAXI@Z	20	0	00bfea1a	00bfea1a
+00bca510	00bca614	?IsBusy@CVertexBufferBase@@QBE_NXZ	?IsBusy@CVertexBufferBase@@QBE_NXZ	20	0	00ac20c0	00ac20c0
+00bca510	00bca630	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0	00ac20d0	00ac20d0
+00bca510	00bca669	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	20	0	00bf3380	00bf3380
+00bca510	00bca68b	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0	00ac20d0	00ac20d0

@@ -1,0 +1,9 @@
+symbol	extent
+??1?$allocator@K@std@@QAE@XZ	1
+?deallocate@?$allocator@K@std@@QAEXPAKI@Z	18
+??0?$allocator@K@std@@QAE@ABV01@@Z	5
+??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ	1
+??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z	11
+??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	15
+??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ	14
+??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	15

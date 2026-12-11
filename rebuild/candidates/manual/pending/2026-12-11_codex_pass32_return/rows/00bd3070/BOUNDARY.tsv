@@ -1,0 +1,4 @@
+begin	end_exclusive	bytes	region
+00bd3070	00bd5c3d	11213	compiled x86 through ret 8
+00bd5c3d	00bd5c40	3	dispatch table alignment
+00bd5c40	00bd5c88	72	18 ERenderMode slots, 15 address fields and 3 empty slots

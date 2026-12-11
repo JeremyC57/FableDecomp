@@ -1,0 +1,9 @@
+mode	symbol	owner
+standalone	?FrameUpdate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ	test.obj
+standalone	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020.obj
+standalone	?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ	0073ac50.obj
+standalone	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+linked	?FrameUpdate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ	008e28f0.obj
+linked	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020.obj
+linked	?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ	0073ac50.obj
+linked	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj

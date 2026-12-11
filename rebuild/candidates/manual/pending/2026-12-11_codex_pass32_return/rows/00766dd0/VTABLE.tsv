@@ -1,0 +1,3 @@
+object	table	slot	native	symbol	selection
+00766dd0.obj	01238c6c	0	004a9710	??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+retail	0126a3a4	9	00766dd0	?FrameUpdate@CTCObjectAugmentations@@UAEXXZ	original component dispatch

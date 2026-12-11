@@ -1,0 +1,2 @@
+address	symbol	sources
+00cd325f	?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ	The independently reconstructed typed _M_insert_overflow makes the protected _M_clear call immediately before _M_set. Shared STLport vector header and multiple protected instantiations corroborate its access and signature.

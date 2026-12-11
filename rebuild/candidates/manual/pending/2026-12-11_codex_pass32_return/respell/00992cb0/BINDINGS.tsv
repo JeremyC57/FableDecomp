@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00992cb0	??$__unguarded_partition@PAU?$pair@JVCSoundBankRecord@@@std@@U12@UCSoundBankEntryLess@@@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@0U10@UCSoundBankEntryLess@@@Z	??$__unguarded_partition@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	self

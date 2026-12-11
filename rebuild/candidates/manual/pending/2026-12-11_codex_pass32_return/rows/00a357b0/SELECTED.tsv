@@ -1,0 +1,9 @@
+mode	symbol	object
+standalone	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z	test.obj
+standalone	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	0049ce00.obj
+linked	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z	00a357b0.obj
+linked	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	0049ce00.obj
+owner-first	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z	00a357b0.obj
+owner-first	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	0049ce00.obj
+owner-last	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z	00a357b0.obj
+owner-last	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	0049ce00.obj

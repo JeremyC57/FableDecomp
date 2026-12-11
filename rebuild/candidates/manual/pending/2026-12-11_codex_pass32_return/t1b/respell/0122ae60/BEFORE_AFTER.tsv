@@ -1,0 +1,4 @@
+symbol	base_extent	port_extent	grade	retail	explanation
+?GlobalMethodTailThunk_0122ae60@@YIXXZ	10	-	EQ	0122ae60	Original stand-in.
+_$E2	-	10	EQ	0122ae60	Compiler-generated destructor of the protected CScriptThing::NullString.
+_$E1	-	29	EQ	01224c50	Existing initializer owner's companion code, recovered by inclusion of that TU.

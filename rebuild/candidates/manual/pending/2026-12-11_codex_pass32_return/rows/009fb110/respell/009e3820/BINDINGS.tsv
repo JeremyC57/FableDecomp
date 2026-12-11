@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+009e3820	?GetColourDepth@CPixelFormatByteLengthView@@QBEIXZ	?GetColourDepth@CPixelFormat@@QBEKXZ	self
+0129ba40	?g_FablePixelFormatTable@@3PAUFablePixelFormatRecord@@A	?GD3DFormats@@3QBVCD3DFormatInfo@@B	data

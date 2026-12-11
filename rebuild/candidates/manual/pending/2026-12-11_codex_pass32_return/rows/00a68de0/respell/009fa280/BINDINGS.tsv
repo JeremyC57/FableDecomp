@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+009fa280	?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z	?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z	self
+009f9ee0	?CalcByteLength@CTexture@@QAEXXZ	?CalcByteLength@CTexture@@AAEXXZ	call

@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+009930c0	??$__linear_insert@PAU?$pair@JVCSoundBankRecord@@@std@@U12@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0U10@UCSoundBankEntryLess@@@Z	??$__linear_insert@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0U10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	self
+009929c0	??$__copy_backward@PAU?$pair@JVCSoundBankRecord@@@std@@PAU12@H@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy_backward@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	binding
+009922f0	??0CSoundBankRecord@@QAE@ABV0@@Z	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	binding

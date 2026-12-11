@@ -1,0 +1,3 @@
+linker	mode	cache	interpolation	morph_getter	morph_setter	component_search	result
+lld	physical	0070e2a0.obj	0070e2a0.obj	00786870.obj	00a3c350.obj	004365b0.obj	8192 cache caller cases, 2354 accepted, 368 restored, 4096 unchanged, 0 errors
+lld	source	test.obj	test.obj	00786870.obj	00a3c350.obj	004365b0.obj	8192 cache caller cases, 2354 accepted, 368 restored, 4096 unchanged, 0 errors

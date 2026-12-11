@@ -1,0 +1,9 @@
+target	witness	reason
+00c36230	00c36230	00c36230 ?sub_00c36230@CClass_00c36230@@UAEXPAVCAmbientEmitter@@@Z -> ?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z
+00c36340	00c36340	00c36340 ?OnActivate@CActivator_00c36340@@QAEXXZ -> ?UpdateEmitters@CAmbientZone@@QAEXXZ
+0121443f	00c36340	00c36343 __ehhandler$?OnActivate@CActivator_00c36340@@QAEXXZ -> __ehhandler$?UpdateEmitters@CAmbientZone@@QAEXXZ
+012b50d4	00c36340	00c36359 ??_7CParam_012b50d4@@6B@ -> ??_7CAmbientEmitterUpdateVisitor@@6B@
+00c36430	00c36430	00c36430 ?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXABVC3DVector@@@Z -> ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z
+00c36340	00c36430	00c3646e ?OnActivate@CActionSummonerLightningAttackTarget@@QAEXXZ -> ?UpdateEmitters@CAmbientZone@@QAEXXZ
+00c36cb0	00c36cb0	00c36cb0 ?ForwardMember_00c36cb0@CClass_00c36cb0@@QAEXPAUCTarget@@@Z -> ?Visit@CGridFractionVisitor@@UAEXPAX@Z
+00c36430	00c36cb0	00c36cb9 ?Receive_00c36430@CTarget@@QAEXJ@Z -> ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z

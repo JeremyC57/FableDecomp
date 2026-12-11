@@ -1,0 +1,74 @@
+object_offset	retail_site	target	symbol	check
++000d	0067160d	00676be0	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	Existing exact physical owner or registered operand
++0018	00671618	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++0023	00671623	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++002e	0067162e	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++0039	00671639	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++0047	00671647	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++0055	00671655	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++0063	00671663	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++0071	00671671	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++007f	0067167f	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++008d	0067168d	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++009b	0067169b	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++00a9	006716a9	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++00b7	006716b7	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++00c5	006716c5	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++00d3	006716d3	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++00e1	006716e1	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++00ef	006716ef	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++00fd	006716fd	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++010b	0067170b	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++0119	00671719	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++0127	00671727	00671c10	??$Transfer@W4ESex@@@CPersistContext@@QAEXAAW4ESex@@@Z	Existing exact physical owner or registered operand
++0135	00671735	00671cf0	??$Transfer@W4ECreatureType@@@CPersistContext@@QAEXAAW4ECreatureType@@@Z	Existing exact physical owner or registered operand
++0143	00671743	006724b0	??$TransferVector@W4ENavigatorType@@@CPersistContext@@QAEXAAV?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@@Z	Existing exact physical owner or registered operand
++015e	0067175e	006720b0	??$sort@PAW4ENavigatorType@@@std@@YIXPAW4ENavigatorType@@0@Z	Existing exact physical owner or registered operand
++0173	00671773	00671bb0	??$adjacent_find@PAW4ENavigatorType@@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@0U?$equal_to@W4ENavigatorType@@@0@@Z	Existing exact physical owner or registered operand
++018b	0067178b	00671be0	??$__unique_copy@PAW4ENavigatorType@@PAW41@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@00U?$equal_to@W4ENavigatorType@@@0@ABUforward_iterator_tag@0@@Z	Existing exact physical owner or registered operand
++0194	00671794	00672070	?erase@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@PAW43@0@Z	Existing exact physical owner or registered operand
++01a2	006717a2	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++01b0	006717b0	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++01be	006717be	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++01cc	006717cc	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++01da	006717da	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++01e8	006717e8	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++01f6	006717f6	00671dd0	??$Transfer@W4ECreatureInteractionType@@@CPersistContext@@QAEXAAW4ECreatureInteractionType@@@Z	Existing exact physical owner or registered operand
++0204	00671804	00671eb0	??$Transfer@W4EThingCreatureProperty@@@CPersistContext@@QAEXAAW4EThingCreatureProperty@@@Z	Existing exact physical owner or registered operand
++0212	00671812	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++0220	00671820	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++022e	0067182e	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++023c	0067183c	00451e11	??$Transfer@VCEngineGraphic@@@CPersistContext@@QAEXAAVCEngineGraphic@@@Z	Existing exact physical owner or registered operand
++024a	0067184a	00451e11	??$Transfer@VCEngineGraphic@@@CPersistContext@@QAEXAAVCEngineGraphic@@@Z	Existing exact physical owner or registered operand
++0258	00671858	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++0266	00671866	00671f90	??$Transfer@W4EControlledMovementType@@@CPersistContext@@QAEXAAW4EControlledMovementType@@@Z	Existing exact physical owner or registered operand
++0274	00671874	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++0282	00671882	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	Existing exact physical owner or registered operand
++0290	00671890	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++029e	0067189e	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++02ac	006718ac	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++02c4	006718c4	0125b41c	??_C@_0BI@KPOHNEJD@DeferHitsIfBehindHitter?$AA@	String pool and COFF match: DeferHitsIfBehindHitter
++02d4	006718d4	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++02ff	006718ff	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++030d	0067190d	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	Existing exact physical owner or registered operand
++031b	0067191b	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	Existing exact physical owner or registered operand
++0334	00671934	0125b408	??_C@_0BC@IKLJFPGO@LeaveDeadCreature?$AA@	String pool and COFF match: LeaveDeadCreature
++0343	00671943	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++0374	00671974	0125b3f8	??_C@_0N@MJFKNNCG@AbleToStrafe?$AA@	String pool and COFF match: AbleToStrafe
++0383	00671983	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++03b3	006719b3	0125b3e4	??_C@_0BD@CCMEJAJG@CreateDummyOnDeath?$AA@	String pool and COFF match: CreateDummyOnDeath
++03c2	006719c2	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++03f3	006719f3	0125b3d4	??_C@_0P@HIDCNDLN@ImmuneToAttack?$AA@	String pool and COFF match: ImmuneToAttack
++0402	00671a02	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++0433	00671a33	0125b3bc	??_C@_0BI@JEBPBLGA@UseMeleeWeaponAsDefault?$AA@	String pool and COFF match: UseMeleeWeaponAsDefault
++0443	00671a43	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++0474	00671a74	0125b39c	??_C@_0BO@INNCNDKF@UnsheatheWeaponsAutomatically?$AA@	String pool and COFF match: UnsheatheWeaponsAutomatically
++0484	00671a84	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++04b5	00671ab5	0125b390	??_C@_0L@KCIOOFKO@IsWillable?$AA@	String pool and COFF match: IsWillable
++04c4	00671ac4	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++04f3	00671af3	0125b37c	??_C@_0BB@KNBKAOOB@IsIndestructible?$AA@	String pool and COFF match: IsIndestructible
++0502	00671b02	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++0531	00671b32	0125b358	??_C@_0CE@CBCEMAFK@IsInvulnerableDuringGenericRespo@	String pool and COFF match: IsInvulnerableDuringGenericResponse
++0540	00671b41	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand
++0570	00671b71	0125b340	??_C@_0BF@GKBFFBAH@IsPushedByExplosions?$AA@	String pool and COFF match: IsPushedByExplosions
++0582	00671b83	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	Existing exact physical owner or registered operand

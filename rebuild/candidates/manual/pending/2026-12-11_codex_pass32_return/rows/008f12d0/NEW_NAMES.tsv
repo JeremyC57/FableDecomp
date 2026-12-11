@@ -1,0 +1,5 @@
+address	symbol_or_literal	basis
+0126f1e0	TAVERN_GAME_WIN_GAME	NUL-terminated COFF bytes equal the retail data and the fixture asserts the exact string.
+0126f1c8	TAVERN_GAME_LOSE_GAME	NUL-terminated COFF bytes equal the retail data and the fixture asserts the exact string.
+0126f6dc	TAVERN_GAME_CARD_PICK	NUL-terminated COFF bytes equal the retail data and the fixture asserts the exact string.
+0126f6c4	TAVERN_GAME_CARD_FLIP	NUL-terminated COFF bytes equal the retail data and the fixture asserts the exact string.

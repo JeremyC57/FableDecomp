@@ -1,0 +1,8 @@
+target	witness	reason
+00ac20c0	00ac20c0	00ac20c0 ?Run@T@@QAEXXZ -> ?IsBusy@CVertexBufferBase@@QBE_NXZ
+00bb6420	00bb6420	00bb6420 ?IsBusy@CEngineParticleSimulationRenderData@@QAE_NXZ -> ?IsBusy@CEngineParticleSimulationRenderData@@UBE_NXZ
+00ac20c0	00bb6420	00bb6431 ?IsInUse@SSimulationSlot_00bb6420@@QAE_NXZ -> ?IsBusy@CVertexBufferBase@@QBE_NXZ
+00bf3380	00bf3380	00bf3380 ?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAUCEngineDynamic3DResource@@PAKHJJKH@Z -> ?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+012a81a0	00bf3380	00bf33cf ??_7CEngineDynamic3DResource@@6B@ -> ??_7?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@6B@
+00a63150	00bf3380	00bf3400 ?Initialise@CVertexBufferWin32Native@@QAE_NHJJKH@Z -> ?Initialise@CVertexBufferWin32@@QAE_NW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+00bf32b0	00bf3380	00bf340d ?ReleaseResources@CEngineVertexBufferPool@@QAEXXZ -> ?ReleaseResources@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAEXXZ

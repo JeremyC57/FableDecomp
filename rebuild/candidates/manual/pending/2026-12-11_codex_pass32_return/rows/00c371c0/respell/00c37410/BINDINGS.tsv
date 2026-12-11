@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+self	00c37410	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCGridFractionVisitor@@UAEPAXI@Z
+operand	00c37414	?CLandscapeBackgroundPatch_dtor_00c37400@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CGridFractionVisitor@@UAE@XZ
+operand	00c37421	??3@YAXPAX@Z	??3@YAXPAX@Z

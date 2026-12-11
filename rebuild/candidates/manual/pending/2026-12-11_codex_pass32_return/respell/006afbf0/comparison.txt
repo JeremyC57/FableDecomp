@@ -1,0 +1,1 @@
+100 exact leaf bytes and 1 relocation records compared to stock, including addends. Each changed operand is checked against its retail target. Global and self spelling updated, all five virtual slot offsets preserved.

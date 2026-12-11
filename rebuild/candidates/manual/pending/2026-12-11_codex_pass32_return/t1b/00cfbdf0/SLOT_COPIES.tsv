@@ -1,0 +1,4 @@
+retail	symbol	retail_bytes	object_bytes	masked_overlap_differences
+00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	45	46	20
+00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	31	31	0
+004ab170	??_GCScriptThing@@UAEPAXI@Z	87	87	0

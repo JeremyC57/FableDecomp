@@ -1,0 +1,13 @@
+scoped_class_and_late_ctor	extent	overlap_differences	operands	composite_dtor_calls	counted_dtor_calls	movie_vtables	base_dtor_calls	base_ctor_calls
+late_1FABLE_FORCEINLINEafter	3864	1513	214	1	1	2	0	0
+late_1FABLE_FORCEINLINEbefore	3864	1513	214	1	1	2	0	0
+late_1FABLE_FORCEINLINEheader	3864	1513	214	1	1	2	0	0
+late_1inlineafter	3842	1510	213	1	1	1	0	0
+late_1inlinebefore	3842	1510	213	1	1	1	0	0
+late_1inlineheader	3842	1510	213	1	1	1	0	0
+late_0FABLE_FORCEINLINEafter	3864	1513	214	1	1	2	0	0
+late_0FABLE_FORCEINLINEbefore	3864	1513	214	1	1	2	0	0
+late_0FABLE_FORCEINLINEheader	3864	1513	214	1	1	2	0	0
+late_0inlineafter	3842	1510	213	1	1	1	0	0
+late_0inlinebefore	3842	1510	213	1	1	1	0	0
+late_0inlineheader	3842	1510	213	1	1	1	0	0

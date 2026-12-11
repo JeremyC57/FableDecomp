@@ -1,0 +1,4 @@
+address	symbol	evidence
+00a90260	?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ	Ego_r 00BD28A0, FableWin 032FC840, lib_3d_primitive_2.obj private bool member.
+00a96100	??0?$vector@KV?$allocator@K@std@@@std@@QAE@I@Z	Existing std::vector owner and stripifier binder; original CArray size ctor wraps it. Corrects earlier draft leaf operand and actual weak owner is 98/98.
+	IB_FORMAT_16 / IB_POOL_MANAGED / IB_POOL_SYSTEM_MEM / PT_TRIANGLE_LIST	Original enum names and values in both original TPI tables, replacing the draft local IndexFormat16/IndexPoolManaged stand-ins.

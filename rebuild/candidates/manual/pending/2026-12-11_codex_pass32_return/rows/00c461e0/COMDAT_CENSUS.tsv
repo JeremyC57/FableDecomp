@@ -1,0 +1,6 @@
+symbol	raw_candidates	adjacent_owner	first_raw_candidates	evidence
+??0CFloatPair@@QAE@MM@Z	113	00c46290	00404880,00405c50,00405cb0,00405d00,0049d110,004a8ad0,004a8af0,004c5e70,004fac30	Sequential native constructor and evaluator family. The CAmbientCube caller expands the matching operations.
+?Interpolate@CFloatPair@@QBEMM@Z	1	00c462b0	00c462b0	Sequential native constructor and evaluator family. The CAmbientCube caller expands the matching operations.
+??0CFloatQuad@@QAE@MMMM@Z	28	00c462c0	004048c0,00406250,00429860,0049cc00,007a2f10,007f6080,0080d930,0085a520,0087a660	Sequential native constructor and evaluator family. The CAmbientCube caller expands the matching operations.
+?Interpolate@CFloatQuad@@QBEMMM@Z	1	00c462e0	00c462e0	Sequential native constructor and evaluator family. The CAmbientCube caller expands the matching operations.
+?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	1	00c461e0	00c461e0	Sequential native constructor and evaluator family. The CAmbientCube caller expands the matching operations.

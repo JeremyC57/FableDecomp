@@ -1,0 +1,10 @@
+probe	bytes	result
+packet standalone	6244	DIFFER
+predicate calls script-thing destructor	6196	DIFFER
+original generated final frame loop	6180	DIFFER
+S15 all timer destructions expanded	6088	DIFFER
+inline fan Main with its Alloc	6156	DIFFER
+external timer owner, full scripted-thing cleanup visible	6320	DIFFER
+external timer owner, scripted-thing cleanup declaration only, limited predicate depth	6180	DIFFER
+external timer owner, scripted-thing cleanup declaration only, ordinary predicate	6164	MATCH
+remove all constructor forceinline and timer method forceinline	6164	MATCH

@@ -1,0 +1,24 @@
+offset	target	kind	addend	symbol	evidence
+003	01210ba4	6	0	__ehhandler$??1CSoundSystem@@UAE@XZ	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+023	012b1e24	6	0	??_7CSoundSystem@@6B@	existing retail binding
+030	00c08a80	20	0	?FrameUpdate@CSoundSystem@@QAEXXZ	existing retail binding
+037	00c08ae0	20	0	?WaitForSprite@CSoundSystem@@QAEXXZ	existing retail binding
+047	00c16580	20	0	??1CVtable012b2ab0@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+04d	00bfe9bc	20	0	??3@YAXPAX@Z	existing retail binding
+05a	00c08a00	20	0	?ProcessAll@CSoundSystem@@QAEXXZ	existing retail binding
+065	0143fe1c	6	0	__imp__Sleep@4	existing retail binding
+06c	00c088d0	20	0	?ReleaseDevice@CSoundSystem@@QAEXXZ	existing retail binding
+085	00bfe9bc	20	0	??3@YAXPAX@Z	existing retail binding
+099	00c13470	20	0	??1CSoundEventManager@@QAE@XZ	existing retail binding
+09f	00bfe9bc	20	0	??3@YAXPAX@Z	existing retail binding
+0b3	00c0a9a0	20	0	??1CAudioParamBlock@@QAE@XZ	existing retail binding
+0b9	00bfe9bc	20	0	??3@YAXPAX@Z	existing retail binding
+0d9	0143baf8	6	0	?g_bJumping_0143baf8@@3EA	existing retail binding
+0e3	00c10320	20	0	??1CPart3c_00c09380@@QAE@XZ	existing retail binding
+0f0	012b1c98	6	0	??_7CContainer_00c09380@@6B@	existing retail binding
+0fd	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+107	012b1ab0	6	0	??_7CRoot_00c09380@@6B@	existing retail binding
+10e	012b1a64	6	0	??_7CActionBase_00c09380@@6B@	existing retail binding
+117	00000000	6	0	__except_list	existing retail binding

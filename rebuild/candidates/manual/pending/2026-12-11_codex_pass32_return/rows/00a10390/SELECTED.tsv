@@ -1,0 +1,5 @@
+mode	symbol	object
+standalone	?WordWrap_FindNextLineW@@YIPBGPBGIPAPBG@Z	test.obj
+standalone	?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z	forward.obj
+linked	?WordWrap_FindNextLineW@@YIPBGPBGIPAPBG@Z	00a10390.obj
+linked	?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z	forward.obj

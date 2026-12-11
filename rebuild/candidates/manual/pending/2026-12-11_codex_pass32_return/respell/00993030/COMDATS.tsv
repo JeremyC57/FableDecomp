@@ -1,0 +1,14 @@
+symbol	bytes	address	grade
+??0__false_type@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??0forward_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??0bidirectional_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??4?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEAAU01@ABU01@@Z	29		NO_REGISTERED_ADDRESS
+??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ	8		NO_REGISTERED_ADDRESS
+??0random_access_iterator_tag@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??$__copy@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	75	00992a10	EQUAL
+??_G?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEPAXI@Z	33	009926f0	EQUAL
+??$__copy_ptrs@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABU__false_type@0@@Z	20		NO_REGISTERED_ADDRESS
+??$_Destroy@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@@Z	8		NO_REGISTERED_ADDRESS
+??$__destroy_aux@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0ABU__false_type@0@@Z	36		NO_REGISTERED_ADDRESS
+??$__destroy@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00@Z	36		NO_REGISTERED_ADDRESS
+??$_Destroy@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0@Z	34		NO_REGISTERED_ADDRESS

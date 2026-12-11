@@ -1,0 +1,17 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3
+00c25730	C3DVector_operator_00c25730.cpp	RETAIL_MATCH	52	0	UNCHANGED	/O2 /Oy /W3
+00c2a470	CVtable012b4178_Invoke_00c2a470.cpp	RETAIL_MATCH	17	1	UNCHANGED	/O2 /Oy /W3
+00c25790	unattributed_GetPair_00c25790.cpp	RETAIL_MATCH	17	0	UNCHANGED	/O2 /Oy /W3
+00c36b90	CGridCursor_GetCell_00c36b90.cpp	RETAIL_MATCH	219	4	UNCHANGED	/O2 /Oy /W3
+00c36ea0	CSequencePlayer00c36ea0_ExecuteAttackSequence_00c36ea0.cpp	RETAIL_MATCH	265	14	UNCHANGED	/O2 /Oy /W3
+00c36fb0	CUnprovenPKAgent00c36fb0_Post_00c36fb0.cpp	RETAIL_MATCH	77	5	UNCHANGED	/O2 /Oy /W3 /EHsc
+00c37000	CVoiceSet_GetMaxValue_00c37000.cpp	RETAIL_MATCH	74	5	UNCHANGED	/O2 /Oy /W3 /EHsc
+00c37050	unattributed_ScriptUpdateFloatVariable00c37050_00c37050.cpp	RETAIL_MATCH	215	12	UNCHANGED	/O2 /Oy /W3 /EHsc
+00c46e70	CQuadric_operator_00c46e70.cpp	RETAIL_MATCH	24	0	UNCHANGED	/O2 /Oy /W3
+00c46eb0	CTCGatherPointBuilding_Init_00c46eb0.cpp	RETAIL_MATCH	24	0	UNCHANGED	/O2 /Oy /W3
+00c463e0	CTCInventoryAbilities_GetAbilityLevel_00c463e0.cpp	RETAIL_MATCH	16	0	UNCHANGED	/O2 /Oy /W3
+00c463c0	CWorldMap_GetLevelScriptName_00c463c0.cpp	RETAIL_MATCH	17	0	UNCHANGED	/O2 /Oy /W3
+00c463b0	global_DrawGetEnvironment_00c463b0.cpp	RETAIL_MATCH	4	0	UNCHANGED	/O2 /Oy /W3
+00c46dc0	global_operator_00c46dc0.cpp	RETAIL_MATCH	37	0	UNCHANGED	/O2 /Oy /W3
+00c463a0	unattributed_ReleaseMember00c463a0_00c463a0.cpp	RETAIL_MATCH	11	1	UNCHANGED	/O2 /Oy /W3

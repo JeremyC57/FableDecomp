@@ -1,0 +1,6 @@
+probe	bytes	retail_bytes	result
+packet shared source	1617	1471	DIFFER
+original scoped components and leaf query, forced external alive check	1410	1471	DIFFER
+ordinary alive-template expansion	1471	1471	MATCH
+nested outer action gates	1471	1471	MATCH
+manual hero alive check	1516	1471	DIFFER

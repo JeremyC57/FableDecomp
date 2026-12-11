@@ -1,0 +1,1 @@
+0001:000000f0       ?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z 00000000004010f0     007c0e80.obj

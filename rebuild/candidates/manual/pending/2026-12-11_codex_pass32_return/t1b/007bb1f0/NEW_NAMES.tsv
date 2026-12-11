@@ -1,0 +1,5 @@
+address	symbol	sources
+007bb1f0	?FrameUpdate@CTCTrespasser@@UAEXXZ	Both original PDB publics/procedures, tc_trespasser.obj, native table 0126DE14 slot 9 at 0126DE38.
+007badd0	?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	Both original PDB publics, original private const enum TPI, two native same-TU calls and 44-byte isolated owner.
+007bb660	??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	Both original PDB publics, FableWin direct call at FrameUpdate+014e and native +0135. Corrected 179-byte template owner.
+0126de88	??_C@_0BK@KNJKIDIJ@OPINION_SOURCE_TRESPASSER?$AA@	Exact Ego_r S_PUB32 and 26 pooled retail bytes, matching CCharString construction and debug source literal.

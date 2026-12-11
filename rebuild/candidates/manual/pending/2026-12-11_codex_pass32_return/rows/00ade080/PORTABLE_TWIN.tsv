@@ -1,0 +1,6 @@
+mode	result	detail
+vc71-asm	PASS	test_C3DBoundingBoxOBBSSE asm PASS (4096 vectors, 0 errors)
+vc71-dual	PASS	test_C3DBoundingBoxOBBSSE asm+portable PASS (4096 vectors, 0 errors)
+vc71-portable	PASS	test_C3DBoundingBoxOBBSSE portable PASS (4096 vectors, 0 errors)
+gxx-portable	PASS	test_C3DBoundingBoxOBBSSE portable PASS (4096 vectors, 0 errors)
+gxx-m32	OK	

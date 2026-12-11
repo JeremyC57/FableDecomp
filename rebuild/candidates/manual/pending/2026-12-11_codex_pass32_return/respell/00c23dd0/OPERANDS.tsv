@@ -1,0 +1,2 @@
+offset	target	kind	addend	symbol	evidence
+011	00c23df0	20	0	?GetReadIndex@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QBEJXZ	native dispatch or independently recompiled owner; see BINDINGS.tsv

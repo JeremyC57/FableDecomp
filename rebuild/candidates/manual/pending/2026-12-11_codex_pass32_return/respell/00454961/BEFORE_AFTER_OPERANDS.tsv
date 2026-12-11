@@ -1,0 +1,3 @@
+offset	native_target	stock	typed
+0x10	00bfea0e	_malloc	_malloc
+0x27	0045493e	?Copy_MemoryStepped@@YIPAXHHPAXPBX@Z	??$__uninitialized_copy@PBJPAJ@std@@YIPAJPBJ0PAJABU__true_type@0@@Z

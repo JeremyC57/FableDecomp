@@ -1,0 +1,7 @@
+symbol	bytes	target	status
+??0C2DVector@@QAE@MM@Z	18		no retail address for this name in the supplied registries
+??0CActionInputControl@@QAE@XZ	25		no retail address for this name in the supplied registries
+??0?$CPersistTraits@VCActionInputControl@@@@QAE@XZ	25		no retail address for this name in the supplied registries
+?begin@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEPAVCActionInputControl@@XZ	3		no retail address for this name in the supplied registries
+??A?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEAAVCActionInputControl@@I@Z	14		no retail address for this name in the supplied registries
+?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	72	00411250	proved against retail

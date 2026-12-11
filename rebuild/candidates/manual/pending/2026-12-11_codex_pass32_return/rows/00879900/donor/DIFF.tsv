@@ -1,0 +1,17 @@
+port	operation	retail_va	object_offset	retail_normalized	object_normalized
+packet port	replace	00879B79	0273	fld st(0) | fmul st(1) | fld st(2) | fmul st(3) | faddp st(1)	fld st(1) | fmul st(2)
+packet port	insert	00879B87	027B		faddp st(1) | fld st(1) | fmul st(2)
+packet port	insert	00879C40	032B		fadd dword ptr [esp+slot] | fstp dword ptr [esp+slot]
+packet port	insert	00879C47	033D		mov dword ptr [esp+slot], eax
+packet port	delete	00879C4B	0348	mov dword ptr [esp+slot], eax	
+packet port	insert	00879C59	034F		fld dword ptr [esp+slot]
+packet port	replace	00879C5A	0357	fstp dword ptr [esp+slot]	fadd dword ptr [esp+slot]
+packet port	delete	00879C60	035D	fadd dword ptr [esp+slot] | fld dword ptr [esp+slot] | fadd dword ptr [esp+slot]	
+packet port	replace	0087A08F	079B	fld dword ptr [esi + 0xe0]	fld dword ptr [esi + 0xd0]
+packet port	replace	0087A097	07A3	fadd dword ptr [esi + 0xd0]	fadd dword ptr [esi + 0xe0]
+packet port	replace	0087A2B0	09B9	fld dword ptr [esp+slot] | fadd st(1)	fadd dword ptr [esp+slot]
+packet port	delete	0087A2BD	09C1	fstp st(0)	
+packet port	delete	0087A500	0C0E	xor ebx, ebx	
+packet port	insert	0087A510	0C1C		xor ebx, ebx | mov ecx, esi
+packet port	delete	0087A51E	0C2E	mov ecx, esi	
+packet port	replace	0087A650	0D58	add esp, 0x130	add esp, 0x148

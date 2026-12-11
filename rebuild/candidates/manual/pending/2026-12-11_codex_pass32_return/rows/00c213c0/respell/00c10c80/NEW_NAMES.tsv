@@ -1,0 +1,2 @@
+address	symbol	evidence
+00c10c80	?SetEventParamsCallback@CSoundEventManager@@UAEXPAVCEventParamsCallback@LHA@@@Z	LHA::CEngine original public introducing virtual slot +0xC (Ego_r TPI 0x62C83, FableWin TPI 0x70BAF); concrete native manager vtable entry 012B2754 -> 00C10C80 stores the interface pointer at +0x7CC; same pointer receives GetParams at 00C214B6.

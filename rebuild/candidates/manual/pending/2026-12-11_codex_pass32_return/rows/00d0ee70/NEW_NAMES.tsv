@@ -1,0 +1,12 @@
+fixed_target	symbol	basis
+012c9a98	??_C@_0BO@EEDJCEMH@CREATURE_BANDIT_LEADER_LEVEL2?$AA@	Native bytes b'CREATURE_BANDIT_LEADER_LEVEL2'
+012c9ab8	??_C@_0BF@LPJACHIF@DefensiveGuardLeader?$AA@	Native bytes b'DefensiveGuardLeader'
+012c9ad0	??_C@_0BF@KJCONHPN@DefensiveGuardBandit?$AA@	Native bytes b'DefensiveGuardBandit'
+012c8a74	??_C@_0M@EJJBBODP@Gate2Guard1?$AA@	Native bytes b'Gate2Guard1'
+012c9ae8	??_C@_0BK@FHOKBAMK@CS_BANDITCAMP_ALARM_OUTER?$AA@	Native bytes b'CS_BANDITCAMP_ALARM_OUTER'
+0122d70e	??_C@_00CNPNBAHC@?$AA@	Native bytes b''
+012c8f78	??_C@_0P@NFGFFBHG@BanditCampMain?$AA@	Native bytes b'BanditCampMain'
+012c86a4	??_C@_05JECOADMH@Gate1?$AA@	Native bytes b'Gate1'
+00450c72	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	Typed STLport owner and native watcher. See NAMING_HANDOFF.tsv.
+0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	Typed STLport owner and native watcher. See NAMING_HANDOFF.tsv.
+0046496f	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	Typed STLport owner and native watcher. See NAMING_HANDOFF.tsv.

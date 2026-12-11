@@ -1,0 +1,5 @@
+linker	mode	cases	result
+ms	standalone	1080	PASS
+ms	linked	1080	PASS
+lld	standalone	1080	PASS
+lld	linked	1080	PASS

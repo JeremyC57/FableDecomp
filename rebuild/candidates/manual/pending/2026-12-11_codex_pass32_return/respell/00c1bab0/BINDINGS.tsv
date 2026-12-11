@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1bab0	?GetGroup@CSoundPlayParameters@@QBEGXZ	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	self

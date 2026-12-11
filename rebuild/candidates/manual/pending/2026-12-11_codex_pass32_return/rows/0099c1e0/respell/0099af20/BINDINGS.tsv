@@ -1,0 +1,6 @@
+kind	field	before_symbol	after_symbol
+self	0099af20	?Contains@CWideString@@QBE_NABV1@@Z	?Contains@CWideString@@QBE_NABV1@@Z
+operand	0099af2b	?g_FableEmptyWideString_0129A8E0@@3PAGA	??_C@_11LOCGONAA@?$AA?$AA@
+operand	0099af3a	?g_FableEmptyWideString_0129A8E0@@3PAGA	??_C@_11LOCGONAA@?$AA?$AA@
+operand	0099af41	_wcsstr	_wcsstr
+operand	0099af56	_wcsstr	_wcsstr

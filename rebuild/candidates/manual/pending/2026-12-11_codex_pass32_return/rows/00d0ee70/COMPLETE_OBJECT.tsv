@@ -1,0 +1,58 @@
+name	extent	known_targets
+??0__true_type@std@@QAE@XZ	3	
+??0__false_type@std@@QAE@XZ	3	
+??1CScriptGameResourceObjectBase@@UAE@XZ	11	
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	36	006e70a0
+?Initialise@CRGBColour@@QAEXEEEE@Z	30	
+??0CRGBColour@@QAE@EEE@Z	29	
+??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z	25	00cbe09a
+??1CWideScreenMagicPauseEntities@@QAE@XZ	13	00cbe0b3
+?Return@TRetVoid@@QAEXXZ	1	00e95380
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	25	006e7b80
+??0CScriptGameResourceObjectBase@@QAE@XZ	18	006e7a60
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	53	
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	16	
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	53	
+??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	16	
+?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ	3	
+?end@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ	4	
+?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ	9	
+??0?$allocator@K@std@@QAE@XZ	3	
+??1?$allocator@K@std@@QAE@XZ	1	
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ	24	
+??0?$allocator@VCScriptThing@@@std@@QAE@XZ	3	
+??1?$allocator@VCScriptThing@@@std@@QAE@XZ	1	
+??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ	1	
+?deallocate@?$allocator@K@std@@QAEXPAKI@Z	18	
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	3	
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ	3	
+??1?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	1	
+??0?$allocator@K@std@@QAE@ABV01@@Z	5	
+?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z	18	
+??0?$allocator@VCScriptThing@@@std@@QAE@ABV01@@Z	5	
+??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z	1	
+??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@@Z	11	
+??1CScriptThing@@UAE@XZ	66	004aa840
+??_GCScriptThing@@UAEPAXI@Z	87	004ab170
+??0CScriptGameResourceObjectMovieBase@@QAE@XZ	26	006e7b60
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	46	006e7bd0
+??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	26	007e72a0
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	30	007e7520
+??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ	14	
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	3	
+??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z	15	00cd1fb1
+??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z	11	
+??1?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	14	
+??0?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@PAVCScriptThing@@@Z	11	
+??$__destroy@PAKK@std@@YAXPAK00@Z	1	
+??$__destroy_aux@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0ABU__false_type@0@@Z	34	
+??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	15	
+??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z	15	
+??$_Destroy@PAK@std@@YAXPAK0@Z	1	
+??$__destroy@PAVCScriptThing@@V1@@std@@YAXPAVCScriptThing@@00@Z	34	
+??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	15	00450c72
+??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	14	0045019a
+??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z	15	008ac5a0
+??$_Destroy@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z	34	
+??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	50	008ac970
+?CheckForFirstAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	1989	00d0ee70

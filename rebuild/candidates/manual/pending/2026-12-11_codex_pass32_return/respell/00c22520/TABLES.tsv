@@ -1,0 +1,12 @@
+table_va	slot	retail_target	symbol	table
+012b1ab0	0	00bfea08	??_ECVSConstantBase@@UAEPAXI@Z	??_7CVSConstantBase@@6B@
+012b3ec8	0	00c24d10	??_ECVSConstantMain@@UAEPAXI@Z	??_7CVSConstantMain@@6B@
+012b3f10	0	00c24e70	??_ECVSConstantAmbient@@UAEPAXI@Z	??_7CVSConstantAmbient@@6B@
+012b3f58	0	00c24fd0	??_ECVSConstantDirectional@@UAEPAXI@Z	??_7CVSConstantDirectional@@6B@
+012b3ac8	0	00c24600	??_ECVSConstantPointA@@UAEPAXI@Z	??_7CVSConstantPointA@@6B@
+012b3b10	0	00c24760	??_ECVSConstantPointB@@UAEPAXI@Z	??_7CVSConstantPointB@@6B@
+012b3b58	0	00c248c0	??_ECVSConstantSpot@@UAEPAXI@Z	??_7CVSConstantSpot@@6B@
+012b3ba8	0	00c24ac0	??_ECVSConstantShadow@@UAEPAXI@Z	??_7CVSConstantShadow@@6B@
+012b3860	0	00c230a0	??_ECVSConstantFog@@UAEPAXI@Z	??_7CVSConstantFog@@6B@
+012b38a8	0	00c23200	??_ECVSConstantColour@@UAEPAXI@Z	??_7CVSConstantColour@@6B@
+012b38f0	0	00c23340	??_ECVSConstantBump@@UAEPAXI@Z	??_7CVSConstantBump@@6B@

@@ -1,0 +1,71 @@
+line	names	calls
+154	this	
+155	this	
+157		
+160	this,start_render_size	0x17e5f3b
+161	this,end_render_size	0x17e5f3b
+162	this,anim_time_secs	0x17e5f3b
+163	this,trail_width	0x17e5f3b
+164	trail_max_delay	
+165	this,trail_length_f	
+166	trail_max_delay,one_on_trail_max_delay	
+167	trail_length_f,trail_max_delay,trail_delay_greater_than_max	
+168	trail_delay_greater_than_max,trail_max_delay,trail_length_f,trail_delay	
+169	trail_delay,one_on_trail_max_delay,trail_stretch	
+170	tick_rate	0x1806371
+171	anim_time_secs,tick_rate,anim_step	
+173	system,normalised_time	0x182326e,0x182326e,0x182326e
+174	bank	0x17ce273
+176	this,bank,no_frames_in_graphic	eax
+177	no_frames_in_graphic,no_frames_in_graphic_sub_one	
+179	normalised_time,anim_percent	
+180	anim_percent	
+182	aspect_ratio	
+183	this	
+185	this,bank,graphic_frame	0x17bab01,0x181aa33
+186	graphic_frame,aspect_ratio	0x1811e56,0x1799c30
+189	size_factor	
+190	this	
+192	size_factor	
+195	pos	0x179318c
+196	trail_pos2	0x179318c
+197	trail_pos2_sub_pos	0x179318c
+198	size	0x184baca
+199	valid	
+200	this,sphere_count_multiplier	
+201	it_particle,system	0x17e0dc4,0x18574fb,0x1816c67,0x17e0dc4,0x17a16ce,0x1831dd2,0x1849108
+203	it_particle,particle	0x17ed394
+204	interpolate,particle	0x1839a5a
+206	interpolate,particle,pos	0x180c1a9
+207	pos,system	0x181c838
+209	this	
+211	trail_delay_greater_than_max	
+213	interpolate,trail_max_delay,particle,trail_pos2	0x17fc3a8
+214	trail_pos2,system	0x181c838
+215	trail_stretch,pos,trail_pos2	0x17cc20c,0x17da064,0x18006e7
+217		
+219	interpolate,trail_length_f,particle,trail_pos2	0x17fc3a8
+220	trail_pos2,system	0x181c838
+223	pos,trail_pos2,trail_pos2_sub_pos	0x17cc20c
+224	trail_pos2_sub_pos,trail_width,pos,bsphere	0x183cf8e,0x183cf8e,0x17da064,0x18006e7,0x17a9efa
+225	valid	
+228	this	
+230	interpolate,particle,life_timer	0x17c3a08
+232	this	
+234	life_timer,anim_step,anim_percent	
+235	anim_percent	0x185401c
+238	anim_percent,end_render_size,start_render_size,size	0x18330e2
+239	size,aspect_ratio	
+241	size,system	0x17c8733
+243	size,size_factor,pos,bsphere	0x17d3f43,0x17a9efa
+244	valid	
+246		
+247	interpolate,particle	0x17c3a08,0x18536d0
+249	it_particle,system	0x1804959
+250		
+251	it_particle	0x1849108
+253	valid	
+255	this	0x17b2aa0
+256	this	0x17b2aa0
+259	valid	
+260		

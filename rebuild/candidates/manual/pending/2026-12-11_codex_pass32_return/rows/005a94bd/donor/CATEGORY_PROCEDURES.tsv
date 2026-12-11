@@ -1,0 +1,6 @@
+retail_va	symbol	exact_bytes	fields	rebound_sha256
+005bc988	?GetHighlightedItem@CCategory@NInventory@@QBEJXZ	20	0	b17ddf88698c4fa7d8ec8abb7e37e7d60f7b41dfb71d9ed667011adaaff769fe
+005bc99c	?GetSelectedItem@CCategory@NInventory@@QBEJXZ	20	0	fb29557defa799d55f991d8d011e55afc3afcd9e9f307ff9098e7042ebb5e1b0
+005bcae3	?GetHighlightedItem@CTCInventoryBase@NInventory@@IBEJXZ	27	1	264f3023749eee76cda9520769868138d0242ab5a7b3392f35dfc161c4504a82
+005bca87	?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z	71	1	db02c6d743155f8d7fc4422cf2b363629c8663ef4a330772043493e95f75e9ee
+005beaf5	?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	98	3	576562ea5bade56b6b47f58458b99ee7dc0a5d706ca4df4a9d81400ae8a2d224

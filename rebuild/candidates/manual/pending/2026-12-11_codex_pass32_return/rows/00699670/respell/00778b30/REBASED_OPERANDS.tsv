@@ -1,0 +1,8 @@
+section	field	type	symbol	target	addend	retail_dword
+?__copy_trivial@std@@YIPAXPBX0PAX@Z	00405bb1	REL32	_memmove	00bfeae6	0	007f8f31
+?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	0049c3a6	REL32	_malloc	00bfea0e	0	00762664
+?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	0049c3d9	REL32	_memmove	00bfeae6	0	00762709
+?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	0049c411	REL32	_memmove	00bfeae6	0	007626d1
+?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	0049c426	REL32	_free	00bfea14	0	007625ea
+?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z	0049c47b	REL32	?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	0049c370	0	fffffef1
+?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z	00778b60	REL32	?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	0049c370	0	ffd2380c

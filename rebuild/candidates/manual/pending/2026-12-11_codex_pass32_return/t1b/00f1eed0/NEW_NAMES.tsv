@@ -1,0 +1,19 @@
+address	symbol	sources
+0122d70e	??_C@_00CNPNBAHC@?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+01238e00	__real@3b360b61	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+01259bc4	??_C@_0L@NFMENOKG@ArenaSpawn?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+01296378	??_C@_0BC@LJMPCAKP@ARENA_CentrePoint?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012c780c	??_C@_05DLHMIPMH@Arena?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012f8ec4	??_C@_0M@FKGFLKGF@WhisperAlly?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012f8ef4	??_C@_0L@EEMLCDKE@ArenaEnemy?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa5b4	??_C@_0CE@NKGPFFDO@TEXT_QST_005_V2_ARENA_KEEPER_RET@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa5d8	??_C@_0CN@KCCJKBE@TEXT_QST_005_V2_ARENA_END_ROUND_@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa608	??_C@_0CM@DDNAGOLP@TEXT_QST_005_V2_ARENA_END_ROUND_@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa634	??_C@_0BO@BEBFBDBB@MultipleBigCreatureSpawnPoint?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa654	??_C@_0CK@IHDFCKPK@TEXT_QST_005_V2_ARENA_KEEPER_COU@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa680	??_C@_0CL@BEJHNHLA@TEXT_QST_005_V2_ARENA_KEEPER_COU@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa6ac	??_C@_0CL@HKJHHHFL@TEXT_QST_005_V2_ARENA_KEEPER_COU@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa6d8	??_C@_0CN@CMLCGBON@TEXT_QST_005_V2_ARENA_KEEPER_COU@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa708	??_C@_0BG@GHHFJMKI@BigCreatureSpawnPoint?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+012fa720	??_C@_0BB@IHGKKJHH@ARENA_SpawnPoint?$AA@	VC7.1 COFF literal and identical NUL-terminated string at retail DIR32 target.
+0143e8ec	?NullString@CScriptThing@@1VCCharString@@A	Ego_r and FableWin PUB32, Ego_d LF_STMEMBER 0xBCD2 protected. Covered by shared NullString owner migration.

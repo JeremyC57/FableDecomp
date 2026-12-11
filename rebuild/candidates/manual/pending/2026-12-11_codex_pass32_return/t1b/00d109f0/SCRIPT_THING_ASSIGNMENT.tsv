@@ -1,0 +1,18 @@
+context	extent	fields	primary_diff	handle_bytes	handle_diff	counted_bytes	counted_diff
+thing-True-None-False	3938	216	3026	74	0	72	0
+thing-True-None-True	3890	216	0	74	0	72	0
+thing-True-0-False	3890	216	767	74	0	72	0
+thing-True-0-True	3890	216	767	74	0	72	0
+thing-True-1-False	3938	216	3026	74	0	72	0
+thing-True-1-True	3890	216	0	74	0	72	0
+thing-True-2-False	3938	216	3026	74	0	72	0
+thing-True-2-True	3890	216	0	74	0	72	0
+thing-True-3-False	3938	216	3026	74	0	72	0
+thing-True-3-True	3890	216	0	74	0	72	0
+thing-True-4-False	3938	216	3026	74	0	72	0
+thing-True-4-True	3890	216	0	74	0	72	0
+thing-True-5-False	3938	216	3026	74	0	72	0
+thing-True-5-True	3890	216	0	74	0	72	0
+thing-True-6-False	3938	216	3026	74	0	72	0
+thing-True-6-True	3890	216	0	74	0	72	0
+thing-False-None-True	3890	216	0	25	16	external	

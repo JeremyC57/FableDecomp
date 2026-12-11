@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+004fcfc0	?GetLevelScriptName@S@@QAEPAHH@Z	?GetLevelScriptName@CWorldMap@@QBEABVCCharString@@J@Z	self

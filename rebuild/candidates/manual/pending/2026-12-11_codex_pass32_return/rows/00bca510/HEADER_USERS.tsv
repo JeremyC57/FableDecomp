@@ -1,0 +1,23 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+009e27e0	CVertexBufferBase_CVertexBufferBase_009e27e0.cpp	RETAIL_MATCH	61	2	UNCHANGED	/O2 /Oy /W3
+009e2890	CVertexBufferWin32_scalardeletingdestructor_009e2890.cpp	RETAIL_MATCH	43	4	UNCHANGED	/O2 /Oy /W3
+00a63140	CVertexBufferWin32_DoSizeof_00a63140.cpp	RETAIL_MATCH	7	0	UNCHANGED	/O2 /Oy /W3
+00ac20d0	CThingFilterIsValid_func00ac20d0_00ac20d0.cpp	RETAIL_MATCH	5	0	UNCHANGED	/O2 /Oy /W3
+00bb6420	CEngineParticleSimulationRenderData_IsBusy_00bb6420.cpp	RETAIL_MATCH	44	1	UNCHANGED	/O2 /Oy /W3
+00bca120	CEngineDynamic3DResourceManagerclassCEngineDynamic3DResourceclassCVertexBufferWin323_FreeMemory_00bca120.cpp	RETAIL_MATCH	1	0	UNCHANGED	/O2 /Oy /W3
+00bca110	CEngineDynamic3DResourceManagerclassCEngineDynamic3DResourceclassCVertexBufferWin323_GetTotalBytesFree_00bca110.cpp	RETAIL_MATCH	4	0	UNCHANGED	/O2 /Oy /W3
+00bc8a60	CEnginePrimitiveManagerLines_RenderLine_00bc8a60.cpp	RETAIL_MATCH	3416	80	UNCHANGED	/O2 /Oy /W3
+00bca950	CEnginePrimitiveManagerSpriteTrails_RenderSpriteTrail_00bca950.cpp	RETAIL_MATCH	3749	63	UNCHANGED	/O2 /Oy /W3
+00bcc800	CEnginePrimitiveManagerWeaponTrails_RenderWeaponTrail_00bcc800.cpp	RETAIL_MATCH	3205	63	UNCHANGED	/O2 /Oy /W3
+00bc9b80	CEngineTreeFilerBase_FindID_00bc9b80.cpp	RETAIL_MATCH	115	1	UNCHANGED	/O2 /Oy /W3
+00bc9b30	CEngineTreeFilerBase_FindNode_00bc9b30.cpp	RETAIL_MATCH	66	0	UNCHANGED	/O2 /Oy /W3
+00bca4d0	CEngineVertexBufferPool_CEngineVertexBufferPool_00bca4d0.cpp	RETAIL_MATCH	60	4	UNCHANGED	/O2 /Oy /W3
+00bca100	gapscan_sub00bca100_00bca100.cpp	RETAIL_MATCH	4	0	UNCHANGED	/O2 /Oy /W3
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3
+00bf32b0	CEngineDynamic3DResourceManagerCEngineDynamic3DResourceCVertexBufferWin323_ReleaseResources_00bf32b0.cpp	RETAIL_MATCH	196	3	UNCHANGED	/O2 /Oy /W3 /d2inlS48
+00bf3030	CEngineTreeFilerBase_AddNewKey_00bf3030.cpp	RETAIL_MATCH	122	2	UNCHANGED	/O2 /Oy /W3
+00bf2e50	CEngineTreeFilerBase_AddNodeAutoExpandTree_00bf2e50.cpp	RETAIL_MATCH	467	5	UNCHANGED	/O2 /Oy /W3
+00bf2a10	CEngineTreeFilerBase_AddNode_00bf2a10.cpp	RETAIL_MATCH	188	0	UNCHANGED	/O2 /Oy /W3
+00bf2b50	CEngineTreeFilerBase_ConvertListToTree_00bf2b50.cpp	RETAIL_MATCH	682	6	UNCHANGED	/O2 /Oy /W3 /O2 /Oy /GS
+00bf2ad0	CEngineTreeFilerBase_ConvertTreeToList_00bf2ad0.cpp	RETAIL_MATCH	115	1	UNCHANGED	/O2 /Oy /W3
+00bf3380	CEngineVertexBufferPool_BuildNewBuffer_00bf3380.cpp	RETAIL_MATCH	183	5	UNCHANGED	/O2 /Oy /W3

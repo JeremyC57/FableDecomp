@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CCRCSymbolMap.h",
+    "old_text": "#pragma once\n#ifdef FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29\nclass CCRCSymbolMap {\npublic:\n    bool FindSymbol(const CCharString&, long&) const;\n};\n#endif\n",
+    "new_text": "#pragma once\n#ifdef FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29\nclass CCRCSymbolMap {\npublic:\n    bool FindSymbol(const CCharString&, long&) const;\n};\n#endif\n\n#if defined(FABLE_RETAIL_CRCSYMBOLMAP_ADDSYMBOL_PASS32) && !defined(FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29)\n#include \"engine/CBaseClassNonCopyable.h\"\n#include \"engine/CVectorMap.h\"\n#include \"stlport/fable_map.h\"\nclass CCharString;\nclass CCRCSymbolMap : public CBaseClassNonCopyable {\npublic:\n    void AddSymbolDirty(const CCharString&, long);\nprotected:\n    CVectorMap<unsigned long, long> SLONGMap;\n    std::set<unsigned long> NamesUsed;\n    bool CheckForDuplicateSymbols;\n};\nFABLE_STATIC_ASSERT_AT(33, sizeof(CCRCSymbolMap) == 0x24);\n#endif\n"
+  }
+]

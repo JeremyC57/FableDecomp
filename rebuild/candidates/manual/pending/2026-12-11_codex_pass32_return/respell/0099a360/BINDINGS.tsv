@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?g_count@@3HA	?GNoInitClassesInitialised@@3KA	013bca14	0099a360

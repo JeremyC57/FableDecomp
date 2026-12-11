@@ -1,0 +1,80 @@
+offset	native_operand	native_target	kind	coff_symbol	evidence
+000a	00583165	0041e5f2	REL32	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	registered native target
+002e	00583189	012303f4	DIR32	??_C@_0M@MIDDFJC@PC_SUB_LIST?$AA@	literal 'PC_SUB_LIST'
+0036	00583191	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0044	0058319f	0041db1d	REL32	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registered native target
+004d	005831a8	00429c15	REL32	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registered native target
+0055	005831b0	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0068	005831c3	0041db1d	REL32	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	registered native target
+0071	005831cc	00429c15	REL32	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	registered native target
+00d5	00583230	01236f04	DIR32	??_C@_0BH@DMAALHPO@PC_MENU_ENTRY_TEMPLATE?$AA@	literal 'PC_MENU_ENTRY_TEMPLATE'
+00e6	00583241	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+00f0	0058324b	01236ed0	DIR32	??_C@_0BC@NNOGNHJ@PC_BUTTON_BASTARD?$AA@	literal 'PC_BUTTON_BASTARD'
+00f5	00583250	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0106	00583261	0122d70e	DIR32	??_C@_00CNPNBAHC@?$AA@	literal ''
+010b	00583266	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+012c	00583287	005d95c0	REL32	?GetDescription@CTCInventoryItem@@SI?AVCWideString@@J@Z	registered native target
+0135	00583290	00428494	REL32	?CreateMenuEntryComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MMABVCCharString@@MV5@MV5@@Z	registered native target
+013e	00583299	00429c6f	REL32	?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z	registered native target
+0146	005832a1	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+014e	005832a9	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+0158	005832b3	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+0164	005832bf	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+0171	005832cc	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+0181	005832dc	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+0193	005832ee	012366f4	DIR32	??_7CActionParamSLONG@NUISystem@@6B@	registered native target
+01ad	00583308	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+01c8	00583323	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+01cd	00583328	0125012c	DIR32	??_C@_1BC@JIBOHLNH@?$AAP?$AAC?$AA_?$AAM?$AAO?$AAD?$AAE?$AAL?$AA?$AA@	literal 'PC_MODEL'
+01d5	00583330	0099b6b0	REL32	??0CWideString@@QAE@PBG@Z	registered native target
+01dc	00583337	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+01ec	00583347	0054dae0	REL32	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	registered native target
+0203	0058335e	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+0212	0058336d	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+0228	00583383	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+0234	0058338f	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+0241	0058339c	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+0265	005833c0	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+027a	005833d5	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+0286	005833e1	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+0293	005833ee	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+02a3	005833fe	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+02b5	00583410	012366f4	DIR32	??_7CActionParamSLONG@NUISystem@@6B@	registered native target
+02cf	0058342a	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+02de	00583439	012370f4	DIR32	??_C@_0BI@IPIPCKOD@PC_DESCRIPTION_VIEWPORT?$AA@	literal 'PC_DESCRIPTION_VIEWPORT'
+02e3	0058343e	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0301	0058345c	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+031c	00583477	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+0323	0058347e	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+032b	00583486	012366f4	DIR32	??_7CActionParamSLONG@NUISystem@@6B@	registered native target
+0354	005834af	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+0363	005834be	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+0379	005834d4	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+0385	005834e0	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+0392	005834ed	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+03b6	00583511	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+03cb	00583526	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+03d7	00583532	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+03e4	0058353f	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+03f4	0058354f	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+041d	00583578	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+0438	00583593	0053fde0	REL32	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	registered native target
+043f	0058359a	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+046b	005835c6	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+0490	005835eb	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+0498	005835f3	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+04a0	005835fb	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+04a8	00583603	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+04b0	0058360b	0099b510	REL32	??1CWideString@@QAE@XZ	registered native target
+04b8	00583613	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+04c0	0058361b	004291de	REL32	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registered native target
+04ea	00583645	0123057c	DIR32	??_C@_0BB@KFGJAKDB@STYLE_CARDS_LIST?$AA@	literal 'STYLE_CARDS_LIST'
+04f2	0058364d	0099ebf0	REL32	??0CCharString@@QAE@PBDJ@Z	registered native target
+0508	00583663	0099eae0	REL32	??1CCharString@@QAE@XZ	registered native target
+050f	0058366a	00bfea1a	REL32	??2@YAPAXI@Z	registered native target
+051b	00583676	0042be50	REL32	??0CAction@NUISystem@@QAE@XZ	registered native target
+0528	00583683	0042aa29	REL32	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	registered native target
+0546	005836a1	0042b646	REL32	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	registered native target
+055c	005836b7	00429160	REL32	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	registered native target
+0564	005836bf	004291de	REL32	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registered native target
+056c	005836c7	004291de	REL32	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	registered native target

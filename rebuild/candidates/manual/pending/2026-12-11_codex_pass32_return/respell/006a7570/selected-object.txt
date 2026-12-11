@@ -1,0 +1,1 @@
+0001:00000000       ??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NABVCThingCreatureBase@@@Z 0000000000401000     006a7570.obj

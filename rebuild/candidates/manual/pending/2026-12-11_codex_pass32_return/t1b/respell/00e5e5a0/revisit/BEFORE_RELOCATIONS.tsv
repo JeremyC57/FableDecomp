@@ -1,0 +1,86 @@
+owner	symbol	offset	target	emitted	identity
+0xd90670	??OCCounter@@QBE_NM@Z	0x8	0x143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered
+0xd90670	??OCCounter@@QBE_NM@Z	0x28	0x143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x4	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x11	0xbfe9bc	??3@YAXPAX@Z	registered
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x4	0xf18b5601	??1CBaseClass@@UAE@XZ	open
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x11	0x26dedb6d	??3@YAXPAX@Z	open
+0x4115a0	??8?$CBasicString@D@@QBE_NPBD@Z	0x7	0xa48df22b	?Compare@?$CBasicString@D@@KIJPBD0@Z	open
+0x4abe90	??0CScriptThing@@QAE@ABV0@@Z	0x8	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x6e7b40	??0CScriptThing@@QAE@XZ	0x4	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0x6e7b40	??0CScriptThing@@QAE@XZ	0xc	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x3e	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0xd	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0x14	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x3d	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x4a	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x66	0x143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x85	0x143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x9f	0x124e640	__real@41700000	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0xb4	0x143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0xce	0x143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0xe3	0x12e708c	??_C@_05FFEODIKA@BORED?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0xec	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0xf5	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x107	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x11b	0xe5ebd0	?MakeHenchmanComment@CV_BodyGuardScript@NScript@@QAE_NABVCCharString@@JW4EHENCHMAN_COMMENT@12@ABVCScriptThing@@@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x141	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x155	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x15e	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x16e	0x143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x188	0x143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x1b8	0xbfeb16	_rand	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x1cd	0x12e7080	??_C@_08MDIDLFIL@QUESTION?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x1d6	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x1df	0x99a2d0	??0CBaseClass@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x1f7	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x204	0xe5ebd0	?MakeHenchmanComment@CV_BodyGuardScript@NScript@@QAE_NABVCCharString@@JW4EHENCHMAN_COMMENT@12@ABVCScriptThing@@@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x20d	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x216	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x25b	0xbfeb16	_rand	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x2ba	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x2fd	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x306	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x31f	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x324	0x12e705c	??_C@_06NEJCGFG@_GOOD1?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x33c	0x12e705c	??_C@_06NEJCGFG@_GOOD1?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x341	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x363	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x36c	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x389	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x38e	0x12e7054	??_C@_06CGGEHFJF@_GOOD2?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x3ba	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x3d5	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x403	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x40c	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x415	0x12e7054	??_C@_06CGGEHFJF@_GOOD2?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x41a	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x448	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x44d	0x12e706c	??_C@_06GAJHMMK@_EVIL1?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x465	0x12e706c	??_C@_06GAJHMMK@_EVIL1?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x46a	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x48c	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x495	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x4b2	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x4b7	0x12e7064	??_C@_06CNCECPAJ@_EVIL2?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x4e3	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x4fe	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x50f	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x549	0x12e7064	??_C@_06CNCECPAJ@_EVIL2?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x54e	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x56c	0x12e7074	??_C@_09OIJOOHCK@HERO_IDLE?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x575	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x58a	0xe5ebd0	?MakeHenchmanComment@CV_BodyGuardScript@NScript@@QAE_NABVCCharString@@JW4EHENCHMAN_COMMENT@12@ABVCScriptThing@@@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x593	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x5a3	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x5bf	0xbfe9bc	??3@YAXPAX@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x5d3	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x5e4	0x12e7074	??_C@_09OIJOOHCK@HERO_IDLE?$AA@	literal identical
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x5ed	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x602	0xe5ebd0	?MakeHenchmanComment@CV_BodyGuardScript@NScript@@QAE_NABVCCharString@@JW4EHENCHMAN_COMMENT@12@ABVCScriptThing@@@Z	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x60b	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xe5e5a0	?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ	0x614	0x4aa840	??1CScriptThing@@UAE@XZ	registered

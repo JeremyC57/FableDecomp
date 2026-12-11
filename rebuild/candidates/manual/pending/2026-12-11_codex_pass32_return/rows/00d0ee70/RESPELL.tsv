@@ -1,0 +1,8 @@
+target	symbol	extent	operands	differences	behavior_receipt
+0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	14	1	0	respell/0045019a/FIXTURES.tsv
+004502eb	??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z	11	0	0	respell/004502eb/FIXTURES.tsv
+00450c72	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	15	0	0	respell/00450c72/FIXTURES.tsv
+0045151c	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	14	1	0	respell/0045151c/FIXTURES.tsv
+0046496f	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	52	1	0	respell/0046496f/FIXTURES.tsv
+005156d0	?clear@?$vector@KV?$allocator@K@std@@@std@@QAEXXZ	41	1	0	respell/005156d0/FIXTURES.tsv
+00d032f0	?CheckAnyBanditsKilled@CQ_BanditCampScript@NScript@@QAEXXZ	645	28	0	respell/00d032f0/FIXTURES.tsv

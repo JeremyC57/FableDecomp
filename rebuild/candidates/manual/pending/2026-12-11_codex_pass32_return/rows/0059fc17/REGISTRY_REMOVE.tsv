@@ -1,0 +1,3 @@
+address	registered_guess	proven_replacement	evidence
+0059b679	?IsConflicting@CTattooDef_Methods@@QAE_NPAU1@@Z	?IsConflicting@CTattooDef@@QBE_NABV1@@Z	Both PDBs and the physical call in the 716-byte inventory member; old and new owner instructions are identical.
+00706000	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJJ@Z	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z	Both PDBs and the physical call in the 716-byte inventory member; old and new owner instructions are identical.

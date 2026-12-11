@@ -1,0 +1,4 @@
+relationship	owner	function_or_table	slot_or_instruction	retail_target	evidence
+direct call	CTCTavernGameCardPairs	007d6870	007d6893	008f12d0	Release caller 1778/1778 masked bytes, 53 COFF operands, exact member name and REL32 fixed target.
+virtual slot	CTCTavernGameCardBase	01288294	28 (slot 01288304)	008f12d0	Fixed retail PE 32-bit pointer.
+virtual slot	CTCTavernGameCardSorting	0126f5b4	28 (slot 0126f624)	008f12d0	Fixed retail PE 32-bit pointer.

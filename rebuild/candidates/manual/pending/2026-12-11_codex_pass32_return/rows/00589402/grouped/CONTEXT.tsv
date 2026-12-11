@@ -1,0 +1,7 @@
+entry_body	push_back	size	fields	unequal_instruction_bytes
+0	declaration	1582	87	65
+0	noinline	1582	87	65
+0	ordinary	1582	87	65
+1	declaration	1582	87	65
+1	noinline	1582	87	0
+1	ordinary	1582	87	0

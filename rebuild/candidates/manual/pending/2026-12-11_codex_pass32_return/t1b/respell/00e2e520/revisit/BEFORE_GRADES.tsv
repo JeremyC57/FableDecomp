@@ -1,0 +1,5 @@
+retail	symbol	size	operand_count	mismatches	equal
+0x411570	?Compare_00411570@@YIJPBD0@Z	40	0	0	True
+0x4aa840	??1CScriptThing@@UAE@XZ	66	3	0	True
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	87	4	0	True
+0xe2e520	?WatchForHeroAttack@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	726	34	0	True

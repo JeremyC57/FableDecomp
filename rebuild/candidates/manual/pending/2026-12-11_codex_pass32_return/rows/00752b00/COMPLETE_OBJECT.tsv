@@ -1,0 +1,15 @@
+name	extent	known_targets
+_fabsf	7	
+?fabs@@YAMM@Z	7	00415a10
+?GFIsSignedAngleWithinRange@@YI_NMM@Z	32	
+?GFGetSign@@YIJM@Z	30	00437160
+?SetHeadTurnState@CTCLook@@AAEXJ@Z	32	007517b0
+?Get@?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ	3	
+??C?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ	3	
+?GetHeadTurnRangeXY@CTCLook@@ABEMXZ	13	
+?GetHeadTurnRangeYZUp@CTCLook@@ABEMXZ	13	
+?GetHeadTurnRangeYZDown@CTCLook@@ABEMXZ	13	
+?GetEyesTurnRangeXY@CTCLook@@ABEMXZ	13	
+?GetEyesTurnRangeYZ@CTCLook@@ABEMXZ	13	
+?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z	58	00751fc0
+?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z	757	00752b00

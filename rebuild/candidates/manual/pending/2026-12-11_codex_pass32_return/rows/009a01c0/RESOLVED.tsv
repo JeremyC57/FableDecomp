@@ -1,0 +1,16 @@
+object	address	site	target_or_size	symbol
+009a01c0.obj	0099fdb0	FULL	123	?GFGetTopBit@@YIKK@Z
+009a01c0.obj	009a01c0	+00c5	00bfeb22	??_U@YAPAXI@Z
+009a01c0.obj	009a01c0	+0110	00bfeb1c	??_V@YAXPAX@Z
+009a01c0.obj	009a01c0	FULL	316	?ExtendData@?$CBasicString@D@@IAEXK@Z
+0099ef90.obj	0099ef90	+0004	0099eb40	?MakeOwnCopyOfDataOrEmptyString@CCharString@@IAEXXZ
+0099ef90.obj	0099ef90	+0010	009a01c0	?ExtendData@?$CBasicString@D@@IAEXK@Z
+0099ef90.obj	0099ef90	FULL	24	?Reserve@CCharString@@QAEXJ@Z
+009a0460.obj	009a0460	+0010	009a01c0	?ExtendData@?$CBasicString@D@@IAEXK@Z
+009a0460.obj	009a0460	FULL	115	?Append@?$CBasicString@D@@QAEXDK@Z
+009a04e0.obj	009a04e0	+0011	009a01c0	?ExtendData@?$CBasicString@D@@IAEXK@Z
+009a04e0.obj	009a04e0	FULL	107	?Append@?$CBasicString@D@@QAEXPBDK@Z
+009a06b0.obj	009a06b0	+002e	009a04e0	?Append@?$CBasicString@D@@QAEXPBDK@Z
+009a06b0.obj	009a06b0	+0055	009a01c0	?ExtendData@?$CBasicString@D@@IAEXK@Z
+009a06b0.obj	009a06b0	+009a	00bfeae6	_memmove
+009a06b0.obj	009a06b0	FULL	196	?Insert@?$CBasicString@D@@QAEXKPAD@Z

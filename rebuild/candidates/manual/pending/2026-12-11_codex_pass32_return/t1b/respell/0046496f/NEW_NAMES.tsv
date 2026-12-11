@@ -1,0 +1,2 @@
+address	spelling	evidence
+0046496f	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	STLport 4.6.2 range erase; native tail memmove at 0046498d; FableWin clear of vector<unsigned long> and landed 00d0f640 shared caller

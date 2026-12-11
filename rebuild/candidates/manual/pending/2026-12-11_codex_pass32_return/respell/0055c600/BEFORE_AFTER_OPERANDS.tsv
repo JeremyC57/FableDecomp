@@ -1,0 +1,6 @@
+offset	native_target	stock	typed
+0x8	0041a850	?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ	?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ
+0x12	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+0x19	0041cf47	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ
+0x2c	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+0x33	0041cf47	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ

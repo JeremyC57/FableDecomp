@@ -1,0 +1,16 @@
+field_va	kind	registered_va	addend	symbol
+00e20618	DIR32	012c32f0	0	??_7CIsThingAlive@NScript@@6B@
+00e2062c	REL32	004abe90	0	??0CScriptThing@@QAE@ABV0@@Z
+00e20643	REL32	004abe90	0	??0CScriptThing@@QAE@ABV0@@Z
+00e2065f	REL32	00e24760	0	??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABVCIsThingAlive@1@0@Z
+00e2066e	REL32	00f35b10	0	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00e20680	DIR32	012e1b70	0	??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@
+00e20685	REL32	00e241b0	0	??1CIsThingAlive@NScript@@UAE@XZ
+00e20691	REL32	00e241b0	0	??1CIsThingAlive@NScript@@UAE@XZ
+00e20696	DIR32	012c2ff4	0	??_7CPredicateBase@NScript@@6B@
+00e206b0	REL32	004aa840	0	??1CScriptThing@@UAE@XZ
+00e206ca	REL32	004aa840	0	??1CScriptThing@@UAE@XZ
+00e206d9	REL32	00f35b30	0	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+00e206ea	REL32	0099a380	0	??0CBaseObject@@IAE@XZ
+00e206f0	DIR32	0143e8f8	0	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+00e206fa	DIR32	0127094c	0	??_7CScriptGameResourceObjectScriptedThingBase@@6B@

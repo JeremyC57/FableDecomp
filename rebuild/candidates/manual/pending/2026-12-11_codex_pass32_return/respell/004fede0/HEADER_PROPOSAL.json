@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CEngineManager.h",
+    "old_text": "    void AddMap(long map);",
+    "new_text": "#ifdef FABLE_RETAIL_VISITED_CENGINEMANAGER_PASS32\n    // Ego_r 005A58D0 and FableWin 01E8E940. Retail 00640430.\n    void SetMapAsUnloaded(long map);\n#endif\n    void AddMap(long map);"
+  }
+]

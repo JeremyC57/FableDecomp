@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c23ba0	??1CVtable_012b3a94@@QAE@XZ	??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ	self
+012b3a94	??_7CVtable_012b3a94@@6B@	??_7?$PKCFrallocStatic@VCSoundEvent@@@@6B@	relocation

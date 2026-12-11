@@ -1,0 +1,2 @@
+standalone 0001:000002c0       ?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z 00000000004012c0     test.obj
+linked 0001:00000120       ?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z 0000000000401120     00ad3940.obj

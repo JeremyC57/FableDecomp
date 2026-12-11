@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	00c61cf0	?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z	?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z
+operand	00c61cf6	?GetContext@CPKVoiceHandle@@QAEPAVCPKVoiceContext@@PAVCAmbientEmitter@@@Z	?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z

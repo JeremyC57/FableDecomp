@@ -1,0 +1,10 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+00410de0	00410df0	??_C@_06CBNGNPJL@bitset?$AA@	??_C@_06CBNGNPJL@bitset?$AA@	6	0	0122e068	0122e068
+00410de0	00410df5	_puts	_puts	20	0	00bfeaf2	00bfeaf2
+00410de0	00410dfd	_abort	_abort	20	0	00bfeaec	00bfeaec
+004118c0	004118ce	??_C@_06CBNGNPJL@bitset?$AA@	??_C@_06CBNGNPJL@bitset?$AA@	6	0	0122e068	0122e068
+004118c0	004118d3	_puts	_puts	20	0	00bfeaf2	00bfeaf2
+004118c0	004118db	_abort	_abort	20	0	00bfeaec	00bfeaec
+0089d340	0089d376	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0	004365b0	004365b0
+0089d340	0089d38c	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	20	0	00744440	00744440
+0089d340	0089d396	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc

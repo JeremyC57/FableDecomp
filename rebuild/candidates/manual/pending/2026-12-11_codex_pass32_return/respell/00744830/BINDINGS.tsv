@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00744830	?CTCPerceiveThing_IsPlayerExtendedLineOfSight@@YIHPAVCTCPerceiveThing@@@Z	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ	self
+00a01b50	@Perceiver_GetTarget@4	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	operand

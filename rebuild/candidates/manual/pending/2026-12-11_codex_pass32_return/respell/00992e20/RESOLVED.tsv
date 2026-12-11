@@ -1,0 +1,6 @@
+address	site	target_or_size	symbol
+00992e20	+0070	0099ec30	??0CCharString@@QAE@ABV0@@Z
+00992e20	+007c	0099ec30	??0CCharString@@QAE@ABV0@@Z
+00992e20	+0088	0099ec30	??0CCharString@@QAE@ABV0@@Z
+00992e20	+0094	0099ec30	??0CCharString@@QAE@ABV0@@Z
+00992e20	+00a0	00992b80	??$__adjust_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z

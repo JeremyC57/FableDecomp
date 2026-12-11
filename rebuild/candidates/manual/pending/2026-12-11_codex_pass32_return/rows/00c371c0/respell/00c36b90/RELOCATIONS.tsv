@@ -1,0 +1,5 @@
+owner	operand	symbol	selected_symbol	type	addend	symbol_va	target
+00c36b90	00c36b97	__real@3f800000	__real@3f800000	6	0	0122ded8	0122ded8
+00c36b90	00c36bd5	__imp__floor	__imp__floor	6	0	01440100	01440100
+00c36b90	00c36bea	__imp__floor	__imp__floor	6	0	01440100	01440100
+00c36b90	00c36c0f	__imp__floor	__imp__floor	6	0	01440100	01440100

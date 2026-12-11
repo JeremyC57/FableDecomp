@@ -1,0 +1,3 @@
+offset	retail_target	before	after
+0xf	00cd2725	?Consume_00cd2725@@YIXPAX0PAD@Z	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z
+0x1b	00bfea14	_free	_free

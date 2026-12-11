@@ -1,0 +1,7 @@
+target	symbol	extent	operands
+0041b9c0	?TouchResource@CResource@@QAEXXZ	54	2
+0041bc90	??1?$CCountedPointer@VCTexture@@@@QAE@XZ	53	1
+0041bdb0	??1CGraphicFrameData@@QAE@XZ	60	2
+0041bdf0	??_GCGraphicFrameData@@QAEPAXI@Z	85	3
+0041c090	?Release@CGraphicFrameData@@QAEXXZ	78	3
+0041c0e0	??4CGraphicFrame@@QAEABV0@ABV0@@Z	106	3

@@ -1,0 +1,5 @@
+symbol	object
+?BuildStaticMapGenerationVisibilityInfo@CWorldMap@@QAEXAAVCStaticMapGenerationVisibiilityInfo@@@Z	00507070.obj
+??$__uninitialized_copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z	00518c00.obj
+?_M_insert@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAE?AU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@PAU_Rb_tree_node_base@2@0ABJ0@Z	00511430.obj
+??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z	00454886.obj

@@ -1,0 +1,4 @@
+target	old	new_normalised_per_tu
+013c5a98	?g_FontCacheLayout@@3UCFontCacheLayout@@A	?g_StreamingFontCacheBufferData@?A0xTU@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A
+013c7ac8	?g_FontCacheLayoutSecond@@3UCFontCacheLayout@@A	?g_StreamingFontCacheBufferData2@?A0xTU@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A
+013c5a70	?g_FontTextureCacheDirty@@3_NA	?GFontTextureCacheUpdateFlag@?A0xTU@@3_NA

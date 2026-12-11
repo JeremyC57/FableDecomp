@@ -1,0 +1,9 @@
+symbol	emitted_length
+?GetDataString@CScriptThing@@UBEABVCCharString@@XZ	21
+??1CScriptGameResourceObjectBase@@UAE@XZ	11
+??0CPredicateBase@NScript@@QAE@XZ	9
+??0?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ	16
+??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ	53
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	16
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	53
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z	28

@@ -1,0 +1,6 @@
+section	start	bytes	evidence
+3	00c36b70	30	native owner / typed callee
+5	00c37050	215	native owner / typed callee
+6	0121457c	29	COFF dependency
+7	0122dedc	4	native owner / typed callee
+8	0136e51c	44	COFF dependency

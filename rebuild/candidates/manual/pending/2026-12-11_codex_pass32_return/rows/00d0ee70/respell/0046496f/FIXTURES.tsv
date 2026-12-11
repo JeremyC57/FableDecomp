@@ -1,0 +1,5 @@
+linker	mode	cases	result
+ms	standalone	969	PASS
+ms	linked	969	PASS
+lld	standalone	969	PASS
+lld	linked	969	PASS

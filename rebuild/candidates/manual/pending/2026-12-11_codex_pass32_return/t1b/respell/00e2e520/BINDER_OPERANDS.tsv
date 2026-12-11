@@ -1,0 +1,7 @@
+variant	function	offset	symbol
+base	?GetDataString@CScriptThing@@QBEABVCCharString@@XZ	0x8	?NullString@CScriptThing@@2VCCharString@@A
+base	?WatchForHeroAttack@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	0x116	?NullString@CScriptThing@@2VCCharString@@A
+base	?WatchForHeroAttack@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	0x148	?NullString@CScriptThing@@2VCCharString@@A
+port	?GetDataString@CScriptThing@@QBEABVCCharString@@XZ	0x8	?NullString@CScriptThing@@1VCCharString@@A
+port	?WatchForHeroAttack@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	0x116	?NullString@CScriptThing@@1VCCharString@@A
+port	?WatchForHeroAttack@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	0x148	?NullString@CScriptThing@@1VCCharString@@A

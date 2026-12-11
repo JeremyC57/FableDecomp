@@ -1,0 +1,8 @@
+offset	target	kind	addend	symbol	evidence
+002	00000000	6	0	__except_list	existing retail binding
+009	01211cef	6	0	__ehhandler$??0CVtable012b2ab0@@QAE@PAX@Z	VC7.1 exception handler for this owner; unchanged operand site
+015	00000000	6	0	__except_list	existing retail binding
+023	012b2ab0	6	0	??_7CVtable012b2ab0@@6B@	existing retail binding
+032	00bfea1a	20	0	??2@YAPAXI@Z	existing retail binding
+050	00c0edf0	20	0	??0CScriptHost@@QAE@PAX@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+064	00000000	6	0	__except_list	existing retail binding

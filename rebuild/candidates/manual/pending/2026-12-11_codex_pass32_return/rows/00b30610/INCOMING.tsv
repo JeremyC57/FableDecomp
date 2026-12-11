@@ -1,0 +1,3 @@
+caller	site	target	evidence
+00b242a0	00b242ba	00b30610	real engine wrapper status in respell/00b242a0
+00b51f60	00b52066	00b30610	landed CEngineWeatherRenderer::ClipBoxToCamera with the same PDB signature

@@ -1,0 +1,161 @@
+argument	scope	depth	mode	compare	size	differences	calls
+string	last	-1	plain	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	last	-1	plain	defined	755	526	?IsExpectedSymbol
+string	last	-1	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	last	-1	force	defined	889	664	
+string	last	-1	size	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	last	-1	size	defined	889	664	
+string	last	-1	auto	decl	664	112	?Compare,?Compare,?Compare,?IsExpectedSymbol
+string	last	-1	auto	defined	755	526	?IsExpectedSymbol
+string	last	0	plain	decl	662	103	?Compare,?Compare,?Compare,??8CCharString:
+string	last	0	plain	defined	753	519	??8CCharString:
+string	last	0	force	decl	662	103	?Compare,?Compare,?Compare,??8CCharString:
+string	last	0	force	defined	753	519	??8CCharString:
+string	last	0	size	decl	662	103	?Compare,?Compare,?Compare,??8CCharString:
+string	last	0	size	defined	753	519	??8CCharString:
+string	last	0	auto	decl	664	112	?Compare,?Compare,?Compare,?IsExpectedSymbol
+string	last	0	auto	defined	755	526	?IsExpectedSymbol
+string	last	1	plain	decl	662	103	?Compare,?Compare,?Compare,??8CCharString:
+string	last	1	plain	defined	755	526	?IsExpectedSymbol
+string	last	1	force	decl	662	103	?Compare,?Compare,?Compare,??8CCharString:
+string	last	1	force	defined	753	519	??8CCharString:
+string	last	1	size	decl	662	103	?Compare,?Compare,?Compare,??8CCharString:
+string	last	1	size	defined	753	519	??8CCharString:
+string	last	1	auto	decl	664	112	?Compare,?Compare,?Compare,?IsExpectedSymbol
+string	last	1	auto	defined	755	526	?IsExpectedSymbol
+string	last	2	plain	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	last	2	plain	defined	755	526	?IsExpectedSymbol
+string	last	2	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	last	2	force	defined	889	664	
+string	last	2	size	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	last	2	size	defined	889	664	
+string	last	2	auto	decl	664	112	?Compare,?Compare,?Compare,?IsExpectedSymbol
+string	last	2	auto	defined	755	526	?IsExpectedSymbol
+string	last	3	plain	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	last	3	plain	defined	755	526	?IsExpectedSymbol
+string	last	3	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	last	3	force	defined	889	664	
+string	last	3	size	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	last	3	size	defined	889	664	
+string	last	3	auto	decl	664	112	?Compare,?Compare,?Compare,?IsExpectedSymbol
+string	last	3	auto	defined	755	526	?IsExpectedSymbol
+string	all	-1	plain	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	all	-1	plain	defined	698	461	?IsExpectedSymbol,?IsExpectedSymbol
+string	all	-1	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	all	-1	force	defined	889	664	
+string	all	-1	size	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	all	-1	size	defined	889	664	
+string	all	-1	auto	decl	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	-1	auto	defined	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	0	plain	decl	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	0	plain	defined	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	0	force	decl	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	0	force	defined	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	0	size	decl	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	0	size	defined	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	0	auto	decl	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	0	auto	defined	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	1	plain	decl	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	1	plain	defined	549	516	??8CCharString:,??8CCharString:,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	1	force	decl	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	1	force	defined	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	1	size	decl	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	1	size	defined	545	511	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+string	all	1	auto	decl	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	1	auto	defined	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	2	plain	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	all	2	plain	defined	698	461	?IsExpectedSymbol,?IsExpectedSymbol
+string	all	2	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	all	2	force	defined	889	664	
+string	all	2	size	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	all	2	size	defined	889	664	
+string	all	2	auto	decl	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	2	auto	defined	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	3	plain	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	all	3	plain	defined	698	461	?IsExpectedSymbol,?IsExpectedSymbol
+string	all	3	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	all	3	force	defined	889	664	
+string	all	3	size	decl	713	63	?Compare,?Compare,?Compare,?Compare
+string	all	3	size	defined	889	664	
+string	all	3	auto	decl	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+string	all	3	auto	defined	553	512	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	last	-1	plain	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	-1	plain	defined	724	497	?IsExpectedSymbol
+parser	last	-1	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+parser	last	-1	force	defined	889	664	
+parser	last	-1	size	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	-1	size	defined	889	664	
+parser	last	-1	auto	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	-1	auto	defined	724	497	?IsExpectedSymbol
+parser	last	0	plain	decl	656	113	?Compare,?Compare,?Compare,??8CCharString:
+parser	last	0	plain	defined	747	520	??8CCharString:
+parser	last	0	force	decl	656	113	?Compare,?Compare,?Compare,??8CCharString:
+parser	last	0	force	defined	747	520	??8CCharString:
+parser	last	0	size	decl	656	113	?Compare,?Compare,?Compare,??8CCharString:
+parser	last	0	size	defined	747	520	??8CCharString:
+parser	last	0	auto	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	0	auto	defined	724	497	?IsExpectedSymbol
+parser	last	1	plain	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	1	plain	defined	724	497	?IsExpectedSymbol
+parser	last	1	force	decl	656	113	?Compare,?Compare,?Compare,??8CCharString:
+parser	last	1	force	defined	747	520	??8CCharString:
+parser	last	1	size	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	1	size	defined	747	520	??8CCharString:
+parser	last	1	auto	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	1	auto	defined	724	497	?IsExpectedSymbol
+parser	last	2	plain	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	2	plain	defined	724	497	?IsExpectedSymbol
+parser	last	2	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+parser	last	2	force	defined	889	664	
+parser	last	2	size	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	2	size	defined	889	664	
+parser	last	2	auto	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	2	auto	defined	724	497	?IsExpectedSymbol
+parser	last	3	plain	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	3	plain	defined	724	497	?IsExpectedSymbol
+parser	last	3	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+parser	last	3	force	defined	889	664	
+parser	last	3	size	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	3	size	defined	889	664	
+parser	last	3	auto	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	last	3	auto	defined	724	497	?IsExpectedSymbol
+parser	all	-1	plain	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	all	-1	plain	defined	525	507	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	-1	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+parser	all	-1	force	defined	889	664	
+parser	all	-1	size	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	all	-1	size	defined	889	664	
+parser	all	-1	auto	decl	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	-1	auto	defined	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	0	plain	decl	521	517	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+parser	all	0	plain	defined	521	517	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+parser	all	0	force	decl	521	517	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+parser	all	0	force	defined	521	517	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+parser	all	0	size	decl	521	517	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+parser	all	0	size	defined	521	517	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+parser	all	0	auto	decl	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	0	auto	defined	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	1	plain	decl	498	527	??8CCharString:,??8CCharString:,??8CCharString:,?IsExpectedSymbol
+parser	all	1	plain	defined	456	538	??8CCharString:,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	1	force	decl	521	517	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+parser	all	1	force	defined	521	517	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+parser	all	1	size	decl	498	527	??8CCharString:,??8CCharString:,??8CCharString:,?IsExpectedSymbol
+parser	all	1	size	defined	521	517	??8CCharString:,??8CCharString:,??8CCharString:,??8CCharString:
+parser	all	1	auto	decl	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	1	auto	defined	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	2	plain	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	all	2	plain	defined	525	507	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	2	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+parser	all	2	force	defined	889	664	
+parser	all	2	size	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	all	2	size	defined	889	664	
+parser	all	2	auto	decl	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	2	auto	defined	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	3	plain	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	all	3	plain	defined	525	507	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	3	force	decl	713	63	?Compare,?Compare,?Compare,?Compare
+parser	all	3	force	defined	889	664	
+parser	all	3	size	decl	633	114	?Compare,?Compare,?Compare,?IsExpectedSymbol
+parser	all	3	size	defined	889	664	
+parser	all	3	auto	decl	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol
+parser	all	3	auto	defined	439	546	?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol,?IsExpectedSymbol

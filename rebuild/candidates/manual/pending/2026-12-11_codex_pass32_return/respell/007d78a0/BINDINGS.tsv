@@ -1,0 +1,4 @@
+owner	site	target	previous	canonical
+007d78a0	SELF	007d78a0	?insert@?$vector@PAVCCard@@@std@@QAEPAPAVCCard@@PAPAV3@ABQAV3@@Z	?insert@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEPAPAVCCard@@PAPAV3@ABQAV3@@Z
+007d78a0	+0070	00bfeae6	_memmove	_memmove
+007d78a0	+0097	007d5d60	?_M_insert_overflow@?$vector@PAVCCard@@@std@@QAEXPAPAVCCard@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@IAEXPAPAVCCard@@ABQAV3@ABU__true_type@2@I_N@Z

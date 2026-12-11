@@ -1,0 +1,58 @@
+name	extent	known_targets
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18	
+??0C3DVector@@QAE@XZ	3	
+??0C3DVector@@QAE@MMM@Z	25	
+??GC3DVector@@QBE?BV0@ABV0@@Z	35	
+??TC3DVector@@QBE?BV0@ABV0@@Z	57	
+?Dot@C3DVector@@QBE?BMABV1@@Z	27	
+??0C2DVector@@QAE@XZ	3	
+?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ	4	
+?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	55	0049ce00
+?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4	
+?GetGameState@CTCTavernGame@@QAE?AW4ETavernGameStates@1@XZ	7	
+?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ	4	
+?StatGetTypeName@CTavernGameCardBaseDef@@SI?AVCCharString@@XZ	19	
+?StatGetInterfaceType@CTCPhysicsBase@@SI?AW4ETCInterfaceType@@XZ	6	
+??0?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAE@W4ENullDef@@@Z	11	
+??0?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@W4ENullDef@@@Z	11	
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3	
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ	3	
+?Get@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QBEPBVCTavernGameCardBaseDef@@XZ	3	
+?Release@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAEXXZ	27	
+?Get@?$CDefPointer@$$CBVCTavernGameDef@@@@QBEPBVCTavernGameDef@@XZ	3	
+?Release@?$CDefPointer@$$CBVCTavernGameDef@@@@QAEXXZ	27	005ecf70
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	
+?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	27	
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	27	
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCPhysicsBase@@@@YIPAVCTCPhysicsBase@@PAVCTCBase@@PAV0@@Z	3	
+?Assign@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@AAEXPAVCDefPointeeBase@@@Z	48	
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3	
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3	
+??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ	3	
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ	6	
+??1?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAE@XZ	27	
+??4?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAEAAV0@ABV0@@Z	54	
+??C?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QBEPBVCTavernGameCardBaseDef@@XZ	3	
+??1?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ	27	005ed330
+??C?$CDefPointer@$$CBVCTavernGameDef@@@@QBEPBVCTavernGameDef@@XZ	3	
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020
+??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	27	
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	27	
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z	20	
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	50	
+?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ	4	
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	34	
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	
+??$GetSubDef@VCTavernGameCardBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	182	008f27a0
+?GetTC@CThing@@QAEAAVCTCBase@@W4ETCInterfaceType@@@Z	45	
+?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	92	008f0b20
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0
+??$GetTC@VCTCPhysicsBase@@@CThing@@QAE_NPAPAVCTCPhysicsBase@@@Z	67	
+?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	1095	008f12d0

@@ -1,0 +1,29 @@
+address	instance	loop_form	size	differences
+00af3fb0	CComponentInstance&	0	85	0
+00af3fb0	CComponentInstance&	1	85	0
+00af3fb0	CComponentInstance&	2	85	0
+00af3fb0	CComponentInstance&	3	85	0
+00af3fb0	CComponentInstance&	4	85	0
+00af3fb0	CComponentInstance&	5	86	65
+00af3fb0	CComponentInstance&	6	85	0
+00af3fb0	const CComponentInstance&	0	85	0
+00af3fb0	const CComponentInstance&	1	85	0
+00af3fb0	const CComponentInstance&	2	85	0
+00af3fb0	const CComponentInstance&	3	85	0
+00af3fb0	const CComponentInstance&	4	85	0
+00af3fb0	const CComponentInstance&	5	86	65
+00af3fb0	const CComponentInstance&	6	85	0
+00af40b0	CComponentInstance&	0	71	0
+00af40b0	CComponentInstance&	1	71	0
+00af40b0	CComponentInstance&	2	71	0
+00af40b0	CComponentInstance&	3	71	0
+00af40b0	CComponentInstance&	4	71	0
+00af40b0	CComponentInstance&	5	73	71
+00af40b0	CComponentInstance&	6	71	0
+00af40b0	const CComponentInstance&	0	71	0
+00af40b0	const CComponentInstance&	1	71	0
+00af40b0	const CComponentInstance&	2	71	0
+00af40b0	const CComponentInstance&	3	71	0
+00af40b0	const CComponentInstance&	4	71	0
+00af40b0	const CComponentInstance&	5	73	71
+00af40b0	const CComponentInstance&	6	71	0

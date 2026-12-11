@@ -1,0 +1,9 @@
+symbol	bytes	retail_owner	result
+??1CAmbientEmitterVisitor@@UAE@XZ	7		inline only; no unique callable retail address recovered
+??_GCAmbientEmitterVisitor@@UAEPAXI@Z	31	00c36700	full bytes and operands verified
+??1CAmbientEmitterUpdateVisitor@@UAE@XZ	7	00c366d0	full bytes and operands verified
+??0CAmbientEmitterVisitor@@QAE@XZ	9		inline only; no unique callable retail address recovered
+??0CAmbientEmitterUpdateVisitor@@QAE@XZ	9		inline only; no unique callable retail address recovered
+??_GCAmbientEmitterUpdateVisitor@@UAEPAXI@Z	30	00c366e0	full bytes and operands verified
+?UpdateEmitters@CAmbientZone@@QAEXXZ	65	00c36340	full bytes and operands verified
+__ehhandler$?UpdateEmitters@CAmbientZone@@QAEXXZ	10	0121443f	full bytes and operands verified

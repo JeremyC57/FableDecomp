@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00b32660	?FrameStart@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentParams@@@Z	?FrameStart@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentParams@@@Z	self
+0143b8e0	?g_EngineInterpolationInfo@@3VCEngineInterpolationInfo@@A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	data

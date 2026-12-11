@@ -1,0 +1,5 @@
+linker	order	script_source	constructor_source	base_dtor_source	result
+lld	owner-first	main.obj	ctor.obj	base.obj	00EE91E0 PASS (75 registered script paths, empty tree-base release)
+lld	caller-first	main.obj	ctor.obj	main.obj	00EE91E0 PASS (75 registered script paths, empty tree-base release)
+ms	owner-first	main.obj	ctor.obj	base.obj	00EE91E0 PASS (75 registered script paths, empty tree-base release)
+ms	caller-first	main.obj	ctor.obj	main.obj	00EE91E0 PASS (75 registered script paths, empty tree-base release)

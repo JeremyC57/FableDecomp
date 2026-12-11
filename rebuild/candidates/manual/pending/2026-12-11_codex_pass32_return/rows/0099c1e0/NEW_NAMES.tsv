@@ -1,0 +1,25 @@
+address	symbol	evidence
+0099af00	??BCWideString@@QBEPBGXZ	Ego_r 00B02200, FableWin 02F656E0 publishes ??BCWideString@@QBEPB_WXZ. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ	Ego_r 00B02220, FableWin 02F658A0 publishes ?GetAsCharArray@CWideString@@QBEPB_WXZ. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099af20	?Contains@CWideString@@QBE_NABV1@@Z	Ego_r 00B02240, FableWin 02F65A90 publishes ?Contains@CWideString@@QBE_NABV1@@Z.
+0099af70	??MCWideString@@QBE_NABV0@@Z	Ego_r 00B022A0, FableWin 02F65DA0 publishes ??MCWideString@@QBE_NABV0@@Z.
+0099b070	?FindCharPos@CWideString@@QBEJG@Z	Ego_r 00B02460, FableWin 02F66050 publishes ?FindCharPos@CWideString@@QBEJ_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099b3c0	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	Ego_r 00B029B0, FableWin 02F66EA0 publishes ?AllocStringData@CWideString@@IAEPAVCWideStringData@@PB_WJ@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099b4d0	?UnassignString@CWideString@@IAEXXZ	Ego_r 00B026F0, FableWin 02F66B70 publishes ?UnassignString@CWideString@@IAEXXZ.
+0099b560	?MakeOwnCopyOfData@CWideString@@IAEXXZ	Ego_r 00B02A40, FableWin 02F66A80 publishes ?MakeOwnCopyOfData@CWideString@@IAEXXZ.
+0099b6b0	??0CWideString@@QAE@PBG@Z	Ego_r 00B02C10, FableWin 02F65650 publishes ??0CWideString@@QAE@PB_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099b8d0	??YCWideString@@QAEABV0@ABV0@@Z	Ego_r 00B02E00, FableWin 02F65EA0 publishes ??YCWideString@@QAEABV0@ABV0@@Z.
+0099b940	??YCWideString@@QAEABV0@PBG@Z	Ego_r 00B02E70, FableWin 02F65F20 publishes ??YCWideString@@QAEABV0@PB_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099b9a0	??YCWideString@@QAEABV0@G@Z	Ego_r 00B02F20, FableWin 02F65F90 publishes ??YCWideString@@QAEABV0@_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099bdb0	?GetSubString@CWideString@@QBE?AV1@KK@Z	Ego_r 00B02BA0, FableWin 02F67150 publishes ?GetSubString@CWideString@@QBE?AV1@KK@Z.
+0099be70	??H@YI?AVCWideString@@ABV0@0@Z	Ego_r 00B03310, FableWin 02F67670 publishes ??H@YI?AVCWideString@@ABV0@0@Z.
+0099bf30	??H@YI?AVCWideString@@ABV0@PBG@Z	Ego_r 00B03360, FableWin 02F67720 publishes ??H@YI?AVCWideString@@ABV0@PB_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099bff0	??H@YI?AVCWideString@@PBGABV0@@Z	Ego_r 00B033B0, FableWin 02F677C0 publishes ??H@YI?AVCWideString@@PB_WABV0@@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099c120	??H@YI?AVCWideString@@ABV0@G@Z	Ego_r 00B03400, FableWin 02F67910 publishes ??H@YI?AVCWideString@@ABV0@_W@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0099c1e0	?Replace@CWideString@@QAEXABV1@0@Z	Ego_r 00B03450, FableWin 02F65AD0 publishes ?Replace@CWideString@@QAEXABV1@0@Z.
+0099c550	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	STLport _String_base::_M_throw_length_error, exception-disabled library implementation. The 18-byte native owner, 98-byte range initialization, 306-byte range append, 152-byte reserve, and count append all agree on the base-class member.
+0099c670	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z	STLport _string.h and the project's char and unsigned-short range initialization calls. The original pointer-range member template takes the forward tag. The corrected wide instantiation emits 98 native bytes, including its final post-noreturn CC. The allocation, copy-on-write and two constructor owners bind it directly.
+0099c7e0	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z	STLport 4.6 _string.h/_string.c forward iterator member template. The 306-byte landed owner and matching char specialization 00567D60 support the public append<const unsigned short*>. The protected CWideStringData path invokes it in Replace and both wide concatenation overloads.
+0099cc40	??0CWideStringData@@QAE@PBGJ@Z	FableWin 02F696B0 publishes ??0CWideStringData@@QAE@PB_WJ@Z. The retail build uses the VC7.1 unsigned-short spelling G for wchar_t.
+0129a8e0	??_C@_11LOCGONAA@?$AA?$AA@	Both PDB S_PUB32 lists contain exactly this UTF-16 empty string literal. FableWin GetAsCharArray returns its local empty literal at 02F659DE. The VC7.1 COFF readonly section is two zero bytes and all four uses in Replace resolve to the two zero bytes at 0129A8E0.
+013bca20	?NoStrings@CWideString@@1JA	Ego_r and FableWin public NoStrings static data. Every load and store is checked against native 013BCA20.

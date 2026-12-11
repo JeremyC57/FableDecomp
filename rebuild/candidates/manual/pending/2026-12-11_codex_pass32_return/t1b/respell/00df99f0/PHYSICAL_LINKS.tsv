@@ -1,0 +1,5 @@
+linker	order	chosen_scalar	fixture
+lld	factory-first	owner.obj	00DF99F0 PASS (five registrations through 00DF6010; eight allocator and deleting-flag cases)
+lld	scalar-first	scalar.obj	00DF99F0 PASS (five registrations through 00DF6010; eight allocator and deleting-flag cases)
+ms	factory-first	owner.obj	00DF99F0 PASS (five registrations through 00DF6010; eight allocator and deleting-flag cases)
+ms	scalar-first	scalar.obj	00DF99F0 PASS (five registrations through 00DF6010; eight allocator and deleting-flag cases)

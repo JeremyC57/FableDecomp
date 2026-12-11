@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c22920	?Return@?$PKCFrallocStatic@VCUnprovenFrallocElement_00C22920@@@@UAEXPAVCUnprovenFrallocElement_00C22920@@@Z	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z	self
+01212a98	__ehhandler$?Return@?$PKCFrallocStatic@VCUnprovenFrallocElement_00C22920@@@@UAEXPAVCUnprovenFrallocElement_00C22920@@@Z	__ehhandler$?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z	relocation

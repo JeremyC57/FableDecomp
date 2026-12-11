@@ -1,0 +1,15 @@
+mode	symbol	owner
+standalone	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ	test.obj
+standalone	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020.obj
+standalone	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+standalone	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10.obj
+standalone	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+standalone	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90.obj
+standalone	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10.obj
+linked	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ	00961ca0.obj
+linked	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020.obj
+linked	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0.obj
+linked	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10.obj
+linked	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50.obj
+linked	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90.obj
+linked	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10.obj

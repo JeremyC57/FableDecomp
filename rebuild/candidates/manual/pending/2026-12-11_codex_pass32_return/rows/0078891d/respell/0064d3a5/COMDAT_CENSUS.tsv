@@ -1,0 +1,13 @@
+symbol	bytes	mapped_addresses	matching_addresses	registration
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	0041c780	MAPPED
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	0041c7a0	MAPPED
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	0041c7c0	MAPPED
+??E?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEAAU01@XZ	9			NO_BINDING
+??0?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11			NO_BINDING
+??D?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@$$CBVCThing@@@@XZ	6			NO_BINDING
+?GetPointer@?$CIntelligentPointer@$$CBVCThing@@@@ABEPBVCThing@@XZ	5			NO_BINDING
+?begin@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@XZ	13			NO_BINDING
+?end@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@XZ	11			NO_BINDING
+??C?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEPAV?$CIntelligentPointer@$$CBVCThing@@@@XZ	6			NO_BINDING
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ	5			NO_BINDING
+?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	53	0064d3a5	0064d3a5	MAPPED

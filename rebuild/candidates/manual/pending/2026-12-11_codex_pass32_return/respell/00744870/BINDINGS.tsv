@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00744870	?CTCPerceiveThing_IsPlayerExtendedLineOfSight@@YIHPAVCTCPerceiveThing@@@Z	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	self

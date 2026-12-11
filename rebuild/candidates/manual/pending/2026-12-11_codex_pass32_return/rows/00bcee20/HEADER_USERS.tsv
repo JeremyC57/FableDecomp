@@ -1,0 +1,19 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+00b32660	CEnginePrimitiveRenderer_FrameStart_00b32660.cpp	RETAIL_MATCH	434	15	UNCHANGED	/O2 /Oy /W3
+00b31d10	unattributed_StoreToGlobal0143b8e0_00b31d10.cpp	RETAIL_MATCH	19	1	UNCHANGED	/O2 /Oy /W3
+00bcea50	CEngineInternalPrimitiveAnimatedMeshFromFile_Update_00bcea50.cpp	RETAIL_MATCH	3	0	UNCHANGED	/O2 /Oy /W3
+00bcef80	CEngineInternalPrimitiveAnimatedMesh_CalcInterpolatedObjectTransform_00bcef80.cpp	RETAIL_MATCH	187	2	UNCHANGED	/O2 /Oy /W3
+00bcebe0	CEngineInternalPrimitiveAnimatedMesh_GetBoundingBoxTransform_00bcebe0.cpp	RETAIL_MATCH	573	2	UNCHANGED	/O2 /Oy /W3
+00bceb40	CEngineInternalPrimitiveAnimatedMesh_GetWorldPosition_00bceb40.cpp	RETAIL_MATCH	146	1	UNCHANGED	/O2 /Oy /W3
+00bcf040	CEngineInternalPrimitiveAnimatedMesh_IsInsideFrustum_00bcf040.cpp	RETAIL_MATCH	658	2	UNCHANGED	/O2 /Oy /W3
+00bcf430	CEngineInternalPrimitiveAnimatedMesh_SetupMesh2D_00bcf430.cpp	RETAIL_MATCH	191	4	UNCHANGED	/O2 /Oy /W3
+00bcf2e0	CEngineInternalPrimitiveAnimatedMesh_SetupMesh_00bcf2e0.cpp	RETAIL_MATCH	323	8	UNCHANGED	/O2 /Oy /W3
+00bcea60	CEnginePrimitiveManagerAnimatedMeshesBase_FrameStart_00bcea60.cpp	RETAIL_MATCH	208	1	UNCHANGED	/O2 /Oy /W3
+00bd94e0	CEngineInternalPrimitive2DAnimatedMesh_CEngineInternalPrimitive2DAnimatedMesh_00bd94e0.cpp	RETAIL_MATCH	253	14	UNCHANGED	/O2 /Oy /W3
+00bd9710	CEngineInternalPrimitive2DMorphedAnimatedMesh_CEngineInternalPrimitive2DMorphedAnimatedMesh_00bd9710.cpp	RETAIL_MATCH	264	15	UNCHANGED	/O2 /Oy /W3
+00bd9830	CEngineInternalPrimitiveAnimatedMeshFromFile_CEngineInternalPrimitiveAnimatedMeshFromFile_00bd9830.cpp	RETAIL_MATCH	226	14	UNCHANGED	/O2 /Oy /W3
+00bd92e0	CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd92e0.cpp	RETAIL_MATCH	220	13	UNCHANGED	/O2 /Oy /W3
+00bd9940	CEngineInternalPrimitiveMorphedAnimatedMesh_CEngineInternalPrimitiveMorphedAnimatedMesh_00bd9940.cpp	RETAIL_MATCH	237	15	UNCHANGED	/O2 /Oy /W3
+00bd6810	CEnginePrimitiveManagerAnimatedMeshesBase_RenderDebugBoneHierarchy_00bd6810.cpp	RETAIL_MATCH	894	10	UNCHANGED	/O2 /Oy /W3
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3
+01224900	CEngineInternalPrimitiveBase_ECurrentInterpolationInfo_01224900.cpp	RETAIL_MATCH	10	2	UNCHANGED	/O2 /Oy /W3

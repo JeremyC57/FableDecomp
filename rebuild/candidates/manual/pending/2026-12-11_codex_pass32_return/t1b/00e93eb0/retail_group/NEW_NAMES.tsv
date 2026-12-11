@@ -1,0 +1,3 @@
+address	symbol	sources
+00e93eb0	?Main@CV_HauntedHouseScript@NScript@@UAEXXZ	Ego_r and FableWin register_scripts.obj, level-script vtable 012ECB94 slot 2 and 5321 fully rebound bytes.
+00e95390	??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z	FableWin register_scripts.obj constructor at 03B254A0. Four direct calls in editor Main correspond to four retail calls to 00E95390 with the four Haunted House factories. This alias belongs to this instantiation.

@@ -1,0 +1,9 @@
+# Targeting insertion helper
+
+The first stack argument is the CThing* value to insert. Retail saves it in EBX before dereferencing the first iterator. ECX and EDX carry the two iterators. Both returns remove 56 stack bytes, consisting of the pointer and the 52-byte targeting comparator.
+
+Ego_r 007F5080 and FableWin 0272D5D0 independently identify the sorting types in tc_targeting_spirit.obj. Those later builds use Dinkumware names. The retail type and control flow select the STLport __linear_insert template already present in fable_containers.h. FableWin 0272CDE0 identifies the comparator as a const method taking two const CThing pointers. The earlier target-point overload has a distinct signature. Retail calls the original out-of-line copy constructor at 007F9730 for the unguarded path. The selected header declares that existing owner. Its copy and score are instrumented only in the test.
+
+VC7.1 compiled the shared template to 90 bytes. Its four call targets resolve individually, with zero addends, including the signed byte-count guard around memmove. The unguarded callee at 007FA0E0 is already owned by the correctly named template, and 007FA450 refers to it using the same spelling. The other landed caller at 007FA290 still used a nontemplate declaration. Its proposed replacement explicitly instantiates the existing shared template and compiles to the original 130 bytes. The existing caller at 007FA610 already uses this new owner spelling.
+
+The standalone /Od and linked /O2 fixtures exercise overlapping shifts, duplicates, middle and end insertion, and the empty range on its defined guarded path. The tests use real CThing instances and the shared comparator layout. Guard words outside the insertion region check overwrite bounds. The comparator and its copy constructor observe the original hero and state. Direct comparison and the unguarded insert are instrumented to distinguish the two paths.

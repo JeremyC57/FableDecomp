@@ -1,0 +1,28 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+0064e978	NPlayerGuiCDrawReceivedItems_Draw_0064e978.cpp	RETAIL_MATCH	910	36	UNCHANGED	/O2 /Oy /W3
+00a6c640	CPhysicsMesh_CalculateBoundingInfo_00a6c640.cpp	RETAIL_MATCH	517	6	UNCHANGED	/O2 /Oy /W3
+00a90900	N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp	RETAIL_MATCH	471	12	UNCHANGED	/O2 /Oy /W3
+00a90d60	N3DPrimitiveCDeviceIndependent_RemapBoneIndices_00a90d60.cpp	RETAIL_MATCH	413	9	UNCHANGED	/O2 /Oy /W3
+00addbe0	C3DBoundingSphere_BuildFromSubSpheres_00addbe0.cpp	RETAIL_MATCH	414	4	UNCHANGED	/O2 /Oy /W3
+00b01900	NParticleEngineCPSCRenderMesh_AddToBoundingSphere_00b01900.cpp	RETAIL_MATCH	3777	96	UNCHANGED	/O2 /Oy /W3 /d2inlT332
+00b03ca0	NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.cpp	RETAIL_MATCH	6468	177	UNCHANGED	/O2 /Oy /W3 /d2inlT1537
+00b075d0	NParticleEngineCPSCSingleSprite_AddToBoundingSphere_00b075d0.cpp	RETAIL_MATCH	977	21	UNCHANGED	/O2 /Oy /W3
+00b1dc70	NParticleEngineCPSCDecalRenderer_AddToBoundingSphere_00b1dc70.cpp	RETAIL_MATCH	860	32	UNCHANGED	/O2 /Oy /W3
+00b328c0	CEnginePrimitiveRenderer_LoadNewScene_00b328c0.cpp	RETAIL_MATCH	517	13	UNCHANGED	/O2 /Oy /W3
+00b46b90	CEngineLightingManager_GetLightsInSphereFast_00b46b90.cpp	RETAIL_MATCH	107	3	UNCHANGED	/O2 /Oy /W3
+00b54890	CEngineWeatherRenderer_RenderRain_00b54890.cpp	RETAIL_MATCH	1431	50	UNCHANGED	/O2 /Oy /W3
+00b54e30	CEngineWeatherRenderer_RenderSnow_00b54e30.cpp	RETAIL_MATCH	1901	53	UNCHANGED	/O2 /Oy /W3
+00b8b780	CEngineBillboardGenerator_RenderBillboard_00b8b780.cpp	RETAIL_MATCH	3921	113	UNCHANGED	/O2 /Oy /W3 /GS
+00ba6ff0	CEnginePrimitiveManagerStaticMeshesBase_DrawSilhouette_00ba6ff0.cpp	RETAIL_MATCH	1907	35	UNCHANGED	/O2 /Oy /W3
+00ba6240	CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitiveToShadowBuffer_00ba6240.cpp	RETAIL_MATCH	2937	84	UNCHANGED	/O2 /Oy /W3
+00bba3e0	CEngineInternalPrimitiveDecal_GetBoundingSphereWorldSpace_00bba3e0.cpp	RETAIL_MATCH	87	0	UNCHANGED	/O2 /Oy /W3
+00bbac60	CEnginePrimitiveManagerDecal_RenderLandscapeDecal_00bbac60.cpp	RETAIL_MATCH	3743	98	UNCHANGED	/O2 /Oy /W3
+00bbc460	CEnginePrimitiveManagerParticleGroup_RenderSubPrimitive_00bbc460.cpp	RETAIL_MATCH	2055	48	UNCHANGED	/O2 /Oy /W3
+00bbddd0	CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderPrimitive_00bbddd0.cpp	RETAIL_MATCH	699	6	UNCHANGED	/O2 /Oy /W3
+00bc7db0	CEngineInternalPrimitiveLine_GetBoundingSphereWorldSpace_00bc7db0.cpp	RETAIL_MATCH	154	3	UNCHANGED	/O2 /Oy /W3
+00bc04f0	CEnginePrimitiveManagerParticleSpriteGroup_RenderSingleSprite_00bc04f0.cpp	RETAIL_MATCH	3751	109	UNCHANGED	/O2 /Oy /W3 /d2inlT79
+00bd5c90	CEnginePrimitiveManagerAnimatedMeshesBase_RenderPrimitiveToShadowBuffer_00bd5c90.cpp	RETAIL_MATCH	2935	82	UNCHANGED	/O2 /Oy /W3
+00bdf580	std_fillC3DBoundingSphereC3DBoundingSphere_00bdf580.cpp	RETAIL_MATCH	55	0	UNCHANGED	/O2 /Oy /W3 /Gr
+00bdf880	std_uninitializedcopyC3DBoundingSphereC3DBoundingSphere_00bdf880.cpp	RETAIL_MATCH	56	0	UNCHANGED	/O2 /Oy /W3 /Gr
+00bdf8c0	std_uninitializedfillnC3DBoundingSphereunsignedintC3DBoundingSphere_00bdf8c0.cpp	RETAIL_MATCH	52	0	UNCHANGED	/O2 /Oy /W3 /Gr
+00bfa920	CLocalDetailPrimitiveMesh_AddObjectsToPrimitiveRenderer_00bfa920.cpp	RETAIL_MATCH	346	5	UNCHANGED	/O2 /Oy /W3 /d2inlT119

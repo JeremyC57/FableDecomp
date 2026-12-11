@@ -1,0 +1,10 @@
+symbol	size	retail_owner	verification
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		no address in the supplied binding, self or spelling tables
+?uninitialized_copy@std@@YAPAGPBG0PAG@Z	40		no address in the supplied binding, self or spelling tables
+?_M_construct_null@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPAG@Z	12		no address in the supplied binding, self or spelling tables
+?max_size@?$_String_base@GV?$allocator@G@std@@@std@@QBEIXZ	6		no address in the supplied binding, self or spelling tables
+?allocate@?$allocator@G@std@@QAEPAGIPBX@Z	27	0050b550	exact after full relocation
+?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	18	0099c550	exact after full relocation
+?_M_terminate_string@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXXZ	9		no address in the supplied binding, self or spelling tables
+?_M_allocate_block@?$_String_base@GV?$allocator@G@std@@@std@@QAEXI@Z	54		no address in the supplied binding, self or spelling tables
+??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z	98	0099c670	exact after full relocation

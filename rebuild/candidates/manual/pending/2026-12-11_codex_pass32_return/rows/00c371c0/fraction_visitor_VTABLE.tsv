@@ -1,0 +1,3 @@
+slot	operand	target	selected
+0	012b51e0	00c36cb0	CGridFractionVisitor::Visit(void*)
+1	012b51e4	00c37410	CGridFractionVisitor scalar deleting destructor

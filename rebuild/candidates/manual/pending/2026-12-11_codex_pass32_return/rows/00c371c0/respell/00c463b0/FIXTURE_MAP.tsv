@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetCount@CRegionSnapshot@@QBEKXZ	00c463b0_test.obj
+linked	?GetCount@CRegionSnapshot@@QBEKXZ	00c463b0.obj

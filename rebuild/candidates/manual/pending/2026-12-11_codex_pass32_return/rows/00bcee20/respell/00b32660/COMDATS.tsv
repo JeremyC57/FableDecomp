@@ -1,0 +1,8 @@
+symbol	size	retail_owner	verification
+?IncrementFrameCounter@CEngineInternalPrimitiveBase@@SIXXZ	8		no address in the supplied binding, self or spelling tables
+?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z	19	00b31d10	exact after full relocation
+??A?$CArray@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@@QAEAAV?$CCountedPointer@VCEnginePrimitiveManager@@@@I@Z	12		no address in the supplied binding, self or spelling tables
+?size@?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@QBEIXZ	9		no address in the supplied binding, self or spelling tables
+??C?$CCountedPointer@VCEngineClothRenderer@@@@QBEPAVCEngineClothRenderer@@XZ	3		no address in the supplied binding, self or spelling tables
+??C?$CCountedPointer@VCEnginePrimitiveManager@@@@QBEPAVCEnginePrimitiveManager@@XZ	3		no address in the supplied binding, self or spelling tables
+?FrameStart@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentParams@@@Z	434	00b32660	exact after full relocation

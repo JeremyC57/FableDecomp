@@ -1,0 +1,5 @@
+linker	mode	cases	result	verified_physical_helpers
+ms	standalone	20480	PASS	0
+ms	linked	20480	PASS	13
+lld	standalone	20480	PASS	0
+lld	linked	20480	PASS	13

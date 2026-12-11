@@ -1,0 +1,13 @@
+# Xbox ADPCM decoder at 00C425E0
+
+The current C++ compiles with VC7.1.3077 and /O2 /Oy /EHsc. All 217 bytes match after binding all 11 relocation fields. The following seven bytes are INT3 alignment. The leaf name DecodeXboxAdpcm is descriptive. The original SDK supplies the class and method names. The retail libpk caller and decoder arithmetic identify the game wrapper.
+
+A compressed mono block consists of a four-byte header and 32 bytes for 64 four-bit codes. The decoder counts complete input blocks before computing the total decoded size, rejects insufficient capacity, and uses the SDK's 44,100 Hz decoding mode. Naming the compressed block size and consuming it in the input division before computing the decoded stride removed one temporary from the compiler's scratch-register rotation. REGISTERS.tsv records both observed runs. This preserves the retail use of ECX for the codec address across the branch after Initialize.
+
+PRIMARY_OPERANDS.tsv identifies each bound field. EXCEPTION.tsv records the separate 8-byte cleanup at 012152D0, its 10-byte frame handler, the 36 bytes of exception metadata, and the reverse link from the parent. Rebuild with check_primary.py from the pass32 working directory. Both the standalone C++ and the separately linked optimized object passed all 216 Wine fixture cases, including 60 real exception cleanups in each build. The current fixture outputs are under rows/012152d0.
+
+## Earlier source trials
+
+The supplied best-draft source includes itself. The local sources rebuild the SDK codec through the shared declarations. Use the per-row /EHsc in addition to /O2 /Oy so the target exception cleanup and its separate funclets are emitted. The 217-byte main body remains open. The separate failure return form has the correct first 74 bytes and two differing branch displacements at +0x4a and +0x4d. A single result variable generated 209 bytes. The positive success-gate form has 49 differing overlapping bytes and emits 224 bytes. The grade beside each independent trial records the raw comparison.
+
+The physical parent, compiled with /EHsc, emits the exact 8-byte child at 012152D0 and its separate 10-byte exception handler. All 36 bytes of the unwind and function metadata also rebind. Its source and paired-object behavioral tests now pass 216 cases each in Wine, including 60 actual exception cleanups in each build. See rows/012152d0. Providing the actual SDK format, Initialize and Convert definitions in the translation unit still yields a 221-byte parent. Making either empty constructor or destructor visible lets the optimizer remove operations retained by retail. The first live parent disagreement includes the compiler's ordering of the codec address around the initialization branch.

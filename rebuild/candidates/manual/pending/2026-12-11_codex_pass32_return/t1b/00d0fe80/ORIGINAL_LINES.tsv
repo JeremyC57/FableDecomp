@@ -1,0 +1,4 @@
+symbol	section:offset	object	file	line_start	line_end
+?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	2:32493792	Debug\register_scripts.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\fablescripting\q_banditcampbossbattle.hpp	414	559
+?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	2:32500032	Debug\register_scripts.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\fablescripting\q_banditcampbossbattle.hpp	565	733
+??1CScriptGameResourceObjectBase@@UAE@XZ	2:13470752	debug\game_script_interface.obj	e:\fabletlc\fable tlc build repository\bbbprojects\fable1_5mainpc\fablescripting\game_script_interface_base.hpp	1058	1058

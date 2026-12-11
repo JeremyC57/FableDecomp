@@ -1,0 +1,24 @@
+symbol	bytes	retail_owner	result
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18		inline only; no unique callable retail address recovered
+?Release@CIVCountedPointeeBase@@QBEJXZ	17	00403610	full bytes and operands verified
+?SetReplaceable@CTCEmoteIcon@@QAEX_N@Z	10		inline only; no unique callable retail address recovered
+?StatGetInterfaceType@CTCEmoteIcon@@SI?AW4ETCInterfaceType@@XZ	6		inline only; no unique callable retail address recovered
+?Get@CMainGameComponent@@SIPAV1@XZ	6	00405ee0	full bytes and operands verified
+??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ	3		inline only; no unique callable retail address recovered
+?Get@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ	3		inline only; no unique callable retail address recovered
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		inline only; no unique callable retail address recovered
+?Release@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAEXXZ	27		inline only; no unique callable retail address recovered
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	004061c0	full bytes and operands verified
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	004061d0	full bytes and operands verified
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		inline only; no unique callable retail address recovered
+?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ	4		inline only; no unique callable retail address recovered
+??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ	27		inline only; no unique callable retail address recovered
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	0040f070	full bytes and operands verified
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	0040f080	full bytes and operands verified
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	full bytes and operands verified
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	00410410	full bytes and operands verified
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	full bytes and operands verified
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	full bytes and operands verified
+??$GetTC@VCTCEmoteIcon@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCEmoteIcon@@@Z	112		inline only; no unique callable retail address recovered
+??$GetTC@VCTCEmoteIcon@@@CThing@@QAE_NPAPAVCTCEmoteIcon@@@Z	67	004ccfd0	full bytes and operands verified
+?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z	529	006e3890	full bytes and operands verified

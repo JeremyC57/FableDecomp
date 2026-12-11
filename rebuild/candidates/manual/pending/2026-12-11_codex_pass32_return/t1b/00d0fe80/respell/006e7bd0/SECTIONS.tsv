@@ -1,0 +1,14 @@
+object	symbol	native	expected_size	emitted_size	relocations	result
+006e7bd0	??2@YAPAXIPAX@Z	00405c10	5	5	0	exact code and operands
+006e7bd0	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	006e70a0	36	36	3	exact code and operands
+006e7bd0	??0CScriptGameResourceObjectBase@@QAE@XZ	006e7a60	18	18	2	exact code and operands
+006e7bd0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	006e7ab0	53	53	1	exact code and operands
+006e7bd0	??0CScriptGameResourceObjectMovieBase@@QAE@XZ	006e7b60	26	26	2	exact code and operands
+006e7bd0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	66	66	3	exact code and operands
+006e7bd0	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	006e7bd0	87	87	4	exact code and operands
+006e7b80	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	006e70a0	36	36	3	exact code and operands
+006e7b80	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	006e7ab0	53	53	1	exact code and operands
+006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	66	66	3	exact code and operands
+previous	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	006e70a0	36	36	3	exact code and operands
+previous	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	006e7ab0	53	53	1	exact code and operands
+previous	??_GCScriptGameResourceObjectMovieBase@@QAEPAXI@Z	006e7bd0	87	87	4	exact code; nonvirtual symbol

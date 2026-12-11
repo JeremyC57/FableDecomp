@@ -1,0 +1,3 @@
+address	bytes	meaning
+0067824d	c2 0c 00	ret 0Ch on the error path
+00678250	53 55 8b 6c 24	start of following procedure

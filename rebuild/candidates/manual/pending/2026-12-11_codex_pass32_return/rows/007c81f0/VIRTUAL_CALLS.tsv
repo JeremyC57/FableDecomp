@@ -1,0 +1,4 @@
+class	native_dispatch	native_table	native_slot	native_target	FableWin_dispatch	FableWin_table	FableWin_slot	FableWin_target	member
+CCreatureActionBase	007c8246	01259d24	15	00692500	0271e933	0402a494	15	01db9160	?IsStrikeAction@CCreatureActionBase@@UBE_NXZ
+CTCPhysicsBase	007c829f	0125d2c4	70	006b1410	0271e9af	0421c2e4	74	0246db10	?GetFacingVector@CTCPhysicsBase@@UBE?AVC3DVector@@XZ
+CThingGameObject	007c8434	01244f7c	65	00839940	0271eb94	040d1f04	68	027ec280	?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z

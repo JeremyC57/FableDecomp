@@ -1,0 +1,4 @@
+address	previous_self	previous_operand_symbol	previous_witness	new_symbol
+00df99f0				?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+00df9b50				??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z
+012deaac		??_7CActiveEntityScript@EntityScriptBinding_00df99f0@@6B@	00df99f0	??_7?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@6B@

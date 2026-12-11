@@ -1,0 +1,16 @@
+retail_table	slot	referenced	selected	target
+0129ba08	0	??_ECVertexBufferBase@@UAEPAXI@Z	??_GCVertexBufferBase@@UAEPAXI@Z	009e2b20
+0129ba08	1	__purecall	__purecall	00bfea08
+0129ba08	2	__purecall	__purecall	00bfea08
+0129ba08	3	__purecall	__purecall	00bfea08
+0129ba08	4	__purecall	__purecall	00bfea08
+0129ba20	0	??_ECVertexBufferWin32@@UAEPAXI@Z	??_GCVertexBufferWin32@@UAEPAXI@Z	009e2890
+0129ba20	1	?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	00a63240
+0129ba20	2	?DoUnlock@CVertexBufferWin32@@EAEXXZ	?DoUnlock@CVertexBufferWin32@@EAEXXZ	00a63120
+0129ba20	3	?DoIsBusy@CVertexBufferWin32@@EBE_NXZ	?DoIsBusy@CVertexBufferWin32@@EBE_NXZ	00a63130
+0129ba20	4	?DoSizeof@CVertexBufferWin32@@EBEKXZ	?DoSizeof@CVertexBufferWin32@@EBEKXZ	00a63140
+012a81a0	0	??_E?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z	??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z	00bf3490
+012a81a0	1	?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	00a63240
+012a81a0	2	?DoUnlock@CVertexBufferWin32@@EAEXXZ	?DoUnlock@CVertexBufferWin32@@EAEXXZ	00a63120
+012a81a0	3	?DoIsBusy@CVertexBufferWin32@@EBE_NXZ	?DoIsBusy@CVertexBufferWin32@@EBE_NXZ	00a63130
+012a81a0	4	?DoSizeof@CVertexBufferWin32@@EBEKXZ	?DoSizeof@CVertexBufferWin32@@EBEKXZ	00a63140

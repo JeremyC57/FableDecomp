@@ -1,0 +1,10 @@
+0x5b	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x71	?InterruptNavigation@CTCCreatureNavigation@@QAEXXZ
+0x92	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0xb0	?StopLooking@CTCLook@@QAEXJ@Z
+0xc2	__real@0000000000000000
+0xd2	?TWO_PI@@3NB
+0xec	__real@0000000000000000
+0x123	?LookAtPos@CTCLook@@QAEXABVC3DVector@@J@Z
+0x160	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x176	?ResetPerceptionVariables@CTCPerceiveThing@@QAEXXZ

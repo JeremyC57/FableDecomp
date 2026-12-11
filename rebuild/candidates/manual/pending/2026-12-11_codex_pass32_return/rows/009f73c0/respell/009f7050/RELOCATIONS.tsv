@@ -1,0 +1,9 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+009f7050	009f705c	?LatestBlockIndex@CVsyncCallbackTimer@@0JC	?LatestBlockIndex@CVsyncCallbackTimer@@0JC	6	0	013cb4f4	013cb4f4
+009f7050	009f7064	?GPUBlocks@CVsyncCallbackTimer@@0RCUCGPUInfoBlock@1@C	?GPUBlocks@CVsyncCallbackTimer@@0RCUCGPUInfoBlock@1@C	6	0	013cb4b0	013cb4b0
+009f7050	009f7074	__imp__InterlockedIncrement@4	__imp__InterlockedIncrement@4	6	0	0143fd34	0143fd34
+009f7050	009f707c	??0CVsyncCallbackTimerInfo@@QAE@XZ	??0CVsyncCallbackTimerInfo@@QAE@XZ	20	0	009f7020	009f7020
+009f7050	009f7082	?CPUFrameCount@CVsyncCallbackTimer@@0JA	?CPUFrameCount@CVsyncCallbackTimer@@0JA	6	0	013cb4f0	013cb4f0
+009f7050	009f7094	?CPUTimeStamp@CVsyncCallbackTimer@@0NA	?CPUTimeStamp@CVsyncCallbackTimer@@0NA	6	0	013cb4e0	013cb4e0
+009f7050	009f709d	?CPUPrevTimeStamp@CVsyncCallbackTimer@@0NA	?CPUPrevTimeStamp@CVsyncCallbackTimer@@0NA	6	0	013cb4e8	013cb4e8
+009f7050	009f70be	__imp__InterlockedDecrement@4	__imp__InterlockedDecrement@4	6	0	0143fd38	0143fd38

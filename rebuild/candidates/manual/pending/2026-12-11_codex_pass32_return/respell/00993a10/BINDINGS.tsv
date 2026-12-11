@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00993a10	?Sort@CVectorMap_T_36_00993a10@@QAEXXZ	?Sort@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXXZ	self
+009939b0	?GuiSetBoolTarget@@YIXPAXH_N@Z	??$sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	binding

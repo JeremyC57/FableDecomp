@@ -1,0 +1,54 @@
+object	symbol	extent	mapped_addresses	result
+0093fcd0.obj	?__stl_throw_out_of_range@std@@YAXPBD@Z	18		no mapped retail owner
+0093fcd0.obj	?IsDead@CThing@@QBE_NXZ	12		no mapped retail owner
+0093fcd0.obj	??0C3DVector@@QAE@XZ	3		no mapped retail owner
+0093fcd0.obj	??0C3DVector@@QAE@MMM@Z	25		no mapped retail owner
+0093fcd0.obj	??0C3DVector@@QAE@ABV0@@Z	25		no mapped retail owner
+0093fcd0.obj	??GC3DVector@@QBE?BV0@ABV0@@Z	35		no mapped retail owner
+0093fcd0.obj	??HC3DVector@@QBE?BV0@ABV0@@Z	35		no mapped retail owner
+0093fcd0.obj	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	4		no mapped retail owner
+0093fcd0.obj	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ	7		no mapped retail owner
+0093fcd0.obj	?GetPositionToGoTo@CVillageTaskSecuritySweep@@QAE?AVC3DVector@@XZ	24		no mapped retail owner
+0093fcd0.obj	?GetRadiusAroundThePositionToStay@CVillageTaskSecuritySweep@@QAEMXZ	4		no mapped retail owner
+0093fcd0.obj	?GetPositionToLookTowards@CVillageTaskSecuritySweep@@QAE?AVC3DVector@@XZ	24		no mapped retail owner
+0093fcd0.obj	?GetAngleToLookTowards@CVillageTaskSecuritySweep@@QAEMXZ	4		no mapped retail owner
+0093fcd0.obj	?StatGetInterfaceType@CTCPerceiveThing@@SI?AW4ETCInterfaceType@@XZ	6		no mapped retail owner
+0093fcd0.obj	?IsThingLineOfSight@CTCPerceiveThing@@QBE_NXZ	4		no mapped retail owner
+0093fcd0.obj	?IsThingSmelt@CTCPerceiveThing@@QBE_NXZ	4		no mapped retail owner
+0093fcd0.obj	?IsThingHeard@CTCPerceiveThing@@QBE_NXZ	4		no mapped retail owner
+0093fcd0.obj	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ	23	00661600	retail bytes and operands verified
+0093fcd0.obj	?StatGetInterfaceType@CTCCreatureNavigation@@SI?AW4ETCInterfaceType@@XZ	6		no mapped retail owner
+0093fcd0.obj	?GFRandom@@YIKKPAK@Z	47	004cdae0	retail bytes and operands verified
+0093fcd0.obj	?GetConstantFPS@CMainGameComponent@@SIJXZ	6		no mapped retail owner
+0093fcd0.obj	??1CCreatureAction_UnsheatheWeapons@@UAE@XZ	5		no mapped retail owner
+0093fcd0.obj	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	5		no mapped retail owner
+0093fcd0.obj	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		no mapped retail owner
+0093fcd0.obj	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		no mapped retail owner
+0093fcd0.obj	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z	5		no mapped retail owner
+0093fcd0.obj	?GetPointer@?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@ABEPAVCVillageTaskSecuritySweep@@XZ	5		no mapped retail owner
+0093fcd0.obj	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		no mapped retail owner
+0093fcd0.obj	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		no mapped retail owner
+0093fcd0.obj	??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z	21	00436380	retail bytes and operands verified
+0093fcd0.obj	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		no mapped retail owner
+0093fcd0.obj	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		no mapped retail owner
+0093fcd0.obj	?Get@?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QBEPAVCVillageTaskSecuritySweep@@XZ	5		no mapped retail owner
+0093fcd0.obj	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z	32	0056c860	retail bytes and operands verified
+0093fcd0.obj	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	30	0048a4f0	retail bytes and operands verified
+0093fcd0.obj	??D?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QBEAAVCVillageTaskSecuritySweep@@XZ	5		no mapped retail owner
+0093fcd0.obj	??C?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QBEPAVCVillageTaskSecuritySweep@@XZ	5		no mapped retail owner
+0093fcd0.obj	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		no mapped retail owner
+0093fcd0.obj	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		no mapped retail owner
+0093fcd0.obj	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	004365b0	retail bytes and operands verified
+0093fcd0.obj	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	retail bytes and operands verified
+0093fcd0.obj	??$?8VCVillageTaskSecuritySweep@@@@YI_NABV?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@H@Z	11		no mapped retail owner
+0093fcd0.obj	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		no mapped retail owner
+0093fcd0.obj	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	retail bytes and operands verified
+0093fcd0.obj	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	retail bytes and operands verified
+0093fcd0.obj	??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCPerceiveThing@@@Z	112		no mapped retail owner
+0093fcd0.obj	??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureNavigation@@@Z	112		no mapped retail owner
+0093fcd0.obj	??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z	70		no mapped retail owner
+0093fcd0.obj	??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NPAPAVCTCCreatureNavigation@@@Z	68		no mapped retail owner
+0093fcd0.obj	?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ	1053	0093fcd0	retail bytes and operands verified
+00661600.obj	?IsThingLineOfSight@CTCPerceiveThing@@QBE_NXZ	4		no mapped retail owner
+00661600.obj	?IsThingSmelt@CTCPerceiveThing@@QBE_NXZ	4		no mapped retail owner
+00661600.obj	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ	23	00661600	retail bytes and operands verified

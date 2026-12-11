@@ -1,0 +1,11 @@
+site	representative_vtable	slot	retail_target	source_method
+006221f0	0125d2c4	66	006b1260	CTCPhysicsBase::SetFacingAngleXY
+0062220f	0125c1f4	9	006970c0	CAIGameCameraBase::GetCameraManager
+006222ba	0124662c	53	0052e7d0	NUISystem::CMenuEntry::GetChildren
+006222d0	0124662c	53	0052e7d0	NUISystem::CMenuEntry::GetChildren
+006222de	012462e4	65	0052efe0	NUISystem::CList::GetType
+006222ef	0124662c	64	0053d120	NUISystem::CMenuEntry::RemoveChild
+006222f9	0124662c	92	0053e0c0	NUISystem::CMenuEntry::MakeUnavailable
+00622351	012585b4	32	005bc527	CTCInventoryQuests::AddCloseInventoryEvent
+00622376	01238c6c	0	004a9710	CIntelligentPointer<CThing> deleting destructor
+00622396	01238c6c	0	004a9710	CIntelligentPointer<CThing> deleting destructor

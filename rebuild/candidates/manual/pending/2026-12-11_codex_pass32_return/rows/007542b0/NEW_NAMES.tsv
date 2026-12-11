@@ -1,0 +1,2 @@
+address	symbol	sources
+00642390	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z	Ego_r and FableWin publics; FableWin calls at 025B3DF1 and 025B40F9; retail calls at 00754485 and 007547F3; original enum and long constructor layouts.

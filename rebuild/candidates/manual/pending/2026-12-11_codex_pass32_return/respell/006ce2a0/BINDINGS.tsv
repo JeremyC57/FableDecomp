@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+006ce2a0	?OnReadFinished@@YIXPAUS@@@Z	?_M_clear@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXXZ	self

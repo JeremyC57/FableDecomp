@@ -1,0 +1,11 @@
+symbol	bytes	masked_candidates	target_correct_candidates	aligned_candidates	selected	first_aligned
+??0CVertexCompressionParams@@QAE@XZ	33	1	1	1	009e27b0	009e27b0
+??0CVertexBufferBase@@IAE@XZ	61	1	1	1	009e27e0	009e27e0
+??1CVertexBufferBase@@UAE@XZ	5	28944	147	34		00401620,0069eeb0,0069eec0,006b2a90,006e7170,00712030,007120a0,009bdc20,009e2820,00a44610,00af2350,00afe1f0,00b31da0,00b31db0,00b31de0,00b31e30
+??0CVertexBufferWin32@@QAE@XZ	61	1	1	1	00a8e160	00a8e160
+??1CVertexBufferWin32@@UAE@XZ	22	11	1	1	00b564c0	00b564c0
+??_GCVertexBufferWin32@@UAEPAXI@Z	43	12	1	1	009e2890	009e2890
+??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ	64	1	1	0	00bf3250	
+??_GCVertexBufferBase@@UAEPAXI@Z	30	2371	46	43		004192b0,0069eed0,006b2ad0,006e7180,007185b0,00718630,009050d0,009050f0,00905110,009bdc30,009e2b20,00a39df0,00a44a20,00aa43c0,00add5d0,00af2360
+?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	183	1	1	1	00bf3380	00bf3380
+??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z	30	2371	1	1	00bf3490	00bf3490

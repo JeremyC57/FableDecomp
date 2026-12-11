@@ -1,0 +1,6 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+006af7d0	006af7d1	?GJossTestPhysics@NGlobalConsole@@3_NA	?GJossTestPhysics@NGlobalConsole@@3_NA	6	0	013b86ec	013b86ec
+006af7d0	006af872	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	20	0	00a14440	00a14440
+006af7d0	006af8bb	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	20	0	00a14440	00a14440
+006af7d0	006af914	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc
+006af7d0	006af923	__real@00000000	__real@00000000	6	0	0122dedc	0122dedc

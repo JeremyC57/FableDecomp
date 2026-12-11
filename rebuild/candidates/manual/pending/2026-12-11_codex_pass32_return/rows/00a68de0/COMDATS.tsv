@@ -1,0 +1,42 @@
+symbol	size	retail_owner	verification
+??0__true_type@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+?fill@std@@YAXPAE0ABE@Z	48		no address in the supplied binding, self or spelling tables
+??0C2DExtentsI@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??0C2DExtentsI@@QAE@JJ@Z	18		no address in the supplied binding, self or spelling tables
+??0C3DExtentsI@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??0C3DExtentsI@@QAE@JJJ@Z	25		no address in the supplied binding, self or spelling tables
+??0C3DExtentsI@@QAE@ABV0@@Z	25		no address in the supplied binding, self or spelling tables
+??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z	19		no address in the supplied binding, self or spelling tables
+??0CPixelFormat@@QAE@ABVCPixelFormatInit@@@Z	19		no address in the supplied binding, self or spelling tables
+?GetNoLevels@CVolumeTexture@@QBEJXZ	10		no address in the supplied binding, self or spelling tables
+?GetDimensions@CVolumeTexture@@QBE?AVC3DExtentsI@@K@Z	51		no address in the supplied binding, self or spelling tables
+?GetPixelFormat@CVolumeTexture@@QBE?AVCPixelFormat@@XZ	45		no address in the supplied binding, self or spelling tables
+?Unlock@CVolumeTexture@@QAEXK@Z	17		no address in the supplied binding, self or spelling tables
+??0CVolumeLockedBox@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??0CVolumeLockedBox@@QAE@ABV0@@Z	43		no address in the supplied binding, self or spelling tables
+?Read@CDataInputStream@@QAEXPAXJ@Z	112		no address in the supplied binding, self or spelling tables
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ	3		no address in the supplied binding, self or spelling tables
+??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ	3		no address in the supplied binding, self or spelling tables
+?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ	3		no address in the supplied binding, self or spelling tables
+??0?$allocator@E@std@@QAE@XZ	3		no address in the supplied binding, self or spelling tables
+??1?$allocator@E@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@XZ	1		no address in the supplied binding, self or spelling tables
+?allocate@?$allocator@E@std@@QAEPAEIPBX@Z	25		no address in the supplied binding, self or spelling tables
+?deallocate@?$allocator@E@std@@QAEXPAEI@Z	18		no address in the supplied binding, self or spelling tables
+??0?$allocator@E@std@@QAE@ABV01@@Z	5		no address in the supplied binding, self or spelling tables
+??$fill_n@I@std@@YAPAEPAEIABE@Z	57		no address in the supplied binding, self or spelling tables
+??$__destroy_aux@PAE@std@@YAXPAE0ABU__true_type@0@@Z	1		no address in the supplied binding, self or spelling tables
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ	4		no address in the supplied binding, self or spelling tables
+?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ	4		no address in the supplied binding, self or spelling tables
+?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z	167	00a685e0	exact after full relocation
+??A?$vector@EV?$allocator@E@std@@@std@@QAEAAEI@Z	9		no address in the supplied binding, self or spelling tables
+??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+??0?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@ABV?$allocator@E@1@PAE@Z	11		no address in the supplied binding, self or spelling tables
+??$__uninitialized_fill_n@PAEIE@std@@YAPAEPAEIABEABU__true_type@0@@Z	57		no address in the supplied binding, self or spelling tables
+??$__destroy@PAEE@std@@YAXPAE00@Z	1		no address in the supplied binding, self or spelling tables
+??0?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@IABV?$allocator@E@1@@Z	48		no address in the supplied binding, self or spelling tables
+??$uninitialized_fill_n@PAEIE@std@@YAPAEPAEIABE@Z	57		no address in the supplied binding, self or spelling tables
+??$_Destroy@PAE@std@@YAXPAE0@Z	1		no address in the supplied binding, self or spelling tables
+??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z	77	005136b0	exact after full relocation
+??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ	14		no address in the supplied binding, self or spelling tables
+?LoadFromDataStream@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z	919	00a68de0	exact after full relocation

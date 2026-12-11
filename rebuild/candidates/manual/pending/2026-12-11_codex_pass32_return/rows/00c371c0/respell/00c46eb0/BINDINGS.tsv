@@ -1,0 +1,2 @@
+kind	field	before_symbol	after_symbol
+self	00c46eb0	?Init@CTCGatherPointBuilding@@QAE?AUGPBOut@@XZ	?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ

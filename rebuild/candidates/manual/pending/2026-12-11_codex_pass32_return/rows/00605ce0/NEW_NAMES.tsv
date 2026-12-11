@@ -1,0 +1,5 @@
+address	symbol	sources
+00605ce0	?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	Ego_r and FableWin protected two-long member. Sole caller 006061ED binds this spelling within CTCInventoryMap::FrameUpdate.
+006178f0	??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	PDB records identify both predicate types, the const member function, and its mutable reference to std::list<const CMessageEvent*>. See the 127-byte implementation and three resolved operations in RESOLVED.tsv. Historical caller aliases still need reconciliation.
+012579ac	??_C@_0BO@LIMFBLNN@UI_MAP_MENU_MINI_MAP_TEMPLATE?$AA@	Full narrow literal, null terminator and addresses verified independently in audit_visited_regions.py.
+01257980	??_C@_0CM@IGLCKFHI@UI_COMPONENT_CONTAINER_DESCRIPTI@	Full narrow literal, null terminator and addresses verified independently in audit_visited_regions.py.

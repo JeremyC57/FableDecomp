@@ -1,0 +1,2 @@
+address	before	after	bytes	relocations
+00cdd420	?Hook@T@@QAEXXZ	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	C3	0

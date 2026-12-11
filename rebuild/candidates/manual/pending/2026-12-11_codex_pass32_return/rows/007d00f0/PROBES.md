@@ -1,0 +1,19 @@
+# CTCTavernGameShoveHaPenny::FrameUpdate
+
+The selected 007d00f0.cpp reproduces all 1,016 retail bytes, including all 46 COFF fields to 30 addresses. The next eight bytes are alignment. After independently rebuilding the selected source, verify.py reproduces the same SHA-256 as the retained object, `0b630ca7d189783ccf2d926f902d89e50746d15fbcd2ae62c626515674260990`. Both selectable GetSubDef functions also match their full 182-byte owners. See REBOUND.tsv, OPERANDS.tsv and PICKANY.log.
+
+FableWin 0273A22C stores the value returned by GetGameState into a compiler temporary and compares it to ETGS_WATCH_COINS. A branch on equality enters the physics block. The following unconditional jump skips it. This repeats the dispatch pattern of the two-case switch just above. The later test at 0273A7A1 compares the return register directly and branches away from an ordinary if. Restoring the one-case ETGS_WATCH_COINS switch reproduces retail’s 44-byte frame, including every stack operand in the angle, arrow position, sound and new-coin paths. The earlier if reconstruction had a 40-byte frame and 38 differing bytes.
+
+The selected source uses the shared GetSubDef definition, the two original Held checks, and the success checks for pdef and base_def. It uses the original C2DVector::GetMagnitude call through GFFastSqrt. Both checks use the existing release assertion macro. The string constructor and destructor declarations suffice in the selected TU. Its plain for loop and the legacy for-scope expansion found at FableWin 0273A264 produce identical retail code. The operands, enumerator evidence and AddNewCoin correction referenced below also apply to the selected source.
+
+## Earlier source controls
+
+FableWin records the success assertions and Held checks at original source lines 135, 140, 146 and 191. The 1,016-byte control still differs in 38 bytes before eight bytes of retail alignment. Restoring both complete Held conditions retained that difference. Also restoring the dead diagnostic that constructs the success assertion message produced 1,017 bytes and changed register allocation. This row remains open. Its private CSystemManager.h is the same trial header as rows/00bdc510/core/engine/CSystemManager.h.
+
+The AddNewCoin owner mismatch is independently resolved for handoff. Both PDBs and the original two-dimensional assignment support the 3D parameter. See coin-owner/README.md for the 250-byte owner, eight physical bindings and both stock caller regrades.
+
+The FableWin SetStateAfterOK at 022D62E0 reads the public bool CTCAIScratchpad::QuitTavernGame at 04ABDF5C. The corresponding retail branch reads 013BAE1C. No global registry change has been applied. Placing the typed owner and optional original GetText before or after FrameUpdate gives 1,016 bytes, 46 fields and the same 38 differences. Making the complete SetState additionally visible expands an extra call and yields 1,054 bytes.
+
+All 48 ETavernGameStates enumerators and numeric values agree in the FableWin, Ego_d and Ego_r CodeView type records. ENUMERATORS.tsv records each value. The selected 04-held-complete.cpp uses six proven state names across seven operands, including the repeated position state on re-entry, and returns early when the game is inactive. The root header comment now identifies those type records. STATE_FORMS.tsv and a separate object comparison show the typed source preserves all 1,016 instruction bytes and 46 relocation records of the previous reconstruction. The native stack frame still differs.
+
+FableWin line records and instructions distinguish the two source statements. Line 129 tests IsBeingPlayed and jumps over the return when it is true. Line 131 returns, and line 134 constructs pdef. Restoring the early return and function-scope pdef leaves the code section and all 46 field identities unchanged. Compiling with the visible CWideString destructor and with both GetText and SetStateAfterOK still produces the 40-byte frame.

@@ -1,0 +1,4 @@
+retail	symbol	size	operand_count	mismatches	equal
+0xce1000	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ	53	1	0	True
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	272	11	0	True
+0xdf9b50	??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z	48	4	0	True

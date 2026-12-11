@@ -1,0 +1,21 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+004375e0	CPlayerGui_GetAbilityButtonScale_004375e0.cpp	RETAIL_MATCH	9	0	UNCHANGED	/O2 /Oy /W3
+0088f4a0	CGameScriptInterface_EnableDecals_0088f4a0.cpp	RETAIL_MATCH	33	1	UNCHANGED	/O2 /Oy /W3
+0099b3c0	CWideString_AllocStringData_0099b3c0.cpp	RETAIL_MATCH	121	2	UNCHANGED	/O2 /Oy /W3
+0099b6b0	CWideString_CWideString_0099b6b0.cpp	RETAIL_MATCH	104	4	UNCHANGED	/O2 /Oy /W3
+0099b070	CWideString_FindCharPos_0099b070.cpp	RETAIL_MATCH	72	3	UNCHANGED	/O2 /Oy /W3
+0099af10	CWideString_GetAsCharArray_0099af10.cpp	RETAIL_MATCH	15	1	UNCHANGED	/O2 /Oy /W3
+0099b560	CWideString_MakeOwnCopyOfData_0099b560.cpp	RETAIL_MATCH	128	4	UNCHANGED	/O2 /Oy /W3
+0099b2c0	CWideString_ToCharString_0099b2c0.cpp	RETAIL_MATCH	177	4	UNCHANGED	/O2 /Oy /W3
+0099b8d0	CWideString_operator_0099b8d0.cpp	RETAIL_MATCH	104	3	UNCHANGED	/O2 /Oy /W3
+0099b9a0	CWideString_operator_0099b9a0.cpp	RETAIL_MATCH	203	5	UNCHANGED	/O2 /Oy /W3
+0099af00	CWideString_operatorconstwcharptr_0099af00.cpp	RETAIL_MATCH	15	1	UNCHANGED	/O2 /Oy /W3
+0099c670	STLbasicstringunsignedshort_Mrangeinitialize_0099c670.cpp	RETAIL_MATCH	98	3	UNCHANGED	/O2 /Oy /W3
+0099c990	STLbasicstringunsignedshort_reserve_0099c990.cpp	RETAIL_MATCH	152	4	UNCHANGED	/O2 /Oy /W3
+0099be70	global_operator_0099be70.cpp	RETAIL_MATCH	177	9	UNCHANGED	/O2 /Oy /W3
+0099bf30	global_operator_0099bf30.cpp	RETAIL_MATCH	177	9	UNCHANGED	/O2 /Oy /W3
+0099bff0	global_operator_0099bff0.cpp	RETAIL_MATCH	134	7	UNCHANGED	/O2 /Oy /W3
+0099c120	global_operator_0099c120.cpp	RETAIL_MATCH	177	9	UNCHANGED	/O2 /Oy /W3 /Gr
+0099c550	stdStringbaseunsignedshortstdallocatorunsignedshort_Mthrowlengtherror_0099c550.cpp	RETAIL_MATCH	18	3	UNCHANGED	/O2 /Oy /W3
+0099c7e0	stdbasicstringwchart_appendconstwchart_0099c7e0.cpp	RETAIL_MATCH	306	6	UNCHANGED	/O2 /Oy /W3
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3

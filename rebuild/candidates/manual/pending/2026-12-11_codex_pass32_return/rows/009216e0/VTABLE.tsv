@@ -1,0 +1,15 @@
+slot	site	target	symbol	selected
+0	0128cc24	009014b4	??_ECAIStateGroup_MinionFollowThing@@UAEPAXI@Z	??_GCAIStateGroup_MinionFollowThing@@UAEPAXI@Z
+1	0128cc28	00921270	?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+2	0128cc2c	009212c0	?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ	?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ
+3	0128cc30	008fd270	?InitCreaturePosition@CAIStateGroupBase@@UAE_NXZ	?InitCreaturePosition@CAIStateGroupBase@@UAE_NXZ
+4	0128cc34	008fd273	?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ	?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ
+5	0128cc38	008fd276	?IsStillValid@CAIStateGroupBase@@UBE_NXZ	?IsStillValid@CAIStateGroupBase@@UBE_NXZ
+6	0128cc3c	008fcfe0	?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ	?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ
+7	0128cc40	008fd279	?IsTimingCritical@CAIStateGroupBase@@UBE_NXZ	?IsTimingCritical@CAIStateGroupBase@@UBE_NXZ
+8	0128cc44	009014b0	?GetStateGroupType@CAIStateGroup_MinionFollowThing@@MBE?AW4EAIStateGroupType@@XZ	?GetStateGroupType@CAIStateGroup_MinionFollowThing@@MBE?AW4EAIStateGroupType@@XZ
+9	0128cc48	00921870	?Cleanup@CAIStateGroup_MinionFollowThing@@MAEXXZ	?Cleanup@CAIStateGroup_MinionFollowThing@@MAEXXZ
+10	0128cc4c	008fd281	?OnReplace@CAIStateGroupBase@@MAEXXZ	?OnReplace@CAIStateGroupBase@@MAEXXZ
+11	0128cc50	009216e0	?IsRunnable@CAIStateGroup_MinionFollowThing@@MAE_NXZ	?IsRunnable@CAIStateGroup_MinionFollowThing@@MAE_NXZ
+12	0128cc54	00921990	?Update@CAIStateGroup_MinionFollowThing@@MAEXXZ	?Update@CAIStateGroup_MinionFollowThing@@MAEXXZ
+13	0128cc58	008fd285	?InitStateGroup@CAIStateGroupBase@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	?InitStateGroup@CAIStateGroupBase@@MAEXABVCWorld@@AAVCThingAICreature@@@Z

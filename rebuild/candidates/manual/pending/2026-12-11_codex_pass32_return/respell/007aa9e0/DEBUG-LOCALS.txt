@@ -1,0 +1,18 @@
+== CTCAssassinRush::GetValidTeleportPos (debug length 638)
+  bprel -136 type 0x323ce this
+  bprel +12 type 0xb86d ptc_creature_physics
+  bprel -84 type 0x2460 teleport_pos
+  bprel -72 type 0x2447 ANGLE_INCREMENT
+  bprel -68 type 0x2460 target_pos
+  bprel -56 type 0x74 cur_iteration
+  bprel -52 type 0xac43 target
+  bprel -48 type 0x23dd MAX_ITERATIONS
+  bprel -44 type 0x40 angle
+  bprel -40 type 0x40 distance_away_from_target_to_get_increment
+  bprel -36 type 0xb7cd worldmap
+  bprel -32 type 0x40 creature_safe_radius
+  bprel -28 type 0x2460 facing_vec
+  bprel -16 type 0x2460 default_teleport_pos
+  bprel -4 type 0x40 distance_away_from_target_to_get
+  {
+    bprel -96 type 0x2460 facing_vector

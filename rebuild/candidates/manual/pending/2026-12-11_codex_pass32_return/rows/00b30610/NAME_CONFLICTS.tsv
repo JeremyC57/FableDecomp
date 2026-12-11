@@ -1,0 +1,2 @@
+target	witness	reason
+00b242a0	00b242a0	Both PDBs give UBE (const virtual); the current stock wrapper used QAE (nonvirtual mutable). Before/after COFF and the original 012A0F3C+58 slot establish the replacement.

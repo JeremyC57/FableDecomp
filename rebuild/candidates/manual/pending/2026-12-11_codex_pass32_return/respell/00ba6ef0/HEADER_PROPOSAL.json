@@ -1,0 +1,7 @@
+[
+  {
+    "file": "engine/CEnginePrimitiveTypeList.h",
+    "old_text": "",
+    "new_text": "#ifndef FABLE_ENGINE_CENGINEPRIMITIVETYPELIST_H\n#define FABLE_ENGINE_CENGINEPRIMITIVETYPELIST_H\n#ifdef FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD\n#include \"engine/CArray.h\"\n#include \"engine/EEnginePrimitiveType.h\"\n\n// Both debug builds identify the CArray<long> base and this Add overload.\nclass CEnginePrimitiveTypeList : public CArray<long> {\npublic:\n    void Add(EEnginePrimitiveType type) { push_back(type); }\n};\n#endif\n#endif\n"
+  }
+]

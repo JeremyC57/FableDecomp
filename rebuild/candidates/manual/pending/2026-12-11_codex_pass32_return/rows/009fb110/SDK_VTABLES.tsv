@@ -1,0 +1,23 @@
+interface	slot	byte_offset	member	FableWin_mfunction	Ego_r_mfunction	native_dispatch
+IDirect3DTexture9	0	0x0	QueryInterface	0x9c38	0x109f	
+IDirect3DTexture9	1	0x4	AddRef	0x9c39	0x10a1	
+IDirect3DTexture9	2	0x8	Release	0x9c39	0x10a1	
+IDirect3DTexture9	3	0xc	GetDevice	0x9b2c	0x9ee1	
+IDirect3DTexture9	4	0x10	SetPrivateData	0x9b2d	0x9ee2	
+IDirect3DTexture9	5	0x14	GetPrivateData	0x9b2e	0x9ee3	
+IDirect3DTexture9	6	0x18	FreePrivateData	0x9b2f	0x9ee4	
+IDirect3DTexture9	7	0x1c	SetPriority	0x9b30	0x9ee5	
+IDirect3DTexture9	8	0x20	GetPriority	0x9b2b	0x9ee0	
+IDirect3DTexture9	9	0x24	PreLoad	0x9b31	0x9ee6	
+IDirect3DTexture9	10	0x28	GetType	0x9b32	0x9ee7	
+IDirect3DTexture9	11	0x2c	SetLOD	0x2d0c	0x36d6	
+IDirect3DTexture9	12	0x30	GetLOD	0x2d04	0x36cf	
+IDirect3DTexture9	13	0x34	GetLevelCount	0x2d04	0x36cf	009F9DF5, 009FB164, 009FB1DB, 009FB3D4
+IDirect3DTexture9	14	0x38	SetAutoGenFilterType	0x2d12	0x36dc	
+IDirect3DTexture9	15	0x3c	GetAutoGenFilterType	0x2d13	0x36dd	
+IDirect3DTexture9	16	0x40	GenerateMipSubLevels	0x2d0d	0x36d7	
+IDirect3DTexture9	17	0x44	GetLevelDesc	0xb05c	0xb38e	009F9D90, 009F9DC1, 009F9E95, 009F9EA4, 009FA468, 009FB12A, 009FB139, 009FB152, 009FB177, 009FB205, 009FB234, 009FB242, 009FB254, 009FB2A0, 009FB2F2
+IDirect3DTexture9	18	0x48	GetSurfaceLevel	0xb05e	0xb390	
+IDirect3DTexture9	19	0x4c	LockRect	0xb062	0xb394	009FA4B2
+IDirect3DTexture9	20	0x50	UnlockRect	0xb063	0xb395	009F9DEA, 009FB3C7
+IDirect3DTexture9	21	0x54	AddDirtyRect	0xb064	0xb396	

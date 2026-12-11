@@ -1,0 +1,16 @@
+owner	operand	symbol	resolved_symbol	kind	addend	symbol_va	target
+0050b550	0050b55c	_malloc	_malloc	20	0	00bfea0e	00bfea0e
+005135d0	00513601	_malloc	_malloc	20	0	00bfea0e	00bfea0e
+005135d0	00513634	_memmove	_memmove	20	0	00bfeae6	00bfeae6
+005135d0	0051366a	_memmove	_memmove	20	0	00bfeae6	00bfeae6
+005135d0	0051367f	_free	_free	20	0	00bfea14	00bfea14
+009b4a20	009b4a4d	?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	20	0	005135d0	005135d0
+009b4a20	009b4a4d	?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	20	0	005135d0	005135d0
+00a868c0	00a868fa	?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z	?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z	20	0	00a86110	00a86110
+00a868c0	00a869c9	?DELTA_NOTIONAL_ZERO@@3MB	?DELTA_NOTIONAL_ZERO@@3MB	6	0	0129ba3c	0129ba3c
+00a868c0	00a869e6	?DELTA_NOTIONAL_ZERO@@3MB	?DELTA_NOTIONAL_ZERO@@3MB	6	0	0129ba3c	0129ba3c
+00a868c0	00a86a1f	?DELTA_NOTIONAL_ZERO@@3MB	?DELTA_NOTIONAL_ZERO@@3MB	6	0	0129ba3c	0129ba3c
+00a868c0	00a86a4a	?DELTA_NOTIONAL_ZERO@@3MB	?DELTA_NOTIONAL_ZERO@@3MB	6	0	0129ba3c	0129ba3c
+00a868c0	00a86ab7	?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	20	0	005135d0	005135d0
+00a868c0	00a86ac7	?push_back@?$CArray@G@@QAEXABG@Z	?push_back@?$CArray@G@@QAEXABG@Z	20	0	009b4a20	009b4a20
+00a868c0	00a86ad9	?push_back@?$CArray@G@@QAEXABG@Z	?push_back@?$CArray@G@@QAEXABG@Z	20	0	009b4a20	009b4a20

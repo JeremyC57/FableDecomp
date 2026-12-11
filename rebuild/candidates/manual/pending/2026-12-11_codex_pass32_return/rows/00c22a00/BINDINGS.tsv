@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c22a00	?ChangeScene@@YIXPAVCGraphicDataBank@@@Z	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	self
+012b3820	[literal vtable address]	??_7?$PKCFrallocStatic@UPKCTRRedblackNode@@@@6B@	relocation

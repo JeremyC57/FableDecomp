@@ -1,0 +1,5 @@
+target	landed_self	landed_reloc_binding_count	native_direct_e8_e9_candidates	OPEN_inventory_classified_T3	LOCKS_or_T3_PORT_QUEUE
+007bb1f0		0		False	no
+007badd0	?GetDeedType@CTCTrespasser@@QAEJJ@Z	0	0x7bb490,0x7bb544	False	no
+007bb660	??$GetAllThings@VCThingAICreature@@U?$CResultList@V?$CIntelligentPointer@VCThingAICreature@@@@@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAU?$CResultList@V?$CIntelligentPointer@VCThingAICreature@@@@@@@Z	0	0x7bb325	True	no
+0126de88		0		False	no

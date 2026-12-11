@@ -1,0 +1,6 @@
+field	symbol	target
+0099b9b2	?MakeOwnCopyOfData@CWideString@@IAEXXZ	0099b560
+0099ba00	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	0099c990
+0099ba12	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	005123a0
+0099ba37	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	0099c550
+0099ba5a	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	0099b3c0

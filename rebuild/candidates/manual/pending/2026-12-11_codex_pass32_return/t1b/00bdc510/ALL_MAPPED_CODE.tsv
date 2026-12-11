@@ -1,0 +1,10 @@
+retail	symbol	extent	operands	differences
+004038c0	??_H@YGXPAXIHP6EPAX0@Z@Z	48	0	0
+00401400	??_I@YGXPAXIHP6EX0@Z@Z	49	0	0
+009a4400	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ	53	1	0
+009d69a0	??0?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@ABV0@@Z	25	0	0
+009c9fc0	??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ	53	1	0
+0048dae0	??$GFLimit@MMM@@YIXAAMABM1@Z	40	0	0
+00b49810	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	282	1	0
+00bdd3e0	??_ECEngineLandscapePatch@@UAEPAXI@Z	97	4	0
+009a4440	??4?$CCountedPointer@VCBankFileAsyncData@@@@QAEAAV0@ABV0@@Z	72	1	0

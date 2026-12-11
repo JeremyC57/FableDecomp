@@ -1,0 +1,5 @@
+retail	symbol	retail_bytes	object_bytes	masked_overlap_differences
+006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	66	25	10
+006e70a0	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	36	36	0
+006e7bd0	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	87	46	27
+007e7520	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	87	87	0

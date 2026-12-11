@@ -1,0 +1,5 @@
+address	symbol	whole_bytes	operands	landed_source
+00a0fe80	?IsNonBeginningChar@@YA_NG@Z	737	1	global_IsNonBeginningChar_00a0fe80.cpp
+00a10170	?IsNonEndingChar@@YA_NG@Z	197	1	global_IsNonEndingChar_00a10170.cpp
+00a10240	?IsEastAsianChar@@YA_NG@Z	105	1	global_IsEastAsianChar_00a10240.cpp
+00a102b0	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z	92	4	global_WordWrapCanBreakLineAt_00a102b0.cpp

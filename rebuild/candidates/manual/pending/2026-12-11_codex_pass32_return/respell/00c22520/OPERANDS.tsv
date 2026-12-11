@@ -1,0 +1,52 @@
+offset	target	kind	addend	symbol	evidence
+003	01212e2e	6	0	__ehhandler$??1CSoundEventSet@@QAE@XZ	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+02f	00c287e0	20	0	??1CStackOwner_00c287e0@@QAE@XZ	existing retail binding
+03f	00c24240	20	0	??1CVtable_012b3aa4@@QAE@XZ	existing retail binding
+04f	012b38f0	6	0	??_7CVSConstantBump@@6B@	existing retail binding
+05c	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+062	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+072	012b38a8	6	0	??_7CVSConstantColour@@6B@	existing retail binding
+07f	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+085	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+095	012b3860	6	0	??_7CVSConstantFog@@6B@	existing retail binding
+0a2	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+0a8	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+0b8	012b3ba8	6	0	??_7CVSConstantShadow@@6B@	existing retail binding
+0c5	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+0cb	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+0db	012b3b58	6	0	??_7CVSConstantSpot@@6B@	existing retail binding
+0e8	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+0f4	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+0f9	00c22a00	20	0	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+109	00c23fe0	20	0	??1CVtable_012b3a9c@@QAE@XZ	existing retail binding
+119	012b3b10	6	0	??_7CVSConstantPointB@@6B@	existing retail binding
+126	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+12c	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+13c	012b3ac8	6	0	??_7CVSConstantPointA@@6B@	existing retail binding
+149	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+14f	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+15f	012b3ac8	6	0	??_7CVSConstantPointA@@6B@	existing retail binding
+16c	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+172	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+182	012b3ac8	6	0	??_7CVSConstantPointA@@6B@	existing retail binding
+18f	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+195	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+1a5	012b3f58	6	0	??_7CVSConstantDirectional@@6B@	existing retail binding
+1b2	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+1b8	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+1c8	012b3f10	6	0	??_7CVSConstantAmbient@@6B@	existing retail binding
+1d5	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+1e1	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+1e6	00c22a00	20	0	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+1f1	00c22a00	20	0	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+1fc	00c22a00	20	0	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+204	00c22a00	20	0	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+20c	00c22a00	20	0	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+214	00c22a00	20	0	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+221	00c23ba0	20	0	??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ	native dispatch or independently recompiled owner; see BINDINGS.tsv
+227	012b3ec8	6	0	??_7CVSConstantMain@@6B@	existing retail binding
+237	00c19250	20	0	??1PKCTRRedblackTree@@UAE@XZ	existing retail binding
+241	012b1ab0	6	0	??_7CVSConstantBase@@6B@	existing retail binding
+24a	00000000	6	0	__except_list	existing retail binding

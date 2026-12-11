@@ -1,0 +1,9 @@
+build	order	result	selected_assignment	selected_Main
+short	owner-first	00e0ca50_TEST PASS (6300 scenarios)	owner.obj	short.obj
+short	caller-first	00e0ca50_TEST PASS (6300 scenarios)	short.obj	short.obj
+speed	owner-first	00e0ca50_TEST PASS (6300 scenarios)	owner.obj	speed.obj
+speed	caller-first	00e0ca50_TEST PASS (6300 scenarios)	speed.obj	speed.obj
+group	owner-first	00e0ca50_TEST PASS (6300 scenarios)	owner.obj	group.obj
+group	caller-first	00e0ca50_TEST PASS (6300 scenarios)	group.obj	group.obj
+single	owner-first	00e0ca50_TEST PASS (6300 scenarios)	owner.obj	single.obj
+single	caller-first	00e0ca50_TEST PASS (6300 scenarios)	single.obj	single.obj

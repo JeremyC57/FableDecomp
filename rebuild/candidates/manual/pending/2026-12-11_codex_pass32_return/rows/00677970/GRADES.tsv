@@ -1,0 +1,6 @@
+probe	bytes	instructions	aligned
+packet	2304	690	458
+original declaration scopes	2260	684	173
+string, float, unsigned long and bool bodies	2222	660	648
+original final delimiter failure return	2272	674	674
+shared generic trait plus original constructors and destructors	2272	674	674

@@ -1,0 +1,53 @@
+native_field	compiled_offset	native_target	compiled_symbol	evidence
+0074584d	000d	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered symbol and retail target
+0074585b	001b	013b8a80	?DrawPerceptionDebug@CThingManager@@0_NA	registered symbol and retail target
+00745862	0022	00686ae0	?GetThingManager@CTCBase@@IAEAAVCThingManager@@XZ	registered symbol and retail target
+0074589f	005f	007464a0	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	registered symbol and retail target
+007458b9	0079	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered symbol and retail target
+007458c0	0080	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered symbol and retail target
+007458cb	008b	0125aadc	__real@3fc00000	COFF literal and identical retail IEEE bits
+007458e2	00a2	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered symbol and retail target
+007458ee	00ae	0125aadc	__real@3fc00000	COFF literal and identical retail IEEE bits
+00745932	00f2	0122dedc	__real@00000000	COFF literal and identical retail IEEE bits
+0074595f	011f	007464a0	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	registered symbol and retail target
+0074596b	012b	0125aadc	__real@3fc00000	COFF literal and identical retail IEEE bits
+00745994	0154	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered symbol and retail target
+007459ec	01ac	007467d0	?push_back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	registered symbol and retail target
+00745a07	01c7	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	registered symbol and retail target
+00745a0e	01ce	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered symbol and retail target
+00745a1a	01da	0125aadc	__real@3fc00000	COFF literal and identical retail IEEE bits
+00745a30	01f0	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered symbol and retail target
+00745a71	0231	0125aadc	__real@3fc00000	COFF literal and identical retail IEEE bits
+00745a85	0245	004c3090	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	registered symbol and retail target
+00745a9c	025c	0099e4b0	??0CCharString@@QAE@XZ	registered symbol and retail target
+00745aa8	0268	0126895c	??_C@_02PLMAJCKG@S?5?$AA@	COFF and retail literal bytes checked
+00745ab1	0271	0099f100	??YCCharString@@QAEABV0@PBD@Z	registered symbol and retail target
+00745abd	027d	01268958	??_C@_02OMLKHGOL@L?5?$AA@	COFF and retail literal bytes checked
+00745ac6	0286	0099f100	??YCCharString@@QAEABV0@PBD@Z	registered symbol and retail target
+00745ad2	0292	01268954	??_C@_02ODGLENGE@E?5?$AA@	COFF and retail literal bytes checked
+00745adb	029b	0099f100	??YCCharString@@QAEABV0@PBD@Z	registered symbol and retail target
+00745ae7	02a7	01268950	??_C@_02OCKJCHFD@D?5?$AA@	COFF and retail literal bytes checked
+00745aef	02af	0122dedc	__real@00000000	COFF literal and identical retail IEEE bits
+00745b00	02c0	0126894c	??_C@_03HKICJJNE@iD?5?$AA@	COFF and retail literal bytes checked
+00745b09	02c9	0099f100	??YCCharString@@QAEABV0@PBD@Z	registered symbol and retail target
+00745b1d	02dd	0122dedc	__real@00000000	COFF literal and identical retail IEEE bits
+00745b31	02f1	01268948	??_C@_02MDINNEEG@s?5?$AA@	COFF and retail literal bytes checked
+00745b45	0305	009a08b0	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	registered symbol and retail target
+00745b4b	030b	0122dcec	??_C@_01DGKLNCNG@R?$AA@	COFF and retail literal bytes checked
+00745b54	0314	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	registered symbol and retail target
+00745b5f	031f	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	registered symbol and retail target
+00745b69	0329	0099f0a0	??YCCharString@@QAEABV0@ABV0@@Z	registered symbol and retail target
+00745b72	0332	0099eae0	??1CCharString@@QAE@XZ	registered symbol and retail target
+00745b7b	033b	0099eae0	??1CCharString@@QAE@XZ	registered symbol and retail target
+00745b84	0344	0099eae0	??1CCharString@@QAE@XZ	registered symbol and retail target
+00745b89	0349	0122d70e	??_C@_00CNPNBAHC@?$AA@	COFF and retail literal bytes checked
+00745b92	0352	0099e960	??9CCharString@@QBE_NPBD@Z	registered symbol and retail target
+00745bb7	0377	007464a0	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	registered symbol and retail target
+00745bd0	0390	00686d60	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	registered symbol and retail target
+00745bde	039e	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	registered symbol and retail target
+00745bea	03aa	01266308	__real@40900000	COFF literal and identical retail IEEE bits
+00745c23	03e3	0099e480	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	registered symbol and retail target
+00745c3b	03fb	004c3120	??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z	registered symbol and retail target
+00745c4c	040c	0099b510	??1CWideString@@QAE@XZ	registered symbol and retail target
+00745c55	0415	0099b510	??1CWideString@@QAE@XZ	registered symbol and retail target
+00745c5e	041e	0099eae0	??1CCharString@@QAE@XZ	registered symbol and retail target

@@ -1,0 +1,1 @@
+0001:00000000       ?RemoveAreaFromFreeList@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@2@@Z 0000000000401000     00a65060.obj

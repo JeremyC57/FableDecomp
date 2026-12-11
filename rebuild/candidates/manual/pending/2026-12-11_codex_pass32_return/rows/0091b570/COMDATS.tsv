@@ -1,0 +1,92 @@
+symbol	bytes	address	grade
+??0C3DVector@@QAE@ABV0@@Z	25		NO_REGISTERED_ADDRESS
+??2@YAPAXIPAX@Z	5	00405c10	EQUAL
+??0__true_type@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		NO_REGISTERED_ADDRESS
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	11	0041c780	EQUAL
+?_M_incr@_List_iterator_base@std@@QAEXXZ	7	0041c7a0	EQUAL
+??9_List_iterator_base@std@@QBE_NABU01@@Z	22	0041c7c0	EQUAL
+?__stl_throw_out_of_range@std@@YAXPBD@Z	18		NO_REGISTERED_ADDRESS
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4		NO_REGISTERED_ADDRESS
+?GetSearchID@CTCMapwho@@QBEKXZ	4		NO_REGISTERED_ADDRESS
+?SetSearchID@CTCMapwho@@QAEXK@Z	10		NO_REGISTERED_ADDRESS
+??0C2DBoxI@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+?GetHeight@C2DBoxI@@QBEJXZ	7		NO_REGISTERED_ADDRESS
+?GetWidth@C2DBoxI@@QBEJXZ	6		NO_REGISTERED_ADDRESS
+??0C2DBoxI@@QAE@JJJJ@Z	32		NO_REGISTERED_ADDRESS
+??0C2DBoxI@@QAE@ABV0@@Z	31		NO_REGISTERED_ADDRESS
+?GetMapwhoArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z	66	00436500	EQUAL
+?StatGetInterfaceType@CTCPerceiveThing@@SI?AW4ETCInterfaceType@@XZ	6		NO_REGISTERED_ADDRESS
+??0CThingFilter_IsPerceivingThing@@QAE@ABVCThing@@@Z	11		NO_REGISTERED_ADDRESS
+??0CThingFilter_IsNot@@QAE@ABVCThing@@@Z	11		NO_REGISTERED_ADDRESS
+??0CSoundPair@@QAE@J@Z	14		NO_REGISTERED_ADDRESS
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	4		NO_REGISTERED_ADDRESS
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ	7		NO_REGISTERED_ADDRESS
+??1CCreatureAction_PlayAnimation@@UAE@XZ	5		NO_REGISTERED_ADDRESS
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	5		NO_REGISTERED_ADDRESS
+?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ	25	00643b3b	EQUAL
+??0?$allocator@PAVCTCPerceiveThing@@@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??1?$allocator@PAVCTCPerceiveThing@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4		NO_REGISTERED_ADDRESS
+?begin@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEPBVCMapwhoLevelInfo@NThingMap@@XZ	3		NO_REGISTERED_ADDRESS
+?begin@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QBEPBV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@XZ	3		NO_REGISTERED_ADDRESS
+?begin@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEPBVCThingMapCell@NThingMap@@XZ	3		NO_REGISTERED_ADDRESS
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z	5		NO_REGISTERED_ADDRESS
+??0?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11		NO_REGISTERED_ADDRESS
+??0?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+??1?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+?allocate@?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAEPAU?$_List_node@PAVCTCPerceiveThing@@@2@IPBX@Z	31		NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAEXPAU?$_List_node@PAVCTCPerceiveThing@@@2@I@Z	18		NO_REGISTERED_ADDRESS
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8		NO_REGISTERED_ADDRESS
+??0?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAE@ABV01@@Z	5		NO_REGISTERED_ADDRESS
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3		NO_REGISTERED_ADDRESS
+?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ	9		NO_REGISTERED_ADDRESS
+??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z	24		NO_REGISTERED_ADDRESS
+?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ	3		NO_REGISTERED_ADDRESS
+?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ	4		NO_REGISTERED_ADDRESS
+??0?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@QAE@ABVCThingFilter_IsPerceivingThing@@ABVCThingFilter_IsNot@@@Z	18		NO_REGISTERED_ADDRESS
+??D?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@QBEAAPAVCTCPerceiveThing@@XZ	6		NO_REGISTERED_ADDRESS
+??E?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@QAEAAU01@XZ	9		NO_REGISTERED_ADDRESS
+??0?$mem_fun_t@XVCTCPerceiveThing@@@std@@QAE@P8CTCPerceiveThing@@AEXXZ@Z	11		NO_REGISTERED_ADDRESS
+??R?$mem_fun_t@XVCTCPerceiveThing@@@std@@QBEXPAVCTCPerceiveThing@@@Z	11		NO_REGISTERED_ADDRESS
+?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ	3		NO_REGISTERED_ADDRESS
+?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ	4		NO_REGISTERED_ADDRESS
+?_M_create_node@?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@IAEPAU?$_List_node@PAVCTCPerceiveThing@@@2@ABQAVCTCPerceiveThing@@@Z	28	0091b8d0	EQUAL
+??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@QBE_NABVCThing@@@Z	50		NO_REGISTERED_ADDRESS
+??$__copy_ptrs@PAPAVCThingMap@NThingMap@@PAPAV12@@std@@YAPAPAVCThingMap@NThingMap@@PAPAV12@00ABU__true_type@0@@Z	40		NO_REGISTERED_ADDRESS
+??$__destroy_aux@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0ABU__true_type@0@@Z	1		NO_REGISTERED_ADDRESS
+??A?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEABVCMapwhoLevelInfo@NThingMap@@I@Z	15		NO_REGISTERED_ADDRESS
+??A?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QBEABV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@1@I@Z	15		NO_REGISTERED_ADDRESS
+??A?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEABVCThingMapCell@NThingMap@@I@Z	12		NO_REGISTERED_ADDRESS
+??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z	32	0056c860	EQUAL
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	30	0048a4f0	EQUAL
+?begin@?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE?AU?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@2@XZ	13		NO_REGISTERED_ADDRESS
+?end@?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE?AU?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@2@XZ	11		NO_REGISTERED_ADDRESS
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCTCPerceiveThing@@@std@@U12@V?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@2@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15		NO_REGISTERED_ADDRESS
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13		NO_REGISTERED_ADDRESS
+?clear@?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAEXXZ	47	0091b860	EQUAL
+??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCTCPerceiveThing@@@std@@U12@V?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@1@PAU?$_List_node@PAVCTCPerceiveThing@@@1@@Z	11		NO_REGISTERED_ADDRESS
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	0040f020	EQUAL
+??$GFFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@YI?AV?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@ABVCThingFilter_IsPerceivingThing@@ABVCThingFilter_IsNot@@@Z	14		NO_REGISTERED_ADDRESS
+??$mem_fun@XVCTCPerceiveThing@@@std@@YA?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@P8CTCPerceiveThing@@AEXXZ@Z	11		NO_REGISTERED_ADDRESS
+??$for_each@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@V?$mem_fun_t@XVCTCPerceiveThing@@@2@@std@@YI?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@0@0V10@@Z	60	0091b890	EQUAL
+?insert@?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE?AU?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@2@U32@ABQAVCTCPerceiveThing@@@Z	53	0091b950	EQUAL
+??$__destroy@PAPAVCThingMap@NThingMap@@PAV12@@std@@YAXPAPAVCThingMap@NThingMap@@00@Z	1		NO_REGISTERED_ADDRESS
+?PeekCell@CThingMap@NThingMap@@QBEABVCThingMapCell@2@EKK@Z	43		NO_REGISTERED_ADDRESS
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37		NO_REGISTERED_ADDRESS
+??0?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@ABV?$allocator@PAVCTCPerceiveThing@@@1@@Z	32	0091b8f0	EQUAL
+??1?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ	62	0091b910	EQUAL
+?push_back@?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAEXABQAVCTCPerceiveThing@@@Z	45	0091b9c0	EQUAL
+??$_Destroy@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0@Z	1		NO_REGISTERED_ADDRESS
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	00410de0	EQUAL
+??0?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@ABV?$allocator@PAVCTCPerceiveThing@@@1@@Z	32	0091b990	EQUAL
+??1?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ	5	0091b9b0	EQUAL
+?erase@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@PAPAV34@0@Z	58		NO_REGISTERED_ADDRESS
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	004118c0	EQUAL
+?clear@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXXZ	41		NO_REGISTERED_ADDRESS
+??$GetTC@$$CBVCTCPerceiveThing@@@CThing@@QAE_NW4ETCInterfaceType@@PAPBVCTCPerceiveThing@@@Z	112		NO_REGISTERED_ADDRESS
+??$GetTC@VCTCPerceiveThing@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCPerceiveThing@@@Z	112		NO_REGISTERED_ADDRESS
+??$GetTC@$$CBVCTCPerceiveThing@@@CThing@@QAE_NPAPBVCTCPerceiveThing@@@Z	70	0091b9f0	EQUAL
+??$GetAllTCsInRoughArea@VCTCPerceiveThing@@V?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@V?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@AAV?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@Z	683	0091ba40	EQUAL

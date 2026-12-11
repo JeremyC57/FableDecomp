@@ -1,0 +1,1 @@
+0001:00000000       ?__copy_trivial@std@@YIPAXPBX0PAX@Z 0000000000401000     00405ba0.obj

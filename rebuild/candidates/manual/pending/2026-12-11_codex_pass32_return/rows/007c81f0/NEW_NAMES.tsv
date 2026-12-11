@@ -1,0 +1,24 @@
+address	symbol	evidence
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	Ego_r 0040C540, FableWin 018965B0. Verified section emitted by 007c81f0.
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	Ego_r 0040CEB0, FableWin 018963A0. Verified section emitted by 007c81f0.
+00453554	??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	FableWin 01957583. Native COFF operand at 007892b6.
+004a96f0	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	Ego_r 004B1FB0, FableWin 01B54DD0. Verified section emitted by 00789238.
+004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	Ego_r 004C9070, FableWin 01CF3C00. Native COFF operand at 007c82b7.
+004c9d60	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	Ego_r 004CC0F0, FableWin 01CF4F30. Native COFF operand at 007c8495.
+00667310	?OnCollision@CThingCreatureBase@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	Ego_r 00544410, FableWin 01D8EC80. Native incoming call 00667435, also verified on the original caller source.
+00692500	?IsStrikeAction@CCreatureActionBase@@UBE_NXZ	Ego_r 00518E50, FableWin 01DB9160. Both linked vtables and native call 007c8246; donor linked slot 15, retail 15.
+006b1410	?GetFacingVector@CTCPhysicsBase@@UBE?AVC3DVector@@XZ	Ego_r 006EE000, FableWin 0246DB10. Both linked vtables and native call 007c829f; donor linked slot 74, retail 70.
+00770fa0	?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z	Ego_r 0077EA10, FableWin 02616050. Native COFF operand at 007c84d6.
+0078915c	?push_back@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEXABQAVCThingGameObject@@@Z	FableWin 02670EDF. Native COFF operand at 007c8465.
+00789238	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	Ego_r 00790750, FableWin 0266D801. Verified section emitted by 00789238.
+00789358	??1CHitParameters@@QAE@XZ	Ego_r 00790457, FableWin 025AACF0. Native COFF operand at 007c84df.
+007c81f0	?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z	Ego_r 007C6EA0, FableWin 0271E7A0. Verified section emitted by 007c81f0.
+00839940	?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z	Ego_r 008147F0, FableWin 027EC280. Both linked vtables and native call 007c8434; donor linked slot 68, retail 65.
+00868ca0	?AddDamageWithAttribute@CHitParameters@@QAEXW4EDamageAttribute@@M@Z	Ego_r 0083EDD0, FableWin 02810D00. Native COFF operand at 007c8413.
+00868ce0	?SetWeapon@CHitParameters@@QAEXAAVCThing@@@Z	Ego_r 0083EC60, FableWin 02810200. Native COFF operand at 007c8427.
+0099eae0	??1CCharString@@QAE@XZ	Ego_r 00AFA3F0, FableWin 02F60F80. Native COFF operand at 007c849e.
+0099ebf0	??0CCharString@@QAE@PBDJ@Z	Ego_r 00AFA5B0, FableWin 02F60FA0. Native COFF operand at 007c8484.
+00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	Ego_r 00B4C7A0, FableWin 030F4D10. Native COFF operand at 004a96f4.
+00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	Ego_r 00B4C820, FableWin 030F5470. Native COFF operand at 004a9706.
+00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	Ego_r 00B4C8A0, FableWin 030F4D80. Native COFF operand at 004a9714.
+00a14040	?RotateXY@C3DVector@@QAEXM@Z	Ego_r 00B81930, FableWin 031D7380. Native COFF operand at 007c82af.

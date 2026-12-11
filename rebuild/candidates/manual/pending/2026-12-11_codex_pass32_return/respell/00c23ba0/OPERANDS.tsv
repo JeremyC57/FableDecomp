@@ -1,0 +1,6 @@
+offset	target	kind	addend	symbol	evidence
+009	012b3a94	6	0	??_7?$PKCFrallocStatic@VCSoundEvent@@@@6B@	native dispatch or independently recompiled owner; see BINDINGS.tsv
+00e	00bfeb1c	20	0	??_V@YAXPAX@Z	existing retail binding
+021	00c207f0	6	0	??1CSoundEvent@@QAE@XZ	existing retail binding
+030	00bfeed8	20	0	??_M@YGXPAXIHP6EX0@Z@Z	existing retail binding
+036	00bfeb1c	20	0	??_V@YAXPAX@Z	existing retail binding

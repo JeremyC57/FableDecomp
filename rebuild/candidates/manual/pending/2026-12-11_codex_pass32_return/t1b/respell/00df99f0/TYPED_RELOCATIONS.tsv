@@ -1,0 +1,17 @@
+owner	symbol	offset	target	emitted	identity
+0xce1000	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ	0x1f	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0x3f	0xce1000	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0x4e	0xbfea1a	??2@YAPAXI@Z	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0x78	0xce1110	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0x87	0x12deaac	??_7?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@6B@	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0x8f	0xce1040	?ShareData@?$CCountedPointer@VCEntityScriptBase@@@@QAEXPAVCEntityScriptBase@@PAVCCPPointerInfo@@@Z	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0x9f	0xce10b0	??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@PAVCActiveEntityScriptBase@@@Z	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0xa8	0xce1000	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0xbb	0xbfea1a	??2@YAPAXI@Z	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0xe4	0xce1110	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0xea	0x12deaac	??_7?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@6B@	registered
+0xdf99f0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	0x100	0xce10b0	??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@PAVCActiveEntityScriptBase@@@Z	registered
+0xdf9b50	??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z	0x7	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xdf9b50	??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z	0xf	0xce1000	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ	registered
+0xdf9b50	??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z	0x16	0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	registered
+0xdf9b50	??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z	0x23	0xbfe9bc	??3@YAXPAX@Z	registered

@@ -1,0 +1,23 @@
+source	local	bytes	weight	frame_offset
+duplicated upper-stage loop	_LastUsedValue	4	7	-172
+duplicated upper-stage loop	_CentreParticle	12	57	-304
+duplicated upper-stage loop	_ParticleStage1	12	57	-292
+duplicated upper-stage loop	_ParticleStage2	12	56	-280
+duplicated upper-stage loop	_ParticleStage3	12	55	-268
+duplicated upper-stage loop	_ParticleStage4	12	54	-252
+duplicated upper-stage loop	_Particle1Here	12	48	-232
+duplicated upper-stage loop	_Particle2Here	12	46	-220
+duplicated upper-stage loop	_ParticleCentreHere	12	44	-208
+duplicated upper-stage loop	_Particle3Here	12	44	-196
+duplicated upper-stage loop	_Particle4Here	12	42	-184
+original break	_LastUsedValue	4	7	-172
+original break	_CentreParticle	12	58	-292
+original break	_ParticleStage1	12	58	-304
+original break	_ParticleStage2	12	57	-280
+original break	_ParticleStage3	12	56	-268
+original break	_ParticleStage4	12	55	-256
+original break	_Particle1Here	12	49	-232
+original break	_Particle2Here	12	47	-220
+original break	_ParticleCentreHere	12	45	-208
+original break	_Particle3Here	12	45	-196
+original break	_Particle4Here	12	43	-184

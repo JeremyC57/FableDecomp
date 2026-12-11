@@ -1,0 +1,7 @@
+native_field	compiled_offset	native_target	compiled_symbol	evidence
+00cf4dfa	000a	00bfea1a	??2@YAPAXI@Z	catalog
+00cf4e17	0027	012c3224	??_7CEntityScriptBase@@6B@	catalog
+00cf4e1c	002c	004abe90	??0CScriptThing@@QAE@ABV0@@Z	catalog
+00cf4e26	0036	012c657c	??_7CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@6B@	fan vtable and Main slot
+00cf4e3d	004d	00bfea1a	??2@YAPAXI@Z	catalog
+00cf4e53	0063	00cdee00	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	catalog

@@ -1,0 +1,7 @@
+class	slot	vtable	retail_function	emitted_symbol	identity	answer_verdict	selected_symbol
+CPredicateBase@NScript	0	012c2ff4	00bfea08	__purecall	canonical	PROVEN	__purecall
+CPredicateBase@NScript	1	012c2ff4	00bfea08	__purecall	canonical	PROVEN	__purecall
+CPredicateBase@NScript	2	012c2ff4	00cddb40	??_ECPredicateBase@NScript@@UAEPAXI@Z	canonical weak fallback	PROVEN	??_GCPredicateBase@NScript@@UAEPAXI@Z
+CIsThingAlive@NScript	0	012c32f0	00cdf120	??RCIsThingAlive@NScript@@UBE_NXZ	canonical	PROVEN	??RCIsThingAlive@NScript@@UBE_NXZ
+CIsThingAlive@NScript	1	012c32f0	00cdf130	?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ	both PDBs and retail slot	newly proven	?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+CIsThingAlive@NScript	2	012c32f0	00cdf160	??_ECIsThingAlive@NScript@@UAEPAXI@Z	canonical weak fallback	PROVEN	??_GCIsThingAlive@NScript@@UAEPAXI@Z

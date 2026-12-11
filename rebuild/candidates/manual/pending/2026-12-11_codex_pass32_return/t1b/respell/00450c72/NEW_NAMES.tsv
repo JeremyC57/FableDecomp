@@ -1,0 +1,2 @@
+address	spelling	evidence
+00450c72	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	Proposed public constructor. FableWin creates KilledCreatures. STLport uses a default allocator reference. The identically shaped base constructor remains a viable alternative.

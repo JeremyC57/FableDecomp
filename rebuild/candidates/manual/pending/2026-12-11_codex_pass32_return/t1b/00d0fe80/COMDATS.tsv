@@ -1,0 +1,61 @@
+symbol	compiled_bytes	retail_target	masked_byte_differences	result
+??0__false_type@std@@QAE@XZ	3			no target in supplied binding, self or spelling tables
+??1CScriptGameResourceObjectBase@@UAE@XZ	11			no target in supplied binding, self or spelling tables
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	36	006e70a0	0	equal
+??0CScriptGameResourceObjectBase@@QAE@XZ	18	006e7a60	0	equal
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	25	006e7b80	10	differing
+??0CRGBColour@@QAE@EEEE@Z	32			no target in supplied binding, self or spelling tables
+??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z	25	00cbe09a	0	equal
+??1CWideScreenMagicPauseEntities@@QAE@XZ	13	00cbe0b3	0	equal
+?Return@TRetVoid@@QAEXXZ	1	00e95380	0	equal
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	3			no target in supplied binding, self or spelling tables
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	16			no target in supplied binding, self or spelling tables
+??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	16			no target in supplied binding, self or spelling tables
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ	24			no target in supplied binding, self or spelling tables
+??0?$allocator@VCScriptThing@@@std@@QAE@XZ	3			no target in supplied binding, self or spelling tables
+??1?$allocator@VCScriptThing@@@std@@QAE@XZ	1			no target in supplied binding, self or spelling tables
+?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ	53			no target in supplied binding, self or spelling tables
+?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ	53	007e70e0	0	equal
+?ShareData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@PAVCCPPointerInfo@@@Z	67	008aa8e0	0	equal
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	3			no target in supplied binding, self or spelling tables
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ	3			no target in supplied binding, self or spelling tables
+??0?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ	3			no target in supplied binding, self or spelling tables
+??1?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ	1			no target in supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	1			no target in supplied binding, self or spelling tables
+?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXXZ	25			no target in supplied binding, self or spelling tables
+?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z	18			no target in supplied binding, self or spelling tables
+??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAE@XZ	3			no target in supplied binding, self or spelling tables
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAE@XZ	1			no target in supplied binding, self or spelling tables
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@IPBX@Z	31			no target in supplied binding, self or spelling tables
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@I@Z	18			no target in supplied binding, self or spelling tables
+??0?$allocator@VCScriptThing@@@std@@QAE@ABV01@@Z	5			no target in supplied binding, self or spelling tables
+??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAE@ABV01@@Z	5			no target in supplied binding, self or spelling tables
+??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@@Z	11			no target in supplied binding, self or spelling tables
+??0CScriptGameResourceObjectMovieBase@@QAE@XZ	26	006e7b60	0	equal
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	46	006e7bd0	27	differing
+?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	17	004aaaf0	0	equal
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	53			no target in supplied binding, self or spelling tables
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	53			no target in supplied binding, self or spelling tables
+??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	72	008ab1e0	0	equal
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	3			no target in supplied binding, self or spelling tables
+??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z	15	00cd1fb1	0	equal
+??1?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	14			no target in supplied binding, self or spelling tables
+??0?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@PAVCScriptThing@@@Z	11			no target in supplied binding, self or spelling tables
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@2@@std@@QAE@XZ	1			no target in supplied binding, self or spelling tables
+??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@@Z	11			no target in supplied binding, self or spelling tables
+??$__destroy_aux@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0ABU__false_type@0@@Z	34			no target in supplied binding, self or spelling tables
+??1CScriptThing@@UAE@XZ	66	004aa840	0	equal
+??_GCScriptThing@@UAEPAXI@Z	87	004ab170	0	equal
+??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z	80	008abd10	0	equal
+??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	26	007e72a0	0	equal
+??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	66	007e74d0	0	equal
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	87	007e7520	0	equal
+??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z	15			no target in supplied binding, self or spelling tables
+??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@@Z	27			no target in supplied binding, self or spelling tables
+??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAE@XZ	14			no target in supplied binding, self or spelling tables
+??$__destroy@PAVCScriptThing@@V1@@std@@YAXPAVCScriptThing@@00@Z	34			no target in supplied binding, self or spelling tables
+??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z	15	008ac5a0	0	equal
+??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@@Z	56			no target in supplied binding, self or spelling tables
+??$_Destroy@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z	34			no target in supplied binding, self or spelling tables
+??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	54	00cdbf70	0	equal
+??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	50	008ac970	0	equal

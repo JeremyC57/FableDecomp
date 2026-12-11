@@ -1,0 +1,5 @@
+symbol	bytes	retail_owner	rebased_sha256
+??0CVector@LHA@@QAE@XZ	13	inline; no uniquely bound out-of-line address	1e09d34a9de7a48bd061703ef73f341df8596595468b282c5f19c36b6bf0b98d
+?CheckState@CSoundEvent@@QAEXJ@Z	43	00c20720	4307e3acdd79c4d2e7c1af90ea391676c4c04053431eb6dc38d78f7a5c6a021a
+?GetMode@CSoundEvent@@QAEJXZ	11	00c20ee0	945079cd9821fb717bdb4631c15bc539ef0a0f57818782673ad13b4b9286aeef
+?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	415	00c213c0	c9652143cdc83af1a39166571487b428c6dc78b300bcc139adc57e551e48a9c6

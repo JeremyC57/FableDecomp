@@ -1,0 +1,4 @@
+258cf1c 0258bfb0 ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+258cf28 0258bfb0 ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+258cf2f 018d3420 ?GetType@CClass@@QBEKXZ
+258cf3c 01da32c0 ?IsThingLineOfSight@CTCPerceiveThing@@QBE_NXZ

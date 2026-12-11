@@ -1,0 +1,9 @@
+slot	table	target	symbol	bytes
+0	012b37dc	00c35290	?SetPitch@CVirtualPlayer@@UAEXM@Z	220
+1	012b37dc	00c35470	?SetGain@CVirtualPlayer@@UAEXPAUCSoundEventManager@@M@Z	3
+2	012b37dc	00c35370	?GetPosition@CVirtualPlayer@@UAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z	198
+3	012b37dc	00c35440	?Release@CVirtualPlayer@@UAEXXZ	8
+4	012b37dc	00c35460	?Update@CVirtualPlayer@@UAEXXZ	5
+5	012b37dc	00c35450	?Finish@CVirtualPlayer@@UAEXXZ	15
+6	012b37dc	00c35480	?SetDistance@CVirtualPlayer@@UAEXM@Z	3
+7	012b37dc	00c35490	?SetRecord@CVirtualPlayer@@UAEXPAUCSoundPosition@@@Z	3

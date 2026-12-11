@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetY@CFloatPair@@QBEMXZ	00c1bd50_test.obj
+linked	?GetY@CFloatPair@@QBEMXZ	00c1bd50.obj

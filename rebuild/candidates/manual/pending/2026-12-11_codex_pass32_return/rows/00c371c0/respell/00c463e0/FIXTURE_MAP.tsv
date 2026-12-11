@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?GetCellFlag@CRegionSnapshot@@QBEJK@Z	00c463e0_test.obj
+linked	?GetCellFlag@CRegionSnapshot@@QBEJK@Z	00c463e0.obj

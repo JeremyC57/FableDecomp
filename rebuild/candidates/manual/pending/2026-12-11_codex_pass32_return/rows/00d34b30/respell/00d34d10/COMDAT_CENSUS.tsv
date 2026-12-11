@@ -1,0 +1,6 @@
+symbol	bytes	raw_candidates	selected_matching_relocation	first_candidates
+??2@YAPAXIPAX@Z	5	1		00405c10
+??0__false_type@std@@QAE@XZ	3	1219		00403810,00404870,004048e0,0040d4a0,0040d540,0040d580,0040d6e0,0040d720
+??$_Construct@VCScriptThing@@V1@@std@@YAXPAVCScriptThing@@ABV1@@Z	19	0		
+??$__uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YAPAVCScriptThing@@PAV1@IABV1@ABU__false_type@0@@Z	45	0		
+??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z	42	9	00d34d10	00518f80,00709280,0085e440,0086e740,0088a440,00a4aa70,00ae7500,00bcd920

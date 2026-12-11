@@ -1,0 +1,3 @@
+build	symbol	extent	operands	masked_differences	emitted_code_sections
+before	?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	273	8	0	11
+after	?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	273	8	0	11

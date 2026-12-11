@@ -1,0 +1,2 @@
+address	symbol	sources
+0137573f	?GEnableShots@NGlobalConsole@@3_NA	FableWin CreateShot 026F98D4 reads 04A40A20 = section 0004:2592, whose public is GEnableShots in NGlobalConsole. Ego_r publishes the same bool at 0003:2096 and Ego_d independently lists its decorated PUB32. Both TLC overloads test 0137573F at entry.

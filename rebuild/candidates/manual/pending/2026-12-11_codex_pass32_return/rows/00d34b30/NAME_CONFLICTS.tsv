@@ -1,0 +1,3 @@
+target	witness	reason
+00d34d10	00d34d10	The old synthetic global helper used a placeholder element and unsigned long count. See Option S self transition and reconstructed STLport owner.
+004abe90	00d34d10	Replace CElement12_004abe90 copy with the original CScriptThing copy. BINDINGS records the native operand.

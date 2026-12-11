@@ -1,0 +1,300 @@
+owner	symbol	offset	target	emitted	identity
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x4	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4371f0	??_GCBaseClass@@UAEPAXI@Z	0x11	0xbfe9bc	??3@YAXPAX@Z	registered
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x4	0xf18b5601	??1CBaseClass@@UAE@XZ	open
+0x99a470	??_GCBaseClass@@UAEPAXI@Z	0x11	0x26dedb6d	??3@YAXPAX@Z	open
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0xd	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0x4aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	0x14	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0x4115a0	??8?$CBasicString@D@@QBE_NPBD@Z	0x7	0xa48df22b	?Compare@?$CBasicString@D@@KIJPBD0@Z	open
+0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	0x7	0xcdd4f0	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ	registered
+0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	0xf	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	0x17	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	0x1f	0xa44620	??1CSuspendableProcessMicrothread@@MAE@XZ	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4aa840	??1CScriptThing@@UAE@XZ	0x3e	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x25	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x3d	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0x4ab170	??_GCScriptThing@@UAEPAXI@Z	0x4a	0xbfe9bc	??3@YAXPAX@Z	registered
+0x4abe90	??0CScriptThing@@QAE@ABV0@@Z	0x8	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf5ff0	??_G?$CSpawnedFunc@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z	0x4	0xcdd4c0	??1CSpawnedFuncBase@@UAE@XZ	registered
+0xdf5ff0	??_G?$CSpawnedFunc@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z	0x11	0xbfe9bc	??3@YAXPAX@Z	registered
+0x8ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	0x27	0xbfea14	_free	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x15	0xbfea1a	??2@YAPAXI@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x25	0x12de880	??_C@_0BD@DBPABKBA@TC_GuardSpawnPoint?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x2e	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x44	0x12de878	??_7?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x49	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x53	0xdf7b20	?Alloc@CTC_GuardSpawnPoint@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x66	0xcb8230	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x81	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x88	0xbfea1a	??2@YAPAXI@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x98	0x12de864	??_C@_0BC@BOCELJLL@TC_BanditFollower?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xa1	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xb4	0x12de878	??_7?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xb9	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xc3	0xdf7f90	?Alloc@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xd6	0xcb8230	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xf1	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xf8	0xbfea1a	??2@YAPAXI@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x108	0x12de850	??_C@_0BB@PKOOIDKN@TC_BanditFighter?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x111	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x12a	0x12de878	??_7?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x12f	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x139	0xdf8890	?Alloc@CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x14c	0xcb8230	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x167	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x16e	0xbfea1a	??2@YAPAXI@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x17e	0x12de844	??_C@_0M@BAJIBDOM@TC_Villager?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x187	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1a0	0x12de878	??_7?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1a5	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1af	0xdf90b0	?Alloc@CTC_Villager@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1c2	0xcb8230	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1dd	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1e4	0xbfea1a	??2@YAPAXI@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1f4	0x12de838	??_C@_08FNHFGBCD@IsAGuard?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1fd	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x210	0x12de878	??_7?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x215	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x21f	0xdf9640	?Alloc@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x232	0xcb8230	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x24d	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x254	0xcb8930	?PostAddScriptedEntities@CScriptBase@@QAEXXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x266	0x12c5d94	??_C@_0N@IMNODCAP@BarrowFields?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x26f	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x28f	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x2ab	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x2ba	0x12c5d94	??_C@_0N@IMNODCAP@BarrowFields?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x2c3	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x2e3	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x2f2	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x301	0x12c4ac8	??_C@_0BI@MKDBGNLP@V_SickChildBarrowFields?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x30a	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x324	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x32b	0x12c5d7c	??_C@_0BF@KNACBJPL@VILLAGE_BARROWFIELDS?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x334	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x362	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x36b	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x372	0x12de808	??_C@_0CN@LOOKBPIG@OPINION_SOURCE_VILLAGER_TRADER_C@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x37b	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x39e	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x3b2	0x12c5d7c	??_C@_0BF@KNACBJPL@VILLAGE_BARROWFIELDS?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x3bb	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x3ea	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x3f3	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x3fa	0x12ce4d0	??_C@_0BM@HNBKGLMP@OBJECT_BS_SLUM_BED_BROWN_01?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x418	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x43c	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x449	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x476	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x485	0xdf9b80	?UpdateLiveEnemies@CQ_TraderConflictEvilScript@NScript@@QAEXXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x48c	0x12de7f4	??_C@_0BC@JGKBJAI@TC_IntroCSHeroPos?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x495	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x4bd	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x4ca	0x143e8ec	?NullString@CScriptThing@@1VCCharString@@A	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x4d3	0x99ec30	??0CCharString@@QAE@ABV0@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x4ec	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x4f1	0x12de7ec	??_C@_05LBECFHGM@SOUTH?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x508	0x12de7ec	??_C@_05LBECFHGM@SOUTH?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x50d	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x520	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x52f	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x541	0x12de7cc	??_C@_0BO@EEBLNLEP@CS_TRADERCON_EVIL_INTRO_SOUTH?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x548	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x55a	0x12de7ac	??_C@_0BO@GGIEPCLD@CS_TRADERCON_EVIL_INTRO_NORTH?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x55f	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x566	0xdf9e00	?PlayCutscene@CQ_TraderConflictEvilScript@NScript@@QAEXVCCharString@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x574	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x5a2	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x5c7	0xbfea1a	??2@YAPAXI@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x5d7	0x12de79c	??_C@_0P@BIAONNLF@WatchTimeLimit?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x5e0	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x5f8	0xcdd450	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x5fe	0x12de70c	??_7?$CSpawnedFunc@VCQ_TraderConflictEvilScript@NScript@@@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x605	0xdf7980	?WatchTimeLimit@CQ_TraderConflictEvilScript@NScript@@QAEXXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x613	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x61c	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x625	0xcb7e50	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x62e	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x649	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x683	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x69e	0x1231710	??_7CBaseClass@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x6a4	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x6ca	0x12cb1cc	??_C@_0BB@MDCCMHJI@FACTION_MONSTERS?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x6d3	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x6f2	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x6f9	0x12d4bf0	??_C@_0BC@JPAJEKJJ@HUD_ORB_RED_SMALL?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x702	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x721	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x74a	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x74f	0x12de838	??_C@_08FNHFGBCD@IsAGuard?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x76b	0x12de838	??_C@_08FNHFGBCD@IsAGuard?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x770	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x787	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x7aa	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x7af	0x12de770	??_C@_0CK@PANHOHIM@CREATURE_OAKVALE_VILLAGER_MALE_S@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x7ca	0x12de770	??_C@_0CK@PANHOHIM@CREATURE_OAKVALE_VILLAGER_MALE_S@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x7cf	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x7e2	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x7f5	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x804	0x12de844	??_C@_0M@BAJIBDOM@TC_Villager?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x80d	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x814	0x12de740	??_C@_0CP@KNMIDNP@CREATURE_OAKVALE_VILLAGER_MALE_F@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x81d	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x855	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x85e	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x883	0x4abe90	??0CScriptThing@@QAE@ABV0@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x893	0x12cb1cc	??_C@_0BB@MDCCMHJI@FACTION_MONSTERS?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x89c	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x8bd	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x8c4	0x12d4bf0	??_C@_0BC@JPAJEKJJ@HUD_ORB_RED_SMALL?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x8cd	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x8ee	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x90a	0x127814c	??_C@_0BA@PMNCFBDB@SG_MINION_SLEEP?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x913	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x936	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x942	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x949	0x1289c44	??_C@_0BN@BLPPKIGN@SG_MINION_HAWKING_FROM_STALL?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x952	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x973	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x97a	0x1289c78	??_C@_0BB@IMMDGCGB@SG_SELL_TO_BUYER?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x983	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x9a4	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x9ab	0x128ac80	??_C@_0BH@GANMLKOL@SG_OPEN_AND_CLOSE_SHOP?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x9b4	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x9d5	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x9dc	0x128acf0	??_C@_0P@KLOGHHMH@SG_SETUP_WARES?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x9e5	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xa06	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xa0d	0x127814c	??_C@_0BA@PMNCFBDB@SG_MINION_SLEEP?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xa16	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xa37	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xa74	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xa95	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xaca	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xaed	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xaf2	0x12de770	??_C@_0CK@PANHOHIM@CREATURE_OAKVALE_VILLAGER_MALE_S@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xb0d	0x12de770	??_C@_0CK@PANHOHIM@CREATURE_OAKVALE_VILLAGER_MALE_S@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xb12	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xb25	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xb5f	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xb9a	0xcd3152	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xba1	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xbce	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xbdd	0xdf9b80	?UpdateLiveEnemies@CQ_TraderConflictEvilScript@NScript@@QAEXXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xc0c	0x12d2b54	??_C@_0BF@HBEHGOB@HUD_QUEST_ICON_GUARD?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xc15	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xc38	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xc72	0x12de864	??_C@_0BC@BOCELJLL@TC_BanditFollower?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xc7b	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xc99	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xcd7	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xd19	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xd35	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xd49	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xd83	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xd92	0x125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xd9b	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xdc4	0x125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xdcd	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xdf8	0x125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xe01	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xe36	0xcbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xe5f	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xe7d	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xe98	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xeab	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xee3	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xefe	0xcbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xf1d	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xf22	0x12de838	??_C@_08FNHFGBCD@IsAGuard?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xf3a	0x12de838	??_C@_08FNHFGBCD@IsAGuard?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xf3f	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xf52	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xfc3	0x12de850	??_C@_0BB@PKOOIDKN@TC_BanditFighter?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xfcc	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xff4	0x12de850	??_C@_0BB@PKOOIDKN@TC_BanditFighter?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0xffd	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1028	0x125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1031	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1079	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1094	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x10af	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x10c2	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x10d1	0x12de850	??_C@_0BB@PKOOIDKN@TC_BanditFighter?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x10da	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1101	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1133	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x114e	0xcbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1169	0x122d70e	??_C@_00CNPNBAHC@?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x116e	0x12de838	??_C@_08FNHFGBCD@IsAGuard?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1186	0x12de838	??_C@_08FNHFGBCD@IsAGuard?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x118b	0x411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x119e	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1211	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1233	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1250	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1287	0xdf9b80	?UpdateLiveEnemies@CQ_TraderConflictEvilScript@NScript@@QAEXXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x12f4	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1307	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1327	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x133b	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1361	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1377	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x13b0	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x13d0	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x13e4	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x140a	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x141e	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1452	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1472	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1486	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x14ac	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x14c0	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x14f5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x151e	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x153b	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1561	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1575	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x159b	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x15af	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x15b8	0x8ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x15cf	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x15d8	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x15e1	0x4aa840	??1CScriptThing@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x15ea	0x8ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x161c	0x12de728	??_C@_0BI@MNLPEDDB@CS_TRADERCON_EVIL_OUTRO?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1625	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x162c	0xdf9e00	?PlayCutscene@CQ_TraderConflictEvilScript@NScript@@QAEXVCCharString@@@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1663	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1690	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x16a3	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x16c3	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x16d7	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x16fd	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1711	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1741	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1761	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1775	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x179b	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x17af	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x17fd	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1806	0x99e4b0	??0CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x180d	0x12c58e0	??_C@_0M@OPOADKEN@V_SickChild?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1816	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1833	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1842	0xcb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x184f	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x185b	0x12c4ac8	??_C@_0BI@MKDBGNLP@V_SickChildBarrowFields?$AA@	literal identical
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1864	0x99ebf0	??0CCharString@@QAE@PBDJ@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x187d	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x18a1	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x18aa	0x99eae0	??1CCharString@@QAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x18b5	0x1238c8c	??_7CScriptThing@@6B@	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x18d5	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x18e9	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x190f	0xbfe9bc	??3@YAXPAX@Z	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x1923	0x99a2e0	??1CBaseClass@@UAE@XZ	registered
+0xdf6010	?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ	0x194b	0xbfea14	_free	registered

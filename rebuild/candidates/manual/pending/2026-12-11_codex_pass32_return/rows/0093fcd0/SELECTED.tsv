@@ -1,0 +1,7 @@
+mode	symbol	owner
+copy	?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ	0093fcd0.obj
+copy	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ	0093fcd0.obj
+owner-first	?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ	0093fcd0.obj
+owner-first	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ	00661600.obj
+update-first	?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ	0093fcd0.obj
+update-first	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ	0093fcd0.obj

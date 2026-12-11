@@ -1,0 +1,13 @@
+symbol	emitted_length
+??4CTimer@@QAEAAV0@J@Z	31
+?GetTime@CTimer@@QBEJXZ	20
+??8CTimer@@QBE_NJ@Z	31
+?GetFrameDelta@CCounter@@ABEJXZ	25
+??0CBaseClass@@QAE@ABV0@@Z	11
+??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ	16
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	53
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	3
+?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ	10
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ	24
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ	3
+??8CCharString@@QBE_NPBD@Z	54

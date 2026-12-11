@@ -1,0 +1,19 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+0048bc40	CThing_IsIncludedInThingScans_0048bc40.cpp	RETAIL_MATCH	36	0	UNCHANGED	/O2 /Oy /W3
+0049d000	CEnginePrimitiveWeatherMask_CEnginePrimitiveWeatherMask_0049d000.cpp	RETAIL_MATCH	127	0	UNCHANGED	/O2 /Oy /W3
+0049ce00	CRightHandedSet_GetRight_0049ce00.cpp	RETAIL_MATCH	55	0	UNCHANGED	/O2 /Oy /W3
+0049c780	CThingSearchTools_PeekTypeList_0049c780.cpp	RETAIL_MATCH	20	0	UNCHANGED	/O2 /Oy /W3
+004ab840	CDefinitionManager_GetDef_004ab840.cpp	RETAIL_MATCH	108	1	UNCHANGED	/O2 /Oy /W3
+004ad700	CThingSearchTools_GetAllLeafThings_004ad700.cpp	RETAIL_MATCH	121	2	UNCHANGED	/O2 /Oy /W3
+004a0bb0	CWorld_AutoSaveCheckPoint_004a0bb0.cpp	RETAIL_MATCH	285	12	UNCHANGED	/O2 /Oy /W3
+004a0cd0	CWorld_AutoSaveQuestStart_004a0cd0.cpp	RETAIL_MATCH	177	14	UNCHANGED	/O2 /Oy /W3
+004a21f0	CWorld_LoadGameStateInternal_004a21f0.cpp	RETAIL_MATCH	2931	175	UNCHANGED	/O2 /Oy /W3 /Gr /GS
+004a2d70	CWorld_LoadHeroStateInternal_004a2d70.cpp	RETAIL_MATCH	279	19	UNCHANGED	/O2 /Oy /W3
+004a0d90	CWorld_LoadQuestsFromFile_004a0d90.cpp	RETAIL_MATCH	2733	210	UNCHANGED	/O2 /Oy /W3
+004a1840	CWorld_Load_004a1840.cpp	RETAIL_MATCH	1129	99	UNCHANGED	/O2 /Oy /W3
+004a2e90	CWorld_Uninitialise_004a2e90.cpp	RETAIL_MATCH	128	11	UNCHANGED	/O2 /Oy /W3
+004a2f10	CWorld_UpdateSaveGameLoad_004a2f10.cpp	RETAIL_MATCH	752	40	UNCHANGED	/O2 /Oy /W3
+004ad220	stdvectorCThingBuilding_pushback_004ad220.cpp	RETAIL_MATCH	50	1	UNCHANGED	/O2 /Oy /W3
+004ac530	stdvector_Minsertoverflow_004ac530.cpp	RETAIL_MATCH	216	4	UNCHANGED	/O2 /Oy /W3
+00aeb990	NParticleEngineCParticleEmitterManager_PreparePrimitives_00aeb990.cpp	RETAIL_MATCH	244	8	UNCHANGED	/O2 /Oy /W3
+00be6f70	CLandscapeBackgroundPatch_Render_00be6f70.cpp	RETAIL_MATCH	2654	71	UNCHANGED	/O2 /Oy /W3

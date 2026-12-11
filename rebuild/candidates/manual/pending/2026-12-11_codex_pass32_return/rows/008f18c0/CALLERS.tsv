@@ -1,0 +1,4 @@
+table_owner	vftable	slot	slot_address	fixed_pointer
+CTCTavernGameCardBase	01288294	61	01288388	008f18c0
+CTCTavernGameCardPairs	0126f6fc	61	0126f7f0	008f18c0
+CTCTavernGameCardSorting	0126f5b4	61	0126f6a8	008f18c0

@@ -1,0 +1,5 @@
+# 00CD36DF – std::vector of scripted-thing handles, _M_insert_overflow
+
+Only the protected access on the existing _M_clear declaration changes its call target spelling. The leaf retains its already registered protected self and all six native relocation addresses. The original /Oy- pragma also changed three weak functions from their retail definitions. Compiling this owner with its existing size optimization and the standard /Oy reproduces its 174-byte frame-using leaf and all three mapped copies, including the two leaf-referenced range helpers. Removing the global frame restriction leaves placement new at 5 bytes, uninitialized fill at 38 and uninitialized copy at 43. The actual typed handle's default constructor declaration supports the lifetime fixture.
+
+The fixture checks copies, capacity, payload bytes, head/tail positioning, and exactly one release of original storage for 84 growth scenarios. The linked run selects the production leaf. The other registered access spellings of the incoming _M_insert_overflow call are listed in the parent census. This port does not select a new self spelling for that target.

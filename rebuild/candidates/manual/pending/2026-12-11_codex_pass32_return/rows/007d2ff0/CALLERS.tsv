@@ -1,0 +1,2 @@
+relationship	owner	vtable	slot	slot_address	fixed_retail_target	evidence
+virtual	CTCTavernGameCoinGolf	0126f49c	9	0126f4c0	007d2ff0	Only incoming packet reference. Fixed pointer in retail PE, original override in both PDBs.

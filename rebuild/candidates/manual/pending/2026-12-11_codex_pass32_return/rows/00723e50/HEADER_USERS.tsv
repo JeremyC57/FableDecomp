@@ -1,0 +1,8 @@
+address	source	result	bytes	relocations	stock_comparison	flags
+006b12d0	CTCPhysicsBase_SetRHSetAsFlushOnNormal_006b12d0.cpp	RETAIL_MATCH	3	0	UNCHANGED	/O2 /Oy /W3
+00723b30	CTCPhysicsStandard_GetFacingAngleXY_00723b30.cpp	RETAIL_MATCH	87	7	UNCHANGED	/O2 /Oy /W3
+00723a10	CTCPhysicsStandard_SetRHSetAsFlushOnGround_00723a10.cpp	RETAIL_MATCH	49	2	UNCHANGED	/O2 /Oy /W3
+00723930	CTCPhysicsStandard_UpdateOldRHSet_00723930.cpp	RETAIL_MATCH	71	2	UNCHANGED	/O2 /Oy /W3
+008185b0	NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0.cpp	RETAIL_MATCH	1360	28	UNCHANGED	/O2 /Oy /W3 /Gr
+00853830	NCameraModesCScriptModuleOpenChest_Update_00853830.cpp	RETAIL_MATCH	385	7	UNCHANGED	/O2 /Oy /W3
+00b260b0	CEngine_CEngine_00b260b0.cpp	RETAIL_MATCH	280	7	UNCHANGED	/O2 /Oy /W3

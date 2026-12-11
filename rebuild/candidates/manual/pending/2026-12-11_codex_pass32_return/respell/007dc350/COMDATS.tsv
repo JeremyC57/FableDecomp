@@ -1,0 +1,15 @@
+symbol	bytes	address	grade
+??0__true_type@std@@QAE@XZ	3		NO_REGISTERED_ADDRESS
+?__copy_trivial@std@@YAPAXPBX0PAX@Z	40		NO_REGISTERED_ADDRESS
+?size@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QBEIXZ	9		NO_REGISTERED_ADDRESS
+??1?$allocator@PAVCCard@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+??1?$_STLP_alloc_proxy@PAPAVCCard@@PAV1@V?$allocator@PAVCCard@@@std@@@std@@QAE@XZ	1		NO_REGISTERED_ADDRESS
+??0?$allocator@PAVCCard@@@std@@QAE@ABV01@@Z	5		NO_REGISTERED_ADDRESS
+?allocate@?$allocator@PAVCCard@@@std@@QAEPAPAVCCard@@IPBX@Z	28		NO_REGISTERED_ADDRESS
+?deallocate@?$allocator@PAVCCard@@@std@@QAEXPAPAVCCard@@I@Z	18		NO_REGISTERED_ADDRESS
+??$__uninitialized_copy@PAVCCard@@@std@@YAPAPAVCCard@@PBQAV1@0PAPAV1@ABU__true_type@0@@Z	40		NO_REGISTERED_ADDRESS
+?get_allocator@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QBE?AV?$allocator@PAVCCard@@@2@XZ	7		NO_REGISTERED_ADDRESS
+??1?$_Vector_base@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@XZ	14		NO_REGISTERED_ADDRESS
+??0?$_STLP_alloc_proxy@PAPAVCCard@@PAV1@V?$allocator@PAVCCard@@@std@@@std@@QAE@ABV?$allocator@PAVCCard@@@1@PAPAVCCard@@@Z	11		NO_REGISTERED_ADDRESS
+??0?$_Vector_base@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@IABV?$allocator@PAVCCard@@@1@@Z	56		NO_REGISTERED_ADDRESS
+??0?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@ABV01@@Z	95	007dc350	RELOCATION_MATCH

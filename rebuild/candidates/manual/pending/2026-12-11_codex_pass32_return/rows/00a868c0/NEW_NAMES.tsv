@@ -1,0 +1,16 @@
+address	symbol	evidence
+00a868c0	?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z	Ego_r 00C09920, FableWin 033E3410, Ego_d lib_physics_mesh_segment.obj and landed Create call. Protected static bool, fastcall and references. Replaces branch-private invented pointer spelling at caller 00A86B30.
+009b4a20	?push_back@?$CArray@G@@QAEXABG@Z	CArray<unsigned short>::push_back is the FableWin callee at 02CB2660 and the landed 00F3D980 reference. Existing 009B4A20 std::vector owner is an identical folded STLport body, both aliases grade 52 bytes; this owner names the game surface.
+00a85f90	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z	Public base destructor, original tables and native [vptr+12]. Original 31-byte code with correct five-slot base table.
+00a85ff0	??1CPhysicsFacesSegmentBranch@@MAE@XZ	Both original PDBs declare the branch destructor protected. Old self used public UAE. A strong body beside the constructor restores the original 79-byte emitted deleting destructor.
+00a86b30	??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z	Ego_r and FableWin public name, FableWin 033E3C80 calls Calculate twice with original base identity. Retail zeros/deletes two child arrays.
+00a86f60	??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z	Branch table index 3; Ego_r/FableWin derived destructor protected, MSVC x86 weak vector-deleting symbol selects the generated scalar body. Old owner declared public, had fewer slots.
+00a87120	??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z	Leaf table index 3, protected original leaf destructor in both PDBs. VC7.1 emitted scalar entry, replacing the old invented free fastcall. Retail calls 00A87140.
+00a87140	??1CPhysicsFacesSegmentLeaf@@MAE@XZ	Original protected CPhysicsFacesSegmentLeaf::~CPhysicsFacesSegmentLeaf in both PDBs, FableWin object and leaf table MBE methods. Replaces invented CPhysicsFacesSegmentLeaf_Retail public destructor.
+0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	Both PDB symbol sets; raw retail IEEE754 0x38D1B717 (approximately 0.0001f). Replaces draft g_epsilon_0129ba3c.
+00a86b10	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z	Ego_r 00C09D00, FableWin class constructor. Independent 28-byte routine immediately after Calculate padding; original argument triangle_indices. Emitted constructor fully relocates.
+00a87090	??0?$CArray@G@@QAE@ABV0@@Z	FableWin calls CArray copy from the genuine leaf constructor, existing stripifier caller too. The vector copy-constructor alias shares the implementation.
+0129de70	??_7CIPhysicsFacesSegmentBase@@6B@	Original PDB type and retail RTTI. Three pure slots, a deleting destructor, then the fourth pure method.
+0129de88	??_7CPhysicsFacesSegmentBranch@@6B@	Five declared overrides, retail RTTI and both PDB field lists.
+0129dea4	??_7CPhysicsFacesSegmentLeaf@@6B@	Five declared overrides, retail RTTI and both PDB field lists. Replaces CPhysicsFacesSegmentLeaf_Retail vtable.
+	?GetShortestDistanceFromPoint@CPlane@@QBEMABVC3DVector@@@Z	FableWin 02DC4070 x87 point XYZ times normal XYZ, then subtract Distance. Original point formal; used inline three times in retail. No retail owner assigned.

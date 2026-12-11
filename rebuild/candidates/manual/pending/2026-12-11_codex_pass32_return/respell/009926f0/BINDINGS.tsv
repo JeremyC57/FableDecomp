@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+009926f0	@VecDelDtor@12	??_G?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEPAXI@Z	self
+00992510	@InnerDtor_00992510@4	??1CRegisteredBank@CASoundManager@@QAE@XZ	binding

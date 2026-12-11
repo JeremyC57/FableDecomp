@@ -1,0 +1,3 @@
+mode	subject	selected_object
+source	?Trigger@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z	00c61d10_test.obj
+linked	?Trigger@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z	00c61d10.obj

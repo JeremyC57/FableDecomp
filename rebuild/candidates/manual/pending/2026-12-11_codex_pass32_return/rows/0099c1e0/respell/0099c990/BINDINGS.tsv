@@ -1,0 +1,6 @@
+kind	field	before_symbol	after_symbol
+self	0099c990	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z
+operand	0099c9a3	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ
+operand	0099c9cf	_malloc	_malloc
+operand	0099c9f1	_memmove	_memmove
+operand	0099ca0d	_free	_free

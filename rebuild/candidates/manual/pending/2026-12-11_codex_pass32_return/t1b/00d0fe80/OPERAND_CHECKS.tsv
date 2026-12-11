@@ -1,0 +1,170 @@
+offset	field	target	symbol	addend	evidence
+0011	00d0fe91	012c8398	??_C@_0BB@GMNMBLAL@BanditCampCentre?$AA@	0	retail literal 'BanditCampCentre'
+001e	00d0fe9e	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+003c	00d0febc	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+004f	00d0fecf	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+005e	00d0fede	012c8398	??_C@_0BB@GMNMBLAL@BanditCampCentre?$AA@	0	retail literal 'BanditCampCentre'
+0067	00d0fee7	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0085	00d0ff05	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0090	00d0ff10	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+009f	00d0ff1f	012c8a00	??_C@_0N@KOEPGAEM@CampHostage2?$AA@	0	retail literal 'CampHostage2'
+00a8	00d0ff28	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+00c6	00d0ff46	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+00cd	00d0ff4d	012c8a10	??_C@_0M@FGNNFHGI@CampHostage?$AA@	0	retail literal 'CampHostage'
+00d6	00d0ff56	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+00f4	00d0ff74	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+00fb	00d0ff7b	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0113	00d0ff93	012c8398	??_C@_0BB@GMNMBLAL@BanditCampCentre?$AA@	0	retail literal 'BanditCampCentre'
+011c	00d0ff9c	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0134	00d0ffb4	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0143	00d0ffc3	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0152	00d0ffd2	0122d70e	??_C@_00CNPNBAHC@?$AA@	0	retail literal ''
+015b	00d0ffdb	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0183	00d10003	0122d70e	??_C@_00CNPNBAHC@?$AA@	0	retail literal ''
+018c	00d1000c	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+01ca	00d1004a	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+01df	00d1005f	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+01ee	00d1006e	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+021f	00d1009f	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0232	00d100b2	01238c8c	??_7CScriptThing@@6B@	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0252	00d100d2	00bfe9bc	??3@YAXPAX@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0266	00d100e6	0099a2e0	??1CBaseClass@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+028c	00d1010c	00bfe9bc	??3@YAXPAX@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+02a0	00d10120	0099a2e0	??1CBaseClass@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+02b2	00d10132	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+02cc	00d1014c	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+02d9	00d10159	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+02f4	00d10174	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+02fd	00d1017d	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0306	00d10186	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0350	00d101d0	00cdbf70	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0357	00d101d7	01255174	??_C@_04OFENBKHB@HERO?$AA@	0	retail literal 'HERO'
+0360	00d101e0	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+036e	00d101ee	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+037c	00d101fc	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+038c	00d1020c	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0395	00d10215	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+039c	00d1021c	012c9b84	??_C@_05DMFDIFH@HOST1?$AA@	0	retail literal 'HOST1'
+03a5	00d10225	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+03b3	00d10233	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+03c1	00d10241	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+03ce	00d1024e	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+03d7	00d10257	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+03de	00d1025e	012c9b7c	??_C@_05CIOIGLJE@HOST2?$AA@	0	retail literal 'HOST2'
+03e7	00d10267	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+03f5	00d10275	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0403	00d10283	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0410	00d10290	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0419	00d10299	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0422	00d102a2	0099a380	??0CBaseObject@@IAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0429	00d102a9	0122d70e	??_C@_00CNPNBAHC@?$AA@	0	retail literal ''
+0435	00d102b5	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0442	00d102c2	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0460	00d102e0	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0483	00d10303	012c9b58	??_C@_0CC@GCEFEKN@CS_BANDITCAMP_HOSTAGEFREE_NOTOPE@	0	retail literal 'CS_BANDITCAMP_HOSTAGEFREE_NOTOPEN'
+048c	00d1030c	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+049e	00d1031e	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+04a7	00d10327	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+04ba	00d1033a	012c8a1c	??_C@_0L@PPAHJGI@Gate3Guard?$AA@	0	retail literal 'Gate3Guard'
+04c3	00d10343	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+04f4	00d10374	004aa840	??1CScriptThing@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+04fd	00d1037d	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0515	00d10395	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0521	00d103a1	0126008c	??_7CScriptGameResourceObjectBase@@6B@	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0526	00d103a6	0099a430	??1CBaseObject@@MAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+052f	00d103af	00cdbfb0	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0538	00d103b8	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0541	00d103c1	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+054a	00d103ca	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0554	00d103d4	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0562	00d103e2	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+057d	00d103fd	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0586	00d10406	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+058f	00d1040f	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+05d9	00d10459	00cdbf70	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+05e0	00d10460	01255174	??_C@_04OFENBKHB@HERO?$AA@	0	retail literal 'HERO'
+05e9	00d10469	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+05f7	00d10477	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0605	00d10485	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0612	00d10492	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+061b	00d1049b	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0622	00d104a2	012c9b84	??_C@_05DMFDIFH@HOST1?$AA@	0	retail literal 'HOST1'
+062b	00d104ab	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0639	00d104b9	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0647	00d104c7	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0654	00d104d4	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+065d	00d104dd	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0664	00d104e4	012c9b7c	??_C@_05CIOIGLJE@HOST2?$AA@	0	retail literal 'HOST2'
+066d	00d104ed	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+067b	00d104fb	00cd3d2e	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0689	00d10509	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0699	00d10519	008ab1e0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+06a2	00d10522	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+06ab	00d1052b	0099a380	??0CBaseObject@@IAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+06b2	00d10532	0122d70e	??_C@_00CNPNBAHC@?$AA@	0	retail literal ''
+06be	00d1053e	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+06cb	00d1054b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+06e9	00d10569	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+070c	00d1058c	012c9b3c	??_C@_0BK@KGENLGJN@CS_BANDITCAMP_HOSTAGEFREE?$AA@	0	retail literal 'CS_BANDITCAMP_HOSTAGEFREE'
+0715	00d10595	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0727	00d105a7	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0730	00d105b0	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0743	00d105c3	012c8a1c	??_C@_0L@PPAHJGI@Gate3Guard?$AA@	0	retail literal 'Gate3Guard'
+074c	00d105cc	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+077d	00d105fd	004aa840	??1CScriptThing@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0786	00d10606	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+079e	00d1061e	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+07aa	00d1062a	0126008c	??_7CScriptGameResourceObjectBase@@6B@	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+07af	00d1062f	0099a430	??1CBaseObject@@MAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+07b8	00d10638	00cdbfb0	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+07c1	00d10641	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+07ca	00d1064a	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+07d3	00d10653	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+07df	00d1065f	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+07f0	00d10670	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+07fd	00d1067d	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0808	00d10688	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0815	00d10695	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0824	00d106a4	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0831	00d106b1	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0855	00d106d5	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0866	00d106e6	0099a380	??0CBaseObject@@IAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+086d	00d106ed	0122d70e	??_C@_00CNPNBAHC@?$AA@	0	retail literal ''
+0879	00d106f9	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0886	00d10706	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+08a4	00d10724	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+08bc	00d1073c	007e72a0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0915	00d10795	00cdbf70	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+091c	00d1079c	012c9b20	??_C@_0BK@HNGCCHE@CS_BANDITCAMP_HOSTAGEKILL?$AA@	0	retail literal 'CS_BANDITCAMP_HOSTAGEKILL'
+0925	00d107a5	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0937	00d107b7	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0940	00d107c0	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0947	00d107c7	012c8a1c	??_C@_0L@PPAHJGI@Gate3Guard?$AA@	0	retail literal 'Gate3Guard'
+0950	00d107d0	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+097b	00d107fb	004aa840	??1CScriptThing@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0984	00d10804	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+098d	00d1080d	00cdbfb0	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0996	00d10816	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+09aa	00d1082a	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+09b6	00d10836	0126008c	??_7CScriptGameResourceObjectBase@@6B@	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+09bb	00d1083b	0099a430	??1CBaseObject@@MAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+09c2	00d10842	012c9ad0	??_C@_0BF@KJCONHPN@DefensiveGuardBandit?$AA@	0	retail literal 'DefensiveGuardBandit'
+09d7	00d10857	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+09f5	00d10875	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0a1a	00d1089a	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0a6e	00d108ee	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0a7b	00d108fb	008ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0a87	00d10907	0122d70e	??_C@_00CNPNBAHC@?$AA@	0	retail literal ''
+0a90	00d10910	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0a97	00d10917	012c9ab8	??_C@_0BF@LPJACHIF@DefensiveGuardLeader?$AA@	0	retail literal 'DefensiveGuardLeader'
+0aa0	00d10920	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0aa7	00d10927	012c9a98	??_C@_0BO@EEDJCEMH@CREATURE_BANDIT_LEADER_LEVEL2?$AA@	0	retail literal 'CREATURE_BANDIT_LEADER_LEVEL2'
+0ab0	00d10930	0099ebf0	??0CCharString@@QAE@PBDJ@Z	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0af7	00d10977	004aa840	??1CScriptThing@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0b00	00d10980	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0b09	00d10989	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0b12	00d10992	0099eae0	??1CCharString@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0b3b	00d109bb	004aa840	??1CScriptThing@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0b44	00d109c4	008ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings
+0b51	00d109d1	004aa840	??1CScriptThing@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols
+0b5a	00d109da	004aa840	??1CScriptThing@@UAE@XZ	0	NAMES_TO_USE, NAME_ANSWERS, reloc_bindings, self_symbols

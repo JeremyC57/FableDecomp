@@ -1,0 +1,38 @@
+slot	address	target	incumbent_or_registered_spelling
+0	012b2748	00c10b30	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+1	012b274c	00c10b00	
+2	012b2750	00c10a90	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z
+3	012b2754	00c10c80	?Set@T@@QAEXH@Z
+4	012b2758	00c10ba0	?GetSelected@CEditControlCentre_00c10ba0@@QAEPAXXZ
+5	012b275c	00c10c10	?Find@CEditControlCentre_00c10c10@@QAEPAXPAX@Z
+6	012b2760	00c11200	
+7	012b2764	00c11120	
+8	012b2768	00c11150	?GetValue@CAudioListener_00c11150@@QAEMXZ
+9	012b276c	00c10d40	?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z
+10	012b2770	00c10db0	
+11	012b2774	00c10dd0	?ProcessGuard@CEditControlCentre_00c10dd0@@QAEJPAX@Z
+12	012b2778	00c10fe0	
+13	012b277c	00c110a0	
+14	012b2780	00c12e50	?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
+15	012b2784	00c12d50	?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z
+16	012b2788	00c133d0	?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z
+17	012b278c	00c11ac0	
+18	012b2790	00c119d0	?ProcessAnimationState@CCombatStateTable_00c119d0@@QAEJPAXPAUCEntry_00c119d0@@@Z
+19	012b2794	00c123b0	?Shutdown@CSoundEventManager@@QAEXXZ
+20	012b2798	00c12520	
+21	012b279c	00c12460	
+22	012b27a0	00c11330	?ProcessSelection@CInventory_00c11330@@QAEXPAX@Z
+23	012b27a4	00c114b0	?NotifyObserver@CInventory_00c114b0@@QAEXPAX@Z
+24	012b27a8	00c115d0	
+25	012b27ac	00c113b0	?Inventory_ProcessWeaponSelection_00c113b0@CObserved_00c113b0@@QAEXPAX0@Z
+26	012b27b0	00c11430	?Inventory_ProcessSecondaryAction_00c11430@CObserved_00c11430@@QAEXPAX0@Z
+27	012b27b4	00c11520	?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z
+28	012b27b8	00c11650	?GetItemValue@CInventory_00c11650@@QAEMPAXPAM@Z
+29	012b27bc	00c11c00	?QueryBinding@CInventory_00c11c00@@QAEJPAX@Z
+30	012b27c0	00c125e0	
+31	012b27c4	00c12680	
+32	012b27c8	00c11710	?AddConstraintRepeat_00c11710@CParticleProgram_00c11710@@QAEXPAX@Z
+33	012b27cc	00c11780	?AddConstraintRepeat_00c11780@CParticleProgram_00c11780@@QAEXPAX@Z
+34	012b27d0	00c117f0	?AddConstraintRepeat_00c117f0@CParticleProgram_00c117f0@@QAEXPAX@Z
+35	012b27d4	00c11860	
+36	012b27d8	00c118e0	?Transfer@CPersistContext_00c118e0@@QAEXPAX0@Z

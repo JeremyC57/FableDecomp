@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c20560	?Recon@@YIXPAUObj@@HJ@Z	?SetGroup@CSoundPlayParameterOverride@@QAEXI@Z	self
+00c1bc00	?Set20@CRecordBuilder_00c16310@@QAEXJ@Z	?SetGroup@CSoundPlayParameters@@QAEXI@Z	relocation

@@ -1,0 +1,33 @@
+offset	target	kind	addend	symbol	evidence
+003	01210c1e	6	0	__ehhandler$??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	VC7.1 exception handler for this owner; unchanged operand site
+009	00000000	6	0	__except_list	existing retail binding
+011	00000000	6	0	__except_list	existing retail binding
+02b	012b1e24	6	0	??_7CSoundSystem@@6B@	existing retail binding
+042	012b1c98	6	0	??_7CSteeringTree@@6B@	existing retail binding
+047	00c194f0	20	0	??0CTreeHeader@@QAE@H@Z	existing retail binding
+05a	00c0a6d0	20	0	??0CSteeringList@@QAE@XZ	existing retail binding
+096	00c1beb0	20	0	?SetSteeringWorld@@YIXPAX@Z	existing retail binding
+09b	0143bb14	6	0	?g_lock_0143bb14@@3VPKCCriticalSection@@A	existing retail binding
+0a4	00c0ffc0	20	0	??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z	existing retail binding
+0b3	0143bb2c	6	0	?g_pfnAssertHook@@3P6IXPBD@ZA	existing retail binding
+0b7	00c089e0	6	0	?NullAssertHook@@YIXPBD@Z	existing retail binding
+0bc	00c1be20	20	0	?SetSteeringOption@@YIXH_N@Z	existing retail binding
+0c8	00c1be20	20	0	?SetSteeringOption@@YIXH_N@Z	existing retail binding
+0d9	00c1be00	20	0	?SetSteeringMode@@YIXHHH@Z	existing retail binding
+0df	0143baf8	6	0	?g_SteeringActive@@3_NA	existing retail binding
+0e9	00c1bd80	20	0	?SetSteeringTimeStep@@YGXM@Z	existing retail binding
+0f6	00c1b9a0	20	0	?SetSteeringRange@@YGXHH@Z	existing retail binding
+102	00bfea1a	20	0	??2@YAPAXI@Z	existing retail binding
+11d	00c1b950	20	0	??0CSBAgents@@QAE@H@Z	existing retail binding
+129	00bfea1a	20	0	??2@YAPAXI@Z	existing retail binding
+142	00c1ac40	20	0	??0CSBDefaultAgents@@QAE@H@Z	existing retail binding
+158	00bfea1a	20	0	??2@YAPAXI@Z	existing retail binding
+170	00c0b200	20	0	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	existing retail binding
+186	00bfea1a	20	0	??2@YAPAXI@Z	existing retail binding
+1b8	00c11d00	20	0	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	existing retail binding
+1cb	00bfea1a	20	0	??2@YAPAXI@Z	existing retail binding
+1e3	00c19e40	20	0	??0CSteeringHelper68@@QAE@PAUCSoundSystem@@@Z	existing retail binding
+1f6	00bfea1a	20	0	??2@YAPAXI@Z	existing retail binding
+20e	00c165a0	20	0	??0CVtable012b2ab0@@QAE@PAX@Z	native dispatch or independently recompiled owner; see BINDINGS.tsv
+223	00c0ffe0	20	0	??1PKCProtectionInstance@@QAE@XZ	existing retail binding
+233	00000000	6	0	__except_list	existing retail binding

@@ -1,0 +1,8 @@
+table	retail	emitted_slots	retail_code_pointer_slots	stop_value	slot	target	emitted_symbol	resolved_symbol	native_identity
+??_7CScriptThing@@6B@	01238c8c	7	79	74746553	0	004ab170	??_ECScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	canonical
+??_7CScriptThing@@6B@	01238c8c	7	79	74746553	1	004aa8b0	?v1@CScriptThing@@UAEXXZ	?v1@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	7	79	74746553	2	004aa8d0	?v2@CScriptThing@@UAEXXZ	?v2@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	7	79	74746553	3	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	canonical
+??_7CScriptThing@@6B@	01238c8c	7	79	74746553	4	004aa930	?v4@CScriptThing@@UAEXXZ	?v4@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	7	79	74746553	5	004aa940	?v5@CScriptThing@@UAEXXZ	?v5@CScriptThing@@UAEXXZ	unverified inherited slot
+??_7CScriptThing@@6B@	01238c8c	7	79	74746553	6	004aa980	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	canonical

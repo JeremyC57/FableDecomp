@@ -1,0 +1,5 @@
+field	symbol	target
+00a74369	?CalculateNumberOfNavigationLineLevels@CPhysicsMesh@@ABEJXZ	00a73db0
+00a74399	?resize@CLineArrayVector@@QAEXKABUCLineArray@@@Z	00a75230
+00a743ce	?erase@CLineArray@@QAEPAVC2DLineF@@PAV2@0@Z	00a748e0
+00a743f5	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ	00a74180

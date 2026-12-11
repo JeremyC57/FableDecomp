@@ -1,0 +1,2 @@
+#define LIPSYNC_VECTOR_TEST_ID "00a43670"
+#include "../../rows/00a43cd0/00a43cd0_test.cpp"

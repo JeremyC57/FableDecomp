@@ -1,0 +1,10 @@
+address	symbol	evidence
+00b30610	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	Both PDBs publish the const member. Eight donor-side constructor / two-argument transform calls resolve to FableWin 018A0BE0 / 01D129F0. The inner call resolves to 02DC4070. The two native incoming callers supply the same matrix reference; the eight corner/plane operations agree.
+00a10f00	?TransformPoint@CMatrix3x4@@QBEXABVC3DVector@@AAV2@@Z	FableWin 01D129F0: three product sums on source and matrix, stored to the separate destination. This exact 90-byte owner occurs only once in executable code. Its donor is called eight times by 02DC1850.
+00a42120	?GetShortestDistanceFromPoint@CPlane@@QBEMABVC3DVector@@@Z	FableWin 02DC4070, both sources call the PDB member. The independently emitted 30-byte code in 00A868C0 and 00B30610 coincides with the one original retail copy at 00A42120.
+004038c0	??_H@YGXPAXIHP6EPAX0@Z@Z	Existing canonical VC7.1 vector-constructor iterator. Its 48 original bytes have one occurrence at 004038C0 with 23 direct native references. FableWin 02DC186C calls the corresponding vector iterator for the eight local vectors.
+0122dee0	__real@bf800000	IEEE -1.0f, 00 00 80 BF, used nine times for the -1 corner products. This is a compiler constant pool.
+0122dedc	__real@00000000	IEEE positive zero, 00 00 00 00, used in the strict side-plane test. The earlier 006AF7D0/respell/0089D340 port already removed the historical global guess.
+00b242a0	?ClipBox@CEngine@@UBE_NABVC3DBoundingBox@@@Z	Both PDBs publish this const virtual at slot 22 of CEngine (table 012A0F3C). Its original wrapper gets the box matrix and passes it to the camera singleton. The 37-byte port fixes the earlier nonvirtual mutable self.
+00adebc0	?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z	Ego_r and FableWin publish the reference-output const member. The 242-byte stock owner is linked through the native wrapper.
+01436ea0	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	Both PDBs publish the engine camera singleton. The original wrapper reads it at 00B242B6.

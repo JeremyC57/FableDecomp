@@ -1,0 +1,4 @@
+scope	size	estimated_frequency	inline_score	threshold	decision
+first rescue	25	0.02685547	117	118	expanded
+second rescue	25	0.02685546	117	118	expanded
+death	25	0.00335693	824	118	called

@@ -1,0 +1,2 @@
+offset	target	kind	addend	symbol	evidence
+00c	00c1bbc0	20	0	?SetPriority@CSoundPlayParameters@@QAEXI@Z	existing retail binding

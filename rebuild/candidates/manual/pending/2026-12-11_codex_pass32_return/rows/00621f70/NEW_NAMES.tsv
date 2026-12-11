@@ -1,0 +1,5 @@
+address	symbol	sources
+00621f70	?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	Both game and editor PDB publics, Ego_r 0001:1673280 and FableWin 0002:8319728. Rebuilt CManager::Action has two matching incoming calls. Private definitions remain in their original owners.
+01258b0c	??_C@_0L@MMJPDPOG@GuildDoors?$AA@	Original retail narrow GuildDoors string including terminator. Complete compiler-emitted literal and direct pointer operand at 00622112 verified.
+0041c800	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	STLport 4.6 node-base static method, the distinct right-child companion to 0041C7E0. The canonical specialization links directly to its original tree eraser. The function matches all 26 bytes.
+0042a34e	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z	Retail tree erase, 572 bytes, exact field displacements and separate rotation/leftmost/rightmost targets. All ten packet witnesses rebuilt. See rows/00621f70/ERASE_CALLERS.tsv and TREE_OWNER_FIELDS.tsv.

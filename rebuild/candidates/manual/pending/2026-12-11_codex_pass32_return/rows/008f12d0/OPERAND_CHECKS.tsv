@@ -1,0 +1,46 @@
+offset	symbol	retail_target	basis	checked_value
++001e	$L10248	0x8f1710	intra-function COFF symbol plus addend	0x440
++0029	$L10255	0x8f1704	intra-function COFF symbol plus addend	0x434
++0035	?IsEventButtonPressed@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	0x687a90	packet/PDB binding	0x687a90
++0047	?IsEventGameAction@CInputProcessGameBase@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z	0x687cf0	packet/PDB binding	0x687cf0
++0075	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	0x5ea000	packet/PDB binding	0x5ea000
++0083	??_C@_0BF@GECGOIEA@TAVERN_GAME_WIN_GAME?$AA@	0x126f1e0	literal section bytes	TAVERN_GAME_WIN_GAME
++008c	??0CCharString@@QAE@PBDJ@Z	0x99ebf0	packet/PDB binding	0x99ebf0
++0098	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	0x5ea950	packet/PDB binding	0x5ea950
++00a3	??_C@_0BG@FHPCKDIB@TAVERN_GAME_LOSE_GAME?$AA@	0x126f1c8	literal section bytes	TAVERN_GAME_LOSE_GAME
++00ac	??0CCharString@@QAE@PBDJ@Z	0x99ebf0	packet/PDB binding	0x99ebf0
++00b8	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	0x5ea950	packet/PDB binding	0x5ea950
++00c1	??1CCharString@@QAE@XZ	0x99eae0	packet/PDB binding	0x99eae0
++00ee	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	0x5e9e70	packet/PDB binding	0x5e9e70
++00fa	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	0x5e9e70	packet/PDB binding	0x5e9e70
++0101	?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z	0x5eb080	packet/PDB binding	0x5eb080
++0144	??_C@_0BG@IHIPELEN@TAVERN_GAME_CARD_PICK?$AA@	0x126f6dc	literal section bytes	TAVERN_GAME_CARD_PICK
++014d	??0CCharString@@QAE@PBDJ@Z	0x99ebf0	packet/PDB binding	0x99ebf0
++0159	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	0x5ea950	packet/PDB binding	0x5ea950
++0162	??1CCharString@@QAE@XZ	0x99eae0	packet/PDB binding	0x99eae0
++0169	??_C@_0BG@PLFAJHBB@TAVERN_GAME_CARD_FLIP?$AA@	0x126f6c4	literal section bytes	TAVERN_GAME_CARD_FLIP
++0172	??0CCharString@@QAE@PBDJ@Z	0x99ebf0	packet/PDB binding	0x99ebf0
++017e	?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z	0x5ea950	packet/PDB binding	0x5ea950
++0187	??1CCharString@@QAE@XZ	0x99eae0	packet/PDB binding	0x99eae0
++0192	?Turn@CCard@@QAEXXZ	0x8f0620	packet/PDB binding	0x8f0620
++019b	?SetAsPerformedEvent@CProcessedInput@@QAEXXZ	0xa0d390	packet/PDB binding	0xa0d390
++01a5	?IsEventGameAction@CInputProcessGameBase@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z	0x687cf0	packet/PDB binding	0x687cf0
++01b3	?IsEventGameAction@CInputProcessGameBase@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z	0x687cf0	packet/PDB binding	0x687cf0
++01c1	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	0x13b8790	packet/PDB binding	0x13b8790
++01cb	?Clear@CSubtitleRenderer@@QAEX_N@Z	0x492bab	packet/PDB binding	0x492bab
++01df	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	0x5ea000	packet/PDB binding	0x5ea000
++0200	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	0x5e9e70	packet/PDB binding	0x5e9e70
++0214	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	0x5e9e70	packet/PDB binding	0x5e9e70
++0226	?GetTextWithNarrator@CTCTavernGame@@QAE?AVCWideString@@K@Z	0x5eb3a0	packet/PDB binding	0x5eb3a0
++022d	?SetStateAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@01@Z	0x5eaf30	packet/PDB binding	0x5eaf30
++0236	?SetAsPerformedEvent@CProcessedInput@@QAEXXZ	0xa0d390	packet/PDB binding	0xa0d390
++0262	?IsEventGameAction@CInputProcessGameBase@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z	0x687cf0	packet/PDB binding	0x687cf0
++0279	?GetControlMovementFromGameActionEvent@CInputProcessGameBase@@QBE_NW4EGameAction@@ABVCInputEvent@@AAVC2DVector@@@Z	0x687d00	packet/PDB binding	0x687d00
++028d	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	0x8f0b20	packet/PDB binding	0x8f0b20
++029e	?GetPos@CThing@@QBEABVC3DVector@@XZ	0x4c73d0	packet/PDB binding	0x4c73d0
++03f0	?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	0x5eabc0	packet/PDB binding	0x5eabc0
++03f9	?SetAsPerformedEvent@CProcessedInput@@QAEXXZ	0xa0d390	packet/PDB binding	0xa0d390
++0426	?ProcessInput@CTCTavernGame@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	0x5ec270	packet/PDB binding	0x5ec270
++0434	$L10253	0x8f1528	intra-function COFF symbol plus addend	0x258
++0438	$L8559	0x8f12fd	intra-function COFF symbol plus addend	0x2d
++043c	$L8656	0x8f16e4	intra-function COFF symbol plus addend	0x414
