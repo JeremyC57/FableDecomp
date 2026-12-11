@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00cdd410   MATCH            PASS   sub_00cdd410
+00cdd420   MATCH            PASS   sub_00cdd420
+
+WINS: 2
+  00cdd410 MATCH _gapscan::?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ
+  00cdd420 MATCH _gapscan::?OnInterrupted@CSpawnedFuncBase@@UAEXXZ
+EXIT 0

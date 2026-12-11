@@ -1,0 +1,3 @@
+address	old	new	pdb_spelling	fix	spellings_new
+00cdd410	standin	catalog_standin	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	catalog	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ (self)
+00cdd420	standin	catalog_standin	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	catalog	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ (self)

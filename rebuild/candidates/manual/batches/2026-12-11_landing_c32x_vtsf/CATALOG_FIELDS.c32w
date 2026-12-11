@@ -1,0 +1,3 @@
+address	field	new	old	note
+00cdd410	auto_re_name	CSpawnedFuncBase::OnPredicateFail	sub_00cdd410	rebuild/oracles/auto-re-candidates.tsv name column (the tracker catalog name): the stand-in sub_00cdd410 keeps the row catalog_standin (CAT_STANDIN); with the rename the sim moves it to agree_pdb
+00cdd420	auto_re_name	CSpawnedFuncBase::OnInterrupted	sub_00cdd420	as 00cdd410

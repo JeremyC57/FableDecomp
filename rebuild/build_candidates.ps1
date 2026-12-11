@@ -107815,14 +107815,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cdd410'
-        Module = '_gapscan'
+        Module = 'CSpawnedFuncBase'
         Source = '00/cd/gapscan_sub00cdd410_00cdd410.cpp'
         TestSource = '00/cd/gapscan_sub00cdd410_00cdd410_test.cpp'
         PassPattern = 'PASS_00cdd410'
     }
     [pscustomobject]@{
         Address = '00cdd420'
-        Module = '_gapscan'
+        Module = 'CSpawnedFuncBase'
         Source = '00/cd/gapscan_sub00cdd420_00cdd420.cpp'
         TestSource = '00/cd/gapscan_sub00cdd420_00cdd420_test.cpp'
         PassPattern = 'PASS_00cdd420'
@@ -413313,6 +413313,13 @@ $catalog = @(
         TestSource = '00/a8/CIPhysicsFacesSegmentBase_Calculate_00a868c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /d2inlT52'
         PassPattern = '00a868c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d67890'
+        Module = 'NScript::CQ_GuildTrainingWoodsWillScript'
+        Source = '00/d6/NScriptCQGuildTrainingWoodsWillScript_Main_00d67890.cpp'
+        TestSource = '00/d6/NScriptCQGuildTrainingWoodsWillScript_Main_00d67890_test.cpp'
+        PassPattern = '00d67890_TEST PASS'
     }
 )
 

@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+00d67890   RELOCATION_MATCH PASS   Main
+WINS: 1
+  00d67890 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsWillScript::?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ
+EXIT 0

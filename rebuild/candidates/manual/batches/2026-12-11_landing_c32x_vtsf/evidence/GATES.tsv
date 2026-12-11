@@ -1,0 +1,3 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00cdd410	MATCH	PASS	-	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	fablewin	-	genuine	genuine	-	-	0	0	-	-	-	sub_00cdd410
+00cdd420	MATCH	PASS	-	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	fablewin	-	genuine	genuine	-	-	0	0	-	-	-	sub_00cdd420

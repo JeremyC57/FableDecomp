@@ -1,0 +1,3 @@
+address	module_now	name_now	module_new	name_new
+00cdd410	_gapscan	sub_00cdd410	CSpawnedFuncBase	OnPredicateFail
+00cdd420	_gapscan	sub_00cdd420	CSpawnedFuncBase	OnInterrupted

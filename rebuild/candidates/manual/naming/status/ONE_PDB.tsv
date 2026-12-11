@@ -5041,6 +5041,8 @@ address	set	witnessed_by_other_row	symbol
 00cdd220	fablewin	n	??0?$CLevelScriptBase@VCDanyalTestScriptsData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00cdd2f0	fablewin	n	??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
 00cdd330	fablewin	n	??0CQ_SunnyvaleMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00cdd410	fablewin	n	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ
+00cdd420	fablewin	n	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ
 00cdd430	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCQ_SunnyvaleMasterScript@NScript@@@@UAEXXZ
 00cdd450	fablewin	y	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z
 00cdd5b0	fablewin	n	??0CGlobal_TeleportToHeroGuildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
@@ -9902,6 +9904,7 @@ address	set	witnessed_by_other_row	symbol
 013bc9fc	egod	y	?m_errorCallback@CAFile@@0P6IXXZA
 013bca00	egod	y	?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA
 013bca10	egod	y	?CurrentPath@NFile@@3VCWideString@@A
+013bca14	egod	y	?GNoInitClassesInitialised@@3KA
 013bca20	egod	y	?NoStrings@CWideString@@1JA
 013bca24	egod	y	?NullString@CWideString@@2V1@A
 013bca2c	egod	y	?GFX_RESET_KEY_NAME@CSystemRegistry@@2VCWideString@@B

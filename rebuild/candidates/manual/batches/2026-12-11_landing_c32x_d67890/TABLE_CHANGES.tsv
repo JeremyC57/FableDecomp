@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@	012d1f4c	00d67890	C32X: relocation of the new row 00d67890 (reloc_identity pair; no binding at HEAD)
+add	?Alloc@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d68720	00d67890	C32X: relocation of the new row 00d67890 (reloc_identity pair; no binding at HEAD)
+add	?WatchForTermination@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	00d68600	00d67890	C32X: relocation of the new row 00d67890 (reloc_identity pair; no binding at HEAD)
+add	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	00d68ae0	00d67890	C32X: relocation of the new row 00d67890 (reloc_identity pair; no binding at HEAD)

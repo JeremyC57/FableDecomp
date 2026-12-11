@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00cdd410   MATCH            PASS   OnPredicateFail
+00cdd420   MATCH            PASS   OnInterrupted
+
+WINS: 2
+  00cdd410 MATCH CSpawnedFuncBase::?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ
+  00cdd420 MATCH CSpawnedFuncBase::?OnInterrupted@CSpawnedFuncBase@@UAEXXZ

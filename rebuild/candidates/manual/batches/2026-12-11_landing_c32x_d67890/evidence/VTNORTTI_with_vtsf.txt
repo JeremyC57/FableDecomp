@@ -1,0 +1,10 @@
+??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012d1f4c
+00d67890.obj ??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@ retail 012d1f4c slots 2 OK notes 0
+??_7?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012d1e1c
+00d67890.obj ??_7?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@ retail 012d1e1c slots 7 OK notes 0
+  0 OK 00d67870 ??_E?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00d67890.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00d67890.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

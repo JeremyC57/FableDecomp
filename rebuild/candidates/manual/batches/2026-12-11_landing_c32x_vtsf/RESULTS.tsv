@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00cdd410	ACCEPT	?Hook@T@@QAEXXZ	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	C32X unit VTSF (CSpawnedFuncBase slot owners respelt to FableWin names): new MATCH strict, MATCH plain, test PASS
+00cdd420	ACCEPT	?Hook@T@@QAEXXZ	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	C32X unit VTSF (CSpawnedFuncBase slot owners respelt to FableWin names): new MATCH strict, MATCH plain, test PASS

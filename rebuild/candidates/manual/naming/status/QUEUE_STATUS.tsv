@@ -2313,7 +2313,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2685	c660	0087b660	??1CProjectileWeapon@NCameraModes@@UAE@XZ	closed	
 2686	c660	0087b640	??_GCProjectileWeapon@NCameraModes@@UAEPAXI@Z	no_binding	
 2687	c660	013b83d0	?GGame@@3VCGame@@A	closed	
-2688	c660	0099a410	??1CInitBaseClass@@UAE@XZ	partial	??1CInitBaseClass@@QAE@XZ || ?Release_0099a410@Part@@QAEXXZ || ?outer@FableDestVal_004e0a1f_t@@QAIXXZ
+2688	c660	0099a410	??1CInitBaseClass@@UAE@XZ	closed	
 2690	c660	0099b510	??1CWideString@@QAE@XZ	partial	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ || @SubMemberDtor@4
 2691	c660	005dae40	??1CTCWeapon@@UAE@XZ	closed	
 2692	c660	007d9ef0	??1CTCTavernGameSpotTheAddition@@UAE@XZ	open	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z
@@ -2620,7 +2620,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2997	c673	00e8b700	?Alloc@CV_FisticuffsClubScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	closed	
 2998	c673	00a5c600	?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ	closed	
 2999	c673	009bf5a0	?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z	closed	
-3000	c673	0099a410	??1CInitBaseClass@@UAE@XZ	partial	??1CInitBaseClass@@QAE@XZ || ?Release_0099a410@Part@@QAEXXZ || ?outer@FableDestVal_004e0a1f_t@@QAIXXZ
+3000	c673	0099a410	??1CInitBaseClass@@UAE@XZ	closed	
 3001	c673	00cafc40	?QueryInterface@CPosPassThru@@UAGJABU_GUID@@PAPAX@Z	closed	
 3003	c674	00ca5200	?CheckMediaType@CRendererInputPin@@UAEJPBVCMediaType@@@Z	closed	
 3004	c674	00ca62d0	?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z	closed	
@@ -10731,8 +10731,8 @@ line	tag	address	correct_symbol	status	other_spellings
 13571	nf336	00e95c90	?GetParentScript@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ	no_binding	
 13572	nf336	00e95ca0	?Init@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	no_binding	
 13573	nf336	00e95d70	?GetParentScript@CHHUndead@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ	no_binding	
-13574	nf336	00cdd410	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	no_binding	
-13575	nf336	00cdd420	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	no_binding	
+13574	nf336	00cdd410	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	closed	
+13575	nf336	00cdd420	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	closed	
 13576	nf336	00e96660	?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	open	?Main@CM_HeroInsideHouse@@QAEXXZ
 13577	acctB_b24C8	0070c0d0	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ	open	?GetMeshBank@CAnimateThing@@QAEPAVCMeshDataBank@@XZ || ?GetMeshBank_2@CAnimateThing@@QAEPAVCMeshDataBank@@XZ
 13580	acctB_b24C9	00711a50	?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@@std@@...	open	?GrowInsert@?$CRetailVector@UCCountedPointer@@@@QAEXPAUCCountedPointer@@ABU2@ABUSInsertTag@@KK@Z || ?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@@std@@IAEXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@ABV3@ABU__false_type@2@I_N@Z

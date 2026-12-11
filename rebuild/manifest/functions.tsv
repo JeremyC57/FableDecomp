@@ -49312,8 +49312,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cdd330	CQ_SunnyvaleMasterScript	NScript::CQ_SunnyvaleMasterScript	__thiscall	undefined	5	CEngineSubPrimitiveAnimatedMesh *,CEngineInternalPrimitiveAnimatedMesh *,C3DPrimitive2 *,ERenderMode,bool	0	yes	accepted									
 00cdd360	Main	NScript::CQ_SunnyvaleMasterScript	__thiscall	void	1	CQ_SunnyvaleMasterScript *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\CQSunnyvaleMasterScript_Main_00cdd360.cpp
 00cdd380	RegisterMain	NScript::CQ_SunnyvaleMasterScript	__thiscall	void	1	CGlobal_WatchForHeroDeathScript *	1	yes	accepted									
-00cdd410	sub_00cdd410	_global	unknown	undefined	0		0			discovered	gapscan							
-00cdd420	sub_00cdd420	_global	unknown	undefined	0		0			discovered	gapscan							
+00cdd410	OnPredicateFail	CSpawnedFuncBase	unknown	undefined	0		0			discovered	gapscan							
+00cdd420	OnInterrupted	CSpawnedFuncBase	unknown	undefined	0		0			discovered	gapscan							
 00cdd430	SuspendableProcess	CSpawnedFunc<NScript::CQ_SunnyvaleMasterScript>	__thiscall	void	1	CSpawnedFunc<NScript::CQ_RansomVictimChiefsHouseScript> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\CSpawnedFuncNScriptCQRansomVictimChiefsHouseScript_SuspendableProcess_00cdd430.cpp
 00cdd450	CSpawnedFuncBase	CSpawnedFuncBase	__thiscall	undefined	5	CSpawnedFunc<NScript::CExpression_FollowScript> *,CCharString *,ulong,CExpression_FollowScript *,_func_void *	0	yes	accepted									
 00cdd4a0	`scalar deleting destructor'	CSpawnedFuncBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\CLandscapeBackgroundPatch_vectordeletingdestructor_00cdd4a0.cpp

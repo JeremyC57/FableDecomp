@@ -1,0 +1,9 @@
+== d67890
+keypayload: 1 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	00d68ae0	00d67890	C32X: relocation of the new row 00d67890 (reloc_identity pair; no binding a multi-target before 20 after 20 new [] 
+objcheck bad 0 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

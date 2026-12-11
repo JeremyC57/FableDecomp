@@ -1,0 +1,3 @@
+address	old	new	pdb_spelling	fix	spellings_new
+00cdd410	standin	agree_pdb	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	other	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ (self)
+00cdd420	standin	agree_pdb	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	other	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ (self)

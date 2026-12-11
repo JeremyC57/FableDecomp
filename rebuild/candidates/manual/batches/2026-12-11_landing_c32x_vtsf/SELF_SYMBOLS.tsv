@@ -1,0 +1,3 @@
+address	old_leaf	new_leaf	basis
+00cdd410	sub_00cdd410	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	the symbol the new object emits (strict leaf gate)
+00cdd420	sub_00cdd420	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	the symbol the new object emits (strict leaf gate)

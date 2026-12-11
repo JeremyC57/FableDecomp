@@ -3377,6 +3377,7 @@ va	section	kind	evidence
 0x012D1DBC	.rdata	bound	??_7?$CActiveEntityScript@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@6B@ (witness 00d670e0)
 0x012D1E08	.rdata	bound	??_7CQ_GuildTrainingWoodsWillScript@NScript@@6B@ (witness 00d677a0)
 0x012D1E1C	.rdata	bound	??_7?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@ (witness 00d677d0)
+0x012D1F4C	.rdata	bound	??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@ (witness 00d67890)
 0x012D1F7C	.rdata	bound	??_7?$CActiveEntityScript@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@ (witness 00d68d10)
 0x012D1F98	.rdata	bound	??_7CQ_HangingTreeEvilScript@NScript@@6B@ (witness 00d68f00)
 0x012D1FE8	.rdata	bound	??_7?$CSpawnedFunc@VCQ_HangingTreeEvilScript@NScript@@@@6B@ (witness 00d69390)

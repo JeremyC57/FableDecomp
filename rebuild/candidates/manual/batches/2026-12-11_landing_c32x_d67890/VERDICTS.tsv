@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00d67890	NScript::CQ_GuildTrainingWoodsWillScript	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test model-only (the repo-contract test never runs the row's code: RULINGS_NEEDED R-HOSTMODEL)	none

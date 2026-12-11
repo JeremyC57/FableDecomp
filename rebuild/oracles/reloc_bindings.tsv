@@ -42189,3 +42189,7 @@ _IID_IDirectSound	012ac644	00c56f70
 ?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ	008ef2f0	007d2ff0
 _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z	00a86110	00a868c0
+??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@	012d1f4c	00d67890
+?Alloc@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d68720	00d67890
+?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	00d68ae0	00d67890
+?WatchForTermination@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	00d68600	00d67890

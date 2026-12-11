@@ -1,0 +1,4 @@
+address	old	new	spellings_new
+00d67890	-	agree_pdb	?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ (self)
+00d68ae0	-	agree_pdb	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ (00d67890)
+012d1f4c	-	agree_pdb	??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@6B@ (00d67890)

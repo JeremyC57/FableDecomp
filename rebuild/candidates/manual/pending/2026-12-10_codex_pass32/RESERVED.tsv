@@ -172,7 +172,7 @@ address	name	set	length	note
 00cfbdf0	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main	UNMATCHED	2320	Codex pass 32 (owner 2026-12-10)
 00d0ee70	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre	UNMATCHED	2000	Codex pass 32 (owner 2026-12-10)
 00d34b30	std::vector<CScriptThing>::_M_fill_insert	UNMATCHED	480	Codex pass 32 (owner 2026-12-10)
-00d67890	NScript::CQ_GuildTrainingWoodsWillScript::Main	UNMATCHED	3440	Codex pass 32 (owner 2026-12-10)
+00d67890	NScript::CQ_GuildTrainingWoodsWillScript::Main	UNMATCHED	3440	landed 2026-12-11 batches/2026-12-11_landing_c32x_d67890 (was: Codex pass 32, owner 2026-12-10)
 00d6bac0	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::Main	UNMATCHED	192	Codex pass 32 (owner 2026-12-10)
 00d9c680	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::Main	UNMATCHED	2048	Codex pass 32 (owner 2026-12-10)
 00da8bf0	NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv::Main	UNMATCHED	1456	landed 2026-12-11 batches/2026-12-11_landing_c32v_r3 (was: Codex pass 32, owner 2026-12-10)

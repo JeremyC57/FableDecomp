@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00d67890   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d67890 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsWillScript::?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCQGuildTrainingWoodsWillScript_Main_00d67890

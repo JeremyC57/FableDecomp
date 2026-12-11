@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00d67890	RELOCATION_MATCH	-	?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
