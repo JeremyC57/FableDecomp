@@ -1,0 +1,6 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+008f12d0   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+008f12d0   RELOCATION_MATCH PASS   ProcessInput
+WINS: 1
+  008f12d0 RELOCATION_MATCH CTCTavernGameCardBase::?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z
+EXIT 0

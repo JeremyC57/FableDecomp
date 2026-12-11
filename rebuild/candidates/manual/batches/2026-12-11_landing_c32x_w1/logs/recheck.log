@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008f0b20   RELOCATION_MATCH PASS   GetCardDef
+
+WINS: 1
+  008f0b20 RELOCATION_MATCH CTCTavernGameCardBase::?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z

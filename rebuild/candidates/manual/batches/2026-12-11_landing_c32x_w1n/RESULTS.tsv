@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008f12d0	RELOCATION_MATCH	-	?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

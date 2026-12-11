@@ -1,0 +1,6 @@
+# vgrade.py, no strict env
+008f12d0   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+008f12d0   RELOCATION_MATCH PASS   ProcessInput
+WINS: 1
+  008f12d0 RELOCATION_MATCH CTCTavernGameCardBase::?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z
+EXIT 0

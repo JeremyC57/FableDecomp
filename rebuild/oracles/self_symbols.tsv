@@ -30010,3 +30010,5 @@ address	symbol	status	leaf_given
 006a03a0	?Initialise@CCreatureAction_UseObject@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_UseObject@@UAEXXZ
 007db5c0	?Split@CTCTavernGameCardBlackjack@@QAEXXZ	RELOCATION_MATCH	?Split@CTCTavernGameCardBlackjack@@QAEXXZ
 009c5170	??1CFileInstaller@@UAE@XZ	RELOCATION_MATCH	??1CFileInstaller@@UAE@XZ
+008f0b20	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	RELOCATION_MATCH	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z
+008f12d0	?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	RELOCATION_MATCH	?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z

@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+008f12d0	CTCTavernGameCardBase	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none

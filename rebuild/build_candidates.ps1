@@ -413400,6 +413400,13 @@ $catalog = @(
         TestSource = '00/9c/CFileInstaller_CFileInstaller_009c5170_test.cpp'
         PassPattern = '009c5170_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '008f12d0'
+        Module = 'CTCTavernGameCardBase'
+        Source = '00/8f/CTCTavernGameCardBase_ProcessInput_008f12d0.cpp'
+        TestSource = '00/8f/CTCTavernGameCardBase_ProcessInput_008f12d0_test.cpp'
+        PassPattern = '008f12d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

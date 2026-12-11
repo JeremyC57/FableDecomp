@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008f12d0   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+008f12d0   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 1
+  008f12d0 RELOCATION_MATCH CTCTavernGameCardBase::?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CTCTavernGameCardBase_ProcessInput_008f12d0

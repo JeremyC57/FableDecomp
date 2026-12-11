@@ -8643,6 +8643,7 @@ address	set	witnessed_by_other_row	symbol
 0129b388	egod	y	??_7CThreadedFileCallback@@6B@
 0129b3bc	egod	y	??_7CXMVPlayer@@6B@
 0129b400	egod	y	??_7CRenderManager@@6B@
+0129b414	egod	y	??_7?$CTBaseSingleton@VCFileInstaller@@@@6B@
 0129b43c	egod	y	??_7CFileInstaller@@6B@
 0129b478	egod	y	??_7CGroupEntry@NGameText@@6B@
 0129b4a4	egod	y	??_7CTextEntry@NGameText@@6B@

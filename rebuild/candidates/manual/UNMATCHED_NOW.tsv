@@ -128,7 +128,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 008e5880	CTCPhysicsStandard::PerformStepBasedMovement	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1216			
 008e8e50	GetStrafeAnimationName	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	416			
 008e9b70	NCreatureMode::CModeStrafe::AnimUpdate	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The shared model keeps the animation decisions and targets. The prologue, construction order and frame stores still differ from retail.	gapscan	1712			
-008f12d0	CTCTavernGameCardBase::ProcessInput	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1104			
 008f18c0	CTCTavernGameCardBase::UpdateHighlightedCard	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The region using the card-definition out-argument allocates different frame slots. The table-space basis and projected card bounds schedule differently.	original	784			x87 operand/evaluation order: VC7.1 canonicalises commutative operands and reassociates sums by operand memory class; kn
 0090ebe0	FindMessage	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	352			
 00914d80	CAIStateGroup_KidWanderNearKids::?Update@CAIStateGroup_KidWanderNearKids@@UAEXXZ	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	368			frame-slot assignment: dead-argument-slot homing and slot sharing follow the callee's visibility -- give the address-tak

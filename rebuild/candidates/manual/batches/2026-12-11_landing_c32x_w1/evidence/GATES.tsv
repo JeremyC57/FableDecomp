@@ -1,0 +1,2 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+008f0b20	RELOCATION_MATCH	PASS	-	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CB	egor,fablewin	-	genuine	genuine	-	-	1	0	-	??$GetSubDef@VCTavernGameCardBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z[2]@008f27a0	?ReferenceGetCardDef@?A0x4c04cee2@@YAP8CTCTavernGameCardBase@@AEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@ZXZ	GetCardDef

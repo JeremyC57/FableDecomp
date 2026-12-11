@@ -1,0 +1,2 @@
+DUP ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z [('008f12d0.obj', 2, 92), ('008f0b20.obj', 1, 92)]
+definers 9 duplicates 1

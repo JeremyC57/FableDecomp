@@ -78,7 +78,7 @@ address	name	set	length	note
 008e5880	CTCPhysicsStandard::PerformStepBasedMovement	UNMATCHED	1216	Codex pass 32 (owner 2026-12-10)
 008e8e50	GetStrafeAnimationName	UNMATCHED	416	Codex pass 32 (owner 2026-12-10)
 008e9b70	NCreatureMode::CModeStrafe::AnimUpdate	UNMATCHED	1712	Codex pass 32 (owner 2026-12-10)
-008f12d0	CTCTavernGameCardBase::ProcessInput	UNMATCHED	1104	Codex pass 32 (owner 2026-12-10)
+008f12d0	CTCTavernGameCardBase::ProcessInput	UNMATCHED	1104	landed 2026-12-11 batches/2026-12-11_landing_c32x_w1n (was: Codex pass 32, owner 2026-12-10)
 008f18c0	CTCTavernGameCardBase::UpdateHighlightedCard	UNMATCHED	784	Codex pass 32 (owner 2026-12-10)
 0090ebe0	FindMessage	UNMATCHED	352	Codex pass 32 (owner 2026-12-10)
 0091b570	CAIStateGroup_SeekPerceivedThing::CAIStateGroup_SeekPerceivedThing::Update	UNMATCHED	752	Codex pass 32 (owner 2026-12-10)

@@ -1,0 +1,8 @@
+# three objects of this batch: w1 owner (new) + w1n 008f12d0 + w2n 008f18c0
+definers 3 duplicates 0
+# plus two landed TU-mates compiled at HEAD (0x008F0B80, 0x008F0BD0): their NODUPLICATES copies (pre-existing)
+DUP ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z [('008f0b20.obj', 2, 92), ('008f12d0.obj', 2, 92), ('008f18c0.obj', 2, 92), ('CTCTavernGameCardBase_DealCards_008f0bd0.obj', 1, 92), ('CTCTavernGameCardBase_GetPackPosition_008f0b80.obj', 1, 92)]
+definers 5 duplicates 1
+# HEAD: HEAD owner + the same two TU-mates (pre-existing duplicate, before this batch)
+DUP ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z [('008f0b20.obj', 1, 92), ('CTCTavernGameCardBase_DealCards_008f0bd0.obj', 1, 92), ('CTCTavernGameCardBase_GetPackPosition_008f0b80.obj', 1, 92)]
+definers 3 duplicates 1
