@@ -1,0 +1,9 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+004372a0	RELOCATION_MATCH	PASS	STANDIN_LEAF	?GetWidth@CTexture@@QBEKK@Z	fablewin	-	genuine	genuine	-	-	1	0	-	-	?ReferenceGetWidth@?A0x3ec7281c@@YAP8CTexture@@BEKK@ZXZ	GetTextWidthFromText
+004372c0	RELOCATION_MATCH	PASS	STANDIN_LEAF	?GetHeight@CTexture@@QBEKK@Z	fablewin	-	genuine	genuine	-	-	1	0	-	-	?ReferenceGetHeight@?A0x2ef81c56@@YAP8CTexture@@BEKK@ZXZ	operator[]
+009f9d80	RELOCATION_MATCH	PASS	-	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ	egor,fablewin	-	genuine	genuine	-	-	1	0	-	-	?ReferenceGetPixelFormat@?A0xb3bc5195@@YAP8CTexture@@BE?AVCPixelFormat@@XZXZ	GetPixelFormat
+009f9db0	MATCH	PASS	-	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	egor,fablewin	-	genuine	genuine	-	-	0	0	-	-	?ReferenceGetDimensions@?A0x08f39524@@YAP8CTexture@@BE?AVC2DExtentsI@@K@ZXZ	GetDimensions
+009f9de0	MATCH	PASS	-	?Unlock@CTexture@@QAEXK@Z	egor,fablewin	-	genuine	genuine	-	-	0	0	-	-	?ReferenceUnlock@?A0x30ad53df@@YAP8CTexture@@AEXK@ZXZ	Unlock
+009f9df0	MATCH	PASS	-	?GetNoLevels@CTexture@@QBEJXZ	egor,fablewin	-	genuine	genuine	-	-	0	0	-	-	?ReferenceGetNoLevels@?A0x288dfdb0@@YAP8CTexture@@BEJXZXZ	GetNoLevels
+009f9e80	RELOCATION_MATCH	PASS	-	?GetLevelByteLength@CTexture@@QBEJJ@Z	egor,fablewin	-	genuine	genuine	-	-	2	0	-	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ[2]@009f9d80	?ReferenceGetLevelByteLength@?A0xf8b09a48@@YAP8CTexture@@BEJJ@ZXZ	GetLevelByteLength
+009fa450	RELOCATION_MATCH	PASS	RELOC_NAME:	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	egor,fablewin	-	genuine	genuine	-	-	2	0	-	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z[2]@009f9db0	?ReferenceLock@?A0x8ee51c59@@YAP8CTexture@@AE?AVCSurfaceLockedRect@@KK@ZXZ	Lock

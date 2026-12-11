@@ -1,0 +1,11 @@
+# leaf ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DExtentsI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CSurfaceLockedRect@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CSurfaceLockedRect@@QAE@ABV0@@Z
+EQ	EQ	009f9db0	b,c	pickany	43	43	n	n	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceLock@?A0x7ee2ad7b@@YAP8CTexture@@AE?AVCSurfaceLockedRect@@KK@ZXZ

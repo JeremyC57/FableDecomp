@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00cd23b9   MATCH            PASS   IsValid
+
+WINS: 1
+  00cd23b9 MATCH CScriptGameResourceObjectScriptedThingBase::?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+EXIT 0

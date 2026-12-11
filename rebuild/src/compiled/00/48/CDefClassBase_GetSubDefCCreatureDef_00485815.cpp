@@ -17,36 +17,35 @@
 //   GetPSubDefInfo; the manager's CDefPointer<CDefClassBase> temporary converts (template ctor, addref) into a local
 //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
 //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-
-#include "fable_string.h"
+// Coordinator fix (C32W, ruling R-LNK2005-HEADER, 2026-12-11): the explicit specialization this row defined strongly clashed (LNK2005)
+//   with the pick-any COMDAT every includer of engine/CDefClassBase_GetSubDef.h emits for the same template instance (Codex pass 32
+//   row 0x0072FB70). The row now instantiates that shared body and takes its address in an anonymous-namespace helper, so it emits the
+//   one pick-any COMDAT too (GOTCHAS nf86 / nf88 / nf135; the form of 0x008C7A70). The size / frame-pointer body comes from the header's
+//   FABLE_RETAIL_CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26 specialization (its optimize("y", off) / ("s", on) block ends with
+//   optimize("", on)); the row's own row-head size pragmas are dropped: the block sets them around the one body.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26
+#include "fable_string.h"
 #include "engine/CSubDefClassBase.h"
 #include "engine/CDefPointer.h"
-
-class CCreatureDef : public CSubDefClassBase {                    // RTTI .?AVCCreatureDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CCreatureDef", -1); }   // ?StatGetTypeName@CCreatureDef@@SI?AVCCharString@@XZ (inline)
-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CCreatureDef@@UAEXAAVCPersistContext@@@Z
-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CCreatureDef@@UAEXPBVCDefClassBase@@@Z
-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CCreatureDef@@UAEKXZ
-};
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-
-template <>
-bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/CCreatureDef.h"
+namespace {
+// Fidelity: scaffolding, not retail: takes the address of the shared GetSubDef<CCreatureDef> so this object emits it out of line as a
+// pick-any COMDAT (retail 0x00485815 is that out-of-line copy). Internal to this TU; never called.
+bool (CDefClassBase::* ReferenceGetSubDefCCreatureDef())(CDefPointer<const CCreatureDef>*) const
 {
-    const CSubDefInfo* info = GetPSubDefInfo(CCreatureDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
+    return &CDefClassBase::GetSubDef<CCreatureDef>;
+}
 }

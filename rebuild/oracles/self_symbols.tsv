@@ -523,8 +523,8 @@ address	symbol	status	leaf_given
 00437020	??_GCEngineManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineManager@@UAEPAXI@Z
 00437070	??_GCDisplayEngine@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004371f0	??_GCBaseClass@@UAEPAXI@Z	RELOCATION_MATCH	??_GCBaseClass@@UAEPAXI@Z
-004372a0	?GetWidth@CTexture@@QBEKK@Z	RELOCATION_MATCH	GetWidth@CTexture
-004372c0	?GetHeight@CTexture@@QBEKK@Z	RELOCATION_MATCH	GetHeight@CTexture
+004372a0	?GetWidth@CTexture@@QBEKK@Z	RELOCATION_MATCH	?GetWidth@CTexture@@QBEKK@Z
+004372c0	?GetHeight@CTexture@@QBEKK@Z	RELOCATION_MATCH	?GetHeight@CTexture@@QBEKK@Z
 00437460	?Get@T@@QAEHXZ	MATCH	sub_00437460
 00437470	?GetGamma@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 00437490	?GetHUDAlpha@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
@@ -29966,3 +29966,13 @@ address	symbol	status	leaf_given
 0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	RELOCATION_MATCH	??H@YI?AVCCharString@@ABV0@PBD@Z
 0099f7a0	??H@YI?AVCCharString@@ABV0@D@Z	RELOCATION_MATCH	??H@YI?AVCCharString@@ABV0@D@Z
 00a36a80	?GetDummyObjectPositionAnimated@C3DMeshObject@@QBEXABVCCharString@@JABVC3DAnimationBlendState@@1MAAVC3DAnimationManager@@AAVC3DVector@@33_N@Z	RELOCATION_MATCH	?GetDummyObjectPositionAnimated@C3DMeshObject@@QBEXABVCCharString@@JABVC3DAnimationBlendState@@1MAAVC3DAnimationManager@@AAVC3DVector@@33_N@Z
+00485815	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+007d4bd0	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z
+008f27a0	??$GetSubDef@VCTavernGameCardBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCTavernGameCardBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z
+009f9df0	?GetNoLevels@CTexture@@QBEJXZ	MATCH	?GetNoLevels@CTexture@@QBEJXZ
+009f9e80	?GetLevelByteLength@CTexture@@QBEJJ@Z	RELOCATION_MATCH	?GetLevelByteLength@CTexture@@QBEJJ@Z
+009fa450	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	RELOCATION_MATCH	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z
+00a68370	?Initialise@CVolumeTexture@@QAE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@Z	RELOCATION_MATCH	?Initialise@CVolumeTexture@@QAE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@Z
+00a685e0	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z	RELOCATION_MATCH	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z
+00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	MATCH	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ

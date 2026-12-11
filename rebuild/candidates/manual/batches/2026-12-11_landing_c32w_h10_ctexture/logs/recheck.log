@@ -1,0 +1,20 @@
+addr       parity           behav  name
+004372a0   RELOCATION_MATCH PASS   GetWidth
+004372c0   RELOCATION_MATCH PASS   GetHeight
+009f9d80   RELOCATION_MATCH PASS   GetPixelFormat
+009f9db0   MATCH            PASS   GetDimensions
+009f9de0   MATCH            PASS   Unlock
+009f9df0   MATCH            PASS   GetNoLevels
+009f9e80   RELOCATION_MATCH PASS   GetLevelByteLength
+009fa450   WARN RELOC_NAME: ?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z -> 00a0aa70 labelled '_global::Nop_ret8_00a0aa70'
+009fa450   RELOCATION_MATCH PASS   Lock
+
+WINS: 8
+  004372a0 RELOCATION_MATCH CTexture::?GetWidth@CTexture@@QBEKK@Z
+  004372c0 RELOCATION_MATCH CTexture::?GetHeight@CTexture@@QBEKK@Z
+  009f9d80 RELOCATION_MATCH CTexture::?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ
+  009f9db0 MATCH CTexture::?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z
+  009f9de0 MATCH CTexture::?Unlock@CTexture@@QAEXK@Z
+  009f9df0 MATCH CTexture::?GetNoLevels@CTexture@@QBEJXZ
+  009f9e80 RELOCATION_MATCH CTexture::?GetLevelByteLength@CTexture@@QBEJJ@Z
+  009fa450 RELOCATION_MATCH CTexture::?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z

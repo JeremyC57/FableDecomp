@@ -1,0 +1,13 @@
+# leaf ?Initialise@CVolumeTexture@@QAE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DExtentsI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DExtentsI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetD3DDevice@CDisplayManager@@QAEPAUIDirect3DDevice9@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMemoryAllocator@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?GFGetTopBit@@YIKK@Z
+NOADDR	NOADDR	-	-	pickany	159	-	n	n	?GFGetNextPowerOfTwo@@YIKK@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?Sizeof@CVolumeTexture@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceInitialise@?A0x0fb33fae@@YAP8CVolumeTexture@@AE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@ZXZ

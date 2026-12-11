@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00485815   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00485815   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00485815   HEADER_POLICY    -      GetSubDef<CCreatureDef>
+00669580   WARN SHARED_HEADER_AVAILABLE CSpecialEffectsDef (engine/CSpecialEffectsDef.h)
+00669580   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00669580   HEADER_POLICY    -      GetSubDef<CSpecialEffectsDef>
+007d4bd0   WARN SHARED_HEADER_AVAILABLE CTavernGameCoinGolfDef (engine/CTavernGameCoinGolfDef.h)
+007d4bd0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007d4bd0   HEADER_POLICY    -      GetSubDef<CTavernGameCoinGolfDef>
+008f27a0   WARN SHARED_HEADER_AVAILABLE CTavernGameCardBaseDef (engine/CTavernGameCardBaseDef.h)
+008f27a0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008f27a0   HEADER_POLICY    -      GetSubDef<CTavernGameCardBaseDef>
+
+WINS: 0
+EXIT 0

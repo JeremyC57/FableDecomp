@@ -1,0 +1,3 @@
+# leaf ?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetPixelFormat@?A0x43bbe0b7@@YAP8CTexture@@BE?AVCPixelFormat@@XZXZ

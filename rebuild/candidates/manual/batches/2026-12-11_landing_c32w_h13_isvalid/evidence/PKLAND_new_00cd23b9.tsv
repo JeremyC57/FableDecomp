@@ -1,0 +1,3 @@
+# leaf ?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?IsNull@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceIsValid@?A0x24371c9f@@YAP8CScriptGameResourceObjectScriptedThingBase@@BE_NXZXZ

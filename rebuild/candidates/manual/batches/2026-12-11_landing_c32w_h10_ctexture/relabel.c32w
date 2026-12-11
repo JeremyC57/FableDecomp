@@ -1,0 +1,3 @@
+address	module_now	name_now	module_new	name_new
+004372a0	CTexture	GetTextWidthFromText	CTexture	GetWidth
+004372c0	CTexture	operator[]	CTexture	GetHeight

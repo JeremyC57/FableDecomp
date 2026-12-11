@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00cd23b9   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00cd23b9   HEADER_POLICY    -      IsValid
+
+WINS: 0
+EXIT 0

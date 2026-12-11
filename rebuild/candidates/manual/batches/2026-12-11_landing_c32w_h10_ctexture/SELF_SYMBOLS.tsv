@@ -1,0 +1,3 @@
+address	old_leaf	new_leaf	basis
+004372a0	GetWidth@CTexture	?GetWidth@CTexture@@QBEKK@Z	the symbol the new object emits (strict leaf gate)
+004372c0	GetHeight@CTexture	?GetHeight@CTexture@@QBEKK@Z	the symbol the new object emits (strict leaf gate)

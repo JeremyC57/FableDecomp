@@ -5467,7 +5467,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7425	land1011aq	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 7426	land1011aq	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	closed	
 7427	land1011aq	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	closed	
-7428	land1011aq	01397130	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@@3VC3DVector@@A	open	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb3b48a3b@@3VC3DVector@@A || ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xbcd7d35d@@3VC3DVector@@A
+7428	land1011aq	01397130	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@@3VC3DVector@@A	open	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x6ec37788@@3VC3DVector@@A || ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb3b48a3b@@3VC3DVector@@A || ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xbcd7d35d@@3VC3DVector@@A
 7429	land1011aq	013b8384	?g_pRenderManager2D@@3PAVCRenderManager2D@@A	partial	?GPRenderManager@@3PAVCRenderManager@@A || ?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A
 7430	land1011aq	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 7431	land1011aq	013bae1d	?BettingActive@CTCAIScratchpad@@2_NA	partial	?g_BettingHudEnabled_013bae1d@@3EA || ?g_bBettingInputEnabled@@3_NA

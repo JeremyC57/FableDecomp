@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+009fccf0	ACCEPT	??1CVolume@@UAE@XZ	??1CVolume@@UAE@XZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+00a68370	ACCEPT	?Initialise@CVolumeTexture@@QAE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@Z	?Initialise@CVolumeTexture@@QAE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+00a685e0	ACCEPT	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

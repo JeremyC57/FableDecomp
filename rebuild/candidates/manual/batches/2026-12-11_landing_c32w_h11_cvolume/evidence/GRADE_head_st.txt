@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009fccf0   RELOCATION_MATCH PASS   ~CVolume
+00a68370   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00a68370   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00a68370   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+00a68370   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00a68370   WARN SHARED_HEADER_AVAILABLE C3DExtentsI (engine/C3DExtentsI.h)
+00a68370   WARN SHARED_HEADER_AVAILABLE CVolumeTexture (engine/CVolumeTexture.h)
+00a68370   HEADER_POLICY    -      Initialise
+00a685e0   WARN SHARED_HEADER_AVAILABLE CVolumeLockedBox (engine/CVolumeLockedBox.h)
+00a685e0   HEADER_POLICY    -      Lock
+
+WINS: 1
+  009fccf0 RELOCATION_MATCH CVolume::??1CVolume@@UAE@XZ
+EXIT 0

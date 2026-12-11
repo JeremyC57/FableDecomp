@@ -1,0 +1,4 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+009fccf0	RELOCATION_MATCH	PASS	-	??1CVolume@@UAE@XZ	egor,fablewin	-	genuine	genuine	-	-	3	0	-	??_GCVolume@@UAEPAXI@Z[2]@009fcd10	?EmitCVolumeDestructor@?A0x61a8a0aa@@YAXPAVCVolume@@@Z	~CVolume
+00a68370	RELOCATION_MATCH	PASS	RELOC_ALIAS:	?Initialise@CVolumeTexture@@QAE_NABVC3DExtentsI@@JABVCPixelF	egor,fablewin	-	genuine	genuine	-	-	8	0	-	?GFGetTopBit@@YIKK@Z[2]@0099fdb0	?ReferenceInitialise@?A0xffb48e8c@@YAP8CVolumeTexture@@AE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@ZXZ	Initialise
+00a685e0	RELOCATION_MATCH	PASS	RELOC_NAME:	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z	egor,fablewin	-	genuine	genuine	-	-	2	0	-	-	?ReferenceLock@?A0x655c259a@@YAP8CVolumeTexture@@AE?AVCVolumeLockedBox@@KK@ZXZ	Lock

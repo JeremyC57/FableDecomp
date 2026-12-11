@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00485815   RELOCATION_MATCH PASS   GetSubDef<CCreatureDef>
+00669580   RELOCATION_MATCH PASS   GetSubDef<CSpecialEffectsDef>
+007d4bd0   RELOCATION_MATCH PASS   GetSubDef<CTavernGameCoinGolfDef>
+008f27a0   RELOCATION_MATCH PASS   GetSubDef<CTavernGameCardBaseDef>
+
+WINS: 4
+  00485815 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+  00669580 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+  007d4bd0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z
+  008f27a0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTavernGameCardBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z

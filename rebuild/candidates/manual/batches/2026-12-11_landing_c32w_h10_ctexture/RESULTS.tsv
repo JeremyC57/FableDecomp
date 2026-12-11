@@ -1,0 +1,9 @@
+address	verdict	old	new	reason
+004372a0	ACCEPT	?GetWidth@CTexture@@QBEKK@Z	?GetWidth@CTexture@@QBEKK@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+004372c0	ACCEPT	?GetHeight@CTexture@@QBEKK@Z	?GetHeight@CTexture@@QBEKK@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+009f9d80	ACCEPT	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+009f9db0	ACCEPT	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS
+009f9de0	ACCEPT	?Unlock@CTexture@@QAEXK@Z	?Unlock@CTexture@@QAEXK@Z	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS
+009f9df0	ACCEPT	?GetNoLevels@CTexture@@QBEJXZ	?GetNoLevels@CTexture@@QBEJXZ	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS
+009f9e80	ACCEPT	?GetLevelByteLength@CTexture@@QBEJJ@Z	?GetLevelByteLength@CTexture@@QBEJJ@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+009fa450	ACCEPT	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

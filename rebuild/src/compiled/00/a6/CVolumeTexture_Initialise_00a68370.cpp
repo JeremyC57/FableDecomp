@@ -20,121 +20,57 @@
 // Naming (NF161, 2026-11-20, q4196): the global allocator 0x013CAA90 is the protected static ?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
 //   (Ego_r.pdb / FableWin.pdb / Ego_d.pdb), reached through the public inline ?Get@CMemoryAllocator@@SIPAV1@XZ (FableWin.pdb / Ego_d.pdb) of
 //   the shared engine/CMemoryAllocator.h; was the descriptive extern ?g_pGlobalAllocator_013caa90@@3PAVCMemoryAllocator@@A on a row-local model.
-#include "fable_compiler.h"
-struct IDirect3DDevice9;
-struct IDirect3DVolumeTexture9;
-#include "engine/CCountedPointer.h"
-
-class CDisplayManager {
-public:
-    unsigned char     _pad00[0x58];
-    IDirect3DDevice9* D3DDevice;            // +0x58
-};
-class CSystemManager {
-public:
-    unsigned char                    _pad00[0x60];
-    CCountedPointer<CDisplayManager> PDisplayManager;   // +0x60
-};
-CSystemManager* __fastcall GFGetSystemManager();        // 0x009A4EC0
-
-extern "C" long __stdcall D3DXCreateVolumeTexture(IDirect3DDevice9* device, unsigned int width, unsigned int height,
-    unsigned int depth, unsigned int mip_levels, unsigned long usage, long format, long pool,
-    IDirect3DVolumeTexture9** volume_texture);         // 0x00BFEFF2 (d3dx9 import)
-
-#include "engine/CD3DFormatInfo.h"   // CD3DFormatInfo + GD3DFormats 0x0129BA40 (NF28: was a local struct model and g_D3DFormatInfo)
-
-class CPixelFormat {
-public:
-    long FormatIndex;                       // +0x00
-};
-class C2DExtentsI {
-public:
-    long X;                                 // +0x00
-    long Y;                                 // +0x04
-};
-class C3DExtentsI : public C2DExtentsI {
-public:
-    long Z;                                 // +0x08
-    C3DExtentsI(const C3DExtentsI& extents) { X = extents.X; Y = extents.Y; Z = extents.Z; }
-};
-enum EVolumePool { };
-
+// Coordinator fix (C32W, ruling R-LNK2005-HEADER, 2026-12-11): the row defined CVolumeTexture::Initialise strongly out of line, so the includers that
+//   emit the shared header body as a pick-any COMDAT (Codex pass 32 row 0x00A68690, whose header set this row now uses) gave LNK2005 in
+//   the /FORCE link. The row now includes that body and makes this object emit it out of line through an anonymous-namespace
+//   helper, so it emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88; the form of 0x008C7A70).
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
 #define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
 #define FABLE_RETAIL_CMEMORYALLOCATOR_GETALLOCATIONSIZE
-#include "rebuild_abi.h"
-#include "engine/CMemoryAllocator.h"   // NF161 (q4196): was a row-local CMemoryAllocator + extern g_pGlobalAllocator_013caa90
-extern unsigned long g_VolumeTextureMemoryBytes;        // 0x013D28E0
-
-FABLE_FORCEINLINE unsigned long __fastcall GFGetTopBit(unsigned long value)
+#define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_INIT
+#define FABLE_RETAIL_CPIXELFORMAT_BYTECOLOURDEPTH_OUTOFLINE
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CTEXTURE_LOCK
+#define FABLE_RETAIL_CTEXTURE_SWIZZLE_RECT
+#define FABLE_RETAIL_CTEXTURE_EXTENTS_INLINE
+#define FABLE_RETAIL_CTEXTURE_SIZED
+#define FABLE_RETAIL_CTEXTURE_LEVELS
+#define FABLE_RETAIL_CVOLUME
+#define FABLE_RETAIL_CVOLUME_LIFETIME
+#define FABLE_RETAIL_CVOLUME_CTORS
+#define FABLE_RETAIL_CVOLUME_HP7_DECLS
+#define FABLE_RETAIL_CVOLUME_DTOR_BODY
+#define FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+#define FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE
+#define FABLE_RETAIL_CVOLUMETEXTURE_GETASTEXTURELIST
+#define FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE_SLICES
+#define FABLE_RETAIL_C2DEXTENTSI_ORIGINAL_CTOR_BODIES_PASS22
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
+#define FABLE_RETAIL_GFGETNEXTPOWEROFTWO_FORCEINLINE
+#define FABLE_RETAIL_GFGETTOPBIT_FORCEINLINE
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CVOLUMETEXTURE_CREATE_BODY
+#define FABLE_RETAIL_CVOLUMETEXTURE_SLICE_BODIES
+#include "fable_assert.h"
+#include "engine/Direct3D9Types.h"
+#include "engine/C2DExtentsI.h"
+#include "engine/C3DExtentsI.h"
+#include "engine/CPixelFormat.h"
+#include "engine/CSurfaceLockedRect.h"
+#include "engine/CTexture.h"
+#include "engine/CVolume.h"
+#include "engine/CVolumeTexture.h"
+#include <string.h>
+#pragma intrinsic(memcpy)
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared CVolumeTexture::Initialise out of line as a pick-any COMDAT (retail 0x00A68370 is
+// that out-of-line copy). Internal to this TU; never called.
+bool (CVolumeTexture::* ReferenceInitialise())(const C3DExtentsI&, long, const CPixelFormat&, unsigned long, EVolumePool, bool)
 {
-    if (value == 0)
-        return (unsigned long)-1;
-    if (value >= 0x80000000)
-        return 31;
-    ++value;
-    long r = ((long)((1 << 16) - value) >> 31) & 16;
-    r += ((long)((1 << (r + 8)) - value) >> 31) & 8;
-    r += ((long)((1 << (r + 4)) - value) >> 31) & 4;
-    r += ((long)((1 << (r + 2)) - value) >> 31) & 2;
-    r += ((long)((1 << (r + 1)) - value) >> 31) & 1;
-    return r;
+    return &CVolumeTexture::Initialise;
 }
-FABLE_FORCEINLINE unsigned long __fastcall GFGetNextPowerOfTwo(unsigned long value)
-{
-    if (value == 0)
-        return 0;
-    return 1 << GFGetTopBit(value * 2 - 1);
-}
-
-class CVolumeTexture {
-public:
-    virtual ~CVolumeTexture();
-    IDirect3DVolumeTexture9* PD3DVolumeTexture;    // +0x04
-    long                     ByteLength;           // +0x08
-    void*                    PData;                // +0x0c
-
-    unsigned long Sizeof() const
-    {
-        unsigned long size = 0;
-        if (PD3DVolumeTexture) {
-            if (PData)
-                size = CMemoryAllocator::Get()->GetAllocationSize(PData) + 4;
-            else
-                return ByteLength + 4;
-        }
-        return size;
-    }
-    void Uninitialise();                           // 0x00A68060
-    bool Initialise(const C3DExtentsI& extents, long no_levels, const CPixelFormat& format, unsigned long usage,
-                    EVolumePool pool, bool flag);
-protected:
-    void CalcByteLength();                         // 0x00A67FF0
-    bool CreateTexture(const C3DExtentsI& size, long no_levels, unsigned long usage, const CPixelFormat& format,
-                       EVolumePool pool, bool flag);   // 0x00A68250
-};
-
-bool CVolumeTexture::CreateTexture(const C3DExtentsI& size, long no_levels, unsigned long usage, const CPixelFormat& format,
-                                   EVolumePool pool, bool)
-{
-    IDirect3DDevice9* device = GFGetSystemManager()->PDisplayManager.Data->D3DDevice;
-    long d3d_format = GD3DFormats[format.FormatIndex].D3DFormat;
-    return D3DXCreateVolumeTexture(device, size.X, size.Y, size.Z, no_levels, usage, d3d_format, pool,
-                                   &PD3DVolumeTexture) >= 0 ? true : false;
-}
-
-bool CVolumeTexture::Initialise(const C3DExtentsI& extents, long no_levels, const CPixelFormat& format, unsigned long usage,
-                                EVolumePool pool, bool flag)
-{
-    Uninitialise();
-    C3DExtentsI size(extents);
-    size.X = GFGetNextPowerOfTwo(size.X);
-    size.Y = GFGetNextPowerOfTwo(size.Y);
-    size.Z = GFGetNextPowerOfTwo(size.Z);
-    if (no_levels != 1)
-        no_levels = 1;
-    if (!CreateTexture(size, no_levels, usage, format, pool, flag))
-        return false;
-    CalcByteLength();
-    g_VolumeTextureMemoryBytes += Sizeof();
-    return true;
 }

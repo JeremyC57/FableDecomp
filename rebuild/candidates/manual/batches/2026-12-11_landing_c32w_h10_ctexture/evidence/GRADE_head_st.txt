@@ -1,0 +1,34 @@
+addr       parity           behav  name
+004372a0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+004372a0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+004372a0   HEADER_POLICY    -      GetTextWidthFromText
+004372c0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+004372c0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+004372c0   HEADER_POLICY    -      operator[]
+009f9d80   RELOCATION_MATCH PASS   GetPixelFormat
+009f9db0   MATCH            PASS   GetDimensions
+009f9de0   MATCH            PASS   Unlock
+009f9df0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+009f9df0   HEADER_POLICY    -      GetNoLevels
+009f9e80   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+009f9e80   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+009f9e80   HEADER_POLICY    -      GetLevelByteLength
+009fa450   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CRenderManager2D (engine/CRenderManager2D.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CRenderManager (engine/CRenderManager.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CSurfaceLockedRect (engine/CSurfaceLockedRect.h)
+009fa450   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+009fa450   HEADER_POLICY    -      Lock
+
+WINS: 3
+  009f9d80 RELOCATION_MATCH CTexture::?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ
+  009f9db0 MATCH CTexture::?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z
+  009f9de0 MATCH CTexture::?Unlock@CTexture@@QAEXK@Z
+EXIT 0

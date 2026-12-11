@@ -13,66 +13,63 @@
 // `level` argument (`lea ecx,[esp+4Ch]`), `imul` by Height then Width (the source multiplies Width * Height), `shr 3`.
 // Layout: PDB CTexture (PD3DTexture +0, the ByteLength/AllocationSource bitfield word +4); engine/CTexture.h flattens
 // the bitfields into byte arrays, so the class is modelled locally with the PDB names.
-enum _D3DFORMAT { D3DFMT_UNKNOWN = 0, D3DFMT_A8R8G8B8 = 21, D3DFMT_D24S8 = 75, D3DFMT_DXT1 = 0x31545844, D3DFMT_DXT3 = 0x33545844, D3DFMT_DXT5 = 0x35545844, D3DFMT_FORCE_DWORD = 0x7fffffff };   // naming wave 25: the D3D format enum (Initialise takes it)
-struct D3DSURFACE_DESC_Local {                     // D3DSURFACE_DESC, 0x20 bytes
-    _D3DFORMAT Format;                          // +0x00 D3DFORMAT
-    unsigned long Type;                            // +0x04
-    unsigned long Usage;                           // +0x08
-    unsigned long Pool;                            // +0x0c
-    unsigned long MultiSampleType;                 // +0x10
-    unsigned long MultiSampleQuality;              // +0x14
-    unsigned long Width;                           // +0x18
-    unsigned long Height;                          // +0x1c
-};
-
-struct IDirect3DTexture9 {                         // IUnknown + IDirect3DResource9 + IDirect3DBaseTexture9 slots
-    virtual long __stdcall QueryInterface(const void* iid, void** object);   // slot 0
-    virtual unsigned long __stdcall AddRef();                                // slot 1
-    virtual unsigned long __stdcall Release();                               // slot 2
-    virtual long __stdcall GetDevice(void** device);                         // slot 3
-    virtual long __stdcall SetPrivateData(const void* guid, const void* data, unsigned long size, unsigned long flags);
-    virtual long __stdcall GetPrivateData(const void* guid, void* data, unsigned long* size);
-    virtual long __stdcall FreePrivateData(const void* guid);
-    virtual unsigned long __stdcall SetPriority(unsigned long priority);
-    virtual unsigned long __stdcall GetPriority();
-    virtual void __stdcall PreLoad();
-    virtual long __stdcall GetType();
-    virtual unsigned long __stdcall SetLOD(unsigned long lod);
-    virtual unsigned long __stdcall GetLOD();
-    virtual unsigned long __stdcall GetLevelCount();
-    virtual long __stdcall SetAutoGenFilterType(long filter);
-    virtual long __stdcall GetAutoGenFilterType();
-    virtual void __stdcall GenerateMipSubLevels();                           // slot 16
-    virtual long __stdcall GetLevelDesc(unsigned long level, D3DSURFACE_DESC_Local* desc);   // slot 17 (+0x44)
-};
-
-// CPixelFormat with its D3DFORMAT constructor (engine/CPixelFormat.h holds only the layout).
-class CPixelFormat { public:
-    long FormatIndex;                              // +0x00 (PDB CPixelFormat::FormatIndex)
-    CPixelFormat(_D3DFORMAT d3dFormat) { Initialise(d3dFormat); }
-    void Initialise(_D3DFORMAT d3dFormat);  // 0x009E3830
-public:
-    unsigned long GetColourDepth() const;   // 0x009E3820
-};
-
-class CTexture {
-public:
-    IDirect3DTexture9* PD3DTexture;                // +0x00
-    unsigned long      ByteLength : 28;            // +0x04
-    unsigned long      AllocationSource : 4;       // +0x04
-
-    CPixelFormat GetPixelFormat() const
-    {
-        D3DSURFACE_DESC_Local desc;
-        PD3DTexture->GetLevelDesc(0, &desc);
-        return CPixelFormat(desc.Format);
-    }
-    long GetLevelByteLength(long level) const;
-};
-
-long CTexture::GetLevelByteLength(long level) const
+// Coordinator fix (C32W, ruling R-LNK2005-HEADER, 2026-12-11): the row defined CTexture::GetLevelByteLength strongly out of line, so the includers that
+//   emit the shared header body as a pick-any COMDAT (Codex pass 32 row 0x009FB110, whose header set this row now uses) gave LNK2005 in
+//   the /FORCE link. The row now includes that body and makes this object emit it out of line through an anonymous-namespace
+//   helper, so it emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88; the form of 0x008C7A70).
+//   Inferred: FableWin.pdb keeps this function in lib_texture.obj and the retail address lies in the CTexture block, so retail may have
+//   defined it non-inline in lib_texture.cpp with its caller as a TU-mate; one row per TU cannot express that, and the shared header
+//   carries it as an inline (Codex pass 32). Object mode revisits it.
+#define FABLE_RETAIL_TEXTURE_STREAM_LOAD_PASS30
+#define FABLE_RETAIL_TEXTURE_STREAM_SAVE_PASS32
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CTEXTURE_LOCK
+#define FABLE_RETAIL_CTEXTURE_LOADFROMDATASTREAM
+#define FABLE_RETAIL_CTEXTURE_LEVELBYTELENGTH
+#define FABLE_RETAIL_CTEXTURE_GETNOLEVELS
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_INIT
+#define FABLE_RETAIL_CPIXELFORMAT_COLOURDEPTH
+#define FABLE_RETAIL_CPIXELFORMAT_BYTECOLOURDEPTH_OUTOFLINE
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CRENDERMANAGERCORE
+#define FABLE_RETAIL_PASS22_CORE_COMPLETE_ORIGINAL_DECLARATION
+#define FABLE_RETAIL_PASS22_CORE_ORIGINAL_BUFFER_ACCESSORS
+#define FABLE_RETAIL_PASS22_RENDERSTATE_ORIGINAL_METHOD_ORDER
+#define FABLE_RETAIL_PASS22_SHADER_ORIGINAL_METHOD_ORDER
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32
+#define FABLE_RETAIL_CINDEXBUFFER
+#define FABLE_RETAIL_CRENDERMANAGER2D
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DExtentsI.h"
+#include "engine/CSurfaceLockedRect.h"
+#include "engine/CPixelFormat.h"
+#include "engine/CTexture.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CTextureFileInfo.h"
+#include "engine/Direct3DTexture9.h"
+#include "engine/CSystemManager.h"
+#include "engine/CDisplayManager.h"
+#include "engine/CRenderManager.h"
+#include "engine/CTextureStreamLoad.h"
+#include <string.h>
+#ifdef _MSC_VER
+#pragma intrinsic(memcpy)
+#endif
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared CTexture::GetLevelByteLength out of line as a pick-any COMDAT (retail 0x009F9E80 is
+// that out-of-line copy). Internal to this TU; never called.
+long (CTexture::* ReferenceGetLevelByteLength())(long) const
 {
-    D3DSURFACE_DESC_Local desc;
-    PD3DTexture->GetLevelDesc(level, &desc);
-    return GetPixelFormat().GetColourDepth() * desc.Width * desc.Height / 8;
+    return &CTexture::GetLevelByteLength;
+}
 }

@@ -11,6 +11,20 @@
 //   (FABLE_RETAIL_CVOLUMETEXTURE_GETASTEXTURELIST declares Lock and GetDimensions; GetDimensions' inline body is defined here over this
 //   row's IDirect3DVolumeTexture9 model, as row 0x00A68910 does); the D3D base interfaces are engine/Direct3DTexture9.h's.
 //   Not shared (no header exists): CVolumeLockedBox, IDirect3DVolumeTexture9 and the three D3D volume structs.
+// Coordinator fix (C32W, ruling R-LNK2005-HEADER, 2026-12-11): the row defined CVolumeTexture::Lock strongly out of line, so the includers that
+//   emit the shared header body as a pick-any COMDAT (Codex pass 32 row 0x00A68DE0, whose header set this row now uses) gave LNK2005 in
+//   the /FORCE link. The row now includes that body and makes this object emit it out of line through an anonymous-namespace
+//   helper, so it emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88; the form of 0x008C7A70).
+#define FABLE_RETAIL_VOLUME_LOAD_FROM_STREAM_PASS32
+#define FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+#define FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE
+#define FABLE_RETAIL_CVOLUMETEXTURE_GETASTEXTURELIST
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_INIT
+#define FABLE_RETAIL_CPIXELFORMAT_BYTECOLOURDEPTH_OUTOFLINE
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CTEXTURE
 #define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
 #define FABLE_RETAIL_SCOPED_PTR
@@ -25,19 +39,22 @@
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32
 #define FABLE_RETAIL_CINDEXBUFFER
 #define FABLE_RETAIL_CRENDERMANAGER2D
-#define FABLE_RETAIL_CVOLUMETEXTURE_GETASTEXTURELIST
-#include <string.h>
-#include "fable_compiler.h"
+#define FABLE_RETAIL_VOLUME_SAVE_LOCK_BODY_PASS30
+#define FABLE_RETAIL_VOLUME_LOCKED_BOX_CTORS_PASS30
 #include "stlport/fable_containers.h"
-#include "engine/C3DExtentsI.h"
-#include "engine/Direct3DTexture9.h"
-#include "engine/CSystemManager.h"
-#include "engine/CDisplayManager.h"
-#include "engine/CRenderManager.h"
 #include "engine/CVolumeTexture.h"
-struct _D3DVOLUME_DESC{_D3DFORMAT Format;_D3DRESOURCETYPE Type;unsigned long Usage;_D3DPOOL Pool;unsigned int Width,Height,Depth;};struct _D3DBOX{unsigned int Left,Top,Right,Bottom,Front,Back;};struct _D3DLOCKED_BOX{int RowPitch,SlicePitch;void*pBits;};
-struct IDirect3DVolume9;struct IDirect3DVolumeTexture9:public IDirect3DBaseTexture9{virtual long __stdcall GetLevelDesc(unsigned int,_D3DVOLUME_DESC*)=0;virtual long __stdcall GetVolumeLevel(unsigned int,IDirect3DVolume9**)=0;virtual long __stdcall LockBox(unsigned int,_D3DLOCKED_BOX*,const _D3DBOX*,unsigned long)=0;virtual long __stdcall UnlockBox(unsigned int)=0;virtual long __stdcall AddDirtyBox(const _D3DBOX*)=0;};
-class CVolumeLockedBox{public:C3DExtentsI Dimensions;long RowPitch,SlicePitch;unsigned char*PMem;CVolumeLockedBox(){}CVolumeLockedBox(const CVolumeLockedBox&o):Dimensions(o.Dimensions),RowPitch(o.RowPitch),SlicePitch(o.SlicePitch),PMem(o.PMem){}};
-inline C3DExtentsI CVolumeTexture::GetDimensions(unsigned long level)const{_D3DVOLUME_DESC desc;PD3DVolumeTexture->GetLevelDesc(level,&desc);return C3DExtentsI(desc.Width,desc.Height,desc.Depth);}
-CVolumeLockedBox CVolumeTexture::Lock(unsigned long level,unsigned long flags){C3DExtentsI dimensions=GetDimensions(level);_D3DBOX box;box.Front=0;box.Top=0;box.Left=0;box.Bottom=dimensions.Y;box.Right=dimensions.X;box.Back=dimensions.Z;CSystemManager*system=GFGetSystemManager();system->GetDisplayManager()->GetRenderManager().WaitWhileResourceIsBusy(PD3DVolumeTexture,1.0f);_D3DLOCKED_BOX locked;if(PD3DVolumeTexture->LockBox(level,&locked,&box,flags)>=0){CVolumeLockedBox result;result.Dimensions=dimensions;result.RowPitch=locked.RowPitch;result.SlicePitch=locked.SlicePitch;result.PMem=(unsigned char*)locked.pBits;return result;}return CVolumeLockedBox();}
-FABLE_STATIC_ASSERT(sizeof(CVolumeLockedBox)==24);
+#include "engine/CVolumeTextureFileInfo.h"
+#include "engine/CVolumeLockedBox.h"
+#include "engine/CDataInputStream.h"
+#include <string.h>
+#ifdef _MSC_VER
+#pragma intrinsic(memcpy)
+#endif
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared CVolumeTexture::Lock out of line as a pick-any COMDAT (retail 0x00A685E0 is
+// that out-of-line copy). Internal to this TU; never called.
+CVolumeLockedBox (CVolumeTexture::* ReferenceLock())(unsigned long, unsigned long)
+{
+    return &CVolumeTexture::Lock;
+}
+}
