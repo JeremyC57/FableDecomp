@@ -3,7 +3,7 @@
 // Leaf: ??_GCInitBaseClass@@UAEPAXI@Z
 // Shape: the constant 1 in al for both `cmp cl,al` and `test [esp+8],al`, `mov eax,esi`, `ret 4`.
 #include "fable_compiler.h"
-extern long g_initialisedCount_013bca14;          // 0x013BCA14
+extern unsigned long GNoInitClassesInitialised;   // 0x013BCA14 (C32X: Ego_d.pdb public ?GNoInitClassesInitialised@@3KA, as 0x0099A360 / 0x0099A410)
 void __cdecl operator delete(void* block);         // 0x00BFE9BC
 class CBaseClass { public:                                // vtable 0x01231710
     virtual ~CBaseClass() { }
@@ -16,7 +16,7 @@ class CInitBaseClass : public CBaseClass { public:               // vtable 0x012
 FABLE_FORCEINLINE CInitBaseClass::~CInitBaseClass()
 {
     if (m_initialised == true) {
-        --g_initialisedCount_013bca14;
+        --GNoInitClassesInitialised;
         m_initialised = false;
     }
 }

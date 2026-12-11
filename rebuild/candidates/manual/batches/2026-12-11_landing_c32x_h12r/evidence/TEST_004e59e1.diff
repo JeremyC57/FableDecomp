@@ -1,0 +1,9 @@
+39a40,41
+> // C32X (h12 caller respell): the row now calls the virtual ~CInitBaseClass 0x0099A410 (??1CInitBaseClass@@UAE@XZ, Ego_r.pdb +
+> // FableWin.pdb) through engine/CInitBaseClass.h; this stand-in has the same spelling and the header's 8 bytes (vfptr + Valid).
+42,43c44,45
+<     unsigned char _body[8];
+<     ~CInitBaseClass();
+---
+>     virtual ~CInitBaseClass();
+>     bool Valid;

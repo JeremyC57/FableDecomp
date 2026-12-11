@@ -1,0 +1,17 @@
+addr       parity           behav  name
+0099a490   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+0099a490   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+0099a490   HEADER_POLICY    -      `scalar deleting destructor'
+004e59e1   WARN SHARED_HEADER_AVAILABLE CFireEffectCreationSet (engine/CFireEffectCreationSet.h)
+004e59e1   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e59e1   HEADER_POLICY    -      Transfer<CFireEffectCreationSet>
+00419352   WARN STANDIN_LEAF ?Destroy@Pair@@QAEXXZ (catalog CNetworkClient::~CNetworkClient; generic placeholder)
+00419352   RELOCATION_MATCH PASS   ~CNetworkClient
+004e0a1f   WARN RELOC_NAME: ?inner@FableDestVal_004e0a1f_t@@QAIXXZ -> 004dd470 labelled '_global::StdList_Dtor_004dd470'
+004e0a1f   WARN STANDIN_LEAF @FableDestVal_004e0a1f@4 (catalog CFireEffectCreationSet::~CFireEffectCreationSet; address-only name)
+004e0a1f   RELOCATION_MATCH PASS   ~CFireEffectCreationSet
+
+WINS: 2
+  00419352 RELOCATION_MATCH CNetworkClient::?Destroy@Pair@@QAEXXZ
+  004e0a1f RELOCATION_MATCH CFireEffectCreationSet::@FableDestVal_004e0a1f@4
+EXIT 0

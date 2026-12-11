@@ -41,11 +41,9 @@ template <class V, class K, class C>
 void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& stream,
     const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& value);           // 0x004E5A39 for <long,CDefString>
 
-class CInitBaseClass {                                  // the 8-byte base of CFireEffectCreationSet
-public:
-    unsigned char _body[8];
-    ~CInitBaseClass();                                  // 0x0099A410
-};
+// The 8-byte base (C32X, h12 caller respell): the shared engine/CInitBaseClass.h, whose destructor 0x0099A410 is virtual
+// (Ego_r.pdb + FableWin.pdb ??1CInitBaseClass@@UAE@XZ; CBaseClass's destructor is virtual), not a local non-virtual stand-in.
+#include "engine/CInitBaseClass.h"
 
 class CFireEffectCreationSet : public CInitBaseClass {
 public:

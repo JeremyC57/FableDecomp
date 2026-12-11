@@ -1,0 +1,8 @@
+6c6
+< extern long g_initialisedCount_013bca14;          // 0x013BCA14
+---
+> extern unsigned long GNoInitClassesInitialised;   // 0x013BCA14 (C32X: Ego_d.pdb public ?GNoInitClassesInitialised@@3KA, as 0x0099A360 / 0x0099A410)
+19c19
+<         --g_initialisedCount_013bca14;
+---
+>         --GNoInitClassesInitialised;

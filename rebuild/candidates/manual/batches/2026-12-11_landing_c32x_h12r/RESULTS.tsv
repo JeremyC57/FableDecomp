@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+0099a490	ACCEPT	??_GCInitBaseClass@@UAEPAXI@Z	??_GCInitBaseClass@@UAEPAXI@Z	C32X unit H12R (caller respell to the PDB spellings; strict unchanged from HEAD): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+004e59e1	ACCEPT	??$Transfer@VCFireEffectCreationSet@@@CPersistContext@@QAEXAAVCFireEffectCreationSet@@@Z	??$Transfer@VCFireEffectCreationSet@@@CPersistContext@@QAEXAAVCFireEffectCreationSet@@@Z	C32X unit H12R (caller respell to the PDB spellings; strict unchanged from HEAD): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+00419352	ACCEPT	?Destroy@Pair@@QAEXXZ	?Destroy@Pair@@QAEXXZ	C32X unit H12R (caller respell to the PDB spellings; strict unchanged from HEAD): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+004e0a1f	ACCEPT	@FableDestVal_004e0a1f@4	@FableDestVal_004e0a1f@4	C32X unit H12R (caller respell to the PDB spellings; strict unchanged from HEAD): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

@@ -1,0 +1,6 @@
+# leaf ??$Transfer@VCFireEffectCreationSet@@@CPersistContext@@QAEXAAVCFireEffectCreationSet@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCFireEffectCreationSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCFireEffectCreationSet@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCFireEffectCreationSet@@@@QAEXAAVCDataOutputStream@@ABVCFireEffectCreationSet@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CFireEffectCreationSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCFireEffectCreationSet@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCFireEffectCreationSet@@@@QAE@XZ

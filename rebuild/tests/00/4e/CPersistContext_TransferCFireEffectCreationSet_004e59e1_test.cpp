@@ -37,10 +37,12 @@ template <> void __fastcall GFSerialiseMapBinaryIn<long, CDefString, CCompareDef
 template <> void __fastcall GFSerialiseMapBinaryOut<long, CDefString, CCompareDefString<long> >(CDataOutputStream& s,
     const TContainmentMap& v) { std::strcat(g_seq, "O"); g_stream = &s; g_map = &v; }
 
+// C32X (h12 caller respell): the row now calls the virtual ~CInitBaseClass 0x0099A410 (??1CInitBaseClass@@UAE@XZ, Ego_r.pdb +
+// FableWin.pdb) through engine/CInitBaseClass.h; this stand-in has the same spelling and the header's 8 bytes (vfptr + Valid).
 class CInitBaseClass {
 public:
-    unsigned char _body[8];
-    ~CInitBaseClass();
+    virtual ~CInitBaseClass();
+    bool Valid;
 };
 CInitBaseClass::~CInitBaseClass() { std::strcat(g_seq, "b"); }
 

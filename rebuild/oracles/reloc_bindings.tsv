@@ -71,7 +71,6 @@ __ftol2	00bfea70	00405f40
 ?Shutdown@CMainGameComponent@@QAEXXZ	004175e5	00418b7a
 ??0CGameEventPackage@@QAE@XZ	00419220	00419323
 ??_7CNetworkClient@@6B@	0122edac	00419323
-?Release_0099a410@Part@@QAEXXZ	0099a410	00419352
 ??_7CFrameRateSmoother@@6B@	0122f168	00419747
 ??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	0041a4c0
 ?Uninitialise@CGraphicFrameData@@QAEXXZ	009fcba0	0041c0e0
@@ -907,7 +906,6 @@ _FreeThing@4	00451b82	00453630
 ??0CMember_004df974@@QAE@XZ	004df974	004e0a05
 ??_7CFireEffectCreationSet@@6B@	012421d4	004e0a05
 ?inner@FableDestVal_004e0a1f_t@@QAIXXZ	004dd470	004e0a1f
-?outer@FableDestVal_004e0a1f_t@@QAIXXZ	0099a410	004e0a1f
 ??_7CTCGatherPointBase@@6B@	012421e4	004e0aab
 ??_7CTCGatherPointBuilding@@6B@	01242264	004e0afb
 ??_7CTCGatherPointRadialArea@@6B@	012422e4	004e0b23
@@ -972,7 +970,6 @@ _FreeThing@4	00451b82	00453630
 ?Transfer_004e504a@CPersistContext@@QAEXPAJ@Z	004e504a	004e5011
 ?Transfer_004e527e@CPersistContext@@QAEXPAJ@Z	004e527e	004e5011
 ??0CFireEffectCreationSet@@QAE@XZ	004e0a05	004e59e1
-??1CInitBaseClass@@QAE@XZ	0099a410	004e59e1
 ??1?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ	004dd470	004e59e1
 ??$GFSerialiseMapBinaryOut@JVCDefString@@V?$CCompareDefString@J@@@@YIXAAVCDataOutputStream@@ABV?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@@Z	004e5a39	004e59e1
 ??0CGroupMemberMap@@QAE@XZ	004e4082	004e5c2f
@@ -3601,7 +3598,6 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 ?g_initBaseClassCount_013bca18@@3JA	013bca18	0099a310
 ??_7CBaseClass@@6B@	01231710	0099a430
 ??_7CBaseObject@@6B@	0129a7d8	0099a430
-?g_initialisedCount_013bca14@@3JA	013bca14	0099a490
 __imp__SetFilePointer@16	0143fde8	0099a560
 __imp__FlushFileBuffers@4	0143fda8	0099a920
 ??0CStringFileArgument@@QAE@ABU0@@Z	0099ec30	0099ac90

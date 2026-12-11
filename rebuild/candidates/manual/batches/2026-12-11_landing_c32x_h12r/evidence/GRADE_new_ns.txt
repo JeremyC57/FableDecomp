@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0099a490   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+0099a490   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+0099a490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e59e1   WARN SHARED_HEADER_AVAILABLE CFireEffectCreationSet (engine/CFireEffectCreationSet.h)
+004e59e1   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e59e1   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@JVCDefString@@V?$CCompareDefString@J@@@@YIXAAVCDataOutputStream@@ABV?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@@Z -> 004e5a39 labelled '_global::WriteState_004e5a39'
+004e59e1   WARN RELOC_NAME: ??1?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ -> 004dd470 labelled '_global::StdList_Dtor_004dd470'
+004e59e1   RELOCATION_MATCH PASS   Transfer<CFireEffectCreationSet>
+00419352   WARN STANDIN_LEAF ?Destroy@Pair@@QAEXXZ (catalog CNetworkClient::~CNetworkClient; generic placeholder)
+00419352   RELOCATION_MATCH PASS   ~CNetworkClient
+004e0a1f   WARN RELOC_NAME: ?inner@FableDestVal_004e0a1f_t@@QAIXXZ -> 004dd470 labelled '_global::StdList_Dtor_004dd470'
+004e0a1f   WARN STANDIN_LEAF @FableDestVal_004e0a1f@4 (catalog CFireEffectCreationSet::~CFireEffectCreationSet; address-only name)
+004e0a1f   RELOCATION_MATCH PASS   ~CFireEffectCreationSet
+
+WINS: 4
+  0099a490 RELOCATION_MATCH CInitBaseClass::??_GCInitBaseClass@@UAEPAXI@Z
+  004e59e1 RELOCATION_MATCH CPersistContext::??$Transfer@VCFireEffectCreationSet@@@CPersistContext@@
+  00419352 RELOCATION_MATCH CNetworkClient::?Destroy@Pair@@QAEXXZ
+  004e0a1f RELOCATION_MATCH CFireEffectCreationSet::@FableDestVal_004e0a1f@4
+EXIT 0

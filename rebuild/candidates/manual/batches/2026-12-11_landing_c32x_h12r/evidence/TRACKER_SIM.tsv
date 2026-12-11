@@ -1,0 +1,3 @@
+address	old	new	pdb_spelling	fix	spellings_new
+0099a410	split_fixable	agree_pdb	??1CInitBaseClass@@UAE@XZ	other	??1CInitBaseClass@@UAE@XZ (009a5800,self)
+013bca14	split_fixable	agree_pdb	?GNoInitClassesInitialised@@3KA	other	?GNoInitClassesInitialised@@3KA (0099a360)

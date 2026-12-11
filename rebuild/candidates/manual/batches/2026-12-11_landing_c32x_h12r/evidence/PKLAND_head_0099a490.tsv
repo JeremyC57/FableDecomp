@@ -1,0 +1,7 @@
+# leaf ??_GCInitBaseClass@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	0099a2e0	b,c	pickany	7	7	n	n	??1CBaseClass@@UAE@XZ
+EQ_AMBIG	NEQ	004371f0	bf,c	pickany	31	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	EQ	0099a470	c	pickany	31	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	0099a2d0	b,c	pickany	9	9	n	n	??0CBaseClass@@QAE@XZ
+NEQ	NEQ	0099a310	b,c	pickany	9	19	n	n	??0CInitBaseClass@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeInitBaseClass_0099a490@@YAPAXXZ

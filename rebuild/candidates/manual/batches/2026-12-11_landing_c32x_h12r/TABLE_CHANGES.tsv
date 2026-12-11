@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Release_0099a410@Part@@QAEXXZ	0099a410	00419352	C32X unit H12R: stand-in for ~CInitBaseClass, witnessed only by this row; after the respell the row object references ??1CInitBaseClass@@UAE@XZ (Ego_r.pdb + FableWin.pdb), already bound to 0099a410 by witness 009a5800
+delete	?outer@FableDestVal_004e0a1f_t@@QAIXXZ	0099a410	004e0a1f	C32X unit H12R: stand-in for ~CInitBaseClass, witnessed only by this row; after the respell the row object references ??1CInitBaseClass@@UAE@XZ (Ego_r.pdb + FableWin.pdb), already bound to 0099a410 by witness 009a5800
+delete	??1CInitBaseClass@@QAE@XZ	0099a410	004e59e1	C32X unit H12R: stand-in for ~CInitBaseClass, witnessed only by this row; after the respell the row object references ??1CInitBaseClass@@UAE@XZ (Ego_r.pdb + FableWin.pdb), already bound to 0099a410 by witness 009a5800 (the non-virtual QAE spelling)
+delete	?g_initialisedCount_013bca14@@3JA	013bca14	0099a490	C32X unit H12R: stand-in for the counter, witnessed only by 0x0099A490; after the respell the row object references ?GNoInitClassesInitialised@@3KA (Ego_d.pdb public; one PDB set), already bound to 013bca14 by witness 0099a360

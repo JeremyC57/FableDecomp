@@ -5064,7 +5064,7 @@ va	section	kind	evidence
 0x013BCA00	.data	bound	?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA (witness 0099aa90)
 0x013BCA04	.data	bound	?g_tree_013bca04@@3UCRetailTree_node0x14@@A (witness 01223d40)
 0x013BCA10	.data	bound	?CurrentPath@NFile@@3VCWideString@@A (witness 01223d80)
-0x013BCA14	.data	bound	?g_initialisedCount_013bca14@@3JA (witness 0099a490)
+0x013BCA14	.data	bound	?GNoInitClassesInitialised@@3KA (witness 0099a360)
 0x013BCA18	.data	bound	?g_initBaseClassCount_013bca18@@3JA (witness 0099a310)
 0x013BCA20	.data	bound	?NoStrings@CWideString@@1JA (witness 0099aed0)
 0x013BCA24	.data	bound	?NullString@CWideString@@2V1@A (witness 0122a550)

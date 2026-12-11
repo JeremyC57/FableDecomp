@@ -1,0 +1,23 @@
+3c3,14
+< struct FableDestVal_004e0a1f_t
+---
+> // C32X (h12 caller respell): the row's tail call is now the virtual ~CInitBaseClass 0x0099A410 (??1CInitBaseClass@@UAE@XZ,
+> // Ego_r.pdb + FableWin.pdb), called qualified through engine/CInitBaseClass.h; this stand-in has the same spelling and the
+> // header's 8 bytes (vfptr + Valid), and counts the call as the old `outer` did.
+> static int g_inner = 0, g_outer = 0;
+> class CInitBaseClass
+> {
+> public:
+>     virtual ~CInitBaseClass();
+>     bool Valid;
+> };
+> CInitBaseClass::~CInitBaseClass() { g_outer++; }
+> struct FableDestVal_004e0a1f_t : CInitBaseClass
+5d15
+<     char pad[0x8];
+7d16
+<     void FABLE_FASTCALL outer();
+9d17
+< static int g_inner = 0, g_outer = 0;
+11d18
+< void FABLE_FASTCALL FableDestVal_004e0a1f_t::outer() { g_outer++; }

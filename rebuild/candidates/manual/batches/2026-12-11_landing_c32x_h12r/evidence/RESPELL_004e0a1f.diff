@@ -1,0 +1,15 @@
+7c7,10
+< struct FableDestVal_004e0a1f_t
+---
+> // C32X (h12 caller respell): the tail call goes to ~CInitBaseClass 0x0099A410 (Ego_r.pdb + FableWin.pdb ??1CInitBaseClass@@UAE@XZ,
+> // shared engine/CInitBaseClass.h), called directly (qualified), not the stand-in FableDestVal_004e0a1f_t::outer.
+> #include "engine/CInitBaseClass.h"
+> struct FableDestVal_004e0a1f_t : CInitBaseClass
+9d11
+<     char pad[0x8];
+11d12
+<     void FABLE_FASTCALL outer();
+19c20
+<     self->outer();
+---
+>     self->CInitBaseClass::~CInitBaseClass();
