@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00404310	ACCEPT	?GetCRC@CCharString@@QBEKXZ	?GetCRC@CCharString@@QBEKXZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+0099f100	ACCEPT	??YCCharString@@QAEABV0@PBD@Z	??YCCharString@@QAEABV0@PBD@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+0099f180	ACCEPT	??YCCharString@@QAEABV0@D@Z	??YCCharString@@QAEABV0@D@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+009a0430	ACCEPT	??1CCharStringData@@QAE@XZ	??1CCharStringData@@QAE@XZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

@@ -1,0 +1,4 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+0043ce90	MATCH	PASS	-	?Initialise@C3DVector@@QAEXMMM@Z	fablewin	-	genuine	genuine	-	-	0	0	-	-	?ReferenceInitialise@?A0x6dabad33@@YAP8C3DVector@@AEXMMM@ZXZ	Initialise
+00c25860	MATCH	PASS	-	?Cross@C3DVector@@QBE?BV1@ABV1@@Z	fablewin	-	genuine	genuine	-	-	0	0	-	-	?ReferenceCross@?A0xe9090014@@YAP8C3DVector@@BE?BV2@ABV2@@ZXZ	Cross
+00c25970	MATCH	PASS	-	?GetMagnitude@C3DVector@@QBEMXZ	fablewin	-	genuine	genuine	-	-	0	0	-	-	?ReferenceGetMagnitude@?A0xaa1a51ec@@YAP8C3DVector@@BEMXZXZ	GetMagnitude

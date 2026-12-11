@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00415a10   MATCH            PASS   fabs
+
+WINS: 1
+  00415a10 MATCH _global::?fabs@@YAMM@Z
+EXIT 0

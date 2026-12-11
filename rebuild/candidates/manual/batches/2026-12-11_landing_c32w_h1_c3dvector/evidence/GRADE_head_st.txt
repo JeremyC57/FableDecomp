@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c25970   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00c25970   HEADER_POLICY    -      GetMagnitude
+00c25860   MATCH            PASS   Cross
+0043ce90   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0043ce90   HEADER_POLICY    -      Initialise
+
+WINS: 1
+  00c25860 MATCH C3DVector::?Cross@C3DVector@@QBE?BV1@ABV1@@Z
+EXIT 0

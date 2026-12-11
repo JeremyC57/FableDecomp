@@ -1,0 +1,3 @@
+address	old_leaf	new_leaf	basis
+00487050	??0CRightHandedSet	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	the symbol the new object emits (strict leaf gate)
+0049ce00	GetRight	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	the symbol the new object emits (strict leaf gate)

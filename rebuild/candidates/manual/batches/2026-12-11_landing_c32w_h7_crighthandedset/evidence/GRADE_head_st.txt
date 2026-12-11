@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0049ce00   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0049ce00   HEADER_POLICY    -      GetRight
+00487050   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00487050   HEADER_POLICY    -      CRightHandedSet
+
+WINS: 0
+EXIT 0

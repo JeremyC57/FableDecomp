@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00415a10	ACCEPT	?fabs@@YAMM@Z	?fabs@@YAMM@Z	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS

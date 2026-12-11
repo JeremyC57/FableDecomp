@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004cdae0   RELOCATION_MATCH PASS   GFRandom
+
+WINS: 1
+  004cdae0 RELOCATION_MATCH _global::?GFRandom@@YIKKPAK@Z
+EXIT 0

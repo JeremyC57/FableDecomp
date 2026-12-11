@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+remove	?Append@CBasicStringChar@@QAEXDJ@Z	009a0460	0099f180	coordinator: the ported 0x0099F180 calls ?Append@?$CBasicString@D@@QAEXDK@Z (bound at 0x009A0460, witness 0x0099F3B0); no other landed object references the stand-in spelling (census: rebuild/src, rebuild/include)

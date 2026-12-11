@@ -3627,7 +3627,6 @@ __imp__RegSetValueExW@24	0143fbe8	0099d0c0
 __imp__RegDeleteValueW@8	0143fc04	0099d1e0
 ?CreateFromCharString@CWideString@@SI?AV1@ABVCCharString@@@Z	0099b6a0	0099e480
 _strchr	00bfeda0	0099e5a0
-?Append@CBasicStringChar@@QAEXDJ@Z	009a0460	0099f180
 __vsnprintf	00bfedac	0099f1f0
 @CCharString_Detach@4	0099eaf0	0099f390
 ?Append@?$CBasicString@D@@QAEXDK@Z	009a0460	0099f3b0

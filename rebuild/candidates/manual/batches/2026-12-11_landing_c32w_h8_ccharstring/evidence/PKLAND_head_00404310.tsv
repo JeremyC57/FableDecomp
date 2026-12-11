@@ -1,0 +1,3 @@
+# leaf ?GetCRC@CCharString@@QBEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ

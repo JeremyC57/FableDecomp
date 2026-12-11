@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004cdae0	ACCEPT	?GFRandom@@YIKKPAK@Z	?GFRandom@@YIKKPAK@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

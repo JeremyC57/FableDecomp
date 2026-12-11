@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0043ce90   MATCH            PASS   Initialise
+00c25860   MATCH            PASS   Cross
+00c25970   MATCH            PASS   GetMagnitude
+
+WINS: 3
+  0043ce90 MATCH C3DVector::?Initialise@C3DVector@@QAEXMMM@Z
+  00c25860 MATCH C3DVector::?Cross@C3DVector@@QBE?BV1@ABV1@@Z
+  00c25970 MATCH C3DVector::?GetMagnitude@C3DVector@@QBEMXZ

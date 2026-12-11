@@ -11096,7 +11096,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13993	PRIORITY def9	00456948	??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z	closed	
 13994	PRIORITY def9	00842460	??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z	closed	
 13995	PRIORITY def9	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	closed	
-13996	PRIORITY def9	0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@QAE@AAVCThingCreatureBase@@@Z	open	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xa6057fe2@@QAE@AAVCThingCreatureBase@@@Z
+13996	PRIORITY def9	0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@QAE@AAVCThingCreatureBase@@@Z	open	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@QAE@AAVCThingCreatureBase@@@Z || ??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xa6057fe2@@QAE@AAVCThingCreatureBase@@@Z
 13997	PRIORITY def9	0085c190	??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	closed	
 13998	PRIORITY def9	005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	partial	??1CBase_005cc091@@QAE@XZ
 13999	PRIORITY def9	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	closed	

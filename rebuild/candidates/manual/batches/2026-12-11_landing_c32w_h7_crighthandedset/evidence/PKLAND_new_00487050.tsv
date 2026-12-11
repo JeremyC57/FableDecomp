@@ -1,0 +1,4 @@
+# leaf ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?EmitCRightHandedSetConstructor@?A0xdb745d87@@YAXPAXABVC3DVector@@1@Z

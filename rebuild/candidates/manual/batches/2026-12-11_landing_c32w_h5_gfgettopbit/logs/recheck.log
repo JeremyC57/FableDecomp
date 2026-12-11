@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0099fdb0   MATCH            PASS   GFGetTopBit
+
+WINS: 1
+  0099fdb0 MATCH _global::?GFGetTopBit@@YIKK@Z

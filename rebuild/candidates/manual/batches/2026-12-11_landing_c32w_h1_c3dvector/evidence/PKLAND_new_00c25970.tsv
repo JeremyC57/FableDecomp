@@ -1,0 +1,5 @@
+# leaf ?GetMagnitude@C3DVector@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetMagnitude@?A0x5a1de0ce@@YAP8C3DVector@@BEMXZXZ

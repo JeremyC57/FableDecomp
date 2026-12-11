@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0049ce00   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0049ce00   MATCH            PASS   GetRight
+00487050   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00487050   MATCH            PASS   CRightHandedSet
+
+WINS: 2
+  0049ce00 MATCH CRightHandedSet::GetRight
+  00487050 MATCH CRightHandedSet::??0CRightHandedSet
+EXIT 0

@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0049ce00	ACCEPT	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS
+00487050	ACCEPT	??0CRightHandedSet	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS

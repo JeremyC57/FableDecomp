@@ -1,0 +1,3 @@
+# leaf ?fabs@@YAMM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceFabsFloat@?A0x1b065fb7@@YAP6AMM@ZXZ

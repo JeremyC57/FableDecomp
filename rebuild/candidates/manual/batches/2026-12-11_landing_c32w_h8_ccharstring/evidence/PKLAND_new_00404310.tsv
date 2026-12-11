@@ -1,0 +1,6 @@
+# leaf ?GetCRC@CCharString@@QBEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+EQ	EQ	00403a00	b	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetCRC@?A0xc757c6af@@YAP8CCharString@@BEKXZXZ

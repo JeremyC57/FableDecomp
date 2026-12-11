@@ -1,0 +1,3 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00487050	MATCH	PASS	-	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	egor,fablewin	-	genuine	genuine	-	-	0	0	-	-	?EmitCRightHandedSetConstructor@?A0x2b73eca5@@YAXPAXABVC3DVector@@1@Z	CRightHandedSet
+0049ce00	MATCH	PASS	-	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	egor,fablewin	-	genuine	genuine	-	-	0	0	-	-	?ReferenceGetRight@?A0xa95096f6@@YAP8CRightHandedSet@@BE?AVC3DVector@@XZXZ	GetRight

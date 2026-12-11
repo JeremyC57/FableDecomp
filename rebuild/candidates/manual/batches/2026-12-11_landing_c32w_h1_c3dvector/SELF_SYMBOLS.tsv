@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	basis
+00c25970	GetMagnitude	?GetMagnitude@C3DVector@@QBEMXZ	the symbol the new object emits (strict leaf gate)

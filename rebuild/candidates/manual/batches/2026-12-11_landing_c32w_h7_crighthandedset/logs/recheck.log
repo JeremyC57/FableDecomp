@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00487050   MATCH            PASS   CRightHandedSet
+0049ce00   MATCH            PASS   GetRight
+
+WINS: 2
+  00487050 MATCH CRightHandedSet::??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+  0049ce00 MATCH CRightHandedSet::?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ

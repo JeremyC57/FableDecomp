@@ -1,0 +1,4 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+00c25970	OK	GetMagnitude	?GetMagnitude@C3DVector@@QBEMXZ	MATCH	HEADER_POLICY	MATCH	MATCH	PASS
+00c25860	OK	?Cross@C3DVector@@QBE?BV1@ABV1@@Z	?Cross@C3DVector@@QBE?BV1@ABV1@@Z	MATCH	MATCH	MATCH	MATCH	PASS
+0043ce90	OK	?Initialise@C3DVector@@QAEXMMM@Z	?Initialise@C3DVector@@QAEXMMM@Z	MATCH	HEADER_POLICY	MATCH	MATCH	PASS

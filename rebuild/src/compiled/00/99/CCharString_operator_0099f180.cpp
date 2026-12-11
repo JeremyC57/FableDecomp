@@ -10,52 +10,29 @@
 // Shape: with data, unshare and append the character once; without, `return *this = c;` through an inline copy of
 // operator=(char) (its unassign folds away on the null arm); inlining puts the {c, 0} buffer in the dead argument
 // slot, which a buffer written directly in this body does not get.
-#include "fable_compiler.h"
-#pragma pack(push, 1)
-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
-    char*         PData;                        // +0x00
-    unsigned long StringLength;                 // +0x04
-    unsigned long DataLength : 31;              // +0x08
-    bool          UseFastExtend : 1;            // +0x0c
-    CBasicStringChar(const char* text);         // 0x009A0590
-    void Append(char c, long count);            // 0x009A0460
-};
-class CCharStringData { public:                        // 17 bytes
-    CBasicStringChar Data;                      // +0x00
-    long             NoRefs;                    // +0x0d
-    CCharStringData(const char* text) : Data(text), NoRefs(1) { }
-};
-#pragma pack(pop)
-
-class CCharString {
-public:
-    CCharStringData* PStringData;               // +0x00
-    protected:
-    void MakeOwnCopyOfData();                   // 0x0099EAF0
-    public:
-    protected: void UnassignString(); public:                      // 0x0099E9B0
-    const CCharString& operator+=(char c);
-    // inline copy of operator=(char) 0x0099F040 for the empty-string arm (the null test of the unassign folds away)
-    FABLE_FORCEINLINE const CCharString& operator=(char c)
-    {
-        char text[2];
-        text[0] = c;
-        text[1] = '\0';
-        if (PStringData != 0)
-            UnassignString();
-        if (c != '\0')
-            PStringData = new CCharStringData(text);
-        return *this;
-    }
-};
-
-const CCharString& CCharString::operator+=(char c)
+// Coordinator fix (C32W, ruling R-LNK2005-HEADER, 2026-12-11): the row defined this strongly out of line over a local model, so the
+//   includers that emit the shared engine body (fable_string.h FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29 operator+=(char); Codex pass 32
+//   row 0x0099F7A0) gave LNK2005 in the /FORCE link. The row now includes that body and takes its address in an anonymous-namespace
+//   helper, so it emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88; form of 0x008C7A70).
+//   Inferred: FableWin.pdb keeps this function in lib_char_string.obj and the retail address lies in the char-string block
+//   (0x0099E9B0..0x009A0590), so retail may have defined it non-inline in that TU with its callers 0x0099F600 / 0x0099F7A0 as
+//   TU-mates; one row per TU cannot express that, and the shared header carries it as an inline (Codex pass 32). Object mode revisits it.
+#define FABLE_RETAIL_STLP_FILL_CHAR
+#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_SPRINTF
+#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
+#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
+#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#include "fable_string.h"
+namespace {
+// Fidelity: scaffolding, not retail: takes the address of the shared CCharString::operator+=(char) so this object emits it out of
+// line as a pick-any COMDAT (retail 0x0099F180 is that out-of-line copy). Internal to this TU; never called.
+const CCharString& (CCharString::* ReferenceAppendChar())(char)
 {
-    if (PStringData != 0)
-    {
-        MakeOwnCopyOfData();
-        PStringData->Data.Append(c, 1);
-        return *this;
-    }
-    return *this = c;
+    return &CCharString::operator+=;
+}
 }

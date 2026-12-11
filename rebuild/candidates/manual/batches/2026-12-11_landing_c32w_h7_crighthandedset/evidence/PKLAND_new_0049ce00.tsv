@@ -1,0 +1,4 @@
+# leaf ?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??TC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetRight@?A0x595727d4@@YAP8CRightHandedSet@@BE?AVC3DVector@@XZXZ
