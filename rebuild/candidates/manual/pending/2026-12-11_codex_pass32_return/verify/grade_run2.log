@@ -1,0 +1,451 @@
+addr       parity           behav  name
+004112a0   RELOCATION_MATCH LINK_FAIL TransferIn
+00419d30   RELOCATION_MATCH PASS   FUN_00419d30
+004a1cb0   RELOCATION_MATCH LINK_FAIL PreparePrimitivesForEngine
+0053e9a0   RELOCATION_MATCH LINK_FAIL vfunc_1
+00590f0b   RELOCATION_MATCH LINK_FAIL GetItemsListUIComponentPC
+005ac10e   WARN RELOC_NAME: ??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ -> 004dd1c4 labelled '_global::StdList_Dtor_004dd1c4'
+005ac10e   RELOCATION_MATCH LINK_FAIL ConstructActualBuyInventoryPC
+00605ce0   RELOCATION_MATCH LINK_FAIL UpdateVisitedRegions
+00651273   RELOCATION_MATCH LINK_FAIL vfunc_0
+00698170   WARN STANDIN_LEAF ?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z (catalog ?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z; names another function)
+00698170   RELOCATION_MATCH PASS   ?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z
+006a64d0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+006cddf0   WARN RELOC_NAME: ??0?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PBVCThingCreatureBase@@@1@@Z -> 006ce210 labelled 'CIndexBuffer::CIndexBuffer'
+006cddf0   WARN RELOC_NAME: ??1?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ -> 006ce220 labelled '_global::FreeMember0_006ce220'
+006cddf0   WARN STANDIN_LEAF ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z (catalog ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z; names another function)
+006cddf0   RELOCATION_MATCH LINK_FAIL ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
+  WARN leaf '?CalcCachedAnims@CAnimateThing@@ABEXXZ' matches no symbol in 0070e2a0.obj; graded the largest function
+0070e2a0   LEAF_MISMATCH(?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationB) PASS   CalcCachedAnims
+00752b00   RELOCATION_MATCH PASS   SetHeadLooking
+0078891d   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingGameObject@@V?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0xcadc600e@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0xcadc600e@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@AAV?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z -> 0078971d labelled 'GetAllThingsInRoughArea<CThingGameObject,std::vector<CThingGameObject*,std::allocator<CThingGameObject*>_>,CFilter_Bind4<CThingFilter_IsNotList,_anon_EDF0DD2A::CThingFilter_IsAbleToBeAttacked,std::unary_negate<CThingFilter_HasTC>,_anon_EDF0DD2A::CThingFilter_IsAffectedByTraps>_>'
+0078891d   WARN RELOC_NAME: ??1?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ -> 007898cc labelled '_global::StdList_Dtor_007898cc'
+0078891d   RELOCATION_MATCH TCC_FAIL PerformPossibleTrapDamage
+007a76f0   RELOCATION_MATCH LINK_FAIL CreateStartUpEffect
+007c0ad0   WARN RELOC_NAME: ?GEnableShots@NGlobalConsole@@3_NA -> 0137573f labelled 'g_bShotsEnabled'
+007c0ad0   RELOCATION_MATCH PASS   CreateShot
+007d2ff0   RELOCATION_MATCH FAIL   FrameUpdate
+007db5c0   RELOCATION_MATCH PASS   Split
+007f7ef0   WARN STANDIN_LEAF ??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z (catalog _Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>; names another function)
+007f7ef0   RELOCATION_MATCH LINK_FAIL unary_negate<CIsTriggerActivated>_>
+00807c30   WARN STANDIN_LEAF ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0x1945b2a4@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0x1945b2a4@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0x1945b2a4@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0x1945b2a4@@@std@@@@ABUrandom_access_iterator_tag@0@@Z (catalog std_remove_if_ByPredicate; names another function)
+00807c30   RELOCATION_MATCH LINK_FAIL std_remove_if_ByPredicate
+00837570   RELOCATION_MATCH PASS   Save
+00858e00   RELOCATION_MATCH PASS   GetHelperPointNamesFromStrikeEventName
+00873690   SRC_FAIL         TCC_FAIL CVertexBufferWin32_UpdateTransform
+008818a0   WARN STANDIN_LEAF ?DeleteScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z (catalog CEnvironmentSpellEffectInterface_UpdateRadialBlurParams; names another function)
+008818a0   RELOCATION_MATCH PASS   CEnvironmentSpellEffectInterface_UpdateRadialBlurParams
+008af990   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ -> 006ef790 labelled 'CRetailTreeIterator::Increment'
+008af990   RELOCATION_MATCH TCC_FAIL GetBestSpeechForCreature
+008e8e50   WARN STANDIN_LEAF ?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z (catalog GetStrafeAnimationName; names another function)
+008e8e50   RELOCATION_MATCH LINK_FAIL GetStrafeAnimationName
+008f18c0   WARN RELOC_NAME: ?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z -> 004bffc0 labelled '_global::TailJmp_ClearMeshEffect_004bffc0'
+008f18c0   RELOCATION_MATCH TCC_FAIL UpdateHighlightedCard
+0091e270   RELOCATION_MATCH LINK_FAIL IsEnemyRunningAway
+0092f310   SRC_FAIL         LINK_FAIL GetGossipPhrase
+00939670   WARN STANDIN_LEAF ?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ (catalog ?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ; names another function)
+00939670   RELOCATION_MATCH PASS   ?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ
+00941900   WARN STANDIN_LEAF ?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ (catalog ?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ; names another function)
+00941900   RELOCATION_MATCH PASS   ?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ
+00957c30   WARN STANDIN_LEAF ?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ (catalog ?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ; names another function)
+00957c30   RELOCATION_MATCH LINK_FAIL ?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ
+0096a8b0   WARN STANDIN_LEAF ?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z (catalog ?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z; names another function)
+0096a8b0   RELOCATION_MATCH PASS   ?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+009919c0   WARN RELOC_NAME: ??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z -> 009922f0 labelled 'SRecord::SRecord'
+009919c0   WARN RELOC_NAME: ??1CRegisteredBank@CASoundManager@@QAE@XZ -> 00992510 labelled 'CSoundBankRecord::~CSoundBankRecord'
+009919c0   WARN STANDIN_LEAF ?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z (catalog RegisterSoundBanks; names another function)
+009919c0   RELOCATION_MATCH PASS   RegisterSoundBanks
+0099f600   RELOCATION_MATCH PASS   operator+
+009a01c0   RELOCATION_MATCH PASS   ExtendData
+009f73c0   WARN RELOC_NAME: ?_M_decr@_List_iterator_base@std@@QAEXXZ -> 0041c7b0 labelled 'std::_List_const_iterator<std::_List_val<CVsyncCallbackTimer::CPendingQuery,std::allocator<CVsyncCallbackTimer::CPendingQuery>_>_>::operator--'
+009f73c0   RELOCATION_MATCH PASS   OnPostSwapScreens
+00a10390   RELOCATION_MATCH LINK_FAIL WordWrap_FindNextLineW
+00a18fc0   WARN STANDIN_LEAF ?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z (catalog ?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z; names another function)
+00a18fc0   RELOCATION_MATCH PASS   ?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+00a3a410   RELOCATION_MATCH TCC_FAIL AddFile
+00a43e80   RELOCATION_MATCH PASS   FUN_00a43e80
+00a44420   RELOCATION_MATCH PASS   GFIsPointInTriangle
+00a68690   RELOCATION_MATCH PASS   InitialiseSlicesFromTextureList
+00a77780   WARN STANDIN_LEAF ?IsConnectedToRegion@CNavRegion@@QBE_NABV1@@Z (catalog NavigationGraph_BreadthFirstSearch; names another function)
+00a77780   RELOCATION_MATCH PASS   NavigationGraph_BreadthFirstSearch
+00a90260   RELOCATION_MATCH PASS   CreateDegenerateTriangleIndexBuffer
+00ac9a60   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ac9a60   RELOCATION_MATCH TCC_FAIL FindAdjacentFaces
+00ae1a90   RELOCATION_MATCH LINK_FAIL ExecuteProgram
+00bc7660   RELOCATION_MATCH TCC_FAIL Render2DPrimitive
+00bebca0   RELOCATION_MATCH PASS   PreloadReflectionTexture
+00c20720   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+00c20720   RELOCATION_MATCH LINK_FAIL CheckState
+00c371c0   WARN RELOC_NAME: ?UpdateRadius@CGridCursor@@QAEXXZ -> 00c37050 labelled '_global::Script_UpdateFloatVariable'
+00c371c0   WARN RELOC_NAME: ?GetXY@CVector3@@QBE?AVC2DVector@@XZ -> 00c25790 labelled 'Init'
+00c371c0   WARN RELOC_NAME: ?UpdateCell@CGridCursor@@QAEXJ@Z -> 00c36ea0 labelled 'CSequencePlayer_00c36ea0::ExecuteAttackSequence'
+00c371c0   WARN STANDIN_LEAF ?Update@CGridCursor@@QAEXJ@Z (catalog CTCTavernGame_OnStateUpdate; names another function)
+00c371c0   RELOCATION_MATCH LINK_FAIL CTCTavernGame_OnStateUpdate
+00c61d10   WARN RELOC_NAME: ?SetProbability@CSoundPlayParameterOverride@@QAEXM@Z -> 00c20420 labelled 'CPKVoiceParams::SetScale'
+00c61d10   WARN RELOC_NAME: ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z -> 00c383d0 labelled 'CRegistryLayer_00c383d0::Add'
+00c61d10   WARN RELOC_NAME: ?GetXY@CVector3@@QBE?AVC2DVector@@XZ -> 00c25790 labelled 'Init'
+00c61d10   WARN RELOC_NAME: ?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z -> 00c2a390 labelled 'CHeightSource::Evaluate'
+00c61d10   RELOCATION_MATCH LINK_FAIL Trigger
+00c6ad10   WARN RELOC_NAME: ?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z -> 00c6aae0 labelled 'ScaleAccumulate16RampMMX'
+00c6ad10   WARN STANDIN_LEAF ?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z (catalog _Fill_n<unsigned_long*,unsigned_int,unsigned_long>; names another function)
+00c6ad10   RELOCATION_MATCH PASS   _Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+00c733d0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c733d0   WARN STANDIN_LEAF ?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z (catalog ApplySoftware; names another function)
+00c733d0   RELOCATION_MATCH PASS   ApplySoftware
+00cbf7fe   RELOCATION_MATCH PASS   PlayCutsceneSound
+00cfbdf0   RELOCATION_MATCH PASS   Main
+00d67890   RELOCATION_MATCH PASS   Main
+00da8bf0   RELOCATION_MATCH PASS   Main
+00ddd430   RELOCATION_MATCH PASS   Main
+00e0ca50   SRC_FAIL         LINK_FAIL Main
+00e2ec30   RELOCATION_MATCH PASS   GetTrickster
+00ee82d0   RELOCATION_MATCH PASS   sub_00ee82d0
+00f277f0   DIFFER(484v493)  LINK_FAIL _M_fill_insert
+  WARN leaf '_$E4' matches no symbol in 01223cb0.obj; graded the largest function
+01223cb0   LEAF_MISMATCH(?PointUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ) TCC_FAIL sub_01223cb0
+0122a2f0   RELOCATION_MATCH LINK_FAIL DynamicInit_013bb6a4
+0062cbb0   RELOCATION_MATCH PASS   sub_0062cbb0
+00986830   WARN RELOC_NAME: ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z -> 007c2930 labelled 'CIntelligentPointer<const CThing>::CIntelligentPointer'
+00986830   RELOCATION_MATCH PASS   sub_00986830
+00d27d20   RELOCATION_MATCH PASS   sub_00d27d20
+00e8d2d0   RELOCATION_MATCH PASS   sub_00e8d2d0
+00c16580   WARN STANDIN_LEAF ??1CVtable012b2ab0@@QAE@XZ (catalog CVtable_012b2ab0::CVtable_012b2ab0; names another function)
+00c16580   RELOCATION_MATCH TCC_FAIL CVtable_012b2ab0
+
+WINS: 36
+  00419d30 RELOCATION_MATCH _global::?ConsoleSetControlScheme@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  00698170 RELOCATION_MATCH CGameCameraManager::?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z
+  006a64d0 RELOCATION_MATCH CThingPhysical::?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  00752b00 RELOCATION_MATCH CTCLook::?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z
+  007c0ad0 RELOCATION_MATCH NThingShot::?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z
+  007db5c0 RELOCATION_MATCH CTCTavernGameCardBlackjack::?Split@CTCTavernGameCardBlackjack@@QAEXXZ
+  00837570 RELOCATION_MATCH CThingTrackNode::?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z
+  00858e00 RELOCATION_MATCH `anonymousnamespace'::?GetHelperPointNamesFromStrikeEventName@?A0xfcab76fa@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z
+  008818a0 RELOCATION_MATCH _global::?DeleteScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z
+  00939670 RELOCATION_MATCH CAIStateGroup_SitRoundCampfire::?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ
+  00941900 RELOCATION_MATCH CAIStateGroup_KidPlayHopscotch::?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ
+  0096a8b0 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  009919c0 RELOCATION_MATCH _global::?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z
+  0099f600 RELOCATION_MATCH _global::??H@YI?AVCCharString@@ABV0@PBD@Z
+  009a01c0 RELOCATION_MATCH CBasicString<char>::?ExtendData@?$CBasicString@D@@IAEXK@Z
+  009f73c0 RELOCATION_MATCH CVsyncCallbackTimer::?OnPostSwapScreens@CVsyncCallbackTimer@@QAEXXZ
+  00a18fc0 RELOCATION_MATCH CNavigatorFlyer::?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+  00a43e80 RELOCATION_MATCH _global::??_GCLipSyncFrameData@@QAEPAXI@Z
+  00a44420 RELOCATION_MATCH _global::?GFIsPointInTriangle@@YI_NABVC3DVector@@0000@Z
+  00a68690 RELOCATION_MATCH CVolumeTexture::?InitialiseSlicesFromTextureList@CVolumeTexture@@QAE_NPAVCTexture@@J@Z
+  00a77780 RELOCATION_MATCH _global::?IsConnectedToRegion@CNavRegion@@QBE_NABV1@@Z
+  00a90260 RELOCATION_MATCH C3DPrimitive2::?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ
+  00bebca0 RELOCATION_MATCH CEnginePrimitiveManagerMeshBase::?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z
+  00c6ad10 RELOCATION_MATCH _global::?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z
+  00c733d0 RELOCATION_MATCH CAudioSource::?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z
+  00cbf7fe RELOCATION_MATCH _global::?PlayCutsceneSound@@YIXAAV?$map@HVCCharString@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@3@@std@@H@Z
+  00cfbdf0 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
+  00d67890 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsWillScript::?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ
+  00da8bf0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv::?Main@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00ddd430 RELOCATION_MATCH NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@EAEXXZ
+  00e2ec30 RELOCATION_MATCH CV_AmbushScamScript::?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ
+  00ee82d0 RELOCATION_MATCH _global::?Main@CCS_OakValeRevisitedScript@NScript@@UAEXXZ
+  0062cbb0 RELOCATION_MATCH _global::?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z
+  00986830 RELOCATION_MATCH _global::?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00d27d20 RELOCATION_MATCH _global::?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ
+  00e8d2d0 RELOCATION_MATCH _global::?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00419880   WARN STANDIN_LEAF ?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z (catalog HeroAbility_StringToID; names another function)
+00419880   RELOCATION_MATCH LINK_FAIL HeroAbility_StringToID
+00437d10   RELOCATION_MATCH LINK_FAIL FormatStringForArea
+00507070   RELOCATION_MATCH LINK_FAIL BuildStaticMapGenerationVisibilityInfo
+0054e6f0   RELOCATION_MATCH LINK_FAIL vfunc_2
+0059fc17   RELOCATION_MATCH LINK_FAIL AlreadyHaveSpecial
+005b9641   SRC_FAIL         LINK_FAIL DrawPreparePrimitivesForRendering
+00621f70   RELOCATION_MATCH LINK_FAIL TakeQuest
+00677970   RELOCATION_MATCH LINK_FAIL TransferIn
+00699670   RELOCATION_MATCH PASS   UpdateHeightLimits
+006af7d0   RELOCATION_MATCH PASS   ImpulseRespondToCollision
+006e3890   RELOCATION_MATCH PASS   PlaySpeech
+0072fb70   RELOCATION_MATCH PASS   FrameUpdate
+007542b0   RELOCATION_MATCH LINK_FAIL OnAppearanceDraw
+00797740   MATCH            PASS   FUN_00797740
+007aa880   WARN STANDIN_LEAF ?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z (catalog CTCVillage_FindValidTeleportPos; names another function)
+007aa880   RELOCATION_MATCH TCC_FAIL CTCVillage_FindValidTeleportPos
+007c81f0   RELOCATION_MATCH PASS   OnCollision
+007d3f80   RELOCATION_MATCH LINK_FAIL OnInitialActivate
+007e0f20   RELOCATION_MATCH LINK_FAIL FrameUpdate
+007fa230   RELOCATION_MATCH PASS   FUN_007fa230
+00807f20   WARN STANDIN_LEAF ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCTargetPointIsNotEnemyOfThing@?A0x91742961@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCTargetPointIsNotEnemyOfThing@?A0x91742961@@ABUrandom_access_iterator_tag@0@@Z (catalog std_find_if_EnemyFilter; names another function)
+00807f20   RELOCATION_MATCH LINK_FAIL std_find_if_EnemyFilter
+0084e810   RELOCATION_MATCH LINK_FAIL AddSubComponent
+00871a80   RELOCATION_MATCH PASS   Dispatch
+00879680   WARN RELOC_NAME: ??$GetRootsNumerically@VCTanMethod@?A0x9693ad12@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCTanMethod@?A0x9693ad12@@JJ@Z -> 0087aa10 labelled 'NMaths::GetRootsNumerically<class `anonymous namespace'::CTanMethod>'
+00879680   WARN RELOC_NAME: ??$GetRootsNumerically@VCCotMethod@?A0x9693ad12@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCCotMethod@?A0x9693ad12@@JJ@Z -> 0087aff0 labelled 'NMaths::GetRootsNumerically<class `anonymous namespace'::CCotMethod>'
+00879680   WARN STANDIN_LEAF ?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z (catalog ProjectileWeapon_CalcPhiAngle; names another function)
+00879680   RELOCATION_MATCH LINK_FAIL ProjectileWeapon_CalcPhiAngle
+0088ac90   RELOCATION_MATCH PASS   GFSaveSkeletalMorphTargetToFile
+008e28f0   RELOCATION_MATCH LINK_FAIL vfunc_3
+008e9b70   RELOCATION_MATCH LINK_FAIL AnimUpdate
+0090ebe0   NOT_PORTABLE     -      FindMessage  bare __forceinline (use FABLE_FORCEINLINE)
+009216e0   RELOCATION_MATCH LINK_FAIL IsRunnable
+009322b0   RELOCATION_MATCH PASS   operator!=<CThingBuilding>
+009397e0   NOT_GENUINE      -      OnReplace
+009478a0   WARN RELOC_NAME: ?IsMealTime@CAIStateGroup_StayNearFoodHall@@ABE_NXZ -> 00947840 labelled 'CAIStateGroup_WorkBase::IsInWorkHours'
+009478a0   WARN RELOC_NAME: ??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z -> 00947810 labelled 'CIntelligentPointer<const CThingBuilding>::CIntelligentPointer'
+009478a0   WARN STANDIN_LEAF ?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ (catalog ?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ; names another function)
+009478a0   RELOCATION_MATCH TCC_FAIL ?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ
+00961ca0   WARN STANDIN_LEAF ?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ (catalog ?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ; names another function)
+00961ca0   RELOCATION_MATCH LINK_FAIL ?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ
+0096ac20   RELOCATION_MATCH PASS   JumpToSafety
+0099c1e0   RELOCATION_MATCH LINK_FAIL Replace
+0099f7a0   WARN STANDIN_LEAF ??H@YI?AVCCharString@@ABV0@D@Z (catalog CWideString_AppendChar; names another function)
+0099f7a0   RELOCATION_MATCH PASS   CWideString_AppendChar
+009a23e0   RELOCATION_MATCH LINK_FAIL GFUpdateFontTextureCache
+009fb110   RELOCATION_MATCH PASS   SaveToDataStream
+00a10b80   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00a10b80   RELOCATION_MATCH LINK_FAIL TokenizeA
+00a357b0   MATCH            LINK_FAIL SetPositionMatrix
+00a43cd0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z -> 00a43630 labelled 'std::__uninitialized_copy<NGameText::CDataBankTextEntry*,NGameText::CDataBankTextEntry*>'
+00a43cd0   WARN STANDIN_LEAF ?_M_fill_insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z (catalog Vector_InsertRange_CDataBankTextEntry; names another function)
+00a43cd0   RELOCATION_MATCH PASS   Vector_InsertRange_CDataBankTextEntry
+00a43ed0   WARN RELOC_NAME: ?_M_fill_insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z -> 00a43cd0 labelled 'Vector_InsertRange_CDataBankTextEntry'
+00a43ed0   RELOCATION_MATCH PASS   FUN_00a43ed0
+00a571a0   DIFFER(654v654)  LINK_FAIL GetPointOnLine
+00a68de0   RELOCATION_MATCH PASS   LoadFromDataStream
+00a7a0a0   RELOCATION_MATCH PASS   SetUpRegions
+00ab1cc0   WARN STANDIN_LEAF ?BuildBoneInfoTree@C3DAnimationBuilder@@AAE?AV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABVC3DMesh2@@AAV?$CArray@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@@@Z (catalog BuildEntityScriptBindings_FromVertexIndices; names another function)
+00ab1cc0   RELOCATION_MATCH PASS   BuildEntityScriptBindings_FromVertexIndices
+00add690   RELOCATION_MATCH PASS   FastBuildFromPoints
+00afae50   DIFFER(2382v2405) LINK_FAIL AddToBoundingSphere
+00bca510   WARN RELOC_NAME: ?IsBusy@CVertexBufferBase@@QBE_NXZ -> 00ac20c0 labelled 'CThingFilter_IsValid::operator()'
+00bca510   WARN STANDIN_LEAF ?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z (catalog CEngineVertexBufferPool_AllocateBuffer; names another function)
+00bca510   RELOCATION_MATCH TCC_FAIL CEngineVertexBufferPool_AllocateBuffer
+00c0b570   RELOCATION_MATCH LINK_FAIL SetTarget
+00c213c0   WARN RELOC_NAME: ?SetUserPitch@CSoundEvent@@QAEXM@Z -> 00c20c50 labelled 'CSoundEvent::SetParam70'
+00c213c0   WARN STANDIN_LEAF ?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z (catalog Thiscall_CreatureOpinionUpdate; names another function)
+00c213c0   RELOCATION_MATCH TCC_FAIL Thiscall_CreatureOpinionUpdate
+00c425e0   WARN RELOC_NAME: ??0CImaAdpcmCodec@@QAE@XZ -> 00c5efa0 labelled 'CFourierAnalysis::CFourierAnalysis'
+00c425e0   WARN RELOC_NAME: ??1CImaAdpcmCodec@@QAE@XZ -> 00c5efb0 labelled '_global::Nop_ret0_00c5efb0'
+00c425e0   WARN STANDIN_LEAF ?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z (catalog Hero_ProcessExperienceBlockParry; names another function)
+00c425e0   RELOCATION_MATCH LINK_FAIL Hero_ProcessExperienceBlockParry
+00c64420   WARN STANDIN_LEAF ?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z (catalog SetPrimaryFXSlotID; names another function)
+00c64420   RELOCATION_MATCH TCC_FAIL SetPrimaryFXSlotID
+00c6e050   RELOCATION_MATCH PASS   sub_00c6e050
+00c780c0   WARN STANDIN_LEAF ?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z (catalog Audio_Channel_ComputeEnvelope_Amplitude; names another function)
+00c780c0   RELOCATION_MATCH PASS   Audio_Channel_ComputeEnvelope_Amplitude
+00cf0d20   SRC_FAIL         PASS   Main
+00d0ee70   WARN RELOC_NAME: ??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z -> 00450c72 labelled 'CIndexBuffer::CIndexBuffer'
+00d0ee70   WARN RELOC_NAME: ??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ -> 0045019a labelled '_unattributed::ReleaseFirstMember_0045019a'
+00d0ee70   RELOCATION_MATCH FAIL   CheckForFirstAreaMassacre
+00d6bac0   RELOCATION_MATCH PASS   Main
+00daadd0   SRC_FAIL         PASS   Init
+00de4710   RELOCATION_MATCH PASS   DisappearFollowers
+00e19560   RELOCATION_MATCH PASS   SpawnBalverines
+00e93eb0   RELOCATION_MATCH PASS   Main
+00ee91e0   WARN RELOC_NAME: ??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ -> 004d0740 labelled 'CRetailTree_erase004cf810::~CRetailTree_erase004cf810'
+00ee91e0   WARN RELOC_NAME: ??1?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@XZ -> 004cffb0 labelled '_unattributed::ReleaseFirstMember_004cffb0'
+00ee91e0   RELOC_IDENTITY: symbol ??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ bound to 004d0740, 004d0e20
+00ee91e0   RELOC_IDENTITY   -      Main
+00f3c990   WARN STANDIN_LEAF ?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV?$CArray@J@@AAV2@_N@Z (catalog CTriangleStripifier2_GenerateStrips_Part1; names another function)
+00f3c990   RELOCATION_MATCH LINK_FAIL CTriangleStripifier2_GenerateStrips_Part1
+01223f00   SRC_FAIL         TCC_FAIL sub_01223f00
+00bdc510   WARN RELOC_NAME: ?StaticMapLoadingPriority@@3JA -> 0139a728 labelled 'g_HighLoadingPriority'
+00bdc510   WARN RELOC_NAME: ??_UCEngineLandscapePatch@@SIPAXIPAVCMovableResource@@@Z -> 00bf36c0 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+00bdc510   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00bdc510   RELOCATION_MATCH LINK_FAIL UpdateForeground
+0062d190   RELOCATION_MATCH PASS   sub_0062d190
+00d0fe80   RELOCATION_MATCH LINK_FAIL sub_00d0fe80
+00d767f0   RELOCATION_MATCH PASS   sub_00d767f0
+00eea240   RELOCATION_MATCH PASS   sub_00eea240
+00c22a00   WARN STANDIN_LEAF ??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ (catalog CBankArray::~CBankArray; names another function)
+00c22a00   RELOCATION_MATCH TCC_FAIL ~CBankArray
+
+WINS: 28
+  00699670 RELOCATION_MATCH CGameCameraManager::?UpdateHeightLimits@CGameCameraManager@@AAEXXZ
+  006af7d0 RELOCATION_MATCH CTCPhysicsBase::?ImpulseRespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z
+  006e3890 RELOCATION_MATCH CTCTalk::?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z
+  0072fb70 RELOCATION_MATCH CTCDummyVillager::?FrameUpdate@CTCDummyVillager@@UAEXXZ
+  00797740 MATCH _global::?begin@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@2@XZ
+  007c81f0 RELOCATION_MATCH CTCHitOnCollision::?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z
+  007fa230 RELOCATION_MATCH _global::??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_BestForTargeting2@@@Z
+  00871a80 RELOCATION_MATCH CActionEventTriggerParticle::?Dispatch@CActionEventTriggerParticle@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+  0088ac90 RELOCATION_MATCH _global::?GFSaveSkeletalMorphTargetToFile@@YIXAAVCAFile@@ABVC3DSkeletalMorphTarget@@@Z
+  009322b0 RELOCATION_MATCH _global::??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@PBVCBaseObject@@@Z
+  0096ac20 RELOCATION_MATCH CAIStateGroup_WhisperRetreat::?JumpToSafety@CAIStateGroup_WhisperRetreat@@IAEXXZ
+  0099f7a0 RELOCATION_MATCH _global::??H@YI?AVCCharString@@ABV0@D@Z
+  009fb110 RELOCATION_MATCH CTexture::?SaveToDataStream@CTexture@@QAEXAAVCDataOutputStream@@@Z
+  00a43cd0 RELOCATION_MATCH _global::?_M_fill_insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z
+  00a43ed0 RELOCATION_MATCH _global::?insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z
+  00a68de0 RELOCATION_MATCH CVolumeTexture::?LoadFromDataStream@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+  00a7a0a0 RELOCATION_MATCH CNavQuadTree::?SetUpRegions@CNavQuadTree@@AAEXJ@Z
+  00ab1cc0 RELOCATION_MATCH _global::?BuildBoneInfoTree@C3DAnimationBuilder@@AAE?AV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABVC3DMesh2@@AAV?$CArray@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@@@Z
+  00add690 RELOCATION_MATCH C3DBoundingSphere::?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z
+  00c6e050 RELOCATION_MATCH _global::?SetPosition@CSalRenderPan@@UAEXMMMMPBM_N1@Z
+  00c780c0 RELOCATION_MATCH _global::?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z
+  00d6bac0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::?Main@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+  00de4710 RELOCATION_MATCH NScript::CQ_RansomVictimScript::?DisappearFollowers@CQ_RansomVictimScript@NScript@@QAEXXZ
+  00e19560 RELOCATION_MATCH NScript::CQ_WhiteBalverineWWScript::?SpawnBalverines@CQ_WhiteBalverineWWScript@NScript@@QAEXXZ
+  00e93eb0 RELOCATION_MATCH NScript::CV_HauntedHouseScript::?Main@CV_HauntedHouseScript@NScript@@UAEXXZ
+  0062d190 RELOCATION_MATCH _global::?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z
+  00d767f0 RELOCATION_MATCH _global::?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
+  00eea240 RELOCATION_MATCH _global::?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00419ca0   RELOCATION_MATCH PASS   FUN_00419ca0
+00446ef0   SRC_FAIL         LINK_FAIL SetControlScheme
+00509a20   WARN RELOC_NAME: ??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z -> 00517480 labelled 'std::__copy<C2DLineF*,std::back_insert_iterator<std::list<C2DLineF> >,int>'
+00509a20   RELOCATION_MATCH LINK_FAIL GetMapNavigationAreaUpdateInfo
+00589402   WARN STANDIN_LEAF ?GetStyleCardsListUIComponentPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z (catalog GetStyleCardsListUIComponent; names another function)
+00589402   RELOCATION_MATCH LINK_FAIL GetStyleCardsListUIComponent
+005a94bd   RELOCATION_MATCH LINK_FAIL OpenInventory
+005f59c7   RELOCATION_MATCH LINK_FAIL ConstructPCExpressionsList
+006224c0   SRC_FAIL         LINK_FAIL OpenInventoryPC
+0068dd00   WARN RELOC_NAME: ?GetTutorialCategory@CTCActionUseBase@@QBE?AW4ETutorialCategory@@XZ -> 007eac00 labelled '_global::GetMember_dword0xc_deref0x30_007eac00'
+0068dd00   WARN STANDIN_LEAF ?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z (catalog ?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z; names another function)
+0068dd00   RELOCATION_MATCH LINK_FAIL ?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+006a03a0   RELOCATION_MATCH PASS   Initialise
+006bb390   WARN STANDIN_LEAF ?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z (catalog Game_IsTimeOfDayInRange; names another function)
+006bb390   RELOCATION_MATCH PASS   Game_IsTimeOfDayInRange
+00701010   RELOCATION_MATCH LINK_FAIL GetAttitudeOrReactionType
+00745840   RELOCATION_MATCH LINK_FAIL vfunc_11
+00766dd0   RELOCATION_MATCH PASS   FrameUpdate
+00797750   MATCH            PASS   FUN_00797750
+007bb1f0   RELOCATION_MATCH PASS   FrameUpdate
+007d00f0   RELOCATION_MATCH LINK_FAIL FrameUpdate
+007d75a0   RELOCATION_MATCH PASS   GetRandomCard
+007f6200   WARN RELOC_NAME: ??$?RVCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingCreatureBase@@PAV1@0@Z -> 007f6f20 labelled 'CThingCompare_BestCreatureToAttack::operator()'
+007f6200   RELOCATION_MATCH PASS   UpdatePBestEnemyCreatureForAttack
+007ff2f0   WARN STANDIN_LEAF ?OnCreate@CTCNamedUserActionPoints@@UAEXXZ (catalog CTCGraphicAppearance_InitDummyObjectsWithNames; names another function)
+007ff2f0   RELOCATION_MATCH PASS   CTCGraphicAppearance_InitDummyObjectsWithNames
+00825e00   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z -> 00822df0 labelled '_global::OperatorDelete_thunk_00822df0'
+00825e00   WARN STANDIN_LEAF ?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z (catalog CAFile_ReadPrimitive; names another function)
+00825e00   RELOCATION_MATCH LINK_FAIL CAFile_ReadPrimitive
+00856310   RELOCATION_MATCH PASS   ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis
+008722d0   WARN STANDIN_LEAF ?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z (catalog ParticleMorph_UpdatePositionWithVelocity; names another function)
+008722d0   RELOCATION_MATCH LINK_FAIL ParticleMorph_UpdatePositionWithVelocity
+00879900   WARN RELOC_NAME: ?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z -> 00879680 labelled 'ProjectileWeapon_CalcPhiAngle'
+00879900   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@$$CBVCThingCreatureBase@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z -> 0087a7c0 labelled 'CThingSearchTools::GetPBestThingInRoughArea<CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature>,'
+00879900   RELOCATION_MATCH LINK_FAIL Update
+0089ce70   WARN STANDIN_LEAF ?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z (catalog ?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z; names another function)
+0089ce70   RELOCATION_MATCH PASS   ?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+008e5880   RELOCATION_MATCH LINK_FAIL PerformStepBasedMovement
+008f12d0   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+008f12d0   RELOCATION_MATCH FAIL   ProcessInput
+0091b570   WARN RELOC_NAME: ?GetThingManager@CAIStateGroupBase@@IBEAAVCThingManager@@XZ -> 008fcf60 labelled '_global::GetMember_dword0x4_deref0x1c_008fcf60'
+0091b570   WARN RELOC_NAME: ??1?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ -> 0091b910 labelled '_global::StdList_Clear_0091b910'
+0091b570   RELOCATION_MATCH PASS   Update
+0092cb30   RELOCATION_MATCH PASS   IsHeroTrespassingPerceived
+00935580   WARN RELOC_NAME: ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ -> 00744830 labelled 'CTCPerceiveThing::IsPlayerExtendedLineOfSight'
+00935580   WARN STANDIN_LEAF ?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ (catalog ?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ; names another function)
+00935580   RELOCATION_MATCH LINK_FAIL ?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ
+0093fcd0   RELOCATION_MATCH PASS   Update
+0094ab00   RELOCATION_MATCH LINK_FAIL Update
+009673b0   WARN STANDIN_LEAF ?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ (catalog ?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ; names another function)
+009673b0   RELOCATION_MATCH PASS   ?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ
+00971b60   RELOCATION_MATCH LINK_FAIL GetDistantPos
+0099e690   RELOCATION_MATCH PASS   GFCharStringToFloat
+0099fb60   WARN STANDIN_LEAF ?GFIntVectorToCharString@@YI?AVCCharString@@ABV?$vector@JV?$allocator@J@std@@@std@@@Z (catalog GFIntToCharString_JoinList; names another function)
+0099fb60   RELOCATION_MATCH TCC_FAIL GFIntToCharString_JoinList
+009c5170   WARN STANDIN_LEAF ??1CFileInstaller@@UAE@XZ (catalog CPatchTesselationEdgeStrip_DestructorHelper; names another function)
+009c5170   RELOCATION_MATCH LINK_FAIL CPatchTesselationEdgeStrip_DestructorHelper
+00a04200   WARN STANDIN_LEAF ?TransformControllerInputFromRadiallyToRectangularlyLimited@?A0xba5945a6@@YI?AVC2DVector@@ABV2@@Z (catalog Math_NormalizeVector2D; names another function)
+00a04200   RELOCATION_MATCH TCC_FAIL Math_NormalizeVector2D
+00a12d20   RELOCATION_MATCH TCC_FAIL GetNavigationLineList
+00a36a80   RELOCATION_MATCH PASS   GetDummyObjectPositionAnimated
+00a43df0   WARN STANDIN_LEAF ??$GFContainerSizeof@V?$CArray@VCLipSyncDataBankEntry@@@@@@YIKAAV?$CArray@VCLipSyncDataBankEntry@@@@@Z (catalog CVertexBufferWin32_SizeofElements; names another function)
+00a43df0   RELOCATION_MATCH PASS   CVertexBufferWin32_SizeofElements
+00a43ee0   RELOCATION_MATCH PASS   FUN_00a43ee0
+00a64ef0   RELOCATION_MATCH PASS   RemoveFromTree
+00a74180   WARN RELOC_NAME: ?FastCompare@CCharString@@QBE_NABV1@@Z -> 009e6530 labelled 'CCharString::operator<(CCharString const &) const'
+00a74180   WARN STANDIN_LEAF ?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ (catalog NavMesh_ProcessLine_Indices; names another function)
+00a74180   RELOCATION_MATCH PASS   NavMesh_ProcessLine_Indices
+00a868c0   RELOCATION_MATCH PASS   Calculate
+00ac8360   RELOCATION_MATCH LINK_FAIL IsIllegal
+00ade080   RELOCATION_MATCH PASS   InitialiseFromOBB
+00b30610   RELOCATION_MATCH TCC_FAIL ClipBox
+00bcee20   WARN STANDIN_LEAF ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z (catalog ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z; names another function)
+00bcee20   RELOCATION_MATCH PASS   ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z
+00c20580   WARN RELOC_NAME: ?GetGain@CSoundPlayParameters@@QBEMXZ -> 00c1b9c0 labelled 'CSoundPlayParameters::GetVolume'
+00c20580   WARN RELOC_NAME: ?SetGain@CSoundPlayParameters@@QAEXM@Z -> 00c1bb20 labelled 'CAIStateGroup_CreatureGoUnderground::IsRunnable'
+00c20580   WARN RELOC_NAME: ?SetPitch@CSoundPlayParameters@@QAEXM@Z -> 00c1bb40 labelled 'C3DAnimationSequence::InitialiseFromFileData'
+00c20580   WARN RELOC_NAME: ?GetMinDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba60 labelled 'CSoundPlayParameters::GetLoopStart'
+00c20580   WARN RELOC_NAME: ?SetMinDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bb80 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c20580   WARN RELOC_NAME: ?GetMaxDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba70 labelled 'CSoundPlayParameters::GetLoopEnd'
+00c20580   WARN RELOC_NAME: ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bba0 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c20580   WARN RELOC_NAME: ?GetLoopCount@CSoundPlayParameters@@QBEHXZ -> 00c1ba90 labelled 'CSoundPlayParameters::GetDelay'
+00c20580   WARN RELOC_NAME: ?SetLoopCount@CSoundPlayParameters@@QAEXH@Z -> 00c1bbd0 labelled 'CRecordBuilder_00c16310::Set18'
+00c20580   WARN RELOC_NAME: ?GetGroup@CSoundPlayParameters@@QBEIXZ -> 00c1bac0 labelled 'CSoundPlayParameters::GetCategory'
+00c20580   WARN RELOC_NAME: ?SetGroup@CSoundPlayParameters@@QAEXI@Z -> 00c1bc00 labelled 'CRecordBuilder_00c16310::Set20'
+00c20580   WARN RELOC_NAME: ?GetInterruptable@CSoundPlayParameters@@QBE_NXZ -> 00c1bad0 labelled 'CSoundPlayParameters::GetLooped'
+00c20580   WARN RELOC_NAME: ?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z -> 00c1bc10 labelled 'C3DAnimationSequenceData::SetupIdentityFlag'
+00c20580   WARN RELOC_NAME: ?GetPitchVar@CSoundPlayParameters@@QBEMXZ -> 00c1ba00 labelled 'CSoundPlayParameters::GetPan'
+00c20580   WARN RELOC_NAME: ?SetPitchVar@CSoundPlayParameters@@QAEXM@Z -> 00c1bb60 labelled 'CTCVillage::ResetCrier'
+00c20580   WARN RELOC_NAME: ?GetProbability@CSoundPlayParameters@@QBEMXZ -> 00c1bb00 labelled 'CSoundPlayParameters::GetFrequencyScale'
+00c20580   WARN RELOC_NAME: ?SetProbability@CSoundPlayParameters@@QAEXM@Z -> 00c1bc70 labelled 'C3DAnimationSequence::InitialiseFromFileData'
+00c20580   WARN RELOC_NAME: ?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ -> 00c1baa0 labelled 'CSoundPlayParameters::GetFadeIn'
+00c20580   WARN RELOC_NAME: ?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z -> 00c1bbe0 labelled 'CChickenSign::SetWordC'
+00c20580   WARN RELOC_NAME: ?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ -> 00c1bab0 labelled 'CSoundPlayParameters::GetGroup'
+00c20580   WARN RELOC_NAME: ?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z -> 00c1bbf0 labelled 'CChickenSign::SetByteD'
+00c20580   RELOCATION_MATCH PASS   ApplyTo
+00c35290   RELOCATION_MATCH LINK_FAIL sub_00c35290
+00c461e0   WARN STANDIN_LEAF ?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z (catalog CMatrix::InterpolateViewport; names another function)
+00c461e0   RELOCATION_MATCH LINK_FAIL InterpolateViewport
+00c69a70   WARN STANDIN_LEAF ?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z (catalog NScript::CQ_GuildTrainingSkillScript::AllocateMemory; names another function)
+00c69a70   MATCH            PASS   AllocateMemory
+00c72d00   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72d00   WARN RELOC_NAME: ?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z -> 00c72a40 labelled 'CAudioSource::SetSourceProperty'
+00c72d00   RELOCATION_MATCH TCC_FAIL sub_00c72d00
+00cb2590   SRC_FAIL         TCC_FAIL ImeUI_FormatCompStringDisplay
+00cf4ec0   RELOCATION_MATCH PASS   Main
+00d34b30   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z -> 00d34d10 labelled '_global::UninitFillN_CElement12_004abe90_00d34d10'
+00d34b30   RELOCATION_MATCH LINK_FAIL _M_fill_insert
+00d9c680   RELOCATION_MATCH PASS   Main
+00db1f00   RELOCATION_MATCH PASS   Main
+00e01900   RELOCATION_MATCH PASS   MakeTraderComment
+00e20600   SRC_FAIL         PASS   Main
+00eb55d0   WARN RELOC_NAME: ?AttackHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ -> 00eb6200 labelled 'CMurderTwistSheriff::Init'
+00eb55d0   RELOCATION_MATCH PASS   Main
+00ef9280   SRC_FAIL         PASS   Main
+012152d0   SRC_FAIL         TCC_FAIL Unwind@012152d0
+01223f60   SRC_FAIL         TCC_FAIL sub_01223f60
+00bf4570   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00bf4570   RELOCATION_MATCH PASS   RenderForeground
+00985a60   RELOCATION_MATCH PASS   sub_00985a60
+00d109f0   RELOCATION_MATCH PASS   sub_00d109f0
+00e200b0   RELOCATION_MATCH PASS   sub_00e200b0
+0099a410   RELOCATION_MATCH PASS   ~CInitBaseClass
+00cd3f40   RELOCATION_MATCH PASS   Set
+
+WINS: 37
+  00419ca0 RELOCATION_MATCH _global::?ConsoleSetConsoleDebugString@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  006a03a0 RELOCATION_MATCH CCreatureAction_UseObject::?Initialise@CCreatureAction_UseObject@@UAEXXZ
+  006bb390 RELOCATION_MATCH `anonymousnamespace'::?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z
+  00766dd0 RELOCATION_MATCH CTCObjectAugmentations::?FrameUpdate@CTCObjectAugmentations@@UAEXXZ
+  00797750 MATCH _global::?end@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@2@XZ
+  007bb1f0 RELOCATION_MATCH CTCTrespasser::?FrameUpdate@CTCTrespasser@@UAEXXZ
+  007d75a0 RELOCATION_MATCH CTCTavernGameCardPairs::?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z
+  007f6200 RELOCATION_MATCH CTCTargetingAI::?UpdatePBestEnemyCreatureForAttack@CTCTargetingAI@@QAEX_N@Z
+  007ff2f0 RELOCATION_MATCH _global::?OnCreate@CTCNamedUserActionPoints@@UAEXXZ
+  00856310 RELOCATION_MATCH _global::?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis@?A0xb3bb2fef@@YIXAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABVCThing@@@Z
+  0089ce70 RELOCATION_MATCH CGameScriptInterface::?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+  0091b570 RELOCATION_MATCH CAIStateGroup_SeekPerceivedThing::?Update@CAIStateGroup_SeekPerceivedThing@@UAEXXZ
+  0092cb30 RELOCATION_MATCH CAIStateGroup_GoToBed::?IsHeroTrespassingPerceived@CAIStateGroup_GoToBed@@IBE_NXZ
+  0093fcd0 RELOCATION_MATCH CAIStateGroup_VillageTaskSecuritySweep::?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ
+  009673b0 RELOCATION_MATCH CAIStateGroup_TavernServer::?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ
+  0099e690 RELOCATION_MATCH _global::?GFCharStringToFloat@@YIMABVCCharString@@@Z
+  00a36a80 RELOCATION_MATCH C3DMeshObject::?GetDummyObjectPositionAnimated@C3DMeshObject@@QBEXABVCCharString@@JABVC3DAnimationBlendState@@1MAAVC3DAnimationManager@@AAVC3DVector@@33_N@Z
+  00a43df0 RELOCATION_MATCH _global::??$GFContainerSizeof@V?$CArray@VCLipSyncDataBankEntry@@@@@@YIKAAV?$CArray@VCLipSyncDataBankEntry@@@@@Z
+  00a43ee0 RELOCATION_MATCH _global::??1CLipSyncFrameData@@QAE@XZ
+  00a64ef0 RELOCATION_MATCH CMemoryAllocatorVariableSize::?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+  00a74180 RELOCATION_MATCH _global::?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ
+  00a868c0 RELOCATION_MATCH CIPhysicsFacesSegmentBase::?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z
+  00ade080 RELOCATION_MATCH C3DBoundingBox::?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z
+  00bcee20 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z
+  00c20580 RELOCATION_MATCH CSoundPlayParameterOverride::?ApplyTo@CSoundPlayParameterOverride@@QBEXAAVCSoundPlayParameters@@@Z
+  00c69a70 MATCH NScript::CQ_GuildTrainingSkillScript::?CreateReverbBuffers@CFloatReverbDspEngine@@AAEXPAVCFloatReverbConstants@@AAPAXPAH@Z
+  00cf4ec0 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CFanMarker::?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ
+  00d9c680 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+  00db1f00 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::?Main@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e01900 RELOCATION_MATCH CQ_TraderEscortScript::?MakeTraderComment@CQ_TraderEscortScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ETraderComment@12@@Z
+  00eb55d0 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ
+  00bf4570 RELOCATION_MATCH CEngineLandscapePatch::?RenderForeground@CEngineLandscapePatch@@QAEXXZ
+  00985a60 RELOCATION_MATCH _global::?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00d109f0 RELOCATION_MATCH _global::?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
+  00e200b0 RELOCATION_MATCH _global::?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+  0099a410 RELOCATION_MATCH _global::??1CInitBaseClass@@UAE@XZ
+  00cd3f40 RELOCATION_MATCH CScriptDefinitionManager::?Set@CScriptDefinitionManager@@SIXPAV1@@Z

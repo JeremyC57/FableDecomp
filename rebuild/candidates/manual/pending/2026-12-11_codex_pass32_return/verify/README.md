@@ -30,3 +30,18 @@ row object).
 
 `extent_check.tsv`: Codex's extent against the next manifest start. PAD = only padding follows; CODE = code follows (an uncatalogued
 start, or a short extent).
+
+## Rows, run 2 (`GRADES_run2.tsv`, `grade_run2.log`, `ROWS_C32.tsv`)
+Run 1's defects fixed: no `/Oy-` added to `/Os` rows (all three now RELOCATION_MATCH), catalog / manifest names and modules,
+`LANDVERIFY_STRICT_LEAF=1`, rows with no fixture marked NO_TEST. Headers are now the landed tree (batch `2026-12-11_landing_c32_headers`).
+
+| Bucket (`ROWS_C32.tsv`) | Rows | Meaning |
+|---|---:|---|
+| A_BYTES_TEST_PASS | 104 | MATCH / RELOCATION_MATCH on the row's own flags, strict headers and leaf, test PASS (3 tests print the address in upper case; the pattern needs lower case) |
+| B_TEST_PORT | 62 | bytes match; Codex's test does not build under the repo contract (test alone, or test + row object, MS link): it links extra owner objects with lld-link, `/opt:ref` and `/alternatename` |
+| C_NO_TEST | 22 | bytes match; no fixture supplied |
+| D_HARNESS_OR_GATE | 22 | needs a private overlay, sibling `.inl`, Codex's own parent source or `/Ireplay` (SRC_FAIL, 14); LEAF_MISMATCH 2; DIFFER 2 (0x00A571A0 also DIFFERs on Codex's own tree; its own .grade says 26 bytes differ); NOT_GENUINE 0x009397E0; NOT_PORTABLE 0x0090EBE0; RELOC_IDENTITY 0x00EE91E0 |
+| not run | 6 | the six rows Codex reports still differing |
+
+Bytes matching is not landing: pk_all, vftables, link duplicates, names, tracker splits, extents (`extent_records.tsv`: the code after a
+shorter extent is a start the repo's own boundary records already list in most cases) and units (BINDINGS, respells) remain per row.

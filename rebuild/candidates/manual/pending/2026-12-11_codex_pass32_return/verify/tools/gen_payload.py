@@ -17,6 +17,8 @@ for blk in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}", ps, re.S):
     kv = dict(re.findall(r"(\w+) = '([^']*)'", blk))
     if 'Address' in kv: ent[kv['Address'].lower()] = kv
 cat = {}
+import csv
+fn = {r['address'].lower().replace('0x',''): (r['name'], r['module']) for r in csv.DictReader(open(R + '/rebuild/manifest/functions.tsv', encoding='utf-8-sig'), delimiter='\t') if r.get('address')}
 for l in open(R + '/rebuild/oracles/auto-re-candidates.tsv').read().splitlines()[1:]:
     q = l.split('\t'); cat[q[0].lower()] = q
 st = {l.split('\t')[0]: l.split('\t') for l in open(X + '/STATUS.tsv').read().splitlines()[1:]}
@@ -31,9 +33,9 @@ for l in open(X + '/ROW_INDEX.tsv').read().splitlines()[1:]:
     m = re.search(r'^//[ \t]*Leaf:[ \t]*(\S+)', s, re.M); leaf = m.group(1) if m else ''
     m = re.search(r'^//[ \t]*Flags:[ \t]*(.*)$', s, re.M); fl = [f for f in (m.group(1).split() if m else []) if f.startswith('/')]
     extra = [f for f in fl if f not in BASE]
-    if fl and any(re.match(r'/O[12sxtdgib]', f) for f in fl) and '/Oy' not in fl and '/Oy-' not in extra: extra.append('/Oy-')
-    name = cat[a][1] if a in cat else 'sub_' + a
+    name = cat[a][1] if a in cat else fn.get(a, ('sub_' + a, '_global'))[0]
     mod, leafname = name.rsplit('::', 1) if '::' in name else ('_global', name)
+    if a in fn and fn[a][1] not in ('', '_gapscan', '_unattributed', '_global'): mod = fn[a][1]
     e = dict(address=a, module=ent.get(a, {}).get('Module', mod), name=leafname, source_cpp=s, test_cpp=t, pass_pattern=f'{a}_TEST PASS', leaf=leaf)
     if extra: e['flags'] = extra
     if ent.get(a, {}).get('Compiler'): e['compiler'] = ent[a]['Compiler']
