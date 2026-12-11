@@ -1,6 +1,6 @@
 # Full-decompilation coverage dashboard
 
-Generated: `2026-12-11T22:32:12+00:00`
+Generated: `2026-12-11T22:35:22+00:00`
 
 ## Landed reconstruction (live)
 
@@ -8,19 +8,19 @@ From `rebuild/oracles/auto-re-candidates.tsv` and `rebuild/build_candidates.ps1`
 
 | Measure | Landed | Denominator | Coverage | Meaning |
 |---|---:|---:|---:|---|
-| **All known functions landed, genuine C++** (headline) | 58,506 | 58,660 | 99.737% | The headline figure (owner 2026-12-09): every known function start, i.e. the original catalog plus the gap-scan, boundary and partition functions found later; interior rows count through their parent |
+| **All known functions landed, genuine C++** (headline) | 58,507 | 58,660 | 99.739% | The headline figure (owner 2026-12-09): every known function start, i.e. the original catalog plus the gap-scan, boundary and partition functions found later; interior rows count through their parent |
 | Original catalog functions landed, genuine C++ | 49,448 | 49,564 | 99.766% | Byte-matching C++ (no hand-written asm bake; `retail_asm` and `toolchain_library` rows included) for the original analysis catalog (a historical snapshot that misses functions found later; kept for comparison) |
-| Retail function bytes reproduced, genuine C++ | 9,937,474 | 10,123,566 | 98.162% | Landed row lengths over landed + unlanded (unlanded sized to the next function start, capped at 64 KB) |
-| Retail `.text` bytes reproduced, genuine C++ | 9,937,474 | 14,858,408 | 66.881% | Against the whole `.text` section (includes padding and inline data) |
-| Landed rows using retail inline asm (grade `retail_asm`) | 355 | 58,473 | — | Counted as genuine: the original used asm (docs/pipeline/ASM_RULES.md); retail itself ran the asm (owner rule 2026-10-24) |
-| Landed rows that are toolchain/vendor library bytes (grade `toolchain_library`) | 451 | 58,473 | — | Counted as genuine: the bytes are a VC7.1 library member's (msvcrt.lib CRT object or linker import thunk) and the build links that library (owner rule 2026-10-30; `docs/pipeline/LIBRARY_SIGNATURES.md`) |
-| Landed rows that are VC7.1 compiles of vendor CRT source (`// Library:` line) | 8 | 58,473 | — | Genuine compiles whose bytes equal the library object retail linked (crtexew, atonexit, initsect, fp8, ehvecdtr); vendor code, not Fable logic |
+| Retail function bytes reproduced, genuine C++ | 9,938,052 | 10,123,552 | 98.168% | Landed row lengths over landed + unlanded (unlanded sized to the next function start, capped at 64 KB) |
+| Retail `.text` bytes reproduced, genuine C++ | 9,938,052 | 14,858,408 | 66.885% | Against the whole `.text` section (includes padding and inline data) |
+| Landed rows using retail inline asm (grade `retail_asm`) | 355 | 58,474 | — | Counted as genuine: the original used asm (docs/pipeline/ASM_RULES.md); retail itself ran the asm (owner rule 2026-10-24) |
+| Landed rows that are toolchain/vendor library bytes (grade `toolchain_library`) | 451 | 58,474 | — | Counted as genuine: the bytes are a VC7.1 library member's (msvcrt.lib CRT object or linker import thunk) and the build links that library (owner rule 2026-10-30; `docs/pipeline/LIBRARY_SIGNATURES.md`) |
+| Landed rows that are VC7.1 compiles of vendor CRT source (`// Library:` line) | 8 | 58,474 | — | Genuine compiles whose bytes equal the library object retail linked (crtexew, atonexit, initsect, fp8, ehvecdtr); vendor code, not Fable logic |
 | — of which third-party vendor code compiled from unmodified source (`// Vendor-library:` stub) | 9 | 451 | — | zlib 1.2.1 / LZO 1.08 / libogg 1.1.1 / libvorbis 1.0.1 TUs rebuilt from the fetched vendor tree with the recorded flags (`tools/decomp_pipeline/libsig/vendor_libs.tsv`; owner direction 2026-11-08) |
-| Landed hand-written rows the vendor build also proves (`// Vendor-proof:` line) | 606 | 58,473 | — | Genuine C++ kept as written and labelled as library: the unmodified vendor TU compiles to the same bytes (owner 2026-11-08: keep, label as library) |
-| Landed rows that bake a retail string address (grade `baked_string`) | 0 | 58,473 | — | Byte-matching C++ that casts a retail address to a string pointer instead of spelling the literal (no relocation, text not reconstructed); excluded from the genuine figures above until the literal is spelled (owner 2026-11-25; `rebuild/candidates/manual/audits/2026-11-25_baked_string_addresses/`) |
-| Landed rows that bake a retail vftable / data address (grade `baked_address`) | 2 | 58,473 | — | Byte-matching C++ that types in a retail vftable, global or IAT address instead of the class / symbol (no relocation); excluded from the genuine figures above until ported (advisor decision, owner delegated, 2026-11-25; `rebuild/candidates/manual/audits/2026-11-25_baked_address/`) |
+| Landed hand-written rows the vendor build also proves (`// Vendor-proof:` line) | 606 | 58,474 | — | Genuine C++ kept as written and labelled as library: the unmodified vendor TU compiles to the same bytes (owner 2026-11-08: keep, label as library) |
+| Landed rows that bake a retail string address (grade `baked_string`) | 0 | 58,474 | — | Byte-matching C++ that casts a retail address to a string pointer instead of spelling the literal (no relocation, text not reconstructed); excluded from the genuine figures above until the literal is spelled (owner 2026-11-25; `rebuild/candidates/manual/audits/2026-11-25_baked_string_addresses/`) |
+| Landed rows that bake a retail vftable / data address (grade `baked_address`) | 2 | 58,474 | — | Byte-matching C++ that types in a retail vftable, global or IAT address instead of the class / symbol (no relocation); excluded from the genuine figures above until ported (advisor decision, owner delegated, 2026-11-25; `rebuild/candidates/manual/audits/2026-11-25_baked_address/`) |
 | Manifest rows inside a landed parent, not function starts (grade `interior_of_parent`) | 35 | 58,660 | — | Jump targets, fallthrough points and catch / SEH blocks that lie inside a landed parent whose source matches the parent's full retail length: counted once, through the parent, with no bytes of their own; genuine while the parent is (owner ruling 2026-12-09; `rebuild/manifest/interior_rows.tsv`) |
-| Landed rows that are hand-written asm bakes | 0 | 58,473 | — | Byte-exact oracles, **not** reconstruction; excluded above (`toolchain_library` rows are not asm bakes) |
+| Landed rows that are hand-written asm bakes | 0 | 58,474 | — | Byte-exact oracles, **not** reconstruction; excluded above (`toolchain_library` rows are not asm bakes) |
 
 ### Game code vs library code
 
@@ -28,7 +28,7 @@ Every known function is placed by `docs/pipeline/LIBRARY_MAP.tsv` (its `category
 
 | Code origin | Landed genuine | Known functions | Coverage | Genuine bytes | Bytes coverage |
 |---|---:|---:|---:|---:|---:|
-| Fable game code | 53,019 | 53,157 | 99.740% | 9,276,216 | 98.081% |
+| Fable game code | 53,020 | 53,157 | 99.742% | 9,276,794 | 98.087% |
 | Lionhead in-house libraries | 4,227 | 4,242 | 99.646% | 470,747 | 99.087% |
 | Third-party vendor code | 817 | 818 | 99.878% | 184,137 | 99.878% |
 | VC7.1 toolchain (CRT, import thunks) | 443 | 443 | 100.000% | 6,374 | 100.000% |
@@ -65,7 +65,7 @@ Written by `tools/bootstrap_rebuild_tree.py` (the Windows pipeline). The Linux l
 
 ## Interpretation
 
-The reverse-engineering database is near complete. Landed byte-matching C++ covers 99.737% of all known functions by count (154 left) but 98.162% by function bytes: the functions left are the large ones. Auto-RE output is deliberately not counted as reconstructed source until it compiles.
+The reverse-engineering database is near complete. Landed byte-matching C++ covers 99.739% of all known functions by count (153 left) but 98.168% by function bytes: the functions left are the large ones. Auto-RE output is deliberately not counted as reconstructed source until it compiles.
 
 The clean-decompile sweep predates later function discovery, so its denominator is 49,082 while the current catalog contains 49,568 functions. The dashboard does not silently extrapolate the missing 486 measurements.
 

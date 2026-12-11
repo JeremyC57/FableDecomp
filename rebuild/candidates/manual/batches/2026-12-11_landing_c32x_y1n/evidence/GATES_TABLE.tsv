@@ -1,0 +1,2 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+0053e9a0	RELOCATION_MATCH	PASS	-	?ProcessEvent@CScrollingViewport@NUISystem@@UAEXW4EEvent@2@@	egor,fablewin	-	genuine	genuine	-	-	4	0	-	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z[2]@004fab10	-	ProcessEvent

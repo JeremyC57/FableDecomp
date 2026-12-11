@@ -1,0 +1,5 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+0053e9a0   RELOCATION_MATCH PASS   ProcessEvent
+WINS: 1
+  0053e9a0 RELOCATION_MATCH NUISystem::CScrollingViewport::?ProcessEvent@CScrollingViewport@NUISystem@@UAEXW4EEvent@2@@Z
+EXIT 0

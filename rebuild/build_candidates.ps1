@@ -413421,6 +413421,13 @@ $catalog = @(
         TestSource = '00/54/NUISystemCViewport_Draw_0054e6f0_test.cpp'
         PassPattern = '0054e6f0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0053e9a0'
+        Module = 'NUISystem::CScrollingViewport'
+        Source = '00/53/NUISystemCScrollingViewport_ProcessEvent_0053e9a0.cpp'
+        TestSource = '00/53/NUISystemCScrollingViewport_ProcessEvent_0053e9a0_test.cpp'
+        PassPattern = '0053e9a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,5 @@
+symbol	target	witness
+?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	0053e9a0
+__ftol2	00bfea70	0053e9a0
+?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47	0053e9a0
+?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A	013b8aac	0053e9a0

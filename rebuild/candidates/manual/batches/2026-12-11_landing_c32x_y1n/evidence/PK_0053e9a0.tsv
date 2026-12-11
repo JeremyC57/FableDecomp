@@ -1,0 +1,17 @@
+# leaf ?ProcessEvent@CScrollingViewport@NUISystem@@UAEXW4EEvent@2@@Z  source_a=no  row length unknown: source a unavailable
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsF@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetTLX@C2DBoxF@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTLY@C2DBoxF@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetWidth@C2DBoxF@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetHeight@C2DBoxF@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?GetExtents@C2DBoxF@@QBE?AVC2DExtentsF@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+EQ	EQ	004fab10	b,c	pickany	41	41	n	n	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?SetTLX@C2DBoxI@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetTLY@C2DBoxI@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetBRX@C2DBoxI@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetBRY@C2DBoxI@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetTLPos@C2DBoxI@@QBE?AVC2DCoordI@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?SetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIXPAV12@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMouseCursor@CManager@NUISystem@@QAEPAVCComponent@2@XZ

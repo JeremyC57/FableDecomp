@@ -9468,7 +9468,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053e8d0	`vector deleting destructor'	NUISystem::CMenuEntry	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053e8e0	`scalar deleting destructor'	NUISystem::CMenuEntry	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CLandscapeBackgroundPatch_vectordeletingdestructor_0053e8e0.cpp
 0053e950	~CScrollingViewport	NUISystem::CScrollingViewport	__thiscall	void	1	CScrollingViewport *	1	yes	accepted									
-0053e9a0	NUISystem::CScrollingViewport::vfunc_1	NUISystem::CScrollingViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053e9a0	ProcessEvent	NUISystem::CScrollingViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053ebf0	ChangeState	NUISystem::CScrollingViewport	__thiscall	void	2	CScrollingViewport *,ulong	1	yes	accepted									
 0053ed40	GetDataFromDef	NUISystem::CScrollingViewport	__thiscall	void	1	CScrollingViewport *	1	yes	accepted									
 0053eda0	ScrollChildren	NUISystem::CScrollingViewport	__thiscall	void	2	CScrollingViewport *,bool	1	yes	accepted									
