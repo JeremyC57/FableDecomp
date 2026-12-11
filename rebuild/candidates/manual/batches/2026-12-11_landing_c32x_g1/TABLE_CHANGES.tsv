@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?_M_insert_overflow@?$CResultVector@PAVCThingMarker@@@@QAEXPAPAVCThingMarker@@ABQAV2@ABU__true_type@@K_N@Z	0062e190	0062e840	C32X run g1: 0x0062E840 now calls 0x0062E190 by the STLport spelling the table already binds (?_M_insert_overflow@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXPAPAVCThingMarker@@ABQAV3@ABU__true_type@2@I_N@Z, witness 0x0074D940); the CResultVector stand-in line goes

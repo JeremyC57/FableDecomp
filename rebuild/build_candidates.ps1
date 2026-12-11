@@ -413364,6 +413364,13 @@ $catalog = @(
         TestSource = '00/7a/CTCAssassinRush_IsValidTeleportPos_007aa880_test.cpp'
         PassPattern = '007aa880_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0062cbb0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EATempWorldEventForWhateverYouWant_0062cbb0.cpp'
+        TestSource = '00/62/CWorld_EATempWorldEventForWhateverYouWant_0062cbb0_test.cpp'
+        PassPattern = '0062cbb0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,2 @@
+address	old_leaf	new_leaf	basis
+0062e840	GetAllThings	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	the symbol the new object emits (strict leaf gate)

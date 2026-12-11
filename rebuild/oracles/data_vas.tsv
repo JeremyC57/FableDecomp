@@ -4461,6 +4461,7 @@ va	section	kind	evidence
 0x013B8394	.data	bound	?PSoundManager@@3PAVCASoundManager@@A (witness 004022b0)
 0x013B83B8	.data	bound	?GDummyInt1@@3JA (witness 0082a020)
 0x013B83BC	.data	bound	?GDummyInt2@@3JA (witness 0082a020)
+0x013B83C4	.data	bound	?GDummyBool@@3_NA (witness 0062cbb0)
 0x013B83C5	.data	bound	?GDisplayPhysicsDebug@@3_NA (witness 006afbf0)
 0x013B83C8	.data	bound	?g_CutsceneSoundFrame@@3JA (witness 00cbfb7d)
 0x013B83D0	.data	bound	?GGame@@3VCGame@@A (witness 00401b80)

@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0062cbb0	CWorld	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test model-only (the repo-contract test never runs the row's code: RULINGS_NEEDED R-HOSTMODEL)	none

@@ -1772,6 +1772,7 @@ address	set	witnessed_by_other_row	symbol
 0062df00	fablewin	n	?IsToReplaceItemIfRemoved@CCreatureAction_PlayerInteractionFlirt@@UBE_NXZ
 0062dfd0	fablewin	n	?PerformAction@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ
 0062dfe0	fablewin	n	?IsToHaveEmptyHands@CCreatureAction_TavernGameMasterInteraction@@UBE_NXZ
+0062e840	fablewin	n	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z
 0062e9f0	fablewin	y	?PerformAction@CCombatActionBase@@UAEXXZ
 0062ea00	fablewin	y	?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
 0062ea10	fablewin	y	?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ

@@ -13027,7 +13027,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__make_heap@PAVCTestQuest@@VCTestQuestNameCompare@@V1@H@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@0PAH@Z	00624880	006251c0
 ??$__pop_heap@PAVCTestQuest@@V1@VCTestQuestNameCompare@@H@std@@YIXPAVCTestQuest@@00V1@VCTestQuestNameCompare@@PAH@Z	00624800	006251c0
 ??$sort_heap@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z	00624fc0	006251c0
-?_M_insert_overflow@?$CResultVector@PAVCThingMarker@@@@QAEXPAPAVCThingMarker@@ABQAV2@ABU__true_type@@K_N@Z	0062e190	0062e840
 ??0CCreatureActionBase@@QAE@ABV0@@Z	0062ebc0	0062ef60
 ??0?$_Vector_base@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@IABV?$allocator@PBVCAnimationEntry@@@1@@Z	0062f5d0	0062f590
 ??$insert@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Const_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Const_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@1@1@Z	0062f650	0062f610
@@ -42197,3 +42196,5 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?DrawDebugInfo@CTCCreatureGenerator@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	0074bc20	006a64d0
 ?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell2@@VCOldFileFormatHeightMapCell1@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@PAX@Z	00825700	00825e00
 ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z	00822df0	00825e00
+??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	0062e840	0062cbb0
+?GDummyBool@@3_NA	013b83c4	0062cbb0

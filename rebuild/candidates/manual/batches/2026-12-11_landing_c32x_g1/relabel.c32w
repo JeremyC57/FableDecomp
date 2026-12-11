@@ -1,0 +1,2 @@
+address	module_now	name_now	module_new	name_new
+0062e840	CThingSearchTools	GetAllThings	CThingSearchTools	GetAllThings<class CThingMarker, class std::vector<class CThingMarker *, class std::allocator<class CThingMarker *>>, class CThingFilter_HasScriptName>

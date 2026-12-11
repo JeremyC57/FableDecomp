@@ -13368,7 +13368,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0062e2b0	clear	CRetailList_CountedPointer	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
 0062e7e0	PushBack_dword_0062e7e0	_global	unknown	undefined	0		0	yes	accepted									
 0062e820	StdList_Dtor_0062e820	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CActiveFile_OnReadFinished_0062e820.cpp
-0062e840	GetAllThings	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CThingFilter_HasScriptName *,vector<CThing*,std::allocator<CThing*>_> *	1	yes	accepted									
+0062e840	GetAllThings<class CThingMarker, class std::vector<class CThingMarker *, class std::allocator<class CThingMarker *>>, class CThingFilter_HasScriptName>	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CThingFilter_HasScriptName *,vector<CThing*,std::allocator<CThing*>_> *	1	yes	accepted									
 0062e8e0	StdList_Dtor_0062e8e0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CActiveFile_OnReadFinished_0062e8e0.cpp
 0062e900	~CCombatActionBase	CCombatActionBase	__thiscall	void	1	CTCLightningOrb *	1	yes	accepted									
 0062e9b0	CCreatureAction_HeroRangedWeaponUseDummy	?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy	__thiscall	undefined	2	CCombatAction_GenericResponseToDecapitation *,CThingCreatureBase *	0	yes	accepted									
@@ -58657,3 +58657,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0062d190	EAUseProjectileWeaponThirdPerson	CWorld	unknown	undefined	0		0			discovered	function_partition							
 00985a60	MarriageCommentUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 00986830	BackAwayUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
+0062cbb0	EATempWorldEventForWhateverYouWant	CWorld	unknown	undefined	0		0			discovered	function_partition							

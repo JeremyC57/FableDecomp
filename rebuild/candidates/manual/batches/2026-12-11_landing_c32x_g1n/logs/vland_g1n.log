@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0062cbb0   WARN RELOC_NAME: ??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z -> 0062e840 labelled 'CThingSearchTools::GetAllThings<class CThingMarker, class std::vector<class CThingMarker *, class std::allocator<class CThingMarker *>>, class CThingFilter_HasScriptName>'
+0062cbb0   RELOCATION_MATCH PASS   EATempWorldEventForWhateverYouWant
+
+WINS: 1
+  0062cbb0 RELOCATION_MATCH CWorld::?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CWorld_EATempWorldEventForWhateverYouWant_0062cbb0

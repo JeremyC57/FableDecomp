@@ -6613,7 +6613,7 @@ address	symbol	status	leaf_given
 0062e2b0	?clear@CRetailList_CountedPointer@@QAEXXZ	RELOCATION_MATCH	clear
 0062e7e0	?PushBack_dword_0062e7e0@CRetailVector_dword@@QAEXABJ@Z	RELOCATION_MATCH	PushBack_dword_0062e7e0
 0062e820	?OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
-0062e840	??$GetAllThings@VCThingMarker@@U?$CResultVector@PAVCThingMarker@@@@VCThingFilter_HasScriptName@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasScriptName@@AAU?$CResultVector@PAVCThingMarker@@@@@Z	RELOCATION_MATCH	GetAllThings
+0062e840	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z
 0062e8e0	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 0062e900	??1CCombatActionBase@@UAE@XZ	RELOCATION_MATCH	??1CCombatActionBase
 0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xa6057fe2@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x
@@ -30005,3 +30005,4 @@ address	symbol	status	leaf_given
 006a64d0	?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
 00825e00	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z	RELOCATION_MATCH	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z
 007aa880	?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z	RELOCATION_MATCH	?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z
+0062cbb0	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z

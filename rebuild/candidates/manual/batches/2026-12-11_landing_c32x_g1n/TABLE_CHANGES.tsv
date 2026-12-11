@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GDummyBool@@3_NA	013b83c4	0062cbb0	C32X: relocation of the new row 0062cbb0 (reloc_identity pair; no binding at HEAD)
+add	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	0062e840	0062cbb0	C32X: relocation of the new row 0062cbb0 (reloc_identity pair; no binding at HEAD)

@@ -1,0 +1,21 @@
+rows 1
+total 64437 {'agree_unverified': 3321, 'agree_std': 5659, 'agree_pdb': 34464, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_g1n_oracle.tsv
+bounds added 0
+== g1n
+keypayload: 1 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBE multi-target before 20 after 20 
+objcheck bad 0 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+0062cbb0   RELOCATION_MATCH PASS   EATempWorldEventForWhateverYouWant
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 1 expected moves; agree_pdb 34465, agree_std 5659
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_g1n/lc_t/REPORT_post.md
+LANDED_OK_C32_g1n

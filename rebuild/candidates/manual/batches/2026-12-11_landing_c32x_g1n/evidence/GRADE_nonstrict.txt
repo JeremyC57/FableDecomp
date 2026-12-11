@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+0062cbb0   RELOCATION_MATCH PASS   EATempWorldEventForWhateverYouWant
+WINS: 1
+  0062cbb0 RELOCATION_MATCH CWorld::?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z
+EXIT 0

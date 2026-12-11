@@ -200,7 +200,7 @@ address	name	set	length	note
 0122a2f0	DynamicInit_013bb6a4	UNMATCHED	16	Codex pass 32 (owner 2026-12-10)
 00bdc510	CEngineLandscapeMap::UpdateForeground	FIX	1134	Codex pass 32 (owner 2026-12-10)
 00bf4570	CEngineLandscapePatch::RenderForeground	FIX	4880	Codex pass 32 (owner 2026-12-10)
-0062cbb0	CWorld::?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	T1B	673	Codex pass 32 (owner 2026-12-10)
+0062cbb0	CWorld::?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	T1B	673	landed 2026-12-11 batches/2026-12-11_landing_c32x_g1n (was: Codex pass 32, owner 2026-12-10)
 0062d190	CWorld::?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z	T1B	492	landed 2026-12-11 batches/2026-12-11_landing_c32v_r2 (was: Codex pass 32, owner 2026-12-10)
 00985a60	CAIStateGroup_OpinionReactionRoot::?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	T1B	752	landed 2026-12-11 batches/2026-12-11_landing_c32x_r1 (was: Codex pass 32, owner 2026-12-10)
 00986830	CAIStateGroup_OpinionReactionRoot::?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	T1B	733	landed 2026-12-11 batches/2026-12-11_landing_c32x_r1 (was: Codex pass 32, owner 2026-12-10)

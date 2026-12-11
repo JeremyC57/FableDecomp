@@ -1,0 +1,8 @@
+# Probe: does deleting the table line ?_M_insert_overflow@?$CResultVector@PAVCThingMarker@@@@... -> 0062e190 change any other landed row?
+# Only one other source names CResultVector with CThingMarker: 0x00799FB0 (CThingSearchTools_GetAllThings_00799fb0.cpp). It defines
+# CResultVector<T>::_M_insert_overflow in its own TU (noinline; its callee comment names 0x00436AC0), so it never used the 0x0062E190 binding.
+# 0x00799FB0 regraded unchanged (fx/grade.sh, vland --recheck-landed), at HEAD and in a sandbox whose reloc_bindings.tsv lacks the line
+# (the sandbox count of the spelling was 0):
+head  plain:  RELOCATION_MATCH   strict: HEADER_POLICY (pre-existing: local CThing / CThingMarker)
+delete plain: RELOCATION_MATCH   strict: HEADER_POLICY (unchanged)
+# No other table line is witnessed by 0x0062E840 at HEAD (awk on the witness column).

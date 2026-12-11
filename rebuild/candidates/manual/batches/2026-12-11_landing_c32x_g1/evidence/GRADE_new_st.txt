@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0062e840   RELOCATION_MATCH PASS   GetAllThings
+
+WINS: 1
+  0062e840 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z
+EXIT 0

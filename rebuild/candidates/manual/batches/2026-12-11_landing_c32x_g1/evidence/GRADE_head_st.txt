@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0062e840   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0062e840   WARN SHARED_HEADER_AVAILABLE CThingMarker (engine/CThingMarker.h)
+0062e840   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+0062e840   HEADER_POLICY    -      GetAllThings
+
+WINS: 0
+EXIT 0

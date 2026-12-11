@@ -1,0 +1,2 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+0062e840	RELOCATION_MATCH	PASS	-	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?	fablewin	-	genuine	genuine	-	-	3	0	-	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z[2]@0041c780;?_M_incr@_List_iterator_base@std@@QAEXXZ[2]@0041c7a0;??9_List_iterator_base@std@@QBE_NABU01@@Z[2]@0041c7c0	-	GetAllThings
