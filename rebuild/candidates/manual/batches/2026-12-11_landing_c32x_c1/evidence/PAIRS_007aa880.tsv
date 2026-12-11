@@ -1,0 +1,8 @@
+symbol	target	witness
+__ftol2	00bfea70	007aa880
+?IsPosPassable@CWorldMap@@QBE_NABVC2DCoordI@@@Z	004fcbd0	007aa880
+_malloc	00bfea0e	007aa880
+?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ	00686d90	007aa880
+??$GetAllThingsInRoughArea@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	0079bf30	007aa880
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	007aa880
+??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	004ab490	007aa880

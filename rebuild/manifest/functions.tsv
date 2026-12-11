@@ -22000,7 +22000,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007aa820	OnKill	CTCAssassinRush	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007aa830	OnRemove	CTCAssassinRush	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007aa840	FinishMove	CTCAssassinRush	__thiscall	void	2	CTCAssassinRush *,CThingCreatureBase *	1	yes	accepted									
-007aa880	CTCVillage_FindValidTeleportPos	_global	unknown	undefined	0		0	yes	accepted									
+007aa880	IsValidTeleportPos	CTCAssassinRush	unknown	undefined	0		0	yes	accepted									
 007aa9e0	GetValidTeleportPos	CTCAssassinRush	__thiscall	C3DVector	2	CTCAssassinRush *,CTCPhysicsBase *	1	yes	accepted									
 007aac50	RushForwards	CTCAssassinRush	__thiscall	void	1	CTCAssassinRush *	1	yes	accepted									
 007ab190	FrameUpdate	CTCAssassinRush	__thiscall	void	1	CTCAssassinRush *	1	yes	accepted									

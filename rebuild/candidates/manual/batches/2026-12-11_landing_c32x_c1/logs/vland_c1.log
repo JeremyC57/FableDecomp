@@ -1,0 +1,8 @@
+addr       parity           behav  name
+007aa880   RELOCATION_MATCH PASS   IsValidTeleportPos
+
+WINS: 1
+  007aa880 RELOCATION_MATCH CTCAssassinRush::?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CTCAssassinRush_IsValidTeleportPos_007aa880

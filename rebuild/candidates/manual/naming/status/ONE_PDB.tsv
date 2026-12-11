@@ -2035,7 +2035,7 @@ address	set	witnessed_by_other_row	symbol
 006a2f00	fablewin	n	??0CThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAE@PAVCThing@@_N@Z
 006a3060	fablewin	y	??$GetDef@VCCarrySlotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCarrySlotDef@@@@@Z
 006a3770	fablewin	y	??1?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ
-006a4b30	fablewin	n	??0CThingDrawInformation@@QAE@XZ
+006a4b30	fablewin	y	??0CThingDrawInformation@@QAE@XZ
 006a6ab0	fablewin	n	??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThingPhysical@@@Z
 006a6b80	fablewin	n	??0CPhysicsMeshObject@@QAE@XZ
 006ae1c0	fablewin	y	??$GetDef@VCPlayerMovementDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerMovementDef@@@@@Z
@@ -2860,7 +2860,7 @@ address	set	witnessed_by_other_row	symbol
 0081e1f0	fablewin	n	?Update@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QAEXXZ
 0081e230	fablewin	n	?DrawGetEngineBlendAt@CIDrawMap@@UBEEJJJ@Z
 0081e240	fablewin	n	?DrawFindLastUnblockedPosition@CIDrawMap@@UBE_NPBVC3DVector@@0PAV2@@Z
-00822df0	fablewin	n	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z
+00822df0	fablewin	y	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z
 00825d40	fablewin	y	?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatBrush@@VCOldFileFormatBrush@@@@SIXPAX@Z
 008269a0	fablewin	y	?ReadFromFile@?$CBaseSerialise@VCFileFormatBrushHeader@@$00@@QAE_NAAVCAFile@@PAVCASuspendableProcess@@@Z
 00826e50	fablewin	y	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@Z

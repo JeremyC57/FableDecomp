@@ -413357,6 +413357,13 @@ $catalog = @(
         TestSource = '00/82/CReplaceSerialiseclassCOldFileFormatHeightMapCell3classCOldFileFormatHeightMapCe_ConvertPreviousUnknownVersionUp_00825e00_test.cpp'
         PassPattern = '00825e00_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '007aa880'
+        Module = 'CTCAssassinRush'
+        Source = '00/7a/CTCAssassinRush_IsValidTeleportPos_007aa880.cpp'
+        TestSource = '00/7a/CTCAssassinRush_IsValidTeleportPos_007aa880_test.cpp'
+        PassPattern = '007aa880_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

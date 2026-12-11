@@ -44,7 +44,7 @@ address	name	set	length	note
 00797740	FUN_00797740	UNMATCHED	16	landed 2026-12-11 batches/2026-12-11_landing_c32v_r1 (was: Codex pass 32, owner 2026-12-10)
 00797750	FUN_00797750	UNMATCHED	16	landed 2026-12-11 batches/2026-12-11_landing_c32v_r1 (was: Codex pass 32, owner 2026-12-10)
 007a76f0	CTCBattleCharge::CreateStartUpEffect	UNMATCHED	1248	Codex pass 32 (owner 2026-12-10)
-007aa880	CTCVillage_FindValidTeleportPos	UNMATCHED	352	Codex pass 32 (owner 2026-12-10)
+007aa880	CTCVillage_FindValidTeleportPos	UNMATCHED	352	landed 2026-12-11 batches/2026-12-11_landing_c32x_c1 (was: Codex pass 32, owner 2026-12-10)
 007bb1f0	CTCTrespasser::FrameUpdate	UNMATCHED	1040	Codex pass 32 (owner 2026-12-10)
 007c0ad0	NThingShot::CreateShot	UNMATCHED	944	landed 2026-12-11 batches/2026-12-11_landing_c32x_b1n (was: Codex pass 32, owner 2026-12-10)
 007c81f0	CTCHitOnCollision::OnCollision	UNMATCHED	800	Codex pass 32 (owner 2026-12-10)

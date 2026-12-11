@@ -1,0 +1,5 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+007aa880   RELOCATION_MATCH PASS   IsValidTeleportPos
+WINS: 1
+  007aa880 RELOCATION_MATCH CTCAssassinRush::?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z
+EXIT 0
