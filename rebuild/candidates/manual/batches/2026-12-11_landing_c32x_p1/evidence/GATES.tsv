@@ -1,0 +1,4 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00cd3f40	RELOCATION_MATCH	PASS	-	?Set@CScriptDefinitionManager@@SIXPAV1@@Z	egor,fablewin	-	genuine	genuine	-	-	2	1	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A@0143e920<>?g_pointer_0143e920@@3UCCountedPointerStatic@@A	-	-	Set
+01224cd0	RELOCATION_MATCH	PASS	RELOC_CONFLICT:,RELOC_NAME:	_$E1	-	-	genuine	genuine	-	-	2	1	-	-	-	g_CStatic_0122aeb0_0122aeb0
+0122aeb0	RELOCATION_MATCH	PASS	-	_$E2	-	-	genuine	genuine	-	-	3	2	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A@0143e920<>?g_pointer_0143e920@@3UCCountedPointerStatic@@A	-	-	Release_0143e920

@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+01224cd0	ACCEPT	_$E1	_$E1	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+0122aeb0	ACCEPT	?Release_0143e920@@YAXXZ	_$E2	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+00cd3f40	ACCEPT	?Set@CScriptDefinitionManager@@SIXPAV1@@Z	?Set@CScriptDefinitionManager@@SIXPAV1@@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

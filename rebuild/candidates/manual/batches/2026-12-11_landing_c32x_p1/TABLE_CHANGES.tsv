@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?g_pointer_0143e920@@3UCCountedPointerStatic@@A -> ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	0143e920	00cd3f40	C32X run p1: the static at 0x0143E920 is CScriptDefinitionManager::PClass (Ego_d PUB32 data spelling, one PDB set; FableWin + Ego_r name it through its dynamic initializer / atexit destructor). 0x00CD3F40 references it (Set); 0x01224CD0 / 0x0122AEB0 define it (the pair TU). The stand-in g_pointer_0143e920 has no other user

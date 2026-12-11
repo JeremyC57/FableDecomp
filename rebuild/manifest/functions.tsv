@@ -22551,10 +22551,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007c80d0	GetClassTypeName	CTCTurncoat	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 007c80f0	HasFrameUpdate	CTCTurncoat	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c8100	`scalar_deleting_destructor'	CTCTurncoat	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\CLandscapeBackgroundPatch_vectordeletingdestructor_007c8100.cpp
-007c8130	Find_007c8130	_global	unknown	undefined	0		0	yes	accepted									
+007c8130	__find<class CThingGameObject **, class CThingGameObject *>	std	unknown	undefined	0		0	yes	accepted									
 007c81a0	OnRemove	CTCHitOnCollision	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c81b0	CTCHitOnCollision	CTCHitOnCollision	__thiscall	undefined	2	CTCCreatureFlyOnSpline *,CThing *	0	yes	accepted									
 007c81f0	OnCollision	CTCHitOnCollision	__thiscall	void	4	CTCHitOnCollision *,C3DVector *,C3DVector *,CThing *	1	yes	accepted									
+007c84f0	FUN_007c84f0	_global	unknown	undefined	0		0			discovered	boundary							
 007c8510	GetInterfaceType	CTCHitOnCollision	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c8520	GetClassTypeName	CTCHitOnCollision	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\CActionDoCreatureAction_GetActionName_007c8520.cpp
 007c8540	`scalar deleting destructor'	CTCHitOnCollision	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\CLandscapeBackgroundPatch_vectordeletingdestructor_007c8540.cpp
@@ -49202,7 +49203,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cd3ee0	NullFunction	_global	unknown	undefined	0		0	unmeasured	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\NullFunction_NullFunction_00cd3ee0.cpp
 00cd3ef0	GetGlobal_0143e920_00cd3ef0	_global	__fastcall	long	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\global_GFGetPreMainMemoryUsed_00cd3ef0.cpp
 00cd3f00	CScriptDefinitionManager	CScriptDefinitionManager	__thiscall	undefined	1	CScriptDefinitionManager *	0	yes	accepted									
-00cd3f40	operator_new	CEngineSubPrimitiveBase	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\global_operatornewvariant_00cd3f40.cpp
+00cd3f40	Set	CScriptDefinitionManager	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\global_operatornewvariant_00cd3f40.cpp
 00cd3f50	InitAndCompile	CScriptDefinitionManager	unknown	undefined	0		0	yes	accepted									
 00cd42e0	sub_00cd42e0	_global	unknown	undefined	0		0			discovered	gapscan							
 00cd42f0	CCountedPointer_Release_00cd42f0	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00cd42f0.cpp
@@ -57471,7 +57472,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01224c83	sub_01224c83	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 01224c99	`dynamic initializer for 'pGlobalScriptDef''	_global	unknown	undefined	0		0			discovered	gapscan							
 01224ca5	$E_GlobalConsoleCutsceneName	_global	unknown	undefined	0		0			discovered	gapscan							
-01224cd0	g_CStatic_0122aeb0_0122aeb0	_static_init	unknown	undefined	0		0			discovered	gapscan							
+01224cd0	`dynamic initializer for 'PClass''	CScriptDefinitionManager	unknown	undefined	0		0			discovered	gapscan							
 01224ce0	$E1	_global	unknown	undefined	0		0			discovered	gapscan							
 012288b0	`dynamic atexit destructor for 'gIME''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk012288b0_012288b0.cpp
 012288c0	AtexitDtor_CCharString_at_013b7d54_012288c0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk012288c0_012288c0.cpp
@@ -57869,7 +57870,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122ae74	AtexitDtor_CCharString_at_0143e91c_0122ae74	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ae74_0122ae74.cpp
 0122ae7e	`dynamic atexit destructor for 'pGlobalScriptDef''	_global	unknown	undefined	0		0	yes	accepted									
 0122aea0	dynamic atexit destructor for ScriptActiveStatuses	_global	__cdecl	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122aea0_0122aea0.cpp
-0122aeb0	Release_0143e920	_global	__fastcall	void	0		1	yes	accepted									
+0122aeb0	`dynamic atexit destructor for 'PClass''	CScriptDefinitionManager	__fastcall	void	0		1	yes	accepted									
 0122aef0	CreateCRC	CFontBankStateBlock	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\CreateCRC_CreateCRC_0122aef0.cpp
 009036f0	GFConvertScriptMoveTypeToAIMoveType	_global	__fastcall	EMovementType	1	EScriptEntityMoveType	1											
 00902556	CAIStateGroup_WanderAroundShops::Alloc	CAIStateGroup_WanderAroundShops	unknown	undefined	0		0			discovered	function_partition							

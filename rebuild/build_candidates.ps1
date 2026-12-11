@@ -32958,7 +32958,7 @@ $catalog = @(
         Module = 'CScriptDefinitionManager'
         Source = '00/cd/global_operatornewvariant_00cd3f40.cpp'
         TestSource = '00/cd/global_operatornewvariant_00cd3f40_test.cpp'
-        PassPattern = 'PASS_OPERATOR_NEW_VARIANT'
+        PassPattern = '00cd3f40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00f35b30'
@@ -144937,7 +144937,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01224cd0'
-        Module = '_static_init'
+        Module = 'CScriptDefinitionManager'
         Source = '01/22/staticinit_gCStatic0122aeb00122aeb0_01224cd0.cpp'
         TestSource = '01/22/staticinit_gCStatic0122aeb00122aeb0_01224cd0_test.cpp'
         PassPattern = '01224cd0_TEST PASS'
@@ -154354,7 +154354,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122aeb0'
-        Module = '_global'
+        Module = 'CScriptDefinitionManager'
         Source = '01/22/global_Release0143e920_0122aeb0.cpp'
         TestSource = '01/22/global_Release0143e920_0122aeb0_test.cpp'
         PassPattern = '0122aeb0_TEST PASS'
@@ -160194,7 +160194,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007c8130'
-        Module = '_global'
+        Module = 'std'
         Source = '00/7c/global_Find007c8130_007c8130.cpp'
         TestSource = '00/7c/global_Find007c8130_007c8130_test.cpp'
         PassPattern = '007c8130_TEST PASS'
@@ -413370,6 +413370,13 @@ $catalog = @(
         Source = '00/62/CWorld_EATempWorldEventForWhateverYouWant_0062cbb0.cpp'
         TestSource = '00/62/CWorld_EATempWorldEventForWhateverYouWant_0062cbb0_test.cpp'
         PassPattern = '0062cbb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007c81f0'
+        Module = 'CTCHitOnCollision'
+        Source = '00/7c/CTCHitOnCollision_OnCollision_007c81f0.cpp'
+        TestSource = '00/7c/CTCHitOnCollision_OnCollision_007c81f0_test.cpp'
+        PassPattern = '007c81f0_TEST PASS'
     }
 )
 

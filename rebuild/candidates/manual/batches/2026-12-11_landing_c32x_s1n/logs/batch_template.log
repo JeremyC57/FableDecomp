@@ -1,0 +1,9 @@
+== s1n
+keypayload: 0 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?push_back@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEXABQAVCThingGameObject@@@Z	0078915c	007c81f0	C32X: relocation  multi-target before 20 after 20 new [] 
+objcheck bad 0 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

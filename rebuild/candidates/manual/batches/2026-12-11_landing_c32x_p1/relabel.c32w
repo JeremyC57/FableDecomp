@@ -1,0 +1,4 @@
+address	module_now	name_now	module_new	name_new
+01224cd0	_static_init	g_CStatic_0122aeb0_0122aeb0	CScriptDefinitionManager	`dynamic initializer for 'PClass''
+0122aeb0	_global	Release_0143e920	CScriptDefinitionManager	`dynamic atexit destructor for 'PClass''
+00cd3f40	CEngineSubPrimitiveBase	operator_new	CScriptDefinitionManager	Set

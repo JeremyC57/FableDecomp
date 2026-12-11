@@ -1,0 +1,8 @@
+addr       parity           behav  name
+007c81f0   RELOCATION_MATCH PASS   OnCollision
+
+WINS: 1
+  007c81f0 RELOCATION_MATCH CTCHitOnCollision::?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CTCHitOnCollision_OnCollision_007c81f0

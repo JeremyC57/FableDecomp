@@ -1,0 +1,2 @@
+new objects 01224cd0 + 0122aeb0 + 00cd3f40 (strict build), full /FORCE link: definers 3, duplicates 1
+DUP ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A in 01224cd0.obj and 0122aeb0.obj (the pair LNK2005, DEBT.tsv); 00cd3f40.obj resolves PClass from them

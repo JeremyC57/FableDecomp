@@ -1,0 +1,15 @@
+symbol	target	witness
+??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	007c8130	007c81f0
+?RotateXY@C3DVector@@QAEXM@Z	00a14040	007c81f0
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	007c81f0
+?GFastOneOverSqrtTable@@3PAKA	013ce558	007c81f0
+??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	00789238	007c81f0
+?AddDamageWithAttribute@CHitParameters@@QAEXW4EDamageAttribute@@M@Z	00868ca0	007c81f0
+?SetWeapon@CHitParameters@@QAEXAAVCThing@@@Z	00868ce0	007c81f0
+?push_back@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEXABQAVCThingGameObject@@@Z	0078915c	007c81f0
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	007c81f0
+?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	004c9d60	007c81f0
+??1CCharString@@QAE@XZ	0099eae0	007c81f0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	007c81f0
+?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z	00770fa0	007c81f0
+??1CHitParameters@@QAE@XZ	00789358	007c81f0

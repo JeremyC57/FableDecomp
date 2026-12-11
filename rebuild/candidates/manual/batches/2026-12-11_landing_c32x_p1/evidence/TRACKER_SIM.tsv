@@ -1,0 +1,4 @@
+address	old	new	pdb_spelling	fix	spellings_new
+01224cd0	standin	agree_std			_$E1 (self)
+0122aeb0	standin	agree_std			_$E2 (self)
+0143e920	standin	agree_pdb	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	other	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A (00cd3f40)

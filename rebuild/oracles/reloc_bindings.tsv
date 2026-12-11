@@ -5989,7 +5989,7 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ?g_pointer_013caa38@@3UCCountedPointerStatic@@A	013caa38	0122a890
 ?g_pointer_013cb4fc@@3UCCountedPointerStatic@@A	013cb4fc	0122aa00
 ?g_pointer_013d2e2c@@3UCCountedPointerStatic@@A	013d2e2c	0122ac30
-?g_pointer_0143e920@@3UCCountedPointerStatic@@A	0143e920	0122aeb0
+?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	0143e920	00cd3f40
 ?HasTargetBeenHitByKraken@CTCKraken@@QAE_NXZ	007fb500	008cf460
 ?RemoveObstruction@CTCKrakenTentacle@@QAEXXZ	007f0810	008cf540
 ??0?$CCountedPointer@UCQuestInfoElementTick@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementTick@1@@Z	00657176	0064fb47
@@ -42198,3 +42198,5 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z	00822df0	00825e00
 ??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	0062e840	0062cbb0
 ?GDummyBool@@3_NA	013b83c4	0062cbb0
+??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	007c8130	007c81f0
+?push_back@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEXABQAVCThingGameObject@@@Z	0078915c	007c81f0

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+  WARN leaf 'g_CStatic_0122aeb0_0122aeb0' matches no symbol in 01224cd0.obj; graded the largest function
+01224cd0   LEAF_MISMATCH(_$E1) PASS   g_CStatic_0122aeb0_0122aeb0
+0122aeb0   LEAF_MISMATCH(?Release_0143e920@@YAXXZ) PASS   Release_0143e920
+00cd3f40   RELOCATION_MATCH PASS   Set
+
+WINS: 1
+  00cd3f40 RELOCATION_MATCH CScriptDefinitionManager::?Set@CScriptDefinitionManager@@SIXPAV1@@Z
+EXIT 0

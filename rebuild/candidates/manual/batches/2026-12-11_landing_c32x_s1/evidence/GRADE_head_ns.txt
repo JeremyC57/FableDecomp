@@ -1,0 +1,6 @@
+addr       parity           behav  name
+007c8130   MATCH            PASS   Find_007c8130
+
+WINS: 1
+  007c8130 MATCH _global::Find_007c8130
+EXIT 0

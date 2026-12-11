@@ -1,0 +1,2 @@
+address	module_now	name_now	module_new	name_new
+007c8130	_global	Find_007c8130	std	__find<class CThingGameObject **, class CThingGameObject *>

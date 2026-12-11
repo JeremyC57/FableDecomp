@@ -27,3 +27,4 @@ row	thunk	row_sha1	note
 01224680	0122acd0	905c62b84693fd70ab50f71330246ef4902588e5	NF505 T3: the anchored initializer's compiled _$E1 relocates push offset _$E2 to this thunk (einitev505); the thunk is its Option S thin row (R502-7 / F504-5)
 012246a0	0122ace0	bef800ce7e02895e91ec7b883a2c21160c71ce00	NF505 T3: the anchored initializer's compiled _$E1 relocates push offset _$E2 to this thunk (einitev505); the thunk is its Option S thin row (R502-7 / F504-5)
 012246c0	0122acf0	f019f235d9202e9c861d2d9c29af78895885808a	NF505 T3: the anchored initializer's compiled _$E1 relocates push offset _$E2 to this thunk (einitev505); the thunk is its Option S thin row (R502-7 / F504-5)
+01224cd0	0122aeb0	26953a6e239d8c596b703bdfec02cc3e3a88a79c	C32X run p1: compiled leaf push offset _$E2 ; call _atexit (reloc_identity), as 0x0121A2DC

@@ -1772,7 +1772,7 @@ address	set	witnessed_by_other_row	symbol
 0062df00	fablewin	n	?IsToReplaceItemIfRemoved@CCreatureAction_PlayerInteractionFlirt@@UBE_NXZ
 0062dfd0	fablewin	n	?PerformAction@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ
 0062dfe0	fablewin	n	?IsToHaveEmptyHands@CCreatureAction_TavernGameMasterInteraction@@UBE_NXZ
-0062e840	fablewin	n	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z
+0062e840	fablewin	y	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z
 0062e9f0	fablewin	y	?PerformAction@CCombatActionBase@@UAEXXZ
 0062ea00	fablewin	y	?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
 0062ea10	fablewin	y	?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ
@@ -9760,6 +9760,7 @@ address	set	witnessed_by_other_row	symbol
 013b8390	egod	y	?GPDisplayManager@@3PAVCDisplayManager@@A
 013b83b8	egod	y	?GDummyInt1@@3JA
 013b83bc	egod	y	?GDummyInt2@@3JA
+013b83c4	egod	y	?GDummyBool@@3_NA
 013b83c5	egod	y	?GDisplayPhysicsDebug@@3_NA
 013b83d0	egod	y	?GGame@@3VCGame@@A
 013b85e0	egod	y	?GVersionString@@3VCCharString@@A
@@ -10001,6 +10002,7 @@ address	set	witnessed_by_other_row	symbol
 0143e8e8	egod	y	?NullCoord@CScriptThing@@1VC3DVector@@A
 0143e90c	egod	y	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A
 0143e91c	egod	y	?GlobalConsoleCutsceneName@@3VCCharString@@A
+0143e920	egod	y	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A
 0143e928	egod	y	?NPCAttitudes@@3PAJA
 0143e934	egod	y	?NPCAttitudeStrings@@3PAVCCharString@@A
 0143e960	egod	y	?buttocks@?1??Bum@CEmptyScript@NScript@@QAEXXZ@4_NA

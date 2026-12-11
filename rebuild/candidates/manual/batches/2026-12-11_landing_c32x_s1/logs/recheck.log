@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007c8130   MATCH            PASS   __find<class CThingGameObject **, class CThingGameObject *>
+
+WINS: 1
+  007c8130 MATCH std::??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z

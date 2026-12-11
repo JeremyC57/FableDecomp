@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007c8130	ACCEPT	?Find_007c8130@@YIPAJPAJ0ABJUCIteratorTag@@@Z	??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS

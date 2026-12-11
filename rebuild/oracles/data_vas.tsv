@@ -5487,7 +5487,7 @@ va	section	kind	evidence
 0x0143E90C	.data	bound	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A (witness 00cbeeb0)
 0x0143E910	.data	bound	?ScriptActiveStatuses@@3V?$map@VCCharString@@W4EScriptActiveStatus@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@4@@std@@A (witness 00cbfab8)
 0x0143E91C	.data	bound	?GlobalConsoleCutsceneName@@3VCCharString@@A (witness 00f01480)
-0x0143E920	.data	bound	?g_pointer_0143e920@@3UCCountedPointerStatic@@A (witness 0122aeb0)
+0x0143E920	.data	bound	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A (witness 00cd3f40)
 0x0143E928	.data	bound	?NPCAttitudes@@3PAJA (witness 00cdc070)
 0x0143E934	.data	bound	?NPCAttitudeStrings@@3PAVCCharString@@A (witness 00e7c8e0)
 0x0143E960	.data	bound	?buttocks@?1??Bum@CEmptyScript@NScript@@QAEXXZ@4_NA (witness 00eee8b0)

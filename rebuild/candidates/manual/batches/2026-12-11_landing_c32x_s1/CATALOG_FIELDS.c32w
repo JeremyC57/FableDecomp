@@ -1,0 +1,2 @@
+address	field	new	old	note
+007c8130	auto_re_name	std::__find<CThingGameObject **, CThingGameObject *>	_global::Find_007c8130	rebuild/oracles/auto-re-candidates.tsv name column (the tracker catalog name), in the style of the landed __find rows (0x005F7ACC, 0x00A169B0)

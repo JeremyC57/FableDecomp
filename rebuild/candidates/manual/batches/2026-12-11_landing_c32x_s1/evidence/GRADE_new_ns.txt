@@ -1,0 +1,6 @@
+addr       parity           behav  name
+007c8130   MATCH            PASS   Find_007c8130
+
+WINS: 1
+  007c8130 MATCH _global::??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
+EXIT 0

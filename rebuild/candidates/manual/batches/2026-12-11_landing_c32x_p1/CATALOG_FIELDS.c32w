@@ -1,0 +1,4 @@
+address	field	new	old	note
+00cd3f40	pass_pattern	00cd3f40_TEST PASS	PASS_OPERATOR_NEW_VARIANT	rebuild/build_candidates.ps1 PassPattern of the 0x00CD3F40 entry (line 32961 at 3c1bb11b98): the replaced test (Codex pass 32, C32X port) prints `00cd3f40_TEST PASS`; delete the PassPattern line or set it to that
+01224cd0	auto_re_name	CScriptDefinitionManager::`dynamic initializer for 'PClass''	_static_init::g_CStatic_0122aeb0_0122aeb0	rebuild/oracles/auto-re-candidates.tsv name column (the tracker catalog name), in the 0x0121A2DC CStartupDefinitionManager precedent style; FableWin.pdb + Ego_r.pdb name
+0122aeb0	auto_re_name	CScriptDefinitionManager::`dynamic atexit destructor for 'PClass''	_global::Release_0143e920	as 01224cd0 (the 0x01228AF1 precedent style)

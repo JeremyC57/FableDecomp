@@ -1,0 +1,1 @@
+pk at 0x007C8130 once s1n's table add lands: 007c81f0.obj defines the ??$__find@PAPAVCThingGameObject@@... COMDAT itself (NOADDR in PK_007c81f0.tsv before the add); its code is identical to s1's 007c8130.obj (MATCH to retail): 54 instructions, the same raw code bytes (llvm-objdump --disassemble-symbols, compared)

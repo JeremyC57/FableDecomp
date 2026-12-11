@@ -1,0 +1,2 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+007c8130	OK	Find_007c8130	??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	MATCH	LEAF_MISMATCH(?Find_007c8130@@YIPAJPAJ0ABJUCIteratorTag@@@Z)	MATCH	MATCH	PASS

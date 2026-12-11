@@ -1,40 +1,25 @@
-// Release_0143e920() -- drops the static counted pointer @ 0x0143E920: Reset(0) inlined
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AEB0, oracle length 57 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[0x143e924] ; push esi ; xor esi,esi ; cmp eax,esi ; je Z ; dec dword ptr [eax] ; mov eax,[0x143e924] ; cmp [eax],esi ; jne Z ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[0x143e924] ; push eax ; call operator delete ; add esp,4 ; Z: mov [0x143e920],esi ; mov [0x143e924],esi ; pop esi ; ret
-// A static CCountedPointer {object @ 0x0143E920, count block @ 0x0143E924} being released: the
-// inlined Reset(0) decrements the block, destroys the object through the block's function pointer
-// and frees the block (operator delete @ 0x00BFE9BC) on the last reference, then nulls both
-// fields (the "adopt new object" half folds away for a null argument). One of 25 bodies.
-#include "fable_compiler.h"
-struct SCountBlock {
-    long m_references;
-    void (__fastcall* m_pfnDestroy)(void*);
-    void* m_pObject;
-};
+// CScriptDefinitionManager::`dynamic atexit destructor for 'PClass'' -- release the counted pointer CScriptDefinitionManager::PClass at exit
+// Leaf: _$E2
+// Retail: Fable.exe @ 0x0122AEB0, 57 bytes: the inline ~CCountedPointer on 0x0143E920 (count block 0x0143E924; DeleteFunc through [Info+4], operator delete 0x00BFE9BC), then Data = 0, Info = 0.
+// Name: FableWin.pdb `dynamic initializer for 'CScriptDefinitionManager::PClass'` / `dynamic atexit destructor for
+//   'CScriptDefinitionManager::PClass'` (the same pair in Ego_r.pdb, script_definition_manager.obj: initializer 12 bytes, as retail; and
+//   Ego_d.pdb). The static is ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A (Ego_d PUB32: one PDB set
+//   for the data spelling; FableWin and Ego_r name it through the pair above), declared by engine/CScriptDefinitionManager.h.
+// Initializer / atexit pair unit (EXTRA_RULES "static initializer / atexit pairs"; the 0x0121A2DC / 0x01228AF1 CStartupDefinitionManager::PClass
+//   precedent): 0x01224CD0 and 0x0122AEB0 are the _$E1 / _$E2 VC7.1 emits for this one definition, so both rows compile the same TU and both
+//   objects define PClass (the pair's known LNK2005, debt under the static-pair rule). Here retail expands ~CCountedPointer inline in _$E2
+//   (the header's default destructor: release, then Data = 0; Info = 0).
+//   Was a stand-in (CStatic_0122aeb0 g_CStatic_0122aeb0_0122aeb0 / Release_0143e920 over a local CCountedPointerStatic g_pointer_0143e920).
+// Opt: /O2.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#define FABLE_RETAIL_CSCRIPTDEFINITIONMANAGER_PCLASS
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptDefinitionManager.h"
 
-struct CCountedPointerStatic {
-    void* m_pObject;
-    SCountBlock* m_pCount;
-    FABLE_FORCEINLINE void Reset(void* object)
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = object;                 // retail stores the object word first
-        m_pCount = 0;
-    }
-};
-
-extern CCountedPointerStatic g_pointer_0143e920;   // 0x0143E920
-
-void Release_0143e920()
-{
-    g_pointer_0143e920.Reset(0);
-}
+CCountedPointer<CScriptDefinitionManager> CScriptDefinitionManager::PClass;   // 0x0143E920

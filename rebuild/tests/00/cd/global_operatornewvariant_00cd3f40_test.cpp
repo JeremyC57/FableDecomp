@@ -1,50 +1,56 @@
+// Test for 0x00CD3F40 CScriptDefinitionManager::Set (Codex pass 32 test; C32X port: one line added, FABLE_TEST_LINK_SUBJECT, so the
+//   test links the row object instead of compiling its own Set; the verifier links the test with the row object only).
+// Reset<CScriptDefinitionManager> is out of line in retail (0x00CD43A0): the test specialises it to record its receiver and argument.
+#define FABLE_TEST_LINK_SUBJECT
 #include <stdio.h>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#define FABLE_RETAIL_CSCRIPTDEFINITIONMANAGER_PCLASS
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptDefinitionManager.h"
 
-extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, unsigned long, unsigned long, unsigned long);
-extern "C" __declspec(dllimport) int __stdcall VirtualFree(void*, unsigned long, unsigned long);
+CCountedPointer<CScriptDefinitionManager> CScriptDefinitionManager::PClass;
 
-static const unsigned long kMemCommit = 0x1000;
-static const unsigned long kMemReserve = 0x2000;
-static const unsigned long kMemRelease = 0x8000;
-static const unsigned long kPageReadWrite = 0x04;
-
-class CFixedAllocator
-{
+class ManagerTestAccess : public CScriptDefinitionManager {
 public:
-    void* Allocate(unsigned int size)
-    {
-        lastSize = size;
-        return (void*)0x12345678;
-    }
-    unsigned int lastSize;
+    static CCountedPointer<CScriptDefinitionManager>* Storage() { return &PClass; }
 };
 
-#define g_FixedAllocator_0143e920 (*(CFixedAllocator*)0x0143e920)
+static int calls;
+static CScriptDefinitionManager* lastArgument;
+static CCountedPointer<CScriptDefinitionManager>* lastReceiver;
 
-void* __fastcall operator_new_variant(unsigned int size)
+template <>
+void CCountedPointer<CScriptDefinitionManager>::Reset(CScriptDefinitionManager* data)
 {
-    return g_FixedAllocator_0143e920.Allocate(size);
+    ++calls;
+    lastArgument = data;
+    lastReceiver = this;
 }
+
+#ifndef FABLE_TEST_LINK_SUBJECT
+void __fastcall CScriptDefinitionManager::Set(CScriptDefinitionManager* c)
+{
+    PClass.Reset(c);
+}
+#endif
 
 int main()
 {
-    void* page = VirtualAlloc(reinterpret_cast<void*>(0x0143e000), 0x1000,
-        kMemReserve | kMemCommit, kPageReadWrite);
-    if (page == 0) { printf("FAIL\n"); return 1; }
-    CFixedAllocator* allocator = reinterpret_cast<CFixedAllocator*>(0x0143e920);
-    allocator->lastSize = 0;
-
-    void* p = operator_new_variant(0x40);
-
-    int ok = (p == (void*)0x12345678 && allocator->lastSize == 0x40);
-    VirtualFree(page, 0, kMemRelease);
-
-    if (ok)
-    {
-        const char* marker = "PASS_OPERATOR_NEW_VARIANT";
-        printf("%s\n", marker);
-        return 0;
-    }
-    printf("FAIL\n");
-    return 1;
+    // Set only forwards the pointer. Use aligned storage as a unique argument token.
+    long token = 0;
+    CScriptDefinitionManager* manager = reinterpret_cast<CScriptDefinitionManager*>(&token);
+    CScriptDefinitionManager::Set(manager);
+    if (calls != 1 || lastReceiver != ManagerTestAccess::Storage() || lastArgument != manager)
+        return 1;
+    CScriptDefinitionManager::Set(0);
+    if (calls != 2 || lastReceiver != ManagerTestAccess::Storage() || lastArgument != 0)
+        return 1;
+    puts("00cd3f40_TEST PASS");
+    return 0;
 }

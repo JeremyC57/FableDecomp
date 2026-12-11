@@ -1,0 +1,12 @@
+addr       parity           behav  name
+01224cd0   WARN RELOC_CONFLICT: _$E2 -> 0122aeb0 here, 01228930 in landed 01219f00
+01224cd0   WARN RELOC_NAME: _$E2 -> 0122aeb0 labelled '_global::Release_0143e920'
+01224cd0   RELOCATION_MATCH PASS   g_CStatic_0122aeb0_0122aeb0
+0122aeb0   RELOCATION_MATCH PASS   Release_0143e920
+00cd3f40   RELOCATION_MATCH PASS   Set
+
+WINS: 3
+  01224cd0 RELOCATION_MATCH _static_init::_$E1
+  0122aeb0 RELOCATION_MATCH _global::_$E2
+  00cd3f40 RELOCATION_MATCH CScriptDefinitionManager::?Set@CScriptDefinitionManager@@SIXPAV1@@Z
+EXIT 0

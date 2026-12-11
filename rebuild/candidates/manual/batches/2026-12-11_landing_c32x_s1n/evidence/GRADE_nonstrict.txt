@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+007c81f0   RELOCATION_MATCH PASS   OnCollision
+WINS: 1
+  007c81f0 RELOCATION_MATCH CTCHitOnCollision::?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z
+EXIT 0

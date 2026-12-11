@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+007c81f0	CTCHitOnCollision	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none

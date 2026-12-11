@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	007c8130	007c81f0	C32X: relocation of the new row 007c81f0 (reloc_identity pair; no binding at HEAD)
+add	?push_back@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEXABQAVCThingGameObject@@@Z	0078915c	007c81f0	C32X: relocation of the new row 007c81f0 (reloc_identity pair; no binding at HEAD)

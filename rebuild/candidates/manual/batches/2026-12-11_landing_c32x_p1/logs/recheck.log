@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00cd3f40   RELOCATION_MATCH PASS   Set
+01224cd0   WARN RELOC_CONFLICT: _$E2 -> 0122aeb0 here, 01228930 in landed 01219f00
+01224cd0   WARN RELOC_NAME: _$E2 -> 0122aeb0 labelled 'CScriptDefinitionManager::`dynamic atexit destructor for 'PClass'''
+01224cd0   RELOCATION_MATCH PASS   `dynamic initializer for 'PClass''
+0122aeb0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'PClass''
+
+WINS: 3
+  00cd3f40 RELOCATION_MATCH CScriptDefinitionManager::?Set@CScriptDefinitionManager@@SIXPAV1@@Z
+  01224cd0 RELOCATION_MATCH CScriptDefinitionManager::_$E1
+  0122aeb0 RELOCATION_MATCH CScriptDefinitionManager::_$E2

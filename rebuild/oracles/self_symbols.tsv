@@ -11279,7 +11279,7 @@ address	symbol	status	leaf_given
 007c7f80	??1?$CDefPointer@$$CBVCTurncoatDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCTurncoatDef@@@@QAE@XZ
 007c80d0	?GetClassTypeName@CTCTurncoat@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTurncoat@@UBE?AVCCharString@@XZ
 007c8100	?ScalarDeletingDestructor@CTCTurncoat@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007c8130	?Find_007c8130@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_007c8130
+007c8130	??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
 007c81b0	??0CTCHitOnCollision@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CTCHitOnCollision
 007c8520	?GetClassTypeName@CTCHitOnCollision@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCHitOnCollision@@UBE?AVCCharString@@XZ
 007c8660	?SetWeaponState@CTCFireballSpell@@QAEXJ@Z	RELOCATION_MATCH	SetWeaponState
@@ -27557,7 +27557,7 @@ address	symbol	status	leaf_given
 01224c00	_$E4	RELOCATION_MATCH	_$E4
 01224c30	_$E1	RELOCATION_MATCH	g_scaled_0143e8c4
 01224c40	_$E1	RELOCATION_MATCH	g_scaled_0143e8c0
-01224cd0	_$E1	RELOCATION_MATCH	g_CStatic_0122aeb0_0122aeb0
+01224cd0	_$E1	RELOCATION_MATCH	_$E1
 012288d0	?Release_013b7d4c@@YAXXZ	RELOCATION_MATCH	Release_013b7d4c
 01228930	?GlobalMethodTailThunk_01228930@@YIXXZ	RELOCATION_MATCH	?GlobalMethodTailThunk_01228930@@YIXXZ
 01228b30	?Release_013b8790@@YAXXZ	RELOCATION_MATCH	Release_013b8790
@@ -27616,7 +27616,7 @@ address	symbol	status	leaf_given
 0122ad20	?ClearCachedDefs@@YIXXZ	RELOCATION_MATCH	?ClearCachedDefs@@YIXXZ
 0122ad40	?ClearCachedDefs@@YIXXZ	RELOCATION_MATCH	?ClearCachedDefs@@YIXXZ
 0122ae00	?GlobalMethodTailThunk_0122ae00@@YIXXZ	RELOCATION_MATCH	?GlobalMethodTailThunk_0122ae00@@YIXXZ
-0122aeb0	?Release_0143e920@@YAXXZ	RELOCATION_MATCH	Release_0143e920
+0122aeb0	_$E2	RELOCATION_MATCH	_$E2
 0122aef0	?CreateCRC@@YIXXZ	RELOCATION_MATCH	CreateCRC
 00413520	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
 004366b0	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z
@@ -30006,3 +30006,4 @@ address	symbol	status	leaf_given
 00825e00	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z	RELOCATION_MATCH	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatHeightMapCell3@@VCOldFileFormatHeightMapCell2@@@@SI?AV?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@PAX@Z
 007aa880	?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z	RELOCATION_MATCH	?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z
 0062cbb0	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z
+007c81f0	?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z

@@ -7,8 +7,9 @@
 //   0x00CD42E0, so it is FableWin.pdb ?Reset@?$CCountedPointer@VCScriptDefinitionManager@@@@QAEXPAVCScriptDefinitionManager@@@Z; the only caller is
 //   CScriptInfoManager::Init 0x00CB5D80 with a fresh CScriptDefinitionManager.
 // PClass: FableWin.pdb + Ego_r.pdb name `dynamic initializer / atexit destructor for 'CScriptDefinitionManager::PClass'`
-//   (script_definition_manager.obj; retail atexit destructor 0x0122AEB0); no data-symbol spelling is on the lane, so the static stays at its
-//   address, as the landed row modelled it (no relocation either way). Reset is declaration only here
+//   (script_definition_manager.obj; retail initializer 0x01224CD0, atexit destructor 0x0122AEB0); the data spelling
+//   ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A is Ego_d PUB32 (one PDB set). Codex pass 32 (C32X run p1)
+//   reaches it as the class's protected static through FABLE_RETAIL_CSCRIPTDEFINITIONMANAGER_PCLASS (was a cast of the absolute address 0x0143E920). Reset is declaration only here
 //   (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL): retail calls it out of line.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -17,14 +18,14 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#define FABLE_RETAIL_CSCRIPTDEFINITIONMANAGER_PCLASS
 #include "engine/CCountedPointer.h"
 
 #include "fable_string.h"
 #include "engine/CScriptDefinitionManager.h"
 
-#define CScriptDefinitionManager_PClass (*(CCountedPointer<CScriptDefinitionManager>*)0x0143e920)   // static CScriptDefinitionManager::PClass
 
 void __fastcall CScriptDefinitionManager::Set(CScriptDefinitionManager* manager)
 {
-    CScriptDefinitionManager_PClass.Reset(manager);
+    PClass.Reset(manager);
 }
