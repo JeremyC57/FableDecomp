@@ -1,0 +1,79 @@
+address	c32v_gate	status	where_or_deciding_gate	detail
+00a43ee0	naming	HELD	naming	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: naming: BYTES_EQUAL_NAMING_OPEN (Codex: several equal emission candidates)
+00c6ad10	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00c6aae0:agree_descriptive>split_unknown,00c6ad10:agree_unverified>split_unknown |
+0099f600	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+0099f7a0	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+00c780c0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 012bf150:->standin,012bf158:->standin
+00ee82d0	Codex hold	HELD	Codex hold	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: Codex hold: inferred source (RELOCATION_MATCH_INFERRED_SOURCE; brief)
+00d6bac0	Codex hold	HELD	Codex hold	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: Codex hold: inferred source (RELOCATION_MATCH_INFERRED_SOURCE; brief)
+007db5c0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 007dcb10:agree_std>split_unknown
+00a43cd0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00a43630:agree_std>split_unknown,00a43670:agree_std>split_unknown,00a43720:standin
+00a64ef0	strong extra	HELD	strong extra	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: strong extra: defines other functions non-inline: ?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemo
+009a01c0	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+00c20580	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00c1b9c0:+sp,00c1ba00:+sp,00c1ba60:+sp,00c1ba70:+sp,00c1ba80:+sp,00c1ba90:+sp,00c1
+00e200b0	strong duplicate (LNK2005)	HELD	vtgate2	LNK2005 cleared (h3 owners; link 0 dups). vtgate2 GATE2 BAD: 13 slots (on 0x00E200B0) of CScriptThing vftable 0x01238C8C whose landed owners carry stand-in selves (e.g. 0x004AB040 ?CScriptThing_SetAsUsable@@YIXPAVCSc
+00bcee20	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+00eb55d0	naming	HELD	naming	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: naming: BYTES_EQUAL_NAMING_OPEN (Codex)
+00eea240	strong duplicate (LNK2005)	HELD	vtgate2	as 0x00E200B0 (LNK2005 cleared; vtgate2 pre-existing CScriptThing slot-owner debt)
+007d75a0	pk_all	HELD	pk_all	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 2 NEQ copy(ies) (pk/007d75a0.tsv) | bounds: CODE tail: next real code at 007d7780 (GAP) before th
+00cbf7fe	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 0143e8fd:agree_descriptive>split_fixable,0143e900:agree_descriptive>split_fixable
+00a74180	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00a74180:agree_unverified>split_fixable
+00bebca0	test	HELD	test	LNK2005 cleared (h14 owner 0x00B66C10; link 2 definers 0 dups). Test: an active /alternatename under the repo contract; not ported (context budget). Missing: a test without /alternatename (bucket B po
+00a90260	test	HELD	test	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: test: test uses an ACTIVE /alternatename under the repo contract: port the test (bucket B work)
+0091b570	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 008fcf60:agree_unverified>split_fixable,0091b890:agree_std>split_unknown,0091b910:
+00941900	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+0096a8b0	test	HELD	test	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: test: test uses an ACTIVE /alternatename under the repo contract: port the test (bucket B work)
+0096ac20	test	HELD	test	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: test: test uses an ACTIVE /alternatename under the repo contract: port the test (bucket B work)
+00858e00	strong extra	HELD	strong extra	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: strong extra: defines other functions non-inline: ?GetHelperPointNamesFromStrikeEventName@?A0x4240ee54@@Y
+009919c0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00992220:standin>split_unknown,009922f0:+sp,00992510:+sp,00993310:+sp,009939b0:+sp
+00856310	strong extra	HELD	strong extra	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: strong extra: defines other functions non-inline: ?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatu
+00c733d0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00c733d0:agree_unverified>split_unknown
+006af7d0	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+0089ce70	naming	HELD	naming	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: naming: BYTES_EQUAL_NAMING_OPEN (Codex)
+00a68690	strong duplicate (LNK2005)	READY	runs/c2	all gates pass (see the run README)
+00add690	strong extra	HELD	strong extra	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: strong extra: defines other functions non-inline: ?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DV
+0062cbb0	strong duplicate (LNK2005)	HELD	tracker	LNK2005 cleared (h4 / h6 owners; link 0 dups, run w1). Tracker: 0x0062E840 standin -> split_fixable (the landed T3 stand-in self ??$GetAllThings<CThingMarker,...>). Missing: the T3 port of 0x0062E840'
+00698170	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+009f73c0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 013cb4b0:split_unknown>split_fixable,013cb4e0:split_unknown>split_fixable,013cb4e8
+009fb110	strong duplicate (LNK2005)	READY	runs/c2	all gates pass (see the run README)
+00986830	bounds	HELD	bounds	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: bounds: CODE tail: next real code at 00986b10 (NONE) before the next manifest start; needs a BOUNDS line
+00985a60	bounds	HELD	bounds	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: bounds: CODE tail: next real code at 00985d50 (NONE) before the next manifest start; needs a BOUNDS line
+00752b00	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00751fc0:agree_unverified>split_fixable | strong extra: defines other functions no
+007c81f0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 007c8130:standin>split_unknown | bounds: CODE tail: next real code at 007c84f0 (GA
+006a03a0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 005e3a50:agree_unverified>split_unknown
+006a64d0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 013b83c5:agree_descriptive>split_fixable | bounds: CODE tail: next real code at 00
+007c0ad0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 0137573f:agree_descriptive>split_fixable
+007bb1f0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 007badd0:agree_unverified>split_fixable | strong extra: defines other functions no
+0093fcd0	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+008f12d0	strong duplicate (LNK2005)	HELD	LNK2005 + reloc	still clashes on ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z with landed 0x008F0B20; the row needs its local inline GetCardDef (declaration only: DIFFER 1
+00a18fc0	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+007d2ff0	strong duplicate (LNK2005)	READY	runs/c2	all gates pass (see the run README)
+00a7a0a0	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 013d2d2c:agree_unverified>split_fixable
+0072fb70	tracker	HELD	tracker	LNK2005 cleared (owners ported in h1 / h7 / h9; full-definer link 13 definers, 0 duplicates). Tracker: new splits 0x0062E7E0 standin -> split_fixable and 0x007304F0 standin -> split_unknown (landed stand-in selves). Missing: the PDB spellings of
+00e2ec30	strong duplicate (LNK2005)	HELD	vtgate2 + tracker	as 0x00E200B0; also tracker: new split at 0x0143E8EC (?NullString@CScriptThing@@1V... from its PROTECTED_NULLSTRING_PASS32 vs @@2V... from landed 0x00E39140) and objcheck U: NullString. Missing: one a
+00de4710	strong duplicate (LNK2005)	READY	runs/c2	all gates pass (see the run README)
+007f6200	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 007f6d70:agree_descriptive>split_unknown,007f6df0:+sp | strong extra: defines othe
+00d0ee70	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 0045019a:standin>split_fixable,00450c72:standin>split_unknown | pk_all: 3 NEQ copy
+00ddd430	pk_all	HELD	pk_all	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 2 NEQ copy(ies) (pk/00ddd430.tsv)
+00d9c680	pk_all	HELD	pk_all	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 2 NEQ copy(ies) (pk/00d9c680.tsv)
+00e19560	pk_all	HELD	pk_all	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 3 NEQ copy(ies) (pk/00e19560.tsv)
+00cfbdf0	strong duplicate (LNK2005)	HELD	vtgate2	as 0x00E200B0
+00e01900	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 0143e8ec:agree_unverified>split_fixable | pk_all: 1 NEQ copy(ies) (pk/00e01900.tsv
+00db1f00	pk_all	HELD	pk_all	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 1 NEQ copy(ies) (pk/00db1f00.tsv)
+00ade080	asm	HELD	asm	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: asm: ASM_RULES path missing (portable twin, dual-path test, attempt table); its header C3DBoundingBoxOBBS
+00d767f0	naming	HELD	naming	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: naming: BYTES_EQUAL_NAMING_OPEN (Codex)
+00e8d2d0	pk_all	HELD	pk_all	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 1 NEQ copy(ies) (pk/00e8d2d0.tsv)
+00d67890	strong duplicate (LNK2005)	HELD	vtgate2	LNK2005 cleared (h15 owner; link 18 definers 0 dups; graded RELOCATION_MATCH PASS in run c2). vtgate2: retail vftable not found for ??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@
+00d109f0	Codex hold	HELD	Codex hold	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: Codex hold: unproven source scope (brief)
+00d27d20	strong duplicate (LNK2005)	HELD	vtgate2	as 0x00E200B0
+00bf4570	in-place route	HELD	in-place route	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: in-place route: catalog row (BAKED/FIX): FIX form, not yet packaged | bounds: CODE tail: next real code a
+00e93eb0	pk_all	HELD	pk_all	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 1 NEQ copy(ies) (pk/00e93eb0.tsv) | strong extra: defines other functions non-inline: ?Init@CSing
+00cf4ec0	pk_all	HELD	pk_all	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 2 NEQ copy(ies) (pk/00cf4ec0.tsv) | strong extra: defines other functions non-inline: ??1CTimer@@
+00766dd0	test	READY	runs/c3	all gates pass (see the run README)
+00cd3f40	tracker	HELD	tracker	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: new split at 0x0143E920: the row binds ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefi
+0099a410	strong duplicate (LNK2005)	READY	runs/h12_cbaseclass (in place, replaces BAKED)	all gates pass (see the run README)
+00871a80	strong duplicate (LNK2005)	READY	runs/c2	all gates pass (see the run README)
+00a36a80	strong duplicate (LNK2005)	READY	runs/c1	all gates pass (see the run README)
+00a68de0	strong duplicate (LNK2005)	READY	runs/c2	all gates pass (see the run README)
+007ff2f0	pk_all	HELD	pk_all	R-PK-GSELF not fixed: landed 0x004509F8 / 0x00CD22A4 are two byte-identical 28-B scalar deleting destructors (push esi; mov esi,ecx; call ~CCharString 0x0099EAE0; test [esp+8],1; ...; pop ecx; ...; re
+00a868c0	unit not built	HELD	unit not built	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: every listed gate passes alone (0 new splits; split_fixable at HEAD stays); T3 nf298 entry 10 asks for th

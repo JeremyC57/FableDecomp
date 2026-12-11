@@ -1,0 +1,5 @@
+address	old	new	evidence
+0099a490	?g_initialisedCount_013bca14@@3JA	?GNoInitClassesInitialised@@3KA	C32W h12: the counter at 0x013BCA14; Ego_d.pdb public ?GNoInitClassesInitialised@@3KA; h12 binds it for 0x0099A360 / 0x0099A410 (tracker: the last stand-in spelling of 0x013BCA14)
+004e59e1	??1CInitBaseClass@@QAE@XZ	??1CInitBaseClass@@UAE@XZ	C32W h12: ~CInitBaseClass at 0x0099A410 is virtual (Ego_r + FableWin ??1CInitBaseClass@@UAE@XZ; the h12 row emits it)
+00419352	?Release_0099a410@Part@@QAEXXZ	??1CInitBaseClass@@UAE@XZ	C32W h12: the callee 0x0099A410 is ~CInitBaseClass (two PDB sets); stand-in caller model
+004e0a1f	?outer@FableDestVal_004e0a1f_t@@QAIXXZ	??1CInitBaseClass@@UAE@XZ	C32W h12: as above

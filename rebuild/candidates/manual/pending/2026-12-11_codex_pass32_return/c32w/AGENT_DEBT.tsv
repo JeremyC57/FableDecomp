@@ -1,0 +1,8 @@
+address	debt	evidence
+006e7b40	vtgate2 GATE2 BAD at HEAD and after the h3 port: 15 slots of CScriptThing vftable 0x01238C8C whose landed owners have stand-in selves	runs/h3_cscriptthing; work vt output (pre-existing; unchanged by the port)
+004ab170	pk NEQ ??_GCScriptThing@@UAEPAXI@Z (landed self) against the 006e7b40 object, HEAD and new	runs/h3_cscriptthing/evidence/PKLAND_*
+00669580	own_split: other rows spell GetSubDef<CSpecialEffectsDef> QAE / AAV	runs/h9_getsubdef/evidence/GATES.tsv (HEAD too)
+00a0aa70	stand-in label _global::Nop_ret8_00a0aa70 for ?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z (RELOC_NAME on 009fa450 / 00a685e0)	GRADE_* of h10 / h11 (HEAD too)
+004509f8	self ??_GCCharString@@QAEPAXI@Z on one of two byte-identical unreferenced 28-B /Os scalar deleting dtors (with 00cd22a4); one COMDAT name cannot have two copies	HELD.tsv 007ff2f0
+00cd22a4	as 004509f8	as above
+00d3a4a0	at HEAD its pick-any IsValid clashed with strong 00cd23b9 (LNK2005 pair in a full link); cleared by h13	runs/h13_isvalid

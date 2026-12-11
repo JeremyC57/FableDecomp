@@ -37,6 +37,26 @@ CompilerFlags equal to the row's `// Flags:`, one functions.tsv line per row, th
 Every record: 0 new splits, multi-target lines 20 -> 20. Four rows rest on a model-only or body-copy test (R-HOSTMODEL, the 2026-11-20
 precedent) and carry that as debt in their records.
 
+## Agent C32W (bucket A rows C32V held)
+Ruling R-LNK2005-HEADER: fifteen in-place owner units (h1..h15) move 36 landed strong definers onto their header inlines in the nf86 /
+nf88 pick-any form, so the held Codex rows' own pick-any copies no longer collide in the full-definer link. 21 rows that were HEADER_POLICY
+under strict at HEAD now pass strict. Landed in four groups with `session_kit/run_template.sh` (land_check pre / land / post):
+
+| group | units | notes |
+|---|---|---|
+| C32WH1 | h1 h2 h4 h5 h7 h8 | h8: one stand-in witness line (CBasicStringChar::Append) dropped, unreproducible after the port |
+| C32WH2 | h9 h10 h11 h13 | |
+| C32WH3 | h12 | baked 0x0099A410 replaced by Codex's genuine row; table rewritten (`remove` is not an apply_table action); PassPattern set between pre and land; one NF532-4 identity waiver |
+| C32WH4 | h3 h6 h14 h15 | one RN564-2 debt line unchanged from HEAD (??_GCScriptThing) |
+
+New Codex rows, R56-2 route: c32w_c1 (10; three offset-relocation adds dropped, the base binding covers them), c32w_c2 (6), c32w_c3
+(0x00766DD0, the test switch taken out of the row and a test that links the row object). Every record: tracker exactly the expected moves,
+multi-target lines 20 -> 20.
+
+Bucket A: 46 landed, 58 open (`c32w/AGENT_HELD.tsv`). Rulings: R-TUMATE keep, R-VT-SLOTDEBT slot-owner unit, R-VT-NORTTI vtnortti.py,
+R-PK-GSELF-2 0x007FF2F0 through as debt (`c32w/README.md`).
+
 ## Next
-One agent at a time: the LNK2005 header-port unit (moves the landed strong definers onto their headers; 25 held rows then need the full
-link check), then the 0x00A868C0 caller unit, then buckets B, C and D.
+One agent at a time: C32X on the 58 open bucket A rows (CScriptThing slot-owner unit, tracker units, pk_all, 0x00D67890 by vtnortti,
+0x008F12D0's opt-in + 0x008F0B20 port, the 0x00A868C0 caller unit, tests, bounds, naming), then buckets B, C and D, then the rows that do
+not byte-match.

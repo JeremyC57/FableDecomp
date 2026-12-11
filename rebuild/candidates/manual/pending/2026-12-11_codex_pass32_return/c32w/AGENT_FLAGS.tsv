@@ -1,0 +1,8 @@
+address	flag	detail
+0099f100	TU-mate	lib_char_string block, FableWin lib_char_string.obj; Codex's comment: the char-string TU defines both append overloads. Ported as a header inline per R-LNK2005-HEADER with an Inferred: caveat (R-TUMATE)
+0099f180	TU-mate	as 0099f100
+009a0430	TU-mate	as 0099f100 (~CCharStringData)
+009f9d80	TU-mate	lib_texture block, FableWin lib_texture.obj (GetPixelFormat; also 009f9db0 009f9de0 009f9df0 009f9e80 009fa450): R-TUMATE
+00cd23b9	row-local body	IsValid's body is spelt row-locally (the 00d3a4a0 / held 00de4710 form) over the shared header, not moved into the header (the header has no body; an opt-in needs a ppid proof over its includers)
+00766dd0	test switch	the new test keeps Codex's inner #ifndef FABLE_TEST_LINK_CONTAINERS (never defined)
+00cd319b	definer object	NO_SWEEP at HEAD (does not regrade); its object was compiled from the HEAD source only for the c2 link check (also 00cd3699)
