@@ -2456,3 +2456,4 @@ date	account	item	kind	status	note
 2026-12-11	A	C32WH1 runs h1_c3dvector h2_fabs h4_gfrandom h5_gfgettopbit h7_crighthandedset h8_ccharstring (C32W owner ports, landing)	author	done	landing batches/2026-12-11_landing_c32w_*
 2026-12-11	A	C32WH2 runs h9_getsubdef h10_ctexture h11_cvolume h13_isvalid (C32W owner ports, landing)	author	done	landing batches/2026-12-11_landing_c32w_*
 2026-12-11	A	C32WH3 runs h12_cbaseclass (C32W owner ports, landing)	author	done	landing batches/2026-12-11_landing_c32w_*
+2026-12-11	A	C32WH4 runs h3_cscriptthing h6_cthingaicreatureinit h14_graphicinfoframe h15_widescreen (C32W owner ports, landing)	author	done	landing batches/2026-12-11_landing_c32w_*
