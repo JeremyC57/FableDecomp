@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00766dd0	CTCObjectAugmentations	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none

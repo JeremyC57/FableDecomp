@@ -39,7 +39,7 @@ address	name	set	length	note
 00745840	CTCPerceiveThing::CTCPerceiveThing::vfunc_11	UNMATCHED	1072	Codex pass 32 (owner 2026-12-10)
 00752b00	CTCLook::SetHeadLooking	UNMATCHED	768	Codex pass 32 (owner 2026-12-10)
 007542b0	CTCLook::CTCLook::OnAppearanceDraw	UNMATCHED	2272	Codex pass 32 (owner 2026-12-10)
-00766dd0	CTCObjectAugmentations::FrameUpdate	UNMATCHED	1072	Codex pass 32 (owner 2026-12-10)
+00766dd0	CTCObjectAugmentations::FrameUpdate	UNMATCHED	1072	landed 2026-12-11 batches/2026-12-11_landing_c32w_c3 (was: Codex pass 32, owner 2026-12-10)
 0078891d	CTCMeleeTrap::PerformPossibleTrapDamage	UNMATCHED	466	Codex pass 32 (owner 2026-12-10)
 00797740	FUN_00797740	UNMATCHED	16	landed 2026-12-11 batches/2026-12-11_landing_c32v_r1 (was: Codex pass 32, owner 2026-12-10)
 00797750	FUN_00797750	UNMATCHED	16	landed 2026-12-11 batches/2026-12-11_landing_c32v_r1 (was: Codex pass 32, owner 2026-12-10)

@@ -1,0 +1,21 @@
+rows 1
+total 64431 {'agree_unverified': 3323, 'agree_std': 5659, 'agree_pdb': 34447, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_c3_oracle.tsv
+bounds added 0
+== c3
+keypayload: 0 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+{} misses 0 multi-target before 20 after 20 new [] 
+objcheck bad 0 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00766dd0   RELOCATION_MATCH PASS   FrameUpdate
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 1 expected moves; agree_pdb 34448, agree_std 5659
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_c3/lc_t/REPORT_post.md
+LANDED_OK_C32_c3

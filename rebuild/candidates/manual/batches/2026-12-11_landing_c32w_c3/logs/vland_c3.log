@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00766dd0   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  00766dd0 RELOCATION_MATCH CTCObjectAugmentations::?FrameUpdate@CTCObjectAugmentations@@UAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CTCObjectAugmentations_FrameUpdate_00766dd0

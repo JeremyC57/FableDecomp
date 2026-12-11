@@ -413271,6 +413271,13 @@ $catalog = @(
         TestSource = '00/de/NScriptCQRansomVictimScript_DisappearFollowers_00de4710_test.cpp'
         PassPattern = '00de4710_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00766dd0'
+        Module = 'CTCObjectAugmentations'
+        Source = '00/76/CTCObjectAugmentations_FrameUpdate_00766dd0.cpp'
+        TestSource = '00/76/CTCObjectAugmentations_FrameUpdate_00766dd0_test.cpp'
+        PassPattern = '00766dd0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

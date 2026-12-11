@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00766dd0	RELOCATION_MATCH	-	?FrameUpdate@CTCObjectAugmentations@@UAEXXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

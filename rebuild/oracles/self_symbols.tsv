@@ -29988,3 +29988,4 @@ address	symbol	status	leaf_given
 004ab130	?IsAlive@CScriptThing@@UBE_NXZ	MATCH	?IsAlive@CScriptThing@@UBE_NXZ
 006e7b40	??0CScriptThing@@QAE@XZ	RELOCATION_MATCH	??0CScriptThing@@QAE@XZ
 00b66c10	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	RELOCATION_MATCH	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z
+00766dd0	?FrameUpdate@CTCObjectAugmentations@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCObjectAugmentations@@UAEXXZ
