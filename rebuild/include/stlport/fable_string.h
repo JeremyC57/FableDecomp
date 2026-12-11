@@ -53,6 +53,9 @@ static int __cdecl compare(const C* s1,const C* s2,size_t n) {
 #else
 public:static int __cdecl compare(const C*,const C*,size_t);
 #endif
+#ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+    static void assign(C& out, const C& value) { out = value; }
+#endif
 #ifdef FABLE_RETAIL_STLP_CHAR_TRAITS_LENGTH
     // Opt-in (chunk 2032, row 0x009C47A0 CFileInstaller::AddFile): STLport 4.6.2 char_traits.h __char_traits_base::length, inline.
     // For a literal argument the loop folds to a constant: `filename == L""` tests `(finish - start) & ~1` and pushes n = 0 to the
@@ -65,6 +68,13 @@ public:static int __cdecl compare(const C*,const C*,size_t);
     }
 #endif
 };
+#ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+// STLport's POD pointer copy. The wide append owner expands all three copies.
+FABLE_FORCEINLINE unsigned short* uninitialized_copy(const unsigned short* first, const unsigned short* last,
+                                                     unsigned short* result) {
+    return static_cast<unsigned short*>(__copy_trivial(first, last, result));
+}
+#endif
 template<class C> class char_traits:public __char_traits_base<C,C> {};
 template<> class char_traits<char>
 {
@@ -260,6 +270,11 @@ public:
     allocator_type get_allocator() const { return this->_M_end_of_storage; }
     basic_string();
     basic_string(const C* s,const A& a=A());
+#ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+    basic_string(const C* text, size_type count, const A& a=A()) : _Base(a) {
+        _M_range_initialize(text, text + count);
+    }
+#endif
     basic_string(const _Self& s);
     basic_string(_Reserve_t,size_t n,const A& a=A()):_Base(a,n+1) { _M_terminate_string(); }
     template<class I> basic_string(I f,I l,const A& a=A()):_Base(a) {
@@ -303,6 +318,9 @@ public:
     template<class I> _Self& assign(I first,I last) { return _M_assign_dispatch(first,last,__false_type()); }
     _Self& append(const _Self& s) { return append(s._M_start,s._M_finish); }
     _Self& append(const C* s) { return append(s,s+Traits::length(s)); }
+#ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+    _Self& append(const C* text, size_type count) { return append(text, text + count); }
+#endif
     template<class I> _Self& append(I f,I l) { return _M_append_dispatch(f,l,__false_type()); }
     _Self& operator+=(const _Self& s) { return append(s); }
     _Self& operator+=(const C* s) { return append(s); }
@@ -330,10 +348,25 @@ public:
         return _Self(this->_M_start+pos,this->_M_start+pos+(min)(n,size()-pos));
     }
     void reserve(size_type n=0);
+#ifdef FABLE_RETAIL_CWIDESTRING_FILL_PASS32
+    FABLE_FORCEINLINE _Self& append(size_type n, C c) {
+        if (n > max_size() || size() > max_size() - n) this->_M_throw_length_error();
+        if (size() + n > capacity()) reserve(size() + (max)(size(), n));
+        if (n > 0) {
+            uninitialized_fill_n(this->_M_finish + 1, n - 1, c);
+            _M_construct_null(this->_M_finish + n);
+            Traits::assign(*end(), c);
+            this->_M_finish += n;
+        }
+        return *this;
+    }
+    void push_back(C c) { append(1, c); }
+#else
     void push_back(C c) {
         if(this->_M_finish+1==this->_M_end_of_storage._M_data) reserve(size()+(max)(size(),size_type(1)));
         _M_construct_null(this->_M_finish+1);Traits::assign(*this->_M_finish,c);++this->_M_finish;
     }
+#endif
 private:
 #ifdef FABLE_RETAIL_STLP_STRING_SCOREBOARD
     void _M_construct_null_aux(C* p,const __false_type&) { _Construct(p); }

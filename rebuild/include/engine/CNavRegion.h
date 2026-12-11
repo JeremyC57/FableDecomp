@@ -5,13 +5,37 @@
 // The copy constructor and destructor are implicit (out-of-line COMDATs: copy 0x00A83110; Connections.clear() 0x00A80A20).
 #include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
+#ifdef FABLE_RETAIL_NAV_REGION_PACK_ID_PASS32
+#include "fable_assert.h"
+#endif
 class CNavRegionConnection;
 class CNavRegion {
 public:
     long RegionID;                                                       // +0x0
     std::list<CCountedPointer<CNavRegionConnection> > Connections;      // +0x4
-    long MostRecentSearchID;                                             // +0x8
+#ifdef FABLE_RETAIL_NAV_REGION_SEARCH_PASS32
+    mutable long MostRecentSearchID;
+    long GetRegionID() const { return RegionID; }
+private:
+    static long CurrentSearchID;
+public:
+#else
+    long MostRecentSearchID;
+#endif
+#ifdef FABLE_RETAIL_NAV_REGION_PACK_ID_PASS32
+    // Ego_d lines 37..41 and FableWin 0327DD60..0327E076 identify the max_index local,
+    // two bounds assertions and the two RegionID assignments. This yields the native
+    // XOR in 00A78680 and 00A7AF60 and all three OR expansions in 00A7A0A0.
+    CNavRegion(long map_index, long internal_index) : MostRecentSearchID(0) {
+        long max_index = 0xffff;
+        FABLE_RETAIL_ASSERT(map_index <= max_index);
+        FABLE_RETAIL_ASSERT(internal_index <= max_index);
+        RegionID = (map_index & max_index) << 16;
+        RegionID |= internal_index & max_index;
+    }
+#else
     CNavRegion(long mapIndex, long internalIndex);                       // 0x00A78680 ??0CNavRegion@@QAE@JJ@Z
+#endif
 #ifdef FABLE_RETAIL_CNAVREGION_CONNECTIONS
     // Re-port opt-in (2026-11-19, rows 0x00A786C0 / 0x00A78060 and their callers 0x00A78A90 / 0x00A780B0 / 0x00A78800): Ego_r.pdb
     // ?SetAsConnectedToRegion@CNavRegion@@QAEXAAV1@@Z (0x00A786C0) and ?RemoveConnectionToRegion@CNavRegion@@QAEXAAV1@@Z (0x00A78060), both

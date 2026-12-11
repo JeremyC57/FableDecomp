@@ -23,6 +23,11 @@ public:
     virtual CWideString GetCurrentScore();
     virtual CWideString GetRequiredScore();
 #endif
+#if defined(FABLE_RETAIL_BLACKJACK_SPLIT_PASS32) && !defined(FABLE_RETAIL_CTCTAVERNGAMECARDBLACKJACK_CARDSMAINGAME)
+    // Slots and signatures from the stock CardsMainGame declaration and both blackjack PDB records.
+    virtual void CardsMainGame();
+    void Split();
+#endif
 #ifdef FABLE_RETAIL_BLACKJACK_DEALCARDS_PASS26
     virtual void DealCards();
 #endif

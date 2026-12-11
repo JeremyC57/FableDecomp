@@ -59,6 +59,9 @@ class CIndexList {public:
  // Retail opt-in (Codex pass 24): both PDBs name the public const member at 0x00AC8960.
  CIndexList GetIntersection(const CIndexList& other) const;
 #endif
+#ifdef FABLE_RETAIL_QUADRIC_INDEX_LOOKUP_PASS32
+ bool HasIndex(unsigned long index) const;
+#endif
  void AddIndex(unsigned long index){Indices.insert(index);}
 #ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
  // Nested opt-in (row 0x00ACCBF0): Ego_r.pdb / FableWin.pdb ?GetUnion@CIndexList@QuadricOptimiserInternals@@QBE?AV12@ABV12@@Z (out of
@@ -128,6 +131,9 @@ class CVertexPairContraction {public:
  // Nested opt-in (row 0x00ACCBF0): ?RemapIndex@CVertexPairContraction@QuadricOptimiserInternals@@QAEXKK@Z, out of line 0x00AC7940.
  void RemapIndex(unsigned long from,unsigned long to);                                            // 0x00AC7940
 #endif
+#ifdef FABLE_RETAIL_QUADRIC_INDEX_LOOKUP_PASS32
+ void CleanUp();
+#endif
 #ifdef FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION_ISILLEGAL
  // Retail opt-in (egod e02, row 0x00ACD960): Ego_r.pdb 0x00C61350 ?IsIllegal@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NXZ
  // (right after CleanUp 0x00C61090; retail 0x00AC8360 calls CleanUp 0x00AC7B00 first). Out of line in retail; declaration only.
@@ -154,6 +160,9 @@ class COptimisedFace {public:
  bool IsDegenerate()const;                                                                       // 0x00AC7030
 #endif
 #ifdef FABLE_RETAIL_QUADRIC_FACE_FOLD_PASS27
+#ifdef FABLE_RETAIL_QUADRIC_ADJACENT_FACE_PASS32
+ unsigned long GetUniqueVertexIndex(unsigned long index) const { return UniqueVertexIndices[index]; }
+#endif
  unsigned long GetA() const { return VertexIndices[0]; }
  unsigned long GetB() const { return VertexIndices[1]; }
  unsigned long GetC() const { return VertexIndices[2]; }

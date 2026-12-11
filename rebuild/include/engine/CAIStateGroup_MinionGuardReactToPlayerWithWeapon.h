@@ -1,0 +1,25 @@
+#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONGUARDREACTTOPLAYERWITHWEAPON_H
+#define FABLE_ENGINE_CAISTATEGROUP_MINIONGUARDREACTTOPLAYERWITHWEAPON_H
+#ifdef FABLE_RETAIL_GUARD_PLAYER_WEAPON_PASS32
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CIntelligentPointer.h"
+class CThingPlayerCreature;
+
+// Ego_r ai_state_group_minion_guard_react_to_player_with_weapon.obj and both class records.
+class CAIStateGroup_MinionGuardReactToPlayerWithWeapon : public CAIStateGroupBase {
+public:
+    CAIStateGroup_MinionGuardReactToPlayerWithWeapon();
+    virtual void Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&);
+    virtual bool IsRunnable();
+    virtual void Update();
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();
+private:
+    bool IsPlayerCarryingWeapon() const;
+    long NumberOfTimesPlayerTold;
+    unsigned long FrameLastToldPlayer;
+    unsigned long LastMessageHeard;
+    CIntelligentPointer<CThingPlayerCreature> Player;
+};
+FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionGuardReactToPlayerWithWeapon) == 0x28);
+#endif
+#endif

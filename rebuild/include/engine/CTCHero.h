@@ -88,6 +88,10 @@ public:
     // HeroTitleObjectDef +0x14 (the worn title's def index; `cmp [eax+14h],ecx` 0x0059FE29) typed, the rest opaque.
     long          Title;                                                 // +0x10 EHeroTitle
     long          HeroTitleObjectDef;                                    // +0x14
+#ifdef FABLE_RETAIL_INVENTORY_TRADE_TITLE_ACCESSOR_PASS32
+    // FableWin 02307305, called by AlreadyHaveSpecial at 0230715E.
+    long GetHeroTitleDefIndex() const { return HeroTitleObjectDef; }
+#endif
     unsigned char _tail[0x20];                                           // +0x18 PHeroTitleSubDef .. PTeleportParticle (opaque)
 #else
     unsigned char _tail[0x28];                                           // +0x10 Title .. PTeleportParticle (opaque)

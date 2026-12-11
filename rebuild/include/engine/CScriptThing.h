@@ -117,13 +117,16 @@ public:
 private: // Both original PDBs: CScriptThing::PImp is private, +4.
 #endif
     CCountedPointer<CScriptThing> PImp;                                  // +0x04 (Data +0x04, Info +0x08)
+#ifdef FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
+protected: // Ego_r and FableWin PUB32, Ego_d LF_STMEMBER 0xBCD2.
+#endif
     static CCharString NullString;                                       // 0x0143E8EC
 protected:
     static C3DVector NullCoord;                                          // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r PUBLIC32; GetPos null branch)
 private:
     void ValidatePImp() const;                                           // FableWin.pdb ?ValidatePImp@CScriptThing@@ABEXXZ
 };
-FABLE_STATIC_ASSERT(sizeof(CScriptThing) == 0xc);
+FABLE_STATIC_ASSERT_AT(126, sizeof(CScriptThing) == 0xc);
 #else // flattened Ego_r layout (the landed default)
 #include <stddef.h>
 #include "rebuild_abi.h"
@@ -155,27 +158,37 @@ public:
     // GetName / GetDefName / GetDataString / GetCurrentMapName / GetHomeMapName return or copy, 0x0143E8EC (Ego_r.pdb + FableWin.pdb
     // `dynamic initializer for 'CScriptThing::NullString'', initializer 0x01224C50). Spelled as the retail branch above declares it
     // (?NullString@CScriptThing@@2VCCharString@@A, the access the landed binders use). No layout change.
+#ifdef FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
+protected: // Ego_r and FableWin PUB32, Ego_d LF_STMEMBER 0xBCD2.
+#endif
     static CCharString NullString;                           // 0x0143E8EC
 #endif
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CScriptThing) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CScriptThing, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CScriptThing, PImp_Data) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CScriptThing, PImp_Info) == 0x8);
+FABLE_STATIC_ASSERT_AT(163, sizeof(CScriptThing) == 0xc);
+FABLE_STATIC_ASSERT_AT(164, offsetof(CScriptThing, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(165, offsetof(CScriptThing, PImp_Data) == 0x4);
+FABLE_STATIC_ASSERT_AT(166, offsetof(CScriptThing, PImp_Info) == 0x8);
 
 #endif // FABLE_RETAIL_NSCRIPT
 
 #ifdef FABLE_RETAIL_KRAKEN_THING_MEMBERS_PASS31
 // FableWin retains the original default constructor and assignment. PhaseOne expands all four assignments.
 inline CScriptThing::CScriptThing() {}
+#if defined(FABLE_RETAIL_ENDGAME_HANDLE_ASSIGN_PASS32) && defined(_MSC_VER)
+// Inline-budget: retail expands the outer assignment and calls its counted-pointer assignment at 14 sites.
+#pragma inline_depth(1)
+#endif
 FABLE_FORCEINLINE CScriptThing& CScriptThing::operator=(const CScriptThing& other)
 {
     CBaseClass::operator=(other);
     PImp = other.PImp;
     return *this;
 }
+#if defined(FABLE_RETAIL_ENDGAME_HANDLE_ASSIGN_PASS32) && defined(_MSC_VER)
+#pragma inline_depth()
+#endif
 #endif
 
 #ifdef FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31

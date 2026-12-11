@@ -20,11 +20,24 @@ protected:bool m_bActive;
 };
 class CSalBaseReverb:public CSalReverb {
 public:
+#ifdef FABLE_RETAIL_CSALBASEREVERB_DISCRETE_MIX
+ // The retail software voice obtains this base through CSalPlatform::GetReverb.
+ // Both mono entries and both discrete multichannel entries are direct calls.
+ void MixSourceMono(const short*,unsigned short);
+ void MixSourceMonoFade(const short*,unsigned short,short);
+ void MixSourceDiscreteMultichannel(const short*,unsigned int,unsigned short);
+ void MixSourceDiscreteMultichannelFade(const short*,unsigned int,unsigned short,short);
+#endif
  virtual ~CSalBaseReverb();
  virtual void GetFrame(short*);
 protected:
  // Native ctor00c6ad70 points +21c at the aligned mix buffer inside this storage.
+#ifdef FABLE_RETAIL_CSALBASEREVERB_DISCRETE_MIX
+ bool m_bInputValid;
+ unsigned char Opaque009[0x213];
+#else
  unsigned char Opaque008[0x214];
+#endif
  int* m_pMixBuffer;
 };
 // Layout: native ctor00c71710 adds no data; factory allocates0x220 bytes.

@@ -13,6 +13,9 @@
 // 0x0128CAEC (RTTI .?AVCAIStateGroup_IceTrollIcicleAttack@@ : CAIStateGroupBase), 14 slots; the declared slots are this class's overrides (RTTI-port labels name CAIStateGroup_IceTrollIcicleAttack); every other slot stays the base's.
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
 #include "engine/CAIStateGroupBase.h"
+#ifdef FABLE_RETAIL_ICETROLL_ICICLE_RUNNABLE_PASS32
+#include "engine/CIntelligentPointer.h"
+#endif
 enum EAIStateGroupType;
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
@@ -29,7 +32,11 @@ protected:
     virtual bool IsRunnable();                                            // slot 11 0x00961CA0 ?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ
     virtual void Update();                                                // slot 12 0x009621F0 ?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ
 public:
-    unsigned char PTarget[0x8];                              // +0x14 CIntelligentPointer<CThing>
+#ifdef FABLE_RETAIL_ICETROLL_ICICLE_RUNNABLE_PASS32
+    CIntelligentPointer<CThing> PTarget;
+#else
+    unsigned char PTarget[0x8];
+#endif                              // +0x14 CIntelligentPointer<CThing>
 #ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEATTACK_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902B32 CAIStateGroup_IceTrollIcicleAttack::Alloc, which tail-jumps to it): the out-of-line
     // default constructor 0x00901310 ??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes

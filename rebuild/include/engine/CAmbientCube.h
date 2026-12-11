@@ -18,6 +18,9 @@ public:
     SAmbientApex m_apexes[8];
     CRampedParam m_level;
     CAmbientCube(float size);
+#ifdef FABLE_RETAIL_AMBIENT_EVENT_PASS32
+    float GetLevel() const;
+#endif
     void SetCentre(const C3DVector& centre);
     void InterpolateLevel(const C3DVector& factors,float time);
 #ifdef FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL

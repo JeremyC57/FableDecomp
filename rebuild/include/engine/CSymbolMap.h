@@ -12,7 +12,15 @@
 #define FABLE_RETAIL_CARRAY_DEALLOCATEUNUSEDMEMORY
 #endif
 #include "engine/CVectorMap.h"
+#ifdef FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+// FableWin 030FC1D0 delegates the two-key comparison to CCharString::FastCompare.
+template<class V> class CCompareString {
+public:
+    bool operator()(const CCharString& a,const CCharString& b) const { return a.FastCompare(b); }
+};
+#else
 template<class V> class CCompareString { };
+#endif
 #endif
 #if defined(FABLE_RETAIL_CSYMBOLMAP) && defined(FABLE_RETAIL_CSYMBOLMAP_NAMESUSED)
 // NF82 opt-in (row 0x009E5360 CSymbolMap::RemoveSymbolsOfGroupType): NamesUsed typed as the Ego_r.pdb

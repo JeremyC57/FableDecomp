@@ -6,6 +6,9 @@ class CWParsedItem;
 // Original Ego_r4ebab/FableWin CWStringParser,16 bytes. Native00a0cdd0 offsets4/8/c.
 class CWStringParser:public CBaseClass {
 public:
+#ifdef FABLE_RETAIL_PLAYERGUI_FORMAT_STRING_PASS32
+ bool ReadAsStringUntilWhitespace(CWParsedItem* parsed_item);
+#endif
 #ifdef FABLE_RETAIL_CWSTRINGPARSER_ICONTEXT_PASS30
  // FableWin 018B4C30 ctor and 030F28A0 ReadNextChunkAsString.
  CWStringParser(const wchar_t* text) { Init(text); }

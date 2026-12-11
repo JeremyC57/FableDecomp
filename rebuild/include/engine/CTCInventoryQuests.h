@@ -80,6 +80,10 @@ public:
     virtual void OpenInventory();                                                                  // 30 0x00622A00
     void InitialiseQuestCardList();                                                                // 0x00621A20
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_TAKEQUEST_PASS32
+    // Ego_r and FableWin, tc_inventory_quests.obj. Called by CManager::Action.
+    void TakeQuest(long quest_def_index);
+#endif
     long QuestCardCount;                                                                           // +0x150
 #ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_PROCESSQUESTACTIVATEACTION
     // NF87 opt-in (row 0x006223C0): Ego_r.pdb + FableWin.pdb ?ProcessQuestActivateAction@CTCInventoryQuests@@UAE_NXZ, the override of

@@ -21,6 +21,9 @@ struct Input;
 #include "libpk/CSoundPosition.h"
 #include "rebuild_abi.h"
 #include <stddef.h>
+#ifdef FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameterOverride.h"
+#endif
 struct CMessageListOwner_00c203a0 {
  unsigned char Unrecovered[0x1c];
  CMessageListOwner_00c203a0();                                   // 0x00C203A0
@@ -49,7 +52,14 @@ struct CPKVoiceParams {
  void SetPair1_00c27bf0(unsigned short, unsigned short);              // 0x00C27BF0 (WhichPitchSendFaders, Params.PitchSendFaders)
 #endif
 #ifdef FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#ifdef FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+ CSoundPlayParameterOverride Overrides;
+ bool GetTrackBit0() const;
+ bool GetTrackBit1() const;
+ bool GetTrackBit2() const;
+#else
  CMessageListOwner_00c203a0 m_messages;   // +0x00
+#endif
  unsigned int EmitterId;                  // +0x1c
  unsigned int UserData;                   // +0x20
  float Gain;                              // +0x24

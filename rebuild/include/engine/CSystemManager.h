@@ -81,6 +81,10 @@ private:
  bool (__fastcall* IMEMessageFunc)(HWND,unsigned int,unsigned int,long,long&);
  bool (__fastcall* MessageFilter)(tagMSG*);
 public:
+#ifdef FABLE_RETAIL_LANDSCAPE_DEBUG_REPORT_PASS32
+ CDebugManager* GetDebugManager();
+#endif
+
 #ifdef FABLE_RETAIL_CSYSTEMMANAGER_LIFETIME_PASS23
     // Both original PDB user lifetime methods; declarations only.
     CSystemManager();virtual ~CSystemManager();

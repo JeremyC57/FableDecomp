@@ -46,6 +46,12 @@ bool FABLE_FASTCALL IS_THING_ALIVE(CThing* const& thing)
     return false;
 }
 #endif
+#ifdef FABLE_RETAIL_DUMMY_VILLAGER_CREATURE_ALIVE_PASS32
+// The second creature check in FrameUpdate calls the specialization at 004AB8F0.
+class CThingAICreature;
+template<class T> class CIntelligentPointer;
+template<> bool FABLE_FASTCALL IS_THING_ALIVE(const CIntelligentPointer<CThingAICreature>& thing);
+#endif
 #ifdef FABLE_RETAIL_AI_SPEECH_CONST_ALIVE_PASS29
 // The caller expands this instantiation at every use. Its creature-speaker
 // instantiation also has an out-of-line call at 0x0098106a.

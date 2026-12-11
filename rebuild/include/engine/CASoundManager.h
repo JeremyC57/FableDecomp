@@ -49,6 +49,11 @@
 class CWideString;
 class CCharString;
 #endif
+#ifdef FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#include "engine/CCountedPointer.h"
+class CLipSyncDataBank;
+class CResourceBank;
+#endif
 class CASoundBank;
 class CASoundReceiver;
 class CCharString;
@@ -61,6 +66,13 @@ class CLipSyncDataBank;
 #ifdef FABLE_RETAIL_CASOUNDMANAGER_ATMOSMAP
 class C2DCoordI;
 #endif
+#ifdef FABLE_RETAIL_REGISTERED_BANK_UNPROVEN_KEYS_PASS32
+// Descriptive: retained key markers of the landed, unreferenced swap bodies
+// 009928A0 and 00992A90. Both copy the same four-byte key with a CRegisteredBank.
+// Neither call sites nor data pointers identify the key type at either address.
+class CUnprovenKey_009928a0 { public: unsigned long Value; };
+class CUnprovenKey_00992a90 { public: unsigned long Value; };
+#endif
 class CASoundManager : public CBaseClassNonCopyable {
 public:
 #ifdef FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
@@ -71,6 +83,25 @@ public:
     // constructor 0x00991910), the sound bank at record +0x04, the lip-sync bank at +0x0C and the symbol name at +0x14 (the five
     // linear scans read exactly those words). The Anniversary PDB has no member names: the member names are descriptive. Needs
     // FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS and FABLE_RETAIL_CASOUNDMANAGER_SIZE40; layout and size (0x40) unchanged.
+#ifdef FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+    // Anniversary names the nested registered-bank type. Retail copies two counted
+    // handles and four strings, in this order, in the copy at 009922F0.
+    class CRegisteredBank {
+    public:
+        CCountedPointer<CASoundBank> PSoundBank;
+        CCountedPointer<CLipSyncDataBank> PLipSyncBank;
+        CCharString SymbolName;
+        CCharString FileName;
+        CCharString SymbolFileName;
+        CCharString LipSyncFileName;
+        CRegisteredBank() {}
+        CRegisteredBank(const CRegisteredBank&);
+#ifdef FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+        CRegisteredBank& operator=(const CRegisteredBank&); // Anniversary 360 public.
+#endif
+        ~CRegisteredBank();
+    };
+#else
     class CRegisteredBank {                                              // 0x20 bytes
     public:
         CASoundBank*            PSoundBank;                              // +0x00 (record +0x04)
@@ -80,6 +111,7 @@ public:
         CCharString             SymbolName;                              // +0x10 (record +0x14)
         unsigned char           _pad_0x14[0x20 - 0x14];
     };
+#endif
 #endif
 #ifdef FABLE_RETAIL_CASOUNDMANAGER_ATMOSMAP
     // Retail opt-in (agentSND2, 2026-11-10): the nested abstract atmos map InitAtmos (slot 36) takes. RTTI .?AVCAtmosMap@CASoundManager@@
@@ -213,7 +245,12 @@ public:
 private:
 #ifdef FABLE_RETAIL_CASOUNDMANAGER_SIZE40
 #ifdef FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#ifdef FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+    unsigned char _pad_0x27;
+    CCountedPointer<CResourceBank> ResourceBank; // 00991B2A passes this member to SetResourceBank.
+#else
     unsigned char _pad_0x27[0x30 - 0x27];
+#endif
 public:
     CVectorMap<long, CRegisteredBank> RegisteredBanks;                   // +0x30 (retail 16-byte CVectorMap)
 };
@@ -221,11 +258,11 @@ public:
     unsigned char _pad_0x27[0x40 - 0x27];
 };
 #endif
-FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x40);
+FABLE_STATIC_ASSERT_AT(224, sizeof(CASoundManager) == 0x40);
 #else
     unsigned char _pad_0x27[0x4c - 0x27];
 };
-FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x4c);
+FABLE_STATIC_ASSERT_AT(228, sizeof(CASoundManager) == 0x4c);
 #endif
 #else
 private:
@@ -238,11 +275,11 @@ private:
     // (landed CSoundManagerLH dtor 0x00A3EDE0 models the base at 0x40 the same way).
     unsigned char _pad_0x04[0x40 - 0x04];                                // +0x04 members (opaque, see above)
 };
-FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x40);
+FABLE_STATIC_ASSERT_AT(241, sizeof(CASoundManager) == 0x40);
 #else
     unsigned char _pad_0x04[0x4c - 0x04];                                // +0x04 members (opaque, see above)
 };
-FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x4c);
+FABLE_STATIC_ASSERT_AT(245, sizeof(CASoundManager) == 0x4c);
 #endif
 #endif
 

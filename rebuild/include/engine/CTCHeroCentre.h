@@ -35,8 +35,15 @@ class CThing;
 #include "engine/C3DVector.h"
 class CThing;
 class CHeroCentreDef;
+#ifdef FABLE_RETAIL_HERO_CENTRE_STAT_GET_INTERFACE_TYPE
+#include "engine/ETCInterfaceType.h"
+#endif
 class CTCHeroCentre : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_HERO_CENTRE_STAT_GET_INTERFACE_TYPE
+    // FableWin 01A93C80, CTCHeroCentre::StatGetInterfaceType, returns TCI_HERO_CENTRE.
+    static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_HERO_CENTRE; }
+#endif
 #ifdef FABLE_RETAIL_HERO_CENTRE_ACTIVATE_PASS29
     virtual void OnInitialActivate();
 #endif

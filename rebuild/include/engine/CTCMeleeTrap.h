@@ -45,6 +45,11 @@ protected:
 private:
     void UpdateAnimation();                                              // 0x00788555 ?UpdateAnimation@CTCMeleeTrap@@AAEXXZ (Ego_r donor 0x0078FA39)
 #ifdef FABLE_RETAIL_MELEE_STRIKE_DAMAGE_PASS31
+#ifdef FABLE_RETAIL_MELEE_TRAP_PERFORM_PASS32
+    // The FableWin trap body and the retail call at 00788A90 use this private member.
+    void ProcessPossibleStrike(float attack_point_radius, float damage_caused,
+        const std::pair<C3DVector, C3DVector>& previous, const std::pair<C3DVector, C3DVector>& current, CThing& thing);
+#endif
     void PerformPossibleTrapDamage(float attack_point_radius, float damage_caused);
 #endif
     void UpdateStrikeAction();                                           // 0x00788AEF ?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ (Ego_r donor 0x0078FF16, 0x1B bytes before UpdateTrap in both)

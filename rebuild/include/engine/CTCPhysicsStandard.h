@@ -24,6 +24,12 @@ class CThing;
 #endif
 class CThingPhysicsMeshInfo;
 class CTCPhysicsStandard : public CTCPhysicsBase {
+#ifdef FABLE_RETAIL_CTCPHYSICSSTANDARD_STEP_DISTANCE_PASS32
+    // Both original PDBs: protected const reference signature, no virtual slot.
+protected:
+    void CalculateNoStepsForStepBasedMovement(float speed, C3DVector& velocity_step,
+                                              long& no_interaction_steps, long no_steps_already_performed) const;
+#endif
 public:
 #ifdef FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHNORMAL_PASS26
     // Pass26 row00723e50: both original PDBs and native slot77 prove this override.

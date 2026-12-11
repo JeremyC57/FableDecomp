@@ -9,7 +9,22 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32
+#include "engine/CTCBase.h"
+#include "stlport/fable_containers.h"
+#endif
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32
+class CTCActivationReceptorBase : public CTCBase {
+public:
+    virtual void FrameUpdate();
+    virtual void Activate() = 0;
+    virtual void Deactivate() = 0;
+protected:
+    enum ELogicType { LOGIC_TYPE_NULL, LOGIC_TYPE_AND, LOGIC_TYPE_OR, LOGIC_TYPE_NOR, LOGIC_TYPE_NAND };
+    typedef std::vector<CThing*> TTriggerContainer;
+public:
+#else
 class CTCActivationReceptorBase {
 public:
 #ifndef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_VSLOTS
@@ -17,11 +32,17 @@ public:
 #endif
     unsigned char _pad_0x04[0x4];                            // +0x04
     unsigned char _pad_0x08[0x4];                            // +0x08
+#endif
     bool          Activated;                                 // +0x0c
     unsigned char _pad_0x0d[0x1];                            // +0x0d
     unsigned char _pad_0x0e[0x2];                            // +0x0e
+#ifdef FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32
+    TTriggerContainer Triggers;
+    ELogicType LogicType;
+#else
     unsigned char Triggers[0xc];                             // +0x10 vector<CThing_*,std::allocator<CThing_*>_>
     unsigned char LogicType[0x4];                            // +0x1c ELogicType
+#endif
     bool          DeactivateAfterSetTime;                    // +0x20
     unsigned char _pad_0x21[0x3];                            // +0x21
     unsigned long FramesAfterActivationToDeactivate;         // +0x24
@@ -46,15 +67,15 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CTCActivationReceptorBase) == 0x2c);
-#ifndef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_VSLOTS
-FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(49, sizeof(CTCActivationReceptorBase) == 0x2c);
+#if !defined(FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_VSLOTS) && !defined(FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32)
+FABLE_STATIC_ASSERT_AT(51, offsetof(CTCActivationReceptorBase, __vftable) == 0x0);
 #endif
-FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, Activated) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, Triggers) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, LogicType) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, DeactivateAfterSetTime) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, FramesAfterActivationToDeactivate) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, FrameAtLastActivation) == 0x28);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CTCActivationReceptorBase, Activated) == 0xc);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CTCActivationReceptorBase, Triggers) == 0x10);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CTCActivationReceptorBase, LogicType) == 0x1c);
+FABLE_STATIC_ASSERT_AT(56, offsetof(CTCActivationReceptorBase, DeactivateAfterSetTime) == 0x20);
+FABLE_STATIC_ASSERT_AT(57, offsetof(CTCActivationReceptorBase, FramesAfterActivationToDeactivate) == 0x24);
+FABLE_STATIC_ASSERT_AT(58, offsetof(CTCActivationReceptorBase, FrameAtLastActivation) == 0x28);
 
 #endif // FABLE_ENGINE_CTCACTIVATIONRECEPTORBASE_H

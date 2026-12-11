@@ -91,6 +91,11 @@ public:
 #endif
 private:
     bool Running;
+#ifdef FABLE_RETAIL_COMBAT_MANAGER_DEFENDER_TRACE_PASS32
+public:
+    bool IsRunning() const { return Running; }
+private:
+#endif
     long NoAvailableActions, CurrentActionIndex;
     std::vector<CCombatAction> CombatActions;
     CThingCreatureBase& Creature;

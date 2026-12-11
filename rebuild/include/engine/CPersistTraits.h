@@ -74,6 +74,10 @@ template<> class CPersistTraits<C2DVector> {
 public:
     C2DVector DefaultVal;
     CPersistTraits() : DefaultVal(0.0f, 0.0f) {}
+#ifdef FABLE_RETAIL_ACTION_INPUT_TRAITS_PASS32
+    // Original text reader, retail 009E81E0.
+    void TransferIn(CPersistContext&, CStringParser&, C2DVector&);
+#endif
     ~CPersistTraits() {}
     void TransferBinaryIn(CMemoryDataInputStream& stream, C2DVector& value) { value=stream.Read2DVector(); }
     void TransferBinaryOut(CDataOutputStream& stream, const C2DVector& value) { stream.Write2DVector(value); }

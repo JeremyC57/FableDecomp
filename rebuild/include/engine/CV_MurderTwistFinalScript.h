@@ -60,6 +60,11 @@ public:
         virtual void Init();
         virtual void Main();
         void DoAskingHeroToTalkToAssassin();
+#ifdef FABLE_RETAIL_MURDER_ASSASSIN_GUARD_MAIN_PASS32
+        // FableWin Main +0x227 and +0x26f, both classes' PDB publics.
+        void DoSayingThankYouToHero();
+        void AttackHero();
+#endif
     };
 #endif
     class CMurderTwistSheriff : public CEntityScriptBase {

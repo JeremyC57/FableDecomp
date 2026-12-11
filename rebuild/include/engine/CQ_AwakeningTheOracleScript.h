@@ -17,6 +17,9 @@
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 #include "engine/CLevelScriptBase.h"
+#ifdef FABLE_RETAIL_CQ_AWAKENINGTHEORACLESCRIPT_CNECROPOLISGHOST
+#include "engine/CEntityScriptBase.h"
+#endif
 #include "engine/CEntityScriptBase.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "stlport/fable_containers.h"
@@ -112,6 +115,27 @@ private:
     virtual void Main();
     CQ_AwakeningTheOracleScript* ParentClass;
     CQ_SunnyvaleMasterData* PMasterData;
+};
+#endif
+#ifdef FABLE_RETAIL_CQ_AWAKENINGTHEORACLESCRIPT_CNECROPOLISGHOST
+// Ego_r and FableWin agree on the 0x20-byte ghost layout. The 00CFBCE0 factory installs its vtable.
+// FableWin calls SetGraveNumber at offsets 0xBF and 0xD1A in Main.
+class CQ_AwakeningTheOracleScript::CNecropolisGhost : public CEntityScriptBase {
+public:
+    typedef CQ_AwakeningTheOracleScript TParentClass;
+    CNecropolisGhost(CQ_AwakeningTheOracleScript&, CScriptDataBase*, const CScriptThing&);
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_AwakeningTheOracleScript&, CScriptDataBase*, const CScriptThing&); // 0x00CFBCE0
+    virtual CScriptBase* GetParentScript() const;
+    CQ_SunnyvaleMasterData* GetMasterData();
+protected:
+    CQ_AwakeningTheOracleScript& ParentClass;                            // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+private:
+    long MyGraveNumber;                                                  // +0x1c
+    void SetGraveNumber() { MyGraveNumber = ++ParentClass.GraveNumbersGivenOut; }
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
+    virtual void Main();                                                 // 0x00CFBDF0
 };
 #endif
 }

@@ -53,6 +53,19 @@ public:CParticleEmitter();virtual ~CParticleEmitter();
 #ifdef FABLE_RETAIL_CPARTICLEEMITTER_STARTFRAME_PASS23
  // Both original PDBs: StartFrame has a const reference; particle counts are const.
  void StartFrame(float,const CEnginePrimitivePrepareInfo&);
+#ifdef FABLE_RETAIL_EMITTER_MANAGER_PREPARE_PASS32
+ void PreparePrimitives(float,const ::CEnginePrimitivePrepareInfo&);
+ bool GetAlwaysUpdate() const { return AlwaysUpdate; }
+ float GetDistanceToCam() const { return DistanceToCam; }
+ bool IsContinuous() const { return ContinuousEmitter; }
+ bool IsInitialised() const { return Initialised; }
+ bool CanDieIfOffsceen() const { return DieIfOffsceen; }
+ bool IsVisible(float,const ::CEnginePrimitivePrepareInfo&);
+ void ClearAllDecals(CIEngine*);
+ void ClearAllParticles(CIEngine*);
+ void ClearAll(CIEngine* engine) { ClearAllParticles(engine); ClearAllDecals(engine); }
+ bool Initialise(CIEngine*);
+#endif
  long GetNoParticles()const;long GetNoDecals()const;
  void ClearAllPrimitives(CIEngine*);
  bool IsSleeping()const{return Sleeping;}

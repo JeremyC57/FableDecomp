@@ -20,6 +20,10 @@ class CDrawPerceivers : public CDrawBase {
 public:
     CDrawPerceivers(CPlayerGui&, std::vector<CDrawBase*>&);             // 0x0064ED06
     void Draw(const CEnginePrimitivePrepareInfo& info);
+#ifdef FABLE_RETAIL_TRAP_PERCEIVED_THINGS_PASS32
+    // Ego_r 0068E5F4 and FableWin 020E67B6 both take the output vector by reference.
+    void GetPerceivedThings(std::vector<const CThing*>& things);
+#endif
     void AddPerceivingThing(CThing& thing);                              // 0x0064A2DB
     void RemovePerceivingThing(CThing& thing);                           // 0x0064639C
 private:
@@ -32,5 +36,5 @@ private:
 };
 }
 
-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawPerceivers) == 0x40);
+FABLE_STATIC_ASSERT_AT(35, sizeof(NPlayerGui::CDrawPerceivers) == 0x40);
 #endif

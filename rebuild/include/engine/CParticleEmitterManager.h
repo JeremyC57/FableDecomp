@@ -49,6 +49,9 @@ class CParticleEmitterManager {
 public:
 #ifdef FABLE_RETAIL_CPARTICLEEMITTERMANAGER_PREPAREPRIMITIVES_PASS24
  void PreparePrimitives(const ::CEnginePrimitivePrepareInfo& info);
+#ifdef FABLE_RETAIL_EMITTER_MANAGER_PREPARE_PASS32
+ void StartFrame(const ::CEnginePrimitivePrepareInfo& info);
+#endif
 #endif
  bool GetEnableDecals()const{return EnableDecals;}
 #ifdef FABLE_RETAIL_CPARTICLEEMITTERMANAGER_SETENABLEDECALS

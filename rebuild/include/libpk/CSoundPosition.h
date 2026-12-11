@@ -11,7 +11,13 @@ struct CSoundPosition {
 // The getter at 00C34600 copies the value from the holder at event offset 0x38.
 struct CQuadHolder {
     CSoundPosition Value;
-#ifdef FABLE_RETAIL_EVENT_MIX_FIELDS
+#ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+    CQuadHolder();
+    long m_mode;
+    unsigned char reserved14[0x14];
+    float m_pan, m_baseGain, m_userGain, m_basePitch, m_userPitch;
+    unsigned char reserved3c[4];
+#elif defined(FABLE_RETAIL_EVENT_MIX_FIELDS)
     unsigned char reserved10[0x18];
     float m_pan, m_baseGain, m_userGain;
     unsigned char reserved34[0xc];

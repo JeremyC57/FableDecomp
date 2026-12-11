@@ -80,6 +80,18 @@ class COldFileFormatHeightMapCell2:public CReplaceSerialise<COldFileFormatHeight
 };
 class COldFileFormatHeightMapCell3:public CReplaceSerialise<COldFileFormatHeightMapCell3,COldFileFormatHeightMapCell2>{public:
  float Height;unsigned char TextureBlendAlpha,EngineTheme[3],EngineBlend[2];
+#ifdef FABLE_RETAIL_HEIGHTMAP_CELL3_UPGRADE_PASS32
+ void ConvertFromOld(const COldFileFormatHeightMapCell2* old_thing) {
+    Height = old_thing->Height;
+    TextureBlendAlpha = old_thing->TextureBlendAlpha;
+    EngineTheme[0] = 1;
+    for (long c = 1; c < 3; ++c)
+        EngineTheme[c] = 0;
+    EngineBlend[0] = 255;
+    for (long c = 1; c < 2; ++c)
+        EngineBlend[c] = 0;
+ }
+#endif
 };
 class COldFileFormatHeightMapCell4:public CReplaceSerialise<COldFileFormatHeightMapCell4,COldFileFormatHeightMapCell3>{public:
  float Height;unsigned char TextureBlendAlpha,EngineTheme[3],EngineBlend[2],Passable,CameraPassable;

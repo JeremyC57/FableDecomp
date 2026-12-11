@@ -28,6 +28,9 @@ FABLE_STATIC_ASSERT(sizeof(CVsyncCallbackTimerInfo) == 0x30);
 #ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_PENDINGQUERY
 struct IDirect3DQuery9;
 #endif
+#ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_MEMBERS
+#include "stlport/fable_containers.h"
+#endif
 class CVsyncCallbackTimer {
 public:
 #ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_PENDINGQUERY
@@ -57,8 +60,28 @@ public:
 #endif
     void SetDevice(IDirect3DDevice9* device) { Device = device; }
 private:
+#ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_STATICS
+    // Both PDBs expose these five static symbols. GPUBlocks is a two-element array at 013CB4B0.
+    struct CGPUInfoBlock {
+        double GPUTimeStamp;
+        double GPUPrevTimeStamp;
+        long GPUFrameCount;
+        long Locked;
+    };
+    static volatile CGPUInfoBlock GPUBlocks[2];
+    static volatile long LatestBlockIndex;
+    static double CPUTimeStamp;
+    static double CPUPrevTimeStamp;
+    static long CPUFrameCount;
+#endif
     IDirect3DDevice9* Device;                                            // +0x00
-#ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_SIZE
+#if defined(FABLE_RETAIL_CVSYNCCALLBACKTIMER_MEMBERS)
+    void ClearAllQueries();
+    std::list<CPendingQuery, std::allocator<CPendingQuery> > FreeQueoryObjects;
+    std::list<CPendingQuery, std::allocator<CPendingQuery> > PendingQueories;
+    long PendingFrame;
+    long FinishedFrame;
+#elif defined(FABLE_RETAIL_CVSYNCCALLBACKTIMER_SIZE)
     // DEF73 (run vsync): the retail size, 0x14 (0x009C0EB8 `push 14h` before operator new). The rest is opaque here: FreeQueoryObjects +0x04 and
     // PendingQueories +0x08 (retail's STLport list is its head-node word; the landed ctor 0x009F70E0 / dtor 0x009F7330 model them), PendingFrame
     // +0x0C, FinishedFrame +0x10. Enough to allocate and delete the object; not for member access.

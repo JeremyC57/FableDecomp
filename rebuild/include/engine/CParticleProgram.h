@@ -174,7 +174,17 @@ private:
     unsigned char NonSimGroups[12];                          // +0x108 CArray<C3DGroup2>
 #endif
     CMemoryDataOutputStream Constraints;                     // +0x114
+#ifdef FABLE_RETAIL_PARTICLE_EXECUTE_PASS32
+    class CLoopBegin {
+    public:
+        unsigned long Position;
+        long LoopCount;
+    };
+    mutable CArray<CLoopBegin> LoopStack;
+    void ExecuteProgram(CParticleSimulation& sim) const;
+#else
     unsigned char LoopStack[12];                             // +0x12C CArray<CParticleProgram::CLoopBegin>
+#endif
     long MemoryHandle;                                       // +0x138
     CMovableResourceMemoryPool* MemoryPool;                  // +0x13C
 };

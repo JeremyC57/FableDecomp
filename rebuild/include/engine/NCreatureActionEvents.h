@@ -16,7 +16,7 @@ public:
  virtual bool SetDataFromString(const CCharString&)=0;
 protected:
  CActionEventBase():Finished(false){}
-#ifdef FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+#if defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) || defined(FABLE_RETAIL_ACTION_EVENT_PARTICLE_PASS32)
  // FableWin 0x02837100 and the inlined +0x0C receiver in Dispatch.
  CThingCreatureBase& GetThing() { return *PThing; }
 #endif

@@ -129,6 +129,10 @@ public:
 #elif defined(FABLE_RETAIL_CAIBRAIN_SETBRAINOUTPUT)
     void SetBrainOutput(const CBrainOutput&);
 #endif
+#ifdef FABLE_RETAIL_SEEK_PERCEPTION_MANAGER_PASS32
+    // FableWin 0288D6C0, called by CAIStateGroupBase::GetThingManager at 0288D830.
+    CThingManager& GetThingManager() { return *ThingManager; }
+#endif
     CThingManager*      ThingManager;                        // +0x1c
     CPlayerManager*     PlayerManager;                       // +0x20
     CWorld*             World;                               // +0x24

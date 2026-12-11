@@ -18,6 +18,9 @@ public:
     // The file reader calls this constructor after the by-value getter.
     C3DHelperPoint(const C3DVector&, unsigned long);
 #endif
+#ifdef FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+    C3DVector GetPosition() const { return Position; }
+#endif
     C3DVector Position;
     long BoneIndex;
 };

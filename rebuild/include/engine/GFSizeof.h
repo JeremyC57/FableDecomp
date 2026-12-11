@@ -23,4 +23,17 @@ template<class T> inline unsigned long FABLE_FASTCALL GFPSizeof(const T& p) {
 #endif
  return !GFPIsNull(p)?GFSizeof(*p)+sizeof(p):sizeof(p);
 }
+#ifdef FABLE_RETAIL_LIPSYNC_ENTRY_SIZEOF
+// Ego_d gives val, it and total. Both original builds scale by the native iterator size.
+template <class Container>
+unsigned long FABLE_FASTCALL GFContainerSizeof(Container& val)
+{
+    unsigned long total = sizeof(Container) + val.size() * sizeof(typename Container::const_iterator);
+    for (typename Container::const_iterator it = val.begin(); it != val.end(); ++it) {
+        total += GFSizeof(*it);
+    }
+    return total;
+}
+
+#endif
 #endif

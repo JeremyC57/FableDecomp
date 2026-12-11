@@ -123,7 +123,11 @@ public:
     // ?AIAction_MoveToPreCalcRoute@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCThing@@AA_NW4EMovementType@@ABVCAIFilterBase@1@_N@Z
     // (protected, out of line at 0x0097F690; 0x00915E32 pushes the five arguments). Declarations only. Needs
     // FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS (the forward enums).
+#ifdef FABLE_RETAIL_YELL_FILTER_PASS32
+    class CAIFilterBase : public std::unary_function<void,bool> {
+#else
     class CAIFilterBase {
+#endif
     public:
         CAIFilterBase() { }                      // inline: declared only, row 0x009810B0 (which builds a derived filter) is 541 v 521
         ~CAIFilterBase() { }

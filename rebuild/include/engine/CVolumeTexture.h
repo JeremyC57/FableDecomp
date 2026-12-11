@@ -22,6 +22,17 @@ class CVolumeTexture {
 public:
 #endif
     virtual ~CVolumeTexture();
+#ifdef FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE_SLICES
+    // Ego_r and FableWin lib_volume_texture.obj, retail 00A68060, 00A68690 and 00A68250.
+    void Uninitialise();
+    bool InitialiseSlicesFromTextureList(class CTexture* texture_list, long texture_count);
+    unsigned long Sizeof() const;
+protected:
+    void CalcByteLength();
+    bool CreateTexture(const C3DExtentsI& size, long no_levels, unsigned long usage,
+                       const CPixelFormat& format, EVolumePool pool, bool flag);
+public:
+#endif
     IDirect3DVolumeTexture9* PD3DVolumeTexture;                          // +0x04
     long                     ByteLength;                                 // +0x08
     void*                    PData;                                      // +0x0c
@@ -45,6 +56,9 @@ public:
     long GetNoLevels() const;
     long GetLevelByteLength(long level) const;
     void SaveToDataStream(class CDataOutputStream& stream);
+#ifdef FABLE_RETAIL_VOLUME_LOAD_FROM_STREAM_PASS32
+    void LoadFromDataStream(class CDataInputStream& stream);
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(15, sizeof(CVolumeTexture) == 0x10);
@@ -100,6 +114,64 @@ inline CVolumeLockedBox CVolumeTexture::Lock(unsigned long level, unsigned long 
         return result;
     }
     return CVolumeLockedBox();
+}
+#endif
+
+#ifdef FABLE_RETAIL_CVOLUMETEXTURE_CREATE_BODY
+#include "engine/CSystemManager.h"
+#include "engine/CDisplayManager.h"
+extern "C" long FABLE_STDCALL D3DXCreateVolumeTexture(IDirect3DDevice9* device, UINT width, UINT height,
+    UINT depth, UINT mip_levels, DWORD usage, D3DFORMAT format, D3DPOOL pool, IDirect3DVolumeTexture9** volume_texture);
+inline bool CVolumeTexture::CreateTexture(const C3DExtentsI& size, long no_levels, unsigned long usage, const CPixelFormat& format,
+                                         EVolumePool pool, bool)
+{
+    IDirect3DDevice9* device = GFGetSystemManager()->GetDisplayManager()->GetD3DDevice();
+    return D3DXCreateVolumeTexture(device, size.X, size.Y, size.Z, no_levels, usage, format.GetAsD3DPixelFormat(), (D3DPOOL)pool,
+                                   &PD3DVolumeTexture) >= 0 ? true : false;
+}
+#endif
+
+#ifdef FABLE_RETAIL_CVOLUMETEXTURE_SLICE_BODIES
+#include "engine/CMemoryAllocator.h"
+#include "engine/GFGetNextPowerOfTwo.h"
+extern unsigned long g_VolumeTextureMemoryBytes;
+
+inline unsigned long CVolumeTexture::Sizeof() const
+{
+    unsigned long size = 0;
+    if (PD3DVolumeTexture) {
+        if (PData)
+            size = CMemoryAllocator::Get()->GetAllocationSize(PData) + 4;
+        else
+            return ByteLength + 4;
+    }
+    return size;
+}
+
+inline bool CVolumeTexture::Initialise(const C3DExtentsI& extents, long no_levels, const CPixelFormat& format, unsigned long usage,
+                                EVolumePool pool, bool flag)
+{
+    Uninitialise();
+    C3DExtentsI size(extents);
+    size.X = GFGetNextPowerOfTwo(size.X);
+    size.Y = GFGetNextPowerOfTwo(size.Y);
+    size.Z = GFGetNextPowerOfTwo(size.Z);
+    if (no_levels != 1)
+        no_levels = 1;
+    if (!CreateTexture(size, no_levels, usage, format, pool, flag))
+        return false;
+    CalcByteLength();
+    g_VolumeTextureMemoryBytes += Sizeof();
+    return true;
+}
+
+inline void CVolumeTexture::Swizzle(long level, CVolumeLockedBox& box)
+{
+    GetVolumeLevel(level).Swizzle(box);
+}
+FABLE_FORCEINLINE void CVolumeTexture::Unswizzle(long level, CVolumeLockedBox& box)
+{
+    GetVolumeLevel(level).Unswizzle(box);
 }
 #endif
 

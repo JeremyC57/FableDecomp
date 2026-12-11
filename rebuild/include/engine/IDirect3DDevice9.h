@@ -44,6 +44,38 @@ struct tagRECT;
 struct _RGNDATA;
 struct HWND__;
 struct _GUID;
+#ifdef FABLE_RETAIL_D3D9_EVENT_QUERY
+// FableWin LF_ENUM 0x9DF9 and Ego_r carry the Direct3D 9 query type.
+typedef enum _D3DQUERYTYPE {
+    D3DQUERYTYPE_VCACHE = 4,
+    D3DQUERYTYPE_RESOURCEMANAGER = 5,
+    D3DQUERYTYPE_VERTEXSTATS = 6,
+    D3DQUERYTYPE_EVENT = 8,
+    D3DQUERYTYPE_OCCLUSION = 9,
+    D3DQUERYTYPE_TIMESTAMP = 10,
+    D3DQUERYTYPE_TIMESTAMPDISJOINT = 11,
+    D3DQUERYTYPE_TIMESTAMPFREQ = 12,
+    D3DQUERYTYPE_PIPELINETIMINGS = 13,
+    D3DQUERYTYPE_INTERFACETIMINGS = 14,
+    D3DQUERYTYPE_VERTEXTIMINGS = 15,
+    D3DQUERYTYPE_PIXELTIMINGS = 16,
+    D3DQUERYTYPE_BANDWIDTHTIMINGS = 17,
+    D3DQUERYTYPE_CACHEUTILIZATION = 18
+} D3DQUERYTYPE;
+struct IDirect3DDevice9;
+struct IDirect3DQuery9 {
+    virtual long __stdcall QueryInterface(const _GUID& riid, void** ppvObj) = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
+    virtual long __stdcall GetDevice(IDirect3DDevice9** device) = 0;
+    virtual D3DQUERYTYPE __stdcall GetType() = 0;
+    virtual unsigned long __stdcall GetDataSize() = 0;
+    virtual long __stdcall Issue(unsigned long flags) = 0;
+    virtual long __stdcall GetData(void* data, unsigned long size, unsigned long flags) = 0;
+};
+// Direct3D 9 event-query constants used by OnPostSwapScreens.
+enum { D3DGETDATA_FLUSH = 1, D3DISSUE_END = 1 };
+#endif
 struct IDirect3DDevice9 {
     virtual long __stdcall QueryInterface(const _GUID& riid, void** ppvObj) = 0;   // slot 0 (+0x0)
     virtual unsigned long __stdcall AddRef() = 0;   // slot 1 (+0x4)
@@ -167,7 +199,11 @@ struct IDirect3DDevice9 {
     virtual long __stdcall DrawRectPatch(unsigned int Handle, const float* pNumSegs, const _D3DRECTPATCH_INFO* pRectPatchInfo) = 0;   // slot 115 (+0x1cc)
     virtual long __stdcall DrawTriPatch(unsigned int Handle, const float* pNumSegs, const _D3DTRIPATCH_INFO* pTriPatchInfo) = 0;   // slot 116 (+0x1d0)
     virtual long __stdcall DeletePatch(unsigned int Handle) = 0;   // slot 117 (+0x1d4)
+#ifdef FABLE_RETAIL_D3D9_EVENT_QUERY
+    virtual long __stdcall CreateQuery(D3DQUERYTYPE Type, IDirect3DQuery9** ppQuery) = 0;   // slot 118 (+0x1d8)
+#else
     virtual long __stdcall CreateQuery(unsigned long Type, IDirect3DQuery9** ppQuery) = 0;   // slot 118 (+0x1d8)
+#endif
 };
 
 #endif // FABLE_ENGINE_IDIRECT3DDEVICE9_H

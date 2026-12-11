@@ -70,10 +70,16 @@ template<class From,class To> inline To* FABLE_FASTCALL GFDebugDynamicCast(From*
 template<class From,class To> inline To* FABLE_FASTCALL GFDebugDynamicCast(From* value,To*) { return static_cast<To*>(value); }
 #endif
 #endif // FABLE_RETAIL_CTCENEMY_ISENEMYOF_PASS30
+#ifdef FABLE_RETAIL_CTHING_GETTC_ASSERT_ID_PASS32
+#include "fable_assert.h"
+#endif
 #ifdef FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 class CPersistContext;class CMemoryDataInputStream;class CInterpolationInfo;class CThingInfo;class CEditEngineDrawInfo;class CThingDrawInformation;class CThingPhysicalDebugInfo;class CEnginePrimitivePrepareInfo;enum ECollideType;
 #endif
 class CThing : public CClass {
+#ifdef FABLE_RETAIL_GROUND_AVOIDANCE_PASS32
+    friend class CGroundNavigatorExternalInterface;
+#endif
 #ifdef FABLE_ONHIT_TEST_ACCESS
     friend class COnHitFixture;
 #endif
@@ -580,7 +586,15 @@ public:
     // is the debug copy). Plain inline is called out of line in the large CThingPlayerCreature draw pass (814 v 1080 bytes).
 #ifdef FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
     // Both original mutable GetTC overload records name its argument id.
+#ifdef FABLE_RETAIL_CTHING_GETTC_ASSERT_ID_PASS32
+    FABLE_FORCEINLINE CTCBase& GetTC(ETCInterfaceType id) {
+        // FableWin 018963D0 checks HasTC(id) before calling Components.Find(id).
+        FABLE_RETAIL_ASSERT(HasTC(id));
+        return *Components.Find(id)->second;
+    }
+#else
     FABLE_FORCEINLINE CTCBase& GetTC(ETCInterfaceType id) { return *Components.Find(id)->second; }
+#endif
 #else
     FABLE_FORCEINLINE CTCBase& GetTC(ETCInterfaceType type) { return *Components.Find(type)->second; }
 #endif
@@ -851,6 +865,12 @@ protected:
     // Both original PDBs protected member; donor01ceeb10 forwards this exact static accessor.
     CThingManager& GetThingManager(){return *GetPCurrentThingManager();}
 #endif
+#ifdef FABLE_RETAIL_CTHING_PEEKTHINGMANAGER
+    // Lane opt-in (B13A run 2, row 0x00837570 CThingTrackNode::Save): FableWin.pdb (one PDB set) protected inline
+    // ?PeekThingManager@CThing@@IBEABVCThingManager@@XZ (FableWin 0x01CF1880: forwards PeekPCurrentThingManager; FableWin's
+    // CThingTrackNode::Save calls it before RemapUIDForSerialisation). Inline in retail (the caller loads [0x013B8A1C] in place).
+    const CThingManager& PeekThingManager() const{return *PeekPCurrentThingManager();}
+#endif
 #if defined(FABLE_RETAIL_CTHING_GETTHINGMANAGER) && !defined(FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT)
     // Retail opt-in (p25N, row 0x00833C00): the same protected inline accessor as the ONHIT branch above (Ego_r.pdb / FableWin.pdb
     // ?GetThingManager@CThing@@IAEAAVCThingManager@@XZ), alone.
@@ -988,9 +1008,14 @@ inline bool CThing::HasTC(ETCInterfaceType type) const { return UsingComponents.
 template <class T>
 inline bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing)
 {
+#ifdef FABLE_RETAIL_COIN_GOLF_ALIVE_RETURN_PASS32
+    // FableWin 01CCA150 short-circuits the pointer and IsDead tests.
+    return thing != 0 && !thing->IsDead();
+#else
     if (thing != 0 && thing->IsDead() == 0)
         return true;
     return false;
+#endif
 }
 #endif
 #endif

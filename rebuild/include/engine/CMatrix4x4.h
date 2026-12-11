@@ -65,6 +65,12 @@ public:
         dest.W=w;
     }
     void TransformTransposedAssumeW(C4DVector& vect,float w) const;
+#ifdef FABLE_RETAIL_CMATRIX4X4_OBB_INPLACE_PASS32
+    // FableWin 03313EF0 forwards the same aligned array as source and destination.
+    inline void AlignedTransformTransposedAssumeW(C4DVector* vect, unsigned long count, float w) const {
+        AlignedTransformTransposedAssumeW(vect, vect, count, w);
+    }
+#endif
 #ifdef FABLE_RETAIL_CMATRIX4X4
     // Retail opt-in (chunk 748): the Aligned* members of the 16-byte-row matrix (FableWin.pdb names, adjacent in FableWin and
     // in Fable.exe to C3DAnimationManager::ApplyBoneMorphScaling 0x00A9D750, which expands both PreScale forms in place):
@@ -257,6 +263,13 @@ public:
     }
 };
 FABLE_STATIC_ASSERT_AT(86, sizeof(CMatrix4x4)==64);
+#ifdef FABLE_RETAIL_CMATRIX4X4_OBB_INPLACE_PASS32
+// Inline-budget: FableWin 03313F30 forwards the same vector twice. Ordinary inline
+// keeps an extra call in InitialiseFromOBB. Retail expands the entire scalar transform.
+FABLE_FORCEINLINE void CMatrix4x4::TransformTransposedAssumeW(C4DVector& vect, float w) const {
+    TransformTransposedAssumeW(vect, vect, w);
+}
+#endif
 #ifdef FABLE_RETAIL_CMATRIX4X4
 #include "engine/CMatrix4x4AlignedSSE.h"   // the SSE kernels and the inline AlignedSetMultiply body
 #endif

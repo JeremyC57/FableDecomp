@@ -1,6 +1,7 @@
 #ifndef FABLE_STLPORT_MAP_H
 #define FABLE_STLPORT_MAP_H
 #include "rebuild_abi.h"
+#ifndef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32
 #include "stlport/fable_containers.h"
 #ifdef FABLE_RETAIL_STLP_TREE_MCOPY_BODY
 #include "fable_compiler.h"   // NF61 opt-in: FABLE_FORCEINLINE for _M_clone_node below
@@ -34,6 +35,10 @@ template<class T>inline T __default_constructed_aux(T*,const __true_type&){retur
 template<class T>inline T __default_constructed(T*p){typedef typename _Is_integer<T>::_Integral Integral;return __default_constructed_aux(p,Integral());}
 #endif
 template<class P> struct _Select1st:public unary_function<P,typename P::first_type>{const typename P::first_type& operator()(const P& p)const{return p.first;}};
+#else
+// These legacy callers use the tree node and its operations without instantiating the map.
+namespace std {
+#endif
 typedef bool _Rb_tree_Color_type;
 struct _Rb_tree_node_base {
     _Rb_tree_Color_type _M_color;
@@ -106,6 +111,9 @@ public:
     }
 #endif
 };
+#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32
+} // namespace std
+#else
 #if defined(FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) && defined(_MSC_VER)
 // Inline-budget: native 005b1704 and the expanded increment at 005a33f9 both call the global member.
 template<> __declspec(noinline) inline _Rb_tree_node_base* __cdecl _Rb_global<bool>::_M_increment(_Rb_tree_node_base*);
@@ -518,6 +526,9 @@ private:
         return y;
     }
 #endif
+#elif defined(FABLE_RETAIL_CUTSCENE_SOUND_KEY_LOOKUP_PASS32)
+    // Landed 00CD26EA takes this tree's own key_type by const reference.
+    _Rb_tree_node<V>* _M_find(const K& key) const;
 #elif defined(FABLE_RETAIL_STLP_TREE_MFIND_DECL)
     // Per-TU opt-in (chunk 1020, row 0x006E94D0 CCombatManager::IsCreatureInAttackRingSector): STLport 4.6.1 _tree.h _M_find, called
     // out of line in that TU (map<unsigned __int64,CCombatantInfo> 0x006F0250: `push &key ; mov ecx,&Combatants ; call`, node in eax)
@@ -535,7 +546,12 @@ private:
     // 0x0059FB3F `cmp eax,[edi]`), where the declaration-only FABLE_RETAIL_STLP_TREE_MFIND_DECL reloads it (293 v 281 bytes).
     template<class Key> __declspec(noinline) _Rb_tree_node<V>* _M_find(const Key& key)const {
 #else
-    template<class Key> _Rb_tree_node<V>* _M_find(const Key& key)const {
+    template<class Key>
+#ifdef FABLE_RETAIL_QUADRIC_INDEX_LOOKUP_PASS32
+    // Inline-budget: the 71-byte const find at 00AD2790 expands this node walk.
+    FABLE_FORCEINLINE
+#endif
+    _Rb_tree_node<V>* _M_find(const Key& key)const {
 #endif
         _Link_type y=this->_M_header._M_data;
         _Link_type x=_M_root();
@@ -1864,4 +1880,42 @@ template<> inline CULongLongTreeSizeOwner::~_Rb_tree() { clear(); }
 }
 #pragma optimize("", on)
 #endif
+#ifdef FABLE_RETAIL_CUTSCENE_SOUND_LOOKUP_OWNER_PASS32
+// Native 00CD26EA is the 56-byte size-optimized int / CCharString tree lookup.
+// Keeping the implementation visible lets VC7.1 reuse the address-taken frame
+// parameter after the lookup at 00CBF80F.
+#include "../fable_string.h"
+#ifdef _MSC_VER
+#pragma optimize("y",on)
+#pragma optimize("s",on)
+#endif
+namespace std {
+template<> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+_Rb_tree_node<pair<const int, CCharString> >*
+_Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >,
+         less<int>, allocator<pair<const int, CCharString> > >::_M_find(const int& key) const
+{
+    _Link_type y = this->_M_header._M_data;
+    _Link_type x = _M_root();
+    while (x != 0) {
+        if (!_M_key_compare(_S_key(x), key)) {
+            y = x;
+            x = _S_left(x);
+        } else {
+            x = _S_right(x);
+        }
+    }
+    if (y == this->_M_header._M_data || _M_key_compare(key, _S_key(y)))
+        y = this->_M_header._M_data;
+    return y;
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
+#endif // full STLport map declarations
 #endif

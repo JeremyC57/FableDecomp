@@ -98,6 +98,14 @@ public:
         return this->end();
     }
 #else
+#ifdef FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+    iterator Find(const K& key) {
+        iterator i=LowerBound(key);
+        iterator last=this->end();
+        if(i!=last && !Compare(key,i->first)) return i;
+        return last;
+    }
+#else
     iterator Find(const K& key) {
         iterator i=LowerBound(key);
 #ifdef FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
@@ -108,6 +116,7 @@ public:
         return i==this->end() || key<i->first ? this->end() : i;
 #endif
     }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
     FABLE_FORCEINLINE
@@ -283,7 +292,11 @@ __declspec(noinline) typename CVectorMap<K,V,CompareType>::iterator CVectorMap<K
     while(count>0) {
         long half=count/2;
         iterator middle=first+half;
+#ifdef FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+        if(Compare(middle->first,key)) { first=middle+1; count-=half+1; }
+#else
         if(middle->first<key) { first=middle+1; count-=half+1; }
+#endif
         else count=half;
     }
     return first;

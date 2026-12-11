@@ -32,6 +32,10 @@ public:
     static void __fastcall Set(CScriptDefinitionManager*);
 protected:
     static void __fastcall ErrorCallback(const CCharString&);
+#ifdef FABLE_RETAIL_CSCRIPTDEFINITIONMANAGER_PCLASS
+    // Ego_r and FableWin both export the protected static counted pointer used by Set.
+    static CCountedPointer<CScriptDefinitionManager> PClass;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(23, sizeof(CScriptDefinitionManager) == 0xd0);
 #endif

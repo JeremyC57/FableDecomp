@@ -11,6 +11,9 @@
 #ifdef FABLE_RETAIL_NSCRIPT   // the retail NScript model only; no #error branch (VC7.1 under Wine spins on #error)
 #include "rebuild_abi.h"
 #include "engine/CLevelScriptBase.h"
+#ifdef FABLE_RETAIL_GUILD_WOODS_WILL_MAIN_PASS32
+#include "engine/CEntityScriptBase.h"
+#endif
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 class CPersistContext;
@@ -22,6 +25,33 @@ public:
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game); // 0x00D68EA0
     virtual void RegisterMain();                            // slot 1  0x00D677D0
     virtual void Main();                                    // slot 2  0x00D67890
+#ifdef FABLE_RETAIL_GUILD_WOODS_WILL_MAIN_PASS32
+    // FableWin register_scripts.obj 03774DC0, 03774E00 and 03775090.
+    void InitialiseVariables() {
+        MissionSucceeded = false;
+        MissionFailed = false;
+        MissionOver = false;
+        WhisperAnimate = false;
+        BanditsAlive = true;
+    }
+    void WatchForTermination();                                          // 00D68600
+    void DoMission();                                                    // 00D68AE0
+    class CWillWhisper : public CEntityScriptBase {
+    public:
+        typedef CQ_GuildTrainingWoodsWillScript TParentClass;
+        CWillWhisper(CQ_GuildTrainingWoodsWillScript&, CScriptDataBase*, const CScriptThing&);
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_GuildTrainingWoodsWillScript&, CScriptDataBase*, const CScriptThing&);
+        virtual CScriptBase* GetParentScript() const;
+        CQ_SunnyvaleMasterData* GetMasterData();
+    protected:
+        CQ_GuildTrainingWoodsWillScript& ParentClass;                     // +0x14, FableWin type E9B6
+        CQ_SunnyvaleMasterData* PMasterData;                              // +0x18, FableWin type 10092
+    private:
+        virtual void Init();
+        virtual void OnPredicateFail();
+        virtual void Main();
+    };
+#endif
     bool MissionSucceeded;                        // +0x48 (Ego_r.pdb +0x5c; FableWin.pdb bool)
     bool MissionFailed;                           // +0x49 (Ego_r.pdb +0x5d; FableWin.pdb bool)
     bool MissionOver;                             // +0x4a (Ego_r.pdb +0x5e; FableWin.pdb bool)
@@ -29,7 +59,10 @@ public:
     bool BanditsAlive;                            // +0x4c (Ego_r.pdb +0x60; FableWin.pdb bool)
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingWoodsWillScript) == 0x50);
+FABLE_STATIC_ASSERT_AT(32, sizeof(NScript::CQ_GuildTrainingWoodsWillScript) == 0x50);
+#ifdef FABLE_RETAIL_GUILD_WOODS_WILL_MAIN_PASS32
+FABLE_STATIC_ASSERT_AT(64, sizeof(NScript::CQ_GuildTrainingWoodsWillScript::CWillWhisper) == 0x1c);
+#endif
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_GUILDTRAININGWOODSWILLSCRIPT_H

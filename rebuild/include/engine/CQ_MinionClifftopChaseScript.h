@@ -68,7 +68,21 @@ public:
     class CCorneredGuard;                                                // Alloc 0x00DA5C90
     class CMinionTrollSummoner;                                          // Alloc 0x00DA5DA0
     class CRockTroll;                                                    // Alloc 0x00DA5E70
+#ifdef FABLE_RETAIL_MINION_SPAWN_ADV_PASS32
+    class CMinionSpawnAdv : public CEntityScriptBase {
+    public:
+        // Both original PDBs identify the factory, virtuals and member types.
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionClifftopChaseScript&, CScriptDataBase*, const CScriptThing&);
+        virtual CScriptBase* GetParentScript() const;
+    protected:
+        CQ_MinionClifftopChaseScript& ParentClass;
+        CQ_SunnyvaleMasterData* PMasterData;
+    private:
+        virtual void Main();
+    };
+#else
     class CMinionSpawnAdv;                                               // Alloc 0x00DA60A0
+#endif
     class CM_Minion;                                                     // Alloc 0x00DA6170
     class CM_Guard;                                                      // Alloc 0x00DA6320
     class CGuardToLeadTheWay;                                            // Alloc 0x00DA6560

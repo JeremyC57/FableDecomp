@@ -4,6 +4,34 @@
 // "libpk\PKCFrallocStatic.h"; member spellings are the landed accessor's.
 #ifndef FABLE_LIBPK_PKCFRALLOCSTATIC_H
 #define FABLE_LIBPK_PKCFRALLOCSTATIC_H
+#ifdef FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+// Native ring at +0x14 contains one pointer per node. The allocation at +0x10
+// has a 20-byte stride. The tree's Add and Remove paths use both slots.
+template<class T> class PKCFrallocStatic {
+public:
+    explicit PKCFrallocStatic(unsigned long count);
+#ifdef FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
+    ~PKCFrallocStatic();
+#else
+    ~PKCFrallocStatic() throw();
+#endif
+    virtual void Return(T* object);
+    virtual T* Take();
+    T* Get(unsigned long index);
+    long GetReadIndex() const;
+    unsigned long m_count;
+    unsigned long AvailableCount;
+    unsigned long WriteIndex;
+    T* m_pData;
+    T** FreeList;
+};
+#ifdef FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
+// The 00C22520 unwind states distinguish seven trivial-node pools from the
+// event array, whose element destructor is called by its vector destructor.
+struct PKCTRRedblackNode;
+template<> PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic() throw();
+#endif
+#else
 template<class T> class PKCFrallocStatic {
 public:
     long m_0;
@@ -13,6 +41,7 @@ public:
     T* m_pData;                                 // +0x10
     T* Get(unsigned long index);                // 0x00C13700 <CPlaybackSlot>
 };
+#endif
 #ifdef FABLE_RETAIL_LISTENER_POOL_BODY_PASS23
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY

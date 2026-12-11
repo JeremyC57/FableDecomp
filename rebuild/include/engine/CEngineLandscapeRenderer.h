@@ -182,6 +182,24 @@ public:
     // fade transforms typed C4DVector (Ego_r.pdb CLandscapeSettings). Same size.
     const CLandscapeSettings& GetSettings() { return Settings; }
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_FOREGROUND_SHADERS
+    // Add-only opt-in (agent FIX8, row 0x00BF4570 CEngineLandscapePatch::RenderForeground): the FableWin.pdb foreground accessors (one PDB each).
+    // Inline in retail: ?GetForegroundPixelShader@CEngineLandscapeRenderer@@QAEAAVCPixelShader@@XZ (FableWin 0x02DFB1E0; retail 0x00BF500F
+    // `add ecx,568h`), ?GetForegroundShadowedPixelShader@..@@QAEAAVCPixelShader@@XZ (0x02DFB200, `mov edx,[ecx+5A0h]`),
+    // ?GetForegroundBumpShadowedPixelShader@..@@QAEAAVCPixelShader@@XZ (0x02DFB220, `[edx+5A4h]`), ?GetForegroundBlendTable@..@@QAEAAVCTexture@@J@Z
+    // (0x02CE5FF0, `lea eax,[ecx+eax*8+5BCh]`) and ?GetForgroundTextureLODNeeded@..@@QAEJJ@Z (0x02DFAF80, the CArray<unsigned char> read at
+    // +0x6A4, retail 0x00BF51DE). Out of line in retail (this module): the five vertex-shader pickers, declarations only.
+    CPixelShader& GetForegroundPixelShader() { return ForegroundPixelShader; }
+    CPixelShader& GetForegroundShadowedPixelShader() { return *ForegroundShadowedPixelShader; }
+    CPixelShader& GetForegroundBumpShadowedPixelShader() { return *ForegroundBumpShadowedPixelShader; }
+    CTexture& GetForegroundBlendTable(long direction) { return ForegroundBlendTables[direction]; }
+    long GetForgroundTextureLODNeeded(long texture_index) { return FastForegroundTextureLoadInfo.CurrentTextureLODLevels[texture_index]; }
+    CVertexShader& GetForegroundVertexShader(long light_count);                  // 0x00BF5C20
+    CVertexShader& GetForegroundSpotLightVertexShader(long light_count);         // 0x00BF5C60
+    CVertexShader& GetForegroundShadowedVertexShader(long light_count);          // 0x00BF5CA0
+    CVertexShader& GetForegroundBumpShadowedVertexShader(long light_count);      // 0x00BF5CD0
+    CVertexShader& GetForegroundSpotShadowedVertexShader(long light_count);      // 0x00BF5D00
+#endif
 #ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_CTOR
     // (same opt-in) Ego_r.pdb / FableWin.pdb ?CalcForegroundFadeFactors@CEngineLandscapeRenderer@@QAEXXZ (0x00B671E0, landed) and the private
     // ?BuildThemes@CEngineLandscapeRenderer@@AAEXXZ (0x00B687D0, landed), called by the ctor. Declarations only.

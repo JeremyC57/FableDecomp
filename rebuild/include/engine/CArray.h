@@ -1,14 +1,10 @@
 #ifndef FABLE_ENGINE_CARRAY_H
 #define FABLE_ENGINE_CARRAY_H
-// CArray<T> (Codex pass 11 consolidation, one model): Lionhead's array is a public STLport 4.6 vector<T> (12 bytes in retail;
-// the donor PDB's later vector base is 16) adding no fields. Ego_r CArray<C3DVector> / CArray<long>: unsigned-int index
-// operators returning T& and const T&, the (n) and (n, value) constructors, GetAsCArray over a private zero-size array.
+// CArray<T> extends the 12-byte retail STLport vector without adding fields (the donor uses a 16-byte base).
+// Ego_r gives unsigned-int indexers returning T& and const T&, the size/fill constructors and GetAsCArray over a zero-size array.
 #include "stlport/fable_containers.h"
 #include "fable_compiler.h"
-#ifdef FABLE_RETAIL_CARRAY_FOLD_ORIGINAL_AT_PASS27
-#include "fable_assert.h"
-#endif
-#ifdef FABLE_RETAIL_CARRAY_INDEX_ASSERT
+#if defined(FABLE_RETAIL_CARRAY_INDEX_ASSERT) || defined(FABLE_RETAIL_CARRAY_FOLD_ORIGINAL_AT_PASS27)
 #include "fable_assert.h"
 #endif
 #if defined(FABLE_RETAIL_CARRAY_DEBUGGER_BOUNDS_PASS27) && defined(_MSC_VER) && !defined(FABLE_PORTABLE)
@@ -30,7 +26,11 @@ public:
  CArray() : std::vector<T>() { }
  explicit CArray(unsigned int n) : std::vector<T>(n) { }
  CArray(unsigned int n,const T& t) : std::vector<T>(n,t) { }
+#ifdef FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
+ CArray(const CArray& a);
+#else
  CArray(const CArray& a) : std::vector<T>(a) { }
+#endif
  ~CArray() { }
 #ifdef FABLE_RETAIL_CARRAY_FOLD_ORIGINAL_AT_PASS27
  typename std::vector<T>::reference At(unsigned int index) { 
@@ -251,6 +251,19 @@ public:
 private:
     T* GetZeroSizeArray() { return (T*)this; }
 };
+#endif
+#ifdef FABLE_RETAIL_STATIC_MAP_VISIBILITY_PASS32
+// Both debug builds record the CArray copy constructor. In the world map TU
+// the CArray<long> copy expands in the sea descriptor, then calls the vector
+// copy 00514160. Direct vector copies in the same caller expand normally.
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+template<> inline CArray<long>::CArray(const CArray<long>& source)
+    : std::vector<long>(source) {}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
 #endif
 #ifdef FABLE_RETAIL_CARRAY_GETBYTESIZE_PASS23
 // Original FableWin02e4c2a0/03065c20: vector element count times original element sizeof.

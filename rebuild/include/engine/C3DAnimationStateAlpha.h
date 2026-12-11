@@ -22,6 +22,11 @@ public:
     C3DAnimationStateAlpha(unsigned long index, float time, float alpha_weight) : C3DAnimationState(index, time) { SetAlphaWeight(alpha_weight); }
     void SetAlphaWeight(float alpha_weight) { AlphaWeight = alpha_weight; }
 #endif
+#ifdef FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32
+    // Retail table 01265128 overrides its base at slots 2 and 5.
+    virtual EType GetType() const; // 0070FE20
+    virtual void Validate();      // 00A3BE20
+#endif
     float GetAlphaWeight() const { return AlphaWeight; }                 // FableWin.pdb ?GetAlphaWeight@C3DAnimationStateAlpha@@QBEMXZ (inline)
     float AlphaWeight;                                                   // +0x10
 };

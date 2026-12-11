@@ -60,6 +60,12 @@ public:
  unsigned char Unrecovered0c[0x3c];
  long Deferred,HighestPriority;
  unsigned char Unrecovered50[0x54];
+#ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+ struct CSample* CreateMemorySample(const struct CAudioFormat&, void*, unsigned int);
+ struct CDriver* CreateDriver(struct CSample*, const class CSoundPlayParameters&);
+ void DeleteDriver(struct CDriver*);
+ void DestroyOwner(struct CSample*);
+#endif
  void QueueEvent(long key,long offset,long length);
 #ifdef FABLE_RETAIL_CSCRIPTHOST_CREATESAMPLE
  // NF65 overlay opt-in (row 0x00C2E190 CBankProcessor::AddSample): the landed self row's spelling

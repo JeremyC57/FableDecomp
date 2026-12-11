@@ -11,6 +11,13 @@
 class CTCTavernGameCardPairs : public CTCTavernGameCardBase {
 public:
     virtual void ProcessInput(const CInputEvent&, CProcessedInput&, CInputProcessTavernGame*);   // 28 0x007D6870
+#ifdef FABLE_RETAIL_TAVERN_PAIRS_TEST_CONSTRUCTION
+    // Ego_r and FableWin both name ??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z.
+    CTCTavernGameCardPairs(CThing&);
+#endif
+#ifdef FABLE_RETAIL_TAVERN_PAIRS_RANDOM_PASS29
+    virtual void GetRandomCard(long&, long&, long, long);
+#endif
     virtual bool SelectCard();                                           // 59 0x007D5FB0
 #ifdef FABLE_RETAIL_CTCTAVERNGAMECARDPAIRS_CARDSMAINGAME
     // NF159 opt-in (q4273, row 0x007D62D0): Ego_r.pdb 0x007D38F0 / FableWin.pdb 0x0274ACE0 ?CardsMainGame@CTCTavernGameCardPairs@@UAEXXZ, the

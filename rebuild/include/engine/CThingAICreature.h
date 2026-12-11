@@ -36,6 +36,11 @@ class CMessageEvent;                                                     // chun
 class CEngineGraphic;
 #endif
 class CThingAICreature : public CThingCreatureBase {
+#ifdef FABLE_RETAIL_FOOD_HALL_GATHER
+public:
+    C3DVector GetGatherPosInBuilding(CIntelligentPointer<const CThingBuilding> building) const;
+private:
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_CTOR   // agent BEH8 (row 0x005272E0 CThingAICreature::Alloc): the default ctor, Ego_r.pdb + FableWin.pdb ??0CThingAICreature@@QAE@XZ; user-declared public (R1_CTOR_FLAGS.tsv); declaration only
 public: CThingAICreature();                                   // 0x00831F80
 private:
@@ -312,6 +317,10 @@ private:
     // retail branch needs FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE).
 public:
     virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 0x00833C00
+#ifdef FABLE_RETAIL_PERCEIVE_DEBUG_PASS32
+    // FableWin 0258CCF0 returns the original list reference. Retail uses the list at +0x194.
+    std::list<CEnginePrimitiveHandle>& GetDebugRenderHandles() { return DebugRenderHandles; }
+#endif
 private:
     std::list<CEnginePrimitiveHandle> DebugRenderHandles;                // +0x194
     unsigned long MoodSprite;                                            // +0x198

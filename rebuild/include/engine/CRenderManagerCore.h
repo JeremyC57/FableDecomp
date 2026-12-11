@@ -4370,4 +4370,19 @@ FABLE_STATIC_ASSERT_AT(4017, offsetof(CRenderManagerCore, CurrentlySelectedTextu
 
 #endif // FABLE_RETAIL_CRENDERMANAGERCORE
 
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEPATCH_RENDER_FOREGROUND_PASS32
+FABLE_FORCEINLINE void CRenderManagerCore::FlushRender()
+{
+    PD3DDevice->SetStreamSource(0, 0, 0, 0);
+    PD3DDevice->SetIndices(0);
+    for (long stage = 0; stage < TextureStagesInUse; ++stage) {
+        if (CurrentlySelectedTextures[stage]) {
+            CurrentlySelectedTextures[stage] = 0;
+            PD3DDevice->SetTexture(stage, 0);
+        }
+    }
+    TextureStagesInUse = 0;
+}
+
+#endif
 #endif // FABLE_ENGINE_CRENDERMANAGERCORE_H

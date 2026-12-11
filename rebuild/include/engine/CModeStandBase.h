@@ -72,6 +72,17 @@ FABLE_STATIC_ASSERT_AT(49, sizeof(CModeStandBase) == 0x68);
 FABLE_STATIC_ASSERT_AT(50, offsetof(CModeStandBase, IdleCounter) == 0x1c);
 FABLE_STATIC_ASSERT_AT(51, offsetof(CModeStandBase, PoseAnimName) == 0x34);
 FABLE_STATIC_ASSERT_AT(52, offsetof(CModeStandBase, PSprintAnimation) == 0x60);
+#ifdef FABLE_RETAIL_BERSERK_FRAME_UPDATE_PASS32
+#include "engine/CAnimFilterOfGroup.h"
+namespace NCreatureMode {
+class CModeBerserk : public CModeStandBase {
+public:
+    virtual void FrameUpdate();
+private:
+    CAnimFilterOfGroup Filter;
+};
+}
+#endif
 #else // flattened Ego_r layout (the landed default, unchanged)
 #include <stddef.h>
 #include "rebuild_abi.h"

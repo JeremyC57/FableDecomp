@@ -165,7 +165,13 @@ public:
  CEngineClothRenderer& GetClothRenderer()const {return *ClothRenderer;}
 #endif
 
-#ifdef FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
+#ifdef FABLE_RETAIL_ANIMATED_MESH_WORLD_BOUNDS_PASS32
+ // FableWin 02E78480 reads Radius directly and obtains the center by value.
+ float GetBoundingRadiusAnimated(const C3DMeshInfo& mesh_info, float scale) const {
+     return (mesh_info.GetBoundingSphere().Radius
+             + mesh_info.GetBoundingSphere().GetCenter().GetMagnitude()) * scale + BoundingRadiusFix;
+ }
+#elif defined(FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER)
 // Original two PDBs, donor02E82300 and native00BD71B0; evidence in00bd71cc.
  float GetBoundingRadiusAnimated(const C3DMeshInfo&,float)const;
 #endif

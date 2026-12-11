@@ -23,6 +23,10 @@
 #include "engine/CIVCountedPointer.h"
 class C3DAnimationTransitionState : public C3DAnimationStateBase {
 public:
+#ifdef FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32
+    // The scalar deleting destructor at 007108E0 calls this destructor at 00710900.
+    virtual ~C3DAnimationTransitionState();
+#endif
     C3DAnimationTransitionState(const CIVCountedPointer<C3DAnimationStateBase>&, const CIVCountedPointer<C3DAnimationStateBase>&, float);
 #ifdef FABLE_RETAIL_C3DANIMATIONTRANSITIONSTATE_INTERPOLATE
     // Opt-in (chunk 898, row 0x00A3BF10 C3DAnimationBlendState::CreateInterpolate): the inline default constructor retail expands after

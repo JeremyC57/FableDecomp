@@ -20,6 +20,9 @@ public:
 #ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_GETBAR
  bool GetBar();                                                         // 0x00966AF0
 #endif
+#ifdef FABLE_RETAIL_TAVERN_SERVER_REPLACE_PASS32
+ void FreeBarPoint();
+#endif
  bool IsCarryingJug();                                                  // 0x00966CF0
  bool GetServingPoint();                                                // 0x00966DA0
  void FreeServingPoint();                                               // 0x009670A0
@@ -32,6 +35,9 @@ public:
  bool WalkToServingPoint();                                             // inline in retail (WalkToPoint(ServingPos, ServingRHSet))
 #endif
 protected:
+#ifdef FABLE_RETAIL_TAVERN_SERVER_REPLACE_PASS32
+ virtual void OnReplace();
+#endif
  virtual bool IsRunnable();
  virtual void Update();
 private:

@@ -17,5 +17,15 @@ public:
     CFontBank* Font;
 };
 FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveText)==104);
+
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERTEXT_RENDER2D_PASS32
+// Original 2D text extends the ordinary text primitive with its 2D layer.
+enum EEngine2DLayer;
+class CEngineInternalPrimitive2DText : public CEngineInternalPrimitiveText {
+public:
+    EEngine2DLayer Layer;
+};
+FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitive2DText)==108);
+#endif
 #endif
 #endif

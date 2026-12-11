@@ -192,9 +192,12 @@ public:
  bool AddItem(CThing& thing, bool select, long price);                                         // 0x005BF5A4
 #endif
 #ifdef FABLE_RETAIL_CCATEGORY_GETHIGHLIGHTEDITEM
- // NF90 opt-in (round 7, q11185 row 0x005BEAF5): Ego_r.pdb (0x0061F7B1) + FableWin.pdb ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ (public const),
- // out of line at 0x005BC99C. Declaration only: no layout change.
- long GetHighlightedItem() const;                                                              // 0x005BC99C
+ // FableWin 0236367F and Ego_r 0061F7B1 use HighlightedItemIndex. The retail base inventory caller 005BCAE3 tail-calls 005BC988.
+ long GetHighlightedItem() const;                                                               // 0x005BC988
+#endif
+#ifdef FABLE_RETAIL_CCATEGORY_GETSELECTEDITEM
+ // FableWin 023637CB and Ego_r 0061F7C5 use SelectedItemIndex. The retail body reads +20h, next to the highlighted accessor's +24h.
+ long GetSelectedItem() const;                                                                  // 0x005BC99C
 #endif
 #ifdef FABLE_RETAIL_CCATEGORY_ITEMSOFTYPE
  // DEF43 opt-in (row 0x005BF9B5, the ??1CItemVector emitter chain): Ego_r.pdb (0x0062284F) + FableWin.pdb (0x02363F78)

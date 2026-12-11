@@ -27,6 +27,9 @@ private:
 public:
     void EstimateKeyIndex();
     #endif
+#ifdef FABLE_RETAIL_CAMERA_MESSAGE_SEARCH_PASS32
+    bool HasMessage(const CCharString& message);
+#endif
     class CKeyCamera {                                       // 56 bytes (Ego_r.pdb)
     public:
 #ifdef FABLE_RETAIL_SCRIPTED_SPLINE_UPDATE_PASS29

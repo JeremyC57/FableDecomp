@@ -33,9 +33,19 @@ public:
     virtual void RemoveThingFromTask(const CThing &,bool &);
 #ifdef FABLE_RETAIL_VILLAGETASK_SECURITYSWEEP_UPDATE_PASS24
     C3DVector GetPositionToGoTo() { return PositionToGoTo; }
+#ifdef FABLE_RETAIL_SECURITY_SWEEP_FLOAT_ACCESSORS_PASS32
+    // VC7 retains the scalar member operand through the inline call in 0093FCD0.
+    float GetRadiusAroundThePositionToStay() { return (RadiusAroundThePositionToStay); }
+#else
     float GetRadiusAroundThePositionToStay() { return RadiusAroundThePositionToStay; }
+#endif
     C3DVector GetPositionToLookTowards() { return PositionToLookTowards; }
+#ifdef FABLE_RETAIL_SECURITY_SWEEP_FLOAT_ACCESSORS_PASS32
+    // VC7 retains the scalar member operand through the inline call in 0093FCD0.
+    float GetAngleToLookTowards() { return (AngleToLookTowards); }
+#else
     float GetAngleToLookTowards() { return AngleToLookTowards; }
+#endif
 #else
     C3DVector GetPositionToGoTo();
     float GetRadiusAroundThePositionToStay();

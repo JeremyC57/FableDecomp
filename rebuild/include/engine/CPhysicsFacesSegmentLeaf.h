@@ -24,11 +24,17 @@ protected:
     virtual ~CPhysicsFacesSegmentLeaf();                                  // slot 3 0x00A87120 ??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z
     virtual void GetPossibleCollisionSet(float, const C3DVector&, const C3DVector&, std::vector<long, std::allocator<long> >&) const; // slot 4 0x00A86E20 ?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z
 public:
+#ifdef FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
+    CPhysicsFacesSegmentLeaf(const CArray<unsigned short>& triangle_indices)
+        : TriangleListIndex(triangle_indices) { }
+    CArray<unsigned short> TriangleListIndex;
+#else
     unsigned char TriangleListIndex[0xc];                    // +0x04 CArray<unsigned_short>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CPhysicsFacesSegmentLeaf) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentLeaf, TriangleListIndex) == 0x4);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CPhysicsFacesSegmentLeaf) == 0x10);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CPhysicsFacesSegmentLeaf, TriangleListIndex) == 0x4);
 #else
 #pragma pack(push, 1)
 struct CPhysicsFacesSegmentLeaf {

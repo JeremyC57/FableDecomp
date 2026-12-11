@@ -43,6 +43,9 @@ public:
 #ifdef FABLE_RETAIL_DRAGONBASE_DONOR_PROTECTED_PASS29
 private:
 #endif
+#ifdef FABLE_RETAIL_BERSERK_FRAME_UPDATE_PASS32
+ CCharString GetCurrentGroupName() const { return Group; }
+#endif
  CCharString Group;
  unsigned long GroupCRC;
 };

@@ -22,9 +22,28 @@ struct IDirect3DTexture9;
 #include "engine/ESurfacePool.h"
 
 class CTexture {
+#if defined(FABLE_RETAIL_CTEXTURE_CALC_BYTE_LENGTH_PASS32) || defined(FABLE_RETAIL_CTEXTURE_CREATE_BYTE_LENGTH_PASS32)
+    void CalcByteLength();
+#ifdef FABLE_RETAIL_CTEXTURE_CREATE_BYTE_LENGTH_PASS32
+    static long __fastcall CalcDefaultMipMapCount(const C2DExtentsI& size)
+    {
+        unsigned long w = size.X, h = size.Y;
+        long levels = 0;
+        while (w >= 8 && h >= 8) {
+            w >>= 1;
+            h >>= 1;
+            ++levels;
+        }
+        return levels + 1;
+    }
+#endif
+#endif
 public:
     // Codex pass 11 consolidation: the inline default constructor (0x009C0880 CDisplayManager / 0x009A3640 font cache zero
     // PD3DTexture and the +4 bitfield word in place) and Initialise (called out of line by 0x009A3640).
+#ifdef FABLE_RETAIL_TEXTURE_STREAM_SAVE_PASS32
+    void SaveToDataStream(class CDataOutputStream& stream);
+#endif
 #ifdef FABLE_RETAIL_TEXTURE_STREAM_LOAD_PASS30
     void LoadFromDataStream(class CDataInputStream& stream);
 #endif
@@ -154,6 +173,34 @@ public:
     unsigned long      AllocationSource : 4;                             // +0x04 bits 28..31
 };
 FABLE_STATIC_ASSERT_AT(106, sizeof(CTexture) == 0x8);
+#ifdef FABLE_RETAIL_CTEXTURE_CALC_BYTE_LENGTH_PASS32
+inline long CTexture::GetNoLevels() const
+{
+    return PD3DTexture->GetLevelCount();
+}
+inline CPixelFormat CTexture::GetPixelFormat() const
+{
+    _D3DSURFACE_DESC desc;
+    PD3DTexture->GetLevelDesc(0, &desc);
+    return CPixelFormat(desc.Format);
+}
+inline long CTexture::GetLevelByteLength(long level) const
+{
+    _D3DSURFACE_DESC desc;
+    PD3DTexture->GetLevelDesc(level, &desc);
+    return GetPixelFormat().GetColourDepth() * desc.Width * desc.Height / 8;
+}
+#endif
+#ifdef FABLE_RETAIL_CTEXTURE_CREATE_BYTE_LENGTH_PASS32
+inline void CTexture::Uninitialise()
+{
+    if (PD3DTexture) {
+        PD3DTexture->Release();
+        PD3DTexture = 0;
+        AllocationSource = 0;
+    }
+}
+#endif
 #else // flattened Ego_r layout (the landed default, unchanged)
 #include <stddef.h>
 #include "rebuild_abi.h"

@@ -94,7 +94,12 @@ class CAnimSet{friend class CAnimateThing;public:
  long GetType()const{return Type;}
  unsigned long GetFlags()const{return Flags;}                         // ?GetFlags@CAnimSet@@QBEKXZ (inline: +0x40)
 #ifdef FABLE_RETAIL_CANIMSET_STRAFE_ACCESSORS_PASS24
+#ifdef FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+ // FableWin 01D92880 and retail 008E9F6D read the Finished bit directly.
+ bool IsFinished() const { return Finished; }
+#else
  bool IsFinished() const { return Anims.empty() || Finished; }
+#endif
  long GetAnimIndex() const { return Anims[0]; }
  float GetPercentageComplete() const { return CurrentPercentageComplete; }
  void SetAsUpdated(bool updated) { HadUpdate = updated; }

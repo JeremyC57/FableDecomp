@@ -6,10 +6,14 @@ namespace {
 class CTargetPointFilter_FurtherFromPosThan : public std::unary_function<NPlayerTargeting::CTargetPoint,bool> {
 public:
  CTargetPointFilter_FurtherFromPosThan(const C3DVector& pos,float range):Pos(pos),Range(range){}
+#ifdef FABLE_RETAIL_TARGET_RANGE_OWNER_PASS32
+ bool operator()(const NPlayerTargeting::CTargetPoint& point) const;
+#else
  bool operator()(const NPlayerTargeting::CTargetPoint& point)const {
   if((point.TargetingPosition-Pos).GetSquaredMagnitude()>GFSqr(Range))return true;
   return false;
  }
+#endif
 private:
  const C3DVector& Pos;
  float Range;

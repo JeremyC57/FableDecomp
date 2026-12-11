@@ -49,6 +49,14 @@ class CTargetPointIsNotEnemyOfThing {
  const CThing& Thing;
 public:CTargetPointIsNotEnemyOfThing(const CThing& t):Thing(t){}bool operator()(const NPlayerTargeting::CTargetPoint&)const;
 };
+#ifdef FABLE_RETAIL_TARGET_POINT_ENEMY_PREDICATE_PASS32
+// Inline-budget: the original UpdateTargetList TU uses T68. Its last unrolled
+// predicate call also inlines, as do the other six sites in the retail search.
+FABLE_FORCEINLINE bool CTargetPointIsNotEnemyOfThing::operator()(const NPlayerTargeting::CTargetPoint& point) const
+{
+    return IS_THING_ALIVE(point.PThing) && !CTCEnemy::AreThingsEnemies(Thing, *point.PThing);
+}
+#endif
 class CGetBestTargetInDirection{
  const C3DVector& BasePos;C3DVector TestLine;float Direction;const NPlayerTargeting::CTargetPoint* PBestTargetPoint;float CosThetaBestAngle;
 public:CGetBestTargetInDirection(const C3DVector&,const C3DVector&,float);void operator()(const NPlayerTargeting::CTargetPoint&);const NPlayerTargeting::CTargetPoint* GetPBestTargetPoint()const{return PBestTargetPoint;}

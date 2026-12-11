@@ -32,6 +32,9 @@ class C3DVector;
 // CWorldMap::GetImpassabilityFactorAround (reloc_bindings.tsv 0x01385978, bound by 0x0063E3C0) and the row's loop (0x0072445E).
 extern const C2DCoordI g_BlockNeighbourOffsets[9];                    // 0x01385978
 #endif
+#ifdef FABLE_RETAIL_STATIC_MAP_VISIBILITY_PASS32
+class CStaticMapGenerationVisibiilityInfo;
+#endif
 class CWorldMap : public CBaseClassNonCopyable, public CIDrawWorldMap {
 public:
 #ifdef FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31
@@ -134,6 +137,14 @@ protected:
     void UnloadLevel(long);                                                                              // 0x004FEDE0
 #endif
 public:
+#ifdef FABLE_RETAIL_CWORLDMAP_LEVELSCRIPTNAME_PASS32
+    // Ego_r 004D0580. The 004FCFC0 owner returns CMapInfo::LevelScriptName.
+    const CCharString& GetLevelScriptName(long map) const;
+#endif
+#ifdef FABLE_RETAIL_STATIC_MAP_VISIBILITY_PASS32
+    // Ego_r 004DAF10 and FableWin 01C91A40 agree on this public member.
+    void BuildStaticMapGenerationVisibilityInfo(CStaticMapGenerationVisibiilityInfo& info);
+#endif
     // Ego_r.pdb / FableWin.pdb CWorldMap::ELoadType (nested; LF_ENUMERATE WAIT_FOR_LOAD = 0, DONT_WAIT_FOR_LOAD = 1, Codex pass 13
     // TPI evidence; 0x00501150 runs the level loader to completion for WAIT_FOR_LOAD), the protected
     // ?LoadLevelFromFiles@CWorldMap@@IAEXJV?$CCountedPointer@VCAFile@@@@00W4ELoadType@1@@Z (Ego_r 0x004D55C0, chunk 719), and the public

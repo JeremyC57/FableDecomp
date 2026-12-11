@@ -283,4 +283,37 @@ template<> inline CIntelligentPointer<CThingObject>::CIntelligentPointer(CThingO
 #pragma optimize("",on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+// Fidelity: scaffolding, not retail. The 004D6915 scalar deleting destructor is
+// compiled for size. The ordinary destructor and the surrounding methods use speed.
+class CThingCreatureBase;
+template<> inline CIntelligentPointer<CThingCreatureBase>::~CIntelligentPointer() {}
+template<> inline CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer();
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT_AT(32282, sizeof(CIntelligentPointer<CThingCreatureBase>) == 8);
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+// Fidelity: scaffolding, not retail. The scalar owner at 004D6931 sets optimize("s",on).
+// Its default constructor is the original empty specialization (native 004D67E3).
+// VC7.1 assigns the generated scalar's mode when it reads the next declaration.
+// The source restores optimize("",on); include before any row-head optimize pragma.
+class CThingAICreature;
+// Keep the ordinary destructor in its original speed-optimized code section.
+template<> inline CIntelligentPointer<CThingAICreature>::~CIntelligentPointer() {}
+template<> inline CIntelligentPointer<CThingAICreature>::CIntelligentPointer();
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CIntelligentPointer<CThingAICreature>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT_AT(32281, sizeof(CIntelligentPointer<CThingAICreature>) == 8);
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
 #endif

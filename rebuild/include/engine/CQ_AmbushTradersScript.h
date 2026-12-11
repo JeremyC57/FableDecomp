@@ -45,6 +45,10 @@ public:
     virtual void Main();
     virtual void Init();
     virtual void OnPersist(CPersistContext&);
+#ifdef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_DEATH_WATCH_PASS32
+    void WatchForEnemyDeath(CScriptThing enemy); // 00F08590
+    void EntityCountDecrease(CCharString defName); // 00F088E0
+#endif
     bool QuestFailed;
     bool QuestFinished;
     bool QuestSucceeded;
@@ -314,6 +318,6 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditContact)==0x1c);
+FABLE_STATIC_ASSERT_AT(317, sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditContact)==0x1c);
 #endif
 #endif

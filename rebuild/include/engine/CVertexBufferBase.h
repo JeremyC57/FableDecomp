@@ -14,7 +14,11 @@ enum EVertexType;                                                        // MS f
 class CVertexBufferBase : public CBaseClassNonCopyable {
 protected:
     CVertexBufferBase()                                                  // ??0CVertexBufferBase@@IAE@XZ (inline, 0x00BC14E0)
+#ifdef FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
+        : PVertexBuffer(0), Length(0), Type((EVertexType)0), Stride(0) {}
+#else
         : Length(0), Type((EVertexType)0) { }
+#endif
 private:
     virtual unsigned char* DoLock(unsigned long offset, unsigned long size, unsigned long flags) = 0;   // slot 1
     virtual void DoUnlock() = 0;                                         // slot 2
@@ -35,6 +39,10 @@ public:
     // the vertex-buffer pool's GetResource / ReturnResource expansions call them (0x00BCAD5E, 0x00BCAD7C, 0x00BCADC6, 0x00BCB7C1).
     bool IsBusy() const;                                                 // 0x00AC20C0 ?IsBusy@CVertexBufferBase@@QBE_NXZ (DoIsBusy)
     unsigned long Sizeof() const;                                        // 0x00AC20D0 ?Sizeof@CVertexBufferBase@@QBEKXZ (DoSizeof)
+#endif
+#ifdef FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
+    // FableWin ?IsInitialised@CVertexBufferBase@@QBE_NXZ. Native 00BB642D checks PVertexBuffer before IsBusy.
+    bool IsInitialised() const { return PVertexBuffer != 0; }
 #endif
     long GetSize() const { return Length; }                              // ?GetSize@CVertexBufferBase@@QBEJXZ, inline (no out-of-line
                                                                          // copy; 0x00B6EDF0 reads Length at +0x08)

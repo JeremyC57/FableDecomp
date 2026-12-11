@@ -64,6 +64,11 @@ public:
 public:
     FABLE_FORCEINLINE void SetCenterDiag(const C3DVector& center, const C3DVector& diagonal) { MinCoord = center - diagonal; MaxCoord = center + diagonal; }
 #endif
+#ifdef FABLE_RETAIL_C3DBOUNDINGBOX_CALCULATE_MATRIX_PASS32
+public:
+    // Ego_r and FableWin. Native 00B242A7 passes its stack matrix, then sends it to CEngineCamera::ClipBox.
+    void CalculateMatrix(class CMatrix3x4& matrix) const;
+#endif
 private:
     C3DVector MinCoord;
     C3DVector MaxCoord;

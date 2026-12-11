@@ -75,6 +75,24 @@ public:
     // row's site is 534 v the threshold 74 (plain inline leaves it called), and the TU's out-of-line copy has no caller.
     FABLE_FORCEINLINE bool ClipBoundingBox(const C3DBoundingBox& box) const
     {
+#if defined(FABLE_RETAIL_CSHADOWCLIPVOLUME_ORIGINAL_BOX_TEST_PASS32)
+        if (ClipToSphere) {
+            if (box.CalcShortestDistanceToPointSquared(BoundingSphere.Center) > GFSqr(BoundingSphere.Radius))
+                return false;
+        }
+        const C3DVector& lower = box.PeekMinCoord();
+        const C3DVector& upper = box.PeekMaxCoord();
+        for (long i = 0; i < ClipPlaneCount; ++i) {
+            const CPlane& plane = ClipPlanes[i];
+            C3DVector normal(ClipPlanes[i].GetNormal());
+            float nx = normal.X, ny = normal.Y, nz = normal.Z;
+            float x = nx > 0.0f ? lower.X : upper.X;
+            float y = ny > 0.0f ? lower.Y : upper.Y;
+            float z = nz > 0.0f ? lower.Z : upper.Z;
+            if (x * nx + y * ny + z * nz > plane.Distance)
+                return false;
+        }
+#else
         if (ClipToSphere) {
             if (box.CalcShortestDistanceToPointSquared(BoundingSphere.Center) > BoundingSphere.Radius * BoundingSphere.Radius)
                 return false;
@@ -88,6 +106,7 @@ public:
             if (x * nx + y * ny + z * nz > plane.Distance)
                 return false;
         }
+#endif
         return true;
     }
 #endif

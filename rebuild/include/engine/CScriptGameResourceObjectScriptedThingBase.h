@@ -24,7 +24,7 @@
 // the CCountedPointer<STB> reset that takes the new pointer: PImp at +8).
 #ifdef FABLE_RETAIL_BASE_OBJECT
 #include "rebuild_abi.h"
-#ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
+#if defined(FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN) || defined(FABLE_RETAIL_SCRIPTED_HANDLE_ASSIGN_OWNER_PASS32)
 #include "fable_compiler.h"
 #endif
 #include "engine/CScriptGameResourceObjectBase.h"
@@ -51,7 +51,9 @@ public:
     // (same kind) 15 Codex pass 13 NScript TUs call the dtor COMDAT 0x007E74D0 (??1..@@UAE@XZ) instead of expanding the implicit dtor.
     virtual ~CScriptGameResourceObjectScriptedThingBase();
 #endif
-#ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
+#ifdef FABLE_RETAIL_SCRIPTED_HANDLE_ASSIGN_OWNER_PASS32
+    CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);
+#elif defined(FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN)
     // Retail opt-in (chunk 818): the CV_ChickenKickingScript TU (CChickenMaster::Main 0x00E64FB0 at 0x00E65052, like the landed
     // PlayCutscene 0x00E68B20) expands operator= (CBaseObject::operator= 0x0099A3B0, then the PImp share inline) where the
     // other NScript TUs call the implicit member's COMDAT 0x008ABD10.
@@ -102,7 +104,24 @@ private: // Both original full class records: PImp is private.
 #endif
     CCountedPointer<CScriptGameResourceObjectScriptedThingBase> PImp;                                        // +0x08
 };
-FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
+#ifdef FABLE_RETAIL_SCRIPTED_HANDLE_ASSIGN_OWNER_PASS32
+// VC7.1 expands this assignment into the base and counted-pointer calls in the hostage script.
+// Its standalone copy at 008ABD10 expands the counted-pointer transfer.
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase&
+CScriptGameResourceObjectScriptedThingBase::operator=(const CScriptGameResourceObjectScriptedThingBase& other)
+{
+    CBaseObject::operator=(other);
+    PImp = other.PImp;
+    return *this;
+}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
+FABLE_STATIC_ASSERT_AT(105, sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
 #else // flattened Ego_r layout (the landed default)
 // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CScriptGameResourceObjectScriptedThingBase = 0x10.
 // Retail evidence: 26 trusted landed function(s); reconciliation clean.
@@ -123,10 +142,10 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Data) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Info) == 0xc);
+FABLE_STATIC_ASSERT_AT(126, sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
+FABLE_STATIC_ASSERT_AT(127, offsetof(CScriptGameResourceObjectScriptedThingBase, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(128, offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Data) == 0x8);
+FABLE_STATIC_ASSERT_AT(129, offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Info) == 0xc);
 
 #endif // FABLE_RETAIL_BASE_OBJECT
 #ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS

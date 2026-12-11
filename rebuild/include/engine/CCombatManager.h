@@ -55,6 +55,10 @@ public:
  // 0x006E97F0, landed under that Leaf) and ?IsDefenderDueForAttack@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z (by body 0x006EA050:
  // the defender's Combatants entry, a non-empty DefenderInfo.Attackers, then the CCombatantInfo overload on the entry).
  // Declarations only: no layout change.
+#ifdef FABLE_RETAIL_COMBAT_MANAGER_DEFENDER_TRACE_PASS32
+ // The two donor builds identify this public trace routine; the release donor returns immediately.
+ void DisplayCombatTrace(const CCharString&) const {}
+#endif
  bool IsDefenderDueForAttack(const CCombatantInfo& info) const;                // 0x006E97F0
  bool IsDefenderDueForAttack(const CThingCreatureBase& defender) const;        // 0x006EA050
 #endif

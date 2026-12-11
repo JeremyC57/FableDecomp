@@ -38,6 +38,10 @@ protected:
  // without the rest of the Jack Stage1 TU switch.
  EAIActionReturn RushToPos(const C3DVector&);
 #endif
+#ifdef FABLE_RETAIL_JACK_DISTANT_POS_PASS32
+ // Protected original member in Ego_r and FableWin, physical 00971B60.
+ void GetDistantPos(C3DVector& rush_to_pos);
+#endif
 #ifdef FABLE_RETAIL_JACKOFBLADESBASE_SUMMONPILLARS
  // Overlay opt-in (row 0x00973DC0): Ego_r/FableWin ?SummonPillars@CAIStateGroup_JackOfBladesBase@@IAEXXZ (protected, non-virtual).
  void SummonPillars();
@@ -90,14 +94,14 @@ public:
     unsigned char Pillars[0xc];                              // +0x40 vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_JackOfBladesBase) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PSwordEmitter) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PArenaCentre) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PTargetThing) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, EnemyKnockDownFrame) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, SpeechCounter) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PillarMarkers) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, Pillars) == 0x40);
+FABLE_STATIC_ASSERT_AT(93, sizeof(CAIStateGroup_JackOfBladesBase) == 0x4c);
+FABLE_STATIC_ASSERT_AT(94, offsetof(CAIStateGroup_JackOfBladesBase, PSwordEmitter) == 0x14);
+FABLE_STATIC_ASSERT_AT(95, offsetof(CAIStateGroup_JackOfBladesBase, PArenaCentre) == 0x1c);
+FABLE_STATIC_ASSERT_AT(96, offsetof(CAIStateGroup_JackOfBladesBase, PTargetThing) == 0x24);
+FABLE_STATIC_ASSERT_AT(97, offsetof(CAIStateGroup_JackOfBladesBase, EnemyKnockDownFrame) == 0x2c);
+FABLE_STATIC_ASSERT_AT(98, offsetof(CAIStateGroup_JackOfBladesBase, SpeechCounter) == 0x30);
+FABLE_STATIC_ASSERT_AT(99, offsetof(CAIStateGroup_JackOfBladesBase, PillarMarkers) == 0x34);
+FABLE_STATIC_ASSERT_AT(100, offsetof(CAIStateGroup_JackOfBladesBase, Pillars) == 0x40);
 #else
 #pragma pack(push, 1)
 struct CAIStateGroup_JackOfBladesBase {

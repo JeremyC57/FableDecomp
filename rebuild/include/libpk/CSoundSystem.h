@@ -32,6 +32,10 @@ public:
     virtual long PlayEvent(const CSampleQueryLH& query, const LHA::CEventPlayOptions& options);                         // slot 16 (+0x40)
 #endif
 };
+#ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#include "libpk/CVtable012b2ab0.h"
+namespace LHA { class CMixer; class CEventTriggers; }
+#endif
 class CSoundAtmosFactory;
 class CSoundSystem {
 public:
@@ -46,5 +50,12 @@ public:
     virtual void v04();                                                  // slot 4 (+0x10) initialise from the voice configuration (0x00A3EF00)
     virtual CSoundPlayer* GetPlayer();                                   // slot 5 (+0x14) 0x00C0A570
     virtual CSoundEventManager* GetEventManager();                       // slot 6 (+0x18) 0x00C0A590
+#ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+    virtual LHA::CMixer* GetMixer();
+    virtual LHA::CEventTriggers* GetEventTriggers();
+    virtual LHA::CCustomDrivers* GetCustomDrivers();
+    unsigned char Unrecovered04[0x68];
+    CVtable012b2ab0* CustomDrivers;
+#endif
 };
 #endif

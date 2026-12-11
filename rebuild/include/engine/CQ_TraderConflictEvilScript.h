@@ -27,8 +27,8 @@ public:
     virtual void Main();                                                 // 0x00DF6010
     virtual void Init();
     void WatchTimeLimit();                                               // 0x00DF7980 (functor stored by Main 0x00DF6612)
-    void UpdateLiveEnemies();                                            // 0x00DF9E00
-    void PlayCutscene(CCharString);                                      // 0x00DF9B80
+    void UpdateLiveEnemies();                                            // 0x00DF9B80
+    void PlayCutscene(CCharString);                                      // 0x00DF9E00
     long GetNumberLeftToKill();
     long GetNumberOfGuardsLeftToKill();
     std::vector<CScriptThing> AllCreatures;                              // +0x48

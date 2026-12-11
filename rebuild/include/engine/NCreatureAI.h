@@ -11,6 +11,10 @@ class CThingCreatureBase;
 class C3DVector;
 class CThingCreatureBase;
 namespace NCreatureAI {
+#ifdef FABLE_RETAIL_TARGETINGAI_FILTER_PREDICATE_PASS32
+// FableWin's filter call at 02536871, retail 007F6E06.
+bool FABLE_FASTCALL IsAwareOfThingMoreGenerous(const CThingAICreature*, const CThing*, bool);
+#endif
 #ifdef FABLE_RETAIL_CTCENEMY_ISENEMYOF_PASS30
 bool FABLE_FASTCALL IsOverridingFactionEnemyOnTarget(const CThingAICreature*, const CThing*);
 #endif

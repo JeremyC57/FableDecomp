@@ -37,7 +37,11 @@ public:
     void GetGuardsHealth();                                              // 0x00D77340
     void MonitorRegionPresence();                                        // 0x00D773E0
     void DoCutscene(long);                                               // 0x00D77690
-    class CHTG_Prisoner : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };           // 0x00D71980
+#ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_PASS32
+    class CHTG_Prisoner;
+#else
+    class CHTG_Prisoner : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };
+#endif           // 0x00D71980
 #ifdef FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_GUARD
     class CHTG_Guard;                                                    // defined below (chunk 805 opt-in)
 #else
@@ -104,6 +108,30 @@ public:
 };
 }
 FABLE_STATIC_ASSERT_AT(89, sizeof(NScript::CQ_HangingTreeGoodScript)==0xdc);
+#ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_PASS32
+// FableWin TPI 12BC8. ParentClass is a protected reference at +0x14.
+namespace NScript {
+class CQ_HangingTreeGoodScript::CHTG_Prisoner : public CEntityScriptBase {
+protected:
+    CQ_HangingTreeGoodScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+public:
+    CHTG_Prisoner(CQ_HangingTreeGoodScript&, CScriptDataBase*, const CScriptThing&);
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+    CQ_SunnyvaleMasterData* GetMasterData();
+private:
+    CScriptThing ChopBlockMarker;
+    bool ReturningToParty;
+    bool GuardsCalledAfterMe;
+    virtual void Init();
+    virtual void OnPredicateFail();
+    virtual void Main();
+};
+FABLE_STATIC_ASSERT_AT(32171, sizeof(CQ_HangingTreeGoodScript::CHTG_Prisoner) == 0x2c);
+}
+#endif
+
 #if defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT) && defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_GUARD)
 // Retail opt-in FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_GUARD (chunk 805): the full CHTG_Guard entity (needs
 // FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT). Ego_r.pdb layout (struct_layouts_egor.tsv): 28 bytes, ParentClass +0x14, PMasterData +0x18,

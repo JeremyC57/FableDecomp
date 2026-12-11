@@ -185,7 +185,9 @@ public:
     }
     // operator= is FABLE_FORCEINLINE (owner 2026-11-01 rule): no Ego_r.pdb copy, retail's out-of-line copy 0x0041C0E0 has no caller, and
     // plain `inline` leaves it called once Release is expanded into it (c1 101, score 115..127 at f 0.35..0.5; UpdateDiskCacheTexture).
-#ifdef FABLE_RETAIL_PASS22_WATER_ORIGINAL_COPY_COLOUR_FORMALS
+#if defined(FABLE_RETAIL_CGRAPHICFRAME_ASSIGN_OWNER_PASS32)
+    const CGraphicFrame& operator=(const CGraphicFrame& src);
+#elif defined(FABLE_RETAIL_PASS22_WATER_ORIGINAL_COPY_COLOUR_FORMALS)
     FABLE_FORCEINLINE const CGraphicFrame& operator=(const CGraphicFrame& src)
     {
         if (FrameData)

@@ -1,6 +1,18 @@
 #ifndef FABLE_ENGINE_CNAVQUADTREE_H
 #define FABLE_ENGINE_CNAVQUADTREE_H
-#ifdef FABLE_RETAIL_CNAVQUADTREE
+#ifdef FABLE_RETAIL_NAV_QUAD_TREE_STATIC_ACCESS_PASS32
+// The navigation binders that use only static members need no CNavQuadTree object layout.
+// Both PDBs identify the private BlockedNode, the public fastcall accessor and the two static methods below.
+class CNavBlockedQuadTreeNode;
+class CNavQuadTree {
+private:
+    static CNavBlockedQuadTreeNode BlockedNode;
+public:
+    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }
+    static float __fastcall GetSmallestNodeSize();
+    static void __fastcall SetBlockedNode(float, float, long, long);
+};
+#elif defined(FABLE_RETAIL_CNAVQUADTREE)
 // Retail opt-in (2026-11-03, chunk 736 rows 0x00A78E20 IsAreaClear / 0x00A7A0A0 SetUpRegions): the polymorphic retail class.
 // RTTI .?AVCNavQuadTree@@ : CBaseClassNonCopyable, vtable 0x0129DE64; sizeof 0x88 (ctor 0x00A7A760, `new(0x88)` at 0x00A15748).
 // Members: Ego_r.pdb names in PDB order at STLport sizes. MapPos sits at +7 because C2DVector is byte-packed in retail
@@ -72,7 +84,13 @@ public:
     std::vector<CNavigationPosition> RegionSeeds;                        // +0x68
     std::list<CNavRegion> Regions;                                       // +0x74
     CVectorMap<long, CCountedPointer<CNavConnectorNode> > ConnectorNodes;   // +0x78
+#ifdef FABLE_RETAIL_NAV_QUAD_TREE_BLOCKED_NODE_ACCESS_PASS32
+private:
+#endif
     static CNavBlockedQuadTreeNode BlockedNode;                          // 0x013D2D2C
+#ifdef FABLE_RETAIL_NAV_QUAD_TREE_BLOCKED_NODE_ACCESS_PASS32
+public:
+#endif
 #ifdef FABLE_RETAIL_CNAVQUADTREE_GETBLOCKEDNODE
     // hand3c opt-in (row 0x00A770B0 GetNodeAt): FableWin.pdb ?GetBlockedNode@CNavQuadTree@@SIPAVCNavBlockedQuadTreeNode@@XZ (static
     // __fastcall; FableWin GetNodeAt calls it at 0x03293E91), inline in retail (the row compares the cell node with 0x013D2D2C and

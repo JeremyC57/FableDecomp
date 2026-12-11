@@ -18,7 +18,7 @@ class CRightHandedSet { protected: C3DVector Up,Forward; public: const C3DVector
     // FableWin 018C4620 constructs Up, then Forward, from the same two source members.
     CRightHandedSet(const CRightHandedSet& other) : Up(other.Up), Forward(other.Forward) {}
 #endif
-#if defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) && !defined(FABLE_RETAIL_PREDICTIVE_RHS_COPY_PASS26)
+#if (defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) || defined(FABLE_RETAIL_ACTION_EVENT_PARTICLE_PASS32)) && !defined(FABLE_RETAIL_PREDICTIVE_RHS_COPY_PASS26)
     CRightHandedSet(const CRightHandedSet&);    // 0x0049CF80
 #endif
     const C3DVector& GetUp() const { return Up; }
@@ -87,6 +87,10 @@ class CRightHandedSet { protected: C3DVector Up,Forward; public: const C3DVector
     // body visible (the out-of-line COMDAT is 0x00487050; CreateMinion builds the set in place: `mov [esp+1Ch],0 ; mov [esp+20h],0 ;
     // mov [esp+24h],3F800000h` for Up then the negated forward). Mutually exclusive with FABLE_RETAIL_CRIGHTHANDEDSET_CTOR.
     CRightHandedSet() {}
+#if defined(FABLE_RETAIL_DUMMY_VILLAGER_CTOR_OUT_PASS32) && defined(_MSC_VER)
+    // Inline-budget: FrameUpdate calls the visible constructor at 00487050.
+    __declspec(noinline)
+#endif
     CRightHandedSet(const C3DVector& up, const C3DVector& forward) : Up(up), Forward(forward) {}
 #endif
 #ifdef FABLE_RETAIL_CRIGHTHANDEDSET_CTOR

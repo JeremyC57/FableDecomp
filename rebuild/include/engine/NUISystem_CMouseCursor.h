@@ -18,6 +18,9 @@ public:
 #ifdef FABLE_RETAIL_CMOUSECURSOR_PROCESSEVENT_PASS27
     virtual void ProcessEvent(EEvent event);
 #endif
+#ifdef FABLE_RETAIL_CMOUSECURSOR_GETSIZE_PASS32
+    virtual C2DVector GetSize() const; // Original primary table slot 23, 0055C600.
+#endif
 #ifdef FABLE_RETAIL_CMOUSECURSOR_GETPOSITION
     // agentNF19 (row 0x0055C5D0): the GetPosition override (vtable 0x0124C22C slot 16; its body copies CComponent::GetPosition
     // 0x0052E890, ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ). Declaration only.

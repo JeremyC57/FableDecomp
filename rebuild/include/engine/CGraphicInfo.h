@@ -240,7 +240,11 @@ FABLE_FORCEINLINE void CGraphicInfoFrame::TouchFrame(unsigned long mipmap_level)
 // that expands it.
 #ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_ORIGINAL_GETFRAME_POINTER_GUARD_PASS22
 // Full original01D2DAD0 begins Data.Get pointer test; original dest/get_flags formals.
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME_OWNER_PASS32
+bool CGraphicInfoFrame::GetFrame(CGraphicFrame& dest, unsigned long mipmap_level, unsigned long get_flags) const
+#else
 FABLE_FORCEINLINE bool CGraphicInfoFrame::GetFrame(CGraphicFrame& dest, unsigned long mipmap_level, unsigned long get_flags) const
+#endif
 {
     if (Data.Get()) {
         if (Data->Frame.IsInitialised()) {

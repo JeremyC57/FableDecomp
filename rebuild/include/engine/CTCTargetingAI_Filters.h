@@ -29,4 +29,46 @@ private:
  bool IAmAGhostExclaim;
 };
 }
+
+#if defined(FABLE_RETAIL_TARGETINGAI_FILTER_CTOR_PASS32) || defined(FABLE_RETAIL_TARGETINGAI_FILTER_PREDICATE_PASS32)
+// FableWin tc_targeting_ai.obj stream 260 supplies the filter locals and members.
+// The retail constructor is 007F6D70 and the predicate is 007F6DF0.
+#include "engine/CThingBaseDef.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#endif
+#ifdef FABLE_RETAIL_TARGETINGAI_FILTER_CTOR_PASS32
+inline CThingFilter_IsAICreatureWillingToAttack::CThingFilter_IsAICreatureWillingToAttack(const CThingAICreature& creature)
+    : SourceCreature(creature) {}
+inline CThingFilter_IsAICreatureAwareOfMoreGenerous::CThingFilter_IsAICreatureAwareOfMoreGenerous(const CThingAICreature* creature)
+    : PCreature(creature) {}
+CThingFilter_IsValidAttackTargetForCreature::CThingFilter_IsValidAttackTargetForCreature(
+    const CThingAICreature& creature, const std::vector<const CThing*>& exclusion_list, bool check_awareness)
+    : FilterWilling(creature), FilterAware(&creature), FilterNot(creature), FilterEnemy(creature),
+      FilterNotInList(exclusion_list), CheckAwareness(check_awareness), IAmAGhostExclaim(false) {
+    CDefPointer<const CCreatureDef> pdef;
+    creature.GetPBaseDef()->GetSubDef(&pdef);
+    if (pdef->AGhostIsWhatIBe)
+        IAmAGhostExclaim = true;
+}
+#endif
+#ifdef FABLE_RETAIL_TARGETINGAI_FILTER_PREDICATE_PASS32
+#include "engine/NCreatureAI.h"
+inline bool CThingFilter_IsAICreatureAwareOfMoreGenerous::operator()(const CThingCreatureBase& test_thing) const {
+    return NCreatureAI::IsAwareOfThingMoreGenerous(PCreature, &test_thing, false);
+}
+bool CThingFilter_IsValidAttackTargetForCreature::operator()(const CThingCreatureBase& test_thing) const {
+    if ((!CheckAwareness || FilterAware(test_thing)) && FilterEnemy(test_thing) && FilterWilling(test_thing) &&
+        FilterNot(test_thing) && FilterNotInList(test_thing) && FilterAbleToBeEngaged(test_thing)) {
+        CDefPointer<const CCreatureDef> pdef;
+        test_thing.GetPBaseDef()->GetSubDef(&pdef);
+        if (IAmAGhostExclaim && !pdef->AGhostIsWhatIBe)
+            return false;
+        else if (!IAmAGhostExclaim && pdef->AGhostIsWhatIBe)
+            return false;
+        return true;
+    }
+    return false;
+}
+#endif
 #endif

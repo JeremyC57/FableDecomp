@@ -524,7 +524,19 @@ public:
         point.Z=E13*xx+E23*yy+E33*zz+E43;
     }
 #else
-#if defined(FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_GROUPED_XZY)
+#if defined(FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_COMPONENT_PRODUCTS)
+    // FableWin 024543E0 captures the three inputs, then accumulates each
+    // column from X to Z before adding translation. Grouping each product
+    // reproduces all three VC7.1 expansions in the 00AFAE50 sprite row.
+    FABLE_MATRIX_INLINE_PASS23 void TransformPoint(C3DVector& point) const {
+        const float xx = point.X;
+        const float yy = point.Y;
+        const float zz = point.Z;
+        point.X = (xx * E11) + (yy * E21) + (zz * E31) + E41;
+        point.Y = (xx * E12) + (yy * E22) + (zz * E32) + E42;
+        point.Z = (xx * E13) + (yy * E23) + (zz * E33) + E43;
+    }
+#elif defined(FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_GROUPED_XZY)
     // Nested opt-in (wfA6, row 0x00ADE080 C3DBoundingBox::InitialiseFromOBB; FITTED grouping): the x87 arm's centre transform
     // 0x00ADE6xx sums the X row as (x*E11 + z*E31) + y*E21 + E41 and the Y / Z rows with x last; this grouping is the one that
     // reproduces it (flat sums are reordered by VC7.1 whatever their source order). Body only: default path unchanged.

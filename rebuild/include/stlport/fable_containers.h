@@ -5,6 +5,10 @@
 #include "fable_compiler.h"
 #endif
 // Retail opt-in (Codex pass21): FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST exposes original targeting helpers; row00804020 retains both-PDB/donor/native proof.
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+// The unoptimised vsync TU uses the shared iterator-base owners at 0041C780..0041C7C0.
+#include "fable_compiler.h"
+#endif
 #ifndef FABLE_STLPORT_CONTAINERS_H
 #define FABLE_STLPORT_CONTAINERS_H
 // STLport 4.6.2 excerpts: stl/type_traits.h, _iterator_base.h, _algobase.h, _construct.h, _uninitialized.h,
@@ -1782,12 +1786,24 @@ template<class _Tp> struct _Nonconst_traits { typedef _Tp* pointer; typedef _Tp&
 template<class _Tp> struct _Const_traits { typedef const _Tp* pointer; typedef const _Tp& reference; };
 struct _List_iterator_base {
     _List_node_base* _M_node;
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+    _List_iterator_base(_List_node_base* p);
+#else
     _List_iterator_base(_List_node_base* p) : _M_node(p) { }
+#endif
     _List_iterator_base() { }
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+    void _M_incr();
+#else
     void _M_incr() { _M_node=_M_node->_M_next; }
+#endif
 #ifdef FABLE_RETAIL_STLP_LIST
     // Retail branch (chunk 736, row 0x00A7A0A0 CNavQuadTree::SetUpRegions): STLport 4.6 _list.h _M_decr, for list::back().
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+    void _M_decr();
+#else
     void _M_decr() { _M_node=_M_node->_M_prev; }
+#endif
 #endif
     bool operator==(const _List_iterator_base& y) const { return _M_node==y._M_node; }
 #if defined(FABLE_RETAIL_STLP_LIST_NOINLINE_NE) && defined(_MSC_VER)
@@ -1797,7 +1813,11 @@ struct _List_iterator_base {
     // inline_depth region (per full-expression) cannot separate them.
     __declspec(noinline)
 #endif
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+    bool operator!=(const _List_iterator_base& y) const;
+#else
     bool operator!=(const _List_iterator_base& y) const { return _M_node!=y._M_node; }
+#endif
 };
 template<class _Tp,class _Traits> struct _List_iterator : public _List_iterator_base {
 #ifdef FABLE_RETAIL_STLP_FIND_IF_INPUT
@@ -1808,7 +1828,11 @@ template<class _Tp,class _Traits> struct _List_iterator : public _List_iterator_
     typedef typename _Traits::reference reference;
     typedef typename _Traits::pointer pointer;
     typedef _List_iterator<_Tp,_Nonconst_traits<_Tp> > iterator;
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+    _List_iterator(_List_node<_Tp>* x) : _List_iterator_base(x) { }
+#else
     _List_iterator(_List_node_base* x) : _List_iterator_base(x) { }
+#endif
     _List_iterator() { }
     _List_iterator(const iterator& x) : _List_iterator_base(x._M_node) { }
     reference operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
@@ -2078,8 +2102,16 @@ public:
     ~list() { }
 #endif
     _Alloc get_allocator() const { return _Alloc(); }
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+    iterator begin() { return iterator((_List_node<_Tp>*)this->_M_node._M_data->_M_next); }
+#else
     iterator begin() { return iterator(this->_M_node._M_data->_M_next); }
+#endif
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+    const_iterator begin() const { return const_iterator((_List_node<_Tp>*)this->_M_node._M_data->_M_next); }
+#else
     const_iterator begin() const { return const_iterator(this->_M_node._M_data->_M_next); }
+#endif
     iterator end() { return iterator(this->_M_node._M_data); }
     const_iterator end() const { return const_iterator(this->_M_node._M_data); }
 #ifdef FABLE_RETAIL_STLP_LIST_REVERSE
@@ -2192,7 +2224,11 @@ public:
     void push_front(const _Tp& x) { insert(begin(),x); }
     // chunk 736 (row 0x00A7A0A0): STLport 4.6 _list.h back(): `iterator __tmp = end(); return *(--__tmp);` (SetUpRegions reads
     // Regions.back() as the list head's _M_prev before each MakeRegion call: `mov eax,[edx+4] ; add eax,8`).
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+    FABLE_FORCEINLINE _Tp& back() { iterator tmp=end(); --tmp; return *tmp; }
+#else
     _Tp& back() { iterator tmp=end(); return *(--tmp); }
+#endif
     const _Tp& back() const { const_iterator tmp=end(); return *(--tmp); }
     // chunk 749 (row 0x00549440 CTextSlider::ProcessEvent): STLport 4.6 _list.h erase(iterator) and pop_front() (`erase(begin())`);
     // retail calls the list<NUISystem::CList*> instances out of line (pop_front 0x0053C7D9 -> erase 0x0053C7B9).
@@ -2202,6 +2238,19 @@ public:
     // hidden pointer).
     FABLE_STLP_NOINLINE
 #endif
+#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+    iterator erase(iterator __position) {
+        _List_node_base* __next_node=__position._M_node->_M_next;
+        _List_node_base* __prev_node=__position._M_node->_M_prev;
+        _List_node<_Tp>* __n=(_List_node<_Tp>*)__position._M_node;
+        __prev_node->_M_next=__next_node;
+        __next_node->_M_prev=__prev_node;
+        _Destroy(&__n->_M_data);
+        this->_M_node.deallocate(__n,1);
+        return iterator((_List_node<_Tp>*)__next_node);
+    }
+
+#else
     iterator erase(iterator position) {
         _List_node_base* next_node=position._M_node->_M_next;
         _List_node_base* prev_node=position._M_node->_M_prev;
@@ -2212,6 +2261,8 @@ public:
         this->_M_node.deallocate(n,1);
         return iterator(next_node);
     }
+
+#endif
     void pop_front() { erase(begin()); }
 #ifdef FABLE_RETAIL_STLP_LIST_ERASE_RANGE
     // Retail opt-in (chunk 857, row 0x00A1C010 CNavigatorAStar::CullWayPoints): STLport 4.6 _list.h erase(first, last),
@@ -2407,6 +2458,10 @@ template<size_t _Nw> struct _Base_bitset {
 #if defined(_MSC_VER) && defined(FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE)
 #pragma optimize("s",on)
 #endif
+// The stock UI fixtures expand abort() to fixtureAbort(__LINE__) at original line 2410.
+#if !defined(FABLE_RETAIL_STLP_VSYNC_LIST) && defined(abort)
+#line 2409
+#endif
 inline void __cdecl __stl_throw_out_of_range(const char* message) { puts(message); abort(); }
 #if defined(_MSC_VER) && defined(FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE)
 #pragma optimize("",on)
@@ -2580,10 +2635,15 @@ template<class _RandomAccessIter,class _Compare>
 void __fastcall __insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp);
 template<class _RandomAccessIter,class _Tp,class _Compare>
 void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first,_RandomAccessIter __last,_Tp*,_Compare __comp);
+#ifdef FABLE_RETAIL_STLP_SORT2_CHARSTRING_PASS32
+template<class _RandomAccessIter,class _Compare>
+void __fastcall __unguarded_insertion_sort(_RandomAccessIter,_RandomAccessIter,_Compare);
+#else
 template<class _RandomAccessIter,class _Compare>
 inline void __unguarded_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {
     __unguarded_insertion_sort_aux(__first,__last,(typename iterator_traits<_RandomAccessIter>::value_type*)0,__comp);
 }
+#endif
 template<class _RandomAccessIter,class _Compare>
 inline void __final_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {
     if(__last-__first>__stl_threshold) {
@@ -2660,6 +2720,22 @@ void __fastcall sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare
 #endif
 #else
 template<class _RandomAccessIter,class _Compare> void sort(_RandomAccessIter,_RandomAccessIter,_Compare);
+#endif
+#ifdef FABLE_RETAIL_STLP_SORT2_CHARSTRING_PASS32
+// STLport _algo.c two-argument sort. Native 005E3A50 calls all three
+// CCharString range helpers and shares the inline final insertion sort above.
+template<class _Tp> inline less<_Tp> __less(_Tp*) {
+    less<_Tp> __comp;
+    return __comp;
+}
+template<class _RandomAccessIter>
+void sort(_RandomAccessIter __first,_RandomAccessIter __last) {
+    typedef typename iterator_traits<_RandomAccessIter>::value_type _Value;
+    if(__first!=__last) {
+        __introsort_loop(__first,__last,(_Value*)0,__lg(__last-__first)*2,__less((_Value*)0));
+        __final_insertion_sort(__first,__last,__less((_Value*)0));
+    }
+}
 #endif
 #ifdef FABLE_RETAIL_STLP_SORT2
 // Retail opt-in (chunk 849, row 0x00AE2E20): STLport 4.6 _algo.h `template <class _RandomAccessIter> void sort(_RandomAccessIter,
@@ -2929,7 +3005,11 @@ void __fastcall __partial_sort(_RandomAccessIter __first,_RandomAccessIter __mid
 // ecx, last in edx, `ret 0Ch`). Retail keeps __unguarded_partition (0x006A3440) and __partial_sort (0x006A3BF0) out of line: both
 // are declarations here (FABLE_RETAIL_STLP_SORT_INTERNALS carries the __unguarded_partition body for TUs that emit it).
 #define __stl_threshold 16
-#ifdef FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
+#if defined(FABLE_RETAIL_STLP_MEDIAN_DECL_PASS32)
+// Native CCharString introsort calls the separately compiled median at 005E0580.
+template<class _Tp,class _Compare>
+const _Tp& FABLE_STLP_FASTCALL __median(const _Tp&,const _Tp&,const _Tp&,_Compare);
+#elif defined(FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE)
 template<class _Tp,class _Compare>
 FABLE_STLP_NOINLINE const _Tp& FABLE_STLP_FASTCALL __median(const _Tp& __a,const _Tp& __b,const _Tp& __c,_Compare __comp) {
     if(__comp(__a,__b))
@@ -3476,6 +3556,17 @@ template<> FABLE_FORCEINLINE vector<unsigned short>& vector<unsigned short>::ope
 }
 template<> vector<long>& vector<long>::operator=(const vector<long>&);
 #endif
+#ifdef FABLE_RETAIL_STLP_VECTOR_LONG_CLEAR_OWNER_PASS32
+// Native 00485D1A builds the STLport clear body for size and calls the 00440590
+// range erase. 007FF2F0 also expands this same clear into both index resets.
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline void vector<long, allocator<long> >::clear() { erase(begin(),end()); }
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26
 // The 00485ff3 owner uses a frame pointer and optimizes for size. Preserve the
 // STLport 4.6 body both for callers and for the standalone copy exported here.
@@ -3749,6 +3840,65 @@ template<> inline void vector<CCharString>::push_back(const CCharString& x)
 #endif
 #endif
 
+#ifdef FABLE_RETAIL_MESSAGE_EVENT_LIST_OWNERS_PASS32
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+// The independently selected STLport list-base owners at 00493911, 00493BC2
+// and 00493BDD build for size. The element is a pointer and has trivial destruction.
+class CMessageEvent;
+
+namespace std {
+template<> inline void _List_base<const CMessageEvent*, allocator<const CMessageEvent*> >::clear()
+{
+    _List_node<const CMessageEvent*>* current =
+        static_cast<_List_node<const CMessageEvent*>*>(_M_node._M_data->_M_next);
+    while (current != _M_node._M_data) {
+        _List_node<const CMessageEvent*>* removed = current;
+        current = static_cast<_List_node<const CMessageEvent*>*>(current->_M_next);
+        _M_node.deallocate(removed, 1);
+    }
+    _M_node._M_data->_M_next = _M_node._M_data;
+    _M_node._M_data->_M_prev = _M_node._M_data;
+}
+
+template<> inline _List_base<const CMessageEvent*, allocator<const CMessageEvent*> >::_List_base(
+    const allocator<const CMessageEvent*>&)
+    : _M_node(allocator<_List_node<const CMessageEvent*> >(), 0)
+{
+    _List_node<const CMessageEvent*>* sentinel = _M_node.allocate(1);
+    sentinel->_M_next = sentinel;
+    sentinel->_M_prev = sentinel;
+    _M_node._M_data = sentinel;
+}
+
+template<> inline _List_base<const CMessageEvent*, allocator<const CMessageEvent*> >::~_List_base()
+{
+    clear();
+    _M_node.deallocate(_M_node._M_data, 1);
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
+
+#ifdef FABLE_RETAIL_STLP_PAIR_EQUALITY_PASS32
+// STLport pair equality, instantiated by the inventory map region-pair lookup.
+namespace std {
+template<class T, class U>
+inline bool operator==(const pair<T, U>& lhs, const pair<T, U>& rhs)
+{
+    return lhs.first == rhs.first && lhs.second == rhs.second;
+}
+}
+#endif
+
+#ifdef FABLE_RETAIL_STATIC_MAP_VISIBILITY_PASS32
+// The separately built assignment owner at 00454886 is used by the original
+// sea-descriptor range copy at 00517200.
+namespace std { template<> vector<long>& vector<long>::operator=(const vector<long>&); }
+#endif
 #ifdef FABLE_RETAIL_STLP_BIND2ND
 // Per-TU opt-in (agent DEF42 for the BEH lane, row 0x00525CD0 CThingManager::OnLevelsUnload): STLport 4.6 _function.h binder2nd / bind2nd
 // (FableWin.pdb ??$bind2nd@V?$mem_fun1_t@XVCThing@@_N@std@@_N@std@@...V?$binder2nd@...@0@...: class binder2nd). The one STLport-original

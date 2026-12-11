@@ -27,6 +27,10 @@ namespace NEntityEvents {
 enum EEventType { };
 #endif // FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3
 #ifdef FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26
+#ifdef FABLE_RETAIL_COMBAT_DIALOGUE_EVENTS_PASS32
+ // The expression and hit events share the original CEventBase in this translation unit.
+#define FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED
+#endif
 class CEventBase {public:
 #ifdef FABLE_RETAIL_VILLAGER_INTERACTION_EVENT
  // Original constructor initializes WorldFrame. Frame reads in 00981410 address +4.

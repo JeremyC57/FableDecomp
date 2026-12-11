@@ -34,6 +34,9 @@ public:
  void GetDummyObjectPositionStatic(const CCharString&, long, C3DVector&, C3DVector&, C3DVector&) const;
 #endif
  bool HasHelperPoint(const CCharString&)const;
+#ifdef FABLE_RETAIL_C3DMESHOBJECT_SETPOSITIONMATRIX_PASS32
+ void SetPositionMatrix(const C3DVector& position,const class CRightHandedSet& axes,float scale);
+#endif
 #ifdef FABLE_RETAIL_GRAPHIC_DUMMY_PASS29
  bool HasDummyObject(const CCharString&)const;
  long GetNoDummyObjects(const CCharString&)const;

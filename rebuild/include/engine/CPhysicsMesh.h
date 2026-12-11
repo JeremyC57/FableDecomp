@@ -48,6 +48,10 @@ public:
 #ifdef FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31
     void GetAllHelperPointNames(std::vector<CCharString>& names) const;
 #endif
+#ifdef FABLE_RETAIL_CPHYSICSMESH_GET_NAVIGATION_LINES_PASS32
+    // Both original game PDBs return the selected array by const reference.
+    const CArray<C2DLineF>& GetNavigationLines(long level) const;
+#endif
     virtual ~CPhysicsMesh();
 #ifdef FABLE_RETAIL_CPHYSICSMESH_CAST_PASS29
     bool GetPointIntersectionFromTo(const C3DVector&, const C3DVector&, CMeshIntersectionData&) const;
@@ -104,6 +108,10 @@ public:
 #endif
 private:
 #ifdef FABLE_RETAIL_PHYSICS_MESH_BASELINE_PASS30
+#ifdef FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+    // Ego_r 00C12C10 and FableWin 033C7AB0 name the private navigation builder.
+    void CalculateLayeredNavigationLineInfo();
+#endif
     void GenerateLineListFromBaseline(float base_line_z, CArray<C2DLineF>& line_list,
                                       CArray<long>& used_face_list) const;
 #endif

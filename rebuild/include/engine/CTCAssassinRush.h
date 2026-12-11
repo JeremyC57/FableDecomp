@@ -5,6 +5,13 @@
 #include "engine/CDefPointer.h"
 #include "engine/CCountedPointer.h"
 #include "engine/C3DVector.h"
+#ifdef FABLE_RETAIL_ASSASSIN_RUSH_TELEPORT_PASS32
+class CSpecialAbilitiesAssassinRushDef;
+class CCreatureActionBase;
+class CThingCreatureBase;
+class CTCPhysicsBase;
+class CWorldMap;
+#endif
 #pragma pack(push,1)
 class CTCAssassinRush : public CTCBase {
 #ifdef FABLE_RETAIL_CTCASSASSINRUSH_SETTHINGCOLLISIONPTR
@@ -15,6 +22,11 @@ public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_ASSASSIN_RUSH; }
     void SetThingCollisionPtr(CThing* thing);
 private:
+#endif
+#ifdef FABLE_RETAIL_ASSASSIN_RUSH_TELEPORT_PASS32
+    bool IsValidTeleportPos(const C3DVector& target_pos, const C3DVector& teleport_pos,
+                            const CWorldMap& worldmap, const CTCPhysicsBase* ptc_creature_physics,
+                            float creature_safe_radius);
 #endif
     CIntelligentPointer<CThing> PTarget;
     CDefPointer<const CSpecialAbilitiesAssassinRushDef> PDef;

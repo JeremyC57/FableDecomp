@@ -16,4 +16,17 @@ public:
 };
 FABLE_STATIC_ASSERT(sizeof(CBaseClass) == 0x4);
 
+#ifdef FABLE_RETAIL_CBASECLASS_INLINE_DESTRUCTOR_PASS32
+// Inline-budget: the retail base deleting destructor calls the base destructor.
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+inline CBaseClass::~CBaseClass()
+{
+}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
+
 #endif // FABLE_ENGINE_CBASECLASS_H

@@ -20,6 +20,10 @@ public:
 #ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_INSERT_FILTER_PASS30
  struct CScreenFilterParams {
   CScreenFilterParams() { SetToDefault(); }
+#ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_DELETE_ENTRIES
+  // FableWin calls this nonconst method to compose the filter at every visited node.
+  CScreenFilterParams LerpTo(const CScreenFilterParams& destination, float lerp);
+#endif
   void SetToDefault() {
    Brightness = 0.0f;
    Contrast = 0.0f;

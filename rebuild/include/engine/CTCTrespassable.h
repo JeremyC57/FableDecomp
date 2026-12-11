@@ -10,6 +10,13 @@ public:
     bool GetTrespassable()const{return Trespassable;}
     void SetTrespassable(bool value){Trespassable=value;}
 #endif
+#ifdef FABLE_RETAIL_TRESPASSER_ACCESSORS
+    bool GetIsBeingTrespassedIn() const { return IsBeingTrespassedIn; }
+protected:
+    friend class CTCTrespasser;
+    void SetIsBeingTrespassedIn(bool value) { IsBeingTrespassedIn = value; }
+private:
+#endif
     bool Trespassable;
     bool IsBeingTrespassedIn;
 };

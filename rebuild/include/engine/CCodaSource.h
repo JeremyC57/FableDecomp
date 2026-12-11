@@ -87,6 +87,10 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CSALSW_UPDATE_PASS30
  CSalBuffer* GetBuffer() const { return m_pBuffer; }
+#ifdef FABLE_RETAIL_CSALOPENALVOICE_SETBUFFER
+ // Const overload called from SetBuffer in the GameCODA debug object.
+ const CCodaBufferQueue& Queue() const { return m_Queue; }
+#endif
  CCodaBufferQueue& Queue() { return m_Queue; }
  void QueueCallback();
 #endif

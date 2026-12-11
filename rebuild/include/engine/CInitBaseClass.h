@@ -21,4 +21,22 @@ void Uninitialise();                                                     // 0x00
 public:
 #endif
 };
+
+#ifdef FABLE_RETAIL_CINITBASECLASS_INLINE_UNINITIALISE_PASS32
+extern unsigned long GNoInitClassesInitialised;
+inline void CInitBaseClass::Uninitialise()
+{
+    if (Valid == true) {
+        --GNoInitClassesInitialised;
+        Valid = false;
+    }
+}
+#endif
+
+#ifdef FABLE_RETAIL_CINITBASECLASS_INLINE_DESTRUCTOR_PASS32
+inline CInitBaseClass::~CInitBaseClass()
+{
+    Uninitialise();
+}
+#endif
 #endif

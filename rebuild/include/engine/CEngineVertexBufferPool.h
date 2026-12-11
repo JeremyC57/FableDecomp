@@ -12,6 +12,9 @@ template<class T,int KeyCount>class CEngineDynamic3DResource:public T {
 public:
  unsigned long Key[KeyCount];
  CEngineDynamic3DResource* PoolNext;
+#ifdef FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
+ CEngineDynamic3DResource() : PoolNext(0) {}
+#endif
 };
 #else
 template<class T,int KeyCount>class CEngineDynamic3DResource;
@@ -25,6 +28,9 @@ public:
 #endif
  virtual long GetTotalBytesAllocated()const;
  virtual long GetTotalBytesFree()const;
+#ifdef FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
+ void ReleaseResources();
+#endif
 #ifdef FABLE_RETAIL_CENGINEVERTEXBUFFERPOOL_INLINES
  // FableWin.pdb ReturnResource QAEXPAV..., GetResource / AddNewResource IAE (protected); out-of-line unreferenced copies of
  // ReturnResource 0x00BCA140 and GetResource 0x00BCA210.
@@ -91,6 +97,10 @@ public:
   key[1] = (stride << 16) + count;
   key[2] = (pool << 16) + usage;
  }
+#ifdef FABLE_RETAIL_VERTEX_BUFFER_POOL_GETBUFFER_OWNER_PASS32
+ CEngineDynamic3DResource<CVertexBufferWin32,3>* GetBuffer(EVertexType type, long count, long stride, unsigned long usage,
+                                                                         EVertexBufferPool pool);
+#else
  FABLE_FORCEINLINE CEngineDynamic3DResource<CVertexBufferWin32,3>* GetBuffer(EVertexType type, long count, long stride, unsigned long usage,
                                                                          EVertexBufferPool pool)
  {
@@ -106,6 +116,7 @@ public:
   }
   return resource;
  }
+#endif
  CEngineDynamic3DResource<CVertexBufferWin32,3>* BuildNewBuffer(unsigned long* key, EVertexType type, long count, long stride,
                                                                 unsigned long usage, EVertexBufferPool pool);
 #endif

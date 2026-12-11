@@ -83,6 +83,10 @@ public:
 // ?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ (private). Declarations only.
 class CQ_ArenaHoldingScriptScript::CFanMarker : public CEntityScriptBase {
 public:
+#ifdef FABLE_RETAIL_ARENA_FAN_MARKER_CONSTRUCTOR_PASS32
+    // FableWin register_scripts.obj and the retail allocation at 00CF4DF0.
+    CFanMarker(CQ_ArenaHoldingScriptScript& parent, CScriptDataBase* data, const CScriptThing& me);
+#endif
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_ArenaHoldingScriptScript&, CScriptDataBase*, const CScriptThing&); // 0x00CF4DF0
     virtual CScriptBase* GetParentScript() const;                        // 0x00CF4E90
 protected:

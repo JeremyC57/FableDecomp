@@ -4,6 +4,9 @@
 // Overlay opt-in (row 0x00BAA870 RenderFromSortList): the class on its retail base CEnginePrimitiveManagerOcclusionBase (0x20 bytes;
 // needs FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the members typed at the generated offsets, and CEngineBillboard (Ego_r.pdb,
 // 24 bytes: Texture, ZBuffer, Offset, Scale; no header of its own). Private ?RenderFromSortList@...@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z.
+#ifdef FABLE_RETAIL_REPEATED_ZSPRITE_SORT_LIST_PASS32
+#include "engine/CArray.h"
+#endif
 #include "engine/CEnginePrimitiveManagerOcclusionBase.h"
 #include "engine/CPixelShader.h"
 #include "engine/CVertexBufferWin32.h"
@@ -24,12 +27,19 @@ class CEnginePrimitiveManagerRepeatedZSprites : public CEnginePrimitiveManagerOc
 private:
     void RenderFromSortList(CEngineInternalPrimitiveRepeatedZSprite& sprite);   // 0x00BAA870
 public:
+#ifdef FABLE_RETAIL_REPEATED_ZSPRITE_SORT_LIST_PASS32
+    virtual void RenderNonsortedPrimitives();
+#endif
     CVertexShader      VertexShader;                         // +0x20
     CPixelShader       PixelShader;                          // +0x28
     CPixelShader       PixelShaderNoStipple;                 // +0x30
     CVertexBufferWin32 VertexBuffer;                         // +0x38
     CIndexBuffer       IndexBuffer;                          // +0x6c
+#ifdef FABLE_RETAIL_REPEATED_ZSPRITE_SORT_LIST_PASS32
+    CArray<CEngineInternalPrimitiveRepeatedZSprite*> PrimitiveSortList; // +0x80, Ego_r and FableWin
+#else
     unsigned char      PrimitiveSortList[0xc];               // +0x80 CArray<CEngineInternalPrimitiveRepeatedZSprite*> (retail STLport vector)
+#endif
     CEngineBillboard   BillboardTexture;                     // +0x8c
     long          BillboardTextureHandle;                    // +0xa4
     long          ZBufferTextureHandle;                      // +0xa8
@@ -40,7 +50,7 @@ public:
     float         ControlPointWeightingPower;                // +0xbc
     C3DMeshInfo*  CurrentRenderedMesh;                       // +0xc0
 };
-FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveManagerRepeatedZSprites) == 0xc4);
+FABLE_STATIC_ASSERT_AT(43, sizeof(CEnginePrimitiveManagerRepeatedZSprites) == 0xc4);
 #else
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_CLASS
 // Retail opt-in (wfE7, row 0x00B33B50 CEnginePrimitiveRenderer::CEnginePrimitiveRenderer): the polymorphic retail class, RTTI CEnginePrimitiveManagerRepeatedZSprites :

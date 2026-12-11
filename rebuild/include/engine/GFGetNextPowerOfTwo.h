@@ -30,7 +30,12 @@ inline unsigned long FABLE_FASTCALL GFGetTopBit(unsigned long value)
     r += ((long)((1 << (r + 1)) - value) >> 31) & 1;
     return r;
 }
+#ifdef FABLE_RETAIL_GFGETNEXTPOWEROFTWO_FORCEINLINE
+// Inline-budget: 00A68370 expands GFGetNextPowerOfTwo for all three texture dimensions.
+FABLE_FORCEINLINE unsigned long FABLE_FASTCALL GFGetNextPowerOfTwo(unsigned long value)
+#else
 inline unsigned long FABLE_FASTCALL GFGetNextPowerOfTwo(unsigned long value)
+#endif
 {
     if (value == 0)
         return 0;

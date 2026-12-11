@@ -70,6 +70,20 @@ private:
  std::list<CMessageEvent> Messages;
 };
 FABLE_STATIC_ASSERT_AT(77, sizeof(CMessageEventManager)==8);
+#ifdef FABLE_RETAIL_VISITED_REGIONS_PASS32
+// 006178F0, the message scan shared by the inventory map and its region-pair updater.
+template<class TFilter>
+const long CMessageEventManager::FindAllMessages(const TFilter& filter,
+                                                std::list<const CMessageEvent*>& found) const
+{
+    for (std::list<CMessageEvent>::const_iterator it = Messages.begin(); it != Messages.end(); ++it) {
+        if (filter(*it))
+            found.push_back(&*it);
+    }
+    return found.size();
+}
+#endif
+
 #ifdef FABLE_RETAIL_MINION_CONFIRMATION_PASS29
 // Fidelity: scaffolding, not retail. Physical list<CMessageEvent>::erase owner 004937cb uses size optimization.
 // The block ends with optimize("", on). Include before any row-head optimization pragma.

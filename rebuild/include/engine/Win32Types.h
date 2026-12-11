@@ -62,6 +62,9 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SE
 FABLE_STATIC_ASSERT_AT(47, sizeof(GUID) == 0x10);
 FABLE_STATIC_ASSERT_AT(48, sizeof(RTL_CRITICAL_SECTION) == 0x18);
 
+#if defined(FABLE_RETAIL_WIN32_TICK_COUNT_PASS32) && !(defined(FABLE_RETAIL_WIN32_MOUSE) && (defined(FABLE_RETAIL_NONEXCLUSIVE_MOUSE_EVENT_PASS30) || defined(FABLE_RETAIL_KEYBOARD_MAINTAINED_TIME_PASS30)))
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
+#endif
 #ifdef FABLE_RETAIL_WIN32_MOUSE
 // Platform SDK windef.h/winuser.h, original PDB tags and native IAT entries014403a8/01440304/01440338.
 typedef struct tagPOINT {long x,y;} POINT;
@@ -88,6 +91,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SleepEx(unsigned long, 
 typedef void (__stdcall* LPOVERLAPPED_COMPLETION_ROUTINE)(unsigned long, unsigned long, _OVERLAPPED*);
 extern "C" __declspec(dllimport) int __stdcall ReadFileEx(void*, void*, unsigned long, _OVERLAPPED*, LPOVERLAPPED_COMPLETION_ROUTINE);
 extern "C" __declspec(dllimport) int __stdcall WriteFileEx(void*, const void*, unsigned long, _OVERLAPPED*, LPOVERLAPPED_COMPLETION_ROUTINE);
+#endif
+#ifdef FABLE_RETAIL_FILE_INSTALLER_SHUTDOWN_PASS32
+extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(_RTL_CRITICAL_SECTION*);
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
 #endif
 #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
 // Platform SDK WinBase.h, FableWin CFileObject destructor and native kernel32 IAT.

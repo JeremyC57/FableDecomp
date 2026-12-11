@@ -98,6 +98,11 @@ public:
 public:
     void OpenActualSellInventoryPC();                                              // 0x005AC0EE
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYTRADE_OPENACTUALBUY_PASS32
+public:
+    // Ego_r 0061E418 and FableWin 02330A28. The retail menu dispatches to 005AC10E or 005A8C66.
+    void OpenActualBuyInventoryPC();                                               // 0x005AE972
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYTRADE_OPENINVENTORY
     // Opt-in (agentSND, 2026-11-10, row 0x005A94BD): Ego_r.pdb / FableWin.pdb ?OpenInventory@CTCInventoryTrade@@UAEXXZ, the override in
     // CTCInventoryTrade vtable 0x01253034 slot 30 (slot 31 CloseInventory 0x0059F304, slot 86 OpenInventoryPC 0x005AE86B).

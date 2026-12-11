@@ -23,6 +23,9 @@ public:
     virtual void Main();
     virtual void Init();
     virtual void OnPersist(CPersistContext&);
+#ifdef FABLE_RETAIL_CV_ASSASSINATTACKSSCRIPT_DEATH_WATCH_PASS32
+    void WatchForAssassinDead(CScriptThing assassin); // 00E39140
+#endif
     void InitialiseRegionSpecificInfo();
 #ifdef FABLE_RETAIL_CV_ASSASSINATTACKSSCRIPT_WATCHFORQUESTCOMPLETE
     // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForQuestComplete@CV_AssassinAttacksScript@NScript@@QAEXXZ. Declaration only.

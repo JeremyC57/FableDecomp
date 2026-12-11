@@ -285,9 +285,15 @@ private:
     void SetIndexBufferStatus(EBufferStatus status) { IndexBufferStatus |= status; }
     bool InitIndexBuffer(CIndexBuffer& buffer, unsigned long length, unsigned long flags) {
         unsigned long usage = 8;
+#ifdef FABLE_RETAIL_C3DPRIMITIVE_INDEXBUFFER_ENUMS_PASS32
+        EIndexBufferPool pool = IB_POOL_MANAGED;
+        if (flags & 1) { usage = 0x18; pool = IB_POOL_SYSTEM_MEM; }
+        buffer.Initialise(length, usage, IB_FORMAT_16, pool, PT_TRIANGLE_LIST);
+#else
         EIndexBufferPool pool = IndexPoolManaged;
         if (flags & 1) { usage = 0x18; pool = (EIndexBufferPool)2; }
         buffer.Initialise(length, usage, IndexFormat16, pool, PT_TRIANGLE_LIST);
+#endif
         return true;
     }
     bool UploadToIndexBuffer(unsigned long flags);                       // 0x00A8F9E0

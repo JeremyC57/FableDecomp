@@ -19,5 +19,22 @@ public:
     float             Scale;                                 // +0x64
     unsigned long     Flags;                                 // +0x68
 };
-FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveWeatherMask) == 0x6C);
+#ifdef FABLE_RETAIL_WORLD_PREPARE_PRIMITIVES_PASS32
+// FableWin 01B40930 and retail 0049D000. This definition is visible in the CWorld translation unit.
+#include "engine/EEnginePrimitiveType.h"
+inline CEnginePrimitiveWeatherMask::CEnginePrimitiveWeatherMask(const C3DBoundingSphere& bsphere,
+                                                         const C3DBoundingBox& bbox,
+                                                         const CMatrix3x4& inv_transform,
+                                                         float scale, unsigned long flags,
+                                                         EEngineInterpolationSet interpolation_set)
+    : CEnginePrimitive(ENGINE_PRIMITIVE_WEATHER_MASK, 0, interpolation_set)
+    , BSphere(bsphere)
+    , BBox(bbox)
+    , InvTransform(inv_transform)
+    , Scale(scale)
+    , Flags(flags)
+{
+}
+#endif
+FABLE_STATIC_ASSERT_AT(22, sizeof(CEnginePrimitiveWeatherMask) == 0x6C);
 #endif

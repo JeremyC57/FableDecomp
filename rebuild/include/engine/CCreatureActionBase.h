@@ -112,6 +112,9 @@ public:
 public:
     virtual bool IsStrikeEventActive() const;
 public:
+#ifdef FABLE_RETAIL_ACTION_EVENT_PARTICLE_PASS32
+    void AddDependentThing(CThing& thing);
+#endif
     virtual bool IsStrikeAction() const;
 public:
     virtual bool IsPartOfComboChain() const;

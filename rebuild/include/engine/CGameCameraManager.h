@@ -63,6 +63,15 @@ public:
     virtual void SetMainThing(const CThingCreatureBase* thing);          // 27 0x00697C10
     virtual void SetViewThing(const CThingGameObject* thing);            // 28 0x006976F0
     void SetCameraManagerSetDef(const CDefPointer<const CCameraManagerSetDef>& def);   // 0x0069AC90
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_CONST_ACCESSORS
+    // Opt-in (b1208 B13B run 2, row 0x00698170 IsVolumeInViewingFrustrum): FableWin.pdb's public const accessors, all inline in retail
+    // (the row reads Camera +0x04, CurrentMode.Data +0x98 and CamTools +0x78 in place): ?GetCamera@CGameCameraManager@@QBEABVCCamera@@XZ,
+    // ?GetCameraMode@CGameCameraManager@@QBEPBVCBase@NCameraModes@@XZ, ?GetCameraTools@CGameCameraManager@@QBEABVCTools@NCameraModes@@XZ
+    // (FableWin 0x022038E0 calls all three). Accessors only: no layout change.
+    const CCamera& GetCamera() const { return Camera; }
+    const NCameraModes::CBase* GetCameraMode() const { return CurrentMode.Get(); }
+    const NCameraModes::CTools& GetCameraTools() const { return CamTools; }
+#endif
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_BUILDINGMODE
     // Opt-in (NF62, row 0x0069AD10): Ego_r.pdb ?PushBuildingCameraMode@CGameCameraManager@@QAEXXZ (retail 0x0069AD10),
     // ?PushCombatCameraMode@CGameCameraManager@@QAEXXZ (retail 0x0069A8B0: the melee camera def through SetCameraManagerDef, then
@@ -76,6 +85,13 @@ public:
 #endif
 private:
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
+#ifdef FABLE_RETAIL_CAMERA_HEIGHT_GETTERS_PASS32
+    // FableWin 021F56D0 uses both accessors. Its observed-thing getter calls PObservedThing.Get().
+public:
+    const CThingGameObject* GetObservedThing() const { return PObservedThing.Get(); }
+    NCameraModes::CTools& GetCameraTools() { return CamTools; }
+private:
+#endif
     void UpdateHeightLimits();
 #endif
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_EARTHQUAKE_PASS26
@@ -164,7 +180,12 @@ public:
     // ?SwitchIntoScriptedControl@..@@AAEXXZ (FableWin 0x022002F0; no Ego_r.pdb or retail copy: expanded, the row supplies the body).
     // Declarations (and the one-line accessor) only: no layout change.
 public:
+#ifdef FABLE_RETAIL_CAMERA_HEIGHT_GETTERS_PASS32
+    // FableWin 021F5FD0 calls the lowercase CCountedPointer::get().
+    NCameraModes::CBase* GetCameraMode() { return CurrentMode.get(); }
+#else
     NCameraModes::CBase* GetCameraMode() { return CurrentMode.Get(); }
+#endif
     void SetCameraMode(CCountedPointer<NCameraModes::CBase> mode);                            // 0x00697E20
     void SetScriptedCameraMode(CCountedPointer<NCameraModes::CScriptModuleBase> pscript_module);   // 0x00699E60
 private:

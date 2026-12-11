@@ -98,6 +98,10 @@ private:
     // (landed 0x0070C770's body: Data null-tested, then the 20-byte-stride size) and
     // ?PeekCombinationBlend@C3DAnimationBlendState@@QBEABVC3DAnimationStateAlpha@@K@Z (FableWin.pdb). No layout change.
 public:
+#ifdef FABLE_RETAIL_CANIMATETHING_CACHE_UPDATE_PASS32
+    // FableWin 01E980D0. The native validation method tests Data before the base and combination lookups.
+    bool IsInitialised() const { return !Data.IsNull(); }
+#endif
     const C3DAnimationStateBase& PeekBaseAnimation() const { return *Data->BaseAnimation; }
     unsigned long GetCombinationBlendCount() const { return Data.IsNull() ? 0 : Data->CombinationBlends.size(); }
     const C3DAnimationStateAlpha& PeekCombinationBlend(unsigned long index) const { return Data->CombinationBlends[index]; }

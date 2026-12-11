@@ -344,6 +344,11 @@ public:
 #ifdef FABLE_RETAIL_CTCINVENTORY_STYLECARDS_LIST
 public:
     // Original directory names from Ego_r 0x005FCF94 and FableWin 0x02124B99.
+#ifdef FABLE_RETAIL_CTCINVENTORY_STYLECARDS_PC_PASS32
+    // FableWin 02146D8A and Ego_r 005FDC3F. The non-PC twin starts at retail 005850FD.
+    void GetStyleCardsListUIComponentPC(long tot_num_haircut_cards,long tot_num_facial_hair_cards,
+                                        long tot_num_tattoo_cards,NUISystem::CComponent* pparent_list);
+#endif
     void GetStyleCardsListUIComponent(long tot_num_haircut_cards, long tot_num_facial_hair_cards,
                                      long tot_num_tattoo_cards, NUISystem::CComponent* pparent_list);
 #endif

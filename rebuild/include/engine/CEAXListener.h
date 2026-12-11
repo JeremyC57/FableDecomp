@@ -77,6 +77,19 @@ public:
  long SetSlotVolume(unsigned long,long); // 00c67720
  long SetSlotLock(unsigned long,long); // 00c67470
  long SetSlotFlags(unsigned long,unsigned long); // 00c67430
+#ifdef FABLE_RETAIL_CEAXLISTENER_PRIMARY_FX_SLOT
+public:
+ int EAX4Context(unsigned long,void*,unsigned long,_CHANGES**);
+private:
+ int CommitEAX3();
+ // GameCODA 2.10 EAX4Translation.obj, the primary slot setter used by the context dispatcher.
+ int SetEAX4ContextPrimaryFXSlotID(GUID);
+ int SetEAX4ContextAll(EAXCONTEXTPROPERTIES*);
+ int SetEAX4ContextDistanceFactor(float);
+ int SetEAX4ContextAirAbsorptionHF(float);
+ int SetEAX4ContextHFReference(float);
+public:
+#endif
  unsigned long m_ListenerSlotID;
  CEAXBufferList* m_lpBufferList;
  LISTENER m_Listener,m_Listener_Defer;

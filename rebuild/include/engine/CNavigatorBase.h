@@ -69,6 +69,10 @@ protected:
     long GetNavigationLevelAt(const C3DVector& pos) const {return PInterface->GetNavigationLevelAt(pos);}
 #endif
     float FindPosZAtIncludingThemes(const C3DVector& pos,bool useNavigation) const {return PInterface->FindPosZAtIncludingThemes(pos,useNavigation);}
+#ifdef FABLE_RETAIL_FLYER_THEME_HEIGHT_PASS32
+    // FableWin 031A5B10 forwards to interface slot 3.
+    float GetThemeHeightAt(const C3DVector& pos) const { return PInterface->GetThemeHeightAt(pos); }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CNAVIGATORBASE_RADIUS
     // Both PDBs IBEMXZ; donor031A9EDD calls original getter; nativeA1E630 expands interface slot6 withfalse.

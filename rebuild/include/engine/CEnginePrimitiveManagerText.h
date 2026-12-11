@@ -10,6 +10,9 @@ public:
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&,EEngineRenderLayer,CEngineSubPrimitiveChain&);
 #endif
     virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&,ERenderPassType);
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERTEXT_RENDER2D_PASS32
+    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
+#endif
 private:
     CVertexShader VShader,VShaderMask;
     CPixelShader PShader,PShaderMask;

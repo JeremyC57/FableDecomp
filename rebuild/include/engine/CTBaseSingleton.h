@@ -47,4 +47,7 @@ public:
     }
 #endif
 };
+#ifdef FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32
+template<class T> inline CTBaseSingleton<T>::~CTBaseSingleton() {}
+#endif
 #endif

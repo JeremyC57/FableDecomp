@@ -44,6 +44,11 @@ public:
 private:
     // FableWin.pdb ?SatisfyDistanceConstraints@CParticleSimulation@@AAEXPBVCParticleDistanceConstraint@@K@Z, retail 0x00ADF960.
     void SatisfyDistanceConstraints(const CParticleDistanceConstraint* constraints, unsigned long count);
+#ifdef FABLE_RETAIL_PARTICLE_EXECUTE_PASS32
+    void SatisfyMinMaxDistanceConstraints(const class CParticleMinMaxDistanceConstraint*, unsigned long) {}
+    void SatisfyUnbendConstraints(const class CParticleUnbendConstraint*, unsigned long) {}
+    void SatisfySphereCollisionConstraints(const class CParticleSphereCollisionConstraint*, unsigned long) {}
+#endif
 public:
 #endif
 #ifdef FABLE_RETAIL_CPARTICLESIMULATION_READFROMFILE

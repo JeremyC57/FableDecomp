@@ -35,6 +35,12 @@ public:
  virtual ~CScreenEffectPriorityStack();
  void* InsertRadialBlurEntry(float,const CEnvironmentSpellEffectInterface::CRadialBlurParams&,const CEnvironmentSpellEffectInterface::CRadialBlurPositionParams&,ScreenEffectPriority);
  void ScreenFilterSetFlags(const ThingGraphicArgPassers&,void*);
+#ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_DELETE_ENTRIES
+ // FableWin and Ego_r expose the same public void-pointer API for the three effect stacks.
+ void DeleteRadialBlurEntry(void* key, float dur_secs);
+ void DeleteDisplacementEntry(void* key, float dur_secs);
+ void DeleteScreenFilterEntry(void* key, float dur_secs);
+#endif
 #ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_DISPLACEMENT_ENTRY_CTOR
  // Ego_r.pdb 0x008C26F0 + FableWin.pdb 0x02A58B20 ?InsertDisplacementEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABVCRGBFloatColour@@
  // W4ScreenEffectPriority@2@@Z = retail 0x00881780.

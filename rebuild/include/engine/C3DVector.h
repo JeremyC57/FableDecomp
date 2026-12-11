@@ -211,6 +211,9 @@ inline float FABLE_FASTCALL GFFastSqrt(float n){return sqrt(n);}
 class C3DVector {
 public:
     float X,Y,Z;
+#ifdef FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+    bool __fastcall operator!=(const C3DVector& other) const;
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGAI_ATTACK
     float GetMagnitude2D()const{return GFFastSqrt(X*X+Y*Y);}
 #endif
@@ -419,7 +422,17 @@ public:
 #endif
     // FableWin.pdb ??TC3DVector@@QBE?BV0@ABV0@@Z (cross product; debug copy 0x01B40A20 right after GetRight 0x01B409F0, expanded in 0x004A1CB0).
 #ifdef FABLE_RETAIL_C3DVECTOR_ORIGINAL_GROUPED_CROSS_PASS22
+#ifdef FABLE_RETAIL_C3DVECTOR_CROSS_GROUP_LEADING_PRODUCTS
+    // Bracket: both the 00698170 camera and the 00C25860 standalone Cross require the retail x87 order.
+    FABLE_VECTOR_INLINE const C3DVector operator^(const C3DVector& vector) const
+    {
+        return C3DVector(((Y * vector.Z) - Z * vector.Y),
+                         (Z * vector.X) - X * vector.Z,
+                         ((X * vector.Y) - Y * vector.X));
+    }
+#else
     FABLE_VECTOR_INLINE const C3DVector operator^(const C3DVector& vector)const{return C3DVector((Y*vector.Z-Z*vector.Y),(Z*vector.X-X*vector.Z),(X*vector.Y-Y*vector.X));}
+#endif
 #else
 #ifdef FABLE_RETAIL_C3DVECTOR_CROSS_ORIGINAL_FORMAL
     // Both PDB operator^ signature; original donor01B40A20 parameter vector.
@@ -824,7 +837,13 @@ public:
     // Chunk 739 (row 0x00B0CAD0): FableWin.pdb ?GetRandomUnitVector@C3DVector@@SI?AV1@PAK@Z (static __fastcall, out of line at 0x00A145C0,
     // landed) and ?Normalise@C3DVector@@QAEAAV1@XZ (the fast normalise: GFFastOneOverSqrt of GetSquaredMagnitude, expanded in retail).
     static C3DVector __fastcall GetRandomUnitVector(unsigned long* seed);  // 0x00A145C0
-#if defined(FABLE_RETAIL_C3DVECTOR_NORMALISE_ACCUMULATE_XYZ)
+#if defined(FABLE_RETAIL_GROUND_AVOIDANCE_PASS32)
+    FABLE_VECTOR_INLINE C3DVector& Normalise() {
+        float scale=GFFastOneOverSqrt(GFSqr(X)+(GFSqr(Z)+GFSqr(Y)));
+        X*=scale; Y*=scale; Z*=scale;
+        return *this;
+    }
+#elif defined(FABLE_RETAIL_C3DVECTOR_NORMALISE_ACCUMULATE_XYZ)
     // CTCCoopSpirit::UpdateMovement at 00670820 keeps the individual products across both magnitude calculations.
     FABLE_VECTOR_INLINE C3DVector& Normalise() {
         float x=X, y=Y, z=Z;
@@ -993,6 +1012,12 @@ inline _CVECTOR C3DVector::Copy()const{_CVECTOR result;result.x=X;result.y=Y;res
 inline float FABLE_FASTCALL GFDotProduct(const C3DVector& a,const C3DVector& b) {
     float result=a.X*b.X+a.Y*b.Y+a.Z*b.Z;
     return result;
+}
+#elif defined(FABLE_RETAIL_LIB_VECTOR_TOOLS_DOT_PASS32)
+// FableWin 01D9E1B0 has only vector1 and vector2. The x87 store is the scalar return.
+inline float FABLE_FASTCALL GFDotProduct(const C3DVector& vector1, const C3DVector& vector2)
+{
+    return vector1.X * vector2.X + vector1.Y * vector2.Y + vector1.Z * vector2.Z;
 }
 #endif
 

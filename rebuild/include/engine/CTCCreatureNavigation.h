@@ -40,6 +40,9 @@ class CTCCreatureNavigation : public CTCBase {
 #ifdef FABLE_RETAIL_GROUP_ACTION_NAVIGATION
 public:
     void SetPThingToNotAvoid(const CThing*);
+#ifdef FABLE_RETAIL_GROUND_AVOIDANCE_PASS32
+    const CThing* GetPThingToNotAvoid() const { return PThingToNotAvoid.Get(); }
+#endif
     void SetProximityForDirectApproach(float proximity) { ProximityForDirectApproach = proximity; }
 #endif
 #ifdef FABLE_RETAIL_AI_CREATURE_UPDATE_PASS29

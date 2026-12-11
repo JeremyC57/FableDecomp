@@ -63,6 +63,13 @@ FABLE_STATIC_ASSERT(sizeof(CTextTag)==8);
 #endif
 class CTextEntry : public CResource {
 public:
+#ifdef FABLE_RETAIL_TALK_TEXT_ENTRY_VIRTUALS_PASS32
+    // Both original PDBs and RTTI 0129B4A4. The Release callback occupies slot 1, followed by this override.
+    CTextEntry();
+    CTextEntry(CCountedPointer<CBankFileAsyncData>& fileData, const CDataBankTextEntry* owner);
+    // The implicit destructor emits the retail body at 009CB350 and the deleting wrapper at 009CB330.
+    virtual bool UnloadResource();
+#endif
 #ifdef FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
     // Both original PDBs; native009c8de0 and Sizeof009c7d90.
     void ReadFromDataStream(CDataInputStream& info_stream);
@@ -87,7 +94,12 @@ public:
     unsigned char Tags[0x38 - 0x2c];                                               // +0x2C CArray<CTextTag>
 #endif
     CCountedPointer<CBankFileAsyncData> PFileData;                                 // +0x38
+#ifdef FABLE_RETAIL_TALK_TEXT_ENTRY_VIRTUALS_PASS32
+    // Ego_r and FableWin LF_POINTER -> LF_MODIFIER(const) -> CDataBankTextEntry.
+    const CDataBankTextEntry* Owner;
+#else
     CDataBankTextEntry* Owner;                                                     // +0x40
+#endif
 };
 FABLE_STATIC_ASSERT_AT(68, offsetof(CTextEntry, Text) == 0x28);
 FABLE_STATIC_ASSERT_AT(69, offsetof(CTextEntry, PFileData) == 0x38);
@@ -119,7 +131,13 @@ public:
 class CDataBankEntry { };
 class CDataBankTextEntry : public CDataBankEntry {
 public:
+#ifdef FABLE_RETAIL_TALK_TEXT_ENTRY_VIRTUALS_PASS32
+    // FableWin 02F744D0: the const member passes null to CIVCountedPointer<CTextEntry>::Reset.
+    mutable CIVCountedPointer<CTextEntry> PText;
+    void Unload() const { PText.Reset(0); }
+#else
     CIVCountedPointer<CTextEntry> PText;                                           // +0x00
+#endif
     long NarratorIndex;                                                            // +0x04
     long GetNarratorIndex() const { return NarratorIndex; }
 #ifdef FABLE_RETAIL_NGAMETEXT_CDATABANK_NOTIFYENTRYADDED

@@ -37,18 +37,31 @@ protected:
     std::basic_string<unsigned short> Data;
 public:
     long NoRefs;
-#ifdef FABLE_RETAIL_CWIDESTRINGDATA_CTOR_TEXT
+#ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+    // Original lib_wide_string constructors. Both allocation paths expand these.
+    FABLE_FORCEINLINE CWideStringData(const wchar_t* text) : Data(text), NoRefs(1) {}
+    FABLE_FORCEINLINE CWideStringData(const wchar_t* text, long length) : Data(text, length), NoRefs(1) {}
+#elif defined(FABLE_RETAIL_CWIDESTRINGDATA_CTOR_TEXT)
     // Opt-in (NF220, q12401: row 0x0099C120): Ego_r.pdb / FableWin.pdb ??0CWideStringData@@QAE@PB_WJ@Z (public). Declaration only.
     CWideStringData(const wchar_t* text, long length);
 #endif
 #ifdef FABLE_RETAIL_CWIDESTRINGDATA_APPEND_CHAR
     // Opt-in (NF220, q12401: row 0x0099C120): Ego_r.pdb / FableWin.pdb ?Append@CWideStringData@@QAEX_W@Z (public). Declaration only.
+#ifdef FABLE_RETAIL_CWIDESTRING_FILL_PASS32
+    FABLE_FORCEINLINE void Append(wchar_t character) { Data.append(1, character); }
+#else
     void Append(wchar_t character);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS24
     void Append(const wchar_t* text,long length) {
+#ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+        if (length == -1) Data.append(text);
+        else Data.append(text, length);
+#else
         if (length < 0) Data.append(text);
         else Data.append(text, text + length);
+#endif
     }
 #endif
     bool operator==(const CWideStringData& other) const { const std::basic_string<unsigned short>& other_data=other.Data; return Data==other_data; }
@@ -96,6 +109,33 @@ protected:
     bool UseFastExtend : 1;
 #ifdef FABLE_RETAIL_CCHARSTRING_RESERVE_BODY
     void ExtendData(unsigned long length);
+#ifdef FABLE_RETAIL_BASICSTRING_EXTEND_PASS32
+    static unsigned long FABLE_FASTCALL Align(unsigned long byte_length)
+    {
+        byte_length = (byte_length + 3) >> 2;
+        byte_length <<= 2;
+        return byte_length;
+    }
+    void AllocateDataFromDataLength(unsigned long data_length, T** output)
+    {
+        *output = new T[data_length / sizeof(T)];
+    }
+    void ClearStringEnd(T* data, unsigned long string_length)
+    {
+        unsigned long byte_length = (string_length + 1) * sizeof(T);
+        unsigned long aligned_length = Align(byte_length);
+        memset(reinterpret_cast<unsigned char*>(data) + byte_length, 0, aligned_length - byte_length);
+    }
+    static void FABLE_FASTCALL Copy(T* output, const T* input, unsigned long length)
+    {
+        memcpy(output, input, length * sizeof(T));
+    }
+    static void FABLE_FASTCALL CopyAndTerminate(T* output, const T* input, unsigned long length)
+    {
+        Copy(output, input, length);
+        output[length] = 0;
+    }
+#endif
 public:
     void Reserve(long length) { ExtendData(length); }
 protected:
@@ -196,7 +236,19 @@ public:
     bool operator==(const CBasicString& other) const { if(StringLength!=other.StringLength)return false; return !Compare(PData,other.PData); }
 #endif
     // Ego_r 0x0040C910 / FableWin 0x01899D90 ??8?$CBasicString@D@@QBE_NPBD@Z (retail out-of-line copy 0x004115A0; a TU that holds the template body expands it, 0x009BC120).
-#if defined(FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO)
+#if defined(FABLE_RETAIL_ACTION_INPUT_STRING_COMPARISON_PASS32)
+    // Inline-budget: the punctuation reader at 004112A0 expands this comparison for
+    // the opening symbol and both commas. The closing symbol calls its full 88-byte copy.
+    bool operator==(const T* text) const {
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+        return Compare(PData, text) == 0;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    }
+#elif defined(FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO)
 #ifdef FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
     // Inline-budget: 00E4FB8F calls the 40-byte Compare inside two expanded equalities.
     // The 88-byte standalone equality at 004115A0 expands Compare one level below its own entry.
@@ -389,9 +441,24 @@ public:
     static long MemTrackingID;
 #endif
     CWideString();
+#ifdef FABLE_RETAIL_TALK_TEXT_ENTRY_VIRTUALS_PASS32
+    unsigned long Sizeof() const;
+#endif
 #ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS24
     void SetAsSubString(const wchar_t* data, long length) { SetString(data,length); }
 protected:
+#ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+    // FableWin 02F66970. The receiver shares the other handle's backing store.
+    void SetString(const CWideString& other) {
+        if (&other != this && other.PStringData != PStringData) {
+            if (PStringData) UnassignString();
+            if (other.PStringData) {
+                PStringData = other.PStringData;
+                ++PStringData->NoRefs;
+            }
+        }
+    }
+#endif
     void MakeOwnCopyOfData();
 public:
 #endif
@@ -481,6 +548,9 @@ public:
         if(!PStringData || !other.PStringData)return false;
         return *PStringData==*other.PStringData;
     }
+#ifdef FABLE_RETAIL_CWIDESTRING_RELATIONAL_PASS32
+    bool operator<(const CWideString& other) const;
+#endif
     bool Contains(const CWideString& other) const;             // ?Contains@CWideString@@QBE_NABV1@@Z
 #ifdef FABLE_RETAIL_CWIDESTRING_TEXT_EQ
     // Retail opt-in (chunk 784, row 0x00491AD2): FableWin.pdb ??8CWideString@@QBE_NPBG@Z, inline in retail (0x0049227C..0x004922A7:
@@ -598,6 +668,9 @@ public:
     static long MemTrackingID;
 #endif
     CCharString();
+#ifdef FABLE_RETAIL_TALK_TEXT_ENTRY_VIRTUALS_PASS32
+    unsigned long Sizeof() const;
+#endif
 #ifdef FABLE_RETAIL_CCHARSTRING
     // Retail opt-in (chunk 717): retail's only const char* constructor is ??0CCharString@@QAE@PBDJ@Z 0x0099EBF0 (Ego_r.pdb +
     // FableWin.pdb; no one-argument overload exists in either PDB or in Fable.exe), yet retail converts bare literals
@@ -743,6 +816,8 @@ public:
     // 0x00CC8407, vector ctors at 0x00CD0DA4 / 0x00CD0E20 / 0x00CD0F3B, every vector<CScriptThing>::size() expanded) needs 11..16 more caller
     // tuples per StartsWith expansion; FableWin's (later) debug body (21 i / 56 b) has no assert, so the true carrier is unknown. Its check
     // (Inferred, agentR w22): a non-empty prefix (an empty one matches every string; GetAsCharArray maps a null string to NullChar).
+    // Keep the existing release assertion source line used by RunCutsceneMacro.
+#line 746
     FABLE_FORCEINLINE bool StartsWith(const CCharString& prefix) const { FABLE_RETAIL_ASSERT_ARM(prefix.PStringData != 0); return strncmp(GetAsCharArray(),prefix.GetAsCharArray(),prefix.GetLength())==0; }
 #endif
 #ifdef FABLE_RETAIL_CCHARSTRING_STARTSWITHCASEINSENSITIVE
@@ -843,6 +918,10 @@ public:
     const CCharString& operator=(char c);                       // 0x0099F040
 #endif
     CWideString ToWideString() const;
+#ifdef FABLE_RETAIL_CCHARSTRING_ERASE
+    // Ego_r and FableWin both name this public two-long overload at retail 0099F400.
+    void Erase(long position, long count);
+#endif
 #ifdef FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
     // Retail opt-in (wf13, row 0x009CCEF0): Ego_r.pdb 0x00AFA690 / FableWin.pdb 0x02F61580 ?GetAsLowerCase@CCharString@@QBE?AV1@XZ,
     // out of line in retail at 0x0099ED10. Declaration only.
@@ -1014,6 +1093,13 @@ inline void CCharString::SetString(const CCharString& other)
     }
 }
 inline CCharString::CCharString(const CCharString& other) : PStringData(0) { InitMemory(); SetString(other); }
+#ifdef FABLE_RETAIL_CCHARSTRING_LIST_ASSIGN_PASS32
+inline const CCharString& CCharString::operator=(const CCharString& other)
+{
+    SetString(other);
+    return *this;
+}
+#endif
 inline CCharStringData* CCharString::AllocStringData(const char* text, long length)
 {
     if (length == -1) return new CCharStringData(text);
@@ -1082,6 +1168,20 @@ inline void FABLE_CDECL CCharString::Sprintf(const char* string, ...) {
     buffer[buffer_char_length-1]=0;
     if(no_chars<=buffer_char_length)SetString(&buffer[0],-1);
 }
+
+#ifdef FABLE_RETAIL_CCHARSTRING_APPEND_CSTRING_BODY
+// FableWin 02F619E0, retail 0099F100. The char-string translation unit defines both append overloads.
+inline const CCharString& CCharString::operator+=(const char* text)
+{
+    if (PStringData) {
+        MakeOwnCopyOfData();
+        PStringData->Data.Append(text);
+    } else if (text && *text) {
+        PStringData = new CCharStringData(text);
+    }
+    return *this;
+}
+#endif
 
 #if defined(FABLE_RETAIL_CCHARSTRING_PLUS_EQUALS_INLINE) && defined(FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29)
 // Ego_r and FableWin public operator+=. The primitive text overload computes its length.

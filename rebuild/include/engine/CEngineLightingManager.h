@@ -214,6 +214,11 @@ public:
     // agree_pdb). Declaration only.
     void AddLightPrimitive(const class CEngineInternalPrimitiveShadowedSpotLight& light);   // 0x00B480E0
 #endif
+#ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_SETUPSHADERSPOTLIGHT_NOARGS
+    // Add-only opt-in (agent FIX8, row 0x00BF4570): Ego_r.pdb 0x009BC980 + FableWin.pdb ?SetupShaderSpotLight@CEngineLightingManager@@QAEXXZ,
+    // retail 0x00B47310 (call at 0x00BF4981). Declaration only.
+    void SetupShaderSpotLight();                                         // 0x00B47310
+#endif
 #ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_SPOTLIGHT
     // Opt-in (bwf1 / agentC2, row 0x00BB3E80): Ego_r.pdb / FableWin.pdb ?SetupShaderSpotLight@CEngineLightingManager@@QAEXABVCMatrix3x4@@@Z (0x00B47390).
     void SetupShaderSpotLight(const CMatrix3x4& transform);              // 0x00B47390
@@ -382,6 +387,13 @@ public:
             StateUpdateFlags |= 0xf;
         }
     }
+#ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_PEEKPRIMITIVECOLOURS
+    // Add-only opt-in (agent FIX8, row 0x00BF4570): FableWin.pdb ?PeekPrimitiveDiffuseColour@CEngineLightingManager@@QBEABVCRGBFloatColour@@XZ
+    // (0x02DFAF60) and ?PeekPrimitiveFogColour@..@@QBEABVCRGBFloatColour@@XZ (0x02DFAF40), one PDB each; inline in retail (+0x48 / +0x78 reads at
+    // 0x00BF4ED5 / 0x00BF506F).
+    const CRGBFloatColour& PeekPrimitiveDiffuseColour() const { return PrimitiveDiffuseColour; }
+    const CRGBFloatColour& PeekPrimitiveFogColour() const { return PrimitiveFogColour; }
+#endif
     FABLE_FORCEINLINE void SetSelfIlluminationAmbient(long percentage)
     {
         if (SelfIlluminationAmbientPercentage != percentage) {

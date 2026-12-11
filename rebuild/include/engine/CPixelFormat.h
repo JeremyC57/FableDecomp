@@ -11,7 +11,7 @@ public:
  bool IsValid() const {return FormatIndex!=-1;}
 #endif
  CPixelFormat(_D3DFORMAT format) { Initialise(format); }
-#ifdef FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+#if defined(FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30) || defined(FABLE_RETAIL_TEXTURE_STREAM_SAVE_PASS32)
  class CPixelFormatInit GetInit() const;
 #endif
  // Movie row 0x006286F0: FableWin.pdb ??0CPixelFormat@@QAE@JJJJ@Z (debug only: inline in release). 0x006286F0 calls

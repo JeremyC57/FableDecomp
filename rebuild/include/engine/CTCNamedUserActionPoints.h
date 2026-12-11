@@ -55,6 +55,9 @@ protected:
 };
 class CTCNamedUserActionPoints : public CTCUserActionPointBase {
 public:
+#ifdef FABLE_RETAIL_NAMED_ACTION_POINTS_CREATE_PASS32
+    virtual void OnCreate();
+#endif
 #ifdef FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_STATTYPE_PASS27
     // FableWin 0x01B9F4BB returns the interface key tested by retail 0x007B8840.
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_NAMED_USER_ACTION_POINTS; }

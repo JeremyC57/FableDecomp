@@ -32,6 +32,13 @@ public:
     // Ego_r and FableWin const member, out of line at 007FEBF0.
     bool IsActionPointFree() const;
 #endif
+#ifdef FABLE_RETAIL_VISITED_CTCUSERACTIONPOINTBASE_PASS32
+    // Slot 28 is pure in the base and implemented by both action-point components.
+    virtual bool IsActionPointIndexBlocked(CThing&, C3DVector&, CRightHandedSet&, long) const = 0;
+protected:
+    void UpdateBlockedActionPoints();
+public:
+#endif
     void SetActionPointAsFree(long index);                               // 0x007FEF40
 #ifdef FABLE_RETAIL_SINGLE_USER_ACTION_POINTS_CREATE
 protected:

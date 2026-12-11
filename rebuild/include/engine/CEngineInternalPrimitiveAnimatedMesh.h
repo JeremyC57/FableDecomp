@@ -34,6 +34,10 @@ public:
  // FableWin names the public default constructor; the native constructor calls the base with type 9 and mask 10.
  CEngineInternalPrimitiveAnimatedMesh();
 #endif
+#ifdef FABLE_RETAIL_ANIMATED_MESH_WORLD_BOUNDS_PASS32
+ // Ego_r 00A83550 and FableWin 02E784F0. Overrides the inherited slot 17.
+ virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox& bbox);
+#endif
  virtual void CalcInterpolatedObjectTransform(CMatrix3x4&,float,bool)const;
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ISINSIDEFRUSTUM
  // Opt-in (egod e07, row 0x00BCF040): Ego_r.pdb ?IsInsideFrustum@CEngineInternalPrimitiveAnimatedMesh@@UAE_NABVCEngineCamera@@_N@Z, the override

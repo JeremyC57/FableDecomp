@@ -25,15 +25,22 @@ protected:
     virtual ~CPhysicsFacesSegmentBranch();                                // slot 3 0x00A86F60 ??_ECPhysicsFacesSegmentBranch@@MAEPAXI@Z (both PDBs ??1CPhysicsFacesSegmentBranch@@MAE@XZ, protected)
     virtual void GetPossibleCollisionSet(float, const C3DVector&, const C3DVector&, std::vector<long, std::allocator<long> >&) const; // slot 4 0x00A86030 ?GetPossibleCollisionSet@CPhysicsFacesSegmentBranch@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z
 public:
+#ifdef FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
+    CPhysicsFacesSegmentBranch(const CArray<C3DTriangle2>& face_list, const CArray<C3DVector>& point_list,
+        const CPlane& parent_dividing_plane, const CArray<unsigned short>& parent_positive_list,
+        const CArray<unsigned short>& parent_negative_list, long level);
+    CPlane ChildDividingPlane;
+#else
     unsigned char              ChildDividingPlane[0x10];     // +0x04 CPlane
+#endif
     CIPhysicsFacesSegmentBase* PositiveChild;                // +0x14
     CIPhysicsFacesSegmentBase* NegativeChild;                // +0x18
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CPhysicsFacesSegmentBranch) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentBranch, ChildDividingPlane) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentBranch, PositiveChild) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentBranch, NegativeChild) == 0x18);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CPhysicsFacesSegmentBranch) == 0x1c);
+FABLE_STATIC_ASSERT_AT(34, offsetof(CPhysicsFacesSegmentBranch, ChildDividingPlane) == 0x4);
+FABLE_STATIC_ASSERT_AT(35, offsetof(CPhysicsFacesSegmentBranch, PositiveChild) == 0x14);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CPhysicsFacesSegmentBranch, NegativeChild) == 0x18);
 #else
 #pragma pack(push, 1)
 struct CPhysicsFacesSegmentBranch {

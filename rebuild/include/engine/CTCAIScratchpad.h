@@ -115,6 +115,9 @@ public: float FollowDistance;
 public: bool AttackHeroOnSight;
 public: long TimeToSpendHarassingHero;
 public: float CombatNearbyEnemyFleeingBreakOffRange;
+#ifdef FABLE_RETAIL_HOVER_ENEMY_FLEEING_PASS32
+    float GetCombatNearbyEnemyFleeingBreakOffRange() const { return CombatNearbyEnemyFleeingBreakOffRange; }
+#endif
 public: float CombatNearbyBreakOffRange;
 public: bool StealStealableItems;
 public: bool RecoverStealableItems;

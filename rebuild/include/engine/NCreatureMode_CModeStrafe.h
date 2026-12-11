@@ -1,5 +1,39 @@
 #ifndef FABLE_ENGINE_NCREATUREMODE_CMODESTRAFE_H
 #define FABLE_ENGINE_NCREATUREMODE_CMODESTRAFE_H
+#ifdef FABLE_RETAIL_NCREATUREMODE_STRAFING_NAME_PASS32
+// The two GetStrafingAnimationName overloads share the original creature_mode_strafe TU.
+// The thing overload needs a visible vector overload to retain its read-only argument effects.
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/EMovementType.h"
+namespace NCreatureMode {
+#ifdef FABLE_RETAIL_NCREATUREMODE_STRAFING_NAME_VISIBLE_COPY_PASS32
+inline
+#endif
+CCharString FABLE_FASTCALL GetStrafingAnimationName(const C3DVector& velocity, const C3DVector& facing_dir, EMovementType)
+{
+    const float MIN_RECOGNISABLE_SPEED = 0.005f;
+    C3DVector norm_vel(velocity);
+    C3DVector norm_facing(facing_dir);
+    norm_vel.Z = norm_facing.Z = 0.0f;
+    float speed = velocity.GetAccurateMagnitude();
+    if (speed > DELTA_NOTIONAL_ZERO)
+        norm_vel /= speed;
+    if (norm_facing.IsNonZero())
+        norm_facing.AccurateNormalise();
+    C3DVector perpendicular = norm_vel.Cross(norm_facing);
+    float cos_theta = norm_vel.Dot(norm_facing);
+    CCharString anim_name("STRAFE_IDLE", -1);
+    if (speed > MIN_RECOGNISABLE_SPEED) {
+        if (fabs(cos_theta) > 1.0f / GFRoot(2.0f))
+            anim_name = cos_theta < 0.0f ? "STRAFE_MOVEMENT_BACK" : "STRAFE_MOVEMENT_FORWARD";
+        else
+            anim_name = perpendicular.Z < 0.0f ? "STRAFE_MOVEMENT_LEFT" : "STRAFE_MOVEMENT_RIGHT";
+    }
+    return anim_name;
+}
+}
+#endif
 #ifdef FABLE_RETAIL_NCREATUREMODE_CMODESTRAFE_PASS24
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CAnimFilterOfGroup.h"
@@ -22,6 +56,10 @@ public:
     virtual void OnActivate();                                   // slot 5, 0x008E9A30
 #endif
 private:
+#ifdef FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+    // FableWin 02AD86D0, expanded in retail AnimUpdate at 008E9BC0.
+    void SetUpStrafingAnimation(const CCharString& anim_name);
+#endif
     bool GetBestFrameInAimingAnim(float& frame) const;   // 0x008E9460
     float         AnimMovementDistance;                  // +0x1c
     CCharString   StrafeAnimName;                        // +0x20

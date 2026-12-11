@@ -757,4 +757,43 @@ template<> inline CCountedPointer<CCreatureActionBase>::~CCountedPointer();
 
 #endif
 
+#ifdef FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+// Retail keeps these size-optimized standalone members at 004291DE, 00429C15
+// and 00429C53. The inventory map also expands their ordinary inline definitions.
+namespace NUISystem { class CComponent; }
+
+template<> inline void CCountedPointer<NUISystem::CComponent>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+
+template<> inline CCountedPointer<NUISystem::CComponent>::CCountedPointer(NUISystem::CComponent* data)
+    : Data(data)
+{
+    if (data)
+        Info = new CCPPointerInfo(1, DeleteData, Data);
+    else
+        Info = 0;
+}
+
+template<> inline CCountedPointer<NUISystem::CComponent>::~CCountedPointer()
+{
+    ReleaseData();
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
+
 #endif // FABLE_ENGINE_CCOUNTEDPOINTER_H

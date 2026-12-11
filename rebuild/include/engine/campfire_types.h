@@ -68,7 +68,16 @@ public: void SetAsMoveToPos(const C3DVector&,const CNavigationInput&);
 #ifdef FABLE_RETAIL_CBRAINOUTPUT_ACTION_CALLED_PASS24
 public: void SetAsPerformAction(const CCreatureActionBase& action);
 #else
+#ifdef FABLE_RETAIL_CBRAINOUTPUT_PERFORM_ACTION_RESET_PASS32
+// FableWin 02833128 calls reset, whose body at 01D78640 forwards to Reset.
+public:
+    void SetAsPerformAction(const CCreatureActionBase& action) {
+        Types |= 8;
+        PAction.reset(action.Clone());
+    }
+#else
 public: void SetAsPerformAction(const CCreatureActionBase& action) { Types |= 8; PAction.Reset(action.Clone()); }
+#endif
 #endif
 public: const C3DVector& PeekLookAtPos() const;
 public: const CThing* PeekLookAtThing() const;

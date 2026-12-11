@@ -24,6 +24,10 @@ public:
     // DeleteAllRegions (0x00507C93). Declaration only.
     void Cleanup();
 #endif
+#ifdef FABLE_RETAIL_VISITED_CENGINEMANAGER_PASS32
+    // Ego_r 005A58D0 and FableWin 01E8E940. Retail 00640430.
+    void SetMapAsUnloaded(long map);
+#endif
     void AddMap(long map);                                  // 0x006403A0
     void AddChangedArea(const C2DBoxI& area);               // 0x00640560
 #ifdef FABLE_RETAIL_CENGINEMANAGER_ONRENDER

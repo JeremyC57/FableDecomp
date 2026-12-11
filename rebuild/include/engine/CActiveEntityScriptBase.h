@@ -25,8 +25,17 @@
 #include "engine/CSpawnedFuncBase.h"
 class CEntityScriptBase;
 
+#if defined(FABLE_RETAIL_ACTIVE_ENTITY_BASE_CLEANUP_PASS32) && defined(_MSC_VER)
+// Inline-budget: 00DF9B50 expands both member destructors and the base destructor.
+class __declspec(novtable) CActiveEntityScriptBase : public CSpawnedFuncBase {
+#else
 class CActiveEntityScriptBase : public CSpawnedFuncBase {
+#endif
 public:
+#ifdef FABLE_RETAIL_ACTIVE_ENTITY_BASE_CLEANUP_PASS32
+    // This TU's externally defined constructor still installs the native base vtable.
+    FABLE_FORCEINLINE virtual ~CActiveEntityScriptBase() {}
+#endif
     CActiveEntityScriptBase(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags);   // 0x00CE1110
     virtual void OnPredicateFail();                                      // slot 5  0x00CE1090
     virtual void OnInterrupted();                                        // slot 6  0x00CE10A0
@@ -39,9 +48,9 @@ public:
     CScriptThing                       Entity;                           // +0x48
 };
 #if defined(_MSC_VER)   // VC7.1 aligns the unsigned __int64 member to 8 (tail pad 0x54 -> 0x58); the i386 SysV ABI aligns it to 4
-FABLE_STATIC_ASSERT(sizeof(CActiveEntityScriptBase) == 0x58);
+FABLE_STATIC_ASSERT_AT(42, sizeof(CActiveEntityScriptBase) == 0x58);
 #endif
-FABLE_STATIC_ASSERT(offsetof(CActiveEntityScriptBase, Entity) == 0x48);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CActiveEntityScriptBase, Entity) == 0x48);
 
 #endif // FABLE_RETAIL_NSCRIPT && FABLE_RETAIL_SUSPENDABLE_PROCESS
 #endif // FABLE_ENGINE_CACTIVEENTITYSCRIPTBASE_H

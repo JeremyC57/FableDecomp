@@ -36,6 +36,10 @@ public:
 #ifdef FABLE_RETAIL_BACKGROUND_VERTEX_HELPERS_PASS28
     CEngineLandscapeMap* PeekMap() const { return Map; }
 #endif
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PEEKBOUNDINGBOX
+    // FableWin 02CC8420, non-const this and a const reference to BoundingBox.
+    const C3DBoundingBox& PeekBoundingBox() { return BoundingBox; }
+#endif
     struct CLODLoadInfo {
         long FileBlockPos;
         long FileBlockSize;

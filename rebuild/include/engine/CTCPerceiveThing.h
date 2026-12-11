@@ -37,7 +37,12 @@ public:
  virtual void OnLevelUnload();
  virtual void OnSetInLimbo(bool p0);
  bool IsThingLineOfSight() const { return LineOfSight; }
+#ifdef FABLE_RETAIL_PLAYER_SIGHT_PAIR_PASS32
+ // The 00744870 player predicate reads ExtendedLineOfSight at +0x2e.
+ bool IsThingExtendedLineOfSight() const { return ExtendedLineOfSight; }
+#else
  bool IsThingExtendedLineOfSight() const;
+#endif
  bool IsThingIgnoreFOVLineOfSight() const;
 #ifdef FABLE_RETAIL_SEEK_ENEMY_UPDATE_PASS29
  bool IsThingSmelt() const { return Smelt; }
@@ -61,7 +66,11 @@ public:
  // Opt-in (chunk Q16, row 0x00957DB0 CAIStateGroup_MinionBehaviourCrowdBase::Update): IsAwareOfThing expanded in retail (`fld [+0x18];
  // fucompp` against 0.0f at 0x00957E30) while IsAwarenessOfThingDirect is called out of line (0x00744430 `mov al,[ecx+30h]; ret`,
  // Ego_r.pdb ?IsAwarenessOfThingDirect@CTCPerceiveThing@@QBE_NXZ).
+ #ifdef FABLE_RETAIL_AWARENESS_SIZE_OWNER_PASS32
+ bool IsAwareOfThing() const;
+#else
  bool IsAwareOfThing()const{return AwarenessTimer!=0.0f;}
+#endif
  bool IsAwarenessOfThingDirect() const;
 #else
  bool IsAwareOfThing() const;
@@ -279,6 +288,10 @@ public:
     bool IsThingIgnoreFOVLineOfSight() const { return IgnoreFOVLineOfSight; }
     bool IsThingSmelt() const { return Smelt; }
     bool IsThingHeard() const { return Heard; }
+#ifdef FABLE_RETAIL_SECURITY_SWEEP_PERCEPTION_PASS32
+    // FableWin 02B9706E uses IsThingPerceived; retail 0093FDA9 checks LineOfSight then Smelt.
+    bool IsThingPerceived() const { return IsThingLineOfSight() || IsThingSmelt(); }
+#endif
     float GetSightRadius() const;                                        // 0x007448F0
 #endif
 #ifdef FABLE_RETAIL_CTCPERCEIVETHING_RADII

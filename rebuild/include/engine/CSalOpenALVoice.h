@@ -47,6 +47,16 @@ protected:
 #ifdef FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
     virtual int GetBufferID(CSalBuffer&, unsigned int&);
 #endif
+#ifdef FABLE_RETAIL_CSALOPENALVOICE_SETBUFFER
+    // GameCODA 2.10 SalOpenALVoice.obj defines the protected overload and CreateQueue.
+    int SetBuffer(CSalBuffer&);
+    int CreateQueue(const CCodaBufferQueue&) {
+        m_nQueueAdd = 0;
+        m_nQueued = 0;
+        m_pcBuffer = 0;
+        return 0;
+    }
+#endif
     unsigned int m_uiVoice;
     unsigned int m_nQueueAdd;
     unsigned int m_nQueued;

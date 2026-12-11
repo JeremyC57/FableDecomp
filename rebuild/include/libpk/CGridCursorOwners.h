@@ -1,0 +1,52 @@
+#ifndef FABLE_LIBPK_CGRIDCURSOROWNERS_H
+#define FABLE_LIBPK_CGRIDCURSOROWNERS_H
+#include "libpk/CGridCursor.h"
+
+class CRegionMap {
+public:
+    unsigned long Record[15];
+    CRegionMap(float radius, float cellSize);
+    ~CRegionMap();
+};
+
+struct CGridCellKey {
+    union {
+        struct { float X, Y; };
+        unsigned __int64 Packed;
+    };
+    C3DVector GetPositionImpl() const;
+    C3DVector GetPosition() const {
+        C3DVector position = GetPositionImpl();
+        return position;
+    }
+};
+
+#ifdef FABLE_RETAIL_AMBIENT_EVENT_PASS32
+struct CGridHeightProvider {
+    virtual float GetHeight(CGridCellKey key) = 0;
+    virtual long GetTrackId(CGridCellKey key) = 0;
+};
+#endif
+
+struct CSequenceTrack {
+    unsigned char Unrecovered00[0x0c];
+    float Start, End;
+    void Play(const C3DVector& position, float duration);
+    void Finish(unsigned long index);
+};
+
+struct CGridFractionVisitor : CGridCursorVisitor {
+    CVector3* Fraction;
+    CGridFractionVisitor(CVector3* fraction);
+    virtual void Visit(void* item);
+};
+
+struct CMaxValueVisitor : CGridCursorVisitor {
+    float m_max;
+    CMaxValueVisitor();
+    virtual void Visit(void* item);
+};
+
+CGridCellKey* __fastcall AddCellOffset(CGridCellKey* destination, const CGridCellKey& origin,
+                              const C2DVector* offset);
+#endif

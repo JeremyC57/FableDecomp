@@ -29,10 +29,14 @@ public:
     virtual EAIStateGroupType GetStateGroupType() const;                  // slot 8 0x00900C50 ?GetStateGroupType@CAIStateGroup_HoverAttack@@UBE?AW4EAIStateGroupType@@XZ
     virtual void Update();                                                // slot 12 0x0091E050 ?Update@CAIStateGroup_HoverAttack@@UAEXXZ
     virtual bool IsCombatStateGroup() const;                              // slot 20 0x00900C4D ?IsCombatStateGroup@CAIStateGroup_HoverAttack@@UBE_NXZ
+#ifdef FABLE_RETAIL_HOVER_ENEMY_FLEEING_PASS32
+protected:
+    bool IsEnemyRunningAway() const; // Published protected const predicate, 0091E270.
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_HoverAttack) == 0x1c);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CAIStateGroup_HoverAttack) == 0x1c);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

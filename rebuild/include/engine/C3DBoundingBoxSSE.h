@@ -72,4 +72,22 @@ namespace fable_portable
     __asm movss result, xmm2
 #endif
 
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEPATCH_RENDER_FOREGROUND_PASS32
+#include "engine/C3DBoundingBox.h"
+#include "engine/GFLimit.h"
+extern bool GEnableSIMD;                                       // 0x013D2880
+FABLE_FORCEINLINE float C3DBoundingBox::CalcShortestDistanceToPointSquared(const C3DVector& point) const
+{
+    if (GEnableSIMD) {
+        float result;
+        GF_SSE_BOX_DISTANCE_SQUARED(this, point, result);
+        return result;
+    }
+    C3DVector closest(point);
+    GFLimit(closest.X, MinCoord.X, MaxCoord.X);
+    GFLimit(closest.Y, MinCoord.Y, MaxCoord.Y);
+    GFLimit(closest.Z, MinCoord.Z, MaxCoord.Z);
+    return (point - closest).GetSquaredMagnitude();
+}
+#endif
 #endif  // FABLE_ENGINE_C3DBOUNDINGBOXSSE_H

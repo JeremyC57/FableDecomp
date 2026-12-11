@@ -15,6 +15,9 @@ public:
     virtual void RegisterMain();
     virtual void Main();
     virtual void Init();
+#ifdef FABLE_RETAIL_SCYTHE_INFO_CUTSCENE_MEMBER_PASS32
+    void PlayCutscene(CCharString, bool);
+#endif
     bool MissionSucceeded;
     std::map<CCharString,CCharString> cs_args;
     std::map<CCharString,CScriptGameResourceObjectScriptedThingBase> cs_chars;

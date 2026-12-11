@@ -4,7 +4,13 @@
 class CThing;
 // Both original PDBs; actual donor026fb6e0 and native007bedf0.
 namespace NThingShot {C3DVector FABLE_FASTCALL GetCreatureFireAtPos(const CThing& creature);}
-#ifdef FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+#ifdef FABLE_RETAIL_CREATE_SHOT_PASS32
+class CRightHandedSet;
+namespace NThingShot {
+void FABLE_FASTCALL GetCreatureFirePosAndOrientation(const CThing&, C3DVector&, CRightHandedSet&);
+}
+#endif
+#if defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) || defined(FABLE_RETAIL_CREATE_SHOT_PASS32)
 class CRightHandedSet;
 class CMeleeCombatAbilityDef;
 template<class T> class CDefPointer;

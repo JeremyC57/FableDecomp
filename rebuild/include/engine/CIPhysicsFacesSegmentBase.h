@@ -17,7 +17,11 @@ public:
     virtual bool HasChildren() const = 0;
     virtual long Sizeof() const = 0;
     virtual long GetNoFaces() const = 0;
+#ifdef FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
+    virtual ~CIPhysicsFacesSegmentBase() { }
+#else
     virtual ~CIPhysicsFacesSegmentBase();
+#endif
     // Native00a86ea0: thiscall, five stack parameters,ret20; both PDB symbols QBEX.
     void GetCollidedWithTriangles(const CPhysicsMesh*,float,const C3DVector&,
         const C3DVector&,std::vector<long>&) const;
@@ -25,6 +29,11 @@ protected:
 #ifdef FABLE_RETAIL_CIPHYSICS_DIVIDING_PLANE_PASS24
     // Retail opt-in (Codex pass 24): both PDBs spell the protected static at 0x00A86110.
     static CPlane FABLE_FASTCALL CalculateDividingPlane(const CArray<C3DVector>& point_list, const CArray<C3DTriangle2>& faces_list, const CArray<unsigned short>& triangle_indices, long level);
+#endif
+#ifdef FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CALCULATE_PASS32
+    static bool FABLE_FASTCALL Calculate(const CArray<C3DTriangle2>& face_list, const CArray<C3DVector>& point_list,
+        const CArray<unsigned short>& parent_indices, long level, CPlane& dividing_plane,
+        CArray<unsigned short>& positive_list, CArray<unsigned short>& negative_list);
 #endif
     virtual void GetPossibleCollisionSet(float,const C3DVector&,const C3DVector&,
         std::vector<long>&) const = 0;

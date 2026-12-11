@@ -73,6 +73,12 @@ namespace NHeroInformationScreens { class CManager; }
 // bytes in retail; FableWin.pdb ?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ is inline in Ego_r.pdb and retail
 // (CTCTavernGame::FrameUpdate reads the singleton's byte +0xFD = +0x18 + DisplayingText +0xE5 in place, 0x005EBA74).
 class CPlayerGui : public CTBaseSingletonNoDefaultAlloc<CPlayerGui> {
+#ifdef FABLE_RETAIL_PLAYERGUI_FORMAT_STRING_PASS32
+public:
+    static void FABLE_FASTCALL FormatStringForArea(const class C2DBoxF& area, const class CFontBank& font,
+                                                    const class CWideString& input_string, class CWideString& output_string);
+private:
+#endif
 #if defined(FABLE_RETAIL_CPLAYERGUI_SETSHOWMONEYBAG) && defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
 public:
     // Opt-in (NF431, row 0x00891C40 CGameScriptInterface::DisplayMoneyBag): FableWin.pdb ?SetShowMoneyBag@CPlayerGui@@QAEX_N@Z (public,

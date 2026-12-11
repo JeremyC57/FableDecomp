@@ -103,7 +103,10 @@ public:
  // `or byte [animator+94h],1`), ?GetMainAnimType@CAnimateThing@@QBEJXZ (inline: MainAnimSet.Type +0x50) and Ego_r.pdb / FableWin.pdb
  // ?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z (0x0070D8C0). Needs FABLE_RETAIL_CANIMATETHING_MAINANIM (PeekMainAnim) and
  // FABLE_RETAIL_CANIMSET_TYPE.
-#ifdef FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED
+#ifdef FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+ // FableWin 01D92820 checks the vector, then calls CAnimSet::IsFinished.
+ bool IsMainAnimFinished() const { return CurrentAnim.MainAnimSet.Anims.empty() || CurrentAnim.MainAnimSet.IsFinished(); }
+#elif defined(FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED)
  // NF59 (queue q10507): 0x0070C0E0 is the private const ?IsAnimationFinished@CAnimateThing@@ABE_NXZ (Ego_r.pdb 0x005752F0 / FableWin.pdb
  // 0x01E96330; retail placement = FableWin order GetMeshBank / IsAnimationFinished / AnimsCanBeIgnored). FableWin's public
  // IsMainAnimFinished (0x01D92820; no Ego_r copy, inline in release) is the wrapper a non-member caller (0x00665860) reaches it through;
@@ -133,6 +136,12 @@ public:
 #ifdef FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED
 private:
  bool IsAnimationFinished()const;                                      // 0x0070C0E0
+#endif
+#ifdef FABLE_RETAIL_CANIMATETHING_CACHE_UPDATE_PASS32
+public:
+ void GetPMeshAnims(C3DAnimationBlendState** panim1, C3DAnimationBlendState** panim2) const;
+private:
+ void UpdateCachedAnims() const;
 #endif
 private:
  CCompleteAnimation CurrentAnim;
@@ -170,7 +179,12 @@ private:
  float Scale,ChangeAlphaBy;
  long AnimDelay;
  bool Interruptable:1;
+#ifdef FABLE_RETAIL_CANIMATETHING_CACHE_UPDATE_PASS32
+ unsigned long CurrentAnimRefreshStamp;
+ mutable unsigned long LastAnimRefreshStamp;
+#else
  unsigned long CurrentAnimRefreshStamp,LastAnimRefreshStamp;
+#endif
  CThing& ParentThing;
 public:CAnimFromFileInfo AnimFromFileInfo;
 };

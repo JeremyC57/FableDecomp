@@ -14,6 +14,18 @@
 #include "engine/CMessageEvent.h"
 #include "engine/C3DVector.h"
 class CThing; class CThingAICreature;
+#ifdef FABLE_RETAIL_VISITED_REGIONS_PASS32
+// Ego_r, Ego_d and FableWin agree on the base and the two frame bounds.
+class CMessageEventFilter_OccuredBetween : public std::unary_function<CMessageEvent,bool> {
+public:
+    CMessageEventFilter_OccuredBetween(long min_frame, long max_frame)
+        : MinFrame(min_frame), MaxFrame(max_frame) {}
+    bool operator()(const CMessageEvent&) const;
+private:
+    long MinFrame;
+    long MaxFrame;
+};
+#endif
 class CMessageEventFilter_IsOfType
 #if defined(FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT) || defined(FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD) || defined(FABLE_RETAIL_YELLFORHELP_UPDATE)
  : public std::unary_function<CMessageEvent,bool>

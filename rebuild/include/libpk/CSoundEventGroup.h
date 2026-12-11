@@ -5,6 +5,13 @@
 #ifdef FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
 #include "libpk/CSoundPosition.h"
 #endif
+#ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+#include "libpk/CSampleRef.h"
+#include "libpk/CSoundPosition.h"
+#include "libpk/CVirtualPlayer.h"
+struct CPhysicalPlayer;
+struct CSoundChannel;
+#endif
 struct CSoundEventManager;
 class CSoundEventGroup;
 // Descriptive audio-library identities: original names absent from all three PDBs.
@@ -29,9 +36,29 @@ public:
     virtual void SetPositionParameters(CSoundEventManager* manager,float first,float second);
     virtual void ApplyPan(CSoundEventManager* manager,float pan);
     virtual bool GetPositionFlag(CSoundEventManager* manager);
+#ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+    virtual float GetGain(CSoundEventManager* manager, long* remaining);
+    virtual long GetPlaybackKind(CSoundEventManager* manager);
+    virtual bool QueryAudible(CSoundEventManager* manager);
+    CSoundEvent();
+    ~CSoundEvent();
+    void CheckState(long expected);
+    long GetMode();
+    void SetUserPitch(float pitch);
+    void SetUserGain(float gain);
+    void Set3DPosition(const CSoundPosition& position);
+    void Set2DPosition(float pan);
+    void UpdateTrackedParameters(CSoundEventManager* manager);
+#endif
     unsigned char UnrecoveredState04[8];
     long Index;
-#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
+#ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+    unsigned char UnrecoveredState10[4];
+    unsigned long Priority;
+    CSampleRef Sample;
+    unsigned long Pending;
+    unsigned char UnrecoveredState2c[4];
+#elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23)
 #ifdef FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
     // NF63 (round 7, row 0x00C120A0): the pointer-identity keys the manager's stop filters compare (+0x10 by StopEventsWithField10
     // 0x00C12460, +0x18 by 0x00C120A0, +0x24 by StopEventsWithField24 0x00C12520); descriptive names in the header's Field<offset>
@@ -61,7 +88,15 @@ public:
 #endif
     CSoundEventGroup* Group;
     CSoundEvent* Next;
-#ifdef FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
+#ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+    CQuadHolder PositionHolder;
+    CVirtualPlayer VirtualPlayer;
+    CPhysicalPlayer* PhysicalPlayer;
+    CSoundChannel* Channel;
+    unsigned long Dirty;
+    unsigned short State, TrackFlags;
+    unsigned char UnrecoveredStateb0[4];
+#elif defined(FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23)
     CQuadHolder PositionHolder;
     void* PPlayingData;
     unsigned char UnrecoveredState4c[0x68];
@@ -69,6 +104,12 @@ public:
     unsigned char UnrecoveredState38[124];
 #endif
 };
+#ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+FABLE_STATIC_ASSERT_AT(101, offsetof(CSoundEvent, Sample) == 0x18);
+FABLE_STATIC_ASSERT_AT(102, offsetof(CSoundEvent, PositionHolder) == 0x38);
+FABLE_STATIC_ASSERT_AT(103, offsetof(CSoundEvent, VirtualPlayer) == 0x78);
+FABLE_STATIC_ASSERT_AT(104, offsetof(CSoundEvent, TrackFlags) == 0xAE);
+#endif
 // Layout: C240BF array stride12; ctorC29F50 vptr0, Index4=-1, First8=null.
 // Slots012B40A4..012B40C4 correspond exactly to the concrete event prefix.
 class CSoundEventGroup {

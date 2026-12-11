@@ -283,7 +283,13 @@ CVertexShader GetFixedFunctionVertexShader(EVertexType);
 public:
 IDirect3DDevice9* GetD3DDevice();
 public:
+#ifdef FABLE_RETAIL_CSHADERRENDERMANAGER_GETMAXIMUMLIGHTS
+// Add-only opt-in (agent FIX8, row 0x00BF4570): FableWin.pdb ?GetMaximumLights@CShaderRenderManager@@QAEJXZ (0x02E012F0, `mov eax,6`, one
+// PDB); inline in retail (0x00BF4655 `mov ebx,5` = GetMaximumLights() - 1).
+long GetMaximumLights() { return 6; }
+#else
 long GetMaximumLights();
+#endif
 public:
 void RegisterVertexShaderConstantLayout(long index, const CVertexShaderConstantLayout* layout);
 public:

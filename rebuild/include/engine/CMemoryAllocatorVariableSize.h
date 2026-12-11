@@ -1,6 +1,9 @@
 #ifndef FABLE_ENGINE_CMEMORYALLOCATORVARIABLESIZE_H
 #define FABLE_ENGINE_CMEMORYALLOCATORVARIABLESIZE_H
 #include "engine/CMemoryAllocatorBase.h"
+#ifdef FABLE_RETAIL_ALLOCATOR_REMOVE_TREE_PASS32
+class CDeletedNodeChildInfo;
+#endif
 // Original PDB nested types and complete storage; native field offsets preserved.
 class CMemoryAllocatorVariableSize : public CMemoryAllocatorBase {   // Ego_r.pdb: 0xc38 bytes
 public:
@@ -57,6 +60,16 @@ public:
         unsigned char     ID;                   // +0x1d
     };
 protected:
+#ifdef FABLE_RETAIL_ALLOCATOR_REMOVE_TREE_PASS32
+#ifdef FABLE_RETAIL_ALLOCATOR_INSERT_TREE_PASS32
+    void InsertFixup(CMemoryArea* area);
+    void InsertIntoTree(CMemoryArea* root, CMemoryArea* area);
+#endif
+    void RotateLeft(CMemoryArea* node);
+    void RotateRight(CMemoryArea* node);
+    void RemoveFromTree(CMemoryArea* area_to_remove);
+    void RemoveFromTreeFixup(CMemoryArea* area, const CDeletedNodeChildInfo* info);
+#endif
     CMemoryAreaChunk* PFirstChunk;              // +0xc1c
     long              MinChunkSize;             // +0xc20
     long              NoFreesSinceConsolidation;   // +0xc24
@@ -108,6 +121,18 @@ public:
 protected:
     CMemoryAreaChunk* NewChunk(long request_size);
 };
+
+#ifdef FABLE_RETAIL_ALLOCATOR_REMOVE_TREE_PASS32
+// Ego_r and FableWin describe the null child passed to the red-black deletion fixup.
+class CDeletedNodeChildInfo {
+public:
+    bool LeftChild;
+    CMemoryAllocatorVariableSize::CMemoryArea* PParent;
+    unsigned char Colour;
+    bool Valid;
+};
+FABLE_STATIC_ASSERT(sizeof(CDeletedNodeChildInfo) == 12);
+#endif
 
 #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOC_FROM_AREA
 inline CMemoryAllocatorVariableSize::CMemoryArea* FABLE_FASTCALL CMemoryAllocatorVariableSize::CMemoryArea::Create(void* pstart,CMemoryAreaChunk* pparent_chunk,unsigned long data_size)

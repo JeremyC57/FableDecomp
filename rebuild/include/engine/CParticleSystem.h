@@ -38,6 +38,11 @@ public:
  // Both PDBs, donor02f5e230 caller; native00b201d0.
  void GetInverseSystemTransformWithTranslate(CMatrix3x4&)const;
 #endif
+#ifdef FABLE_RETAIL_PARTICLE_SYSTEM_SCENE_QUERY_PASS32
+    void PreparePrimitives(float, const CEnginePrimitivePrepareInfo&, CEnginePrimitiveHandle&);
+    bool GetBoundingSphereWorldSpace(C3DBoundingSphere&, float,
+                                     const CParticleUpdateParameters<unsigned long, unsigned long>&);
+#endif
 public:CParticleSystem();virtual ~CParticleSystem();
  void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
  void SetParentEmitter(const CParticleEmitter& p){PParentEmitter=&p;}

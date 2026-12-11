@@ -37,6 +37,29 @@ class CLipSyncSampleData;
 #endif
 class CLipSyncDataBank : public CBankFileAsync {
 public:
+#ifdef FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+    CLipSyncDataBank(); // Ego_r and FableWin, native 00A42B80.
+    void SetResourceBank(const CCountedPointer<CResourceBank>& bank);
+#endif
+#ifdef FABLE_RETAIL_LIPSYNC_BANK_CLOSE
+    // FableWin 0310D120 and 0310D1A0. The retail bank exposes Close as a virtual override.
+    virtual void Close();
+#ifdef FABLE_RETAIL_LIPSYNC_BANK_DTOR
+    virtual ~CLipSyncDataBank(); // FableWin 0310D050, retail 00A42CE0.
+    // Both original PDBs and retail RTTI table 0129D3D4, slots 8, 10, 12, 16 and 19.
+    virtual unsigned long GetDataFormatVersion();
+protected:
+    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
+    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
+    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long,
+                                         const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
+    virtual CCharString GetEnumerationType(unsigned long) const;
+public:
+#endif
+private:
+    void CloseData() { Entries.clear(); }
+public:
+#endif
 #ifdef FABLE_RETAIL_CLIPSYNCDATABANK_LIPSYNCDATA
     const CLipSyncDataBankEntry* PeekLipSyncInfo(unsigned long index) const;          // 0x00A42830
     CCountedPointer<CLipSyncSampleData> GetLipSyncData(unsigned long index) const;    // 0x00A42FC0

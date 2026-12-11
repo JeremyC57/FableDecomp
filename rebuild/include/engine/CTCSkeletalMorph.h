@@ -24,7 +24,13 @@ public:
 #endif
 private:
     class CSkeletalMorph;
+#ifdef FABLE_RETAIL_CTCSKELETALMORPH_GETTER_PASS32
+    // The const getter at 00786870 clears this flag after recalculating.
+    void CalculateSkeletalMorph() const;
+    mutable bool Changed;
+#else
     bool Changed;
+#endif
     CArray<CSkeletalMorph> Morphs;
     CCountedPointer<C3DSkeletalMorph> PSkeletalMorph;
 };

@@ -27,6 +27,9 @@ private:
     long NextAutoGoBehindWF,TimerForExpansion;
     bool DriftToMaxStringLength;
     void UpdateXYVars();
+#ifdef FABLE_RETAIL_NCAMERAMODES_UPDATESTRINGLENGTH_PASS32
+    bool UpdateStringLength(C3DVector& pos) const;
+#endif
 #ifdef FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGEBASE_GETZCOORD
     // Opt-in (NF202, 2026-11-20, q12240, row 0x00871D30): Ego_r.pdb 0x0085F880 + FableWin.pdb 0x029D03C0
     // ?GetZCoord@CStringAndCageBase@NCameraModes@@ABEMXZ (private const), out of line at 0x00871D30. Declaration only.
@@ -67,6 +70,9 @@ protected:
 // agentFAM04 (2026-11-11): slot 29 (Ego_r / FableWin ?GetAutoGoBehindTime@CStringAndCageBase@NCameraModes@@MBEMXZ); slot 30 is not
 // declared (no row needs it), so a TU with this block has slot 31 one place early: declarations only, no row calls these. 
     virtual float GetAutoGoBehindTime() const;  // slot 29, 0x0069DDB0
+#ifdef FABLE_RETAIL_NCAMERAMODES_UPDATESTRINGLENGTH_PASS32
+    virtual void SetSACPosition(const C3DVector& pos);  // slot 30, 0069DDC0
+#endif
 protected:
 #endif // FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGEBASE_VSLOTS_MORE2
     virtual bool IsDriftToMaxStringLength() const;  // slot 31, 0x0069DDE0

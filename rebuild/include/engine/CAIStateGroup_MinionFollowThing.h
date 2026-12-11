@@ -14,6 +14,9 @@ class CThingCreatureBase;
 enum EMovementType;                                                      // MS forward enum (engine/EMovementType.h)
 class CAIStateGroup_MinionFollowThing : public CAIStateGroupBase {
 public:
+#ifdef FABLE_RETAIL_MINION_FOLLOW_CONSTRUCT_PASS32
+    CAIStateGroup_MinionFollowThing();
+#endif
     static CAIStateGroupBase* FABLE_FASTCALL Alloc();
     static CCharString FABLE_FASTCALL GetName();
 protected:

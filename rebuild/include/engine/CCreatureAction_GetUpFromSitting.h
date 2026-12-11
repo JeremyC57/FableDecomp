@@ -54,7 +54,12 @@ FABLE_STATIC_ASSERT_AT(27, sizeof(CCreatureAction_GetUpFromSitting) == 0x11c);
 #include "engine/CSoundPair.h"
 inline CCreatureAction_GetUpFromSitting::CCreatureAction_GetUpFromSitting(CThingCreatureBase& creature, const CCharString& animation,
                                                                           long sittingMode, bool removeOnPerformAction)
+#ifdef FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_SOUNDARG
+    // The original constructor at FableWin 02832ED0 passes zero to CSoundPair.
+    : CCombatActionBase(creature, 0x32, CSoundPair(0))
+#else
     : CCombatActionBase(creature, 0x32, CSoundPair())
+#endif
     , SittingMode(sittingMode)
     , RemoveOnPerformAction(removeOnPerformAction)
 {

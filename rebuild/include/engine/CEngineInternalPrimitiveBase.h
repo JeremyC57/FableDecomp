@@ -258,11 +258,21 @@ FABLE_STATIC_ASSERT_AT(167, sizeof(CEngineInternalPrimitiveBase) == 0x48);
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_RENDERER_FRAME_INTERPOLATION_PASS32
+#include "engine/CEngineInterpolationInfo.h"
+#endif
 class CEngineSceneGridCell;
 
 #pragma pack(push, 1)
 class CEngineInternalPrimitiveBase {
 public:
+#ifdef FABLE_RETAIL_RENDERER_FRAME_INTERPOLATION_PASS32
+    // FableWin 02DA8B40 and Ego_d Engine_Primitive_Renderer.obj. Retail 00B31D10.
+    static void FABLE_FASTCALL SetCurrentInterpolateInfo(const CEngineInterpolationInfo& info);
+private:
+    static CEngineInterpolationInfo CurrentInterpolationInfo;
+public:
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTRENDERFRAME
     // Opt-in (NF240, 2026-11-22, rows 0x00B32660 CEnginePrimitiveRenderer::FrameStart / 0x00B92C20 CEngineSceneGrid::RenderCellAll):
     // the frame counter @ 0x0143B8D8 is ?CurrentRenderFrame@CEngineInternalPrimitiveBase@@0GA (a private static ushort; Ego_r.pdb,

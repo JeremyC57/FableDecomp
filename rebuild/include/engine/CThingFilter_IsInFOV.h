@@ -16,7 +16,11 @@ class CThingFilter_IsInFOV : public std::unary_function<CThing,bool> {
 public:
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
  CThingFilter_IsInFOV(const C3DVector&,const C3DVector&,float,float,bool);
+#ifdef FABLE_RETAIL_TARGET_POINT_FOV_EXTERNAL_PASS32
+ bool operator()(const NPlayerTargeting::CTargetPoint& test_point) const;
+#else
  bool operator()(const NPlayerTargeting::CTargetPoint& test_point)const{return (*this)(test_point.TargetingPosition);}
+#endif
  // Original FableWin01f93a80: early radius acceptance, then flattened direction test.
  bool operator()(const C3DVector& test_pos)const{
   C3DVector to_test_pos_direction=test_pos-FromPos;

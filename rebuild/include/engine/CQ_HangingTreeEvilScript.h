@@ -78,7 +78,20 @@ public:
     std::vector<CScriptThing,std::allocator<CScriptThing> > CurrentEnemyVector;    // +0xac
     std::vector<CScriptThing,std::allocator<CScriptThing> > CurrentBanditVector;   // +0xb8
     std::vector<CCharString,std::allocator<CCharString> > AreasSpawnedIn;          // +0xc4
+#ifdef FABLE_RETAIL_HANGING_TREE_EVIL_AMBUSH_POINT
+    void SpawnEnemies(const C3DVector&, CCharString, long);
+    class CHTE_AmbushPoint : public CEntityScriptBase {
+    public:
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeEvilScript&, CScriptDataBase*, const CScriptThing&);
+    protected:
+        CQ_HangingTreeEvilScript& ParentClass;
+        CQ_SunnyvaleMasterData* PMasterData;
+    private:
+        virtual void Main();
+    };
+#else
     class CHTE_AmbushPoint : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeEvilScript&,CScriptDataBase*,const CScriptThing&); };   // Alloc 0x00D69D50
+#endif
     class CHTE_AssaultGuard : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeEvilScript&,CScriptDataBase*,const CScriptThing&); };   // Alloc 0x00D6AD70
     // Retail layout (chunk 781): Ego_r.pdb CHTE_FreedomFighter (struct_layouts_egor.tsv, 0x20 bytes: ParentClass +0x14,
     // PMasterData +0x18, HeroHitMe +0x1c; factory 0x00D6A3D0 `push 20h`); vtable 0x012D2170 [~ 0x00D6A540, Main 0x00D6A560,

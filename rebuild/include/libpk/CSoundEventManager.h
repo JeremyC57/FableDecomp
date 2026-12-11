@@ -15,7 +15,9 @@
 #include "libpk/CSoundEventList.h"
 class CSoundSample;
 #endif
-#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
+#if defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)
+#include "libpk/CSoundEventStartParams.h"
+#elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)
 // R-NFB20-2 (b) layout branch (run sndown, rows 0x00C11D00 ctor / 0x00C13470 dtor): the members those two rows construct and destroy,
 // at the offsets of the retail stores. The includer also defines FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE (the +0x2C set's QAE ctor / dtor,
 // R-NFB21-1), FABLE_RETAIL_CFADER_CTOR_DTOR (the +0x7D8 fader) and, to destroy the +0x7BC resources, FABLE_RETAIL_CAUDIORESOURCES_DTOR.
@@ -59,10 +61,10 @@ struct CSoundEventManager {                              // vtable 0x012B2748
  long Member888;                                         // +0x888 (500)
  long m_nextId;                                          // +0x88C
 };
-FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_events)==0x2c);
-FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,HelperA)==0x7b4);
-FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_fader)==0x7d8);
-FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
+FABLE_STATIC_ASSERT_AT(62, offsetof(CSoundEventManager,m_events)==0x2c);
+FABLE_STATIC_ASSERT_AT(63, offsetof(CSoundEventManager,HelperA)==0x7b4);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CSoundEventManager,m_fader)==0x7d8);
+FABLE_STATIC_ASSERT_AT(65, offsetof(CSoundEventManager,m_nextId)==0x88c);
 #else
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
 #include "libpk/CSoundEventSet.h"
@@ -71,6 +73,15 @@ FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
 #endif
 #include "libpk/CStreamSoundBank.h"
 #include "engine/LHA_CEngine.h"
+#ifdef FABLE_RETAIL_EVENT_PARAMS_CALLBACK_PASS32
+#include "engine/LHA_CEventPlayOptions.h"
+namespace LHA {
+class CEventParamsCallback {
+public:
+ virtual void GetParams(unsigned int, float*, float*, CVector*, float*) = 0;
+};
+}
+#endif
 #include "libpk/CPKVoiceParams.h"
 #ifdef FABLE_RETAIL_POSITIONAL_AUDIO_RESOURCES
 struct CAudioResources;
@@ -90,6 +101,9 @@ class CSoundEvent;
 // First15native virtual entries012B2748..012B2780; later unused entries omitted.
 // Slots +08 and +24 match the LHA::CEngine interface in both original PDBs.
 struct CSoundEventManager {
+#ifdef FABLE_RETAIL_AMBIENT_EVENT_PASS32
+ long Play(long sound, long flags, const CPKVoiceParams* params);
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_SETHEADROOMBITS
  // R-NFB20-1 opt-in (run nfb20, row 0x00C10B30): slot 0 is LHA::CEngine::SetHeadroomBits(unsigned int), vftable offset 0 in Ego_r
  // TPI 0x62cc0 and FableWin TPI 0x70bec; retail CSoundManagerLH::SetHeadroomBits 0x00A3E330 reaches it through CSystem::GetEngine.
@@ -99,7 +113,11 @@ struct CSoundEventManager {
 #endif
  virtual void SetMember888(long);
  virtual void EnableHRTFHemisphereMirroring(bool);
+#ifdef FABLE_RETAIL_EVENT_PARAMS_CALLBACK_PASS32
+ virtual void SetEventParamsCallback(LHA::CEventParamsCallback* callback);
+#else
  virtual void SetMember7cc(long);
+#endif
  virtual void* GetWorldSelection();
  virtual void* FindInWorld(void*);
  virtual void SetMember884(unsigned char);
@@ -162,7 +180,13 @@ struct CSoundEventManager {
 #else
  unsigned char Unrecovered7b0[8];
  long StreamOwner;
+#ifdef FABLE_RETAIL_EVENT_PARAMS_CALLBACK_PASS32
+ unsigned char Unrecovered7bc[0x10];
+ LHA::CEventParamsCallback* EventParamsCallback; // +7CC, set by manager slot 3
+ unsigned char Unrecovered7d0[0xbc];
+#else
  unsigned char Unrecovered7bc[0xd0];
+#endif
 #endif
  long m_nextId;
  CSoundEvent* PlayDriver(void*,long,const CPKVoiceParams*,long);

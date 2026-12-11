@@ -6,6 +6,9 @@
 #include "engine/C3DVector.h"
 class CPlane {
 public:
+#ifdef FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
+    CPlane(const CPlane& plane) : Normal(plane.Normal), Distance(plane.Distance) { }
+#endif
 #ifdef FABLE_RETAIL_CPLANE_NORMAL_CTOR_PASS23
     // Both original PDBs contain this overload; native00a17923..60 copies normal/distance.
     CPlane(const C3DVector& normal,float distance) : Normal(normal),Distance(distance) { }
@@ -18,6 +21,17 @@ public:
 #ifdef FABLE_RETAIL_PHYSICS_MESH_BASELINE_PASS30
     bool GetIntersectionWithTriangle(const C3DVector&, const C3DVector&, const C3DVector&,
                                      C3DVector&, C3DVector&) const;
+#endif
+#if defined(FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CALCULATE_PASS32) || defined(FABLE_RETAIL_CPLANE_DISTANCE_GROUP_PRODUCTS_PASS32)
+    // FableWin 02DC4070 accumulates the three point/normal products, then subtracts Distance.
+    float GetShortestDistanceFromPoint(const C3DVector& point) const {
+#ifdef FABLE_RETAIL_CPLANE_DISTANCE_GROUP_PRODUCTS_PASS32
+        // Inferred: retaining the product groups selects point.Y before Normal.Y at 00B30894.
+        return (point.X * Normal.X) + (point.Y * Normal.Y) + (point.Z * Normal.Z) - Distance;
+#else
+        return point.X * Normal.X + point.Y * Normal.Y + point.Z * Normal.Z - Distance;
+#endif
+    }
 #endif
     C3DVector Normal;       // +0x00
     float Distance;         // +0x0C
