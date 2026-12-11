@@ -49,6 +49,7 @@ address	module	name	length	evidence
 00686090	_global	FUN_00686090	41	code 41 B; unreferenced: zero-fills every 4-B element of the vector at this
 006babd0	CPersistContext	Transfer<CFaction>	272	code 250 B; oracle 272 B incl. jump table to 0x006BACE0; code ends ret 0xc at +0xf7, mov edi,edi pad, 5-entry jump table to +0x110; stores CPersistContext_TransferableComponent<CFaction> vtable 0x125D560 (RTTI) and returns ret 0xc = PDB ??$Transfer@VCFaction@@@CPersistContext@@QAEXPBDAAVCFaction@@ABV1@@Z (defaulted overload)
 006bace0	CPersistContext_TransferableComponent<CFaction>	TransferIn	54	code 54 B; RTTI vtable slot 1 of .?AV?$CPersistContext_TransferableComponent@VCFaction@@ (vt 0x125D560); slot 1 = TransferIn in the <float>/<CIntelligentPointer> instances; calls CPersistTraits<CFaction>::TransferIn
+006bb4a0	_global	FUN_006bb4a0	265	C32V (Account A, 2026-12-11): tail start of row 006bb390: function_partition/UNREFERENCED_INCOMPLETE_01.tsv lists 006bb4a0 size 265 status MISSING (manifest_row no); manifest-gaps.tsv: host 006bb390 (Game_IsTimeOfDayInRange, manifest length 537, trimmed 265) gap 006bb4a0 of 265 B; the row grades at its own length and the code after it starts at 006bb4a0 (Codex verify/extent_records.tsv)
 006ca5a0	CTCHero	OnCreate	171	code 171 B; RTTI vtable slot 4 of .?AVCTCHero@@; 171 B to final ret (inner vcall tail jmp)
 006ca650	_global	FUN_006ca650	11	code 11 B; unreferenced: *this = arg, returns this, ret 4
 006ca680	CCountedPointer	operator=	54	code 54 B; unreferenced counted-pointer assign: release old (--+4, vtbl[1]) then addref new, returns this
@@ -100,6 +101,7 @@ address	module	name	length	evidence
 0092b290	_global	FUN_0092b290	26	code 26 B; unreferenced exact twin of 0x92B270 (distance)
 0092b2b0	_global	FUN_0092b2b0	24	code 24 B; unreferenced list::size() loop (exact twin of landed CGuiControlTreePane::SortTreeRecursively pieces)
 0099b1d0	CWideString	operator!=	71	code 71 B; unreferenced (inlined at call sites); builds {wchar,0} and returns wcscmp!=0 (true when empty) = operator!=(wchar_t) overload; past the 121-B row end, before manifest 0x99B220
+0099e750	_global	FUN_0099e750	152	C32V (Account A, 2026-12-11): tail start of row 0099e690: function_partition/UNREFERENCED_INCOMPLETE_02.tsv lists 0099e750 size 152 status MISSING (manifest_row no); manifest-gaps.tsv: host 0099e690 (GFCharStringToFloat, manifest length 344, trimmed 180) gap 0099e750 of 152 B; the row grades at its own length and the code after it starts at 0099e750 (Codex verify/extent_records.tsv)
 009be2d0	CDisplayManager	CalculateD3DPresentationInterval	84	code 64 B; oracle 84 B incl. jump table to 0x009BE324; code ret 4 at +0x3D, table +0x40..+0x54
 009be340	CDisplayManager	GetRefreshRate	54	code 54 B; unreferenced; this+0x54 device ->vtbl[8](0,&mode) (IDirect3DDevice9::GetDisplayMode), throws on failure, returns mode.RefreshRate; name inferred from body
 009be380	_global	FUN_009be380	11	code 11 B; unreferenced static float ratio: fild [esp+8]; fidiv [esp+4]; ret 8

@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+0099e690	_global	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+006bb390	CGameTimeManager	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none

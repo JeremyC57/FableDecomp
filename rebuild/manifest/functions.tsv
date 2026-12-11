@@ -16698,7 +16698,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006bb2c0	IsDay	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
 006bb2f0	SetAsUsingVillageTime	CGameTimeManager	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CXMVPlaybackInfo_CXMVPlaybackInfo_006bb2f0.cpp
 006bb300	GetTimeAs24HourClock	CGameTimeManager	unknown	undefined	0		0	yes	accepted									
-006bb390	Game_IsTimeOfDayInRange	`anonymousnamespace'	unknown	undefined	0		0	yes	accepted									
+006bb390	IsTimeBetween	CGameTimeManager	unknown	undefined	0		0	yes	accepted									
+006bb4a0	FUN_006bb4a0	_global	unknown	undefined	0		0			discovered	boundary							
 006bb5b0	IsTimeBetween	CGameTimeManager	__thiscall	bool	4	CGameTimeManager *,float,float,float	1	yes	accepted									
 006bb720	FastForwardTimeTo	CGameTimeManager	__thiscall	void	3	CGameTimeManager *,float,float	1	yes	accepted									
 006bb790	IsNightSounds	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
@@ -33601,6 +33602,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0099e5f0	SaveToFile	CCharString	__thiscall	void	2	CCharString *,CAFile *	1	yes	accepted									
 0099e620	GFIsCharStringNumber	_global	__fastcall	bool	1	CCharString *	1	yes	accepted									
 0099e690	GFCharStringToFloat	_global	unknown	undefined	0		0	yes	accepted									
+0099e750	FUN_0099e750	_global	unknown	undefined	0		0			discovered	boundary							
 0099e7f0	GFCharStringToInt	_global	__fastcall	long	1	CCharString *	1	yes	accepted									
 0099e870	GFCharStringToUHUGE	_global	unknown	undefined	0		0	yes	accepted									
 0099e900	operator!=	CCharString	__thiscall	bool	3	less<CCharString> *,CCharString *,CCharString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CCharString_NotEqual_0099e900.cpp

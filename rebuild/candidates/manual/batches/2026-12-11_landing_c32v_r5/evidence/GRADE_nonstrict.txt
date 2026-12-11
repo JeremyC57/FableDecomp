@@ -1,0 +1,7 @@
+# vgrade.py, no strict env
+006bb390   RELOCATION_MATCH PASS   IsTimeBetween
+0099e690   RELOCATION_MATCH PASS   GFCharStringToFloat
+WINS: 2
+  006bb390 RELOCATION_MATCH CGameTimeManager::?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z
+  0099e690 RELOCATION_MATCH _global::?GFCharStringToFloat@@YIMABVCCharString@@@Z
+EXIT 0

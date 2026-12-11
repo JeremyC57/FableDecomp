@@ -29938,3 +29938,5 @@ address	symbol	status	leaf_given
 00837570	?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z	RELOCATION_MATCH	?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z
 00699670	?UpdateHeightLimits@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?UpdateHeightLimits@CGameCameraManager@@AAEXXZ
 00da8bf0	?Main@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+0099e690	?GFCharStringToFloat@@YIMABVCCharString@@@Z	RELOCATION_MATCH	?GFCharStringToFloat@@YIMABVCCharString@@@Z
+006bb390	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z	RELOCATION_MATCH	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z

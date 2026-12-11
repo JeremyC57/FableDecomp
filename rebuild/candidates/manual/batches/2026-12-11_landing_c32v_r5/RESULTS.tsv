@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0099e690	RELOCATION_MATCH	-	?GFCharStringToFloat@@YIMABVCCharString@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+006bb390	RELOCATION_MATCH	-	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

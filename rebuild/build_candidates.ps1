@@ -413075,6 +413075,20 @@ $catalog = @(
         TestSource = '00/da/NScriptCQMinionClifftopChaseScriptCMinionSpawnAdv_Main_00da8bf0_test.cpp'
         PassPattern = '00da8bf0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0099e690'
+        Module = '_global'
+        Source = '00/99/global_GFCharStringToFloat_0099e690.cpp'
+        TestSource = '00/99/global_GFCharStringToFloat_0099e690_test.cpp'
+        PassPattern = '0099e690_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006bb390'
+        Module = 'CGameTimeManager'
+        Source = '00/6b/CGameTimeManager_IsTimeBetween_006bb390.cpp'
+        TestSource = '00/6b/CGameTimeManager_IsTimeBetween_006bb390_test.cpp'
+        PassPattern = '006bb390_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

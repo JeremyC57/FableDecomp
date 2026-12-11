@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+0099e690	?GFCharStringToFloat@@YIMABVCCharString@@@Z	RELOCATION_MATCH	?GFCharStringToFloat@@YIMABVCCharString@@@Z
+006bb390	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z	RELOCATION_MATCH	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0099e690   RELOCATION_MATCH PASS   GFCharStringToFloat
+006bb390   RELOCATION_MATCH PASS   IsTimeBetween
+
+WINS: 2
+  0099e690 RELOCATION_MATCH _global::?GFCharStringToFloat@@YIMABVCCharString@@@Z
+  006bb390 RELOCATION_MATCH CGameTimeManager::?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z
+
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  global_GFCharStringToFloat_0099e690
+  CGameTimeManager_IsTimeBetween_006bb390

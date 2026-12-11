@@ -1,0 +1,3 @@
+address	module	name	length
+0099e690	_global	GFCharStringToFloat	180
+006bb390	CGameTimeManager	IsTimeBetween	265
