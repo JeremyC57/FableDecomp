@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004facd0   WARN SHARED_HEADER_AVAILABLE CThingAICreatureInit (engine/CThingAICreatureInit.h)
+004facd0   RELOCATION_MATCH PASS   CThingAICreatureInit
+
+WINS: 1
+  004facd0 RELOCATION_MATCH CThingAICreatureInit::??0CThingAICreatureInit@
+EXIT 0

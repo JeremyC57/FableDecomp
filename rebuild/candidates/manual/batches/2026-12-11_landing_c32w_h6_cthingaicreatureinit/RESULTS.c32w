@@ -1,0 +1,2 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+004facd0	OK	??0CThingAICreatureInit@	??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z	RELOCATION_MATCH	HEADER_POLICY	RELOCATION_MATCH	RELOCATION_MATCH	PASS

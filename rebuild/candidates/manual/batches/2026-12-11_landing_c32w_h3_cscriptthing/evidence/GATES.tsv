@@ -1,0 +1,3 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+004ab130	MATCH	PASS	-	?IsAlive@CScriptThing@@UBE_NXZ	egor,fablewin	-	genuine	genuine	-	-	0	0	-	-	?EmitCScriptThingIsAlive@?A0xea474493@@YA_NABVCScriptThing@@@Z	IsAlive
+006e7b40	RELOCATION_MATCH	PASS	-	??0CScriptThing@@QAE@XZ	egor,fablewin	-	genuine	genuine	-	-	2	0	-	??_GCScriptThing@@UAEPAXI@Z[2]@004ab170	?EmitCScriptThingConstructor@?A0xd36d4231@@YAXPAX@Z	CScriptThing

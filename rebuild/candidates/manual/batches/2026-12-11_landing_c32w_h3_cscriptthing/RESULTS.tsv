@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+004ab130	ACCEPT	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	C32W owner port (nf86/nf88 form): new MATCH strict, MATCH plain, test PASS
+006e7b40	ACCEPT	??0CScriptThing@@QAE@XZ	??0CScriptThing@@QAE@XZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

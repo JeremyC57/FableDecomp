@@ -1,0 +1,2 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00cbe0b3	MATCH	PASS	-	??1CWideScreenMagicPauseEntities@@QAE@XZ	egor,fablewin	-	genuine	genuine	-	-	0	0	-	-	?EmitCWideScreenMagicPauseEntitiesDestructor@?A0xf4d402dc@@YAXPAVCWideScreenMagicPauseEntities@@@Z	~CWideScreenMagicPauseEntities

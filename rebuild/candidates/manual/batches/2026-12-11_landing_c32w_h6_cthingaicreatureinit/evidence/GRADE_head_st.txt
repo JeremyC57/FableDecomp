@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004facd0   WARN SHARED_HEADER_AVAILABLE CThingAICreatureInit (engine/CThingAICreatureInit.h)
+004facd0   HEADER_POLICY    -      CThingAICreatureInit
+
+WINS: 0
+EXIT 0

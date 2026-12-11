@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00cbe0b3   WARN SHARED_HEADER_AVAILABLE CWideScreenMagicPauseEntities (engine/CWideScreenMagicPauseEntities.h)
+00cbe0b3   HEADER_POLICY    -      ~CWideScreenMagicPauseEntities
+
+WINS: 0
+EXIT 0

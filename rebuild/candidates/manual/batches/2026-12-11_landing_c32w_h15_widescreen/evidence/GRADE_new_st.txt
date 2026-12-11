@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00cbe0b3   MATCH            PASS   ~CWideScreenMagicPauseEntities
+
+WINS: 1
+  00cbe0b3 MATCH CWideScreenMagicPauseEntities::??1CWideScreenMagicPauseEntities@@QAE@XZ
+EXIT 0

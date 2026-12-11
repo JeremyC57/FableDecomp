@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004facd0   RELOCATION_MATCH PASS   CThingAICreatureInit
+
+WINS: 1
+  004facd0 RELOCATION_MATCH CThingAICreatureInit::??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z
+EXIT 0

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00b66c10   RELOCATION_MATCH PASS   GetTexture
+
+WINS: 1
+  00b66c10 RELOCATION_MATCH CGraphicInfoFrame::?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z
+EXIT 0

@@ -2313,7 +2313,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2685	c660	0087b660	??1CProjectileWeapon@NCameraModes@@UAE@XZ	closed	
 2686	c660	0087b640	??_GCProjectileWeapon@NCameraModes@@UAEPAXI@Z	no_binding	
 2687	c660	013b83d0	?GGame@@3VCGame@@A	closed	
-2688	c660	0099a410	??1CInitBaseClass@@UAE@XZ	partial	??1CInitBaseClass@@QAE@XZ || ?Release_0099a410@Part@@QAEXXZ || ?dtor_CInitBaseClass@CInitBaseClass@@QAEXXZ || ?outer@FableDestVal_004e0a1f_t@@QAIXXZ
+2688	c660	0099a410	??1CInitBaseClass@@UAE@XZ	partial	??1CInitBaseClass@@QAE@XZ || ?Release_0099a410@Part@@QAEXXZ || ?outer@FableDestVal_004e0a1f_t@@QAIXXZ
 2690	c660	0099b510	??1CWideString@@QAE@XZ	partial	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ || @SubMemberDtor@4
 2691	c660	005dae40	??1CTCWeapon@@UAE@XZ	closed	
 2692	c660	007d9ef0	??1CTCTavernGameSpotTheAddition@@UAE@XZ	open	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z
@@ -2620,7 +2620,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2997	c673	00e8b700	?Alloc@CV_FisticuffsClubScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	closed	
 2998	c673	00a5c600	?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ	closed	
 2999	c673	009bf5a0	?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z	closed	
-3000	c673	0099a410	??1CInitBaseClass@@UAE@XZ	partial	??1CInitBaseClass@@QAE@XZ || ?Release_0099a410@Part@@QAEXXZ || ?dtor_CInitBaseClass@CInitBaseClass@@QAEXXZ || ?outer@FableDestVal_004e0a1f_t@@QAIXXZ
+3000	c673	0099a410	??1CInitBaseClass@@UAE@XZ	partial	??1CInitBaseClass@@QAE@XZ || ?Release_0099a410@Part@@QAEXXZ || ?outer@FableDestVal_004e0a1f_t@@QAIXXZ
 3001	c673	00cafc40	?QueryInterface@CPosPassThru@@UAGJABU_GUID@@PAPAX@Z	closed	
 3003	c674	00ca5200	?CheckMediaType@CRendererInputPin@@UAEJPBVCMediaType@@@Z	closed	
 3004	c674	00ca62d0	?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z	closed	

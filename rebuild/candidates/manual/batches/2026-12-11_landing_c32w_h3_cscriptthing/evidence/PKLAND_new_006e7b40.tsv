@@ -1,0 +1,6 @@
+# leaf ??0CScriptThing@@QAE@XZ  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NEQ	NEQ	004ab170	bf,c	pickany	30	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?EmitCScriptThingConstructor@?A0x236af313@@YAXPAX@Z

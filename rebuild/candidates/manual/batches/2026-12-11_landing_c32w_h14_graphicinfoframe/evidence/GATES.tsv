@@ -1,0 +1,2 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00b66c10	RELOCATION_MATCH	PASS	-	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	fablewin	-	genuine	genuine	-	-	6	0	-	?TouchResource@CResource@@QAEXXZ[2]@0041b9c0	?ReferenceGetTexture@?A0xd3ca5db6@@YAP8CGraphicInfoFrame@@BE_NPAPBVCTexture@@KK@ZXZ	GetTexture

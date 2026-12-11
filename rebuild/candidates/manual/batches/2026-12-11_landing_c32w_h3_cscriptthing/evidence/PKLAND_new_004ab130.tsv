@@ -1,0 +1,4 @@
+# leaf ?IsAlive@CScriptThing@@UBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCScriptThingIsAlive@?A0x1a40f5b1@@YA_NABVCScriptThing@@@Z

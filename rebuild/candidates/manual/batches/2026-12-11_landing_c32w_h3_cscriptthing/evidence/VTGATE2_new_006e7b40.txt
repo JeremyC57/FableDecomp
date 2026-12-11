@@ -1,0 +1,16 @@
+006e7b40.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  13 BAD 004aaa90 ?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ want ?CScriptThing_GetCurrentStateGroupType@@YIHPAUS@@@Z
+  14 BAD 004aaaa0 ?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ want ?CScriptThing_GetCurrentScriptPriority@@YIHPAUS@@@Z
+  15 BAD 004aaab0 ?IsSneaking@CScriptThing@@UBE_NXZ want ?CScriptThing_IsSneaking@@YI_NPAUS@@@Z
+  16 BAD 004aaac0 ?IsAwareOfHero@CScriptThing@@UBE_NXZ want ?CScriptThing_IsAwareOfHero@@YI_NPAUS@@@Z
+  19 BAD 004abe60 ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ want ?MsgWhoKilledMe@CScriptThing@@QAEPAV1@PAV1@@Z
+  31 BAD 004aac10 ?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ want ?CScriptThing_MsgHowLongWasExpressionPerformed@@YIHPAUS@@@Z
+  39 BAD 004aace0 ?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ want ?CScriptThing_MsgPerformedAnyAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z
+  40 BAD 004aad00 ?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ want ?CScriptThing_MsgPerformedAnyNonAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z
+  60 BAD 004aaf80 ?MsgIsKicked@CScriptThing@@UBE_NXZ want ?CScriptThing_MsgIsKicked@@YI_NPAVCScriptThing@@@Z
+  66 BAD 004ab040 ?SetAsUsable@CScriptThing@@UAEX_N@Z want ?CScriptThing_SetAsUsable@@YIXPAVCScriptThing@@HH@Z
+  70 BAD 004ab0c0 ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z want ?SetToKillOnLevelUnload@CScriptThing@@QAEXH@Z
+  76 BAD 004aa890 ?IsDead@CScriptThing@@UBE_NXZ want ?CScriptThing_IsDead@@YI_NPAVCScriptThing@@@Z
+  78 BAD 004aa8a0 ?IsEqualTo@CScriptThing@@MBE_NABV1@@Z want ?CScriptThing_IsEqualTo@@YI_NPAXHH@Z
+GATE2 BAD

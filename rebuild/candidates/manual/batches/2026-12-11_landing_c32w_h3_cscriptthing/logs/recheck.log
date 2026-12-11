@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004ab130   MATCH            PASS   IsAlive
+006e7b40   RELOCATION_MATCH PASS   CScriptThing
+
+WINS: 2
+  004ab130 MATCH CScriptThing::?IsAlive@CScriptThing@@UBE_NXZ
+  006e7b40 RELOCATION_MATCH CScriptThing::??0CScriptThing@@QAE@XZ

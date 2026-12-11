@@ -1,0 +1,3 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+004ab130	OK	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	MATCH	MATCH	MATCH	MATCH	PASS
+006e7b40	OK	??0CScriptThing@@QAE@XZ	??0CScriptThing@@QAE@XZ	RELOCATION_MATCH	RELOCATION_MATCH	RELOCATION_MATCH	RELOCATION_MATCH	PASS

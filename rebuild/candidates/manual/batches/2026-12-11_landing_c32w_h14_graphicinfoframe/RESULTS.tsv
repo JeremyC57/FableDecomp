@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00b66c10	ACCEPT	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

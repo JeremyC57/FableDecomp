@@ -4128,7 +4128,7 @@ address	symbol	status	leaf_given
 004fab10	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z	MATCH	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z
 004fab40	?Overlapping@C2DBoxI@@QBEHABV1@@Z	MATCH	Overlapping
 004fac70	?M@C004fac70@@QAEPAU1@H@Z	MATCH	??0CFourierAnalysis@
-004facd0	??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z	RELOCATION_MATCH	??0CThingAICreatureInit@
+004facd0	??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z	RELOCATION_MATCH	??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z
 004fad50	?Destroy@Pair@@QAEXXZ	RELOCATION_MATCH	CRegisteredMusicEntry>_>
 004fae90	?Get@T@@QAEHXZ	MATCH	sub_004fae90
 004faee0	?GetDialogueVoice@CTCTalk@@QBE?AUCRetailCharString@@XZ	RELOCATION_MATCH	GetDialogueVoice
@@ -25089,7 +25089,7 @@ address	symbol	status	leaf_given
 00cbdff0	?Sort@CVectorMap_T_12_00cbdff0@@QAEXXZ	RELOCATION_MATCH	?Sort@CVectorMap_T_12_00cbdff0@
 00cbe010	?CTCVillage_OnInitialActivate@@YIXPAVCTCVillage@@@Z	RELOCATION_MATCH	OnInitialActivate
 00cbe030	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	RELOCATION_MATCH	OnInitialActivate
-00cbe0b3	??1CWideScreenMagicPauseEntities@@QAE@XZ	MATCH	??1CWideScreenMagicPauseEntities@
+00cbe0b3	??1CWideScreenMagicPauseEntities@@QAE@XZ	MATCH	??1CWideScreenMagicPauseEntities@@QAE@XZ
 00cbe1aa	?IsThingActive@@YI_NABVCScriptThing@@@Z	RELOCATION_MATCH	IsThingActive
 00cbe245	?IsThingOutOfAction@@YI_NABVCScriptThing@@@Z	RELOCATION_MATCH	IsThingOutOfAction
 00cbe2e0	?IsThingAwareOfHero@@YI_NPAVCScriptThing@@@Z	RELOCATION_MATCH	IsThingAwareOfHero
@@ -29985,3 +29985,6 @@ address	symbol	status	leaf_given
 0099a2e0	??1CBaseClass@@UAE@XZ	RELOCATION_MATCH	??1CBaseClass@@UAE@XZ
 0099a360	?Uninitialise@CInitBaseClass@@IAEXXZ	RELOCATION_MATCH	?Uninitialise@CInitBaseClass@@IAEXXZ
 0099a410	??1CInitBaseClass@@UAE@XZ	RELOCATION_MATCH	??1CInitBaseClass@@UAE@XZ
+004ab130	?IsAlive@CScriptThing@@UBE_NXZ	MATCH	?IsAlive@CScriptThing@@UBE_NXZ
+006e7b40	??0CScriptThing@@QAE@XZ	RELOCATION_MATCH	??0CScriptThing@@QAE@XZ
+00b66c10	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	RELOCATION_MATCH	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z

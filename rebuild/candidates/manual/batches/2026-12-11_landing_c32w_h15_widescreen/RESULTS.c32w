@@ -1,0 +1,2 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+00cbe0b3	OK	??1CWideScreenMagicPauseEntities@	??1CWideScreenMagicPauseEntities@@QAE@XZ	MATCH	HEADER_POLICY	MATCH	MATCH	PASS
