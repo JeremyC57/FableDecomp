@@ -1,0 +1,4 @@
+address	debt	detail
+004509f8	self symbol	landed NO_SWEEP row with a local struct model; self_symbols says ??_GCCharString@@QAEPAXI@Z but the body is 28 B (pk NEQ vs the compiled 30-B ??_G); blocks 0x007FF2F0 (R-PK-GSELF)
+00cd22a4	self symbol	same as 004509f8
+0122aeb0	stand-in body	Release_0143e920 generic body (local struct CCountedPointerStatic, ?g_pointer_0143e920@@ stand-in) for the PClass atexit destructor; blocks 0x00CD3F40 (T3 nf366)

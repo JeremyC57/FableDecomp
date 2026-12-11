@@ -1,0 +1,105 @@
+address	set	length	state	deciding_gate	detail
+00a43ed0	UNMATCHED	5	READY run r1	all gates	-
+00797750	UNMATCHED	11	READY run r1	all gates	test model-only (R-HOSTMODEL)
+00cd3f40	BAKED	12	HELD	tracker	new split at 0x0143E920: the row binds ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A (Ego_d name set) while landed 0x0122AEB0 (Release_0143e920, a generic stand-in body with a local struct) binds ?g_pointer_0143e920@@3UCCountedPointerStatic@@A; needs a unit that ports 0x0122AEB0 as the PClass atexit destructor on engine/CCountedPointer.h (T3 nf366); all other gates pass; would close the 0x00CD3F40 part of T3 nf415
+00797740	UNMATCHED	14	READY run r1	all gates	test model-only (R-HOSTMODEL)
+009322b0	UNMATCHED	19	READY run r1	all gates	-
+0099a410	BAKED	29	HELD	strong duplicate (LNK2005)	/FORCE link with the landed definers: ??1CBaseClass@@UAE@XZ (row ANY vs landed 0x0099A2E0 NODUPLICATES) and ?Uninitialise@CInitBaseClass@@IAEXXZ (vs landed 0x0099A360); all other gates pass (RELOCATION_MATCH PASS, pk 0 NEQ, vtgate2 OK); tracker: no new split (0x0099A410 stays split_fixable, 0x013BCA14 split_unknown -> split_fixable)
+00a43ee0	UNMATCHED	49	HELD	naming	naming: BYTES_EQUAL_NAMING_OPEN (Codex: several equal emission candidates)
+00419ca0	UNMATCHED	55	READY run r1	all gates	-
+00a43e80	UNMATCHED	69	READY run r1	all gates	-
+00419d30	UNMATCHED	82	READY run r1	all gates	-
+00c6ad10	UNMATCHED	89	HELD	tracker	tracker: new split(s): 00c6aae0:agree_descriptive>split_unknown,00c6ad10:agree_unverified>split_unknown | strong extra: defines other functions non-inline: ?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z;?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z;?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z | purity: source purity retail_asm
+007fa230	UNMATCHED	90	READY run r1	all gates	-
+0099f600	UNMATCHED	130	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ??1CCharStringData@@QAE@XZ v 0099e9b0[2],0099ea60[2],0099eaf0[2],0099ec30[2],0099f100[2],009a0430[1]; ??YCCharString@@QAEABV0@PBD@Z v 0099f100[1]
+0099f7a0	UNMATCHED	130	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ??1CCharStringData@@QAE@XZ v 0099e9b0[2],0099ea60[2],0099eaf0[2],0099ec30[2],009a0430[1]; ??YCCharString@@QAEABV0@D@Z v 0099f180[1]
+00a43df0	UNMATCHED	130	READY run r1	all gates	-
+00c780c0	UNMATCHED	133	HELD	tracker	tracker: new split(s): 012bf150:->standin,012bf158:->standin
+0099e690	UNMATCHED	180	READY run r5	all gates	BOUNDS 0x0099E750
+00ee82d0	UNMATCHED	181	HELD	Codex hold	Codex hold: inferred source (RELOCATION_MATCH_INFERRED_SOURCE; brief)
+00d6bac0	UNMATCHED	187	HELD	Codex hold	Codex hold: inferred source (RELOCATION_MATCH_INFERRED_SOURCE; brief)
+007db5c0	UNMATCHED	224	HELD	tracker	tracker: new split(s): 007dcb10:agree_std>split_unknown
+00c69a70	UNMATCHED	236	READY run r2	all gates	-
+006bb390	UNMATCHED	265	READY run r5	all gates	BOUNDS 0x006BB4A0
+00a43cd0	UNMATCHED	288	HELD	tracker	tracker: new split(s): 00a43630:agree_std>split_unknown,00a43670:agree_std>split_unknown,00a43720:standin>split_unknown
+00a77780	UNMATCHED	298	READY run r2	all gates	-
+00a64ef0	UNMATCHED	305	HELD	strong extra	strong extra: defines other functions non-inline: ?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z;?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z;?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z | bounds: CODE tail: next real code at 00a65030 (GAP) before the next manifest start; needs a BOUNDS line (BOUNDS is packaging; the run would carry it)
+009a01c0	UNMATCHED	316	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?GFGetTopBit@@YIKK@Z v 0099fdb0[1]
+00c20580	UNMATCHED	330	HELD	tracker	tracker: new split(s): 00c1b9c0:+sp,00c1ba00:+sp,00c1ba60:+sp,00c1ba70:+sp,00c1ba80:+sp,00c1ba90:+sp,00c1baa0:+sp,00c1bab0:agree_unverified>split_unknown,00c1bac0:+sp,00c1bad0:+sp,00c1bb00:+sp,00c1bb20:+sp,00c1bb60:+sp,00c1bb80:+sp,00c1bba0:+sp,00c1bbd0:+sp,00c1bbe0:+sp,00c1bbf0:+sp,00c1bc00:+sp,00c1bc10:+sp,00c1bc70:+sp, | bounds: CODE tail: next real code at 00c206d0 (GAP) before the next manifest start; needs a BOUNDS line (BOUNDS is packaging; the run would carry it)
+00e200b0	T1B	339	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?IsAlive@CScriptThing@@UBE_NXZ v 004ab130[1]
+00bcee20	UNMATCHED	351	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?GetMagnitude@C3DVector@@QBEMXZ v 00c25970[1]
+00939670	UNMATCHED	358	READY run r2	all gates	-
+007ff2f0	UNMATCHED	360	HELD	pk_all	??_GCCharString@@QAEPAXI@Z reads NEQ (28 vs 30 B) at 0x004509F8 and 0x00CD22A4, landed rows whose self is that ??_G (pre-existing landed oddity; coordinator decides hold vs debt); BOUNDS line ready (0x007FF460, 6 B, byte-identical to landed 0x00743C90); 2 definers there have no object (NO_SWEEP rows), harmless for LNK2005 since ??_G is always pick-any
+00c6e050	UNMATCHED	369	READY run r2	all gates	-
+00eb55d0	UNMATCHED	370	HELD	naming	naming: BYTES_EQUAL_NAMING_OPEN (Codex)
+00eea240	T1B	384	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?IsAlive@CScriptThing@@UBE_NXZ v 004ab130[1]
+008818a0	UNMATCHED	410	READY run r2	all gates	-
+0088ac90	UNMATCHED	417	READY run r2	all gates	-
+00a44420	UNMATCHED	424	READY run r2	all gates	-
+007d75a0	UNMATCHED	465	HELD	pk_all	pk_all: 2 NEQ copy(ies) (pk/007d75a0.tsv) | bounds: CODE tail: next real code at 007d7780 (GAP) before the next manifest start; needs a BOUNDS line (BOUNDS is packaging; the run would carry it)
+00cbf7fe	UNMATCHED	465	HELD	tracker	tracker: new split(s): 0143e8fd:agree_descriptive>split_fixable,0143e900:agree_descriptive>split_fixable
+00a74180	UNMATCHED	472	HELD	tracker	tracker: new split(s): 00a74180:agree_unverified>split_fixable
+00bebca0	UNMATCHED	484	HELD	test	test: test uses an ACTIVE /alternatename under the repo contract: port the test (bucket B work) | strong duplicate (LNK2005): ?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z v 00b66c10[1]
+0062d190	T1B	492	READY run r2	all gates	test body-copy (R-HOSTMODEL)
+00a90260	UNMATCHED	496	HELD	test	test: test uses an ACTIVE /alternatename under the repo contract: port the test (bucket B work) | port attempted twice (member pointer through an explicit instantiation; then friend injection): both TCC_FAIL under vland /Od; stopped per the two-try rule (work/00a90260_test.attempt2.cpp)
+0091b570	UNMATCHED	498	HELD	tracker	tracker: new split(s): 008fcf60:agree_unverified>split_fixable,0091b890:agree_std>split_unknown,0091b910:standin>split_unknown | bounds: CODE tail: next real code at 0091b770 (GAP) before the next manifest start; needs a BOUNDS line (BOUNDS is packaging; the run would carry it)
+006e3890	UNMATCHED	529	READY run r2	all gates	-
+00941900	UNMATCHED	529	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ v 0049ce00[1]
+0096a8b0	UNMATCHED	542	HELD	test	test: test uses an ACTIVE /alternatename under the repo contract: port the test (bucket B work)
+00871a80	UNMATCHED	547	HELD	strong duplicate (LNK2005)	?GetSubDef@CDefClassBase<CSpecialEffectsDef> vs landed 0x00669580 (NODUPLICATES); BOUNDS line ready (0x00871CB0, 11 B); found with the full definer set (pk EQ addresses), missed in triage
+0096ac20	UNMATCHED	557	HELD	test	test: test uses an ACTIVE /alternatename under the repo contract: port the test (bucket B work)
+00858e00	UNMATCHED	575	HELD	strong extra	strong extra: defines other functions non-inline: ?GetHelperPointNamesFromStrikeEventName@?A0x4240ee54@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z
+009919c0	UNMATCHED	579	HELD	tracker	tracker: new split(s): 00992220:standin>split_unknown,009922f0:+sp,00992510:+sp,00993310:+sp,009939b0:+sp
+00a868c0	UNMATCHED	585	GATES PASS, not packaged	unit not built	every listed gate passes alone (0 new splits; split_fixable at HEAD stays); T3 nf298 entry 10 asks for the caller port: Codex supplied 7 caller respells (009b4a20 00a85f90 00a85ff0 00a86b30 00a86f60 00a87120 00a87140); the unit (bases vs worktree, spelling-only diffs, tracker) was not built (context); BOUNDS 0x00A86B10 ready
+00856310	UNMATCHED	600	HELD	strong extra	strong extra: defines other functions non-inline: ?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis@?A0xe5da0caa@@YIXAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABVCThing@@@Z
+0092cb30	UNMATCHED	610	READY run r3	all gates	-
+00c733d0	UNMATCHED	610	HELD	tracker	tracker: new split(s): 00c733d0:agree_unverified>split_unknown
+006af7d0	UNMATCHED	612	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?Cross@C3DVector@@QBE?BV1@ABV1@@Z v 00c25860[1]
+00ab1cc0	UNMATCHED	612	READY run r3	all gates	-
+0089ce70	UNMATCHED	616	HELD	naming	naming: BYTES_EQUAL_NAMING_OPEN (Codex)
+00a68690	UNMATCHED	626	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?GetWidth@CTexture@@QBEKK@Z v 004372a0[1]; ?GetHeight@CTexture@@QBEKK@Z v 004372c0[1]; ??1CVolume@@UAE@XZ v 009fccf0[1],009fcd40[2],00a69550[2]; ?GFGetTopBit@@YIKK@Z v 0099fdb0[1],00a68370[2]; ?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z v 00a68370[1]; ?Initialise@CVolumeTexture@@QAE_NABVC3DExtentsI@@JABVCPixelFormat@@KW4EVolumePool@@_N@Z v 00a68370[1]
+00add690	UNMATCHED	648	HELD	strong extra	strong extra: defines other functions non-inline: ?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@JM@Z
+009673b0	UNMATCHED	657	READY run r3	all gates	-
+0062cbb0	T1B	673	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z v 004facd0[1]; ?GFRandom@@YIKKPAK@Z v 004cdae0[1]
+00698170	UNMATCHED	693	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?fabs@@YAMM@Z v 00415a10[1]; ?Cross@C3DVector@@QBE?BV1@ABV1@@Z v 00c25860[1]
+00837570	UNMATCHED	697	READY run r3	all gates	-
+009f73c0	UNMATCHED	732	HELD	tracker	tracker: new split(s): 013cb4b0:split_unknown>split_fixable,013cb4e0:split_unknown>split_fixable,013cb4e8:split_unknown>split_fixable,013cb4f0:split_unknown>split_fixable,013cb4f4:split_unknown>split_fixable
+009fb110	UNMATCHED	732	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ v 009f9d80[1],009f9e80[2]; ?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z v 009f9db0[1],009fa450[2]; ?Unlock@CTexture@@QAEXK@Z v 009f9de0[1]; ?GetNoLevels@CTexture@@QBEJXZ v 009f9df0[1]; ?GetLevelByteLength@CTexture@@QBEJJ@Z v 009f9e80[1]; ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z v 009fa450[1]
+00986830	T1B	733	HELD	bounds	bounds: CODE tail: next real code at 00986b10 (NONE) before the next manifest start; needs a BOUNDS line
+00a36a80	UNMATCHED	747	HELD	strong duplicate (LNK2005)	?Initialise@C3DVector@@QAEXMMM@Z vs landed 0x0043CE90, ?GetCRC@CCharString@@QBEKXZ vs landed 0x00404310; BOUNDS line ready (0x00A36D70, 128 B); test: its one active /alternatename (NullChar @@1DB=@@2DB) is unused (the test object never references @@1DB) and is stripped in ovr/
+00985a60	T1B	752	HELD	bounds	bounds: CODE tail: next real code at 00985d50 (NONE) before the next manifest start; needs a BOUNDS line
+00752b00	UNMATCHED	757	HELD	tracker	tracker: new split(s): 00751fc0:agree_unverified>split_fixable | strong extra: defines other functions non-inline: ?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z
+00699670	UNMATCHED	761	READY run r3	all gates	-
+007c81f0	UNMATCHED	768	HELD	tracker	tracker: new split(s): 007c8130:standin>split_unknown | bounds: CODE tail: next real code at 007c84f0 (GAP) before the next manifest start; needs a BOUNDS line (BOUNDS is packaging; the run would carry it)
+006a03a0	UNMATCHED	825	HELD	tracker	tracker: new split(s): 005e3a50:agree_unverified>split_unknown
+006a64d0	UNMATCHED	865	HELD	tracker	tracker: new split(s): 013b83c5:agree_descriptive>split_fixable | bounds: CODE tail: next real code at 006a6840 (GAP) before the next manifest start; needs a BOUNDS line (BOUNDS is packaging; the run would carry it)
+00a68de0	UNMATCHED	919	HELD	strong duplicate (LNK2005)	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z vs landed 0x00A685E0; BOUNDS line ready (0x00A69180, 855 B)
+007c0ad0	UNMATCHED	938	HELD	tracker	tracker: new split(s): 0137573f:agree_descriptive>split_fixable
+007bb1f0	UNMATCHED	960	HELD	tracker	tracker: new split(s): 007badd0:agree_unverified>split_fixable | strong extra: defines other functions non-inline: ?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z | bounds: CODE tail: next real code at 007bb5b0 (GAP) before the next manifest start; needs a BOUNDS line (BOUNDS is packaging; the run would carry it)
+0093fcd0	UNMATCHED	1053	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?GFRandom@@YIKKPAK@Z v 004cdae0[1]
+00766dd0	UNMATCHED	1067	HELD	test	row source carries a test-only switch (FABLE_TEST_AUGMENTATION_MODEL) that the test uses to compile the row over model types; no landed row has one (R-HOSTMODEL); every other gate passes
+008f12d0	UNMATCHED	1095	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ v 0049ce00[1]; ??$GetSubDef@VCTavernGameCardBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z v 008f0b20[2],008f27a0[1]; ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z v 008f0b20[1] | reloc pairs: RELOC_UNCHECKED: multi-block TU, relocation pairs not checkable
+00a18fc0	UNMATCHED	1125	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?fabs@@YAMM@Z v 00415a10[1]; ?Initialise@C3DVector@@QAEXMMM@Z v 0043ce90[1]
+007d2ff0	UNMATCHED	1192	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z v 007d4bd0[1]
+00a7a0a0	UNMATCHED	1222	HELD	tracker	tracker: new split(s): 013d2d2c:agree_unverified>split_fixable
+0072fb70	UNMATCHED	1278	HELD	tracker	tracker: new split(s): 0062e7e0:standin>split_fixable,007304f0:standin>split_unknown | strong duplicate (LNK2005): ?GetMagnitude@C3DVector@@QBEMXZ v 00c25970[1]; ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z v 00487050[1]; ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z v 00485815[1]
+00e2ec30	UNMATCHED	1336	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?IsAlive@CScriptThing@@UBE_NXZ v 004ab130[1]; ??0CScriptThing@@QAE@XZ v 006e7b40[1]
+00de4710	UNMATCHED	1428	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ v 00cd23b9[1]
+00da8bf0	UNMATCHED	1447	READY run r3	all gates	test body-copy (R-HOSTMODEL)
+007f6200	UNMATCHED	1458	HELD	tracker	tracker: new split(s): 007f6d70:agree_descriptive>split_unknown,007f6df0:+sp | strong extra: defines other functions non-inline: ??0CThingFilter_IsValidAttackTargetForCreature@?A0x21e1a7fc@@QAE@ABVCThingAICreature@@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@_N@Z;??RCThingFilter_IsValidAttackTargetForCreature@?A0x21e1a7fc@@QBE_NABVCThingCreatureBase@@@Z
+00d0ee70	UNMATCHED	1989	HELD	tracker	tracker: new split(s): 0045019a:standin>split_fixable,00450c72:standin>split_unknown | pk_all: 3 NEQ copy(ies) (pk/00d0ee70.tsv)
+00ddd430	UNMATCHED	2044	HELD	pk_all	pk_all: 2 NEQ copy(ies) (pk/00ddd430.tsv)
+00d9c680	UNMATCHED	2048	HELD	pk_all	pk_all: 2 NEQ copy(ies) (pk/00d9c680.tsv)
+00e19560	UNMATCHED	2078	HELD	pk_all	pk_all: 3 NEQ copy(ies) (pk/00e19560.tsv)
+00cfbdf0	UNMATCHED	2317	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ??0CScriptThing@@QAE@XZ v 006e7b40[1]
+00e01900	UNMATCHED	2697	HELD	tracker	tracker: new split(s): 0143e8ec:agree_unverified>split_fixable | pk_all: 1 NEQ copy(ies) (pk/00e01900.tsv)
+00db1f00	UNMATCHED	2714	HELD	pk_all	pk_all: 1 NEQ copy(ies) (pk/00db1f00.tsv)
+00ade080	UNMATCHED	2735	HELD	asm	asm: ASM_RULES path missing (portable twin, dual-path test, attempt table); its header C3DBoundingBoxOBBSSE.h (17 __asm) is held out of the tree; CODE tail 0x00ADEB30 uncatalogued
+00d767f0	T1B	2884	HELD	naming	naming: BYTES_EQUAL_NAMING_OPEN (Codex)
+00e8d2d0	T1B	3275	HELD	pk_all	pk_all: 1 NEQ copy(ies) (pk/00e8d2d0.tsv)
+00d67890	UNMATCHED	3426	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ??1CWideScreenMagicPauseEntities@@QAE@XZ v 00cbe09a[2],00cbe0b3[1]
+00d109f0	T1B	3890	HELD	Codex hold	Codex hold: unproven source scope (brief)
+00d27d20	T1B	4683	HELD	strong duplicate (LNK2005)	strong duplicate (LNK2005): ??0CScriptThing@@QAE@XZ v 006e7b40[1]
+00bf4570	FIX	4880	HELD	in-place route	in-place route: catalog row (BAKED/FIX): FIX form, not yet packaged | bounds: CODE tail: next real code at 00bf5880 (NONE) before the next manifest start; needs a BOUNDS line | purity: source purity retail_asm
+00e93eb0	UNMATCHED	5321	HELD	pk_all	pk_all: 1 NEQ copy(ies) (pk/00e93eb0.tsv) | strong extra: defines other functions non-inline: ?Init@CSingingStone@CV_SingingStonesScript@NScript@@EAEXXZ;?Alloc@CV_HauntedHouseScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z;?DepopulateLevel@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ
+00cf4ec0	UNMATCHED	6164	HELD	pk_all	pk_all: 2 NEQ copy(ies) (pk/00cf4ec0.tsv) | strong extra: defines other functions non-inline: ??1CTimer@@QAE@XZ;?Alloc@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z

@@ -45,3 +45,9 @@ Run 1's defects fixed: no `/Oy-` added to `/Os` rows (all three now RELOCATION_M
 
 Bytes matching is not landing: pk_all, vftables, link duplicates, names, tracker splits, extents (`extent_records.tsv`: the code after a
 shorter extent is a start the repo's own boundary records already list in most cases) and units (BINDINGS, respells) remain per row.
+
+## Landed so far (2026-12-11, agent C32V on bucket A; `../c32v/README.md`)
+26 of bucket A's 104 rows landed in four records: `batches/2026-12-11_landing_c32v_r1` (9), `_r3` (6), `_r5` (2, with the two tail
+starts 0x0099E750 / 0x006BB4A0 catalogued), `_r2` (9). 22 of them have a test that runs the row; 4 (0x00797740, 0x00797750, 0x0062D190,
+0x00DA8BF0) land on bytes with a model-only or body-copy test (R-HOSTMODEL). 0x00A868C0 passes its gates but waits on its 7-caller unit
+(T3 nf298). 77 are held, gate per row in `../c32v/AGENT_HELD.tsv`. Buckets B, C and D (106 rows) have not had the remaining gates run.
