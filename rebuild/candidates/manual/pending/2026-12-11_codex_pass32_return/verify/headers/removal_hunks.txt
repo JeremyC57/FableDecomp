@@ -1,0 +1,790 @@
+===== engine/C3DVector.h
+      static C3DVector __fastcall GetRandomUnitVector(unsigned long* seed);  // 0x00A145C0
+- #if defined(FABLE_RETAIL_C3DVECTOR_NORMALISE_ACCUMULATE_XYZ)
++ #if defined(FABLE_RETAIL_GROUND_AVOIDANCE_PASS32)
++     FABLE_VECTOR_INLINE C3DVector& Normalise() {
++         float scale=GFFastOneOverSqrt(GFSqr(X)+(GFSqr(Z)+GFSqr(Y)));
++         X*=scale; Y*=scale; Z*=scale;
++         return *this;
++     }
++ #elif defined(FABLE_RETAIL_C3DVECTOR_NORMALISE_ACCUMULATE_XYZ)
+      // CTCCoopSpirit::UpdateMovement at 00670820 keeps the individual products across both magnitude calculations.
+--
+===== engine/CAIStateGroup_HoverAttack.h
+  #pragma pack(pop)
+- FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_HoverAttack) == 0x1c);
++ FABLE_STATIC_ASSERT_AT(35, sizeof(CAIStateGroup_HoverAttack) == 0x1c);
+  #else
+--
+===== engine/CAIStateGroup_IceTrollIcicleAttack.h
+  public:
+-     unsigned char PTarget[0x8];                              // +0x14 CIntelligentPointer<CThing>
++ #ifdef FABLE_RETAIL_ICETROLL_ICICLE_RUNNABLE_PASS32
++     CIntelligentPointer<CThing> PTarget;
++ #else
++     unsigned char PTarget[0x8];
++ #endif                              // +0x14 CIntelligentPointer<CThing>
+  #ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEATTACK_ALLOC_DECLS
+--
+===== engine/CAIStateGroup_JackOfBladesBase.h
+  #pragma pack(pop)
+- FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_JackOfBladesBase) == 0x4c);
+- FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PSwordEmitter) == 0x14);
+- FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PArenaCentre) == 0x1c);
+- FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PTargetThing) == 0x24);
+- FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, EnemyKnockDownFrame) == 0x2c);
+- FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, SpeechCounter) == 0x30);
+- FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PillarMarkers) == 0x34);
+- FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, Pillars) == 0x40);
++ FABLE_STATIC_ASSERT_AT(93, sizeof(CAIStateGroup_JackOfBladesBase) == 0x4c);
++ FABLE_STATIC_ASSERT_AT(94, offsetof(CAIStateGroup_JackOfBladesBase, PSwordEmitter) == 0x14);
++ FABLE_STATIC_ASSERT_AT(95, offsetof(CAIStateGroup_JackOfBladesBase, PArenaCentre) == 0x1c);
++ FABLE_STATIC_ASSERT_AT(96, offsetof(CAIStateGroup_JackOfBladesBase, PTargetThing) == 0x24);
++ FABLE_STATIC_ASSERT_AT(97, offsetof(CAIStateGroup_JackOfBladesBase, EnemyKnockDownFrame) == 0x2c);
++ FABLE_STATIC_ASSERT_AT(98, offsetof(CAIStateGroup_JackOfBladesBase, SpeechCounter) == 0x30);
++ FABLE_STATIC_ASSERT_AT(99, offsetof(CAIStateGroup_JackOfBladesBase, PillarMarkers) == 0x34);
++ FABLE_STATIC_ASSERT_AT(100, offsetof(CAIStateGroup_JackOfBladesBase, Pillars) == 0x40);
+  #else
+--
+===== engine/CASoundBank.h
+  };
+- FABLE_STATIC_ASSERT(sizeof(CASoundBank)==12);
++ FABLE_STATIC_ASSERT_AT(27, sizeof(CASoundBank)==12);
+  #endif
+--
+===== engine/CASoundManager.h
+  #endif
+- FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x40);
++ FABLE_STATIC_ASSERT_AT(224, sizeof(CASoundManager) == 0x40);
+  #else
+--
+  };
+- FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x4c);
++ FABLE_STATIC_ASSERT_AT(228, sizeof(CASoundManager) == 0x4c);
+  #endif
+--
+  };
+- FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x40);
++ FABLE_STATIC_ASSERT_AT(241, sizeof(CASoundManager) == 0x40);
+  #else
+--
+  };
+- FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x4c);
++ FABLE_STATIC_ASSERT_AT(245, sizeof(CASoundManager) == 0x4c);
+  #endif
+--
+===== engine/CActiveEntityScriptBase.h
+  #if defined(_MSC_VER)   // VC7.1 aligns the unsigned __int64 member to 8 (tail pad 0x54 -> 0x58); the i386 SysV ABI aligns it to 4
+- FABLE_STATIC_ASSERT(sizeof(CActiveEntityScriptBase) == 0x58);
++ FABLE_STATIC_ASSERT_AT(42, sizeof(CActiveEntityScriptBase) == 0x58);
+  #endif
+- FABLE_STATIC_ASSERT(offsetof(CActiveEntityScriptBase, Entity) == 0x48);
++ FABLE_STATIC_ASSERT_AT(44, offsetof(CActiveEntityScriptBase, Entity) == 0x48);
+  
+--
+===== engine/CAnimateThing.h
+   // FABLE_RETAIL_CANIMSET_TYPE.
+- #ifdef FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED
++ #ifdef FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
++  // FableWin 01D92820 checks the vector, then calls CAnimSet::IsFinished.
++  bool IsMainAnimFinished() const { return CurrentAnim.MainAnimSet.Anims.empty() || CurrentAnim.MainAnimSet.IsFinished(); }
++ #elif defined(FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED)
+   // NF59 (queue q10507): 0x0070C0E0 is the private const ?IsAnimationFinished@CAnimateThing@@ABE_NXZ (Ego_r.pdb 0x005752F0 / FableWin.pdb
+--
+===== engine/CArray.h
+  #define FABLE_ENGINE_CARRAY_H
+- // CArray<T> (Codex pass 11 consolidation, one model): Lionhead's array is a public STLport 4.6 vector<T> (12 bytes in retail;
+- // the donor PDB's later vector base is 16) adding no fields. Ego_r CArray<C3DVector> / CArray<long>: unsigned-int index
+- // operators returning T& and const T&, the (n) and (n, value) constructors, GetAsCArray over a private zero-size array.
++ // CArray<T> extends the 12-byte retail STLport vector without adding fields (the donor uses a 16-byte base).
++ // Ego_r gives unsigned-int indexers returning T& and const T&, the size/fill constructors and GetAsCArray over a zero-size array.
+  #include "stlport/fable_containers.h"
+  #include "fable_compiler.h"
+- #ifdef FABLE_RETAIL_CARRAY_FOLD_ORIGINAL_AT_PASS27
+- #include "fable_assert.h"
+- #endif
+- #ifdef FABLE_RETAIL_CARRAY_INDEX_ASSERT
++ #if defined(FABLE_RETAIL_CARRAY_INDEX_ASSERT) || defined(FABLE_RETAIL_CARRAY_FOLD_ORIGINAL_AT_PASS27)
+  #include "fable_assert.h"
+--
+===== engine/CCardDef.h
+  };
+- FABLE_STATIC_ASSERT(sizeof(CCardDef) == 0x44);
++ #ifdef FABLE_RETAIL_CCARDDEF_CTOR_PASS29
++ inline CCardDef::CCardDef() {}
++ #endif
++ #if defined(_MSC_VER) && defined(FABLE_RETAIL_CCARDDEF_CTOR_PASS29)
++ #pragma optimize("", on)
++ #endif
++ FABLE_STATIC_ASSERT_AT(24, sizeof(CCardDef) == 0x44);
+  #endif // FABLE_RETAIL_DEF_CLASS_BASE
+--
+===== engine/CCategory.h
+  #ifdef FABLE_RETAIL_CCATEGORY_GETHIGHLIGHTEDITEM
+-  // NF90 opt-in (round 7, q11185 row 0x005BEAF5): Ego_r.pdb (0x0061F7B1) + FableWin.pdb ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ (public const),
+-  // out of line at 0x005BC99C. Declaration only: no layout change.
+-  long GetHighlightedItem() const;                                                              // 0x005BC99C
++  // FableWin 0236367F and Ego_r 0061F7B1 use HighlightedItemIndex. The retail base inventory caller 005BCAE3 tail-calls 005BC988.
++  long GetHighlightedItem() const;                                                               // 0x005BC988
++ #endif
++ #ifdef FABLE_RETAIL_CCATEGORY_GETSELECTEDITEM
++  // FableWin 023637CB and Ego_r 0061F7C5 use SelectedItemIndex. The retail body reads +20h, next to the highlighted accessor's +24h.
++  long GetSelectedItem() const;                                                                  // 0x005BC99C
+  #endif
+--
+===== engine/CCriticalSectionLock.h
+  };
+- FABLE_STATIC_ASSERT(sizeof(CCriticalSectionLock)==8);
++ FABLE_STATIC_ASSERT_AT(15, sizeof(CCriticalSectionLock)==8);
+  #else
+--
+  
+- FABLE_STATIC_ASSERT(sizeof(CCriticalSectionLock) == 0x8);
+- FABLE_STATIC_ASSERT(offsetof(CCriticalSectionLock, CriticalSection) == 0x0);
+- FABLE_STATIC_ASSERT(offsetof(CCriticalSectionLock, Locked) == 0x4);
++ FABLE_STATIC_ASSERT_AT(35, sizeof(CCriticalSectionLock) == 0x8);
++ FABLE_STATIC_ASSERT_AT(36, offsetof(CCriticalSectionLock, CriticalSection) == 0x0);
++ FABLE_STATIC_ASSERT_AT(37, offsetof(CCriticalSectionLock, Locked) == 0x4);
+  
+--
+===== engine/CEnginePrimitive2DViewport.h
+  };
+- FABLE_STATIC_ASSERT(sizeof(CEnginePrimitive2DViewport) == 0x48);
++ FABLE_STATIC_ASSERT_AT(24, sizeof(CEnginePrimitive2DViewport) == 0x48);
+  #endif
+--
+===== engine/CEnginePrimitiveRenderer.h
+  
+- #ifdef FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
++ #ifdef FABLE_RETAIL_ANIMATED_MESH_WORLD_BOUNDS_PASS32
++  // FableWin 02E78480 reads Radius directly and obtains the center by value.
++  float GetBoundingRadiusAnimated(const C3DMeshInfo& mesh_info, float scale) const {
++      return (mesh_info.GetBoundingSphere().Radius
++              + mesh_info.GetBoundingSphere().GetCenter().GetMagnitude()) * scale + BoundingRadiusFix;
++  }
++ #elif defined(FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER)
+  // Original two PDBs, donor02E82300 and native00BD71B0; evidence in00bd71cc.
+--
+===== engine/CGraphicFrame.h
+      // plain `inline` leaves it called once Release is expanded into it (c1 101, score 115..127 at f 0.35..0.5; UpdateDiskCacheTexture).
+- #ifdef FABLE_RETAIL_PASS22_WATER_ORIGINAL_COPY_COLOUR_FORMALS
++ #if defined(FABLE_RETAIL_CGRAPHICFRAME_ASSIGN_OWNER_PASS32)
++     const CGraphicFrame& operator=(const CGraphicFrame& src);
++ #elif defined(FABLE_RETAIL_PASS22_WATER_ORIGINAL_COPY_COLOUR_FORMALS)
+      FABLE_FORCEINLINE const CGraphicFrame& operator=(const CGraphicFrame& src)
+--
+===== engine/CIntelligentPointer.h
+  #endif
+- #endif
++ #ifdef FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++ // Fidelity: scaffolding, not retail. The 004D6915 scalar deleting destructor is
++ // compiled for size. The ordinary destructor and the surrounding methods use speed.
++ class CThingCreatureBase;
++ template<> inline CIntelligentPointer<CThingCreatureBase>::~CIntelligentPointer() {}
++ template<> inline CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer();
++ #ifdef _MSC_VER
++ #pragma optimize("s",on)
++ #endif
++ template<> inline CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer() {}
++ FABLE_STATIC_ASSERT_AT(32282, sizeof(CIntelligentPointer<CThingCreatureBase>) == 8);
++ #ifdef _MSC_VER
++ #pragma optimize("",on)
++ #endif
++ #endif
++ #ifdef FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
++ // Fidelity: scaffolding, not retail. The scalar owner at 004D6931 sets optimize("s",on).
++ // Its default constructor is the original empty specialization (native 004D67E3).
++ // VC7.1 assigns the generated scalar's mode when it reads the next declaration.
++ // The source restores optimize("",on); include before any row-head optimize pragma.
++ class CThingAICreature;
++ // Keep the ordinary destructor in its original speed-optimized code section.
++ template<> inline CIntelligentPointer<CThingAICreature>::~CIntelligentPointer() {}
++ template<> inline CIntelligentPointer<CThingAICreature>::CIntelligentPointer();
++ #ifdef _MSC_VER
++ #pragma optimize("s",on)
++ #endif
++ template<> inline CIntelligentPointer<CThingAICreature>::CIntelligentPointer() {}
++ FABLE_STATIC_ASSERT_AT(32281, sizeof(CIntelligentPointer<CThingAICreature>) == 8);
++ #ifdef _MSC_VER
++ #pragma optimize("",on)
++ #endif
++ #endif
++ #endif
+--
+===== engine/CMatrix3x4.h
+  #else
+- #if defined(FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_GROUPED_XZY)
++ #if defined(FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_COMPONENT_PRODUCTS)
++     // FableWin 024543E0 captures the three inputs, then accumulates each
++     // column from X to Z before adding translation. Grouping each product
++     // reproduces all three VC7.1 expansions in the 00AFAE50 sprite row.
++     FABLE_MATRIX_INLINE_PASS23 void TransformPoint(C3DVector& point) const {
++         const float xx = point.X;
++         const float yy = point.Y;
++         const float zz = point.Z;
++         point.X = (xx * E11) + (yy * E21) + (zz * E31) + E41;
++         point.Y = (xx * E12) + (yy * E22) + (zz * E32) + E42;
++         point.Z = (xx * E13) + (yy * E23) + (zz * E33) + E43;
++     }
++ #elif defined(FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_GROUPED_XZY)
+      // Nested opt-in (wfA6, row 0x00ADE080 C3DBoundingBox::InitialiseFromOBB; FITTED grouping): the x87 arm's centre transform
+--
+===== engine/CNavQuadTree.h
+  #define FABLE_ENGINE_CNAVQUADTREE_H
+- #ifdef FABLE_RETAIL_CNAVQUADTREE
++ #ifdef FABLE_RETAIL_NAV_QUAD_TREE_STATIC_ACCESS_PASS32
++ // The navigation binders that use only static members need no CNavQuadTree object layout.
++ // Both PDBs identify the private BlockedNode, the public fastcall accessor and the two static methods below.
++ class CNavBlockedQuadTreeNode;
++ class CNavQuadTree {
++ private:
++     static CNavBlockedQuadTreeNode BlockedNode;
++ public:
++     static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }
++     static float __fastcall GetSmallestNodeSize();
++     static void __fastcall SetBlockedNode(float, float, long, long);
++ };
++ #elif defined(FABLE_RETAIL_CNAVQUADTREE)
+  // Retail opt-in (2026-11-03, chunk 736 rows 0x00A78E20 IsAreaClear / 0x00A7A0A0 SetUpRegions): the polymorphic retail class.
+--
+===== engine/CNavRegion.h
+      std::list<CCountedPointer<CNavRegionConnection> > Connections;      // +0x4
+-     long MostRecentSearchID;                                             // +0x8
++ #ifdef FABLE_RETAIL_NAV_REGION_SEARCH_PASS32
++     mutable long MostRecentSearchID;
++     long GetRegionID() const { return RegionID; }
++ private:
++     static long CurrentSearchID;
++ public:
++ #else
++     long MostRecentSearchID;
++ #endif
++ #ifdef FABLE_RETAIL_NAV_REGION_PACK_ID_PASS32
++     // Ego_d lines 37..41 and FableWin 0327DD60..0327E076 identify the max_index local,
++     // two bounds assertions and the two RegionID assignments. This yields the native
++     // XOR in 00A78680 and 00A7AF60 and all three OR expansions in 00A7A0A0.
++     CNavRegion(long map_index, long internal_index) : MostRecentSearchID(0) {
++         long max_index = 0xffff;
++         FABLE_RETAIL_ASSERT(map_index <= max_index);
++         FABLE_RETAIL_ASSERT(internal_index <= max_index);
++         RegionID = (map_index & max_index) << 16;
++         RegionID |= internal_index & max_index;
++     }
++ #else
+      CNavRegion(long mapIndex, long internalIndex);                       // 0x00A78680 ??0CNavRegion@@QAE@JJ@Z
++ #endif
+  #ifdef FABLE_RETAIL_CNAVREGION_CONNECTIONS
+--
+===== engine/CParticleEmitterList.h
+  #endif
++ #ifdef FABLE_RETAIL_EMITTER_MANAGER_PREPARE_PASS32
++ public:
++  typedef std::list<CCountedPointer<CParticleEmitter> > EmitterList;
++  EmitterList::iterator Begin() { return Active.begin(); }
++  EmitterList::iterator End() { return Active.end(); }
++  EmitterList::iterator Erase(EmitterList::iterator it) { return Active.erase(it); }
++ private:
++  bool Insert(EmitterList&, const CCountedPointer<CParticleEmitter>&,long);
++ public:
++  void FindVisible(EmitterList& visible,long maxCount,const ::CEnginePrimitivePrepareInfo& info);
++ #endif
+  private:std::list<CCountedPointer<CParticleEmitter> > Active;long MaxActiveEmitters;
+  };
++ #ifdef FABLE_RETAIL_EMITTER_MANAGER_PREPARE_PASS32
++ inline bool CParticleEmitterList::Insert(std::list<CCountedPointer<CParticleEmitter> >& visible,
++                                   const CCountedPointer<CParticleEmitter>& emitter, long maxCount)
++ {
++     std::list<CCountedPointer<CParticleEmitter> >::iterator it = visible.begin();
++     long count = visible.size();
++     float distance = emitter->GetDistanceToCam();
++     int priority = emitter->GetPriority();
++     if (count == 0 || (*it)->GetPriority() < priority ||
++         ((*it)->GetPriority() == priority && (*it)->GetDistanceToCam() > distance)) {
++         visible.push_front(emitter);
++         return true;
++     }
++     for (++it; it != visible.end(); ++it) {
++         if ((*it)->GetPriority() < priority || ((*it)->GetPriority() == priority && (*it)->GetDistanceToCam() > distance)) {
++             --it;
++             visible.insert(it, emitter);
++             return true;
++         }
++     }
++     if (count < maxCount) {
++         visible.push_back(emitter);
++         return true;
++     }
++     return false;
+  }
+- FABLE_STATIC_ASSERT(sizeof(NParticleEngine::CParticleEmitterList)==8);
++ #ifndef FABLE_RETAIL_EMITTER_LIST_FIND_VISIBLE_OWNER_PASS32
++ inline
+  #endif
++ void CParticleEmitterList::FindVisible(EmitterList& visible,long maxCount,const CEnginePrimitivePrepareInfo& info)
++ {
++     float time = info.Interpolate.Current.WFInterpolate;
++     float bulletTime = info.Interpolate.BulletTimeCurrent.WFInterpolate;
++     EmitterList::iterator it = Begin();
++     while (it != End()) {
++         CCountedPointer<CParticleEmitter>& entry = *it;
++         CParticleEmitter* emitter = entry.Get();
++         if (emitter->IsDead()) {
++             it = Erase(it);
++         } else if (emitter->IsInitialised()) {
++             bool isVisible;
++             if (emitter->GetAlwaysUpdate())
++                 isVisible = emitter->IsVisible(time,info);
++             else
++                 isVisible = emitter->IsVisible(bulletTime,info);
++             if (isVisible && Insert(visible, entry, maxCount)) {
++                 while (visible.size() > static_cast<unsigned long>(maxCount)) {
++                     visible.back()->ClearAll(info.Engine);
++                     visible.pop_back();
++                 }
++                 ++it;
++             } else if (!entry->IsContinuous() && entry->CanDieIfOffsceen()) {
++                 entry->Kill();
++                 it = Erase(it);
++             } else {
++                 entry->ClearAll(info.Engine);
++                 ++it;
++             }
++         } else {
++             emitter->Initialise(info.Engine);
++             ++it;
++         }
++     }
++ }
++ #endif
++ }
++ FABLE_STATIC_ASSERT_AT(19, sizeof(NParticleEngine::CParticleEmitterList)==8);
++ #endif
+--
+===== engine/CPhysicsFacesSegmentBranch.h
+  #pragma pack(pop)
+- FABLE_STATIC_ASSERT(sizeof(CPhysicsFacesSegmentBranch) == 0x1c);
+- FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentBranch, ChildDividingPlane) == 0x4);
+- FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentBranch, PositiveChild) == 0x14);
+- FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentBranch, NegativeChild) == 0x18);
++ FABLE_STATIC_ASSERT_AT(33, sizeof(CPhysicsFacesSegmentBranch) == 0x1c);
++ FABLE_STATIC_ASSERT_AT(34, offsetof(CPhysicsFacesSegmentBranch, ChildDividingPlane) == 0x4);
++ FABLE_STATIC_ASSERT_AT(35, offsetof(CPhysicsFacesSegmentBranch, PositiveChild) == 0x14);
++ FABLE_STATIC_ASSERT_AT(36, offsetof(CPhysicsFacesSegmentBranch, NegativeChild) == 0x18);
+  #else
+--
+===== engine/CPhysicsFacesSegmentLeaf.h
+  public:
++ #ifdef FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
++     CPhysicsFacesSegmentLeaf(const CArray<unsigned short>& triangle_indices)
++         : TriangleListIndex(triangle_indices) { }
++     CArray<unsigned short> TriangleListIndex;
++ #else
+      unsigned char TriangleListIndex[0xc];                    // +0x04 CArray<unsigned_short>
++ #endif
+  };
+  #pragma pack(pop)
+- FABLE_STATIC_ASSERT(sizeof(CPhysicsFacesSegmentLeaf) == 0x10);
+- FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentLeaf, TriangleListIndex) == 0x4);
++ FABLE_STATIC_ASSERT_AT(30, sizeof(CPhysicsFacesSegmentLeaf) == 0x10);
++ FABLE_STATIC_ASSERT_AT(31, offsetof(CPhysicsFacesSegmentLeaf, TriangleListIndex) == 0x4);
+  #else
+--
+===== engine/CPixelFormat.h
+   CPixelFormat(_D3DFORMAT format) { Initialise(format); }
+- #ifdef FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
++ #if defined(FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30) || defined(FABLE_RETAIL_TEXTURE_STREAM_SAVE_PASS32)
+   class CPixelFormatInit GetInit() const;
+--
+===== engine/CQ_AmbushTradersScript.h
+  }
+- FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditContact)==0x1c);
+- #endif
+- #endif
++ FABLE_STATIC_ASSERT_AT(317, sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditContact)==0x1c);
++ #endif
++ #endif
+--
+===== engine/CQ_GuildTrainingWoodsWillScript.h
+  }
+- FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingWoodsWillScript) == 0x50);
++ FABLE_STATIC_ASSERT_AT(32, sizeof(NScript::CQ_GuildTrainingWoodsWillScript) == 0x50);
++ #ifdef FABLE_RETAIL_GUILD_WOODS_WILL_MAIN_PASS32
++ FABLE_STATIC_ASSERT_AT(64, sizeof(NScript::CQ_GuildTrainingWoodsWillScript::CWillWhisper) == 0x1c);
++ #endif
+  
+--
+===== engine/CQ_HangingTreeGoodScript.h
+      void DoCutscene(long);                                               // 0x00D77690
+-     class CHTG_Prisoner : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };         
++ #ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_PASS32
++     class CHTG_Prisoner;
++ #else
++     class CHTG_Prisoner : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };
++ #endif           // 0x00D71980
+  #ifdef FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_GUARD
+--
+===== engine/CQ_TraderConflictEvilScript.h
+      void WatchTimeLimit();                                               // 0x00DF7980 (functor stored by Main 0x00DF6612)
+-     void UpdateLiveEnemies();                                            // 0x00DF9E00
+-     void PlayCutscene(CCharString);                                      // 0x00DF9B80
++     void UpdateLiveEnemies();                                            // 0x00DF9B80
++     void PlayCutscene(CCharString);                                      // 0x00DF9E00
+      long GetNumberLeftToKill();
+--
+===== engine/CRightHandedSet.h
+  #endif
+- #if defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) && !defined(FABLE_RETAIL_PREDICTIVE_RHS_COPY_PASS26)
++ #if (defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) || defined(FABLE_RETAIL_ACTION_EVENT_PARTICLE_PASS32)) && !defined(FABLE_RETAIL_PREDICTIVE_RHS_COPY_PASS26)
+      CRightHandedSet(const CRightHandedSet&);    // 0x0049CF80
+--
+===== engine/CScriptGameResourceObjectScriptedThingBase.h
+  #include "rebuild_abi.h"
+- #ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
++ #if defined(FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN) || defined(FABLE_RETAIL_SCRIPTED_HANDLE_ASSIGN_OWNER_PASS32)
+  #include "fable_compiler.h"
+--
+  #endif
+- #ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
++ #ifdef FABLE_RETAIL_SCRIPTED_HANDLE_ASSIGN_OWNER_PASS32
++     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);
++ #elif defined(FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN)
+      // Retail opt-in (chunk 818): the CV_ChickenKickingScript TU (CChickenMaster::Main 0x00E64FB0 at 0x00E65052, like the landed
+--
+  };
+- FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
++ #ifdef FABLE_RETAIL_SCRIPTED_HANDLE_ASSIGN_OWNER_PASS32
++ // VC7.1 expands this assignment into the base and counted-pointer calls in the hostage script.
++ // Its standalone copy at 008ABD10 expands the counted-pointer transfer.
++ #ifdef _MSC_VER
++ #pragma inline_depth(1)
++ #endif
++ FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase&
++ CScriptGameResourceObjectScriptedThingBase::operator=(const CScriptGameResourceObjectScriptedThingBase& other)
++ {
++     CBaseObject::operator=(other);
++     PImp = other.PImp;
++     return *this;
++ }
++ #ifdef _MSC_VER
++ #pragma inline_depth()
++ #endif
++ #endif
++ FABLE_STATIC_ASSERT_AT(105, sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
+  #else // flattened Ego_r layout (the landed default)
+--
+  
+- FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
+- FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, __vftable) == 0x0);
+- FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Data) == 0x8);
+- FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Info) == 0xc);
++ FABLE_STATIC_ASSERT_AT(126, sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
++ FABLE_STATIC_ASSERT_AT(127, offsetof(CScriptGameResourceObjectScriptedThingBase, __vftable) == 0x0);
++ FABLE_STATIC_ASSERT_AT(128, offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Data) == 0x8);
++ FABLE_STATIC_ASSERT_AT(129, offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Info) == 0xc);
+  
+--
+===== engine/CScriptThing.h
+  };
+- FABLE_STATIC_ASSERT(sizeof(CScriptThing) == 0xc);
++ FABLE_STATIC_ASSERT_AT(126, sizeof(CScriptThing) == 0xc);
+  #else // flattened Ego_r layout (the landed default)
+--
+  
+- FABLE_STATIC_ASSERT(sizeof(CScriptThing) == 0xc);
+- FABLE_STATIC_ASSERT(offsetof(CScriptThing, __vftable) == 0x0);
+- FABLE_STATIC_ASSERT(offsetof(CScriptThing, PImp_Data) == 0x4);
+- FABLE_STATIC_ASSERT(offsetof(CScriptThing, PImp_Info) == 0x8);
++ FABLE_STATIC_ASSERT_AT(163, sizeof(CScriptThing) == 0xc);
++ FABLE_STATIC_ASSERT_AT(164, offsetof(CScriptThing, __vftable) == 0x0);
++ FABLE_STATIC_ASSERT_AT(165, offsetof(CScriptThing, PImp_Data) == 0x4);
++ FABLE_STATIC_ASSERT_AT(166, offsetof(CScriptThing, PImp_Info) == 0x8);
+  
+--
+===== engine/CTCActivationReceptorBase.h
+  
+- FABLE_STATIC_ASSERT(sizeof(CTCActivationReceptorBase) == 0x2c);
+- #ifndef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_VSLOTS
+- FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, __vftable) == 0x0);
++ FABLE_STATIC_ASSERT_AT(49, sizeof(CTCActivationReceptorBase) == 0x2c);
++ #if !defined(FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_VSLOTS) && !defined(FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32)
++ FABLE_STATIC_ASSERT_AT(51, offsetof(CTCActivationReceptorBase, __vftable) == 0x0);
+  #endif
+- FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, Activated) == 0xc);
+- FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, Triggers) == 0x10);
+- FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, LogicType) == 0x1c);
+- FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, DeactivateAfterSetTime) == 0x20);
+- FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, FramesAfterActivationToDeactivate) == 0x24);
+- FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, FrameAtLastActivation) == 0x28);
++ FABLE_STATIC_ASSERT_AT(53, offsetof(CTCActivationReceptorBase, Activated) == 0xc);
++ FABLE_STATIC_ASSERT_AT(54, offsetof(CTCActivationReceptorBase, Triggers) == 0x10);
++ FABLE_STATIC_ASSERT_AT(55, offsetof(CTCActivationReceptorBase, LogicType) == 0x1c);
++ FABLE_STATIC_ASSERT_AT(56, offsetof(CTCActivationReceptorBase, DeactivateAfterSetTime) == 0x20);
++ FABLE_STATIC_ASSERT_AT(57, offsetof(CTCActivationReceptorBase, FramesAfterActivationToDeactivate) == 0x24);
++ FABLE_STATIC_ASSERT_AT(58, offsetof(CTCActivationReceptorBase, FrameAtLastActivation) == 0x28);
+  
+--
+===== engine/CTCTavernGame.h
+  // aligned behind the CTCBase subobject (sizeof 0xF0); PGameMaster is the packed CIntelligentPointer<CThingAICreature> (+0xD0).
+- // ETavernGameStates: the enumerator names are in neither PDB name list; the values the rows use are written as numbers.
++ // All 48 ETavernGameStates names and values occur in the CodeView field lists at FableWin/Ego_d 0x3394D and Ego_r 0x30CD8.
+  // GetDef is inline (Ego_r.pdb has an out-of-line copy, retail none: FrameUpdate reads ParentThing->PBaseDef in place and calls
+--
+  public:
+-     enum ETavernGameStates { ETGS_NONE=0,ETGS_GREETING=1,ETGS_OPTIONS=2,ETGS_INSTRUCTIONS=3,ETGS_BETTING=4,ETGS_GAME=5,ETGS_END_ROUND=6,ETGS_NEW_ROUND=7,ETGS_REACTION_AND_PAYOUT=8,ETGS_UPDATE_VALUES=9
++     enum ETavernGameStates { ETGS_NONE=0,ETGS_GREETING=1,ETGS_OPTIONS=2,ETGS_INSTRUCTIONS=3,ETGS_BETTING=4,ETGS_GAME=5,ETGS_END_ROUND=6,ETGS_NEW_ROUND=7,ETGS_REACTION_AND_PAYOUT=8,ETGS_UPDATE_VALUES=9
+      CTCTavernGame(CThing&);                                              // ??0CTCTavernGame@@QAE@AAVCThing@@@Z 0x005EC8A0
+--
+===== engine/CVsyncCallbackTimer.h
+  private:
++ #ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_STATICS
++     // Both PDBs expose these five static symbols. GPUBlocks is a two-element array at 013CB4B0.
++     struct CGPUInfoBlock {
++         double GPUTimeStamp;
++         double GPUPrevTimeStamp;
++         long GPUFrameCount;
++         long Locked;
++     };
++     static volatile CGPUInfoBlock GPUBlocks[2];
++     static volatile long LatestBlockIndex;
++     static double CPUTimeStamp;
++     static double CPUPrevTimeStamp;
++     static long CPUFrameCount;
++ #endif
+      IDirect3DDevice9* Device;                                            // +0x00
+- #ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_SIZE
++ #if defined(FABLE_RETAIL_CVSYNCCALLBACKTIMER_MEMBERS)
++     void ClearAllQueries();
++     std::list<CPendingQuery, std::allocator<CPendingQuery> > FreeQueoryObjects;
++     std::list<CPendingQuery, std::allocator<CPendingQuery> > PendingQueories;
++     long PendingFrame;
++     long FinishedFrame;
++ #elif defined(FABLE_RETAIL_CVSYNCCALLBACKTIMER_SIZE)
+      // DEF73 (run vsync): the retail size, 0x14 (0x009C0EB8 `push 14h` before operator new). The rest is opaque here: FreeQueoryObjects +0x04 and
+--
+===== engine/CWParsedItem.h
+  public:
++ #ifdef FABLE_RETAIL_CWPARSEDITEM_CTOR_OWNER_PASS32
++  CWParsedItem();
++ #endif
+   void InitAsInteger(const wchar_t*,unsigned long);
+   void InitAsFloat(const wchar_t*,unsigned long);
+- #ifdef FABLE_RETAIL_CWSTRINGPARSER_ICONTEXT_PASS30
++ #if defined(FABLE_RETAIL_CWSTRINGPARSER_ICONTEXT_PASS30) || defined(FABLE_RETAIL_PLAYERGUI_FORMAT_STRING_PASS32)
+   // Ego_r 00B776E0, FableWin 030F45C0. The retail method is 00A0CB80.
+--
+===== engine/GFDebugPDynamicCast.h
+  // Its own header so that rows outside the CThing family share the one definition (engine/CThing.h includes it).
+- #ifdef FABLE_RETAIL_GFDEBUGPDYNAMICCAST_ASSERT
++ #if defined(FABLE_RETAIL_GFDEBUGPDYNAMICCAST_ASSERT) && !defined(FABLE_RETAIL_COIN_GOLF_CAST_RESULT_PASS32)
+  // Retail opt-in (wfB3, row 0x00BA2350): the debug body's one ASSERT kept as the release dead arm (fable_assert.h). FableWin.pdb's
+--
+===== engine/NCreatureActionEvents.h
+   CActionEventBase():Finished(false){}
+- #ifdef FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
++ #if defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) || defined(FABLE_RETAIL_ACTION_EVENT_PARTICLE_PASS32)
+   // FableWin 0x02837100 and the inlined +0x0C receiver in Dispatch.
+--
+===== engine/NEntityEvents_CEventHitThing.h
+  }
+- FABLE_STATIC_ASSERT(sizeof(NEntityEvents::CEventHitThing)==24);
++ FABLE_STATIC_ASSERT_AT(17, sizeof(NEntityEvents::CEventHitThing)==24);
+  #endif
+--
+===== engine/NGraphicAppearance_CTCGraphicAppearance.h
+      void ClearMeshEffect(void* owner);                        // 0x004BFFC0
+- #ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_ORIGINAL_CURSOR_HELPERS
++ #ifdef FABLE_RETAIL_CARD_HIGHLIGHT_UPDATE_PASS32
++     // The original public helper is a five-byte retail forwarder at 004BFFC0.
++     void ClearHighlighted(void* owner);
++     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_GRAPHIC_APPEARANCE_NEW; }
++ #elif defined(FABLE_RETAIL_CTCGRAPHICAPPEARANCE_ORIGINAL_CURSOR_HELPERS)
+      // Both original TPI records; donor01D07EF0 forwards key to01D06DF0; native004BFFC0 remains the external callee.
+--
+===== engine/NPlayerGui_CDrawPerceivers.h
+  
+- FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawPerceivers) == 0x40);
++ FABLE_STATIC_ASSERT_AT(35, sizeof(NPlayerGui::CDrawPerceivers) == 0x40);
+  #endif
+--
+===== engine/NThingShotHelpers.h
+  namespace NThingShot {C3DVector FABLE_FASTCALL GetCreatureFireAtPos(const CThing& creature);}
+- #ifdef FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
++ #ifdef FABLE_RETAIL_CREATE_SHOT_PASS32
++ class CRightHandedSet;
++ namespace NThingShot {
++ void FABLE_FASTCALL GetCreatureFirePosAndOrientation(const CThing&, C3DVector&, CRightHandedSet&);
++ }
++ #endif
++ #if defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) || defined(FABLE_RETAIL_CREATE_SHOT_PASS32)
+  class CRightHandedSet;
+--
+===== fable_string.h
+      long NoRefs;
+- #ifdef FABLE_RETAIL_CWIDESTRINGDATA_CTOR_TEXT
++ #ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
++     // Original lib_wide_string constructors. Both allocation paths expand these.
++     FABLE_FORCEINLINE CWideStringData(const wchar_t* text) : Data(text), NoRefs(1) {}
++     FABLE_FORCEINLINE CWideStringData(const wchar_t* text, long length) : Data(text, length), NoRefs(1) {}
++ #elif defined(FABLE_RETAIL_CWIDESTRINGDATA_CTOR_TEXT)
+      // Opt-in (NF220, q12401: row 0x0099C120): Ego_r.pdb / FableWin.pdb ??0CWideStringData@@QAE@PB_WJ@Z (public). Declaration only.
+--
+      // Ego_r 0x0040C910 / FableWin 0x01899D90 ??8?$CBasicString@D@@QBE_NPBD@Z (retail out-of-line copy 0x004115A0; a TU that holds the template body expands it, 0x009BC120).
+- #if defined(FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO)
++ #if defined(FABLE_RETAIL_ACTION_INPUT_STRING_COMPARISON_PASS32)
++     // Inline-budget: the punctuation reader at 004112A0 expands this comparison for
++     // the opening symbol and both commas. The closing symbol calls its full 88-byte copy.
++     bool operator==(const T* text) const {
++ #ifdef _MSC_VER
++ #pragma inline_depth(1)
++ #endif
++         return Compare(PData, text) == 0;
++ #ifdef _MSC_VER
++ #pragma inline_depth()
++ #endif
++     }
++ #elif defined(FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO)
+  #ifdef FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+--
+===== libpk/CSoundEventGroup.h
+      virtual bool GetPositionFlag(CSoundEventManager* manager);
++ #ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
++     virtual float GetGain(CSoundEventManager* manager, long* remaining);
++     virtual long GetPlaybackKind(CSoundEventManager* manager);
++     virtual bool QueryAudible(CSoundEventManager* manager);
++     CSoundEvent();
++     ~CSoundEvent();
++     void CheckState(long expected);
++     long GetMode();
++     void SetUserPitch(float pitch);
++     void SetUserGain(float gain);
++     void Set3DPosition(const CSoundPosition& position);
++     void Set2DPosition(float pan);
++     void UpdateTrackedParameters(CSoundEventManager* manager);
++ #endif
+      unsigned char UnrecoveredState04[8];
+      long Index;
+- #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
++ #ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
++     unsigned char UnrecoveredState10[4];
++     unsigned long Priority;
++     CSampleRef Sample;
++     unsigned long Pending;
++     unsigned char UnrecoveredState2c[4];
++ #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23)
+  #ifdef FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
+--
+      CSoundEvent* Next;
+- #ifdef FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
++ #ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
++     CQuadHolder PositionHolder;
++     CVirtualPlayer VirtualPlayer;
++     CPhysicalPlayer* PhysicalPlayer;
++     CSoundChannel* Channel;
++     unsigned long Dirty;
++     unsigned short State, TrackFlags;
++     unsigned char UnrecoveredStateb0[4];
++ #elif defined(FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23)
+      CQuadHolder PositionHolder;
+--
+===== libpk/CSoundEventManager.h
+  #endif
+- #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
++ #if defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)
++ #include "libpk/CSoundEventStartParams.h"
++ #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)
+  // R-NFB20-2 (b) layout branch (run sndown, rows 0x00C11D00 ctor / 0x00C13470 dtor): the members those two rows construct and destroy,
+--
+  };
+- FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_events)==0x2c);
+- FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,HelperA)==0x7b4);
+- FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_fader)==0x7d8);
+- FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
++ FABLE_STATIC_ASSERT_AT(62, offsetof(CSoundEventManager,m_events)==0x2c);
++ FABLE_STATIC_ASSERT_AT(63, offsetof(CSoundEventManager,HelperA)==0x7b4);
++ FABLE_STATIC_ASSERT_AT(64, offsetof(CSoundEventManager,m_fader)==0x7d8);
++ FABLE_STATIC_ASSERT_AT(65, offsetof(CSoundEventManager,m_nextId)==0x88c);
+  #else
+--
+===== libpk/CSoundPlayParameters.h
+      unsigned char Unrecovered0a[10];
++ #endif
+  };
+- FABLE_STATIC_ASSERT(sizeof(CSoundPlayParameters)==20);
++ FABLE_STATIC_ASSERT_AT(19, sizeof(CSoundPlayParameters)==20);
+  #endif
+--
+===== libpk/CSoundPosition.h
+      CSoundPosition Value;
+- #ifdef FABLE_RETAIL_EVENT_MIX_FIELDS
++ #ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
++     CQuadHolder();
++     long m_mode;
++     unsigned char reserved14[0x14];
++     float m_pan, m_baseGain, m_userGain, m_basePitch, m_userPitch;
++     unsigned char reserved3c[4];
++ #elif defined(FABLE_RETAIL_EVENT_MIX_FIELDS)
+      unsigned char reserved10[0x18];
+--
+===== stlport/fable_containers.h
+  #define __stl_threshold 16
+- #ifdef FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++ #if defined(FABLE_RETAIL_STLP_MEDIAN_DECL_PASS32)
++ // Native CCharString introsort calls the separately compiled median at 005E0580.
++ template<class _Tp,class _Compare>
++ const _Tp& FABLE_STLP_FASTCALL __median(const _Tp&,const _Tp&,const _Tp&,_Compare);
++ #elif defined(FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE)
+  template<class _Tp,class _Compare>
+--
+===== stlport/fable_map.h
+  #else
+-     template<class Key> _Rb_tree_node<V>* _M_find(const Key& key)const {
++     template<class Key>
++ #ifdef FABLE_RETAIL_QUADRIC_INDEX_LOOKUP_PASS32
++     // Inline-budget: the 71-byte const find at 00AD2790 expands this node walk.
++     FABLE_FORCEINLINE
++ #endif
++     _Rb_tree_node<V>* _M_find(const Key& key)const {
+  #endif
+--
+  #endif
+- #endif
++ #ifdef FABLE_RETAIL_CUTSCENE_SOUND_LOOKUP_OWNER_PASS32
++ // Native 00CD26EA is the 56-byte size-optimized int / CCharString tree lookup.
++ // Keeping the implementation visible lets VC7.1 reuse the address-taken frame
++ // parameter after the lookup at 00CBF80F.
++ #include "../fable_string.h"
++ #ifdef _MSC_VER
++ #pragma optimize("y",on)
++ #pragma optimize("s",on)
++ #endif
++ namespace std {
++ template<> inline
++ #ifdef _MSC_VER
++ __declspec(noinline)
++ #endif
++ _Rb_tree_node<pair<const int, CCharString> >*
++ _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >,
++          less<int>, allocator<pair<const int, CCharString> > >::_M_find(const int& key) const
++ {
++     _Link_type y = this->_M_header._M_data;
++     _Link_type x = _M_root();
++     while (x != 0) {
++         if (!_M_key_compare(_S_key(x), key)) {
++             y = x;
++             x = _S_left(x);
++         } else {
++             x = _S_right(x);
++         }
++     }
++     if (y == this->_M_header._M_data || _M_key_compare(key, _S_key(y)))
++         y = this->_M_header._M_data;
++     return y;
++ }
++ }
++ #ifdef _MSC_VER
++ #pragma optimize("",on)
++ #endif
++ #endif
++ #endif // full STLport map declarations
++ #endif
+--

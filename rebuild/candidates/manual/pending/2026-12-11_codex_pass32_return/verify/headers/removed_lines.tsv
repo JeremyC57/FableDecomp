@@ -1,0 +1,102 @@
+fable_string.h	#ifdef FABLE_RETAIL_CWIDESTRINGDATA_CTOR_TEXT
+fable_string.h	#if defined(FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO)
+engine/CScriptThing.h	FABLE_STATIC_ASSERT(sizeof(CScriptThing) == 0xc);
+engine/CScriptThing.h	FABLE_STATIC_ASSERT(sizeof(CScriptThing) == 0xc);
+engine/CScriptThing.h	FABLE_STATIC_ASSERT(offsetof(CScriptThing, __vftable) == 0x0);
+engine/CScriptThing.h	FABLE_STATIC_ASSERT(offsetof(CScriptThing, PImp_Data) == 0x4);
+engine/CScriptThing.h	FABLE_STATIC_ASSERT(offsetof(CScriptThing, PImp_Info) == 0x8);
+stlport/fable_map.h	    template<class Key> _Rb_tree_node<V>* _M_find(const Key& key)const {
+stlport/fable_map.h	#endif
+engine/C3DVector.h	#if defined(FABLE_RETAIL_C3DVECTOR_NORMALISE_ACCUMULATE_XYZ)
+stlport/fable_containers.h	#ifdef FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
+engine/CVsyncCallbackTimer.h	#ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_SIZE
+engine/CArray.h	// CArray<T> (Codex pass 11 consolidation, one model): Lionhead's array is a public STLport 4.6 vector<T> (12 bytes in retail;
+engine/CArray.h	// the donor PDB's later vector base is 16) adding no fields. Ego_r CArray<C3DVector> / CArray<long>: unsigned-int index
+engine/CArray.h	// operators returning T& and const T&, the (n) and (n, value) constructors, GetAsCArray over a private zero-size array.
+engine/CArray.h	#ifdef FABLE_RETAIL_CARRAY_FOLD_ORIGINAL_AT_PASS27
+engine/CArray.h	#include "fable_assert.h"
+engine/CArray.h	#endif
+engine/CArray.h	#ifdef FABLE_RETAIL_CARRAY_INDEX_ASSERT
+engine/CPhysicsFacesSegmentBranch.h	FABLE_STATIC_ASSERT(sizeof(CPhysicsFacesSegmentBranch) == 0x1c);
+engine/CPhysicsFacesSegmentBranch.h	FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentBranch, ChildDividingPlane) == 0x4);
+engine/CPhysicsFacesSegmentBranch.h	FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentBranch, PositiveChild) == 0x14);
+engine/CPhysicsFacesSegmentBranch.h	FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentBranch, NegativeChild) == 0x18);
+engine/CPhysicsFacesSegmentLeaf.h	FABLE_STATIC_ASSERT(sizeof(CPhysicsFacesSegmentLeaf) == 0x10);
+engine/CPhysicsFacesSegmentLeaf.h	FABLE_STATIC_ASSERT(offsetof(CPhysicsFacesSegmentLeaf, TriangleListIndex) == 0x4);
+libpk/CSoundPlayParameters.h	FABLE_STATIC_ASSERT(sizeof(CSoundPlayParameters)==20);
+libpk/CSoundEventManager.h	#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
+libpk/CSoundEventManager.h	FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_events)==0x2c);
+libpk/CSoundEventManager.h	FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,HelperA)==0x7b4);
+libpk/CSoundEventManager.h	FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_fader)==0x7d8);
+libpk/CSoundEventManager.h	FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
+engine/CPixelFormat.h	#ifdef FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+engine/NCreatureActionEvents.h	#ifdef FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+engine/CRightHandedSet.h	#if defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) && !defined(FABLE_RETAIL_PREDICTIVE_RHS_COPY_PASS26)
+engine/CNavRegion.h	    long MostRecentSearchID;                                             // +0x8
+engine/CEnginePrimitiveRenderer.h	#ifdef FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
+engine/CParticleEmitterList.h	FABLE_STATIC_ASSERT(sizeof(NParticleEngine::CParticleEmitterList)==8);
+engine/CIntelligentPointer.h	#endif
+engine/CNavQuadTree.h	#ifdef FABLE_RETAIL_CNAVQUADTREE
+libpk/CSoundPosition.h	#ifdef FABLE_RETAIL_EVENT_MIX_FIELDS
+libpk/CSoundEventGroup.h	#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
+libpk/CSoundEventGroup.h	#ifdef FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
+engine/CCriticalSectionLock.h	FABLE_STATIC_ASSERT(sizeof(CCriticalSectionLock)==8);
+engine/CCriticalSectionLock.h	FABLE_STATIC_ASSERT(sizeof(CCriticalSectionLock) == 0x8);
+engine/CCriticalSectionLock.h	FABLE_STATIC_ASSERT(offsetof(CCriticalSectionLock, CriticalSection) == 0x0);
+engine/CCriticalSectionLock.h	FABLE_STATIC_ASSERT(offsetof(CCriticalSectionLock, Locked) == 0x4);
+engine/CQ_GuildTrainingWoodsWillScript.h	FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingWoodsWillScript) == 0x50);
+engine/CAIStateGroup_JackOfBladesBase.h	FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_JackOfBladesBase) == 0x4c);
+engine/CAIStateGroup_JackOfBladesBase.h	FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PSwordEmitter) == 0x14);
+engine/CAIStateGroup_JackOfBladesBase.h	FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PArenaCentre) == 0x1c);
+engine/CAIStateGroup_JackOfBladesBase.h	FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PTargetThing) == 0x24);
+engine/CAIStateGroup_JackOfBladesBase.h	FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, EnemyKnockDownFrame) == 0x2c);
+engine/CAIStateGroup_JackOfBladesBase.h	FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, SpeechCounter) == 0x30);
+engine/CAIStateGroup_JackOfBladesBase.h	FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, PillarMarkers) == 0x34);
+engine/CAIStateGroup_JackOfBladesBase.h	FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_JackOfBladesBase, Pillars) == 0x40);
+engine/CQ_HangingTreeGoodScript.h	    class CHTG_Prisoner : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };         
+engine/CActiveEntityScriptBase.h	FABLE_STATIC_ASSERT(sizeof(CActiveEntityScriptBase) == 0x58);
+engine/CActiveEntityScriptBase.h	FABLE_STATIC_ASSERT(offsetof(CActiveEntityScriptBase, Entity) == 0x48);
+engine/CQ_TraderConflictEvilScript.h	    void UpdateLiveEnemies();                                            // 0x00DF9E00
+engine/CQ_TraderConflictEvilScript.h	    void PlayCutscene(CCharString);                                      // 0x00DF9B80
+engine/CAIStateGroup_IceTrollIcicleAttack.h	    unsigned char PTarget[0x8];                              // +0x14 CIntelligentPointer<CThing>
+engine/CQ_AmbushTradersScript.h	FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditContact)==0x1c);
+engine/CQ_AmbushTradersScript.h	#endif
+engine/CQ_AmbushTradersScript.h	#endif
+engine/CAIStateGroup_HoverAttack.h	FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_HoverAttack) == 0x1c);
+engine/NPlayerGui_CDrawPerceivers.h	FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawPerceivers) == 0x40);
+engine/CEnginePrimitive2DViewport.h	FABLE_STATIC_ASSERT(sizeof(CEnginePrimitive2DViewport) == 0x48);
+engine/CASoundManager.h	FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x40);
+engine/CASoundManager.h	FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x4c);
+engine/CASoundManager.h	FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x40);
+engine/CASoundManager.h	FABLE_STATIC_ASSERT(sizeof(CASoundManager) == 0x4c);
+engine/CASoundBank.h	FABLE_STATIC_ASSERT(sizeof(CASoundBank)==12);
+engine/CGraphicFrame.h	#ifdef FABLE_RETAIL_PASS22_WATER_ORIGINAL_COPY_COLOUR_FORMALS
+engine/NThingShotHelpers.h	#ifdef FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+engine/CTCActivationReceptorBase.h	FABLE_STATIC_ASSERT(sizeof(CTCActivationReceptorBase) == 0x2c);
+engine/CTCActivationReceptorBase.h	#ifndef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_VSLOTS
+engine/CTCActivationReceptorBase.h	FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, __vftable) == 0x0);
+engine/CTCActivationReceptorBase.h	FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, Activated) == 0xc);
+engine/CTCActivationReceptorBase.h	FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, Triggers) == 0x10);
+engine/CTCActivationReceptorBase.h	FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, LogicType) == 0x1c);
+engine/CTCActivationReceptorBase.h	FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, DeactivateAfterSetTime) == 0x20);
+engine/CTCActivationReceptorBase.h	FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, FramesAfterActivationToDeactivate) == 0x24);
+engine/CTCActivationReceptorBase.h	FABLE_STATIC_ASSERT(offsetof(CTCActivationReceptorBase, FrameAtLastActivation) == 0x28);
+engine/CWParsedItem.h	#ifdef FABLE_RETAIL_CWSTRINGPARSER_ICONTEXT_PASS30
+engine/NEntityEvents_CEventHitThing.h	FABLE_STATIC_ASSERT(sizeof(NEntityEvents::CEventHitThing)==24);
+engine/CCardDef.h	FABLE_STATIC_ASSERT(sizeof(CCardDef) == 0x44);
+engine/NGraphicAppearance_CTCGraphicAppearance.h	#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_ORIGINAL_CURSOR_HELPERS
+engine/CScriptGameResourceObjectScriptedThingBase.h	#ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
+engine/CScriptGameResourceObjectScriptedThingBase.h	#ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
+engine/CScriptGameResourceObjectScriptedThingBase.h	FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
+engine/CScriptGameResourceObjectScriptedThingBase.h	FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectScriptedThingBase) == 0x10);
+engine/CScriptGameResourceObjectScriptedThingBase.h	FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, __vftable) == 0x0);
+engine/CScriptGameResourceObjectScriptedThingBase.h	FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Data) == 0x8);
+engine/CScriptGameResourceObjectScriptedThingBase.h	FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Info) == 0xc);
+engine/CAnimateThing.h	#ifdef FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED
+engine/CMatrix3x4.h	#if defined(FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_GROUPED_XZY)
+engine/CCategory.h	 // NF90 opt-in (round 7, q11185 row 0x005BEAF5): Ego_r.pdb (0x0061F7B1) + FableWin.pdb ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ (public const),
+engine/CCategory.h	 // out of line at 0x005BC99C. Declaration only: no layout change.
+engine/CCategory.h	 long GetHighlightedItem() const;                                                              // 0x005BC99C
+engine/GFDebugPDynamicCast.h	#ifdef FABLE_RETAIL_GFDEBUGPDYNAMICCAST_ASSERT
+engine/CTCTavernGame.h	// ETavernGameStates: the enumerator names are in neither PDB name list; the values the rows use are written as numbers.
+engine/CTCTavernGame.h	    enum ETavernGameStates { ETGS_NONE=0,ETGS_GREETING=1,ETGS_OPTIONS=2,ETGS_INSTRUCTIONS=3,ETGS_BETTING=4,ETGS_GAME=5,ETGS_END_ROUND=6,ETGS_NEW_ROUND=7,ETGS_REACTION_AND_PAYOUT=8,ETGS_UPDATE_VALUES=9
