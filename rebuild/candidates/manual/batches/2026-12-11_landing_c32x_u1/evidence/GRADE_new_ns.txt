@@ -1,0 +1,12 @@
+addr       parity           behav  name
+007dcb10   RELOCATION_MATCH PASS   insert
+007dc600   RELOCATION_MATCH PASS   CopyBackward_CElement12_007dc3f0_007dc600
+007dcad0   RELOCATION_MATCH PASS   PushBack_CElement12_007dc350_007dcad0
+007dc650   RELOCATION_MATCH PASS   Copy_CElement12_007dc3f0_007dc650
+
+WINS: 4
+  007dcb10 RELOCATION_MATCH std::vector<vector<CCard*> >::?insert@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@PAV32@ABV32@@Z
+  007dc600 RELOCATION_MATCH _global::??$__copy_backward@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  007dcad0 RELOCATION_MATCH _global::?push_back@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEXABV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@@Z
+  007dc650 RELOCATION_MATCH _global::??$__copy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+EXIT 0

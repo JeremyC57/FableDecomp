@@ -1,0 +1,21 @@
+rows 1
+total 64438 {'agree_unverified': 3318, 'agree_std': 5675, 'agree_pdb': 34466, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_t1n_oracle.tsv
+bounds added 0
+== t1n
+keypayload: 1 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	005e3a50	006a03a0	C32X: relocation of the new row 006a03a0 (reloc_identity pair; no binding at HEAD multi-target before 20 after 20 
+objcheck bad 0 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+006a03a0   RELOCATION_MATCH PASS   Initialise
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 1 expected moves; agree_pdb 34467, agree_std 5675
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_t1n/lc_t/REPORT_post.md
+LANDED_OK_C32_t1n

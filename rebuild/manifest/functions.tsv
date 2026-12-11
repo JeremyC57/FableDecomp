@@ -12451,7 +12451,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005e1f30	_M_erase	_Rb_tree<CCharString, pair<const CCharString, CIVCountedPointer<CAnimComponentBase> > >	unknown	undefined	0		0	yes	accepted									
 005e1f90	__copy_aux<std::pair<unsigned long, CAnimationEntry> *, std::pair<unsigned long, CAnimationEntry> *>	std	unknown	undefined	0		0			discovered	gapscan							
 005e1fc0	_M_insert	std::_Rb_tree<CCharString, std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase>>, std::_Select1st<std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase>>>>	unknown	undefined	0		0	yes	accepted									
-005e20c0	__insertion_sort	std	unknown	undefined	0		0	yes	accepted									
+005e20c0	__insertion_sort<class CCharString *, struct std::less<class CCharString>>	std	unknown	undefined	0		0	yes	accepted									
 005e2100	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 005e21f0	__pop_heap	std	__thiscall	void	1	CParticleEffect *	1	yes	accepted									
 005e2320	__make_heap	std	unknown	undefined	0		0	yes	accepted									
@@ -12483,12 +12483,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005e35f0	ScalarDeletingDestructor_CIVCountedPointeeBase_Derived_005e35f0	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 005e3620	Add	CKeyedCountedList	__thiscall	undefined	6	CCreatureAction_InterruptableMidAttackAutoTurn *,CThingCreatureBase *,CThing *,CThing *,C3DVector *,CDefPointer<CMeleeCombatAbilityDef_const_> *	0	yes	accepted									
 005e36b0	push_back	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>	unknown	undefined	0		0	yes	accepted									
-005e3740	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
+005e3740	__introsort_loop<class CCharString *, class CCharString, int, struct std::less<class CCharString>>	std	unknown	undefined	0		0	yes	accepted									
 005e37d0	__introsort_loop<std::pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >*,std::pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >,int,CKeyPairCompareLess<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >>	std	unknown	undefined	0		0	yes	accepted									
 005e38c0	Insert	CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry>>	__thiscall	void	2	CAnimationSet *,CAnimationEntry *	1	yes	accepted									
 005e3920	DeallocateUnusedMemory	CArray<std::pair<unsigned long, CAnimationEntry> >	__thiscall	void	1	CArray<std::pair<unsigned_long,CDefClassBase::CSubDefInfo>_> *	1	yes	accepted									
 005e39e0	resize	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>	__thiscall	void	3	vector<CTCInventoryMap::CUIMiniMapMarker,std::allocator<CTCInventoryMap::CUIMiniMapMarker>_> *,uint,CUIMiniMapMarker	1	yes	accepted									
-005e3a50	sort	std	unknown	undefined	0		0	yes	accepted									
+005e3a50	sort<class CCharString *>	std	unknown	undefined	0		0	yes	accepted									
 005e3ad0	Sort_SElement8_005e3ad0	_global	unknown	undefined	0		0	yes	accepted									
 005e3b50	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 005e3c60	resize	CAnimationPairVector	__thiscall	void	2	CTCCombat *,long	1	yes	accepted									
@@ -16060,7 +16060,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0069ffd0	CCreatureAction_SheatheItemToInventory	CCreatureAction_SheatheItemToInventory	__thiscall	undefined	4	CCreatureAction_SheatheItemToInventory *,CThingCreatureBase *,CCreatureActionBase *,long	0	yes	accepted									
 006a0150	CCreatureAction_UnsheatheItemFromInventory	CCreatureAction_UnsheatheItemFromInventory	__thiscall	undefined	5	CCreatureAction_UnsheatheItemFromInventory *,CThingCreatureBase *,CThing *,CCreatureActionBase *,long	0	yes	accepted									
 006a02b0	FinishAction	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	__thiscall	void	1	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction *	1	yes	accepted									
-006a03a0	CCreatureAction_UseObject::Initialise	CCreatureAction_UseObject	__thiscall	void	1	CCreatureAction_UseObject *	1	yes	accepted									
+006a03a0	Initialise	CCreatureAction_UseObject	__thiscall	void	1	CCreatureAction_UseObject *	1	yes	accepted									
 006a06e0	CTCParamsPhysicsBase	CTCParamsPhysicsBase	__thiscall	undefined	3	CTCParamsPhysicsBase *,C3DVector *,CRightHandedSet *	0	yes	accepted									
 006a0730	`scalar deleting destructor'	CTCParamsPhysicsBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CLandscapeBackgroundPatch_vectordeletingdestructor_006a0730.cpp
 006a0750	CEventItemUsed	NEntityEvents::CEventItemUsed	__thiscall	undefined	2	CEventFiredShot *,CThing *	0	yes	accepted									
@@ -22903,8 +22903,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007dc3f0	operator=	std::vector<CCard*>	unknown	undefined	0		0	yes	accepted									
 007dc500	__uninitialized_copy	std	unknown	undefined	0		0	yes	accepted									
 007dc580	__uninitialized_fill_n	std	unknown	undefined	0		0	yes	accepted									
-007dc600	CopyBackward_CElement12_007dc3f0_007dc600	_global	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-007dc650	Copy_CElement12_007dc3f0_007dc650	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+007dc600	__copy_backward<class std::vector<class CCard *, class std::allocator<class CCard *>> *, class std::vector<class CCard *, class std::allocator<class CCard *>> *, int>	std	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+007dc650	__copy<class std::vector<class CCard *, class std::allocator<class CCard *>> *, class std::vector<class CCard *, class std::allocator<class CCard *>> *, int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 007dc6a0	ScalarDeletingDestructor_CBufferOwner_007dc6a0	_unattributed	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
 007dc750	insert	std::vector<long>	unknown	undefined	0		0	yes	accepted									
 007dc890	~vector	std::vector<std::vector<CCard *, std::allocator<CCard *>>, std::allocator<std::vector<CCard *, std::allocator<CCard *>>>>	unknown	undefined	0		0	yes	accepted									
@@ -22914,8 +22914,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007dc9a0	_M_insert_overflow	std::vector<std::vector<CCard *, std::allocator<CCard *>>, std::allocator<std::vector<CCard *, std::allocator<CCard *>>>>	unknown	undefined	0		0	yes	accepted									
 007dca70	`scalar_deleting_destructor'	CTCTavernGameCardBlackjack	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7d\CLandscapeBackgroundPatch_vectordeletingdestructor_007dca70.cpp
 007dca90	~CTCTavernGameCardBlackjack	CTCTavernGameCardBlackjack	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
-007dcad0	PushBack_CElement12_007dc350_007dcad0	_global	unknown	undefined	0		0	yes	accepted									
-007dcb10	insert	std::vector<vector<CCard*> >	unknown	undefined	0		0	yes	accepted									
+007dcad0	push_back	std::vector<class std::vector<class CCard *, class std::allocator<class CCard *>>, class std::allocator<class std::vector<class CCard *, class std::allocator<class CCard *>>>>	unknown	undefined	0		0	yes	accepted									
+007dcb10	insert	std::vector<class std::vector<class CCard *, class std::allocator<class CCard *>>, class std::allocator<class std::vector<class CCard *, class std::allocator<class CCard *>>>>	unknown	undefined	0		0	yes	accepted									
 007dccb0	FrameUpdate	CTCCreatureFlyOnSpline	__thiscall	void	1	CTCCreatureFlyOnSpline *	1	yes	accepted									
 007dce40	DrawPreparePrimitivesForRendering	CTCCreatureFlyOnSpline	__thiscall	void	2	CTCCreatureFlyOnSpline *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 007dcf90	CTCCreatureFlyOnSpline	CTCCreatureFlyOnSpline	__thiscall	undefined	2	CTCCreatureFlyOnSpline *,CThing *	0	yes	accepted									

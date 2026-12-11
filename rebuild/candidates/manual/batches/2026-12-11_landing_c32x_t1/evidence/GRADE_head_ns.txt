@@ -1,0 +1,12 @@
+addr       parity           behav  name
+005e3a50   WARN RELOC_NAME: ?__unguarded_insertion_sort@@YIXPAVCCharString@@0U?$less@VCCharString@@@@@Z -> 005e19a0 labelled 'std::__unguarded_insertion_sort<CCharString *, std::less<CCharString>>'
+005e3a50   RELOCATION_MATCH PASS   sort
+005e3740   WARN RELOC_NAME: ?__median@@YIABVCCharString@@ABV1@00U?$less@VCCharString@@@@@Z -> 005e0580 labelled 'std::__median<CCharString, std::less<CCharString>>'
+005e3740   RELOCATION_MATCH PASS   __introsort_loop
+005e20c0   RELOCATION_MATCH PASS   __insertion_sort
+
+WINS: 3
+  005e3a50 RELOCATION_MATCH std::?sort@@
+  005e3740 RELOCATION_MATCH std::__introsort_loop
+  005e20c0 RELOCATION_MATCH std::?__insertion_sort@@
+EXIT 0

@@ -1,0 +1,4 @@
+address	field	new	old	note
+005e3a50	auto_re_name	std::sort<CCharString *>	std::sort	rebuild/oracles/auto-re-candidates.tsv name column, in the style of the family's leaf rows (0x005E0580, 0x005E19A0)
+005e3740	auto_re_name	std::__introsort_loop<CCharString *, CCharString, int, std::less<CCharString>>	std::__introsort_loop	as 005e3a50
+005e20c0	auto_re_name	std::__insertion_sort<CCharString *, std::less<CCharString>>	std::__insertion_sort	as 005e3a50

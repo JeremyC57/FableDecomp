@@ -1,0 +1,5 @@
+007dcb10 ['leaf:?insert@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std']
+007dc600 ['leaf:??$__copy_backward@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@']
+007dcad0 ['leaf:?push_back@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@']
+007dc650 ['leaf:??$__copy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV']
+objcheck bad 4 of 4

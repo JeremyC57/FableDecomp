@@ -1,0 +1,14 @@
+addr       parity           behav  name
+007dc600   RELOCATION_MATCH PASS   allocator<class CCard *>> *, int>
+007dc650   RELOCATION_MATCH PASS   allocator<class CCard *>> *, int>
+007dcad0   WARN STANDIN_LEAF ?push_back@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEXABV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@@Z (catalog std::vector<class std::vector<class CCard *, class std::allocator<class CCard *>>, class std::allocator<class std::vector<class CCard *, class std::allocator<class CCard *>>>>::push_back; names another function)
+007dcad0   RELOCATION_MATCH PASS   push_back
+007dcb10   WARN RELOC_NAME: ??$__copy_backward@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z -> 007dc600 labelled 'std::__copy_backward<class std::vector<class CCard *, class std::allocator<class CCard *>> *, class std::vector<class CCard *, class std::allocator<class CCard *>> *, int>'
+007dcb10   WARN STANDIN_LEAF ?insert@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@PAV32@ABV32@@Z (catalog std::vector<class std::vector<class CCard *, class std::allocator<class CCard *>>, class std::allocator<class std::vector<class CCard *, class std::allocator<class CCard *>>>>::insert; names another function)
+007dcb10   RELOCATION_MATCH PASS   insert
+
+WINS: 4
+  007dc600 RELOCATION_MATCH std::??$__copy_backward@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  007dc650 RELOCATION_MATCH std::??$__copy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  007dcad0 RELOCATION_MATCH std::vector<class std::vector<class CCard *, class std::allocator<class CCard *>>, class std::allocator<class std::vector<class CCard *, class std::allocator<class CCard *>>>>::?push_back@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEXABV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@@Z
+  007dcb10 RELOCATION_MATCH std::vector<class std::vector<class CCard *, class std::allocator<class CCard *>>, class std::allocator<class std::vector<class CCard *, class std::allocator<class CCard *>>>>::?insert@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@PAV32@ABV32@@Z

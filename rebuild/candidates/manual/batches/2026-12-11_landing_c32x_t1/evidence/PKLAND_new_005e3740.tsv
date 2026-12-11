@@ -1,0 +1,4 @@
+# leaf ??$__introsort_loop@PAVCCharString@@V1@HU?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@00HU?$less@VCCharString@@@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	?Compare@CBasicStringChar@@QBEJABU1@@Z
+NOADDR	NOADDR	-	-	strong	88	-	n	n	??MCBasicStringChar@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$partial_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YAXPAVCCharString@@00U?$less@VCCharString@@@0@@Z

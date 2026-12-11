@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+006a03a0   RELOCATION_MATCH PASS   Initialise
+WINS: 1
+  006a03a0 RELOCATION_MATCH CCreatureAction_UseObject::?Initialise@CCreatureAction_UseObject@@UAEXXZ
+EXIT 0

@@ -1,0 +1,4 @@
+address	old_leaf	new_leaf	basis
+005e20c0	?__insertion_sort@@	??$__insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z	the symbol the new object emits (strict leaf gate)
+005e3740	__introsort_loop	??$__introsort_loop@PAVCCharString@@V1@HU?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@00HU?$less@VCCharString@@@0@@Z	the symbol the new object emits (strict leaf gate)
+005e3a50	?sort@@	??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	the symbol the new object emits (strict leaf gate)

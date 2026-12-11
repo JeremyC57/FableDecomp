@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006a03a0	RELOCATION_MATCH	-	?Initialise@CCreatureAction_UseObject@@UAEXXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

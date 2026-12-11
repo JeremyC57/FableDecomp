@@ -1,0 +1,10 @@
+address	old	new	pdb_spelling	fix	spellings_new
+005e0580	split_unknown	agree_std			??$__median@VCCharString@@U?$less@VCCharString@@@std@@@std@@YIABVCCharString@@ABV1@00U?$less@VCCharString@@@0@@Z (005e3740,self)
+005e0650	split_unknown	agree_std			??$__unguarded_partition@PAVCCharString@@V1@U?$less@VCCharString@@@std@@@std@@YIPAVCCharString@@PAV1@0V1@U?$less@VCCharString@@@0@@Z (005e3740,self)
+005e19a0	split_unknown	agree_std			??$__unguarded_insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z (005e3a50,self)
+005e1a40	split_unknown	agree_std			??$__linear_insert@PAVCCharString@@V1@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0V1@U?$less@VCCharString@@@0@@Z (005e20c0,self)
+005e20c0	agree_unverified	agree_std			??$__insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z (005e3a50,self)
+005e2eb0	split_unknown	agree_std			??$__partial_sort@PAVCCharString@@V1@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@000U?$less@VCCharString@@@0@@Z (005e3740,self)
+005e3740	agree_unverified	agree_std			??$__introsort_loop@PAVCCharString@@V1@HU?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@00HU?$less@VCCharString@@@0@@Z (005e3740,self)
+005e3a50	agree_unverified	agree_std			??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z (006a03a0,self)
+006a03a0	-	agree_pdb	?Initialise@CCreatureAction_UseObject@@UAEXXZ	other	?Initialise@CCreatureAction_UseObject@@UAEXXZ (self)

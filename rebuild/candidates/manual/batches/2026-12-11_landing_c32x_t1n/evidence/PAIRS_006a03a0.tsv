@@ -1,0 +1,15 @@
+symbol	target	witness
+?Initialise@CCreatureActionBase@@UAEXXZ	00694d10	006a03a0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	006a03a0
+?ACTION_POINT@@3VCCharString@@B	013bac9c	006a03a0
+?GetDummyObjectNamesStartingWith@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@ABVCCharString@@@Z	004bdd70	006a03a0
+??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	005e3a50	006a03a0
+?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	004c08c0	006a03a0
+?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	006a03a0
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	006a03a0
+?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z	006af640	006a03a0
+?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	00661cc0	006a03a0
+__ftol2	00bfea70	006a03a0
+?GFGet2DDistance@@YIMABVC2DCoordI@@0@Z	009e2430	006a03a0
+??1CCharString@@QAE@XZ	0099eae0	006a03a0
+_free	00bfea14	006a03a0

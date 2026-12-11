@@ -1,27 +1,42 @@
-// SGI __copy<CElement12_007dc3f0*> (random-access, 12-byte elements assigned through operator= @ 0x007DC3F0) -- counted forward copy, returns the advanced result
+// std::__copy<vector<CCard*>*, vector<CCard*>*, int>(first, last, result, const random_access_iterator_tag&, int*) -- STLport counted forward copy of 12-byte vector<CCard*> elements, returns the advanced result
+// Leaf: ??$__copy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// C32X run u1 (in place): the global CElement12 stand-in becomes the STLport 4.6 template it is. Body statements unchanged
+//   (int for the old long distance, the tag by const reference as STLport passes it; neither changes a byte).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007DC650, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
 // Retail bytes:  push esi ; mov esi,ecx ; sub edx,esi ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; push edi ; mov edi,[result] ; mov ebx,eax ; L: push esi ; mov ecx,edi ; call CElement12_007dc3f0::operator= ; add esi,0xc ; add edi,0xc ; dec ebx ; jne L ; mov eax,edi ; pop edi ; pop ebx ; pop esi ; ret 0Ch ; Z: mov eax,[result] ; pop esi ; ret 0Ch
-// SGI-STL `__copy(first, last, result, random_access_iterator_tag, Distance*)` for 12-byte
-// elements with an out-of-line copy-assignment operator @ 0x007DC3F0: the signed element count
-// is computed once, each element is assigned (`*result = *first`) and the advanced result is
-// returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the stack).
-// The manifest label (`_Copy_impl<...>`) is propagated from Dinkumware. One of 9 bodies.
-struct CElement12_007dc3f0 {
-    unsigned char _body[0xc];
-    CElement12_007dc3f0& operator=(const CElement12_007dc3f0& other);   // 0x007DC3F0
+//
+// STLport `__copy(first, last, result, const random_access_iterator_tag&, _Distance*)`:
+// `for (_Distance __n = __last - __first; __n > 0; --__n) { *__result = *__first; ++__first; ++__result; } return __result;`.
+// /Gr TU (__fastcall: first in ecx, last in edx, result and the two unnamed arguments on the stack, `ret 0Ch`). Each
+// element is assigned through vector<CCard*>::operator= @ 0x007DC3F0 (out of line). Callers:
+// vector<vector<CCard*> >::erase @ 0x007DC8D0 (bound under this spelling) and the unlanded wrapper at 0x007DC720 (call at
+// 0x007DC72C).
+class CCard;
+
+namespace std {
+template <class _Tp> class allocator { };
+struct random_access_iterator_tag { random_access_iterator_tag() { } };
+
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;                                          // +0x00
+    _Tp* _M_finish;                                         // +0x04
+    _Tp* _M_end_of_storage;                                 // +0x08
+    vector& operator=(const vector& __x);                   // 0x007DC3F0 for vector<CCard*>
 };
 
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-CElement12_007dc3f0* __fastcall Copy_CElement12_007dc3f0_007dc650(CElement12_007dc3f0* first, CElement12_007dc3f0* last, CElement12_007dc3f0* result, SRandomAccessIteratorTag category, long* distance)
+template <class _InputIter, class _OutputIter, class _Distance>
+_OutputIter __fastcall __copy(_InputIter __first, _InputIter __last, _OutputIter __result,
+                              const random_access_iterator_tag&, _Distance*)
 {
-    for (long n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
+    for (_Distance __n = __last - __first; __n > 0; --__n) {
+        *__result = *__first;
+        ++__first;
+        ++__result;
     }
-    return result;
+    return __result;
+}
+
+template vector<CCard*>* __fastcall __copy(vector<CCard*>*, vector<CCard*>*, vector<CCard*>*,
+                                           const random_access_iterator_tag&, int*);
 }

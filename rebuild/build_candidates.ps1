@@ -166164,7 +166164,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007dcad0'
-        Module = '_global'
+        Module = 'std::vector<class std::vector<class CCard *, class std::allocator<class CCard *>>, class std::allocator<class std::vector<class CCard *, class std::allocator<class CCard *>>>>'
         Source = '00/7d/global_PushBackCElement12007dc350007dcad0_007dcad0.cpp'
         TestSource = '00/7d/global_PushBackCElement12007dc350007dcad0_007dcad0_test.cpp'
         PassPattern = '007dcad0_TEST PASS'
@@ -172915,7 +172915,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007dc650'
-        Module = '_global'
+        Module = 'std'
         Source = '00/7d/global_CopyCElement12007dc3f0007dc650_007dc650.cpp'
         TestSource = '00/7d/global_CopyCElement12007dc3f0007dc650_007dc650_test.cpp'
         PassPattern = '007dc650_TEST PASS'
@@ -173106,7 +173106,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007dc600'
-        Module = '_global'
+        Module = 'std'
         Source = '00/7d/global_CopyBackwardCElement12007dc3f0007dc600_007dc600.cpp'
         TestSource = '00/7d/global_CopyBackwardCElement12007dc3f0007dc600_007dc600_test.cpp'
         PassPattern = '007dc600_TEST PASS'
@@ -295212,7 +295212,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007dcb10'
-        Module = 'std::vector<vector<CCard*> >'
+        Module = 'std::vector<class std::vector<class CCard *, class std::allocator<class CCard *>>, class std::allocator<class std::vector<class CCard *, class std::allocator<class CCard *>>>>'
         Source = '00/7d/STLvectorvectorCCard_insert_007dcb10.cpp'
         TestSource = '00/7d/STLvectorvectorCCard_insert_007dcb10_test.cpp'
         PassPattern = '007dcb10_TEST PASS'
@@ -413377,6 +413377,14 @@ $catalog = @(
         Source = '00/7c/CTCHitOnCollision_OnCollision_007c81f0.cpp'
         TestSource = '00/7c/CTCHitOnCollision_OnCollision_007c81f0_test.cpp'
         PassPattern = '007c81f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006a03a0'
+        Module = 'CCreatureAction_UseObject'
+        Source = '00/6a/CCreatureActionUseObject_Initialise_006a03a0.cpp'
+        TestSource = '00/6a/CCreatureActionUseObject_Initialise_006a03a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '006a03a0_TEST PASS'
     }
 )
 

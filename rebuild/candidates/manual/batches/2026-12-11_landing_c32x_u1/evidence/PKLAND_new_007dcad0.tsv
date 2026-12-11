@@ -1,0 +1,4 @@
+# leaf ?push_back@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAEXABV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V12@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@ABV10@@Z

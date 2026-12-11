@@ -1,5 +1,8 @@
 // std::__introsort_loop(CCharString* first, CCharString* last, CCharString*, int depth_limit, less<CCharString> comp) -- STLport introsort recursion for a CCharString range: median-of-three quicksort partitions down to 16 elements, heap sort once the depth budget is spent
-// Leaf: __introsort_loop
+// Leaf: ??$__introsort_loop@PAVCCharString@@V1@HU?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@00HU?$less@VCCharString@@@0@@Z
+// C32X run t1 (in place): the algorithm part moved into namespace std as the STLport 4.6 templates, explicitly instantiated for
+//   CCharString* with std::less<CCharString>, so the row and its callees carry the std:: spellings their other users and the leaf callees
+//   already have (0x005E19A0 / 0x005E0580 / 0x005E0650 / 0x005E2EB0 / 0x005E1A40 / 0x005E0710 are std:: selves). Was the global ?__introsort_loop@@YIXPAVCCharString@@00HU?$less@VCCharString@@@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E3740, 142 bytes (+ padding to 144), `ret 0Ch` (__fastcall /Gr algorithm TU: first in ecx ->
 //   ebx, last in edx -> edi, then the null value-type pointer, the depth budget and the empty comparator on the stack).
 // Callees: 0x005E0580 __median (out of line: returns a const reference), 0x0099EC30 CCharString copy ctor (the by-value
@@ -60,31 +63,40 @@ class CCharString { public:
     }
 };
 
+namespace std {
 template <class T> struct less {                           // STLport less<T>: empty, passed by value
     bool operator()(const T& a, const T& b) const { return a < b; }
 };
 
-const CCharString& __fastcall __median(const CCharString& a, const CCharString& b, const CCharString& c, less<CCharString> comp);   // 0x005E0580
-CCharString* __fastcall __unguarded_partition(CCharString* first, CCharString* last, CCharString pivot, less<CCharString> comp);   // 0x005E0650
-void __fastcall __partial_sort(CCharString* first, CCharString* middle, CCharString* last, CCharString*, less<CCharString> comp);   // 0x005E2EB0
+template <class _Tp, class _Compare>
+const _Tp& __fastcall __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp);   // 0x005E0580
+template <class _RandomAccessIter, class _Tp, class _Compare>
+_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp);   // 0x005E0650
+template <class _RandomAccessIter, class _Tp, class _Compare>
+void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*, _Compare __comp);   // 0x005E2EB0
 
-inline void partial_sort(CCharString* first, CCharString* middle, CCharString* last, less<CCharString> comp)
+template <class _RandomAccessIter, class _Compare>
+inline void partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Compare __comp)
 {
-    __partial_sort(first, middle, last, (CCharString*)0, comp);
+    __partial_sort(__first, __middle, __last, (CCharString*)0, __comp);
 }
 
-void __fastcall __introsort_loop(CCharString* first, CCharString* last, CCharString*, int depth_limit, less<CCharString> comp)
+template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
+void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit, _Compare __comp)
 {
-    while (last - first > 16) {
-        if (depth_limit == 0) {
-            partial_sort(first, last, last, comp);
+    while (__last - __first > 16) {
+        if (__depth_limit == 0) {
+            partial_sort(__first, __last, __last, __comp);
             return;
         }
-        --depth_limit;
-        CCharString* cut = __unguarded_partition(first, last,
-                                                 CCharString(__median(*first, *(first + (last - first) / 2), *(last - 1), comp)),
-                                                 comp);
-        __introsort_loop(cut, last, (CCharString*)0, depth_limit, comp);
-        last = cut;
+        --__depth_limit;
+        _RandomAccessIter __cut = __unguarded_partition(__first, __last,
+                                                        _Tp(__median(*__first, *(__first + (__last - __first) / 2), *(__last - 1), __comp)),
+                                                        __comp);
+        __introsort_loop(__cut, __last, (_Tp*)0, __depth_limit, __comp);
+        __last = __cut;
     }
+}
+
+template void __fastcall __introsort_loop<CCharString*, CCharString, int, less<CCharString> >(CCharString*, CCharString*, CCharString*, int, less<CCharString>);
 }

@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+006a03a0	CCreatureAction_UseObject	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none

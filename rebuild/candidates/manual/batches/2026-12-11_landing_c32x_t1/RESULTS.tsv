@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+005e3a50	ACCEPT	?sort@@	??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+005e3740	ACCEPT	?__introsort_loop@@YIXPAVCCharString@@00HU?$less@VCCharString@@@@@Z	??$__introsort_loop@PAVCCharString@@V1@HU?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@00HU?$less@VCCharString@@@0@@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+005e20c0	ACCEPT	?__insertion_sort@@	??$__insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

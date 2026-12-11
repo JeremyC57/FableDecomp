@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005e3a50   LEAF_MISMATCH(?sort@@YIXPAVCCharString@@0@Z) PASS   sort
+005e3740   LEAF_MISMATCH(?__introsort_loop@@YIXPAVCCharString@@00HU?$less@VCCharStrin) PASS   __introsort_loop
+005e20c0   LEAF_MISMATCH(?__insertion_sort@@YIXPAVCCharString@@0U?$less@VCCharString@) PASS   __insertion_sort
+
+WINS: 0
+EXIT 0

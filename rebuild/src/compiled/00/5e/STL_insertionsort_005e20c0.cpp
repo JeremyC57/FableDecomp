@@ -1,5 +1,8 @@
 // std::__insertion_sort(CCharString* first, CCharString* last, less<CCharString> comp) -- STLport insertion sort of a CCharString range: every element after the first goes through the out-of-line __linear_insert(first, i, *i, comp)
-// Leaf: ?__insertion_sort@@
+// Leaf: ??$__insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z
+// C32X run t1 (in place): the algorithm part moved into namespace std as the STLport 4.6 templates, explicitly instantiated for
+//   CCharString* with std::less<CCharString>, so the row and its callees carry the std:: spellings their other users and the leaf callees
+//   already have (0x005E19A0 / 0x005E0580 / 0x005E0650 / 0x005E2EB0 / 0x005E1A40 / 0x005E0710 are std:: selves). Was the global ?__insertion_sort@@YIXPAVCCharString@@0U?$less@VCCharString@@@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E20C0, 56 bytes (+ padding to 64), `ret 4` (__fastcall /Gr algorithm TU: first in ecx ->
 //   ebx, last in edx -> edi, the empty comparator on the stack, loaded once into ebp).
 // Callees: 0x0099EC30 CCharString copy ctor (the by-value `*i` built in the argument area), 0x005E1A40 __linear_insert.
@@ -55,16 +58,22 @@ class CCharString { public:
     }
 };
 
+namespace std {
 template <class T> struct less {                           // STLport less<T>: empty, passed by value
     bool operator()(const T& a, const T& b) const { return a < b; }
 };
 
-void __fastcall __linear_insert(CCharString* first, CCharString* last, CCharString val, less<CCharString> comp);   // 0x005E1A40
+template <class _RandomAccessIter, class _Tp, class _Compare>
+void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x005E1A40
 
-void __fastcall __insertion_sort(CCharString* first, CCharString* last, less<CCharString> comp)
+template <class _RandomAccessIter, class _Compare>
+void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
 {
-    if (first == last)
+    if (__first == __last)
         return;
-    for (CCharString* i = first + 1; i != last; ++i)
-        __linear_insert(first, i, *i, comp);
+    for (_RandomAccessIter __i = __first + 1; __i != __last; ++__i)
+        __linear_insert(__first, __i, *__i, __comp);
+}
+
+template void __fastcall __insertion_sort<CCharString*, less<CCharString> >(CCharString*, CCharString*, less<CCharString>);
 }

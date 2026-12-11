@@ -26,7 +26,7 @@ address	name	set	length	note
 0068dd00	CInputProcessUseEnvironment::?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	UNMATCHED	1472	Codex pass 32 (owner 2026-12-10)
 00698170	CGameCameraManager::?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z	UNMATCHED	704	landed 2026-12-11 batches/2026-12-11_landing_c32w_c1 (was: Codex pass 32, owner 2026-12-10)
 00699670	CGameCameraManager::UpdateHeightLimits	UNMATCHED	768	landed 2026-12-11 batches/2026-12-11_landing_c32v_r3 (was: Codex pass 32, owner 2026-12-10)
-006a03a0	CCreatureAction_UseObject::CCreatureAction_UseObject::Initialise	UNMATCHED	832	Codex pass 32 (owner 2026-12-10)
+006a03a0	CCreatureAction_UseObject::CCreatureAction_UseObject::Initialise	UNMATCHED	832	landed 2026-12-11 batches/2026-12-11_landing_c32x_t1n (was: Codex pass 32, owner 2026-12-10)
 006a64d0	CThingPhysical::DrawPreparePrimitivesForRendering	UNMATCHED	944	landed 2026-12-11 batches/2026-12-11_landing_c32x_b1n (was: Codex pass 32, owner 2026-12-10)
 006af7d0	CTCPhysicsBase::ImpulseRespondToCollision	UNMATCHED	624	landed 2026-12-11 batches/2026-12-11_landing_c32w_c1 (was: Codex pass 32, owner 2026-12-10)
 006bb390	`anonymousnamespace'::Game_IsTimeOfDayInRange	UNMATCHED	544	landed 2026-12-11 batches/2026-12-11_landing_c32v_r5 (was: Codex pass 32, owner 2026-12-10)

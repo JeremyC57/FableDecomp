@@ -1,0 +1,8 @@
+addr       parity           behav  name
+007dcb10   LEAF_MISMATCH(?insert@?$vector@V?$vector@PAVCCard@@@std@@@std@@QAEPAV?$vec) PASS   insert
+007dc600   LEAF_MISMATCH(?CopyBackward_CElement12_007dc3f0_007dc600@@YIPAUCElement12_) PASS   CopyBackward_CElement12_007dc3f0_007dc600
+007dcad0   LEAF_MISMATCH(?PushBack_CElement12_007dc350_007dcad0@CRetailVector_CElemen) PASS   PushBack_CElement12_007dc350_007dcad0
+007dc650   LEAF_MISMATCH(?Copy_CElement12_007dc3f0_007dc650@@YIPAUCElement12_007dc3f0) PASS   Copy_CElement12_007dc3f0_007dc650
+
+WINS: 0
+EXIT 0

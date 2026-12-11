@@ -1,0 +1,4 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+005e3a50	OK	?sort@@	??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	RELOCATION_MATCH	LEAF_MISMATCH(?sort@@YIXPAVCCharString@@0@Z)	RELOCATION_MATCH	RELOCATION_MATCH	PASS
+005e3740	OK	__introsort_loop	??$__introsort_loop@PAVCCharString@@V1@HU?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@00HU?$less@VCCharString@@@0@@Z	RELOCATION_MATCH	LEAF_MISMATCH(?__introsort_loop@@YIXPAVCCharString@@00HU?$less@VCCharStrin)	RELOCATION_MATCH	RELOCATION_MATCH	PASS
+005e20c0	OK	?__insertion_sort@@	??$__insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z	RELOCATION_MATCH	LEAF_MISMATCH(?__insertion_sort@@YIXPAVCCharString@@0U?$less@VCCharString@)	RELOCATION_MATCH	RELOCATION_MATCH	PASS

@@ -1,0 +1,2 @@
+address	old	new	pdb_spelling	fix	spellings_new
+006a03a0	-	agree_pdb	?Initialise@CCreatureAction_UseObject@@UAEXXZ	other	?Initialise@CCreatureAction_UseObject@@UAEXXZ (self)
