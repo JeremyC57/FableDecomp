@@ -2455,3 +2455,4 @@ date	account	item	kind	status	note
 2026-12-11	A	C32W (agent in wt_BEH69: clear the gates of the 78 held / waiting Codex pass 32 bucket A rows, pending/2026-12-11_codex_pass32_return/c32v/AGENT_HELD.tsv; owner: land every Codex match)	author	claimed	agent C32W; rows stay reserved Codex pass 32 until each lands
 2026-12-11	A	C32WH1 runs h1_c3dvector h2_fabs h4_gfrandom h5_gfgettopbit h7_crighthandedset h8_ccharstring (C32W owner ports, landing)	author	done	landing batches/2026-12-11_landing_c32w_*
 2026-12-11	A	C32WH2 runs h9_getsubdef h10_ctexture h11_cvolume h13_isvalid (C32W owner ports, landing)	author	done	landing batches/2026-12-11_landing_c32w_*
+2026-12-11	A	C32WH3 runs h12_cbaseclass (C32W owner ports, landing)	author	done	landing batches/2026-12-11_landing_c32w_*
