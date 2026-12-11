@@ -556,7 +556,6 @@ T1	other	CHeroMarriageDef	1	1	engine/CHeroMarriageDef.h	0044f81a
 T1	other	CHeroMorphDef	1	1		004e424b
 T1	other	CIDrawWorldMap	1	1	engine/CIDrawWorldMap.h	01244284
 T1	other	CIME	1	1		004051c0
-T1	other	CIPhysicsFacesSegmentBase	1	1	engine/CIPhysicsFacesSegmentBase.h	00a868c0
 T1	other	CIndexedArray	1	1	engine/CIndexedArray.h	0098db20
 T1	other	CInitBaseClass	1	3	engine/CInitBaseClass.h	0099a410
 T1	other	CInputManager	1	1	engine/CInputManager.h	009f4cf0

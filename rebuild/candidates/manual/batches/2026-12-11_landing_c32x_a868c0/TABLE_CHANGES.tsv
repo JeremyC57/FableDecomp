@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z	00a86110	00a868c0	C32X: relocation of the new row 00a868c0 (reloc_identity pair; no binding at HEAD)

@@ -2458,4 +2458,4 @@ date	account	item	kind	status	note
 2026-12-11	A	C32WH3 runs h12_cbaseclass (C32W owner ports, landing)	author	done	landing batches/2026-12-11_landing_c32w_*
 2026-12-11	A	C32WH4 runs h3_cscriptthing h6_cthingaicreatureinit h14_graphicinfoframe h15_widescreen (C32W owner ports, landing)	author	done	landing batches/2026-12-11_landing_c32w_*
 2026-12-11	A	C32X (agent in wt_BEH69 at 3c1bb11b98: regate the 60 open bucket A + 62 B + 22 C rows of the Codex pass 32 return, land the decided rows, plan the units; owner: land every Codex match)	author	claimed	agent C32X; rows stay reserved Codex pass 32 until each lands
-2026-12-11	A	C32XA runs a868 (${AGNAME:-C32W} units, landing)	author	done	landing batches/2026-12-11_landing_${BTAG:-c32w}_*
+2026-12-11	A	C32XA runs a868 a868c0 (C32X units, landing)	author	done	landing batches/2026-12-11_landing_c32x_*

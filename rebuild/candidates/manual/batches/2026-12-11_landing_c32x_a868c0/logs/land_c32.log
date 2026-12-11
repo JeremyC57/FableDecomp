@@ -1,0 +1,21 @@
+rows 1
+total 64434 {'agree_unverified': 3323, 'agree_std': 5659, 'agree_pdb': 34450, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_a868c0_oracle.tsv
+bounds added 1
+== a868c0
+keypayload: 0 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z	00a86110	00a86 multi-target before 20 after 20 
+objcheck bad 0 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00a868c0   RELOCATION_MATCH PASS   Calculate
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34450, agree_std 5659
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_a868c0/lc_t/REPORT_post.md
+LANDED_OK_C32_a868c0

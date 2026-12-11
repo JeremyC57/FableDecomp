@@ -1,0 +1,24 @@
+6c6
+< // Callees: CPhysicsFacesSegmentBranch::Calculate 0x00A868C0 (static `__fastcall`: triangles ecx, vertices edx), operator new
+---
+> // Callees: CIPhysicsFacesSegmentBase::Calculate 0x00A868C0 (protected static `__fastcall`: triangles ecx, vertices edx), operator new
+36a37,43
+> protected:
+>     // C32X (T3 nf298 entry 10): the PDB member, Ego_r.pdb
+>     //   ?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z
+>     //   (protected static on the base, references for the plane and the two face lists); was a static of the derived class with pointers.
+>     static bool __fastcall Calculate(const CArray<C3DTriangle2>& triangles, const CArray<C3DVector>& vertices,
+>                                      const CArray<unsigned short>& faces, long depth, CPlane& plane,
+>                                      CArray<unsigned short>& positive, CArray<unsigned short>& negative);   // 0x00A868C0
+46,48d52
+<     static bool __fastcall Calculate(const CArray<C3DTriangle2>& triangles, const CArray<C3DVector>& vertices,
+<                                      const CArray<unsigned short>& faces, long depth, CPlane* plane,
+<                                      CArray<unsigned short>* positive, CArray<unsigned short>* negative);   // 0x00A868C0
+60c64
+<     if (Calculate(triangles, vertices, positive, depth + 1, &childPlane, &childPositive, &childNegative))
+---
+>     if (Calculate(triangles, vertices, positive, depth + 1, childPlane, childPositive, childNegative))
+66c70
+<     if (Calculate(triangles, vertices, negative, depth + 1, &childPlane, &childPositive, &childNegative))
+---
+>     if (Calculate(triangles, vertices, negative, depth + 1, childPlane, childPositive, childNegative))

@@ -413306,6 +413306,14 @@ $catalog = @(
         TestSource = '00/c7/CFloatReverbParameterTranslator_UpdateDiffusion_00c780c0_test.cpp'
         PassPattern = '00c780c0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a868c0'
+        Module = 'CIPhysicsFacesSegmentBase'
+        Source = '00/a8/CIPhysicsFacesSegmentBase_Calculate_00a868c0.cpp'
+        TestSource = '00/a8/CIPhysicsFacesSegmentBase_Calculate_00a868c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT52'
+        PassPattern = '00a868c0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

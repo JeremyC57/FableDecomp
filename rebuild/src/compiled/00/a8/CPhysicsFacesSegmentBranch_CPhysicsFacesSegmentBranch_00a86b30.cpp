@@ -3,7 +3,7 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A86B30, 409 bytes, `ret 18h`; Ego_r.pdb
 //   ??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z.
-// Callees: CPhysicsFacesSegmentBranch::Calculate 0x00A868C0 (static `__fastcall`: triangles ecx, vertices edx), operator new
+// Callees: CIPhysicsFacesSegmentBase::Calculate 0x00A868C0 (protected static `__fastcall`: triangles ecx, vertices edx), operator new
 //   0x00BFEA1A (0x1C branch / 0x10 leaf), this constructor recursively, the CArray<unsigned short> copy 0x00A87090 (the
 //   leaf's member; manifest "Vector_Copy"), free 0x00BFEA14 (the two child face arrays). Vtables: branch 0x0129DE88,
 //   leaf 0x0129DEA4.
@@ -34,6 +34,13 @@ class CPlane { public: float A, B, C, D; CPlane() { } CPlane(const CPlane& o) : 
 
 class CIPhysicsFacesSegmentBase { public:
     virtual ~CIPhysicsFacesSegmentBase();
+protected:
+    // C32X (T3 nf298 entry 10): the PDB member, Ego_r.pdb
+    //   ?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z
+    //   (protected static on the base, references for the plane and the two face lists); was a static of the derived class with pointers.
+    static bool __fastcall Calculate(const CArray<C3DTriangle2>& triangles, const CArray<C3DVector>& vertices,
+                                     const CArray<unsigned short>& faces, long depth, CPlane& plane,
+                                     CArray<unsigned short>& positive, CArray<unsigned short>& negative);   // 0x00A868C0
 };
 struct CPhysicsFacesSegmentLeaf : CIPhysicsFacesSegmentBase {   // vtable 0x0129DEA4, 0x10 bytes
     CArray<unsigned short> TriangleListIndex;       // +0x04
@@ -43,9 +50,6 @@ struct CPhysicsFacesSegmentBranch : CIPhysicsFacesSegmentBase {   // vtable 0x01
     CPlane                     ChildDividingPlane;  // +0x04
     CIPhysicsFacesSegmentBase* PositiveChild;       // +0x14
     CIPhysicsFacesSegmentBase* NegativeChild;       // +0x18
-    static bool __fastcall Calculate(const CArray<C3DTriangle2>& triangles, const CArray<C3DVector>& vertices,
-                                     const CArray<unsigned short>& faces, long depth, CPlane* plane,
-                                     CArray<unsigned short>* positive, CArray<unsigned short>* negative);   // 0x00A868C0
     CPhysicsFacesSegmentBranch(const CArray<C3DTriangle2>& triangles, const CArray<C3DVector>& vertices, const CPlane& plane,
                                const CArray<unsigned short>& positive, const CArray<unsigned short>& negative, long depth);
 };
@@ -57,13 +61,13 @@ CPhysicsFacesSegmentBranch::CPhysicsFacesSegmentBranch(const CArray<C3DTriangle2
     CArray<unsigned short> childPositive;
     CArray<unsigned short> childNegative;
     CPlane childPlane;
-    if (Calculate(triangles, vertices, positive, depth + 1, &childPlane, &childPositive, &childNegative))
+    if (Calculate(triangles, vertices, positive, depth + 1, childPlane, childPositive, childNegative))
         PositiveChild = new CPhysicsFacesSegmentBranch(triangles, vertices, childPlane, childPositive, childNegative, depth + 1);
     else
         PositiveChild = new CPhysicsFacesSegmentLeaf(positive);
     childPositive.clear();
     childNegative.clear();
-    if (Calculate(triangles, vertices, negative, depth + 1, &childPlane, &childPositive, &childNegative))
+    if (Calculate(triangles, vertices, negative, depth + 1, childPlane, childPositive, childNegative))
         NegativeChild = new CPhysicsFacesSegmentBranch(triangles, vertices, childPlane, childPositive, childNegative, depth + 1);
     else
         NegativeChild = new CPhysicsFacesSegmentLeaf(negative);

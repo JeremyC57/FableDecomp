@@ -1,0 +1,2 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+00a86b30	CHECK	??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z	??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z	RELOCATION_MATCH	HEADER_POLICY	RELOCATION_MATCH	HEADER_POLICY	PASS

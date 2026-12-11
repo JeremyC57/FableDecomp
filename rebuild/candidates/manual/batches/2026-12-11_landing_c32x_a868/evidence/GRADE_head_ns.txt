@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00a86b30   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE C3DTriangle2 (engine/C3DTriangle2.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CIPhysicsFacesSegmentBase (engine/CIPhysicsFacesSegmentBase.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CPhysicsFacesSegmentLeaf (engine/CPhysicsFacesSegmentLeaf.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CPhysicsFacesSegmentBranch (engine/CPhysicsFacesSegmentBranch.h)
+00a86b30   WARN RELOC_NAME: ??0?$CArray@G@@QAE@ABV0@@Z -> 00a87090 labelled 'std::vector<unsigned short>::vector'
+00a86b30   RELOCATION_MATCH PASS   CPhysicsFacesSegmentBranch
+
+WINS: 1
+  00a86b30 RELOCATION_MATCH CPhysicsFacesSegmentBranch::??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z
+EXIT 0

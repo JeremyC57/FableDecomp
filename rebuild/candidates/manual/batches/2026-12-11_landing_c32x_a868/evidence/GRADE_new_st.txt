@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a86b30   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE C3DTriangle2 (engine/C3DTriangle2.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CIPhysicsFacesSegmentBase (engine/CIPhysicsFacesSegmentBase.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CPhysicsFacesSegmentLeaf (engine/CPhysicsFacesSegmentLeaf.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CPhysicsFacesSegmentBranch (engine/CPhysicsFacesSegmentBranch.h)
+00a86b30   HEADER_POLICY    -      CPhysicsFacesSegmentBranch
+
+WINS: 0
+EXIT 0

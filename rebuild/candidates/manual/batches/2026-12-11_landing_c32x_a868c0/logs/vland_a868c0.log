@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a868c0   RELOCATION_MATCH PASS   Calculate
+
+WINS: 1
+  00a868c0 RELOCATION_MATCH CIPhysicsFacesSegmentBase::?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CIPhysicsFacesSegmentBase_Calculate_00a868c0

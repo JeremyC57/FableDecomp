@@ -29993,3 +29993,5 @@ address	symbol	status	leaf_given
 00985a60	?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	RELOCATION_MATCH	?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
 00986830	?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	RELOCATION_MATCH	?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
 00c780c0	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	RELOCATION_MATCH	?UpdateDiffusion@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z
+00a86b30	??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z	RELOCATION_MATCH	??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z
+00a868c0	?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z	RELOCATION_MATCH	?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z

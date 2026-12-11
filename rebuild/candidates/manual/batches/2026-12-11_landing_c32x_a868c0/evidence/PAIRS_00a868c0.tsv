@@ -1,0 +1,5 @@
+symbol	target	witness
+?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z	00a86110	00a868c0
+?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	00a868c0
+?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	005135d0	00a868c0
+?push_back@?$CArray@G@@QAEXABG@Z	009b4a20	00a868c0

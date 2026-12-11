@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00a868c0	CIPhysicsFacesSegmentBase	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none

@@ -14136,7 +14136,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00a84940	00a85700
 ??4?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00a83d70	00a85700
 ??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z	00a86b30	00a86b30
-?Calculate@CPhysicsFacesSegmentBranch@@SI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JPAVCPlane@@PAV4@4@Z	00a868c0	00a86b30
 ??DCQuaternion@@QBE?AV0@ABV0@@Z	00a88b60	00a88c10
 ?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXPAVC3DMesh2@@@Z	00a8e5c0	00a89380
 ?SaveBinary@C3DMeshMaterial@@QBEXAAVCDataOutputStream@@@Z	00abf6b0	00a89450
@@ -42193,3 +42192,4 @@ _IID_IDirectSound	012ac644	00c56f70
 ?UpdateCoins@CTCTavernGameCoinBase@@QAEXM@Z	008ef520	007d2ff0
 ?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ	008ef2f0	007d2ff0
 _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
+?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z	00a86110	00a868c0

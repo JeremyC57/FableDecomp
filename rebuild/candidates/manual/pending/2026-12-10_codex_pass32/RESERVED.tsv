@@ -133,7 +133,7 @@ address	name	set	length	note
 00a77780	NavigationGraph_BreadthFirstSearch	UNMATCHED	304	landed 2026-12-11 batches/2026-12-11_landing_c32v_r2 (was: Codex pass 32, owner 2026-12-10)
 00a7a0a0	CNavQuadTree::SetUpRegions	UNMATCHED	1232	Codex pass 32 (owner 2026-12-10)
 00a7a8d0	CNavQuadTree::Initialise	UNMATCHED	1680	Codex pass 32 (owner 2026-12-10)
-00a868c0	CIPhysicsFacesSegmentBase::Calculate	UNMATCHED	624	Codex pass 32 (owner 2026-12-10)
+00a868c0	CIPhysicsFacesSegmentBase::Calculate	UNMATCHED	624	landed 2026-12-11 batches/2026-12-11_landing_c32x_a868c0 (was: Codex pass 32, owner 2026-12-10)
 00a90260	C3DPrimitive2::CreateDegenerateTriangleIndexBuffer	UNMATCHED	496	Codex pass 32 (owner 2026-12-10)
 00ab1cc0	BuildEntityScriptBindings_FromVertexIndices	UNMATCHED	624	landed 2026-12-11 batches/2026-12-11_landing_c32v_r3 (was: Codex pass 32, owner 2026-12-10)
 00ac8360	QuadricOptimiserInternals::CVertexPairContraction::IsIllegal	UNMATCHED	480	Codex pass 32 (owner 2026-12-10)

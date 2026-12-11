@@ -38399,6 +38399,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a86100	Sizeof	CPhysicsFacesSegmentLeaf	__thiscall	long	1	CPhysicsFacesSegmentLeaf *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CPhysicsFacesSegmentLeaf_Sizeof_00a86100.cpp
 00a86110	CalculateDividingPlane	CIPhysicsFacesSegmentBase	__fastcall	CPlane	4	CArray<C3DVector> *,CArray<C3DTriangle2> *,CArray<unsigned_short> *,long	1	yes	accepted									
 00a868c0	Calculate	CIPhysicsFacesSegmentBase	__fastcall	bool	7	CArray<C3DTriangle2> *,CArray<C3DVector> *,CArray<unsigned_short> *,long,CPlane *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
+00a86b10	FUN_00a86b10	_global	unknown	undefined	0		0			discovered	boundary							
 00a86b30	CPhysicsFacesSegmentBranch	CPhysicsFacesSegmentBranch	__thiscall	undefined	7	CPhysicsFacesSegmentBranch *,CArray<C3DTriangle2> *,CArray<C3DVector> *,CPlane *,CArray<unsigned_short> *,CArray<unsigned_short> *,long	0	yes	accepted									
 00a86cd0	Create	CIPhysicsFacesSegmentBase	__fastcall	CIPhysicsFacesSegmentBase *	2	CArray<C3DTriangle2> *,CArray<C3DVector> *	1	yes	accepted									
 00a86e20	GetPossibleCollisionSet	CPhysicsFacesSegmentLeaf	__thiscall	void	5	CPhysicsFacesSegmentLeaf *,float,C3DVector const &,C3DVector const &,std::vector<long,std::allocator<long> > &	1	yes	accepted									

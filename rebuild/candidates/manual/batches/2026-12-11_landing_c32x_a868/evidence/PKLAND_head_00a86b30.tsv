@@ -1,0 +1,11 @@
+# leaf ??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z  source_a=yes  
+EQ	EQ	0063ec80	b	pickany	3	3	n	n	??0CPlane@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CPlane@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIPhysicsFacesSegmentBase@@QAE@XZ
+NEQ	NEQ	00a85f90	bf,c	pickany	30	31	n	n	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@G@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@G@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?clear@?$CArray@G@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z
+NEQ	NEQ	00a86f60	bf,c	pickany	30	79	n	n	??_GCPhysicsFacesSegmentBranch@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??_GCPhysicsFacesSegmentLeaf@@UAEPAXI@Z

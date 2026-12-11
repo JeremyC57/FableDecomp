@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Calculate@CPhysicsFacesSegmentBranch@@SI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JPAVCPlane@@PAV4@4@Z	00a868c0	00a86b30	C32X unit A868: the stand-in static spelling, witnessed only by 0x00A86B30 (reloc_bindings line 14139 at HEAD 3c1bb11b98); after the respell the 0x00A86B30 object references the PDB spelling ?Calculate@CIPhysicsFacesSegmentBase@@KI...JAAVCPlane@@AAV4@4@Z, already bound to 00a868c0 by witness 00a86cd0 (line 17561). No other source emits the stand-in.

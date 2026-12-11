@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00a86b30	ACCEPT	??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z	??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z	C32X unit A868 (spelling-only respell, R-A868-CODEX; strict HEADER_POLICY unchanged from HEAD): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS

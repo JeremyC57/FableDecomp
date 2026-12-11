@@ -192,7 +192,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00a74180	NavMesh_ProcessLine_Indices	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	480			
 00a7a0a0	CNavQuadTree::SetUpRegions	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1270v1222)	original	1232			
 00a7a8d0	CNavQuadTree::Initialise	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1680			basic-block placement: case order in the source, positive nested ifs vs early returns, merged `case N:`/`default:` label
-00a868c0	CIPhysicsFacesSegmentBase::Calculate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	624			
 00a90260	C3DPrimitive2::CreateDegenerateTriangleIndexBuffer	parked (in the pool)	differs	UNMATCHED: parked	Pass24 reported a two-byte length difference. The current 3077 comparison has 205 differing byte positions after masking relocations.	original	496			callee-saved / scratch register choice: a use-weight tie (esi > edi > ebx > ebp preference); moves one use between expre
 00ac8360	QuadricOptimiserInternals::CVertexPairContraction::IsIllegal	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	480			
 00ac9a60	QuadricOptimiserInternals::COptimisedPrimitive::FindAdjacentFaces	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The shared STLport and quadric types reproduce the extent closely, but the normal dot pair and the adjacent-face erase/sweep allocation differ.	original	752			
