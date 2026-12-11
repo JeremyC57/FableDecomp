@@ -1,0 +1,11 @@
+symbol	target	witness
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00699670
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00699670
+?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	0049c370	00699670
+?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	0066e370	00699670
+?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z	0063ab10	00699670
+?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063a300	00699670
+?GetThemeMinCameraSizeZOffsetAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063a540	00699670
+?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063a420	00699670
+?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z	00877840	00699670
+_free	00bfea14	00699670

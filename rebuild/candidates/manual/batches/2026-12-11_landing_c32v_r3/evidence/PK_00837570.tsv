@@ -1,0 +1,8 @@
+# leaf ?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z  source_a=no  row length unknown: source a unavailable
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUniqueID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetCurrentMapNumber@CThing@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?PeekPCurrentThingManager@CThing@@SIPBVCThingManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?PeekThingManager@CThing@@IBEABVCThingManager@@XZ
+EQ	EQ	00411570	b,c	pickany	40	40	n	n	?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ	EQ	004115a0	b	pickany	88	88	y	y	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z

@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given
+0092cb30	?IsHeroTrespassingPerceived@CAIStateGroup_GoToBed@@IBE_NXZ	RELOCATION_MATCH	?IsHeroTrespassingPerceived@CAIStateGroup_GoToBed@@IBE_NXZ
+00ab1cc0	?BuildBoneInfoTree@C3DAnimationBuilder@@AAE?AV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABVC3DMesh2@@AAV?$CArray@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@@@Z	RELOCATION_MATCH	?BuildBoneInfoTree@C3DAnimationBuilder@@AAE?AV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABVC3DMesh2@@AAV?$CArray@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@@@Z
+009673b0	?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ
+00837570	?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z	RELOCATION_MATCH	?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z
+00699670	?UpdateHeightLimits@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?UpdateHeightLimits@CGameCameraManager@@AAEXXZ
+00da8bf0	?Main@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ

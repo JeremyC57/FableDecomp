@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+0092cb30	RELOCATION_MATCH	-	?IsHeroTrespassingPerceived@CAIStateGroup_GoToBed@@IBE_NXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00ab1cc0	RELOCATION_MATCH	-	?BuildBoneInfoTree@C3DAnimationBuilder@@AAE?AV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABVC3DMesh2@@AAV?$CArray@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+009673b0	RELOCATION_MATCH	-	?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00837570	RELOCATION_MATCH	-	?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00699670	RELOCATION_MATCH	-	?UpdateHeightLimits@CGameCameraManager@@AAEXXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00da8bf0	RELOCATION_MATCH	-	?Main@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	new row (Codex pass 32 bucket A): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

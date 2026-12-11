@@ -1,0 +1,7 @@
+0092cb30	T3:none	lock:none	open_claims:none	catalog:no
+00ab1cc0	T3:none	lock:none	open_claims:none	catalog:no
+009673b0	T3:none	lock:none	open_claims:none	catalog:no
+00837570	T3:none	lock:none	open_claims:none	catalog:no
+00699670	T3:none	lock:none	open_claims:none	catalog:no
+00da8bf0	T3:none	lock:none	open_claims:none	catalog:no
+Open claim CODEX32 (2026-12-10, 'Codex pass 32 (216 rows: pending/2026-12-10_codex_pass32/rows.tsv)', reserved) covers these rows by its rows.tsv; it names no 0x address, so land_check's holds stage does not see it: the coordinator releases it.

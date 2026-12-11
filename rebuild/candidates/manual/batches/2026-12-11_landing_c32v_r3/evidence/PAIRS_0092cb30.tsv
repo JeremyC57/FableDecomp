@@ -1,0 +1,6 @@
+symbol	target	witness
+?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	008fcf90	0092cb30
+?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	00449970	0092cb30
+?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0092cb30
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	0092cb30
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	0092cb30

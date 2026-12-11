@@ -1,0 +1,12 @@
+symbol	target	witness
+?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	006a4ba0	00837570
+?PCurrentThingManager@CThing@@0PAVCThingManager@@A	013b8a1c	00837570
+?IsLevelLess@CThing@@QBE_NXZ	004c7930	00837570
+?RemapUIDForSerialisation@CThingManager@@QBE_K_N0K_K@Z	0051e210	00837570
+?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z	0099f930	00837570
+??H@YI?AVCCharString@@PBDABV0@@Z	0099f690	00837570
+??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600	00837570
+??YCCharString@@QAEABV0@ABV0@@Z	0099f0a0	00837570
+??1CCharString@@QAE@XZ	0099eae0	00837570
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	00837570
+??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	00837570

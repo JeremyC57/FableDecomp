@@ -1,0 +1,26 @@
+rows 6
+total 64411 {'agree_unverified': 3322, 'agree_std': 5659, 'agree_pdb': 34428, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_r3_oracle.tsv
+bounds added 0
+== r3
+keypayload: 1 texts changed
+vland rc=0
+WINS: 6
+LANDED 6 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?ReplaceJug@CTCTavernJug@@QAEXXZ	00968090	009673b0	C32V: relocation of the new row 009673b0 (reloc_identity pair; no binding at HEAD) multi-target before 20 after 20 new [] 
+objcheck bad 0 of 6
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+0092cb30   RELOCATION_MATCH PASS   IsHeroTrespassingPerceived
+00ab1cc0   RELOCATION_MATCH PASS   BuildBoneInfoTree
+009673b0   RELOCATION_MATCH PASS   OnReplace
+00837570   RELOCATION_MATCH PASS   Save
+00699670   RELOCATION_MATCH PASS   UpdateHeightLimits
+00da8bf0   RELOCATION_MATCH PASS   Main
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 2 expected moves; agree_pdb 34430, agree_std 5659
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_r3/lc_t/REPORT_post.md
+LANDED_OK_C32_r3

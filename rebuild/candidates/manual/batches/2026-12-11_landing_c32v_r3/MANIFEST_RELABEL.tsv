@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00ab1cc0	C3DAnimationBuilder	BuildBoneInfoTree	BuildEntityScriptBindings_FromVertexIndices	_global
+009673b0	CAIStateGroup_TavernServer	OnReplace	?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ	CAIStateGroup_TavernServer

@@ -413031,6 +413031,50 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a43df0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0092cb30'
+        Module = 'CAIStateGroup_GoToBed'
+        Source = '00/92/CAIStateGroupGoToBed_IsHeroTrespassingPerceived_0092cb30.cpp'
+        TestSource = '00/92/CAIStateGroupGoToBed_IsHeroTrespassingPerceived_0092cb30_test.cpp'
+        PassPattern = '0092cb30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ab1cc0'
+        Module = 'C3DAnimationBuilder'
+        Source = '00/ab/C3DAnimationBuilder_BuildBoneInfoTree_00ab1cc0.cpp'
+        TestSource = '00/ab/C3DAnimationBuilder_BuildBoneInfoTree_00ab1cc0_test.cpp'
+        PassPattern = '00ab1cc0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009673b0'
+        Module = 'CAIStateGroup_TavernServer'
+        Source = '00/96/CAIStateGroupTavernServer_OnReplace_009673b0.cpp'
+        TestSource = '00/96/CAIStateGroupTavernServer_OnReplace_009673b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
+        PassPattern = '009673b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00837570'
+        Module = 'CThingTrackNode'
+        Source = '00/83/CThingTrackNode_Save_00837570.cpp'
+        TestSource = '00/83/CThingTrackNode_Save_00837570_test.cpp'
+        PassPattern = '00837570_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00699670'
+        Module = 'CGameCameraManager'
+        Source = '00/69/CGameCameraManager_UpdateHeightLimits_00699670.cpp'
+        TestSource = '00/69/CGameCameraManager_UpdateHeightLimits_00699670_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00699670_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00da8bf0'
+        Module = 'NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv'
+        Source = '00/da/NScriptCQMinionClifftopChaseScriptCMinionSpawnAdv_Main_00da8bf0.cpp'
+        TestSource = '00/da/NScriptCQMinionClifftopChaseScriptCMinionSpawnAdv_Main_00da8bf0_test.cpp'
+        PassPattern = '00da8bf0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

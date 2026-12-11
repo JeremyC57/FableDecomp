@@ -1,0 +1,12 @@
+symbol	target	witness
+??$__copy@PAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@PAV1@J@std@@YIPAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAJ@Z	00ab1480	00ab1cc0
+??$__destroy_aux@PAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@std@@YIXPAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@0ABU__false_type@0@@Z	00ab2bd0	00ab1cc0
+??2@YAPAXI@Z	00bfea1a	00ab1cc0
+??0CCharString@@QAE@XZ	0099e4b0	00ab1cc0
+?DeleteData@?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@SIXPAX@Z	00ab3640	00ab1cc0
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	00ab1cc0
+??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	00ab1cc0
+??1CCharString@@QAE@XZ	0099eae0	00ab1cc0
+?_M_insert_overflow@?$vector@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@V?$allocator@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABV3@ABU__false_type@2@I_N@Z	00ab3300	00ab1cc0
+??3@YAXPAX@Z	00bfe9bc	00ab1cc0
+_free	00bfea14	00ab1cc0

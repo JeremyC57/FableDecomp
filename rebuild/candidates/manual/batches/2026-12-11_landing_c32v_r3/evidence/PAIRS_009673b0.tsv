@@ -1,0 +1,17 @@
+symbol	target	witness
+?IsCarryingJug@CAIStateGroup_TavernServer@@QAE_NXZ	00966cf0	009673b0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	009673b0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	009673b0
+?GetCarrySlotActive@CTCCarryable@@QBEJXZ	00705cc0	009673b0
+?GetThingInCarrySlot@CTCCarrying@@QBEPAVCThing@@J@Z	006a11f0	009673b0
+?RemoveThingInCarrySlot@CTCCarrying@@QAEPAVCThing@@J_N@Z	006a16a0	009673b0
+?ReplaceJug@CTCTavernJug@@QAEXXZ	00968090	009673b0
+?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	0073aba0	009673b0
+?FreeServingPoint@CAIStateGroup_TavernServer@@QAEXXZ	009670a0	009673b0
+?FreeBarPoint@CAIStateGroup_TavernServer@@QAEXXZ	00967110	009673b0
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	009673b0
+??_7?$CIntelligentPointer@VCThingObject@@@@6B@	0125a858	009673b0
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	009673b0
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	009673b0
+??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	01244344	009673b0
+?SetPushableByHero@CAIStateGroupBase@@IAEX_N@Z	0097e330	009673b0

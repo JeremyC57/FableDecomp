@@ -1,0 +1,3 @@
+address	old	new	spellings_new
+009673b0	-	agree_pdb	?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ (self)
+00da8bf0	-	agree_pdb	?Main@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ (self)

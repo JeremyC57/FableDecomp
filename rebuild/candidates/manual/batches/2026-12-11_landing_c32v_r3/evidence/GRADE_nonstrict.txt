@@ -1,0 +1,15 @@
+# vgrade.py, no strict env
+00699670   RELOCATION_MATCH PASS   UpdateHeightLimits
+00837570   RELOCATION_MATCH PASS   Save
+0092cb30   RELOCATION_MATCH PASS   IsHeroTrespassingPerceived
+009673b0   RELOCATION_MATCH PASS   OnReplace
+00ab1cc0   RELOCATION_MATCH PASS   BuildBoneInfoTree
+00da8bf0   RELOCATION_MATCH PASS   Main
+WINS: 6
+  00699670 RELOCATION_MATCH CGameCameraManager::?UpdateHeightLimits@CGameCameraManager@@AAEXXZ
+  00837570 RELOCATION_MATCH CThingTrackNode::?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z
+  0092cb30 RELOCATION_MATCH CAIStateGroup_GoToBed::?IsHeroTrespassingPerceived@CAIStateGroup_GoToBed@@IBE_NXZ
+  009673b0 RELOCATION_MATCH CAIStateGroup_TavernServer::?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ
+  00ab1cc0 RELOCATION_MATCH C3DAnimationBuilder::?BuildBoneInfoTree@C3DAnimationBuilder@@AAE?AV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABVC3DMesh2@@AAV?$CArray@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@@@Z
+  00da8bf0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv::?Main@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+EXIT 0

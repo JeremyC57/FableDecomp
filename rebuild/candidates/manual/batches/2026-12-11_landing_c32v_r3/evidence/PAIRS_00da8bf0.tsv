@@ -1,0 +1,11 @@
+symbol	target	witness
+?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	00cbe2ff	00da8bf0
+?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	0143e90c	00da8bf0
+?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	00f35b30	00da8bf0
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	00da8bf0
+??1CCharString@@QAE@XZ	0099eae0	00da8bf0
+?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	00da8bf0
+??1CScriptThing@@UAE@XZ	004aa840	00da8bf0
+?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@0@Z	008ac9d0	00da8bf0
+??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	008ac970	00da8bf0
+_free	00bfea14	00da8bf0

@@ -32576,7 +32576,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00967180	GetJug	CAIStateGroup_TavernServer	__thiscall	bool	1	CAIStateGroup_TavernServer *	1	yes	accepted									
 00967250	IsServingPointValid	CAIStateGroup_TavernServer	__thiscall	bool	1	CAIStateGroup_TavernServer *	1	yes	accepted									
 009672c0	GetOldJugPoint	CAIStateGroup_TavernServer	__thiscall	bool	1	CAIStateGroup_TavernServer *	1	yes	accepted									
-009673b0	?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ	CAIStateGroup_TavernServer	__thiscall	void	1	CAIStateGroup_TavernServer *	1	yes	accepted									
+009673b0	OnReplace	CAIStateGroup_TavernServer	__thiscall	void	1	CAIStateGroup_TavernServer *	1	yes	accepted									
 00967650	IsRunnable	CAIStateGroup_TavernServer	__thiscall	bool	1	CAIStateGroup_TavernServer *	1	yes	accepted									
 009677a0	WalkToPoint	CAIStateGroup_TavernServer	__thiscall	bool	3	CAIStateGroup_TavernServer *,C3DVector *,CRightHandedSet *	1	yes	accepted									
 00967930	PickUpJug	CAIStateGroup_TavernServer	__thiscall	bool	1	CAIStateGroup_TavernServer *	1	yes	accepted									
@@ -39174,7 +39174,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ab1660	C3DAnimationBuilder	C3DAnimationBuilder	unknown	undefined	0		0	yes	accepted									
 00ab1740	AssignAnimation	C3DAnimationBuilder	__thiscall	ulong	4	C3DAnimationBuilder *,CBoneInfo *,CCountedPointer<C3DAnimationBuilder::CBoneInfo> *,bool	1	yes	accepted									
 00ab1990	BuildBoneInfoTree	C3DAnimationBuilder	unknown	undefined	0		0	yes	accepted									
-00ab1cc0	BuildEntityScriptBindings_FromVertexIndices	_global	unknown	undefined	0		0	yes	accepted									
+00ab1cc0	BuildBoneInfoTree	C3DAnimationBuilder	unknown	undefined	0		0	yes	accepted									
 00ab1f30	BuildBoneInfoTree	C3DAnimationBuilder	unknown	undefined	0		0	yes	accepted									
 00ab2160	GetIntersection	C3DAnimationBuilder	__thiscall	ulong	3	C3DAnimationBuilder *,CArray<CCountedPointer<C3DAnimFileSequenceChunk>_> *,CArray<CCountedPointer<C3DAnimFileSequenceChunk>_> *	1	yes	accepted									
 00ab2520	BuildMeshAnimation	C3DAnimationBuilder	__thiscall	ulong	7	C3DAnimationBuilder *,COutputAnimation *,C3DAnimationSequence *,ulong,C3DMesh2 *,bool,CSimpleMemoryPool *	1	yes	accepted									

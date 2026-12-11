@@ -1,0 +1,9 @@
+== r3
+keypayload: 1 texts changed
+vland rc=0
+WINS: 6
+LANDED 6 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?ReplaceJug@CTCTavernJug@@QAEXXZ	00968090	009673b0	C32V: relocation of the new row 009673b0 (reloc_identity pair; no binding at HEAD) multi-target before 20 after 20 new [] 
+objcheck bad 0 of 6
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

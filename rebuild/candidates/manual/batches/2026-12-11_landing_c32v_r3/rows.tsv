@@ -1,0 +1,7 @@
+address	module	name	length
+0092cb30	CAIStateGroup_GoToBed	IsHeroTrespassingPerceived	610
+00ab1cc0	C3DAnimationBuilder	BuildBoneInfoTree	612
+009673b0	CAIStateGroup_TavernServer	OnReplace	657
+00837570	CThingTrackNode	Save	697
+00699670	CGameCameraManager	UpdateHeightLimits	761
+00da8bf0	NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv	Main	1447

@@ -1,0 +1,7 @@
+address	class	verdict	reason	headers
+0092cb30	CAIStateGroup_GoToBed	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00ab1cc0	C3DAnimationBuilder	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+009673b0	CAIStateGroup_TavernServer	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00837570	CThingTrackNode	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00699670	CGameCameraManager	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test includes-row	none
+00da8bf0	NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test body-copy (the repo-contract test never runs the row's code: RULINGS_NEEDED R-HOSTMODEL)	none

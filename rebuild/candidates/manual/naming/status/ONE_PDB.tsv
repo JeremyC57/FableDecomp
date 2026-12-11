@@ -4042,6 +4042,7 @@ address	set	witnessed_by_other_row	symbol
 0092be70	fablewin	y	??$?RVCThingBuilding@@@CThingCompare_Nearest@@QBEPAVCThingBuilding@@PAV1@0@Z
 0092e3d0	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_GetInBed@@UBE_NXZ
 0092e540	fablewin	y	??RCIsFreeBed@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
+009322b0	fablewin	n	??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@PBVCBaseObject@@@Z
 009326d0	fablewin	y	??$sort_heap@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z@Z
 00933250	fablewin	y	??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
 00934000	fablewin	n	??0CCreatureAction_KickCreature@@QAE@ABV0@@Z
@@ -4409,6 +4410,8 @@ address	set	witnessed_by_other_row	symbol
 00a39dd0	fablewin	n	?SetLength@CWADFile@@UAEXJ@Z
 00a3bde0	fablewin	n	??1CMovieSubtitles@@QAE@XZ
 00a3f730	fablewin	n	??_GCCharString@@QAEPAXI@Z
+00a43df0	fablewin	n	??$GFContainerSizeof@V?$CArray@VCLipSyncDataBankEntry@@@@@@YIKAAV?$CArray@VCLipSyncDataBankEntry@@@@@Z
+00a43e80	fablewin	n	??_GCLipSyncFrameData@@QAEPAXI@Z
 00a440f0	fablewin	n	??_GCLipSyncSampleData@@QAEPAXI@Z
 00a44600	fablewin	n	?SuspendableProcess@CASuspendableProcess@@UAEXXZ
 00a4a910	fablewin	y	?DeleteData@?$CCountedPointer@VCSpeechFrame@@@@SIXPAX@Z
