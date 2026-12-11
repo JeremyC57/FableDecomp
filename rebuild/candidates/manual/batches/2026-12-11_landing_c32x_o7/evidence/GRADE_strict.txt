@@ -1,0 +1,5 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+007d00f0   RELOCATION_MATCH PASS   FrameUpdate
+WINS: 1
+  007d00f0 RELOCATION_MATCH CTCTavernGameShoveHaPenny::?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ
+EXIT 0

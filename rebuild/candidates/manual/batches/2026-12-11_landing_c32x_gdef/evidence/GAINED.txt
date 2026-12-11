@@ -1,0 +1,2 @@
+NOTE	NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetDef@?A0x72df2694@@YAP8CTCTavernGame@@AEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@ZXZ
+# gained holds: 0

@@ -1,0 +1,31 @@
+# LINK_o7 (refreshed after OWN:005ed4a0): the full-definer link of the Codex row 0x007D00F0, for both sub-def getters it emits.
+# Objects built with fx/cc.sh vc71rtm: runs/o7own rows (landed), runs/gdown + runs/gdef rows, Codex 0x007D00F0 (graded object), and HEAD e773a68e29 sources for the other callers.
+# GetSubDef<CTavernGameShoveHaPennyDef> (0x007D1260; retail callers 0x007CF7E0 0x007CF860 0x007CF9A0 0x007CFF40 0x007D00F0 0x007D04F0):
+007d00f0.obj sel 2 size 182 fe3f298e37ef
+own.obj sel 2 size 182 fe3f298e37ef
+007cf7e0.obj sel 2 size 182 fe3f298e37ef
+007cf9a0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_CalcScores_007cf860.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_GetAdditionalInfo_007cff40.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameShoveHaPenny_OnInitialActivate_007d04f0.obj sel 2 size 182 fe3f298e37ef
+# GetSubDef<CTavernGameDef> (0x005ED4A0; 18 retail call sites, 16 landed callers + owner):
+007d00f0.obj sel 2 size 182 fe3f298e37ef
+005ea650.obj sel 2 size 182 fe3f298e37ef
+005eb590.obj sel 2 size 182 fe3f298e37ef
+005eb9e0.obj sel 2 size 182 fe3f298e37ef
+005ec270.obj sel 2 size 182 fe3f298e37ef
+CDefClassBase_GetSubDefCTavernGameDef_005ed4a0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameCoinGolf_FrameUpdate_007d2ff0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_ChangeBet_005eb810.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_DrawBetAndMoney_005ea400.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_DrawBox_005ec990.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_DrawPreparePrimitivesForRendering_005eca50.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_EnterGame_005ec0f0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_GetBanter_005ea3c0.obj sel 2 size 11 5e3c16dc84eb
+CTCTavernGame_GetBet_005ea1a0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_GetPlayersMoney_005ea250.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_GetTotalWinnings_005ea310.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_GetWinPhrase_005ea100.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_UpdateValues_005ea010.obj sel 2 size 182 fe3f298e37ef
+# deflink over all of them (every defined external symbol):
+definers 25 duplicates 0

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007d00f0	RELOCATION_MATCH	-	?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

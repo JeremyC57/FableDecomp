@@ -1,0 +1,45 @@
+# LINK_gdown: definers of GetSubDef<CTavernGameDef> (0x005ED4A0) and of the inline CTCTavernGame::GetDef (0x005EA000).
+# Objects: the 16 landed retail callers of 0x005ED4A0 (tools/xrefs.py: 18 call sites; 0x007D00F0 is Codex's row) plus the owner 0x005ED4A0,
+# compiled with fx/cc.sh vc71rtm from HEAD e773a68e29 sources; the four gdown rows from runs/gdown/rows (cmp-identical); 0x005EA000 from runs/gdef/rows.
+## GetSubDef<CTavernGameDef>, after gdown (+ Codex 0x007D00F0):
+005ea650.obj sel 2 size 182 fe3f298e37ef
+005eb590.obj sel 2 size 182 fe3f298e37ef
+005eb9e0.obj sel 2 size 182 fe3f298e37ef
+005ec270.obj sel 2 size 182 fe3f298e37ef
+CDefClassBase_GetSubDefCTavernGameDef_005ed4a0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGameCoinGolf_FrameUpdate_007d2ff0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_ChangeBet_005eb810.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_DrawBetAndMoney_005ea400.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_DrawBox_005ec990.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_DrawPreparePrimitivesForRendering_005eca50.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_EnterGame_005ec0f0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_GetBanter_005ea3c0.obj sel 2 size 11 5e3c16dc84eb
+CTCTavernGame_GetBet_005ea1a0.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_GetPlayersMoney_005ea250.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_GetTotalWinnings_005ea310.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_GetWinPhrase_005ea100.obj sel 2 size 182 fe3f298e37ef
+CTCTavernGame_UpdateValues_005ea010.obj sel 2 size 182 fe3f298e37ef
+007d00f0.obj sel 2 size 182 fe3f298e37ef
+## GetSubDef<CTavernGameDef>, before (HEAD):
+CTCTavernGame_OnInitialActivate_005ea650.obj sel 1 size 182 fe3f298e37ef
+CTCTavernGame_GivePrize_005eb590.obj sel 1 size 182 fe3f298e37ef
+CTCTavernGame_FrameUpdate_005eb9e0.obj sel 1 size 182 fe3f298e37ef
+CTCTavernGame_ProcessInput_005ec270.obj sel 1 size 182 fe3f298e37ef
+## CTCTavernGame::GetDef, after gdown + gdef:
+005ea650.obj sel 2 size 11 732b0506a723
+005eb590.obj sel 2 size 11 732b0506a723
+005eb9e0.obj sel 2 size 11 732b0506a723
+005ec270.obj sel 2 size 11 732b0506a723
+005ea000.obj sel 2 size 11 732b0506a723
+CTCTavernGame_DrawBox_005ec990.obj sel 2 size 11 732b0506a723
+CTCTavernGame_DrawPreparePrimitivesForRendering_005eca50.obj sel 2 size 11 732b0506a723
+CTCTavernGame_EnterGame_005ec0f0.obj sel 2 size 11 732b0506a723
+CTCTavernGame_GetTotalWinnings_005ea310.obj sel 2 size 11 732b0506a723
+## CTCTavernGame::GetDef, before (HEAD 0x005EA000):
+CTCTavernGame_GetDef_005ea000.obj sel 1 size 11 732b0506a723
+## deflink, after (all symbols, 19 objects):
+definers 19 duplicates 0
+## deflink, after gdown without gdef:
+DUP ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z 
+definers 19 duplicates 1
+# Note: 0x005EA3C0 GetBanter emits a different 11-byte GetSubDef<CTavernGameDef> (a same-TU stand-in body over local models, selection 2). No LNK2005, but in a pick-any link it is a wrong-body candidate: reported, not fixed here.

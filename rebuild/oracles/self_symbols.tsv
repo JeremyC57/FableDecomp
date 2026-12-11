@@ -30025,3 +30025,9 @@ address	symbol	status	leaf_given
 007cf7e0	?NewRound@CTCTavernGameShoveHaPenny@@UAEXXZ	RELOCATION_MATCH	?NewRound@CTCTavernGameShoveHaPenny@@UAEXXZ
 007cf9a0	?ProcessInput@CTCTavernGameShoveHaPenny@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	RELOCATION_MATCH	?ProcessInput@CTCTavernGameShoveHaPenny@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z
 007d1260	??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z
+005ea650	?OnInitialActivate@CTCTavernGame@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCTavernGame@@UAEXXZ
+005eb590	?GivePrize@CTCTavernGame@@QAEXXZ	RELOCATION_MATCH	?GivePrize@CTCTavernGame@@QAEXXZ
+005eb9e0	?FrameUpdate@CTCTavernGame@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCTavernGame@@UAEXXZ
+005ec270	?ProcessInput@CTCTavernGame@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	RELOCATION_MATCH	?ProcessInput@CTCTavernGame@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z
+005ea000	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	RELOCATION_MATCH	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z
+007d00f0	?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ

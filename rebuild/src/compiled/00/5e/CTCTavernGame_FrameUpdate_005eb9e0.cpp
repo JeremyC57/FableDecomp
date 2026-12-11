@@ -25,6 +25,12 @@
 //   numbers (1..14, 47) are the jump table's and the call sites' constants; their ETavernGameStates enumerator names are not
 //   in the PDBs we have, so they stay numeric. EPlayerMode 26 likewise (no enumerator name proven). g_bTavernGameQuitRequested
 //   is the descriptive spelling six landed rows already bind to 0x013BAE1C (no PDB data name).
+// Coordinator fix (C32X, ruling R-LNK2005-HEADER, C32W form, 2026-12-11): the row defined GetSubDef<CTavernGameDef> as a strong
+//   explicit specialization (COMDAT selection 1), so the includers that emit the shared header body as a pick-any COMDAT (landed
+//   0x007D2FF0 CoinGolf FrameUpdate, Codex pass 32 row 0x007D00F0 ShoveHaPenny FrameUpdate, the owner 0x005ED4A0) gave LNK2005 in the
+//   full-definer link. The same body now comes from engine/CDefClassBase_GetSubDef.h at the same point of the TU (still visible, still
+//   out of line), and the object emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88). Was: a same-TU strong
+//   `template <>` definition.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -48,19 +54,9 @@
 #define FABLE_RETAIL_SCOPED_PTR
 #include "engine/CTavernGameDef.h"
 #include "engine/CDefinitionManager.h"
-// GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body): the member template is only declared in CDefClassBase.h, so its
-// instantiation is defined here; VC7.1 keeps it out of line (its own retail row) and sees it does not capture the def slot.
-template <>
-bool CDefClassBase::GetSubDef<CTavernGameDef>(CDefPointer<const CTavernGameDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CTavernGameDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
+// GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body): engine/CDefClassBase_GetSubDef.h defines the member template at this point, so
+// its instantiation is visible here; VC7.1 keeps it out of line (its own retail row) and sees it does not capture the def slot.
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CTCTavernGame.h"
 #include "engine/CThingAICreature.h"
 #include "engine/CTCOwnedEntity.h"

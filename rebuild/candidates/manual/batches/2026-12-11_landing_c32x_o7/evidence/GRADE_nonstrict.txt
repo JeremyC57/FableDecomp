@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+007d00f0   RELOCATION_MATCH PASS   FrameUpdate
+WINS: 1
+  007d00f0 RELOCATION_MATCH CTCTavernGameShoveHaPenny::?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ
+EXIT 0

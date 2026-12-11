@@ -42206,3 +42206,4 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ??_7?$CTBaseSingleton@VCFileInstaller@@@@6B@	0129b414	009c5170
 ?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ	009c6cc0	009c5170
 ?clear@?$_List_base@VCActiveFile@CFileInstaller@@V?$allocator@VCActiveFile@CFileInstaller@@@std@@@std@@QAEXXZ	009c71a0	009c5170
+?CalcScores@CTCTavernGameShoveHaPenny@@QAEXXZ	007cf860	007d00f0

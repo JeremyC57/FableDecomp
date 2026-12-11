@@ -10,6 +10,12 @@
 //   count blocks of the inline CCountedPointer<CFontBank> assignments / temporaries); the def's release (slot 1).
 // Shape: one full expression per font (`PScoreFont = PFontManager->GetFont(def->ScoreFont);`): the CCharString temporary lives
 //   until after the counted-pointer temporary's release; the def's release has no null test (the def was dereferenced).
+// Coordinator fix (C32X, ruling R-LNK2005-HEADER, C32W form, 2026-12-11): the row defined GetSubDef<CTavernGameDef> as a strong
+//   explicit specialization (COMDAT selection 1), so the includers that emit the shared header body as a pick-any COMDAT (landed
+//   0x007D2FF0 CoinGolf FrameUpdate, Codex pass 32 row 0x007D00F0 ShoveHaPenny FrameUpdate, the owner 0x005ED4A0) gave LNK2005 in the
+//   full-definer link. The same body now comes from engine/CDefClassBase_GetSubDef.h at the same point of the TU (still visible, still
+//   out of line), and the object emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88). Was: a same-TU strong
+//   `template <>` definition.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -27,20 +33,10 @@
 #define FABLE_RETAIL_CTCTAVERNGAME
 #include "engine/CTavernGameDef.h"
 #include "engine/CDefinitionManager.h"
-// GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body; the landed FrameUpdate 0x005EB9E0 defines it the same way): retail's TU
+// GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body, now from the shared header; the landed FrameUpdate 0x005EB9E0 defines it the same way): retail's TU
 // holds it, so VC7.1 sees the def slot is not captured -- the def stays known non-null after `def->ScoreFont` and its release has
 // no null test (0x005EA8B8..0x005EA8D7).
-template <>
-bool CDefClassBase::GetSubDef<CTavernGameDef>(CDefPointer<const CTavernGameDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CTavernGameDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CTCTavernGame.h"
 #include "engine/CThingAICreature.h"
 #include "engine/CFontManager.h"

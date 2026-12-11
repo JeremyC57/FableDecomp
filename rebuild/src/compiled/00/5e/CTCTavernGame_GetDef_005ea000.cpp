@@ -11,7 +11,13 @@
 //   FrameUpdate expands it. The catalog's "_Cons_val<..CParticleMorphs..>" was a propagated label; landed callers bind it as the invented
 //   ?GetTavernGameDef@CTCTavernGame@@QAEXPAUCDefPointer@@@Z (NAME_FIXES.tsv).
 // Callees: ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z 0x005ED4A0 (landed).
-// Header: engine/CTCTavernGame.h (FABLE_RETAIL_CTCTAVERNGAME + FABLE_RETAIL_CTCTAVERNGAME_GETDEF_OUTOFLINE).
+// Header: engine/CTCTavernGame.h (FABLE_RETAIL_CTCTAVERNGAME; the inline GetDef).
+// Coordinator fix (C32X, ruling R-LNK2005-HEADER, C32W form, 2026-12-11): the row defined CTCTavernGame::GetDef strongly out of line
+//   (FABLE_RETAIL_CTCTAVERNGAME_GETDEF_OUTOFLINE, COMDAT selection 1), so the includers that emit the header's inline GetDef as a pick-any
+//   COMDAT (landed 0x005EA650 / 0x005EB590 / 0x005EB9E0 / 0x005EC0F0 / 0x005EC270 / 0x005EA310 / 0x005EC990 / 0x005ECA50, every copy 11 bytes and
+//   identical) gave LNK2005 in the full-definer link. The row now uses the header's inline body and makes this object emit it out of line
+//   through an anonymous-namespace helper, so it emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88; the form of
+//   0x008C7A70). Was: a strong out-of-line definition under FABLE_RETAIL_CTCTAVERNGAME_GETDEF_OUTOFLINE.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -20,9 +26,12 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCTAVERNGAME
-#define FABLE_RETAIL_CTCTAVERNGAME_GETDEF_OUTOFLINE
 #include "engine/CTCTavernGame.h"
-void CTCTavernGame::GetDef(CDefPointer<const CTavernGameDef>* def)
+namespace {
+// Fidelity: scaffolding, not retail: takes the address of the header's inline CTCTavernGame::GetDef so this object emits it out of line as
+// the pick-any COMDAT every includer emits (retail's 0x005EA000 copy).
+void (CTCTavernGame::* ReferenceGetDef())(CDefPointer<const CTavernGameDef>*)
 {
-    ParentThing->PeekBaseDef().GetSubDef(def);
+    return &CTCTavernGame::GetDef;
+}
 }

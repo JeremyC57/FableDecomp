@@ -413442,6 +413442,14 @@ $catalog = @(
         TestSource = '00/90/CMessageEventManager_FindMostRecentMessageCFilterBind3CMessageEventFi_0090ebe0_test.cpp'
         PassPattern = '0090ebe0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '007d00f0'
+        Module = 'CTCTavernGameShoveHaPenny'
+        Source = '00/7d/CTCTavernGameShoveHaPenny_FrameUpdate_007d00f0.cpp'
+        TestSource = '00/7d/CTCTavernGameShoveHaPenny_FrameUpdate_007d00f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '007d00f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

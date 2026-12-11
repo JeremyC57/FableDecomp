@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+005ea650	ACCEPT	?OnInitialActivate@CTCTavernGame@@UAEXXZ	?OnInitialActivate@CTCTavernGame@@UAEXXZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+005eb590	ACCEPT	?GivePrize@CTCTavernGame@@QAEXXZ	?GivePrize@CTCTavernGame@@QAEXXZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+005eb9e0	ACCEPT	?FrameUpdate@CTCTavernGame@@UAEXXZ	?FrameUpdate@CTCTavernGame@@UAEXXZ	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+005ec270	ACCEPT	?ProcessInput@CTCTavernGame@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	?ProcessInput@CTCTavernGame@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS

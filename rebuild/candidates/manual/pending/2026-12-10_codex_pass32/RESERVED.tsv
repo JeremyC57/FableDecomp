@@ -48,7 +48,7 @@ address	name	set	length	note
 007bb1f0	CTCTrespasser::FrameUpdate	UNMATCHED	1040	Codex pass 32 (owner 2026-12-10)
 007c0ad0	NThingShot::CreateShot	UNMATCHED	944	landed 2026-12-11 batches/2026-12-11_landing_c32x_b1n (was: Codex pass 32, owner 2026-12-10)
 007c81f0	CTCHitOnCollision::OnCollision	UNMATCHED	800	landed 2026-12-11 batches/2026-12-11_landing_c32x_s1n (was: Codex pass 32, owner 2026-12-10)
-007d00f0	CTCTavernGameShoveHaPenny::FrameUpdate	UNMATCHED	1024	Codex pass 32 (owner 2026-12-10)
+007d00f0	CTCTavernGameShoveHaPenny::FrameUpdate	UNMATCHED	1024	landed 2026-12-11 batches/2026-12-11_landing_c32x_o7 (was: Codex pass 32, owner 2026-12-10)
 007d2ff0	CTCTavernGameCoinGolf::FrameUpdate	UNMATCHED	1200	landed 2026-12-11 batches/2026-12-11_landing_c32w_c2 (was: Codex pass 32, owner 2026-12-10)
 007d3f80	CTCTavernGameCoinGolf::OnInitialActivate	UNMATCHED	1168	Codex pass 32 (owner 2026-12-10)
 007d75a0	CTCTavernGameCardPairs::GetRandomCard	UNMATCHED	704	Codex pass 32 (owner 2026-12-10)

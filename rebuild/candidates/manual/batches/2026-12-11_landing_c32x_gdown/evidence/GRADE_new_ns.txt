@@ -1,0 +1,12 @@
+addr       parity           behav  name
+005ea650   RELOCATION_MATCH PASS   OnInitialActivate
+005eb590   RELOCATION_MATCH PASS   GivePrize
+005eb9e0   RELOCATION_MATCH PASS   FrameUpdate
+005ec270   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 4
+  005ea650 RELOCATION_MATCH CTCTavernGame::?OnInitialActivate@CTCTavernGame@@UAEXXZ
+  005eb590 RELOCATION_MATCH CTCTavernGame::?GivePrize@CTCTavernGame@@QAEXXZ
+  005eb9e0 RELOCATION_MATCH CTCTavernGame::?FrameUpdate@CTCTavernGame@@UAEXXZ
+  005ec270 RELOCATION_MATCH CTCTavernGame::?ProcessInput@CTCTavernGame@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z
+EXIT 0

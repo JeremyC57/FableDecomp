@@ -1,0 +1,8 @@
+addr       parity           behav  name
+007d00f0   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  007d00f0 RELOCATION_MATCH CTCTavernGameShoveHaPenny::?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CTCTavernGameShoveHaPenny_FrameUpdate_007d00f0
