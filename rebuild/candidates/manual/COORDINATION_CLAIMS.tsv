@@ -2479,3 +2479,4 @@ date	account	item	kind	status	note
 2026-12-12	A	C32XS runs k1 k2 (C32X units, landing)	author	done	landing batches/2026-12-12_landing_c32x_*
 2026-12-12	A	C32XT runs s1e (C32X units, landing)	author	done	landing batches/2026-12-12_landing_c32x_*
 2026-12-12	A	C32XU runs s2bi (C32X units, landing)	author	done	landing batches/2026-12-12_landing_c32x_*
+2026-12-12	A	C32XV runs s2di (C32X units, landing)	author	done	landing batches/2026-12-12_landing_c32x_*
