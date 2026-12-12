@@ -30096,3 +30096,4 @@ address	symbol	status	leaf_given
 00c37430	??1CMaxValueVisitor@@UAE@XZ	RELOCATION_MATCH	??1CMaxValueVisitor@@UAE@XZ
 00c37440	??_GCMaxValueVisitor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMaxValueVisitor@@UAEPAXI@Z
 00c371c0	?Update@CGridCursor@@QAEXJ@Z	RELOCATION_MATCH	?Update@CGridCursor@@QAEXJ@Z
+012152d0	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z	RELOCATION_MATCH	Unwind@012152d0

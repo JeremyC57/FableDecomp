@@ -1,0 +1,4 @@
+# fx/gained.py on postpk's replay pk file (work/postpk_s2u/pk_s2u_012152d0.tsv, leaf = SELF_SYMBOLS parent symbol); a new row has no HEAD object.
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L471
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z
+# gained holds: 1

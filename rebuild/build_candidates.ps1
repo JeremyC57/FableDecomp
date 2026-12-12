@@ -413677,6 +413677,14 @@ $catalog = @(
         TestSource = '00/c3/global_CTCTavernGameOnStateUpdate_00c371c0_test.cpp'
         PassPattern = '00c371c0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '012152d0'
+        Module = '_global'
+        Source = '01/21/global_Unwind012152d0_012152d0.cpp'
+        TestSource = '01/21/global_Unwind012152d0_012152d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '012152d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -193,7 +193,7 @@ address	name	set	length	note
 00f1eed0	CQ_ArenaScript::PlayWave	UNMATCHED	9264	Codex pass 32 (owner 2026-12-10)
 00f277f0	std::vector<CHeroSoulsCreatureDef>::_M_fill_insert	UNMATCHED	496	Codex pass 32 (owner 2026-12-10)
 00f3c990	CTriangleStripifier2_GenerateStrips_Part1	UNMATCHED	1472	Codex pass 32 (owner 2026-12-10)
-012152d0	Unwind@012152d0	UNMATCHED	32	Codex pass 32 (owner 2026-12-10)
+012152d0	Unwind@012152d0	UNMATCHED	32	landed 2026-12-12 batches/2026-12-12_landing_c32x_s2u (was: Codex pass 32 (owner 2026-12-10))
 01223cb0	_gapscan::sub_01223cb0	UNMATCHED	16	Codex pass 32 (owner 2026-12-10)
 01223f00	_gapscan::sub_01223f00	UNMATCHED	96	Codex pass 32 (owner 2026-12-10)
 01223f60	_gapscan::sub_01223f60	UNMATCHED	96	Codex pass 32 (owner 2026-12-10)
