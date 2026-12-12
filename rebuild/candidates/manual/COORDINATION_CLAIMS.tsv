@@ -2473,3 +2473,4 @@ date	account	item	kind	status	note
 2026-12-11	A	C32XM runs o7own (C32X units, landing)	author	done	landing batches/2026-12-11_landing_c32x_*
 2026-12-11	A	C32XN runs gdown gdef (C32X units, landing)	author	done	landing batches/2026-12-11_landing_c32x_*
 2026-12-11	A	C32XO runs pn1 (C32X units, landing)	author	done	landing batches/2026-12-11_landing_c32x_*
+2026-12-11	A	C32XP runs lb1 (C32X units, landing)	author	done	landing batches/2026-12-11_landing_c32x_*
