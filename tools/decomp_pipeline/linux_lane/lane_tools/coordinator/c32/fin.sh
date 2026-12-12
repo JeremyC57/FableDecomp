@@ -1,0 +1,19 @@
+# fin.sh "SUBJECT" "BODY": after an in-place landing (or any landing whose records are written): data_vas, dashboard, multi-target == ${MULTI:-20},
+# commit rebuild/ docs/ tools/ README.md, merge origin/FullDecomp-B, push FullDecomp. Env: S (required).
+set -u
+: "${S:?set S}"; C=$(cd "$(dirname "$0")" && pwd); cd "$(git -C "$C" rev-parse --show-toplevel)"; source $S/wine/env.sh >/dev/null 2>&1
+stop() { echo "CHAIN_STOP $*"; exit 1; }
+[ -z "$(git status --porcelain | awk '{print $2}' | xargs -r -I{} find {} -size +400k 2>/dev/null)" ] || stop "file over 400k"
+python3 tools/decomp_pipeline/crawl/build_data_vas.py "$FABLE_EXE" --out rebuild/oracles/data_vas.tsv 2>&1 | tail -1
+(timeout 900 python3 tools/write_decomp_dashboard.py && timeout 300 python3 tools/update_readme_progress.py) 2>&1 | tail -1
+m=$(python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/bindings_multi_check.py rebuild/oracles/reloc_bindings.tsv | head -1); echo "multi $m"; [ "$m" = "${MULTI:-20}" ] || stop multi
+git add -A rebuild docs tools README.md && git commit -q -F - <<EOM || stop commit
+$1
+
+$2
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2
+EOM
+git fetch -q origin FullDecomp-B && git merge --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict"
+for i in 1 2 3 4; do git push -q -u origin FullDecomp && break; sleep $((i*5)); done; git log --oneline | head -1; echo FIN_OK
