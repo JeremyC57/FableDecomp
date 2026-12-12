@@ -6,7 +6,7 @@
 //
 #include "rebuild_abi.h"
 class C3DVertexBlend2 { public: long BoneIndex; float Weight; };
-void* operator new(unsigned int, void* p) { return p; }
+inline void* operator new(unsigned int, void* p) { return p; }   // inline, as <new> declares it: pick-any (COMDAT selection 2)
 struct SInsertTag { SInsertTag() {} };
 template<class T> class CArray { public:
     T* m_begin; T* m_end; T* m_capacity;

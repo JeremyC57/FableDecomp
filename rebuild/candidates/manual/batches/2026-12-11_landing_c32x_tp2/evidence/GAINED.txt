@@ -1,0 +1,15 @@
+NOTE	NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	82	-	n	n	?GFFastOneOverSqrt@@YIMM@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GFSqr@@YIMM@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	144	-	n	n	?Normalise@C3DVector@@QAEAAV1@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+# gained holds: 0

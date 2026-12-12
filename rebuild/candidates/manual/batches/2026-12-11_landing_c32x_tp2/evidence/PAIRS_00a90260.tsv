@@ -1,0 +1,9 @@
+symbol	target	witness
+?GetSize@CIndexBuffer@@QBEJXZ	00ac1f10	00a90260
+??0?$vector@KV?$allocator@K@std@@@std@@QAE@I@Z	00a96100	00a90260
+??2@YAPAXI@Z	00bfea1a	00a90260
+??0CIndexBuffer@@QAE@XZ	00ac1ec0	00a90260
+?Initialise@CIndexBuffer@@QAEXKKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z	00ac1f70	00a90260
+?Lock@CIndexBuffer@@QAEPAEKKK@Z	00ac1fb0	00a90260
+?Unlock@CIndexBuffer@@QAEXXZ	00ac1f00	00a90260
+_free	00bfea14	00a90260

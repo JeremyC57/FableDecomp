@@ -1,0 +1,5 @@
+symbol	target	witness
+?PeekData@CMemoryDataOutputStream@@QBEPBXXZ	00995e70	00ae1a90
+?GetLength@CMemoryDataOutputStream@@QBEKXZ	00994b40	00ae1a90
+?_M_insert_overflow@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@IAEXPAVCLoopBegin@CParticleProgram@@ABV34@ABU__false_type@2@I_N@Z	00ae64c0	00ae1a90
+?SatisfyDistanceConstraints@CParticleSimulation@@AAEXPBVCParticleDistanceConstraint@@K@Z	00adf960	00ae1a90

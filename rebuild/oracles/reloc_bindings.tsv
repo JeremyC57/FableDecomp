@@ -42207,3 +42207,6 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ	009c6cc0	009c5170
 ?clear@?$_List_base@VCActiveFile@CFileInstaller@@V?$allocator@VCActiveFile@CFileInstaller@@@std@@@std@@QAEXXZ	009c71a0	009c5170
 ?CalcScores@CTCTavernGameShoveHaPenny@@QAEXXZ	007cf860	007d00f0
+?SatisfyDistanceConstraints@CParticleSimulation@@AAEXPBVCParticleDistanceConstraint@@K@Z	00adf960	00ae1a90
+?_M_insert_overflow@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@IAEXPAVCLoopBegin@CParticleProgram@@ABV34@ABU__false_type@2@I_N@Z	00ae64c0	00ae1a90
+?GetAcceptablePreloadMipmap@CEnginePrimitiveManagerMeshBase@@CIKKPBVCGraphicInfoFrame@@@Z	00bebbe0	00bebca0

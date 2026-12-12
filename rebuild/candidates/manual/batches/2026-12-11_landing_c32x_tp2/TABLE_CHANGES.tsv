@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?_M_insert_overflow@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@IAEXPAVCLoopBegin@CParticleProgram@@ABV34@ABU__false_type@2@I_N@Z	00ae64c0	00ae1a90	C32X: relocation of the new row 00ae1a90 (reloc_identity pair; no binding at HEAD)
+add	?SatisfyDistanceConstraints@CParticleSimulation@@AAEXPBVCParticleDistanceConstraint@@K@Z	00adf960	00ae1a90	C32X: relocation of the new row 00ae1a90 (reloc_identity pair; no binding at HEAD)
+add	?GetAcceptablePreloadMipmap@CEnginePrimitiveManagerMeshBase@@CIKKPBVCGraphicInfoFrame@@@Z	00bebbe0	00bebca0	C32X: relocation of the new row 00bebca0 (reloc_identity pair; no binding at HEAD)

@@ -1,0 +1,7 @@
+address	class	verdict	reason	headers
+00971b60	CAIStateGroup_JackOfBladesBase	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none
+00a357b0	C3DMeshObject	MATCH	strict + non-strict (MATCH PASS); gates in evidence/GATES.txt; test links-row	none
+00ae1a90	CParticleProgram	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none
+00b30610	CEngineCamera	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none
+00a90260	C3DPrimitive2	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none
+00bebca0	CEnginePrimitiveManagerMeshBase	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none

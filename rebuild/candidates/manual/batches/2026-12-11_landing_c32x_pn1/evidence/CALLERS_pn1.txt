@@ -1,0 +1,4 @@
+# pn1 caller census: retail callers of placement new 0x00405C10 (tools/xrefs.py: call@009f78a2, call@009f7b14), compiled at d224947aac with their Flags lines; work/comdat.py on ??2@YAPAXIPAX@Z
+009f7890 00/9f/STL_Construct_009f7890.cpp: 009f7890.obj sel 2 size 8 6df3a864d1e4
+009f7ad0 00/9f/STLlist_Mcreatenode_009f7ad0.cpp: 009f7ad0.obj absent
+# owner 0x00405C10 is landed as the stand-in CFourierAnalysis_00405c10 (no ??2 symbol). Non-inline definitions of placement new in rebuild/src/compiled + rebuild/include: only 0x00ABCC20 (grep, and fx/strongidx2.py).

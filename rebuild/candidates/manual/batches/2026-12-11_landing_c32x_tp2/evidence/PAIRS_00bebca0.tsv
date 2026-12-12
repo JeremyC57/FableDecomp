@@ -1,0 +1,7 @@
+symbol	target	witness
+?GetAcceptablePreloadMipmap@CEnginePrimitiveManagerMeshBase@@CIKKPBVCGraphicInfoFrame@@@Z	00bebbe0	00bebca0
+?ListRemove@CResource@@AAEXXZ	009fbfb0	00bebca0
+?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	00bebca0
+?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	00bebca0
+??2@YAPAXI@Z	00bfea1a	00bebca0
+??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	00bebca0

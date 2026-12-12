@@ -1,0 +1,3 @@
+address	old	new	spellings_new
+00971b60	-	agree_pdb	?GetDistantPos@CAIStateGroup_JackOfBladesBase@@IAEXAAVC3DVector@@@Z (self)
+00a90260	-	agree_pdb	?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ (self)

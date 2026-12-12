@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+00971b60	RELOCATION_MATCH	-	?GetDistantPos@CAIStateGroup_JackOfBladesBase@@IAEXAAVC3DVector@@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00a357b0	MATCH	-	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z	new row (Codex pass 32): MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00ae1a90	RELOCATION_MATCH	-	?ExecuteProgram@CParticleProgram@@ABEXAAVCParticleSimulation@@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00b30610	RELOCATION_MATCH	-	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00a90260	RELOCATION_MATCH	-	?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00bebca0	RELOCATION_MATCH	-	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

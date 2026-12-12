@@ -1,0 +1,2 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+00abcc20	CHECK	AddVertex	AddVertex	RELOCATION_MATCH	HEADER_POLICY	RELOCATION_MATCH	HEADER_POLICY	PASS

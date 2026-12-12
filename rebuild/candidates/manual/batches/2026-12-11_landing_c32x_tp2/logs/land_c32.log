@@ -1,0 +1,26 @@
+rows 6
+total 64443 {'agree_unverified': 3317, 'agree_std': 5675, 'agree_pdb': 34474, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_tp2_oracle.tsv
+bounds added 0
+== tp2
+keypayload: 0 texts changed
+vland rc=0
+WINS: 6
+LANDED 6 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?GetAcceptablePreloadMipmap@CEnginePrimitiveManagerMeshBase@@CIKKPBVCGraphicInfoFrame@@@Z	00bebbe0	00bebca0	C32X: relocation of the new row 00bebca0 (re multi-target before 20 after 20 
+objcheck bad 0 of 6
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00971b60   RELOCATION_MATCH PASS   GetDistantPos
+00a357b0   MATCH            PASS   SetPositionMatrix
+00ae1a90   RELOCATION_MATCH PASS   ExecuteProgram
+00b30610   RELOCATION_MATCH PASS   ClipBox
+00a90260   RELOCATION_MATCH PASS   CreateDegenerateTriangleIndexBuffer
+00bebca0   RELOCATION_MATCH PASS   PreloadReflectionTexture
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 2 expected moves; agree_pdb 34476, agree_std 5675
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_tp2/lc_t/REPORT_post.md
+LANDED_OK_C32_tp2

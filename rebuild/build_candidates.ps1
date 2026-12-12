@@ -413464,6 +413464,48 @@ $catalog = @(
         TestSource = '00/8e/NCreatureMode_GetStrafingAnimationName_008e8e50_test.cpp'
         PassPattern = '008e8e50_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00971b60'
+        Module = 'CAIStateGroup_JackOfBladesBase'
+        Source = '00/97/CAIStateGroupJackOfBladesBase_GetDistantPos_00971b60.cpp'
+        TestSource = '00/97/CAIStateGroupJackOfBladesBase_GetDistantPos_00971b60_test.cpp'
+        PassPattern = '00971b60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a357b0'
+        Module = 'C3DMeshObject'
+        Source = '00/a3/C3DMeshObject_SetPositionMatrix_00a357b0.cpp'
+        TestSource = '00/a3/C3DMeshObject_SetPositionMatrix_00a357b0_test.cpp'
+        PassPattern = '00a357b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ae1a90'
+        Module = 'CParticleProgram'
+        Source = '00/ae/CParticleProgram_ExecuteProgram_00ae1a90.cpp'
+        TestSource = '00/ae/CParticleProgram_ExecuteProgram_00ae1a90_test.cpp'
+        PassPattern = '00ae1a90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b30610'
+        Module = 'CEngineCamera'
+        Source = '00/b3/CEngineCamera_ClipBox_00b30610.cpp'
+        TestSource = '00/b3/CEngineCamera_ClipBox_00b30610_test.cpp'
+        PassPattern = '00b30610_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a90260'
+        Module = 'C3DPrimitive2'
+        Source = '00/a9/C3DPrimitive2_CreateDegenerateTriangleIndexBuffer_00a90260.cpp'
+        TestSource = '00/a9/C3DPrimitive2_CreateDegenerateTriangleIndexBuffer_00a90260_test.cpp'
+        PassPattern = '00a90260_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00bebca0'
+        Module = 'CEnginePrimitiveManagerMeshBase'
+        Source = '00/be/CEnginePrimitiveManagerMeshBase_PreloadReflectionTexture_00bebca0.cpp'
+        TestSource = '00/be/CEnginePrimitiveManagerMeshBase_PreloadReflectionTexture_00bebca0_test.cpp'
+        PassPattern = '00bebca0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,6 @@
+# leaf ?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	strong	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SInsertTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Empty@?$CArray@VC3DVertexBlend2@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Last@?$CArray@VC3DVertexBlend2@@@@QAEAAVC3DVertexBlend2@@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?Add@?$CArray@VC3DVertexBlend2@@@@QAEXABVC3DVertexBlend2@@@Z

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00abcc20   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00abcc20   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00abcc20   WARN SHARED_HEADER_AVAILABLE C3DMeshFileGroupChunk (engine/C3DMeshFileGroupChunk.h)
+00abcc20   RELOCATION_MATCH PASS   AddVertex
+
+WINS: 1
+  00abcc20 RELOCATION_MATCH C3DMeshFileGroupChunk::AddVertex
+EXIT 0

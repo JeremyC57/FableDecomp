@@ -1,0 +1,8 @@
+# pn1 link check: deflink over 0x00ABCC20 (head / new, plain build) with the Codex row objects 0x00AE1A90 and 0x0096A8B0
+== head
+DUP ??2@YAPAXIPAX@Z [('00abcc20.obj', 1, 5), ('00ae1a90.obj', 2, 5), ('0096a8b0.obj', 2, 5)]
+??2@YAPAXIPAX@Z [('00abcc20.obj', 1, 5), ('00ae1a90.obj', 2, 5), ('0096a8b0.obj', 2, 5)]
+definers 3 duplicates 1
+== new
+??2@YAPAXIPAX@Z [('00abcc20.obj', 2, 5), ('00ae1a90.obj', 2, 5), ('0096a8b0.obj', 2, 5)]
+definers 3 duplicates 0

@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given
+00971b60	?GetDistantPos@CAIStateGroup_JackOfBladesBase@@IAEXAAVC3DVector@@@Z	RELOCATION_MATCH	?GetDistantPos@CAIStateGroup_JackOfBladesBase@@IAEXAAVC3DVector@@@Z
+00a357b0	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z	MATCH	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z
+00ae1a90	?ExecuteProgram@CParticleProgram@@ABEXAAVCParticleSimulation@@@Z	RELOCATION_MATCH	?ExecuteProgram@CParticleProgram@@ABEXAAVCParticleSimulation@@@Z
+00b30610	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	RELOCATION_MATCH	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z
+00a90260	?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ	RELOCATION_MATCH	?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ
+00bebca0	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z

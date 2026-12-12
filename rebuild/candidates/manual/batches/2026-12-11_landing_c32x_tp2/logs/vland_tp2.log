@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00971b60   RELOCATION_MATCH PASS   GetDistantPos
+00a357b0   MATCH            PASS   SetPositionMatrix
+00ae1a90   RELOCATION_MATCH PASS   ExecuteProgram
+00b30610   RELOCATION_MATCH PASS   ClipBox
+00a90260   RELOCATION_MATCH PASS   CreateDegenerateTriangleIndexBuffer
+00bebca0   RELOCATION_MATCH PASS   PreloadReflectionTexture
+
+WINS: 6
+  00971b60 RELOCATION_MATCH CAIStateGroup_JackOfBladesBase::?GetDistantPos@CAIStateGroup_JackOfBladesBase@@IAEXAAVC3DVector@@@Z
+  00a357b0 MATCH C3DMeshObject::?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z
+  00ae1a90 RELOCATION_MATCH CParticleProgram::?ExecuteProgram@CParticleProgram@@ABEXAAVCParticleSimulation@@@Z
+  00b30610 RELOCATION_MATCH CEngineCamera::?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z
+  00a90260 RELOCATION_MATCH C3DPrimitive2::?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ
+  00bebca0 RELOCATION_MATCH CEnginePrimitiveManagerMeshBase::?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z
+
+LANDED 6 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupJackOfBladesBase_GetDistantPos_00971b60
+  C3DMeshObject_SetPositionMatrix_00a357b0
+  CParticleProgram_ExecuteProgram_00ae1a90
+  CEngineCamera_ClipBox_00b30610
+  C3DPrimitive2_CreateDegenerateTriangleIndexBuffer_00a90260
+  CEnginePrimitiveManagerMeshBase_PreloadReflectionTexture_00bebca0

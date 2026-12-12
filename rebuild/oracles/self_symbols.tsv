@@ -20370,7 +20370,7 @@ address	symbol	status	leaf_given
 00abc6e0	?CreateNewInstance@C3DMeshFileGroupChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ	RELOCATION_MATCH	CreateNewInstance
 00abc980	?ReadFromFile@C3DMeshFileSmoothingGroupsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	ReadFromFile@C3DMeshFileSmoothingGroupsChunk
 00abcaf0	?ReadFromFile@C3DMeshFileUniqueVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	ReadFromFile@C3DMeshFileUniqueVerticesChunk
-00abcc20	?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z	RELOCATION_MATCH	AddVertex
+00abcc20	?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z	RELOCATION_MATCH	?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z
 00abcc80	?ReadFromFile@C3DMeshFileGroupChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	ReadFromFile@C3DMeshFileGroupChunk
 00abcf40	?ReadFromFile@C3DMeshFilePrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	?ReadFromFile@C3DMeshFilePrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
 00abd080	??0C3DMeshFilePrimitiveChunk@@QAE@XZ	RELOCATION_MATCH	??0C3DMeshFilePrimitiveChunk@
@@ -30033,3 +30033,9 @@ address	symbol	status	leaf_given
 007d00f0	?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ
 008722d0	?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z	RELOCATION_MATCH	?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
 008e8e50	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z	RELOCATION_MATCH	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z
+00971b60	?GetDistantPos@CAIStateGroup_JackOfBladesBase@@IAEXAAVC3DVector@@@Z	RELOCATION_MATCH	?GetDistantPos@CAIStateGroup_JackOfBladesBase@@IAEXAAVC3DVector@@@Z
+00a357b0	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z	MATCH	?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z
+00ae1a90	?ExecuteProgram@CParticleProgram@@ABEXAAVCParticleSimulation@@@Z	RELOCATION_MATCH	?ExecuteProgram@CParticleProgram@@ABEXAAVCParticleSimulation@@@Z
+00b30610	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	RELOCATION_MATCH	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z
+00a90260	?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ	RELOCATION_MATCH	?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ
+00bebca0	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z

@@ -1,0 +1,7 @@
+address	module	name	length
+00971b60	CAIStateGroup_JackOfBladesBase	GetDistantPos	368
+00a357b0	C3DMeshObject	SetPositionMatrix	318
+00ae1a90	CParticleProgram	ExecuteProgram	292
+00b30610	CEngineCamera	ClipBox	710
+00a90260	C3DPrimitive2	CreateDegenerateTriangleIndexBuffer	496
+00bebca0	CEnginePrimitiveManagerMeshBase	PreloadReflectionTexture	484

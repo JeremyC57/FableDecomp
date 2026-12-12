@@ -1,0 +1,6 @@
+# leaf ?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z  source_a=no  row length unknown: source a unavailable
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	?TransformPoint@CMatrix3x4@@QBEXABVC3DVector@@AAV2@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetShortestDistanceFromPoint@CPlane@@QBEMABVC3DVector@@@Z
+EQ	EQ	004038c0	b	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z

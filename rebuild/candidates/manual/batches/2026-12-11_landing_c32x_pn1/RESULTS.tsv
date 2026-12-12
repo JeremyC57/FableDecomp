@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00abcc20	ACCEPT	?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z	?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
