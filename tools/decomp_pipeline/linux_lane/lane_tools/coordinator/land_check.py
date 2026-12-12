@@ -218,6 +218,17 @@ def func_dis(o):
         if cur is not None and l.strip(): d[cur].append(re.sub(r"^\s*[0-9a-f]+:", "", l).strip())
     return d
 
+def ehstatic_ok(run, a, f):
+    """R-EHSTATIC (coordinator ruling 2026-12-12): a compiler-generated TU-local EH static (`__ehhandler$...`, `$L<n>`, `__unwindfunclet$...`,
+    kind static) that reads NOADDR is exempt from R524-1 when the run's DEBT.tsv has an R-EHSTATIC line for the row naming the symbol and
+    the run's evidence/PK_<addr>_ehcheck.tsv (pk_all --addrs with the retail operand addresses) reads the symbol EQ. The copy lands as debt."""
+    sym = f[9]
+    if f[0] != "NOADDR" or f[4] != "static" or not re.match(r"(__ehhandler\$|__unwindfunclet\$|\$L\d+$)", sym): return False
+    dp, ep = Path(run, "DEBT.tsv"), Path(run, "evidence", f"PK_{a}_ehcheck.tsv")
+    if not dp.exists() or not ep.exists(): return False
+    if not any(l.lower().startswith(a) and "R-EHSTATIC" in l and sym in l for l in dp.read_text().splitlines()): return False
+    return any(l.split("\t")[0] == "EQ" and l.split("\t")[-1] == sym for l in ep.read_text().splitlines() if l.count("\t") >= 9)
+
 def stage_pk(rep, run, batch, hw):
     """a leaf-referenced NEQ copy is a hold (R502-2); a reach-only NEQ is debt when HEAD's own object has it NEQ too, else a hold
     (RHP25-2): HEAD's pk output comes from `pre` (pk_head_<addr>.tsv in --head-work)"""
@@ -239,7 +250,9 @@ def stage_pk(rep, run, batch, hw):
         for l in t.splitlines():
             f = l.split("\t")
             if l.startswith("#") or len(f) < 10 or f[9] in hsyms: continue
-            if f[0] != "EQ" and (f[8] == "y" or f[7] == "y"): bad.append(f"{a}: gained copy, not EQ, reachable (R524-1): {l}")
+            if f[0] != "EQ" and (f[8] == "y" or f[7] == "y"):
+                if ehstatic_ok(run, a, f): debt.append(f"{a}: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_{a}_ehcheck.tsv): {l}")
+                else: bad.append(f"{a}: gained copy, not EQ, reachable (R524-1): {l}")
             # NF532-4: a gained copy that reads NEQ at a table address can become another landed row's definer, whatever its reach
             elif f[0] != "EQ" and f[2] not in ("-", ""): bad.append(f"{a}: gained copy, not EQ, at a table address (NF532-4): {l}")
             elif f[0] != "EQ": rep.note(f"{a}: gained copy, not EQ, leafref n / reach n (R524-1, may land): {l}")
