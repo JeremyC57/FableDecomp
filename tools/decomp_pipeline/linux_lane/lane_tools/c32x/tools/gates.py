@@ -13,6 +13,7 @@ Out: <workdir>/gates.tsv, one line per row:
     strong_extra      symbols other than the leaf that the object defines strongly (non-COMDAT or selection 1)
 Also <workdir>/pairs/<addr>.tsv (symbol target witness: the table lines the witness would derive) and defs/<addr>.tsv (every defined
 external: symbol sel size sha1), defs/<addr>.definers.tsv and .alldef.tsv (addr definer symbol sel) for tools/linkdup.sh / mkrun.sh."""
+import sys; sys.dont_write_bytecode = True  # no __pycache__ in the tool or worktree tree
 import sys, os, re, json, csv
 K = os.path.abspath(sys.argv[1]); HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, ".."))

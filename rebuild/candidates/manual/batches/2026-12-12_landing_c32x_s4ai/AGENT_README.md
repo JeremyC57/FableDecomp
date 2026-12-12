@@ -73,9 +73,11 @@ Bytes: every row's function is SAME as HEAD's object: size, bytes, and relocatio
 - CATALOG_CHANGES: 17 auto_re_name + 6 CompilerFlags; relabel: the 17 renames. CATALOG_FLAGS.tsv: 6.
 - DESCRIPTIVE_CHANGES: 18 `add ... style`.
 - DEBT.tsv: 9 R-EHSTATIC.
-- NAME_FIXES: 1 line. Landed 0x00C37130 (not a row here) calls 0x00C463A0 as `??1CVar_00c37050@@QAE@XZ`, and its Unwind row 0x01214599 includes that TU. The coordinator respells that caller at landing.
-  - Scan: no landed file outside the 26 rows includes any of their sources.
-  - The only other hits for old self names outside the run are comments (0x00C36220, 0x00C36CC0) and 0x00C46860's own self, `??1CVarState_00c37050`. That self stays split, as before: the table now spells `??1CRegionMap` (witness 00c37050) beside `??1CAliveHelper_00c36cf0` (witness 00c36cf0).
+- NAME_FIXES: 3 lines, landed callers outside the run that spell an old self name in code. The coordinator respells them at landing; none has a reloc_bindings pair, so the tracker sim does not see them, except as noted.
+  - 0x00C37130 (and its Unwind row 0x01214599, which includes it) calls 0x00C463A0 as `??1CVar_00c37050@@QAE@XZ`. New: `??1CRegionSnapshot@@QAE@XZ`.
+  - 0x00C36C70 CAmbientScene::Lookup calls 0x00C463C0 as `?GetItem@CSequenceList@@QBEPAUCSequenceItem@@K@Z`. New: `?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z`.
+  - 0x00C466F0 (source and test) calls 0x00C46E70 as `?AddGridVector@@...`. Its reloc_bindings pair is why 0x00C46E70 was already split; respelling it clears that split.
+  - Scan: no landed file outside the 26 rows includes any of their sources. Every landed file that names a row address or an old spelling was read. Apart from the three callers above, the hits are comments (0x00C36220, 0x00C36CC0, 0x00C46DA0, 0x00C467D0, 0x00C46400) and 0x00C46860's own self, `??1CVarState_00c37050`. That self stays split as before: the table now spells `??1CRegionMap` (witness 00c37050) beside `??1CAliveHelper_00c36cf0` (witness 00c36cf0).
 - evidence/TABDIFF.txt: work/tabdiff.py rerun on the final objects. Its GONE/NEW pairs are exactly the 19 replaces; its other NEW lines have no target (vtable slots, Unwind views).
 - Tracker:
   - The group sim with s4a (evidence/TRACKER_SIM_GROUP.tsv) has 24 real moves and 0 new splits; EXPECTED_MOVES gives s4ai 23 and s4a 1 (work/movesplit.py).

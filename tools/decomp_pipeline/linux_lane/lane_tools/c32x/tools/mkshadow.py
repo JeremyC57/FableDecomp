@@ -3,6 +3,7 @@
 <src_root> becomes a symlink, and each overlay `rel=file` replaces the file at <rel> with a copy of <file>: the directories on
 the way to <rel> become real directories whose other entries stay symlinks into <src_root>. A missing <rel> is created (new rows).
 Used for tracker dry runs (tools/trksim2.sh) and for grading / pk_all against edited sources (fx/grade.sh new)."""
+import sys; sys.dont_write_bytecode = True  # no __pycache__ in the tool or worktree tree
 import os, sys, shutil
 dst, src = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 if os.path.lexists(dst): shutil.rmtree(dst) if os.path.isdir(dst) and not os.path.islink(dst) else os.unlink(dst)

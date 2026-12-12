@@ -23,7 +23,7 @@
 - Link: `?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z` is defined in this object and in 0x00C425E0's. That is the included-TU pattern of every landed Unwind row (evidence/LINK_012152d0.txt).
 
 ## Table: no line. A tool bug to watch at landing
-- gates' relocation pair for the funclet's `jmp` reads `??1CImaAdpcmCodec@@QAE@XZ -> 9cc5efb0` (work/run_s2u/pairs_012152d0.orig.tsv). That is 0x9C000000 past the real target 0x00C5EFB0, which reloc_bindings already binds (witness 00c425e0). work/tabdiff.py showed the same bogus `9cc...` reads on s4ai's Unwind rows.
+- gates' relocation pair for the funclet's `jmp` reads `??1CImaAdpcmCodec@@QAE@XZ -> 9cc5efb0` (evidence/PAIRS_012152d0.tsv). That is 0x9C000000 past the real target 0x00C5EFB0, which reloc_bindings already binds (witness 00c425e0). work/tabdiff.py showed the same bogus `9cc...` reads on s4ai's Unwind rows.
 - mkfiles' `add` line for that pair is dropped, so TABLE_CHANGES is empty.
 - HEAD already holds one such line: `??1CVtable_012b9584@@UAE@XZ  9cc69870  012165b8` (witness = an Unwind row).
 - If the land step derives this row's pairs itself, check that it does not write `9cc5efb0` (witness 012152d0). The fix is to drop that line; the correct pair already exists.
@@ -35,6 +35,7 @@
 - Tracker (fx/groupsim.sh, which now takes a new row's self from its SELF_SYMBOLS): one move, 012152d0 `- -> agree_unverified`, 0 new splits (evidence/TRACKER_SIM.tsv = TRACKER_SIM_GROUP.tsv; EXPECTED_MOVES).
   - Landed Unwind rows of descriptive parents read the same; 0x012165B8 is one.
   - mkrun's first sim (evidence/TRACKER_SIM_mkrun_payloadleaf.tsv, and the `tracker: 2 moves` in GATES.txt) used the payload leaf `Unwind@` and the bogus pair; it is superseded.
+- evidence/OBJCHECK9.txt reads `objcheck bad 1 of 1` (`leaf:Unwind@012152d0`). The objcheck takes the payload leaf, and `Unwind@012152d0` is not a symbol in a funclet object. The self is the parent's `?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z` (SELF_SYMBOLS), and pk_all and postpk with that leaf find it (`# leaf` line in evidence/PK_012152d0_ehcheck.tsv and evidence/POSTPK_S2U.txt). Not a defect.
 - DEBT: 1 R-EHSTATIC. NAME_FIXES, BOUNDS, T3_PULL, HAND_TABLE_CHANGES: none.
 
 ## Landing order

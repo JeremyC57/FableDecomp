@@ -27,19 +27,29 @@ if os.environ.get("TABDROP"):
     drop = set(l for l in open(os.environ["TABDROP"]).read().splitlines() if l.strip()); n0 = tab.count("\n")
     tab = "".join(l + "\n" for l in tab.splitlines() if l not in drop); print(n0 - tab.count("\n"), "table lines dropped")
 if os.environ.get("TABCHG"):
-    L = tab.splitlines(); idx = {tuple(l.split("\t")[:2]): i for i, l in enumerate(L)}; n = 0
+    # apply_table's rules (work/tabsim.py): a (symbol, target) pair may have several witness lines; delete / replace / rewitness act on
+    # all of them, and a replace with an empty witness keeps each line's own witness
+    from collections import defaultdict
+    L = tab.splitlines(); idx = defaultdict(list); n = 0
+    for i, l in enumerate(L): idx[tuple(l.split("\t")[:2])].append(i)
     for f in os.environ["TABCHG"].split(":"):
         if not f: continue
         for l in open(f).read().splitlines()[1:]:
             x = l.split("\t")
             if len(x) < 3: continue
             act, sym, tg = x[0], x[1], x[2].lower().replace("0x", ""); w = x[3].lower().replace("0x", "").split("->")[-1].strip() if len(x) > 3 else ""
-            if act == "delete" and (sym, tg) in idx: L[idx.pop((sym, tg))] = None; n += 1
+            if act == "delete" and idx.get((sym, tg)):
+                for i in idx.pop((sym, tg)): L[i] = None
+                n += 1
             elif act == "replace":
                 old, new = [q.strip() for q in sym.split(" -> ")]
-                if (old, tg) in idx: i = idx.pop((old, tg)); L[i] = f"{new}\t{tg}\t{w}"; idx[(new, tg)] = i; n += 1
-            elif act == "add" and (sym, tg) not in idx: L.append(f"{sym}\t{tg}\t{w}"); idx[(sym, tg)] = len(L) - 1; n += 1
-            elif act == "rewitness" and (sym, tg) in idx: L[idx[(sym, tg)]] = f"{sym}\t{tg}\t{w}"; n += 1
+                if idx.get((old, tg)):
+                    for i in idx[(old, tg)]: L[i] = f"{new}\t{tg}\t{w or L[i].split(chr(9))[2]}"
+                    idx[(new, tg)] += idx.pop((old, tg)); n += 1
+            elif act == "add" and not idx.get((sym, tg)): L.append(f"{sym}\t{tg}\t{w}"); idx[(sym, tg)].append(len(L) - 1); n += 1
+            elif act == "rewitness" and idx.get((sym, tg)):
+                for i in idx[(sym, tg)]: L[i] = f"{sym}\t{tg}\t{w}"
+                n += 1
     tab = "".join(l + "\n" for l in L if l is not None); print(n, "table changes applied")
 have = set(tuple(l.split("\t")[:2]) for l in tab.splitlines())
 ss = open(W + "/rebuild/oracles/self_symbols.tsv").read()

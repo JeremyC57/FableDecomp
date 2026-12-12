@@ -3,6 +3,7 @@
 hard timeout on every compile / link / test (C32X_STEP_TIMEOUT, default 180 s; a hung Wine cl.exe becomes a failed step). Run from
 the repo (or shadow) root with the lane env: the root is FABLE_ROOT. Objects land under LANDVERIFY_WORK (<aa>/<bb>/<addr>/).
 Strict grading: LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1 in the environment."""
+import sys; sys.dont_write_bytecode = True  # no __pycache__ in the tool or worktree tree
 import sys, os, subprocess
 R = os.environ.get("FABLE_ROOT") or os.getcwd(); sys.path.insert(0, f"{R}/tools/decomp_pipeline")
 import verify_and_land as V

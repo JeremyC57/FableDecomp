@@ -47,7 +47,9 @@ for e in pay:
     if q and f"{q[0]}::{q[1]}" != now and not (q[0] == "_global" and now == q[1]): rel.append(f"{a}\t{q[0]}\t{q[1]}\t{now}\t{now.rsplit('::', 1)[0] if '::' in now else '_global'}")
     if kind == "model-only": debt.append(f"{a}\tR-HOSTMODEL: model-only test: it never links the row object (fill in what it models)\truns/{r}/tests/{a}_test.cpp")
     rows.append(f"{a}\t{e['module']}\t{e['name']}\t{info.get(a, ['', '', '', '-'])[3]}")
-    shutil.copyfile(E.codex_row(a)[1], f"{R}/rows/{a}.cpp") if E.codex_row(a)[1] else open(f"{R}/rows/{a}.cpp", "w").write(e["source_cpp"])
+    sp = f"{E.A}/ovr/{a}.cpp" if os.path.exists(f"{E.A}/ovr/{a}.cpp") else E.codex_row(a)[1]   # the graded source: gp.py's ovr wins
+    shutil.copyfile(sp, f"{R}/rows/{a}.cpp") if sp else open(f"{R}/rows/{a}.cpp", "w").write(e["source_cpp"])
+    if open(f"{R}/rows/{a}.cpp").read() != e["source_cpp"]: sys.exit(f"{a}: rows/ source differs from the graded payload source")
     if t: open(f"{R}/tests/{a}_test.cpp", "w").write(t)
     for src, dst in ((f"{K}/link/{a}.txt", f"LINK_{a}.txt"), (f"{K}/pairs/{a}.tsv", f"PAIRS_{a}.tsv"), (f"{K}/pk/{a}.tsv", f"PK_{a}.tsv"), (f"{K}/vt_{a}.txt", f"VT_{a}.txt")):
         if os.path.exists(src): shutil.copyfile(src, f"{V}/{dst}")
@@ -62,11 +64,11 @@ nsplit = [x for x in mv[1:] if x[2].startswith("split") and not x[1].startswith(
 summ.append(f"tracker: {max(len(mv) - 1, 0)} moves, {len(nsplit)} new splits; link: " + (", ".join(f"{a} {v}" for a, v in link.items() if " no_object=0 " not in v + " " or " own_dups=0" not in v) or "0 duplicates, every definer compiled"))
 W_ = lambda n, L: open(f"{R}/{n}", "w").write("\n".join(L) + "\n")
 W_("RESULTS.tsv", res); W_("VERDICTS.tsv", ver); W_("SELF_SYMBOLS.tsv", ss); W_("MANIFEST_RELABEL.tsv", rel); W_("TABLE_CHANGES.tsv", adds); W_("rows.tsv", rows)
-W_("EXPECTED_MOVES.tsv", ["address\told\tnew"] + [f"{x[0]}\t{x[1]}\t{x[2]}" for x in mv[1:]]); open(f"{R}/rows.txt", "w").write("\n".join(addrs) + "\n")
+W_("EXPECTED_MOVES.tsv", ["address\told\tnew\trun"] + [f"{x[0]}\t{x[1]}\t{x[2]}\t{r}" for x in mv[1:]]); open(f"{R}/rows.txt", "w").write("\n".join(addrs) + "\n")
 shutil.copyfile(f"{K}/payload.json", f"{R}/payload.json")
 if not os.path.exists(f"{R}/DEBT.tsv"): W_("DEBT.tsv", debt)
 for n, h in (("NAME_FIXES.tsv", "address\told\tnew\tevidence"), ("DESCRIPTIVE_NAMES.tsv", "address\tsymbol\tbasis\tnote"), ("CATALOG_CHANGES.tsv", "address\tfield\tnew\told\tnote"),
-             ("HAND_TABLE_CHANGES.tsv", "action\tsymbol\ttarget\twitness\tnote"), ("T3_PULL.tsv", "tag\taddress\tline"), ("BOUNDS.tsv", "address\tlength\tnote")): keep(n, h)
+             ("HAND_TABLE_CHANGES.tsv", "action\tsymbol\ttarget\twitness\tnote"), ("T3_PULL.tsv", "tag\taddress\tline"), ("BOUNDS.tsv", "start\tlength\tname\tevidence")): keep(n, h)
 open(f"{V}/GATES.txt", "w").write("\n".join(summ) + "\n")
 for src, dst in (("gates.tsv", "GATES_TABLE.tsv"), ("grade.log", "GRADE_strict.txt"), ("grade_ns.log", "GRADE_nonstrict.txt"), ("objcheck9.txt", "OBJCHECK9.txt"), ("moves.tsv", "TRACKER_SIM.tsv")):
     if os.path.exists(f"{K}/{src}"): shutil.copyfile(f"{K}/{src}", f"{V}/{dst}")

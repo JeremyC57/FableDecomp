@@ -1,7 +1,15 @@
 unit	kind	open_rows	landed_rows_touched	state
-S1A-k1	in-place	-	0049d000 004ad700 006a4f60 00744830 00744870 00939ed0 00947810 00947840 00947a30 009f7050 009f70e0 00a73d70 00aeb990 00cbeb1a 00cbfb7d	redo: 15 PDB respells (Vsync statics, AtmosMusicType, GlobalCutsceneOverridingMusic, RenderingEnabled, IsPlayerLineOfSight, IsMealTime@StayNearFoodHall, GetNavigationLineList); 00aeb990 full PDB Leaf line, keeps the FindVisible stand-in (sha1 6d9e2a56b832 = HEAD)
-S1A-k2	in-place	-	008fcf60 0091b890 0091b910 007f7e70 007f7870 006ce210 006ce220 006ce230 006ce2a0 006ce2b0 0062e7e0 007304f0	redo: 12 STL / stand-in re-authors; catalog renames for the catalog_standin rows 0062e7e0 006ce220 008fcf60; 006ce210/220 by the nf396 evidence (006cddf0 RESOLVED.tsv)
-S1A-k1n	new rows, lands with S1A-k1 + S1A-k2	@S1A-k1n	-	redo: run and tests lost
-S1B	new rows (test ports)	@S1B	-	not started
-S2	new rows	@S2	-	not started
+S1A-k1	in-place	-	0049d000 004ad700 006a4f60 00744830 00744870 00939ed0 00947810 00947840 00947a30 009f7050 009f70e0 00a73d70 00cbeb1a 00cbfb7d	GATED 2026-12-12: runs/k1 (plain 15/15, strict 13/15 vs HEAD 2/15; 009f70e0 / 00aeb990 HEADER_POLICY as in HEAD); handed back; FIX PASS 2026-12-12: k2 008fcf60 test ported (runs/k2/tests), k2 regraded 12/12 test PASS; land-format files (RESULTS/relabel/SELF_SYMBOLS/EXPECTED_MOVES) rewritten; re-handed back; FIX PASS 2: 00aeb990 dropped (FindVisible stand-in gained NEQ under its real name; option a changes bytes), k1 regraded 14 rows
+S1A-k2	in-place	-	008fcf60 0091b890 0091b910 007f7e70 007f7870 006ce210 006ce220 006ce230 006ce2a0 006ce2b0 0062e7e0 007304f0	GATED 2026-12-12: runs/k2 (plain + strict 12/12); handed back; FIX PASS 2026-12-12: k2 008fcf60 test ported (runs/k2/tests), k2 regraded 12/12 test PASS; land-format files (RESULTS/relabel/SELF_SYMBOLS/EXPECTED_MOVES) rewritten; re-handed back
+S1A-k1n	new rows, lands with S1A-k1 + S1A-k2	@S1A-k1n	-	GATED 2026-12-12: runs/k1n (4/4 strict + plain, tests PASS); handed back; FIX PASS 2026-12-12: k2 008fcf60 test ported (runs/k2/tests), k2 regraded 12/12 test PASS; land-format files (RESULTS/relabel/SELF_SYMBOLS/EXPECTED_MOVES) rewritten; re-handed back
+S1B	new rows (test ports)	006cddf0 007f7ef0 00935580 009478a0	-	GATED + handed back 2026-12-12; coordinator landing
+REWORK:00aeb990	rework chain (coordinator ruling 2026-12-12; was S1C)	004a1cb0	00aeb2d0 00aeb990 0049d000	HELD: no-new-split gate. Order: real FindVisible 0x00AEB2D0, then 00aeb990 PDB respell, then 0049d000 pick-any owner (runs/s1c/proposed, not built), then 004a1cb0 (runs/s1c). Clears 1 Codex row
+S1D	in-place s1e + new row s1d	00a12d20	00bdb750	GATED 2026-12-12: runs/s1e (00bdb750 respell to <const CVertexShaderConstant*,CVertexShaderConstant*>, SAME bytes, plain+strict MATCH, link test PASS, 1 move split_unknown->agree_std) then runs/s1d (postpk OK with s1e landed); handed back
+S2A	new rows	00c0b570 00c35290	-	LANDED 8706463a1d
+S2B	in-place s2bi + new row s2b	00c425e0	00c5efa0 00c5efb0	LANDED 5a0e670552 (R-EHSTATIC debt line by coordinator)
+S2C-1	in-place s2ci (+ libpk header struct) + new row s2c	00c20580	00c1bab0 00c12940 00c27d80	LANDED 2eb1bb2da8 (s2ci+s2c)
+S2C-2	in-place s2di + new row s2d	009919c0	00992220	LANDED f74c850b37 (s2di+s2d)
+S2C-3	new row + in-place companions	00a43cd0	00a42ce0 00a42da0 00a43500 00a43630 00a43670 00a43720 00a438e0 00a43a00 00a43b20 00a43fd0	READY 2026-12-12: land s3ai (10 in place, 8 CompilerFlags /Gr) then s3a; 5 moves, 0 new splits; gained 0 after s3ai
+S2C-4	new row + ~20 in-place respells (Codex respell/ list)	00c371c0	00c25730 00c25790 00c2a470 00c36ea0 00c36fb0 00c37050 ...	not started (largest unit; 1 row)
+S2U	new row after s2b lands	012152d0	00c425e0	unblocked (00c425e0 landed 5a0e670552); not started
 S3	new row	@S3	-	not started; test port lost

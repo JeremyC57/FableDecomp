@@ -1,9 +1,9 @@
 address	slice	note
-0072fb70	S1A-k1n	new Codex row in run k1n; lands with k1+k2 in place (tracker unit); k1n test redo; gained waivers aedf356b08b2=0062e7e0 d8ba619c728c=0091b890 419815d686b0=0091b910 abfc8b134610=landed 0091ba40
-0091b570	S1A-k1n	new Codex row in run k1n; needs k2 respell 008fcf60 GetThingManager@CAIStateGroupBase (IBE); k1n test 0091b570_test.cpp lost, redo
-009f73c0	S1A-k1n	new Codex row in run k1n; needs k1 Vsync statics GPUBlocks LatestBlockIndex CPUTimeStamp CPUPrevTimeStamp CPUFrameCount (Ego_d) on 009f7050/009f70e0
-00cbf7fe	S1A-k1n	new Codex row in run k1n; needs k1 AtmosMusicType 0143e900 GlobalCutsceneOverridingMusic 0143e8fd (Ego_d PUB32) on 00cbeb1a/00cbfb7d; do not add g_pScriptRunner->013d2838 pair (GetPActiveProcess respell is +10 B, reverted); k1n test lost, redo
-004a1cb0	S1B	test port (Codex test uses alternatename)
+0072fb70	S1A-k1n	GATED 2026-12-12 (runs/k1n with k1+k2): strict+plain RELOCATION_MATCH PASS, link 0 dups, gained waived (push_back = k2 0062e7e0 aedf356b08b2)
+0091b570	S1A-k1n	GATED 2026-12-12 (runs/k1n with k1+k2): strict+plain RELOCATION_MATCH PASS, BOUNDS 498, gained waived (for_each = 0091b890, ~_List_base = 0091b910, GetAllTCsInRoughArea = landed 0091ba40 baad79e9c1fa)
+009f73c0	S1A-k1n	GATED 2026-12-12 (runs/k1n with k1+k2): strict+plain RELOCATION_MATCH PASS; statics respelt by k1 009f7050/009f70e0
+00cbf7fe	S1A-k1n	GATED 2026-12-12 (runs/k1n with k1+k2): strict+plain RELOCATION_MATCH PASS; model-only test (DEBT R-HOSTMODEL); g_pScriptRunner pair not added
+004a1cb0	S1C	test ported (ovr). Split from S1B: its PreparePrimitives call uses the PDB spelling ...QAEXABVCEnginePrimitivePrepareInfo@@@Z; HEAD 00aeb990 (kept) defines ...ABUCEnginePrimitivePrepareInfo@2@@Z -> 00aeb990 split_fixable until 00aeb990 is respelled (needs real FindVisible 00aeb2d0)
 00935580	S1B	test port (Codex test uses alternatename)
 006cddf0	S1B	test port; T3 nf396: its RESOLVED.tsv binds +0x162 to ??0?$vector ctor and +0x3e9/+0x405 to ??1?$vector, settling 006ce210/006ce220 in k2
 007f7ef0	S1B	test port
@@ -23,3 +23,24 @@ address	slice	note
 00651273	-	batch x1: listed under unit OWN:0041a7e0 but stays held by OWN:00643970 / OWN:00643be2 / SX:00651273
 00621f70	-	batch lb1: in the LowerBound group; LowerBound alone held six rows (landed except 00701010), this one has further holds
 007a76f0	-	batch lb1: in the LowerBound group; LowerBound alone held six rows (landed except 00701010), this one has further holds
+00aeb990	S1A-k1-dropped	PDB respell blocked: with the global CEnginePrimitivePrepareInfo the same-TU FindVisible stand-in takes 0x00AEB2D0's real name (gained NEQ, R524-1); without the body PreparePrimitives' register allocation changes. Needs a real FindVisible 0x00AEB2D0 first; NAME_FIXES 00aeb550 / 00aee560 / 00aeb2d0 deferred with it
+-	PROCESS	2026-12-12: one read-only `git log -1` slipped on the worktree (rule: no git commands); reported in the hand-back, not repeated
+00a12d20	S1D	postpk R524-1 EQ_AMBIG on __uninitialized_copy<C2DLineF*>: HEAD names 00bdb750 with the C2DLineF spelling too; 00bdb750 is really <const CVertexShaderConstant*, CVertexShaderConstant*> (caller 00bdb9f0, table-bound). NAME_FIXES in runs/s1d; lands after an in-place 00bdb750 respell
+0049d000	S1C	landed strong (sel 1) ctor clashes (LNK2005) with 004a1cb0's pick-any copy; pick-any owner variant in runs/s1c/proposed (objcmp SAME, sel 2, same sha1; not graded yet)
+007f80a0	S1B	18-byte manifest gap = find_if<CThing**, unary_negate<CIsTriggerActivated>> (same instructions as 007f7ef0 object COMDAT); no start added
+00c425e0	S2B	__ehhandler$ static of an /EHsc row is NOADDR reach y in pk_all (reloc_identity gives no pair for TU-local names); --addrs 012152d8 (handler) / 012152d0 ($L unwind) both EQ; landed 00c56860 shows the same NOADDR line
+00c5efa0	S2B	CFourierAnalysis catalog name was a bsim guess for mov eax,ecx;ret; respelt to ??0CImaAdpcmCodec@@QAE@XZ (00c425e0 relocation pair), no callers
+postpk	all	run work/postpk.py under c32_lane: without it obj_text raises FileNotFoundError (no objdump) and every row reads "# leaf None"
+00c5efa0	S2B	retail callers: 00c5efa0 called only at 00c42624; 00c5efb0 at 00c42664, 00c4269d + jmp from 012152d3 (all in 00c425e0 or its unwind)
+00c0b570	S2A	manifest CAngleInterpolator::SetTarget: CAngleInterpolator absent from all three PDB name sets and Ego_r struct layouts
+RULING	all	descriptive bases: only `style` or `one-source:<which>` (descriptive_check.py); coordinator rewrote 00c35290 -> one-source:libpk-header+vtable, 00c425e0 -> style (2026-12-12)
+RULING	all	R-EHSTATIC (2026-12-12): compiler-generated TU-local EH static (__ehhandler$ / __unwindfunclet$) NOADDR in the pk replay is exempt from R524-1 when pk_all --addrs with the retail operand addresses reads it EQ; lands with a DEBT line naming the evidence; say so in the README
+RULING	all	coordinator 2026-12-12: before hand-back grep evidence/ for Traceback (s2b PK_00c425e0_ehcheck.tsv was a traceback: FABLE_EXE unset); env.sh now exports FABLE_EXE; R-EHSTATIC debt line format address/debt/evidence with real --addrs pk output + retail operand bytes
+RULING	all	land status: s2a 8706463a1d, s2bi+s2b 5a0e670552 (worktree refreshed); next S2C, S2U (012152d0 unblocked), S3, RECOMPUTE, REWORK:00aeb990; report each run ready with landing order
+00c1bab0	S2C-1	GetPitchSendFaders per Ego_r CEventPlayOptions/CResourceOptions; s2ci table change is ONE replace with empty witness (apply_table rewrites every witness line of the pair); trksim2 fixed to the same rule
+00c20580	S2C-1	libpk/CSoundPlayParameters.h struct (all landed spellings U; header gated by PASS31, no landed user); tools: gp.py ovr/<addr>.cpp source override, mkrun C32X_OVL shadow, grade.sh runs/<run>/include overlay
+009919c0	S2C-2	test port: CLipSyncDataBank ctor fixture placement-news a TestLip; vtable emission needs ~30 unreached stubs (CBankFile/CBankFileAsync/CBaseClass)
+2026-12-12	coordinator	TABLE_CHANGES lines with an empty witness, or a witness that is not a run row, go in HAND_TABLE_CHANGES.tsv (land_check land stage refuses them in TABLE_CHANGES).
+2026-12-12	coordinator	Shared-header edits in an in-place run: ship include/ + orig/include/ + HEADERS.tsv; coordinator applies via land_cw MIDHOOK. Always run the full transitive-include recompile check (work/incwalk.py + check run + work/objfull.py).
+2026-12-12	coordinator	c32book flags ignores /W3. s2ci+s2c landed 2eb1bb2da8; s2di+s2d f74c850b37; worktree at 2eb1bb2da8.
+2026-12-12	S2C-3 landed 89c1e6ea33; derived_not_applied: ??1CLipSyncDataBank hand add + 16 vtable-slot adds for ??_7CLipSyncDataBank; do not chase

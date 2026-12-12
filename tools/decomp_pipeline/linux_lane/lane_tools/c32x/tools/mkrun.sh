@@ -12,6 +12,9 @@
 C=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); source $C/env.sh; c32_lane
 [ $# -ge 2 ] || { sed -n 2,13p "$0"; exit 2; }
 r=$1; shift; K=$A/work/run_$r; rm -rf $K; mkdir -p $K
+# C32X_OVL="rel=src ...": grade in a shadow of the worktree with those files overlaid (e.g. an in-place run's header change,
+# rebuild/include/libpk/X.h=$A/runs/<run>/include/libpk/X.h), so the new rows compile against the header they will land with.
+if [ -n "$C32X_OVL" ]; then python3 $C/tools/mkshadow.py $K/sbx $W $C32X_OVL > /dev/null; W=$K/sbx; export W FABLE_ROOT=$K/sbx; fi
 python3 $C/tools/gp.py $K "$@" | tail -1
 for g in st ns; do
   if [ $g = st ]; then D=$K/lvw; Lg=$K/grade.log; SE="LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1"; else D=$K/lvw_ns; Lg=$K/grade_ns.log; SE=; fi

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """qname.py <mangled>...: module and name of a mangled MSVC symbol, as `module<TAB>name` (llvm-undname, then the qualified name split at
 its last top-level '::'; `_global` for a free function or data). Importable: qname(sym) -> (module, name) or None."""
+import sys; sys.dont_write_bytecode = True  # no __pycache__ in the tool or worktree tree
 import subprocess, sys
 def qname(sym):
     try: t = subprocess.run(["llvm-undname", sym], capture_output=True, text=True).stdout.strip().splitlines()[-1]

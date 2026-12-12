@@ -11,6 +11,7 @@ export A=${A:-$S/w23/agentC32X}
 export W=${W:-$S/w23/wt_BEH69}
 export X=${X:-$W/rebuild/candidates/manual/pending/2026-12-11_codex_pass32_return}
 export LT=$W/tools/decomp_pipeline/linux_lane/lane_tools
+export FABLE_EXE="${FABLE_EXE:-$S/dl/game/Fable The Lost Chapters/Fable.exe}"   # pk_all / gates read it; set in every shell (coordinator note 2026-12-12)
 export PYTHONDONTWRITEBYTECODE=1
 # c32_lane: the Wine lane (wine prefix, compiler, objdump) with the worktree as FABLE_ROOT
 c32_lane() {

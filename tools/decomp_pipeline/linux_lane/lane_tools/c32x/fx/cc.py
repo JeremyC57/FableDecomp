@@ -2,6 +2,7 @@
 """cc.py <src.cpp> <out.obj> [extra cl flags...]: compile one TU exactly as verify_and_land grades it (base /O2 /Oy /W3, the row
 defines verify_and_land adds for those flags, its include path and toolset), with a hard timeout (C32X_CC_TIMEOUT, default 150 s).
 Prints `rc=<n>` and cl's diagnostics; exit status = cl's (124 on timeout). Run under the lane env (fx/cc.sh does that)."""
+import sys; sys.dont_write_bytecode = True  # no __pycache__ in the tool or worktree tree
 import sys, os, subprocess
 from pathlib import Path
 W = os.environ["FABLE_ROOT"]; sys.path.insert(0, f"{W}/tools/decomp_pipeline")

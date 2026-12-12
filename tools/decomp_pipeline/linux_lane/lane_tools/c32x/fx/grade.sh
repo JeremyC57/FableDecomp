@@ -1,8 +1,9 @@
 #!/bin/bash
 # grade.sh <run> head|new: grade an in-place run, plain and strict (LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1), with
 # tools/vgrade.py --recheck-landed. head = runs/<run>/head/payload.json in the worktree. new = the same entries with source_cpp and
-# leaf from runs/<run>/rows/<addr>.cpp and test_cpp from runs/<run>/tests/<addr>_test.cpp when present, graded in a shadow root
-# ($A/x/rw_<run>/sbx, the rows' and tests' files overlaid) so includers see the new text.
+# leaf (and flags, from a `// Flags:` line, base /O2 /Oy /W3 dropped) from runs/<run>/rows/<addr>.cpp and test_cpp from runs/<run>/tests/<addr>_test.cpp when present, graded in a shadow root
+# ($A/x/rw_<run>/sbx, the rows' and tests' files overlaid, and runs/<run>/include/<rel> over rebuild/include/<rel>) so includers
+# see the new text.
 # Out: $A/x/rw_<run>/<mode>/payload.json, objects in $A/x/rw_<run>/lvw_<mode>_ns|st, logs runs/<run>/evidence/GRADE_<mode>_ns|st.txt.
 C=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); source $C/env.sh; c32_lane
 [ $# -eq 2 ] || { sed -n 2,7p "$0"; exit 2; }
@@ -19,10 +20,16 @@ for e in p["result"]["authored"]:
     if os.path.exists(f):
         e["source_cpp"] = open(f, encoding="utf-8").read(); m = re.search(r"^//\s*Leaf:\s*(\S+)", e["source_cpp"], re.M)
         if m: e["leaf"] = m.group(1)
+        fm = re.search(r"^//\s*Flags:(.*)$", e["source_cpp"], re.M)   # the row's own Flags line wins (catalog = BASE_FLAGS + extra)
+        if fm:
+            ex = [x for x in fm.group(1).split() if x not in ("/O2", "/Oy", "/W3")]
+            e["flags"] = ex or None
         if a in paths: ov.append(f"rebuild/src/compiled/{paths[a][1]}={f}")
     if os.path.exists(t):
         e["test_cpp"] = open(t, encoding="utf-8").read()
         if a in paths and paths[a][2]: ov.append(f"rebuild/tests/{paths[a][2]}={t}")
+for d, _, fs in os.walk(R + "/include"):   # header changes of the run: runs/<run>/include/<rel> overlays rebuild/include/<rel>
+    for n in fs: ov.append(f"rebuild/include/{os.path.relpath(os.path.join(d, n), R + '/include')}={os.path.join(d, n)}")
 json.dump(p, open(out, "w")); open(ovl, "w").write("\n".join(ov) + "\n"); print(len(ov), "overlays")
 PY
   python3 $C/tools/mkshadow.py $K/sbx $W $(cat $K/ovl.txt); ROOT=$K/sbx

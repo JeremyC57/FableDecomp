@@ -114,3 +114,4 @@ address	name	bucket	gate	next	c32x_refs	note	detail
 01223f00	_gapscan::sub_01223f00	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (TCC_FAIL)	-	-	-
 01223f60	_gapscan::sub_01223f60	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (TCC_FAIL)	-	-	-
 0122a2f0	DynamicInit_013bb6a4	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+004a1cb0	CWorld::PreparePrimitivesForEngine	REWORK	no_new_split	unit REWORK:00aeb990: FindVisible 0x00AEB2D0, then 00aeb990 respell, then 0049d000 pick-any, then 004a1cb0	-	coordinator ruling 2026-12-12	00aeb990 agree_unverified->split_fixable; LNK2005 vs 0049d000

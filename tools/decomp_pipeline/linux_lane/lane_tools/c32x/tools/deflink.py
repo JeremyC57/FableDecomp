@@ -2,6 +2,7 @@
 """deflink.py [-s SYM] obj...: every defined external symbol per object with its COMDAT selection (0 = not COMDAT). Prints the
 duplicates a link would reject (a symbol defined in two objects where any definition is non-COMDAT or selection 1 NODUPLICATES)
 as `DUP <sym> [(obj, sel, size), ...]`, then `definers <n> duplicates <m>`. With -s SYM also lists each definer of SYM."""
+import sys; sys.dont_write_bytecode = True  # no __pycache__ in the tool or worktree tree
 import sys, os, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coff

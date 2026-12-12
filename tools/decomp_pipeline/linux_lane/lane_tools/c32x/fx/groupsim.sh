@@ -12,7 +12,12 @@ M = sys.argv[1]; A = os.environ["A"]; ent = []
 for r in sys.argv[2:]:
     K = f"{A}/work/run_{r}"
     if not os.path.exists(f"{K}/payload.json") or os.path.exists(f"{A}/runs/{r}/head/paths.tsv"): continue
-    ent += json.load(open(f"{K}/payload.json"))["result"]["authored"]
+    es = json.load(open(f"{K}/payload.json"))["result"]["authored"]
+    sp = f"{A}/runs/{r}/SELF_SYMBOLS.tsv"   # the run's SELF_SYMBOLS symbol wins as the self (an Unwind@ row's self is its parent's function)
+    ss = {l.split("\t")[0]: l.split("\t")[1] for l in open(sp).read().splitlines()[1:] if l.count("\t") >= 1} if os.path.exists(sp) else {}
+    for e in es:
+        if ss.get(e["address"]): e["leaf"] = ss[e["address"]]
+    ent += es
     for p in glob.glob(f"{K}/pairs/*.tsv"): shutil.copy(p, f"{M}/pairs/")
 json.dump({"result": {"authored": ent}}, open(f"{M}/payload.json", "w")); open(f"{M}/addrs", "w").write(" ".join(e["address"] for e in ent))
 PY

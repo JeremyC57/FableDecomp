@@ -60,7 +60,7 @@ pre / land / post). Agent README: AGENT_README.md.
   already has (an Unwind or thin row includes its parent's source; s3ai's 0x00A43FD0 likewise). The thin rows 0x00C37400 / 0x00C37410 now
   include the 0x00C36D80 ctor TU and 0x00C37430 / 0x00C37440 the 0x00C36DA0 one, so the `??0CGridFractionVisitor` and `??0CMaxValueVisitor`
   groups grow from 3 to 5 definers each, while HEAD's two thin-row groups (`??1T`, the CLandscapeBackgroundPatch vector deleting dtor) go.
-- Open, not this run: NAME_FIXES.tsv (1 line). Landed 0x00C37130 (and its Unwind 0x01214599, which includes it) still spells 0x00C463A0
+- Open, not this run: NAME_FIXES.tsv (3 lines after the agent's correction: also 0x00C36C70 -> 0x00C463C0 and 0x00C466F0 -> 0x00C46E70; see HANDOFF). Landed 0x00C37130 (and its Unwind 0x01214599, which includes it) still spells 0x00C463A0
   `??1CVar_00c37050@@QAE@XZ` in code; no table line uses that spelling (reloc_bindings binds 0x00C463A0 only with witness 00c37050, now
   `??1CRegionSnapshot@@QAE@XZ`), so there is no split. It is queued as a small in-place run (00c37130 + 01214599). 0x00C46860 stays split
   (self `??1CVarState_00c37050`, table `??1CRegionMap`), as it was before this run.

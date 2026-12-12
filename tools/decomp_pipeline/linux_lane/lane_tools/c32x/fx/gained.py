@@ -3,6 +3,7 @@
 Copies the new object has over HEAD's (by symbol; no HEAD file = every copy is gained). HOLD = not EQ and (reach y or leafref y), or
 not EQ at a table address; NOTE = other non-EQ gained copies. Each HOLD needs a cited waiver (work/comdat.py: equal selection, size and
 sha1 with the definer's object) or a DEBT line. Prints `# gained holds: <n>` last."""
+import sys; sys.dont_write_bytecode = True  # no __pycache__ in the tool or worktree tree
 import sys
 def rows(p):
     try: return [l.split("\t") for l in open(p).read().splitlines() if not l.startswith("#") and l.count("\t") >= 9]

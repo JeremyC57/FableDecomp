@@ -20,7 +20,7 @@ for r in runs:
         for a, src, *_ in tsv(f"{R}/head/paths.tsv"):
             if os.path.exists(f"{R}/rows/{a}.cpp"): resp.append(f"rebuild/src/compiled/{src}={R}/rows/{a}.cpp")
         new = {}
-        if os.path.exists(f"{R}/SELF_SYMBOLS.tsv"): new = {x[0]: x[2] for x in tsv(f"{R}/SELF_SYMBOLS.tsv") if len(x) > 2}
+        if os.path.exists(f"{R}/SELF_SYMBOLS.tsv"): new = {x[0]: x[1] for x in tsv(f"{R}/SELF_SYMBOLS.tsv") if len(x) > 1}
         else:
             p = f"{E.A}/x/rw_{r}/new/payload.json"
             if os.path.exists(p):
