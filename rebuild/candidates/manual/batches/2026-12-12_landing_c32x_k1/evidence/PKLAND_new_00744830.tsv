@@ -1,0 +1,5 @@
+# leaf ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsThingLineOfSight@CTCPerceiveThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+EQ	EQ	007446a0	b	pickany	8	8	n	n	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ

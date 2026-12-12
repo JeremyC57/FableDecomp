@@ -1,0 +1,5 @@
+- screen (/tmp/claude-0/s/998039617953/scratchpad/land/C32XS/k2): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+- holds: claim C32XS done; no T3 line, live lock or open claim names any of the 12 rows
+- results: RESULTS.tsv has one header and one line per row (12)
+- stale: orig/ equals HEAD (24 files); head/payload.json equals a fresh payload for all 12 rows
+- stale: HEAD graded into headwd/ and pk_all run on all 12 HEAD objects (pk_head_<addr>.tsv)

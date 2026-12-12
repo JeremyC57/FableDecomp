@@ -1,0 +1,4 @@
+address	field	new	old	note
+00744830	auto_re_name	CTCPerceiveThing::IsPlayerLineOfSight	CTCPerceiveThing::IsPlayerExtendedLineOfSight	the k1 leaf ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ (Ego_r / FableWin); IsPlayerExtendedLineOfSight is 0x00744870
+00947810	auto_re_name	CIntelligentPointer<const CThingBuilding>::CIntelligentPointer<CThingBuilding>	CIntelligentPointer<const CThingBuilding>::CIntelligentPointer	the k1 leaf ??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z (the converting member-template ctor)
+00947840	auto_re_name	CAIStateGroup_StayNearFoodHall::IsMealTime	CAIStateGroup_WorkBase::IsInWorkHours	the k1 leaf ?IsMealTime@CAIStateGroup_StayNearFoodHall@@ABE_NXZ (Ego_r / FableWin)

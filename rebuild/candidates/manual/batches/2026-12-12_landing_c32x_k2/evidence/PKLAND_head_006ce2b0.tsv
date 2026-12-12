@@ -1,0 +1,3 @@
+# leaf ??$_M_allocate_and_copy@PBQBVCThingCreatureBase@@@?$vector@PBVCThingCreatureBase@@U?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEPAPBVCThingCreatureBase@@IPBQBV2@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PBVCThingCreatureBase@@@std@@QAEPAPBVCThingCreatureBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$__uninitialized_copy@PBQBVCThingCreatureBase@@PAPBV1@@std@@YAPAPBVCThingCreatureBase@@PBQBV1@0PAPBV1@ABU__true_type@0@@Z

@@ -1,0 +1,17 @@
+symbol	target	witness
+??0CCharString@@QAE@ABV0@@Z	0099ec30	00cbf7fe
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	00cbf7fe
+??0CCharString@@QAE@XZ	0099e4b0	00cbf7fe
+??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	00404720	00cbf7fe
+??1CCharString@@QAE@XZ	0099eae0	00cbf7fe
+??1CStringParser@@UAE@XZ	004047a0	00cbf7fe
+??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	00cbf7fe
+?AtmosMusicType@@3PAVCSymbolMap@@A	0143e900	00cbf7fe
+?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	00cbf7fe
+?GetSymbolSLONG@CSymbolMap@@QBEJABVCCharString@@@Z	009e5120	00cbf7fe
+?GlobalCutsceneOverridingMusic@@3_NA	0143e8fd	00cbf7fe
+?NextItemExists@CStringParser@@QAE_NXZ	009ba4f0	00cbf7fe
+?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ	009ba6f0	00cbf7fe
+?SkipPastNewline@CStringParser@@QAEJXZ	009b9d70	00cbf7fe
+?_M_find@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@ABH@Z	00cd26ea	00cbf7fe
+?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	0143e8f8	00cbf7fe

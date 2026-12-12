@@ -4,9 +4,13 @@
 //   stored at +0x294 of the display device owner). The chunk label "Init_ListHeads" is descriptive.
 // Layout (Ego_r.pdb CVsyncCallbackTimer, retail 0x14 with STLport's 4-byte list): Device +0 (left alone), FreeQueoryObjects +4,
 //   PendingQueories +8 (list<CPendingQuery>, 0x18-byte nodes), PendingFrame +0xC, FinishedFrame +0x10.
-// Globals: two 0x18-byte CPU frame stamps at 0x013CB4B0 {TimeStamp, PrevTimeStamp, FrameCount, Readers (the
-//   InterlockedIncrement/Decrement count GetInfo 0x009F7050 brackets its read with)}, GPU stamps 0x013CB4E0 / 0x013CB4E8,
-//   GPU frame count 0x013CB4F0, current CPU stamp index 0x013CB4F4.
+// Globals (C32X k1 respell, 2026-12-12): the five private statics of CVsyncCallbackTimer, named in both PDBs (S_PUB32 +
+//   LF_STMEMBER): GPUBlocks 0x013CB4B0 (volatile CGPUInfoBlock[2]: GPUTimeStamp, GPUPrevTimeStamp, GPUFrameCount, Locked),
+//   CPUTimeStamp 0x013CB4E0, CPUPrevTimeStamp 0x013CB4E8, CPUFrameCount 0x013CB4F0, LatestBlockIndex 0x013CB4F4. They replace the
+//   descriptive g_CPUFrameStamps / g_GPU* / g_CurrentCPUFrameStamp (which had CPU and GPU swapped against the PDB members), so the
+//   ctor, GetInfo 0x009F7050 and the Codex row OnPostSwapScreens 0x009F73C0 share one name per address. The class keeps its local
+//   model: the shared engine/CVsyncCallbackTimer.h + stlport/fable_containers.h list does not inline its constructor under /Od
+//   (168 B with out-of-line list ctors against retail's 354 B), so only the statics (the header's spelling) are added here.
 // Callees: 0x00BFEA0E malloc (STLport allocate(1) through __malloc_alloc::allocate, not folded: its __result local is
 //   the extra frame temporary).
 // Shape: an UNOPTIMISED TU (`#pragma optimize("", off)`, as the whole 0x009F7020..0x009F7ECx timer TU): `this` spilled to
@@ -73,19 +77,6 @@ public:
 struct IDirect3DDevice9;
 struct IDirect3DQuery9;
 
-struct CVsyncFrameStamp {                           // 0x18 bytes
-    double TimeStamp;                               // +0x00
-    double PrevTimeStamp;                           // +0x08
-    long FrameCount;                                // +0x10
-    long Readers;                                   // +0x14
-};
-
-extern CVsyncFrameStamp g_CPUFrameStamps[2];        // 0x013CB4B0
-extern double g_GPUTimeStamp;                       // 0x013CB4E0
-extern double g_GPUPrevTimeStamp;                   // 0x013CB4E8
-extern long g_GPUFrameCount;                        // 0x013CB4F0
-extern long g_CurrentCPUFrameStamp;                 // 0x013CB4F4
-
 class CVsyncCallbackTimer {
 public:
     struct CPendingQuery {                          // 0x10 bytes
@@ -101,22 +92,35 @@ public:
     std::list<CPendingQuery> PendingQueories;       // +0x08
     long PendingFrame;                              // +0x0C
     long FinishedFrame;                             // +0x10
+
+private:
+    struct CGPUInfoBlock {                          // 0x18 bytes (Ego_r / FableWin)
+        double GPUTimeStamp;                        // +0x00
+        double GPUPrevTimeStamp;                    // +0x08
+        long GPUFrameCount;                         // +0x10
+        long Locked;                                // +0x14 (the InterlockedIncrement/Decrement count of GetInfo 0x009F7050)
+    };
+    static volatile CGPUInfoBlock GPUBlocks[2];     // 0x013CB4B0
+    static volatile long LatestBlockIndex;          // 0x013CB4F4
+    static double CPUTimeStamp;                     // 0x013CB4E0
+    static double CPUPrevTimeStamp;                 // 0x013CB4E8
+    static long CPUFrameCount;                      // 0x013CB4F0
 };
 
 CVsyncCallbackTimer::CVsyncCallbackTimer()
 {
-    g_GPUFrameCount = 0;
-    g_CurrentCPUFrameStamp = 0;
-    g_CPUFrameStamps[0].TimeStamp = 0.0;
-    g_CPUFrameStamps[0].PrevTimeStamp = 0.0;
-    g_CPUFrameStamps[1].TimeStamp = 0.0;
-    g_CPUFrameStamps[1].PrevTimeStamp = 0.0;
-    g_GPUTimeStamp = 0.0;
-    g_GPUPrevTimeStamp = 0.0;
-    g_CPUFrameStamps[0].FrameCount = 0;
-    g_CPUFrameStamps[0].Readers = 0;
-    g_CPUFrameStamps[1].FrameCount = 0;
-    g_CPUFrameStamps[1].Readers = 0;
+    CPUFrameCount = 0;
+    LatestBlockIndex = 0;
+    GPUBlocks[0].GPUTimeStamp = 0.0;
+    GPUBlocks[0].GPUPrevTimeStamp = 0.0;
+    GPUBlocks[1].GPUTimeStamp = 0.0;
+    GPUBlocks[1].GPUPrevTimeStamp = 0.0;
+    CPUTimeStamp = 0.0;
+    CPUPrevTimeStamp = 0.0;
+    GPUBlocks[0].GPUFrameCount = 0;
+    GPUBlocks[0].Locked = 0;
+    GPUBlocks[1].GPUFrameCount = 0;
+    GPUBlocks[1].Locked = 0;
     PendingFrame = 1;
     FinishedFrame = 0;
 }

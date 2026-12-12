@@ -1,0 +1,2 @@
+address	debt	evidence
+00cbf7fe	R-HOSTMODEL: model-only test: it never links the row object. It models the macro lookup (missing or empty key does nothing) and the per-item dispatch of Play2DSound / PlayMusic (symbol-map hit raises the cutscene-music flag, miss does nothing) / StopMusic with a host string parser; a link-subject port needs CGameScriptInterfaceBase (pDSTGame virtuals), CStringParser and CSymbolMap::GetSymbolSLONG stubs	runs/k1n/tests/00cbf7fe_test.cpp

@@ -1,0 +1,15 @@
+address	debt	evidence
+0049d000	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/49/CEnginePrimitiveWeatherMask_CEnginePrimitiveWeatherMask_0049d000_test.cpp
+004ad700	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/4a/CThingSearchTools_GetAllLeafThings_004ad700_test.cpp
+006a4f60	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/6a/CThingPhysical_GetNavCollisionLineList_006a4f60_test.cpp
+00744830	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/74/CTCPerceiveThing_IsPlayerExtendedLineOfSight_00744830_test.cpp
+00744870	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/74/CTCPerceiveThing_IsPlayerExtendedLineOfSight_00744870_test.cpp
+00939ed0	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/93/CAIStateGroupMinionGuardReactToPlayerWithWeapon_IsRunnable_00939ed0_test.cpp
+00947810	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/94/CIntelligentPointer_constCThingBuilding_CIntelligentPointer_00947810_test.cpp
+00947840	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/94/CAIStateGroupWorkBase_IsInWorkHours_00947840_test.cpp
+00947a30	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/94/CAIStateGroupStayNearFoodHall_Update_00947a30_test.cpp
+009f7050	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/9f/CVsyncCallbackTimer_GetInfo_009f7050_test.cpp
+009f70e0	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/9f/CVsyncCallbackTimer_CVsyncCallbackTimer_009f70e0_test.cpp
+00a73d70	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/a7/CPhysicsMesh_GetNavigationLines_00a73d70_test.cpp
+00cbeb1a	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/cb/global_InitializeMusicTypes_00cbeb1a_test.cpp
+00cbfb7d	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/cb/global_RunCutsceneMacro_00cbfb7d_test.cpp

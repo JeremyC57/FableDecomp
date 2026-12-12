@@ -1,0 +1,7 @@
+address	old	new	pdb_spelling	fix	spellings_new
+0062e7e0	agree_pdb	agree_pdb	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z	other	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z (0072fb70,self)
+0072fb70	-	agree_pdb	?FrameUpdate@CTCDummyVillager@@UAEXXZ	other	?FrameUpdate@CTCDummyVillager@@UAEXXZ (self)
+007304f0	agree_std	agree_std			??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z (0072fb70,self)
+008fcf60	agree_pdb	agree_pdb	?GetThingManager@CAIStateGroupBase@@IBEAAVCThingManager@@XZ	other	?GetThingManager@CAIStateGroupBase@@IBEAAVCThingManager@@XZ (0091b570,self)
+0091b570	-	agree_pdb	?Update@CAIStateGroup_SeekPerceivedThing@@UAEXXZ	other	?Update@CAIStateGroup_SeekPerceivedThing@@UAEXXZ (self)
+0091b910	agree_std	agree_std			??1?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ (0091b570,self)

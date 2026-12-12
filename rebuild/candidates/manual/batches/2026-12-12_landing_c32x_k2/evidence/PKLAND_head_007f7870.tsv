@@ -1,0 +1,8 @@
+# leaf ?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CIsTriggerActivated@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CNotTriggerActivated@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRandomAccessIteratorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?IteratorCategory@@YA?AUCRandomAccessIteratorTag@@ABQAPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?find_if@@YAPAPAVCThing@@PAPAV1@0UCNotTriggerActivated@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?find_if@@YAPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CThingPtrVector@@QBE_NXZ

@@ -1,0 +1,2 @@
+address	length	note
+0091b570	498	retail body 0x0091B570..0x0091B762 ends in `ret` (c3); 0x0091B762..0x0091B770 is 14 bytes of int3 padding before the next code at 0x0091B770 (a GAP in functions.tsv); the oracle is the STATUS proven_body_bytes 498 cut from Fable.exe

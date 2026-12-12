@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+add	??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z	007304f0	0072fb70	relocation identity pair of the new row 0072fb70
+add	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z	0062e7e0	0072fb70	relocation identity pair of the new row 0072fb70
+add	??$GetAllTCsInRoughArea@VCTCPerceiveThing@@V?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@V?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@AAV?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@Z	0091ba40	0091b570	relocation identity pair of the new row 0091b570
+add	??$for_each@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@V?$mem_fun_t@XVCTCPerceiveThing@@@2@@std@@YI?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@0@0V10@@Z	0091b890	0091b570	relocation identity pair of the new row 0091b570
+add	??1?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ	0091b910	0091b570	relocation identity pair of the new row 0091b570
+add	?GetThingManager@CAIStateGroupBase@@IBEAAVCThingManager@@XZ	008fcf60	0091b570	relocation identity pair of the new row 0091b570
+add	?RunToPerceivedThingPosition@CAIStateGroup_SeekPerceivedThing@@AAEXXZ	0091b3a0	0091b570	relocation identity pair of the new row 0091b570
+add	?push_back@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z	009f7ec0	009f73c0	relocation identity pair of the new row 009f73c0
+add	?push_front@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z	009f7e40	009f73c0	relocation identity pair of the new row 009f73c0
+add	?_M_find@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@ABH@Z	00cd26ea	00cbf7fe	relocation identity pair of the new row 00cbf7fe

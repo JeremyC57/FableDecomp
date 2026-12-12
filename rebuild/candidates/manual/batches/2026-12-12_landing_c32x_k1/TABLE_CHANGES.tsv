@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+replace	?BuildCollisionLines@CPhysicsMeshObject@@QAEXPAUSCollisionLineList@@J@Z -> ?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	00a12d20	006a4f60	Ego_r / FableWin spelling; the Codex S1B row 0x00A12D20 defines it (until it lands the target keeps its landed label)
+delete	@Perceiver_GetTarget@4	00a01b50	00744830	the respelt row calls ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ, already bound to 00a01b50
+replace	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ -> ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ	00744830	00939ed0	0x00744830 is IsPlayerLineOfSight (k1 leaf); IsPlayerExtendedLineOfSight is 0x00744870
+replace	?IsInWorkHours@CAIStateGroup_StayNearFoodHall@@QAE_NXZ -> ?IsMealTime@CAIStateGroup_StayNearFoodHall@@ABE_NXZ	00947840	00947a30	the k1 leaf of 0x00947840 (Ego_r / FableWin)
+replace	?g_VsyncCPUFrameCount@@3JA -> ?CPUFrameCount@CVsyncCallbackTimer@@0JA	013cb4f0	009f7050	Ego_d PUB32
+replace	?g_VsyncCPUPrevTimeStamp@@3NA -> ?CPUPrevTimeStamp@CVsyncCallbackTimer@@0NA	013cb4e8	009f7050	Ego_d PUB32
+replace	?g_VsyncCPUTimeStamp@@3NA -> ?CPUTimeStamp@CVsyncCallbackTimer@@0NA	013cb4e0	009f7050	Ego_d PUB32
+replace	?g_VsyncGPUTimeRecordIndex@@3JA -> ?LatestBlockIndex@CVsyncCallbackTimer@@0JC	013cb4f4	009f7050	Ego_d PUB32
+replace	?g_VsyncGPUTimeRecords@@3PAUSVsyncGPUTimeRecord@@A -> ?GPUBlocks@CVsyncCallbackTimer@@0RCUCGPUInfoBlock@1@C	013cb4b0	009f7050	Ego_d PUB32
+delete	?g_CPUFrameStamps@@3PAUCVsyncFrameStamp@@A	013cb4b0	009f70e0	second made-up name for the same static; 009f70e0 now references ?GPUBlocks@CVsyncCallbackTimer@@0RCUCGPUInfoBlock@1@C (bound by the 009f7050 replace)
+delete	?g_CurrentCPUFrameStamp@@3JA	013cb4f4	009f70e0	now ?LatestBlockIndex@CVsyncCallbackTimer@@0JC (bound by the 009f7050 replace)
+delete	?g_GPUFrameCount@@3JA	013cb4f0	009f70e0	now ?CPUFrameCount@CVsyncCallbackTimer@@0JA (bound by the 009f7050 replace)
+delete	?g_GPUPrevTimeStamp@@3NA	013cb4e8	009f70e0	now ?CPUPrevTimeStamp@CVsyncCallbackTimer@@0NA (bound by the 009f7050 replace)
+delete	?g_GPUTimeStamp@@3NA	013cb4e0	009f70e0	now ?CPUTimeStamp@CVsyncCallbackTimer@@0NA (bound by the 009f7050 replace)
+replace	?g_pMusicTypeSymbolMap@@3PAVCSymbolMap@@A -> ?AtmosMusicType@@3PAVCSymbolMap@@A	0143e900	00cbeb1a	Ego_d PUB32
+replace	?g_CutsceneMusicOverridden@@3_NA -> ?GlobalCutsceneOverridingMusic@@3_NA	0143e8fd	00cbfb7d	Ego_d PUB32

@@ -1,0 +1,5 @@
+address	module	name	length
+0072fb70	CTCDummyVillager	FrameUpdate	1278
+0091b570	CAIStateGroup_SeekPerceivedThing	Update	498
+009f73c0	CVsyncCallbackTimer	OnPostSwapScreens	732
+00cbf7fe	_global	PlayCutsceneSound	465

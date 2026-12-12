@@ -1,0 +1,18 @@
+addr       parity           behav  name
+0072fb70   RELOCATION_MATCH PASS   FrameUpdate
+0091b570   RELOCATION_MATCH PASS   Update
+009f73c0   WARN RELOC_NAME: ?_M_decr@_List_iterator_base@std@@QAEXXZ -> 0041c7b0 labelled 'std::_List_const_iterator<std::_List_val<CVsyncCallbackTimer::CPendingQuery,std::allocator<CVsyncCallbackTimer::CPendingQuery>_>_>::operator--'
+009f73c0   RELOCATION_MATCH PASS   OnPostSwapScreens
+00cbf7fe   RELOCATION_MATCH PASS   PlayCutsceneSound
+
+WINS: 4
+  0072fb70 RELOCATION_MATCH CTCDummyVillager::?FrameUpdate@CTCDummyVillager@@UAEXXZ
+  0091b570 RELOCATION_MATCH CAIStateGroup_SeekPerceivedThing::?Update@CAIStateGroup_SeekPerceivedThing@@UAEXXZ
+  009f73c0 RELOCATION_MATCH CVsyncCallbackTimer::?OnPostSwapScreens@CVsyncCallbackTimer@@QAEXXZ
+  00cbf7fe RELOCATION_MATCH _global::?PlayCutsceneSound@@YIXAAV?$map@HVCCharString@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@3@@std@@H@Z
+
+LANDED 4 wins into src/compiled + tests + catalog + oracle
+  CTCDummyVillager_FrameUpdate_0072fb70
+  CAIStateGroupSeekPerceivedThing_Update_0091b570
+  CVsyncCallbackTimer_OnPostSwapScreens_009f73c0
+  global_PlayCutsceneSound_00cbf7fe

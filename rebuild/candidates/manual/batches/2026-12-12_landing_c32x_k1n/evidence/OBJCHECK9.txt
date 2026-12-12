@@ -1,0 +1,4 @@
+0072fb70 ['U:??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z']
+009f73c0 ['U:?CPUFrameCount@CVsyncCallbackTimer@@0JA', 'U:?CPUPrevTimeStamp@CVsyncCallbackTimer@@0NA', 'U:?CPUTimeStamp@CVsyncCallbackTimer@@0NA', 'U:?GPUBlocks@CVsyncCallbackTimer@@0RCUCGPUInfoBlock@1@C', 'U:?LatestBlockIndex@CVsyncCallbackTimer@@0JC']
+00cbf7fe ['U:?AtmosMusicType@@3PAVCSymbolMap@@A', 'U:?GlobalCutsceneOverridingMusic@@3_NA']
+objcheck bad 3 of 4

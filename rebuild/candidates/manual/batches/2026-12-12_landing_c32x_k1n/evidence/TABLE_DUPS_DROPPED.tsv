@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?CPUFrameCount@CVsyncCallbackTimer@@0JA	013cb4f0	009f73c0	relocation identity pair of the new row 009f73c0
+add	?CPUPrevTimeStamp@CVsyncCallbackTimer@@0NA	013cb4e8	009f73c0	relocation identity pair of the new row 009f73c0
+add	?CPUTimeStamp@CVsyncCallbackTimer@@0NA	013cb4e0	009f73c0	relocation identity pair of the new row 009f73c0
+add	?GPUBlocks@CVsyncCallbackTimer@@0RCUCGPUInfoBlock@1@C	013cb4b0	009f73c0	relocation identity pair of the new row 009f73c0
+add	?LatestBlockIndex@CVsyncCallbackTimer@@0JC	013cb4f4	009f73c0	relocation identity pair of the new row 009f73c0
+add	?AtmosMusicType@@3PAVCSymbolMap@@A	0143e900	00cbf7fe	relocation identity pair of the new row 00cbf7fe
+add	?GlobalCutsceneOverridingMusic@@3_NA	0143e8fd	00cbf7fe	relocation identity pair of the new row 00cbf7fe

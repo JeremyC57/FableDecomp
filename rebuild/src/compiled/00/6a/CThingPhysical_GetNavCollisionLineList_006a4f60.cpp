@@ -1,39 +1,43 @@
-// CThingPhysical::GetNavCollisionLineList(SCollisionLineList*, long) -- fills the caller's nav collision line list from the thing's physics mesh
+// CThingPhysical::GetNavCollisionLineList(std::vector<C2DLineF>&, long) const -- fills the caller's nav collision line list from the thing's physics mesh
+// Leaf: ?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
 // Retail: Fable.exe 0x006A4F60, 73 bytes.
 // Callees: CTCPhysicsBase vtable slot 93 (+0x174, mesh parameters), CTCPhysicsBase::GetPhysicsMeshObject
-// 0x006B0850 (0x40-byte CPhysicsMeshObject by hidden pointer), CPhysicsMeshObject::BuildCollisionLines
+// 0x006B0850 (0x40-byte CPhysicsMeshObject by hidden pointer), CPhysicsMeshObject::GetNavigationLineList
 // 0x00A12D20 (two arguments, the second selects the mesh lines), ~CPhysicsMeshObject 0x00A127D0.
-// PhysicsTC is CThing +0x60 in retail (PDB +0x70); modelled locally (see 0x006A4D90).
+// PhysicsTC is CThing +0x60 in retail (PDB +0x70).
+// C32X k1 respell (2026-12-12): the PDB signatures (Ego_r / FableWin): this owner is
+//   ?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z (const, the
+//   out list is a std::vector<C2DLineF>&) and the callee 0x00A12D20 is CPhysicsMeshObject::GetNavigationLineList (const, same
+//   arguments), the name the Codex row 0x00A12D20 defines (was the descriptive BuildCollisionLines(SCollisionLineList*, long)).
 // Shape: unlike 0x006A4F10 the member is re-read for every use through an inline accessor (which loads
 // it straight into ecx for the null test); the mesh object is a named local destroyed at the end of the if body.
-struct SCollisionLineList;
+// C32X k1 (2026-12-12): the row-local CThingPhysical / CTCPhysicsBase / CPhysicsMeshObject models replaced by the shared headers
+//   (the define set of the landed 0x00875F00 NCameraModes::CTools::GetMeshExtent, which makes the same slot-93 GetPhysicsMeshInfo
+//   test and by-value GetPhysicsMeshObject call); the object is identical to the landed one apart from the respelt names.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31        // CThingPhysical::GetNavCollisionLineList declaration
+#define FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31          // CPhysicsMeshObject::GetNavigationLineList declaration
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/C2DLineF.h"
+#include "engine/CThing.h"
+#include "engine/CThingPhysical.h"
+#include "engine/CTCBase.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CPhysicsMeshObject.h"
 
-class CPhysicsMeshObject { public:
-    void*         m_pMesh;                               // +0x04 counted mesh
-    unsigned char _pad08[0x38];
-    virtual ~CPhysicsMeshObject();                               // 0x00A127D0
-    void BuildCollisionLines(SCollisionLineList* out, long which);   // 0x00A12D20
-};
-
-class CTCPhysicsBase { public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092();
-    virtual void* GetPhysicsMeshParameters();            // slot 93 (+0x174)
-public:
-    CPhysicsMeshObject GetPhysicsMeshObject() const;   // 0x006B0850
-};
-
-class CThingPhysical { public:
-    unsigned char   _pad00[0x60];
-    CTCPhysicsBase* PhysicsTC;                           // +0x60
-    CTCPhysicsBase* GetPhysicsTC() const { return PhysicsTC; }
-    void GetNavCollisionLineList(SCollisionLineList* out, long which);
-};
-
-void CThingPhysical::GetNavCollisionLineList(SCollisionLineList* out, long which)
+void CThingPhysical::GetNavCollisionLineList(std::vector<C2DLineF>& lines, long layer) const
 {
-    if (GetPhysicsTC() && GetPhysicsTC()->GetPhysicsMeshParameters())
+    if (GetPhysicsTC() && GetPhysicsTC()->GetPhysicsMeshInfo())
     {
         CPhysicsMeshObject mesh = GetPhysicsTC()->GetPhysicsMeshObject();
-        mesh.BuildCollisionLines(out, which);
+        mesh.GetNavigationLineList(lines, layer);
     }
 }

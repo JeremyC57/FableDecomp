@@ -1,0 +1,6 @@
+# leaf ?_M_clear@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PBVCThingCreatureBase@@@std@@QAEXPAPBVCThingCreatureBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPBVCThingCreatureBase@@@std@@YAXPAPBVCThingCreatureBase@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPBVCThingCreatureBase@@PBV1@@std@@YAXPAPBVCThingCreatureBase@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPBVCThingCreatureBase@@@std@@YAXPAPBVCThingCreatureBase@@0@Z

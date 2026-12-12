@@ -1,5 +1,5 @@
 // _global::RunCutsceneMacro(const CCharString& name, map<CCharString, CScriptGameResourceObjectScriptedThingBase>& actors, map<CCharString, bool>* flags, map<CCharString, CCharString>* substitutions, bool setup, bool skippable) -- run a cutscene def's macro: one ASCII `[Actor].Verb arg,arg,...` line per frame step, dispatched by a strncmp verb chain
-// Inline-budget: FABLE_FORCEINLINE header twins, each measured here (without it): FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE (DIFFER 75282v74778), FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE (74672v74778), FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI (73965v74778), FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ (74452v74778), StartsWith forced inside the STARTSWITH_ASSERT opt-in (EVIDENCED, fable_string.h); the caller-size budget those sites share is set by the dead asserts below. Devices (all marked where they stand): 36 dead release asserts (FABLE_RETAIL_ASSERT( occurs 36 times = grep -c 'FABLE_RETAIL_ASSERT('; `// Inferred:` block above RunCutsceneMacro; conditions INFERRED as facts the verb code relies on, count and places FITTED), FABLE_RETAIL_CCHARSTRING_STARTSWITH_ASSERT (fable_string.h: one dead FABLE_RETAIL_ASSERT_ARM arm in StartsWith, the non-empty-prefix check `prefix.PStringData != 0`; FITTED carrier of the caller-size budget, FableWin's later debug StartsWith has no assert; forceinline EVIDENCED), row-local inline CSPositionY (descriptive name; FITTED carrier of an EVIDENCED x87 order), FITTED named locals `fraction = 0.0f` (.SlideTeleport / SlideTeleport; value is a dead store), `offset` (CameraFOVLookBetweenPos) and hoisted `frames` (CrowdAnimate), descriptive globals g_CutsceneSoundFrame (0x013B83C8) / g_CutsceneMusicOverridden (0x0143E8FD), header opt-ins FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE / FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE. CCutsceneDef from the shared engine/CCutsceneDef.h. No flag, no inline pragma.
+// Inline-budget: FABLE_FORCEINLINE header twins, each measured here (without it): FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE (DIFFER 75282v74778), FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE (74672v74778), FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI (73965v74778), FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ (74452v74778), StartsWith forced inside the STARTSWITH_ASSERT opt-in (EVIDENCED, fable_string.h); the caller-size budget those sites share is set by the dead asserts below. Devices (all marked where they stand): 36 dead release asserts (FABLE_RETAIL_ASSERT( occurs 36 times = grep -c 'FABLE_RETAIL_ASSERT('; `// Inferred:` block above RunCutsceneMacro; conditions INFERRED as facts the verb code relies on, count and places FITTED), FABLE_RETAIL_CCHARSTRING_STARTSWITH_ASSERT (fable_string.h: one dead FABLE_RETAIL_ASSERT_ARM arm in StartsWith, the non-empty-prefix check `prefix.PStringData != 0`; FITTED carrier of the caller-size budget, FableWin's later debug StartsWith has no assert; forceinline EVIDENCED), row-local inline CSPositionY (descriptive name; FITTED carrier of an EVIDENCED x87 order), FITTED named locals `fraction = 0.0f` (.SlideTeleport / SlideTeleport; value is a dead store), `offset` (CameraFOVLookBetweenPos) and hoisted `frames` (CrowdAnimate), descriptive globals g_CutsceneSoundFrame (0x013B83C8) / GlobalCutsceneOverridingMusic (0x0143E8FD), header opt-ins FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE / FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE. CCutsceneDef from the shared engine/CCutsceneDef.h. No flag, no inline pragma.
 // Matched by wfC1 (rounds 0-2): RELOCATION_MATCH, 74,778 bytes, 20,435 instructions, 4,068 calls, frame 0x18DC.
 #pragma optimize("s", on)
 // Leaf: ?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z
@@ -98,7 +98,7 @@ CDefinitionManager* GFGetPDefinitionManager();                                  
 extern CGameScriptInterfaceBase* pDSTGame;                                        // 0x0143E8F8
 extern long g_CutsceneSoundFrame;                                                 // 0x013B83C8 (descriptive)
 extern bool g_bSkipCutsceneWithActionButton;                                      // 0x0143E8F4 (landed spelling, 0x00CBEB7E)
-extern bool g_CutsceneMusicOverridden;                                            // 0x0143E8FD (descriptive)
+extern bool GlobalCutsceneOverridingMusic;                                            // 0x0143E8FD (Ego_d PUB32 ?GlobalCutsceneOverridingMusic@@3_NA; C32X k1 respell)
 extern CSuspendableProcessMicrothread* g_pScriptRunner;                           // 0x013D2838 (landed spelling, reloc_bindings.tsv; the running script microthread)
 // Same-TU helpers: retail compiles these before RunCutsceneMacro in the same file, so VC7.1 knows they only read through
 // the references they get (a parameter string, the parameter vector) and keeps locals in registers across the calls.
@@ -155,7 +155,7 @@ long __fastcall GFCharStringToInt(const CCharString&);                          
 long __fastcall GFStringToInt(const char*);                                       // 0x009E1960
 float __fastcall GFStringToFloat(const char*);                                    // 0x009E18B0
 double __fastcall GFGetTime();                                                    // 0x009E1BC0
-extern CSymbolMap* g_pMusicTypeSymbolMap;                                         // 0x0143E900 (landed spelling, 0x00CBEB1A)
+extern CSymbolMap* AtmosMusicType;                                         // 0x0143E900 (Ego_d PUB32 ?AtmosMusicType@@3PAVCSymbolMap@@A, as 0x00CBEB1A)
 namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748
 // Split a comma-separated parameter text into the vector (a trailing non-empty token too); returns the vector's size.
 int __fastcall CSExtractParameterList(CCharString& text, std::vector<CCharString>& params)   // 0x00CBFACA (landed)
@@ -295,7 +295,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
         bool frameAfterAnim = true;
         bool skipping = false;
         bool resetThemeAtEnd = false;
-        g_CutsceneMusicOverridden = false;
+        GlobalCutsceneOverridingMusic = false;
         void* screenFilter = 0;
         questName = "NULL";
         std::vector<CCharString> soundLines;
@@ -1853,14 +1853,14 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                         pDSTGame->EnableSounds(false);
                 } else if (command.StartsWith("CacheMusic")) {
                     if (params[0].GetLength()) {
-                        long musicType = g_pMusicTypeSymbolMap->GetSymbolSLONG(params[0]);
+                        long musicType = AtmosMusicType->GetSymbolSLONG(params[0]);
                         FABLE_RETAIL_ASSERT(musicType >= -1);
                         if (musicType != -1)
                             pDSTGame->CacheMusicSet((EMusicSetType)musicType);
                     }
                 } else if (command.StartsWith("PlayMusic")) {
                     if (params[0].GetLength()) {
-                        long musicType = g_pMusicTypeSymbolMap->GetSymbolSLONG(params[0]);
+                        long musicType = AtmosMusicType->GetSymbolSLONG(params[0]);
                         FABLE_RETAIL_ASSERT(musicType >= -1);
                         if (musicType != -1) {
                             pDSTGame->OverrideMusic((EMusicSetType)musicType, true, false);
@@ -3250,9 +3250,9 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
         if (resetThemeAtEnd == true)
             pDSTGame->ResetToDefaultTheme(1.0f);
         pDSTGame->EnableSounds(true);
-        if (g_CutsceneMusicOverridden == true) {
+        if (GlobalCutsceneOverridingMusic == true) {
             pDSTGame->StopOverrideMusic(true);
-            g_CutsceneMusicOverridden = false;
+            GlobalCutsceneOverridingMusic = false;
         }
         if (screenFilter)
             pDSTGame->ScreenFilterFadeOut(0.0f, screenFilter);

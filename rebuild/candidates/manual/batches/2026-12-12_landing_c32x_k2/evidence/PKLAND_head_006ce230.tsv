@@ -1,0 +1,5 @@
+# leaf ?reserve@?$vector@PBVCThingCreatureBase@@U?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PBVCThingCreatureBase@@U?$allocator@PBVCThingCreatureBase@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@PBVCThingCreatureBase@@U?$allocator@PBVCThingCreatureBase@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PBVCThingCreatureBase@@U?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXPAPBVCThingCreatureBase@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PBVCThingCreatureBase@@@std@@QAEPAPBVCThingCreatureBase@@I@Z

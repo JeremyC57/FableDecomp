@@ -1,0 +1,50 @@
+addr       parity           behav  name
+0049d000   MATCH            PASS   CEnginePrimitiveWeatherMask
+004ad700   RELOCATION_MATCH PASS   GetAllLeafThings
+006a4f60   WARN RELOC_NAME: ?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z -> 00a12d20 labelled 'CPhysicsMesh_BuildCollisionLines'
+006a4f60   RELOCATION_MATCH PASS   GetNavCollisionLineList
+00744830   WARN STANDIN_LEAF ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ (catalog CTCPerceiveThing::IsPlayerExtendedLineOfSight; names another function)
+00744830   RELOCATION_MATCH PASS   IsPlayerExtendedLineOfSight
+00744870   RELOCATION_MATCH PASS   IsPlayerExtendedLineOfSight
+00939ed0   WARN RELOC_NAME: ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ -> 00744830 labelled 'CTCPerceiveThing::IsPlayerExtendedLineOfSight'
+00939ed0   RELOCATION_MATCH PASS   IsRunnable
+00947810   WARN STANDIN_LEAF ??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z (catalog CIntelligentPointer<const CThingBuilding>::CIntelligentPointer; names another function)
+00947810   RELOCATION_MATCH PASS   CIntelligentPointer
+00947840   WARN STANDIN_LEAF ?IsMealTime@CAIStateGroup_StayNearFoodHall@@ABE_NXZ (catalog CAIStateGroup_WorkBase::IsInWorkHours; names another function)
+00947840   RELOCATION_MATCH PASS   IsInWorkHours
+00947a30   WARN RELOC_NAME: ?IsMealTime@CAIStateGroup_StayNearFoodHall@@ABE_NXZ -> 00947840 labelled 'CAIStateGroup_WorkBase::IsInWorkHours'
+00947a30   RELOCATION_MATCH PASS   Update
+009f7050   RELOCATION_MATCH PASS   GetInfo
+009f70e0   WARN SHARED_HEADER_AVAILABLE CVsyncCallbackTimer (engine/CVsyncCallbackTimer.h)
+009f70e0   HEADER_POLICY    -      CVsyncCallbackTimer
+00a73d70   MATCH            PASS   GetNavigationLines
+00cbeb1a   RELOCATION_MATCH PASS   InitializeMusicTypes
+00cbfb7d   WARN RELOC_NAME: __chkstk -> 00bfea30 labelled '__chkstk'
+00cbfb7d   WARN RELOC_NAME: ?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ -> 00cd3ef0 labelled '_global::GetGlobal_0143e920_00cd3ef0'
+00cbfb7d   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00cbfb7d   WARN RELOC_NAME: ?GetAsCharArray@CCharString@@QBEPBDXZ -> 00403a10 labelled 'CCharString::operator_char_const*'
+00cbfb7d   WARN RELOC_NAME: ?find@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@ABVCCharString@@@Z -> 00cd3187 labelled 'CRegion::SetMiniMapRegionExitTextOffsetX'
+00cbfb7d   WARN RELOC_NAME: ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z -> 0041c820 labelled 'CPixelFormat::IsEquivalent'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z -> 00414de0 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@ABV?$allocator@UCScreenFilterSThingByPass@@@1@@Z -> 00cd2d28 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z -> 008ac5a0 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ?begin@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@XZ -> 00cd2790 labelled 'operator--'
+00cbfb7d   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAEAAU01@XZ -> 00cd2410 labelled '_global::RbTreeIterator_PreIncrement_00cd2410'
+00cbfb7d   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ -> 007adb50 labelled 'CRetailTree_erase007acc50::~CRetailTree_erase007acc50'
+00cbfb7d   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -> 004302cd labelled 'std::list<T_004302cd>::~list'
+00cbfb7d   RELOCATION_MATCH PASS   RunCutsceneMacro
+
+WINS: 13
+  0049d000 MATCH CEnginePrimitiveWeatherMask::??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z
+  004ad700 RELOCATION_MATCH CThingSearchTools::??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z
+  006a4f60 RELOCATION_MATCH CThingPhysical::?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+  00744830 RELOCATION_MATCH CTCPerceiveThing::?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ
+  00744870 RELOCATION_MATCH CTCPerceiveThing::?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ
+  00939ed0 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToPlayerWithWeapon::?IsRunnable@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAE_NXZ
+  00947810 RELOCATION_MATCH CIntelligentPointer<const CThingBuilding>::??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+  00947840 RELOCATION_MATCH CAIStateGroup_WorkBase::?IsMealTime@CAIStateGroup_StayNearFoodHall@@ABE_NXZ
+  00947a30 RELOCATION_MATCH CAIStateGroup_StayNearFoodHall::?Update@CAIStateGroup_StayNearFoodHall@@UAEXXZ
+  009f7050 RELOCATION_MATCH CVsyncCallbackTimer::?GetInfo@CVsyncCallbackTimer@@QAE?AUCVsyncCallbackTimerInfo@@XZ
+  00a73d70 MATCH CPhysicsMesh::?GetNavigationLines@CPhysicsMesh@@QBEABV?$CArray@VC2DLineF@@@@J@Z
+  00cbeb1a RELOCATION_MATCH _global::?InitializeMusicTypes@@YIXXZ
+  00cbfb7d RELOCATION_MATCH _global::?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z

@@ -1772,6 +1772,7 @@ address	set	witnessed_by_other_row	symbol
 0062df00	fablewin	n	?IsToReplaceItemIfRemoved@CCreatureAction_PlayerInteractionFlirt@@UBE_NXZ
 0062dfd0	fablewin	n	?PerformAction@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ
 0062dfe0	fablewin	n	?IsToHaveEmptyHands@CCreatureAction_TavernGameMasterInteraction@@UBE_NXZ
+0062e7e0	fablewin	n	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z
 0062e840	fablewin	y	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z
 0062e9f0	fablewin	y	?PerformAction@CCombatActionBase@@UAEXXZ
 0062ea00	fablewin	y	?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
@@ -2133,6 +2134,8 @@ address	set	witnessed_by_other_row	symbol
 006cd240	fablewin	y	?size@?$list@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QBEIXZ
 006cd530	fablewin	n	?GetInterfaceType@CTCCreatureNavigation@@UBE?AW4ETCInterfaceType@@XZ
 006cd560	fablewin	n	?HasFrameUpdate@CTCCreatureNavigation@@UBE_NXZ
+006ce220	fablewin	n	??1?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ
+006ce230	fablewin	n	?reserve@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXI@Z
 006ce300	fablewin	n	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
 006ce530	fablewin	y	?push_back@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXABQBVCThingCreatureBase@@@Z
 006ceae0	fablewin	y	?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ
@@ -2835,6 +2838,7 @@ address	set	witnessed_by_other_row	symbol
 007f3bb0	fablewin	y	??$GetDef@VCLightningDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCLightningDef@@@@@Z
 007f5730	fablewin	y	??$?RVCThingPhysical@@@CThingCompare_Nearest@@QBEPAVCThingPhysical@@PAV1@0@Z
 007f6fd0	fablewin	y	??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z
+007f7e70	fablewin	n	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z
 007fd8d0	fablewin	y	??RCKeepOutOffSmearedOutLine@@QBEXPAVCThing@@@Z
 00806220	fablewin	n	??$iter_swap@PAU?$pair@VC3DVector@@J@std@@PAU12@@std@@YIXPAU?$pair@VC3DVector@@J@0@0@Z
 00807370	fablewin	n	??$swap@V?$CIntelligentPointer@VCThing@@@@@std@@YIXAAV?$CIntelligentPointer@VCThing@@@@0@Z
@@ -4139,9 +4143,9 @@ address	set	witnessed_by_other_row	symbol
 00962990	fablewin	y	??0CCreatureAction_IceTrollIcicleAssaultInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 009629d0	fablewin	n	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultInto@@UBE_NXZ
 00964160	fablewin	y	??$?R$$CBVCThingMarker@@@CThingCompare_Nearest@@QBEPBVCThingMarker@@PBV1@0@Z
-0096bf10	fablewin	n	??0CCreatureAction_WhisperSommersaultForward@@QAE@AAVCThingCreatureBase@@0@Z
+0096bf10	fablewin	y	??0CCreatureAction_WhisperSommersaultForward@@QAE@AAVCThingCreatureBase@@0@Z
 0096bf60	fablewin	y	?IsToFaceTarget@CCreatureAction_WhisperSommersaultForward@@UBE_NXZ
-0096bf90	fablewin	n	??0CCreatureAction_WhisperSommersaultBackward@@QAE@AAVCThingCreatureBase@@0@Z
+0096bf90	fablewin	y	??0CCreatureAction_WhisperSommersaultBackward@@QAE@AAVCThingCreatureBase@@0@Z
 0096bfe0	fablewin	y	?IsToFaceTarget@CCreatureAction_WhisperSommersaultBackward@@UBE_NXZ
 0096c070	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_WhisperJumpIntoSky@@UBE_NXZ
 0096c080	fablewin	n	?IsToEvadeAllHits@CCreatureAction_WhisperJumpIntoSky@@UBE_NXZ
@@ -9938,6 +9942,11 @@ address	set	witnessed_by_other_row	symbol
 013caa40	egod	y	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
 013caa90	egod	y	?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
 013cb2f8	egod	y	?GInkeyBuffer@@3VCInkeyBuffer@@A
+013cb4b0	egod	y	?GPUBlocks@CVsyncCallbackTimer@@0RCUCGPUInfoBlock@1@C
+013cb4e0	egod	y	?CPUTimeStamp@CVsyncCallbackTimer@@0NA
+013cb4e8	egod	y	?CPUPrevTimeStamp@CVsyncCallbackTimer@@0NA
+013cb4f0	egod	y	?CPUFrameCount@CVsyncCallbackTimer@@0JA
+013cb4f4	egod	y	?LatestBlockIndex@CVsyncCallbackTimer@@0JC
 013cb530	egod	y	?GFastArcCosTable@@3PAMA
 013cd550	egod	y	?GFastCosTable@@3PAMA
 013ce558	egod	y	?GFastOneOverSqrtTable@@3PAKA
@@ -10001,6 +10010,8 @@ address	set	witnessed_by_other_row	symbol
 0143e684	egod	y	?_GetReadingString@@3P6GIPAUHIMC__@@IPAGPAH2PAI@ZA
 0143e8e4	egod	y	?NullCoord@CScriptThing@@1VC3DVector@@A
 0143e8e8	egod	y	?NullCoord@CScriptThing@@1VC3DVector@@A
+0143e8fd	egod	y	?GlobalCutsceneOverridingMusic@@3_NA
+0143e900	egod	y	?AtmosMusicType@@3PAVCSymbolMap@@A
 0143e90c	egod	y	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A
 0143e91c	egod	y	?GlobalConsoleCutsceneName@@3VCCharString@@A
 0143e920	egod	y	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A

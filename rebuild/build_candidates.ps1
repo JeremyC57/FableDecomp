@@ -33382,14 +33382,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ce220'
-        Module = '_global'
+        Module = 'std::vector<const CThingCreatureBase*>'
         Source = '00/6c/CActiveFile_OnReadFinished_006ce220.cpp'
         TestSource = '00/6c/CActiveFile_OnReadFinished_006ce220_test.cpp'
         PassPattern = '006ce220_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006ce2a0'
-        Module = '_global'
+        Module = 'std::vector<const CThingCreatureBase*>'
         Source = '00/6c/CActiveFile_OnReadFinished_006ce2a0.cpp'
         TestSource = '00/6c/CActiveFile_OnReadFinished_006ce2a0_test.cpp'
         PassPattern = '006ce2a0_TEST PASS'
@@ -43315,7 +43315,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008fcf60'
-        Module = '_global'
+        Module = 'CAIStateGroupBase'
         Source = '00/8f/CPixelShader_CountReferences_008fcf60.cpp'
         TestSource = '00/8f/CPixelShader_CountReferences_008fcf60_test.cpp'
         PassPattern = 'OK_008fcf60'
@@ -87834,7 +87834,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0091b910'
-        Module = '_global'
+        Module = 'std::_List_base<CTCPerceiveThing*>'
         Source = '00/91/CGuiControlTreePane_SortTreeRecursively_0091b910.cpp'
         TestSource = '00/91/CGuiControlTreePane_SortTreeRecursively_0091b910_test.cpp'
         PassPattern = 'PASS_0091b910'
@@ -120863,7 +120863,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ce210'
-        Module = 'CIndexBuffer'
+        Module = 'std::vector<const CThingCreatureBase*>'
         Source = '00/6c/CIndexBuffer_CIndexBuffer_006ce210.cpp'
         TestSource = '00/6c/CIndexBuffer_CIndexBuffer_006ce210_test.cpp'
         PassPattern = 'PASS_006ce210'
@@ -166336,7 +166336,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0062e7e0'
-        Module = '_global'
+        Module = 'std::vector<CThingMarker*>'
         Source = '00/62/global_PushBackdword0062e7e0_0062e7e0.cpp'
         TestSource = '00/62/global_PushBackdword0062e7e0_0062e7e0_test.cpp'
         PassPattern = '0062e7e0_TEST PASS'
@@ -191159,7 +191159,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00947840'
-        Module = 'CAIStateGroup_WorkBase'
+        Module = 'CAIStateGroup_StayNearFoodHall'
         Source = '00/94/CAIStateGroupWorkBase_IsInWorkHours_00947840.cpp'
         TestSource = '00/94/CAIStateGroupWorkBase_IsInWorkHours_00947840_test.cpp'
         PassPattern = '00947840_TEST PASS'
@@ -413547,6 +413547,34 @@ $catalog = @(
         Source = '00/92/CAIStateGroupMinionFollowThing_IsRunnable_009216e0.cpp'
         TestSource = '00/92/CAIStateGroupMinionFollowThing_IsRunnable_009216e0_test.cpp'
         PassPattern = '009216e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0072fb70'
+        Module = 'CTCDummyVillager'
+        Source = '00/72/CTCDummyVillager_FrameUpdate_0072fb70.cpp'
+        TestSource = '00/72/CTCDummyVillager_FrameUpdate_0072fb70_test.cpp'
+        PassPattern = '0072fb70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0091b570'
+        Module = 'CAIStateGroup_SeekPerceivedThing'
+        Source = '00/91/CAIStateGroupSeekPerceivedThing_Update_0091b570.cpp'
+        TestSource = '00/91/CAIStateGroupSeekPerceivedThing_Update_0091b570_test.cpp'
+        PassPattern = '0091b570_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009f73c0'
+        Module = 'CVsyncCallbackTimer'
+        Source = '00/9f/CVsyncCallbackTimer_OnPostSwapScreens_009f73c0.cpp'
+        TestSource = '00/9f/CVsyncCallbackTimer_OnPostSwapScreens_009f73c0_test.cpp'
+        PassPattern = '009f73c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cbf7fe'
+        Module = '_global'
+        Source = '00/cb/global_PlayCutsceneSound_00cbf7fe.cpp'
+        TestSource = '00/cb/global_PlayCutsceneSound_00cbf7fe_test.cpp'
+        PassPattern = '00cbf7fe_TEST PASS'
     }
 )
 

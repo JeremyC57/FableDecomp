@@ -1,0 +1,4 @@
+address	module	name
+00744830	CTCPerceiveThing	IsPlayerLineOfSight
+00947810	CIntelligentPointer<const CThingBuilding>	CIntelligentPointer<CThingBuilding>
+00947840	CAIStateGroup_StayNearFoodHall	IsMealTime

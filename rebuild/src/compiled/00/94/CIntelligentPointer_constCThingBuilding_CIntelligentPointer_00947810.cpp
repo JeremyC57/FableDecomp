@@ -1,19 +1,18 @@
-// CIntelligentPointer<const CThingBuilding>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
-// Leaf: ??0?$CIntelligentPointer@
-// Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/94/CIntelligentPointer_CIntelligentPointer_00947810.cpp: the constructor stores vtable 0x01292CFC, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThingBuilding@@@@` = CIntelligentPointer<const CThingBuilding>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00947810, 37 bytes.
-#include <stddef.h>
-class CBaseObject;
-class CThingBuilding;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();                                  // this instantiation's own vtable
-    CIntelligentPointer(const CIntelligentPointer<T>& other);
-};
-template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-template class CIntelligentPointer<const CThingBuilding>;
+// Leaf: ??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+// VC7.1 emits the original mutable-source converting constructor and const-building vtable.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGBUILDING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#include "fable_string.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CIntelligentPointer.h"
+
+template CIntelligentPointer<const CThingBuilding>::CIntelligentPointer(CIntelligentPointer<CThingBuilding>&);

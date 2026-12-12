@@ -1,0 +1,96 @@
+== 0049d000
+NOTE	NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z
+# gained holds: 0
+== 004ad700
+NOTE	NOADDR	NOADDR	-	-	pickany	14	-	n	n	?IsAlive@CThing@@QBE_NXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetType@CThingBuilding@@SIJXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCThingBuilding@@PAV1@@std@@YAXPAPAVCThingBuilding@@ABQAV1@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCThingBuilding@@@std@@QAEPAPAVCThingBuilding@@IPBX@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCThingBuilding@@@std@@YAXPAPAVCThingBuilding@@0ABU__true_type@0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCThingBuilding@@PAV1@@std@@YAXPAPAVCThingBuilding@@00@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCThingBuilding@@@std@@YAXPAPAVCThingBuilding@@0@Z
+# gained holds: 0
+== 006a4f60
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+# gained holds: 0
+== 00744830
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsThingLineOfSight@CTCPerceiveThing@@QBE_NXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+# gained holds: 0
+== 00744870
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsThingExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+# gained holds: 0
+== 00939ed0
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GFSqr@@YIMM@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	66	-	n	n	?GFWorld2DDistanceSmallerThan@@YI_NABVC3DVector@@0M_N@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCVillageMember@@SI?AW4ETCInterfaceType@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThingPlayerCreature@@@@ABEPAVCThingPlayerCreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingPlayerCreature@@@@AAEXPBVCThingPlayerCreature@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$?8VCThingPlayerCreature@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@H@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThingPlayerCreature@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@H@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	112	-	n	n	??$GetTC@VCTCPerceiveThing@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCPerceiveThing@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	112	-	n	n	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCVillageMember@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	67	-	n	n	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
+# gained holds: 0
+== 00947810
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThingBuilding@@@@AAEXPBVCThingBuilding@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThingBuilding@@@@ABEPAVCThingBuilding@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+# gained holds: 0
+== 00947840
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCVillageMember@@SI?AW4ETCInterfaceType@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	15	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	13	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	112	-	n	n	??$PeekTC@$$CBVCTCVillageMember@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCVillageMember@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	67	-	n	n	??$PeekTC@$$CBVCTCVillageMember@@@CThing@@QBE_NPAPBVCTCVillageMember@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$ReferenceIsMealTime@$1?IsMealTime@CAIStateGroup_StayNearFoodHall@@ABE_NXZ@?A0xb27eee2f@@SAP8CAIStateGroup_StayNearFoodHall@@BE_NXZXZ
+# gained holds: 0
+== 00947a30
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCVillageMember@@SI?AW4ETCInterfaceType@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThingBuilding@@@@ABEPAVCThingBuilding@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	15	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	13	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@H@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	112	-	n	n	??$PeekTC@$$CBVCTCVillageMember@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCVillageMember@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	67	-	n	n	??$PeekTC@$$CBVCTCVillageMember@@@CThing@@QBE_NPAPBVCTCVillageMember@@@Z
+# gained holds: 0
+== 009f7050
+# gained holds: 0
+== 009f70e0
+# gained holds: 0
+== 00a73d70
+NOTE	NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@V?$CArray@VC2DLineF@@@@@@QBEABV?$CArray@VC2DLineF@@@@I@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@QBEIXZ
+# gained holds: 0
+== 00cbeb1a
+# gained holds: 0
+== 00cbfb7d
+# gained holds: 0

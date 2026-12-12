@@ -1,0 +1,15 @@
+symbol	target	witness
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0041c780	009f73c0
+?CPUFrameCount@CVsyncCallbackTimer@@0JA	013cb4f0	009f73c0
+?CPUPrevTimeStamp@CVsyncCallbackTimer@@0NA	013cb4e8	009f73c0
+?CPUTimeStamp@CVsyncCallbackTimer@@0NA	013cb4e0	009f73c0
+?ClearAllQueries@CVsyncCallbackTimer@@AAEXXZ	009f7250	009f73c0
+?GFGetTime@@YINXZ	009e1bc0	009f73c0
+?GPUBlocks@CVsyncCallbackTimer@@0RCUCGPUInfoBlock@1@C	013cb4b0	009f73c0
+?LatestBlockIndex@CVsyncCallbackTimer@@0JC	013cb4f4	009f73c0
+?_M_decr@_List_iterator_base@std@@QAEXXZ	0041c7b0	009f73c0
+?pop_back@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXXZ	009f7c50	009f73c0
+?push_back@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z	009f7ec0	009f73c0
+?push_front@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z	009f7e40	009f73c0
+?size@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QBEIXZ	009f7dc0	009f73c0
+__imp__Sleep@4	0143fe1c	009f73c0

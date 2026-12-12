@@ -1,0 +1,12 @@
+address	debt	evidence
+0091b890	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/91/std_foreach_0091b890_test.cpp
+0091b910	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/91/CGuiControlTreePane_SortTreeRecursively_0091b910_test.cpp
+007f7e70	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/7f/stdunarynegateCIsTriggerActivated_operator_007f7e70_test.cpp
+007f7870	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/7f/CTCActivationReceptorBase_FrameUpdate_007f7870_test.cpp
+006ce210	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/6c/CIndexBuffer_CIndexBuffer_006ce210_test.cpp
+006ce220	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/6c/CActiveFile_OnReadFinished_006ce220_test.cpp
+006ce230	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/6c/stdvectorconstCThingCreatureBase_reserve_006ce230_test.cpp
+006ce2a0	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/6c/CActiveFile_OnReadFinished_006ce2a0_test.cpp
+006ce2b0	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/6c/stdvectorconstCThingCreatureBase_Mallocateandcopy_006ce2b0_test.cpp
+0062e7e0	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/62/global_PushBackdword0062e7e0_0062e7e0_test.cpp
+007304f0	R-HOSTMODEL: model-only test (HEAD's landed test, kept unchanged by this in-place respell): it never links the row object	rebuild/tests/00/73/std_randomshuffle_007304f0_test.cpp

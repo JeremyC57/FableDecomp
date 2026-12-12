@@ -1,0 +1,113 @@
+== 008fcf60
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetThingManager@CAIBrain@@QAEAAVCThingManager@@XZ
+# gained holds: 0
+== 0091b890
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@QBEAAPAVCTCPerceiveThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@QAEAAU01@XZ
+# gained holds: 0
+== 0091b910
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@std@@QAEXPAU?$_List_node@PAVCTCPerceiveThing@@@2@I@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCTCPerceiveThing@@@std@@U12@V?$allocator@U?$_List_node@PAVCTCPerceiveThing@@@std@@@2@@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAEXXZ
+# gained holds: 0
+== 007f7e70
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCActivationTrigger@@SI?AW4ETCInterfaceType@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsActivated@CTCActivationTrigger@@QBE_NXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCActivationTrigger@@@@YIPBVCTCActivationTrigger@@PBVCTCBase@@PBV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	15	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	13	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	45	-	n	n	?GetTC@CThing@@QBEABVCTCBase@@W4ETCInterfaceType@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	67	-	n	n	??$PeekTC@$$CBVCTCActivationTrigger@@@CThing@@QBE_NPAPBVCTCActivationTrigger@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	68	-	n	n	??RCIsTriggerActivated@@QBE_NPBVCThing@@@Z
+# gained holds: 0
+== 007f7870
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCActivationTrigger@@SI?AW4ETCInterfaceType@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsActivated@CTCActivationTrigger@@QBE_NXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBE_NXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$unary_negate@VCIsTriggerActivated@@@std@@QAE@ABVCIsTriggerActivated@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCActivationTrigger@@@@YIPBVCTCActivationTrigger@@PBVCTCBase@@PBV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	15	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	13	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$not1@VCIsTriggerActivated@@@std@@YI?AV?$unary_negate@VCIsTriggerActivated@@@0@ABVCIsTriggerActivated@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	45	-	n	n	?GetTC@CThing@@QBEABVCTCBase@@W4ETCInterfaceType@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	67	-	n	n	??$PeekTC@$$CBVCTCActivationTrigger@@@CThing@@QBE_NPAPBVCTCActivationTrigger@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	68	-	n	n	??RCIsTriggerActivated@@QBE_NPBVCThing@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$find_if@PAPAVCThing@@VCIsTriggerActivated@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@@Z
+# gained holds: 0
+== 006ce210
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PBVCThingCreatureBase@@@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PBVCThingCreatureBase@@@std@@QAEXPAPBVCThingCreatureBase@@I@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PBVCThingCreatureBase@@@std@@QAE@ABV01@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPBVCThingCreatureBase@@PBV1@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPBVCThingCreatureBase@@PBV1@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PBVCThingCreatureBase@@@1@PAPBVCThingCreatureBase@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PBVCThingCreatureBase@@@1@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ
+# gained holds: 0
+== 006ce220
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PBVCThingCreatureBase@@@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PBVCThingCreatureBase@@@std@@QAEXPAPBVCThingCreatureBase@@I@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPBVCThingCreatureBase@@@std@@YAXPAPBVCThingCreatureBase@@0ABU__true_type@0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPBVCThingCreatureBase@@PBV1@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPBVCThingCreatureBase@@PBV1@@std@@YAXPAPBVCThingCreatureBase@@00@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPBVCThingCreatureBase@@@std@@YAXPAPBVCThingCreatureBase@@0@Z
+# gained holds: 0
+== 006ce230
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QBEIXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QBEIXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXPAPBVCThingCreatureBase@@00@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PBVCThingCreatureBase@@@std@@QAEPAPBVCThingCreatureBase@@IPBX@Z
+# gained holds: 0
+== 006ce2a0
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PBVCThingCreatureBase@@@std@@QAEXPAPBVCThingCreatureBase@@I@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPBVCThingCreatureBase@@@std@@YAXPAPBVCThingCreatureBase@@0ABU__true_type@0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPBVCThingCreatureBase@@PBV1@@std@@YAXPAPBVCThingCreatureBase@@00@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPBVCThingCreatureBase@@@std@@YAXPAPBVCThingCreatureBase@@0@Z
+# gained holds: 0
+== 006ce2b0
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PBVCThingCreatureBase@@@std@@QAEPAPBVCThingCreatureBase@@IPBX@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$__uninitialized_copy@PBVCThingCreatureBase@@@std@@YAPAPBVCThingCreatureBase@@PBQBV1@0PAPBV1@ABU__true_type@0@@Z
+# gained holds: 0
+== 0062e7e0
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCThingMarker@@PAV1@@std@@YAXPAPAVCThingMarker@@ABQAV1@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QBEIXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXPAPAVCThingMarker@@00@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCThingMarker@@@std@@QAEPAPAVCThingMarker@@IPBX@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCThingMarker@@@std@@QAEXPAPAVCThingMarker@@I@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCThingMarker@@IPAV1@@std@@YAPAPAVCThingMarker@@PAPAV1@IABQAV1@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCThingMarker@@@std@@YAXPAPAVCThingMarker@@0ABU__true_type@0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCThingMarker@@PAV1@@std@@YAXPAPAVCThingMarker@@00@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCThingMarker@@@std@@YAXPAPAVCThingMarker@@0@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@IAEXXZ
+# gained holds: 0
+== 007304f0
+NOTE	NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$__iter_swap@PAPAVCThingMarker@@PAPAV1@PAV1@@std@@YIXPAPAVCThingMarker@@00@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$iter_swap@PAPAVCThingMarker@@PAPAV1@@std@@YIXPAPAVCThingMarker@@0@Z
+# gained holds: 0

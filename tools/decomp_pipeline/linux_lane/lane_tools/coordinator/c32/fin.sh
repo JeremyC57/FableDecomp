@@ -3,7 +3,7 @@
 set -u
 : "${S:?set S}"; C=$(cd "$(dirname "$0")" && pwd); cd "$(git -C "$C" rev-parse --show-toplevel)"; source $S/wine/env.sh >/dev/null 2>&1
 stop() { echo "CHAIN_STOP $*"; exit 1; }
-[ -z "$(git status --porcelain | awk '{print $2}' | xargs -r -I{} find {} -size +400k 2>/dev/null)" ] || stop "file over 400k"
+big=$(git status --porcelain --untracked-files=all | awk '$1=="??"{print $2}' | xargs -r -I{} find {} -size +400k 2>/dev/null); [ -z "$big" ] || stop "new file over 400k: $big"
 python3 tools/decomp_pipeline/crawl/build_data_vas.py "$FABLE_EXE" --out rebuild/oracles/data_vas.tsv 2>&1 | tail -1
 (timeout 900 python3 tools/write_decomp_dashboard.py && timeout 300 python3 tools/update_readme_progress.py) 2>&1 | tail -1
 m=$(python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/bindings_multi_check.py rebuild/oracles/reloc_bindings.tsv | head -1); echo "multi $m"; [ "$m" = "${MULTI:-20}" ] || stop multi

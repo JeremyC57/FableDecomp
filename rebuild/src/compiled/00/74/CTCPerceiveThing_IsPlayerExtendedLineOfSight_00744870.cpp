@@ -1,29 +1,22 @@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-class CBaseObject;
-class CBaseObjectPointer;
+// Leaf: ?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-struct CSub {
-	unsigned char pad[0x10];
-	unsigned char kind; // +0x10
-};
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+#define FABLE_RETAIL_PLAYER_SIGHT_PAIR_PASS32
+#define FABLE_RETAIL_THING_TYPE_IDS
+#include "engine/CThing.h"
+#include "engine/CTCPerceiveThing.h"
+#include "engine/CThingManager.h"
 
-class CTCPerceiveThing { public:
-	unsigned char pad0[0xc];
-	unsigned char sub[0x22];
-	unsigned char flag; // +0x2e
-};
-
-
-int __fastcall CTCPerceiveThing_IsPlayerExtendedLineOfSight(CTCPerceiveThing* self)
+bool CTCPerceiveThing::IsPlayerExtendedLineOfSight() const
 {
-	void* sub = (char*)self + 0xc;
-	if (((CSub*)(((CBaseIntelligentPointer*)(sub))->GetPItem())) != 0) {
-		if (((CSub*)(((CBaseIntelligentPointer*)(sub))->GetPItem()))->kind == 2) {
-			if (self->flag != 0) {
-				return 1;
-			}
-		}
-	}
-	return 0;
+    return GetPerceivedThing() && GetPerceivedThing()->GetType() == THING_TYPE_PLAYER_CREATURE
+           && IsThingExtendedLineOfSight();
 }

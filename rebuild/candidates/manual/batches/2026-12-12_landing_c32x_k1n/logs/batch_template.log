@@ -1,0 +1,9 @@
+== k1n
+keypayload: 1 texts changed
+vland rc=0
+WINS: 4
+LANDED 4 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?_M_find@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharStri multi-target before 20 after 20 new [] 
+objcheck bad 0 of 4
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

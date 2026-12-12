@@ -1,0 +1,8 @@
+address	module	name
+0062e7e0	std::vector<CThingMarker*>	push_back
+006ce210	std::vector<const CThingCreatureBase*>	vector
+006ce220	std::vector<const CThingCreatureBase*>	~vector
+007304f0	std	random_shuffle
+008fcf60	CAIStateGroupBase	GetThingManager
+0091b910	std::_List_base<CTCPerceiveThing*>	~_List_base
+006ce2a0	std::vector<const CThingCreatureBase*>	_M_clear

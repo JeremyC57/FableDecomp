@@ -1,24 +1,22 @@
-struct CPerceiver;
-struct CTarget { char pad[0x10]; unsigned char kind; };
+// Leaf: ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+#define FABLE_RETAIL_PLAYER_SIGHT_PAIR_PASS32
+#define FABLE_RETAIL_THING_TYPE_IDS
+#include "engine/CThing.h"
+#include "engine/CTCPerceiveThing.h"
+#include "engine/CThingManager.h"
 
-extern "C" CTarget* __fastcall Perceiver_GetTarget(CPerceiver* p);
-
-class CTCPerceiveThing { public:
-    char pad0[0xc];
-    char sub[0x21];
-    unsigned char flag;
-};
-
-int __fastcall CTCPerceiveThing_IsPlayerExtendedLineOfSight(CTCPerceiveThing* self)
+bool CTCPerceiveThing::IsPlayerLineOfSight() const
 {
-    CPerceiver* sub = (CPerceiver*)(self->sub);
-    CTarget* t = Perceiver_GetTarget(sub);
-    if (t) {
-        CTarget* t2 = Perceiver_GetTarget(sub);
-        if (t2->kind == 2) {
-            if (self->flag)
-                return 1;
-        }
-    }
-    return 0;
+    return GetPerceivedThing() && GetPerceivedThing()->GetType() == THING_TYPE_PLAYER_CREATURE
+           && IsThingLineOfSight();
 }

@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+delete	0143e8fd	?g_CutsceneMusicOverridden@@3_NA	style	respelled to its Ego_d PUB32 name in this run
+delete	0143e900	?g_pMusicTypeSymbolMap@@3PAVCSymbolMap@@A	style	respelled to its Ego_d PUB32 name in this run

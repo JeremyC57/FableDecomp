@@ -24,18 +24,14 @@ public:
 namespace NResourceDirectoryNames { CWideString __fastcall GetDefDir(); }             // 0x0041A080
 CWideString __fastcall operator+(const CWideString& left, const unsigned short* right);   // 0x0099BF30
 
-class CSymbolMap {
-public:
-    CSymbolMap();                                       // 0x009E5200
-    bool LoadFromFile(const CWideString& filename);     // 0x009E5C90
-    unsigned char _body[0x24];
-};
-extern CSymbolMap* g_pMusicTypeSymbolMap;               // 0x0143E900
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29                // CSymbolMap::LoadFromFile(const CWideString&) @ 0x009E5C90
+#include "engine/CSymbolMap.h"                                   // CSymbolMap() @ 0x009E5200, sizeof 0x24
+extern CSymbolMap* AtmosMusicType;               // 0x0143E900 (Ego_d PUB32 ?AtmosMusicType@@3PAVCSymbolMap@@A; C32X k1 respell of g_pMusicTypeSymbolMap)
 
 void __fastcall InitializeMusicTypes()
 {
-    if (g_pMusicTypeSymbolMap == 0) {
-        g_pMusicTypeSymbolMap = new CSymbolMap;
-        g_pMusicTypeSymbolMap->LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"atmos_types.h");
+    if (AtmosMusicType == 0) {
+        AtmosMusicType = new CSymbolMap;
+        AtmosMusicType->LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"atmos_types.h");
     }
 }

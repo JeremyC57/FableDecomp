@@ -7,6 +7,7 @@
 #   manifest RUN        stop unless functions.tsv has exactly one line per row, named as MANIFEST_RELABEL says (when listed)
 #   book     RUN BATCH  drop the rows from UNMATCHED_ROWS.tsv / UNMATCHED_NOW.tsv and mark their pass 32 RESERVED.tsv note landed
 import sys, os, re, datetime
+BASE = "/O2 /Oy /W3"
 RES = "rebuild/candidates/manual/pending/2026-12-10_codex_pass32/RESERVED.tsv"
 BS = "rebuild/manifest/boundary-starts.tsv"; FT = "rebuild/manifest/functions.tsv"; BC = "rebuild/build_candidates.ps1"
 def rows(R): return [l.strip().lower() for l in open(f"{R}/rows.txt") if l.strip()]
@@ -17,8 +18,10 @@ def catalog_block(bc, a):
     m = re.search(r"Address = '%s'\r?\n(.*?)\n\s*\}" % a, bc, re.S); return m.group(1) if m else None
 cmd, R = sys.argv[1], sys.argv[2]
 if cmd == "bounds":
-    have = {l.split("\t")[0] for l in rd(BS).split("\n")}; add = []
-    for q in tsv(f"{R}/BOUNDS.tsv")[1:]:
+    have = {l.split("\t")[0] for l in rd(BS).split("\n")}; add = []; bt = tsv(f"{R}/BOUNDS.tsv")
+    if bt and bt[0][:3] != ["start", "length", "name"]:
+        print("bounds: BOUNDS.tsv is not a new-start file (header", bt[0][:3], "): nothing added; it stays in the record"); bt = []
+    for q in bt[1:]:
         if q and q[0] and q[0] not in have:
             mod, _, nm = q[2].rpartition("::") if "::" in q[2] and not q[2].startswith("?") else ("_global", "", q[2])
             add.append("\t".join([q[0], mod, nm, q[1], q[3] if len(q) > 3 else ""]))
@@ -44,6 +47,7 @@ elif cmd == "flags":
         m = re.search(r"Source = '([^']+)'", blk); src = f"rebuild/src/compiled/{m.group(1)}"
         f = re.search(r"^// Flags:\s*(.*?)\s*$", rd(src), re.M); c = re.search(r"CompilerFlags = '([^']*)'", blk)
         fs = " ".join(f.group(1).split()) if f else ""; cs = " ".join(c.group(1).split()) if c else ""
+        fs = "" if fs == BASE else fs; cs = "" if cs == BASE else cs   # the catalog omits the lane default (verify_and_land BASE_FLAGS)
         if fs != cs: bad.append((a, f"source '{fs}' catalog '{cs}'"))
     print("flags bad", len(bad), *bad, sep="\n  " if bad else " "); sys.exit(1 if bad else 0)
 elif cmd == "manifest":

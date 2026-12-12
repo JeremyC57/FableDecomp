@@ -1,4 +1,5 @@
 // CEnginePrimitiveWeatherMask::CEnginePrimitiveWeatherMask(const C3DBoundingSphere&, const C3DBoundingBox&, const CMatrix3x4&, float, unsigned long, EEngineInterpolationSet) -- primitive type 0x1f: bounding sphere and box, inverse transform, scale and flags
+// Leaf: ??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0049D000, length 127 bytes. No callees.
 // Signature from Ego_r.pdb: ??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z
@@ -9,50 +10,24 @@
 // the box are copied memberwise (C3DVector members with a user copy constructor: one register per dword),
 // while the 0x30-byte matrix is a plain POD of floats whose implicit copy is a `rep movsd` block of 12 dwords.
 
-#include "engine/C3DVector.h"
-class C2DVector { public:
-    float X, Y;
-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
-};
-class CRGBColour { public:                                      // the union's channel view: D3DCOLOR byte order
-    unsigned char B, G, R, A;
-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
-};
+// C32X k1 respell (2026-12-12): the last parameter is the PDB's EEngineInterpolationSet (the landed `long` mangled ...MKJ@Z,
+//   Ego_r / FableWin mangle ...MKW4EEngineInterpolationSet@@@Z); the class, base and members come from the shared
+//   engine/CEnginePrimitiveWeatherMask.h (the header the Codex row 0x004A1CB0 CWorld::PreparePrimitivesForEngine uses), so the
+//   caller and this owner share one spelling. Body as the header's inline twin (FABLE_RETAIL_WORLD_PREPARE_PRIMITIVES_PASS32), out of line here.
+#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR                  // the public 3-argument base ctor (type, unused 64-bit id, set)
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE
+#define FABLE_RETAIL_CMATRIX3X4
+#include "engine/CEnginePrimitiveWeatherMask.h"
+#include "engine/EEnginePrimitiveType.h"
 
-class CEnginePrimitiveThemeChannelDesc { public:                // 4 bytes (PDB)
-    unsigned char ChannelIndex0, ChannelIndex1, ChannelBlendFactor, Pad;
-    CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) { }
-};
-class CEnginePrimitive { public:                                // 12 bytes (PDB)
-    long                             Type;               // +0x00 EEnginePrimitiveType
-    long                             InterpolationSet;   // +0x04 EEngineInterpolationSet
-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;   // +0x08
-    CEnginePrimitive(long type, long interpolationSet = 0) : Type(type), InterpolationSet(interpolationSet) { }
-};
-
-class C3DBoundingSphere { public: C3DVector Center; float Radius; };
-class C3DBoundingBox { public: C3DVector Min; C3DVector Max; };
-class CMatrix3x4 { public: float m[12]; };                      // XAxis, YAxis, ZAxis, Position: a POD block
-
-struct CEnginePrimitiveWeatherMask : CEnginePrimitive {
-    C3DBoundingSphere BSphere;                           // +0x0c
-    C3DBoundingBox    BBox;                              // +0x1c
-    CMatrix3x4        InvTransform;                      // +0x34
-    float             Scale;                             // +0x64
-    unsigned long     Flags;                             // +0x68   sizeof == 0x6c
-    CEnginePrimitiveWeatherMask(const C3DBoundingSphere& bSphere, const C3DBoundingBox& bBox,
-                                const CMatrix3x4& invTransform, float scale, unsigned long flags,
-                                long interpolationSet);
-};
-
-CEnginePrimitiveWeatherMask::CEnginePrimitiveWeatherMask(const C3DBoundingSphere& bSphere, const C3DBoundingBox& bBox,
-                                                         const CMatrix3x4& invTransform, float scale,
-                                                         unsigned long flags, long interpolationSet)
-    : CEnginePrimitive(0x1f, interpolationSet)           // ENGINE_PRIMITIVE_WEATHER_MASK
-    , BSphere(bSphere)
-    , BBox(bBox)
-    , InvTransform(invTransform)
+CEnginePrimitiveWeatherMask::CEnginePrimitiveWeatherMask(const C3DBoundingSphere& bsphere, const C3DBoundingBox& bbox,
+                                                         const CMatrix3x4& inv_transform, float scale,
+                                                         unsigned long flags, EEngineInterpolationSet interpolation_set)
+    : CEnginePrimitive(ENGINE_PRIMITIVE_WEATHER_MASK, 0, interpolation_set)
+    , BSphere(bsphere)
+    , BBox(bbox)
+    , InvTransform(inv_transform)
     , Scale(scale)
     , Flags(flags)
 {

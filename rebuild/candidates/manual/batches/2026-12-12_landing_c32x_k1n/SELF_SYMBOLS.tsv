@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+0072fb70	?FrameUpdate@CTCDummyVillager@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCDummyVillager@@UAEXXZ
+0091b570	?Update@CAIStateGroup_SeekPerceivedThing@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_SeekPerceivedThing@@UAEXXZ
+009f73c0	?OnPostSwapScreens@CVsyncCallbackTimer@@QAEXXZ	RELOCATION_MATCH	?OnPostSwapScreens@CVsyncCallbackTimer@@QAEXXZ
+00cbf7fe	?PlayCutsceneSound@@YIXAAV?$map@HVCCharString@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@3@@std@@H@Z	RELOCATION_MATCH	?PlayCutsceneSound@@YIXAAV?$map@HVCCharString@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@3@@std@@H@Z

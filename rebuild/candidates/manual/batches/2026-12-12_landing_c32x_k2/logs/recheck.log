@@ -1,0 +1,28 @@
+addr       parity           behav  name
+0062e7e0   RELOCATION_MATCH PASS   push_back
+006ce210   MATCH            PASS   vector
+006ce220   RELOCATION_MATCH PASS   ~vector
+006ce230   RELOCATION_MATCH PASS   reserve
+006ce2a0   RELOCATION_MATCH PASS   _M_clear
+006ce2b0   WARN RELOC_NAME: ?__copy_trivial@std@@YIPAXPBX0PAX@Z -> 00405ba0 labelled 'Std_Move_Backward'
+006ce2b0   RELOCATION_MATCH PASS   _M_allocate_and_copy
+007304f0   RELOCATION_MATCH PASS   random_shuffle
+007f7870   RELOCATION_MATCH PASS   FrameUpdate
+007f7e70   RELOCATION_MATCH PASS   operator()
+008fcf60   MATCH            PASS   GetThingManager
+0091b890   MATCH            PASS   for_each
+0091b910   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 12
+  0062e7e0 RELOCATION_MATCH std::vector<CThingMarker*>::?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z
+  006ce210 MATCH std::vector<const CThingCreatureBase*>::??0?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PBVCThingCreatureBase@@@1@@Z
+  006ce220 RELOCATION_MATCH std::vector<const CThingCreatureBase*>::??1?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ
+  006ce230 RELOCATION_MATCH std::vector<const CThingCreatureBase*>::?reserve@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXI@Z
+  006ce2a0 RELOCATION_MATCH std::vector<const CThingCreatureBase*>::?_M_clear@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXXZ
+  006ce2b0 RELOCATION_MATCH std::vector<const CThingCreatureBase*>::??$_M_allocate_and_copy@PAPBVCThingCreatureBase@@@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEPAPBVCThingCreatureBase@@IPAPBV2@0@Z
+  007304f0 RELOCATION_MATCH std::??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z
+  007f7870 RELOCATION_MATCH CTCActivationReceptorBase::?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ
+  007f7e70 RELOCATION_MATCH std::unary_negate<CIsTriggerActivated>::??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z
+  008fcf60 MATCH CAIStateGroupBase::?GetThingManager@CAIStateGroupBase@@IBEAAVCThingManager@@XZ
+  0091b890 MATCH std::??$for_each@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@std@@V?$mem_fun_t@XVCTCPerceiveThing@@@2@@std@@YI?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@U?$_List_iterator@PAVCTCPerceiveThing@@U?$_Nonconst_traits@PAVCTCPerceiveThing@@@std@@@0@0V10@@Z
+  0091b910 RELOCATION_MATCH std::_List_base<CTCPerceiveThing*>::??1?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ

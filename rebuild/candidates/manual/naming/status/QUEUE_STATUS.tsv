@@ -291,7 +291,7 @@ line	tag	address	correct_symbol	status	other_spellings
 293	527	00a2a610	??$__uninitialized_copy@PAV?$CCountedPointer@VCMeshDataBankEntry@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCMeshDataBankEntry@@@@PAV1@00ABU__false_type@0@@Z	closed	
 294	527	009c2800	?insert_unique@?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCDisplayModeDesc@@U?$_Nonconst_traits@VCDisplayModeDesc@@@std@@@std@@_N@2@ABVCDisplayModeDesc@@@Z	partial	?insert_unique@?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCDisplayModeDesc@@@std@@_N@2@ABVCDisplayModeDesc@@@Z
 295	527	009c1f70	??F?$_Rb_tree_iterator@VCDisplayModeDesc@@U?$_Nonconst_traits@VCDisplayModeDesc@@@std@@@std@@QAEAAU01@XZ	closed	
-296	527	00a12d20	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	open	?BuildCollisionLines@CPhysicsMeshObject@@QAEXPAUSCollisionLineList@@J@Z
+296	527	00a12d20	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	closed	
 297	527	00999230	?PathExists@CAFile@@SI_NABVCWideString@@@Z	closed	
 298	527	00414e30	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	closed	
 299	527	0099e4b0	??0CCharString@@QAE@XZ	partial	??0CCharString@N006d41f0@@QAE@XZ || ?HelperReset@C3DAnimationBlendState@@QAEXXZ || ?Init@SubInit@@QAEXXZ || ?Release@SubB@@QAE_JXZ
@@ -10485,7 +10485,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13321	land1123nf288	005fbd20	?TeleportHeroToTeleporter@CTCInventoryMap@@QBEXAAVCThing@@@Z	partial	?TeleportHeroToTeleporter@CTCInventoryMap@@QAEXPAVCThing@@@Z
 13322	land1123nf288	005bdd39	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	partial	?GlobalUpdate@CTCInventoryBase_Retail@@UAEXM@Z
 13323	land1123nf288	006d5260	?CullNullFollowers@CTCFollowed@@IAEXXZ	closed	
-13324	land1123nf288	00744830	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	closed	
+13324	land1123nf288	00744830	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	open	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ
 13325	land1123nf288	007280c0	?UpdateMorphSet@CTCRandomAppearanceMorph@@AAEXXZ	closed	
 13326	land1123nf288	0066bc10	?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	partial	?GetPotentialCriteriaStrings@CTCSoundPlayer@@QAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
 13327	land1123nf288	005e9aa0	?EndRound@CTCTavernGame@@UAEXXZ	partial	?EndRound@CTCTavernGame@@QAEXXZ

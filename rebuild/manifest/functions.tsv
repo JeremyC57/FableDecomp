@@ -13366,7 +13366,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0062e190	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 0062e270	CCountedPointer_Release_0062e270	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0062e270.cpp
 0062e2b0	clear	CRetailList_CountedPointer	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
-0062e7e0	PushBack_dword_0062e7e0	_global	unknown	undefined	0		0	yes	accepted									
+0062e7e0	push_back	std::vector<CThingMarker*>	unknown	undefined	0		0	yes	accepted									
 0062e820	StdList_Dtor_0062e820	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CActiveFile_OnReadFinished_0062e820.cpp
 0062e840	GetAllThings<class CThingMarker, class std::vector<class CThingMarker *, class std::allocator<class CThingMarker *>>, class CThingFilter_HasScriptName>	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CThingFilter_HasScriptName *,vector<CThing*,std::allocator<CThing*>_> *	1	yes	accepted									
 0062e8e0	StdList_Dtor_0062e8e0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CActiveFile_OnReadFinished_0062e8e0.cpp
@@ -17092,10 +17092,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006cdd00	GetProximityForDirectApproach	CGroundNavigatorExternalInterface	__thiscall	float	1	CGroundNavigatorExternalInterface *	1	yes	accepted									
 006cdd50	~CGroundNavigatorExternalInterface	CGroundNavigatorExternalInterface	__thiscall	void	1	CGroundNavigatorExternalInterface *	1	yes	accepted									
 006cddf0	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	CGroundNavigatorExternalInterface	__thiscall	bool	5	CGroundNavigatorExternalInterface *,C3DVector *,C3DVector *,bool *,bool *	1	yes	accepted									
-006ce210	CIndexBuffer	CIndexBuffer	__thiscall	undefined	1	CIndexBuffer *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6c\CIndexBuffer_CIndexBuffer_006ce210.cpp
-006ce220	FreeMember0_006ce220	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6c\CActiveFile_OnReadFinished_006ce220.cpp
+006ce210	vector	std::vector<const CThingCreatureBase*>	__thiscall	undefined	1	CIndexBuffer *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6c\CIndexBuffer_CIndexBuffer_006ce210.cpp
+006ce220	~vector	std::vector<const CThingCreatureBase*>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6c\CActiveFile_OnReadFinished_006ce220.cpp
 006ce230	reserve	std::vector<const CThingCreatureBase*>	unknown	undefined	0		0	yes	accepted									
-006ce2a0	FreeMember0_006ce2a0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6c\CActiveFile_OnReadFinished_006ce2a0.cpp
+006ce2a0	_M_clear	std::vector<const CThingCreatureBase*>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6c\CActiveFile_OnReadFinished_006ce2a0.cpp
 006ce2b0	_M_allocate_and_copy	std::vector<const CThingCreatureBase*>	unknown	undefined	0		0	yes	accepted									
 006ce300	GetAllThingsInRoughArea	CThingSearchTools	__thiscall	void	4	CThingSearchTools *,C2DBoxI *,CThingFilter_None *,vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_> *	1	yes	accepted									
 006ce530	push_back	std::vector<const CThingCreatureBase*>	unknown	undefined	0		0	yes	accepted									
@@ -19183,7 +19183,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00730420	`scalar_deleting_destructor'	CTCDummyVillager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CLandscapeBackgroundPatch_vectordeletingdestructor_00730420.cpp
 00730440	~CAggregate_00730440	_unattributed	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
 007304c0	IS_THING_DEAD<CIntelligentPointer<CThingAICreature> >	_global	__fastcall	bool	1	CIntelligentPointer<CThingPhysical_const_> *	1	yes	accepted									
-007304f0	Array_RandomShuffle	_global	unknown	undefined	0		0	yes	accepted									
+007304f0	random_shuffle	std	unknown	undefined	0		0	yes	accepted									
 00730580	OnCreate	CTCDoor	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007305a0	Copy	CTCDoor	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007305d0	ScriptTriggerOpen	CTCDoor	__thiscall	void	2	CTCDoor *,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CTCDoor_ScriptTriggerOpen_007305d0.cpp
@@ -19901,7 +19901,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00744730	SetLastAwareInfo	CTCPerceiveThing	__thiscall	void	1	CTCPerceiveThing *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CTCPerceiveThing_SetLastAwareInfo_00744730.cpp
 007447a0	SetThingToPerceive	CTCPerceiveThing	__fastcall	void	1	void *	1	yes	accepted									
 007447e0	UpdateDistanceFromPerceivedThing	CTCPerceiveThing	__thiscall	void	1	CTCPerceiveThing *	1	yes	accepted									
-00744830	IsPlayerExtendedLineOfSight	CTCPerceiveThing	__thiscall	bool	1	CTCPerceiveThing *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CTCPerceiveThing_IsPlayerExtendedLineOfSight_00744830.cpp
+00744830	IsPlayerLineOfSight	CTCPerceiveThing	__thiscall	bool	1	CTCPerceiveThing *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CTCPerceiveThing_IsPlayerExtendedLineOfSight_00744830.cpp
 00744870	IsPlayerExtendedLineOfSight	CTCPerceiveThing	__thiscall	bool	1	CTCPerceiveThing *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CTCPerceiveThing_IsPlayerExtendedLineOfSight_00744870.cpp
 007448b0	IsPlayerIgnoreFOVLineOfSight	CTCPerceiveThing	__thiscall	bool	1	CTCPerceiveThing *	1	yes	accepted									
 007448f0	GetSightRadius	CTCPerceiveThing	__thiscall	float	1	CTCPerceiveThing *	1	yes	accepted									
@@ -29952,7 +29952,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008fcf30	operator()	CThingFilter_IsValid	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CThingFilterIsValid_operator_008fcf30.cpp
 008fcf40	Terminate	CAIStateGroupBase	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CXMVPlaybackInfo_CXMVPlaybackInfo_008fcf40.cpp
 008fcf50	SetMemberConst_008fcf50	_global	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CXMVPlaybackInfo_CXMVPlaybackInfo_008fcf50.cpp
-008fcf60	GetMember_dword0x4_deref0x1c_008fcf60	_global	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CPixelShader_CountReferences_008fcf60.cpp
+008fcf60	GetThingManager	CAIStateGroupBase	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CPixelShader_CountReferences_008fcf60.cpp
 008fcf80	PeekPlayerManager	CAIStateGroupBase	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CountReferences_CountReferences_008fcf80.cpp
 008fcf90	GetPlayerManager	CAIStateGroupBase	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CountReferences_CountReferences_008fcf90.cpp
 008fcfa0	PeekWorld	CAIStateGroupBase	__thiscall	EPlayerMode	1	CPlayer *	1	yes	accepted									
@@ -31334,11 +31334,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0091b330	Cleanup	CAIStateGroup_SeekPerceivedThing	__thiscall	void	1	CAIStateGroup_SeekPerceivedThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\91\CAIStateGroupSeekPerceivedThing_Cleanup_0091b330.cpp
 0091b340	IsRunnable	CAIStateGroup_SeekPerceivedThing	__thiscall	bool	1	CAIStateGroup_SeekPerceivedThing *	1	yes	accepted									
 0091b3a0	RunToPerceivedThingPosition	CAIStateGroup_SeekPerceivedThing	__thiscall	void	1	CAIStateGroup_SeekPerceivedThing *	1	yes	accepted									
-0091b570	CAIStateGroup_SeekPerceivedThing::Update	CAIStateGroup_SeekPerceivedThing	__thiscall	void	1	CAIStateGroup_SeekPerceivedThing *	1	yes	accepted									
+0091b570	Update	CAIStateGroup_SeekPerceivedThing	__thiscall	void	1	CAIStateGroup_SeekPerceivedThing *	1	yes	accepted									
 0091b860	StdList_Clear_0091b860	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\91\CGuiControlTreePane_SortTreeRecursively_0091b860.cpp
 0091b890	for_each	std	__fastcall	_List_unchecked_const_iterator<std::_List_val<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_>,std::_Iterator_base0>	3	_List_unchecked_const_iterator<class_std::_List_val<class_CIntelligentPointer<class_CThing_const_>,class_std::allocator<class_CIntelligentPointer<class_CThing_const_>_>_>,struct_std::_Iterator_base0>,_List_unchecked_const_iterator<class_std::_List_val<class_CIntelligentPointer<class_CThing_const_>,class_std::allocator<class_CIntelligentPointer<class_CThing_const_>_>_>,struct_std::_Iterator_base0>,CIsIntelligentPointerToThing	1	yes	accepted									
 0091b8f0	StdList_Ctor_0091b8f0	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\91\global_LinkedListInitializeTiny_0091b8f0.cpp
-0091b910	StdList_Clear_0091b910	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\91\CGuiControlTreePane_SortTreeRecursively_0091b910.cpp
+0091b910	~_List_base	std::_List_base<CTCPerceiveThing*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\91\CGuiControlTreePane_SortTreeRecursively_0091b910.cpp
 0091b990	StdList_Ctor_0091b990	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\91\global_LinkedListInitializeTiny_0091b990.cpp
 0091ba40	GetAllTCsInRoughArea<CTCPerceiveThing,CFilter_Bind2<CThingFilter_IsPerceivingThing,CThingFilter_IsNot>,std::list<CTCPerceiveThing*,std::allocator<CTCPerceiveThing*> > >	CThingSearchTools	__thiscall	void	4	CThingSearchTools *,C2DBoxI *,CFilter_Bind2<CThingFilter_IsPerceivingThing,CThingFilter_IsNot> *,list<CTCPerceiveThing*,std::allocator<CTCPerceiveThing*>_> *	1	yes	accepted									
 0091bcf0	Update	CAIStateGroup_StandStill	__thiscall	void	1	CAIStateGroup_StandStill *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\91\CAIStateGroupStandStill_Update_0091bcf0.cpp
@@ -32072,8 +32072,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009473e0	InitCreaturePosition	CAIStateGroup_WanderAroundShops	__thiscall	bool	1	CAIStateGroup_WanderAroundShops *	1	yes	accepted									
 009474f0	Update	CAIStateGroup_WanderAroundShops	__thiscall	void	1	CAIStateGroup_WanderAroundShops *	1	yes	accepted									
 00947780	GetAllLeafThings<CThingBuilding,std::vector<CThing*>,CThingFilter_HasTC>	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_EnemyCreature,CThingFilter_InMap> *,vector<CThingAICreature*,std::allocator<CThingAICreature*>_> *	1	yes	accepted									
-00947810	CIntelligentPointer	CIntelligentPointer<const CThingBuilding>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
-00947840	IsInWorkHours	CAIStateGroup_WorkBase	__thiscall	bool	1	CAIStateGroup_WorkBase<CAIStateGroupBase> *	1	yes	accepted									
+00947810	CIntelligentPointer<CThingBuilding>	CIntelligentPointer<const CThingBuilding>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
+00947840	IsMealTime	CAIStateGroup_StayNearFoodHall	__thiscall	bool	1	CAIStateGroup_WorkBase<CAIStateGroupBase> *	1	yes	accepted									
 009478a0	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	CAIStateGroup_StayNearFoodHall	__thiscall	bool	1	CAIStateGroup_StayNearFoodHall *	1	yes	accepted									
 00947a30	Update	CAIStateGroup_StayNearFoodHall	__thiscall	void	1	CAIStateGroup_StayNearFoodHall *	1	yes	accepted									
 00947b70	CCreatureAction_PickUpTankard	CCreatureAction_PickUpTankard	__thiscall	undefined	3	CCreatureAction_RemoveFoodFromTable *,CThingCreatureBase *,CThing *	0	yes	accepted									

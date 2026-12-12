@@ -1,0 +1,5 @@
+# leaf ??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThingBuilding@@@@AAEXPBVCThingBuilding@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThingBuilding@@@@ABEPAVCThingBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+EQ	EQ	00945d60	bf,c	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThingBuilding@@@@UAEPAXI@Z

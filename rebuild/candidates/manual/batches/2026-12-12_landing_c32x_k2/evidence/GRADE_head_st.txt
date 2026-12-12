@@ -1,0 +1,24 @@
+addr       parity           behav  name
+008fcf60   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+008fcf60   HEADER_POLICY    -      GetMember_dword0x4_deref0x1c_008fcf60
+0091b890   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0091b890   HEADER_POLICY    -      for_each
+0091b910   LEAF_MISMATCH(?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) PASS   StdList_Clear_0091b910
+007f7e70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007f7e70   WARN SHARED_HEADER_AVAILABLE CTCActivationTrigger (engine/CTCActivationTrigger.h)
+007f7e70   WARN SHARED_HEADER_AVAILABLE CIsTriggerActivated (engine/CIsTriggerActivated.h)
+007f7e70   HEADER_POLICY    -      operator()
+007f7870   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007f7870   WARN SHARED_HEADER_AVAILABLE CIsTriggerActivated (engine/CIsTriggerActivated.h)
+007f7870   WARN SHARED_HEADER_AVAILABLE CTCActivationReceptorBase (engine/CTCActivationReceptorBase.h)
+007f7870   HEADER_POLICY    -      FrameUpdate
+006ce210   WARN GENERIC_STRUCT module=CIndexBuffer (use engine/CIndexBuffer.h)
+006ce210   HEADER_POLICY    -      CIndexBuffer
+006ce220   LEAF_MISMATCH(?OnReadFinished@@YIXPAUS@@@Z) PASS   FreeMember0_006ce220
+006ce230   LEAF_MISMATCH(?reserve@?$vector@PBVCThingCreatureBase@@U?$allocator@PBVCTh) PASS   reserve
+006ce2a0   LEAF_MISMATCH(?OnReadFinished@@YIXPAUS@@@Z) PASS   FreeMember0_006ce2a0
+006ce2b0   LEAF_MISMATCH(??$_M_allocate_and_copy@PBQBVCThingCreatureBase@@@?$vector@P) PASS   _M_allocate_and_copy
+0062e7e0   LEAF_MISMATCH(?PushBack_dword_0062e7e0@CRetailVector_dword@@QAEXABJ@Z) PASS   PushBack_dword_0062e7e0
+007304f0   LEAF_MISMATCH(??$random_shuffle@PAPAVCUnprovenElement_007304f0@@@std@@YIXP) PASS   Array_RandomShuffle
+
+WINS: 0
