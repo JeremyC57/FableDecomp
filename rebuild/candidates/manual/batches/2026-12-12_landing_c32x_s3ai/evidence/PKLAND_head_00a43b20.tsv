@@ -1,0 +1,20 @@
+# leaf ?_M_insert_overflow@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankTextEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankTextEntry@NGameText@@00@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCDataBankTextEntry@NGameText@@@std@@QAEXPAVCDataBankTextEntry@NGameText@@I@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCDataBankTextEntry@NGameText@@@std@@QAEPAVCDataBankTextEntry@NGameText@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataBankTextEntry@NGameText@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CDataBankTextEntry@NGameText@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCDataBankTextEntry@NGameText@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$_Construct@VCDataBankTextEntry@NGameText@@V12@@std@@YAXPAVCDataBankTextEntry@NGameText@@ABV12@@Z
+EQ	EQ	00a43500	a,b,c	pickany	47	47	y	y	??$__uninitialized_fill_n@PAVCDataBankTextEntry@NGameText@@IV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCDataBankTextEntry@NGameText@@@std@@YAXPAVCDataBankTextEntry@NGameText@@@Z
+EQ	EQ	00a43630	a,b	pickany	51	51	y	y	??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
+NEQ	ADDR_CONFLICT(NEQ)	009cabc0	b	pickany	35	50	y	y	??$__destroy_aux@PAVCDataBankTextEntry@NGameText@@@std@@YIXPAVCDataBankTextEntry@NGameText@@0ABU__false_type@0@@Z
+NEQ	NEQ	00a43a00	a,c	pickany	35	50	y	y	??$__destroy_aux@PAVCDataBankTextEntry@NGameText@@@std@@YIXPAVCDataBankTextEntry@NGameText@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@VCDataBankTextEntry@NGameText@@@std@@YAXPAVCDataBankTextEntry@NGameText@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@IAEXXZ

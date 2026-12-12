@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00a42ce0   RELOCATION_MATCH PASS   ~CLipSyncDataBank
+00a42da0   RELOCATION_MATCH PASS   Close
+00a43500   MATCH            PASS   __uninitialized_fill_n
+00a43630   MATCH            PASS   CDataBankTextEntry*>
+00a43670   MATCH            PASS   uninitialized_fill_n
+00a43720   MATCH            PASS   CopyBackward_DataBankTextEntry_00a43720
+00a438e0   MATCH            PASS   Copy_DataBankTextEntry_00a438e0
+00a43a00   MATCH            PASS   __destroy_aux
+00a43b20   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z -> 00a43630 labelled 'std::__uninitialized_copy<NGameText::CDataBankTextEntry*,NGameText::CDataBankTextEntry*>'
+00a43b20   RELOCATION_MATCH PASS   _M_insert_overflow
+00a43fd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  00a42ce0 RELOCATION_MATCH CLipSyncDataBank::??1CLipSyncDataBank@@UAE@XZ
+  00a42da0 RELOCATION_MATCH CLipSyncDataBank::?Close@CLipSyncDataBank@@UAEXXZ
+  00a43500 MATCH std::??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z
+  00a43630 MATCH std::??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z
+  00a43670 MATCH std::??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z
+  00a43720 MATCH _global::??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a438e0 MATCH _global::??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a43a00 MATCH std::??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+  00a43b20 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z
+  00a43fd0 RELOCATION_MATCH CLipSyncDataBank::??_GCLipSyncDataBank@@UAEPAXI@Z

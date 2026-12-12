@@ -1,0 +1,7 @@
+# leaf ??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CLipSyncDataBankEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_GCLipSyncDataBankEntry@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??$_Destroy@VCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@@Z

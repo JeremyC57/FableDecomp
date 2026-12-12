@@ -1,0 +1,6 @@
+symbol	target	witness
+??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a43720	00a43cd0
+??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z	00a43630	00a43cd0
+??$fill@PAVCLipSyncDataBankEntry@@V1@@std@@YIXPAVCLipSyncDataBankEntry@@0ABV1@@Z	00a43890	00a43cd0
+??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z	00a43670	00a43cd0
+?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z	00a43b20	00a43cd0

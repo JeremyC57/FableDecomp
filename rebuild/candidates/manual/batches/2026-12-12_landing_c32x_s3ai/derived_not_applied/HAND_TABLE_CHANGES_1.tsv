@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??1CLipSyncDataBank@@UAE@XZ	00a42ce0	00a43fd0	NF501 witness: leaf relocation of landed row 00a43fd0 (func, self; target agree_pdb)

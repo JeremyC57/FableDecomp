@@ -1,0 +1,2 @@
+DUP ??1CLipSyncDataBank@@UAE@XZ [('00a42ce0.obj', 1, 180), ('00a43fd0.obj', 1, 180)]
+definers 11 duplicates 1

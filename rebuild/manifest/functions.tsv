@@ -37017,18 +37017,18 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a433f0	CIVCountedPointer_Attach_00a433f0	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a4\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a433f0.cpp
 00a43500	__uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00a43580	CData	CLipSyncDataBankEntry::CData	__thiscall	undefined	3	CACompressor *,void *,long	0	yes	accepted									
-00a43630	__uninitialized_copy<NGameText::CDataBankTextEntry*,NGameText::CDataBankTextEntry*>	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00a43630	__uninitialized_copy<CLipSyncDataBankEntry*,CLipSyncDataBankEntry*>	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a43670	uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
-00a43720	CopyBackward_DataBankTextEntry_00a43720	_global	__fastcall	CDataBankTextEntry *	4	CDataBankTextEntry *,CDataBankTextEntry *,CDataBankTextEntry *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00a43720	__copy_backward	std	__fastcall	CDataBankTextEntry *	4	CDataBankTextEntry *,CDataBankTextEntry *,CDataBankTextEntry *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a43780	`scalar deleting destructor'	CIVCountedPointer<CUnprovenPointee_00a43780>	__thiscall	void *	2	CDefPointer<CHeroAbilityDef_const_> *,uint	1	yes	accepted									
 00a437b0	`scalar_deleting_destructor'	CLipSyncDataBankEntry::CData	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a4\CThingSwitch_vectordeletingdestructor_00a437b0.cpp
 00a43890	fill	std	__fastcall	void	3	CDataBankTextEntry *,CDataBankTextEntry *,CDataBankTextEntry *	1	yes	accepted									
-00a438e0	Copy_DataBankTextEntry_00a438e0	_global	__fastcall	CDataBankTextEntry *	4	CDataBankTextEntry *,CDataBankTextEntry *,CDataBankTextEntry *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00a438e0	__copy	std	__fastcall	CDataBankTextEntry *	4	CDataBankTextEntry *,CDataBankTextEntry *,CDataBankTextEntry *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a43940	CIVCountedPointer_Release_00a43940	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a4\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a43940.cpp
 00a43960	Sizeof	CLipSyncSampleData	__thiscall	ulong	1	CLipSyncSampleData *	1	yes	accepted									
 00a43a00	__destroy_aux	std	__thiscall	void	3	vector<NGameText::CDataBankGroupEntry,std::allocator<NGameText::CDataBankGroupEntry>_> *,CDataBankGroupEntry *,CDataBankGroupEntry *	1	yes	accepted									
 00a43b20	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
-00a43cd0	Vector_InsertRange_CDataBankTextEntry	_global	unknown	undefined	0		0	yes	accepted									
+00a43cd0	_M_fill_insert	std::vector<class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry>>	unknown	undefined	0		0	yes	accepted									
 00a43df0	GFContainerSizeof<CArray<CLipSyncDataBankEntry>>	_global	unknown	undefined	0		0			discovered	boundary							
 00a43e80	`scalar deleting destructor'	CLipSyncFrameData	unknown	undefined	0		0			discovered	boundary							
 00a43ed0	insert	std::vector<CLipSyncDataBankEntry,std::allocator<CLipSyncDataBankEntry>>	unknown	undefined	0		0			discovered	boundary							

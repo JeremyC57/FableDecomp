@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a43cd0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z -> 00a43630 labelled 'std::__uninitialized_copy<NGameText::CDataBankTextEntry*,NGameText::CDataBankTextEntry*>'
+00a43cd0   WARN STANDIN_LEAF ?_M_fill_insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z (catalog Vector_InsertRange_CDataBankTextEntry; names another function)
+00a43cd0   RELOCATION_MATCH PASS   Vector_InsertRange_CDataBankTextEntry
+
+WINS: 1
+  00a43cd0 RELOCATION_MATCH _global::?_M_fill_insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z
+EXIT 0

@@ -1,0 +1,2 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a43cd0	std::vector<class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry>>	_M_fill_insert	Vector_InsertRange_CDataBankTextEntry	_global

@@ -1,0 +1,5 @@
+# leaf ??$__uninitialized_fill_n@PAVCDataBankTextEntry@NGameText@@IV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CDataBankTextEntry@NGameText@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$_Construct@VCDataBankTextEntry@NGameText@@V12@@std@@YAXPAVCDataBankTextEntry@NGameText@@ABV12@@Z

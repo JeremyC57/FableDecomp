@@ -1,0 +1,26 @@
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAE@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAEXXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAEAAV0@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QBEIXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@00@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCLipSyncDataBankEntry@@@std@@QAEPAVCLipSyncDataBankEntry@@IPBX@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCLipSyncDataBankEntry@@@std@@QAEXPAVCLipSyncDataBankEntry@@I@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$max@I@std@@YIABIABI0@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	60	-	n	n	??4CLipSyncDataBankEntry@@QAEAAV0@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CLipSyncDataBankEntry@@QAE@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CLipSyncDataBankEntry@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$__copy_backward_ptrs@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$_Construct@VCLipSyncDataBankEntry@@V1@@std@@YIXPAVCLipSyncDataBankEntry@@ABV1@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_GCLipSyncDataBankEntry@@QAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	27	-	n	n	??$_Destroy@VCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$__destroy@PAVCLipSyncDataBankEntry@@V1@@std@@YIXPAVCLipSyncDataBankEntry@@00@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$_Destroy@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXXZ
+# gained holds: 0

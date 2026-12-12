@@ -1,0 +1,12 @@
+address	field	new	old	note
+00a43630	auto_re_name	std::__uninitialized_copy<CLipSyncDataBankEntry*,CLipSyncDataBankEntry*>	std::__uninitialized_copy<NGameText::CDataBankTextEntry*,NGameText::CDataBankTextEntry*>	CLipSyncDataBankEntry instantiation (caller vector<CLipSyncDataBankEntry>::_M_insert_overflow 00a43b20)
+00a43720	auto_re_name	std::__copy_backward	_global::CopyBackward_DataBankTextEntry_00a43720	STLport __copy_backward<CLipSyncDataBankEntry*> (caller _M_fill_insert 00a43cd0)
+00a438e0	auto_re_name	std::__copy	_global::Copy_DataBankTextEntry_00a438e0	STLport __copy<CLipSyncDataBankEntry*> (callers resize 00a43f20, ~CLipSyncDataBank, Close)
+00a42ce0	CompilerFlags	/O2 /Oy /W3 /Gr	-	the row's // Flags: /Gr (HEAD spelled __fastcall in a local model instead)
+00a42da0	CompilerFlags	/O2 /Oy /W3 /Gr	-	the row's // Flags: /Gr (HEAD spelled __fastcall in a local model instead)
+00a43500	CompilerFlags	/O2 /Oy /W3 /Gr	-	the row's // Flags: /Gr (HEAD spelled __fastcall in a local model instead)
+00a43670	CompilerFlags	/O2 /Oy /W3 /Gr	-	the row's // Flags: /Gr (HEAD spelled __fastcall in a local model instead)
+00a43720	CompilerFlags	/O2 /Oy /W3 /Gr	-	the row's // Flags: /Gr (HEAD spelled __fastcall in a local model instead)
+00a438e0	CompilerFlags	/O2 /Oy /W3 /Gr	-	the row's // Flags: /Gr (HEAD spelled __fastcall in a local model instead)
+00a43b20	CompilerFlags	/O2 /Oy /W3 /Gr	-	the row's // Flags: /Gr (HEAD spelled __fastcall in a local model instead)
+00a43fd0	CompilerFlags	/O2 /Oy /W3 /Gr	-	follows the included 0x00A42CE0 TU (its row now has // Flags: /Gr)

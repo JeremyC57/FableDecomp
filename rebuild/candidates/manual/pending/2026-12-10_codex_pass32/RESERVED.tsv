@@ -119,7 +119,7 @@ address	name	set	length	note
 00a357b0	C3DMeshObject::SetPositionMatrix	UNMATCHED	320	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp2 (was: Codex pass 32, owner 2026-12-10)
 00a36a80	C3DMeshObject::GetDummyObjectPositionAnimated	UNMATCHED	880	landed 2026-12-11 batches/2026-12-11_landing_c32w_c1 (was: Codex pass 32, owner 2026-12-10)
 00a3a410	CWADBank::AddFile	UNMATCHED	960	Codex pass 32 (owner 2026-12-10)
-00a43cd0	Vector_InsertRange_CDataBankTextEntry	UNMATCHED	352	Codex pass 32 (owner 2026-12-10)
+00a43cd0	Vector_InsertRange_CDataBankTextEntry	UNMATCHED	352	landed 2026-12-12 batches/2026-12-12_landing_c32x_s3a (was: Codex pass 32 (owner 2026-12-10))
 00a43df0	CVertexBufferWin32_SizeofElements	UNMATCHED	130	landed 2026-12-11 batches/2026-12-11_landing_c32v_r1 (was: Codex pass 32, owner 2026-12-10)
 00a43e80	FUN_00a43e80	UNMATCHED	69	landed 2026-12-11 batches/2026-12-11_landing_c32v_r1 (was: Codex pass 32, owner 2026-12-10)
 00a43ed0	FUN_00a43ed0	UNMATCHED	5	landed 2026-12-11 batches/2026-12-11_landing_c32v_r1 (was: Codex pass 32, owner 2026-12-10)

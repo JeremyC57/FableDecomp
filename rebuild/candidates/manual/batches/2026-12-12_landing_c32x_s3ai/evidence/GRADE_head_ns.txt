@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00a42ce0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBankEntry (engine/CLipSyncDataBankEntry.h)
+00a42ce0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a42ce0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42ce0   RELOCATION_MATCH PASS   ~CLipSyncDataBank
+00a42da0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a42da0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42da0   WARN RELOC_NAME: ?Destroy_00a43a00@@YIXPAUSEntry_00a42da0@@0ABUSAllocatorTag_00a42da0@@@Z -> 00a43a00 labelled 'std::__destroy_aux'
+00a42da0   RELOCATION_MATCH PASS   Close
+00a43500   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43500   MATCH            PASS   __uninitialized_fill_n
+00a43630   MATCH            PASS   CDataBankTextEntry*>
+00a43670   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43670   MATCH            PASS   uninitialized_fill_n
+00a43720   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a43720   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43720   MATCH            PASS   CopyBackward_DataBankTextEntry_00a43720
+00a438e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a438e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a438e0   MATCH            PASS   Copy_DataBankTextEntry_00a438e0
+00a43a00   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a43a00   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43a00   MATCH            PASS   __destroy_aux
+00a43b20   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43b20   WARN RELOC_CONFLICT: ??$__destroy_aux@PAVCDataBankTextEntry@NGameText@@@std@@YIXPAVCDataBankTextEntry@NGameText@@0ABU__false_type@0@@Z -> 00a43a00 here, 009cabc0 in landed 009c87c0
+00a43b20   RELOCATION_MATCH PASS   _M_insert_overflow
+00a43fd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  00a42ce0 RELOCATION_MATCH CLipSyncDataBank::??1CLipSyncDataBank
+  00a42da0 RELOCATION_MATCH CLipSyncDataBank::Close
+  00a43500 MATCH std::??$__uninitialized_fill_n@
+  00a43630 MATCH std::??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
+  00a43670 MATCH std::??$uninitialized_fill_n@
+  00a43720 MATCH _global::CopyBackward_DataBankTextEntry_00a43720
+  00a438e0 MATCH _global::Copy_DataBankTextEntry_00a438e0
+  00a43a00 MATCH std::??$__destroy_aux@PAVCDataBankTextEntry@NGameText@@@std@@
+  00a43b20 RELOCATION_MATCH std::vector::_M_insert_overflow
+  00a43fd0 RELOCATION_MATCH CLipSyncDataBank::??_GCLipSyncDataBank@@UAEPAXI@Z

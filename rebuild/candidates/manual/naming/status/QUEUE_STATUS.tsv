@@ -304,13 +304,13 @@ line	tag	address	correct_symbol	status	other_spellings
 306	527	009c5110	?ClearBuffers@CFileInstaller@@QAEXXZ	closed	
 307	527	004014a0	?Calc@CCRC@@SIKKPBXK@Z	closed	
 308	527	00a1ad40	?GetPosInDirection@CNavigatorAStar@@ABE?AVC3DVector@@ABV2@ABVC2DVector@@M@Z	closed	
-309	528	00a43b20	?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z	open	_M_insert_overflow
-310	528	00a43630	??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z	open	??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
-311	528	00a43500	??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z	open	??$__uninitialized_fill_n@PAVCDataBankTextEntry@NGameText@@IV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z
-312	528	00a43670	??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z	open	??$uninitialized_fill_n@PAVCDataBankTextEntry@NGameText@@IV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@IABV12@@Z
-313	528	00a43720	??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	open	?CopyBackward_DataBankTextEntry_00a43720@@YIPAUCDataBankTextEntry@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z
+309	528	00a43b20	?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z	closed	
+310	528	00a43630	??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z	closed	
+311	528	00a43500	??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z	closed	
+312	528	00a43670	??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z	closed	
+313	528	00a43720	??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	closed	
 314	528	00a43890	??$fill@PAVCLipSyncDataBankEntry@@V1@@std@@YIXPAVCLipSyncDataBankEntry@@0ABV1@@Z	closed	
-315	528	00a43a00	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z	partial	??$__destroy_aux@PAVCDataBankTextEntry@NGameText@@@std@@YIXPAVCDataBankTextEntry@NGameText@@0ABU__false_type@0@@Z || ?Destroy_00a43a00@@YIXPAUSEntry_00a42da0@@0ABUSAllocatorTag_00a42da0@@@Z || ?_Destroy@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@@@Z
+315	528	00a43a00	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z	closed	
 316	528	00a39610	??$_M_range_insert@PAU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@00ABUforward_iterator_tag@1@@Z	partial	??$_M_range_insert@PBU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@PBU21@1ABUforward_iterator_tag@1@@Z
 317	528	009b25c0	??$__uninitialized_copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z	closed	
 318	528	00a39460	??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z	partial	??$copy@PBU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PBU10@0PAU10@@Z
@@ -1380,8 +1380,8 @@ line	tag	address	correct_symbol	status	other_spellings
 1431	595	00c18ad0	?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	partial	?RotateRight@PKCTRRedblackTree_00c18ad0@@QAEXPAUPKCTRRedblackNode_00c18ad0@@@Z || ?RotateRight@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z
 1432	595	00c1b200	?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	partial	?RotateLeft@PKCTRRedblackMap_00c1b200@@QAEXPAUPKCTRRedblackNode_00c1b200@@@Z || ?RotateLeft@PKCTRRedblackMap_00c1b470@@QAEXPAUPKCTRRedblackNode_00c1b470@@@Z
 1433	595	00c1b250	?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	partial	?RotateRight@PKCTRRedblackMap_00c1b250@@QAEXPAUPKCTRRedblackNode_00c1b250@@@Z || ?RotateRight@PKCTRRedblackMap_00c1b470@@QAEXPAUPKCTRRedblackNode_00c1b470@@@Z
-1434	595	00c1bb80	?SetLoopStart@CSoundPlayParameters@@QAEXM@Z	open	?SetC@CRecordBuilder_00c16310@@QAEXJ@Z || ?SetLoopStart@CSoundPlayParameters@@QAEXJ@Z || ?SetRangeMin@CChickenSign@@QAEXM@Z || ?Set_00c1bb80@CPKParamSlot_00c1bb80@@QAEXM@Z
-1435	595	00c1bba0	?SetLoopEnd@CSoundPlayParameters@@QAEXM@Z	open	?Set10@CRecordBuilder_00c16310@@QAEXJ@Z || ?SetLoopEnd@CSoundPlayParameters@@QAEXJ@Z || ?SetRangeMax@CChickenSign@@QAEXM@Z || ?Set_00c1bba0@CPKParamSlot_00c1bb80@@QAEXM@Z
+1434	595	00c1bb80	?SetLoopStart@CSoundPlayParameters@@QAEXM@Z	open	?SetC@CRecordBuilder_00c16310@@QAEXJ@Z || ?SetLoopStart@CSoundPlayParameters@@QAEXJ@Z || ?SetMinDist@CSoundPlayParameters@@QAEXM@Z || ?SetRangeMin@CChickenSign@@QAEXM@Z || ?Set_00c1bb80@CPKParamSlot_00c1bb80@@QAEXM@Z
+1435	595	00c1bba0	?SetLoopEnd@CSoundPlayParameters@@QAEXM@Z	open	?Set10@CRecordBuilder_00c16310@@QAEXJ@Z || ?SetLoopEnd@CSoundPlayParameters@@QAEXJ@Z || ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z || ?SetRangeMax@CChickenSign@@QAEXM@Z || ?Set_00c1bba0@CPKParamSlot_00c1bb80@@QAEXM@Z
 1436	595	012bee90	?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B	open	?SAL_EAX30_ListenerProperties@@3U_GUID@@B
 1437	595	00c29f70	?Init@CSoundGroup_00c29ec0@@QAEXPAVCSoundSystem_00c131c0@@JPAUCSoundInstance_00c131c0@@@Z	closed	
 1438	595	00c29ec0	?AddMember@CSoundGroup_00c29ec0@@QAEXPAUCSoundInstance_00c131c0@@@Z	partial	?AddAgent@CSteeringGroup@@QAEXPAVCSteeringAgent@@@Z || ?Update@CTrailListener_00c29f70@@QAEXJ@Z
@@ -1428,7 +1428,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1481	597	00c383d0	?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	partial	?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z
 1482	597	00c257e0	??H@YI?AVC3DVector@@ABV0@0@Z	partial	?Add_00c257e0@@YI?AVC3DVector@@ABV1@0@Z
 1483	597	00c25970	?GetMagnitude@C3DVector@@QBEMXZ	closed	
-1484	597	00c1ba70	?GetMaximum@CUnprovenPackedParameterRange@@QBEMXZ	partial	?GetDamage@CDamageRecord_00c199a0@@QAEMXZ || ?GetLoopEnd@CSoundPlayParameters@@QBEMXZ
+1484	597	00c1ba70	?GetMaximum@CUnprovenPackedParameterRange@@QBEMXZ	partial	?GetDamage@CDamageRecord_00c199a0@@QAEMXZ || ?GetLoopEnd@CSoundPlayParameters@@QBEMXZ || ?GetMaxDist@CSoundPlayParameters@@QBEMXZ
 1485	597	00c20390	??0SEventRecord@@QAE@XZ	open	??0CNavigationLayer@@QAE@XZ || ??0COcclusionBase_00c20390@@QAE@XZ || ??0CPosition_00c2bb10@@QAE@XZ || ??0CSoundPosition@@QAE@XZ
 1486	597	00c203a0	??0CMessageListOwner_00c203a0@@QAE@XZ	closed	
 1487	597	00c13140	?Play_00c13140@CSoundSystem_00c37840@@QAEJJJPBUCSoundPlayParams_00c37840@@@Z	open	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z

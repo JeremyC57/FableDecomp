@@ -1,0 +1,22 @@
+rows 1
+total 64455 {'agree_unverified': 3300, 'agree_std': 5685, 'agree_pdb': 34508, 's
+wrote /tmp/claude-0/s/998039617953/scratchpad/batch/C32_s3a_oracle.tsv
+bounds added 0
+== s3a
+keypayload: 0 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type multi-target before 20 after 20 
+objcheck bad 1 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00a43cd0   RELOCATION_MATCH PASS   Vector_InsertRange_CDataBankTextEntry
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34508, agree_std 5685
+PASS post: /tmp/claude-0/s/998039617953/scratchpad/land/C32_s3a/lc_t/REPORT_post.md
+LANDED_OK_C32_s3a
+rc=0

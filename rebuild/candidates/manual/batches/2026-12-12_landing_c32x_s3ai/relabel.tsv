@@ -1,0 +1,4 @@
+address	module	name
+00a43630	std	__uninitialized_copy<CLipSyncDataBankEntry*,CLipSyncDataBankEntry*>
+00a43720	std	__copy_backward
+00a438e0	std	__copy

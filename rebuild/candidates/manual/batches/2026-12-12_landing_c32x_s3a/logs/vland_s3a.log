@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00a43cd0   WARN STANDIN_LEAF ?_M_fill_insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z (catalog _global::Vector_InsertRange_CDataBankTextEntry; names another function)
+00a43cd0   RELOCATION_MATCH PASS   Vector_InsertRange_CDataBankTextEntry
+
+WINS: 1
+  00a43cd0 RELOCATION_MATCH _global::?_M_fill_insert@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXPAVCLipSyncDataBankEntry@@IABV3@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  global_VectorInsertRangeCDataBankTextEntry_00a43cd0

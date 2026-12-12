@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00a42ce0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBankEntry (engine/CLipSyncDataBankEntry.h)
+00a42ce0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a42ce0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42ce0   HEADER_POLICY    -      ~CLipSyncDataBank
+00a42da0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a42da0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42da0   HEADER_POLICY    -      Close
+00a43500   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43500   HEADER_POLICY    -      __uninitialized_fill_n
+00a43630   MATCH            PASS   CDataBankTextEntry*>
+00a43670   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43670   HEADER_POLICY    -      uninitialized_fill_n
+00a43720   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a43720   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43720   HEADER_POLICY    -      CopyBackward_DataBankTextEntry_00a43720
+00a438e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a438e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a438e0   HEADER_POLICY    -      Copy_DataBankTextEntry_00a438e0
+00a43a00   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a43a00   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43a00   HEADER_POLICY    -      __destroy_aux
+00a43b20   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a43b20   HEADER_POLICY    -      _M_insert_overflow
+00a43fd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00a43630 MATCH std::??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
+  00a43fd0 RELOCATION_MATCH CLipSyncDataBank::??_GCLipSyncDataBank@@UAEPAXI@Z

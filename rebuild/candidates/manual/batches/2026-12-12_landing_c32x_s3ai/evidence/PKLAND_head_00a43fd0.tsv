@@ -1,0 +1,10 @@
+# leaf ??_GCLipSyncDataBank@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CEntryVector@@QAEPAVCLipSyncDataBankEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CEntryVector@@QAEPAVCLipSyncDataBankEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?erase@CEntryVector@@QAEPAVCLipSyncDataBankEntry@@PAV2@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?clear@CEntryVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CEntryVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCResourceBank@@@@QAE@XZ
+EQ	EQ	00a42ce0	a,c	strong	180	180	y	y	??1CLipSyncDataBank@@UAE@XZ

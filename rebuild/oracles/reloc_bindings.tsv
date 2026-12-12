@@ -4019,8 +4019,8 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ??0CResourceBank@@QAE@XZ	009fc5f0	00a42b80
 ??_7CLipSyncDataBank@@6B@	0129d3d4	00a42b80
 ?SetIsStaticMap@CBankFile@@QAEX_N@Z	009d5230	00a42b80
-?Destroy_00a43a00@@YIXPAUSEntry_00a42da0@@0ABUSAllocatorTag_00a42da0@@@Z	00a43a00	00a42da0
-?__copy@@YIPAUSEntry_00a42da0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	00a438e0	00a42da0
+??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z	00a43a00	00a42da0
+??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a438e0	00a42da0
 ?resize@CRetailVector_00a42e70@@QAEXKABUSEntry_00a42e70@@@Z	00a43f20	00a42e70
 ??_7CData@CLipSyncDataBankEntry@@6B@	0129d3a4	00a43580
 ??_7CASuspendableProcess@@6B@	0129d428	00a445d0
@@ -14069,10 +14069,10 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	0099aa90	00a382e0
 ??0?$CArray@VC3DAnimationStateAlpha@@@@QAE@ABV0@@Z	00a3cdd0	00a3d330
 ??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z	00aac580	00a3ecb0
-?_Destroy@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@@@Z	00a43a00	00a42ce0
-?__copy@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	00a438e0	00a42ce0
-??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z	00a43630	00a43b20
-??$__uninitialized_fill_n@PAVCDataBankTextEntry@NGameText@@IV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z	00a43500	00a43b20
+??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z	00a43a00	00a42ce0
+??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a438e0	00a42ce0
+??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_type@0@@Z	00a43630	00a43b20
+??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z	00a43500	00a43b20
 ?CombineMorph@C3DSkeletalMorphTarget@@QAEXABV1@M@Z	00a44f40	00a45260
 ?Reset@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXPAVC3DSkeletalMorphTarget@@@Z	006c3ac0	00a45260
 ?Reset@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@@Z	00a47060	00a454f0
@@ -42266,3 +42266,7 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z	00c1bbf0	00c20580
 ?SetPitchVar@CSoundPlayParameters@@QAEXM@Z	00c1bb60	00c20580
 ?SetProbability@CSoundPlayParameters@@QAEXM@Z	00c1bc70	00c20580
+??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a43720	00a43cd0
+??$fill@PAVCLipSyncDataBankEntry@@V1@@std@@YIXPAVCLipSyncDataBankEntry@@0ABV1@@Z	00a43890	00a43cd0
+??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z	00a43670	00a43cd0
+?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z	00a43b20	00a43cd0

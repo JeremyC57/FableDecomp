@@ -1,0 +1,4 @@
+# leaf ?Copy_DataBankTextEntry_00a438e0@@YIPAVCDataBankTextEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CIVCountedPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??4CDataBankTextEntry@NGameText@@QAEAAV01@ABV01@@Z

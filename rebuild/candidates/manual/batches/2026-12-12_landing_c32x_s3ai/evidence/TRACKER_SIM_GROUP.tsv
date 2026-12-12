@@ -1,0 +1,6 @@
+address	old	new	pdb_spelling	fix	spellings_new
+00a42da0	rtti_identified	agree_pdb	?Close@CLipSyncDataBank@@UAEXXZ	other	?Close@CLipSyncDataBank@@UAEXXZ (self)
+00a43720	standin	agree_std			??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z (00a43cd0,self)
+00a438e0	split_unknown	agree_std			??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z (00a42ce0,00a42da0,00a43f20,self)
+00a43a00	split_unknown	agree_std			??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z (00a42ce0,00a42da0,00a43f20,self)
+00a43b20	agree_unverified	agree_std			?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z (00a43cd0,self)

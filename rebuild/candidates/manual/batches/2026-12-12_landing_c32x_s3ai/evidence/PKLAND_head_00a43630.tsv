@@ -1,0 +1,5 @@
+# leaf ??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CIVCountedPointer_CTextEntry@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CDataBankTextEntry@NGameText@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$_Construct@VCDataBankTextEntry@NGameText@@V12@@std@@YIXPAVCDataBankTextEntry@NGameText@@ABV12@@Z

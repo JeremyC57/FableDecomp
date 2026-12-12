@@ -53875,6 +53875,7 @@ $catalog = @(
         Module = 'CLipSyncDataBank'
         Source = '00/a4/CLipSyncDataBank_scalardeletingdestructor_00a43fd0.cpp'
         TestSource = '00/a4/CLipSyncDataBank_scalardeletingdestructor_00a43fd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'CLandscapeBackgroundPatch_00a43fd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -204849,6 +204850,7 @@ $catalog = @(
         Module = 'CLipSyncDataBank'
         Source = '00/a4/CLipSyncDataBank_Close_00a42da0.cpp'
         TestSource = '00/a4/CLipSyncDataBank_Close_00a42da0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a42da0_TEST PASS'
     }
     [pscustomobject]@{
@@ -235317,6 +235319,7 @@ $catalog = @(
         Module = 'CLipSyncDataBank'
         Source = '00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42ce0.cpp'
         TestSource = '00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42ce0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a42ce0_TEST PASS'
     }
     [pscustomobject]@{
@@ -283048,9 +283051,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a43720'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a4/global_CopyBackwardDataBankTextEntry00a43720_00a43720.cpp'
         TestSource = '00/a4/global_CopyBackwardDataBankTextEntry00a43720_00a43720_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a43720_TEST PASS'
     }
     [pscustomobject]@{
@@ -285075,9 +285079,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a438e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a4/global_CopyDataBankTextEntry00a438e0_00a438e0.cpp'
         TestSource = '00/a4/global_CopyDataBankTextEntry00a438e0_00a438e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a438e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -300841,6 +300846,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/a4/STL_uninitializedfilln_00a43500.cpp'
         TestSource = '00/a4/STL_uninitializedfilln_00a43500_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a43500_TEST PASS'
     }
     [pscustomobject]@{
@@ -300848,6 +300854,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/a4/STL_uninitializedfilln_00a43670.cpp'
         TestSource = '00/a4/STL_uninitializedfilln_00a43670_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a43670_TEST PASS'
     }
     [pscustomobject]@{
@@ -300855,6 +300862,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/a4/STLvector_Minsertoverflow_00a43b20.cpp'
         TestSource = '00/a4/STLvector_Minsertoverflow_00a43b20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a43b20_TEST PASS'
     }
     [pscustomobject]@{
@@ -413647,6 +413655,14 @@ $catalog = @(
         Source = '00/c2/CSoundPlayParameterOverride_ApplyTo_00c20580.cpp'
         TestSource = '00/c2/CSoundPlayParameterOverride_ApplyTo_00c20580_test.cpp'
         PassPattern = '00c20580_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a43cd0'
+        Module = 'std::vector<class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry>>'
+        Source = '00/a4/global_VectorInsertRangeCDataBankTextEntry_00a43cd0.cpp'
+        TestSource = '00/a4/global_VectorInsertRangeCDataBankTextEntry_00a43cd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a43cd0_TEST PASS'
     }
 )
 

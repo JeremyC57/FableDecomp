@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a43720	00a43cd0	relocation identity pair of the new row 00a43cd0
+add	??$fill@PAVCLipSyncDataBankEntry@@V1@@std@@YIXPAVCLipSyncDataBankEntry@@0ABV1@@Z	00a43890	00a43cd0	relocation identity pair of the new row 00a43cd0
+add	??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z	00a43670	00a43cd0	relocation identity pair of the new row 00a43cd0
+add	?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z	00a43b20	00a43cd0	relocation identity pair of the new row 00a43cd0
