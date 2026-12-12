@@ -1,0 +1,7 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+008722d0   RELOCATION_MATCH PASS   UpdateStringLength
+008e8e50   RELOCATION_MATCH PASS   GetStrafingAnimationName
+WINS: 2
+  008722d0 RELOCATION_MATCH NCameraModes::CStringAndCageBase::?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+  008e8e50 RELOCATION_MATCH NCreatureMode::?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z
+EXIT 0

@@ -112,7 +112,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 0084e810	NCameraModes::CBase::AddSubComponent	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	240			
 00856310	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	608			
 00858e00	`anonymousnamespace'::GetHelperPointNamesFromStrikeEventName	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	576			
-008722d0	ParticleMorph_UpdatePositionWithVelocity	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	432			
 00873690	CVertexBufferWin32_UpdateTransform	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	608			
 00875fb0	NCameraModes::DrawSquare	parked (in the pool)	not graded / unknown	UNMATCHED: parked	codex pass24 PARKED: The loop initializer is scheduled after two float stores where retail places it between them at 0x008760C0.	original	1328			
 00879070	NCameraModes::CProjectileWeapon::GetHeightParamForPostionWithPhi	parked (in the pool)	not graded / unknown	UNMATCHED: parked	codex pass24 PARKED: The later two-vector cross products now agree. At 0x008792C1 the retail body keeps the quadratic factor live through a second x87 pop.	original	1264			
@@ -123,7 +122,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 008af990	CombatDialogueManager::GetBestSpeechForCreature	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	688			
 008e28f0	NCreatureMode::CModeThunderLightningStorm::NCreatureMode::CModeThunderLightningStorm::vfunc_3	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	416			
 008e5880	CTCPhysicsStandard::PerformStepBasedMovement	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1216			
-008e8e50	GetStrafeAnimationName	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	416			
 008e9b70	NCreatureMode::CModeStrafe::AnimUpdate	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The shared model keeps the animation decisions and targets. The prologue, construction order and frame stores still differ from retail.	gapscan	1712			
 00914d80	CAIStateGroup_KidWanderNearKids::?Update@CAIStateGroup_KidWanderNearKids@@UAEXXZ	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	368			frame-slot assignment: dead-argument-slot homing and slot sharing follow the callee's visibility -- give the address-tak
 0091b570	CAIStateGroup_SeekPerceivedThing::CAIStateGroup_SeekPerceivedThing::Update	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: Shared list, filter, perception and animation types preserve the call boundaries. The compiler still allocates the actor, list and rectangle temporaries differently.	original	752			x87 operand/evaluation order: VC7.1 canonicalises commutative operands and reassociates sums by operand memory class; kn

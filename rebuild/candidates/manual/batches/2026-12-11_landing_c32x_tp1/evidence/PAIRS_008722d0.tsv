@@ -1,0 +1,4 @@
+symbol	target	witness
+?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0	008722d0
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008722d0
+?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	0084d080	008722d0

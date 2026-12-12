@@ -8261,7 +8261,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10379	land1116p23	00a154d0	?AddNavigatorToQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@_NM@Z	closed	
 10380	land1116p23	00c53400	??0CHLRvbParams@@QAE@XZ	closed	
 10381	land1116p23	007d1260	??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z	closed	
-10382	land1116p23	007d00f0	?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ	no_binding	
+10382	land1116p23	007d00f0	?FrameUpdate@CTCTavernGameShoveHaPenny@@UAEXXZ	closed	
 10383	land1116p23	0089c910	?CanThingBe_Sensed_ByOtherThing@CGameScriptInterface@@ABE_NABVCScriptThing@@0J@Z	closed	
 10384	land1116p23	00654af5	??$IS_THING_ALIVE@PAVCThingObject@@@@YI_NABQAVCThingObject@@@Z	closed	
 10385	land1116p23	005508d0	??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z	closed	

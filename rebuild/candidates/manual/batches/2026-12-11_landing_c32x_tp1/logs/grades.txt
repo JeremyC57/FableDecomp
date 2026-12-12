@@ -1,0 +1,2 @@
+008722d0   RELOCATION_MATCH PASS   UpdateStringLength
+008e8e50   RELOCATION_MATCH PASS   GetStrafingAnimationName

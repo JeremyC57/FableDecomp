@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+008722d0	NCameraModes::CStringAndCageBase	UpdateStringLength	ParticleMorph_UpdatePositionWithVelocity	_global
+008e8e50	NCreatureMode	GetStrafingAnimationName	GetStrafeAnimationName	_global

@@ -1,0 +1,7 @@
+# vgrade.py, no strict env
+008722d0   RELOCATION_MATCH PASS   UpdateStringLength
+008e8e50   RELOCATION_MATCH PASS   GetStrafingAnimationName
+WINS: 2
+  008722d0 RELOCATION_MATCH NCameraModes::CStringAndCageBase::?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+  008e8e50 RELOCATION_MATCH NCreatureMode::?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z
+EXIT 0

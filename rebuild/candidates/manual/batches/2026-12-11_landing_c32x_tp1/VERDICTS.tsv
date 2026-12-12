@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+008722d0	NCameraModes::CStringAndCageBase	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none
+008e8e50	NCreatureMode	RELOCATION_MATCH	strict + non-strict (RELOCATION_MATCH PASS); gates in evidence/GATES.txt; test links-row	none

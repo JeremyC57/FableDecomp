@@ -413450,6 +413450,20 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '007d00f0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '008722d0'
+        Module = 'NCameraModes::CStringAndCageBase'
+        Source = '00/87/NCameraModesCStringAndCageBase_UpdateStringLength_008722d0.cpp'
+        TestSource = '00/87/NCameraModesCStringAndCageBase_UpdateStringLength_008722d0_test.cpp'
+        PassPattern = '008722d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008e8e50'
+        Module = 'NCreatureMode'
+        Source = '00/8e/NCreatureMode_GetStrafingAnimationName_008e8e50.cpp'
+        TestSource = '00/8e/NCreatureMode_GetStrafingAnimationName_008e8e50_test.cpp'
+        PassPattern = '008e8e50_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

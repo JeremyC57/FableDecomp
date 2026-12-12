@@ -1,0 +1,3 @@
+address	module	name	length
+008722d0	NCameraModes::CStringAndCageBase	UpdateStringLength	419
+008e8e50	NCreatureMode	GetStrafingAnimationName	405

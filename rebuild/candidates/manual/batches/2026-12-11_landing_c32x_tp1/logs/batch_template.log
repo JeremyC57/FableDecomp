@@ -1,0 +1,9 @@
+== tp1
+keypayload: 0 texts changed
+vland rc=0
+WINS: 2
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+{} misses 0 multi-target before 20 after 20 new [] 
+objcheck bad 0 of 2
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

@@ -26109,7 +26109,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00871fd0	UpdateXYVars	NCameraModes::CStringAndCageBase	__thiscall	void	1	CStringAndCageBase *	1	yes	accepted									
 00872050	UpdateZVars	NCameraModes::CStringAndCageBase	__thiscall	void	1	CStringAndCageBase *	1	yes	accepted									
 00872110	UpdateAutoGoBehind	NCameraModes::CStringAndCageBase	__thiscall	void	2	CStringAndCageBase *,C3DVector *	1	yes	accepted									
-008722d0	ParticleMorph_UpdatePositionWithVelocity	_global	unknown	undefined	0		0	yes	accepted									
+008722d0	UpdateStringLength	NCameraModes::CStringAndCageBase	unknown	undefined	0		0	yes	accepted									
 00872480	GetDefaultFOV	NCameraModes::CZTargetNew	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00872490	InitialiseTransitionVariables	NCameraModes::CZTargetNew	__thiscall	void	1	CZTargetNew *	1	yes	accepted									
 00872630	OnInit	NCameraModes::CStringAndCageBase	__thiscall	void	1	CStringAndCageBase *	1	yes	accepted									
@@ -29566,7 +29566,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008e8d60	CCreatureAction_BriarRoseConcentrateInto	CCreatureAction_BriarRoseConcentrateInto	__thiscall	undefined	2	CCreatureAction_ActivateQuest *,CCreatureAction_ActivateQuest *	0	yes	accepted									
 008e8db0	Clone	CCreatureAction_BriarRoseInvulnerableTeleport	__thiscall	CCreatureActionBase *	1	CCreatureAction_BriarRoseInvulnerableTeleport *	1	yes	accepted									
 008e8de0	CCreatureAction_BriarRoseInvulnerableTeleport	CCreatureAction_BriarRoseInvulnerableTeleport	__thiscall	undefined	2	CCreatureAction_PickUpJug *,CCreatureAction_PickUpJug *	0	yes	accepted									
-008e8e50	GetStrafeAnimationName	_global	unknown	undefined	0		0	yes	accepted									
+008e8e50	GetStrafingAnimationName	NCreatureMode	unknown	undefined	0		0	yes	accepted									
 008e8ff0	GetStrafingAnimationName	NCreatureMode	__fastcall	CCharString	2	CThing *,EMovementType	1	yes	accepted									
 008e9080	GetAnimDistanceAndIndexFromAnimName	NCreatureMode	unknown	undefined	0		0	yes	accepted									
 008e9110	GetMovementSpeed	NCreatureMode::CModeStrafe	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

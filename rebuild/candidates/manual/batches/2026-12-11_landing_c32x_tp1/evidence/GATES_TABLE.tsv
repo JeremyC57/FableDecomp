@@ -1,0 +1,3 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+008722d0	RELOCATION_MATCH	PASS	-	?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAA	egor,fablewin	-	genuine	genuine	-	-	3	0	-	-	-	UpdateStringLength
+008e8e50	RELOCATION_MATCH	PASS	-	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@A	egor,fablewin	-	genuine	genuine	-	-	6	0	-	?fabs@@YAMM@Z[2]@00415a10;?Cross@C3DVector@@QBE?BV1@ABV1@@Z[2]@00c25860	-	GetStrafingAnimationName

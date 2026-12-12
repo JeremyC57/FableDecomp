@@ -1,0 +1,8 @@
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GFFastSqrt@@YIMM@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	45	-	n	n	??KC3DVector@@QBE?BV0@M@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetMagnitude2D@C3DVector@@QBEMXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$GetRollingAverage@M@CTools@NCameraModes@@QBEMABM0M@Z
+# gained holds: 0
