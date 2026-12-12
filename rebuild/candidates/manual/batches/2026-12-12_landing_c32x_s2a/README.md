@@ -10,8 +10,8 @@ gates. Codex's sources; tests ported (each links the row object). Agent README: 
 
 ## Names
 Neither name is in a PDB name set, FSE, EgoCore or the strings; both go to descriptive_names.tsv (basis as above). 0x00C0B570 is the
-three-float overload that the landed two-float wrapper 0x00C0B880 (`?SetTarget@CRampedParam@@QAEXMM@Z`, `style`) and the landed
-0x00C461E0 call; the manifest's old `CAngleInterpolator::SetTarget` (CAngleInterpolator is in no PDB set) is replaced, one address, one
+three-float overload that the landed two-float wrapper 0x00C0B880 (`?SetTarget@CRampedParam@@QAEXMM@Z`, `style`) calls (its one
+reloc_bindings line; corrected 2026-12-12: an earlier text also named 0x00C461E0, which is an open Codex row, not landed); the manifest's old `CAngleInterpolator::SetTarget` (CAngleInterpolator is in no PDB set) is replaced, one address, one
 name. 0x00C35290 is slot 0 of the CVirtualPlayer table at 0x012B37DC; CSoundEvent::Update 0x00C21A50 calls it with GetPitch. The agent's
 `best-evidence:` bases were changed by the coordinator to the two forms descriptive_check.py accepts.
 

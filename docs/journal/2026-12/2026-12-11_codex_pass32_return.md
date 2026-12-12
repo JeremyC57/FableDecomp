@@ -56,6 +56,35 @@ multi-target lines 20 -> 20.
 Bucket A: 44 landed, 60 open (`c32w/AGENT_HELD.tsv`); buckets B / C / D 0 landed. Rulings: R-TUMATE keep, R-VT-SLOTDEBT slot-owner unit, R-VT-NORTTI vtnortti.py,
 R-PK-GSELF-2 0x007FF2F0 through as debt (`c32w/README.md`).
 
+## Agent C32X (open bucket A rows, then the rest), 2026-12-11 / 12
+C32X regates every open Codex pass 32 row on repo tools and hands back runs: new rows (R56-2 route, `coordinator/c32/land_c32.sh` +
+`commit_c32.sh`) and in-place runs that rename or re-author landed rows so a new row's table lines don't split them (`land_cw.sh` +
+`cwrec.py`, session_kit/run_template.sh with land_check pre / land / post). Records: `batches/2026-12-1[12]_landing_c32x_*`. On 2026-12-12
+100 of the 216 pass 32 rows have a landed source (a count of `rebuild/src/compiled/**/*_<addr>.cpp` over ROWS.tsv).
+
+The container restarted at 02:40 on 2026-12-12. The lane was rebuilt (retail exe and debug PDBs re-downloaded from the owner's links;
+every SHA-1 checked). The coordinator's wrappers and the agent's tools were rewritten into the repo (`lane_tools/coordinator/c32/`,
+`lane_tools/c32x/`).
+
+Landed since the restart: k1 / k2 / k1n (in place + 4 new rows), s1b (4), s1e (0x00BDB750 respelled) + s1d (0x00A12D20), s2a
+(CRampedParam::SetTarget, CVirtualPlayer::SetPitch), s2bi (CImaAdpcmCodec ctor / dtor respelled) + s2b (DecodeXboxAdpcm), s2di
+(CCountedPointer<CLipSyncDataBank>::Reset re-authored) + s2d (CASoundManager::RegisterSoundBank). Every record: tracker exactly the
+expected moves, 0 new splits, multi-target lines 20 -> 20.
+
+Rulings (coordinator):
+- **R-EHSTATIC** (2026-12-12, s2b): a compiler-generated TU-local EH static (`__ehhandler$`, the `$L` unwind funclet) reading NOADDR in
+  pk_all, which resolves TU-local names only through the leaf's relocation pairs, is exempt from R524-1 when pk_all `--addrs` with the retail
+  operand addresses (read from Fable.exe: the prologue `push`, the funclet's `jmp`) reads it EQ. It lands with a debt line (DEBT.tsv).
+- **R-STDLEAF**: objcheck9 `leaf:` lines for std instances and for descriptive leaves are expected, not a stop.
+- Descriptive bases are `style` or `one-source:<which>` only (descriptive_check.py); agent `best-evidence:` forms are rewritten.
+- libpk/CSoundPlayParameters.h `class` -> `struct` (S2C-1): approved in principle (no PDB names the record; the tables spell it U),
+  conditional on a recompile of every landed file that includes it (33 sources, 26 tests, through 10 libpk headers) showing no byte change
+  and no name change against a V table line.
+
+Held: 0x004A1CB0 (new split on 0x00AEB990 and LNK2005 against 0x0049D000; unit REWORK:00aeb990, which first needs the real FindVisible
+0x00AEB2D0), 0x00CBFB7D (T3 nf311 / nf326, restored). Fixes found while landing: the agent's s2b `--addrs` evidence was a traceback
+(FABLE_EXE unset), so the coordinator re-ran it; c32book's flags check now strips the BASE_FLAGS prefix that the catalog stores.
+
 ## Next
 One agent at a time: C32X on the 60 open bucket A rows (CScriptThing slot-owner unit, tracker units, pk_all, 0x00D67890 by vtnortti,
 0x008F12D0's opt-in + 0x008F0B20 port, the 0x00A868C0 caller unit, tests, bounds, naming), then buckets B, C and D, then the rows that do
