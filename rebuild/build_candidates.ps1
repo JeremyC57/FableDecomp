@@ -413576,6 +413576,34 @@ $catalog = @(
         TestSource = '00/cb/global_PlayCutsceneSound_00cbf7fe_test.cpp'
         PassPattern = '00cbf7fe_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00935580'
+        Module = 'CAIStateGroup_MinionFaceHero'
+        Source = '00/93/CAIStateGroupMinionFaceHero_IsRunnableCAIStateGroupMinionFaceHeroUAENXZ_00935580.cpp'
+        TestSource = '00/93/CAIStateGroupMinionFaceHero_IsRunnableCAIStateGroupMinionFaceHeroUAENXZ_00935580_test.cpp'
+        PassPattern = '00935580_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006cddf0'
+        Module = 'CGroundNavigatorExternalInterface'
+        Source = '00/6c/CGroundNavigatorExternalInterface_IsMovementBlockedAtCGroundNavigatorExternalInter_006cddf0.cpp'
+        TestSource = '00/6c/CGroundNavigatorExternalInterface_IsMovementBlockedAtCGroundNavigatorExternalInter_006cddf0_test.cpp'
+        PassPattern = '006cddf0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007f7ef0'
+        Module = 'std'
+        Source = '00/7f/FindifCThingstd_unarynegateCIsTriggerActivated_007f7ef0.cpp'
+        TestSource = '00/7f/FindifCThingstd_unarynegateCIsTriggerActivated_007f7ef0_test.cpp'
+        PassPattern = '007f7ef0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009478a0'
+        Module = 'CAIStateGroup_StayNearFoodHall'
+        Source = '00/94/CAIStateGroupStayNearFoodHall_IsRunnableCAIStateGroupStayNearFoodHallUAENXZ_009478a0.cpp'
+        TestSource = '00/94/CAIStateGroupStayNearFoodHall_IsRunnableCAIStateGroupStayNearFoodHallUAENXZ_009478a0_test.cpp'
+        PassPattern = '009478a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

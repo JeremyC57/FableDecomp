@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@PBVCThingPlayerCreature@@@Z	006892a0	00935580	relocation identity pair of the new row 00935580
+add	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z	006ce300	006cddf0	relocation identity pair of the new row 006cddf0
+add	??0?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PBVCThingCreatureBase@@@1@@Z	006ce210	006cddf0	relocation identity pair of the new row 006cddf0
+add	??1?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ	006ce220	006cddf0	relocation identity pair of the new row 006cddf0
+add	?reserve@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXI@Z	006ce230	006cddf0	relocation identity pair of the new row 006cddf0
+add	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z	007f7e70	007f7ef0	relocation identity pair of the new row 007f7ef0
+add	??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z	00947810	009478a0	relocation identity pair of the new row 009478a0
+add	?GetGatherPosInBuilding@CThingAICreature@@QBE?AVC3DVector@@V?$CIntelligentPointer@$$CBVCThingBuilding@@@@@Z	008334f0	009478a0	relocation identity pair of the new row 009478a0

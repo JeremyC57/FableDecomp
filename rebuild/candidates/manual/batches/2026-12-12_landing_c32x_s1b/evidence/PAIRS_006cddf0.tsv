@@ -1,0 +1,13 @@
+symbol	target	witness
+??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z	006ce300	006cddf0
+??0?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PBVCThingCreatureBase@@@1@@Z	006ce210	006cddf0
+??1?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ	006ce220	006cddf0
+?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	006cddf0
+?GFGetShortestDistance2DSquaredBetweenPointAndLine@@YIMABVC2DVector@@00AAM@Z	00a443a0	006cddf0
+?GFastOneOverSqrtTable@@3PAKA	013ce558	006cddf0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	006cddf0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	006cddf0
+?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	006cddf0
+?PeekThingSearchTools@CThing@@IBEABVCThingSearchTools@@XZ	004c7a60	006cddf0
+?reserve@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXI@Z	006ce230	006cddf0
+__ftol2	00bfea70	006cddf0

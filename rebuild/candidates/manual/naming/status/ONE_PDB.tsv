@@ -1772,7 +1772,7 @@ address	set	witnessed_by_other_row	symbol
 0062df00	fablewin	n	?IsToReplaceItemIfRemoved@CCreatureAction_PlayerInteractionFlirt@@UBE_NXZ
 0062dfd0	fablewin	n	?PerformAction@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ
 0062dfe0	fablewin	n	?IsToHaveEmptyHands@CCreatureAction_TavernGameMasterInteraction@@UBE_NXZ
-0062e7e0	fablewin	n	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z
+0062e7e0	fablewin	y	?push_back@?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAEXABQAVCThingMarker@@@Z
 0062e840	fablewin	y	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z
 0062e9f0	fablewin	y	?PerformAction@CCombatActionBase@@UAEXXZ
 0062ea00	fablewin	y	?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
@@ -4327,8 +4327,8 @@ address	set	witnessed_by_other_row	symbol
 009f4a00	fablewin	n	??0CScratchBuffer@@QAE@XZ
 009f61c0	fablewin	n	??_GCInputEvent@@QAEPAXI@Z
 009f7dc0	fablewin	y	?size@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QBEIXZ
-009f7e40	fablewin	n	?push_front@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z
-009f7ec0	fablewin	n	?push_back@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z
+009f7e40	fablewin	y	?push_front@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z
+009f7ec0	fablewin	y	?push_back@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXABUCPendingQuery@CVsyncCallbackTimer@@@Z
 009f81c0	fablewin	n	??1CGraphicDataBankInfo@CGraphicBankManager@@QAE@XZ
 009f98d0	fablewin	n	?remove@?$list@PAVCProfile@@V?$allocator@PAVCProfile@@@std@@@std@@QAEXABQAVCProfile@@@Z
 009f9990	fablewin	n	??0CProfileTreeEntry@CProfileManager@@QAE@XZ

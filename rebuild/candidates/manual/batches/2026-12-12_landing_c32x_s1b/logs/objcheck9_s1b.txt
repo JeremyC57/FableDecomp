@@ -1,0 +1,2 @@
+007f7ef0 ['leaf:??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@']
+objcheck bad 1 of 4

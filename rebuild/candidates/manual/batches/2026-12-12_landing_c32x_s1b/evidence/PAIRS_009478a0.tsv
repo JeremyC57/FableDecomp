@@ -1,0 +1,13 @@
+symbol	target	witness
+??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z	00947810	009478a0
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	009478a0
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	009478a0
+??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	01244344	009478a0
+?GetGatherPosInBuilding@CThingAICreature@@QBE?AVC3DVector@@V?$CIntelligentPointer@$$CBVCThingBuilding@@@@@Z	008334f0	009478a0
+?GetNearestBuildingWithProperty@CTCVillage@@QAEPAVCThingBuilding@@ABVC3DVector@@W4ESimBuildingProperty@@@Z	00658e38	009478a0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	009478a0
+?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	007ee540	009478a0
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	009478a0
+?IsMealTime@CAIStateGroup_StayNearFoodHall@@ABE_NXZ	00947840	009478a0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	009478a0
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	009478a0

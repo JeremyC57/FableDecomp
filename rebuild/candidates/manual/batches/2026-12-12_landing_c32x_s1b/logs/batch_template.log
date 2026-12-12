@@ -1,0 +1,9 @@
+== s1b
+keypayload: 0 texts changed
+vland rc=0
+WINS: 4
+LANDED 4 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?GetGatherPosInBuilding@CThingAICreature@@QBE?AVC3DVector@@V?$CIntelligentPointer@$$CBVCThingBuilding@@@@@Z	008334f0	009478a0	relocation identity pair o multi-target before 20 after 20 new [] 
+objcheck bad 1 of 4
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

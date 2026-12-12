@@ -17091,7 +17091,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006cdc70	GetPThingToNotAvoid	CGroundNavigatorExternalInterface	__thiscall	CSteeringAgent const *	1	CGroundNavigatorExternalInterface *	1	yes	accepted									
 006cdd00	GetProximityForDirectApproach	CGroundNavigatorExternalInterface	__thiscall	float	1	CGroundNavigatorExternalInterface *	1	yes	accepted									
 006cdd50	~CGroundNavigatorExternalInterface	CGroundNavigatorExternalInterface	__thiscall	void	1	CGroundNavigatorExternalInterface *	1	yes	accepted									
-006cddf0	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	CGroundNavigatorExternalInterface	__thiscall	bool	5	CGroundNavigatorExternalInterface *,C3DVector *,C3DVector *,bool *,bool *	1	yes	accepted									
+006cddf0	IsMovementBlockedAt	CGroundNavigatorExternalInterface	__thiscall	bool	5	CGroundNavigatorExternalInterface *,C3DVector *,C3DVector *,bool *,bool *	1	yes	accepted									
 006ce210	vector	std::vector<const CThingCreatureBase*>	__thiscall	undefined	1	CIndexBuffer *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6c\CIndexBuffer_CIndexBuffer_006ce210.cpp
 006ce220	~vector	std::vector<const CThingCreatureBase*>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6c\CActiveFile_OnReadFinished_006ce220.cpp
 006ce230	reserve	std::vector<const CThingCreatureBase*>	unknown	undefined	0		0	yes	accepted									
@@ -23594,7 +23594,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f7b70	_For_each<CThing**,CInformTriggerOfReceptorDeath>	std	__fastcall	CInformTriggerOfReceptorDeath	3	CThing * *,CThing * *,CInformTriggerOfReceptorDeath	1	yes	accepted									
 007f7c10	__find_if	std	unknown	undefined	0		0	yes	accepted									
 007f7e70	operator()	std::unary_negate<CIsTriggerActivated>	unknown	undefined	0		0	yes	accepted									
-007f7ef0	_Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>	_Find_if<CThing**,std	__fastcall	CThing * *	3	CThing * *,CThing * *,unary_negate<CIsTriggerActivated>	1	yes	accepted									
+007f7ef0	__find_if<class CThing **, class std::unary_negate<class CIsTriggerActivated>>	std	__fastcall	CThing * *	3	CThing * *,CThing * *,unary_negate<CIsTriggerActivated>	1	yes	accepted									
 007f80c0	SetDoorState	CTCActivationReceptorDoor	__thiscall	void	2	CTCActionUseAcceptBoast *,CThing *	1	yes	accepted									
 007f8120	Activate	CTCActivationReceptorDoor	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007f8140	Deactivate	CTCActivationReceptorDoor	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -31751,7 +31751,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009352c0	Update	CAIStateGroup_PerformAction	__thiscall	void	1	CAIStateGroup_PerformAction *	1	yes	accepted									
 00935500	CIntelligentPointer	CIntelligentPointer<const CThing>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
 00935530	Cleanup	CAIStateGroup_MinionFaceHero	__thiscall	void	1	CAIStateGroup_MinionFaceHero *	1	yes	accepted									
-00935580	?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ	CAIStateGroup_MinionFaceHero	__thiscall	bool	1	CAIStateGroup_MinionFaceHero *	1	yes	accepted									
+00935580	IsRunnable	CAIStateGroup_MinionFaceHero	__thiscall	bool	1	CAIStateGroup_MinionFaceHero *	1	yes	accepted									
 009357f0	Update	CAIStateGroup_MinionFaceHero	__thiscall	void	1	CAIStateGroup_MinionFaceHero *	1	yes	accepted									
 00935970	Dtor_CCreatureActionBaseBase_00935970	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\93\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00935970.cpp
 00935a10	IsThingDead_00935a10	_global	__fastcall	bool	1	CIntelligentPointer<CThingPhysical_const_> *	1	yes	accepted									
@@ -32074,7 +32074,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00947780	GetAllLeafThings<CThingBuilding,std::vector<CThing*>,CThingFilter_HasTC>	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_EnemyCreature,CThingFilter_InMap> *,vector<CThingAICreature*,std::allocator<CThingAICreature*>_> *	1	yes	accepted									
 00947810	CIntelligentPointer<CThingBuilding>	CIntelligentPointer<const CThingBuilding>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
 00947840	IsMealTime	CAIStateGroup_StayNearFoodHall	__thiscall	bool	1	CAIStateGroup_WorkBase<CAIStateGroupBase> *	1	yes	accepted									
-009478a0	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	CAIStateGroup_StayNearFoodHall	__thiscall	bool	1	CAIStateGroup_StayNearFoodHall *	1	yes	accepted									
+009478a0	IsRunnable	CAIStateGroup_StayNearFoodHall	__thiscall	bool	1	CAIStateGroup_StayNearFoodHall *	1	yes	accepted									
 00947a30	Update	CAIStateGroup_StayNearFoodHall	__thiscall	void	1	CAIStateGroup_StayNearFoodHall *	1	yes	accepted									
 00947b70	CCreatureAction_PickUpTankard	CCreatureAction_PickUpTankard	__thiscall	undefined	3	CCreatureAction_RemoveFoodFromTable *,CThingCreatureBase *,CThing *	0	yes	accepted									
 00947bc0	Dtor_CCreatureActionBaseBase_00947bc0	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\94\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00947bc0.cpp

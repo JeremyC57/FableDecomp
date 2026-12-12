@@ -30071,3 +30071,7 @@ address	symbol	status	leaf_given
 0091b570	?Update@CAIStateGroup_SeekPerceivedThing@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_SeekPerceivedThing@@UAEXXZ
 009f73c0	?OnPostSwapScreens@CVsyncCallbackTimer@@QAEXXZ	RELOCATION_MATCH	?OnPostSwapScreens@CVsyncCallbackTimer@@QAEXXZ
 00cbf7fe	?PlayCutsceneSound@@YIXAAV?$map@HVCCharString@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@3@@std@@H@Z	RELOCATION_MATCH	?PlayCutsceneSound@@YIXAAV?$map@HVCCharString@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@3@@std@@H@Z
+00935580	?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ
+006cddf0	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	RELOCATION_MATCH	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
+007f7ef0	??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z
+009478a0	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ

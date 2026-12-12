@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00935580   WARN STANDIN_LEAF ?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ (catalog CAIStateGroup_MinionFaceHero::?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ; names another function)
+00935580   RELOCATION_MATCH PASS   ?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ
+006cddf0   WARN STANDIN_LEAF ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z (catalog CGroundNavigatorExternalInterface::?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z; names another function)
+006cddf0   RELOCATION_MATCH PASS   ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
+007f7ef0   WARN STANDIN_LEAF ??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z (catalog _Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>; names another function)
+007f7ef0   RELOCATION_MATCH PASS   unary_negate<CIsTriggerActivated>_>
+009478a0   WARN RELOC_NAME: ??$?0VCThingBuilding@@@?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAE@AAV?$CIntelligentPointer@VCThingBuilding@@@@@Z -> 00947810 labelled 'CIntelligentPointer<const CThingBuilding>::CIntelligentPointer<CThingBuilding>'
+009478a0   WARN STANDIN_LEAF ?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ (catalog CAIStateGroup_StayNearFoodHall::?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ; names another function)
+009478a0   RELOCATION_MATCH PASS   ?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ
+
+WINS: 4
+  00935580 RELOCATION_MATCH CAIStateGroup_MinionFaceHero::?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ
+  006cddf0 RELOCATION_MATCH CGroundNavigatorExternalInterface::?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
+  007f7ef0 RELOCATION_MATCH _Find_if<CThing**,std::??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z
+  009478a0 RELOCATION_MATCH CAIStateGroup_StayNearFoodHall::?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ
+
+LANDED 4 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupMinionFaceHero_IsRunnableCAIStateGroupMinionFaceHeroUAENXZ_00935580
+  CGroundNavigatorExternalInterface_IsMovementBlockedAtCGroundNavigatorExternalInter_006cddf0
+  FindifCThingstd_unarynegateCIsTriggerActivated_007f7ef0
+  CAIStateGroupStayNearFoodHall_IsRunnableCAIStateGroupStayNearFoodHallUAENXZ_009478a0

@@ -1,0 +1,4 @@
+00935580   RELOCATION_MATCH PASS   ?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ
+006cddf0   RELOCATION_MATCH PASS   ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
+007f7ef0   RELOCATION_MATCH PASS   unary_negate<CIsTriggerActivated>_>
+009478a0   RELOCATION_MATCH PASS   ?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ

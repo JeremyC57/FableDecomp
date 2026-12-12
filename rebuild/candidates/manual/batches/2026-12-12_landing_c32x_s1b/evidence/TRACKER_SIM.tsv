@@ -1,0 +1,4 @@
+address	old	new	pdb_spelling	fix	spellings_new
+006cddf0	-	agree_pdb	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	other	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z (self)
+00935580	-	agree_pdb	?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ	other	?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ (self)
+009478a0	-	agree_pdb	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	other	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ (self)

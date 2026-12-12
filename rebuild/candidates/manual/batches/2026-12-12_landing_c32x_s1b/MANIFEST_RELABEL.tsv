@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+00935580	CAIStateGroup_MinionFaceHero	IsRunnable	CAIStateGroup_MinionFaceHero::?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ	CAIStateGroup_MinionFaceHero
+006cddf0	CGroundNavigatorExternalInterface	IsMovementBlockedAt	CGroundNavigatorExternalInterface::?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	CGroundNavigatorExternalInterface
+007f7ef0	std	__find_if<class CThing **, class std::unary_negate<class CIsTriggerActivated>>	_Find_if<CThing**,std::_Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>	_Find_if<CThing**,std::_Find_if<CThing**,std
+009478a0	CAIStateGroup_StayNearFoodHall	IsRunnable	CAIStateGroup_StayNearFoodHall::?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	CAIStateGroup_StayNearFoodHall

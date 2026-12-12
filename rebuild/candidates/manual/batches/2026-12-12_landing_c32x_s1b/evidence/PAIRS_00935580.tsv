@@ -1,0 +1,16 @@
+symbol	target	witness
+??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@PBVCThingPlayerCreature@@@Z	006892a0	00935580
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00935580
+?ConstantFPS@CMainGameComponent@@1JA	01375550	00935580
+?GFWorld3DDistanceSmallerThan@@YI_NABVC3DVector@@0M@Z	006614f0	00935580
+?GFastOneOverSqrtTable@@3PAKA	013ce558	00935580
+?GetFrame@CWorld@@SIJXZ	0049d870	00935580
+?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	00935580
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00935580
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00935580
+?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ	00744830	00935580
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	00935580
+?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	00935580
+?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ	008fcf80	00935580
+?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	00935580
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	00935580
