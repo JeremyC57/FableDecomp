@@ -1,0 +1,5 @@
+# leaf ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b51d0@@QAE@XZ
+EQ	EQ	00c36d60	a,b,c	strong	18	18	y	y	??0CVtable_012b51d0@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1320
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z

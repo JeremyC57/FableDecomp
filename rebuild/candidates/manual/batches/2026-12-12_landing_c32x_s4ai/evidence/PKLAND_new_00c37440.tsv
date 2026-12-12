@@ -1,0 +1,6 @@
+# leaf ??_GCMaxValueVisitor@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+EQ	EQ	00c36da0	b	strong	16	16	n	n	??0CMaxValueVisitor@@QAE@XZ
+EQ	EQ	00c37430	a	pickany	7	7	y	y	??1CMaxValueVisitor@@UAE@XZ

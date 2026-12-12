@@ -1,0 +1,3 @@
+# C32X gate summary (one line per row): grade strict / non-strict, test, purity src/test, banned text, PDB sets, pk_all counts, link dups, vtgate2, tracker
+00c371c0	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb -	pk [4 NOADDR  1leaf]	link [definers=0 no_object=0 own_dups=0]	vt []	self standin-->split_unknown	warns RELOC_NAME,RELOC_NAME,RELOC_NAME,STANDIN_LEAF	test links-row
+tracker: 6 moves, 5 new splits; link: 0 duplicates, every definer compiled

@@ -1,0 +1,24 @@
+# deflink (tools/deflink.py) over the 26 new s4ai objects plus the new s4a 00c371c0 object; HEAD's 26 objects below for comparison.
+# Every new duplicate group has a HEAD counterpart under the old names (36d80/36fb0/01214558 ctor; 36da0/37000/0121456a ctor;
+# the parent/Unwind included-TU pairs). The thin rows 37400/37410 and 37430/37440 now include the 36d80 / 36da0 ctor TUs, so they
+# join those groups; HEAD's thin-row pairs (??1T, CLandscape...) are gone. The s4a object adds no duplicate.
+## new
+DUP ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z [('00c36d80.obj', 1, 18), ('00c36fb0.obj', 1, 18), ('00c37400.obj', 1, 18), ('00c37410.obj', 1, 18), ('01214558.obj', 1, 18)]
+DUP ??0CMaxValueVisitor@@QAE@XZ [('00c36da0.obj', 1, 16), ('00c37000.obj', 1, 16), ('00c37430.obj', 1, 16), ('00c37440.obj', 1, 16), ('0121456a.obj', 1, 16)]
+DUP ??0CVtable_012b51d0@@QAE@PAX@Z [('00c36e00.obj', 1, 18), ('01214534.obj', 1, 18)]
+DUP ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z [('00c36e00.obj', 1, 77), ('01214534.obj', 1, 77)]
+DUP ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z [('00c36fb0.obj', 1, 77), ('01214558.obj', 1, 77)]
+DUP ?GetMaxRadius@CGridCursor@@QAEMXZ [('00c37000.obj', 1, 74), ('0121456a.obj', 1, 74)]
+DUP ?UpdateRadius@CGridCursor@@QAEXXZ [('00c37050.obj', 1, 215), ('0121457c.obj', 1, 215), ('01214584.obj', 1, 215)]
+definers 26 duplicates 7
+## head
+DUP ??0CVtable_012b51e0@@QAE@PAX@Z [('00c36d80.obj', 1, 18), ('00c36fb0.obj', 1, 18), ('01214558.obj', 1, 18)]
+DUP ??0CMaxValueVisitor@@QAE@XZ [('00c36da0.obj', 1, 16), ('00c37000.obj', 1, 16), ('0121456a.obj', 1, 16)]
+DUP ??0CVtable_012b51d0@@QAE@PAX@Z [('00c36e00.obj', 1, 18), ('01214534.obj', 1, 18)]
+DUP ?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z [('00c36e00.obj', 1, 77), ('01214534.obj', 1, 77)]
+DUP ?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z [('00c36fb0.obj', 1, 77), ('01214558.obj', 1, 77)]
+DUP ?GetMaxValue@CVoiceSet@@QAEMXZ [('00c37000.obj', 1, 74), ('0121456a.obj', 1, 74)]
+DUP ?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ [('00c37050.obj', 1, 215), ('0121457c.obj', 1, 215), ('01214584.obj', 1, 215)]
+DUP ??1T@@QAE@XZ [('00c37400.obj', 1, 7), ('00c37430.obj', 1, 7)]
+DUP ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z [('00c37410.obj', 1, 30), ('00c37440.obj', 1, 30)]
+definers 26 duplicates 9

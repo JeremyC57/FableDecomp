@@ -1,0 +1,4 @@
+header	codex_patches	composed_vs_HEAD_89c1e6ea33	head_bytes	sha1_head	landed_files_reaching_it	edit_shipped
+libpk/CAmbientEvent.h	5	SAME	3773	644c86383907e32adb4d537a17ae81df950ef330	0 (evidence/HEADER_WALK.txt: no file under rebuild/src, rebuild/tests or rebuild/include outside the three reaches them)	none
+libpk/CGridCursor.h	13	SAME	3356	7522be57f1f31e883f6cffdd911e960bf3418622	0 (evidence/HEADER_WALK.txt: no file under rebuild/src, rebuild/tests or rebuild/include outside the three reaches them)	none
+libpk/CGridCursorOwners.h	3	SAME	1316	9a43d98c3e83919fb81d2519199d55d86733c137	0 (evidence/HEADER_WALK.txt: no file under rebuild/src, rebuild/tests or rebuild/include outside the three reaches them)	none

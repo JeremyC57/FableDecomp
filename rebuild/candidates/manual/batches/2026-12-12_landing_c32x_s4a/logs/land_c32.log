@@ -1,0 +1,23 @@
+rows 1
+total 64455 {'agree_unverified': 3301, 'agree_std': 5691, 'agree_pdb': 34508, 's
+wrote /tmp/claude-0/s/998039617953/scratchpad/batch/C32_s4a_oracle.tsv
+bounds added 0
+== s4a
+keypayload: 0 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?UpdateRadius@CGridCursor@@QAEXXZ	00c37050	00c371c0	relocation identity pair of the new row 00c371c0 multi-target before 20 after 20 new [] 
+objcheck bad 1 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00c371c0   RELOCATION_MATCH PASS   CTCTavernGame_OnStateUpdate
+ok
+boundary-starts respelt 0
+desc added 1
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 1 expected moves; agree_pdb 34508, agree_std 5691
+PASS post: /tmp/claude-0/s/998039617953/scratchpad/land/C32_s4a/lc_t/REPORT_post.md
+LANDED_OK_C32_s4a
+rc=0

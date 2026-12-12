@@ -1,0 +1,5 @@
+# leaf ?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCVar_00c37050@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L351
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L352
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ

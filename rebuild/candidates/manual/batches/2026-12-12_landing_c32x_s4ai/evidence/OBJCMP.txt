@@ -1,0 +1,122 @@
+# work/objcmp.py: HEAD's plain object (x/rw_s4ai/lvw_head_ns) vs the new one (lvw_new_ns), per row, old symbol -> new symbol. Unwind rows compare the parent function in their own objects.
+== 00c25730 (??9C3DVector@@QBIHABV0@@Z -> ??9C3DVector@@QBI_NABV0@@Z)
+SAME  old ??9C3DVector@@QBIHABV0@@Z 52 B 0 relocs | new ??9C3DVector@@QBI_NABV0@@Z 52 B 0 relocs
+rc 0
+== 00c25790 (?GetPair@CPairOwner_Retail@@QAE?AUCIndexedValue@@XZ -> ?GetXY@CVector3@@QBE?AVC2DVector@@XZ)
+SAME  old ?GetPair@CPairOwner_Retail@@QAE?AUCIndexedValue@@XZ 17 B 0 relocs | new ?GetXY@CVector3@@QBE?AVC2DVector@@XZ 17 B 0 relocs
+rc 0
+== 00c2a470 (?Invoke@CVtable_012b4178@@UAEXPAUCUnprovenTarget_00c371c0@@@Z -> ?Invoke@CVtable_012b4178@@UAEXPAUCGridCursor@@@Z)
+SAME  old ?Invoke@CVtable_012b4178@@UAEXPAUCUnprovenTarget_00c371c0@@@Z 17 B 1 relocs | new ?Invoke@CVtable_012b4178@@UAEXPAUCGridCursor@@@Z 17 B 1 relocs
+  rename ?Update@CUnprovenTarget_00c371c0@@QAEXJ@Z -> ?Update@CGridCursor@@QAEXJ@Z  at 0xa
+rc 0
+== 00c36b90 (?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z -> ?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z)
+SAME  old ?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z 219 B 4 relocs | new ?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z 219 B 4 relocs
+rc 0
+== 00c36d80 (??0CVtable_012b51e0@@QAE@PAX@Z -> ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z)
+SAME  old ??0CVtable_012b51e0@@QAE@PAX@Z 18 B 1 relocs | new ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z 18 B 1 relocs
+  rename ??_7CVtable_012b51e0@@6B@ -> ??_7CGridFractionVisitor@@6B@  at 0x8
+rc 0
+== 00c36da0 (??0CMaxValueVisitor@@QAE@XZ -> ??0CMaxValueVisitor@@QAE@XZ)
+SAME  old ??0CMaxValueVisitor@@QAE@XZ 16 B 1 relocs | new ??0CMaxValueVisitor@@QAE@XZ 16 B 1 relocs
+rc 0
+== 00c36e00 (?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z -> ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z)
+SAME  old ?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z 77 B 5 relocs | new ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z 77 B 5 relocs
+  rename __ehhandler$?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z -> __ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z  at 0x3
+rc 0
+== 00c36ea0 (?ExecuteAttackSequence@CSequencePlayer_00c36ea0@@QAEXJ@Z -> ?UpdateCell@CGridCursor@@QAEXJ@Z)
+SAME  old ?ExecuteAttackSequence@CSequencePlayer_00c36ea0@@QAEXJ@Z 265 B 14 relocs | new ?UpdateCell@CGridCursor@@QAEXJ@Z 265 B 14 relocs
+  rename ?Restart@CSequencePlayer_00c36ea0@@QAEXXZ -> ?Restart@CGridCursor@@QAEXXZ  at 0x16
+  rename ?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z -> ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z  at 0x21
+  rename ?GetCount@CSequenceList@@QBEKXZ -> ?GetCount@CRegionSnapshot@@QBEKXZ  at 0x2b 0xed
+  rename ?GetTimeImpl@CSequenceClock@@QBE?AUCSequenceTime@@XZ -> ?GetXY@CVector3@@QBE?AVC2DVector@@XZ  at 0x40
+  rename ?GetItem@CSequenceList@@QBEPAUCSequenceItem@@K@Z -> ?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z  at 0x59
+  rename ?MakeSequenceKey@@YIXPAUCSequenceKey@@ABUCSequenceTime@@PAUCSequenceItem@@@Z -> ?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z  at 0x67
+  rename ?FindTrack@CSequenceOwner@@QAEPAUCSequenceTrack@@ABUCSequenceKey@@@Z -> ?FindTrack@CGridCursorWorld@@QAEPAUCSequenceTrack@@ABUCGridCellKey@@@Z  at 0x73
+  rename ?GetPositionImpl@CSequenceKey@@QBE?AVC3DVector@@XZ -> ?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ  at 0x87
+  rename ?GetTrackTime@CSequenceOwner@@QAEMABUCSequenceKey@@@Z -> ?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z  at 0xab
+  rename ?IsFinalItem@CSequenceList@@QBEJK@Z -> ?GetCellFlag@CRegionSnapshot@@QBEJK@Z  at 0xd8
+  rename ?End@CSequencePlayer_00c36ea0@@QAEXXZ -> ?End@CGridCursor@@QAEXXZ  at 0xfc
+rc 0
+== 00c36fb0 (?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z -> ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z)
+SAME  old ?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z 77 B 5 relocs | new ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z 77 B 5 relocs
+  rename __ehhandler$?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z -> __ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z  at 0x3
+  rename ??0CVtable_012b51e0@@QAE@PAX@Z -> ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z  at 0x24
+rc 0
+== 00c37000 (?GetMaxValue@CVoiceSet@@QAEMXZ -> ?GetMaxRadius@CGridCursor@@QAEMXZ)
+SAME  old ?GetMaxValue@CVoiceSet@@QAEMXZ 74 B 5 relocs | new ?GetMaxRadius@CGridCursor@@QAEMXZ 74 B 5 relocs
+  rename __ehhandler$?GetMaxValue@CVoiceSet@@QAEMXZ -> __ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ  at 0x3
+rc 0
+== 00c37050 (?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ -> ?UpdateRadius@CGridCursor@@QAEXXZ)
+SAME  old ?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ 215 B 12 relocs | new ?UpdateRadius@CGridCursor@@QAEXXZ 215 B 12 relocs
+  rename __ehhandler$?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ -> __ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ  at 0x3
+  rename ?GetValue@CScriptVar_00c37050@@QAEMXZ -> ?GetMaxRadius@CGridCursor@@QAEMXZ  at 0x1c
+  rename ??1CVar_00c37050@@QAE@XZ -> ??1CRegionSnapshot@@QAE@XZ  at 0x43
+  rename ??0CVarState_00c37050@@QAE@MPAX@Z -> ??0CRegionMap@@QAE@MM@Z  at 0x80
+  rename ??0CVar_00c37050@@QAE@PBUCVarState_00c37050@@@Z -> ??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z  at 0xab
+  rename ??1CVarState_00c37050@@QAE@XZ -> ??1CRegionMap@@QAE@XZ  at 0xc3
+rc 0
+== 00c37400 (??1T@@QAE@XZ -> ??1CGridFractionVisitor@@UAE@XZ)
+SAME  old ??1T@@QAE@XZ 7 B 1 relocs | new ??1CGridFractionVisitor@@UAE@XZ 7 B 1 relocs
+  rename ??_7T@@6B@ -> ??_7CGridCursorVisitor@@6B@  at 0x2
+rc 0
+== 00c37410 (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z -> ??_GCGridFractionVisitor@@UAEPAXI@Z)
+SAME  old ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z 30 B 2 relocs | new ??_GCGridFractionVisitor@@UAEPAXI@Z 30 B 2 relocs
+  rename ?CLandscapeBackgroundPatch_dtor_00c37400@@YIXPAVCLandscapeBackgroundPatch@@@Z -> ??1CGridFractionVisitor@@UAE@XZ  at 0x4
+rc 0
+== 00c37430 (??1T@@QAE@XZ -> ??1CMaxValueVisitor@@UAE@XZ)
+SAME  old ??1T@@QAE@XZ 7 B 1 relocs | new ??1CMaxValueVisitor@@UAE@XZ 7 B 1 relocs
+  rename ??_7T@@6B@ -> ??_7CGridCursorVisitor@@6B@  at 0x2
+rc 0
+== 00c37440 (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z -> ??_GCMaxValueVisitor@@UAEPAXI@Z)
+SAME  old ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z 30 B 2 relocs | new ??_GCMaxValueVisitor@@UAEPAXI@Z 30 B 2 relocs
+  rename ?CLandscapeBackgroundPatch_dtor_00c37430@@YIXPAVCLandscapeBackgroundPatch@@@Z -> ??1CMaxValueVisitor@@UAE@XZ  at 0x4
+rc 0
+== 00c463a0 (?ReleaseMember_00c463a0@CClass_00c463a0@@QAEXXZ -> ??1CRegionSnapshot@@QAE@XZ)
+SAME  old ?ReleaseMember_00c463a0@CClass_00c463a0@@QAEXXZ 11 B 1 relocs | new ??1CRegionSnapshot@@QAE@XZ 11 B 1 relocs
+rc 0
+== 00c463b0 (?DrawGetEnvironment@@YIHPBE@Z -> ?GetCount@CRegionSnapshot@@QBEKXZ)
+SAME  old ?DrawGetEnvironment@@YIHPBE@Z 4 B 0 relocs | new ?GetCount@CRegionSnapshot@@QBEKXZ 4 B 0 relocs
+rc 0
+== 00c463c0 (?M@S@@QAEPAHH@Z -> ?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z)
+SAME  old ?M@S@@QAEPAHH@Z 17 B 0 relocs | new ?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z 17 B 0 relocs
+rc 0
+== 00c463e0 (?GetAbilityLevel@CTCInventoryAbilities@@QAEJJ@Z -> ?GetCellFlag@CRegionSnapshot@@QBEJK@Z)
+SAME  old ?GetAbilityLevel@CTCInventoryAbilities@@QAEJJ@Z 16 B 0 relocs | new ?GetCellFlag@CRegionSnapshot@@QBEJK@Z 16 B 0 relocs
+rc 0
+== 00c46e70 (?CQuadric_operator_add_eq@@YIPAUCQuadric@@PAU1@00@Z -> ?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z)
+SAME  old ?CQuadric_operator_add_eq@@YIPAUCQuadric@@PAU1@00@Z 24 B 0 relocs | new ?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z 24 B 0 relocs
+rc 0
+== 00c46eb0 (?Init@CTCGatherPointBuilding@@QAE?AUGPBOut@@XZ -> ?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ)
+SAME  old ?Init@CTCGatherPointBuilding@@QAE?AUGPBOut@@XZ 24 B 0 relocs | new ?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ 24 B 0 relocs
+rc 0
+== 01214534 (?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z -> ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z)
+SAME  old ?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z 77 B 5 relocs | new ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z 77 B 5 relocs
+  rename __ehhandler$?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z -> __ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z  at 0x3
+rc 0
+== 01214558 (?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z -> ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z)
+SAME  old ?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z 77 B 5 relocs | new ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z 77 B 5 relocs
+  rename __ehhandler$?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z -> __ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z  at 0x3
+  rename ??0CVtable_012b51e0@@QAE@PAX@Z -> ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z  at 0x24
+rc 0
+== 0121456a (?GetMaxValue@CVoiceSet@@QAEMXZ -> ?GetMaxRadius@CGridCursor@@QAEMXZ)
+SAME  old ?GetMaxValue@CVoiceSet@@QAEMXZ 74 B 5 relocs | new ?GetMaxRadius@CGridCursor@@QAEMXZ 74 B 5 relocs
+  rename __ehhandler$?GetMaxValue@CVoiceSet@@QAEMXZ -> __ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ  at 0x3
+rc 0
+== 0121457c (?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ -> ?UpdateRadius@CGridCursor@@QAEXXZ)
+SAME  old ?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ 215 B 12 relocs | new ?UpdateRadius@CGridCursor@@QAEXXZ 215 B 12 relocs
+  rename __ehhandler$?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ -> __ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ  at 0x3
+  rename ?GetValue@CScriptVar_00c37050@@QAEMXZ -> ?GetMaxRadius@CGridCursor@@QAEMXZ  at 0x1c
+  rename ??1CVar_00c37050@@QAE@XZ -> ??1CRegionSnapshot@@QAE@XZ  at 0x43
+  rename ??0CVarState_00c37050@@QAE@MPAX@Z -> ??0CRegionMap@@QAE@MM@Z  at 0x80
+  rename ??0CVar_00c37050@@QAE@PBUCVarState_00c37050@@@Z -> ??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z  at 0xab
+  rename ??1CVarState_00c37050@@QAE@XZ -> ??1CRegionMap@@QAE@XZ  at 0xc3
+rc 0
+== 01214584 (?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ -> ?UpdateRadius@CGridCursor@@QAEXXZ)
+SAME  old ?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ 215 B 12 relocs | new ?UpdateRadius@CGridCursor@@QAEXXZ 215 B 12 relocs
+  rename __ehhandler$?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ -> __ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ  at 0x3
+  rename ?GetValue@CScriptVar_00c37050@@QAEMXZ -> ?GetMaxRadius@CGridCursor@@QAEMXZ  at 0x1c
+  rename ??1CVar_00c37050@@QAE@XZ -> ??1CRegionSnapshot@@QAE@XZ  at 0x43
+  rename ??0CVarState_00c37050@@QAE@MPAX@Z -> ??0CRegionMap@@QAE@MM@Z  at 0x80
+  rename ??0CVar_00c37050@@QAE@PBUCVarState_00c37050@@@Z -> ??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z  at 0xab
+  rename ??1CVarState_00c37050@@QAE@XZ -> ??1CRegionMap@@QAE@XZ  at 0xc3
+rc 0

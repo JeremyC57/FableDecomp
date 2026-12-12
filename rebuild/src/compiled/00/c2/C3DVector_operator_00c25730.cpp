@@ -1,16 +1,15 @@
-// C3DVector::operator!=(const C3DVector&) -- inequality of two vectors: 1 as soon as one component pair (x, y, z in order) is not equal, else 0
-// Leaf: ??9C3DVector
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25730, length 52 bytes. Caller: 0x00C3722A.
-// Label: the catalog name "CTriangleInfo::IsIdentical" is propagated; the twin of C3DVector::operator==
-// 0x00C256F0 with the exits swapped.
-// Shape: a `__fastcall` member (this in ecx, the other vector in edx, plain `ret`); right operand loaded
-// first in each compare, `||` chain with the shared true tail `mov eax,1` after the `xor eax,eax` exit.
-class C3DVector { public:
-    float x, y, z;
-    int __fastcall operator!=(const C3DVector& other) const;
-};
+// C3DVector::operator!=(const C3DVector&) const -- inequality of two vectors: true as soon as one component pair (x, y, z in order) is not equal
+// Leaf: ??9C3DVector@@QBI_NABV0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25730, length 52 bytes. Caller: 0x00C3722A (CGridCursor::Update, which tests al).
+// Identity: the operator FableWin publishes as ??9C3DVector@@QBE_NABV0@@Z (bool result); libpk's copy is the __fastcall
+//   one the shared engine/C3DVector.h declares under FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32 (C32X s4ai respell).
+// Shape: this in ecx, the other vector in edx, plain `ret`; right operand loaded first in each compare, `||` chain with
+//   the shared true tail after the false exit.
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#include "engine/C3DVector.h"
 
-int __fastcall C3DVector::operator!=(const C3DVector& other) const
+bool __fastcall C3DVector::operator!=(const C3DVector& other) const
 {
-    return x != other.x || y != other.y || z != other.z;
+    return X != other.X || Y != other.Y || Z != other.Z;
 }

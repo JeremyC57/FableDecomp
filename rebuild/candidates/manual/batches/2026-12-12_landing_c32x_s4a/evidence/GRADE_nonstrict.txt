@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c371c0   WARN RELOC_NAME: ?UpdateRadius@CGridCursor@@QAEXXZ -> 00c37050 labelled '_global::Script_UpdateFloatVariable'
+00c371c0   WARN RELOC_NAME: ?GetXY@CVector3@@QBE?AVC2DVector@@XZ -> 00c25790 labelled 'Init'
+00c371c0   WARN RELOC_NAME: ?UpdateCell@CGridCursor@@QAEXJ@Z -> 00c36ea0 labelled 'CSequencePlayer_00c36ea0::ExecuteAttackSequence'
+00c371c0   WARN STANDIN_LEAF ?Update@CGridCursor@@QAEXJ@Z (catalog CTCTavernGame_OnStateUpdate; names another function)
+00c371c0   RELOCATION_MATCH PASS   CTCTavernGame_OnStateUpdate
+
+WINS: 1
+  00c371c0 RELOCATION_MATCH _global::?Update@CGridCursor@@QAEXJ@Z
+EXIT 0

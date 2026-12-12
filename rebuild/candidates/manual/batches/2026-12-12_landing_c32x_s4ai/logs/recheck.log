@@ -1,0 +1,60 @@
+addr       parity           behav  name
+00c25730   MATCH            PASS   operator!=
+00c25790   MATCH            PASS   GetXY
+00c2a470   RELOCATION_MATCH PASS   Invoke
+00c36b90   RELOCATION_MATCH PASS   GetCell
+00c36d80   RELOCATION_MATCH PASS   CGridFractionVisitor
+00c36da0   RELOCATION_MATCH PASS   CMaxValueVisitor
+00c36e00   RELOCATION_MATCH PASS   Begin
+00c36ea0   WARN RELOC_NAME: ?Restart@CGridCursor@@QAEXXZ -> 00c36db0 labelled '_unattributed::OnActivate_00c36db0'
+00c36ea0   WARN RELOC_NAME: ?FindTrack@CGridCursorWorld@@QAEPAUCSequenceTrack@@ABUCGridCellKey@@@Z -> 00c2a340 labelled '_unattributed::LookupMappedValue'
+00c36ea0   WARN RELOC_NAME: ?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z -> 00c2a390 labelled 'CHeightSource::Evaluate'
+00c36ea0   WARN RELOC_NAME: ?Finish@CSequenceTrack@@QAEXK@Z -> 00c36490 labelled 'SteeringAgentList_Constructor'
+00c36ea0   WARN RELOC_NAME: ?End@CGridCursor@@QAEXXZ -> 00c36e50 labelled '_unattributed::OnActivate_00c36e50'
+00c36ea0   RELOCATION_MATCH PASS   UpdateCell
+00c36fb0   RELOCATION_MATCH PASS   PostFraction
+00c37000   RELOCATION_MATCH PASS   GetMaxRadius
+00c37050   RELOCATION_MATCH PASS   UpdateRadius
+00c37400   RELOCATION_MATCH PASS   ~CGridFractionVisitor
+00c37410   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c37430   RELOCATION_MATCH PASS   ~CMaxValueVisitor
+00c37440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c463a0   RELOCATION_MATCH PASS   ~CRegionSnapshot
+00c463b0   MATCH            PASS   GetCount
+00c463c0   MATCH            PASS   GetCellOffset
+00c463e0   MATCH            PASS   GetCellFlag
+00c46e70   MATCH            PASS   AddCellOffset
+00c46eb0   MATCH            PASS   GetPositionImpl
+01214534   RELOCATION_MATCH PASS   Unwind@01214534
+01214558   RELOCATION_MATCH PASS   Unwind@01214558
+0121456a   RELOCATION_MATCH PASS   Unwind@0121456a
+0121457c   RELOCATION_MATCH PASS   Unwind@0121457c
+01214584   RELOCATION_MATCH PASS   Unwind@01214584
+
+WINS: 26
+  00c25730 MATCH C3DVector::??9C3DVector@@QBI_NABV0@@Z
+  00c25790 MATCH CVector3::?GetXY@CVector3@@QBE?AVC2DVector@@XZ
+  00c2a470 RELOCATION_MATCH CVtable_012b4178::?Invoke@CVtable_012b4178@@UAEXPAUCGridCursor@@@Z
+  00c36b90 RELOCATION_MATCH CGridCursor::?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z
+  00c36d80 RELOCATION_MATCH CGridFractionVisitor::??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z
+  00c36da0 RELOCATION_MATCH CMaxValueVisitor::??0CMaxValueVisitor@@QAE@XZ
+  00c36e00 RELOCATION_MATCH CGridCursor::?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+  00c36ea0 RELOCATION_MATCH CGridCursor::?UpdateCell@CGridCursor@@QAEXJ@Z
+  00c36fb0 RELOCATION_MATCH CGridCursor::?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+  00c37000 RELOCATION_MATCH CGridCursor::?GetMaxRadius@CGridCursor@@QAEMXZ
+  00c37050 RELOCATION_MATCH CGridCursor::?UpdateRadius@CGridCursor@@QAEXXZ
+  00c37400 RELOCATION_MATCH CGridFractionVisitor::??1CGridFractionVisitor@@UAE@XZ
+  00c37410 RELOCATION_MATCH CGridFractionVisitor::??_GCGridFractionVisitor@@UAEPAXI@Z
+  00c37430 RELOCATION_MATCH CMaxValueVisitor::??1CMaxValueVisitor@@UAE@XZ
+  00c37440 RELOCATION_MATCH CMaxValueVisitor::??_GCMaxValueVisitor@@UAEPAXI@Z
+  00c463a0 RELOCATION_MATCH CRegionSnapshot::??1CRegionSnapshot@@QAE@XZ
+  00c463b0 MATCH CRegionSnapshot::?GetCount@CRegionSnapshot@@QBEKXZ
+  00c463c0 MATCH CRegionSnapshot::?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z
+  00c463e0 MATCH CRegionSnapshot::?GetCellFlag@CRegionSnapshot@@QBEJK@Z
+  00c46e70 MATCH _global::?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z
+  00c46eb0 MATCH CGridCellKey::?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ
+  01214534 RELOCATION_MATCH _global::Unwind@01214534
+  01214558 RELOCATION_MATCH _global::Unwind@01214558
+  0121456a RELOCATION_MATCH _global::Unwind@0121456a
+  0121457c RELOCATION_MATCH _global::Unwind@0121457c
+  01214584 RELOCATION_MATCH _global::Unwind@01214584

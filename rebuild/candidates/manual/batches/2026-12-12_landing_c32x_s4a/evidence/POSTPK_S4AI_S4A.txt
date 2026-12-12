@@ -1,0 +1,6 @@
+OK   s4a 00c371c0: {'NOADDR': 4}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	30	-	n	n	?GetHorizontalCell@@YA?AVC2DVector@@ABUCVector3@@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CVector3@@QAE@XZ
+# postpk: landed s4ai,s4a; checked s4a; rows failing: 0

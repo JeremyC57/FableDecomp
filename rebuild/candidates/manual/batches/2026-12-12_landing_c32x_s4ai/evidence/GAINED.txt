@@ -1,0 +1,243 @@
+# fx/gained.py on postpk's replay pk files (work/postpk_s4ai/pk_s4ai_<addr>.tsv: s4ai landed in the shadow, so landed table names resolve) against HEAD's PKLAND_head_<addr>.tsv.
+# The only holds left are the __ehhandler$ statics: R-EHSTATIC, DEBT.tsv lines with pk_all --addrs proof (evidence/PK_<addr>_ehcheck.tsv).
+== 00c25730
+# gained holds: 0
+== 00c25790
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+# gained holds: 0
+== 00c2a470
+# gained holds: 0
+== 00c36b90
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CVector3@@QAE@XZ
+# gained holds: 0
+== 00c36d80
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+# gained holds: 0
+== 00c36da0
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+# gained holds: 0
+== 00c36e00
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1320
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+# gained holds: 1
+== 00c36ea0
+NOTE	NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	43	-	n	n	?GetPosition@CGridCellKey@@QBE?AVC3DVector@@XZ
+NOTE	NOADDR	NOADDR	-	-	static	30	-	n	n	?GetHorizontalCell@@YA?AVC2DVector@@ABUCVector3@@@Z
+# gained holds: 0
+== 00c36fb0
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1427
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+# gained holds: 1
+== 00c37000
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1428
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+# gained holds: 1
+== 00c37050
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1413
+NOTE	NOADDR	NOADDR	-	-	static	11	-	n	n	$L1414
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+# gained holds: 1
+== 00c37400
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+# gained holds: 0
+== 00c37410
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+# gained holds: 0
+== 00c37430
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+# gained holds: 0
+== 00c37440
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+# gained holds: 0
+== 00c463a0
+# gained holds: 0
+== 00c463b0
+# gained holds: 0
+== 00c463c0
+# gained holds: 0
+== 00c463e0
+# gained holds: 0
+== 00c46e70
+# gained holds: 0
+== 00c46eb0
+NOTE	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+# gained holds: 0
+== 01214534
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1321
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+# gained holds: 1
+== 01214558
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1428
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+# gained holds: 1
+== 0121456a
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1429
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+# gained holds: 1
+== 0121457c
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1414
+NOTE	NOADDR	NOADDR	-	-	static	11	-	n	n	$L1415
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+# gained holds: 1
+== 01214584
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1414
+NOTE	NOADDR	NOADDR	-	-	static	11	-	n	n	$L1415
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+# gained holds: 1
+
+# Pre-landing view (fx/pk.sh PKLAND_new files, run shadow before landing): 01214558 / 0121456a also hold ??1/??0 visitor copies there
+# (NOREAD 9cc37400 / NOADDR); the replay above reads them EQ at 00c37400 / 00c36d80 and 00c37430 / 00c36da0.
+== 00c25730
+# gained holds: 0
+== 00c25790
+NOTE	NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+# gained holds: 0
+== 00c2a470
+# gained holds: 0
+== 00c36b90
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CVector3@@QAE@XZ
+# gained holds: 0
+== 00c36d80
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCGridFractionVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridFractionVisitor@@UAE@XZ
+# gained holds: 0
+== 00c36da0
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMaxValueVisitor@@UAE@XZ
+# gained holds: 0
+== 00c36e00
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1320
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+# gained holds: 1
+== 00c36ea0
+NOTE	NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	43	-	n	n	?GetPosition@CGridCellKey@@QBE?AVC3DVector@@XZ
+NOTE	NOADDR	NOADDR	-	-	static	30	-	n	n	?GetHorizontalCell@@YA?AVC2DVector@@ABUCVector3@@@Z
+# gained holds: 0
+== 00c36fb0
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridFractionVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCGridFractionVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1427
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+# gained holds: 1
+== 00c37000
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1428
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+# gained holds: 1
+== 00c37050
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1413
+NOTE	NOADDR	NOADDR	-	-	static	11	-	n	n	$L1414
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+# gained holds: 1
+== 00c37400
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	strong	18	-	n	n	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCGridFractionVisitor@@UAEPAXI@Z
+# gained holds: 0
+== 00c37410
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	strong	18	-	n	n	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z
+# gained holds: 0
+== 00c37430
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMaxValueVisitor@@UAEPAXI@Z
+# gained holds: 0
+== 00c37440
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+# gained holds: 0
+== 00c463a0
+# gained holds: 0
+== 00c463b0
+# gained holds: 0
+== 00c463c0
+# gained holds: 0
+== 00c463e0
+# gained holds: 0
+== 00c46e70
+# gained holds: 0
+== 00c46eb0
+NOTE	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+# gained holds: 0
+== 01214534
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1321
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+# gained holds: 1
+== 01214558
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+HOLD table-address	NOREAD	NOREAD	9cc37400	a	pickany	7	-	n	n	??1CGridFractionVisitor@@UAE@XZ
+HOLD reach/leafref	NOADDR	NOADDR	-	-	strong	18	-	y	y	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCGridFractionVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1428
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+# gained holds: 3
+== 0121456a
+NOTE	NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1429
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+# gained holds: 1
+== 0121457c
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1414
+NOTE	NOADDR	NOADDR	-	-	static	11	-	n	n	$L1415
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+# gained holds: 1
+== 01214584
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+NOTE	NOADDR	NOADDR	-	-	static	8	-	n	n	$L1414
+NOTE	NOADDR	NOADDR	-	-	static	11	-	n	n	$L1415
+HOLD reach/leafref	NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+# gained holds: 1

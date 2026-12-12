@@ -1,0 +1,2 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00c371c0	RELOCATION_MATCH	PASS	RELOC_NAME,RELOC_NAME,RELOC_NAME,STANDIN_LEAF	?Update@CGridCursor@@QAEXJ@Z	-	-	genuine	genuine	-	?Update@CUnprovenTarget_00c371c0@@QAEXJ@Z	7	7	?GetXY@CVector3@@QBE?AVC2DVector@@XZ!=?GetTimeImpl@CSequenceClock@@QBE?AUCSequenceTime@@XZ@00c25790	-	-	_global::CTCTavernGame_OnStateUpdate

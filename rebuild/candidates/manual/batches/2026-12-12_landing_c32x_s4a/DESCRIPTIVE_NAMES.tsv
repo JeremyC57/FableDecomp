@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c371c0	?Update@CGridCursor@@QAEXJ@Z	style	sole caller the callback slot 0x00C2A479 passes its flag; recomputes the cell from GetCell 0x00C36B90 and rebuilds / posts via UpdateCell / PostFraction; libpk light descriptive name (owner 2026-11-04/11-12 vendor rule); absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings

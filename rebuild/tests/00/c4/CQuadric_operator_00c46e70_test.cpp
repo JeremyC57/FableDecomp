@@ -1,23 +1,23 @@
+// C32X s4ai: the landed 0x00C46E70 test respelt onto the row's new spelling (AddCellOffset from the shared
+// libpk/CGridCursorOwners.h); same cases, linked against the row object.
 #include <cstdio>
-
-struct CQuadric {
-    float f0;
-    float f4;
-};
-
-CQuadric* __fastcall CQuadric_operator_add_eq(CQuadric* self, CQuadric* rhs, CQuadric* rhs2);
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#include "libpk/CGridCursorOwners.h"
 
 int main()
 {
-    CQuadric self = { 111.0f, 222.0f };
-    CQuadric rhs  = { 1.5f, 2.5f };
-    CQuadric rhs2 = { 10.0f, 20.0f };
+    CGridCellKey self;
+    self.X = 111.0f; self.Y = 222.0f;
+    CGridCellKey origin;
+    origin.X = 1.5f; origin.Y = 2.5f;
+    C2DVector offset(10.0f, 20.0f);
 
-    CQuadric_operator_add_eq(&self, &rhs, &rhs2);
+    CGridCellKey* result = AddCellOffset(&self, origin, &offset);
 
-    if (self.f0 == 11.5f && self.f4 == 22.5f)
+    if (result == &self && self.X == 11.5f && self.Y == 22.5f)
         printf("00c46e70_TEST PASS\n");
     else
-        printf("FAIL %f %f\n", self.f0, self.f4);
+        printf("FAIL %f %f\n", self.X, self.Y);
     return 0;
 }

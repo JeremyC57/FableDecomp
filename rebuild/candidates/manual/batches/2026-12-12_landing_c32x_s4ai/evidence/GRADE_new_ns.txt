@@ -1,0 +1,85 @@
+addr       parity           behav  name
+00c25730   MATCH            PASS   operator!=
+00c25790   WARN STANDIN_LEAF ?GetXY@CVector3@@QBE?AVC2DVector@@XZ (catalog Init; names another function)
+00c25790   MATCH            PASS   Init
+00c2a470   RELOCATION_MATCH PASS   Invoke
+00c36b90   RELOCATION_MATCH PASS   GetCell
+00c36d80   WARN STANDIN_LEAF ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z (catalog CVtable_012b51e0::CVtable_012b51e0; names another function)
+00c36d80   RELOCATION_MATCH PASS   CVtable_012b51e0
+00c36da0   RELOCATION_MATCH PASS   CMaxValueVisitor
+00c36e00   WARN STANDIN_LEAF ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z (catalog CSequencePlayer_00c36ea0::Begin; names another function)
+00c36e00   RELOCATION_MATCH PASS   Begin
+00c36ea0   WARN RELOC_NAME: ?Restart@CGridCursor@@QAEXXZ -> 00c36db0 labelled '_unattributed::OnActivate_00c36db0'
+00c36ea0   WARN RELOC_NAME: ?GetCount@CRegionSnapshot@@QBEKXZ -> 00c463b0 labelled '_global::GetMember_dword0x4_00c463b0'
+00c36ea0   WARN RELOC_NAME: ?GetXY@CVector3@@QBE?AVC2DVector@@XZ -> 00c25790 labelled 'Init'
+00c36ea0   WARN RELOC_NAME: ?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z -> 00c463c0 labelled 'CWorldMap::GetLevelScriptName'
+00c36ea0   WARN RELOC_NAME: ?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z -> 00c46e70 labelled 'QuadricOptimiserInternals::CQuadric::operator+='
+00c36ea0   WARN RELOC_NAME: ?FindTrack@CGridCursorWorld@@QAEPAUCSequenceTrack@@ABUCGridCellKey@@@Z -> 00c2a340 labelled '_unattributed::LookupMappedValue'
+00c36ea0   WARN RELOC_NAME: ?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ -> 00c46eb0 labelled 'CTCGatherPointBuilding::Init'
+00c36ea0   WARN RELOC_NAME: ?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z -> 00c2a390 labelled 'CHeightSource::Evaluate'
+00c36ea0   WARN RELOC_NAME: ?GetCellFlag@CRegionSnapshot@@QBEJK@Z -> 00c463e0 labelled 'CTCInventoryAbilities::GetAbilityLevel'
+00c36ea0   WARN RELOC_NAME: ?Finish@CSequenceTrack@@QAEXK@Z -> 00c36490 labelled 'SteeringAgentList_Constructor'
+00c36ea0   WARN RELOC_NAME: ?End@CGridCursor@@QAEXXZ -> 00c36e50 labelled '_unattributed::OnActivate_00c36e50'
+00c36ea0   WARN STANDIN_LEAF ?UpdateCell@CGridCursor@@QAEXJ@Z (catalog CSequencePlayer_00c36ea0::ExecuteAttackSequence; names another function)
+00c36ea0   RELOCATION_MATCH PASS   ExecuteAttackSequence
+00c36fb0   WARN RELOC_NAME: ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z -> 00c36d80 labelled 'CVtable_012b51e0::CVtable_012b51e0'
+00c36fb0   WARN STANDIN_LEAF ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z (catalog CUnprovenPKAgent_00c36fb0::Post; names another function)
+00c36fb0   RELOCATION_MATCH PASS   Post
+00c37000   WARN STANDIN_LEAF ?GetMaxRadius@CGridCursor@@QAEMXZ (catalog CVoiceSet::GetMaxValue; names another function)
+00c37000   RELOCATION_MATCH PASS   GetMaxValue
+00c37050   WARN RELOC_NAME: ?GetMaxRadius@CGridCursor@@QAEMXZ -> 00c37000 labelled 'CVoiceSet::GetMaxValue'
+00c37050   WARN RELOC_NAME: ??1CRegionSnapshot@@QAE@XZ -> 00c463a0 labelled 'CVar_00c37050::~CVar_00c37050'
+00c37050   WARN STANDIN_LEAF ?UpdateRadius@CGridCursor@@QAEXXZ (catalog _global::Script_UpdateFloatVariable; names another function)
+00c37050   RELOCATION_MATCH PASS   Script_UpdateFloatVariable
+00c37400   RELOCATION_MATCH PASS   SetMemberConst_00c37400
+00c37410   WARN RELOC_NAME: ??1CGridFractionVisitor@@UAE@XZ -> 00c37400 labelled '_global::SetMemberConst_00c37400'
+00c37410   WARN STANDIN_LEAF ??_GCGridFractionVisitor@@UAEPAXI@Z (catalog CVtable_012b51e0::`scalar deleting destructor'; names another function)
+00c37410   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c37430   RELOCATION_MATCH PASS   SetMemberConst_00c37430
+00c37440   WARN RELOC_NAME: ??1CMaxValueVisitor@@UAE@XZ -> 00c37430 labelled '_global::SetMemberConst_00c37430'
+00c37440   WARN STANDIN_LEAF ??_GCMaxValueVisitor@@UAEPAXI@Z (catalog CVtable_012b51e8::`scalar deleting destructor'; names another function)
+00c37440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c463a0   WARN STANDIN_LEAF ??1CRegionSnapshot@@QAE@XZ (catalog CVar_00c37050::~CVar_00c37050; names another function)
+00c463a0   RELOCATION_MATCH PASS   ~CVar_00c37050
+00c463b0   MATCH            PASS   GetMember_dword0x4_00c463b0
+00c463c0   WARN STANDIN_LEAF ?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z (catalog CWorldMap::GetLevelScriptName; names another function)
+00c463c0   MATCH            PASS   GetLevelScriptName
+00c463e0   WARN STANDIN_LEAF ?GetCellFlag@CRegionSnapshot@@QBEJK@Z (catalog CTCInventoryAbilities::GetAbilityLevel; names another function)
+00c463e0   MATCH            PASS   GetAbilityLevel
+00c46e70   WARN STANDIN_LEAF ?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z (catalog QuadricOptimiserInternals::CQuadric::operator+=; names another function)
+00c46e70   MATCH            PASS   operator+=
+00c46eb0   WARN STANDIN_LEAF ?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ (catalog CTCGatherPointBuilding::Init; names another function)
+00c46eb0   MATCH            PASS   Init
+01214534   RELOCATION_MATCH PASS   Unwind@01214534
+01214558   RELOCATION_MATCH PASS   Unwind@01214558
+0121456a   RELOCATION_MATCH PASS   Unwind@0121456a
+0121457c   RELOCATION_MATCH PASS   Unwind@0121457c
+01214584   RELOCATION_MATCH PASS   Unwind@01214584
+
+WINS: 26
+  00c25730 MATCH C3DVector::??9C3DVector@@QBI_NABV0@@Z
+  00c25790 MATCH _unattributed::?GetXY@CVector3@@QBE?AVC2DVector@@XZ
+  00c2a470 RELOCATION_MATCH CVtable_012b4178::?Invoke@CVtable_012b4178@@UAEXPAUCGridCursor@@@Z
+  00c36b90 RELOCATION_MATCH CGridCursor::?GetCell@CGridCursor@@QBE?AUCVector3@@PAU2@@Z
+  00c36d80 RELOCATION_MATCH CVtable_012b51e0::??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z
+  00c36da0 RELOCATION_MATCH CMaxValueVisitor::??0CMaxValueVisitor@@QAE@XZ
+  00c36e00 RELOCATION_MATCH CSequencePlayer_00c36ea0::?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+  00c36ea0 RELOCATION_MATCH CSequencePlayer_00c36ea0::?UpdateCell@CGridCursor@@QAEXJ@Z
+  00c36fb0 RELOCATION_MATCH CUnprovenPKAgent_00c36fb0::?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+  00c37000 RELOCATION_MATCH CVoiceSet::?GetMaxRadius@CGridCursor@@QAEMXZ
+  00c37050 RELOCATION_MATCH _unattributed::?UpdateRadius@CGridCursor@@QAEXXZ
+  00c37400 RELOCATION_MATCH _global::??1CGridFractionVisitor@@UAE@XZ
+  00c37410 RELOCATION_MATCH CVtable_012b51e0::??_GCGridFractionVisitor@@UAEPAXI@Z
+  00c37430 RELOCATION_MATCH _global::??1CMaxValueVisitor@@UAE@XZ
+  00c37440 RELOCATION_MATCH CVtable_012b51e8::??_GCMaxValueVisitor@@UAEPAXI@Z
+  00c463a0 RELOCATION_MATCH _unattributed::??1CRegionSnapshot@@QAE@XZ
+  00c463b0 MATCH _global::?GetCount@CRegionSnapshot@@QBEKXZ
+  00c463c0 MATCH CWorldMap::?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z
+  00c463e0 MATCH CTCInventoryAbilities::?GetCellFlag@CRegionSnapshot@@QBEJK@Z
+  00c46e70 MATCH CQuadric::?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z
+  00c46eb0 MATCH CTCGatherPointBuilding::?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ
+  01214534 RELOCATION_MATCH _global::Unwind@01214534
+  01214558 RELOCATION_MATCH _global::Unwind@01214558
+  0121456a RELOCATION_MATCH _global::Unwind@0121456a
+  0121457c RELOCATION_MATCH _global::Unwind@0121457c
+  01214584 RELOCATION_MATCH _global::Unwind@01214584

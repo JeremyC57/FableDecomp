@@ -1,0 +1,7 @@
+address	flags	note
+00c36d80	/O2 /Oy /W3 /EHsc	for session_kit/catalog_flags.py (sets CompilerFlags in build_candidates.ps1)
+00c36da0	/O2 /Oy /W3 /EHsc	for session_kit/catalog_flags.py (sets CompilerFlags in build_candidates.ps1)
+00c37400	/O2 /Oy /W3 /EHsc	for session_kit/catalog_flags.py (sets CompilerFlags in build_candidates.ps1)
+00c37410	/O2 /Oy /W3 /EHsc	for session_kit/catalog_flags.py (sets CompilerFlags in build_candidates.ps1)
+00c37430	/O2 /Oy /W3 /EHsc	for session_kit/catalog_flags.py (sets CompilerFlags in build_candidates.ps1)
+00c37440	/O2 /Oy /W3 /EHsc	for session_kit/catalog_flags.py (sets CompilerFlags in build_candidates.ps1)

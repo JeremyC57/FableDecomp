@@ -1,0 +1,95 @@
+== 00c2a470
+  GONE 00c371c0 ?Update@CUnprovenTarget_00c371c0@@QAEXJ@Z
+  NEW  00c371c0 ?Update@CGridCursor@@QAEXJ@Z
+== 00c36d80
+  GONE 012b51e0 ??_7CVtable_012b51e0@@6B@
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCGridFractionVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CGridFractionVisitor@@UAEXPAX@Z
+== 00c36da0
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCMaxValueVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CMaxValueVisitor@@UAEXPAX@Z
+== 00c36e00
+  NEW  ???????? ?v00@CVtable_012b51d0@@UAEXXZ
+== 00c36ea0
+  GONE 00c36e00 ?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z
+  GONE 00c36e50 ?End@CSequencePlayer_00c36ea0@@QAEXXZ
+  GONE 00c2a340 ?FindTrack@CSequenceOwner@@QAEPAUCSequenceTrack@@ABUCSequenceKey@@@Z
+  GONE 00c463b0 ?GetCount@CSequenceList@@QBEKXZ
+  GONE 00c463c0 ?GetItem@CSequenceList@@QBEPAUCSequenceItem@@K@Z
+  GONE 00c25790 ?GetTimeImpl@CSequenceClock@@QBE?AUCSequenceTime@@XZ
+  GONE 00c2a390 ?GetTrackTime@CSequenceOwner@@QAEMABUCSequenceKey@@@Z
+  GONE 00c463e0 ?IsFinalItem@CSequenceList@@QBEJK@Z
+  GONE 00c46e70 ?MakeSequenceKey@@YIXPAUCSequenceKey@@ABUCSequenceTime@@PAUCSequenceItem@@@Z
+  GONE 00c36db0 ?Restart@CSequencePlayer_00c36ea0@@QAEXXZ
+  GONE 00c46eb0 ?GetPositionImpl@CSequenceKey@@QBE?AVC3DVector@@XZ
+  NEW  00c46e70 ?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z
+  NEW  00c36e00 ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+  NEW  00c36e50 ?End@CGridCursor@@QAEXXZ
+  NEW  00c2a340 ?FindTrack@CGridCursorWorld@@QAEPAUCSequenceTrack@@ABUCGridCellKey@@@Z
+  NEW  00c463e0 ?GetCellFlag@CRegionSnapshot@@QBEJK@Z
+  NEW  00c463c0 ?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z
+  NEW  00c463b0 ?GetCount@CRegionSnapshot@@QBEKXZ
+  NEW  00c46eb0 ?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ
+  NEW  00c2a390 ?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z
+  NEW  00c25790 ?GetXY@CVector3@@QBE?AVC2DVector@@XZ
+  NEW  00c36db0 ?Restart@CGridCursor@@QAEXXZ
+== 00c36fb0
+  GONE 00c36d80 ??0CVtable_012b51e0@@QAE@PAX@Z
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCGridFractionVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CGridFractionVisitor@@UAEXPAX@Z
+== 00c37000
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCMaxValueVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CMaxValueVisitor@@UAEXPAX@Z
+== 00c37050
+  GONE 00c467d0 ??0CVarState_00c37050@@QAE@MPAX@Z
+  GONE 00c46400 ??0CVar_00c37050@@QAE@PBUCVarState_00c37050@@@Z
+  GONE 00c46860 ??1CVarState_00c37050@@QAE@XZ
+  GONE 00c463a0 ??1CVar_00c37050@@QAE@XZ
+  GONE 00c37000 ?GetValue@CScriptVar_00c37050@@QAEMXZ
+  NEW  00c467d0 ??0CRegionMap@@QAE@MM@Z
+  NEW  00c46400 ??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z
+  NEW  00c46860 ??1CRegionMap@@QAE@XZ
+  NEW  00c463a0 ??1CRegionSnapshot@@QAE@XZ
+  NEW  00c37000 ?GetMaxRadius@CGridCursor@@QAEMXZ
+== 00c37400
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCGridFractionVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CGridFractionVisitor@@UAEXPAX@Z
+== 00c37410
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCGridFractionVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CGridFractionVisitor@@UAEXPAX@Z
+== 00c37430
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCMaxValueVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CMaxValueVisitor@@UAEXPAX@Z
+== 00c37440
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCMaxValueVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CMaxValueVisitor@@UAEXPAX@Z
+== 01214534
+  NEW  ???????? ?v00@CVtable_012b51d0@@UAEXXZ
+== 01214558
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCGridFractionVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CGridFractionVisitor@@UAEXPAX@Z
+== 0121456a
+  NEW  ???????? ??_GCGridCursorVisitor@@UAEPAXI@Z
+  NEW  ???????? ??_GCMaxValueVisitor@@UAEPAXI@Z
+  NEW  ???????? ?Visit@CMaxValueVisitor@@UAEXPAX@Z
+== 0121457c
+  NEW  ???????? ??0CRegionMap@@QAE@MM@Z
+  NEW  ???????? ??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z
+  NEW  9cc46860 ??1CRegionMap@@QAE@XZ
+  NEW  ???????? ??1CRegionSnapshot@@QAE@XZ
+  NEW  ???????? ?GetMaxRadius@CGridCursor@@QAEMXZ
+== 01214584
+  NEW  ???????? ??0CRegionMap@@QAE@MM@Z
+  NEW  ???????? ??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z
+  NEW  ???????? ??1CRegionMap@@QAE@XZ
+  NEW  ???????? ??1CRegionSnapshot@@QAE@XZ
+  NEW  ???????? ?GetMaxRadius@CGridCursor@@QAEMXZ

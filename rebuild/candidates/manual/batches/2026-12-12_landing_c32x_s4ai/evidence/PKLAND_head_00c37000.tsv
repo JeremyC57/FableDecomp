@@ -1,0 +1,9 @@
+# leaf ?GetMaxValue@CVoiceSet@@QAEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1IValueVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GIValueVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0IValueVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMaxValueVisitor@@UAE@XZ
+EQ	EQ	00c36da0	a,b	strong	16	16	y	y	??0CMaxValueVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMaxValueVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L400
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxValue@CVoiceSet@@QAEMXZ

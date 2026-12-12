@@ -1,0 +1,9 @@
+# leaf ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+NOREAD	NOREAD	9cc37400	a	pickany	7	-	n	n	??1CGridFractionVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	18	-	y	y	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCGridFractionVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1428
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z

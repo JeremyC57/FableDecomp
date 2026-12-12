@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c371c0   WARN STANDIN_LEAF ?Update@CGridCursor@@QAEXJ@Z (catalog _global::CTCTavernGame_OnStateUpdate; names another function)
+00c371c0   RELOCATION_MATCH PASS   CTCTavernGame_OnStateUpdate
+
+WINS: 1
+  00c371c0 RELOCATION_MATCH _global::?Update@CGridCursor@@QAEXJ@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  global_CTCTavernGameOnStateUpdate_00c371c0

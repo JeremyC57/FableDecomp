@@ -1,0 +1,4 @@
+# leaf ?UpdateCell@CGridCursor@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?GetPosition@CGridCellKey@@QBE?AVC3DVector@@XZ
+NOADDR	NOADDR	-	-	static	30	-	n	n	?GetHorizontalCell@@YA?AVC2DVector@@ABUCVector3@@@Z

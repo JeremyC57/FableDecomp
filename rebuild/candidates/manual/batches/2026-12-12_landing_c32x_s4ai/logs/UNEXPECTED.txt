@@ -1,0 +1,63 @@
+post: 00c25790: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+post: 00c36b90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+post: 00c36b90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CVector3@@QAE@XZ
+post: 00c36d80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 00c36d80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 00c36d80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 00c36da0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 00c36da0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 00c36da0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 00c36e00: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1320
+post: 00c36ea0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+post: 00c36ea0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	43	-	n	n	?GetPosition@CGridCellKey@@QBE?AVC3DVector@@XZ
+post: 00c36ea0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	30	-	n	n	?GetHorizontalCell@@YA?AVC2DVector@@ABUCVector3@@@Z
+post: 00c36fb0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 00c36fb0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 00c36fb0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 00c36fb0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1427
+post: 00c37000: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 00c37000: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 00c37000: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 00c37000: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1428
+post: 00c37050: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+post: 00c37050: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1413
+post: 00c37050: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1414
+post: 00c37400: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 00c37400: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 00c37400: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 00c37410: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 00c37410: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 00c37410: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 00c37430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 00c37430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 00c37430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 00c37440: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 00c37440: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 00c37440: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 00c46eb0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+post: 01214534: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1321
+post: 01214558: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 01214558: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 01214558: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 01214558: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1428
+post: 0121456a: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+post: 0121456a: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+post: 0121456a: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+post: 0121456a: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1429
+post: 0121457c: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+post: 0121457c: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1414
+post: 0121457c: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1415
+post: 01214584: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+post: 01214584: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L1414
+post: 01214584: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1415
+post: 00c36e00: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_00c36e00_ehcheck.tsv): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+post: 00c36fb0: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_00c36fb0_ehcheck.tsv): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+post: 00c37000: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_00c37000_ehcheck.tsv): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+post: 00c37050: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_00c37050_ehcheck.tsv): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+post: 01214534: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_01214534_ehcheck.tsv): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+post: 01214558: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_01214558_ehcheck.tsv): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+post: 0121456a: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_0121456a_ehcheck.tsv): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+post: 0121457c: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_0121457c_ehcheck.tsv): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+post: 01214584: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_01214584_ehcheck.tsv): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+post: derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 4} misses 0
+multi-target before 20 after 20 new []

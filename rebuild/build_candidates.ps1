@@ -11546,7 +11546,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c463b0'
-        Module = '_global'
+        Module = 'CRegionSnapshot'
         Source = '00/c4/global_DrawGetEnvironment_00c463b0.cpp'
         TestSource = '00/c4/global_DrawGetEnvironment_00c463b0_test.cpp'
         PassPattern = 'AUTO_TINY_00c463b0_TEST PASS'
@@ -35744,7 +35744,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c463c0'
-        Module = 'CWorldMap'
+        Module = 'CRegionSnapshot'
         Source = '00/c4/CWorldMap_GetLevelScriptName_00c463c0.cpp'
         TestSource = '00/c4/CWorldMap_GetLevelScriptName_00c463c0_test.cpp'
         PassPattern = '00c463c0_TEST PASS'
@@ -40295,7 +40295,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c463e0'
-        Module = 'CTCInventoryAbilities'
+        Module = 'CRegionSnapshot'
         Source = '00/c4/CTCInventoryAbilities_GetAbilityLevel_00c463e0.cpp'
         TestSource = '00/c4/CTCInventoryAbilities_GetAbilityLevel_00c463e0_test.cpp'
         PassPattern = 'ABILITYLVL_OK'
@@ -44212,14 +44212,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c46e70'
-        Module = 'CQuadric'
+        Module = '_global'
         Source = '00/c4/CQuadric_operator_00c46e70.cpp'
         TestSource = '00/c4/CQuadric_operator_00c46e70_test.cpp'
         PassPattern = '00c46e70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c46eb0'
-        Module = 'CTCGatherPointBuilding'
+        Module = 'CGridCellKey'
         Source = '00/c4/CTCGatherPointBuilding_Init_00c46eb0.cpp'
         TestSource = '00/c4/CTCGatherPointBuilding_Init_00c46eb0_test.cpp'
         PassPattern = '00c46eb0_TEST PASS'
@@ -55696,16 +55696,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37410'
-        Module = 'CVtable_012b51e0'
+        Module = 'CGridFractionVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37410.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37410_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c37410_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c37440'
-        Module = 'CVtable_012b51e8'
+        Module = 'CMaxValueVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37440.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37440_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c37440_TEST PASS'
     }
     [pscustomobject]@{
@@ -122162,16 +122164,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37400'
-        Module = '_global'
+        Module = 'CGridFractionVisitor'
         Source = '00/c3/CBase_CBase_00c37400.cpp'
         TestSource = '00/c3/CBase_CBase_00c37400_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c37400'
     }
     [pscustomobject]@{
         Address = '00c37430'
-        Module = '_global'
+        Module = 'CMaxValueVisitor'
         Source = '00/c3/CBase_CBase_00c37430.cpp'
         TestSource = '00/c3/CBase_CBase_00c37430_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c37430'
     }
     [pscustomobject]@{
@@ -128026,7 +128030,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25790'
-        Module = '_unattributed'
+        Module = 'CVector3'
         Source = '00/c2/unattributed_GetPair_00c25790.cpp'
         TestSource = '00/c2/unattributed_GetPair_00c25790_test.cpp'
         PassPattern = '00c25790_TEST PASS'
@@ -154054,9 +154058,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36d80'
-        Module = 'CVtable_012b51e0'
+        Module = 'CGridFractionVisitor'
         Source = '00/c3/CVtable012b51e0_CVtable012b51e0_00c36d80.cpp'
         TestSource = '00/c3/CVtable012b51e0_CVtable012b51e0_00c36d80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c36d80_TEST PASS'
     }
     [pscustomobject]@{
@@ -182748,6 +182753,7 @@ $catalog = @(
         Module = 'CMaxValueVisitor'
         Source = '00/c3/CMaxValueVisitor_CMaxValueVisitor_00c36da0.cpp'
         TestSource = '00/c3/CMaxValueVisitor_CMaxValueVisitor_00c36da0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c36da0_TEST PASS'
     }
     [pscustomobject]@{
@@ -184628,7 +184634,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c463a0'
-        Module = '_unattributed'
+        Module = 'CRegionSnapshot'
         Source = '00/c4/unattributed_ReleaseMember00c463a0_00c463a0.cpp'
         TestSource = '00/c4/unattributed_ReleaseMember00c463a0_00c463a0_test.cpp'
         PassPattern = '00c463a0_TEST PASS'
@@ -195020,7 +195026,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37050'
-        Module = '_unattributed'
+        Module = 'CGridCursor'
         Source = '00/c3/unattributed_ScriptUpdateFloatVariable00c37050_00c37050.cpp'
         TestSource = '00/c3/unattributed_ScriptUpdateFloatVariable00c37050_00c37050_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -246598,7 +246604,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36ea0'
-        Module = 'CSequencePlayer_00c36ea0'
+        Module = 'CGridCursor'
         Source = '00/c3/CSequencePlayer00c36ea0_ExecuteAttackSequence_00c36ea0.cpp'
         TestSource = '00/c3/CSequencePlayer00c36ea0_ExecuteAttackSequence_00c36ea0_test.cpp'
         PassPattern = '00c36ea0_TEST PASS'
@@ -306705,7 +306711,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37000'
-        Module = 'CVoiceSet'
+        Module = 'CGridCursor'
         Source = '00/c3/CVoiceSet_GetMaxValue_00c37000.cpp'
         TestSource = '00/c3/CVoiceSet_GetMaxValue_00c37000_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -337871,7 +337877,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36e00'
-        Module = 'CSequencePlayer_00c36ea0'
+        Module = 'CGridCursor'
         Source = '00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp'
         TestSource = '00/c3/CSequencePlayer00c36ea0_Begin_00c36e00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -337879,7 +337885,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36fb0'
-        Module = 'CUnprovenPKAgent_00c36fb0'
+        Module = 'CGridCursor'
         Source = '00/c3/CUnprovenPKAgent00c36fb0_Post_00c36fb0.cpp'
         TestSource = '00/c3/CUnprovenPKAgent00c36fb0_Post_00c36fb0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -413663,6 +413669,13 @@ $catalog = @(
         TestSource = '00/a4/global_VectorInsertRangeCDataBankTextEntry_00a43cd0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a43cd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c371c0'
+        Module = 'CGridCursor'
+        Source = '00/c3/global_CTCTavernGameOnStateUpdate_00c371c0.cpp'
+        TestSource = '00/c3/global_CTCTavernGameOnStateUpdate_00c371c0_test.cpp'
+        PassPattern = '00c371c0_TEST PASS'
     }
 )
 

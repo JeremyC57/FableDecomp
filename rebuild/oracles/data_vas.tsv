@@ -3030,7 +3030,7 @@ va	section	kind	evidence
 0x012B51C8	.rdata	bound	??_7CParam_012b51c8@@6B@ (witness 00c36db0)
 0x012B51D0	.rdata	bound	??_7CVtable_012b51d0@@6B@ (witness 00c36d60)
 0x012B51D8	.rdata	bound	??_7CParam_012b51d8@@6B@ (witness 00c36e50)
-0x012B51E0	.rdata	bound	??_7CVtable_012b51e0@@6B@ (witness 00c36d80)
+0x012B51E0	.rdata	bound	??_7CGridFractionVisitor@@6B@ (witness 00c36d80)
 0x012B51F0	.rdata	bound	??_7CContainer_00c37130@@6B@ (witness 00c37130)
 0x012B527C	.rdata	bound	??_7CVtable_012b527c@@6B@ (witness 00c37ef0)
 0x012B5284	.rdata	bound	??_7CSliderVisitor_00c37bf0@@6B@ (witness 00c37bf0)

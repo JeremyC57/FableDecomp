@@ -45040,7 +45040,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c256a0	DotProduct	C3DVector	__thiscall	double	1	CQuadric *	1	yes	accepted									
 00c256f0	operator==	C3DVector	__thiscall	bool	2	CTriangleInfo *,CTriangleInfo *	1	yes	accepted									
 00c25730	operator!=	C3DVector	__thiscall	bool	2	CTriangleInfo *,CTriangleInfo *	1	yes	accepted									
-00c25790	Init	_global	__thiscall	void	1	CTCGatherPointBuilding *	1	yes	accepted									
+00c25790	GetXY	CVector3	__thiscall	void	1	CTCGatherPointBuilding *	1	yes	accepted									
 00c257b0	operator-	_global	__thiscall	void	2	CGuiWindow *,C2DVector *	1	yes	accepted									
 00c257e0	operator+	_global	__thiscall	void	2	CQuadric *,CQuadric *	1	yes	accepted									
 00c25860	Cross	C3DVector	__thiscall	C3DVector	1	CRightHandedSet *	1	yes	accepted									
@@ -45959,17 +45959,17 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c36cc0	Visit	CMaxValueVisitor	unknown	undefined	0		0			discovered	gapscan							
 00c36cf0	CheckThingAlive_00c36cf0	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c36d60	CVtable_012b51d0	CVtable_012b51d0	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
-00c36d80	CVtable_012b51e0	CVtable_012b51e0	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
+00c36d80	CGridFractionVisitor	CGridFractionVisitor	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
 00c36da0	CMaxValueVisitor	CMaxValueVisitor	__thiscall	undefined	1	CBaseIntelligentPointer *	0	yes	accepted									
 00c36db0	OnActivate_00c36db0	_unattributed	__thiscall	void	1	CActionSummonerLightningAttackTarget *	1	yes	accepted									
-00c36e00	Begin	CSequencePlayer_00c36ea0	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c3\0x00C36E00_global_CSBAgents_BuildAndDispatch_SummonerLightning.cpp				
+00c36e00	Begin	CGridCursor	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c3\0x00C36E00_global_CSBAgents_BuildAndDispatch_SummonerLightning.cpp				
 00c36e50	OnActivate_00c36e50	_unattributed	__thiscall	void	1	CActionSummonerLightningAttackTarget *	1	yes	accepted									
-00c36ea0	ExecuteAttackSequence	CSequencePlayer_00c36ea0	unknown	undefined	0		0	yes	accepted									
-00c36fb0	Post	CUnprovenPKAgent_00c36fb0	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c3\0x00C36FB0_global_CSBAgents_BuildAndDispatch_TavernGame.cpp				
-00c37000	GetMaxValue	CVoiceSet	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c3\0x00C37000_global_IntelligentPointer_BuildAndDispatchFloat.cpp				
-00c37050	Script_UpdateFloatVariable	_global	unknown	undefined	0		0	yes	accepted									
+00c36ea0	UpdateCell	CGridCursor	unknown	undefined	0		0	yes	accepted									
+00c36fb0	PostFraction	CGridCursor	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c3\0x00C36FB0_global_CSBAgents_BuildAndDispatch_TavernGame.cpp				
+00c37000	GetMaxRadius	CGridCursor	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c3\0x00C37000_global_IntelligentPointer_BuildAndDispatchFloat.cpp				
+00c37050	UpdateRadius	CGridCursor	unknown	undefined	0		0	yes	accepted									
 00c37130	Fastcall_ResourceMapDestructor	_global	unknown	undefined	0		0	yes	accepted									
-00c371c0	CTCTavernGame_OnStateUpdate	_global	unknown	undefined	0		0	yes	accepted									
+00c371c0	Update	CGridCursor	unknown	undefined	0		0	yes	accepted									
 00c372c0	CResourceMap_00c372c0	CResourceMap_00c372c0	unknown	undefined	0		0	yes	accepted									
 00c37360	SetMemberConst_00c37360	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c37360.cpp
 00c37370	`scalar deleting destructor'	CVtable_012b51c8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370.cpp
@@ -45977,10 +45977,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c373a0	`scalar deleting destructor'	CVtable_012b51d0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp
 00c373d0	SetMemberConst_00c373d0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c373d0.cpp
 00c373e0	`scalar deleting destructor'	CVtable_012b51d8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0.cpp
-00c37400	SetMemberConst_00c37400	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c37400.cpp
-00c37410	`scalar deleting destructor'	CVtable_012b51e0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c37410.cpp
-00c37430	SetMemberConst_00c37430	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c37430.cpp
-00c37440	`scalar deleting destructor'	CVtable_012b51e8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c37440.cpp
+00c37400	~CGridFractionVisitor	CGridFractionVisitor	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c37400.cpp
+00c37410	`scalar deleting destructor'	CGridFractionVisitor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c37410.cpp
+00c37430	~CMaxValueVisitor	CMaxValueVisitor	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c37430.cpp
+00c37440	`scalar deleting destructor'	CMaxValueVisitor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c37440.cpp
 00c37460	SetMemberConst_00c37460	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c37460.cpp
 00c37470	~CVtable_012b51f0	CVtable_012b51f0	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 00c374c0	TransferAllFrom_CItemCollectionOwner_00c374c0	_unattributed	unknown	undefined	0		0	yes	accepted									
@@ -46628,10 +46628,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c461e0	CMatrix::InterpolateViewport	CMatrix	unknown	undefined	0		0	yes	accepted									
 00c462e0	Interpolate	CFloatQuad	__thiscall	float	2	CTCPhysicsControlled *,float	1	yes	accepted									
 00c46360	Add	CEntryArray_012b7d50	unknown	undefined	0		0			discovered	gapscan							
-00c463a0	~CVar_00c37050	CVar_00c37050	unknown	undefined	0		0	yes	accepted									
-00c463b0	GetMember_dword0x4_00c463b0	_global	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_DrawGetEnvironment_00c463b0.cpp
-00c463c0	GetLevelScriptName	CWorldMap	__thiscall	CCharString *	2	CWorldMap *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CWorldMap_GetLevelScriptName_00c463c0.cpp
-00c463e0	GetAbilityLevel	CTCInventoryAbilities	__thiscall	long	2	CTCInventoryAbilities *,EHeroAbility	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCInventoryAbilities_GetAbilityLevel_00c463e0.cpp
+00c463a0	~CRegionSnapshot	CRegionSnapshot	unknown	undefined	0		0	yes	accepted									
+00c463b0	GetCount	CRegionSnapshot	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_DrawGetEnvironment_00c463b0.cpp
+00c463c0	GetCellOffset	CRegionSnapshot	__thiscall	CCharString *	2	CWorldMap *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CWorldMap_GetLevelScriptName_00c463c0.cpp
+00c463e0	GetCellFlag	CRegionSnapshot	__thiscall	long	2	CTCInventoryAbilities *,EHeroAbility	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCInventoryAbilities_GetAbilityLevel_00c463e0.cpp
 00c46400	CRegionSnapshot	CRegionSnapshot	unknown	undefined	0		0	yes	accepted									
 00c464f0	SetMemberConst_00c464f0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CBase_CBase_00c464f0.cpp
 00c46500	`scalar deleting destructor'	CVtable_012b7d58	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c46500.cpp
@@ -46678,9 +46678,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c46da0	Add	SPosition2D	__thiscall	void	2	CQuadric *,CQuadric *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CQuadric_operator_00c46da0.cpp
 00c46dc0	operator==	_global	__thiscall	bool	1	CTCTavernGame *	1	yes	accepted									
 00c46e20	operator<(C2DVector const &, C2DVector const &)	_global	unknown	undefined	0		0	yes	accepted									
-00c46e70	operator+=	QuadricOptimiserInternals::CQuadric	__thiscall	void	2	CQuadric *,CQuadric *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CQuadric_operator_00c46e70.cpp
+00c46e70	AddCellOffset	_global	__thiscall	void	2	CQuadric *,CQuadric *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CQuadric_operator_00c46e70.cpp
 00c46e90	GetLength	C2DVector	unknown	undefined	0		0	yes	accepted									
-00c46eb0	Init	CTCGatherPointBuilding	__thiscall	void	1	CTCGatherPointBuilding *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCGatherPointBuilding_Init_00c46eb0.cpp
+00c46eb0	GetPositionImpl	CGridCellKey	__thiscall	void	1	CTCGatherPointBuilding *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCGatherPointBuilding_Init_00c46eb0.cpp
 00c46ed0	ToC2DCoordI	C2DVector	__thiscall	C2DCoordI *	2	C2DCoordI *,C2DVector *	1	yes	accepted									
 00c46f20	operator*=	C2DVector	__thiscall	C2DVector *	2	C2DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\C2DVector_operator_00c46f20.cpp
 00c46f40	TurnToPointer	_global	__thiscall	void	1	CMouseCursor *	1	yes	accepted									

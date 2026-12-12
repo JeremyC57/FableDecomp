@@ -1,16 +1,20 @@
-struct CQuadric {
-    float f0;
-    float f4;
-};
+// AddCellOffset(CGridCellKey* destination, const CGridCellKey& origin, const C2DVector* offset) -- componentwise sum of the horizontal cell origin and a region offset, written to destination, which is returned
+// Leaf: ?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C46E70, 24 bytes, __fastcall (destination in ecx, origin in edx, offset
+//   on the stack), returns destination in eax, `ret 4`.
+// Identity (descriptive, style): libpk has no PDB or RTTI; CGridCursor::UpdateCell 0x00C36EA0 builds each lookup key with
+//   it. C32X s4ai: declaration from the shared libpk/CGridCursorOwners.h (was CQuadric_operator_add_eq, a propagated label).
+// Shape: the Y sum is computed first and held while X is summed and stored, then Y is stored.
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#include "libpk/CGridCursorOwners.h"
 
-// Retail 0x00c46e70 CQuadric::operator+= : __fastcall (this=ecx),
-// rhs in edx, rhs2 on stack ([esp+4]), returns this in eax, ret 4.
-// Harness rewrites __fastcall->__fastcall: ecx=self, edx=rhs, stack=rhs2.
-CQuadric* __fastcall CQuadric_operator_add_eq(CQuadric* self, CQuadric* rhs, CQuadric* rhs2)
+CGridCellKey* __fastcall AddCellOffset(CGridCellKey* destination, const CGridCellKey& origin,
+                              const C2DVector* offset)
 {
-    float t4 = rhs->f4 + rhs2->f4;
-    float t0 = rhs->f0 + rhs2->f0;
-    self->f0 = t0;
-    self->f4 = t4;
-    return self;
+    float y = origin.Y + offset->Y;
+    float x = origin.X + offset->X;
+    destination->X = x;
+    destination->Y = y;
+    return destination;
 }

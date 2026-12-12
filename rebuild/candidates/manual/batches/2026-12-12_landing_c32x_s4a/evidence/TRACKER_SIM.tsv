@@ -1,0 +1,7 @@
+address	old	new	pdb_spelling	fix	spellings_new
+00c25730	agree_unverified	split_unknown			??9C3DVector@@QBIHABV0@@Z (self) || ??9C3DVector@@QBI_NABV0@@Z (00c371c0)
+00c25790	split_unknown	split_unknown			?GetPair@CPairOwner_Retail@@QAE?AUCIndexedValue@@XZ (self) || ?GetTimeImpl@CSequenceClock@@QBE?AUCSequenceTime@@XZ (00c36ea0) || ?GetXY@CVector3@@QBE?AVC2DVector@@XZ (00c371c0)
+00c36ea0	standin	split_unknown			?ExecuteAttackSequence@CSequencePlayer_00c36ea0@@QAEXJ@Z (self) || ?UpdateCell@CGridCursor@@QAEXJ@Z (00c371c0)
+00c36fb0	standin	split_unknown			?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z (self) || ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z (00c371c0)
+00c37050	standin	split_unknown			?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ (self) || ?UpdateRadius@CGridCursor@@QAEXXZ (00c371c0)
+00c371c0	standin	split_unknown			?Update@CGridCursor@@QAEXJ@Z (self) || ?Update@CUnprovenTarget_00c371c0@@QAEXJ@Z (00c2a470)

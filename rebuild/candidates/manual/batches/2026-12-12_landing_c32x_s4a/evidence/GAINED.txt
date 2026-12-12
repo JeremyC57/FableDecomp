@@ -1,0 +1,6 @@
+# fx/gained.py on postpk's replay pk file (s4ai and s4a landed in the shadow); a new row has no HEAD object, so every copy is gained.
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOTE	NOADDR	NOADDR	-	-	static	30	-	n	n	?GetHorizontalCell@@YA?AVC2DVector@@ABUCVector3@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CVector3@@QAE@XZ
+# gained holds: 0

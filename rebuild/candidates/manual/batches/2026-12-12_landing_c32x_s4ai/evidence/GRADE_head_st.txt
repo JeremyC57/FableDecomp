@@ -1,0 +1,53 @@
+addr       parity           behav  name
+00c25730   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00c25730   HEADER_POLICY    -      operator!=
+00c25790   WARN STANDIN_LEAF ?GetPair@CPairOwner_Retail@@QAE?AUCIndexedValue@@XZ (catalog Init; names another function)
+00c25790   MATCH            PASS   Init
+00c2a470   RELOCATION_MATCH PASS   Invoke
+00c36b90   WARN SHARED_HEADER_AVAILABLE CGridCursor (libpk/CGridCursor.h)
+00c36b90   HEADER_POLICY    -      GetCell
+00c36d80   LEAF_MISMATCH(??0CVtable_012b51e0@@QAE@PAX@Z) PASS   CVtable_012b51e0
+00c36da0   RELOCATION_MATCH PASS   CMaxValueVisitor
+00c36e00   RELOCATION_MATCH PASS   Begin
+00c36ea0   LEAF_MISMATCH(?ExecuteAttackSequence@CSequencePlayer_00c36ea0@@QAEXJ@Z) PASS   ExecuteAttackSequence
+00c36fb0   RELOCATION_MATCH PASS   Post
+00c37000   LEAF_MISMATCH(?GetMaxValue@CVoiceSet@@QAEMXZ) PASS   GetMaxValue
+  WARN leaf 'Script_UpdateFloatVariable' matches no symbol in 00c37050.obj; graded the largest function
+00c37050   LEAF_MISMATCH(?UpdateFloatVariable@CScriptVar_00c37050@@QAEXXZ) PASS   Script_UpdateFloatVariable
+00c37400   WARN STANDIN_LEAF ??1T@@QAE@XZ (catalog _global::SetMemberConst_00c37400; generic placeholder)
+00c37400   RELOCATION_MATCH PASS   SetMemberConst_00c37400
+00c37410   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c37410   HEADER_POLICY    -      `scalar deleting destructor'
+00c37430   WARN STANDIN_LEAF ??1T@@QAE@XZ (catalog _global::SetMemberConst_00c37430; generic placeholder)
+00c37430   RELOCATION_MATCH PASS   SetMemberConst_00c37430
+00c37440   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c37440   HEADER_POLICY    -      `scalar deleting destructor'
+  WARN leaf '??1CVar_00c37050@' matches no symbol in 00c463a0.obj; graded the largest function
+00c463a0   LEAF_MISMATCH(?ReleaseMember_00c463a0@CClass_00c463a0@@QAEXXZ) PASS   ~CVar_00c37050
+00c463b0   LEAF_MISMATCH(?DrawGetEnvironment@@YIHPBE@Z) PASS   GetMember_dword0x4_00c463b0
+00c463c0   WARN GENERIC_STRUCT module=CWorldMap (use engine/CWorldMap.h)
+00c463c0   HEADER_POLICY    -      GetLevelScriptName
+00c463e0   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+00c463e0   HEADER_POLICY    -      GetAbilityLevel
+  WARN leaf '??YCQuadric@' matches no symbol in 00c46e70.obj; graded the largest function
+00c46e70   LEAF_MISMATCH(?CQuadric_operator_add_eq@@YIPAUCQuadric@@PAU1@00@Z) PASS   operator+=
+00c46eb0   LEAF_MISMATCH(?Init@CTCGatherPointBuilding@@QAE?AUGPBOut@@XZ) PASS   Init
+01214534   RELOCATION_MATCH PASS   Unwind@01214534
+01214558   RELOCATION_MATCH PASS   Unwind@01214558
+0121456a   RELOCATION_MATCH PASS   Unwind@0121456a
+0121457c   RELOCATION_MATCH PASS   Unwind@0121457c
+01214584   RELOCATION_MATCH PASS   Unwind@01214584
+
+WINS: 12
+  00c25790 MATCH _unattributed::?GetPair@CPairOwner_Retail@@QAE?AUCIndexedValue@@XZ
+  00c2a470 RELOCATION_MATCH CVtable_012b4178::?Invoke@CVtable_012b4178@@UAEXPAUCUnprovenTarget_00c371c0@@@Z
+  00c36da0 RELOCATION_MATCH CMaxValueVisitor::??0CMaxValueVisitor@@QAE@XZ
+  00c36e00 RELOCATION_MATCH CSequencePlayer_00c36ea0::?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z
+  00c36fb0 RELOCATION_MATCH CUnprovenPKAgent_00c36fb0::?Post@CUnprovenPKAgent_00c36fb0@@QAEXPAX@Z
+  00c37400 RELOCATION_MATCH _global::??1T@@QAE@XZ
+  00c37430 RELOCATION_MATCH _global::??1T@@QAE@XZ
+  01214534 RELOCATION_MATCH _global::Unwind@01214534
+  01214558 RELOCATION_MATCH _global::Unwind@01214558
+  0121456a RELOCATION_MATCH _global::Unwind@0121456a
+  0121457c RELOCATION_MATCH _global::Unwind@0121457c
+  01214584 RELOCATION_MATCH _global::Unwind@01214584

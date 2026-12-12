@@ -1,30 +1,15 @@
-// <unattributed>::GetPair() -- returns the {long, float} pair at +0x00 by value
-// Leaf: ?GetPair@CPairOwner_Retail@@QAE?AUCIndexedValue@@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25790, oracle length 17 bytes.
-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
-// The manifest label for this body is propagated across byte-identical bodies and is NOT trusted;
-// the class is modelled from the bytes only and the name below describes what the code does.
-//
+// CVector3::GetXY() const -- returns the horizontal components (x, y) of the three-coordinate record by value
+// Leaf: ?GetXY@CVector3@@QBE?AVC2DVector@@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25790, oracle length 17 bytes, thiscall, hidden result pointer, `ret 4`.
+// Callers: CGridCursor::Update 0x00C37242 / 0x00C37260, CGridCursor::UpdateCell 0x00C36EDF, the ambient-event row 0x00C61E6B.
+// Identity (descriptive, style): libpk has no PDB or RTTI; the record and getter keep the names of the shared
+//   libpk/CGridCursor.h (C32X s4ai respell; was CPairOwner_Retail::GetPair).
 // Retail bytes:  fld dword ptr [ecx+4] ; mov ecx,[ecx] ; mov eax,[esp+4] ; fstp dword ptr [eax+4] ; mov [eax],ecx ; ret 4
-// An 8-byte struct returned by value through the hidden result pointer (first stack slot, also
-// returned in eax). The first word is copied as an integer, the second through the x87 stack, so the
-// pair is {long, float}.
-struct CIndexedValue {
-    long  Index;    // +0x00
-    float Value;    // +0x04
-    CIndexedValue(long index, float value) : Index(index), Value(value) {}
-};
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#include "libpk/CGridCursor.h"
 
-struct CPairOwner_Retail {
-    long  Index;    // +0x00
-    float Value;    // +0x04
-    CIndexedValue GetPair();
-};
-
-CIndexedValue CPairOwner_Retail::GetPair()
+C2DVector CVector3::GetXY() const
 {
-    // Built through the (long, float) constructor: the float travels on the x87 stack and the
-    // long through a register, exactly the retail store pattern (a POD copy uses two movs).
-    return CIndexedValue(this->Index, this->Value);
+    return C2DVector(Coordinates.X, Coordinates.Y);
 }

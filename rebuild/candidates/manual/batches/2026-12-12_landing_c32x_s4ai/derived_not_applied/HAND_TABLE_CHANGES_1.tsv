@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??1CGridFractionVisitor@@UAE@XZ	00c37400	00c37410	NF501 witness: leaf relocation of landed row 00c37410 (func, self; target agree_descriptive)
+add	??1CMaxValueVisitor@@UAE@XZ	00c37430	00c37440	NF501 witness: leaf relocation of landed row 00c37440 (func, self; target agree_descriptive)
+add	??_7CGridCursorVisitor@@6B@	012b4160	00c37400	NF501 witness: leaf relocation of landed row 00c37400 (vftable, other_spelling; target standin)
+add	??_7CMaxValueVisitor@@6B@	012b51e8	00c36da0	NF501 witness: leaf relocation of landed row 00c36da0 (vftable, no_self; target untracked)

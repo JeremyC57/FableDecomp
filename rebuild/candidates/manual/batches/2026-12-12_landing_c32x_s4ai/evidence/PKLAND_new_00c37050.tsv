@@ -1,0 +1,5 @@
+# leaf ?UpdateRadius@CGridCursor@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1413
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1414
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ

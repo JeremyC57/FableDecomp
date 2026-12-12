@@ -1,0 +1,88 @@
+OK   s4ai 00c25730: {}
+OK   s4ai 00c25790: {'NOADDR': 1}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+OK   s4ai 00c2a470: {}
+OK   s4ai 00c36b90: {'NOADDR': 2}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CVector3@@QAE@XZ
+OK   s4ai 00c36d80: {'NOADDR': 3, 'EQ': 2}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+OK   s4ai 00c36da0: {'NOADDR': 3, 'EQ': 2}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+FAIL s4ai 00c36e00: {'NOADDR': 3, 'EQ': 1}
+    gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	8	-	n	n	$L1320
+OK   s4ai 00c36ea0: {'NOADDR': 3}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	43	-	n	n	?GetPosition@CGridCellKey@@QBE?AVC3DVector@@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	30	-	n	n	?GetHorizontalCell@@YA?AVC2DVector@@ABUCVector3@@@Z
+FAIL s4ai 00c36fb0: {'NOADDR': 5, 'EQ': 3}
+    gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	8	-	n	n	$L1427
+FAIL s4ai 00c37000: {'NOADDR': 5, 'EQ': 3}
+    gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	8	-	n	n	$L1428
+FAIL s4ai 00c37050: {'NOADDR': 4}
+    gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	8	-	n	n	$L1413
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	11	-	n	n	$L1414
+OK   s4ai 00c37400: {'NOADDR': 3, 'EQ': 2}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+OK   s4ai 00c37410: {'NOADDR': 3, 'EQ': 2}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+OK   s4ai 00c37430: {'NOADDR': 3, 'EQ': 2}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+OK   s4ai 00c37440: {'NOADDR': 3, 'EQ': 2}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+OK   s4ai 00c463a0: {}
+OK   s4ai 00c463b0: {}
+OK   s4ai 00c463c0: {}
+OK   s4ai 00c463e0: {}
+OK   s4ai 00c46e70: {}
+OK   s4ai 00c46eb0: {'NOADDR': 1}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+FAIL s4ai 01214534: {'NOREAD': 1, 'EQ': 1, 'NOADDR': 2}
+    gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	8	-	n	n	$L1321
+FAIL s4ai 01214558: {'NOADDR': 5, 'EQ': 4}
+    gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	8	-	n	n	$L1428
+FAIL s4ai 0121456a: {'NOADDR': 5, 'EQ': 4}
+    gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxRadius@CGridCursor@@QAEMXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CGridCursorVisitor@@UAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCGridCursorVisitor@@UAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGridCursorVisitor@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	8	-	n	n	$L1429
+FAIL s4ai 0121457c: {'NOADDR': 4}
+    gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	8	-	n	n	$L1414
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	11	-	n	n	$L1415
+FAIL s4ai 01214584: {'NOADDR': 4}
+    gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateRadius@CGridCursor@@QAEXXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegionSnapshot@@QAEPAXI@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	8	-	n	n	$L1414
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	static	11	-	n	n	$L1415
+# postpk: landed s4ai; checked s4ai; rows failing: 9

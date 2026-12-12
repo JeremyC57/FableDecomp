@@ -1,0 +1,18 @@
+address	module	name
+00c25790	CVector3	GetXY
+00c36d80	CGridFractionVisitor	CGridFractionVisitor
+00c36e00	CGridCursor	Begin
+00c36ea0	CGridCursor	UpdateCell
+00c36fb0	CGridCursor	PostFraction
+00c37000	CGridCursor	GetMaxRadius
+00c37050	CGridCursor	UpdateRadius
+00c37400	CGridFractionVisitor	~CGridFractionVisitor
+00c37410	CGridFractionVisitor	`scalar deleting destructor'
+00c37430	CMaxValueVisitor	~CMaxValueVisitor
+00c37440	CMaxValueVisitor	`scalar deleting destructor'
+00c463a0	CRegionSnapshot	~CRegionSnapshot
+00c463b0	CRegionSnapshot	GetCount
+00c463c0	CRegionSnapshot	GetCellOffset
+00c463e0	CRegionSnapshot	GetCellFlag
+00c46e70	_global	AddCellOffset
+00c46eb0	CGridCellKey	GetPositionImpl

@@ -154,7 +154,7 @@ address	name	set	length	note
 00c20720	CSoundEvent::CheckState	UNMATCHED	48	Codex pass 32 (owner 2026-12-10)
 00c213c0	Thiscall_CreatureOpinionUpdate	UNMATCHED	416	Codex pass 32 (owner 2026-12-10)
 00c35290	_gapscan::sub_00c35290	UNMATCHED	224	landed 2026-12-12 batches/2026-12-12_landing_c32x_s2a (was: Codex pass 32 (owner 2026-12-10))
-00c371c0	CTCTavernGame_OnStateUpdate	UNMATCHED	256	Codex pass 32 (owner 2026-12-10)
+00c371c0	CTCTavernGame_OnStateUpdate	UNMATCHED	256	landed 2026-12-12 batches/2026-12-12_landing_c32x_s4a (was: Codex pass 32 (owner 2026-12-10))
 00c425e0	Hero_ProcessExperienceBlockParry	UNMATCHED	224	landed 2026-12-12 batches/2026-12-12_landing_c32x_s2b (was: Codex pass 32 (owner 2026-12-10))
 00c461e0	CMatrix::CMatrix::InterpolateViewport	UNMATCHED	256	Codex pass 32 (owner 2026-12-10)
 00c61d10	CAmbientEvent::Trigger	UNMATCHED	592	Codex pass 32 (owner 2026-12-10)

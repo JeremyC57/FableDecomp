@@ -1,0 +1,5 @@
+# leaf ?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z  source_a=yes  
+NOREAD	NOREAD	9cc37390	a	pickany	7	-	n	n	??1CVtable_012b51d0@@QAE@XZ
+EQ	EQ	00c36d60	b,c	strong	18	18	y	y	??0CVtable_012b51d0@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L347
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z

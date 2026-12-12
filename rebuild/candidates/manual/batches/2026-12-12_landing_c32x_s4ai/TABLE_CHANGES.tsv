@@ -1,0 +1,20 @@
+action	symbol	target	witness	note
+replace	?Update@CUnprovenTarget_00c371c0@@QAEXJ@Z -> ?Update@CGridCursor@@QAEXJ@Z	00c371c0	00c2a470	s4ai: the callback now calls the cursor update by the libpk/CGridCursor.h spelling (row s4a)
+replace	??_7CVtable_012b51e0@@6B@ -> ??_7CGridFractionVisitor@@6B@	012b51e0	00c36d80	s4ai: the fraction visitor ctor stores its vftable under the libpk/CGridCursorOwners.h class name
+replace	??0CVtable_012b51e0@@QAE@PAX@Z -> ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	00c36d80	00c36fb0	s4ai: PostFraction builds the visitor by its respelt ctor (this run)
+replace	?Restart@CSequencePlayer_00c36ea0@@QAEXXZ -> ?Restart@CGridCursor@@QAEXXZ	00c36db0	00c36ea0	s4ai: UpdateCell on the libpk/CGridCursor.h declaration
+replace	?Begin@CSequencePlayer_00c36ea0@@QAEXPAUCSequenceClock@@@Z -> ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z	00c36e00	00c36ea0	s4ai: UpdateCell calls Begin(&CellOrigin), respelt in this run
+replace	?GetCount@CSequenceList@@QBEKXZ -> ?GetCount@CRegionSnapshot@@QBEKXZ	00c463b0	00c36ea0	s4ai: snapshot count, respelt in this run
+replace	?GetTimeImpl@CSequenceClock@@QBE?AUCSequenceTime@@XZ -> ?GetXY@CVector3@@QBE?AVC2DVector@@XZ	00c25790	00c36ea0	s4ai: horizontal origin getter, respelt in this run
+replace	?GetItem@CSequenceList@@QBEPAUCSequenceItem@@K@Z -> ?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z	00c463c0	00c36ea0	s4ai: snapshot entry offset, respelt in this run
+replace	?MakeSequenceKey@@YIXPAUCSequenceKey@@ABUCSequenceTime@@PAUCSequenceItem@@@Z -> ?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z	00c46e70	00c36ea0	s4ai: cell key builder, respelt in this run
+replace	?FindTrack@CSequenceOwner@@QAEPAUCSequenceTrack@@ABUCSequenceKey@@@Z -> ?FindTrack@CGridCursorWorld@@QAEPAUCSequenceTrack@@ABUCGridCellKey@@@Z	00c2a340	00c36ea0	s4ai: UpdateCell on the libpk/CGridCursor.h declaration (target self name unchanged: already split)
+replace	?GetPositionImpl@CSequenceKey@@QBE?AVC3DVector@@XZ -> ?GetPositionImpl@CGridCellKey@@QBE?AVC3DVector@@XZ	00c46eb0	00c36ea0	s4ai: cell key position, respelt in this run
+replace	?GetTrackTime@CSequenceOwner@@QAEMABUCSequenceKey@@@Z -> ?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z	00c2a390	00c36ea0	s4ai: UpdateCell on the libpk/CGridCursor.h declaration (target self name unchanged: already split)
+replace	?IsFinalItem@CSequenceList@@QBEJK@Z -> ?GetCellFlag@CRegionSnapshot@@QBEJK@Z	00c463e0	00c36ea0	s4ai: snapshot entry flag, respelt in this run
+replace	?End@CSequencePlayer_00c36ea0@@QAEXXZ -> ?End@CGridCursor@@QAEXXZ	00c36e50	00c36ea0	s4ai: UpdateCell on the libpk/CGridCursor.h declaration (target self name unchanged: already split)
+replace	?GetValue@CScriptVar_00c37050@@QAEMXZ -> ?GetMaxRadius@CGridCursor@@QAEMXZ	00c37000	00c37050	s4ai: UpdateRadius calls GetMaxRadius, respelt in this run
+replace	??1CVar_00c37050@@QAE@XZ -> ??1CRegionSnapshot@@QAE@XZ	00c463a0	00c37050	s4ai: snapshot destructor, respelt in this run
+replace	??0CVarState_00c37050@@QAE@MPAX@Z -> ??0CRegionMap@@QAE@MM@Z	00c467d0	00c37050	s4ai: the CRegionMap ctor's own landed name
+replace	??0CVar_00c37050@@QAE@PBUCVarState_00c37050@@@Z -> ??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z	00c46400	00c37050	s4ai: the CRegionSnapshot ctor's own landed name
+replace	??1CVarState_00c37050@@QAE@XZ -> ??1CRegionMap@@QAE@XZ	00c46860	00c37050	s4ai: libpk/CGridCursorOwners.h CRegionMap destructor (target self name unchanged: already split)

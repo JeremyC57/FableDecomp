@@ -1,0 +1,4 @@
+# leaf ?ExecuteAttackSequence@CSequencePlayer_00c36ea0@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?GetPosition@CSequenceKey@@QBE?AVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?GetTime@CSequenceClock@@QBE?AUCSequenceTime@@XZ

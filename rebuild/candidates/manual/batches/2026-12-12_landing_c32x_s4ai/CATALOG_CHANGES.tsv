@@ -1,0 +1,24 @@
+address	field	new	old	note
+00c25790	auto_re_name	CVector3::GetXY	Init	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c36d80	auto_re_name	CGridFractionVisitor::CGridFractionVisitor	CVtable_012b51e0::CVtable_012b51e0	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c36e00	auto_re_name	CGridCursor::Begin	CSequencePlayer_00c36ea0::Begin	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c36ea0	auto_re_name	CGridCursor::UpdateCell	CSequencePlayer_00c36ea0::ExecuteAttackSequence	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c36fb0	auto_re_name	CGridCursor::PostFraction	CUnprovenPKAgent_00c36fb0::Post	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c37000	auto_re_name	CGridCursor::GetMaxRadius	CVoiceSet::GetMaxValue	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c37050	auto_re_name	CGridCursor::UpdateRadius	_global::Script_UpdateFloatVariable	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c37400	auto_re_name	CGridFractionVisitor::~CGridFractionVisitor	_global::SetMemberConst_00c37400	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c37410	auto_re_name	CGridFractionVisitor::`scalar deleting destructor'	CVtable_012b51e0::`scalar deleting destructor'	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c37430	auto_re_name	CMaxValueVisitor::~CMaxValueVisitor	_global::SetMemberConst_00c37430	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c37440	auto_re_name	CMaxValueVisitor::`scalar deleting destructor'	CVtable_012b51e8::`scalar deleting destructor'	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c463a0	auto_re_name	CRegionSnapshot::~CRegionSnapshot	CVar_00c37050::~CVar_00c37050	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c463b0	auto_re_name	CRegionSnapshot::GetCount	_global::GetMember_dword0x4_00c463b0	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c463c0	auto_re_name	CRegionSnapshot::GetCellOffset	CWorldMap::GetLevelScriptName	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c463e0	auto_re_name	CRegionSnapshot::GetCellFlag	CTCInventoryAbilities::GetAbilityLevel	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c46e70	auto_re_name	_global::AddCellOffset	QuadricOptimiserInternals::CQuadric::operator+=	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c46eb0	auto_re_name	CGridCellKey::GetPositionImpl	CTCGatherPointBuilding::Init	s4ai respell onto libpk/CGridCursor.h / CGridCursorOwners.h (descriptive, style)
+00c36d80	CompilerFlags	/O2 /Oy /W3 /EHsc	-	the row's // Flags: /EHsc (the grid cursor's /EHsc file; its ??_G copy matches retail only under /EHsc)
+00c36da0	CompilerFlags	/O2 /Oy /W3 /EHsc	-	the row's // Flags: /EHsc (the grid cursor's /EHsc file; its ??_G copy matches retail only under /EHsc)
+00c37400	CompilerFlags	/O2 /Oy /W3 /EHsc	-	thin row of the 0x00C36D80 ctor TU, now // Flags: /EHsc; ??_G / ??1 match retail only under /EHsc
+00c37410	CompilerFlags	/O2 /Oy /W3 /EHsc	-	thin row of the 0x00C36D80 ctor TU, now // Flags: /EHsc; ??_G / ??1 match retail only under /EHsc
+00c37430	CompilerFlags	/O2 /Oy /W3 /EHsc	-	thin row of the 0x00C36DA0 ctor TU, now // Flags: /EHsc; ??_G / ??1 match retail only under /EHsc
+00c37440	CompilerFlags	/O2 /Oy /W3 /EHsc	-	thin row of the 0x00C36DA0 ctor TU, now // Flags: /EHsc; ??_G / ??1 match retail only under /EHsc
