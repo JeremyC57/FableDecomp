@@ -1,0 +1,16 @@
+# leaf ?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z  source_a=yes  
+NEQ	NEQ	0040f020	a,b	strong	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NEQ	NEQ	004365b0	a,b,c	strong	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	static	9	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	strong	12	-	n	y	?FindDef_s7r_0@@YAPAXXZ
+NEQ	NEQ	005b1e5a	a,b	strong	47	162	y	y	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+NEQ	NEQ	005c08d3	a,b	strong	25	19	y	y	?FindCategory@@YIPAVCCategory@NInventory@@PAV12@0J@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@$$CBVCHeroTitleDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCHeroTitleDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@VCTCHero@@@CThing@@QAE_NPAPAVCTCHero@@J@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@VCTCInventoryItem@@@CThing@@QBE_NPAPAVCTCInventoryItem@@J@Z

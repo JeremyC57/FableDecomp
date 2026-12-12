@@ -75,7 +75,9 @@ __declspec(noinline) bool CBitset::test(unsigned long position) const
         ThrowOutOfRange();
     return (m_bits[position >> 5] & (1UL << (position & 31))) != 0;
 }
-__declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+#pragma optimize("ty", on)   // the /O2 body of 0x0040F020 / 0x004365B0 (60 bytes), not this size-mode TU's
+inline __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
 {
     value_type* it = _M_start;
     long count = _M_finish - _M_start;
@@ -89,7 +91,11 @@ __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const 
     }
     return it;
 }
-__declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
+#pragma optimize("", on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#pragma optimize("ty", on)   // the /O2 body of 0x0040F020 / 0x004365B0 (60 bytes), not this size-mode TU's
+inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
 {
     const value_type* it = _M_start;
     long count = _M_finish - _M_start;
@@ -103,6 +109,9 @@ __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::LowerBound(
     }
     return it;
 }
+#pragma optimize("", on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 #pragma auto_inline(on)
 
 class CSoundInit {

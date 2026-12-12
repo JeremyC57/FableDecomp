@@ -43,7 +43,9 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 #pragma auto_inline(off)
 // Same-TU stand-in for CVectorMap::LowerBound (STLport lower_bound over the 8-byte {type, component} entries): compiled above
 // the caller so VC7.1 knows the key's address does not escape and packs the lookup keys as retail (the landed 0x00848730 idiom).
-const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+#pragma optimize("ty", on)   // the /O2 body of 0x0040F020 / 0x004365B0 (60 bytes), not this size-mode TU's
+inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
 {
     const value_type* it = _M_start;
     int len = int(_M_finish - _M_start);
@@ -58,6 +60,9 @@ const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceTyp
     }
     return it;
 }
+#pragma optimize("", on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 #pragma auto_inline(on)
 class CThing { public:
     unsigned char _pad0[0x20];

@@ -1,0 +1,11 @@
+# leaf ?UpdateAbilitiesForStat@CTCHeroExperience@@AAEXW4EHeroTrainableStatType@@_N@Z  source_a=yes  
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@M@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@M@@QBEAAMK@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@J@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@J@@QBEAAJK@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCHeroStats@@@CThing@@QBE_NPAPBVCTCHeroStats@@J@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Min@J@@YAABJABJ0@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@VCTCHeroStats@@@CThing@@QAEPAVCTCHeroStats@@J@Z

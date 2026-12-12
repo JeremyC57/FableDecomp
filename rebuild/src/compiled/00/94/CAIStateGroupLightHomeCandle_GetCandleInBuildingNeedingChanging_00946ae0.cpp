@@ -35,7 +35,8 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 // Same-TU stand-in for CVectorMap::LowerBound (its retail body is 0x0040F020, outside these bytes): a binary search
 // that only reads the key, so the key's frame word can be reused for find_if's result.
 #pragma auto_inline(off)
-CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+inline __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
 {
     value_type* it = _M_start;
     int len = int(_M_finish - _M_start);

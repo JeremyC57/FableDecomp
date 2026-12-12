@@ -1,0 +1,17 @@
+# leaf ?FindPrettyThingInShop@CAIStateGroup_WanderAroundShops@@AAEPAVCThing@@PAV2@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+EQ	EQ	0040f020	a,b	strong	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?IS_THING_ALIVE@@YA_NPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?GFRandom@@YAKKPAK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEAAPAVCThing@@K@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@VCTCThingOwner@@@CThing@@QAEPAVCTCThingOwner@@J@Z
+NEQ	NEQ	00436ac0	a,a2,b,c	pickany	47	216	y	y	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+EQ	EQ	00436c80	b	pickany	50	50	n	n	?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z

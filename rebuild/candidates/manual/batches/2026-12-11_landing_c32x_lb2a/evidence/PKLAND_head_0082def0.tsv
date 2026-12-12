@@ -1,0 +1,5 @@
+# leaf ?IsUnlocked@CThingBuilding@@QBE_NXZ  source_a=yes  
+EQ	EQ	004365b0	a,b,c	strong	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ	EQ	0040f020	a,b	strong	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCDoorList@@@CThing@@QBE_NPAPBUCTCDoorList@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCDoor@@@CThing@@QAE_NPAPAVCTCDoor@@J@Z

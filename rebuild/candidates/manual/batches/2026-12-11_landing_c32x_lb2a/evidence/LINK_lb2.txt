@@ -1,0 +1,14 @@
+# deflink of the lb1 + lb2a + lb2b + lb2c row objects (no test objects) + owners 0x0040F020 / 0x004365B0 + the nine Codex rows using LowerBound
+## head: 44 objects
+DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+definers 44 duplicates 2
+## new: 44 objects
+definers 44 duplicates 0
+## COMDAT of the two LowerBound symbols over the new objects (work/comdat.py, relocations zeroed)
+== QBE
+     18 absent
+     26 sel 2 size 60 7fc0626bb2fd
+== QAE
+     12 absent
+     32 sel 2 size 60 7fc0626bb2fd

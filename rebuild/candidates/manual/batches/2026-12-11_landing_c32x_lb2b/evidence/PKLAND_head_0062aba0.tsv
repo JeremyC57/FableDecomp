@@ -1,0 +1,7 @@
+# leaf ?EAUseQuickAccessItem@CWorld@@QAEXPBVCGameEvent@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CGameEventDataPackage@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetSLONG@CGameEventDataPackage@@QAEJXZ
+EQ	EQ	0040f020	a,b	strong	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThingCreatureBase@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC2@UCTCInterfaceA7@@@CThingCreatureBase@@QBEPAUCTCInterfaceA7@@J@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@VCTCInventory@@@CThingCreatureBase@@QAEPAVCTCInventory@@J@Z

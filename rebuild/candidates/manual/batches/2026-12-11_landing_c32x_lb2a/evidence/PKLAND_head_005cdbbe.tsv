@@ -1,0 +1,3 @@
+# leaf ?GetStatsPersonalityValueRenown@CTCInventoryStats@@QAEMXZ  source_a=yes  
+NEQ	NEQ	0040f020	a,b	strong	56	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@J@Z

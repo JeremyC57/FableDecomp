@@ -1,0 +1,10 @@
+address	verdict	old	new	reason
+0093c2f0	ACCEPT	?IsRunnable@CAIStateGroup_StealthSeekEnemy@@UAE_NXZ	?IsRunnable@CAIStateGroup_StealthSeekEnemy@@UAE_NXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+0074ee90	ACCEPT	?RewardHeroWithItems@CTCContainerRewardHero@@QAE_NXZ	?RewardHeroWithItems@CTCContainerRewardHero@@QAE_NXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+00606300	ACCEPT	?OnSerialise@CTCInventoryMap@@MAEXAAVCPersistContext@@_N@Z	?OnSerialise@CTCInventoryMap@@MAEXAAVCPersistContext@@_N@Z	C32W owner port (nf86/nf88 form): new RELOCATION_MATCH strict, RELOCATION_MATCH plain, test PASS
+005cdccb	ACCEPT	?FrameUpdate@CTCInventoryStats@@UAEXXZ	?FrameUpdate@CTCInventoryStats@@UAEXXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+005cdbbe	ACCEPT	?GetStatsPersonalityValueRenown@CTCInventoryStats@@QAEMXZ	?GetStatsPersonalityValueRenown@CTCInventoryStats@@QAEMXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+006594bb	ACCEPT	?UpdateCrowds@CTCVillage@@AAEXXZ	?UpdateCrowds@CTCVillage@@AAEXXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+0082def0	ACCEPT	?IsUnlocked@CThingBuilding@@QBE_NXZ	?IsUnlocked@CThingBuilding@@QBE_NXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+0082de20	ACCEPT	?CountMoneyBags@CThing@@QBE_NXZ	?CountMoneyBags@CThing@@QBE_NXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS
+0064a1ae	ACCEPT	?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ	?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ	C32W owner port (nf86/nf88 form): new HEADER_POLICY strict, RELOCATION_MATCH plain, test PASS

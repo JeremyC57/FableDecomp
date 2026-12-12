@@ -1,0 +1,10 @@
+# leaf ?PlayAttachedDialogue@CTCSoundPlayer@@QAEKK_N000@Z  source_a=yes  
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetDialogueVoice@CTCTalk@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CIVRefCounted@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CIVRefCounted@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?GetTextEntryFromGroup@CDataBank@NGameText@@QBEPBVCTextEntry@2@KABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCTalk@@@CThing@@QBE_NPAPAVCTCTalk@@J@Z

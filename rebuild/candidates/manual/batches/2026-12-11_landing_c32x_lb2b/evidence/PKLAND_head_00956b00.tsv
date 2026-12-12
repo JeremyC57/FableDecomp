@@ -1,0 +1,7 @@
+# leaf ?IsRunnable@CAIStateGroup_BriarRose@@MAE_NXZ  source_a=yes  
+EQ	EQ	004365b0	a,b,c	strong	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ	EQ	004a96f0	b	pickany	32	32	n	n	??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerThing@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCEnemySource@@@CThing@@QAE_NPAPAUCTCEnemySource@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCBoss@@@CThing@@QAE_NPAPAVCTCBoss@@J@Z

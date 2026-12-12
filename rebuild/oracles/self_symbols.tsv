@@ -5841,7 +5841,7 @@ address	symbol	status	leaf_given
 005bf2c6	?GetAllItemsInCategory@CCategory_Methods@@QAEXPAX@Z	RELOCATION_MATCH	GetAllItemsInCategory
 005bf414	?UpdateItemStatsForThing@CTCInventoryBase_Retail@@QAEXABVCThing@@@Z	RELOCATION_MATCH	UpdateItemStatsForThing
 005bf4ed	?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z
-005bf654	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z	RELOCATION_MATCH	AddItemToInventory
+005bf654	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z	RELOCATION_MATCH	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z
 005bf77d	?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ	RELOCATION_MATCH	GetResurrectionItemInInventory
 005bf97d	?GetAllNonEmptyInventoryItemsInCategory@CCategory_Retail@@QAEXPAUCItemVectorCalls@@_N@Z	RELOCATION_MATCH	GetAllNonEmptyInventoryItemsInCategory
 005bf9b5	?GetAllInventoryItemsOfTypeInCategory@CCategory@NInventory@@QBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	RELOCATION_MATCH	?GetAllInventoryItemsOfTypeInCategory@CCategory@NInventory@@QBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
@@ -12326,7 +12326,7 @@ address	symbol	status	leaf_given
 0082d7d0	?GetFloorMaterial@CThingBuilding@@UBEJXZ	RELOCATION_MATCH	?GetFloorMaterial@CThingBuilding@@UBEJXZ
 0082d870	?UseHighDetailQuadTree@CThingBuilding@@UBE_NXZ	RELOCATION_MATCH	?UseHighDetailQuadTree@CThingBuilding@@UBE_NXZ
 0082d8c0	?GetReverbSettings@CThingBuilding@@QBEXAAW4EReverbEnvironmentType@@AAM@Z	RELOCATION_MATCH	?GetReverbSettings@CThingBuilding@@QBEXAAW4EReverbEnvironmentType@@AAM@Z
-0082db00	?LockAllDoors@CThingBuilding@@QAEX_N0@Z	RELOCATION_MATCH	LockAllDoors
+0082db00	?LockAllDoors@CThingBuilding@@QAEX_N0@Z	RELOCATION_MATCH	?LockAllDoors@CThingBuilding@@QAEX_N0@Z
 0082dd90	?CountMoneyBags@CThing@@QAE_NXZ	RELOCATION_MATCH	CountMoneyBags
 0082de20	?CountMoneyBags@CThing@@QBE_NXZ	RELOCATION_MATCH	CountMoneyBags
 0082def0	?IsUnlocked@CThingBuilding@@QBE_NXZ	RELOCATION_MATCH	IsUnlocked
@@ -12420,7 +12420,7 @@ address	symbol	status	leaf_given
 00838b20	?IsAddToComboMultiplierOnHit@CThingGameObject@@QBE_NXZ	MATCH	IsAddToComboMultiplierOnHit
 00838b60	?IsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QBE_NXZ	MATCH	IsGivingHeroStatChangesOnBeingHit
 00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingGameObject@@UAE_NXZ
-00838bc0	?GetMeleeHitParameters@CThingGameObject@@QBEXPAVCHitLocation@NHitLocations@@AAVCThing@@PAV4@ABVC3DVector@@3AAVCHitParameters@@@Z	RELOCATION_MATCH	GetMeleeHitParameters
+00838bc0	?GetMeleeHitParameters@CThingGameObject@@QBEXPAVCHitLocation@NHitLocations@@AAVCThing@@PAV4@ABVC3DVector@@3AAVCHitParameters@@@Z	RELOCATION_MATCH	?GetMeleeHitParameters@CThingGameObject@@QBEXPAVCHitLocation@NHitLocations@@AAVCThing@@PAV4@ABVC3DVector@@3AAVCHitParameters@@@Z
 00839080	?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 00839940	?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z	RELOCATION_MATCH	?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z
 0083aea0	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
@@ -30044,3 +30044,16 @@ address	symbol	status	leaf_given
 005aecc0	?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	RELOCATION_MATCH	?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
 0064bfba	?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 0089f300	?CreateCreatureNearby@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@M0_N@Z	RELOCATION_MATCH	?CreateCreatureNearby@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@M0_N@Z
+005cdbbe	?GetStatsPersonalityValueRenown@CTCInventoryStats@@QAEMXZ	RELOCATION_MATCH	?GetStatsPersonalityValueRenown@CTCInventoryStats@@QAEMXZ
+00606300	?OnSerialise@CTCInventoryMap@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCInventoryMap@@MAEXAAVCPersistContext@@_N@Z
+0074ee90	?RewardHeroWithItems@CTCContainerRewardHero@@QAE_NXZ	RELOCATION_MATCH	?RewardHeroWithItems@CTCContainerRewardHero@@QAE_NXZ
+0093c2f0	?IsRunnable@CAIStateGroup_StealthSeekEnemy@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_StealthSeekEnemy@@UAE_NXZ
+006d8170	?UpdateAbilitiesForStat@CTCHeroExperience@@AAEXW4EHeroTrainableStatType@@_N@Z	RELOCATION_MATCH	?UpdateAbilitiesForStat@CTCHeroExperience@@AAEXW4EHeroTrainableStatType@@_N@Z
+00845b10	?Initialise@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ
+00917e30	?GetBench@CAIStateGroup_Clean@@AAEPAVCThing@@XZ	RELOCATION_MATCH	?GetBench@CAIStateGroup_Clean@@AAEPAVCThing@@XZ
+007cc4d0	?Init@CTCMultiArrow@@QAEXXZ	RELOCATION_MATCH	?Init@CTCMultiArrow@@QAEXXZ
+0085fb30	?IsAbleToBeAttacked@NCreatureMode@@YI_NABVCThing@@@Z	RELOCATION_MATCH	?IsAbleToBeAttacked@NCreatureMode@@YI_NABVCThing@@@Z
+00898c40	?GiveHeroItemsFromContainer@CGameScriptInterface@@UBE_NABVCScriptThing@@_N@Z	RELOCATION_MATCH	?GiveHeroItemsFromContainer@CGameScriptInterface@@UBE_NABVCScriptThing@@_N@Z
+00946ae0	?GetCandleInBuildingNeedingChanging@CAIStateGroup_LightHomeCandle@@ABEPAVCThing@@AAVCThingBuilding@@@Z	RELOCATION_MATCH	?GetCandleInBuildingNeedingChanging@CAIStateGroup_LightHomeCandle@@ABEPAVCThing@@AAVCThingBuilding@@@Z
+00947110	?FindPrettyThingInShop@CAIStateGroup_WanderAroundShops@@AAEPAVCThing@@PAV2@@Z	RELOCATION_MATCH	?FindPrettyThingInShop@CAIStateGroup_WanderAroundShops@@AAEPAVCThing@@PAV2@@Z
+009613a0	?CanLungeAtPlayer@CAIStateGroup_BanditKingLunge@@IAE_NPAVCThing@@@Z	RELOCATION_MATCH	?CanLungeAtPlayer@CAIStateGroup_BanditKingLunge@@IAE_NPAVCThing@@@Z

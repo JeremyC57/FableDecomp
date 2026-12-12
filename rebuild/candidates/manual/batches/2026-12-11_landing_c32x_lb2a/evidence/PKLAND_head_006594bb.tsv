@@ -1,0 +1,14 @@
+# leaf ?UpdateCrowds@CTCVillage@@AAEXXZ  source_a=yes  
+NEQ	NEQ	00410de0	a	strong	51	63	y	y	?test@CBitset@@QBE_NK@Z
+NEQ	NEQ	0040f020	a,b	strong	64	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NEQ	NEQ	004365b0	a,b,c	strong	64	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@VCEntitySoundDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??1?$CDefPointer@VCEntitySoundDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCEntitySoundDef@@@@QBEPAVCEntitySoundDef@@XZ
+NEQ	NEQ	0065f604	a,b	pickany	32	162	y	y	??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$GetTC@VCTCCrowdEvents@@@CThing@@QBEPAVCTCCrowdEvents@@J@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$GetTC@VCTCSoundPlayer@@@CThing@@QAEPAVCTCSoundPlayer@@J@Z

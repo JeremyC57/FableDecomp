@@ -32,7 +32,8 @@
 #include "engine/CWorld.h"
 
 #pragma auto_inline(off)
-template<> CVectorMap<ETCInterfaceType,CTCBase*>::const_iterator
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+template<> inline __declspec(noinline) CVectorMap<ETCInterfaceType,CTCBase*>::const_iterator
 CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound(const ETCInterfaceType& key) const
 {
  const_iterator first=begin();long count=end()-first;

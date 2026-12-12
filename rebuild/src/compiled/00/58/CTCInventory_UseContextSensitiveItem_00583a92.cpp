@@ -110,19 +110,26 @@ CDefClassBase* LookUpDef(long index);
 CDefClassBase* LookUpSubDef(const CDefClassBase* def);
 bool IsAlive(const CThing* thing);
 #pragma auto_inline(off)
-const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+#pragma optimize("ty", on)   // the /O2 body of 0x0040F020 / 0x004365B0 (60 bytes), not this size-mode TU's
+inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
 {
-    const value_type* lo = _M_start;
-    const value_type* hi = _M_finish;
-    while (lo < hi) {
-        const value_type* mid = lo + (hi - lo) / 2;
-        if (mid->first < key)
-            lo = mid + 1;
-        else
-            hi = mid;
+    const value_type* it = _M_start;
+    int len = int(_M_finish - _M_start);
+    while (len > 0) {
+        int half = len / 2;
+        const value_type* middle = it + half;
+        if (middle->first < key) {
+            it = middle + 1;
+            len = len - half - 1;
+        } else
+            len = half;
     }
-    return lo;
+    return it;
 }
+#pragma optimize("", on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
 {
     CDefClassBase* def = LookUpDef(index);

@@ -79,7 +79,8 @@ public:
 // Same-TU stand-in for the const LowerBound (not the retail body; GOTCHAS chunk 240: the CIntelligentPointer temporary
 // overlays the dead lookup-key slot only when the TU holds a body for the LowerBound copy it calls).
 #pragma auto_inline(off)
-__declspec(noinline) const CVectorMap<ETCInterfaceType, CTCBase*>::value_type*
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+inline __declspec(noinline) const CVectorMap<ETCInterfaceType, CTCBase*>::value_type*
 CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound(const ETCInterfaceType& key) const
 {
     const value_type* it = _M_start;

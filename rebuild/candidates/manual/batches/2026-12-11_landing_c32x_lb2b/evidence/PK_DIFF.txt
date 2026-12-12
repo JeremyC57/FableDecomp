@@ -1,0 +1,10 @@
+# lb2b per-row pk changes (head -> new); every other line identical
+00956b00	identical
+00917e30	identical
+00845b10	identical
+008a8f20	identical
+00490a22	< NEQ	0040f020 < NEQ	004365b0 > EQ	0040f020 > EQ	004365b0 
+006d8170	identical
+00583a92	> EQ	004365b0 < NEQ	004365b0 
+00838bc0	identical
+0062aba0	identical

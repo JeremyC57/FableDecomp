@@ -65,7 +65,8 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 // Same-TU stand-in for CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound (STLport lower_bound over the 8-byte entries):
 // compiled above the caller so VC7.1 knows the key's address does not escape and packs the frame words as retail
 // (the chunk 242 / landed GetItemDefNamesFromContainer 0x008A8F20 idiom).
-CInterfaceMap_Retail::value_type* CInterfaceMap_Retail::LowerBound(const ETCInterfaceType& key)
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+inline __declspec(noinline) CInterfaceMap_Retail::value_type* CInterfaceMap_Retail::LowerBound(const ETCInterfaceType& key)
 {
     value_type* it = _M_start;
     int len = int(_M_finish - _M_start);

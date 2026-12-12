@@ -1,0 +1,16 @@
+# leaf ?GetMeleeHitParameters@CThingGameObject@@QBEXPAVCHitLocation@NHitLocations@@AAVCThing@@PAV4@ABVC3DVector@@3AAVCHitParameters@@@Z  source_a=yes  
+EQ	EQ	004365b0	a,b,c	strong	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ	EQ	0040f020	a,b	strong	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CCountedBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NEQ	NEQ	00696130	a,b	strong	27	182	y	y	?GetDamageMultiplierDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@UCDamageMultiplierDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CCountedPointer@VCExperienceDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CCountedPointer@VCExperienceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCExperienceDef@@@@QBEPAVCExperienceDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@UCDamageMultiplierDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@UCDamageMultiplierDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCDamageMultiplierDef@@@@QBEPAUCDamageMultiplierDef@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCMultiStrike@@@CThing@@QAE_NPAPAVCTCMultiStrike@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetConstInterface@VCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetConstInterface@UCTCCharge@@@CThing@@QBE_NPAPBUCTCCharge@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetConstInterface@VCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@J@Z

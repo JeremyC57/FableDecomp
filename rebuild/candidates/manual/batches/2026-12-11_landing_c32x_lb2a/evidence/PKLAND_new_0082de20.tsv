@@ -1,0 +1,6 @@
+# leaf ?CountMoneyBags@CThing@@QBE_NXZ  source_a=yes  
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCThingList_0x21@@@CThing@@QBE_NPAPAUCTCThingList_0x21@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCInterface26@@@CThing@@QAE_NPAPAUCTCInterface26@@J@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?IsThingAlive@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z

@@ -1,0 +1,17 @@
+# leaf ?IsRunnable@CAIStateGroup_StealthSeekEnemy@@UAE_NXZ  source_a=yes  
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCPerceiveThing@@SI?AW4ETCInterfaceType@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCTargetingAI@@SI?AW4ETCInterfaceType@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichword@?$bitset@$0BBC@@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichbit@?$bitset@$0BBC@@std@@SAII@Z
+EQ	EQ	00436380	b	pickany	21	21	n	n	??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?_S_maskbit@?$bitset@$0BBC@@std@@SAKI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?_M_getword@?$bitset@$0BBC@@std@@QBEKI@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+EQ	EQ	00410de0	b,c	pickany	63	63	n	n	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+EQ	EQ	004118c0	b	pickany	58	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	??$PeekTC@$$CBVCTCTargetingAI@@@CThing@@QBE_NPAPBVCTCTargetingAI@@@Z

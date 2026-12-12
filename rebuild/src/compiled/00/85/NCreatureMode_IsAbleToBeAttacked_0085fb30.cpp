@@ -94,7 +94,8 @@ enum ETCInterfaceType { };
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #include "engine/CVectorMap.h"
 // Fidelity: explicit specialization is visible before the caller, unlike a delayed template body.
-template<> __declspec(noinline) const std::pair<ETCInterfaceType,CTCBase*>*
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+template<> inline __declspec(noinline) const std::pair<ETCInterfaceType,CTCBase*>*
 CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::LowerBound(const ETCInterfaceType&key)const{
  long count=this->_M_finish-this->_M_start;
  const std::pair<ETCInterfaceType,CTCBase*>*first=this->_M_start;

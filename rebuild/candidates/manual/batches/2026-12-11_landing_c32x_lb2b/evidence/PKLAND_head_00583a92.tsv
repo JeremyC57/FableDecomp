@@ -1,0 +1,14 @@
+# leaf ?UseContextSensitiveItem@CTCInventory@@QAEXJ@Z  source_a=yes  
+NEQ	NEQ	004365b0	a,b,c	strong	57	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??1?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QBEPBVCContextSensitiveItemDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@J@@QBEPAJXZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@J@Z
+NEQ	NEQ	0042af3c	a,b,c	pickany	30	98	y	y	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+NEQ	NEQ	005933c8	a,b,c	pickany	28	162	y	y	??$GetSubDef@VCContextSensitiveItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@Z
+NEQ	NEQ	0040dce0	a,b	pickany	24	21	y	y	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CRetailVector@J@@QAEAAJI@Z

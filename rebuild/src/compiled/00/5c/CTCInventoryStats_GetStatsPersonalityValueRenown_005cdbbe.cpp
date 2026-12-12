@@ -50,12 +50,14 @@ template <unsigned int _Nb> class bitset { public:
 // LowerBound @ 0x0040F020: a same-TU read-only stand-in (GOTCHAS 665, the escaping callee) -- with its body visible the
 // key word is dead after the call and VC7.1 reuses it for the fidiv divisor spill as retail.
 #pragma auto_inline(off)
-__declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+#pragma optimize("ty", on)   // the /O2 body of 0x0040F020 / 0x004365B0 (60 bytes), not this size-mode TU's
+inline __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
 {
     value_type* lo = _M_start;
     int len = _M_finish - _M_start;
     while (len > 0) {
-        int half = len >> 1;
+        int half = len / 2;
         value_type* middle = lo + half;
         if (middle->first < key) {
             lo = middle + 1;
@@ -66,6 +68,8 @@ __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const 
     }
     return lo;
 }
+#pragma optimize("", on)
+#pragma optimize("s", on)
 #pragma auto_inline(on)
 class CThing { public:
     unsigned char _pad00[0x20]; std::bitset<274> present; unsigned char _pad21[0x23]; CInterfaceMap interfaces;

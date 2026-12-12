@@ -41,7 +41,8 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 #pragma auto_inline(off)
 // Same-TU stand-ins for CVectorMap::LowerBound 0x0040F020 / const 0x004365B0 (STLport lower_bound over the 8-byte
 // {type, component} entries): VC7.1 then knows the key's address does not escape.
-CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
+// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+inline __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
 {
     value_type* it = _M_start;
     int len = int(_M_finish - _M_start);
@@ -56,7 +57,7 @@ CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key
     }
     return it;
 }
-const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
+inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
 {
     const value_type* it = _M_start;
     int len = int(_M_finish - _M_start);

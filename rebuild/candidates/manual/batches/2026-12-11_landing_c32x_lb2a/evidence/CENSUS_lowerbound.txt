@@ -1,0 +1,94 @@
+# Census of CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound copies in the landed tree at d224947aac (C32X, 2026-12-12)
+# Retail: non-const 0x0040F020 (QAE) and const 0x004365B0 (QBE), 60 bytes each (xrefs: 4171 and 1699 call sites).
+# Method (by object, not text): every landed file that defines a LowerBound body naming ETCInterfaceType was compiled with its flags
+#  (fx/strongconf.sh) and both symbols read with work/comdat.py (relocations zeroed). Candidates came from:
+#   1. fx/strongidx.py (template<> definitions) + fx/strongidx2.py over the held Codex rows' objects (x/held_conf.txt);
+#   2. fx/strongidx2.py rebuilt to index typedef-qualified definitions (the 0x0074EE90 idiom: `CInterfaceMap::LowerBound`), x/lb_typedef_conf.txt;
+#   3. every remaining file in rebuild/src + rebuild/include that names ETCInterfaceType and has a `LowerBound(...) [const] {` body, x/lb_rest_conf.txt.
+# Columns: file  selection/size/sha1  symbol kind (QAE non-const, QBE const). "absent" rows omitted.
+CAIStateGroupBanditKingLunge_CanLungeAtPlayer_009613a0.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CAIStateGroupBase_AIActionInteractWith_00981410.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CAIStateGroupBase_AIActionInteractWith_00981410.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CAIStateGroupBriarRose_IsRunnable_00956b00.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CAIStateGroupClean_GetBench_00917e30.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CAIStateGroupEatAtHome_IsTime_0096d200.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CAIStateGroupHandyMan_Update_0091b190.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CAIStateGroupJackDragon_FindHitEvent_00950b20.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CAIStateGroupLightHomeCandle_GetCandleInBuildingNeedingChanging_00946ae0.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CAIStateGroupMinionReactToNoiseMethods_IsRunnable_0091cdc0.obj	sel 1 size 55 08a05bc38afd	QAE
+CAIStateGroupScorpionKing_FindHitEvent_0097baa0.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CAIStateGroupServeFoodAtHome_IsTime_00923aa0.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CAIStateGroupServeFoodAtTavern_IsTime_00923b00.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CAIStateGroupServeFood_IsRunnable_00923070.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CAIStateGroupStealthSeekEnemy_IsRunnable_0093c2f0.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CAIStateGroupThunder_FindHitEvent_0096c250.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CAIStateGroupWanderAroundShops_FindPrettyThingInShop_00947110.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CCreatureActionTavernGameMasterInteraction_Initialise_00845b10.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CGameScriptInterface_CreateCreatureNearby_0089f300.obj	sel 1 size 55 08a05bc38afd	QBE
+CGameScriptInterface_EntitySetThingAsEnemyOfThing_0089c000.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CGameScriptInterface_EntityUnsetThingAsAllyOfThing_008a7ee0.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CGameScriptInterface_EntityUnsetThingAsEnemyOfThing_0089c080.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CGameScriptInterface_GetItemDefNamesFromContainer_008a8f20.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CGameScriptInterface_GiveHeroItemsFromContainer_00898c40.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CPlayer_InitModeBetting_00636400.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CPlayer_InitModeFreezeControls_006349b0.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CQuestManager_RemoveActiveQuestCardAndMakeAvailableAgain_004b0b90.obj	sel 2 size 55 08a05bc38afd	QBE
+CSubtitleRenderer_IsInInteractiveState_00490a22.obj	sel 1 size 59 b50a74bc3b2d	QAE
+CSubtitleRenderer_IsInInteractiveState_00490a22.obj	sel 1 size 59 b50a74bc3b2d	QBE
+CTCContainerRewardHero_RewardHeroWithItems_0074ee90.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CTCDExperienceOrb_OnCollected_0077a180.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CTCHeroExperience_UpdateAbilitiesForStat_006d8170.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CTCHeroExperience_UpdateAbilitiesForStat_006d8170.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CTCInventoryExperience_OpenInventoryInternalPC_00577ac0.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CTCInventoryMap_GetRegionsToDisplay_005fd410.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CTCInventoryMap_OnSerialise_00606300.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CTCInventoryStats_FrameUpdate_005cdccb.obj	sel 1 size 61 1fb2b8f73957	QBE
+CTCInventoryStats_GetStatsPersonalityValueRenown_005cdbbe.obj	sel 1 size 56 4e0e3e2ac292	QAE
+CTCInventoryTrade_ConstructNormalShopListPC_005a6769.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CTCInventoryTrade_ConstructNormalShopListPC_005a6769.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CTCInventoryTrade_SellItem_005aecc0.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CTCInventoryTrade_SellItem_005aecc0.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CTCInventory_UseContextSensitiveItem_00583a92.obj	sel 1 size 57 845edc3768b1	QBE
+CTCMultiArrow_Init_007cc4d0.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CTCQuestCompletionUI_SaveInitialValues_005e4860.obj	sel 2 size 55 08a05bc38afd	QAE
+CTCSoundPlayer_PlayAttachedDialogue_0066ba80.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CTCVillage_UpdateCrowds_006594bb.obj	sel 1 size 64 df024d1b5671	QAE
+CTCVillage_UpdateCrowds_006594bb.obj	sel 1 size 64 df024d1b5671	QBE
+CTCWeaponTrail_CalculateInterpolatedWeaponHelpers_0076e2f0.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CThingBuilding_IsUnlocked_0082def0.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CThingBuilding_IsUnlocked_0082def0.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CThingBuilding_LockAllDoors_0082db00.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CThingBuilding_LockAllDoors_0082db00.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CThingGameObject_GetMeleeHitParameters_00838bc0.obj	sel 1 size 60 7fc0626bb2fd	QAE
+CThingGameObject_GetMeleeHitParameters_00838bc0.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CThing_CountMoneyBags_0082de20.obj	sel 1 size 60 7fc0626bb2fd	QBE
+CWorld_EAUseQuickAccessItem_0062aba0.obj	sel 1 size 60 7fc0626bb2fd	QAE
+NCreatureMode_IsAbleToBeAttacked_0085fb30.obj	sel 1 size 60 7fc0626bb2fd	QBE
+NInventoryCTCInventoryBase_AddItemToInventory_005bf654.obj	sel 1 size 61 1fb2b8f73957	QAE
+NInventoryCTCInventoryBase_AddItemToInventory_005bf654.obj	sel 1 size 61 1fb2b8f73957	QBE
+NPlayerGuiCDrawHighlightingTargetingCursor_Draw_0064bfba.obj	sel 1 size 60 7fc0626bb2fd	QAE
+NPlayerGuiCDrawHighlightingTargetingCursor_Draw_0064bfba.obj	sel 1 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawMiniMap_Draw_00648820.obj	sel 2 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawPerceivers_Update_0064a1ae.obj	sel 1 size 64 df024d1b5671	QBE
+NPlayerGuiCDrawStatUpdates_Update_0064a060.obj	sel 2 size 64 df024d1b5671	QBE
+# 4. Files that switch on engine/CVectorMap.h's ETCInterfaceType LowerBound specializations (FABLE_RETAIL_UPDATE_CURFEW_PASS29,
+#    FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27, FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER; all three are template<> inline
+#    __declspec(noinline)): compiled, x/lb_hdr_conf.txt. All selection 2, 60 B, 7fc0626bb2fd.
+CAIStateGroupBase_AIActionInteractWith_00981410.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CAIStateGroupBase_AIActionInteractWith_00981410.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CAIStateGroupGoToBed_IsHeroTrespassingPerceived_0092cb30.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CAIStateGroupOpenAndCloseShop_Update_00926ed0.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CAIStateGroupOpenAndCloseShop_Update_00926ed0.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CScriptGameResourceObjectScriptedThing_StopFollowingThing_009041a0.obj	sel 2 size 60 7fc0626bb2fd	QAE
+CTCHeroStats_UpdateAppearanceStats_0057d23b.obj	sel 2 size 60 7fc0626bb2fd	QBE
+CTCVillage_UpdateCurfew_0065ad37.obj	sel 2 size 60 7fc0626bb2fd	QAE
+NPlayerGuiCDrawAbilityButtons_UpdateWeaponAbilities_0064b1ac.obj	sel 2 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawBettingHUD_Draw_00649952.obj	sel 2 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawCombatMultiplier_Draw_0064822a.obj	sel 2 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawHealth_Draw_00647ab4.obj	sel 2 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawProjectileTargetingCentre_Draw_00647575.obj	sel 2 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_DrawAt_0064fdb4.obj	sel 2 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.obj	sel 2 size 60 7fc0626bb2fd	QAE
+NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.obj	sel 2 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawStamina_Draw_0064ccb3.obj	sel 2 size 60 7fc0626bb2fd	QBE
+NPlayerGuiCDrawTargetInfo_Draw_0064b8b3.obj	sel 2 size 60 7fc0626bb2fd	QBE
