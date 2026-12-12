@@ -5523,7 +5523,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7487	land1011av	004ed07d	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z	closed	
 7488	land1011av	004eda6c	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z	closed	
 7489	land1011av	004edf44	?resize@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXIABVCMultiStaticMeshEntryDef@@@Z	closed	
-7490	land1011av	00992510	??1CRegisteredBank@CASoundManager@@QAE@XZ	open	??1CSoundBankRecord@@QAE@XZ || ??1CSoundBankRecord@FableHeap_00992b80@@QAE@XZ || ??1CSoundBankRecord@N00992940@@QAE@XZ || @InnerDtor_00992510@4
+7490	land1011av	00992510	??1CRegisteredBank@CASoundManager@@QAE@XZ	partial	??1CSoundBankRecord@@QAE@XZ || ??1CSoundBankRecord@FableHeap_00992b80@@QAE@XZ || ??1CSoundBankRecord@N00992940@@QAE@XZ || @InnerDtor_00992510@4
 7491	land1011av	00992630	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z	open	??4CSoundBankRecord@@QAEAAV0@ABV0@@Z || ??4CSoundBankRecord@FableHeap_00992b80@@QAEAAU01@ABU01@@Z || ??4CSoundBankRecord@N00992940@@QAEAAU01@ABU01@@Z || ??4SRecord20@@QAEAAU0@ABU0@@Z
 7492	land1011av	00993030	?erase@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@PAU32@0@Z	open	?erase@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEPAU?$pair@JVCSoundBankRecord@@@2@PAU32@0@Z
 7493	land1011av	005f4b30	?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	closed	

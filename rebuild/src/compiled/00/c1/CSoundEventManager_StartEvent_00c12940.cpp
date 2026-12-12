@@ -42,7 +42,7 @@ struct CSoundPlayParameters {                               // 0x14 bytes
     long GetPriority() const;                               // 0x00C1BA80
     long GetDelay() const;                                  // 0x00C1BA90
     unsigned short GetFadeIn() const;                       // 0x00C1BAA0
-    unsigned short GetGroup() const;                        // 0x00C1BAB0
+    unsigned short GetPitchSendFaders() const;              // 0x00C1BAB0 (C32X s2ci respell from GetGroup: Ego_r LHA::CResourceOptions / CEventPlayOptions field names)
     long GetCategory() const;                               // 0x00C1BAC0
     bool GetLooped() const;                                 // 0x00C1BAD0
     bool GetStreamed() const;                               // 0x00C1BAE0
@@ -153,7 +153,7 @@ CSoundEvent* CSoundEventManager::StartEvent(long sample, const CSoundPlayParamet
     float spread = t * params.GetPan();
     levels.m_pitch = params.GetPitch() + spread;
     levels.m_fadeIn = params.GetFadeIn();
-    levels.m_group = params.GetGroup();
+    levels.m_group = params.GetPitchSendFaders();
     levels.m_voiceVolume = voice->m_volume;
     levels.m_voicePitch = voice->m_pitch;
     SPKPlaybackRequest request;

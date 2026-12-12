@@ -5,7 +5,10 @@
 
 // Descriptive: the 20-byte playback record receives the public LHA::CResourceOptions
 // fields. The original private class and setter spellings have not been recovered.
-class CSoundPlayParameters {
+// Declared `struct` (C32X s2ci, 2026-12-12): the landed selfs that spell the record use U (0x00C12940 StartEvent, 0x00C35770
+// FillPlayParameters, 0x01211031 and 0x0121176f), as do reloc_bindings' witnesses 00c12940, 00c12cd0, 00c2e2b0 and 00c0e870. The one V
+// spelling is 00c267e0's own local class (its 0x00C0E870 / 0x00C35770 lines, already split). No PDB set names it. 61 landed rows and tests reach it, unchanged.
+struct CSoundPlayParameters {
 public:
 #ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
     CSoundPlayParameters();

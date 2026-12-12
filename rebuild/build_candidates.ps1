@@ -348937,7 +348937,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1bab0'
-        Module = 'CChickenSign'
+        Module = 'CSoundPlayParameters'
         Source = '00/c1/CChickenSign_GetByteD_00c1bab0.cpp'
         TestSource = '00/c1/CChickenSign_GetByteD_00c1bab0_test.cpp'
         PassPattern = '00c1bab0_TEST PASS'
@@ -413640,6 +413640,13 @@ $catalog = @(
         TestSource = '00/99/global_RegisterSoundBanks_009919c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009919c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c20580'
+        Module = 'CSoundPlayParameterOverride'
+        Source = '00/c2/CSoundPlayParameterOverride_ApplyTo_00c20580.cpp'
+        TestSource = '00/c2/CSoundPlayParameterOverride_ApplyTo_00c20580_test.cpp'
+        PassPattern = '00c20580_TEST PASS'
     }
 )
 

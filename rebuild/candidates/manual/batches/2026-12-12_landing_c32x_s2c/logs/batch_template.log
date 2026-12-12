@@ -1,0 +1,9 @@
+== s2c
+keypayload: 0 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?SetProbability@CSoundPlayParameters@@QAEXM@Z	00c1bc70	00c20580	relocation identity pair of the new row 00c20580 multi-target before 20 after 20 new [] 
+objcheck bad 1 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

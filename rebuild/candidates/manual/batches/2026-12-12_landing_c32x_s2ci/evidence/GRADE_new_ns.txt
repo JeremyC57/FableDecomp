@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c1bab0   WARN STANDIN_LEAF ?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ (catalog CSoundPlayParameters::GetGroup; names another function)
+00c1bab0   MATCH            PASS   GetGroup
+00c12940   WARN SHARED_HEADER_AVAILABLE PKCProtectionInstance (libpk/PKCProtectionInstance.h)
+00c12940   WARN SHARED_HEADER_AVAILABLE CSoundPlayParameters (libpk/CSoundPlayParameters.h)
+00c12940   WARN SHARED_HEADER_AVAILABLE CSoundPlayParameterOverride (libpk/CSoundPlayParameterOverride.h)
+00c12940   WARN SHARED_HEADER_AVAILABLE CPKVoiceParams (libpk/CPKVoiceParams.h)
+00c12940   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c12940   WARN RELOC_NAME: ?ApplyTo@CSoundPlayParameterOverride@@QBEXAAUCSoundPlayParameters@@@Z -> 00c20580 labelled 'CTCHero_ProcessInventoryFlagMask'
+00c12940   WARN RELOC_NAME: ?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ -> 00c1bab0 labelled 'CSoundPlayParameters::GetGroup'
+00c12940   RELOCATION_MATCH PASS   StartEvent
+00c27d80   WARN SHARED_HEADER_AVAILABLE CSoundPlayParameters (libpk/CSoundPlayParameters.h)
+00c27d80   WARN RELOC_NAME: ?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ -> 00c1bab0 labelled 'CSoundPlayParameters::GetGroup'
+00c27d80   RELOCATION_MATCH PASS   MergeByteD
+
+WINS: 3
+  00c1bab0 MATCH CChickenSign::?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ
+  00c12940 RELOCATION_MATCH CSoundEventManager::?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z
+  00c27d80 RELOCATION_MATCH CMaskedChickenSign::?MergeByteD@CMaskedChickenSign@@

@@ -1,0 +1,28 @@
+addr       parity           behav  name
+00c20580   WARN RELOC_NAME: ?GetGain@CSoundPlayParameters@@QBEMXZ -> 00c1b9c0 labelled 'CSoundPlayParameters::GetVolume'
+00c20580   WARN RELOC_NAME: ?SetGain@CSoundPlayParameters@@QAEXM@Z -> 00c1bb20 labelled 'CAIStateGroup_CreatureGoUnderground::IsRunnable'
+00c20580   WARN RELOC_NAME: ?SetPitch@CSoundPlayParameters@@QAEXM@Z -> 00c1bb40 labelled 'C3DAnimationSequence::InitialiseFromFileData'
+00c20580   WARN RELOC_NAME: ?GetMinDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba60 labelled 'CSoundPlayParameters::GetLoopStart'
+00c20580   WARN RELOC_NAME: ?SetMinDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bb80 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c20580   WARN RELOC_NAME: ?GetMaxDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba70 labelled 'CSoundPlayParameters::GetLoopEnd'
+00c20580   WARN RELOC_NAME: ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bba0 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c20580   WARN RELOC_NAME: ?GetLoopCount@CSoundPlayParameters@@QBEHXZ -> 00c1ba90 labelled 'CSoundPlayParameters::GetDelay'
+00c20580   WARN RELOC_NAME: ?SetLoopCount@CSoundPlayParameters@@QAEXH@Z -> 00c1bbd0 labelled 'CRecordBuilder_00c16310::Set18'
+00c20580   WARN RELOC_NAME: ?GetGroup@CSoundPlayParameters@@QBEIXZ -> 00c1bac0 labelled 'CSoundPlayParameters::GetCategory'
+00c20580   WARN RELOC_NAME: ?SetGroup@CSoundPlayParameters@@QAEXI@Z -> 00c1bc00 labelled 'CRecordBuilder_00c16310::Set20'
+00c20580   WARN RELOC_NAME: ?GetInterruptable@CSoundPlayParameters@@QBE_NXZ -> 00c1bad0 labelled 'CSoundPlayParameters::GetLooped'
+00c20580   WARN RELOC_NAME: ?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z -> 00c1bc10 labelled 'C3DAnimationSequenceData::SetupIdentityFlag'
+00c20580   WARN RELOC_NAME: ?GetPitchVar@CSoundPlayParameters@@QBEMXZ -> 00c1ba00 labelled 'CSoundPlayParameters::GetPan'
+00c20580   WARN RELOC_NAME: ?SetPitchVar@CSoundPlayParameters@@QAEXM@Z -> 00c1bb60 labelled 'CTCVillage::ResetCrier'
+00c20580   WARN RELOC_NAME: ?GetProbability@CSoundPlayParameters@@QBEMXZ -> 00c1bb00 labelled 'CSoundPlayParameters::GetFrequencyScale'
+00c20580   WARN RELOC_NAME: ?SetProbability@CSoundPlayParameters@@QAEXM@Z -> 00c1bc70 labelled 'C3DAnimationSequence::InitialiseFromFileData'
+00c20580   WARN RELOC_NAME: ?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ -> 00c1baa0 labelled 'CSoundPlayParameters::GetFadeIn'
+00c20580   WARN RELOC_NAME: ?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z -> 00c1bbe0 labelled 'CChickenSign::SetWordC'
+00c20580   WARN RELOC_NAME: ?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z -> 00c1bbf0 labelled 'CChickenSign::SetByteD'
+00c20580   RELOCATION_MATCH PASS   ApplyTo
+
+WINS: 1
+  00c20580 RELOCATION_MATCH CSoundPlayParameterOverride::?ApplyTo@CSoundPlayParameterOverride@@QBEXAAUCSoundPlayParameters@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CSoundPlayParameterOverride_ApplyTo_00c20580

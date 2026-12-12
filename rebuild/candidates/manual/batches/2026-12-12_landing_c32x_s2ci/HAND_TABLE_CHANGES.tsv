@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?GetGroup@CSoundPlayParameters@@QBEGXZ -> ?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	00c1bab0		s2ci respell of 00c1bab0 (Ego_r LHA::CResourceOptions / CEventPlayOptions field names); one replace for both witness lines (00c12940, 00c27d80; empty witness keeps each), both callers recompiled

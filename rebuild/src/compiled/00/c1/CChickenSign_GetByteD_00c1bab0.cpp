@@ -1,30 +1,21 @@
-// CSoundPlayParameters::GetGroup() const -- returns the byte field at +0x3 of the packed parameter record, widened to 16 bits
-// Leaf: ?GetGroup@CSoundPlayParameters@@QBEGXZ
+// CSoundPlayParameters::GetPitchSendFaders() const -- returns the PitchSendFaders byte at +0x3 of the packed parameter record, widened to 16 bits
+// Leaf: ?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ
+// C32X s2ci respell (2026-12-12): GetGroup -> GetPitchSendFaders, on the shared libpk header. Ego_r PDB: LHA::CEventPlayOptions has WhichParams,
+//   WhichGainSendFaders, WhichPitchSendFaders, then Params (LHA::CResourceOptions: ... GainSendFaders, PitchSendFaders (ushort), Group (uint) ...).
+//   The override record's second 16-bit mask (+6) pairs with this accessor (CMaskedChickenSign::MergeByteD 0x00C27D80, Codex pass 32
+//   CSoundPlayParameterOverride::ApplyTo 0x00C20580), so it is the PitchSendFaders read; Group is the 32-bit field read at 0x00C1BAC0.
 // Vendor naming V2 (plan phase 1, one address, one name): 0x00C1BAB0 ?GetGroup@CSoundPlayParameters@@QBEGXZ (was ?GetByteD@CChickenSign@@QBEGXZ)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1BAB0, 6 bytes: movzx ax, byte ptr [ecx+3] ; ret
-// Identity: the landed CMaskedChickenSign rows (SetWordC 0x00C27BA0, GetWordC 0x00C27BC0, SetByteD 0x00C27BF0,
-//   MergeWordC 0x00C27D40, MergeByteD 0x00C27D80) declare and call it as `unsigned short GetByteD() const // 0x00C1BAB0`
-//   (reloc binding ?GetByteD@CSoundPlayParameters@@QBEGXZ), the read twin of SetByteD 0x00C1BBF0 (+3). The catalog's
-//   "CTCInventoryBase::GetCanItemBeQuickAssigned" is a propagated label; CSoundPlayParameters is the landed descriptive
+// Callers that bind it: CSoundEventManager::StartEvent 0x00C12940 and CMaskedChickenSign::MergeByteD 0x00C27D80 (reloc_bindings).
+//   The catalog's "CTCInventoryBase::GetCanItemBeQuickAssigned" is a propagated label; CSoundPlayParameters is the landed descriptive
 //   family name of the libpk packed 20-byte parameter record (no PDB covers libpk).
 // Shape: an unsigned char member returned as unsigned short gives the 16-bit `movzx ax`.
-struct CSoundPlayParameters {                           // the packed 20-byte parameter record (landed CSoundPlayParameters::Init 0x00C1BC90)
-    unsigned char  m_level;                     // +0x00
-    unsigned char  m_offset;                    // +0x01
-    unsigned char  m_flags;                     // +0x02
-    unsigned char  m_byteD;                     // +0x03
-    short          m_wordB;                     // +0x04
-    unsigned short m_wordC;                     // +0x06
-    short          m_scale;                     // +0x08
-    unsigned short m_wordA;                     // +0x0a
-    unsigned short m_wordE;                     // +0x0c
-    unsigned short m_time;                      // +0x0e
-    unsigned short m_rangeMin;                  // +0x10
-    unsigned short m_rangeMax;                  // +0x12
-    unsigned short GetGroup() const;
-};
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameters.h"
 
-unsigned short CSoundPlayParameters::GetGroup() const
+unsigned short CSoundPlayParameters::GetPitchSendFaders() const
 {
-    return m_byteD;
+    return PitchSendFadersCode;
 }

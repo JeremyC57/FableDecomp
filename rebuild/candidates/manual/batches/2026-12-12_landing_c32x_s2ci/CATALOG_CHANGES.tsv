@@ -1,0 +1,2 @@
+address	field	new	old	note
+00c1bab0	auto_re_name	CSoundPlayParameters::GetPitchSendFaders	CSoundPlayParameters::GetGroup	leaf respell (Ego_r LHA::CResourceOptions / CEventPlayOptions field names)

@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00c1bab0	ACCEPT	?GetGroup@CSoundPlayParameters@@QBEGXZ	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	plain MATCH PASS, strict MATCH (HEAD strict HEADER_POLICY)
+00c12940	ACCEPT	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	plain RELOCATION_MATCH PASS; strict HEADER_POLICY, unchanged from HEAD strict HEADER_POLICY
+00c27d80	ACCEPT	?MergeByteD@CMaskedChickenSign@@QAEXGG@Z	?MergeByteD@CMaskedChickenSign@@QAEXGG@Z	plain RELOCATION_MATCH PASS; strict HEADER_POLICY, unchanged from HEAD strict HEADER_POLICY

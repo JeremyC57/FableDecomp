@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+00c1bab0	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	MATCH	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ
+00c12940	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	RELOCATION_MATCH	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z

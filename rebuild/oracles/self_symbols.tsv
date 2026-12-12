@@ -30081,3 +30081,6 @@ address	symbol	status	leaf_given
 00c5efb0	??1CImaAdpcmCodec@@QAE@XZ	MATCH	??1CImaAdpcmCodec@@QAE@XZ
 00c425e0	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z	RELOCATION_MATCH	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z
 009919c0	?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z	RELOCATION_MATCH	?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z
+00c12940	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	RELOCATION_MATCH	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z
+00c1bab0	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	MATCH	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ
+00c20580	?ApplyTo@CSoundPlayParameterOverride@@QBEXAAUCSoundPlayParameters@@@Z	RELOCATION_MATCH	?ApplyTo@CSoundPlayParameterOverride@@QBEXAAUCSoundPlayParameters@@@Z

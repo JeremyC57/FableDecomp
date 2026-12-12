@@ -1,0 +1,8 @@
+== 00c1bab0
+SAME  old ?GetGroup@CSoundPlayParameters@@QBEGXZ 6 B 0 relocs | new ?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ 6 B 0 relocs
+== 00c12940
+SAME  old ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z 912 B 48 relocs | new ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z 912 B 48 relocs
+  rename ?GetGroup@CSoundPlayParameters@@QBEGXZ -> ?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ  at 0x215
+== 00c27d80
+SAME  old ?MergeByteD@CMaskedChickenSign@@QAEXGG@Z 53 B 2 relocs | new ?MergeByteD@CMaskedChickenSign@@QAEXGG@Z 53 B 2 relocs
+  rename ?GetGroup@CSoundPlayParameters@@QBEGXZ -> ?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ  at 0x11

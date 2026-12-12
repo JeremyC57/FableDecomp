@@ -1,0 +1,2 @@
+address	old	new	pdb_spelling	fix	spellings_new
+00c1bab0	agree_unverified	agree_descriptive			?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ (00c12940,00c27d80,self)

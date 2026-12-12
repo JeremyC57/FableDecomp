@@ -1,0 +1,2 @@
+OK   s2c 00c20580: {}
+# postpk: landed s2ci,s2c; checked s2c; rows failing: 0

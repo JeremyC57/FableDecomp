@@ -1,0 +1,4 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+00c1bab0	OK	?GetGroup@CSoundPlayParameters@@QBEGXZ	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	MATCH	HEADER_POLICY	MATCH	MATCH	PASS
+00c12940	CHECK	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	RELOCATION_MATCH	HEADER_POLICY	RELOCATION_MATCH	HEADER_POLICY	PASS
+00c27d80	CHECK	?MergeByteD@CMaskedChickenSign@@	?MergeByteD@CMaskedChickenSign@@	RELOCATION_MATCH	HEADER_POLICY	RELOCATION_MATCH	HEADER_POLICY	PASS

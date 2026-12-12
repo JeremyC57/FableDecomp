@@ -44453,7 +44453,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c1ba80	GetPriority	CSoundPlayParameters	__thiscall	wchar_t	1	CManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\GetKeyPressed_GetKeyPressed_00c1ba80.cpp
 00c1ba90	GetDelay	CSoundPlayParameters	__thiscall	wchar_t	1	CManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\GetKeyPressed_GetKeyPressed_00c1ba90.cpp
 00c1baa0	GetFadeIn	CSoundPlayParameters	__thiscall	wchar_t	1	CManager *	1	yes	accepted									
-00c1bab0	GetGroup	CSoundPlayParameters	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted									
+00c1bab0	GetPitchSendFaders	CSoundPlayParameters	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted									
 00c1bac0	GetCategory	CSoundPlayParameters	__thiscall	wchar_t	1	CManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\GetKeyPressed_GetKeyPressed_00c1bac0.cpp
 00c1bad0	GetLooped	CSoundPlayParameters	__thiscall	bool	1	CTCPhysicsStandard *	1	yes	accepted									
 00c1bae0	GetStreamed	CSoundPlayParameters	__thiscall	bool	1	CTCPhysicsStandard *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTCPhysicsStandard_CanCollideWithLandscape_00c1bae0.cpp

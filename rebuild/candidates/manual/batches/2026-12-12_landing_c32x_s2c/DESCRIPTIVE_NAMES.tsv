@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c20580	?ApplyTo@CSoundPlayParameterOverride@@QBEXAAUCSoundPlayParameters@@@Z	one-source:caller-binding	CSoundEventManager::StartEvent 00c12940 binds this spelling; the override record mirrors Ego_r LHA::CEventPlayOptions (WhichParams, WhichGainSendFaders, WhichPitchSendFaders, Params) and the body copies each LHA::CResourceOptions field whose WhichParams bit is set, then merges the two send-fader words under their masks; libpk has no PDB (C32X s2c, Codex pass 32 row)

@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c1bab0   WARN SHARED_HEADER_AVAILABLE CSoundPlayParameters (libpk/CSoundPlayParameters.h)
+00c1bab0   HEADER_POLICY    -      GetGroup
+00c12940   WARN SHARED_HEADER_AVAILABLE PKCProtectionInstance (libpk/PKCProtectionInstance.h)
+00c12940   WARN SHARED_HEADER_AVAILABLE CSoundPlayParameters (libpk/CSoundPlayParameters.h)
+00c12940   WARN SHARED_HEADER_AVAILABLE CSoundPlayParameterOverride (libpk/CSoundPlayParameterOverride.h)
+00c12940   WARN SHARED_HEADER_AVAILABLE CPKVoiceParams (libpk/CPKVoiceParams.h)
+00c12940   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c12940   HEADER_POLICY    -      StartEvent
+00c27d80   WARN SHARED_HEADER_AVAILABLE CSoundPlayParameters (libpk/CSoundPlayParameters.h)
+00c27d80   HEADER_POLICY    -      MergeByteD
+
+WINS: 0

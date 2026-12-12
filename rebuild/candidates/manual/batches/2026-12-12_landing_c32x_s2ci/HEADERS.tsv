@@ -1,0 +1,2 @@
+path	change	evidence
+rebuild/include/libpk/CSoundPlayParameters.h	class CSoundPlayParameters -> struct CSoundPlayParameters (plus a 3-line comment); the new text is runs/s2ci/include/libpk/CSoundPlayParameters.h, HEAD text runs/s2ci/orig/include/libpk/CSoundPlayParameters.h	reached at HEAD by 58 landed sources and 27 tests (61 addresses) through 10 libpk headers (evidence/HEADER_WALK.tsv); with the struct header all 61 row objects are bytes SAME and names SAME and all 61 tests PASS (evidence/HEADER_CHECK.tsv); landed tables spell the record U except 00c267e0's local class

@@ -1,0 +1,4 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00c1bab0	MATCH	PASS	STANDIN_LEAF	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	-	-	genuine	genuine	-	?GetGroup@CSoundPlayParameters@@QBEGXZ	0	0	-	-	-	CChickenSign::GetGroup
+00c12940	HEADER_POLICY	-	SHARED_HEADER_AVAILABLE,SHARED_HEADER_AVAILABLE,SHARED_HEADER_AVAILABLE,SHARED_HEADER_AVAILABLE,SHARED_HEADER_AVAILABLE	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	-	-	genuine	genuine	-	-	0	0	-	-	-	CSoundEventManager::StartEvent
+00c27d80	HEADER_POLICY	-	SHARED_HEADER_AVAILABLE	?MergeByteD@CMaskedChickenSign@@	-	-	genuine	genuine	-	?SetGroupB@CFlagState@@QAEXGG@Z	0	0	-	-	-	CMaskedChickenSign::MergeByteD

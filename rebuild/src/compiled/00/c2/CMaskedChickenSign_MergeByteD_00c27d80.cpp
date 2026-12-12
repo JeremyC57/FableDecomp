@@ -4,7 +4,11 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C27D80, 53 bytes (`ret 8`). Descriptive names (no PDB covers the libpk audio
 //   library): the manifest's "Navigator_UpdateState" is propagated. Callers: 0x00C2C69D and a code reference at
 //   0x00CCA1E9.
-// Callees: CSoundPlayParameters::GetByteD @ 0x00C1BAB0, CMaskedChickenSign::SetByteD @ 0x00C27BF0. The word twin is 0x00C27D40.
+// C32X s2ci respell (2026-12-12): GetGroup -> GetPitchSendFaders. Ego_r PDB: LHA::CEventPlayOptions has WhichParams, WhichGainSendFaders,
+//   WhichPitchSendFaders, then Params (LHA::CResourceOptions: ... GainSendFaders, PitchSendFaders (ushort), Group (uint) ...). The
+//   override record's second 16-bit mask (+6) pairs with this accessor (CMaskedChickenSign::MergeByteD 0x00C27D80 here, Codex pass 32
+//   CSoundPlayParameterOverride::ApplyTo 0x00C20580), so it is the PitchSendFaders read; Group is the 32-bit field read at 0x00C1BAC0.
+// Callees: CSoundPlayParameters::GetPitchSendFaders @ 0x00C1BAB0, CMaskedChickenSign::SetByteD @ 0x00C27BF0. The word twin is 0x00C27D40.
 // Shape: as the word twin: the in-place `mask |= m_byteDMask`, then a named `own` word with `own |= mask & value`
 //   (16-bit `and ax,[esi+6]`, `or eax,edx`); a byte-typed merge expression gives byte ops (`and al,cl`).
 
@@ -22,7 +26,7 @@ struct CSoundPlayParameters {                           // the packed parameter 
     unsigned short m_rangeMin;                  // +0x10
     unsigned short m_rangeMax;                  // +0x12
     unsigned short GetWordC() const;            // 0x00C1BAA0 (`mov ax,[ecx+6]`)
-    unsigned short GetGroup() const;            // 0x00C1BAB0 (`movzx ax,byte [ecx+3]`)
+    unsigned short GetPitchSendFaders() const;  // 0x00C1BAB0 (`movzx ax,byte [ecx+3]`)
     void SetWordC(unsigned short value);        // 0x00C1BBE0
     void SetByteD(unsigned char value);         // 0x00C1BBF0
 };
@@ -40,7 +44,7 @@ struct CMaskedChickenSign {                     // a CSoundPlayParameters plus p
 void CMaskedChickenSign::MergeByteD(unsigned short mask, unsigned short value)
 {
     mask |= m_byteDMask;
-    unsigned short own = m_sign.GetGroup() & m_byteDMask;
+    unsigned short own = m_sign.GetPitchSendFaders() & m_byteDMask;
     own |= mask & value;
     SetByteD(mask, (unsigned char)own);
 }

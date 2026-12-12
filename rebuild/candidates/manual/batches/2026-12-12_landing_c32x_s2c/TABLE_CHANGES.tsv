@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+add	?GetGain@CSoundPlayParameters@@QBEMXZ	00c1b9c0	00c20580	relocation identity pair of the new row 00c20580
+add	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ	00c1baa0	00c20580	relocation identity pair of the new row 00c20580
+add	?GetGroup@CSoundPlayParameters@@QBEIXZ	00c1bac0	00c20580	relocation identity pair of the new row 00c20580
+add	?GetInterruptable@CSoundPlayParameters@@QBE_NXZ	00c1bad0	00c20580	relocation identity pair of the new row 00c20580
+add	?GetLoopCount@CSoundPlayParameters@@QBEHXZ	00c1ba90	00c20580	relocation identity pair of the new row 00c20580
+add	?GetMaxDist@CSoundPlayParameters@@QBEMXZ	00c1ba70	00c20580	relocation identity pair of the new row 00c20580
+add	?GetMinDist@CSoundPlayParameters@@QBEMXZ	00c1ba60	00c20580	relocation identity pair of the new row 00c20580
+add	?GetPitchVar@CSoundPlayParameters@@QBEMXZ	00c1ba00	00c20580	relocation identity pair of the new row 00c20580
+add	?GetPriority@CSoundPlayParameters@@QBEIXZ	00c1ba80	00c20580	relocation identity pair of the new row 00c20580
+add	?GetProbability@CSoundPlayParameters@@QBEMXZ	00c1bb00	00c20580	relocation identity pair of the new row 00c20580
+add	?SetGain@CSoundPlayParameters@@QAEXM@Z	00c1bb20	00c20580	relocation identity pair of the new row 00c20580
+add	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z	00c1bbe0	00c20580	relocation identity pair of the new row 00c20580
+add	?SetGroup@CSoundPlayParameters@@QAEXI@Z	00c1bc00	00c20580	relocation identity pair of the new row 00c20580
+add	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z	00c1bc10	00c20580	relocation identity pair of the new row 00c20580
+add	?SetLoopCount@CSoundPlayParameters@@QAEXH@Z	00c1bbd0	00c20580	relocation identity pair of the new row 00c20580
+add	?SetMaxDist@CSoundPlayParameters@@QAEXM@Z	00c1bba0	00c20580	relocation identity pair of the new row 00c20580
+add	?SetMinDist@CSoundPlayParameters@@QAEXM@Z	00c1bb80	00c20580	relocation identity pair of the new row 00c20580
+add	?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z	00c1bbf0	00c20580	relocation identity pair of the new row 00c20580
+add	?SetPitchVar@CSoundPlayParameters@@QAEXM@Z	00c1bb60	00c20580	relocation identity pair of the new row 00c20580
+add	?SetProbability@CSoundPlayParameters@@QAEXM@Z	00c1bc70	00c20580	relocation identity pair of the new row 00c20580
