@@ -1,0 +1,5 @@
+8064 cases, 6336 radius updates, 4080 sky beams, 4080 hand glows, 3168 main beams, 2752 expired  008e28f0_TEST PASS   rc=0
+2048 cases, 18 accepted, 2 joined, 32 latched  00957c30_TEST PASS   rc=0
+768 cases, 80 accepted, 16 rejected by range, 4 exact limits  00961ca0_TEST PASS   rc=0
+252 cases, 0 errors  0096ac20_TEST PASS   rc=0
+2560 cases, 280 hero-follow and 228 script-target results  009216e0_TEST PASS   rc=0

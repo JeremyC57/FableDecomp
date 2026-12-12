@@ -1,0 +1,4 @@
+address	old	new	spellings_new
+008e28f0	-	agree_pdb	?FrameUpdate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ (self)
+009216e0	-	agree_pdb	?IsRunnable@CAIStateGroup_MinionFollowThing@@MAE_NXZ (self)
+00961ca0	-	agree_pdb	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ (self)

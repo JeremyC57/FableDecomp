@@ -1,0 +1,14 @@
+# deflink: the 5 tp6 row objects + 46 objects compiled from HEAD 940d541ab1 (each row's definers and the 33 LowerBound TUs incl. owners 0x0040F020 / 0x004365B0; 0x00643B3B grades NO_SWEEP and leaves no object); no test objects
+definers 51 duplicates 0
+## COMDAT of the two LowerBound symbols over all 52 objects (work/comdat.py)
+== ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+     27  absent
+     24  sel 2 size 60 7fc0626bb2fd
+== ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+     22  absent
+     29  sel 2 size 60 7fc0626bb2fd
+## + 0x00643B3B compiled by hand from its HEAD source (fx/cc.sh, vc71rtm): it defines only the stand-in ?IsAwareOfThing@CTCPerceiveThing_Methods@@QAEJXZ
+definers 52 duplicates 0
+## ?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ (00957c30's inline copy)
+      5  absent
+      1  sel 2 size 25 4035342d4022

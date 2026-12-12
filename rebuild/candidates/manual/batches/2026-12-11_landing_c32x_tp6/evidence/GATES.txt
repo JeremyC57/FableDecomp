@@ -1,0 +1,7 @@
+# C32V gate summary (one line per row): grade strict / non-strict, test, purity src/test, banned text, PDB sets, pk_all counts, link dups, vtgate2, tracker
+008e28f0	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb egor,fablewin	pk [ 4 EQ  20 NOADDR  1leaf]	link [definers=4 no_object=0 own_dups=0]	vt []	self -->agree_pdb	warns -	test links-row
+00957c30	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb egor,fablewin	pk [ 6 EQ  29 NOADDR  1leaf]	link [definers=6 no_object=1 own_dups=0]	vt []	self unchanged	warns -	test links-row
+00961ca0	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb egor,fablewin	pk [ 8 EQ  42 NOADDR  1leaf]	link [definers=8 no_object=0 own_dups=0]	vt [GATE2 OK]	self -->agree_pdb	warns -	test links-row
+0096ac20	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb egor,fablewin	pk [ 3 EQ  30 NOADDR  1leaf]	link [definers=3 no_object=0 own_dups=0]	vt []	self unchanged	warns -	test links-row
+009216e0	strict RELOCATION_MATCH PASS	nonstrict RELOCATION_MATCH PASS	purity genuine/genuine	banned -	pdb egor,fablewin	pk [ 5 EQ  28 NOADDR  1leaf]	link [definers=5 no_object=0 own_dups=0]	vt []	self -->agree_pdb	warns -	test links-row
+tracker: 3 moves, 0 new splits; link: FAIL 00957c30

@@ -1,0 +1,10 @@
+symbol	target	witness
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	0096ac20
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0096ac20
+?GFastOneOverSqrtTable@@3PAKA	013ce558	0096ac20
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	0096ac20
+?IsPosNavLineOfSightTo@CTCCreatureNavigation@@QBE_NABVC3DVector@@@Z	006cba20	0096ac20
+??0CCreatureAction_WhisperSommersaultForward@@QAE@AAVCThingCreatureBase@@0@Z	0096bf10	0096ac20
+??0CCreatureAction_WhisperSommersaultBackward@@QAE@AAVCThingCreatureBase@@0@Z	0096bf90	0096ac20
+?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z	0097db70	0096ac20
+??1CCombatActionBase@@UAE@XZ	0062e900	0096ac20

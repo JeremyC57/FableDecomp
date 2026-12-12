@@ -1,0 +1,12 @@
+# 008e28f0.obj: 25 defined symbols, 0 strong-copy candidates
+# 008e28f0.obj: 25 defined symbols, 0 non-template definition candidates
+# 00957c30.obj: 36 defined symbols, 0 strong-copy candidates
+# 00957c30.obj: 36 defined symbols, 0 non-template definition candidates
+# 0096ac20.obj: 34 defined symbols, 0 strong-copy candidates
+# 0096ac20.obj: 34 defined symbols, 0 non-template definition candidates
+# 00961ca0.obj: 51 defined symbols, 0 strong-copy candidates
+# 00961ca0.obj: 51 defined symbols, 1 non-template definition candidates
+00961ca0.obj	?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ	00/83/CThing_GetPBaseDef_0083af60.cpp
+# 009216e0.obj: 34 defined symbols, 0 strong-copy candidates
+# 009216e0.obj: 34 defined symbols, 0 non-template definition candidates
+## candidate 0x0083AF60 compiled from HEAD (fx/cc.sh): it defines ?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@UCDefPointee@@@@XZ (another spelling, no COMDAT copy of the row's symbol); deflink with 00961ca0.obj: definers 2 duplicates 0

@@ -1,0 +1,11 @@
+symbol	target	witness
+?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ	0073ac50	008e28f0
+?ConstantFPS@CMainGameComponent@@1JA	01375550	008e28f0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	008e28f0
+?CreateSkyBeam@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008daa80	008e28f0
+?CreateHandGlow@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008dacb0	008e28f0
+?CreateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008ddad0	008e28f0
+?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008dd7e0	008e28f0
+?UpdateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008e18d0	008e28f0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	008e28f0
+?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	0073aba0	008e28f0

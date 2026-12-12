@@ -413513,6 +413513,41 @@ $catalog = @(
         TestSource = '00/96/CAIStateGroupWhisperPotionCombat_Initialise_0096a8b0_test.cpp'
         PassPattern = '0096a8b0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '008e28f0'
+        Module = 'NCreatureMode::CModeThunderLightningStorm'
+        Source = '00/8e/NCreatureModeCModeThunderLightningStorm_FrameUpdate_008e28f0.cpp'
+        TestSource = '00/8e/NCreatureModeCModeThunderLightningStorm_FrameUpdate_008e28f0_test.cpp'
+        PassPattern = '008e28f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00957c30'
+        Module = 'CAIStateGroup_MinionBehaviourCrowdBase'
+        Source = '00/95/CAIStateGroupMinionBehaviourCrowdBase_IsRunnable_00957c30.cpp'
+        TestSource = '00/95/CAIStateGroupMinionBehaviourCrowdBase_IsRunnable_00957c30_test.cpp'
+        PassPattern = '00957c30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00961ca0'
+        Module = 'CAIStateGroup_IceTrollIcicleAttack'
+        Source = '00/96/CAIStateGroupIceTrollIcicleAttack_IsRunnable_00961ca0.cpp'
+        TestSource = '00/96/CAIStateGroupIceTrollIcicleAttack_IsRunnable_00961ca0_test.cpp'
+        PassPattern = '00961ca0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0096ac20'
+        Module = 'CAIStateGroup_WhisperRetreat'
+        Source = '00/96/CAIStateGroupWhisperRetreat_JumpToSafety_0096ac20.cpp'
+        TestSource = '00/96/CAIStateGroupWhisperRetreat_JumpToSafety_0096ac20_test.cpp'
+        PassPattern = '0096ac20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009216e0'
+        Module = 'CAIStateGroup_MinionFollowThing'
+        Source = '00/92/CAIStateGroupMinionFollowThing_IsRunnable_009216e0.cpp'
+        TestSource = '00/92/CAIStateGroupMinionFollowThing_IsRunnable_009216e0_test.cpp'
+        PassPattern = '009216e0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

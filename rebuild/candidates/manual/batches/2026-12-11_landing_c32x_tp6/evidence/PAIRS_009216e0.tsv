@@ -1,0 +1,14 @@
+symbol	target	witness
+?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	008fcf90	009216e0
+?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	00449970	009216e0
+?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	009216e0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	009216e0
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	009216e0
+?IsExpressionPerfomedTo@CAIStateGroup_MinionFollowThing@@IAE_NABVCCharString@@@Z	00921440	009216e0
+?IsFollower@CTCFollowed@@QBE_NPBVCThing@@@Z	006d4d70	009216e0
+??1CCharString@@QAE@XZ	0099eae0	009216e0
+?IsCreatureValidFollower@CTCFollowed@@QBE_NABVCThingAICreature@@PA_N@Z	006d4e60	009216e0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	009216e0
+??0CCharString@@QAE@ABV0@@Z	0099ec30	009216e0
+?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ	008fd000	009216e0
+??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	0056d050	009216e0

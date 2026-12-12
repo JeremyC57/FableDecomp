@@ -1,0 +1,12 @@
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CModeBase@CTCCreatureModeManager@@QAEAAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSpecialAbilitiesThunderLightningStormDef@@@@QBEPBVCSpecialAbilitiesThunderLightningStormDef@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSpecialAbilitiesThunderLightningStormDef@@@@QBEPBVCSpecialAbilitiesThunderLightningStormDef@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	112	-	n	n	??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureModeManager@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	70	-	n	n	??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+# gained holds: 0

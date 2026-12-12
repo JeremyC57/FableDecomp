@@ -29365,7 +29365,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008e18d0	UpdateLightningBeams	NCreatureMode::CModeThunderLightningStorm	__thiscall	void	1	CModeThunderLightningStorm *	1	yes	accepted									
 008e20f0	FrameUpdate	NCreatureMode::CModeGuildmasterPowerUpShield	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008e24f0	FrameUpdate	NCreatureMode::CModeGuildmasterPowerUpSpeed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-008e28f0	NCreatureMode::CModeThunderLightningStorm::vfunc_3	NCreatureMode::CModeThunderLightningStorm	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+008e28f0	FrameUpdate	NCreatureMode::CModeThunderLightningStorm	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008e2a90	CGetBestIciclePointForTarget	`anonymous namespace'::CGetBestIciclePointForTarget	__thiscall	undefined	3	CGetBestIciclePointForTarget *,CThing *,float	0	yes	accepted									
 008e2b60	GetBestPosition	`anonymous namespace'::CGetBestIciclePointForTarget	__thiscall	bool	2	CGetBestIciclePointForTarget *,C3DVector *	1	yes	accepted									
 008e2c50	CIVCountedPointer_Release_008e2c50	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8e\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008e2c50.cpp
@@ -31428,7 +31428,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00921440	IsExpressionPerfomedTo	CAIStateGroup_MinionFollowThing	__thiscall	bool	2	CAIStateGroup_MinionFollowThing *,CCharString *	1	yes	accepted									
 009215e0	SetThingToNotAvoid	CAIStateGroup_MinionFollowThing	unknown	undefined	0		0	yes	accepted									
 00921630	IsRunnable	CAIStateGroup_MinionWalkToMarker	__thiscall	bool	1	CAIStateGroup_MinionWalkToMarker *	1	yes	accepted									
-009216e0	CAIStateGroup_MinionFollowThing::IsRunnable	CAIStateGroup_MinionFollowThing	__thiscall	bool	1	CAIStateGroup_MinionFollowThing *	1	yes	accepted									
+009216e0	IsRunnable	CAIStateGroup_MinionFollowThing	__thiscall	bool	1	CAIStateGroup_MinionFollowThing *	1	yes	accepted									
 00921870	Cleanup	CAIStateGroup_MinionFollowThing	__thiscall	void	1	CAIStateGroup_MinionFollowThing *	1	yes	accepted									
 00921990	Update	CAIStateGroup_MinionFollowThing	__thiscall	void	1	CAIStateGroup_MinionFollowThing *	1	yes	accepted									
 00922010	Update	CAIStateGroup_MinionWalkToMarker	__thiscall	void	1	CAIStateGroup_MinionWalkToMarker *	1	yes	accepted									
@@ -32356,7 +32356,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00957b80	UpdateFocusAttentionOnThingEmote	CAIStateGroupBehaviourBase	__thiscall	bool	1	CAIStateGroup_HandyMan *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\95\CAIStateGroupHandyMan_IsRunnable_00957b80.cpp
 00957bb0	Initialise	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	void	6	CAIStateGroup_MinionBehaviourCrowdBase *,CAIBrain *,CThingAICreature *,long,EScriptAIPriority,CCharString *	1	yes	accepted									
 00957be0	Cleanup	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	void	1	CAIStateGroup_MinionBehaviourCrowdBase *	1	yes	accepted									
-00957c30	?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	bool	1	CAIStateGroup_MinionBehaviourCrowdBase *	1	yes	accepted									
+00957c30	IsRunnable	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	bool	1	CAIStateGroup_MinionBehaviourCrowdBase *	1	yes	accepted									
 00957db0	Update	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	void	1	CAIStateGroup_MinionBehaviourCrowdBase *	1	yes	accepted									
 00957f20	IsRunnable	CAIStateGroup_MinionReactToBurglary	__thiscall	bool	1	CAIStateGroup_MinionReactToBurglary *	1	yes	accepted									
 00958000	Update	CAIStateGroup_MinionReactToBurglary	__thiscall	void	1	CAIStateGroup_MinionReactToBurglary *	1	yes	accepted									
@@ -32517,7 +32517,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00961ab0	GetPredictedTargetPosForThing	_global	__fastcall	C3DVector	2	CThing *,CThing *	1	yes	accepted									
 00961b90	IsThingInRangeOfPound	_global	__fastcall	bool	2	CThing *,CThing *	1	yes	accepted									
 00961c50	IsStillRunnable	CAIStateGroup_IceTrollPoundGroundAttack	__thiscall	bool	1	CAIStateGroup_IceTrollPoundGroundAttack *	1	yes	accepted									
-00961ca0	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ	CAIStateGroup_IceTrollIcicleAttack	__thiscall	bool	1	CAIStateGroup_IceTrollIcicleAttack *	1	yes	accepted									
+00961ca0	IsRunnable	CAIStateGroup_IceTrollIcicleAttack	__thiscall	bool	1	CAIStateGroup_IceTrollIcicleAttack *	1	yes	accepted									
 00961e10	Cleanup	CAIStateGroup_IceTrollIcicleAttack	__thiscall	void	1	CAIStateGroup_IceTrollIcicleAttack *	1	yes	accepted									
 00961e80	IsRunnable	CAIStateGroup_IceTrollPoundGroundAttack	__thiscall	bool	1	CAIStateGroup_IceTrollPoundGroundAttack *	1	yes	accepted									
 00961f40	Cleanup	CAIStateGroup_IceTrollPoundGroundAttack	__thiscall	void	1	CAIStateGroup_IceTrollPoundGroundAttack *	1	yes	accepted									

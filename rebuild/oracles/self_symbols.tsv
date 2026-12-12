@@ -30057,3 +30057,8 @@ address	symbol	status	leaf_given
 00946ae0	?GetCandleInBuildingNeedingChanging@CAIStateGroup_LightHomeCandle@@ABEPAVCThing@@AAVCThingBuilding@@@Z	RELOCATION_MATCH	?GetCandleInBuildingNeedingChanging@CAIStateGroup_LightHomeCandle@@ABEPAVCThing@@AAVCThingBuilding@@@Z
 00947110	?FindPrettyThingInShop@CAIStateGroup_WanderAroundShops@@AAEPAVCThing@@PAV2@@Z	RELOCATION_MATCH	?FindPrettyThingInShop@CAIStateGroup_WanderAroundShops@@AAEPAVCThing@@PAV2@@Z
 009613a0	?CanLungeAtPlayer@CAIStateGroup_BanditKingLunge@@IAE_NPAVCThing@@@Z	RELOCATION_MATCH	?CanLungeAtPlayer@CAIStateGroup_BanditKingLunge@@IAE_NPAVCThing@@@Z
+008e28f0	?FrameUpdate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ
+00957c30	?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ
+00961ca0	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ
+0096ac20	?JumpToSafety@CAIStateGroup_WhisperRetreat@@IAEXXZ	RELOCATION_MATCH	?JumpToSafety@CAIStateGroup_WhisperRetreat@@IAEXXZ
+009216e0	?IsRunnable@CAIStateGroup_MinionFollowThing@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionFollowThing@@MAE_NXZ

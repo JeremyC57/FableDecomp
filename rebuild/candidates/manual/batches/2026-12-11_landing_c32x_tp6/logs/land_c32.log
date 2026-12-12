@@ -1,0 +1,25 @@
+rows 5
+total 64446 {'agree_unverified': 3317, 'agree_std': 5675, 'agree_pdb': 34477, 's
+wrote /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/batch/C32_tp6_oracle.tsv
+bounds added 0
+== tp6
+keypayload: 0 texts changed
+vland rc=0
+WINS: 5
+LANDED 5 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	??0CCreatureAction_WhisperSommersaultBackward@@QAE@AAVCThingCreatureBase@@0@Z	0096bf90	0096ac20	C32X: relocation of the new row 0096ac20 (reloc_identity multi-target before 20 after 20 
+objcheck bad 0 of 5
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+008e28f0   RELOCATION_MATCH PASS   FrameUpdate
+00957c30   RELOCATION_MATCH PASS   IsRunnable
+00961ca0   RELOCATION_MATCH PASS   IsRunnable
+0096ac20   RELOCATION_MATCH PASS   JumpToSafety
+009216e0   RELOCATION_MATCH PASS   IsRunnable
+ok
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 3 expected moves; agree_pdb 34480, agree_std 5675
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/C32_tp6/lc_t/REPORT_post.md
+LANDED_OK_C32_tp6

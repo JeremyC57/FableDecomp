@@ -42210,3 +42210,12 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?SatisfyDistanceConstraints@CParticleSimulation@@AAEXPBVCParticleDistanceConstraint@@K@Z	00adf960	00ae1a90
 ?_M_insert_overflow@?$vector@VCLoopBegin@CParticleProgram@@V?$allocator@VCLoopBegin@CParticleProgram@@@std@@@std@@IAEXPAVCLoopBegin@CParticleProgram@@ABV34@ABU__false_type@2@I_N@Z	00ae64c0	00ae1a90
 ?GetAcceptablePreloadMipmap@CEnginePrimitiveManagerMeshBase@@CIKKPBVCGraphicInfoFrame@@@Z	00bebbe0	00bebca0
+?CreateHandGlow@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008dacb0	008e28f0
+?CreateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008ddad0	008e28f0
+?CreateSkyBeam@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008daa80	008e28f0
+?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008dd7e0	008e28f0
+?UpdateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008e18d0	008e28f0
+??$GetPOriginator@VCThing@@@CMessageEvent@@QBEPAVCThing@@XZ	006af4e0	00957c30
+?GetCrowdPos@CTCHeroPodium@@QAE_NABVC3DVector@@AAV2@@Z	00771d50	00957c30
+??0CCreatureAction_WhisperSommersaultBackward@@QAE@AAVCThingCreatureBase@@0@Z	0096bf90	0096ac20
+??0CCreatureAction_WhisperSommersaultForward@@QAE@AAVCThingCreatureBase@@0@Z	0096bf10	0096ac20

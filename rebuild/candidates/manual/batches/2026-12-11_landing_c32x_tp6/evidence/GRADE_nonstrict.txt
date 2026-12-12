@@ -1,0 +1,13 @@
+# vgrade.py, no strict env
+008e28f0   RELOCATION_MATCH PASS   FrameUpdate
+009216e0   RELOCATION_MATCH PASS   IsRunnable
+00957c30   RELOCATION_MATCH PASS   IsRunnable
+00961ca0   RELOCATION_MATCH PASS   IsRunnable
+0096ac20   RELOCATION_MATCH PASS   JumpToSafety
+WINS: 5
+  008e28f0 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::?FrameUpdate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ
+  009216e0 RELOCATION_MATCH CAIStateGroup_MinionFollowThing::?IsRunnable@CAIStateGroup_MinionFollowThing@@MAE_NXZ
+  00957c30 RELOCATION_MATCH CAIStateGroup_MinionBehaviourCrowdBase::?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ
+  00961ca0 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAttack::?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ
+  0096ac20 RELOCATION_MATCH CAIStateGroup_WhisperRetreat::?JumpToSafety@CAIStateGroup_WhisperRetreat@@IAEXXZ
+EXIT 0

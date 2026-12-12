@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+008e28f0	RELOCATION_MATCH	-	?FrameUpdate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00957c30	RELOCATION_MATCH	-	?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+00961ca0	RELOCATION_MATCH	-	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+0096ac20	RELOCATION_MATCH	-	?JumpToSafety@CAIStateGroup_WhisperRetreat@@IAEXXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS
+009216e0	RELOCATION_MATCH	-	?IsRunnable@CAIStateGroup_MinionFollowThing@@MAE_NXZ	new row (Codex pass 32): RELOCATION_MATCH strict headers + strict leaf, own // Flags: only, test PASS

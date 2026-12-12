@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?CreateSkyBeam@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008daa80	008e28f0	C32X: relocation of the new row 008e28f0 (reloc_identity pair; no binding at HEAD)
+add	?CreateHandGlow@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008dacb0	008e28f0	C32X: relocation of the new row 008e28f0 (reloc_identity pair; no binding at HEAD)
+add	?CreateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008ddad0	008e28f0	C32X: relocation of the new row 008e28f0 (reloc_identity pair; no binding at HEAD)
+add	?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008dd7e0	008e28f0	C32X: relocation of the new row 008e28f0 (reloc_identity pair; no binding at HEAD)
+add	?UpdateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008e18d0	008e28f0	C32X: relocation of the new row 008e28f0 (reloc_identity pair; no binding at HEAD)
+add	??$GetPOriginator@VCThing@@@CMessageEvent@@QBEPAVCThing@@XZ	006af4e0	00957c30	C32X: relocation of the new row 00957c30 (reloc_identity pair; no binding at HEAD)
+add	?GetCrowdPos@CTCHeroPodium@@QAE_NABVC3DVector@@AAV2@@Z	00771d50	00957c30	C32X: relocation of the new row 00957c30 (reloc_identity pair; no binding at HEAD)
+add	??0CCreatureAction_WhisperSommersaultForward@@QAE@AAVCThingCreatureBase@@0@Z	0096bf10	0096ac20	C32X: relocation of the new row 0096ac20 (reloc_identity pair; no binding at HEAD)
+add	??0CCreatureAction_WhisperSommersaultBackward@@QAE@AAVCThingCreatureBase@@0@Z	0096bf90	0096ac20	C32X: relocation of the new row 0096ac20 (reloc_identity pair; no binding at HEAD)

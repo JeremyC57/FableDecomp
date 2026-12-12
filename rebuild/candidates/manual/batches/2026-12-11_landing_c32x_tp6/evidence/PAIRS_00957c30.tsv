@@ -1,0 +1,14 @@
+symbol	target	witness
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00957c30
+?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	007446a0	00957c30
+?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ	008fcfc0	00957c30
+??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z	004ab8b0	00957c30
+?IsAwarenessOfThingDirect@CTCPerceiveThing@@QBE_NXZ	00744430	00957c30
+??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z	0056c860	00957c30
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00957c30
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	00957c30
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00957c30
+??$GetPOriginator@VCThing@@@CMessageEvent@@QBEPAVCThing@@XZ	006af4e0	00957c30
+??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	0040dce0	00957c30
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00957c30
+?GetCrowdPos@CTCHeroPodium@@QAE_NABVC3DVector@@AAV2@@Z	00771d50	00957c30

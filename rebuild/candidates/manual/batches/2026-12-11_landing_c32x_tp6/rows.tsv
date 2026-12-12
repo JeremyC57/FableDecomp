@@ -1,0 +1,6 @@
+address	module	name	length
+008e28f0	NCreatureMode::CModeThunderLightningStorm	FrameUpdate	375
+00957c30	CAIStateGroup_MinionBehaviourCrowdBase	IsRunnable	384
+00961ca0	CAIStateGroup_IceTrollIcicleAttack	IsRunnable	355
+0096ac20	CAIStateGroup_WhisperRetreat	JumpToSafety	557
+009216e0	CAIStateGroup_MinionFollowThing	IsRunnable	394

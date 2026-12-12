@@ -1,0 +1,9 @@
+symbol	target	witness
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00961ca0
+??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z	008c7a70	00961ca0
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00961ca0
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	00961ca0
+??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	00961ca0
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	00961ca0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00961ca0
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00961ca0
