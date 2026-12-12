@@ -68548,7 +68548,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5efa0'
-        Module = 'CFourierAnalysis'
+        Module = 'CImaAdpcmCodec'
         Source = '00/c5/CFourierAnalysis_CFourierAnalysis_00c5efa0.cpp'
         TestSource = '00/c5/CFourierAnalysis_CFourierAnalysis_00c5efa0_test.cpp'
         PassPattern = 'OK_00c5efa0'
@@ -69241,7 +69241,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5efb0'
-        Module = '_global'
+        Module = 'CImaAdpcmCodec'
         Source = '00/c5/E2_E2_00c5efb0.cpp'
         TestSource = '00/c5/E2_E2_00c5efb0_test.cpp'
         PassPattern = 'OK_00c5efb0'
@@ -413624,6 +413624,14 @@ $catalog = @(
         Source = '00/c3/global_sub00c35290_00c35290.cpp'
         TestSource = '00/c3/global_sub00c35290_00c35290_test.cpp'
         PassPattern = '00c35290_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c425e0'
+        Module = '_global'
+        Source = '00/c4/global_HeroProcessExperienceBlockParry_00c425e0.cpp'
+        TestSource = '00/c4/global_HeroProcessExperienceBlockParry_00c425e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '00c425e0_TEST PASS'
     }
 )
 

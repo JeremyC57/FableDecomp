@@ -1,0 +1,3 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+00c5efa0	OK	??0CFourierAnalysis@	??0CImaAdpcmCodec@@QAE@XZ	MATCH	LEAF_MISMATCH(?M@C00c5efa0@@QAEPAU1@XZ)	MATCH	MATCH	PASS
+00c5efb0	OK	?M@C00c5efb0@@QAEXXZ	??1CImaAdpcmCodec@@QAE@XZ	MATCH	MATCH	MATCH	MATCH	PASS

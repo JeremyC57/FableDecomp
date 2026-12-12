@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c5efa0   MATCH            PASS   CImaAdpcmCodec
+00c5efb0   MATCH            PASS   ~CImaAdpcmCodec
+
+WINS: 2
+  00c5efa0 MATCH CImaAdpcmCodec::??0CImaAdpcmCodec@@QAE@XZ
+  00c5efb0 MATCH CImaAdpcmCodec::??1CImaAdpcmCodec@@QAE@XZ

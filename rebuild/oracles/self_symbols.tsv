@@ -24254,7 +24254,7 @@ address	symbol	status	leaf_given
 00c5eec0	??0CVtable_012b9174@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b9174@
 00c5eee0	?Get@T@@QAEHXZ	MATCH	sub_00c5eee0
 00c5eef0	??1CActionParamCountedPointer_00c5eef0@@QAE@XZ	RELOCATION_MATCH	??1CActionParamCountedPointer_00c5eef0@
-00c5efa0	?M@C00c5efa0@@QAEPAU1@XZ	MATCH	??0CFourierAnalysis@
+00c5efa0	??0CImaAdpcmCodec@@QAE@XZ	MATCH	??0CImaAdpcmCodec@@QAE@XZ
 00c5f000	?CalculateEncodeAlignment@CImaAdpcmCodec@@CIGGG@Z	MATCH	CalculateEncodeAlignment
 00c5f030	?CreatePcmFormat@CImaAdpcmCodec@@SIXGKPAUWAVEFORMATEX@@@Z	MATCH	CreatePcmFormat
 00c5f070	?CreateImaAdpcmFormat@CImaAdpcmCodec@@SIXGKGPAUima_adpcmwaveformat_tag@@@Z	RELOCATION_MATCH	CreateImaAdpcmFormat
@@ -30078,3 +30078,5 @@ address	symbol	status	leaf_given
 00a12d20	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	RELOCATION_MATCH	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
 00c0b570	?SetTarget@CRampedParam@@QAEXMMM@Z	RELOCATION_MATCH	?SetTarget@CRampedParam@@QAEXMMM@Z
 00c35290	?SetPitch@CVirtualPlayer@@UAEXM@Z	RELOCATION_MATCH	?SetPitch@CVirtualPlayer@@UAEXM@Z
+00c5efb0	??1CImaAdpcmCodec@@QAE@XZ	MATCH	??1CImaAdpcmCodec@@QAE@XZ
+00c425e0	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z	RELOCATION_MATCH	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+  WARN leaf '??0CFourierAnalysis@' matches no symbol in 00c5efa0.obj; graded the largest function
+  WARN leaf '??0CFourierAnalysis@' matches no symbol in 00c5efa0.obj; graded the largest function
+00c5efa0   WARN STANDIN_LEAF ?M@C00c5efa0@@QAEPAU1@XZ (catalog CFourierAnalysis::CFourierAnalysis; generic placeholder)
+00c5efa0   MATCH            PASS   CFourierAnalysis
+00c5efb0   WARN STANDIN_LEAF ?M@C00c5efb0@@QAEXXZ (catalog _global::Nop_ret0_00c5efb0; generic placeholder)
+00c5efb0   MATCH            PASS   Nop_ret0_00c5efb0
+
+WINS: 2
+  00c5efa0 MATCH CFourierAnalysis::??0CFourierAnalysis@
+  00c5efb0 MATCH _global::?M@C00c5efb0@@QAEXXZ

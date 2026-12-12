@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c425e0	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z	style	descriptive (C32X s2b, Codex pass 32 name): a free fastcall wrapper that decodes whole Xbox IMA ADPCM blocks (36 bytes per channel to 128 bytes per channel) through a stack CImaAdpcmCodec (ctor 00c5efa0, CreateImaAdpcmFormat 00c5f070 at 44100 Hz and 64 samples per block, Initialize 00c5f9e0 in decode mode, Convert 00c5fa50, dtor 00c5efb0) and returns the decoded byte count or -1; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings

@@ -46475,7 +46475,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c41c40	CShaderRenderManager_SetCameraAndLights	_global	unknown	undefined	0		0	yes	accepted									
 00c41e40	SetCombatParameters	CCombatant	unknown	undefined	0		0	yes	accepted									
 00c41fb0	CCombatant::ComputeDerivedCombatStats	CCombatant	unknown	undefined	0		0	yes	accepted									
-00c425e0	Hero_ProcessExperienceBlockParry	_global	unknown	undefined	0		0	yes	accepted									
+00c425e0	DecodeXboxAdpcm	_global	unknown	undefined	0		0	yes	accepted									
 00c426c0	SetStreamInput	CVtable_012b4f9c	__thiscall	void	3	CCompressorZlib *,void *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CCompressorZlib_SetStreamInput_00c426c0.cpp
 00c426e0	Close	CVtable_012b4f9c	__thiscall	void	1	CWADFile *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\Close_Close_00c426e0.cpp
 00c426f0	AdvancePositionRelative	StreamReader	unknown	undefined	0		0	yes	accepted									
@@ -47297,8 +47297,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5eee0	sub_00c5eee0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c5eef0	~CActionParamCountedPointer_00c5eef0	_unattributed	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 00c5ef40	vfunc_0	CVtable_012b9174	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp
-00c5efa0	CFourierAnalysis	CFourierAnalysis	__thiscall	undefined	1	CFourierAnalysis *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CFourierAnalysis_CFourierAnalysis_00c5efa0.cpp
-00c5efb0	Nop_ret0_00c5efb0	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\E2_E2_00c5efb0.cpp
+00c5efa0	CImaAdpcmCodec	CImaAdpcmCodec	__thiscall	undefined	1	CFourierAnalysis *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CFourierAnalysis_CFourierAnalysis_00c5efa0.cpp
+00c5efb0	~CImaAdpcmCodec	CImaAdpcmCodec	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\E2_E2_00c5efb0.cpp
 00c5f000	CalculateEncodeAlignment	CImaAdpcmCodec	unknown	undefined	0		0	yes	accepted									
 00c5f030	CreatePcmFormat	CImaAdpcmCodec	unknown	undefined	0		0	yes	accepted									
 00c5f070	CreateImaAdpcmFormat	CImaAdpcmCodec	unknown	undefined	0		0	yes	accepted									

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c425e0   WARN STANDIN_LEAF ?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z (catalog _global::Hero_ProcessExperienceBlockParry; names another function)
+00c425e0   RELOCATION_MATCH PASS   Hero_ProcessExperienceBlockParry
+
+WINS: 1
+  00c425e0 RELOCATION_MATCH _global::?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  global_HeroProcessExperienceBlockParry_00c425e0

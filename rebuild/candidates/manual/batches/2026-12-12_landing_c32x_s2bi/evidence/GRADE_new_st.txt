@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c5efa0   WARN STANDIN_LEAF ??0CImaAdpcmCodec@@QAE@XZ (catalog CFourierAnalysis::CFourierAnalysis; names another function)
+00c5efa0   MATCH            PASS   CFourierAnalysis
+00c5efb0   MATCH            PASS   Nop_ret0_00c5efb0
+
+WINS: 2
+  00c5efa0 MATCH CFourierAnalysis::??0CImaAdpcmCodec@@QAE@XZ
+  00c5efb0 MATCH _global::??1CImaAdpcmCodec@@QAE@XZ

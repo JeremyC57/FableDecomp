@@ -1,0 +1,3 @@
+Fable.exe (SHA-1 39fd416b...) read by the coordinator 2026-12-12:
+leaf 0x00C425E0: 6a ff 68 d8 52 21 01 64 a1 00 00 00 00 50 64 89  -> push offset 0x012152D8 (__ehhandler$)
+funclet 0x012152D0: 8d 4d d0 e9 d8 9c a4 ff  -> lea ecx,[ebp-30h]; jmp 0x00C5EFB0 (??1CImaAdpcmCodec@@QAE@XZ)

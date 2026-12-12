@@ -1,0 +1,3 @@
+address	field	new	old	note
+00c5efa0	auto_re_name	CImaAdpcmCodec::CImaAdpcmCodec	CFourierAnalysis::CFourierAnalysis	leaf respell to the SDK codec constructor (old name was a byte-pattern guess for mov eax,ecx; ret)
+00c5efb0	auto_re_name	CImaAdpcmCodec::~CImaAdpcmCodec	_global::Nop_ret0_00c5efb0	leaf respell to the SDK codec destructor

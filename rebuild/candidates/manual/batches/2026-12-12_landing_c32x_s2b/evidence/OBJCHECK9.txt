@@ -1,0 +1,2 @@
+00c425e0 ['leaf:?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z', 'U:??0CImaAdpcmCodec@@QAE@XZ', 'U:??1CImaAdpcmCodec@@QAE@XZ', 'U:?Convert@CImaAdpcmCodec@@QAEHPBXPAXI@Z']
+objcheck bad 1 of 1

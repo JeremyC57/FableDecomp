@@ -1,0 +1,4 @@
+address	old	new	pdb_spelling	fix	spellings_new
+00c425e0	agree_unverified	agree_descriptive			?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z (00c34630,self)
+00c5efa0	agree_unverified	agree_descriptive			??0CImaAdpcmCodec@@QAE@XZ (00c425e0,self)
+00c5efb0	agree_unverified	agree_descriptive			??1CImaAdpcmCodec@@QAE@XZ (00c425e0,self)

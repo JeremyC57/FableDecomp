@@ -1,0 +1,4 @@
+# leaf None  source_a=no  no leaf (FileNotFoundError)
+SELF      SELF                      - -        strong     217 leaf=? reach=? ?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z
+EQ        EQ                 012152d0 o        static       8 leaf=? reach=? $L470
+EQ        EQ                 012152d8 o        static      10 leaf=? reach=? __ehhandler$?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z

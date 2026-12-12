@@ -1,0 +1,26 @@
+rows 1
+total 64455 {'agree_unverified': 3305, 'agree_std': 5681, 'agree_pdb': 34507, 's
+wrote /tmp/claude-0/s/998039617953/scratchpad/batch/C32_s2b_oracle.tsv
+bounds added 0
+== s2b
+keypayload: 0 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?Initialize@CImaAdpcmCodec@@QAEHPBUima_adpcmwaveformat_tag@@W4CODEC_MODE@@@Z	00c5f9e0	00c425e0	relocation identity pair of the new row 00c425e0 multi-target before 20 after 20 new [] 
+objcheck bad 1 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00c425e0   RELOCATION_MATCH PASS   Hero_ProcessExperienceBlockParry
+ok
+boundary-starts respelt 0
+desc added 1
+flags bad
+  1
+  ('00c425e0', "source '/EHsc' catalog '/O2 /Oy /W3 /EHsc'")
+CHAIN_STOP flags
+rc=1
+flags: c32book normalizer fixed (BASE prefix), rest of chain run by coordinator: flags bad 0, manifest bad [], tracker:
+OK   tracker against base.json: exactly the 1 expected moves; agree_pdb 34507, agree_std 5681
+PASS post: /tmp/claude-0/s/998039617953/scratchpad/land/C32_s2b/lc_t/REPORT_post.md
+LANDED_OK_C32_s2b

@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00c425e0	_global	RELOCATION_MATCH	strict RELOCATION_MATCH PASS + non-strict RELOCATION_MATCH PASS; gates in evidence/GATES.txt; test links-row	none
