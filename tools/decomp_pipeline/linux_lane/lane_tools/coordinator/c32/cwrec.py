@@ -5,7 +5,7 @@
 import sys, os, shutil, datetime
 BT = os.environ.get("BTAG", "c32x"); AG = os.environ.get("AGNAME", "C32X"); DAY = os.environ.get("DAY", datetime.date.today().isoformat())
 L, G, runs = sys.argv[1], sys.argv[2], sys.argv[3:]
-FILES = ("RESULTS.tsv", "RESULTS.c32w", "relabel.tsv", "SELF_SYMBOLS.tsv", "TABLE_CHANGES.tsv", "HAND_TABLE_CHANGES.tsv", "CATALOG_CHANGES.tsv",
+FILES = ("RESULTS.tsv", "RESULTS.c32w", "RESULTS.c32w.tsv", "relabel.tsv", "SELF_SYMBOLS.tsv", "TABLE_CHANGES.tsv", "HAND_TABLE_CHANGES.tsv", "CATALOG_CHANGES.tsv",
          "DESCRIPTIVE_CHANGES.tsv", "EXPECTED_MOVES.tsv", "NAME_FIXES.tsv", "DEBT.tsv", "rows.txt")
 for r in runs:
     B = f"rebuild/candidates/manual/batches/{DAY}_landing_{BT}_{r}"; os.makedirs(f"{B}/logs", exist_ok=True); R = f"{L}/{r}"
@@ -20,7 +20,7 @@ for r in runs:
         if os.path.exists(p): shutil.copy(p, f"{B}/logs/REPORT_{st}.md"); gates += [l.rstrip() for l in open(p) if l.startswith("- ")]
     tp = f"{L}/lc_t0/REPORT_post.md"
     if os.path.exists(tp): gates += ["(group) " + l[2:].rstrip() for l in open(tp) if l.startswith("- ")]
-    res = f"{R}/RESULTS.c32w" if os.path.exists(f"{R}/RESULTS.c32w") else None
+    res = next((f"{R}/{f}" for f in ("RESULTS.c32w", "RESULTS.c32w.tsv") if os.path.exists(f"{R}/{f}")), None)
     out = [f"# Landing {BT}_{r} ({DAY}): in-place run {r} of landing group {G}", "",
            f"Agent {AG} (Codex pass 32 regate), coordinator account A, landing group {G} (land_cw.sh: session_kit/run_template.sh, land_check",
            "pre / land / post). Agent README: AGENT_README.md.", "", "## Rows (in place)", ""]

@@ -16,7 +16,7 @@ python3 - "$L" $RUNS <<'PY' || exit 1
 import sys, os
 L, runs = sys.argv[1], sys.argv[2:]; ok = {"MATCH", "RELOCATION_MATCH"}; allow = os.environ.get("ALLOW_HEAD_POLICY") == "1"; bad = []
 for r in runs:
-    p = next((f"{L}/{r}/{f}" for f in ("RESULTS.c32w", "RESULTS.tsv") if os.path.exists(f"{L}/{r}/{f}")), None)
+    p = next((f"{L}/{r}/{f}" for f in ("RESULTS.c32w", "RESULTS.c32w.tsv", "RESULTS.tsv") if os.path.exists(f"{L}/{r}/{f}")), None)
     if not p: bad.append(f"{r}: no RESULTS"); continue
     rows = [l.rstrip("\n").split("\t") for l in open(p) if l.strip()]; h = rows[0]
     if not {"new_ns", "new_st", "test"} <= set(h): print(f"NOTE {r}: {os.path.basename(p)} has no new_ns/new_st/test columns; results check skipped"); continue
