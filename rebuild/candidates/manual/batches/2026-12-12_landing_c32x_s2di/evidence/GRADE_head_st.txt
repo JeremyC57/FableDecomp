@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00992220   LEAF_MISMATCH(?Reset@CCountedPointer_00991e10@@QAEXPAX@Z) PASS   Reset
+
+WINS: 0

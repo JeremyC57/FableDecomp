@@ -1,0 +1,2 @@
+009919c0 ['leaf:?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharStri', 'U:??$sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegist', 'U:??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z', 'U:??1CRegisteredBank@CASoundManager@@QAE@XZ', 'U:?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z', 'U:?SetResourceBank@CLipSyncDataBank@@QAEXABV?$CCountedPointer@VCResourceBank@@@@@Z', 'U:?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@']
+objcheck bad 1 of 1

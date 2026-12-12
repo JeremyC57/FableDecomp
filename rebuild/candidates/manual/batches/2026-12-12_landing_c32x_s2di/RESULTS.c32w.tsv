@@ -1,0 +1,2 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+00992220	OK	Reset	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	RELOCATION_MATCH	LEAF_MISMATCH(?Reset@CCountedPointer_00991e10@@QAEXPAX@Z)	RELOCATION_MATCH	RELOCATION_MATCH	PASS

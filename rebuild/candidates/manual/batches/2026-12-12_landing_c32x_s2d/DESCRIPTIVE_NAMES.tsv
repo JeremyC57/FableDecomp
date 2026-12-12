@@ -1,0 +1,2 @@
+address	symbol	basis	note
+009919c0	?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z	one-source:caller-binding	CMainGameComponent::InitSound calls it (binding at 00417a58) with an unsigned bank id, three CWideString references and a CCharString reference; the shared engine/CASoundManager.h declares RegisterSoundBank before RegisterAtmosSoundBank; absent from Ego_r/FableWin/Ego_d name sets (C32X s2d, Codex pass 32 row)

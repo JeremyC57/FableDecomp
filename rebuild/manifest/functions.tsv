@@ -33285,7 +33285,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00991880	~CASoundManager	CASoundManager	__thiscall	void	1	CBankFileEntryUpdateData *	1	yes	accepted									
 009918f0	CloseAllBanks	CASoundManager	unknown	undefined	0		0	yes	accepted									
 00991910	CASoundManager	CASoundManager	unknown	undefined	0		0	yes	accepted									
-009919c0	RegisterSoundBanks	_global	unknown	undefined	0		0	yes	accepted									
+009919c0	RegisterSoundBank	CASoundManager	unknown	undefined	0		0	yes	accepted									
 00991c10	CMainGameComponent_RegisterSoundBank	_global	unknown	undefined	0		0	yes	accepted									
 00991e00	DeleteData	CCountedPointer<CResourceBank>	unknown	undefined	0		0			discovered	gapscan							
 00991e10	sub_00991e10	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -33297,7 +33297,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009920e0	CCountedPointer_Release_009920e0	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009920e0.cpp
 00992170	Reset	CCountedPointer<CResourceBank>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 009921e0	CCountedPointer_Release_009921e0	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009921e0.cpp
-00992220	Reset	CCountedPointer_00991e10	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
+00992220	Reset	CCountedPointer<CLipSyncDataBank>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 00992290	LowerBound	CVectorMap<long,CASoundManager::CRegisteredBank,CKeyPairCompareLess<long,CASoundManager::CRegisteredBank> >	__thiscall	_Vector_const_iterator<std::_Vector_val<std::pair<long,CIntelligentPointer<CThing>_>,std::allocator<std::pair<long,CIntelligentPointer<CThing>_>_>_>_>	2	CVectorMap<long,CIntelligentPointer<CThing>,CKeyPairCompareLess<long,CIntelligentPointer<CThing>_>_> *,long *	1	yes	accepted									
 009922f0	SRecord	SRecord	__fastcall	CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>	2	CIsThingAlive *,CIsThingAlive *	1	yes	accepted									
 00992470	SetResourceBank	CLipSyncDataBank	__thiscall	void	2	CFrontEndScreen *,CCountedPointer<NUISystem::CAction> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CFrontEndScreen_AddActionOnLeftClicked_00992470.cpp

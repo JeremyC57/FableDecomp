@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	??$sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	009939b0	009919c0	relocation identity pair of the new row 009919c0
+add	??0CLipSyncDataBank@@QAE@XZ	00a42b80	009919c0	relocation identity pair of the new row 009919c0
+add	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	009922f0	009919c0	relocation identity pair of the new row 009919c0
+add	??1CRegisteredBank@CASoundManager@@QAE@XZ	00992510	009919c0	relocation identity pair of the new row 009919c0
+add	?InitSymbols@CASoundBank@@QAEXABVCWideString@@@Z	00a01950	009919c0	relocation identity pair of the new row 009919c0
+add	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	00992220	009919c0	relocation identity pair of the new row 009919c0
+add	?SetResourceBank@CLipSyncDataBank@@QAEXABV?$CCountedPointer@VCResourceBank@@@@@Z	00992470	009919c0	relocation identity pair of the new row 009919c0
+add	?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@ABU32@ABU__false_type@2@I_N@Z	00993310	009919c0	relocation identity pair of the new row 009919c0

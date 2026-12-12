@@ -17324,7 +17324,7 @@ address	symbol	status	leaf_given
 00991620	?EnableAtmos@CASoundManager@@QAEX_N@Z	MATCH	EnableAtmos
 00991640	?func_00991640@CScaledObject_Retail@@QBE?AVC3DVector@@ABV2@@Z	MATCH	func_00991640
 00991e10	@DeleteIfSet@4	MATCH	sub_00991e10
-00992220	?Reset@CCountedPointer_00991e10@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00992220	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z
 009922f0	??0SRecord@@QAE@ABU0@@Z	RELOCATION_MATCH	??0SRecord
 00992510	??1CSoundBankRecord@@QAE@XZ	RELOCATION_MATCH	??1CSoundBankRecord
 00992630	?UpdateCleanupFlags@CCamera@@QAEPAV1@ABV1@@Z	RELOCATION_MATCH	UpdateCleanupFlags
@@ -30080,3 +30080,4 @@ address	symbol	status	leaf_given
 00c35290	?SetPitch@CVirtualPlayer@@UAEXM@Z	RELOCATION_MATCH	?SetPitch@CVirtualPlayer@@UAEXM@Z
 00c5efb0	??1CImaAdpcmCodec@@QAE@XZ	MATCH	??1CImaAdpcmCodec@@QAE@XZ
 00c425e0	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z	RELOCATION_MATCH	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z
+009919c0	?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z	RELOCATION_MATCH	?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z

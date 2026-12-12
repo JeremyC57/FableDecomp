@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?Destroy_00991e10@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z	00991e10	00992220	s2di respell of 00992220 to CCountedPointer<CLipSyncDataBank>::Reset; the deleter it stores is that instantiation's DeleteData (bytes SAME)

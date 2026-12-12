@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00992220	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	one-source:caller-binding	the Codex pass 32 row 0x009919C0 CASoundManager::RegisterSoundBank binds this target as CRegisteredBank::PLipSyncBank.Reset(new CLipSyncDataBank) (relocation pair, witness 009919c0); CCountedPointer<T>::Reset is a template member in both PDBs, the CLipSyncDataBank instantiation is in no PDB name set (C32X s2di)

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00992220	ACCEPT	?Reset@CCountedPointer_00991e10@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	plain RELOCATION_MATCH PASS, strict RELOCATION_MATCH (HEAD strict LEAF_MISMATCH(?Reset@CCountedPointer_00991e10@@QAEXPAX@Z))

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+009919c0   WARN RELOC_NAME: ??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z -> 009922f0 labelled 'SRecord::SRecord'
+009919c0   WARN RELOC_NAME: ??1CRegisteredBank@CASoundManager@@QAE@XZ -> 00992510 labelled 'CSoundBankRecord::~CSoundBankRecord'
+009919c0   WARN STANDIN_LEAF ?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z (catalog _global::RegisterSoundBanks; names another function)
+009919c0   RELOCATION_MATCH PASS   RegisterSoundBanks
+
+WINS: 1
+  009919c0 RELOCATION_MATCH _global::?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  global_RegisterSoundBanks_009919c0

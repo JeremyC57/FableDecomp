@@ -149543,7 +149543,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00992220'
-        Module = 'CCountedPointer_00991e10'
+        Module = 'CCountedPointer<CLipSyncDataBank>'
         Source = '00/99/CCountedPointer00991e10_Reset_00992220.cpp'
         TestSource = '00/99/CCountedPointer00991e10_Reset_00992220_test.cpp'
         PassPattern = '00992220_TEST PASS'
@@ -413632,6 +413632,14 @@ $catalog = @(
         TestSource = '00/c4/global_HeroProcessExperienceBlockParry_00c425e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c425e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009919c0'
+        Module = 'CASoundManager'
+        Source = '00/99/global_RegisterSoundBanks_009919c0.cpp'
+        TestSource = '00/99/global_RegisterSoundBanks_009919c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '009919c0_TEST PASS'
     }
 )
 

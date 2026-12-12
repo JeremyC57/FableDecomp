@@ -1,0 +1,21 @@
+OK   s2d 009919c0: {'EQ': 2, 'NOADDR': 19}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCASoundBank@@@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCASoundBank@@@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCLipSyncDataBank@@@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCLipSyncDataBank@@@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCLipSyncDataBank@@@@QBEPAVCLipSyncDataBank@@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABJABVCRegisteredBank@CASoundManager@@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	29	-	n	n	?IsEmpty@CCharString@@QBE_NXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	52	-	n	n	??0CRegisteredBank@CASoundManager@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Update@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Construct@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@ABU10@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	69	-	n	n	?push_back@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@QAEXABU?$pair@JVCRegisteredBank@CASoundManager@@@2@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	132	-	n	n	?Insert@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXABJABVCRegisteredBank@CASoundManager@@@Z
+# postpk: landed s2di,s2d; checked s2d; rows failing: 0

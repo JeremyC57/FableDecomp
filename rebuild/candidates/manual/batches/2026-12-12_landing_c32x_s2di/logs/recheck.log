@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00992220   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z -> 00991e10 labelled 'sub_00991e10'
+00992220   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  00992220 RELOCATION_MATCH CCountedPointer<CLipSyncDataBank>::?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z

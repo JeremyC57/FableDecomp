@@ -1,0 +1,2 @@
+address	field	new	old	note
+00992220	auto_re_name	CCountedPointer<CLipSyncDataBank>::Reset	CCountedPointer_00991e10::Reset	stand-in respelt to the template instantiation (caller 009919c0 RegisterSoundBank)

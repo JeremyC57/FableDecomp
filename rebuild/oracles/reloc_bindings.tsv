@@ -3574,7 +3574,7 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 ?g_AutoTinyThunkObject@@3UAutoTinyThunkTarget@@A	013bc870	0098f0e0
 ?Erase@CRetailTree_erase0098fd40@@QAEXPAUnode@1@@Z	0098fd40	009904f0
 ??_7CThreadedFile@@6B@	0129a158	00991450
-?Destroy_00991e10@@YIXPAX@Z	00991e10	00992220
+?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z	00991e10	00992220
 ?InsertionSort_00993420@@YIXPAUSElement36@@0USCompare@@@Z	00993420	00993730
 ?UnguardedInsertionSortAux_00992ae0@@YIXPAUSElement36@@00USCompare@@@Z	00992ae0	00993730
 ?FinalInsertionSort_00993730@@YIXPAUSElement36@@0USCompare@@@Z	00993730	009939b0
@@ -42238,3 +42238,11 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?Convert@CImaAdpcmCodec@@QAEHPBXPAXI@Z	00c5fa50	00c425e0
 ?CreateImaAdpcmFormat@CImaAdpcmCodec@@SIXGKGPAUima_adpcmwaveformat_tag@@@Z	00c5f070	00c425e0
 ?Initialize@CImaAdpcmCodec@@QAEHPBUima_adpcmwaveformat_tag@@W4CODEC_MODE@@@Z	00c5f9e0	00c425e0
+??$sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	009939b0	009919c0
+??0CLipSyncDataBank@@QAE@XZ	00a42b80	009919c0
+??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	009922f0	009919c0
+??1CRegisteredBank@CASoundManager@@QAE@XZ	00992510	009919c0
+?InitSymbols@CASoundBank@@QAEXABVCWideString@@@Z	00a01950	009919c0
+?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	00992220	009919c0
+?SetResourceBank@CLipSyncDataBank@@QAEXABV?$CCountedPointer@VCResourceBank@@@@@Z	00992470	009919c0
+?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@ABU32@ABU__false_type@2@I_N@Z	00993310	009919c0

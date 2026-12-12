@@ -100,7 +100,7 @@ address	name	set	length	note
 0096a8b0	CAIStateGroup_WhisperPotionCombat::?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	UNMATCHED	544	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp3 (was: Codex pass 32, owner 2026-12-10)
 0096ac20	CAIStateGroup_WhisperRetreat::JumpToSafety	UNMATCHED	560	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp6 (was: Codex pass 32, owner 2026-12-10)
 00971b60	CAIStateGroup_JackOfBladesBase::GetDistantPos	UNMATCHED	368	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp2 (was: Codex pass 32, owner 2026-12-10)
-009919c0	RegisterSoundBanks	UNMATCHED	592	Codex pass 32 (owner 2026-12-10)
+009919c0	RegisterSoundBanks	UNMATCHED	592	landed 2026-12-12 batches/2026-12-12_landing_c32x_s2d (was: Codex pass 32 (owner 2026-12-10))
 0099c1e0	CWideString::Replace	UNMATCHED	880	Codex pass 32 (owner 2026-12-10)
 0099e690	GFCharStringToFloat	UNMATCHED	352	landed 2026-12-11 batches/2026-12-11_landing_c32v_r5 (was: Codex pass 32, owner 2026-12-10)
 0099f600	operator+	UNMATCHED	144	landed 2026-12-11 batches/2026-12-11_landing_c32w_c1 (was: Codex pass 32, owner 2026-12-10)

@@ -1,0 +1,3 @@
+== 00992220
+SAME  old ?Reset@CCountedPointer_00991e10@@QAEXPAX@Z 103 B 3 relocs | new ?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z 103 B 3 relocs
+  rename ?Destroy_00991e10@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z  at 0x50

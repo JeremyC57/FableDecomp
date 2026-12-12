@@ -1,0 +1,20 @@
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCASoundBank@@@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCASoundBank@@@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCLipSyncDataBank@@@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCLipSyncDataBank@@@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCLipSyncDataBank@@@@QBEPAVCLipSyncDataBank@@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABJABVCRegisteredBank@CASoundManager@@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	29	-	n	n	?IsEmpty@CCharString@@QBE_NXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	52	-	n	n	??0CRegisteredBank@CASoundManager@@QAE@XZ
+NOTE	NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Update@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXXZ
+NOTE	NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Construct@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@ABU10@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	69	-	n	n	?push_back@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@QAEXABU?$pair@JVCRegisteredBank@CASoundManager@@@2@@Z
+NOTE	NOADDR	NOADDR	-	-	pickany	132	-	n	n	?Insert@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXABJABVCRegisteredBank@CASoundManager@@@Z
+# gained holds: 0
