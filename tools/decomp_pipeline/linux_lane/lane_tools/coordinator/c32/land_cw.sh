@@ -4,7 +4,7 @@
 #      ALLOW_HEAD_POLICY=1 (accept a strict HEADER_POLICY new grade only where HEAD's strict grade was HEADER_POLICY too).
 # Results check: each run's RESULTS file (RESULTS.c32w columns head_st new_ns new_st test, or the agent's RESULTS.tsv with the same names)
 #   must show plain MATCH/RELOCATION_MATCH, strict MATCH/RELOCATION_MATCH (or HEADER_POLICY as above) and test PASS for every row.
-# MIDHOOK: shell run after the pre stage, before the land steps (shared-header edits).
+# MIDHOOK: shell run after the pre stage and base.json, before the land steps (shared-header edits).
 # POSTHOOK: shell run after the land steps (with the self_symbols / descriptive updates of postland.py), before the tracker post.
 # No commit: write the records (cwrec.py) and run fin.sh afterwards. Prints LANDED_RUNS_<GTAG>.
 set -u
@@ -41,10 +41,10 @@ ${POSTHOOK:-true}
 PL
 sed "s#^wc -l < \$L/EXPECTED_ALL.tsv#bash \$L/postland.sh || { echo 'STOP postland'; exit 1; }\n&#" $C/../session_kit/run_template.sh > $L/run_template.sh
 grep -q "postland.sh" $L/run_template.sh || stop "postland hook not inserted"
-# MIDHOOK (after the pre stage, before base.json and the land steps): e.g. copy a run's shared-header edit (include/) into rebuild/include,
+# MIDHOOK (after the pre stage and the base.json dump, before the land steps): e.g. copy a run's shared-header edit (include/) into rebuild/include,
 # since pre checks orig/ against HEAD and the lander compiles against the repo's headers.
 if [ -n "${MIDHOOK:-}" ]; then printf '%s\n' "$MIDHOOK" > $L/midhook.sh
-  sed -i "s#^python3 tools/decomp_pipeline/naming_status.py --dump-rec#bash \$L/midhook.sh || { echo 'STOP midhook'; exit 1; }\n&#" $L/run_template.sh
+  sed -i "s#^for r in \$R; do \[ -f \$L/\$r/relabel.tsv \]#bash \$L/midhook.sh || { echo 'STOP midhook'; exit 1; }\n&#" $L/run_template.sh
   grep -q "midhook.sh" $L/run_template.sh || stop "midhook not inserted"; fi
 S=$S L=$L R="$RUNS" CLAIM=$G TAG=${BTAG:-c32x} DATE=$DAY W=$PWD bash $L/run_template.sh > $L/run.log 2>&1; cut -c1-220 $L/run.log
 grep -qE "^STOP|^FAIL" $L/run.log && stop "run_template (see $L/run.log)"
