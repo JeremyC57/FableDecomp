@@ -1,0 +1,5 @@
+# vgrade.py (vland --recheck-landed, flag/pragma sweep off) LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1, FABLE_ROOT=worktree 
+0096a8b0   RELOCATION_MATCH PASS   Initialise
+WINS: 1
+  0096a8b0 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+EXIT 0

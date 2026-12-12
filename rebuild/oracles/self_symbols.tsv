@@ -30039,3 +30039,4 @@ address	symbol	status	leaf_given
 00b30610	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z	RELOCATION_MATCH	?ClipBox@CEngineCamera@@QBE_NABVCMatrix3x4@@@Z
 00a90260	?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ	RELOCATION_MATCH	?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ
 00bebca0	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z
+0096a8b0	?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z

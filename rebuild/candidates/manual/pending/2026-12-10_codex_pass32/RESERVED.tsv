@@ -97,7 +97,7 @@ address	name	set	length	note
 00957c30	CAIStateGroup_MinionBehaviourCrowdBase::?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ	UNMATCHED	384	Codex pass 32 (owner 2026-12-10)
 00961ca0	CAIStateGroup_IceTrollIcicleAttack::?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ	UNMATCHED	368	Codex pass 32 (owner 2026-12-10)
 009673b0	CAIStateGroup_TavernServer::?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ	UNMATCHED	672	landed 2026-12-11 batches/2026-12-11_landing_c32v_r3 (was: Codex pass 32, owner 2026-12-10)
-0096a8b0	CAIStateGroup_WhisperPotionCombat::?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	UNMATCHED	544	Codex pass 32 (owner 2026-12-10)
+0096a8b0	CAIStateGroup_WhisperPotionCombat::?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	UNMATCHED	544	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp3 (was: Codex pass 32, owner 2026-12-10)
 0096ac20	CAIStateGroup_WhisperRetreat::JumpToSafety	UNMATCHED	560	Codex pass 32 (owner 2026-12-10)
 00971b60	CAIStateGroup_JackOfBladesBase::GetDistantPos	UNMATCHED	368	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp2 (was: Codex pass 32, owner 2026-12-10)
 009919c0	RegisterSoundBanks	UNMATCHED	592	Codex pass 32 (owner 2026-12-10)

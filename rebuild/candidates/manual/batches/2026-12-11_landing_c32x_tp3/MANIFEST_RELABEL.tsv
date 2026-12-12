@@ -1,0 +1,2 @@
+address	module	name	manifest_name_now	manifest_module_now
+0096a8b0	CAIStateGroup_WhisperPotionCombat	Initialise	?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	CAIStateGroup_WhisperPotionCombat

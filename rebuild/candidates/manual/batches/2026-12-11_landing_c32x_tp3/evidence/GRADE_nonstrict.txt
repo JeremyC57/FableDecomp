@@ -1,0 +1,5 @@
+# vgrade.py, no strict env
+0096a8b0   RELOCATION_MATCH PASS   Initialise
+WINS: 1
+  0096a8b0 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+EXIT 0

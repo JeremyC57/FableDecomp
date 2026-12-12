@@ -32628,7 +32628,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0096a3c0	GetValidJumpPosition	CAIStateGroup_WhisperPotionCombat	unknown	undefined	0		0	yes	accepted									
 0096a730	Cleanup	CAIStateGroup_WhisperPotionCombat	__thiscall	void	1	CAIStateGroup_WhisperPotionCombat *	1	yes	accepted									
 0096a7a0	IsRunnableLeaf	CAIStateGroup_WhisperRetreat	__thiscall	bool	1	CAIStateGroup_WhisperRetreat *	1	yes	accepted									
-0096a8b0	?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	CAIStateGroup_WhisperPotionCombat	__thiscall	void	6	CAIStateGroup_WhisperPotionCombat *,CAIBrain *,CThingAICreature *,long,EScriptAIPriority,CCharString *	1	yes	accepted									
+0096a8b0	Initialise	CAIStateGroup_WhisperPotionCombat	__thiscall	void	6	CAIStateGroup_WhisperPotionCombat *,CAIBrain *,CThingAICreature *,long,EScriptAIPriority,CCharString *	1	yes	accepted									
 0096aad0	IsRunnableLeaf	CAIStateGroup_WhisperPotionCombat	__thiscall	bool	1	CAIStateGroup_WhisperPotionCombat *	1	yes	accepted									
 0096ac20	JumpToSafety	CAIStateGroup_WhisperRetreat	__thiscall	void	1	CAIStateGroup_WhisperRetreat *	1	yes	accepted									
 0096ae50	UseWill	CAIStateGroup_WhisperRetreat	__thiscall	void	1	CAIStateGroup_WhisperRetreat *	1	yes	accepted									

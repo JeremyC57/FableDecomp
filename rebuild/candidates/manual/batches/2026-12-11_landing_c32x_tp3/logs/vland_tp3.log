@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0096a8b0   RELOCATION_MATCH PASS   Initialise
+
+WINS: 1
+  0096a8b0 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupWhisperPotionCombat_Initialise_0096a8b0

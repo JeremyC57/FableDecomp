@@ -1,0 +1,17 @@
+symbol	target	witness
+?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	0091d820	0096a8b0
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	0096a8b0
+?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	0096a8b0
+?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410	0096a8b0
+??1CCharString@@QAE@XZ	0099eae0	0096a8b0
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0096a8b0
+__ftol2	00bfea70	0096a8b0
+?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ	008fd000	0096a8b0
+??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	0096bcb0	0096a8b0
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	0096a8b0
+??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	0096a8b0
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	0096a8b0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	0096a8b0
+?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z	004ac940	0096a8b0
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	0096a8b0
+_free	00bfea14	0096a8b0

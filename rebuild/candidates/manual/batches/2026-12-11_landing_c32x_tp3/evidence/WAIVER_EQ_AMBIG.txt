@@ -1,0 +1,7 @@
+# gained-copy waiver (identity): the 4 HOLD lines are EQ_AMBIG on ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z, EQ (37 bytes) against retail at 0x004A9730 / 0x006A2BA0 / 0x0080DEC0 / 0x0080E1A0 (one byte-identical body at four retail addresses).
+# work/comdat.py (selection, size, sha1 with relocation fields zeroed): the row's copy and the four landed definers' copies
+0096a8b0.obj sel 2 size 37 2e525a6a04c1
+004a9730.obj sel 2 size 37 2e525a6a04c1
+006a2ba0.obj sel 2 size 37 2e525a6a04c1
+0080dec0.obj sel 2 size 37 2e525a6a04c1
+0080e1a0.obj sel 2 size 37 2e525a6a04c1

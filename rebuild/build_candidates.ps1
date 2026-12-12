@@ -413506,6 +413506,13 @@ $catalog = @(
         TestSource = '00/be/CEnginePrimitiveManagerMeshBase_PreloadReflectionTexture_00bebca0_test.cpp'
         PassPattern = '00bebca0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0096a8b0'
+        Module = 'CAIStateGroup_WhisperPotionCombat'
+        Source = '00/96/CAIStateGroupWhisperPotionCombat_Initialise_0096a8b0.cpp'
+        TestSource = '00/96/CAIStateGroupWhisperPotionCombat_Initialise_0096a8b0_test.cpp'
+        PassPattern = '0096a8b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
