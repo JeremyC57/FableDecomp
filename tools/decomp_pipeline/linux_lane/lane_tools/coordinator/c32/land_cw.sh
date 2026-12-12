@@ -4,6 +4,7 @@
 #      ALLOW_HEAD_POLICY=1 (accept a strict HEADER_POLICY new grade only where HEAD's strict grade was HEADER_POLICY too).
 # Results check: each run's RESULTS file (RESULTS.c32w columns head_st new_ns new_st test, or the agent's RESULTS.tsv with the same names)
 #   must show plain MATCH/RELOCATION_MATCH, strict MATCH/RELOCATION_MATCH (or HEADER_POLICY as above) and test PASS for every row.
+# POSTHOOK: shell run after the land steps (with the self_symbols / descriptive updates of postland.py), before the tracker post.
 # No commit: write the records (cwrec.py) and run fin.sh afterwards. Prints LANDED_RUNS_<GTAG>.
 set -u
 : "${S:?set S}"; G=$1; RUNS=$2; C=$(cd "$(dirname "$0")" && pwd); cd "$(git -C "$C" rev-parse --show-toplevel)"; DAY=${DAY:-$(date -u +%F)}
@@ -32,7 +33,14 @@ grep -q "^.*	$G runs " $CL || { printf '%s\tA\t%s runs %s (C32X units, landing)\
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2" && { for i in 1 2 3; do git push -q origin FullDecomp && break; sleep 5; done; }; }
 [ -n "${PREHOOK:-}" ] && { eval "$PREHOOK" || stop prehook; }
-S=$S L=$L R="$RUNS" CLAIM=$G TAG=${BTAG:-c32x} DATE=$DAY bash $C/../session_kit/run_template.sh > $L/run.log 2>&1; cut -c1-220 $L/run.log
+# POSTLAND (after every run's land step, before the tracker post): self_symbols lines, descriptive deletes, then $POSTHOOK if set
+cat > $L/postland.sh <<PL
+for r in $RUNS; do python3 $C/postland.py $L/\$r || exit 1; done
+${POSTHOOK:-true}
+PL
+sed "s#^wc -l < \$L/EXPECTED_ALL.tsv#bash \$L/postland.sh || { echo 'STOP postland'; exit 1; }\n&#" $C/../session_kit/run_template.sh > $L/run_template.sh
+grep -q "postland.sh" $L/run_template.sh || stop "postland hook not inserted"
+S=$S L=$L R="$RUNS" CLAIM=$G TAG=${BTAG:-c32x} DATE=$DAY W=$PWD bash $L/run_template.sh > $L/run.log 2>&1; cut -c1-220 $L/run.log
 grep -qE "^STOP|^FAIL" $L/run.log && stop "run_template (see $L/run.log)"
 grep -q "^DONE" $L/run.log || stop "run_template did not finish"
 echo LANDED_RUNS_$G
