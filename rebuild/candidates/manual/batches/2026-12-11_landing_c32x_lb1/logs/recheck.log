@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00577ac0   RELOCATION_MATCH PASS   OpenInventoryInternalPC
+005a6769   RELOCATION_MATCH PASS   ConstructNormalShopListPC
+005aecc0   WARN RELOC_NAME: ?BuyItem@CTCShop@@QAEXJ@Z -> 00774d20 labelled '_global::CTCShop_SellHighlightedItem'
+005aecc0   RELOCATION_MATCH PASS   SellItem
+0064bfba   WARN RELOC_CONFLICT: ?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z -> 004bffc0 here, 004bfe20 in landed 004bff60
+0064bfba   WARN RELOC_NAME: ?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z -> 004bffc0 labelled 'NGraphicAppearance::CTCGraphicAppearance::ClearHighlighted'
+0064bfba   WARN RELOC_NAME: ?GetHasInformation@CThingAICreature@@QBE_NXZ -> 008300d0 labelled 'CTCPhysicsStandard::CanCollideWithLandscape'
+0064bfba   RELOCATION_MATCH PASS   Draw
+0089f300   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0089f300   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0089f300   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+0089f300   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0089f300   RELOCATION_MATCH PASS   CreateCreatureNearby
+
+WINS: 5
+  00577ac0 RELOCATION_MATCH CTCInventoryExperience::?OpenInventoryInternalPC@CTCInventoryExperience@@UAEX_N@Z
+  005a6769 RELOCATION_MATCH CTCInventoryTrade::?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+  005aecc0 RELOCATION_MATCH CTCInventoryTrade::?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+  0064bfba RELOCATION_MATCH NPlayerGui::CDrawHighlightingTargetingCursor::?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0089f300 RELOCATION_MATCH CGameScriptInterface::?CreateCreatureNearby@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@M0_N@Z

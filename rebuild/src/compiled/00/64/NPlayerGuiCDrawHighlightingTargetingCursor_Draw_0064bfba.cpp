@@ -38,6 +38,8 @@
 #define FABLE_RETAIL_CTHING_ADDANDCOPYTC
 #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // pick-any /O2 body of 0x0040F020 (was a strong same-TU specialization)
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27   // pick-any /O2 body of 0x004365B0 (was a strong same-TU specialization)
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
@@ -148,31 +150,6 @@ extern CDisplayManager* GPDisplayManager;
 #include "engine/ETargetingType.h"
 namespace NGraphicAppearance { enum EAppearanceMeshEffectPriority { MESH_EFFECT_PRIORITY_NULL=0, MESH_EFFECT_PRIORITY_WEAPON_GLOWS=1, MESH_EFFECT_PRIORITY_SPELLS=2, MESH_EFFECT_PRIORITY_TARGETING=3, MESH_EFFECT_PRIORITY_SHIELD_SPELL_SPECIAL_OVERRIDE=4 }; }
 
-// Original pointer-iterator LowerBound overloads: native0040F020 and004365B0.
-template<> CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::iterator CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::LowerBound(const ETCInterfaceType& key)
-{
-    iterator first=this->begin();
-    long count=this->end()-first;
-    while(count>0) {
-        long half=count/2;
-        iterator middle=first+half;
-        if(middle->first<key) { first=middle+1; count-=half+1; }
-        else count=half;
-    }
-    return first;
-}
-template<> CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::const_iterator CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::LowerBound(const ETCInterfaceType& key) const
-{
-    const_iterator first=this->begin();
-    long count=this->end()-first;
-    while(count>0) {
-        long half=count/2;
-        const_iterator middle=first+half;
-        if(middle->first<key) { first=middle+1; count-=half+1; }
-        else count=half;
-    }
-    return first;
-}
 
 
 // Original cursor is size optimized; shared math and sprite bodies use the native speed shape.

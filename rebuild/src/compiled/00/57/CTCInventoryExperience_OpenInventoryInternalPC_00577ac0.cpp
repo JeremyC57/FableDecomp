@@ -46,6 +46,7 @@
 #define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
 #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // pick-any /O2 body of 0x0040F020 (was a strong same-TU specialization)
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYSTATS
 #define FABLE_RETAIL_CPLAYERGUI
@@ -79,19 +80,6 @@
 #include "fable_game.h"
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                                // 0x00405F00
 using namespace NUISystem;
-// Original pointer-iterator LowerBound overloads: native0040F020 and004365B0.
-template<> CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::iterator CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::LowerBound(const ETCInterfaceType& key)
-{
-    iterator first=this->begin();
-    long count=this->end()-first;
-    while(count>0) {
-        long half=count/2;
-        iterator middle=first+half;
-        if(middle->first<key) { first=middle+1; count-=half+1; }
-        else count=half;
-    }
-    return first;
-}
 
 #ifdef _MSC_VER
 #pragma optimize("s", on)

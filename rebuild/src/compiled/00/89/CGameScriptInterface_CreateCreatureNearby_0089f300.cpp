@@ -33,13 +33,15 @@ template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETC
     const SEntry* LowerBound(const ETCInterfaceType& type) const;   // 0x004365B0
 };
 #pragma auto_inline(off)
-__declspec(noinline) const CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> >::SEntry*
+// The out-of-line const LowerBound 0x004365B0 (60 bytes): inline + noinline makes this TU's copy pick-any (COMDAT selection 2),
+// as the owner's and every other landed copy are; the body is engine/CVectorMap.h's default const LowerBound (signed count / 2).
+inline __declspec(noinline) const CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> >::SEntry*
 CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> >::LowerBound(const ETCInterfaceType& type) const
 {
     const SEntry* lo = first;
-    int count = last - first;
+    long count = last - lo;
     while (count > 0) {
-        int half = count >> 1;
+        long half = count / 2;
         const SEntry* mid = lo + half;
         if (mid->first < type) {
             lo = mid + 1;

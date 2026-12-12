@@ -1,0 +1,2 @@
+address	old	new	pdb_spelling	fix	spellings_new
+004bffc0	agree_pdb	split_pdb_multi			?ClearHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z (007ce390,self) || ?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z (0064bfba)

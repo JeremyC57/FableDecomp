@@ -1,0 +1,42 @@
+# deflink of the lb1 row objects (no test objects) + the owners 0x0040F020 / 0x004365B0 + the nine Codex rows needing LowerBound
+## head
+DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [('0064bfba.obj', 1, 60), ('005a6769.obj', 1, 60), ('005aecc0.obj', 1, 60), ('00577ac0.obj', 1, 60), ('0040f020.obj', 2, 60), ('004365b0.obj', 2, 60), ('008e28f0.obj', 2, 60), ('00957c30.obj', 2, 60), ('0
+DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [('0064bfba.obj', 1, 60), ('005a6769.obj', 1, 60), ('005aecc0.obj', 1, 60), ('0089f300.obj', 1, 55), ('0040f020.obj', 2, 60), ('004365b0.obj', 2, 60), ('00701010.obj', 2, 60), ('009216e0.obj', 2, 60), ('0
+definers 16 duplicates 2
+## new
+definers 16 duplicates 0
+## COMDAT of both LowerBound symbols, new objects (work/comdat.py, relocations zeroed; first block non-const QAE? see symbol)
+== ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCIn
+      1 0040f020.obj sel 2 size 60 7fc0626bb2fd
+      1 004365b0.obj sel 2 size 60 7fc0626bb2fd
+      1 00577ac0.obj absent
+      1 005a6769.obj sel 2 size 60 7fc0626bb2fd
+      1 005aecc0.obj sel 2 size 60 7fc0626bb2fd
+      1 00621f70.obj sel 2 size 60 7fc0626bb2fd
+      1 0064bfba.obj sel 2 size 60 7fc0626bb2fd
+      1 00701010.obj sel 2 size 60 7fc0626bb2fd
+      1 007a76f0.obj absent
+      1 007e0f20.obj absent
+      1 0089f300.obj sel 2 size 60 7fc0626bb2fd
+      1 008e28f0.obj absent
+      1 009216e0.obj sel 2 size 60 7fc0626bb2fd
+      1 00957c30.obj absent
+      1 00961ca0.obj absent
+      1 0096ac20.obj absent
+== ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCIn
+      1 0040f020.obj sel 2 size 60 7fc0626bb2fd
+      1 004365b0.obj sel 2 size 60 7fc0626bb2fd
+      1 00577ac0.obj sel 2 size 60 7fc0626bb2fd
+      1 005a6769.obj sel 2 size 60 7fc0626bb2fd
+      1 005aecc0.obj sel 2 size 60 7fc0626bb2fd
+      1 00621f70.obj sel 2 size 60 7fc0626bb2fd
+      1 0064bfba.obj sel 2 size 60 7fc0626bb2fd
+      1 00701010.obj absent
+      1 007a76f0.obj sel 2 size 60 7fc0626bb2fd
+      1 007e0f20.obj sel 2 size 60 7fc0626bb2fd
+      1 0089f300.obj absent
+      1 008e28f0.obj sel 2 size 60 7fc0626bb2fd
+      1 009216e0.obj sel 2 size 60 7fc0626bb2fd
+      1 00957c30.obj sel 2 size 60 7fc0626bb2fd
+      1 00961ca0.obj sel 2 size 60 7fc0626bb2fd
+      1 0096ac20.obj sel 2 size 60 7fc0626bb2fd

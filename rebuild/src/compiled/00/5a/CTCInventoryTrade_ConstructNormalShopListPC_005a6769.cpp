@@ -25,6 +25,8 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // pick-any /O2 body of 0x0040F020 (was a strong same-TU specialization)
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27   // pick-any /O2 body of 0x004365B0 (was a strong same-TU specialization)
 #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
 #define FABLE_RETAIL_CTCSHOP_INTERFACETYPE
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
@@ -60,31 +62,6 @@ using NGameText::CDataBank;
 
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x00405F00
 
-// The external original map copies are speed optimized with an omitted frame.
-template<> CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::iterator CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::LowerBound(const ETCInterfaceType& key)
-{
-    iterator first=this->begin();
-    long count=this->end()-first;
-    while(count>0) {
-        long half=count/2;
-        iterator middle=first+half;
-        if(middle->first<key) { first=middle+1; count-=half+1; }
-        else count=half;
-    }
-    return first;
-}
-template<> CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::const_iterator CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::LowerBound(const ETCInterfaceType& key) const
-{
-    const_iterator first=this->begin();
-    long count=this->end()-first;
-    while(count>0) {
-        long half=count/2;
-        const_iterator middle=first+half;
-        if(middle->first<key) { first=middle+1; count-=half+1; }
-        else count=half;
-    }
-    return first;
-}
 
 #pragma optimize("y", off)
 #pragma optimize("s", on)
