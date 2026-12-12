@@ -1,0 +1,116 @@
+address	name	bucket	gate	next	c32x_refs	note	detail
+00419880	HeroAbility_StringToID	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	tp1	batch tp1 AGENT_README: ported test passed (ovr/, lost) but its object defines symbols landed files define as strong (COMDAT 1) copies: LNK2005 debt on a Codex row, held	-
+00437d10	CPlayerGui::FormatStringForArea	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00446ef0	CGamePlayerInterface::SetControlScheme	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (NO_TEST)	-	-	-
+00507070	CWorldMap::BuildStaticMapGenerationVisibilityInfo	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00509a20	CWorldMap::GetMapNavigationAreaUpdateInfo	C_NO_TEST	no_test	write a repo-contract test	y1	batch y1: listed under unit OWN:004fab10 but stays held by many other units	-
+00589402	CTCInventory::GetStyleCardsListUIComponent	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+00590f0b	CTCInventory::GetItemsListUIComponentPC	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+0059fc17	CTCInventoryTrade::AlreadyHaveSpecial	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+005a94bd	CTCInventoryTrade::OpenInventory	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+005ac10e	CTCInventoryTrade::ConstructActualBuyInventoryPC	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+005b9641	CTCInventoryClothing::DrawPreparePrimitivesForRendering	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (NO_TEST)	-	-	-
+005f59c7	CTCInventoryAbilities::ConstructPCExpressionsList	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+00605ce0	CTCInventoryMap::UpdateVisitedRegions	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00621f70	CTCInventoryQuests::TakeQuest	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	lb1	batch lb1: in the LowerBound group; LowerBound alone held six rows (landed except 00701010), this one has further holds	-
+006224c0	CTCInventoryQuests::OpenInventoryPC	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (LINK_FAIL)	-	-	-
+00651273	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::vfunc_0	C_NO_TEST	no_test	write a repo-contract test	x1	batch x1: listed under unit OWN:0041a7e0 but stays held by OWN:00643970 / OWN:00643be2 / SX:00651273	-
+00671600	CThingCreatureDef::Transfer	-	not_matched	Codex HAND-AUTHORED TRIAL, no byte match (not in verify/ROWS_C32.tsv): last phase	-	-	-
+00677970	CPersistTraits<CReactionFrequencyTraitsArray>::TransferIn	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+0068dd00	CInputProcessUseEnvironment::?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+0070e2a0	CAnimateThing::CalcCachedAnims	D_HARNESS_OR_GATE	LEAF_MISMATCH	fix the LEAF_MISMATCH(?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationB) gate, then the test (PASS)	-	-	-
+00723e50	CCharacter_UpdateOrientation	-	not_matched	Codex HAND-AUTHORED TRIAL, no byte match (not in verify/ROWS_C32.tsv): last phase	-	-	-
+00745840	CTCPerceiveThing::CTCPerceiveThing::vfunc_11	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+00752b00	CTCLook::SetHeadLooking	A_BYTES_TEST_PASS	tracker	unit or fix for the tracker gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00751fc0:agree_unverified>split_fixable | strong extra: defines other functions non-inline: ?IsWithinYZHeadRange@CTCLook@@
+007542b0	CTCLook::CTCLook::OnAppearanceDraw	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+0078891d	CTCMeleeTrap::PerformPossibleTrapDamage	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL, alternatename)	-	-	-
+007a76f0	CTCBattleCharge::CreateStartUpEffect	C_NO_TEST	no_test	write a repo-contract test	lb1	batch lb1: in the LowerBound group; LowerBound alone held six rows (landed except 00701010), this one has further holds	-
+007bb1f0	CTCTrespasser::FrameUpdate	A_BYTES_TEST_PASS	tracker	unit or fix for the tracker gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 007badd0:agree_unverified>split_fixable | strong extra: defines other functions non-inline: ?GetDeedType@CTCTrespasser@@AB
+007d3f80	CTCTavernGameCoinGolf::OnInitialActivate	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+007d75a0	CTCTavernGameCardPairs::GetRandomCard	A_BYTES_TEST_PASS	pk_all	unit or fix for the pk_all gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 2 NEQ copy(ies) (pk/007d75a0.tsv) | bounds: CODE tail: next real code at 007d7780 (GAP) before the next manifest start; needs a BOUNDS li
+007e0f20	CTCAICreatureWillPowerIndicator::FrameUpdate	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL, alternatename)	lb1,tp1	batch tp1 AGENT_README: ported test passed (ovr/, lost) but LNK2005 strong copies, held; also in the lb1 LowerBound group	-
+007f6200	CTCTargetingAI::UpdatePBestEnemyCreatureForAttack	A_BYTES_TEST_PASS	tracker	unit or fix for the tracker gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 007f6d70:agree_descriptive>split_unknown,007f6df0:+sp | strong extra: defines other functions non-inline: ??0CThingFilter_
+00807c30	std_remove_if_ByPredicate	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00807f20	std_find_if_EnemyFilter	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+0084e810	NCameraModes::CBase::AddSubComponent	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00856310	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	A_BYTES_TEST_PASS	strong extra	unit or fix for the strong extra gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: strong extra: defines other functions non-inline: ?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis@?A0xe5da0caa@@YIXAAV?$vector@U?$p
+00858e00	`anonymousnamespace'::GetHelperPointNamesFromStrikeEventName	A_BYTES_TEST_PASS	strong extra	unit or fix for the strong extra gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: strong extra: defines other functions non-inline: ?GetHelperPointNamesFromStrikeEventName@?A0x4240ee54@@YIXABVCCharString@@AAV?$vector@VCCharStri
+00873690	CVertexBufferWin32_UpdateTransform	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (TCC_FAIL)	-	-	-
+00879680	ProjectileWeapon_CalcPhiAngle	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00879900	NCameraModes::CProjectileWeapon::Update	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+0089ce70	CGameScriptInterface::?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	A_BYTES_TEST_PASS	naming	unit or fix for the naming gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: naming: BYTES_EQUAL_NAMING_OPEN (Codex)
+008af990	CombatDialogueManager::GetBestSpeechForCreature	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+008e5880	CTCPhysicsStandard::PerformStepBasedMovement	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+008e9b70	NCreatureMode::CModeStrafe::AnimUpdate	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+0092f310	CAIStateGroup_MinionReactToPlayerInteraction::GetGossipPhrase	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (NO_TEST)	-	-	-
+009397e0	CAIStateGroup_SitRoundCampfire::CAIStateGroup_SitRoundCampfire::OnReplace	D_HARNESS_OR_GATE	NOT_GENUINE	fix the NOT_GENUINE gate, then the test (-)	-	-	-
+0094ab00	CAIStateGroup_GoToPub::Update	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+0099c1e0	CWideString::Replace	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+0099fb60	GFIntToCharString_JoinList	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+009a23e0	?A0x::GFUpdateFontTextureCache	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL, alternatename)	-	-	-
+00a04200	Math_NormalizeVector2D	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+00a10390	WordWrap_FindNextLineW	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00a10b80	WordWrap_String::TokenizeA	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00a3a410	CWADBank::AddFile	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+00a43ee0	FUN_00a43ee0	A_BYTES_TEST_PASS	naming	unit or fix for the naming gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: naming: BYTES_EQUAL_NAMING_OPEN (Codex: several equal emission candidates)
+00a64ef0	CMemoryAllocatorVariableSize::RemoveFromTree	A_BYTES_TEST_PASS	strong extra	unit or fix for the strong extra gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: strong extra: defines other functions non-inline: ?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z;?RotateLeft@CMemoryAllocator
+00a74180	NavMesh_ProcessLine_Indices	A_BYTES_TEST_PASS	tracker	unit or fix for the tracker gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00a74180:agree_unverified>split_fixable
+00a7a0a0	CNavQuadTree::SetUpRegions	A_BYTES_TEST_PASS	tracker	unit or fix for the tracker gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 013d2d2c:agree_unverified>split_fixable
+00a7a8d0	CNavQuadTree::Initialise	-	not_matched	Codex HAND-AUTHORED TRIAL, no byte match (not in verify/ROWS_C32.tsv): last phase	-	-	-
+00ac8360	QuadricOptimiserInternals::CVertexPairContraction::IsIllegal	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00ac9a60	QuadricOptimiserInternals::COptimisedPrimitive::FindAdjacentFaces	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+00add690	C3DBoundingSphere::FastBuildFromPoints	A_BYTES_TEST_PASS	strong extra	unit or fix for the strong extra gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: strong extra: defines other functions non-inline: ?AccurateBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@JM@Z
+00ade080	C3DBoundingBox::InitialiseFromOBB	A_BYTES_TEST_PASS	asm	unit or fix for the asm gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: asm: ASM_RULES path missing (portable twin, dual-path test, attempt table); its header C3DBoundingBoxOBBSSE.h (17 __asm) is held out of the tree;
+00afae50	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere	D_HARNESS_OR_GATE	DIFFER	fix the DIFFER(2382v2405) gate, then the test (NO_TEST)	-	-	-
+00baa870	CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList	-	not_matched	Codex HAND-AUTHORED TRIAL, no byte match (not in verify/ROWS_C32.tsv): last phase	-	-	-
+00bc7660	CEnginePrimitiveManagerText::CEnginePrimitiveManagerText::Render2DPrimitive	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL, alternatename)	-	-	-
+00bca510	CEngineVertexBufferPool_AllocateBuffer	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+00bd3070	CEnginePrimitiveManagerAnimatedMeshesBase::RenderMeshPrimitive	-	not_matched	Codex HAND-AUTHORED TRIAL, no byte match (not in verify/ROWS_C32.tsv): last phase	-	-	-
+00bdc510	CEngineLandscapeMap::UpdateForeground	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL, alternatename)	-	-	-
+00bf4570	CEngineLandscapePatch::RenderForeground	A_BYTES_TEST_PASS	in-place route	unit or fix for the in-place route gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: in-place route: catalog row (BAKED/FIX): FIX form, not yet packaged | bounds: CODE tail: next real code at 00bf5880 (NONE) before the next manife
+00c16580	CVtable_012b2ab0::CVtable_012b2ab0	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+00c20720	CSoundEvent::CheckState	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00c213c0	Thiscall_CreatureOpinionUpdate	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+00c22a00	CBankArray::~CBankArray	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+00c461e0	CMatrix::CMatrix::InterpolateViewport	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00c61d10	CAmbientEvent::Trigger	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00c64420	CEaxContext::SetPrimaryFXSlotID	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+00c6ad10	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	A_BYTES_TEST_PASS	tracker	unit or fix for the tracker gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00c6aae0:agree_descriptive>split_unknown,00c6ad10:agree_unverified>split_unknown | strong extra: defines other functions n
+00c72d00	_gapscan::sub_00c72d00	B_TEST_PORT	test_port	port the test to the repo contract (TCC_FAIL)	-	-	-
+00c733d0	CAudioSource::ApplySoftware	A_BYTES_TEST_PASS	tracker	unit or fix for the tracker gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 00c733d0:agree_unverified>split_unknown
+00cb2590	ImeUI_FormatCompStringDisplay	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (TCC_FAIL)	-	-	-
+00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (PASS)	-	-	-
+00cf4ec0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main	A_BYTES_TEST_PASS	pk_all	unit or fix for the pk_all gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 2 NEQ copy(ies) (pk/00cf4ec0.tsv) | strong extra: defines other functions non-inline: ??1CTimer@@QAE@XZ;?Alloc@CFanMarker@CQ_ArenaHolding
+00cfbdf0	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main	A_BYTES_TEST_PASS	vtgate2	unit or fix for the vtgate2 gate (last recorded gate; recheck after grading)	-	-	as 0x00E200B0
+00d0ee70	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre	A_BYTES_TEST_PASS	tracker	unit or fix for the tracker gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 0045019a:standin>split_fixable,00450c72:standin>split_unknown | pk_all: 3 NEQ copy(ies) (pk/00d0ee70.tsv)
+00d0fe80	NScript::CQ_BanditCampBossBattleScript::?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL, alternatename)	-	-	-
+00d109f0	NScript::CQ_BanditCampBossBattleScript::?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	A_BYTES_TEST_PASS	Codex hold	unit or fix for the Codex hold gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: Codex hold: unproven source scope (brief)
+00d27d20	NScript::CQ_EndGameScript::?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ	A_BYTES_TEST_PASS	vtgate2	unit or fix for the vtgate2 gate (last recorded gate; recheck after grading)	-	-	as 0x00E200B0
+00d34b30	std::vector<CScriptThing>::_M_fill_insert	B_TEST_PORT	test_port	port the test to the repo contract (LINK_FAIL)	-	-	-
+00d6bac0	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::Main	A_BYTES_TEST_PASS	Codex hold	unit or fix for the Codex hold gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: Codex hold: inferred source (RELOCATION_MATCH_INFERRED_SOURCE; brief)
+00d767f0	NScript::CQ_HangingTreeGoodScript::?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	A_BYTES_TEST_PASS	naming	unit or fix for the naming gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: naming: BYTES_EQUAL_NAMING_OPEN (Codex)
+00d9c680	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::Main	A_BYTES_TEST_PASS	pk_all	unit or fix for the pk_all gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 2 NEQ copy(ies) (pk/00d9c680.tsv)
+00daadd0	NScript::CQ_NewOakValeIntroScript::Init	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (PASS)	-	-	-
+00db1f00	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Main	A_BYTES_TEST_PASS	pk_all	unit or fix for the pk_all gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 1 NEQ copy(ies) (pk/00db1f00.tsv)
+00ddd430	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::Main	A_BYTES_TEST_PASS	pk_all	unit or fix for the pk_all gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 2 NEQ copy(ies) (pk/00ddd430.tsv)
+00e01900	CQ_TraderEscortScript::MakeTraderComment	A_BYTES_TEST_PASS	tracker	unit or fix for the tracker gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: tracker: new split(s): 0143e8ec:agree_unverified>split_fixable | pk_all: 1 NEQ copy(ies) (pk/00e01900.tsv)
+00e0ca50	NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly::Main	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (NO_TEST)	-	-	-
+00e19560	NScript::CQ_WhiteBalverineWWScript::SpawnBalverines	A_BYTES_TEST_PASS	pk_all	unit or fix for the pk_all gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 3 NEQ copy(ies) (pk/00e19560.tsv)
+00e200b0	NScript::CQR_EscortTraderScript::?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	A_BYTES_TEST_PASS	vtgate2	unit or fix for the vtgate2 gate (last recorded gate; recheck after grading)	-	-	LNK2005 cleared (h3 owners; link 0 dups). vtgate2 GATE2 BAD: 13 slots (on 0x00E200B0) of CScriptThing vftable 0x01238C8C whose landed owners carry stand-in selves (e.g. 0x004AB040 ?CScriptThing_SetAsUsable@@YIXPAVCScriptThing@@HH@Z); the sa
+00e20600	NScript::CQR_EscortTraderScript::CTraderToEscort::Main	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (PASS)	-	-	-
+00e2ec30	CV_AmbushScamScript::GetTrickster	A_BYTES_TEST_PASS	vtgate2 + tracker	unit or fix for the vtgate2 + tracker gate (last recorded gate; recheck after grading)	-	-	as 0x00E200B0; also tracker: new split at 0x0143E8EC (?NullString@CScriptThing@@1V... from its PROTECTED_NULLSTRING_PASS32 vs @@2V... from landed 0x00E39140) and objcheck U: NullString. Missing: one access spelling of CScriptThing::NullStri
+00e8d2d0	NScript::CV_GhostGrannyNecklaceScript::?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ	A_BYTES_TEST_PASS	pk_all	unit or fix for the pk_all gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 1 NEQ copy(ies) (pk/00e8d2d0.tsv)
+00e93eb0	NScript::CV_HauntedHouseScript::Main	A_BYTES_TEST_PASS	pk_all	unit or fix for the pk_all gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: pk_all: 1 NEQ copy(ies) (pk/00e93eb0.tsv) | strong extra: defines other functions non-inline: ?Init@CSingingStone@CV_SingingStonesScript@NScript@
+00eb55d0	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::Main	A_BYTES_TEST_PASS	naming	unit or fix for the naming gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: naming: BYTES_EQUAL_NAMING_OPEN (Codex)
+00ee82d0	_gapscan::sub_00ee82d0	A_BYTES_TEST_PASS	Codex hold	unit or fix for the Codex hold gate (last recorded gate; recheck after grading)	-	-	not started by C32W (context budget; work order steps 2-5 after R-PK-GSELF). C32V gate stands: Codex hold: inferred source (RELOCATION_MATCH_INFERRED_SOURCE; brief)
+00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript::Main	D_HARNESS_OR_GATE	RELOC_IDENTITY	fix the RELOC_IDENTITY gate, then the test (-)	-	-	-
+00eea240	NScript::CExpression_FollowScript::?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ	A_BYTES_TEST_PASS	vtgate2	unit or fix for the vtgate2 gate (last recorded gate; recheck after grading)	-	-	as 0x00E200B0 (LNK2005 cleared; vtgate2 pre-existing CScriptThing slot-owner debt)
+00ef9280	NScript::Cjoss_test_scriptsScript::Main	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (PASS)	-	-	-
+00f1eed0	CQ_ArenaScript::PlayWave	-	not_matched	Codex HAND-AUTHORED TRIAL, no byte match (not in verify/ROWS_C32.tsv): last phase	-	-	-
+00f277f0	std::vector<CHeroSoulsCreatureDef>::_M_fill_insert	D_HARNESS_OR_GATE	DIFFER	fix the DIFFER(484v493) gate, then the test (LINK_FAIL)	-	-	-
+00f3c990	CTriangleStripifier2_GenerateStrips_Part1	C_NO_TEST	no_test	write a repo-contract test	-	-	-
+012152d0	Unwind@012152d0	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (TCC_FAIL)	-	-	-
+01223cb0	_gapscan::sub_01223cb0	D_HARNESS_OR_GATE	LEAF_MISMATCH	fix the LEAF_MISMATCH(?PointUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ) gate, then the test (TCC_FAIL)	-	-	-
+01223f00	_gapscan::sub_01223f00	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (TCC_FAIL)	-	-	-
+01223f60	_gapscan::sub_01223f60	D_HARNESS_OR_GATE	SRC_FAIL	fix the SRC_FAIL gate, then the test (TCC_FAIL)	-	-	-
+0122a2f0	DynamicInit_013bb6a4	C_NO_TEST	no_test	write a repo-contract test	-	-	-

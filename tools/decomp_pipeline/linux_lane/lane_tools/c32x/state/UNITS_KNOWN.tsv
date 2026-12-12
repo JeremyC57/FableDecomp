@@ -1,0 +1,7 @@
+unit	kind	open_rows	landed_rows_touched	state
+S1A-k1	in-place	-	0049d000 004ad700 006a4f60 00744830 00744870 00939ed0 00947810 00947840 00947a30 009f7050 009f70e0 00a73d70 00aeb990 00cbeb1a 00cbfb7d	redo: 15 PDB respells (Vsync statics, AtmosMusicType, GlobalCutsceneOverridingMusic, RenderingEnabled, IsPlayerLineOfSight, IsMealTime@StayNearFoodHall, GetNavigationLineList); 00aeb990 full PDB Leaf line, keeps the FindVisible stand-in (sha1 6d9e2a56b832 = HEAD)
+S1A-k2	in-place	-	008fcf60 0091b890 0091b910 007f7e70 007f7870 006ce210 006ce220 006ce230 006ce2a0 006ce2b0 0062e7e0 007304f0	redo: 12 STL / stand-in re-authors; catalog renames for the catalog_standin rows 0062e7e0 006ce220 008fcf60; 006ce210/220 by the nf396 evidence (006cddf0 RESOLVED.tsv)
+S1A-k1n	new rows, lands with S1A-k1 + S1A-k2	@S1A-k1n	-	redo: run and tests lost
+S1B	new rows (test ports)	@S1B	-	not started
+S2	new rows	@S2	-	not started
+S3	new row	@S3	-	not started; test port lost

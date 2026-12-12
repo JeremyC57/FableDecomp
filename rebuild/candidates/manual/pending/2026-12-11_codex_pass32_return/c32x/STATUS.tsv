@@ -1,0 +1,134 @@
+address	name	set	length	bucket	codex_grade	coord_parity	coord_test	row_dir	test_kind	test_alternatename	c32v_c32w_gate	t3	c32x_refs	slice	note
+00419880	HeroAbility_StringToID	UNMATCHED	1051	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/00419880	model-only	no	-	no	tp1	-	batch tp1 AGENT_README: ported test passed (ovr/, lost) but its object defines symbols landed files define as strong (COMDAT 1) copies: LNK2005 debt on a Codex row, held
+00437d10	CPlayerGui::FormatStringForArea	UNMATCHED	736	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/00437d10	model-only	no	-	no	-	-	-
+00446ef0	CGamePlayerInterface::SetControlScheme	UNMATCHED	1184	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	SRC_FAIL	NO_TEST	rows/00446ef0	none	-	-	no	-	-	-
+004a1cb0	CWorld::CWorld::PreparePrimitivesForEngine	UNMATCHED	1344	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/004a1cb0	includes-row	yes	-	no	-	S1B	test port (Codex test uses alternatename)
+00507070	CWorldMap::BuildStaticMapGenerationVisibilityInfo	UNMATCHED	1440	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/00507070	model-only	no	-	no	-	-	-
+00509a20	CWorldMap::GetMapNavigationAreaUpdateInfo	UNMATCHED	3120	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00509a20	none	-	-	no	y1	-	batch y1: listed under unit OWN:004fab10 but stays held by many other units
+00589402	CTCInventory::GetStyleCardsListUIComponent	UNMATCHED	1582	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00589402	none	-	-	no	-	-	-
+00590f0b	CTCInventory::GetItemsListUIComponentPC	UNMATCHED	2907	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00590f0b	none	-	-	no	-	-	-
+0059fc17	CTCInventoryTrade::AlreadyHaveSpecial	UNMATCHED	716	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/0059fc17	includes-row	no	-	no	-	-	-
+005a94bd	CTCInventoryTrade::OpenInventory	UNMATCHED	1482	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/005a94bd	none	-	-	no	-	-	-
+005ac10e	CTCInventoryTrade::ConstructActualBuyInventoryPC	UNMATCHED	3532	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/005ac10e	none	-	-	no	-	-	-
+005b9641	CTCInventoryClothing::DrawPreparePrimitivesForRendering	UNMATCHED	1455	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	SRC_FAIL	NO_TEST	rows/005b9641	none	-	-	no	-	-	-
+005f59c7	CTCInventoryAbilities::ConstructPCExpressionsList	UNMATCHED	2652	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/005f59c7	none	-	-	no	-	-	-
+00605ce0	CTCInventoryMap::UpdateVisitedRegions	UNMATCHED	1232	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/00605ce0	model-only	no	-	no	-	-	-
+00621f70	CTCInventoryQuests::TakeQuest	UNMATCHED	1104	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/00621f70	model-only	no	-	no	lb1	-	batch lb1: in the LowerBound group; LowerBound alone held six rows (landed except 00701010), this one has further holds
+006224c0	CTCInventoryQuests::OpenInventoryPC	UNMATCHED	1344	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	SRC_FAIL	LINK_FAIL	rows/006224c0	model-only	no	-	no	-	-	-
+00651273	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::vfunc_0	UNMATCHED	1681	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00651273	none	-	-	no	x1	-	batch x1: listed under unit OWN:0041a7e0 but stays held by OWN:00643970 / OWN:00643be2 / SX:00651273
+00671600	CThingCreatureDef::Transfer	UNMATCHED	1456	-	HAND-AUTHORED TRIAL	-	-	rows/00671600	includes-row	no	-	no	-	-	-
+00677970	CPersistTraits<CReactionFrequencyTraitsArray>::TransferIn	UNMATCHED	2272	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00677970	none	-	-	no	-	-	-
+0068dd00	CInputProcessUseEnvironment::?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	UNMATCHED	1472	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/0068dd00	none	-	-	no	-	-	-
+006cddf0	CGroundNavigatorExternalInterface::?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	UNMATCHED	1056	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/006cddf0	model-only	no	-	yes	-	S1B	test port; T3 nf396: its RESOLVED.tsv binds +0x162 to ??0?$vector ctor and +0x3e9/+0x405 to ??1?$vector, settling 006ce210/006ce220 in k2
+00701010	COpinionReactionManager::GetAttitudeOrReactionType	UNMATCHED	1408	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00701010	none	-	-	no	lb1,lb2a,lb2b,lb2c,tp6	S3	own run after S2; ovr/00701010_test.cpp (PASS vs Codex, 4 mutations caught) lost with the old scratchpad: redo the port
+0070e2a0	CAnimateThing::CalcCachedAnims	UNMATCHED	640	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	LEAF_MISMATCH(?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationB)	PASS	rows/0070e2a0	model-only	no	-	no	-	-	-
+00723e50	CCharacter_UpdateOrientation	UNMATCHED	320	-	HAND-AUTHORED TRIAL	-	-	rows/00723e50	includes-row	yes	-	no	-	-	-
+0072fb70	CTCDummyVillager::FrameUpdate	UNMATCHED	1280	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/0072fb70	includes-row	no	tracker	no	-	S1A-k1n	new Codex row in run k1n; lands with k1+k2 in place (tracker unit); k1n test redo; gained waivers aedf356b08b2=0062e7e0 d8ba619c728c=0091b890 419815d686b0=0091b910 abfc8b134610=landed 0091ba40
+00745840	CTCPerceiveThing::CTCPerceiveThing::vfunc_11	UNMATCHED	1072	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00745840	none	-	-	no	-	-	-
+00752b00	CTCLook::SetHeadLooking	UNMATCHED	768	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/00752b00	includes-row	yes	tracker	no	-	-	-
+007542b0	CTCLook::CTCLook::OnAppearanceDraw	UNMATCHED	2272	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/007542b0	none	-	-	no	-	-	-
+0078891d	CTCMeleeTrap::PerformPossibleTrapDamage	UNMATCHED	466	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	TCC_FAIL	rows/0078891d	includes-row	yes	-	no	-	-	-
+007a76f0	CTCBattleCharge::CreateStartUpEffect	UNMATCHED	1248	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/007a76f0	none	-	-	no	lb1	-	batch lb1: in the LowerBound group; LowerBound alone held six rows (landed except 00701010), this one has further holds
+007bb1f0	CTCTrespasser::FrameUpdate	UNMATCHED	1040	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	t1b/007bb1f0	model-only	yes	tracker	no	-	-	-
+007d3f80	CTCTavernGameCoinGolf::OnInitialActivate	UNMATCHED	1168	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/007d3f80	none	-	-	no	-	-	-
+007d75a0	CTCTavernGameCardPairs::GetRandomCard	UNMATCHED	704	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	rows/007d75a0	includes-row	no	pk_all	no	-	-	-
+007e0f20	CTCAICreatureWillPowerIndicator::FrameUpdate	UNMATCHED	544	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/007e0f20	includes-row	yes	-	no	lb1,tp1	-	batch tp1 AGENT_README: ported test passed (ovr/, lost) but LNK2005 strong copies, held; also in the lb1 LowerBound group
+007f6200	CTCTargetingAI::UpdatePBestEnemyCreatureForAttack	UNMATCHED	1472	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/007f6200	includes-row	no	tracker	no	-	-	-
+007f7ef0	_Find_if<CThing**,std::_Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>	UNMATCHED	464	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/007f7ef0	model-only	no	-	no	-	S1B	test port
+00807c30	std_remove_if_ByPredicate	UNMATCHED	752	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00807c30	model-only	no	-	yes	-	-	-
+00807f20	std_find_if_EnemyFilter	UNMATCHED	512	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/00807f20	model-only	no	-	yes	-	-	-
+0084e810	NCameraModes::CBase::AddSubComponent	UNMATCHED	240	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/0084e810	includes-row	no	-	no	-	-	-
+00856310	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	UNMATCHED	608	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/00856310	includes-row	yes	strong extra	no	-	-	-
+00858e00	`anonymousnamespace'::GetHelperPointNamesFromStrikeEventName	UNMATCHED	576	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/00858e00	includes-row	yes	strong extra	no	-	-	-
+00873690	CVertexBufferWin32_UpdateTransform	UNMATCHED	608	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	SRC_FAIL	TCC_FAIL	rows/00873690	includes-row	no	-	no	-	-	-
+00879680	ProjectileWeapon_CalcPhiAngle	UNMATCHED	576	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00879680	includes-row	no	-	no	-	-	-
+00879900	NCameraModes::CProjectileWeapon::Update	UNMATCHED	3776	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00879900	none	-	-	no	-	-	-
+0089ce70	CGameScriptInterface::?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	UNMATCHED	624	A_BYTES_TEST_PASS	BYTES_EQUAL_NAMING_OPEN	RELOCATION_MATCH	PASS	t1b/0089ce70	model-only	no	naming	no	-	-	-
+008af990	CombatDialogueManager::GetBestSpeechForCreature	UNMATCHED	688	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	TCC_FAIL	rows/008af990	includes-row	no	-	no	-	-	-
+008e5880	CTCPhysicsStandard::PerformStepBasedMovement	UNMATCHED	1216	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/008e5880	none	-	-	no	-	-	-
+008e9b70	NCreatureMode::CModeStrafe::AnimUpdate	UNMATCHED	1712	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/008e9b70	none	-	-	no	-	-	-
+0091b570	CAIStateGroup_SeekPerceivedThing::CAIStateGroup_SeekPerceivedThing::Update	UNMATCHED	752	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/0091b570	includes-row	no	tracker	no	-	S1A-k1n	new Codex row in run k1n; needs k2 respell 008fcf60 GetThingManager@CAIStateGroupBase (IBE); k1n test 0091b570_test.cpp lost, redo
+0092f310	CAIStateGroup_MinionReactToPlayerInteraction::GetGossipPhrase	UNMATCHED	1952	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	SRC_FAIL	NO_TEST	rows/0092f310	none	-	-	no	-	-	-
+00935580	CAIStateGroup_MinionFaceHero::?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ	UNMATCHED	624	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/00935580	includes-row	yes	-	no	-	S1B	test port (Codex test uses alternatename)
+009397e0	CAIStateGroup_SitRoundCampfire::CAIStateGroup_SitRoundCampfire::OnReplace	UNMATCHED	624	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	NOT_GENUINE	-	rows/009397e0	none	-	-	no	-	-	-
+009478a0	CAIStateGroup_StayNearFoodHall::?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	UNMATCHED	400	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	TCC_FAIL	rows/009478a0	model-only	no	-	no	-	S1B	test port (TCC_FAIL); caller 00947840 is IsMealTime@StayNearFoodHall (ABE, k1)
+0094ab00	CAIStateGroup_GoToPub::Update	UNMATCHED	2096	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/0094ab00	none	-	-	no	-	-	-
+009919c0	RegisterSoundBanks	UNMATCHED	592	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/009919c0	model-only	yes	tracker	no	-	S2	tracker gate (C32V); Codex test uses alternatename
+0099c1e0	CWideString::Replace	UNMATCHED	880	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/0099c1e0	includes-row	no	-	no	-	-	-
+0099fb60	GFIntToCharString_JoinList	UNMATCHED	592	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	TCC_FAIL	rows/0099fb60	includes-row	no	-	no	-	-	-
+009a23e0	?A0x::GFUpdateFontTextureCache	UNMATCHED	496	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/009a23e0	includes-row	yes	-	no	-	-	-
+009f73c0	CVsyncCallbackTimer::OnPostSwapScreens	UNMATCHED	736	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/009f73c0	includes-row	no	tracker	no	-	S1A-k1n	new Codex row in run k1n; needs k1 Vsync statics GPUBlocks LatestBlockIndex CPUTimeStamp CPUPrevTimeStamp CPUFrameCount (Ego_d) on 009f7050/009f70e0
+00a04200	Math_NormalizeVector2D	UNMATCHED	384	B_TEST_PORT	BYTES_EQUAL_NAMING_OPEN	RELOCATION_MATCH	TCC_FAIL	rows/00a04200	model-only	no	-	no	-	-	-
+00a10390	WordWrap_FindNextLineW	UNMATCHED	464	B_TEST_PORT	BYTES_EQUAL_NAMING_OPEN	RELOCATION_MATCH	LINK_FAIL	rows/00a10390	includes-row	no	-	no	-	-	-
+00a10b80	WordWrap_String::TokenizeA	UNMATCHED	576	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	rows/00a10b80	includes-row	no	-	no	-	-	-
+00a12d20	CPhysicsMeshObject::GetNavigationLineList	UNMATCHED	448	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	TCC_FAIL	rows/00a12d20	includes-row	no	-	no	-	S1B	test port (TCC_FAIL); row respelled GetNavigationLineList (k1 006a4f60)
+00a3a410	CWADBank::AddFile	UNMATCHED	960	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	TCC_FAIL	rows/00a3a410	includes-row	no	-	no	-	-	-
+00a43cd0	Vector_InsertRange_CDataBankTextEntry	UNMATCHED	352	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/00a43cd0	includes-row	no	tracker	no	-	S2	tracker gate (C32V)
+00a43ee0	FUN_00a43ee0	UNMATCHED	49	A_BYTES_TEST_PASS	BYTES_EQUAL_NAMING_OPEN	RELOCATION_MATCH	PASS	rows/00a43ee0	model-only	yes	naming	no	-	-	-
+00a64ef0	CMemoryAllocatorVariableSize::RemoveFromTree	UNMATCHED	368	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	rows/00a64ef0	includes-row	no	strong extra	no	-	-	-
+00a74180	NavMesh_ProcessLine_Indices	UNMATCHED	480	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/00a74180	includes-row	yes	tracker	no	-	-	-
+00a7a0a0	CNavQuadTree::SetUpRegions	UNMATCHED	1232	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	t1b/00a7a0a0	includes-row	yes	tracker	no	-	-	-
+00a7a8d0	CNavQuadTree::Initialise	UNMATCHED	1680	-	HAND-AUTHORED TRIAL	-	-	rows/00a7a8d0	none	-	-	no	-	-	-
+00ac8360	QuadricOptimiserInternals::CVertexPairContraction::IsIllegal	UNMATCHED	480	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00ac8360	includes-row	no	-	no	-	-	-
+00ac9a60	QuadricOptimiserInternals::COptimisedPrimitive::FindAdjacentFaces	UNMATCHED	752	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	TCC_FAIL	rows/00ac9a60	includes-row	no	-	no	-	-	-
+00add690	C3DBoundingSphere::FastBuildFromPoints	UNMATCHED	656	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/00add690	includes-row	no	strong extra	no	-	-	-
+00ade080	C3DBoundingBox::InitialiseFromOBB	UNMATCHED	2880	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	rows/00ade080	includes-row	no	asm	no	-	-	-
+00afae50	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere	UNMATCHED	2416	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	DIFFER(2382v2405)	NO_TEST	rows/00afae50	none	-	-	no	-	-	-
+00baa870	CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList	UNMATCHED	4608	-	HAND-AUTHORED TRIAL	-	-	rows/00baa870	none	-	-	no	-	-	-
+00bc7660	CEnginePrimitiveManagerText::CEnginePrimitiveManagerText::Render2DPrimitive	UNMATCHED	704	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	TCC_FAIL	rows/00bc7660	includes-row	yes	-	no	-	-	-
+00bca510	CEngineVertexBufferPool_AllocateBuffer	UNMATCHED	416	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	TCC_FAIL	rows/00bca510	includes-row	no	-	no	-	-	-
+00bd3070	CEnginePrimitiveManagerAnimatedMeshesBase::RenderMeshPrimitive	UNMATCHED	11296	-	HAND-AUTHORED TRIAL	-	-	rows/00bd3070	none	-	-	no	-	-	-
+00bdc510	CEngineLandscapeMap::UpdateForeground	FIX	1134	B_TEST_PORT	RELOCATION_MATCH	RELOCATION_MATCH	LINK_FAIL	t1b/00bdc510	model-only	yes	-	yes	-	-	-
+00bf4570	CEngineLandscapePatch::RenderForeground	FIX	4880	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/00bf4570	includes-row	yes	in-place route	yes	-	-	-
+00c0b570	CAngleInterpolator::SetTarget	UNMATCHED	576	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00c0b570	includes-row	no	-	no	-	S2	CRampedParam::SetTarget(float,float,float) ?SetTarget@CRampedParam@@QAEXMMM@Z: style descriptive line plus MANIFEST_RELABEL CAngleInterpolator->CRampedParam; test port
+00c16580	CVtable_012b2ab0::CVtable_012b2ab0	BAKED	29	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	TCC_FAIL	rows/00c16580	model-only	no	-	no	-	-	-
+00c20580	CSoundPlayParameterOverride::ApplyTo	UNMATCHED	352	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	rows/00c20580	includes-row	no	tracker	no	-	S2	tracker gate (C32V)
+00c20720	CSoundEvent::CheckState	UNMATCHED	48	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00c20720	includes-row	no	-	yes	-	-	-
+00c213c0	Thiscall_CreatureOpinionUpdate	UNMATCHED	416	B_TEST_PORT	BYTES_EQUAL_NAMING_OPEN	RELOCATION_MATCH	TCC_FAIL	rows/00c213c0	includes-row	no	-	no	-	-	-
+00c22a00	CBankArray::~CBankArray	BAKED	32	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	TCC_FAIL	rows/00c22a00	model-only	no	-	no	-	-	-
+00c35290	_gapscan::sub_00c35290	UNMATCHED	224	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00c35290	includes-row	no	-	no	-	S2	test port
+00c371c0	CTCTavernGame_OnStateUpdate	UNMATCHED	256	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00c371c0	includes-row	no	-	no	-	S2	test port
+00c425e0	Hero_ProcessExperienceBlockParry	UNMATCHED	224	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00c425e0	none	-	-	no	-	S2	no Codex test: write one
+00c461e0	CMatrix::CMatrix::InterpolateViewport	UNMATCHED	256	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00c461e0	includes-row	no	-	no	-	-	-
+00c61d10	CAmbientEvent::Trigger	UNMATCHED	592	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00c61d10	includes-row	no	-	no	-	-	-
+00c64420	CEaxContext::SetPrimaryFXSlotID	UNMATCHED	432	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	TCC_FAIL	rows/00c64420	includes-row	no	-	no	-	-	-
+00c6ad10	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	UNMATCHED	96	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	rows/00c6ad10	includes-row	no	tracker	no	-	-	-
+00c72d00	_gapscan::sub_00c72d00	UNMATCHED	256	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	TCC_FAIL	rows/00c72d00	includes-row	no	-	no	-	-	-
+00c733d0	CAudioSource::ApplySoftware	UNMATCHED	610	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	rows/00c733d0	includes-row	no	tracker	no	-	-	-
+00cb2590	ImeUI_FormatCompStringDisplay	UNMATCHED	224	D_HARNESS_OR_GATE	RELOCATION_MATCH	SRC_FAIL	TCC_FAIL	rows/00cb2590	model-only	no	-	no	-	-	-
+00cbf7fe	PlayCutsceneSound	UNMATCHED	465	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	rows/00cbf7fe	model-only	no	tracker	no	-	S1A-k1n	new Codex row in run k1n; needs k1 AtmosMusicType 0143e900 GlobalCutsceneOverridingMusic 0143e8fd (Ego_d PUB32) on 00cbeb1a/00cbfb7d; do not add g_pScriptRunner->013d2838 pair (GetPActiveProcess respell is +10 B, reverted); k1n test lost, redo
+00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main	UNMATCHED	2768	D_HARNESS_OR_GATE	SELECTABLE_COPY_HOLD	SRC_FAIL	PASS	t1b/00cf0d20	model-only	no	-	no	-	-	-
+00cf4ec0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main	UNMATCHED	6176	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	rows/00cf4ec0	model-only	no	pk_all	no	-	-	-
+00cfbdf0	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main	UNMATCHED	2320	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	t1b/00cfbdf0	model-only	no	vtgate2	no	-	-	-
+00d0ee70	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre	UNMATCHED	2000	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS_UPPERCASE	rows/00d0ee70	includes-row	no	tracker	no	-	-	-
+00d0fe80	NScript::CQ_BanditCampBossBattleScript::?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	T1B	2921	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	t1b/00d0fe80	model-only	yes	-	no	-	-	-
+00d109f0	NScript::CQ_BanditCampBossBattleScript::?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	T1B	3890	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	t1b/00d109f0	model-only	no	Codex hold	no	-	-	-
+00d27d20	NScript::CQ_EndGameScript::?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ	T1B	4683	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	t1b/00d27d20	model-only	no	vtgate2	no	-	-	-
+00d34b30	std::vector<CScriptThing>::_M_fill_insert	UNMATCHED	480	B_TEST_PORT	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	LINK_FAIL	rows/00d34b30	includes-row	no	-	no	-	-	-
+00d6bac0	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::Main	UNMATCHED	192	A_BYTES_TEST_PASS	RELOCATION_MATCH_INFERRED_SOURCE	RELOCATION_MATCH	PASS	t1b/00d6bac0	model-only	no	Codex hold	no	-	-	-
+00d767f0	NScript::CQ_HangingTreeGoodScript::?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	T1B	2884	A_BYTES_TEST_PASS	BYTES_EQUAL_NAMING_OPEN	RELOCATION_MATCH	PASS	t1b/00d767f0	model-only	no	naming	no	-	-	-
+00d9c680	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::Main	UNMATCHED	2048	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	t1b/00d9c680	model-only	no	pk_all	no	-	-	-
+00daadd0	NScript::CQ_NewOakValeIntroScript::Init	UNMATCHED	3312	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	SRC_FAIL	PASS	t1b/00daadd0	model-only	no	-	no	-	-	-
+00db1f00	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Main	UNMATCHED	2720	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	t1b/00db1f00	model-only	no	pk_all	no	-	-	-
+00ddd430	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::Main	UNMATCHED	2048	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	t1b/00ddd430	model-only	no	pk_all	no	-	-	-
+00e01900	CQ_TraderEscortScript::MakeTraderComment	UNMATCHED	2704	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	t1b/00e01900	model-only	no	tracker	no	-	-	-
+00e0ca50	NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly::Main	UNMATCHED	1232	D_HARNESS_OR_GATE	SELECTABLE_COPY_HOLD	SRC_FAIL	NO_TEST	t1b/00e0ca50	none	-	-	no	-	-	-
+00e19560	NScript::CQ_WhiteBalverineWWScript::SpawnBalverines	UNMATCHED	2080	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	t1b/00e19560	model-only	no	pk_all	no	-	-	-
+00e200b0	NScript::CQR_EscortTraderScript::?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	T1B	339	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	t1b/00e200b0	model-only	yes	vtgate2	no	-	-	-
+00e20600	NScript::CQR_EscortTraderScript::CTraderToEscort::Main	UNMATCHED	14512	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	SRC_FAIL	PASS	t1b/00e20600	model-only	no	-	no	-	-	-
+00e2ec30	CV_AmbushScamScript::GetTrickster	UNMATCHED	1344	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	t1b/00e2ec30	model-only	no	vtgate2 + tracker	no	-	-	-
+00e8d2d0	NScript::CV_GhostGrannyNecklaceScript::?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ	T1B	3275	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	t1b/00e8d2d0	model-only	no	pk_all	no	-	-	-
+00e93eb0	NScript::CV_HauntedHouseScript::Main	UNMATCHED	5328	A_BYTES_TEST_PASS	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	PASS	t1b/00e93eb0	model-only	no	pk_all	no	-	-	-
+00eb55d0	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::Main	UNMATCHED	384	A_BYTES_TEST_PASS	BYTES_EQUAL_NAMING_OPEN	RELOCATION_MATCH	PASS	t1b/00eb55d0	model-only	no	naming	no	-	-	-
+00ee82d0	_gapscan::sub_00ee82d0	UNMATCHED	192	A_BYTES_TEST_PASS	RELOCATION_MATCH_INFERRED_SOURCE	RELOCATION_MATCH	PASS	t1b/00ee82d0	model-only	no	Codex hold	no	-	-	-
+00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript::Main	UNMATCHED	672	D_HARNESS_OR_GATE	BYTES_EQUAL_NAMING_OPEN	RELOC_IDENTITY	-	t1b/00ee91e0	model-only	no	-	no	-	-	-
+00eea240	NScript::CExpression_FollowScript::?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ	T1B	384	A_BYTES_TEST_PASS	RELOCATION_MATCH	RELOCATION_MATCH	PASS	t1b/00eea240	model-only	no	vtgate2	no	-	-	-
+00ef9280	NScript::Cjoss_test_scriptsScript::Main	UNMATCHED	3168	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	SRC_FAIL	PASS	t1b/00ef9280	includes-row	no	-	no	-	-	-
+00f1eed0	CQ_ArenaScript::PlayWave	UNMATCHED	9264	-	HAND-AUTHORED TRIAL	-	-	t1b/00f1eed0	model-only	no	-	no	-	-	-
+00f277f0	std::vector<CHeroSoulsCreatureDef>::_M_fill_insert	UNMATCHED	496	D_HARNESS_OR_GATE	SELECTABLE_COPY_HOLD	DIFFER(484v493)	LINK_FAIL	t1b/00f277f0	model-only	no	-	no	-	-	-
+00f3c990	CTriangleStripifier2_GenerateStrips_Part1	UNMATCHED	1472	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/00f3c990	none	-	-	no	-	-	-
+012152d0	Unwind@012152d0	UNMATCHED	32	D_HARNESS_OR_GATE	BODY_MATCH_UNDER_VERIFICATION	SRC_FAIL	TCC_FAIL	rows/012152d0	model-only	no	-	no	-	-	-
+01223cb0	_gapscan::sub_01223cb0	UNMATCHED	16	D_HARNESS_OR_GATE	RELOCATION_MATCH	LEAF_MISMATCH(?PointUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ)	TCC_FAIL	rows/01223cb0	model-only	no	-	no	-	-	-
+01223f00	_gapscan::sub_01223f00	UNMATCHED	96	D_HARNESS_OR_GATE	RELOCATION_MATCH	SRC_FAIL	TCC_FAIL	rows/01223f00	model-only	no	-	no	-	-	-
+01223f60	_gapscan::sub_01223f60	UNMATCHED	96	D_HARNESS_OR_GATE	RELOCATION_MATCH	SRC_FAIL	TCC_FAIL	rows/01223f60	model-only	no	-	no	-	-	-
+0122a2f0	DynamicInit_013bb6a4	UNMATCHED	16	C_NO_TEST	BODY_MATCH_UNDER_VERIFICATION	RELOCATION_MATCH	NO_TEST	rows/0122a2f0	none	-	-	no	-	-	-

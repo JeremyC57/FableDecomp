@@ -1,0 +1,25 @@
+address	slice	note
+0072fb70	S1A-k1n	new Codex row in run k1n; lands with k1+k2 in place (tracker unit); k1n test redo; gained waivers aedf356b08b2=0062e7e0 d8ba619c728c=0091b890 419815d686b0=0091b910 abfc8b134610=landed 0091ba40
+0091b570	S1A-k1n	new Codex row in run k1n; needs k2 respell 008fcf60 GetThingManager@CAIStateGroupBase (IBE); k1n test 0091b570_test.cpp lost, redo
+009f73c0	S1A-k1n	new Codex row in run k1n; needs k1 Vsync statics GPUBlocks LatestBlockIndex CPUTimeStamp CPUPrevTimeStamp CPUFrameCount (Ego_d) on 009f7050/009f70e0
+00cbf7fe	S1A-k1n	new Codex row in run k1n; needs k1 AtmosMusicType 0143e900 GlobalCutsceneOverridingMusic 0143e8fd (Ego_d PUB32) on 00cbeb1a/00cbfb7d; do not add g_pScriptRunner->013d2838 pair (GetPActiveProcess respell is +10 B, reverted); k1n test lost, redo
+004a1cb0	S1B	test port (Codex test uses alternatename)
+00935580	S1B	test port (Codex test uses alternatename)
+006cddf0	S1B	test port; T3 nf396: its RESOLVED.tsv binds +0x162 to ??0?$vector ctor and +0x3e9/+0x405 to ??1?$vector, settling 006ce210/006ce220 in k2
+007f7ef0	S1B	test port
+009478a0	S1B	test port (TCC_FAIL); caller 00947840 is IsMealTime@StayNearFoodHall (ABE, k1)
+00a12d20	S1B	test port (TCC_FAIL); row respelled GetNavigationLineList (k1 006a4f60)
+00c0b570	S2	CRampedParam::SetTarget(float,float,float) ?SetTarget@CRampedParam@@QAEXMMM@Z: style descriptive line plus MANIFEST_RELABEL CAngleInterpolator->CRampedParam; test port
+00c35290	S2	test port
+00c425e0	S2	no Codex test: write one
+00c371c0	S2	test port
+00a43cd0	S2	tracker gate (C32V)
+009919c0	S2	tracker gate (C32V); Codex test uses alternatename
+00c20580	S2	tracker gate (C32V)
+00701010	S3	own run after S2; ovr/00701010_test.cpp (PASS vs Codex, 4 mutations caught) lost with the old scratchpad: redo the port
+00419880	-	batch tp1 AGENT_README: ported test passed (ovr/, lost) but its object defines symbols landed files define as strong (COMDAT 1) copies: LNK2005 debt on a Codex row, held
+007e0f20	-	batch tp1 AGENT_README: ported test passed (ovr/, lost) but LNK2005 strong copies, held; also in the lb1 LowerBound group
+00509a20	-	batch y1: listed under unit OWN:004fab10 but stays held by many other units
+00651273	-	batch x1: listed under unit OWN:0041a7e0 but stays held by OWN:00643970 / OWN:00643be2 / SX:00651273
+00621f70	-	batch lb1: in the LowerBound group; LowerBound alone held six rows (landed except 00701010), this one has further holds
+007a76f0	-	batch lb1: in the LowerBound group; LowerBound alone held six rows (landed except 00701010), this one has further holds
