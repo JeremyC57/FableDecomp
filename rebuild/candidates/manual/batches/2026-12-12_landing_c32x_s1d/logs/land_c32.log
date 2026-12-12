@@ -1,0 +1,21 @@
+rows 1
+total 64454 {'agree_unverified': 3308, 'agree_std': 5681, 'agree_pdb': 34507, 's
+wrote /tmp/claude-0/s/998039617953/scratchpad/batch/C32_s1d_oracle.tsv
+bounds added 0
+== s1d
+keypayload: 0 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?GetNavigationLines@CPhysicsMesh@@QBEABV?$CArray@VC2DLineF@@@@J@Z	00a73d70	00a12d20	relocation identity pair of the new row 00a12d20 multi-target before 20 after 20 new [] 
+objcheck bad 0 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00a12d20   RELOCATION_MATCH PASS   GetNavigationLineList
+boundary-starts respelt 0
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34507, agree_std 5681
+PASS post: /tmp/claude-0/s/998039617953/scratchpad/land/C32_s1d/lc_t/REPORT_post.md
+LANDED_OK_C32_s1d
+rc=0

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bdb750	ACCEPT	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z	plain MATCH PASS, strict MATCH (HEAD strict HEADER_POLICY)

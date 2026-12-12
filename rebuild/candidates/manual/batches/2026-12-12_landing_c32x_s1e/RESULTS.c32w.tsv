@@ -1,0 +1,2 @@
+address	verdict	old_leaf	new_leaf	head_ns	head_st	new_ns	new_st	test
+00bdb750	OK	??$__uninitialized_copy@	??$__uninitialized_copy@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z	MATCH	HEADER_POLICY	MATCH	MATCH	PASS

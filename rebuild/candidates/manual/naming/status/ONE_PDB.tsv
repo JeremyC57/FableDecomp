@@ -1939,7 +1939,7 @@ address	set	witnessed_by_other_row	symbol
 006866c0	fablewin	n	?IsComponentSerialisable@CTCCreatureOpinionOfHero@@UBE_NXZ
 00687180	fablewin	n	??1?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAE@XZ
 00687270	fablewin	n	??0CMessageEvent@@QAE@XZ
-006892a0	fablewin	n	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@PBVCThingPlayerCreature@@@Z
+006892a0	fablewin	y	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@PBVCThingPlayerCreature@@@Z
 00689370	fablewin	y	?floor@@YAMM@Z
 00690db0	fablewin	y	??0CCombatAction_GenericBreakOffDrain@@QAE@AAVCThingCreatureBase@@@Z
 006920f0	fablewin	n	??0CActionEventBase@NCreatureAction@@IAE@XZ
@@ -2134,9 +2134,9 @@ address	set	witnessed_by_other_row	symbol
 006cd240	fablewin	y	?size@?$list@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QBEIXZ
 006cd530	fablewin	n	?GetInterfaceType@CTCCreatureNavigation@@UBE?AW4ETCInterfaceType@@XZ
 006cd560	fablewin	n	?HasFrameUpdate@CTCCreatureNavigation@@UBE_NXZ
-006ce220	fablewin	n	??1?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ
-006ce230	fablewin	n	?reserve@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXI@Z
-006ce300	fablewin	n	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
+006ce220	fablewin	y	??1?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ
+006ce230	fablewin	y	?reserve@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXI@Z
+006ce300	fablewin	y	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
 006ce530	fablewin	y	?push_back@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXABQBVCThingCreatureBase@@@Z
 006ceae0	fablewin	y	?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ
 006d3800	fablewin	y	?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ
@@ -2838,7 +2838,7 @@ address	set	witnessed_by_other_row	symbol
 007f3bb0	fablewin	y	??$GetDef@VCLightningDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCLightningDef@@@@@Z
 007f5730	fablewin	y	??$?RVCThingPhysical@@@CThingCompare_Nearest@@QBEPAVCThingPhysical@@PAV1@0@Z
 007f6fd0	fablewin	y	??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z
-007f7e70	fablewin	n	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z
+007f7e70	fablewin	y	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z
 007fd8d0	fablewin	y	??RCKeepOutOffSmearedOutLine@@QBEXPAVCThing@@@Z
 00806220	fablewin	n	??$iter_swap@PAU?$pair@VC3DVector@@J@std@@PAU12@@std@@YIXPAU?$pair@VC3DVector@@J@0@0@Z
 00807370	fablewin	n	??$swap@V?$CIntelligentPointer@VCThing@@@@@std@@YIXAAV?$CIntelligentPointer@VCThing@@@@0@Z

@@ -1,0 +1,3 @@
+== 00bdb750
+NOTE	NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VCVertexShaderConstant@@V1@@std@@YAXPAVCVertexShaderConstant@@ABV1@@Z
+# gained holds: 0

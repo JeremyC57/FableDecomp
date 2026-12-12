@@ -141,7 +141,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00a0c6f0	CCamera::SetAngleYZ	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	320			
 00a10390	WordWrap_FindNextLineW	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	464			
 00a10b80	WordWrap_String::TokenizeA	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	576			
-00a12d20	CPhysicsMeshObject::GetNavigationLineList	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	448			
 00a15890	CNavigatorManager::OutputWorld	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1983v1973)	original	1984			
 00a1ba10	CNavigatorAStar::?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The height constructor restores Z operand order but X and Y still enter the x87 stack differently.	original	656			x87 operand/evaluation order: VC7.1 canonicalises commutative operands and reassociates sums by operand memory class; kn
 00a2f740	C3DMeshStats::InitialiseFromFileData	parked (in the pool)	differs at base: DIFFER(3017v3051)	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: reserved (Codex pass 28, 2026-11-22; Account B agents off it)))	acctC round six: round 6 final (2026-11-16): DIFFER(3017v3051); latest draft 00a2f740.cpp + NOTES.md in the folder (grep the ad	gapscan	4912			

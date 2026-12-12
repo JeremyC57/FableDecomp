@@ -1,0 +1,2 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00bdb750	MATCH	PASS	-	??$__uninitialized_copy@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z	-	-	genuine	genuine	-	-	0	0	-	??2@YAPAXIPAX@Z[2]@00405c10	-	std::__uninitialized_copy

@@ -1,0 +1,27 @@
+OK   s1e 00bdb750: {'EQ': 1, 'NOADDR': 1}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VCVertexShaderConstant@@V1@@std@@YAXPAVCVertexShaderConstant@@ABV1@@Z
+OK   s1d 00a12d20: {'NOADDR': 23, 'EQ': 3}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABVC3DVector@@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0C2DLineF@@QAE@ABVC3DVector@@0@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	86	-	n	n	?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QBEPBVCPhysicsMesh@@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBEPBVC2DLineF@@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBEPBVC2DLineF@@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DLineF@@QAE@ABV0@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBEIXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IAEXPAVC2DLineF@@00@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VC2DLineF@@@std@@QAEPAVC2DLineF@@IPBX@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC2DLineF@@@std@@QAEXPAVC2DLineF@@I@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC2DLineF@@@std@@YAXPAVC2DLineF@@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VC2DLineF@@V1@@std@@YAXPAVC2DLineF@@ABV1@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVC2DLineF@@@std@@YAXPAVC2DLineF@@0ABU__false_type@0@@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVC2DLineF@@V1@@std@@YAXPAVC2DLineF@@00@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVC2DLineF@@@std@@YAXPAVC2DLineF@@0@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IAEXXZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	209	-	n	n	?_M_insert_overflow@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IAEXPAVC2DLineF@@ABV3@ABU__false_type@2@I_N@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	70	-	n	n	?push_back@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXABVC2DLineF@@@Z
+# postpk: landed s1e; checked s1e,s1d; rows failing: 0

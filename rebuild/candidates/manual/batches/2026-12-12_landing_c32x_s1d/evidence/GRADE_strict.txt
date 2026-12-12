@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00a12d20   RELOCATION_MATCH PASS   GetNavigationLineList
+
+WINS: 1
+  00a12d20 RELOCATION_MATCH CPhysicsMeshObject::?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+EXIT 0

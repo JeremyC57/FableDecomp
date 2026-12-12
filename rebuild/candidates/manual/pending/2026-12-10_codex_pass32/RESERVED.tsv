@@ -114,7 +114,7 @@ address	name	set	length	note
 00a04200	Math_NormalizeVector2D	UNMATCHED	384	Codex pass 32 (owner 2026-12-10)
 00a10390	WordWrap_FindNextLineW	UNMATCHED	464	Codex pass 32 (owner 2026-12-10)
 00a10b80	WordWrap_String::TokenizeA	UNMATCHED	576	Codex pass 32 (owner 2026-12-10)
-00a12d20	CPhysicsMeshObject::GetNavigationLineList	UNMATCHED	448	Codex pass 32 (owner 2026-12-10)
+00a12d20	CPhysicsMeshObject::GetNavigationLineList	UNMATCHED	448	landed 2026-12-12 batches/2026-12-12_landing_c32x_s1d (was: Codex pass 32 (owner 2026-12-10))
 00a18fc0	CNavigatorFlyer::?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	UNMATCHED	1136	landed 2026-12-11 batches/2026-12-11_landing_c32w_c1 (was: Codex pass 32, owner 2026-12-10)
 00a357b0	C3DMeshObject::SetPositionMatrix	UNMATCHED	320	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp2 (was: Codex pass 32, owner 2026-12-10)
 00a36a80	C3DMeshObject::GetDummyObjectPositionAnimated	UNMATCHED	880	landed 2026-12-11 batches/2026-12-11_landing_c32w_c1 (was: Codex pass 32, owner 2026-12-10)

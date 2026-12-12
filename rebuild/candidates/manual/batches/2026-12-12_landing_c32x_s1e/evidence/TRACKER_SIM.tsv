@@ -1,0 +1,2 @@
+address	old	new	pdb_spelling	fix	spellings_new
+00bdb750	split_unknown	agree_std			??$__uninitialized_copy@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z (00bdb9f0,self)

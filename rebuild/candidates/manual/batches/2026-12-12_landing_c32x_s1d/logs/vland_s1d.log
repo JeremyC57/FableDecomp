@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a12d20   RELOCATION_MATCH PASS   GetNavigationLineList
+
+WINS: 1
+  00a12d20 RELOCATION_MATCH CPhysicsMeshObject::?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CPhysicsMeshObject_GetNavigationLineList_00a12d20

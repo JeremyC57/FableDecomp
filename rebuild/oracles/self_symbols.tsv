@@ -22059,7 +22059,7 @@ address	symbol	status	leaf_given
 00bdb400	??0CEngineVSConstantLayoutLights@@QAE@XZ	RELOCATION_MATCH	??0CEngineVSConstantLayoutLights
 00bdb580	?PeekName@CEngineVSConstantLayoutLights@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?PeekName@CEngineVSConstantLayoutLights@@UBE?AVCCharString@@XZ
 00bdb5a0	?ScalarDeletingDestructor@CEngineVSConstantLayoutLights@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00bdb750	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@
+00bdb750	??$__uninitialized_copy@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z
 00bdbf00	?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ
 00bdbf20	?ScalarDeletingDestructor@CEngineVSConstantLayoutBasic@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bdc000	?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ	RELOCATION_MATCH	ReleaseFileBlockLoad
@@ -30075,3 +30075,4 @@ address	symbol	status	leaf_given
 006cddf0	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	RELOCATION_MATCH	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
 007f7ef0	??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z
 009478a0	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ
+00a12d20	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	RELOCATION_MATCH	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z

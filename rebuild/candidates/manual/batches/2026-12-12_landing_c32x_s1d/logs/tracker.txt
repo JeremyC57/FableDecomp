@@ -1,0 +1,2 @@
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34507, agree_std 5681
+PASS post: /tmp/claude-0/s/998039617953/scratchpad/land/C32_s1d/lc_t/REPORT_post.md

@@ -413604,6 +413604,13 @@ $catalog = @(
         TestSource = '00/94/CAIStateGroupStayNearFoodHall_IsRunnableCAIStateGroupStayNearFoodHallUAENXZ_009478a0_test.cpp'
         PassPattern = '009478a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a12d20'
+        Module = 'CPhysicsMeshObject'
+        Source = '00/a1/CPhysicsMeshObject_GetNavigationLineList_00a12d20.cpp'
+        TestSource = '00/a1/CPhysicsMeshObject_GetNavigationLineList_00a12d20_test.cpp'
+        PassPattern = '00a12d20_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

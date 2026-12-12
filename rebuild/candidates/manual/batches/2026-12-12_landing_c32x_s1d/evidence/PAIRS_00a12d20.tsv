@@ -1,0 +1,5 @@
+symbol	target	witness
+??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z	00a13490	00a12d20
+?GetNavigationLines@CPhysicsMesh@@QBEABV?$CArray@VC2DLineF@@@@J@Z	00a73d70	00a12d20
+_free	00bfea14	00a12d20
+_malloc	00bfea0e	00a12d20
