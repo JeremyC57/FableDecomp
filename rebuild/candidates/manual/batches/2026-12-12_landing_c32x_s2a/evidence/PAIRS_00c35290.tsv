@@ -1,0 +1,3 @@
+symbol	target	witness
+__ftol2	00bfea70	00c35290
+__imp__GetTickCount@0	0143fdfc	00c35290

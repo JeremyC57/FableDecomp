@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c0b570   RELOCATION_MATCH PASS   SetTarget
+00c35290   RELOCATION_MATCH PASS   sub_00c35290
+
+WINS: 2
+  00c0b570 RELOCATION_MATCH CAngleInterpolator::?SetTarget@CRampedParam@@QAEXMMM@Z
+  00c35290 RELOCATION_MATCH _global::?SetPitch@CVirtualPlayer@@UAEXM@Z
+EXIT 0

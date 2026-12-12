@@ -413611,6 +413611,20 @@ $catalog = @(
         TestSource = '00/a1/CPhysicsMeshObject_GetNavigationLineList_00a12d20_test.cpp'
         PassPattern = '00a12d20_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c0b570'
+        Module = 'CRampedParam'
+        Source = '00/c0/CAngleInterpolator_SetTarget_00c0b570.cpp'
+        TestSource = '00/c0/CAngleInterpolator_SetTarget_00c0b570_test.cpp'
+        PassPattern = '00c0b570_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c35290'
+        Module = 'CVirtualPlayer'
+        Source = '00/c3/global_sub00c35290_00c35290.cpp'
+        TestSource = '00/c3/global_sub00c35290_00c35290_test.cpp'
+        PassPattern = '00c35290_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

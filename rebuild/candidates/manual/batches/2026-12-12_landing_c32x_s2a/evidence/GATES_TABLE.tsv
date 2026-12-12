@@ -1,0 +1,3 @@
+address	grade	test	warns	leaf	pdb_sets	descriptive	purity_src	purity_test	banned	own_split	pairs	new_table	split_pairs	definers	strong_extra	name
+00c0b570	RELOCATION_MATCH	PASS	-	?SetTarget@CRampedParam@@QAEXMMM@Z	-	-	genuine	genuine	-	-	4	1	?SetImmediate@CRampedParam@@QAEXM@Z!=?Reset@CInterpolatedFloat@@QAEXM@Z@00c0b510	-	-	CAngleInterpolator::SetTarget
+00c35290	RELOCATION_MATCH	PASS	-	?SetPitch@CVirtualPlayer@@UAEXM@Z	-	-	genuine	genuine	-	-	2	0	-	-	-	_global::sub_00c35290

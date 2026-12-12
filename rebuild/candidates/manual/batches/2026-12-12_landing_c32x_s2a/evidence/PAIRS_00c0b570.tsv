@@ -1,0 +1,5 @@
+symbol	target	witness
+?InvertMatrix3x4@@YIXPAVCMatrix3x4@@ABV1@@Z	00c1d1c0	00c0b570
+?SetImmediate@CRampedParam@@QAEXM@Z	00c0b510	00c0b570
+?WrapAngle@@YGMM@Z	00c0b4c0	00c0b570
+_kOctaveScale	0125a4dc	00c0b570

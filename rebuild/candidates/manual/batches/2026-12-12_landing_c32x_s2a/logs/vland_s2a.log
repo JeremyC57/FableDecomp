@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c0b570   WARN STANDIN_LEAF ?SetTarget@CRampedParam@@QAEXMMM@Z (catalog CAngleInterpolator::SetTarget; names another function)
+00c0b570   RELOCATION_MATCH PASS   SetTarget
+00c35290   RELOCATION_MATCH PASS   sub_00c35290
+
+WINS: 2
+  00c0b570 RELOCATION_MATCH CAngleInterpolator::?SetTarget@CRampedParam@@QAEXMMM@Z
+  00c35290 RELOCATION_MATCH _global::?SetPitch@CVirtualPlayer@@UAEXM@Z
+
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  CAngleInterpolator_SetTarget_00c0b570
+  global_sub00c35290_00c35290

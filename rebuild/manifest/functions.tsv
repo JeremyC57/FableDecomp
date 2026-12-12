@@ -43840,7 +43840,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c0b420	Apply	CTarget	unknown	undefined	0		0	yes	accepted									
 00c0b4c0	WrapAngle	_global	unknown	undefined	0		0	yes	accepted									
 00c0b510	SetImmediate	CRampedParam	unknown	undefined	0		0	yes	accepted									
-00c0b570	SetTarget	CAngleInterpolator	unknown	undefined	0		0	yes	accepted									
+00c0b570	SetTarget	CRampedParam	unknown	undefined	0		0	yes	accepted									
 00c0b7b0	AnimationCurve_UpdateWithDelta	_global	unknown	undefined	0		0	yes	accepted									
 00c0b880	SetTarget	CRampedParam	unknown	undefined	0		0			discovered	gapscan							
 00c0b8c0	GetData	CString	unknown	undefined	0		0	yes	accepted									
@@ -45857,7 +45857,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c35180	sub_00c35180	_global	unknown	undefined	0		0			discovered	gapscan							
 00c35190	`scalar deleting destructor'	CVtable_012b504c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190.cpp
 00c351b0	Initialize	CWeaponDrawState	unknown	undefined	0		0	yes	accepted									
-00c35290	sub_00c35290	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+00c35290	SetPitch	CVirtualPlayer	unknown	undefined	0		0			discovered	gapscan							
 00c35370	GetPosition	CEnvelope_012b37dc	unknown	undefined	0		0			discovered	gapscan							
 00c35440	sub_00c35440	_global	unknown	undefined	0		0			discovered	gapscan							
 00c35450	ResetPair_00c35450	_unattributed	unknown	undefined	0		0			discovered	gapscan							

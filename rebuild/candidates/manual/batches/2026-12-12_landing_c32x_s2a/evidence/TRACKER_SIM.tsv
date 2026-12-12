@@ -1,0 +1,3 @@
+address	old	new	pdb_spelling	fix	spellings_new
+00c0b570	agree_unverified	agree_descriptive			?SetTarget@CRampedParam@@QAEXMMM@Z (00c0b880,self)
+00c35290	-	agree_descriptive			?SetPitch@CVirtualPlayer@@UAEXM@Z (self)

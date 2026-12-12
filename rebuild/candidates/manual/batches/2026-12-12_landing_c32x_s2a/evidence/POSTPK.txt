@@ -1,0 +1,6 @@
+OK   s2a 00c0b570: {'NOADDR': 3}
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+    note: gained copy, not EQ, leafref n / reach n: NOADDR	NOADDR	-	-	pickany	86	-	n	n	?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z
+OK   s2a 00c35290: {}
+# postpk: landed s2a; checked s2a; rows failing: 0

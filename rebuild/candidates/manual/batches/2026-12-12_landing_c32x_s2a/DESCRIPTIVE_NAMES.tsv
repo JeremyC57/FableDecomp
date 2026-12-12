@@ -1,0 +1,3 @@
+address	symbol	basis	note
+00c0b570	?SetTarget@CRampedParam@@QAEXMMM@Z	style	libpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CRampedParam, three-float overload that the landed two-float wrapper 00c0b880 SetTarget calls; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings (C32X s2a)
+00c35290	?SetPitch@CVirtualPlayer@@UAEXM@Z	one-source:libpk-header+vtable	slot 0 of the CVirtualPlayer table 012B37DC; CSoundEvent::Update 00c21a50 calls it with GetPitch when the pitch dirty bit is set; it advances playback then sets PlaybackRate to pitch times BaseRate; CVirtualPlayer is the existing descriptive owner of the PlayVirtual family; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings (C32X s2a)

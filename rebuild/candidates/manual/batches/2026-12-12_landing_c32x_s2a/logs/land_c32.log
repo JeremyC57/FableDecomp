@@ -1,0 +1,24 @@
+rows 2
+total 64454 {'agree_unverified': 3308, 'agree_std': 5681, 'agree_pdb': 34507, 's
+wrote /tmp/claude-0/s/998039617953/scratchpad/batch/C32_s2a_oracle.tsv
+bounds added 0
+== s2a
+keypayload: 0 texts changed
+vland rc=0
+WINS: 2
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?WrapAngle@@YGMM@Z	00c0b4c0	00c0b570	relocation identity pair of the new row 00c0b570 multi-target before 20 after 20 new [] 
+objcheck bad 2 of 2
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE
+00c0b570   RELOCATION_MATCH PASS   SetTarget
+00c35290   RELOCATION_MATCH PASS   sub_00c35290
+ok
+boundary-starts respelt 0
+desc added 2
+flags bad 0
+manifest bad []
+OK   tracker against base.json: exactly the 2 expected moves; agree_pdb 34507, agree_std 5681
+PASS post: /tmp/claude-0/s/998039617953/scratchpad/land/C32_s2a/lc_t/REPORT_post.md
+LANDED_OK_C32_s2a
+rc=0

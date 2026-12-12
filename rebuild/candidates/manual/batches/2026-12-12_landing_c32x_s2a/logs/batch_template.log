@@ -1,0 +1,9 @@
+== s2a
+keypayload: 0 texts changed
+vland rc=0
+WINS: 2
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?WrapAngle@@YGMM@Z	00c0b4c0	00c0b570	relocation identity pair of the new row 00c0b570 multi-target before 20 after 20 new [] 
+objcheck bad 2 of 2
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

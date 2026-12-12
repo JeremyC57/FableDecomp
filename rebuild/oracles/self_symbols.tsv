@@ -30076,3 +30076,5 @@ address	symbol	status	leaf_given
 007f7ef0	??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z
 009478a0	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ
 00a12d20	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	RELOCATION_MATCH	?GetNavigationLineList@CPhysicsMeshObject@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+00c0b570	?SetTarget@CRampedParam@@QAEXMMM@Z	RELOCATION_MATCH	?SetTarget@CRampedParam@@QAEXMMM@Z
+00c35290	?SetPitch@CVirtualPlayer@@UAEXM@Z	RELOCATION_MATCH	?SetPitch@CVirtualPlayer@@UAEXM@Z
