@@ -70107,10 +70107,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0084eb90'
-        Module = '_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std'
+        Module = 'std'
         Source = '00/84/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_0084eb90.cpp'
         TestSource = '00/84/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_0084eb90_test.cpp'
         PassPattern = 'PASS_0084eb90'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '008b24f0'
@@ -152463,10 +152464,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006235f0'
-        Module = 'CRetailTreeIterator'
+        Module = 'std::_Rb_tree_iterator<struct_std::pair<class_CThing_*const,_class_NUISystem::CComponent_*>,_struct_std::_Nonconst_traits<struct_std::pair<class_CThing_*const,_class_NUISystem::CComponent_*>>>'
         Source = '00/62/CRetailTreeIterator_Decrement_006235f0.cpp'
         TestSource = '00/62/CRetailTreeIterator_Decrement_006235f0_test.cpp'
         PassPattern = '006235f0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '0067acd0'
@@ -171893,7 +171895,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006699c0'
-        Module = 'CRetailTree_ulongkey'
+        Module = 'std::_Rb_tree<unsigned_long,_struct_std::pair<unsigned_long_const,_long>,_struct_std::_Select1st<struct_std::pair<unsigned_long_const,_long>>,_struct_std::less<unsigned_long>,_class_std::allocator<struct_std::pair<unsigned_long_const,_long>>>'
         Source = '00/66/CRetailTreeulongkey_find_006699c0.cpp'
         TestSource = '00/66/CRetailTreeulongkey_find_006699c0_test.cpp'
         PassPattern = '006699c0_TEST PASS'
@@ -172259,7 +172261,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00633340'
-        Module = '_global'
+        Module = 'std'
         Source = '00/63/global_UninitFillNCElement124006250b000633340_00633340.cpp'
         TestSource = '00/63/global_UninitFillNCElement124006250b000633340_00633340_test.cpp'
         PassPattern = '00633340_TEST PASS'
@@ -250711,6 +250713,7 @@ $catalog = @(
         Source = '00/71/CTCHeroMorph_GetTattoos_0071dd50.cpp'
         TestSource = '00/71/CTCHeroMorph_GetTattoos_0071dd50_test.cpp'
         PassPattern = '0071dd50_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00727c20'
@@ -261712,7 +261715,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00654d0c'
-        Module = '_global'
+        Module = 'std'
         Source = '00/65/std_fillnunsignedlongunsignedintunsignedlong_00654d0c.cpp'
         TestSource = '00/65/std_fillnunsignedlongunsignedintunsignedlong_00654d0c_test.cpp'
         PassPattern = '00654d0c_TEST PASS'
@@ -289946,10 +289949,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00517480'
-        Module = '_global'
+        Module = 'std'
         Source = '00/51/global_copy_00517480.cpp'
         TestSource = '00/51/global_copy_00517480_test.cpp'
         PassPattern = '00517480_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00517500'
@@ -291053,10 +291057,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005baa6b'
-        Module = 'std::_Vector_base<SRecord16, std::allocator<SRecord16> >'
+        Module = 'std::_Vector_base<class_CCompositeBlendDesc,_class_std::allocator<class_CCompositeBlendDesc>>'
         Source = '00/5b/stdVectorbaseSRecord16stdallocatorSRecord16_Vectorbase_005baa6b.cpp'
         TestSource = '00/5b/stdVectorbaseSRecord16stdallocatorSRecord16_Vectorbase_005baa6b_test.cpp'
         PassPattern = '005baa6b_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '005bb4e6'

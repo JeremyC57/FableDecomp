@@ -5,25 +5,23 @@
 // must be 14 (mouse wheel), and its float value (accessor 0x00A03BB0, +0x14) must be below minus the input dead
 // zone 0.0001f held in a global (0x0129BA3C): VC loads the global and negates it (`fchs`) instead of folding a
 // constant, so it is an extern const float, not a literal. `<` gives `test ah,5 ; jp`.
-// Leaf: ?IsEventOfThisType@CInputTypeMouseWheelMovementDownEvent@@UBE_NABVCInputEvent@@@Z
 // Class-model move (NF322, 2026-11-23): defined on the real class of engine/CInputTypeMouseWheelMovementDownEvent.h under FABLE_RETAIL_CINPUTTYPEMOUSEWHEELMOVEMENTDOWNEVENT_VIRTUAL_MODEL (the opt-in polymorphic model;
 //   was CInputTypeMouseWheelMovementDownEvent_Methods::IsEventOfThisType); the retail RTTI vftable placement names this PDB member here.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00446ef0/respell/0066f5c0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?IsEventOfThisType@CInputTypeMouseWheelMovementDownEvent@@UBE_NABVCInputEvent@@@Z
+// Flags: /O2 /Oy /W3
 #define FABLE_RETAIL_CINPUTTYPEMOUSEWHEELMOVEMENTDOWNEVENT_VIRTUAL_MODEL
 #include "engine/CInputTypeMouseWheelMovementDownEvent.h"
-enum EInputEventType { };   // Ego_r.pdb enum (values unused here)
-class CInputEvent {
-public:
-    EInputEventType  GetType() const;                      // 0x00A03B40
-    float GetValue() const;                     // 0x00A03BB0
-};
-extern const float DELTA_NOTIONAL_ZERO;        // 0x0129BA3C (0.0001f)
-enum { INPUT_EVENT_MOUSE_WHEEL = 14 };
-bool CInputTypeMouseWheelMovementDownEvent::IsEventOfThisType(const CInputEvent& event) const
-{
-    if (event.GetType() == INPUT_EVENT_MOUSE_WHEEL) {
-        float movement = event.GetValue();
-        if (movement < -DELTA_NOTIONAL_ZERO)
-            return true;
+#define FABLE_RETAIL_INPUT_WHEEL_PASS33
+#include "engine/CInputEvent.h"
+extern const float DELTA_NOTIONAL_ZERO;
+bool CInputTypeMouseWheelMovementDownEvent::IsEventOfThisType(const CInputEvent& event) const {
+    const EInputEventType wheel = static_cast<EInputEventType>(14);
+    if (event.GetType() == wheel) {
+        float movement=event.GetMouseWheelMovement();
+        if (movement < -DELTA_NOTIONAL_ZERO) return true;
     }
     return false;
 }

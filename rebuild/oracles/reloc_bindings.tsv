@@ -1486,7 +1486,6 @@ _MAX_ABILITY_LEVEL	01256188	005edea3
 __imp__QueryPerformanceFrequency@4	0143fe04	0062f740
 __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?Erase@CRetailTree_erase00630a10@@QAEXPAUnode@1@@Z	00630a10	00630d00
-??0CElement124_006250b0@@QAE@ABU0@@Z	006250b0	00633340
 ?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@QAEXPAUCThingMapCell@@PAUCMapwhoNode@@@Z	00637980	00637a10
 ?GetMemoryFootprint@CThingMapCalls@@QAEJXZ	0085cfe0	00637ae0
 ?InsertN@CRetailVector_00639730@@QAEXPAJKABJ@Z	006392b0	00639730
@@ -3489,8 +3488,6 @@ __TI2?AVCBBBFileException@@	01369380	0099aa90
 _wcschr	00bfed8e	0099b070
 ?UnassignString@CWideString@@IAEXXZ	0099b4d0	0099be70
 ?MakeOwnCopyOfData@CWideString@@IAEXXZ	0099b560	0099b8d0
-?_M_append@CWideBasicString@@QAEAAU1@PBG0ABUforward_iterator_tag@@@Z	0099c7e0	0099b8d0
-?g_FableEmptyWideString@@3PAGA	0129a8e0	0099b8d0
 @FableWideStringAppendRange_0099C7E0@20	0099c7e0	0099b940
 ??BCWideString@@QBEPBGXZ	0099af00	00406e30
 __imp__RegCreateKeyExW@36	0143fbf8	0099cf10
@@ -23471,7 +23468,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?__copy@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABUrandom_access_iterator_tag@@PAJ@Z	0071fa60	0071d7c0
 ?erase@CThingDefVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV2@@Z	00720810	0071d7c0
 ??$__copy@PAV?$CDefPointer@$$CBVCTattooDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCTattooDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0071fb80	0071dd50
-?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@ABV3@ABU__false_type@2@I_N@Z	00721b10	0071dd50
 ?reserve@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAEXI@Z	00721800	0071dd50
 ?GetWorldMap@CTCPhysicsBase@@IAEAAVCWorldMap@@XZ	006af620	007233b0
 ?FindRandomElement@CExpressionMap@@QAEJJPAK@Z	0086f510	00729410
@@ -42030,3 +42026,5 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@Z	005b1931	005b1931
 ??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z	005b157d	005b1e23
 ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@Z	005b1e23	005b1e23
+?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@ABV3@ABU__false_type@2@I_N@Z	00721b10	0071dd50
+??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z	0099c7e0	0099b8d0

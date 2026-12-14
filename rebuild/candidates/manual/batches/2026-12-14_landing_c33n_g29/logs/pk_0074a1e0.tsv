@@ -1,0 +1,14 @@
+# leaf ?RemoveCreatureTriggerer@CTCCreatureGenerator@@QAEXAAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingCreatureBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingCreatureBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QAEXPAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+EQ	EQ	00668b60	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??8?$CIntelligentPointer@VCThingCreatureBase@@@@QBE_NABV0@@Z
+EQ	EQ	00668b80	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	0074cee0	a,b,c	pickany	249	249	y	y	??$__find@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@V1@@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+NEQ	NEQ	0074ce40	a,b,c	pickany	81	81	y	y	??$remove_copy@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@V1@@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@00ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??$remove@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@V1@@std@@YAPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@0ABV1@@Z

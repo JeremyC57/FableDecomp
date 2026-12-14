@@ -1,0 +1,128 @@
+addr       parity           behav  name
+00517480   WARN STANDIN_LEAF ??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z (catalog std::__copy<class_C2DLineF_*,_class_std::back_insert_iterator<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>,_int>; names another function)
+00517480   RELOCATION_MATCH PASS   allocator<class_C2DLineF>>>,_int>
+00517850   WARN SHARED_HEADER_AVAILABLE CStaticMapGenerationVisibiilityInfo (engine/CStaticMapGenerationVisibiilityInfo.h)
+00517850   RELOCATION_MATCH PASS   ~CMapDesc
+0052e580   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0052e580   RELOCATION_MATCH PASS   ConvertVector
+005b33f4   RELOCATION_MATCH PASS   CAnimInit
+005baa6b   RELOCATION_MATCH PASS   allocator<class_CCompositeBlendDesc>>
+005bc1b0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE C3DAnimationInterpolator (engine/C3DAnimationInterpolator.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE CEngineTextureMorph (engine/CEngineTextureMorph.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DAnimatingMesh (engine/CEnginePrimitive2DAnimatingMesh.h)
+005bc1b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DMorphedAnimatingMesh (engine/CEnginePrimitive2DMorphedAnimatingMesh.h)
+005bc1b0   RELOCATION_MATCH PASS   CEnginePrimitive2DMorphedAnimatingMesh
+005cc10e   WARN SHARED_HEADER_AVAILABLE CCarryableDef (engine/CCarryableDef.h)
+005cc10e   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005cc10e   RELOCATION_MATCH PASS   GetSubDef<CCarryableDef>
+005ea9b0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+005ea9b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+005ea9b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005ea9b0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+005ea9b0   WARN SHARED_HEADER_AVAILABLE CTCOwnedEntity (engine/CTCOwnedEntity.h)
+005ea9b0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005ea9b0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ea9b0   RELOCATION_MATCH PASS   CreateGamePiece
+006235f0   MATCH            PASS   operator--
+00633340   RELOCATION_MATCH PASS   CUIStateDef>
+00654d0c   MATCH            PASS   CDrawBase_*>
+00668d90   RELOCATION_MATCH PASS   Reset
+006699c0   MATCH            PASS   find
+0066f5c0   RELOCATION_MATCH PASS   IsEventOfThisType
+006ca8c0   RELOCATION_MATCH PASS   AddEngineMorph
+006e7b40   RELOCATION_MATCH PASS   CScriptThing
+006e7b60   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+006e7b60   RELOCATION_MATCH PASS   CScriptGameResourceObjectMovieBase
+006fed30   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006fed30   WARN SHARED_HEADER_AVAILABLE CReactionFrequencyTraits (engine/CReactionFrequencyTraits.h)
+006fed30   WARN SHARED_HEADER_AVAILABLE CReactionFrequencyTraits_PeriodicFrequency (engine/CReactionFrequencyTraits_PeriodicFrequency.h)
+006fed30   RELOCATION_MATCH PASS   CReactionFrequencyTraits_PeriodicFrequency
+0071c2d0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0071c2d0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0071c2d0   WARN SHARED_HEADER_AVAILABLE CTattooDef (engine/CTattooDef.h)
+0071c2d0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0071c2d0   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+0071c2d0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0071c2d0   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+0071c2d0   RELOCATION_MATCH PASS   HasAPermanentTattooCoveringArea
+0071dd50   WARN RELOC_NAME: ??$__copy@PAV?$CDefPointer@$$CBVCTattooDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCTattooDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 0071fb80 labelled '_global::_Move<CDefPointer<CMeleeCombatAbilityDef_const_>*,CDefPointer<class_CMeleeCombatAbilityDef_const_>*>'
+0071dd50   RELOCATION_MATCH PASS   GetTattoos
+00728830   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00728830   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+00728830   WARN SHARED_HEADER_AVAILABLE CEngineTextureMorph (engine/CEngineTextureMorph.h)
+00728830   RELOCATION_MATCH PASS   operator=
+0074a1e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0074a1e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0074a1e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0074a1e0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGenerator (engine/CTCCreatureGenerator.h)
+0074a1e0   RELOCATION_MATCH PASS   RemoveCreatureTriggerer
+0074cee0   RELOCATION_MATCH PASS   __find<class_CIntelligentPointer<class_CThingCreatureBase>_*,_class_CIntelligentPointer<class_CThingCreatureBase>>
+0074d3e0   RELOCATION_MATCH PASS   erase
+00774610   WARN SHARED_HEADER_AVAILABLE CShopItem (engine/CShopItem.h)
+00774610   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00774610   RELOCATION_MATCH PASS   GetStockList
+00786bf0   RELOCATION_MATCH PASS   Reset
+007ee270   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007ee270   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007ee270   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+007ee270   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+007ee270   RELOCATION_MATCH PASS   SetPVillage
+0084eb90   MATCH            PASS   CSubComponentBase>_*>
+00860130   RELOCATION_MATCH PASS   SetAsPerformAction
+0089c910   RELOCATION_MATCH PASS   CanThingBe_Sensed_ByOtherThing
+008ac9d0   RELOCATION_MATCH PASS   erase
+009041a0   RELOCATION_MATCH PASS   StopFollowingThing
+0099b8d0   RELOCATION_MATCH PASS   operator+=
+009ada40   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+009ada40   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+009ada40   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009ada40   RELOCATION_MATCH PASS   GetPDefFromInstantiationName
+00593666   RELOCATION_MATCH PASS   GetDef<CExpressionDef>
+
+WINS: 35
+  00517480 RELOCATION_MATCH std::??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z
+  00517850 RELOCATION_MATCH CStaticMapGenerationVisibiilityInfo::CMapDesc::??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
+  0052e580 RELOCATION_MATCH NUISystem::CUIScreenUnitConverter::?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z
+  005b33f4 RELOCATION_MATCH CAnimInit::??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+  005baa6b RELOCATION_MATCH std::_Vector_base<class_CCompositeBlendDesc,_class_std::allocator<class_CCompositeBlendDesc>>::??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z
+  005bc1b0 RELOCATION_MATCH CEnginePrimitive2DMorphedAnimatingMesh::??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+  005cc10e RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+  005ea9b0 RELOCATION_MATCH CTCTavernGame::?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z
+  006235f0 MATCH std::_Rb_tree_iterator<struct_std::pair<class_CThing_*const,_class_NUISystem::CComponent_*>,_struct_std::_Nonconst_traits<struct_std::pair<class_CThing_*const,_class_NUISystem::CComponent_*>>>::??F?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+  00633340 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCUIStateDef@NUISystem@@IV12@@std@@YIPAVCUIStateDef@NUISystem@@PAV12@IABV12@@Z
+  00654d0c MATCH std::??$fill_n@PAPAVCDrawBase@NPlayerGui@@IPAV12@@std@@YIPAPAVCDrawBase@NPlayerGui@@PAPAV12@IABQAV12@@Z
+  00668d90 RELOCATION_MATCH CCountedPointer<CCreatureActionBase>::?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+  006699c0 MATCH std::_Rb_tree<unsigned_long,_struct_std::pair<unsigned_long_const,_long>,_struct_std::_Select1st<struct_std::pair<unsigned_long_const,_long>>,_struct_std::less<unsigned_long>,_class_std::allocator<struct_std::pair<unsigned_long_const,_long>>>::?find@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@ABK@Z
+  0066f5c0 RELOCATION_MATCH CInputTypeMouseWheelMovementDownEvent::?IsEventOfThisType@CInputTypeMouseWheelMovementDownEvent@@UBE_NABVCInputEvent@@@Z
+  006ca8c0 RELOCATION_MATCH CEngineTextureMorphSet::?AddEngineMorph@CEngineTextureMorphSet@@IAEPAVCEngineTextureMorph@@J@Z
+  006e7b40 RELOCATION_MATCH CScriptThing::??0CScriptThing@@QAE@XZ
+  006e7b60 RELOCATION_MATCH CScriptGameResourceObjectMovieBase::??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+  006fed30 RELOCATION_MATCH CReactionFrequencyTraits_PeriodicFrequency::??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z
+  0071c2d0 RELOCATION_MATCH CTCHeroMorph::?HasAPermanentTattooCoveringArea@CTCHeroMorph@@QBEJXZ
+  0071dd50 RELOCATION_MATCH CTCHeroMorph::?GetTattoos@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@@Z
+  00728830 RELOCATION_MATCH std::vector<CEngineTextureMorph>::??4?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0074a1e0 RELOCATION_MATCH CTCCreatureGenerator::?RemoveCreatureTriggerer@CTCCreatureGenerator@@QAEXAAVCThingCreatureBase@@@Z
+  0074cee0 RELOCATION_MATCH std::??$__find@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@V1@@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+  0074d3e0 RELOCATION_MATCH std::vector::?erase@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV3@0@Z
+  00774610 RELOCATION_MATCH CTCShop::?GetStockList@CTCShop@@QBE?BV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@XZ
+  00786bf0 RELOCATION_MATCH CCountedPointer<C3DSkeletalMorph>::?Reset@?$CCountedPointer@VC3DSkeletalMorph@@@@QAEXPAVC3DSkeletalMorph@@@Z
+  007ee270 RELOCATION_MATCH CTCVillageMember::?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z
+  0084eb90 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABU__false_type@0@@Z
+  00860130 RELOCATION_MATCH CBrainOutput::?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z
+  0089c910 RELOCATION_MATCH CGameScriptInterface::?CanThingBe_Sensed_ByOtherThing@CGameScriptInterface@@ABE_NABVCScriptThing@@0J@Z
+  008ac9d0 RELOCATION_MATCH std::vector::?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@0@Z
+  009041a0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+  0099b8d0 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@ABV0@@Z
+  009ada40 RELOCATION_MATCH CDefinitionManager::?GetPDefFromInstantiationName@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@@Z
+  00593666 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z

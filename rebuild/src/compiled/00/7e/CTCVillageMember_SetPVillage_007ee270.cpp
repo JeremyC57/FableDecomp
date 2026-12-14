@@ -1,5 +1,5 @@
 // CTCVillageMember::SetPVillage(CTCVillage* village) -- points the member at the village's thing (or clears it) and, for a creature owner, makes its game-state and level persistence follow whether it now belongs to a village
-// Leaf: SetPVillage
+// Leaf: ?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007EE270, 183 bytes (`ret 4`). Ego_r.pdb
 // `?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z`.
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10 (then the CIntelligentPointer<CThing> vtable

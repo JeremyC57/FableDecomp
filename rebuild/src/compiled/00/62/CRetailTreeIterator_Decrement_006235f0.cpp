@@ -9,31 +9,14 @@
 // child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
 // left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
 // copy at this address. One of 72 bodies of this shape.
-struct CRetailTreeIterator {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* current;
-    CRetailTreeIterator& Decrement();
-};
-
-CRetailTreeIterator& CRetailTreeIterator::Decrement()
-{
-    node* p = current;
-    if (p->flag == 0 && p->parent->parent == p)
-        p = p->right;
-    else if (p->left) {
-        node* q = p->left;
-        while (q->right)
-            q = q->right;
-        p = q;
-    }
-    else {
-        node* q = p->parent;
-        while (p == q->left) {
-            p = q;
-            q = q->parent;
-        }
-        p = q;
-    }
-    current = p;
-    return *this;
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/006224c0/respell/006235f0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??F?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+// Flags: /Gr
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#include "stlport/fable_map.h"
+class CThing; namespace NUISystem { class CComponent; }
+typedef std::pair<CThing* const,NUISystem::CComponent*> QuestEntry;
+typedef std::_Rb_tree_iterator<QuestEntry,std::_Nonconst_traits<QuestEntry> > QuestIterator;
+template QuestIterator& QuestIterator::operator--();

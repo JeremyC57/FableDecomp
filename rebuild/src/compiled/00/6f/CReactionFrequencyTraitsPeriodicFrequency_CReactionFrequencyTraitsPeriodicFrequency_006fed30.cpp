@@ -1,5 +1,5 @@
 // CReactionFrequencyTraits_PeriodicFrequency::CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval, float lowFreqPerMin, float highFreqPerMin) -- periodic reaction frequency: rates per minute and frame counts derived from the frame rate
-// Leaf: ??0CReactionFrequencyTraits_PeriodicFrequency@@
+// Leaf: ??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006FED30, 92 bytes, `ret 0x10`.

@@ -1,0 +1,4 @@
+# leaf ??0CScriptGameResourceObjectMovieBase@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	006e7ab0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+NEQ	NEQ	006e7bd0	c	pickany	30	87	n	n	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z

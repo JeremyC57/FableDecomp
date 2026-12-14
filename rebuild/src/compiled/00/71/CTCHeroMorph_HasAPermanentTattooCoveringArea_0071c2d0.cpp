@@ -1,5 +1,5 @@
 // CTCHeroMorph::HasAPermanentTattooCoveringArea() const -- the body area covered by the first permanent tattoo among the hero's tattoo defs, or 0
-// Leaf: HasAPermanentTattooCoveringArea
+// Leaf: ?HasAPermanentTattooCoveringArea@CTCHeroMorph@@QBEJXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071C2D0, length 140 bytes (+4 int3 padding).
 // Ego_r.pdb: ?HasAPermanentTattooCoveringArea@CTCHeroMorph@@QBEJXZ
 // Callees: CDefClassBase::GetSubDef<CTattooDef>(CDefPointer*) @ 0x005B1EFC (manifest "GetSubDef<CAbilityDef>", propagated;

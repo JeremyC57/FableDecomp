@@ -1,5 +1,4 @@
 // CWideString::operator+=(const CWideString&) -- append another wide string (copy-on-write, shares when empty)
-// Leaf: ??YCWideString@@QAEABV0@ABV0@@Z
 // Retail: Fable.exe @ 0x0099B8D0, 104 bytes (+int3). PDB ??YCWideString@@QAEABV0@ABV0@@Z
 // Callees: CWideString::MakeOwnCopyOfData() 0x0099B560 (label says CCharString; the body works on CWideString),
 // STLport basic_string<wchar_t>::_M_append(const wchar_t*, const wchar_t*, const forward_iterator_tag&)
@@ -10,50 +9,35 @@
 // append(s) -> append(s, s + traits::length(s)) -> _M_append whose iterator tag temporary sits in the dead
 // parameter slot; the accessor is the null-first ternary);
 // an empty string simply shares the other's data block (NoRefs + 1) unless it is itself or empty.
-#include <stddef.h>   // wchar_t = unsigned short under VC7.1 without /Zc:wchar_t
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   0x0099B560
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0099b8d0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??YCWideString@@QAEABV0@ABV0@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS24
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_TOCHARSTRING_BODY
+#define FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
+#define FABLE_RETAIL_STLP_CHAR_TRAITS_LENGTH
+#define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+#define FABLE_RETAIL_STLP_STRING_CSTR_CTOR_TAGGED
 
-extern wchar_t g_FableEmptyWideString[];   // 0x0129A8E0
+#define FABLE_RETAIL_WIDE_CONVERT_PASS33
+#define FABLE_RETAIL_WIDE_APPEND_PASS33
+#include "fable_string.h"
+#include "stlport/fable_string_bodies.h"
+#include <wchar.h>
 
-struct forward_iterator_tag { forward_iterator_tag() {} };
-
-static inline size_t WideLength(const wchar_t* s) { size_t n = 0; while (s[n] != 0) ++n; return n; }
-
-struct CWideBasicString {
-    wchar_t* _M_start;            // +0x00
-    wchar_t* _M_finish;           // +0x04
-    wchar_t* _M_end_of_storage;   // +0x08
-    CWideBasicString& _M_append(const wchar_t* first, const wchar_t* last, const forward_iterator_tag& tag);   // 0x0099C7E0
-    CWideBasicString& append(const wchar_t* first, const wchar_t* last)
-    { return _M_append(first, last, forward_iterator_tag()); }
-    CWideBasicString& append(const wchar_t* s) { return append(s, s + WideLength(s)); }
-};
-
-class CWideStringData { public:
-    CWideBasicString Data;   // +0x00
-    long NoRefs;             // +0x0C
-};
-
-class CWideString { public:
-    CWideStringData* PStringData;   // +0x00
-    protected:
-    void MakeOwnCopyOfData();
-    public:
-       // 0x0099B560
-    const wchar_t* GetText() const { return PStringData == 0 ? g_FableEmptyWideString : PStringData->Data._M_start; }
-    const CWideString& operator+=(const CWideString& other);
-};
-
-const CWideString& CWideString::operator+=(const CWideString& other)
-{
-    if (PStringData != 0)
-    {
-        MakeOwnCopyOfData();
-        PStringData->Data.append(other.GetText());
+namespace {
+// Fidelity: scaffolding, not retail. Request the exact overload.
+template<class T> struct WideAppend {
+    static void Reference() {
+        typedef const T& (T::*Member)(const T&);
+        (void)static_cast<Member>(&T::operator+=);
     }
-    else if (&other != this && other.PStringData != 0)
-    {
-        PStringData = other.PStringData;
-        ++PStringData->NoRefs;
-    }
-    return *this;
+};
+template struct WideAppend<CWideString>;
 }
