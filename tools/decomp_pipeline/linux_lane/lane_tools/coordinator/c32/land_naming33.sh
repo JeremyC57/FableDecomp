@@ -15,7 +15,10 @@ N=${KIT_DIR:-rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/na
 L=$S/landn/$G; rm -rf $L; mkdir -p $L
 # restore only what a landing touches; other agents keep uncommitted notes under rebuild/candidates/manual/pending/ (never touched here)
 TOUCH="rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1 rebuild/candidates/manual/naming/status ghidra_out"
-stop() { echo "CHAIN_STOP $*"; git worktree remove --force $L/headwt 2>/dev/null; git checkout -q -- $TOUCH 2>/dev/null; git clean -fdq rebuild/src rebuild/tests ghidra_out $B 2>/dev/null; exit 1; }
+stop() { echo "CHAIN_STOP $*"; git worktree remove --force $L/headwt 2>/dev/null
+  for i in $(seq 1 60); do [ -e .git/index.lock ] || break; sleep 2; done   # another agent's git call may hold the lock
+  git reset -q -- $B 2>/dev/null; git checkout -q -- $TOUCH rebuild/COVERAGE.json rebuild/COVERAGE.md README.md 2>/dev/null; git clean -fdq rebuild/src rebuild/tests ghidra_out $B 2>/dev/null
+  [ -z "$(git status --porcelain -- $TOUCH $B)" ] || echo "RESTORE_INCOMPLETE: check git status"; exit 1; }
 [ -d $N ] || { echo "no group folder $N"; exit 1; }
 [ -z "$(git status --porcelain -- $TOUCH)" ] || { echo "CHAIN_STOP dirty tree under the landing paths"; exit 1; }
 pgrep -x wineserver32 >/dev/null || { (setsid wineserver -p </dev/null >/dev/null 2>&1 &); sleep 1; (setsid wine cmd /c echo boot </dev/null >/dev/null 2>&1 &); sleep 6; }

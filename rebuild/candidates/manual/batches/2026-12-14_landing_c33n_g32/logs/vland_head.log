@@ -1,0 +1,90 @@
+addr       parity           behav  name
+00cb48a0   WARN RELOC_NAME: ?ComposeCandidateLine@@YIXPAGHPBG@Z -> 00cb2590 labelled 'ImeUI_FormatCompStringDisplay'
+00cb48a0   RELOCATION_MATCH PASS   ImeUi_ProcessMessage
+00cddab0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00cddab0   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00cddab0   MATCH            PASS   operator()
+00cddae0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00cddae0   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00cddae0   RELOCATION_MATCH PASS   Clone
+00cdf360   WARN SHARED_HEADER_AVAILABLE CPersonalScript_GlobalThingsScript (engine/CPersonalScript_GlobalThingsScript.h)
+00cdf360   RELOCATION_MATCH PASS   Alloc
+00cf0ce0   WARN SHARED_HEADER_AVAILABLE CQ_ArenaHoldingScriptScript (engine/CQ_ArenaHoldingScriptScript.h)
+00cf0ce0   MATCH            PASS   GetParentScript
+00cf0d00   WARN SHARED_HEADER_AVAILABLE CQ_ArenaHoldingScriptScript (engine/CQ_ArenaHoldingScriptScript.h)
+00cf0d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cf4df0   WARN SHARED_HEADER_AVAILABLE CQ_ArenaHoldingScriptScript (engine/CQ_ArenaHoldingScriptScript.h)
+00cf4df0   RELOCATION_MATCH PASS   Alloc
+00cf4e90   WARN SHARED_HEADER_AVAILABLE CQ_ArenaHoldingScriptScript (engine/CQ_ArenaHoldingScriptScript.h)
+00cf4e90   MATCH            PASS   GetParentScript
+00cf4ea0   WARN SHARED_HEADER_AVAILABLE CQ_ArenaHoldingScriptScript (engine/CQ_ArenaHoldingScriptScript.h)
+00cf4ea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d373d0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d373d0   RELOCATION_MATCH PASS   Alloc
+00d37470   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d37470   MATCH            PASS   GetParentScript
+00d37480   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d37480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d374a0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d374a0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d374a0   RELOCATION_MATCH PASS   Init
+00d71a30   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d71a30   RELOCATION_MATCH PASS   Init
+00d71a70   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d71a70   RELOCATION_MATCH PASS   OnPredicateFail
+00d728a0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d728a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9c560   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9c560   RELOCATION_MATCH PASS   Alloc
+00d9c600   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9c600   MATCH            PASS   GetParentScript
+00d9c660   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9c660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9e1e0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9e1e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da6560   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da6560   RELOCATION_MATCH PASS   Alloc
+00da6600   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da6600   MATCH            PASS   GetParentScript
+00da6610   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da6610   RELOCATION_MATCH PASS   Init
+00da6650   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da6650   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da77f0   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da77f0   RELOCATION_MATCH PASS   SuspendableProcess
+00eec750   RELOCATION_MATCH PASS   Alloc
+00eed5d0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_alextestScript (engine/CPersonalScript_alextestScript.h)
+00eed5d0   RELOCATION_MATCH PASS   Alloc
+00f270a0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00f270a0   WARN SHARED_HEADER_AVAILABLE CHeroSoulsCreatureDef (engine/CHeroSoulsCreatureDef.h)
+00f270a0   MATCH            PASS   GetSizeofClass
+
+WINS: 28
+  00cb48a0 RELOCATION_MATCH _global::?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z
+  00cddab0 MATCH NScript::CIsThingConscious::??RCIsThingConscious@NScript@@UBE_NXZ
+  00cddae0 RELOCATION_MATCH NScript::CIsThingConscious::?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ
+  00cdf360 RELOCATION_MATCH NScript::CPersonalScript_GlobalThingsScript::CDragonGate::?Alloc@CDragonGate@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00cf0ce0 MATCH NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::?GetParentScript@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ
+  00cf0d00 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::??_GCEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z
+  00cf4df0 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CFanMarker::?Alloc@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00cf4e90 MATCH NScript::CQ_ArenaHoldingScriptScript::CFanMarker::?GetParentScript@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ
+  00cf4ea0 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CFanMarker::??_GCFanMarker@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z
+  00d373d0 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Villager::?Alloc@CFH_Villager@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d37470 MATCH NScript::CQ_FireHeartScript::CFH_Villager::?GetParentScript@CFH_Villager@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d37480 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Villager::??_GCFH_Villager@CQ_FireHeartScript@NScript@@UAEPAXI@Z
+  00d374a0 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Villager::?Init@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ
+  00d71a30 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::?Init@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+  00d71a70 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::?OnPredicateFail@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+  00d728a0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::??_GCHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00d9c560 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d9c600 MATCH NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::?GetParentScript@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d9c660 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::??_GCOrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+  00d9e1e0 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::??_GCQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+  00da6560 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CGuardToLeadTheWay::?Alloc@CGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00da6600 MATCH NScript::CQ_MinionClifftopChaseScript::CGuardToLeadTheWay::?GetParentScript@CGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@UBEPAVCScriptBase@@XZ
+  00da6610 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CGuardToLeadTheWay::?Init@CGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00da6650 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CGuardToLeadTheWay::??_GCGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00da77f0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_MinionClifftopChaseScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00eec750 RELOCATION_MATCH NScript::CGlobal_GiveHeroItemsFromRewardChestScript::?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eed5d0 RELOCATION_MATCH NScript::CPersonalScript_alextestScript::CSignpost::?Alloc@CSignpost@CPersonalScript_alextestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00f270a0 MATCH CHeroSoulsCreatureDef::?GetSizeofClass@CHeroSoulsCreatureDef@@UAEKXZ

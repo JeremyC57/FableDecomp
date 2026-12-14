@@ -7,7 +7,10 @@ big=$(git status --porcelain --untracked-files=all | awk '$1=="??"{print $2}' | 
 python3 tools/decomp_pipeline/crawl/build_data_vas.py "$FABLE_EXE" --out rebuild/oracles/data_vas.tsv 2>&1 | tail -1
 (timeout 900 python3 tools/write_decomp_dashboard.py && timeout 300 python3 tools/update_readme_progress.py) 2>&1 | tail -1
 m=$(python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/bindings_multi_check.py rebuild/oracles/reloc_bindings.tsv | head -1); echo "multi $m"; [ "$m" = "${MULTI:-20}" ] || stop multi
-git add -A rebuild docs tools README.md && git commit -q -F - <<EOM || stop commit
+# another agent's git call can hold .git/index.lock for a moment: wait for it (up to 2 min) before each git step that takes the lock
+waitlock() { for i in $(seq 1 60); do [ -e .git/index.lock ] || return 0; sleep 2; done; return 1; }
+waitlock || stop "index.lock held for 2 min"
+git add -A rebuild docs tools README.md && waitlock && git commit -q -F - <<EOM || stop commit
 $1
 
 $2
