@@ -1,0 +1,12 @@
+trial	source	spelling	grade	homed_and_reloaded_pointer	realigned_frame	packed_ops	note
+retail	Fable.exe 0x00ADE080	-	-	yes: 0x00ADE330 mov [esp+24h],eax ; 0x00ADE334 mov eax,[esp+24h]	yes (0x00ADE083 and esp,-16)	39	the block 0x00ADE334..0x00ADE3B5; [esp+24h] never read again
+debug	FableWin.exe 0x03313830 (VC10 /Od)	-	-	yes: 0x0331396D mov [ebp-0D0h],ecx ; 0x03313973 mov eax,[ebp-0D0h]	yes (0x03313836 and esp,-16)	39	the same 40 instructions and registers at 0x03313973..0x033139F0; only frame slots differ
+asm	g09 row + engine/C3DBoundingBoxOBBSSE.h (VC7.1 RTM 3077, /O2 /Oy /W3)	GF_SSE_BOX_INITIALISE_FROM_OBB macro	RELOCATION_MATCH PASS (2735 v 2735, strict)	yes: mov [esp+24h],eax ; mov eax,[esp+24h]	yes	39	byte match
+i1	pending/2026-12-14_pass33_rows/obb/i1.cpp (re-measured 2026-12-14)	<xmmintrin.h>: _mm_load_ps / _mm_add_ps / _mm_sub_ps / _mm_min_ps / _mm_max_ps / _mm_store_ps through diag_ptr	DIFFER(2745v2735) PASS	no (the array address stays in a register)	yes	37	VC7.1 chooses its own registers, interleaves each centre copy with its op
+i4	pending/2026-12-14_pass33_rows/obb/i4.cpp (re-measured 2026-12-14)	i1 with __m128 dereference loads / stores	DIFFER(2739v2735) PASS	no	yes	37	closest whole-row miss
+i2	obb/ATTEMPTS.tsv (row agent)	i1 on the array directly	DIFFER(2745v2735) PASS	no (row agent note: no frame reload of diag_ptr either way)	yes	-	-
+i3	obb/ATTEMPTS.tsv (row agent)	lo = p; hi = p; then min / max	SRC_FAIL	-	-	-	draft error, not retried
+codex-cpp	codex_answers/obb/OBB_SHAPES.tsv cpp-* (27) + OBB_EXTRA.tsv cpp-post-* (9)	36 plain-C++ spellings (component / vector arithmetic, interval v sequential, loops, references, nested extrema)	all DIFFER (3111..4035 v 2735)	no	-	0	plain C++ emits no packed SIMD under VC7.1 (no vectoriser; 210 spellings, naming/2026-11-05_asm_helpers_r2/ATTEMPTS_UNIVERSAL.tsv)
+codex-intr	codex_answers/obb/OBB_SHAPES.tsv intr-* (24)	24 intrinsic spellings	all DIFFER (2689..2857 v 2735)	not recorded by Codex	-	-	sizes from Codex's table, not re-measured here
+codex-matrix	codex_answers/obb/OBB_SHAPES.tsv matrix-* (24)	24 matrix-order variants of the intrinsic block	all DIFFER (2745 v 2735)	not recorded by Codex	-	-	sizes from Codex's table, not re-measured here
+codex-kernel	codex_answers/obb/OBB_KERNEL.tsv (24)	the asm macro under 24 lane / order variants	2735; XYZ-0-1 / XYZ-1-1 0 differing bytes	yes	-	39	the asm form this kit lands (XYZ order)

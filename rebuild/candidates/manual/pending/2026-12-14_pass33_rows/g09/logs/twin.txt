@@ -1,0 +1,9 @@
+engine/C3DBoundingBoxOBBSSE.h            vc71-hdr-asm       OK
+engine/C3DBoundingBoxOBBSSE.h            vc71-hdr-portable  OK
+test_C3DBoundingBoxOBBSSE.cpp            vc71-asm           PASS   test_C3DBoundingBoxOBBSSE asm: PASS (36864 vectors, 0 errors)
+test_C3DBoundingBoxOBBSSE.cpp            vc71-dual          PASS   test_C3DBoundingBoxOBBSSE asm+portable: PASS (36864 vectors, 0 errors)
+test_C3DBoundingBoxOBBSSE.cpp            vc71-portable      PASS   test_C3DBoundingBoxOBBSSE portable: PASS (36864 vectors, 0 errors)
+engine/C3DBoundingBoxOBBSSE.h            gxx-hdr            OK
+test_C3DBoundingBoxOBBSSE.cpp            gxx-portable       PASS   test_C3DBoundingBoxOBBSSE portable: PASS (36864 vectors, 0 errors)
+test_C3DBoundingBoxOBBSSE.cpp            gxx-m32-compile    SKIPPED   no 32-bit glibc headers on this host (the VC7.1 steps are the 32-bit build)
+TWIN_STEPS 8 FAILED 0

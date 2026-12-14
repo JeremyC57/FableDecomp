@@ -1,0 +1,2 @@
+address	leaf	module	name	codex_label	pdb	desc	manifest_now
+00ade080	?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z	C3DBoundingBox	InitialiseFromOBB	C3DBoundingBox::InitialiseFromOBB	y (Ego_r, FableWin, Ego_d)	-	C3DBoundingBox::InitialiseFromOBB

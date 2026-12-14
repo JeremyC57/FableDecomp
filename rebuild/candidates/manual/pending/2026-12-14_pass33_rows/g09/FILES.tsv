@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind
+rebuild/include/engine/C3DBoundingBoxOBBSSE.h	f38b7b94904bcc9678a2c17690b3d377c5c1678b	128	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g09/stage/rebuild/include/engine/C3DBoundingBoxOBBSSE.h	helper header
+rebuild/tests/portable/test_C3DBoundingBoxOBBSSE.cpp	fd19342b409bf8f8d1fbd570923121dab3e89fff	83	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g09/stage/rebuild/tests/portable/test_C3DBoundingBoxOBBSSE.cpp	dual-path test
+rebuild/src/compiled/00/ad/C3DBoundingBox_InitialiseFromOBB_00ade080.cpp	c0b8fe1246a92dc7358b9a3593a61843c43abc84	84	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g09/stage/rebuild/src/compiled/00/ad/C3DBoundingBox_InitialiseFromOBB_00ade080.cpp	new row source
+rebuild/tests/00/ad/C3DBoundingBox_InitialiseFromOBB_00ade080_test.cpp	fd849d1343ac439ca2dcebab3f477516b5f31ead	81	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g09/stage/rebuild/tests/00/ad/C3DBoundingBox_InitialiseFromOBB_00ade080_test.cpp	new row test
