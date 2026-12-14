@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0088eda0	-	->	agree_pdb	1	?CameraUseScreenEffect@CGameScriptInterface@@UBEXMMM@Z
+MOVE	0088edb0	-	->	agree_pdb	1	?CameraCancelScreenEffect@CGameScriptInterface@@UBEXXZ
+MOVE	00a7a5e0	-	->	agree_pdb	1	?InitialiseLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

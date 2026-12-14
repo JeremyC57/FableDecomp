@@ -1,0 +1,3 @@
+00a7a5e0	?InitialiseLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@@Z	RELOCATION_MATCH	?InitialiseLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@@Z
+0088edb0	?CameraCancelScreenEffect@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?CameraCancelScreenEffect@CGameScriptInterface@@UBEXXZ
+0088eda0	?CameraUseScreenEffect@CGameScriptInterface@@UBEXMMM@Z	RELOCATION_MATCH	?CameraUseScreenEffect@CGameScriptInterface@@UBEXMMM@Z

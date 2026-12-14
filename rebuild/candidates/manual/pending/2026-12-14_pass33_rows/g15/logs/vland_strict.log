@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00a7a5e0   RELOCATION_MATCH PASS   InitialiseLines
+0088edb0   MATCH            PASS   CameraCancelScreenEffect
+0088eda0   MATCH            PASS   CameraUseScreenEffect
+
+WINS: 3
+  00a7a5e0 RELOCATION_MATCH CNavQuadTree::?InitialiseLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@@Z
+  0088edb0 MATCH CGameScriptInterface::?CameraCancelScreenEffect@CGameScriptInterface@@UBEXXZ
+  0088eda0 MATCH CGameScriptInterface::?CameraUseScreenEffect@CGameScriptInterface@@UBEXMMM@Z
