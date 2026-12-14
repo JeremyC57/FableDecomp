@@ -1,0 +1,36 @@
+address	unit	reason
+00693b30	respell/00693b30	PK: 2 gained copies not EQ and reachable
+006a3130	respell/006a3130	PK: 4 gained copies not EQ and reachable
+006a3180	respell/006a3180	PK: 4 gained copies not EQ and reachable
+006a31d0	respell/006a31d0	PK: 4 gained copies not EQ and reachable
+006a3220	respell/006a3220	PK: 4 gained copies not EQ and reachable
+006a3300	respell/006a3300	PK: 4 gained copies not EQ and reachable
+006ac910	respell/006ac910	PK: 1 NEQ copies (HEAD 0)
+006e11f0	respell/006e11f0	PK: 1 gained copies not EQ and reachable
+006e4bd0	respell/006e4bd0	PK: 4 gained copies not EQ and reachable
+0082c5e0	respell/0082c5e0	PK: 10 gained copies not EQ and reachable
+009e6fa0	respell/009e6fa0	PK: 2 gained copies not EQ and reachable
+009e7590	respell/009e7590	PK: 2 gained copies not EQ and reachable
+00438570	rows/00651273/respell/00438570	NAME: NO_DESCRIPTIVE at 013b878c: ?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A
+004b1590	respell/004b1590	TRACKER: MORE_SPELLINGS 004b8c50 split_unknown 4 -> 5 ?clear@?$CSTLList@UCObjective@@@@QAEXXZ (004b4770) || ?clear@?$_List_base@VCObjective@CQuestManager@@V?$allocator@VCObjective@CQuestManager@@@std@@@std@@QAEXXZ (004b1590) || ?clear@CObjectiveList@@QAEXXZ (004b4aa0) || ?clear@CRetailList_WideString@@QAEXXZ
+004df7ff	respell/004df7ff	TRACKER: NEW_SPLIT 004dd12f standin -> split_unknown ??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@ (004df7ff) || ?CopyBackBufferToTexture_InitSurface2@ListNodeOwner_004dd12f@@QAEPAU1@KK@Z (self)
+004e76df	respell/004e76df	TRACKER: NEW_SPLIT 004dd170 standin -> split_unknown ??0?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVC (004e76df) || ?TextureFormat_Handler_01@ListNodeOwner_004dd170@@QAEPAU1@KK@Z (self)
+00656fab	respell/00656fab	TRACKER: NEW_SPLIT 00515c20 standin -> split_unknown ?erase@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEPAVC2DCoordI@@PAV3@0@Z (00656fab) || ?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z (self)
+00651a7e	respell/00651a7e	TRACKER: NEW_SPLIT 00651a7e agree_unverified -> split_fixable ??0CDrawAbilityButtons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (self) || ??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z (006579b0)
+0071c7c0	respell/0071c7c0	TRACKER: NEW_SPLIT 0071c7c0 agree_unverified -> split_fixable ?AddParticles@CTCHeroMorph@@AAEXW4EHeroMorphType@@M@Z (self) || ?AddParticles@CTCHeroMorph@@QAEXJM@Z (0071de80)
+004d545a	respell/004d545a	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (9 BAD lines) / head: GATE2 BAD (1 BAD lines))
+004d54b2	respell/004d54b2	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (9 BAD lines) / head: GATE2 BAD (1 BAD lines))
+004db15e	respell/004db15e	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (8 BAD lines) / head: GATE2 BAD (3 BAD lines))
+004dc991	respell/004dc991	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (10 BAD lines) / head: GATE2 BAD (5 BAD lines))
+004dca3a	respell/004dca3a	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (10 BAD lines) / head: GATE2 BAD (1 BAD lines))
+004e0900	respell/004e0900	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (3 BAD lines))
+004e7cc3	respell/004e7cc3	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+0065ef94	respell/0065ef94	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (3 BAD lines))
+007bcf67	respell/007bcf67	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (10 BAD lines) / head: GATE2 BAD (1 BAD lines))
+007bf460	respell/007bf460	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (11 BAD lines) / head: GATE2 BAD (7 BAD lines))
+008ed650	respell/008ed650	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+007f1930	respell/007f1930	LINK: LNK2005 ??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z defined in 007f1ee0.obj and 007f1930.obj (HEAD link has no such duplicate)
+00807b70	respell/00807b70	LINK: LNK2005 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ defined in 00a01b50.obj and 00807b70.obj (HEAD link has no such duplicate)
+00659c7e	respell/00659c7e	TRACKER: NEW_SPLIT 0065ef94 agree_unverified -> split_fixable ??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z (00659c7e) || ??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z (self)
+007f1b70	respell/007f1b70	LINK: LNK2005 ??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z defined in 007f1ee0.obj and 007f1b70.obj (HEAD link has no such duplicate)
+00809d60	respell/00809d60	LINK: LNK2005 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ defined in 00a01b50.obj and 00809d60.obj (HEAD link has no such duplicate)

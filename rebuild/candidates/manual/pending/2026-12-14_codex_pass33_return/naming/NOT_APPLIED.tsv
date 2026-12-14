@@ -166,6 +166,41 @@ respell/00d45060	00d45060	g07: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: G
 rows/005a94bd/respell/005bc988	005bc988	g07: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
 rows/005a94bd/respell/005bcae3	005bcae3	g07: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
 respell/00cdbf70	00cdbf70	g07: PK: 2 gained copies not EQ and reachable
+respell/00693b30	00693b30	g08: PK: 2 gained copies not EQ and reachable
+respell/006a3130	006a3130	g08: PK: 4 gained copies not EQ and reachable
+respell/006a3180	006a3180	g08: PK: 4 gained copies not EQ and reachable
+respell/006a31d0	006a31d0	g08: PK: 4 gained copies not EQ and reachable
+respell/006a3220	006a3220	g08: PK: 4 gained copies not EQ and reachable
+respell/006a3300	006a3300	g08: PK: 4 gained copies not EQ and reachable
+respell/006ac910	006ac910	g08: PK: 1 NEQ copies (HEAD 0)
+respell/006e11f0	006e11f0	g08: PK: 1 gained copies not EQ and reachable
+respell/006e4bd0	006e4bd0	g08: PK: 4 gained copies not EQ and reachable
+respell/0082c5e0	0082c5e0	g08: PK: 10 gained copies not EQ and reachable
+respell/009e6fa0	009e6fa0	g08: PK: 2 gained copies not EQ and reachable
+respell/009e7590	009e7590	g08: PK: 2 gained copies not EQ and reachable
+rows/00651273/respell/00438570	00438570	g08: NAME: NO_DESCRIPTIVE at 013b878c: ?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A
+respell/004b1590	004b1590	g08: TRACKER: MORE_SPELLINGS 004b8c50 split_unknown 4 -> 5 ?clear@?$CSTLList@UCObjective@@@@QAEXXZ (004b4770) || ?clear@?$_List_base@VCObjective@CQuestManager@@V?$allocator@VCObjective@CQuestManager@@@std@@@std@@QAEXXZ (004b1590) || ?clear@CObjectiveList@@QAEXXZ (004b4aa0) || ?clear@CRetailList_WideString@@QAEXXZ
+respell/004df7ff	004df7ff	g08: TRACKER: NEW_SPLIT 004dd12f standin -> split_unknown ??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@ (004df7ff) || ?CopyBackBufferToTexture_InitSurface2@ListNodeOwner_004dd12f@@QAEPAU1@KK@Z (self)
+respell/004e76df	004e76df	g08: TRACKER: NEW_SPLIT 004dd170 standin -> split_unknown ??0?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVC (004e76df) || ?TextureFormat_Handler_01@ListNodeOwner_004dd170@@QAEPAU1@KK@Z (self)
+respell/00656fab	00656fab	g08: TRACKER: NEW_SPLIT 00515c20 standin -> split_unknown ?erase@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEPAVC2DCoordI@@PAV3@0@Z (00656fab) || ?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z (self)
+respell/00651a7e	00651a7e	g08: TRACKER: NEW_SPLIT 00651a7e agree_unverified -> split_fixable ??0CDrawAbilityButtons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (self) || ??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z (006579b0)
+respell/0071c7c0	0071c7c0	g08: TRACKER: NEW_SPLIT 0071c7c0 agree_unverified -> split_fixable ?AddParticles@CTCHeroMorph@@AAEXW4EHeroMorphType@@M@Z (self) || ?AddParticles@CTCHeroMorph@@QAEXJM@Z (0071de80)
+respell/004d545a	004d545a	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (9 BAD lines) / head: GATE2 BAD (1 BAD lines))
+respell/004d54b2	004d54b2	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (9 BAD lines) / head: GATE2 BAD (1 BAD lines))
+respell/004db15e	004db15e	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (8 BAD lines) / head: GATE2 BAD (3 BAD lines))
+respell/004dc991	004dc991	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (10 BAD lines) / head: GATE2 BAD (5 BAD lines))
+respell/004dca3a	004dca3a	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (10 BAD lines) / head: GATE2 BAD (1 BAD lines))
+respell/004e0900	004e0900	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (3 BAD lines))
+respell/004e7cc3	004e7cc3	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+respell/0065ef94	0065ef94	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (3 BAD lines))
+respell/007bcf67	007bcf67	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (10 BAD lines) / head: GATE2 BAD (1 BAD lines))
+respell/007bf460	007bf460	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (11 BAD lines) / head: GATE2 BAD (7 BAD lines))
+respell/008ed650	008ed650	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+respell/007f1930	007f1930	g08: LINK: LNK2005 ??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z defined in 007f1ee0.obj and 007f1930.obj (HEAD link has no such duplicate)
+respell/00807b70	00807b70	g08: LINK: LNK2005 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ defined in 00a01b50.obj and 00807b70.obj (HEAD link has no such duplicate)
+respell/00659c7e	00659c7e	g08: TRACKER: NEW_SPLIT 0065ef94 agree_unverified -> split_fixable ??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z (00659c7e) || ??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z (self)
+respell/007f1b70	007f1b70	g08: LINK: LNK2005 ??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z defined in 007f1ee0.obj and 007f1b70.obj (HEAD link has no such duplicate)
+respell/00809d60	00809d60	g08: LINK: LNK2005 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ defined in 00a01b50.obj and 00809d60.obj (HEAD link has no such duplicate)
 respell/00a15140	00a15140	g10: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a76060	00a76060	g10: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a792e0	00a792e0	g10: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
