@@ -1,0 +1,12 @@
+table	action	symbol_or_address	target_or_symbol	address_or_status	leaf
+reloc_bindings	remove	?InsertFixup@CMemoryAllocatorVariableSize@@QAEXPAUCMemoryArea@@@Z	00a64740	00a64e70
+reloc_bindings	remove	?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	00a646e0	00a64910
+self_symbols	append	00a64680	?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	MATCH	?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+self_symbols	append	00a646e0	?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	MATCH	?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+self_symbols	append	00a64740	?InsertFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	MATCH	?InsertFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+reloc_bindings	add	?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	00a646e0	00a64910
+self_symbols	append	00a64910	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z	RELOCATION_MATCH	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z
+reloc_bindings	add	?InsertFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	00a64740	00a64e70
+self_symbols	append	00a64e70	?InsertIntoTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@0@Z	RELOCATION_MATCH	?InsertIntoTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@0@Z
+reloc_bindings	add	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z	00a64910	00a64ef0
+self_symbols	append	00a64ef0	?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	RELOCATION_MATCH	?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z

@@ -1,0 +1,3 @@
+address	module	source	test	pass	flags
+007badd0	CTCTrespasser	00/7b/CTCTrespasser_GetDeedType_007badd0.cpp	00/7b/CTCTrespasser_GetDeedType_007badd0_test.cpp	007badd0_TEST PASS	
+007bb1f0	CTCTrespasser	00/7b/CTCTrespasser_FrameUpdate_007bb1f0.cpp	00/7b/CTCTrespasser_FrameUpdate_007bb1f0_test.cpp	007bb1f0_TEST PASS	

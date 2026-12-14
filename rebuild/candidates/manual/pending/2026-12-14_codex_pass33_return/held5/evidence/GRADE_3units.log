@@ -1,0 +1,22 @@
+# final strict grade (strict headers + strict leaf), sandbox root + $S/v33/include overlay; final2 = allocator unit after the IsNodeBlack edit
+00752b00   RELOCATION_MATCH PASS   SetHeadLooking
+007bb1f0   RELOCATION_MATCH PASS   FrameUpdate
+00a64ef0   RELOCATION_MATCH PASS   RemoveFromTree
+007bb660   RELOCATION_MATCH PASS   GetAllThings
+00700780   RELOCATION_MATCH PASS   AttachOpinionSource
+00751fc0   RELOCATION_MATCH PASS   IsWithinYZHeadRange
+007badd0   MATCH            PASS   GetDeedType
+00a64680   MATCH            PASS   RotateLeft
+00a646e0   MATCH            PASS   RotateRight
+00a64740   MATCH            PASS   InsertFixup
+00a64910   RELOCATION_MATCH PASS   RemoveFromTreeFixup
+00a64e70   RELOCATION_MATCH PASS   InsertIntoTree
+WINS: 12
+# final2
+00a64ef0   RELOCATION_MATCH PASS   RemoveFromTree
+00a64680   MATCH            PASS   RotateLeft
+00a646e0   MATCH            PASS   RotateRight
+00a64740   MATCH            PASS   InsertFixup
+00a64910   RELOCATION_MATCH PASS   RemoveFromTreeFixup
+00a64e70   RELOCATION_MATCH PASS   InsertIntoTree
+WINS: 6

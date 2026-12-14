@@ -1,0 +1,7 @@
+image	va	name (PDB name for the PDB builds, staged name for retail)	first child field read from the node argument	meaning (Ego_r.pdb CMemoryArea: +0x04 PRightChild, +0x10 PLeftChild)
+retail	00a64680	RotateLeft (staged; no landed row)	+0x4	node->PRightChild first = a left rotation
+retail	00a646e0	RotateRight (staged; landed today as RotateLeft)	+0x10	node->PLeftChild first = a right rotation
+ego_r.exe	00c06600	CMemoryAllocatorVariableSize::RotateLeft	+0x4	node->PRightChild first = a left rotation
+ego_r.exe	00c06660	CMemoryAllocatorVariableSize::RotateRight	+0x10	node->PLeftChild first = a right rotation
+FableWin.exe	033c0470	CMemoryAllocatorVariableSize::RotateLeft	+0x4	node->PRightChild first = a left rotation
+FableWin.exe	033c0580	CMemoryAllocatorVariableSize::RotateRight	+0x10	node->PLeftChild first = a right rotation

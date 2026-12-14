@@ -1,0 +1,128 @@
+# calldir.py: direct call / jmp edges between functions (manifest + catalog starts) in an address window; FORWARD = caller address < callee address
+window 00c20720..00c21d30: 49 functions, 218 direct call/jmp edges leaving a function, 115 to a function in the window, 0 FORWARD (caller < callee)
+window 00c1f000..00c24000: 320 functions, 545 direct call/jmp edges leaving a function, 175 to a function in the window, 33 FORWARD (caller < callee)
+  FORWARD 00c1fed0 CVtable_012b3498::`scalar deleting destructor' +3 call -> 00c1fef0 CVtable_012b3420::CVtable_012b3420
+  FORWARD 00c1ff00 CVtable_012b34bc::`scalar deleting destructor' +3 call -> 00c1ff20 _unattributed::~CVtable_012b3420_Derived_00c1ff20
+  FORWARD 00c1ff70 CVtable_012b34e0::`scalar deleting destructor' +3 call -> 00c1ff90 _unattributed::~CVtable_012b3420_Derived_00c1ff90
+  FORWARD 00c1ffe0 CVtable_012b3504::`scalar deleting destructor' +3 call -> 00c20000 _unattributed::~CVtable_012b3420_Derived_00c20000
+  FORWARD 00c200b0 CVtable_012b3594::`scalar deleting destructor' +3 call -> 00c200d0 _unattributed::SPair_00c200d0
+  FORWARD 00c20130 CVtable_012b35b8::`scalar deleting destructor' +3 call -> 00c20150 _unattributed::SPair_00c20150
+  FORWARD 00c201b0 CVtable_012b35dc::`scalar deleting destructor' +3 call -> 00c201d0 _unattributed::SPair_00c201d0
+  FORWARD 00c202d0 CVtable_012b3600::`scalar deleting destructor' +3 call -> 00c202f0 CVtable_012b3420_Derived_00c202f0::~CVtable_012b3420_Derived_00c202f0
+  FORWARD 00c21620 CSoundEvent::Stop +9d call -> 00c21f30 CTCInventoryAbilities::AddLearnedExpression
+  FORWARD 00c21780 CSoundEvent::Play +f4 call -> 00c22100 CSoundEventSet::AllocateHandle
+  FORWARD 00c21f30 CTCInventoryAbilities::AddLearnedExpression +10 call -> 00c22820 CTexture::GetNoLevels
+  FORWARD 00c22040 CTCInventoryAbilities::AddLearnedExpression +13 call -> 00c22a20 CTexture::GetNoLevels
+  FORWARD 00c222b0 CTCInventoryAbilities::AddLearnedExpression +13 call -> 00c22b20 CTexture::GetNoLevels
+  FORWARD 00c222d0 CSoundEventSet::CSoundEventSet +4b call -> 00c239b0 _global::NScript_CEvent_InitializeSubscriptions
+  FORWARD 00c222d0 CSoundEventSet::CSoundEventSet +5e call -> 00c23c10 _global::NScript_InitializeEventSubscription
+  FORWARD 00c222d0 CSoundEventSet::CSoundEventSet +6e call -> 00c23c10 _global::NScript_InitializeEventSubscription
+  FORWARD 00c222d0 CSoundEventSet::CSoundEventSet +7c call -> 00c23c10 _global::NScript_InitializeEventSubscription
+  FORWARD 00c222d0 CSoundEventSet::CSoundEventSet +8d call -> 00c23c10 _global::NScript_InitializeEventSubscription
+  FORWARD 00c222d0 CSoundEventSet::CSoundEventSet +9e call -> 00c23c10 _global::NScript_InitializeEventSubscription
+  FORWARD 00c222d0 CSoundEventSet::CSoundEventSet +af call -> 00c23c10 _global::NScript_InitializeEventSubscription
+  FORWARD 00c222d0 CSoundEventSet::CSoundEventSet +13f call -> 00c23e00 _global::NScript_CEvent_InitializeActionParameters
+  FORWARD 00c222d0 CSoundEventSet::CSoundEventSet +152 call -> 00c23c10 _global::NScript_InitializeEventSubscription
+  FORWARD 00c22520 CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet +f8 call -> 00c22a00 CBankArray::~CBankArray
+  FORWARD 00c22520 CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet +108 call -> 00c23fe0 CVtable_012b3a9c::~CVtable_012b3a9c
+  FORWARD 00c22520 CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet +1e5 call -> 00c22a00 CBankArray::~CBankArray
+  FORWARD 00c22520 CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet +1f0 call -> 00c22a00 CBankArray::~CBankArray
+  FORWARD 00c22520 CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet +1fb call -> 00c22a00 CBankArray::~CBankArray
+  FORWARD 00c22520 CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet +203 call -> 00c22a00 CBankArray::~CBankArray
+  FORWARD 00c22520 CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet +20b call -> 00c22a00 CBankArray::~CBankArray
+  FORWARD 00c22520 CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet +213 call -> 00c22a00 CBankArray::~CBankArray
+  FORWARD 00c22520 CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet +220 call -> 00c23ba0 CVtable_012b3a94::~CVtable_012b3a94
+  FORWARD 00c23be0 CVtable_012b3a94::vfunc_1 +10 call -> 00c23c00 CAIStateGroup_HoverHornetQueen::GetNextCirclePoint
+  FORWARD 00c23dd0 CVtable_012b3820::vfunc_1 +10 call -> 00c23df0 CAIStateGroup_HoverHornetQueen::GetNextCirclePoint
+window 00a64500..00a65c00: 34 functions, 37 direct call/jmp edges leaving a function, 35 to a function in the window, 1 FORWARD (caller < callee)
+  FORWARD 00a65930 CMemoryAllocatorVariableSize::CMemoryAllocatorVariableSize +8 call -> 00a65ad0 CMemoryAllocatorBase::CMemoryAllocatorBase
+window 00751700..00753400: 36 functions, 121 direct call/jmp edges leaving a function, 25 to a function in the window, 0 FORWARD (caller < callee)
+window 007bad00..007bb700: 17 functions, 92 direct call/jmp edges leaving a function, 4 to a function in the window, 1 FORWARD (caller < callee)
+  FORWARD 007bb1f0 CTCTrespasser::FrameUpdate +135 call -> 007bb660 CThingSearchTools::GetAllThings
+
+# per function, window 00c20300..00c22100 (in: callees inside the window, out: callees outside)
+00c20370	CTCScriptedControl::IsActive	in:	out:00c256f0
+00c20390	CSoundPosition::CSoundPosition	in:	out:
+00c203a0	CMessageListOwner_00c203a0::CMessageListOwner_00c203a0	in:	out:00c1bd10
+00c203c0	CPersistTraits<long>::TransferOut	in:	out:00c1bb20
+00c203e0	CBrainOutput::SetAsPumpCombatActions	in:	out:00c1bb40
+00c20400	CPersistTraits<long>::TransferOut	in:	out:00c1bb60
+00c20420	CPKVoiceParams::SetScale	in:	out:00c1bc70
+00c20440	CPKVoiceParams::SetFilter_00c20440	in:	out:00c1bbd0
+00c20460	CBrainOutput::SetAsPumpCombatActions	in:	out:00c1bc10
+00c20480	CPKVoiceParams::SetMinDistance	in:	out:00c1bb80
+00c204a0	CPKVoiceParams::SetMaxDistance	in:	out:00c1bba0
+00c204c0	COverriddenChickenSign::SetWordA	in:	out:00c0aee0 00c0af00 00c1baa0 00c1bab0 00c1bbc0 00c1bbe0 00c1bbf0
+00c20560	std::bind2nd<std::greater<long>,long>	in:	out:00c1bc00
+00c20580	CSoundPlayParameterOverride::ApplyTo	in:	out:00c1b9c0 00c1b9e0 00c1ba00 00c1ba60 00c1ba70 00c1ba80 00c1ba90 00c1baa0 00c1bab0 00c1bac0 00c1bad0 00c1bb00 00c1bb20 00c1bb40 00c1bb60 00c1bb80 00c1bba0 00c1bbc0 00c1bbd0 00c1bbe0 00c1bbf0 00c1bc00 00c1bc10 00c1bc70 00c25c60
+00c206e0	CSoundEvent::GetPlaybackKind	in:	out:
+00c20720	CSoundEvent::CheckState	in:	out:
+00c20750	CSoundEvent::GetActivePlayer	in:00c20720	out:
+00c207a0	CUnprovenStateObject_00C20720::IsState5_00C207A0	in:00c20720	out:
+00c207c0	CSoundEvent::IsWaitingOrPlayingPhysical	in:00c20720	out:
+00c207f0	CSoundEvent::~CSoundEvent	in:00c20720	out:00c25ca0
+00c20810	CSoundEvent::StopListening	in:00c20720	out:
+00c20840	CSoundEvent::IsActive	in:	out:
+00c20850	CSoundEvent::WaitForData	in:00c20720	out:
+00c20880	CSoundEvent::WaitForMemory	in:00c20720	out:00c25c60 00c34410 00c351b0
+00c208e0	CSoundEvent::StopWaitingForMemory	in:00c20720	out:
+00c20920	CSoundEvent::StopWaitingForData	in:00c20720	out:
+00c20950	CSoundEvent::WaitForPhysicalPlayer	in:00c20720	out:00c25c60 00c26410 00c34410 00c351b0
+00c209c0	CSoundEvent::StopWaitingForPhysicalPlayer	in:00c20720	out:00c26480
+00c20a20	CSoundEvent::PlayPhysical	in:00c20390 00c20720	out:00c26410 00c271f0 00c34410 00c34440 00c345f0 00c34600
+00c20b00	CSoundEvent::PlayVirtual	in:00c20720	out:00c25c60 00c34410 00c351b0
+00c20b50	CSoundEvent::StopPhysical	in:00c20720	out:00c26480 00c27a60
+00c20bb0	CSoundEvent::StopVirtual	in:00c20720	out:
+00c20be0	CSoundEvent::GetLevel	in:00c20720 00c20750	out:
+00c20c10	CSoundEvent::IsAudible	in:00c20be0	out:
+00c20c50	CSoundEvent::SetParam70	in:00c20720	out:00c344d0
+00c20c80	CSoundEvent::SetUserGain	in:00c20720	out:00c34500
+00c20cb0	CSoundEvent::HasPositiveGain	in:00c20720	out:00c34440
+00c20ce0	CSoundEvent::SetPriority	in:00c20720	out:00c26410 00c26480
+00c20df0	CSoundEvent::ResetLevel	in:00c20720 00c20750 00c20810 00c20ce0	out:
+00c20e50	CSoundEvent::Set3DPosition	in:00c20720	out:00c345b0
+00c20e80	CSoundEvent::MarkIfMatches	in:00c20720	out:00c34530
+00c20eb0	CSoundEvent::Set2DPosition	in:00c20720	out:00c34580
+00c20ee0	CSoundEvent::GetMode	in:00c20720	out:
+00c20ef0	CSoundEvent::IsWaiting	in:00c20720	out:
+00c20f20	CUnprovenStateObject_00C20720::IsState6_00C20F20	in:00c20720	out:
+00c20f40	CUnprovenStateObject_00C20720::IsState5_00C20F40	in:00c20720	out:
+00c20f60	CSoundEvent::CountInto	in:00c20720 00c20750 00c20c10 00c20c50 00c20c80 00c20df0	out:
+00c21040	CSoundEvent::Describe	in:00c20720 00c20be0 00c20e50 00c20e80 00c20ee0	out:00c0ba40 00c0bfe0 00c0dab0 00c0dec0 00c0ded0 00c0df00 00c0df10 00c34600
+00c21330	CSoundEvent::GetRecordFlag	in:00c20ee0	out:00c34600
+00c21360	CSoundEvent::ApplyPan	in:00c20eb0 00c20ee0	out:
+00c21380	CSoundEvent::GetGain	in:00c20be0	out:
+00c213b0	_unattributed::ForwardIgnoringArgs_00c213b0	in:00c206e0	out:
+00c213c0	_global::Thiscall_CreatureOpinionUpdate	in:00c20c50 00c20c80 00c20e50 00c20eb0 00c20ee0	out:00c34600
+00c21560	CSoundEvent::ReturnToIdle	in:00c20720 00c208e0 00c20920 00c209c0 00c20b50 00c20bb0	out:
+00c21620	CSoundEvent::Stop	in:00c20720 00c207a0 00c207c0 00c21560 00c21f30	out:00c25cb0 00c29ee0
+00c216d0	CSoundEvent::YieldPhysicalPlayer	in:00c20720 00c20950 00c20b50	out:
+00c21700	CSoundEvent::Restart	in:00c20720 00c20880 00c209c0 00c20b50	out:
+00c21750	CSoundEvent::AssignPhysicalPlayer	in:00c20720 00c209c0 00c20a20	out:
+00c21780	CSoundEvent::Play	in:00c20720 00c20850 00c20880 00c20950 00c20a20 00c21620	out:00bfe9bc 00bfea1a 00c10c90 00c1ea60 00c1ea80 00c22100 00c25c60 00c26090 00c262a0 00c262e0 00c26390 00c26400
+00c219f0	CInputEventProcessor_00c219f0::ProcessEvent	in:00c208e0 00c21780	out:
+00c21a20	CThemeDisplay_00c21a20::ActivateThemeDensityDisplay	in:00c20720 00c20920 00c21780	out:
+00c21a50	CSoundEvent::Update	in:00c20720 00c20750 00c207a0 00c207c0 00c20b00 00c20cb0 00c213c0 00c21560 00c21780	out:00c34410 00c34440 00c345f0 00c34600
+00c21ba0	CSoundEvent::CSoundEvent	in:00c20720	out:00c25c50 00c34320
+00c21c20	CSoundEvent::Initialise	in:00c20720 00c20b00 00c20cb0 00c213c0 00c21780	out:00c25c70 00c34370
+00c21d50	sub_00c21d50	in:	out:
+00c21d80	_global::SetMemberConst_00c21d80	in:	out:
+00c21d90	sub_00c21d90	in:	out:
+00c21dc0	CVtable_012b37fc::ScalarDeletingDestructor	in:	out:00bfe9bc
+00c21df0	CSoundEventSet::IsBusy	in:	out:
+00c21e20	CLookupOwner_00c21e20::FindInChildThenSelf	in:	out:
+00c21e50	CSoundEventSet::GetFreeSlot	in:	out:
+00c21e60	CSoundEventSet::FindItem	in:	out:
+00c21e90	NScript::CIsThingAlive::operator()	in:	out:
+00c21ea0	NScript::CIsThingAlive::operator()	in:	out:
+00c21eb0	CSoundEventSet::FindEntry	in:	out:
+00c21ee0	CRegistryOwner_00c21ee0::Lookup	in:	out:
+00c21f00	CVtable_012b3858::Visit	in:	out:00c26060
+00c21f20	CSoundGroupPool_00c21f20::Allocate	in:	out:
+00c21f30	CTCInventoryAbilities::AddLearnedExpression	in:	out:00c22820
+00c21f50	_unattributed::WriteToFile_00c21f50	in:	out:
+00c21fa0	_unattributed::WriteToFile_00c21fa0	in:	out:
+00c21ff0	_unattributed::WriteToFile_00c21ff0	in:	out:
+00c22040	CTCInventoryAbilities::AddLearnedExpression	in:	out:00c22a20
+00c22060	CVtable_012b3850::CVtable_012b3850	in:	out:
+00c22080	CPanelFailedAllocationHandler::OnAllocationFailed	in:	out:00bfe9bc 00c12270 00c26280 00c26390 00c26400

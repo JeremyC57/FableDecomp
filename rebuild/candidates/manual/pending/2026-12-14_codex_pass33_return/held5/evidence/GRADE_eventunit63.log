@@ -1,0 +1,41 @@
+# eventunit63, 26 rows, strict headers + strict leaf, sandbox root_ev + AFTER_MERGE overlay + $S/v33/include
+00c213c0   WARN RELOC_NAME: ?SetUserPitch@CSoundEvent@@QAEXM@Z -> 00c20c50 labelled 'CSoundEvent::SetParam70'
+00c213c0   RELOCATION_MATCH PASS   UpdateTrackedParameters
+00c20720   WARN RELOC_CONFLICT: ?CheckState@CSoundEvent@@QAEXJ@Z -> 00c20727 here, 00c20720 in landed 00c20750
+00c20720   RELOCATION_MATCH PASS   CheckState
+00c20750   RELOCATION_MATCH PASS   GetActivePlayer
+00c207a0   RELOCATION_MATCH PASS   IsState5_00C207A0
+00c207c0   RELOCATION_MATCH PASS   IsWaitingOrPlayingPhysical
+00c207f0   RELOCATION_MATCH PASS   ~CSoundEvent
+00c20810   RELOCATION_MATCH PASS   StopListening
+00c20be0   WARN STANDIN_LEAF ?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z (catalog CSoundEvent::GetLevel; names another function)
+00c20be0   RELOCATION_MATCH PASS   GetLevel
+00c20cb0   RELOCATION_MATCH PASS   HasPositiveGain
+00c20df0   WARN STANDIN_LEAF ?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z (catalog CSoundEvent::ResetLevel; names another function)
+00c20df0   RELOCATION_MATCH PASS   ResetLevel
+00c20ee0   RELOCATION_MATCH PASS   GetMode
+00c20ef0   RELOCATION_MATCH PASS   IsWaiting
+00c20f20   RELOCATION_MATCH PASS   IsState6_00C20F20
+00c20f40   RELOCATION_MATCH PASS   IsState5_00C20F40
+00c20f60   RELOCATION_MATCH PASS   CountInto
+00c21010   RELOCATION_MATCH PASS   ResetPlaybackState
+00c212f0   RELOCATION_MATCH PASS   Set3DPosition
+00c21310   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+00c21310   RELOCATION_MATCH PASS   SetPositionParameters
+00c21330   WARN STANDIN_LEAF ?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z (catalog CSoundEvent::GetRecordFlag; names another function)
+00c21330   RELOCATION_MATCH PASS   GetRecordFlag
+00c21360   RELOCATION_MATCH PASS   ApplyPan
+00c21620   WARN RELOC_NAME: ?IsPlayingVirtual@CSoundEvent@@QAEJXZ -> 00c207a0 labelled 'CUnprovenStateObject_00C20720::IsState5_00C207A0'
+00c21620   WARN RELOC_NAME: ?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z -> 00c29ee0 labelled 'CSteeringGroup::RemoveAgent'
+00c21620   WARN RELOC_NAME: ?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z -> 00c21f30 labelled 'CTCInventoryAbilities::AddLearnedExpression'
+00c21620   RELOCATION_MATCH PASS   Stop
+00c216d0   RELOCATION_MATCH PASS   YieldPhysicalPlayer
+00c21700   RELOCATION_MATCH PASS   Restart
+00c21750   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+00c21750   RELOCATION_MATCH PASS   AssignPhysicalPlayer
+00c21a20   WARN STANDIN_LEAF ?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z (catalog CThemeDisplay_00c21a20::ActivateThemeDensityDisplay; names another function)
+00c21a20   RELOCATION_MATCH PASS   ActivateThemeDensityDisplay
+00c21a50   WARN RELOC_NAME: ?GetPan@CQuadHolder@@QBEMXZ -> 00c345f0 labelled '_global::GetMember_float0x28_00c345f0'
+00c21a50   WARN RELOC_NAME: ?IsPlayingVirtual@CSoundEvent@@QAEJXZ -> 00c207a0 labelled 'CUnprovenStateObject_00C20720::IsState5_00C207A0'
+00c21a50   RELOCATION_MATCH PASS   Update
+WINS: 26

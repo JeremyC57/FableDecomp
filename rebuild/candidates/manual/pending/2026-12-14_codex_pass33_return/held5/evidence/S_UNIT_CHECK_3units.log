@@ -1,0 +1,7 @@
+OK   owner 00752b00 00/75/CTCLook_SetHeadLooking_00752b00.cpp members 00751fc0 (objects: DEF checked)
+OK   owner 007bb1f0 00/7b/CTCTrespasser_FrameUpdate_007bb1f0.cpp members 007badd0 (objects: DEF checked)
+FAIL owner 008feb97 00/8f/CAIStateGroupGoToBed_scalardeletingdestructor_008feb97.cpp members 008fd2ca implicit 008feb97 008fd2ca (not verified) (no object under --objdir: DEF not checked) :: owner is itself thin
+FAIL owner 008ff271 00/8f/CAIStateGroupMinionSitOnSeatBase_scalardeletingdestructor_008ff271.cpp members 008fd56a implicit 008ff271 008fd56a (not verified) (no object under --objdir: DEF not checked) :: owner is itself thin
+FAIL owner 00981410 00/98/CAIStateGroupBase_AIActionInteractWith_00981410.cpp members 0097e140 0097e270 0097e2d0 0097e380 0097e890 0097ec00 009804a0 implicit 00981410 0097e140 0097e380 009804a0 (not verified) (no object under --objdir: DEF not checked) :: owner text order 0097ec00 0097e890 0097e270 0097e2d0 is not retail address order
+OK   owner 00a64ef0 00/a6/CMemoryAllocatorVariableSize_RemoveFromTree_00a64ef0.cpp members 00a64680 00a646e0 00a64740 00a64910 00a64e70 (objects: DEF checked)
+s units: 322 checked, 3 failed, 2 unchecked (inline members, no --objdir), 523 implicit members (0 verified)

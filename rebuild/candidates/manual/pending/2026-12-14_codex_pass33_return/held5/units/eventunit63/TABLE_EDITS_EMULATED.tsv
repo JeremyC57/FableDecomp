@@ -1,0 +1,39 @@
+table	action	symbol_or_address	target_or_symbol	address_or_status	leaf
+reloc_bindings	add	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ	0f390e24	00c20720
+self_symbols	append	00c20720	?CheckState@CSoundEvent@@QAEXJ@Z	RELOCATION_MATCH	?CheckState@CSoundEvent@@QAEXJ@Z
+self_symbols	append	00c20750	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ	RELOCATION_MATCH	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+self_symbols	append	00c207a0	?IsPlayingVirtual@CSoundEvent@@QAEJXZ	RELOCATION_MATCH	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+self_symbols	append	00c207c0	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ	RELOCATION_MATCH	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+self_symbols	append	00c207f0	??1CSoundEvent@@QAE@XZ	RELOCATION_MATCH	??1CSoundEvent@@QAE@XZ
+self_symbols	append	00c20810	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self_symbols	append	00c20be0	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z	RELOCATION_MATCH	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+reloc_bindings	add	?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	00c34440	00c20cb0
+self_symbols	append	00c20cb0	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+self_symbols	append	00c20df0	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self_symbols	append	00c20ee0	?GetMode@CSoundEvent@@QAEJXZ	RELOCATION_MATCH	?GetMode@CSoundEvent@@QAEJXZ
+self_symbols	append	00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ	RELOCATION_MATCH	?IsWaiting@CSoundEvent@@QAEJXZ
+self_symbols	append	00c20f20	?IsPlayingPhysical@CSoundEvent@@QAEJXZ	RELOCATION_MATCH	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+self_symbols	append	00c20f40	?IsVirtualPlayback@CSoundEvent@@QAEJXZ	RELOCATION_MATCH	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+self_symbols	append	00c20f60	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z	RELOCATION_MATCH	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+self_symbols	append	00c21010	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+reloc_bindings	add	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z	00c20e50	00c212f0
+self_symbols	append	00c212f0	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z	RELOCATION_MATCH	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+self_symbols	append	00c21310	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z	RELOCATION_MATCH	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+self_symbols	append	00c21330	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+self_symbols	append	00c21360	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	RELOCATION_MATCH	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+reloc_bindings	add	?SetUserGain@CSoundEvent@@QAEXM@Z	00c20c80	00c213c0
+reloc_bindings	add	?SetUserPitch@CSoundEvent@@QAEXM@Z	00c20c50	00c213c0
+self_symbols	append	00c213c0	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+reloc_bindings	add	?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z	00c29ee0	00c21620
+reloc_bindings	add	?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z	00c21f30	00c21620
+self_symbols	append	00c21620	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+reloc_bindings	add	?StopPhysical@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z	00c20b50	00c216d0
+self_symbols	append	00c216d0	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+reloc_bindings	add	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z	00c209c0	00c21700
+self_symbols	append	00c21700	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self_symbols	append	00c21750	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z	RELOCATION_MATCH	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+reloc_bindings	add	?StopWaitingForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c20920	00c21a20
+self_symbols	append	00c21a20	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+reloc_bindings	add	?GetPan@CQuadHolder@@QBEMXZ	00c345f0	00c21a50
+reloc_bindings	add	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	00c34410	00c21a50
+self_symbols	append	00c21a50	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z	RELOCATION_MATCH	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z

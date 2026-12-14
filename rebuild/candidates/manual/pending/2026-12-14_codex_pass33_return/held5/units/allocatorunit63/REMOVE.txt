@@ -1,0 +1,2 @@
+rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_RotateLeft_00a646e0.cpp
+rebuild/tests/00/a6/CMemoryAllocatorVariableSize_RotateLeft_00a646e0_test.cpp

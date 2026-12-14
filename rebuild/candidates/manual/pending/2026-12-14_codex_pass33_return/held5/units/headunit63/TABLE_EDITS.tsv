@@ -1,0 +1,4 @@
+table	action	symbol_or_address	target_or_symbol	address_or_status	leaf
+self_symbols	append	00751fc0	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z	RELOCATION_MATCH	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z
+reloc_bindings	add	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z	00751fc0	00752b00
+self_symbols	append	00752b00	?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z	RELOCATION_MATCH	?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z

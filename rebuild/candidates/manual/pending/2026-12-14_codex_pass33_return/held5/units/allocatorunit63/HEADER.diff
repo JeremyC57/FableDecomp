@@ -1,0 +1,2 @@
+71a72
+>     bool IsNodeBlack(const CMemoryArea* pnode) const { return pnode == 0 || pnode->Colour == 1; }   // FableWin.pdb ?IsNodeBlack@CMemoryAllocatorVariableSize@@IBE_NPBVCMemoryArea@1@@Z (inlined everywhere in release)

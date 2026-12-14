@@ -1,0 +1,71 @@
+# landed callers of unit members: HEAD (no overlay)
+007530d0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+007530d0   WARN RELOC_NAME: ?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z -> 00752b00 labelled 'CTCLook_UpdateHeadDirection'
+007530d0   RELOCATION_MATCH PASS   FrameUpdateHeadLookAtPos
+006ca400   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CHeroTitleDef (engine/CHeroTitleDef.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+006ca400   RELOCATION_MATCH PASS   SetTitle
+00784260   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784260   WARN RELOC_CONFLICT: ?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z -> 006c5920 here, 006c59e0 in landed 0065c146
+00784260   WARN RELOC_NAME: ?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z -> 00700780 labelled 'COpinionReactionManager::AttachOpinionSource'
+00784260   RELOCATION_MATCH PASS   EnterCrowdState
+00890a20   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00890a20   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00890a20   RELOCATION_MATCH PASS   EntitySetAsOpinionSource
+00682810   RELOCATION_MATCH PASS   InformOfDeed
+00a65060   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+00a65060   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a65060   RELOCATION_MATCH PASS   RemoveAreaFromFreeList
+00a65390   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a65390   RELOCATION_MATCH PASS   DeleteChunk
+00a650f0   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a650f0   RELOCATION_MATCH PASS   InsertAreaIntoFreeList
+WINS: 8
+# same rows, sandbox root (units staged) + $S/v33/include overlay
+007530d0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+007530d0   RELOCATION_MATCH PASS   FrameUpdateHeadLookAtPos
+006ca400   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CHeroTitleDef (engine/CHeroTitleDef.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+006ca400   RELOCATION_MATCH PASS   SetTitle
+00784260   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784260   WARN RELOC_CONFLICT: ?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z -> 006c5920 here, 006c59e0 in landed 0065c146
+00784260   WARN RELOC_NAME: ?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z -> 00700780 labelled 'COpinionReactionManager::AttachOpinionSource'
+00784260   RELOCATION_MATCH PASS   EnterCrowdState
+00890a20   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00890a20   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00890a20   RELOCATION_MATCH PASS   EntitySetAsOpinionSource
+00682810   RELOCATION_MATCH PASS   InformOfDeed
+00a65060   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+00a65060   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a65060   RELOCATION_MATCH PASS   RemoveAreaFromFreeList
+00a65390   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a65390   RELOCATION_MATCH PASS   DeleteChunk
+00a650f0   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a650f0   RELOCATION_MATCH PASS   InsertAreaIntoFreeList
+WINS: 8

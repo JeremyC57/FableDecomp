@@ -1,0 +1,2 @@
+00a64680	RotateLeft	CMemoryAllocatorVariableSize	(as 00a646e0: __thiscall void (CMemoryAllocatorVariableSize *, CMemoryArea *); start inside the manifest-gaps record of 00a64590, no retail reference)
+00a646e0	RotateRight	CMemoryAllocatorVariableSize	(rename from RotateLeft)

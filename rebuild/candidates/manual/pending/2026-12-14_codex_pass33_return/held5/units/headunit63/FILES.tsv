@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location
+rebuild/src/compiled/00/75/CTCLook_IsWithinYZHeadRange_00751fc0.cpp	49cdf2dcad5d71df93fa37e261cd06a314096967	4	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/held5/stage/headunit63/rebuild/src/compiled/00/75/CTCLook_IsWithinYZHeadRange_00751fc0.cpp
+rebuild/src/compiled/00/75/CTCLook_SetHeadLooking_00752b00.cpp	abb39b316ce3ce8a1ef28a9e7fd9929d8ce30251	102	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/held5/stage/headunit63/rebuild/src/compiled/00/75/CTCLook_SetHeadLooking_00752b00.cpp
+rebuild/tests/00/75/CTCLook_IsWithinYZHeadRange_00751fc0_test.cpp	54bb9861c551a3d8070fa4a24d29b7a660cbe720	153	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/held5/stage/headunit63/rebuild/tests/00/75/CTCLook_IsWithinYZHeadRange_00751fc0_test.cpp
+rebuild/tests/00/75/CTCLook_SetHeadLooking_00752b00_test.cpp	54bb9861c551a3d8070fa4a24d29b7a660cbe720	153	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/held5/stage/headunit63/rebuild/tests/00/75/CTCLook_SetHeadLooking_00752b00_test.cpp

@@ -1,0 +1,30 @@
+# HEAD baseline of the landed rows the units replace (default policy; strict leaf on for the first six)
+00751fc0   WARN SHARED_HEADER_AVAILABLE CLookDef (engine/CLookDef.h)
+00751fc0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00751fc0   SRC_FAIL         PASS   IsWithinYZHeadRange
+007badd0   WARN SHARED_HEADER_AVAILABLE CTCTrespasser (engine/CTCTrespasser.h)
+007badd0   LEAF_MISMATCH(?GetDeedType@CTCTrespasser@@QAEJJ@Z) PASS   GetDeedType
+00a646e0   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a646e0   LEAF_MISMATCH(?RotateLeft@CMemoryAllocatorVariableSize@@QAEXPAUSVarChunk_0) PASS   RotateLeft
+00a64740   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a64740   LEAF_MISMATCH(?InsertFixup@CMemoryAllocatorVariableSize@@QAEXPAUCMemoryAre) PASS   InsertFixup
+00a64910   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a64910   RELOCATION_MATCH PASS   RemoveFromTreeFixup
+00a64e70   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+00a64e70   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a64e70   LEAF_MISMATCH(?InsertIntoTree@CMemoryAllocatorVariableSize@@QAEXPAUCMemory) PASS   InsertIntoTree
+WINS: 1
+007bb660   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007bb660   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+007bb660   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007bb660   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+007bb660   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasBuildingAsHomeOrWork (engine/CThingFilter_HasBuildingAsHomeOrWork.h)
+007bb660   RELOCATION_MATCH PASS   GetAllThings
+00700780   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+00700780   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00700780   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00700780   RELOCATION_MATCH PASS   AttachOpinionSource
+00751fc0   WARN SHARED_HEADER_AVAILABLE CLookDef (engine/CLookDef.h)
+00751fc0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00751fc0   RELOCATION_MATCH PASS   IsWithinYZHeadRange
+WINS: 3
