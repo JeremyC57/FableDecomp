@@ -218453,7 +218453,7 @@ $catalog = @(
         Module = 'CThingFilter_IsAffectedByTraps'
         Source = '00/78/CThingFilterIsAffectedByTraps_operator_007892ea.cpp'
         TestSource = '00/78/CThingFilterIsAffectedByTraps_operator_007892ea_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /Os /Oy-'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '007892ea_TEST PASS'
     }
     [pscustomobject]@{
@@ -273597,7 +273597,7 @@ $catalog = @(
         Module = 'CThingSearchTools'
         Source = '00/78/GetAllThingsInRoughAreaCThingCreatureBasestdvectorCIntelligentPointerCThingstd_allocatorCIntelligentPointerCThingCFilterBind2CT_0078954d.cpp'
         TestSource = '00/78/GetAllThingsInRoughAreaCThingCreatureBasestdvectorCIntelligentPointerCThingstd_allocatorCIntelligentPointerCThingCFilterBind2CT_0078954d_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /Os /Oy-'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '0078954d_TEST PASS'
     }
     [pscustomobject]@{

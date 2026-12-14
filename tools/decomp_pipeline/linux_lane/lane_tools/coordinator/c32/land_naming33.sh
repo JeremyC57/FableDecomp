@@ -67,6 +67,8 @@ for r in csv.DictReader(open(sys.argv[1]), delimiter='\t'):
 open(p, 'w', encoding='utf-8', newline='').write(s)
 PY
 fi
+# 2b. catalog CompilerFlags must equal each source's `// Flags:` line (c32book flags rule: catalog = BASE_FLAGS + extras)
+mkdir -p $L/fl; cp $L/rows.txt $L/fl/rows.txt; python3 $C/c32book.py flags $L/fl > $L/flags.txt 2>&1 || { cat $L/flags.txt; stop "catalog flags differ from // Flags:"; }
 # 3. regrade (strict leaf; header verdict as HEAD per the naming agent's HDR_AS_HEAD rule)
 mkdir -p $L/rc; python3 $LT/recheck.py $L/rc --with-includers $rows > $L/recheck.txt 2>&1 || stop recheck
 LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lv timeout 6000 python3 -u $LT/vland.py $L/rc/payload.json $L/rc/oracle.tsv --recheck-landed > $L/vland.log 2>&1 </dev/null
