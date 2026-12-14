@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00605ce0   RELOCATION_MATCH PASS   UpdateVisitedRegions
+006178f0   RELOCATION_MATCH PASS   FindAllMessages<CFilter_Bind2<CMessageEventFilter_IsOfType,CMessageEventFilter_OccuredBetween> >
+
+WINS: 2
+  00605ce0 RELOCATION_MATCH CTCInventoryMap::?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z
+  006178f0 RELOCATION_MATCH CMessageEventManager::??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z

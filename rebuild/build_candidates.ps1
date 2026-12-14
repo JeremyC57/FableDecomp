@@ -414578,6 +414578,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00509a20_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00605ce0'
+        Module = 'CTCInventoryMap'
+        Source = '00/60/CTCInventoryMap_UpdateVisitedRegions_00605ce0.cpp'
+        TestSource = '00/60/CTCInventoryMap_UpdateVisitedRegions_00605ce0_test.cpp'
+        PassPattern = '00605ce0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

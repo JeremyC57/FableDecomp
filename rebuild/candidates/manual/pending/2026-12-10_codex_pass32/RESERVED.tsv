@@ -17,7 +17,7 @@ address	name	set	length	note
 005ac10e	CTCInventoryTrade::ConstructActualBuyInventoryPC	UNMATCHED	3532	landed 2026-12-14 batches/2026-12-14_landing_pass33_g01 (was: Codex pass 32 (owner 2026-12-10))
 005b9641	CTCInventoryClothing::DrawPreparePrimitivesForRendering	UNMATCHED	1455	Codex pass 32 (owner 2026-12-10)
 005f59c7	CTCInventoryAbilities::ConstructPCExpressionsList	UNMATCHED	2652	landed 2026-12-14 batches/2026-12-14_landing_pass33_g03 (was: Codex pass 32 (owner 2026-12-10))
-00605ce0	CTCInventoryMap::UpdateVisitedRegions	UNMATCHED	1232	Codex pass 32 (owner 2026-12-10)
+00605ce0	CTCInventoryMap::UpdateVisitedRegions	UNMATCHED	1232	landed 2026-12-14 batches/2026-12-14_landing_pass33_g43 (was: Codex pass 32 (owner 2026-12-10))
 00621f70	CTCInventoryQuests::TakeQuest	UNMATCHED	1104	landed 2026-12-14 batches/2026-12-14_landing_pass33_g03 (was: Codex pass 32 (owner 2026-12-10))
 006224c0	CTCInventoryQuests::OpenInventoryPC	UNMATCHED	1344	landed 2026-12-14 batches/2026-12-14_landing_pass33_g01 (was: Codex pass 32 (owner 2026-12-10))
 00651273	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::vfunc_0	UNMATCHED	1681	landed 2026-12-14 batches/2026-12-14_landing_pass33_g03 (was: Codex pass 32 (owner 2026-12-10))

@@ -42162,3 +42162,4 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetNoNavCollisionLineLists@CThingPhysical@@QBEJXZ	006a4f10	00509a20
 ?IsPrefNavAt@CMap@@QBE_NABVC2DCoordI@@@Z	0081f4b0	00509a20
 ?resize@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEXI@Z	0051d870	00509a20
+??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	006178f0	00605ce0
