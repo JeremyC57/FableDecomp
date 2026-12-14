@@ -1,8 +1,23 @@
+// behaviour test for 0x00878A50 NCameraModes::CProjectileWeapon::StatRegisterMode: it clears the private static InvertY switch, every
+// time, and touches nothing else.
 #include <stdio.h>
-// CameraState::ResetCameraInputFlag() -- Clear the camera state flag.
-// Leaf: ?ResetCameraInputFlag@CameraState@@YAXXZ
-// Identity: descriptive. Only true caller0069b515 resets during camera manager setup; reader008799c0 scales one input component when the flag is set. Original flag identity unproven. Original function name/scope unproven; descriptive namespace/free-function spelling. Propagated $E2 label is not an atexit destructor: own callers use it at runtime.
-// Layout: one global boolean, no receiver or engine header.
-extern bool g_CUnprovenCameraInputFlag_013baf98;
-namespace CameraState{void ResetCameraInputFlag(){g_CUnprovenCameraInputFlag_013baf98=false;}}
-bool g_CUnprovenCameraInputFlag_013baf98;int main(){g_CUnprovenCameraInputFlag_013baf98=true;CameraState::ResetCameraInputFlag();bool ok=!g_CUnprovenCameraInputFlag_013baf98;CameraState::ResetCameraInputFlag();ok=ok&&!g_CUnprovenCameraInputFlag_013baf98;g_CUnprovenCameraInputFlag_013baf98=true;CameraState::ResetCameraInputFlag();ok=ok&&!g_CUnprovenCameraInputFlag_013baf98;puts(ok?"00878a50_TEST PASS":"00878a50_TEST FAIL");return ok?0:1;}
+#include "../src/compiled/00/87/CameraState_ResetCameraInputFlag_00878a50.cpp"
+
+bool NCameraModes::CProjectileWeapon::InvertY;
+// InvertY is private: an explicit instantiation names its address (access is not checked there, C++03 14.7.2/8).
+static bool* g_InvertY;
+template<bool* P> struct BindInvertY { BindInvertY() { g_InvertY = P; } static BindInvertY instance; };
+template<bool* P> BindInvertY<P> BindInvertY<P>::instance;
+template struct BindInvertY<&NCameraModes::CProjectileWeapon::InvertY>;
+
+int main()
+{
+    int ok = g_InvertY != 0;
+    if (ok) {
+        *g_InvertY = true;  NCameraModes::CProjectileWeapon::StatRegisterMode(); ok = ok && !*g_InvertY;
+        NCameraModes::CProjectileWeapon::StatRegisterMode(); ok = ok && !*g_InvertY;
+        *g_InvertY = true;  NCameraModes::CProjectileWeapon::StatRegisterMode(); ok = ok && !*g_InvertY;
+    }
+    puts(ok ? "00878a50_TEST PASS" : "00878a50_TEST FAIL");
+    return ok ? 0 : 1;
+}

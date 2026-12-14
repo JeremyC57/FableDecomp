@@ -9,6 +9,11 @@ namespace NCameraModes {
 class CProjectileWeapon : public CBase {
 public:
  CProjectileWeapon(CGameCameraManager&,const CDefPointer<const CCameraModeDef>&,float,float);
+#ifdef FABLE_RETAIL_CPROJECTILEWEAPON_STATREGISTERMODE
+ // Opt-in (pass 33 rows kit g16, row 0x00878A50): Ego_r.pdb / FableWin.pdb ?StatRegisterMode@CProjectileWeapon@NCameraModes@@SIXXZ
+ // (public static __fastcall), called by CGameCameraManager's constructor 0x0069AE80 (its landed binding). Declaration only.
+ static void FABLE_FASTCALL StatRegisterMode();
+#endif
 #ifdef FABLE_RETAIL_PROJECTILE_UPDATE_PASS28
  virtual void Update();
 private:

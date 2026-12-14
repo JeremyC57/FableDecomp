@@ -4972,7 +4972,7 @@ va	section	kind	evidence
 0x013BAF58	.data	bound	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xf7794bc3@@3VCCharString@@A (witness 0121f5f0)
 0x013BAF5C	.data	bound	?TooHeavyAnimationGroupName@CWeaponDef@@2VCCharString@@B (witness 0121f610)
 0x013BAF94	.data	bound	_COS_OF_THE_ANGLE_NEEDED_TO_FACE_GUARD (witness 0121f630)
-0x013BAF98	.data	bound	?g_CUnprovenCameraInputFlag_013baf98@@3_NA (witness 00878a50)
+0x013BAF98	.data	bound	?InvertY@CProjectileWeapon@NCameraModes@@0_NA (witness 00878a50)
 0x013BAF9C	.data	bound	?CGSIAddQuestCard_CurrentValue@@3JA (witness 008913f0)
 0x013BAFA0	.data	bound	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xd1df023d@@3VCCharString@@A (witness 0121f640)
 0x013BAFA4	.data	bound	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc1e03677@@3VCCharString@@A (witness 0121f660)

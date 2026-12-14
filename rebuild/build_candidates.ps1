@@ -359722,7 +359722,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00878a50'
-        Module = 'CameraState'
+        Module = 'NCameraModes::CProjectileWeapon'
         Source = '00/87/CameraState_ResetCameraInputFlag_00878a50.cpp'
         TestSource = '00/87/CameraState_ResetCameraInputFlag_00878a50_test.cpp'
         PassPattern = '00878a50_TEST PASS'

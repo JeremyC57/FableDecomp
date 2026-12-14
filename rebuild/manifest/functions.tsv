@@ -26199,7 +26199,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00878430	GetAllThingsInRoughArea	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CThingFilter_HasTrackName *,CThingCompare_Nearest *,CThingTrackNode * *	1	yes	accepted									
 008786e0	GetAllThingsInRoughArea	CThingSearchTools	__thiscall	void	4	CThingSearchTools *,C2DBoxI *,CThingFilter_None *,vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_> *	1	yes	accepted									
 00878a10	GetActiveCameraPosition	CTCCameraPointDefinitionBase	__thiscall	C3DVector	1	CTCCameraPointDefinitionBase *	1	yes	accepted									
-00878a50	ResetCameraInputFlag	CameraState	unknown	undefined	0		0	yes	accepted									
+00878a50	StatRegisterMode	NCameraModes::CProjectileWeapon	unknown	undefined	0		0	yes	accepted									
 00878a80	GetCamPosOffsetXY	NCameraModes::CProjectileWeapon	unknown	undefined	0		0	yes	accepted									
 00878b00	ResetDuration	CTimedState_00878b00	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted									
 00878b40	OnDie	NCameraModes::CProjectileWeapon	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

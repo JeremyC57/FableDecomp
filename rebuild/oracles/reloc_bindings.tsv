@@ -16798,7 +16798,7 @@ __setdefaultprecision	0040135c	00401067
 ??$fill@PAUCPaletteEntry@CEngineTexturePalette@@U12@@std@@YIXPAUCPaletteEntry@CEngineTexturePalette@@0ABU12@@Z	00bf8e20	00bf95d0
 ??$uninitialized_fill_n@PAUCPaletteEntry@CEngineTexturePalette@@IU12@@std@@YIPAUCPaletteEntry@CEngineTexturePalette@@PAU12@IABU12@@Z	00bf8ff0	00bf95d0
 ?GetAngleXZ@CRightHandedSet@@QBEMXZ	00a22ca0	00723750
-?g_CUnprovenCameraInputFlag_013baf98@@3_NA	013baf98	00878a50
+?InvertY@CProjectileWeapon@NCameraModes@@0_NA	013baf98	00878a50
 ??$__copy@PBV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	0084f130	0084f740
 ??$__uninitialized_copy@PBV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PBV1@0PAV1@ABU__false_type@0@@Z	0084ecd0	0084f740
 ??$__copy@PBVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	008b2140	008b3180
