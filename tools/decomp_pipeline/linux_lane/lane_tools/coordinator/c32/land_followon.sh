@@ -4,15 +4,16 @@
 #   Labels (LABELS.tsv) go to ghidra_out/labels_naming_followon_<DAY>.tsv; BOUNDARY_RESPELL.tsv, if present, respells boundary-starts.tsv names.
 set -u -o pipefail
 : "${S:?set S}" "${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL}"; G=$1; SUBJ=$2; BODY=$3; C=$(cd "$(dirname "$0")" && pwd); cd "$(git -C "$C" rev-parse --show-toplevel)"
-DAY=${DAY:-$(date -u +%F)}; N=rebuild/candidates/manual/pending/2026-12-14_naming_followon/$G; B=rebuild/candidates/manual/batches/${DAY}_landing_nfo_$G; L=$S/land_nfo_$G
+DAY=${DAY:-$(date -u +%F)}; KD=${KIT_DIR:-rebuild/candidates/manual/pending/2026-12-14_naming_followon}; T=${TAG:-nfo}   # KIT_DIR / TAG: another hand-back root (e.g. pending/2026-12-14_pass33_rows, tag p33)
+N=$KD/$G; B=rebuild/candidates/manual/batches/${DAY}_landing_${T}_$G; L=$S/land_${T}_$G
 TOUCH="rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1 rebuild/candidates/manual/naming/status ghidra_out"
 waitlock() { for i in $(seq 1 60); do [ -e .git/index.lock ] || return 0; sleep 2; done; return 1; }
 stop() { echo "CHAIN_STOP $*"; waitlock; git reset -q -- $B ghidra_out 2>/dev/null; git checkout -q -- $TOUCH rebuild/COVERAGE.json rebuild/COVERAGE.md README.md 2>/dev/null
   git clean -fdq rebuild/src rebuild/tests ghidra_out $B 2>/dev/null; [ -z "$(git status --porcelain -- $TOUCH $B)" ] || echo "RESTORE_INCOMPLETE: check git status"; exit 1; }
 [ -f $N/land_check.sh ] || { echo "no land_check.sh in $N"; exit 1; }
 [ -z "$(git status --porcelain -- $TOUCH)" ] || { echo "CHAIN_STOP dirty tree under the landing paths"; exit 1; }
-bash $N/land_check.sh $L > $S/land_nfo_$G.log 2>&1 || { tail -15 $S/land_nfo_$G.log; stop "land_check"; }
-grep -qE '_GATES_PASS$' $S/land_nfo_$G.log || { tail -15 $S/land_nfo_$G.log; stop "land_check did not report its gates passed"; }
+bash $N/land_check.sh $L > $S/land_${T}_$G.log 2>&1 || { tail -15 $S/land_${T}_$G.log; stop "land_check"; }
+grep -qE '_GATES_PASS$' $S/land_${T}_$G.log || { tail -15 $S/land_${T}_$G.log; stop "land_check did not report its gates passed"; }
 if [ -f $N/LABELS.tsv ] && [ "$(grep -vc '^address' $N/LABELS.tsv)" -gt 0 ]; then LF=ghidra_out/labels_naming_followon_$DAY.tsv
   [ -f $LF ] || printf 'address\tname\tevidence\n' > $LF; grep -v '^address' $N/LABELS.tsv | grep . >> $LF; git add $LF; fi
 if [ -f $N/BOUNDARY_RESPELL.tsv ]; then python3 - $N/BOUNDARY_RESPELL.tsv <<'PY' || stop boundary
@@ -26,19 +27,19 @@ for r in csv.DictReader(open(sys.argv[1]), delimiter='\t'):
 open(p, 'w', encoding='utf-8', newline='').write('\n'.join(lines)); print('boundary respelt', n)
 PY
 fi
-mkdir -p $B/logs; cp $N/README.md $B/AGENT_README.md; [ -f $N/NAME_REVIEW.md ] && cp $N/NAME_REVIEW.md $B/; cp $S/land_nfo_$G.log $B/land_check.log
+mkdir -p $B/logs; cp $N/README.md $B/AGENT_README.md; [ -f $N/NAME_REVIEW.md ] && cp $N/NAME_REVIEW.md $B/; cp $S/land_${T}_$G.log $B/land_check.log
 [ -f $N/ROWS.txt ] && cp $N/ROWS.txt $B/; for f in $L/*.log $L/*.txt; do [ -f "$f" ] && cp "$f" $B/logs/; done; [ -d $L/pk ] && { mkdir -p $B/logs/pk; cp $L/pk/*.tsv $B/logs/pk/ 2>/dev/null; }
 sed -i "s|$S|\$S|g" $B/logs/* $B/land_check.log 2>/dev/null
 cat > $B/README.md <<EOF
-# Landing nfo_$G ($DAY): naming follow-on group $G
+# Landing ${T}_$G ($DAY): ${TITLE:-naming follow-on group} $G
 
-Prepared and gated by the follow-on naming agent (\`${N#rebuild/candidates/manual/}/\`, copied here as AGENT_README.md). Landed by the coordinator
+Prepared and gated by the agent (\`${N#rebuild/candidates/manual/}/\`, copied here as AGENT_README.md). Landed by the coordinator
 (account A) with \`coordinator/c32/land_followon.sh\`, which runs that folder's \`land_check.sh\` in the shared tree. Its output is \`land_check.log\`.
 Its gates (regrade of ROWS.txt with includers, residual-binder census with the lane env, pk_all, link, tracker against EXPECTED_MOVES) are summarised there.
 
-$(grep -vE '^(rows:|  )' $S/land_nfo_$G.log | sed 's|^|    |' | tail -20)
+$(grep -vE '^(rows:|  )' $S/land_${T}_$G.log | sed 's|^|    |' | tail -20)
 EOF
 other=$(git status --porcelain | awk '{print $NF}' | grep -E '^rebuild/candidates/manual/pending/' | grep -v "^$N/" | head -5)
 [ -z "$other" ] || stop "uncommitted files of another agent: $other"
 bash $C/fin.sh "$SUBJ" "$BODY" || stop fin
-rm -rf $L/lv; echo LANDED_NFO_$G
+rm -rf $L/lv; echo LANDED_${T}_$G
