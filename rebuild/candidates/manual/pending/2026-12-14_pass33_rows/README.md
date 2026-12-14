@@ -47,6 +47,44 @@ Completeness checks:
   them are not pass 33 rows. The four orphans this task named (0x004199C0, 0x007FA26C, 0x00A43E30, 0x0132D470) are reconciled here,
   and g01 dropped them from UNMATCHED_NOW.
 
+## Rest pass update (2026-12-14, kits g05-g16)
+`RECONCILE.tsv` was rewritten at f1a4b05c5c with every address's state after the rest pass. It has 217 lines: the 167 above plus 50
+census lines (`sets` CENSUS:* / NAME_FIX:*; `../2026-12-14_full_census/`). The state table above is the first reconcile's.
+| State | Lines | Meaning |
+|---|---|---|
+| landed | 129 | 85 pass 33 rows (g01-g08, g09 0x00ADE080 asm path, 5 Option S) + 44 census rows (g11 5 sweep-only flags, g12 39 EH funclets) |
+| kit | 11 | staged and gated, not landed yet: g13 (5), g14 (2), g15 (3 census), g16 (0x00878A50 respell) |
+| held | 38 | 32 gates, 2 in-place, 2 other agent's kits (0x00BDC510 g10, 0x00BF4570 g20), 2 census (0x0065A5BB, 0x007E2A60) |
+| interior | 38 | unchanged |
+| not_landable | 1 | 0x0132D470 |
+
+| Kit | Rows | Gated on | Commit | State |
+|---|---|---|---|---|
+| `g11/` | 5 census sweep-only rows (CompilerFlags /Os) | HEAD of the day | 11bec0c85d | landed a64275de2e |
+| `g12/` | 39 EH funclets 0x012114F4..0x01216E40 (Unwind@ name, proven offsets, `FUNCLET_PROOF.tsv`) | 11bec0c85d | 668cc4661f | landed 1d6e8d36cd |
+| `g13/` | 0x00590F0B, 0x0094AB00, 0x00A74180, 0x00E01900, 0x0122A2F0 (8 owner ports) | d4bcd276d5 | 950530ea39 | kit |
+| `g14/` | 0x00745840, 0x009397E0 (6 owner ports) | d4bcd276d5 | 160b46546a | kit |
+| `g15/` | census 0x00A7A5E0, 0x0088EDB0, 0x0088EDA0 (catalog indentation) | 160b46546a | 6ad4b9137c | kit |
+| `g16/` | landed 0x00878A50 respelled to the PDB StatRegisterMode / InvertY (0x00879900's tracker blocker) | 160b46546a | f1a4b05c5c | kit |
+
+Not landed after the rest pass (the evidence column of each line has the measurement):
+- R-LNK2005-HEADER owners still needed: 0x00446EF0, 0x00509A20 (also pk NEQ), 0x00879900 (0x00879070 GetHeightParamForPostionWithPhi and
+  GetLookDirectionFromParams; GAPS_HELD 0x0087A660 waits for it).
+- pk_all gained NEQ copies with no fix found: 0x005B9641, 0x0070E2A0 (~CCountedPointer<C3DSkeletalMorph> 5-byte forwarders v 44 bytes;
+  two spellings tried, stopped by the loop rule), 0x00605CE0 (list<const CMessageEvent*>).
+- vtgate2 BAD: 0x00A7A8D0, 0x00A86B10 (slots bind other symbols than their landed rows).
+- tracker / naming: 0x00677970, 0x008E5880 (NAME_FIXES that are not name-only), 0x0078891D, 0x00A10390, 0x00C61D10, 0x00C64420,
+  0x00C6AD10, 0x00C72D00, 0x00C733D0, 0x00CB2590.
+- 0x00A7A0A0: BLOCKED by the 2026-12-08 advisor ruling (OR v XOR region id). Its BlockedNode 0x013D2D2C split is therefore not worked:
+  Ego_d PUB32 spells it `?BlockedNode@CNavQuadTree@@0...` (private) where the table binds `@2` (witness 0x012243D0) and 55 landed
+  files use the static; that respell is a header access change of the NullString kind and unblocks no row while 0x00A7A0A0 is blocked.
+- in-place: 0x00C16580 (placeholder class CVtable012b2ab0, used by 7 landed files: needs a real name), 0x00C22A00 (descriptive leaf v
+  the table's spelling).
+- out of scope: the 13 compile-order rows (owner ruling: object mode); 0x00BDC510 / 0x00BF4570 (another agent's kits g10 / g20).
+- census: 0x0065A5BB (passes only with the swept /EHsc and fails HEADER_POLICY under strict headers: needs a re-author), 0x007E2A60
+  (assert-typedef drift, on hold by the owner).
+- The 101 LIBRARY_UNPROVEN_LANE stubs have no byte mismatch (`../2026-12-14_full_census/LANDED_STATE.tsv`).
+
 ## Held rows by measured reason (a row can have several)
 - pk_all NEQ (a gained NEQ copy at a table address, NF532-4): 0x00509A20, 0x005B9641, 0x00605CE0, 0x0070E2A0, 0x00A7A8D0, 0x00A86B10
 - vtgate2 BAD (a slot binds another symbol than its landed row): 0x00A7A8D0, 0x00A86B10
