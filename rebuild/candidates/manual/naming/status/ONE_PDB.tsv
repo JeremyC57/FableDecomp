@@ -535,6 +535,7 @@ address	set	witnessed_by_other_row	symbol
 004850f9	fablewin	y	?ReleaseData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXXZ
 0048524c	fablewin	y	?ShareData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXPAVCMenuEntry@NUISystem@@PAVCCPPointerInfo@@@Z
 004852d1	fablewin	n	??_GCWideString@@QAEPAXI@Z
+0048591c	fablewin	y	??$GetDef@VCInventoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryDef@@@@@Z
 00486360	fablewin	y	?Init@CAInputProcess@@UAEXXZ
 00486370	fablewin	y	?Cleanup@CAInputProcess@@UAEXXZ
 00486380	fablewin	y	?PreparePrimitivesForEngine@CAInputProcess@@UBEXABVCEnginePrimitivePrepareInfo@@@Z
@@ -5068,6 +5069,7 @@ address	set	witnessed_by_other_row	symbol
 00cd4710	fablewin	n	?Init@CDanyalTestScriptsData@NScript@@UAEXXZ
 00cd4fa0	fablewin	n	??$_Destroy@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@YIXPAUTeleportData@CQ_BountyHuntScript@NScript@@@Z
 00cdb9e0	fablewin	n	??0CQ_SunnyvaleMasterData@NScript@@QAE@XZ
+00cdbc90	fablewin	y	??1?$vector@UTeleportData@CQ_BountyHuntScript@NScript@@V?$allocator@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@@std@@QAE@XZ
 00cdcbe0	fablewin	n	?TransferIn@?$CPersistContext_TransferableComponent@W4EGameflowPosition@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
 00cdcd00	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@Z
 00cdcd90	fablewin	n	?TransferIn@?$CPersistContext_TransferableComponent@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z

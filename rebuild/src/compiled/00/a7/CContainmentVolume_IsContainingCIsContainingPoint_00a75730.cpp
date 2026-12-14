@@ -10,44 +10,36 @@
 // Z*Nz + Y*Ny + X*Nx - D (each product loads the plane component first, `fld [plane] ; fmul
 // [point]`), compared against 0.0f with `test ah,41h ; jne` (= "not greater"); the early false
 // exit is `xor al,al`, the true result is the constant hoisted into bl before the loop.
-#include "fable_compiler.h"
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/00a75730 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ??$IsContaining@VCIsContainingPoint@@@CContainmentVolume@@ABE_NABVCIsContainingPoint@@@Z
+#define FABLE_RETAIL_CCONTAINMENTVOLUME
+#define FABLE_RETAIL_CONTAINMENT_PLANE_TEST_PASS33
 #include "engine/CContainmentVolume.h"
+#include "engine/CPlane.h"
 
-#include "engine/C3DVector.h"
-
-class CPlane { public:
-    C3DVector Normal;
-    float     Distance;
-    FABLE_FORCEINLINE float GetSignedDistance(const C3DVector& point) const
-    {
-        return point.Z * Normal.Z + point.Y * Normal.Y + point.X * Normal.X - Distance;
+class CIsContainingPoint {
+public:
+    CIsContainingPoint(const C3DVector& point) : Point(point) { }
+    bool operator()(const CPlane& plane) const {
+        return Point.Z * plane.Normal.Z + Point.Y * plane.Normal.Y + Point.X * plane.Normal.X - plane.Distance > 0.0f;
     }
-};
-
-class CIsContainingPoint { public:
+private:
     C3DVector Point;
-    FABLE_FORCEINLINE bool operator()(const CPlane& plane) const
-    {
-        return plane.GetSignedDistance(Point) > 0.0f;
-    }
-};
-
-struct CContainmentVolume_Methods : CContainmentVolume {
-    template<class TTest> bool IsContaining(const TTest& test) const;
 };
 
 template<class TTest>
-bool CContainmentVolume_Methods::IsContaining(const TTest& test) const
-{
+bool CContainmentVolume::IsContaining(const TTest& test) const {
     bool contained = true;
     unsigned long i = 0;
     while (contained && i < Size) {
-        if (!test(reinterpret_cast<const CPlane*>(ContainmentPlanes)[i]))
+        if (!test(ContainmentPlanes[i]))
             contained = false;
         else
             ++i;
     }
     return contained;
 }
-
-template bool CContainmentVolume_Methods::IsContaining<CIsContainingPoint>(const CIsContainingPoint& test) const;
+template bool CContainmentVolume::IsContaining<CIsContainingPoint>(const CIsContainingPoint&) const;

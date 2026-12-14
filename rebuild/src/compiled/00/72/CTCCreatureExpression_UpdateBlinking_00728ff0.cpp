@@ -14,93 +14,92 @@
 // Shape: the parent creature is a named local read first; the seed step is the landed inline GFNextRandomSeed
 //   (0x00728000); the has-animation result is a short-lived named bool (ebx pushed around it only); each "ST_BLINK" is
 //   an implicit CCharString conversion temporary; the start block falls through into the blinking test.
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-long __fastcall GFROR13(unsigned long);  // 0x00497890
-inline unsigned long GFNextRandomSeed(unsigned long* seed)
-{
-    *seed = *seed * 0x24a1 + 0x24df;
-    *seed = GFROR13(*seed);
-    return *seed;
-}
-class CMainGameComponent { public:
-    unsigned char _pad00[0x1613c];
-    unsigned long WorldSeed;                            // +0x1613c
-};
-class CAnimationEntry { public:
-    long AnimIndex;                                     // +0x00
-    unsigned long GetAnimateThingFlags() const;         // 0x005DC390
-};
-// Name fix (agentNF54, e50): the local CAnimInit model is gone; engine/CAnimInit.h (FABLE_RETAIL_CANIMINIT_CTORS + the NF54 overlay
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   Name fix (agentNF54, e50): the local CAnimInit model is gone; engine/CAnimInit.h (FABLE_RETAIL_CANIMINIT_CTORS + the NF54 overlay
 //   opt-in CTOR_OUTOFLINE) declares the argument constructor with its PDB signature (FableWin.pdb ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z,
 //   retail 0x005B33F4); the local model spelled ??0CAnimInit@@QAE@JJJJ_NKJ@Z.
-#define FABLE_RETAIL_CANIMINIT_CTORS
-#define FABLE_RETAIL_CANIMINIT_CTOR_OUTOFLINE
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00728ff0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?UpdateBlinking@CTCCreatureExpression@@IAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z
+// Flags: /O2 /Oy /W3
+// FableWin 0253A4F0 and Ego_r 0073F890 agree on both references and protected access.
+#define FABLE_RETAIL_CREATURE_EXPRESSION_PASS33
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMQUERY
+#define FABLE_RETAIL_CTCBASE_COMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
+#define FABLE_RETAIL_CANIMATIONENTRY_ACCESSORS
+#define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+#define FABLE_RETAIL_CANIMSET_TYPE
+#define FABLE_RETAIL_CANIMSET_STRAFE_ACCESSORS_PASS24
+#define FABLE_RETAIL_CTHING_PEEKWORLD_FRIEND_CREATUREACTIONBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION
+#define FABLE_RETAIL_CANIMATETHING_REMOVE_COMBINATION_CALL_PASS24
+#define FABLE_RETAIL_LOOK_HEAD_ANIM
+#define FABLE_RETAIL_CANIMINIT_STRAFE_CALLED_PASS24
+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CANIMATIONENTRY
+#define FABLE_RETAIL_CANIMATIONENTRY_GETFLAGS
+#define FABLE_RETAIL_CTHING_MANAGERACCESS
+#define FABLE_RETAIL_CANIMATETHING_MAINANIM
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CAnimationEntry.h"
+#include "engine/CMainGameComponent.h"
 #include "engine/CAnimInit.h"
-class CAnimSet;
-struct CCombinationAnim {
-    unsigned char _pad00[0x51];
-    unsigned char Flags51;                              // +0x51 bit 1: finished
-};
-class CAnimateThing { public:
-    CAnimSet* GetFirstCombinationAnimFromType(long type);   // 0x0070C4E0 (Ego_r.pdb)
-    void AddCombinationAnim(const CAnimInit& init, long a, long b, bool c, bool d);   // 0x0070D780
-    void RemoveCombinationAnim(CCombinationAnim* anim); // 0x0070D8E0
-};
-class CThingCreatureBase { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
-    virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
-    virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65();
-    virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
-    virtual void v72();
-    virtual bool HasAnimation(const CCharString& name, bool loadedOnly);   // slot 73 (+0x124)
-public:
-    const CAnimationEntry* GetRandomLoadedAnimFromName(const CCharString&, bool) const;   // 0x00662FA0
-};
-class CTCBase { public:                                 // row-local view of the component base (Ego_r.pdb CTCBase: vptr, ParentThing)
-    virtual void v00();
-    CThingCreatureBase* ParentThing;                    // +0x04 (CTCBase)
-protected:
-    const CMainGameComponent& PeekComponent() const;   // 0x00686D60 Ego_r.pdb ?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ
-};
-class CTCCreatureExpression : public CTCBase { public:
-    unsigned char _pad08[0x10 - 0x08];
-    bool Blinking;                                      // +0x10
-    void UpdateBlinking(CAnimateThing& animate, long);
-};
+#include "engine/CAnimSet.h"
+#include "engine/CAnimateThing.h"
+#include "engine/CTCCreatureExpression.h"
+#include "engine/GFRandom.h"
 
-void CTCCreatureExpression::UpdateBlinking(CAnimateThing& animate, long)
+void CTCCreatureExpression::UpdateBlinking(CAnimateThing& animate, const CAnimateThingUpdate&)
 {
-    CThingCreatureBase* creature = ParentThing;
-    if (GFNextRandomSeed(&const_cast<CMainGameComponent&>(PeekComponent()).WorldSeed) % 50 == 0 && !Blinking) {
-        bool hasBlink = creature->HasAnimation("ST_BLINK", false);
+    CThingCreatureBase* creature=static_cast<CThingCreatureBase*>(&GetParentThing());
+    if (GFRandom(50,PeekComponent().GetWorldSeed())==0 && !Blinking) {
+        bool hasBlink=creature->AnimExists("ST_BLINK",false);
         if (hasBlink) {
-            const CAnimationEntry* entry = creature->GetRandomLoadedAnimFromName("ST_BLINK", false);
+            const CAnimationEntry* entry=creature->GetRandomLoadedAnimFromName("ST_BLINK",false);
             if (entry) {
-                CAnimInit init(0xd, 0, entry->AnimIndex, ANIM_UPDATE_FROM_SPEED, false, entry->GetAnimateThingFlags(), 0x65);
-                animate.AddCombinationAnim(init, 0, 0, false, false);
-                Blinking = true;
+                CAnimInit init(13,0,entry->BankIndex,ANIM_UPDATE_FROM_SPEED,false,entry->GetAnimateThingFlags(),101);
+                animate.AddCombinationAnim(init,0,0,false,false);
+                Blinking=true;
             }
         }
     }
     if (Blinking) {
-        CCombinationAnim* blink = (CCombinationAnim*)animate.GetFirstCombinationAnimFromType(0xd);
+        CAnimSet* blink=animate.GetFirstCombinationAnimFromType(13);
         if (blink) {
-            if (!(blink->Flags51 & 2))
-                return;
+            if (!blink->Finished) return;
             animate.RemoveCombinationAnim(blink);
         }
-        Blinking = false;
+        Blinking=false;
     }
 }

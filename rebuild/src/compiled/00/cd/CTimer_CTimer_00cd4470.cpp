@@ -1,98 +1,36 @@
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
-#include "rebuild_abi.h"
-// CTimer::~CTimer @ 0x00cd4470
-class CGameScriptInterfaceBase { public:                // view of the script interface vtable (slot 88 at +0x160)
-    virtual void s00();
-    virtual void s01();
-    virtual void s02();
-    virtual void s03();
-    virtual void s04();
-    virtual void s05();
-    virtual void s06();
-    virtual void s07();
-    virtual void s08();
-    virtual void s09();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-    virtual void s13();
-    virtual void s14();
-    virtual void s15();
-    virtual void s16();
-    virtual void s17();
-    virtual void s18();
-    virtual void s19();
-    virtual void s20();
-    virtual void s21();
-    virtual void s22();
-    virtual void s23();
-    virtual void s24();
-    virtual void s25();
-    virtual void s26();
-    virtual void s27();
-    virtual void s28();
-    virtual void s29();
-    virtual void s30();
-    virtual void s31();
-    virtual void s32();
-    virtual void s33();
-    virtual void s34();
-    virtual void s35();
-    virtual void s36();
-    virtual void s37();
-    virtual void s38();
-    virtual void s39();
-    virtual void s40();
-    virtual void s41();
-    virtual void s42();
-    virtual void s43();
-    virtual void s44();
-    virtual void s45();
-    virtual void s46();
-    virtual void s47();
-    virtual void s48();
-    virtual void s49();
-    virtual void s50();
-    virtual void s51();
-    virtual void s52();
-    virtual void s53();
-    virtual void s54();
-    virtual void s55();
-    virtual void s56();
-    virtual void s57();
-    virtual void s58();
-    virtual void s59();
-    virtual void s60();
-    virtual void s61();
-    virtual void s62();
-    virtual void s63();
-    virtual void s64();
-    virtual void s65();
-    virtual void s66();
-    virtual void s67();
-    virtual void s68();
-    virtual void s69();
-    virtual void s70();
-    virtual void s71();
-    virtual void s72();
-    virtual void s73();
-    virtual void s74();
-    virtual void s75();
-    virtual void s76();
-    virtual void s77();
-    virtual void s78();
-    virtual void s79();
-    virtual void s80();
-    virtual void s81();
-    virtual void s82();
-    virtual void s83();
-    virtual void s84();
-    virtual void s85();
-    virtual void s86();
-    virtual void s87();
-    virtual void Release(void *p); // slot 88 = 0x160
-};
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-class CTimer { public: void *m_first; void Dtor(); };
-void CTimer::Dtor(){ pDSTGame->Release(m_first); }
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   CTimer::~CTimer @ 0x00cd4470
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00cd4470 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??1CTimer@@QAE@XZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTIMER_ORIGINAL_ACCESS
+#include "fable_compiler.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CTimer.h"
+
+extern CGameScriptInterfaceBase* pDSTGame;
+
+inline CTimer::~CTimer()
+{
+    pDSTGame->DeregisterTimer(TimerIndex);
+}
+
+// Other script units also emit this inline destructor. Reference it without inlining.
+namespace {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+void DestroyTimer(CTimer& timer)
+{
+    timer.~CTimer();
+}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+}

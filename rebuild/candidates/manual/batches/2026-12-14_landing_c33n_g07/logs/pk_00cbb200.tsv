@@ -1,0 +1,5 @@
+# leaf ??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCEntityScriptBindingBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??_G?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??$_Destroy@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@@Z

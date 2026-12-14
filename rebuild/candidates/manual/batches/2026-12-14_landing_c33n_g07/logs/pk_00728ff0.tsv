@@ -1,0 +1,4 @@
+# leaf ?UpdateBlinking@CTCCreatureExpression@@IAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetWorldSeed@CMainGameComponent@@QBEPAKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+EQ	EQ	004cdae0	b,c	pickany	47	47	n	n	?GFRandom@@YIKKPAK@Z

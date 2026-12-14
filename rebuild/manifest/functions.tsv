@@ -3861,7 +3861,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004857e0	BuildTreeArray	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\LTextTreeWalkThrough_BuildTreeArray_004857e0.cpp
 00485815	GetSubDef<CCreatureDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAbilityDef_const_> *	1	yes	accepted									
 004858b7	GetDef_004858b7	CDefinitionManager	__thiscall	bool	4	CDefinitionManager *,CCharString *,long,CDefPointer<CEnvironmentDef_const_> *	1	yes	accepted									
-0048591c	GetDef_0048591c	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CSpecialAbilitiesDrunkennessDef_const_> *	1	yes	accepted									
+0048591c	GetDef<class_CInventoryDef>	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CSpecialAbilitiesDrunkennessDef_const_> *	1	yes	accepted									
 004859ad	Transfer	CPersistContext	__thiscall	void	4	CPersistContext *,char *,CFloatRange *,CFloatRange *	1	yes	accepted									
 00485a46	RbTree_CreateNode_sz0x18_00485a46	_global	__fastcall	CScriptDataBase *	0		1	yes	accepted									
 00485aa7	erase	std::vector<NUISystem::CComponent*>	__thiscall	void	2	CGuiControlListBox *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CGuiControlListBox_SelectEntryFromData_00485aa7.cpp
@@ -11793,7 +11793,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bd9b2	SelectHighlightedItem	NInventory::CCategory	__thiscall	void	2	CCategory *,bool *	1	yes	accepted									
 005bda1d	GetHighlightedItemText	NInventory::CCategory	unknown	undefined	0		0	yes	accepted									
 005bdac5	GetCategoryName	CCategory	__thiscall	CWideString	1	CCategory *	1	yes	accepted									
-005bdb4d	SetPDef	CTCInventoryBase	__thiscall	void	2	CTCInGameMenu *,long	1	yes	accepted									
+005bdb4d	SetPDef	NInventory::CTCInventoryBase	__thiscall	void	2	CTCInGameMenu *,long	1	yes	accepted									
 005bdb68	GetCategoryNameWithIndex	CTCInventoryBase	__thiscall	void	3	CTCInventoryBase *,long,CWideString *	1	yes	accepted									
 005bdb94	SelectNextCategory	CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
 005bdc08	SelectPreviousCategory	CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
@@ -13234,7 +13234,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00624d90	OnItemSelected	CTCInventoryQuests	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00624da0	OnChangeCategory	CTCInventoryQuests	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00624db0	IsComponentSerialisable	CTCInventoryQuests	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00624dc0	~CUIStateDef	CUIStateDef	__thiscall	void	1	CCompressedMemoryDataInputStream *	1	yes	accepted									
+00624dc0	~CUIStateDef	NUISystem::CUIStateDef	__thiscall	void	1	CCompressedMemoryDataInputStream *	1	yes	accepted									
 00624e40	_M_fill_insert	std::vector<CQuestCardItem, std::allocator<CQuestCardItem>>	unknown	undefined	0		0	yes	accepted									
 00624f60	__final_insertion_sort<CTestQuest *, CTestQuestNameCompare>	std	__fastcall	void	3	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>	1	yes	accepted									
 00624fc0	sort_heap	std	__fastcall	void	3	pair<unsigned_long,C3DHelperPoint> *,pair<unsigned_long,C3DHelperPoint> *,CKeyPairCompareLess<unsigned_long,C3DHelperPoint>	1	yes	accepted									
@@ -13464,7 +13464,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006314b0	GetSizeofClass	NUISystem::CUIDef	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006314c0	__copy	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00631510	`scalar deleting destructor'	NUISystem::CUIDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\63\CLandscapeBackgroundPatch_vectordeletingdestructor_00631510.cpp
-00631560	UninitCopy_CElement124_006250b0_00631560	_global	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00631560	__uninitialized_copy<class_NUISystem::CUIStateDef_const_*,_class_NUISystem::CUIStateDef_*>	std	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00631590	_M_allocate_and_copy<NUISystem::CUIStateDef const *>	std::vector<NUISystem::CUIStateDef, std::allocator<NUISystem::CUIStateDef>>	unknown	undefined	0		0	yes	accepted									
 006315e0	operator=	std::vector<NUISystem::CUIStateDef, std::allocator<NUISystem::CUIStateDef>>	unknown	undefined	0		0	yes	accepted									
 00631710	Copy	NUISystem::CUIDef	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -13493,8 +13493,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00632b90	GFSerialiseMapBinaryIn<CCharString,unsigned long,std::less<unsigned long> >	_global	__fastcall	void	2	CMemoryDataInputStream *,map<CCharString,std::pair<long,long>,std::less<CCharString>,std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>_> *	1	yes	accepted									
 00632c90	insert_unique	std::_Rb_tree<unsigned long,pair<const unsigned long,CCharString>,_Select1st<..>,less<unsigned long>,allocator<..> >	unknown	undefined	0		0	yes	accepted									
 00632d30	_M_insert	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
-00632e00	TransferVectorOfSubComponents<CUIStateDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CEngineLocalDetailObjectDef,std::allocator<CEngineLocalDetailObjectDef>_> *	1	yes	accepted									
-00632f10	resize	CRetailVector_elem124	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
+00632e00	TransferVectorOfSubComponents<class_NUISystem::CUIStateDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CEngineLocalDetailObjectDef,std::allocator<CEngineLocalDetailObjectDef>_> *	1	yes	accepted									
+00632f10	resize	std::vector<class_NUISystem::CUIStateDef,_class_std::allocator<class_NUISystem::CUIStateDef>>	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
 00632f80	erase	std::vector<NUISystem::CUIStateDef, std::allocator<NUISystem::CUIStateDef>>	unknown	undefined	0		0	yes	accepted									
 00632ff0	_M_fill_insert	std::vector<NUISystem::CUIStateDef, std::allocator<NUISystem::CUIStateDef>>	unknown	undefined	0		0	yes	accepted									
 006331f0	_M_insert_overflow	std::vector<NUISystem::CUIStateDef, std::allocator<NUISystem::CUIStateDef>>	unknown	undefined	0		0	yes	accepted									
@@ -18428,7 +18428,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0070d580	SetMainAnim	CAnimateThing	__thiscall	void	4	CAnimateThing *,CAnimInit *,long,long	1	yes	accepted									
 0070d780	AddCombinationAnim	CAnimateThing	__thiscall	void	6	CAnimateThing *,CAnimInit *,long,long,bool,bool	1	yes	accepted									
 0070d8c0	RemoveCombinationAnimsOfType	CTCAnimation	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d8c0.cpp
-0070d8e0	RemoveCombinationAnim	CTCAnimation	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d8e0.cpp
+0070d8e0	RemoveCombinationAnim	CAnimateThing	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d8e0.cpp
 0070d900	AddChild	NUISystem::CSpellContainerList	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d900.cpp
 0070d920	Init	CAnimateThing	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\global_operatordelete_0070d920.cpp
 0070d940	CalcInterpolatedMeshAnim	CAnimateThing	__thiscall	C3DAnimationBlendState	4	CAnimateThing *,CCompleteAnimation *,CDelayedAnimation *,float	1	yes	accepted									
@@ -19029,7 +19029,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00728f20	resize	std::vector<CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts, std::allocator<CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts>>	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
 00728f80	resize	CKeyedVectorVector_00728f80	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 00728ff0	UpdateBlinking	CTCCreatureExpression	__thiscall	void	3	CTCCreatureExpression *,CAnimateThing *,CAnimateThingUpdate *	1	yes	accepted									
-00729110	Update	CExpressionState	__thiscall	void	2	CExpressionState *,float	1	yes	accepted									
+00729110	Update	CTCCreatureExpression::CExpressionState	__thiscall	void	2	CExpressionState *,float	1	yes	accepted									
 00729200	Update	CTCCreatureExpression	__thiscall	void	3	CTCCreatureExpression *,CAnimateThing *,CAnimateThingUpdate *	1	yes	accepted									
 00729360	CTCCreatureExpression	CTCCreatureExpression	__thiscall	undefined	2	CTCActionUseBase *,CThing *	0	yes	accepted									
 007293a0	ForcePrimaryExpression	CTCCreatureExpression	__thiscall	void	3	CTCCreatureExpression *,long,float	1	yes	accepted									
@@ -36515,7 +36515,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a2e4b0	C3DDummyObject	C3DDummyObject	__thiscall	undefined	1	C3DDummyObject *	0	yes	accepted									
 00a2e5b0	LoadBinary	C3DGeneratorObject	__thiscall	void	2	C3DGeneratorObject *,CMemoryDataInputStream *	1	yes	accepted									
 00a2e700	Forward_PeekRoughProportionOfSphereContained_via0x4_00a2e700	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a2\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e700.cpp
-00a2e710	Forward_IsContainingPoint_via0x4_00a2e710	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a2\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e710.cpp
+00a2e710	IsContainingPoint	C3DMeshVolume	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a2\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e710.cpp
 00a2e730	Forward_IsContainingPartOfSphere_via0x4_00a2e730	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a2\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e730.cpp
 00a2e760	AllocateBuffers	C3DMeshStats	__thiscall	bool	4	C3DMeshStats *,ulong,ulong,ulong	1	yes	accepted									
 00a2e820	RelocateData	C3DMeshStats	__thiscall	void	5	C3DMeshStats *,long,void *,void *,long	1	yes	accepted									
@@ -36572,9 +36572,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a31530	InitialiseFromSphere	C3DBoundingBox	__thiscall	void	2	C3DBoundingBox *,C3DBoundingSphere *	1	yes	accepted									
 00a31640	Reset	CCountedPointer_00a110d0	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 00a316b0	LowerBound	CPreAllocVectorMap<unsigned long,C3DHelperPoint,CKeyPairCompareLess<unsigned long,C3DHelperPoint> >	__thiscall	pair<unsigned_long,C3DDummyObject> *	2	CPreAllocVectorMap<unsigned_long,C3DDummyObject,CKeyPairCompareLess<unsigned_long,C3DDummyObject>_> *,ulong *	1	yes	accepted									
-00a31700	UpperBound	CPreAllocVectorMap<unsigned long,C3DHelperPoint,CKeyPairCompareLess<unsigned long,C3DHelperPoint> >	__thiscall	pair<unsigned_long,C3DDummyObject> *	2	CPreAllocVectorMap<unsigned_long,C3DDummyObject,CKeyPairCompareLess<unsigned_long,C3DDummyObject>_> *,ulong *	1	yes	accepted									
-00a31790	LowerBound	CPreAllocVectorMap<unsigned long,C3DDummyObject,CKeyPairCompareLess<unsigned long,C3DDummyObject> >	__thiscall	pair<unsigned_long,C3DDummyObject> *	2	CPreAllocVectorMap<unsigned_long,C3DDummyObject,CKeyPairCompareLess<unsigned_long,C3DDummyObject>_> *,ulong *	1	yes	accepted									
-00a317e0	UpperBound	CPreAllocVectorMap<unsigned long,C3DDummyObject,CKeyPairCompareLess<unsigned long,C3DDummyObject> >	__thiscall	pair<unsigned_long,C3DDummyObject> *	2	CPreAllocVectorMap<unsigned_long,C3DDummyObject,CKeyPairCompareLess<unsigned_long,C3DDummyObject>_> *,ulong *	1	yes	accepted									
+00a31700	UpperBound	CPreAllocVectorMap<unsigned_long,_class_C3DHelperPoint,_class_CKeyPairCompareLess<unsigned_long,_class_C3DHelperPoint>>	__thiscall	pair<unsigned_long,C3DDummyObject> *	2	CPreAllocVectorMap<unsigned_long,C3DDummyObject,CKeyPairCompareLess<unsigned_long,C3DDummyObject>_> *,ulong *	1	yes	accepted									
+00a31790	LowerBound	CPreAllocVectorMap<unsigned_long,_class_C3DDummyObject,_class_CKeyPairCompareLess<unsigned_long,_class_C3DDummyObject>>	__thiscall	pair<unsigned_long,C3DDummyObject> *	2	CPreAllocVectorMap<unsigned_long,C3DDummyObject,CKeyPairCompareLess<unsigned_long,C3DDummyObject>_> *,ulong *	1	yes	accepted									
+00a317e0	UpperBound	CPreAllocVectorMap<unsigned_long,_class_C3DDummyObject,_class_CKeyPairCompareLess<unsigned_long,_class_C3DDummyObject>>	__thiscall	pair<unsigned_long,C3DDummyObject> *	2	CPreAllocVectorMap<unsigned_long,C3DDummyObject,CKeyPairCompareLess<unsigned_long,C3DDummyObject>_> *,ulong *	1	yes	accepted									
 00a31880	LowerBound	CVectorMap<unsigned long, C3DMeshVolume, CKeyPairCompareLess<unsigned long, C3DMeshVolume> >	unknown	undefined	0		0			discovered	gapscan							
 00a318d0	UpperBound	CVectorMap<unsigned long, C3DMeshVolume, CKeyPairCompareLess<unsigned long, C3DMeshVolume> >	unknown	undefined	0		0			discovered	gapscan							
 00a31920	CCountedPointer_Release_00a31920	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a31920.cpp
@@ -38035,7 +38035,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a754e0	LoadBinary	CContainmentVolume	__thiscall	bool	3	CContainmentVolume *,CMemoryDataInputStream *,CMovableResourceMemoryPool *	1	yes	accepted									
 00a755a0	RelocateData	CContainmentVolume	__thiscall	void	5	CContainmentVolume *,long,void *,void *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CContainmentVolume_RelocateData_00a755a0.cpp
 00a755c0	Initialise	CContainmentVolume	__thiscall	bool	4	CContainmentVolume *,CPlane *,ulong,CMovableResourceMemoryPool *	1	yes	accepted									
-00a75730	IsContaining<CIsContainingPoint>	CContainmentVolume	__thiscall	bool	2	CContainmentVolume *,CIsContainingPoint *	1	yes	accepted									
+00a75730	IsContaining<class_CIsContainingPoint>	CContainmentVolume	__thiscall	bool	2	CContainmentVolume *,CIsContainingPoint *	1	yes	accepted									
 00a75790	IsContaining<CIsContainingSphere>	CContainmentVolume	__thiscall	bool	2	CContainmentVolume *,CIsContainingSphere *	1	yes	accepted									
 00a757f0	IsContaining<CIsContainingPartOfSphere>	CContainmentVolume	__thiscall	bool	2	CContainmentVolume *,CIsContainingPartOfSphere *	1	yes	accepted									
 00a758e0	`scalar_deleting_destructor'	CContainmentVolume	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CLandscapeBackgroundPatch_vectordeletingdestructor_00a758e0.cpp
@@ -48991,10 +48991,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cbada0	CopyBackward_PairUInt64CountedPointer_00cbada0	_global	__fastcall	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *	4	pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00cbae30	__copy_backward<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> >*,std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> >*,int>	std	__fastcall	pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *	4	pair<class_CCharString,class_CCountedPointer<class_CEntityScriptBindingBase>_> *,pair<class_CCharString,class_CCountedPointer<class_CEntityScriptBindingBase>_> *,pair<class_CCharString,class_CCountedPointer<class_CEntityScriptBindingBase>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00cbb020	vector	std::vector<std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>, std::allocator<std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>>	unknown	undefined	0		0	yes	accepted									
-00cbb090	clear	CRetailList_CountedPointer	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
+00cbb090	clear	std::_List_base<class_CCountedPointer<class_CSpawnedFuncBase>,_class_std::allocator<class_CCountedPointer<class_CSpawnedFuncBase>>>	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
 00cbb120	Copy_PairUInt64CountedPointer_00cbb120	_global	__fastcall	pair<long,CCountedPointer<NParticleEngine::CParticleEmitter>_> *	4	pair<long,class_CCountedPointer<class_NParticleEngine::CParticleEmitter>_> *,pair<long,class_CCountedPointer<class_NParticleEngine::CParticleEmitter>_> *,pair<long,class_CCountedPointer<class_NParticleEngine::CParticleEmitter>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00cbb1b0	__destroy_aux<std::pair<unsigned __int64,CCountedPointer<CActiveEntityScriptBase> > *>	std	__fastcall	void	4	pair<long,CCountedPointer<CRegionConnectionNode>_> *,pair<long,CCountedPointer<CRegionConnectionNode>_> *,allocator<std::pair<long,CCountedPointer<CRegionConnectionNode>_>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00cbb200	_Destroy_range	std	__fastcall	void	4	pair<long,CCompositeSurfaceInfo> *,pair<long,CCompositeSurfaceInfo> *,allocator<std::pair<long,CCompositeSurfaceInfo>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00cbb200	__destroy_aux<struct_std::pair<class_CCharString,_class_CCountedPointer<class_CEntityScriptBindingBase>>_*>	std	__fastcall	void	4	pair<long,CCompositeSurfaceInfo> *,pair<long,CCompositeSurfaceInfo> *,allocator<std::pair<long,CCompositeSurfaceInfo>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00cbb270	__unguarded_insertion_sort_aux	std	__fastcall	CNavigationPosition *	3	CNavigationPosition *,CNavigationPosition *,CNavigationPosition *	1	yes	accepted									
 00cbb2d0	__unguarded_insertion_sort_aux<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> >*,std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> >,CCompareString<CCountedPointer<CEntityScriptBindingBase> > >	std	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00cbb3b0	__adjust_heap	std	__fastcall	void	5	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,int,int,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,CKeyPairCompareLess<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>	1	yes	accepted									
@@ -49276,10 +49276,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cdbd20	Alloc	NScript::CQ_SunnyvaleMasterData	unknown	undefined	0		0	yes	accepted									
 00cdbd70	`scalar deleting destructor'	NScript::CQ_SunnyvaleMasterData	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted									
 00cdbdc0	_M_insert_overflow	std::vector<CDataMarkerOutput::CElement, std::allocator<CDataMarkerOutput::CElement>>	unknown	undefined	0		0	yes	accepted									
-00cdbeb0	~CRetailTree_erase00cd344a	CRetailTree_erase00cd344a	unknown	undefined	0		0	yes	accepted									
+00cdbeb0	~_Rb_tree<class_CCharString,_struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>,_struct_std::_Select1st<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>	std::_Rb_tree<class_CCharString,_struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>,_struct_std::_Select1st<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>	unknown	undefined	0		0	yes	accepted									
 00cdbf10	push_back	std::vector<CDataMarkerOutput::CElement, std::allocator<CDataMarkerOutput::CElement>>	unknown	undefined	0		0	yes	accepted									
 00cdbf70	map	std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>	unknown	undefined	0		0	yes	accepted									
-00cdbfb0	~map	std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>	unknown	undefined	0		0	yes	accepted									
+00cdbfb0	~map<class_CCharString,_class_CScriptGameResourceObjectScriptedThingBase,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>	std::map<class_CCharString,_class_CScriptGameResourceObjectScriptedThingBase,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>	unknown	undefined	0		0	yes	accepted									
 00cdc000	DestroyAux_SStringListRecord1C_00cdc000	_global	__fastcall	pair<unsigned_long,CDefString> *	4	pair<unsigned_long,class_CDefString> *,pair<unsigned_long,class_CDefString> *,pair<unsigned_long,class_CDefString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00cdc070	OnPersist	NScript::CQ_SunnyvaleMasterData	unknown	undefined	0		0			discovered	gapscan							
 00cdca40	GetDefaultVal<EGameflowPosition>	CPersistContext	unknown	undefined	0		0			discovered	gapscan							
@@ -49853,7 +49853,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d1b200	Main	NScript::CQ_BountyHuntScript::CBH_GangLeader	unknown	undefined	0		0			discovered	gapscan							
 00d1c9e0	WatchForLeaderGruntsKilled	NScript::CQ_BountyHuntScript	__thiscall	void	1	CV_AmbushScamScript *	1	yes	accepted									
 00d1cac0	WatchForLeaderChargeGruntsKilled	NScript::CQ_BountyHuntScript	__thiscall	void	1	CV_AmbushScamScript *	1	yes	accepted									
-00d1cbd0	`scalar deleting destructor'	NScript::CQ_BountyHuntScript	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted									
+00d1cbd0	`scalar_deleting_destructor'	NScript::CQ_BountyHuntScript	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted									
 00d1cc10	CQ_BreakSiegeScript	NScript::CQ_BreakSiegeScript	__thiscall	undefined	5	CEngineSubPrimitiveAnimatedMesh *,CEngineInternalPrimitiveAnimatedMesh *,C3DPrimitive2 *,ERenderMode,bool	0	yes	accepted									
 00d1cc40	Init	NScript::CQ_BreakSiegeScript	__thiscall	void	1	CQ_BreakSiegeScript *	1	yes	accepted									
 00d1cf00	RegisterMain	NScript::CQ_BreakSiegeScript	__thiscall	void	1	CGlobal_WatchForHeroDeathScript *	1	yes	accepted									
@@ -50414,7 +50414,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d5e070	OnPersist	NScript::CQ_GuildTrainingWillScript	unknown	undefined	0		0			discovered	gapscan							
 00d5e0c0	Main	NScript::CQ_GuildTrainingWillScript::CTheRealGuildmaster	unknown	undefined	0		0			discovered	gapscan							
 00d61bb0	Alloc	NScript::CQ_GuildTrainingWillScript	__fastcall	CScriptBase *	2	CScriptDataBase *,CGameScriptInterfaceBase *	1	yes	accepted									
-00d61c00	`scalar deleting destructor'	NScript::CQ_GuildTrainingWillScript	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\d6\CEngineSubPrimitiveText_scalardeletingdestructor_00d61c00.cpp
+00d61c00	`scalar_deleting_destructor'	NScript::CQ_GuildTrainingWillScript	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\d6\CEngineSubPrimitiveText_scalardeletingdestructor_00d61c00.cpp
 00d61c30	CQ_GuildTrainingWoodsDepartureScript	NScript::CQ_GuildTrainingWoodsDepartureScript	__thiscall	undefined	5	CEngineSubPrimitiveAnimatedMesh *,CEngineInternalPrimitiveAnimatedMesh *,C3DPrimitive2 *,ERenderMode,bool	0	yes	accepted									
 00d61c60	RegisterMain	NScript::CQ_GuildTrainingWoodsDepartureScript	__thiscall	void	1	CGlobal_WatchForHeroDeathScript *	1	yes	accepted									
 00d61cf0	SuspendableProcess	CSpawnedFunc<NScript::CQ_GuildTrainingWoodsDepartureScript>	__thiscall	void	1	CSpawnedFunc<NScript::CQ_RansomVictimChiefsHouseScript> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\d6\CSpawnedFuncNScriptCQRansomVictimChiefsHouseScript_SuspendableProcess_00d61cf0.cpp

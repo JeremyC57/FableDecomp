@@ -9,25 +9,25 @@
 // head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
 // the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
 // distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00cdbfb0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR
+#define FABLE_RETAIL_CUTSCENE_ACTOR_CLEAR_SIZE_PASS31
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/fable_script_cutscene.h"
+typedef std::map<CCharString,CScriptGameResourceObjectScriptedThingBase> Cast;
+typedef std::_Rb_tree<CCharString,Cast::value_type,std::_Select1st<Cast::value_type>,std::less<CCharString>,std::allocator<Cast::value_type> > CastTree;
 
-struct CRetailTree_erase00cd344a {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00CD344A
-    ~CRetailTree_erase00cd344a();
-};
-
-CRetailTree_erase00cd344a::~CRetailTree_erase00cd344a()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+template Cast::~map();

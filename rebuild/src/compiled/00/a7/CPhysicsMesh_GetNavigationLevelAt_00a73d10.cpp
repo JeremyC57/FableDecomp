@@ -8,31 +8,31 @@
 // is re-read from `this` every iteration (the call may change it; `this` spilled to the `push ecx`
 // slot under register pressure), while the found record is a reference local so its level is read
 // back through the same pointer after the call (`mov eax,[esi]`).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a73d10 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetNavigationLevelAt@CPhysicsMesh@@QBEJABVC3DVector@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATION
+#define FABLE_RETAIL_MESH_VOLUME_POINT_PASS33
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCONTAINMENTVOLUME
+#define FABLE_RETAIL_CONTAINMENT_PLANE_TEST_PASS33
+#include "engine/C3DMeshVolume.h"
+#include "engine/CContainmentVolume.h"
 #include "engine/C3DVector.h"
-struct CContainmentVolume_a2e710 {
-    unsigned char _body[0xc];
-    bool IsContaining(const C3DVector& position) const;   // 0x00A2E710
-};
-struct SNavigationLevel {                          // pair<long, C3DMeshVolume>, 16 bytes
-    long                       m_level;            // +0x00
-    CContainmentVolume_a2e710  m_volume;           // +0x04
-};
-
-class CPhysicsMesh { public:
-    unsigned char     _pad00[0x54];
-    SNavigationLevel* m_pLevelsFirst;              // +0x54 (NavigationContainmentVolumes, PDB +0x68)
-    SNavigationLevel* m_pLevelsLast;               // +0x58
-    long GetNavigationLevelAt(const C3DVector& position) const;
-};
+#include "engine/CPhysicsMesh.h"
 
 long CPhysicsMesh::GetNavigationLevelAt(const C3DVector& position) const
 {
-    long count = m_pLevelsLast - m_pLevelsFirst;
-    if (count != 0) {
+    long count = NavigationContainmentVolumes.size();
+    if (count) {
         for (long i = 0; i < count; ++i) {
-            const SNavigationLevel& level = m_pLevelsFirst[i];
-            if (level.m_volume.IsContaining(position))
-                return level.m_level;
+            const std::pair<long, C3DMeshVolume>& level = NavigationContainmentVolumes[i];
+            if (level.second.IsContainingPoint(position))
+                return level.first;
         }
     }
     return 0;

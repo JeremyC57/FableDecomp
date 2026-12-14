@@ -1,0 +1,20 @@
+# leaf ?Main@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceBowerstoneIntroGuard@?A0x07209b1b@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_BowerstoneTownLifeIntroScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ
+EQ	EQ	00d24210	b	pickany	145	145	n	n	?Alloc@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentScript@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@UBEPAVCScriptBase@@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?Init@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@EAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?OnPersist@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@EAEXAAVCPersistContext@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?OnPredicateFail@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@EAEXXZ
+EQ	EQ	006e7ab0	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??RCIsThingAlive@NScript@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	n	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	006e7bd0	c	pickany	87	87	n	n	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@UAEPAXI@Z
+EQ	EQ	007e74d0	a,b	pickany	66	66	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+EQ	EQ	007e7520	c	pickany	87	87	n	n	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+EQ	EQ	008ab1e0	a,b	pickany	72	72	y	y	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00cdee00	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z

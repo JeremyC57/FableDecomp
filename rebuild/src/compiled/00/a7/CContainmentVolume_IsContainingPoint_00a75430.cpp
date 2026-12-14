@@ -7,21 +7,26 @@
 // frame (`sub esp,0Ch`, three dword copies through edx/eax) and passed by address; the bool result
 // comes back in al untouched. engine/CContainmentVolume.h (PDB) supplies the layout (unused here
 // beyond `this`).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/00a75430 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?IsContainingPoint@CContainmentVolume@@QBE_NABVC3DVector@@@Z
+#define FABLE_RETAIL_CCONTAINMENTVOLUME
+#define FABLE_RETAIL_CONTAINMENT_PLANE_TEST_PASS33
 #include "engine/CContainmentVolume.h"
+#include "engine/CPlane.h"
 
-#include "engine/C3DVector.h"
-
-class CIsContainingPoint { public:
-    C3DVector Point;
+class CIsContainingPoint {
+public:
     CIsContainingPoint(const C3DVector& point) : Point(point) { }
+    bool operator()(const CPlane& plane) const {
+        return Point.Z * plane.Normal.Z + Point.Y * plane.Normal.Y + Point.X * plane.Normal.X - plane.Distance > 0.0f;
+    }
+private:
+    C3DVector Point;
 };
 
-struct CContainmentVolume_Methods : CContainmentVolume {
-    bool IsContaining(const CIsContainingPoint& functor) const;    // IsContaining<CIsContainingPoint> @ 0x00A75730
-    bool IsContainingPoint(const C3DVector& point) const;
-};
-
-bool CContainmentVolume_Methods::IsContainingPoint(const C3DVector& point) const
-{
+bool CContainmentVolume::IsContainingPoint(const C3DVector& point) const {
     return IsContaining(CIsContainingPoint(point));
 }

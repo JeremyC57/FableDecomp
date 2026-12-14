@@ -1,5 +1,4 @@
 // C3DMeshStats::GetDummyObject(unsigned long key, unsigned long index) const -- the index-th dummy object stored under `key`, or null
-// Leaf: ?GetDummyObject@C3DMeshStats@@QBEPBVC3DDummyObject@@KK@Z
 // Naming (NF536, 2026-11-30): Ego_r.pdb / FableWin.pdb ?GetDummyObject@C3DMeshStats@@QBEPBVC3DDummyObject@@KK@Z (const, a const result), the spelling
 //   the landed 0x00B393D0 binds here; engine/C3DMeshStats.h declares `const C3DDummyObject* GetDummyObject(unsigned long name_crc,unsigned long index)const;`
 //   (NF533-1: the header's declaration mangles to the new self; the row-local model is respelled). The map lookup is the const LowerBound
@@ -16,34 +15,20 @@
 // Retail layout: CPreAllocVectorMap {Compare +0, Elements +4, Size +8, Dirty +0xC} (PDB struct_layouts_egor.tsv).
 // The lower bound is checked against end() = Elements + Size and against the exact key (several dummy
 // objects can share a key, hence the index into the run), then the value of entry [bound + index] is returned.
-class CMatrix3x4 { public: float m[12]; };
-class C3DDummyObject { public: CMatrix3x4 Transform; long BoneIndex; };
-
-struct SDummyObjectEntry {                 // pair<unsigned long, C3DDummyObject>, 56 bytes
-    unsigned long  first;
-    C3DDummyObject second;
-};
-
-struct CDummyObjectMap {                   // CPreAllocVectorMap<unsigned long, C3DDummyObject>
-    bool               Compare;            // +0  (CKeyPairCompareLess)
-    SDummyObjectEntry* Elements;           // +4
-    unsigned long      Size;               // +8
-    bool               Dirty;              // +0xC
-    SDummyObjectEntry* LowerBound(const unsigned long& key) const;   // 0x00A31790
-    SDummyObjectEntry* End() const { return Elements + Size; }
-};
-
-class C3DMeshStats { public:
-    virtual void v00();
-    unsigned char   _pad_0x04[0x48 - 0x04];
-    CDummyObjectMap DummyObjects;          // +0x48
-    const C3DDummyObject* GetDummyObject(unsigned long key, unsigned long index) const;
-};
-
-const C3DDummyObject* C3DMeshStats::GetDummyObject(unsigned long key, unsigned long index) const
-{
-    SDummyObjectEntry* it = DummyObjects.LowerBound(key);
-    if (it != DummyObjects.End() && it->first == key)
-        return &it[index].second;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/00a2e920 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetDummyObject@C3DMeshStats@@QBEPBVC3DDummyObject@@KK@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_C3DMESHSTATS_GENERATORS
+#define FABLE_RETAIL_C3DMESHSTATS_INITIALISEFROMFILEDATA
+#define FABLE_RETAIL_C3DMESHOBJECT_DUMMY_PAIR_PASS24
+#define FABLE_RETAIL_C3DMESHSTATS_DUMMYOBJECTS
+#include "engine/C3DMeshStats.h"
+const C3DDummyObject* C3DMeshStats::GetDummyObject(unsigned long key,unsigned long index)const {
+    const std::pair<unsigned long,C3DDummyObject>* entry=DummyObjects.LowerBound(key);
+    if(entry!=DummyObjects.end() && entry->first==key)return &entry[index].second;
     return 0;
 }

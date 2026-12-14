@@ -1,5 +1,4 @@
 // C3DMeshStats::UnpackNames(std::vector<CCharString>&, bool, const CCharString&, bool) const -- append every packed helper-point (or dummy-object) name that starts with the prefix, once per object stored under it
-// Leaf: ?UnpackNames@C3DMeshStats@@ABEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NABVCCharString@@1@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail @ 0x00A2ED10, 468 bytes (ret 10h).
 // Callees: strncmp 0x00BFEAF8, CCharString(const char*, long) 0x0099EBF0 / copy ctor 0x0099EC30 / ~CCharString 0x0099EAE0,
@@ -30,104 +29,29 @@
 //   bound-search symbols, which landed siblings bind, unchanged.
 // Layout: C3DMeshStats retail offsets as in the landed SaveBinary 0x00A2EAA0 / GetHelperPoint 0x00A2E8C0:
 // HelperPoints +0x38, DummyObjects +0x48, PackedNames +0x74.
-#include "fable_compiler.h"
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   Same-TU stand-ins for the out-of-line bound searches (they read the key only through the reference).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/00a2ed10 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#include "engine/CCRC.h"
+#define FABLE_RETAIL_PREALLOC_VECTOR_MAP_BOUND_SEARCH_PASS33
+// Flags: /O2 /Oy /W3 /Gd
+// Leaf: ?UnpackNames@C3DMeshStats@@ABEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NABVCCharString@@1@Z
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
-#include "stlport/fable_containers.h"
-extern "C" unsigned int __cdecl strlen(const char* text);
-#pragma intrinsic(strlen)
-extern "C" int __cdecl strncmp(const char* a, const char* b, unsigned int count);   // 0x00BFEAF8
-
-#include "engine/CCRC.h"
-
 #define FABLE_RETAIL_CCHARSTRING
-#include "fable_string.h"
-
-#include "engine/C3DVector.h"
-#include "engine/CMatrix3x4.h"
-struct SHelperPointEntry { unsigned long first; C3DVector Position; long BoneIndex; };        // 20 bytes
-struct SDummyObjectEntry { unsigned long first; CMatrix3x4 Transform; long BoneIndex; };      // 56 bytes
-struct CHelperPointMap {                   // CPreAllocVectorMap<unsigned long, C3DHelperPoint>
-    bool Compare; SHelperPointEntry* Elements; unsigned long Size; bool Dirty;
-    SHelperPointEntry* LowerBound(const unsigned long& key);   // 0x00A316B0
-    SHelperPointEntry* UpperBound(const unsigned long& key);   // 0x00A31700
-};
-struct CDummyObjectMap {                   // CPreAllocVectorMap<unsigned long, C3DDummyObject>
-    bool Compare; SDummyObjectEntry* Elements; unsigned long Size; bool Dirty;
-    SDummyObjectEntry* LowerBound(const unsigned long& key);   // 0x00A31790
-    SDummyObjectEntry* UpperBound(const unsigned long& key);   // 0x00A317E0
-};
-
-// Same-TU stand-ins for the out-of-line bound searches (they read the key only through the reference).
-#pragma auto_inline(off)
-SHelperPointEntry* CHelperPointMap::LowerBound(const unsigned long& key)
-{
-    SHelperPointEntry* first = Elements;
-    unsigned long count = Size;
-    while (count > 0) {
-        unsigned long half = count >> 1;
-        if (first[half].first < key) { first += half + 1; count -= half + 1; }
-        else count = half;
-    }
-    return first;
-}
-SHelperPointEntry* CHelperPointMap::UpperBound(const unsigned long& key)
-{
-    SHelperPointEntry* first = Elements;
-    unsigned long count = Size;
-    while (count > 0) {
-        unsigned long half = count >> 1;
-        if (!(key < first[half].first)) { first += half + 1; count -= half + 1; }
-        else count = half;
-    }
-    return first;
-}
-SDummyObjectEntry* CDummyObjectMap::LowerBound(const unsigned long& key)
-{
-    SDummyObjectEntry* first = Elements;
-    unsigned long count = Size;
-    while (count > 0) {
-        unsigned long half = count >> 1;
-        if (first[half].first < key) { first += half + 1; count -= half + 1; }
-        else count = half;
-    }
-    return first;
-}
-SDummyObjectEntry* CDummyObjectMap::UpperBound(const unsigned long& key)
-{
-    SDummyObjectEntry* first = Elements;
-    unsigned long count = Size;
-    while (count > 0) {
-        unsigned long half = count >> 1;
-        if (!(key < first[half].first)) { first += half + 1; count -= half + 1; }
-        else count = half;
-    }
-    return first;
-}
-#pragma auto_inline(on)
-
-class C3DMeshStats { public:
-    virtual void v00();
-    unsigned char _pad_0x04[0x38 - 0x04];
-    mutable CHelperPointMap HelperPoints;  // +0x38 (stand-in device: the header-less map stand-ins keep their non-const bound searches under the const UnpackNames)
-    mutable CDummyObjectMap DummyObjects;  // +0x48
-    unsigned char _pad_0x58[0x74 - 0x58];
-    char* PackedNames;                     // +0x74
-    unsigned short PackedNamesSize;        // +0x78
-    bool AnimatedFlag;                     // +0x7A
-    FABLE_FORCEINLINE long GetNoHelperPoints(const CCharString& name) const
-    {
-        unsigned long crc = CCRC::Calc(0, name.GetAsCharArray(), name.GetLength());
-        return HelperPoints.UpperBound(crc) - HelperPoints.LowerBound(crc);
-    }
-    FABLE_FORCEINLINE long GetNoDummyObjects(const CCharString& name) const
-    {
-        unsigned long crc = CCRC::Calc(0, name.GetAsCharArray(), name.GetLength());
-        return DummyObjects.UpperBound(crc) - DummyObjects.LowerBound(crc);
-    }
-private:
-    void UnpackNames(std::vector<CCharString>& names, bool dummyObjects, const CCharString& prefix, bool once) const;
-};
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_C3DMESHSTATS_UNPACKNAMES
+#define FABLE_RETAIL_C3DMESHSTATS_GENERATORS
+#define FABLE_RETAIL_C3DMESHSTATS_INITIALISEFROMFILEDATA
+#include "engine/C3DMeshStats.h"
+#include "engine/CCRC.h"
+#include "fable_compiler.h"
+#include <string.h>
+#pragma intrinsic(strlen)
 
 void C3DMeshStats::UnpackNames(std::vector<CCharString>& names, bool dummyObjects, const CCharString& prefix, bool once) const
 {
@@ -146,9 +70,9 @@ void C3DMeshStats::UnpackNames(std::vector<CCharString>& names, bool dummyObject
             long count = 1;
             if (!once) {
                 if (dummyObjects)
-                    count = GetNoDummyObjects(name);
+                    count = DummyObjects.Count(name.GetCRC());
                 else
-                    count = GetNoHelperPoints(name);
+                    count = HelperPoints.Count(name.GetCRC());
             }
             for (long i = 0; i < count; ++i)
                 names.push_back(name);

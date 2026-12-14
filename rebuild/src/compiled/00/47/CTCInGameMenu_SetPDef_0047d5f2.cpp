@@ -9,30 +9,45 @@
 // GetDefinitionManager call that yields GetDef's `this`; the index store is scheduled between the
 // pushes and the call; GetDef's bool result is dropped (`call ; ret 4`, no tail jump because the
 // argument counts differ).
-#define CTCInGameMenu CTCInGameMenuLayout
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0047d5f2 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?SetPDef@CTCInGameMenu@@QAEXJ@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCINGAMEMENU
+#define FABLE_RETAIL_CTCINGAMEMENU_SAVELOAD
+#define FABLE_RETAIL_CTCINGAMEMENU_VIDEODIALOGS
+#define FABLE_RETAIL_CTCINGAMEMENU_SAVEGAME
+#define FABLE_RETAIL_CTCINGAMEMENU_OPENMENU
+#define FABLE_RETAIL_CTCINGAMEMENU_VSLOTS
+#define FABLE_RETAIL_MENU_CLEANUP_PASS33
+#define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/ETCInterfaceType.h"
 #include "engine/CTCInGameMenu.h"
-#undef CTCInGameMenu
-class CGameDefinitionManager;
+#include "engine/NUISystem_CManager.h"
+#include "engine/NUISystem_CList.h"
+#include "engine/CGameDefinitionManager.h"
 
-class CTCBase
+#pragma optimize("s", on)
+void CTCInGameMenu::SetPDef(long index)
 {
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
-};
-class CTCInGameMenu : public CTCBase, public CTCInGameMenuLayout
-{
-};
-
-class CGameDefinitionManager { public:
-    bool GetDef(long globalDefIndex, CDefPointeeBase** pDefObject) const;   // 0x0048591C (CDefPointer<T>* = its Object word)
-};
-
-struct CTCInGameMenu_Methods : CTCInGameMenu {
-    void SetPDef(long globalDefIndex);
-};
-
-void CTCInGameMenu_Methods::SetPDef(long globalDefIndex)
-{
-    GlobalDefIndex = globalDefIndex;
-    GetDefinitionManager().GetDef(globalDefIndex, &PDef_Object);
+    GlobalDefIndex = index;
+    GetDefinitionManager().GetDef(index, &PDef);
 }

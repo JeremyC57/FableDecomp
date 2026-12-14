@@ -1,0 +1,3 @@
+# leaf ?GetNavigationLevelAt@CPhysicsMesh@@QBEJABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@U?$pair@JVC3DMeshVolume@@@std@@@@QBEABU?$pair@JVC3DMeshVolume@@@std@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@JVC3DMeshVolume@@@std@@V?$allocator@U?$pair@JVC3DMeshVolume@@@std@@@2@@std@@QBEIXZ

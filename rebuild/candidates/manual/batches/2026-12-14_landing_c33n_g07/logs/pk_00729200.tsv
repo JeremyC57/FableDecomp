@@ -1,0 +1,21 @@
+# leaf ?Update@CTCCreatureExpression@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0_List_iterator_base@std@@QAE@XZ
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0CAnimFrameInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CAnimFrameInfo@@QAE@MM@Z
+EQ	EQ	005b33f4	b	pickany	49	49	n	n	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetGameScriptInterface@CWorld@@QBEAAVCGameScriptInterface@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$list@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$_List_iterator@VCExpressionState@CTCCreatureExpression@@U?$_Nonconst_traits@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@VCExpressionState@CTCCreatureExpression@@U?$_Nonconst_traits@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@VCExpressionState@CTCCreatureExpression@@U?$_Nonconst_traits@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QBEAAVCExpressionState@CTCCreatureExpression@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_List_iterator@VCExpressionState@CTCCreatureExpression@@U?$_Nonconst_traits@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QBEPAVCExpressionState@CTCCreatureExpression@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@VCExpressionState@CTCCreatureExpression@@U?$_Nonconst_traits@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAEXPAU?$_List_node@VCExpressionState@CTCCreatureExpression@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCExpressionState@CTCCreatureExpression@@U?$_Nonconst_traits@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCExpressionState@CTCCreatureExpression@@@std@@YAXPAVCExpressionState@CTCCreatureExpression@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE?AU?$_List_iterator@VCExpressionState@CTCCreatureExpression@@U?$_Nonconst_traits@VCExpressionState@CTCCreatureExpression@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE?AU?$_List_iterator@VCExpressionState@CTCCreatureExpression@@U?$_Nonconst_traits@VCExpressionState@CTCCreatureExpression@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@?$list@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE?AU?$_List_iterator@VCExpressionState@CTCCreatureExpression@@U?$_Nonconst_traits@VCExpressionState@CTCCreatureExpression@@@std@@@2@U32@@Z
