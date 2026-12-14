@@ -4117,8 +4117,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?SetGuiBoolValue@@YIXPAUGuiTarget@@PAUGuiSource@@_N@Z	00a735a0	00a73770
 ?push_back@CKeyedChunkVector@@QAEXABUSKeyedChunk@@@Z	00a734d0	00a737b0
 ?CalculateNumberOfNavigationLineLevels@CPhysicsMesh@@ABEJXZ	00a73db0	00a74360
-?ProcessNavigationLines@CPhysicsMesh@@QAEXXZ	00a74180	00a74360
-?resize@CLineArrayVector@@QAEXKABUCLineArray@@@Z	00a75230	00a74360
 ?Erase@?$CArray@USElement16@@@@QAEXPAUSElement16@@0@Z	00a748e0	00a74c60
 ??4CElement12_00515320@@QAEAAU0@ABU0@@Z	00515320	00a74e20
 ??_7CNavQuadTreeNode@@6B@	0129dcd4	00a76580
@@ -7411,7 +7409,6 @@ __imp__GetSysColor@4	01440374	009a5490
 ?GetAllMorphsOfType@CParticleMorphs@@QBE_NJAAU?$vector@UCParticleMorphEntry@@@@@Z	0081b160	0071c7c0
 ?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z	0071f930	0071c7c0
 ?push_back@CIntelligentPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ba4e0	0071c7c0
-?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	00617780	005fc620
 ?Copy@CTCBase@@UAEXABV1@@Z	006868d0	005fdad0
 ?OpenInventory@CTCInventoryBase@@QAEXXZ	005bd4ea	006116e0
 ?ResetOpenState@CTCInventoryBase@@QAEXXZ	005bc6ed	006116e0
@@ -9186,7 +9183,6 @@ _g_TimerInitialised	013caa10	009e1bc0
 ?insert_unique@?$map@KUCSectionDesc@@U?$less@K@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@@2@U32@ABU?$pair@$$CBKUCSectionDesc@@@2@@Z	009f1180	009f1470
 _isspace	00bfedbe	009f1c80
 ?_M_insert_overflow@?$CArray@VCHandleInfo@CHandleBasedMemoryPool@@@@QAEXPAVCHandleInfo@CHandleBasedMemoryPool@@ABV23@ABUSScalarTag@@K_N@Z	00a03900	00a03af0
-?TransformControllerInputFromRadiallyToRectangularlyLimited@@YI?AVC2DVector@@ABV1@@Z	00a04200	00a043a0
 ??0CSampleQueryLH@@QAE@PAXJJ@Z	00c08750	00a0b790
 ??1CSampleQueryLH@@QAE@XZ	00c08780	00a0b790
 ??0CSampleQueryLH@@QAE@PAXPBX@Z	00c08720	00a0ba40
@@ -14031,7 +14027,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??MCCharString@@QBE_NABV0@@Z	009e6530	00a70ff0
 ?IsContaining@CContainmentVolume_a2e710@@QBE_NABVC3DVector@@@Z	00a2e710	00a73d10
 ?LowerBound@CHelperPointMap@@QBEPAUSHelperPointPair@@ABVCCharString@@@Z	00a6f290	00a73db0
-?erase@CLineArray@@QAEPAVC2DLineF@@PAV2@0@Z	00a748e0	00a74360
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingPoint@@@Z	00a75730	00a75430
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z	00a75790	00a75460
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z	00a757f0	00a754a0
@@ -23596,11 +23591,8 @@ _MusicFadeTimes	0137fae8	006bd9b0
 ?SetMorality@CTCHeroStats@@QAEXJ@Z	0057c2e6	0057d1a4
 ?SetSunTan@CTCHeroStats@@QAEXM@Z	0057b0f7	0057d1a4
 ??$GetSubDef@VCLightDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLightDef@@@@@Z	0059346a	00583cd4
-?GetTattooCardDef@@YI?AU?$CClearingDefPointer@UCTattooCardDef@@@@J@Z	005d9aa0	0059c983
 ?find@CSuitPartMap@@QAEPAUSSuitPartNode@@ABJ@Z	005ba986	005b413d
-??ACSuitPartMap@@QAEAAJABJ@Z	005bbbf3	005b4795
 ?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	005beaf5	005b4795
-?clear@CSuitPartMap@@QAEXXZ	004db795	005b4795
 ?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z	005bc4c0	005b5be6
 ?SetThingAsWearingClothingSuit@CTCInventoryClothing@@AAEXAAVCThing@@J@Z	005b3d7a	005b5be6
 ??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z	005c0cfb	005bf77d
@@ -24796,7 +24788,6 @@ __aullrem	00bfebb0	00770e80
 ?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	00556810	00557000
 ?IsCurfewTime@CTCVillage@@QBE_NXZ	00658db3	00658e73
 ?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00839080	007037d0
-??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThingObject@@@Z	007eb030	007eb110
 ?AddThingNotSolidTo@CTCSolidToThing@@QAEXPAVCThing@@@Z	00770fa0	00845ce0
 ?BlendInLevel@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@ABV32@MABVCEnvironmentThemeResourcePallette@2@@Z	008886e0	008889c0
 ?GetLevelTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXAAVCBlendedEnvironmentTheme@2@MABVCEnvironmentThemeResourcePallette@2@@Z	008884d0	008889c0
@@ -29308,7 +29299,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z	00bebed0	00ba9360
 ?GetBlankTexture@CGraphicDataBankFull@@QBEPBVCTexture@@W4ETextureType@@@Z	009fd150	00ba95d0
 ?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ	009fd3f0	00ba95d0
-?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite_Methods@@QBE?AVCEngineFadeDistance@@XZ	00baa460	00baa4e0
 ??_7CEngineSubPrimitiveWeatherMask@@6B@	012a5704	00bb6ab0
 ?D3DBlendOpModeTable@CRenderStateManager@@0PAKA	01396ed0	00bb8ef0
 ?RenderLandscapeDecalGroup@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVCEngineInternalPrimitiveParticleDecalGroup@@_NJ@Z	00bb8750	00bb8ef0
@@ -42235,3 +42225,8 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?SetPredicate@CSpawnedFuncBase@@QAEXABVCPredicateBase@NScript@@@Z	00f35a10	00cb7920
 ?Reset@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAEXPBVCPredicateBase@NScript@@@Z	00f35aa0	00f35a10
 ?DeleteData@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@SIXPAX@Z	00f35a90	00f35aa0
+??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAEAAJABW4EClothingSuitPart@@@Z	005bbbf3	005b4795
+??0CCreatureAction_PickupGameObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	007eb030	007eb110
+?TransformControllerInputFromRadiallyToRectangularlyLimited@?A0x9ab0773c@@YI?AVC2DVector@@ABV2@@Z	00a04200	00a043a0
+?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ	00a74180	00a74360
+?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ	00baa460	00baa4e0

@@ -281,6 +281,7 @@ address	set	witnessed_by_other_row	symbol
 00447a10	fablewin	n	?IsInputTypeWithMouseButton@CInputTypeKeyboardKeyEvent@@UBE_NW4EMouseButtonControl@@@Z
 00447bb0	fablewin	n	??0CSavedInputEvent@@QAE@XZ
 00447d90	fablewin	n	?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z
+004481d0	fablewin	n	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCControlsDef@@@@@Z
 00448f10	fablewin	y	??$sort_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z
 00449320	fablewin	n	?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z
 00449440	fablewin	n	?Insert@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QAEXABW4EGameAction@@ABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z
@@ -340,6 +341,7 @@ address	set	witnessed_by_other_row	symbol
 0044f607	fablewin	n	??0CThingMultiArrowShotDef@@QAE@XZ
 0044f619	fablewin	n	?GetSizeofClass@CThingMultiArrowShotDef@@UAEKXZ
 00450142	fablewin	y	?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z
+0045019a	fablewin	n	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ
 004509f8	fablewin	n	??_GCCharString@@QAEPAXI@Z
 004513b9	fablewin	y	??$GetDef@VCHeroStatsDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroStatsDef@@@@@Z
 00451e9a	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EInventoryActionType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EInventoryActionType@@@Z
@@ -586,6 +588,7 @@ address	set	witnessed_by_other_row	symbol
 004a9a80	fablewin	y	?Reset@?$CCountedPointer@VCSkeletalMorphResourceManager@@@@QAEXPAVCSkeletalMorphResourceManager@@@Z
 004aa320	fablewin	y	?TransferIn@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
 004aa340	fablewin	y	?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+004aa8a0	fablewin	n	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z
 004ab7f0	fablewin	n	??$Transfer@W4ESaveType@CWorld@@@CPersistContext@@QAEXPBDAAW4ESaveType@CWorld@@@Z
 004ab810	fablewin	n	??$Transfer@N@CPersistContext@@QAEXPBDAAN@Z
 004ab840	fablewin	y	??$GetDef@VCThingBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBuildingDef@@@@@Z
@@ -1645,6 +1648,7 @@ address	set	witnessed_by_other_row	symbol
 005bb9e4	fablewin	n	??0CEnginePrimitiveHandle@@QAE@XZ
 005bb9fa	fablewin	n	??0CEngineTextureMorph@@QAE@ABV0@@Z
 005bbbce	fablewin	y	??_GCEngineTextureMorph@@QAEPAXI@Z
+005bbbf3	fablewin	y	??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAEAAJABW4EClothingSuitPart@@@Z
 005bc0d3	fablewin	y	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
 005bc3e3	fablewin	n	?GetType@CEventReceivedItemInInventory@NEntityEvents@@UBE?AW4EEventType@2@XZ
 005c0511	fablewin	y	?ReleaseData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXXZ

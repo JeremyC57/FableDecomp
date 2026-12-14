@@ -1,4 +1,35 @@
-// Leaf: ?CScriptThing_MsgHowLongWasExpressionPerformed@@YIHPAUS@@@Z
-struct Inner { virtual void d0();virtual void d1();virtual void d2();virtual void d3();virtual void d4();virtual void d5();virtual void d6();virtual void d7();virtual void d8();virtual void d9();virtual void d10();virtual void d11();virtual void d12();virtual void d13();virtual void d14();virtual void d15();virtual void d16();virtual void d17();virtual void d18();virtual void d19();virtual void d20();virtual void d21();virtual void d22();virtual void d23();virtual void d24();virtual void d25();virtual void d26();virtual void d27();virtual void d28();virtual void d29();virtual void d30(); virtual int tgt(); };
-struct S { char pad[4]; Inner* f4; };
-int __fastcall CScriptThing_MsgHowLongWasExpressionPerformed(S* scriptThing){ Inner* p = scriptThing->f4; if(!p) return 0; return p->tgt(); }
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/004aac10 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_ORIGINAL_ACCESS
+#include "fable_compiler.h"
+#include "engine/CCountedPointer.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CScriptThing.h"
+
+
+inline long CScriptThing::MsgHowLongWasExpressionPerformed() const
+{
+    const CScriptThing* imp = PImp.Data;
+    if (!imp)
+        return 0;
+    return imp->MsgHowLongWasExpressionPerformed();
+}
+
+// Request a selectable copy for the virtual table.
+namespace {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+long ReferenceMsgHowLongWasExpressionPerformed(const CScriptThing& thing)
+{
+    return thing.CScriptThing::MsgHowLongWasExpressionPerformed();
+}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+}

@@ -8,30 +8,27 @@
 // Layout: CInputEvent (Ego_r.pdb, 0x34 bytes) -- Data (UInputEventData, 0x20 bytes) whose JoystickPos is at +0.
 // Shape: the helper's result lands in a NAMED local and is returned through C2DVector's memberwise user copy constructor
 // (X through `fld ; fstp`, Y through `mov`); returning the call straight passes the hidden pointer through (20 v 35).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a043a0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
 // Leaf: ?GetJoystickPosition@CInputEvent@@QBE?AVC2DVector@@XZ
-class C2DVector {
-public:
-    float X, Y;
-    C2DVector() { }
-    C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) { }
-};
+// Ego_r 00B6ED80 and FableWin 0317B2A0 place the transform in lib_input_event.obj.
+#include <stddef.h>
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CINPUTEVENT_ACCESSORS
+#define FABLE_RETAIL_INPUT_EVENT_UNION_PASS29
+#include "engine/C3DVector.h"
+#include "engine/C2DVector.h"
+#include "engine/CInputEvent.h"
 
-C2DVector __fastcall TransformControllerInputFromRadiallyToRectangularlyLimited(const C2DVector& input);   // 0x00A04200
-
-class CInputEvent {                       // 0x34 bytes
-public:
-    C2DVector     JoystickPos;            // +0x00 Data.JoystickPos (the UInputEventData union)
-    unsigned char _data[0x18];            // +0x08 rest of the union
-    long          DeviceType;             // +0x20 EInputDeviceType
-    long          DeviceNumber;           // +0x24
-    long          Type;                   // +0x28 EInputEventType
-    float         CurrentTime;            // +0x2c
-    float         StartTime;              // +0x30
-    C2DVector GetJoystickPosition() const;
-};
+namespace {
+C2DVector FABLE_FASTCALL TransformControllerInputFromRadiallyToRectangularlyLimited(const C2DVector&);
+}
 
 C2DVector CInputEvent::GetJoystickPosition() const
 {
-    C2DVector position = TransformControllerInputFromRadiallyToRectangularlyLimited(JoystickPos);
+    C2DVector position = TransformControllerInputFromRadiallyToRectangularlyLimited(Data.JoystickPos);
     return position;
 }

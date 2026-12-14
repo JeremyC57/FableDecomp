@@ -1,41 +1,16 @@
-#include "rebuild_abi.h"
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00988a20 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?UpdatePixelShader@CShaderRenderManager@@AAEXXZ
+// Flags: /O2 /Oy /W3
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CShaderRenderManager.h"
 
-struct FablePixelShaderDevice;
-typedef long (__stdcall *FableSetPixelShaderCall)(
-    FablePixelShaderDevice* device,
-    void* pixelShader);
-
-struct FablePixelShaderDevice
+void CShaderRenderManager::UpdatePixelShader()
 {
-    void** vtable;
-};
-
-struct CCountedPixelShaderView
-{
-    void* unknown00;
-    void* pixelShader04;
-};
-
-struct CShaderRenderManagerUpdatePixelShaderView
-{
-    fable_u8 unknown000[0x1D4];
-    FablePixelShaderDevice* displayDevice1D4;
-    fable_u8 unknown1D8[0x0C];
-    CCountedPixelShaderView* currentPixelShader1E4;
-    fable_u8 unknown1E8[0x1F0];
-    fable_u32 shaderStateMask3D8;
-
-    void UpdatePixelShader();
-};
-
-void CShaderRenderManagerUpdatePixelShaderView::UpdatePixelShader()
-{
-    if (currentPixelShader1E4 != 0)
-    {
-        reinterpret_cast<FableSetPixelShaderCall>(
-            displayDevice1D4->vtable[0x6B])(
-                displayDevice1D4,
-                currentPixelShader1E4->pixelShader04);
-    }
-    shaderStateMask3D8 &= ~1u;
+    if (CurrentPixelShader.Data)
+        D3DDevice->SetPixelShader(CurrentPixelShader.Data->PixelShader);
+    UpdateFlags &= ~1u;
 }

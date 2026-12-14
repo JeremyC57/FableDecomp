@@ -1,126 +1,87 @@
+#define FABLE_TEST_LINK_SUBJECT
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
-#include "rebuild_abi.h"
-
-struct FablePixelShaderDevice
-{
-    void** vtable;
+static void check(bool b) { if (!b) abort(); }
+static unsigned calls, destroyed;
+class CDisplayManager {
+public:
+    unsigned long version;
+    unsigned long GetPixelShaderVersion() const { ++calls; return version; }
 };
-
-struct CCountedPixelShaderView
-{
-    virtual void Release(fable_i32 freeMemory) = 0;
-    void* pixelShader04;
-    fable_i32 referenceCount08;
+struct Render { unsigned char pad[0x3a3c]; CDisplayManager* display; };
+struct Device { void* slots[119]; };
+static Device device;
+static void** dispatch=device.slots;
+struct Layout { unsigned char pad[0x60]; long offset; unsigned long count; };
+struct Vector { float v[4]; };
+class CPixelShaderData {
+public:
+    virtual ~CPixelShaderData() { ++destroyed; }
+    void* shader;
+    unsigned long references, count;
+    long* indices;
 };
-
-struct CCountedPixelShaderHandle
-{
-    CCountedPixelShaderView* pointer;
-};
-
-struct CShaderRenderManagerDisablePixelShaderView
-{
-    fable_u8 unknown000[0x1D4];
-    FablePixelShaderDevice* displayDevice1D4;
-    fable_u8 unknown1D8[0x0C];
-    CCountedPixelShaderHandle currentPixelShader1E4;
-    fable_u8 unknown1E8[0x1A9];
-    fable_u8 pixelShadersEnabled391;
-    fable_u8 unknown392[0x46];
-    fable_u32 shaderStateMask3D8;
-
+class CShaderRenderManager {
+public:
+    void* vptr;
+    Layout* layout;
+    unsigned char a[0x194-8];
+    Vector* lights;
+    unsigned char b[0x1d0-0x198];
+    Render* render;
+    void* device;
+    unsigned char c[12];
+    CPixelShaderData* current;
+    unsigned char d[0x391-0x1e8];
+    bool enabled;
+    unsigned char e[0x3cc-0x392];
+    Vector* table;
+    unsigned char f[8];
+    unsigned long flags;
+    void EnablePixelShaders();
     void DisablePixelShaders();
+private:
+    friend struct Test;
+    void UpdatePixelShader();
+    void UpdatePixelShaderConstants();
+    void UpdateLightGlobals();
 };
-
-static fable_i32 g_DeviceCalls;
-static void* g_BoundShader;
-static fable_i32 g_ReleaseCalls;
-static fable_i32 g_FreeMemory;
-
-static long __stdcall ObserveSetPixelShader(
-    FablePixelShaderDevice*,
-    void* shader)
+static CShaderRenderManager manager;
+static void* expected;
+static long __stdcall setShader(void* d,void* shader)
 {
-    ++g_DeviceCalls;
-    g_BoundShader = shader;
+    check(d==&dispatch && shader==expected);
+    ++calls;
     return 0;
 }
-
-struct TestPixelShader : CCountedPixelShaderView
-{
-    virtual void Release(fable_i32 freeMemory)
+struct Test {
+    static void run()
     {
-        ++g_ReleaseCalls;
-        g_FreeMemory = freeMemory;
+        manager.device=&dispatch;
+        device.slots[107]=(void*)setShader;
+        expected=0;
+        for(unsigned i=0;i<8192;++i) {
+            manager.flags=2654435761u*i;
+            unsigned long flags=manager.flags;
+            calls=destroyed=0;
+            manager.enabled=(i&1)!=0;
+            unsigned refs=1+i%5;
+            CPixelShaderData* p=(i&2)?new CPixelShaderData:0;
+            if(p) p->references=refs;
+            manager.current=p;
+            manager.DisablePixelShaders();
+            bool on=(i&1)!=0;
+            check(calls==(on?1u:0u) && !manager.enabled && manager.flags==(on?(flags&~3u):flags));
+            check(manager.current==(on?0:p) && destroyed==(on && p && refs==1?1u:0u));
+            if (p && !destroyed) { check(p->references==refs-(on?1:0)); delete p; }
+        }
     }
 };
-
 int main()
 {
-    void* vtable[0x6C] = {0};
-    vtable[0x6B] =
-        reinterpret_cast<void*>(&ObserveSetPixelShader);
-    FablePixelShaderDevice device = {vtable};
-    TestPixelShader shader;
-    memset(
-        reinterpret_cast<fable_u8*>(&shader) + sizeof(void*),
-        0,
-        sizeof(shader) - sizeof(void*));
-    CShaderRenderManagerDisablePixelShaderView manager;
-    memset(&manager, 0, sizeof(manager));
-    manager.displayDevice1D4 = &device;
-    manager.currentPixelShader1E4.pointer = &shader;
-    manager.shaderStateMask3D8 = 0xFFFFFFFF;
-
-    manager.DisablePixelShaders();
-    if (g_DeviceCalls != 0 ||
-        manager.currentPixelShader1E4.pointer != &shader ||
-        manager.shaderStateMask3D8 != 0xFFFFFFFF)
-    {
-        printf(
-            "FABLETLC_DISABLE_PIXEL_SHADERS_BEHAVIOR "
-            "FAIL code=1\n");
-        return 1;
-    }
-
-    manager.pixelShadersEnabled391 = 1;
-    shader.referenceCount08 = 2;
-    manager.DisablePixelShaders();
-    if (g_DeviceCalls != 1 ||
-        g_BoundShader != 0 ||
-        manager.pixelShadersEnabled391 != 0 ||
-        manager.shaderStateMask3D8 != 0xFFFFFFFC ||
-        manager.currentPixelShader1E4.pointer != 0 ||
-        shader.referenceCount08 != 1 ||
-        g_ReleaseCalls != 0)
-    {
-        printf(
-            "FABLETLC_DISABLE_PIXEL_SHADERS_BEHAVIOR "
-            "FAIL code=2\n");
-        return 2;
-    }
-
-    manager.pixelShadersEnabled391 = 1;
-    manager.shaderStateMask3D8 = 3;
-    manager.currentPixelShader1E4.pointer = &shader;
-    shader.referenceCount08 = 1;
-    manager.DisablePixelShaders();
-    if (g_DeviceCalls != 2 ||
-        manager.shaderStateMask3D8 != 0 ||
-        manager.currentPixelShader1E4.pointer != 0 ||
-        shader.referenceCount08 != 0 ||
-        g_ReleaseCalls != 1 ||
-        g_FreeMemory != 1)
-    {
-        printf(
-            "FABLETLC_DISABLE_PIXEL_SHADERS_BEHAVIOR "
-            "FAIL code=3\n");
-        return 3;
-    }
-
-    printf(
-        "FABLETLC_DISABLE_PIXEL_SHADERS_BEHAVIOR PASS\n");
+    Test::run();
+    puts("00988190_TEST PASS 8192 state transitions");
     return 0;
 }

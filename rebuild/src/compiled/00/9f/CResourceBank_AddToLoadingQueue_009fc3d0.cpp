@@ -1,5 +1,4 @@
 // CResourceBank::AddToLoadingQueue(CResource& resource) -- hand a resource to the bank's loading queue (CResourceList::AddResource inlined on the list at +0x40)
-// Leaf: AddToLoadingQueue
 // Name: Ego_r.pdb ?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z (0x00B6C340, right after AddResource 0x00B6C2B0 as retail
 //   0x009FC3D0 follows 0x009FC380); respelled 2026-11-16 from the descriptive AddResourceToLoadingQueue(CResource*), same bytes.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FC3D0, length 52 bytes (+12 int3 padding).
@@ -17,34 +16,29 @@
 // (else it stays out of line); the head sentinel is reached through an inline accessor at each use, so Head.PrevResource
 // is read straight off the list ([list+10h]) before the head address is formed (a cached `head` local makes the lane
 // form the address first and hold the link in esi); the links are written through the resource's members.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/009fc3d0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_TEXTUREPOOL_RESIZE_PASS30
+#include "engine/CResourceBank.h"
 #include "fable_compiler.h"
 #pragma optimize("s", on)
-#include "engine/CResource.h"
-#include "engine/CResourceList.h"
-
-struct CResourceList_Methods : CResourceList {
-    CResource* GetHead() { return reinterpret_cast<CResource*>(this->Head); }
-    FABLE_FORCEINLINE void AddResource(CResource* resource)
-    {
-        resource->ResourceList = this;
-        resource->LastUsedFrame = this->CurrentFrame;
-        resource->PrevResource = GetHead()->PrevResource;
-        resource->NextResource = GetHead();
-        resource->PrevResource->NextResource = resource;
-        resource->NextResource->PrevResource = resource;
-        this->ResourceCount++;
-        this->AllocatedMemory += resource->ResourceSize;
-    }
-};
-
-struct CResourceBank_Retail {
-    void*                 __vftable;        // +0x00
-    CResourceList_Methods ResourceList;     // +0x04
-    CResourceList_Methods LoadingQueue;     // +0x40
-    void AddToLoadingQueue(CResource& resource);
-};
-
-void CResourceBank_Retail::AddToLoadingQueue(CResource& resource)
+FABLE_FORCEINLINE void CResourceList::AddResource(CResource& resource)
 {
-    this->LoadingQueue.AddResource(&resource);
+    resource.ResourceList = this;
+    resource.LastUsedFrame = CurrentFrame;
+    resource.PrevResource = Head.PrevResource;
+    resource.NextResource = &Head;
+    resource.PrevResource->NextResource = &resource;
+    resource.NextResource->PrevResource = &resource;
+    ++ResourceCount;
+    AllocatedMemory += resource.ResourceSize;
+}
+void CResourceBank::AddToLoadingQueue(CResource& resource)
+{
+    LoadingQueue.AddResource(resource);
 }

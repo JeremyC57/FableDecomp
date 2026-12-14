@@ -5523,6 +5523,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/40/global_vectorconstructoriterator_004038c0.cpp'
         TestSource = '00/40/global_vectorconstructoriterator_004038c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Ob0'
         PassPattern = '_global_004038c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -29094,14 +29095,14 @@ $catalog = @(
         Module = 'CShaderRenderManager'
         Source = '00/98/CShaderRenderManager_EnablePixelShaders_00988110.cpp'
         TestSource = '00/98/CShaderRenderManager_EnablePixelShaders_00988110_test.cpp'
-        PassPattern = 'FABLETLC_ENABLE_PIXEL_SHADERS_BEHAVIOR PASS'
+        PassPattern = '00988110_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00988190'
         Module = 'CShaderRenderManager'
         Source = '00/98/CShaderRenderManager_DisablePixelShaders_00988190.cpp'
         TestSource = '00/98/CShaderRenderManager_DisablePixelShaders_00988190_test.cpp'
-        PassPattern = 'FABLETLC_DISABLE_PIXEL_SHADERS_BEHAVIOR PASS'
+        PassPattern = '00988190_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00987fe0'
@@ -29165,14 +29166,14 @@ $catalog = @(
         Module = 'CShaderRenderManager'
         Source = '00/98/CShaderRenderManager_UpdatePixelShader_00988a20.cpp'
         TestSource = '00/98/CShaderRenderManager_UpdatePixelShader_00988a20_test.cpp'
-        PassPattern = 'FABLETLC_UPDATE_PIXEL_SHADER_BEHAVIOR PASS'
+        PassPattern = '00988a20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0098a760'
         Module = 'CShaderRenderManager'
         Source = '00/98/CShaderRenderManager_UpdateLightGlobals_0098a760.cpp'
         TestSource = '00/98/CShaderRenderManager_UpdateLightGlobals_0098a760_test.cpp'
-        PassPattern = 'FABLETLC_UPDATE_LIGHT_GLOBALS_BEHAVIOR PASS'
+        PassPattern = '0098a760_TEST PASS'
     }
     [pscustomobject]@{
         Address = '009fa230'
@@ -84029,7 +84030,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045019a'
-        Module = '_unattributed'
+        Module = 'std::vector<unsigned_long,_class_std::allocator<unsigned_long>>'
         Source = '00/45/_unattributed_ReleaseFirstMember_0045019a_0045019a.cpp'
         TestSource = '00/45/_unattributed_ReleaseFirstMember_0045019a_0045019a_test.cpp'
         PassPattern = '0045019a_TEST PASS'
@@ -177409,6 +177410,7 @@ $catalog = @(
         Module = 'CDefinitionManager'
         Source = '00/44/CDefinitionManager_GetDef004481d0_004481d0.cpp'
         TestSource = '00/44/CDefinitionManager_GetDef004481d0_004481d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '004481d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -229466,6 +229468,7 @@ $catalog = @(
         Module = 'CPhysicsMesh'
         Source = '00/a7/CPhysicsMesh_CalculateNavigationLineInfo_00a74360.cpp'
         TestSource = '00/a7/CPhysicsMesh_CalculateNavigationLineInfo_00a74360_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a74360_TEST PASS'
     }
     [pscustomobject]@{

@@ -4,33 +4,25 @@
 //   0x03022F70; the landed self row 0x009BEE00 defines it so); the display manager pointer (+0x3A3C of the render manager) is now the
 //   shared engine/CDisplayManager.h class (FABLE_RETAIL_CDISPLAYMANAGER_PIXELSHADERVERSION) instead of the local
 //   CDisplayManagerPixelShaderView. The render-manager / shader-render-manager views are unchanged (header debt).
-#include "rebuild_abi.h"
-#include "engine/Direct3D9Types.h"
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00988110 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?EnablePixelShaders@CShaderRenderManager@@QAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CRENDERMANAGERCORE
+#define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_CDISPLAYMANAGER_PIXELSHADERVERSION
+#include "engine/C2DBoxF.h"
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CShaderRenderManager.h"
+#include "engine/CRenderManager.h"
+#include "engine/Direct3D9Types.h"
 #include "engine/CDisplayManager.h"
 
-struct CDisplayEnginePixelShaderView
+void CShaderRenderManager::EnablePixelShaders()
 {
-    fable_u8 unknown0000[0x3A3C];
-    CDisplayManager* displayManager3A3C;
-};
-
-struct CShaderRenderManagerPixelShaderView
-{
-    fable_u8 unknown000[0x1D0];
-    CDisplayEnginePixelShaderView* displayEngine1D0;
-    fable_u8 unknown1D4[0x1BD];
-    fable_u8 pixelShadersEnabled391;
-
-    void EnablePixelShaders();
-};
-
-void CShaderRenderManagerPixelShaderView::EnablePixelShaders()
-{
-    if (displayEngine1D0
-            ->displayManager3A3C
-            ->GetPixelShaderVersion() >= 1000)
-    {
-        pixelShadersEnabled391 = 1;
-    }
+    if (RenderManager->GetDisplayManager().GetPixelShaderVersion() >= 1000)
+        PixelShadersEnabled = true;
 }

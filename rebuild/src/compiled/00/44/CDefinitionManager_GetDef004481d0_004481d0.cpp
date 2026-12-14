@@ -15,68 +15,17 @@
 // pointer is materialised once for both (`add eax,4`), the stored value is forwarded to the
 // test and the def is kept in ecx for the virtual call. The manifest
 // label names one instantiation; the def type is opaque. One of 14 bodies of this shape.
-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-};
-
-struct CDefBase : CDefVirtual, CRefCounted {
-    void Release()                         // inlined into CDefPointer::operator=
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-    void ReleaseTemporary()                // inlined into ~CDefPointer
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-
-class CDefClassBase;
-template <class T> class CDefPointer { public:
-    CDefBase* m_p;
-    CDefPointer() { }
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->ReleaseTemporary();
-    }
-    CDefPointer& operator=(const CDefPointer& other)   // inlined by the speed TU
-    {
-        if (m_p != other.m_p) {
-            if (m_p) {
-                m_p->Release();
-                m_p = 0;
-            }
-            m_p = other.m_p;
-            if (m_p)
-                ++m_p->m_count;
-        }
-        return *this;
-    }
-};
-
-class CDefinitionManager { public:
-    CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (hidden result pointer)
-    bool GetDef_004481d0(long index, CDefPointer<const CDefClassBase>& out);
-};
-
-bool CDefinitionManager::GetDef_004481d0(long index, CDefPointer<const CDefClassBase>& out)
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-    if (def.m_p) {
-        out = def;
-        return true;
-    }
-    return false;
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00446ef0/respell/004481d0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCControlsDef@@@@@Z
+// Flags: /Gr
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CONTROL_SCHEME_PASS32
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CControlsDef.h"
+#include "engine/CGameDefinitionManager.h"
+template bool CDefinitionManager::GetDef<CControlsDef>(long,CDefPointer<const CControlsDef>*)const;

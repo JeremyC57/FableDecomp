@@ -1,0 +1,4 @@
+# leaf ?DisablePixelShaders@CShaderRenderManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?CountReferences@CPixelShaderData@@ABEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CPixelShaderData@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Uninitialise@CPixelShader@@QAEXXZ

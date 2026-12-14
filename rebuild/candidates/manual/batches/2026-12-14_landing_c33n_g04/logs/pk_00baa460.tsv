@@ -1,0 +1,4 @@
+# leaf ?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMinimumZSpriteAsMeshDistance@CEnginePrimitiveRendererSharedData@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMaximumZSpriteAsMeshDistance@CEnginePrimitiveRendererSharedData@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CEngineFadeDistance@@QAE@MM@Z

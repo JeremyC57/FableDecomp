@@ -1,0 +1,3 @@
+# leaf ?IsEqualTo@CScriptThing@@MBE_NABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?Compare@ScriptThingAccess@?A0xb09b97a6@@SA_NABU12@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	strong	5	-	n	n	?ReferenceIsEqualTo@?A0xb09b97a6@@YA_NABUScriptThingAccess@1@ABVCScriptThing@@@Z

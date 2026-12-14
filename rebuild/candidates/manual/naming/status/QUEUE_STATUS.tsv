@@ -672,7 +672,7 @@ line	tag	address	correct_symbol	status	other_spellings
 677	540	005b1e5a	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	closed	
 678	540	005d9630	?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z	closed	
 679	540	005d9a10	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	closed	
-680	540	005d9aa0	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	partial	?GetTattooCardDef@@YI?AU?$CClearingDefPointer@UCTattooCardDef@@@@J@Z
+680	540	005d9aa0	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	closed	
 681	540	005be8d3	?GetPerItemDataForItem@CTCInventoryBase@NInventory@@QBEPBVCPerItemData@2@J@Z	closed	
 682	540	004428f0	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z	partial	?Resize@CRetailVector_long@@QAEXKABJ@Z
 683	540	00765f90	?GetAugmentationName@CTCObjectAugmentations@@SI?AVCWideString@@J@Z	closed	
@@ -7736,7 +7736,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9836	land1115ga	00989700	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	closed	
 9837	land1115ga	009ad390	?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	closed	
 9838	land1115ga	009c7c20	?ConstructString@NGameText@@YI_NAAVCWideString@@ABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	closed	
-9839	land1115ga	009fc3d0	?AddResource@CResourceBank@@QAEXPAUCResourceBase@@@Z	open	?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z || ?AddToLoadingQueue@CResourceBank_Retail@@QAEXAAVCResource@@@Z
+9839	land1115ga	009fc3d0	?AddResource@CResourceBank@@QAEXPAUCResourceBase@@@Z	open	?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z
 9840	land1115ga	00a03b30	??1CInputEvent@@QAE@XZ	closed	
 9841	land1115ga	00a0aea0	?DrawAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KPBXJJPAXJ@Z	closed	
 9842	land1115ga	00a0d390	?SetAsPerformedEvent@CProcessedInput@@QAEXXZ	closed	
@@ -8094,7 +8094,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10206	land1116gn	005d9b50	?IsBuyable@CTCInventoryItem@@SI_NJ@Z	closed	
 10207	land1116gn	005ac10e	?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ	closed	
 10208	land1116gn	005faba0	?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z	closed	
-10209	land1116gn	009fc3d0	?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z	partial	?AddToLoadingQueue@CResourceBank_Retail@@QAEXAAVCResource@@@Z
+10209	land1116gn	009fc3d0	?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z	closed	
 10210	land1116p23	00a177a0	?GetPointIntersectionFromToUsingSegmentation@CPhysicsMesh@@ABE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z	closed	
 10211	land1116p23	00a17f80	?GetPointIntersectionFromToUsingFullCollision@CPhysicsMesh@@ABE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z	closed	
 10212	land1116p23	0137b730	?LineCollisionAround4Square@CWorldMap@@1QBVC2DCoordI@@B	closed	
@@ -10018,7 +10018,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12486	land1122p26	00b420f0	?OpenStaticMapsUsingCommonRetailHeader@CEngineWorldMap@@AAEXJ@Z	closed	
 12487	land1122p26	00b8b780	?RenderBillboard@CEngineBillboardGenerator@@QAEXPBVC3DMesh2@@PAVCEngineBillboard@@MMJ@Z	closed	
 12488	land1122p26	00b8d0d0	?BuildUnitBox@CEngineOcclusionManager@@AAEXXZ	closed	
-12489	land1122p26	00baa460	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ	open	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite_Methods@@QBE?AVCEngineFadeDistance@@XZ
+12489	land1122p26	00baa460	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ	closed	
 12490	land1122p26	00becde0	?InitialiseTextureDecals@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@@Z	partial	?MX_00becde0@Sub@@QAEXPAX@Z
 12491	land1122p26	00bef510	?erase@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAEPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@PAU32@0@Z	closed	
 12492	land1122p26	00bef830	?_M_insert_overflow@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@IAEXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@ABU32@ABU__false_type@2@I_N@Z	partial	?InsertGrow@CEntryVector_00bef9c0@@QAEXPAUSEntry_00befbc0@@ABU2@ABUSScalarTag@@K_N@Z

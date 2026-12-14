@@ -1,95 +1,83 @@
+#define FABLE_TEST_LINK_SUBJECT
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
-#include "rebuild_abi.h"
-
-struct FableLightGlobalsDevice;
-typedef long (__stdcall *FableSetLightGlobalsCall)(
-    FableLightGlobalsDevice* device,
-    fable_i32 startRegister,
-    const void* data,
-    fable_u32 vectorCount);
-
-struct FableLightGlobalsDevice
-{
-    void** vtable;
+static void check(bool b) { if (!b) abort(); }
+static unsigned calls, destroyed;
+class CDisplayManager {
+public:
+    unsigned long version;
+    unsigned long GetPixelShaderVersion() const { ++calls; return version; }
 };
-
-struct CLightGlobalLayoutView
-{
-    fable_u8 unknown00[0x60];
-    fable_i32 startRegister60;
-    fable_u32 vectorCount64;
+struct Render { unsigned char pad[0x3a3c]; CDisplayManager* display; };
+struct Device { void* slots[119]; };
+static Device device;
+static void** dispatch=device.slots;
+struct Layout { unsigned char pad[0x60]; long offset; unsigned long count; };
+struct Vector { float v[4]; };
+class CPixelShaderData {
+public:
+    virtual ~CPixelShaderData() { ++destroyed; }
+    void* shader;
+    unsigned long references, count;
+    long* indices;
 };
-
-struct CShaderRenderManagerUpdateLightGlobalsView
-{
-    fable_u8 unknown000[4];
-    CLightGlobalLayoutView* lightLayout04;
-    fable_u8 unknown008[0x18C];
-    const void* lightGlobals194;
-    fable_u8 unknown198[0x3C];
-    FableLightGlobalsDevice* displayDevice1D4;
-    fable_u8 unknown1D8[0x200];
-    fable_u32 shaderStateMask3D8;
-
+class CShaderRenderManager {
+public:
+    void* vptr;
+    Layout* layout;
+    unsigned char a[0x194-8];
+    Vector* lights;
+    unsigned char b[0x1d0-0x198];
+    Render* render;
+    void* device;
+    unsigned char c[12];
+    CPixelShaderData* current;
+    unsigned char d[0x391-0x1e8];
+    bool enabled;
+    unsigned char e[0x3cc-0x392];
+    Vector* table;
+    unsigned char f[8];
+    unsigned long flags;
+    void EnablePixelShaders();
+    void DisablePixelShaders();
+private:
+    friend struct Test;
+    void UpdatePixelShader();
+    void UpdatePixelShaderConstants();
     void UpdateLightGlobals();
 };
-
-static int g_Calls = 0;
-static fable_i32 g_StartRegister = 0;
-static const void* g_Data = 0;
-static fable_u32 g_VectorCount = 0;
-
-static long __stdcall SetLightGlobalsCall(
-    FableLightGlobalsDevice*,
-    fable_i32 startRegister,
-    const void* data,
-    fable_u32 vectorCount)
+static CShaderRenderManager manager;
+static Layout layout;
+static Vector lights[16];
+static long __stdcall setGlobals(void* d,unsigned reg,const float* v,unsigned count)
 {
-    ++g_Calls;
-    g_StartRegister = startRegister;
-    g_Data = data;
-    g_VectorCount = vectorCount;
+    check(d==&dispatch && reg==(unsigned)layout.offset && count==layout.count && count>0 && v==lights->v);
+    ++calls;
     return 0;
 }
-
+struct Test {
+    static void run()
+    {
+        manager.device=&dispatch;
+        device.slots[94]=(void*)setGlobals;
+        manager.layout=&layout;
+        manager.lights=lights;
+        for(unsigned i=0;i<8192;++i) {
+            manager.flags=2654435761u*i;
+            unsigned long flags=manager.flags;
+            calls=destroyed=0;
+            layout.offset=i%113;
+            layout.count=i%17;
+            manager.UpdateLightGlobals();
+            check(calls==(layout.count?1u:0u) && manager.flags==(flags&~0x400u));
+        }
+    }
+};
 int main()
 {
-    void* vtable[0x5F] = {0};
-    vtable[0x5E] = reinterpret_cast<void*>(&SetLightGlobalsCall);
-    FableLightGlobalsDevice device = {vtable};
-    CLightGlobalLayoutView layout;
-    CShaderRenderManagerUpdateLightGlobalsView manager;
-    float constants[12] = {0};
-    memset(&layout, 0, sizeof(layout));
-    memset(&manager, 0, sizeof(manager));
-    layout.startRegister60 = 12;
-    layout.vectorCount64 = 3;
-    manager.lightLayout04 = &layout;
-    manager.lightGlobals194 = constants;
-    manager.displayDevice1D4 = &device;
-    manager.shaderStateMask3D8 = 0xFFFFFFFF;
-
-    manager.UpdateLightGlobals();
-    if (
-        g_Calls != 1 ||
-        g_StartRegister != 12 ||
-        g_Data != constants ||
-        g_VectorCount != 3 ||
-        manager.shaderStateMask3D8 != 0xFFFFFBFF)
-    {
-        return 1;
-    }
-
-    layout.vectorCount64 = 0;
-    manager.shaderStateMask3D8 = 0x400;
-    manager.UpdateLightGlobals();
-    if (g_Calls != 1 || manager.shaderStateMask3D8 != 0)
-    {
-        return 1;
-    }
-
-    printf("FABLETLC_UPDATE_LIGHT_GLOBALS_BEHAVIOR PASS\n");
+    Test::run();
+    puts("0098a760_TEST PASS 8192 state transitions");
     return 0;
 }
