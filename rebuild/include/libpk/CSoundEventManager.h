@@ -15,7 +15,85 @@
 #include "libpk/CSoundEventList.h"
 class CSoundSample;
 #endif
-#if defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)
+#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)
+// F-NFB20-2 opt-in (naming follow-on g01, 2026-12-14): the manager as the implementation of LHA::CEngine. All 37 slots of table
+// 0x012B2748 carry the method names, vftable offsets and parameter lists of LHA::CEngine in Ego_r.pdb (LF_CLASS 0x62CC0, field list
+// 0x62CBF) and FableWin.pdb (the same names at the same offsets); every retail slot's `ret N` agrees with its record
+// (rebuild/candidates/manual/pending/2026-12-14_naming_followon/g01/SLOTS.tsv). The class name stays descriptive (libpk has no PDB or
+// RTTI). This branch names no other libpk class: the event set and the fader are storage, and a row that needs them casts to its own
+// view. The members are the ones the slot bodies read or write, at the offsets of the R-NFB20-2 (b) layout below.
+// Rows that construct or destroy the manager do not define this macro.
+#include "engine/LHA_CEngine.h"
+#include "engine/LHA_CEventPlayOptions.h"
+#include "engine/LHA_CBank.h"
+namespace LHA { class CEventParamsCallback; class CCaptureOutput; class CET; class CReverbParameters; }
+struct CSoundSystem;
+struct CAudioResources;
+struct CSoundEventManager {                              // vtable 0x012B2748
+ virtual void SetHeadroomBits(unsigned int);                                          // +0   0x00C10B30
+ virtual void SetCodaMonitorAllowedPostStopTailDurationMS(unsigned int);              // +4   0x00C10B00
+ virtual void EnableHRTFHemisphereMirroring(bool);                                    // +8   0x00C10A90
+ virtual void SetEventParamsCallback(LHA::CEventParamsCallback*);                     // +12  0x00C10C80
+ virtual int GetSampleRate();                                                         // +16  0x00C10BA0
+ virtual int SetCaptureOutputCallback(LHA::CCaptureOutput*);                          // +20  0x00C10C10
+ virtual void SetInterruptBehaviourIncorporatesPriority(bool);                        // +24  0x00C11200
+ virtual void SetPlatform2DGain(float);                                               // +28  0x00C11120
+ virtual float GetPlatform2DGain();                                                   // +32  0x00C11150
+ virtual int SetOutputConfig(LHA::CEngine::EOutputConfigs);                           // +36  0x00C10D40
+ virtual LHA::CEngine::EOutputConfigs GetOutputConfig();                              // +40  0x00C10DB0
+ virtual int SetRolloffCurve(float);                                                  // +44  0x00C10DD0
+ virtual void SetListenerSpatialData(const LHA::CVector&,const LHA::CVector&,const LHA::CVector&); // +48 0x00C10FE0
+ virtual void SetListenerPos(const LHA::CVector&);                                    // +52  0x00C110A0
+ // VC7.1 lays the overloads of one name out in reverse declaration order, so each group is declared last slot first.
+ virtual int PlayEvent(const LHA::CET&,const LHA::CEventPlayOptions&);                // +64  0x00C133D0
+ virtual int PlayEvent(LHA::CDriver*,float,const LHA::CEventPlayOptions&);            // +60  0x00C12D50
+ virtual int PlayEvent(LHA::CBank&,unsigned int,unsigned int,const LHA::CEventPlayOptions&); // +56 0x00C12E50
+ virtual int FindEvent(unsigned int,LHA::CDriver*);                                   // +72  0x00C119D0
+ virtual int FindEvent(unsigned int,const LHA::CET&);                                 // +68  0x00C11AC0
+ virtual void StopAllEvents();                                                        // +76  0x00C123B0
+ virtual void StopEmitterEvents(unsigned int);                                        // +80  0x00C12520
+ virtual void StopEventsWithUserData(unsigned int);                                   // +84  0x00C12460
+ virtual void EventStop(unsigned int);                                                // +88  0x00C11330
+ virtual void EventRelease(unsigned int);                                             // +92  0x00C114B0
+ virtual void EventSetPan(unsigned int,float);                                        // +96  0x00C115D0
+ virtual void EventSetGain(unsigned int,float);                                       // +100 0x00C113B0
+ virtual void EventSetPitch(unsigned int,float);                                      // +104 0x00C11430
+ virtual void EventSet3DPos(unsigned int,const LHA::CVector&);                        // +108 0x00C11520
+ virtual float EventGetPosition(unsigned int,int&);                                   // +112 0x00C11650
+ virtual int EventGetState(unsigned int);                                             // +116 0x00C11C00
+ virtual unsigned int GetWaitingEventCount();                                         // +120 0x00C125E0
+ virtual unsigned int GetPlayingEventCount();                                         // +124 0x00C12680
+ virtual void SetReverbTailWaitTimeMS(float);                                         // +128 0x00C11710
+ virtual void SetReverbFadeUpTimeMS(float);                                           // +132 0x00C11780
+ virtual void SetReverbFadeDownTimeMS(float);                                         // +136 0x00C117F0
+ virtual bool SetReverbParameters(const LHA::CReverbParameters&);                     // +140 0x00C11860
+ virtual void SetReverbLevel(float,float);                                            // +144 0x00C118E0
+ CSoundSystem* Owner;                                    // +0x004
+ unsigned char Listener[0x24];                           // +0x008 position, front, top
+ unsigned char EventSetStorage[0x784];                   // +0x02C the event set (libpk/CSoundEventSet.h)
+ unsigned char Unrecovered7b0[0xC];                      // +0x7B0, the two helper pointers at +0x7B4 / +0x7B8
+ CAudioResources* Resources;                             // +0x7BC
+ float Platform2DGain;                                   // +0x7C0 (SetPlatform2DGain / GetPlatform2DGain)
+ void* Timer;                                            // +0x7C4
+ unsigned long Member7c8;                                // +0x7C8 (SetRolloffCurve sets bits 1 and 2)
+ LHA::CEventParamsCallback* EventParamsCallback;         // +0x7CC (SetEventParamsCallback)
+ float Width, Height;                                    // +0x7D0
+ unsigned char FaderStorage[0x50];                       // +0x7D8 the fader (libpk/CFader.h)
+ bool ReverbParametersChanged;                           // +0x828 (SetReverbParameters)
+ long ReverbParameters[21];                              // +0x82C (SetReverbParameters copies 84 bytes)
+ long Member880;                                         // +0x880
+ bool InterruptBehaviourIncorporatesPriority;            // +0x884
+ bool HemisphereMirroringEnabled;                        // +0x885
+ unsigned int CodaMonitorAllowedPostStopTailDurationMS;  // +0x888
+ long m_nextId;                                          // +0x88C
+};
+FABLE_STATIC_ASSERT_AT(66, offsetof(CSoundEventManager,EventSetStorage)==0x2c);
+FABLE_STATIC_ASSERT_AT(67, offsetof(CSoundEventManager,Resources)==0x7bc);
+FABLE_STATIC_ASSERT_AT(68, offsetof(CSoundEventManager,FaderStorage)==0x7d8);
+FABLE_STATIC_ASSERT_AT(69, offsetof(CSoundEventManager,ReverbParameters)==0x82c);
+FABLE_STATIC_ASSERT_AT(70, offsetof(CSoundEventManager,CodaMonitorAllowedPostStopTailDurationMS)==0x888);
+FABLE_STATIC_ASSERT_AT(71, sizeof(CSoundEventManager)==0x890);
+#elif defined(FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32) && !defined(FABLE_RETAIL_AMBIENT_EVENT_PASS32)
 #include "libpk/CSoundEventStartParams.h"
 #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS)
 // R-NFB20-2 (b) layout branch (run sndown, rows 0x00C11D00 ctor / 0x00C13470 dtor): the members those two rows construct and destroy,

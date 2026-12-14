@@ -106467,7 +106467,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10c80'
-        Module = '_gapscan'
+        Module = 'CSoundEventManager'
         Source = '00/c1/gapscan_sub00c10c80_00c10c80.cpp'
         TestSource = '00/c1/gapscan_sub00c10c80_00c10c80_test.cpp'
         PassPattern = 'PASS_00c10c80'
@@ -183461,7 +183461,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c11710'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_AddConstraintRepeat00c11710_00c11710.cpp'
         TestSource = '00/c1/unattributed_AddConstraintRepeat00c11710_00c11710_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -183469,7 +183469,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c11780'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_AddConstraintRepeat00c11780_00c11780.cpp'
         TestSource = '00/c1/unattributed_AddConstraintRepeat00c11780_00c11780_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -183477,7 +183477,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c117f0'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0.cpp'
         TestSource = '00/c1/unattributed_AddConstraintRepeat00c117f0_00c117f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -184041,7 +184041,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c113b0'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_InventoryProcessWeaponSelection00c113b0_00c113b0.cpp'
         TestSource = '00/c1/unattributed_InventoryProcessWeaponSelection00c113b0_00c113b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -184049,7 +184049,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c11430'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_InventoryProcessSecondaryAction00c11430_00c11430.cpp'
         TestSource = '00/c1/unattributed_InventoryProcessSecondaryAction00c11430_00c11430_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186780,7 +186780,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10ba0'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_GetSelected00c10ba0_00c10ba0.cpp'
         TestSource = '00/c1/unattributed_GetSelected00c10ba0_00c10ba0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187284,7 +187284,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10c10'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_Find00c10c10_00c10c10.cpp'
         TestSource = '00/c1/unattributed_Find00c10c10_00c10c10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187436,7 +187436,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c118e0'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_Transfer00c118e0_00c118e0.cpp'
         TestSource = '00/c1/unattributed_Transfer00c118e0_00c118e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -188571,7 +188571,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c114b0'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_NotifyObserver00c114b0_00c114b0.cpp'
         TestSource = '00/c1/unattributed_NotifyObserver00c114b0_00c114b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189000,7 +189000,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c11330'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_ProcessSelection00c11330_00c11330.cpp'
         TestSource = '00/c1/unattributed_ProcessSelection00c11330_00c11330_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189024,7 +189024,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10dd0'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_ProcessGuard00c10dd0_00c10dd0.cpp'
         TestSource = '00/c1/unattributed_ProcessGuard00c10dd0_00c10dd0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189040,7 +189040,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c110a0'
-        Module = 'CVtable_012b2748'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_SetPosition00c110a0_00c110a0.cpp'
         TestSource = '00/c1/unattributed_SetPosition00c110a0_00c110a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189564,7 +189564,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c11860'
-        Module = 'CVtable_012b2748'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_SetTheme00c11860_00c11860.cpp'
         TestSource = '00/c1/unattributed_SetTheme00c11860_00c11860_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192015,7 +192015,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c11650'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_GetItemValue00c11650_00c11650.cpp'
         TestSource = '00/c1/unattributed_GetItemValue00c11650_00c11650_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192047,7 +192047,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c11c00'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_QueryBinding00c11c00_00c11c00.cpp'
         TestSource = '00/c1/unattributed_QueryBinding00c11c00_00c11c00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192079,7 +192079,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10fe0'
-        Module = 'CVtable_012b2748'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_SetFrame00c10fe0_00c10fe0.cpp'
         TestSource = '00/c1/unattributed_SetFrame00c10fe0_00c10fe0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -196094,7 +196094,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c119d0'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_CCombatStateTableProcessAnimationState00c119d0_00c119d0.cpp'
         TestSource = '00/c1/unattributed_CCombatStateTableProcessAnimationState00c119d0_00c119d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -213189,7 +213189,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c11150'
-        Module = 'CAudioListener_00c11150'
+        Module = 'CSoundEventManager'
         Source = '00/c1/CAudioListener00c11150_GetValue_00c11150.cpp'
         TestSource = '00/c1/CAudioListener00c11150_GetValue_00c11150_test.cpp'
         PassPattern = '00c11150_TEST PASS'
@@ -337796,21 +337796,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10b00'
-        Module = 'CUnprovenPKInterface_012B2748'
+        Module = 'CSoundEventManager'
         Source = '00/c1/CUnprovenPKInterface012B2748_SetMember888_00c10b00.cpp'
         TestSource = '00/c1/CUnprovenPKInterface012B2748_SetMember888_00c10b00_test.cpp'
         PassPattern = '00c10b00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c11120'
-        Module = 'CUnprovenPKInterface_012B2748'
+        Module = 'CSoundEventManager'
         Source = '00/c1/CUnprovenPKInterface012B2748_SetMember7C0_00c11120.cpp'
         TestSource = '00/c1/CUnprovenPKInterface012B2748_SetMember7C0_00c11120_test.cpp'
         PassPattern = '00c11120_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c11200'
-        Module = 'CUnprovenPKInterface_012B2748'
+        Module = 'CSoundEventManager'
         Source = '00/c1/CUnprovenPKInterface012B2748_SetMember884_00c11200.cpp'
         TestSource = '00/c1/CUnprovenPKInterface012B2748_SetMember884_00c11200_test.cpp'
         PassPattern = '00c11200_TEST PASS'
@@ -348638,7 +348638,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10db0'
-        Module = 'CUnprovenPKInterface_012B2748'
+        Module = 'CSoundEventManager'
         Source = '00/c1/CUnprovenPKInterface012B2748_IsRunning_00c10db0.cpp'
         TestSource = '00/c1/CUnprovenPKInterface012B2748_IsRunning_00c10db0_test.cpp'
         PassPattern = '00c10db0_TEST PASS'

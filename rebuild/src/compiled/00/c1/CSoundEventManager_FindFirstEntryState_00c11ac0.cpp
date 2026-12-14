@@ -1,7 +1,12 @@
-// CSoundEventManager::FindFirstEntryState(void* tag, const SObjectKey_00c196a0* key) -- vtable 0x012B2748 slot 17: under the module lock, resolve the key through the owner's object map, then walk the found object's entry table (group by group, entry by entry) and return the first non-negative state slot 18 reports for (tag, entry); -1 when the key resolves to nothing or no entry has a state
-// Leaf: ?FindFirstEntryState@CSoundEventManager@@UAEJPAXPBUSObjectKey_00c196a0@@@Z
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+// Leaf: ?FindEvent@CSoundEventManager@@UAEHIABVCET@LHA@@@Z
 // Flags: /EHsc
+// Name (naming follow-on g01, 2026-12-14; F-NFB20-2): 0x00C11AC0 is slot 17 (+68) of the libpk engine vtable 0x012B2748, the LHA::CEngine slot
+//   that Ego_r.pdb (LF_CLASS 0x62CC0) and FableWin.pdb both declare as `int FindEvent(unsigned, const LHA::CET&)` at vftable offset 68; the retail `ret N` agrees.
+//   The class is the libpk descriptive owner (no PDB or RTTI). Only the row's own name changed: the local views below are the landed
+//   ones, so every callee keeps its landed spelling, and the comments that follow describe them under the old stand-in name.
+// Descriptive: class CSoundEventManager; the basis is in rebuild/oracles/descriptive_names.tsv.
+// CSoundEventManager::FindFirstEntryState(void* tag, const SObjectKey_00c196a0* key) -- vtable 0x012B2748 slot 17: under the module lock, resolve the key through the owner's object map, then walk the found object's entry table (group by group, entry by entry) and return the first non-negative state slot 18 reports for (tag, entry); -1 when the key resolves to nothing or no entry has a state
+// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C11AC0, 320 bytes (no padding after: the next function starts at once), thiscall
 //   `ret 8`, EH-framed (one state: the lock).
 // Identity: the only reference is vtable 0x012B2748 slot 17 (0x012B278C) -- the libpk sound-event manager of the landed
@@ -17,6 +22,8 @@
 //   exhausted), each destroying the lock. The entry is a named local: as a nested argument VC7.1 loads this manager's
 //   vtable before the GetEntry call and keeps `this` only in the frame (321v320); the parameter order (tag, key) is retail's
 //   (Find gets the second argument, slot 18 the first). Virtual slots whose meaning is unknown are named UnprovenSlotNN.
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;          // 0x0143BB14: the module's critical section
 
@@ -52,39 +59,17 @@ struct CUnprovenOwner_00C11AC0 {                    // the manager's +4 owner
     CObjectMap_00c196a0* m_pObjectMap;              // +0x68
 };
 
-struct CSoundEventManager {                         // vtable 0x012B2748 (libpk, no RTTI)
-    virtual void UnprovenSlot00();
-    virtual void UnprovenSlot01();
-    virtual void UnprovenSlot02();
-    virtual void UnprovenSlot03();
-    virtual void UnprovenSlot04();
-    virtual void UnprovenSlot05();
-    virtual void UnprovenSlot06();
-    virtual void UnprovenSlot07();
-    virtual void UnprovenSlot08();
-    virtual void UnprovenSlot09();
-    virtual void UnprovenSlot10();
-    virtual void UnprovenSlot11();
-    virtual void UnprovenSlot12();
-    virtual void UnprovenSlot13();
-    virtual void UnprovenSlot14();
-    virtual void UnprovenSlot15();
-    virtual void UnprovenSlot16();
-    virtual long FindFirstEntryState(void* tag, const SObjectKey_00c196a0* key);   // slot 17 (this row)
-    virtual long GetEntryState(void* tag, CEntry_00c119d0* entry);                 // slot 18 0x00C119D0
-    CUnprovenOwner_00C11AC0* m_pOwner;              // +0x04
-};
-
-long CSoundEventManager::FindFirstEntryState(void* tag, const SObjectKey_00c196a0* key)
+int CSoundEventManager::FindEvent(unsigned int tag, const LHA::CET& et)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    CObject_00c196a0* object = m_pOwner->m_pObjectMap->Find(key);
+    const SObjectKey_00c196a0* key = reinterpret_cast<const SObjectKey_00c196a0*>(&et);
+    CObject_00c196a0* object = reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pObjectMap->Find(key);
     if (object == 0)
         return -1;
     for (unsigned long group = 0; group < object->GetEntryTable()->GetGroupCount(); ++group) {
         for (unsigned long index = 0; index < object->GetEntryTable()->GetEntryCount(group); ++index) {
             CEntry_00c119d0* entry = object->GetEntryTable()->GetEntry(group, index);
-            long state = GetEntryState(tag, entry);
+            int state = FindEvent(tag, reinterpret_cast<LHA::CDriver*>(entry));   // slot 18 (+72), the driver overload 0x00C119D0
             if (state >= 0)
                 return state;
         }

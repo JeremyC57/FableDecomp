@@ -44076,43 +44076,43 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c10a10	~CVtable_012b2644	CVtable_012b2644	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CChunkedFileChunk_CChunkedFileChunk_00c10a10.cpp
 00c10a30	CPKVoiceParams	CPKVoiceParams	__thiscall	undefined	1	CScriptModuleBase *	0	yes	accepted									
 00c10a90	SetMode_00c10a90	_unattributed	__thiscall	void	1	CSimplePointBase *	1	yes	accepted									
-00c10b00	SetMember888	CUnprovenPKInterface_012B2748	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
+00c10b00	SetCodaMonitorAllowedPostStopTailDurationMS	CSoundEventManager	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
 00c10b30	SetHeadroomBits	CSoundEventManager	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
-00c10ba0	GetSelected_00c10ba0	_unattributed	__thiscall	void	2	CEditControlCentre *,bool	1	yes	accepted									
-00c10c10	Find_00c10c10	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c10c80	sub_00c10c80	_global	unknown	undefined	0		0			discovered	gapscan							
+00c10ba0	GetSampleRate	CSoundEventManager	__thiscall	void	2	CEditControlCentre *,bool	1	yes	accepted									
+00c10c10	SetCaptureOutputCallback	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c10c80	SetEventParamsCallback	CSoundEventManager	unknown	undefined	0		0			discovered	gapscan							
 00c10c90	GetPhysicalPlayer	CSoundEventManager	__thiscall	void	3	CInputProcessRebootGame *,CInputEvent *,CProcessedInput *	1	yes	accepted									
 00c10cd0	AssignPendingItems	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c10d40	SetEnabled_00c10d40	_unattributed	__thiscall	undefined	2	reverse_iterator<std::_List_const_iterator<std::_List_val<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>_>_> *,_List_const_iterator<std::_List_val<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>_>	0	yes	accepted									
-00c10db0	IsRunning	CUnprovenPKInterface_012B2748	unknown	undefined	0		0			discovered	gapscan							
-00c10dd0	Combat_ProcessStrafingGuard	_global	unknown	undefined	0		0	yes	accepted									
+00c10db0	GetOutputConfig	CSoundEventManager	unknown	undefined	0		0			discovered	gapscan							
+00c10dd0	SetRolloffCurve	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c10e50	SetLightingParameters	CEnginePrimitiveRenderer2D	__thiscall	void	5	CEnginePrimitiveRenderer2D *,C3DVector *,CRGBFloatColour *,CRGBFloatColour *,CRGBFloatColour *	1	yes	accepted									
 00c10f40	CPhysicalPrimitiveMesh_OnTriangleUpdate	_global	unknown	undefined	0		0	yes	accepted									
-00c10fe0	vfunc_12	CVtable_012b2748	__fastcall	void	2	CPersistInfo *,CPersistInfo *	1	yes	accepted									
-00c110a0	vfunc_13	CVtable_012b2748	__fastcall	void	2	CPersistInfo *,CPersistInfo *	1	yes	accepted									
-00c11120	SetMember7C0	CUnprovenPKInterface_012B2748	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
-00c11150	GetValue	CAudioListener_00c11150	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
+00c10fe0	SetListenerSpatialData	CSoundEventManager	__fastcall	void	2	CPersistInfo *,CPersistInfo *	1	yes	accepted									
+00c110a0	SetListenerPos	CSoundEventManager	__fastcall	void	2	CPersistInfo *,CPersistInfo *	1	yes	accepted									
+00c11120	SetPlatform2DGain	CSoundEventManager	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
+00c11150	GetPlatform2DGain	CSoundEventManager	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
 00c11180	SetFlagBit1	CLockedFlagOwner_00c11180	__thiscall	void	1	CTCActionUseBuyHouse *	1	yes	accepted									
 00c111c0	SetFlagBit0	CLockedFlagOwner_00c111c0	__thiscall	void	1	CTCActionUseBuyHouse *	1	yes	accepted									
-00c11200	SetMember884	CUnprovenPKInterface_012B2748	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
+00c11200	SetInterruptBehaviourIncorporatesPriority	CSoundEventManager	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
 00c11230	CheckExisting	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
-00c11330	Inventory_ProcessSpellSelection	_global	unknown	undefined	0		0	yes	accepted									
-00c113b0	Inventory_ProcessWeaponSelection_00c113b0	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c11430	Inventory_ProcessSecondaryAction_00c11430	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c114b0	Inventory_ProcessPotionOrSpell	_global	unknown	undefined	0		0	yes	accepted									
+00c11330	EventStop	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c113b0	EventSetGain	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c11430	EventSetPitch	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c114b0	EventRelease	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c11520	Inventory_ProcessNavigationItem	_global	unknown	undefined	0		0	yes	accepted									
-00c115d0	DispatchToEntry	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
-00c11650	Inventory_GetItemValue	_global	unknown	undefined	0		0	yes	accepted									
+00c115d0	EventSetPan	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c11650	EventGetPosition	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c11700	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
-00c11710	AddConstraintRepeat_00c11710	_unattributed	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
-00c11780	AddConstraintRepeat_00c11780	_unattributed	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
-00c117f0	AddConstraintRepeat_00c117f0	_unattributed	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
-00c11860	vfunc_35	CVtable_012b2748	__thiscall	undefined	2	C3DMeshFileTransformationChunk *,CMatrix3x4 *	0	yes	accepted									
-00c118e0	Transfer_00c118e0	_unattributed	__thiscall	void	3	CPersistContext_TransferableComponent<CSpecialEffectsStringMap> *,CPersistContext *,CStringParser *	1	yes	accepted									
+00c11710	SetReverbTailWaitTimeMS	CSoundEventManager	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
+00c11780	SetReverbFadeUpTimeMS	CSoundEventManager	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
+00c117f0	SetReverbFadeDownTimeMS	CSoundEventManager	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
+00c11860	SetReverbParameters	CSoundEventManager	__thiscall	undefined	2	C3DMeshFileTransformationChunk *,CMatrix3x4 *	0	yes	accepted									
+00c118e0	SetReverbLevel	CSoundEventManager	__thiscall	void	3	CPersistContext_TransferableComponent<CSpecialEffectsStringMap> *,CPersistContext *,CStringParser *	1	yes	accepted									
 00c11950	CEditControlCentre_UpdateAllThemeElements	_global	unknown	undefined	0		0	yes	accepted									
-00c119d0	Combat_ProcessAnimationState	_global	unknown	undefined	0		0	yes	accepted									
-00c11ac0	FindFirstEntryState	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
-00c11c00	Inventory_ValidateAndUseItem	_global	unknown	undefined	0		0	yes	accepted									
+00c119d0	FindEvent	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c11ac0	FindEvent	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c11c00	EventGetState	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c11cb0	UpdateItems	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c11d00	CSoundEventManager	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c11f00	AcquireEvent	CSoundEventManager	unknown	undefined	0		0	yes	accepted									

@@ -1,0 +1,106 @@
+addr       parity           behav  name
+00c10b00   RELOCATION_MATCH PASS   SetCodaMonitorAllowedPostStopTailDurationMS
+00c10ba0   RELOCATION_MATCH PASS   GetSampleRate
+00c10c10   WARN RELOC_NAME: ?Find@CTarget_00c10c10@@QAEPAXPAX@Z -> 00c1bec0 labelled 'CEngineInternalPrimitiveBase::AddChildPrimitive'
+00c10c10   RELOCATION_MATCH PASS   SetCaptureOutputCallback
+00c10c80   MATCH            PASS   SetEventParamsCallback
+00c10db0   MATCH            PASS   GetOutputConfig
+00c10dd0   WARN RELOC_NAME: ?Helper_00c1bd80@@YGXPAX@Z -> 00c1bd80 labelled '_global::SetAlphaFalloffSharpness'
+00c10dd0   RELOCATION_MATCH PASS   SetRolloffCurve
+00c10fe0   WARN RELOC_NAME: ?Update@CPhysicalPrimitiveMesh_00c10fe0@@QAEXABUC3DVector_00c10fe0@@00@Z -> 00c10e50 labelled 'CEnginePrimitiveRenderer2D::SetLightingParameters'
+00c10fe0   RELOCATION_MATCH PASS   SetListenerSpatialData
+00c110a0   RELOCATION_MATCH PASS   SetListenerPos
+00c11120   RELOCATION_MATCH PASS   SetPlatform2DGain
+00c11150   RELOCATION_MATCH PASS   GetPlatform2DGain
+00c11200   RELOCATION_MATCH PASS   SetInterruptBehaviourIncorporatesPriority
+00c11330   WARN RELOC_NAME: ?Refresh@CInventory_00c11330@@QAEXXZ -> 00c10cd0 labelled 'CSoundEventManager::AssignPendingItems'
+00c11330   RELOCATION_MATCH PASS   EventStop
+00c113b0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00c113b0   RELOCATION_MATCH PASS   EventSetGain
+00c11430   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00c11430   RELOCATION_MATCH PASS   EventSetPitch
+00c114b0   RELOCATION_MATCH PASS   EventRelease
+00c115d0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00c115d0   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c115d0   RELOCATION_MATCH PASS   EventSetPan
+00c11650   RELOCATION_MATCH PASS   EventGetPosition
+00c11710   WARN RELOC_NAME: ?AddObserver_00c25e80@CObservable@@QAEXPAX@Z -> 00c25e80 labelled 'CFader::SetMaxRate'
+00c11710   RELOCATION_MATCH PASS   SetReverbTailWaitTimeMS
+00c11780   WARN RELOC_NAME: ?AddObserver@CObservable@@QAEXPAX@Z -> 00c25e20 labelled 'CFader::SetFadeInTime'
+00c11780   RELOCATION_MATCH PASS   SetReverbFadeUpTimeMS
+00c117f0   WARN RELOC_NAME: ?AddObserver_00c25e50@CObservable@@QAEXPAX@Z -> 00c25e50 labelled 'CFader::SetFadeOutTime'
+00c117f0   RELOCATION_MATCH PASS   SetReverbFadeDownTimeMS
+00c11860   WARN RELOC_NAME: ?Update@CView_00c11860@@QAEXXZ -> 00c25ea0 labelled 'CFader::FadeOut'
+00c11860   RELOCATION_MATCH PASS   SetReverbParameters
+00c118e0   RELOCATION_MATCH PASS   SetReverbLevel
+00c119d0   WARN SHARED_HEADER_AVAILABLE CSoundPlayParameters (libpk/CSoundPlayParameters.h)
+00c119d0   RELOCATION_MATCH PASS   FindEvent
+00c11ac0   RELOCATION_MATCH PASS   FindEvent
+00c11c00   RELOCATION_MATCH PASS   EventGetState
+01211464   RELOCATION_MATCH PASS   Unwind@01211464
+01211476   RELOCATION_MATCH PASS   Unwind@01211476
+0121149a   RELOCATION_MATCH PASS   Unwind@0121149a
+012114d0   RELOCATION_MATCH PASS   Unwind@012114d0
+012114e2   RELOCATION_MATCH PASS   Unwind@012114e2
+01211506   RELOCATION_MATCH PASS   Unwind@01211506
+01211518   RELOCATION_MATCH PASS   Unwind@01211518
+0121152a   RELOCATION_MATCH PASS   Unwind@0121152a
+0121153c   RELOCATION_MATCH PASS   Unwind@0121153c
+01211560   RELOCATION_MATCH PASS   Unwind@01211560
+01211572   RELOCATION_MATCH PASS   Unwind@01211572
+01211584   RELOCATION_MATCH PASS   Unwind@01211584
+01211596   RELOCATION_MATCH PASS   Unwind@01211596
+012115a8   RELOCATION_MATCH PASS   Unwind@012115a8
+012115ba   RELOCATION_MATCH PASS   Unwind@012115ba
+012115cc   RELOCATION_MATCH PASS   Unwind@012115cc
+012115f0   RELOCATION_MATCH PASS   Unwind@012115f0
+012115f8   RELOCATION_MATCH PASS   Unwind@012115f8
+0121160a   RELOCATION_MATCH PASS   Unwind@0121160a
+0121161c   RELOCATION_MATCH PASS   Unwind@0121161c
+
+WINS: 45
+  00c10b00 RELOCATION_MATCH CSoundEventManager::?SetCodaMonitorAllowedPostStopTailDurationMS@CSoundEventManager@@UAEXI@Z
+  00c10ba0 RELOCATION_MATCH CSoundEventManager::?GetSampleRate@CSoundEventManager@@UAEHXZ
+  00c10c10 RELOCATION_MATCH CSoundEventManager::?SetCaptureOutputCallback@CSoundEventManager@@UAEHPAVCCaptureOutput@LHA@@@Z
+  00c10c80 MATCH CSoundEventManager::?SetEventParamsCallback@CSoundEventManager@@UAEXPAVCEventParamsCallback@LHA@@@Z
+  00c10db0 MATCH CSoundEventManager::?GetOutputConfig@CSoundEventManager@@UAE?AW4EOutputConfigs@CEngine@LHA@@XZ
+  00c10dd0 RELOCATION_MATCH CSoundEventManager::?SetRolloffCurve@CSoundEventManager@@UAEHM@Z
+  00c10fe0 RELOCATION_MATCH CSoundEventManager::?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z
+  00c110a0 RELOCATION_MATCH CSoundEventManager::?SetListenerPos@CSoundEventManager@@UAEXABVCVector@LHA@@@Z
+  00c11120 RELOCATION_MATCH CSoundEventManager::?SetPlatform2DGain@CSoundEventManager@@UAEXM@Z
+  00c11150 RELOCATION_MATCH CSoundEventManager::?GetPlatform2DGain@CSoundEventManager@@UAEMXZ
+  00c11200 RELOCATION_MATCH CSoundEventManager::?SetInterruptBehaviourIncorporatesPriority@CSoundEventManager@@UAEX_N@Z
+  00c11330 RELOCATION_MATCH CSoundEventManager::?EventStop@CSoundEventManager@@UAEXI@Z
+  00c113b0 RELOCATION_MATCH CSoundEventManager::?EventSetGain@CSoundEventManager@@UAEXIM@Z
+  00c11430 RELOCATION_MATCH CSoundEventManager::?EventSetPitch@CSoundEventManager@@UAEXIM@Z
+  00c114b0 RELOCATION_MATCH CSoundEventManager::?EventRelease@CSoundEventManager@@UAEXI@Z
+  00c115d0 RELOCATION_MATCH CSoundEventManager::?EventSetPan@CSoundEventManager@@UAEXIM@Z
+  00c11650 RELOCATION_MATCH CSoundEventManager::?EventGetPosition@CSoundEventManager@@UAEMIAAH@Z
+  00c11710 RELOCATION_MATCH CSoundEventManager::?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z
+  00c11780 RELOCATION_MATCH CSoundEventManager::?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z
+  00c117f0 RELOCATION_MATCH CSoundEventManager::?SetReverbFadeDownTimeMS@CSoundEventManager@@UAEXM@Z
+  00c11860 RELOCATION_MATCH CSoundEventManager::?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z
+  00c118e0 RELOCATION_MATCH CSoundEventManager::?SetReverbLevel@CSoundEventManager@@UAEXMM@Z
+  00c119d0 RELOCATION_MATCH CSoundEventManager::?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z
+  00c11ac0 RELOCATION_MATCH CSoundEventManager::?FindEvent@CSoundEventManager@@UAEHIABVCET@LHA@@@Z
+  00c11c00 RELOCATION_MATCH CSoundEventManager::?EventGetState@CSoundEventManager@@UAEHI@Z
+  01211464 RELOCATION_MATCH _global::Unwind@01211464
+  01211476 RELOCATION_MATCH _global::Unwind@01211476
+  0121149a RELOCATION_MATCH _global::Unwind@0121149a
+  012114d0 RELOCATION_MATCH _global::Unwind@012114d0
+  012114e2 RELOCATION_MATCH _global::Unwind@012114e2
+  01211506 RELOCATION_MATCH _global::Unwind@01211506
+  01211518 RELOCATION_MATCH _global::Unwind@01211518
+  0121152a RELOCATION_MATCH _global::Unwind@0121152a
+  0121153c RELOCATION_MATCH _global::Unwind@0121153c
+  01211560 RELOCATION_MATCH _global::Unwind@01211560
+  01211572 RELOCATION_MATCH _global::Unwind@01211572
+  01211584 RELOCATION_MATCH _global::Unwind@01211584
+  01211596 RELOCATION_MATCH _global::Unwind@01211596
+  012115a8 RELOCATION_MATCH _global::Unwind@012115a8
+  012115ba RELOCATION_MATCH _global::Unwind@012115ba
+  012115cc RELOCATION_MATCH _global::Unwind@012115cc
+  012115f0 RELOCATION_MATCH _global::Unwind@012115f0
+  012115f8 RELOCATION_MATCH _global::Unwind@012115f8
+  0121160a RELOCATION_MATCH _global::Unwind@0121160a
+  0121161c RELOCATION_MATCH _global::Unwind@0121161c

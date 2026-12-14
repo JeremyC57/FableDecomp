@@ -1329,7 +1329,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1350	593	00b48ef0	??$fill@PAUCThemeChannel@CEngineLightingManager@@U12@@std@@YIXPAUCThemeChannel@CEngineLightingManager@@0ABU12@@Z	closed	
 1351	593	00b497b0	??$uninitialized_fill_n@PAUCThemeChannel@CEngineLightingManager@@IU12@@std@@YIPAUCThemeChannel@CEngineLightingManager@@PAU12@IABU12@@Z	closed	
 1352	593	00c196a0	?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z	partial	?Find@CAnimationTable_00c199a0@@QAEPAUIAnimationSet_00c199a0@@PAX@Z || ?Find@CClothingSuitMap_00c133d0@@QAEPAUCEntry_00c133d0@@PAX@Z || ?Find@CClothingSuitMap_00c19ad0@@QAEPAUCEntry_00c19ad0@@PAX@Z || ?Find@CClothingSuitMap_00c19b70@@QAEPAUCEntry_00c19b70@@PAX@Z || ?Find@CClothingSuitMap_00c19c10@@QAEPAUCEntry_00c19c10@@PAX@Z
-1353	593	00c119d0	?GetEntryState@CSoundEventManager@@UAEJPAXPAUCEntry_00c119d0@@@Z	no_binding	
+1353	593	00c119d0	?GetEntryState@CSoundEventManager@@UAEJPAXPAUCEntry_00c119d0@@@Z	open	?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z
 1354	593	00c1ae50	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	closed	
 1355	593	00af1c70	??$fill@PAVCParticleEmitterInfo@NParticleEngine@@V12@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABV12@@Z	closed	
 1358	libsig	00bfeed8	??_M	open	??_M@YGXPAXIHP6EX0@Z@Z || ___ehvec_dtor@16

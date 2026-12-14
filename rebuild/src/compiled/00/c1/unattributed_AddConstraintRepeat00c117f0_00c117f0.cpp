@@ -1,3 +1,10 @@
+// Leaf: ?SetReverbFadeDownTimeMS@CSoundEventManager@@UAEXM@Z
+// Flags: /EHsc
+// Name (naming follow-on g01, 2026-12-14; F-NFB20-2): 0x00C117F0 is slot 34 (+136) of the libpk engine vtable 0x012B2748, the LHA::CEngine slot
+//   that Ego_r.pdb (LF_CLASS 0x62CC0) and FableWin.pdb both declare as `void SetReverbFadeDownTimeMS(float)` at vftable offset 136; the retail `ret N` agrees.
+//   The class is the libpk descriptive owner (no PDB or RTTI). Only the row's own name changed: the local views below are the landed
+//   ones, so every callee keeps its landed spelling, and the comments that follow describe them under the old stand-in name.
+// Descriptive: class CSoundEventManager; the basis is in rebuild/oracles/descriptive_names.tsv.
 // CParticleProgram_00c117f0::AddConstraintRepeat(void*) -- under a scoped lock over the global @ 0x0143BB14 (ctor @ 0x00C0FFC0, dtor @ 0x00C0FFE0), the observable member at +0x7d8 adds the observer (@ 0x00C25E50); EH-framed
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C117F0, oracle length 100 bytes.
@@ -11,6 +18,8 @@
 // Built under /EHsc (the `__ehhandler` is not compared; the funclet lands through the funclet
 // pass). The manifest label is propagated; the class is named by address. One of 3
 // bodies of this shape.
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
 
@@ -23,11 +32,11 @@ struct CObservable {
 struct CParticleProgram_00c117f0 {
     unsigned char _pad[0x7d8];
     CObservable m_observable;              // +0x7d8
-    void AddConstraintRepeat_00c117f0(void* observer);
 };
 
-void CParticleProgram_00c117f0::AddConstraintRepeat_00c117f0(void* observer)
+void CSoundEventManager::SetReverbFadeDownTimeMS(float timeMS)
 {
+    CParticleProgram_00c117f0* self = reinterpret_cast<CParticleProgram_00c117f0*>(this);   // the landed layout view of this row
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    m_observable.AddObserver_00c25e50(observer);
+    self->m_observable.AddObserver_00c25e50(*reinterpret_cast<void**>(&timeMS));   // the fader at +0x7D8; the landed callee view takes the same stack word
 }

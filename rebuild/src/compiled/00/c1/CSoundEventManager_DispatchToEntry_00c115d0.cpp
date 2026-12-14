@@ -1,7 +1,12 @@
-// CSoundEventManager::DispatchToEntry(void* key, void* argument) -- vtable 0x012B2748 slot 24: under a scoped lock over the module section @ 0x0143BB14, the event set at +0x2c looks the key up (@ 0x00C21E20) and the entry found, if any, is notified through its virtual slot 7 with (this, argument); EH-framed
-// Leaf: ?DispatchToEntry@CSoundEventManager@@QAEXPAX0@Z
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+// Leaf: ?EventSetPan@CSoundEventManager@@UAEXIM@Z
 // Flags: /EHsc
+// Name (naming follow-on g01, 2026-12-14; F-NFB20-2): 0x00C115D0 is slot 24 (+96) of the libpk engine vtable 0x012B2748, the LHA::CEngine slot
+//   that Ego_r.pdb (LF_CLASS 0x62CC0) and FableWin.pdb both declare as `void EventSetPan(unsigned, float)` at vftable offset 96; the retail `ret N` agrees.
+//   The class is the libpk descriptive owner (no PDB or RTTI). Only the row's own name changed: the local views below are the landed
+//   ones, so every callee keeps its landed spelling, and the comments that follow describe them under the old stand-in name.
+// Descriptive: class CSoundEventManager; the basis is in rebuild/oracles/descriptive_names.tsv.
+// CSoundEventManager::DispatchToEntry(void* key, void* argument) -- vtable 0x012B2748 slot 24: under a scoped lock over the module section @ 0x0143BB14, the event set at +0x2c looks the key up (@ 0x00C21E20) and the entry found, if any, is notified through its virtual slot 7 with (this, argument); EH-framed
+// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Naming (sweep1, 2026-10-25): libpk class set CSoundEventManager (vtable 0x012B2748) / CSoundEventSet (its +0x2C
 //   member) / CSoundEvent (0xB4 bytes, vtable 0x012B3674): the describer 0x00C21040 called by TraceEvents/
 //   TracePlaybacks prints "EventId(", "Priority=", "State='Waiting for data'" / "Playing using physical player";
@@ -21,6 +26,8 @@
 // CSoundEventManager vtable 0x012B2748 (0x012B27A8), and the +0x2c member is the manager's event set; the method name is
 // descriptive.
 // One of 3 bodies of this shape.
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
 
@@ -41,16 +48,16 @@ struct CSoundEventSet {
     CObserver* Find(void* key);            // 0x00C21E20
 };
 
-struct CSoundEventManager {
+struct CSoundEventManagerView_00c115d0 {   // the landed layout view of this row
     unsigned char _pad[0x2c];
     CSoundEventSet m_eventSet;              // +0x2c
-    void DispatchToEntry(void* key, void* argument);
 };
 
-void CSoundEventManager::DispatchToEntry(void* key, void* argument)
+void CSoundEventManager::EventSetPan(unsigned int handle, float pan)
 {
+    CSoundEventManagerView_00c115d0* self = reinterpret_cast<CSoundEventManagerView_00c115d0*>(this);   // the landed layout view of this row
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    CObserver* observer = m_eventSet.Find(key);
+    CObserver* observer = self->m_eventSet.Find((void*)handle);
     if (observer)
-        observer->Notify(this, argument);
+        observer->Notify(self, *reinterpret_cast<void**>(&pan));   // event slot 7; the landed view passes the float as a stack word
 }

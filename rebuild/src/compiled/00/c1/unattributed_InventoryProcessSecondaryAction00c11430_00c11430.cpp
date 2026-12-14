@@ -1,3 +1,10 @@
+// Leaf: ?EventSetPitch@CSoundEventManager@@UAEXIM@Z
+// Flags: /EHsc
+// Name (naming follow-on g01, 2026-12-14; F-NFB20-2): 0x00C11430 is slot 26 (+104) of the libpk engine vtable 0x012B2748, the LHA::CEngine slot
+//   that Ego_r.pdb (LF_CLASS 0x62CC0) and FableWin.pdb both declare as `void EventSetPitch(unsigned, float)` at vftable offset 104; the retail `ret N` agrees.
+//   The class is the libpk descriptive owner (no PDB or RTTI). Only the row's own name changed: the local views below are the landed
+//   ones, so every callee keeps its landed spelling, and the comments that follow describe them under the old stand-in name.
+// Descriptive: class CSoundEventManager; the basis is in rebuild/oracles/descriptive_names.tsv.
 // CObserved_00c11430::Inventory_ProcessSecondaryAction(void*, void*) -- under a scoped lock over the global @ 0x0143BB14, finds the observer of the key in the observable member at +0x2c (@ 0x00C21E20) and notifies it through virtual slot 3 with (this, argument); EH-framed
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C11430, oracle length 114 bytes.
@@ -12,6 +19,8 @@
 // destroyed (state -1). Built under /EHsc (the `__ehhandler` is not compared; the funclet lands
 // through the funclet pass). The manifest label is propagated; the class is named by address.
 // One of 3 bodies of this shape.
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;   // 0x0143BB14
 
@@ -31,13 +40,13 @@ struct CObservable {
 struct CObserved_00c11430 {
     unsigned char _pad[0x2c];
     CObservable m_observable;              // +0x2c
-    void Inventory_ProcessSecondaryAction_00c11430(void* key, void* argument);
 };
 
-void CObserved_00c11430::Inventory_ProcessSecondaryAction_00c11430(void* key, void* argument)
+void CSoundEventManager::EventSetPitch(unsigned int handle, float pitch)
 {
+    CObserved_00c11430* self = reinterpret_cast<CObserved_00c11430*>(this);   // the landed layout view of this row
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    CObserver* observer = m_observable.Find(key);
+    CObserver* observer = self->m_observable.Find((void*)handle);
     if (observer)
-        observer->Notify(this, argument);
+        observer->Notify(self, *reinterpret_cast<void**>(&pitch));   // event slot 3; the landed view passes the float as a stack word
 }
