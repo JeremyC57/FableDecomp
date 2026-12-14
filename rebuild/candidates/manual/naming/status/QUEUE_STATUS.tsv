@@ -677,7 +677,7 @@ line	tag	address	correct_symbol	status	other_spellings
 682	540	004428f0	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z	partial	?Resize@CRetailVector_long@@QAEXKABJ@Z
 683	540	00765f90	?GetAugmentationName@CTCObjectAugmentations@@SI?AVCWideString@@J@Z	closed	
 684	540	00613630	??E?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@QAEAAU01@XZ	closed	
-685	540	0059b679	?IsConflicting@CTattooDef@@QBE_NABV1@@Z	no_binding	
+685	540	0059b679	?IsConflicting@CTattooDef@@QBE_NABV1@@Z	closed	
 686	540	00706000	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z	open	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJJ@Z || ?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers_Retail@@QAE_NJJ@Z
 687	540	0071dd50	?GetTattoos@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@@Z	closed	
 688	540	004a93c0	??8?$CBasicString@D@@QBE_NABV0@@Z	closed	
@@ -3907,7 +3907,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4437	c719	009c0190	?AddDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z	closed	
 4438	c719	0040c790	?SetDefaultValues@CUserProfileManager@@QAEXXZ	closed	
 4439	c719	00409b70	?SetDefaultValuesForNewProfile@CUserProfileManager@@QAEXXZ	closed	
-4440	c719	00516200	??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z	open	??$GetAllThings@VCThingPhysical@@U?$CResultList@PBVCThingPhysical@@@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAU?$CResultList@PBVCThingPhysical@@@@@Z
+4440	c719	00516200	??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z	closed	
 4441	c719	004bdb40	?GetAllDummyObjectNames@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	closed	
 4442	c719	004c08c0	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	partial	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z
 4443	c719	006b0850	?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ	closed	
@@ -5774,10 +5774,10 @@ line	tag	address	correct_symbol	status	other_spellings
 7749	land1011bk	00739bc0	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z	partial	?_M_insert_overflow@?$CDefPointerVector@$$CBVCMeleeCombatAbilityDef@@@@QAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV2@ABU__false_type@@I_N@Z || ?_M_insert_overflow@?$vector@U?$CIVCountedPointer@VCIVCountedPointeeBase@@@FableIVVector_00739bc0@@@FableIVVector_00739bc0@@QAEXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@2@ABU32@ABU__false_type@2@I_N@Z || ?_M_insert_overflow@CDefPointerVect
 7750	land1011bk	00737f80	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	closed	
 7751	land1011bk	00736590	?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ	closed	
-7752	land1011bk	005d97f0	?IsWeapon@CTCInventoryItem@@SI_NJ@Z	partial	?IsAugmentation@@YI_NJ@Z
+7752	land1011bk	005d97f0	?IsWeapon@CTCInventoryItem@@SI_NJ@Z	closed	
 7753	land1011bk	005da510	?IsMeleeWeaponClass@CTCWeapon@@SI_NW4EWeaponClass@@@Z	closed	
 7754	land1011bk	004cc340	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	partial	?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z || ?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThing@@@@@Z
-7755	land1011bk	005bc6b3	?GetItemDescription@CTCInventoryBase@NInventory@@UBEXAAVCWideString@@J_N@Z	partial	?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z
+7755	land1011bk	005bc6b3	?GetItemDescription@CTCInventoryBase@NInventory@@UBEXAAVCWideString@@J_N@Z	closed	
 7756	land1011bk	007661c0	?GetDamageMultiplierFromAugmentationSet@CTCObjectAugmentations@@SIMABV?$vector@JV?$allocator@J@std@@@std@@@Z	closed	
 7757	land1011bk	00686850	?OnCreate@CTCBase@@UAEXXZ	closed	
 7758	land1011bk	006d3ef0	??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z	partial	?GetSubDef@CThingBaseDef@@QAE_NPAUCDefPointer_CGiftDef@@@Z

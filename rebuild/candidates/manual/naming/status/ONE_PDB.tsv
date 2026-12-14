@@ -1557,6 +1557,8 @@ address	set	witnessed_by_other_row	symbol
 0054ff90	fablewin	n	?MakeAvailable@CText@NUISystem@@UAEXXZ
 00550010	egod	n	??_GCText@NUISystem@@W3AEPAXI@Z
 00550880	fablewin	y	?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ
+00550890	fablewin	n	?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ
+005508a0	fablewin	n	?FindDominantAnimation@C3DAnimationState@@UBEABV1@XZ
 00550c10	egod	n	??_GCMesh@NUISystem@@W3AEPAXI@Z
 00553ee0	fablewin	n	??0?$map@W4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@W4ETableSprites@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@5@@std@@QAE@XZ
 00553fd0	egod	n	??_GCTable@NUISystem@@W3AEPAXI@Z
@@ -1649,6 +1651,8 @@ address	set	witnessed_by_other_row	symbol
 005b30bb	fablewin	y	??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z
 005b3167	fablewin	y	??A?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEAAPAVCComponent@NUISystem@@ABQAV23@@Z
 005b33f4	fablewin	y	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+005ba0cc	fablewin	n	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ
+005ba124	fablewin	n	??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z
 005bb3b3	fablewin	y	??0?$set@W4EClothingSuitPart@@U?$less@W4EClothingSuitPart@@@std@@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAE@XZ
 005bb3ef	fablewin	n	?push_back@?$list@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
 005bb9e4	fablewin	n	??0CEnginePrimitiveHandle@@QAE@XZ
@@ -1848,6 +1852,7 @@ address	set	witnessed_by_other_row	symbol
 00654e67	fablewin	y	??$fill@PAVC2DCoordI@@V1@@std@@YIXPAVC2DCoordI@@0ABV1@@Z
 0065533c	fablewin	y	??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
 0065572d	fablewin	y	??$fill@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0ABV1@@Z
+006567b8	fablewin	n	?Update@CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@UAE_NXZ
 006567c3	fablewin	n	?GetType@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UBE?AW4EElementType@23@XZ
 006567c7	fablewin	n	?GetType@CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@UBE?AW4EElementType@23@XZ
 00656873	fablewin	n	??_GCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
@@ -1863,6 +1868,7 @@ address	set	witnessed_by_other_row	symbol
 00657016	fablewin	y	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
 006570bc	fablewin	y	??0?$CCountedPointer@VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@Z
 006570fa	fablewin	y	??0?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@Z
+006571b4	fablewin	n	?DrawExpressionList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
 00658301	fablewin	n	??0CVillageTaskBase@@QAE@XZ
 0065d258	fablewin	y	?DeleteData@?$CCountedPointer@VCVillageTaskPatrol@@@@SIXPAX@Z
 0065d2b1	fablewin	y	?DeleteData@?$CCountedPointer@VCVillageTaskSecuritySweep@@@@SIXPAX@Z

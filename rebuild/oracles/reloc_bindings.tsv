@@ -1291,7 +1291,6 @@ _helper@16	005810da	00581266
 ?GetContextSensitiveType@CTCInventoryItem@@SI?AW4EContextSensitiveType@@J@Z	005d9b90	00581d8e
 ?ContextSensitivePreferredItems@CTCInventory@@2UCPreferredItemVector@@A	013b8b40	005829cd
 ?erase@CPreferredItemVector@@QAEPAUCPreferredItem@@PAU2@@Z	0059310d	005829cd
-?IsAugmentation@@YI_NJ@Z	005d97f0	005bec92
 ?Close@CTCMapMenu@@QAEXXZ	005fad30	00584fe3
 ?SetHighlightedItemAsQuickAccessItem@CTCInventory@@QAEXJ@Z	005850df	00587749
 ?DeleteMenuComponents@CTCInventory@@QAEXXZ	00587a41	00587b93
@@ -1331,7 +1330,6 @@ _helper@16	005810da	00581266
 ?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	00706640	005b406d
 ?push_back@CClothingMenuEntryVector@@QAEXABUSClothingMenuEntry@@@Z	005bba5b	005b4771
 ?h_005b4ea8@@YGHHH@Z	005b43a2	005b4ea8
-?clear@CMorphPrimitiveHandleMap@@QAEXXZ	004e4108	005b6a2d
 ??1CTCInventoryBase@NInventory@@UAE@XZ	005c00a0	005b7049
 ??_7CBase@NHeroInformationScreens@@6B@	0123a3e0	005b7049
 ??_7CTCInventoryClothing@@6BCBase@NHeroInformationScreens@@@	01243558	005b7049
@@ -33388,7 +33386,6 @@ _ONE_OVER_360	01238e00	00878b60
 ??_7CDrawGuildSeal@NPlayerGui@@6B@	0125a6bc	00651904
 ??0CEnginePrimitive2DText@@QAE@ABV0@@Z	00655048	006541d1
 ??_7CDrawMeleeActionButtonEffects@NPlayerGui@@6B@	0125a714	00654258
-?Reserve@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	00657037	00654258
 ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z	004a96f0	005c3947
 ??_7CDrawHighlightingTargetingCursor@NPlayerGui@@6B@	0125a720	006542a4
 ??0CChangeTextList@CStatBar@NPlayerGui@@QAE@ABV?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@Z	00655b69	0065431d
@@ -42013,7 +42010,6 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ??8@YIHABUCSoundPosition@@0@Z	00c20370	00c345b0
 ?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z	0049c780	005163b0
 ?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z	0049c780	0048cb50
-?Refresh@CRedefinerList@NUISystem@@QAEXXZ	00557000	00557080
 ??ACSuitPartMap@@QAEAAJABJ@Z	005bbbf3	005b5be6
 ?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	00617780	005fd1d0
 ??0?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementBar@1@@Z	0065707e	0064f885
@@ -42112,3 +42108,4 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@6B@	012deaac	00df99f0
 ??_7?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@6B@	012ecc98	00e95390
 ??_7?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@6B@	012f3ecc	00edc720
+?clear@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXXZ	004e4108	005b6a2d

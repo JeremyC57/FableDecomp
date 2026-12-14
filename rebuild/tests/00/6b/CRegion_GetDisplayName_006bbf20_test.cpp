@@ -1,45 +1,39 @@
 // Behaviour test for 0x006BBF20 CRegion::GetDisplayName (NF413: linked): links the row object (the function is declared here, not
 // defined) and checks that it compares nameB with retail's pooled "" (0x0122D70E) and returns nameB when they differ, else nameA.
-#include <cstdio>
-
-static bool g_result = true;
-static const void* g_lastSelf = 0;
-static const char* g_lastArg = 0;
-static int g_calls = 0;
-
-class CCharString { public:
-    char* data;
-    bool operator!=(const char* s) const;   // the row's callee (0x0099E960), defined here
-};
-
-bool CCharString::operator!=(const char* s) const {
-    g_calls++;
-    g_lastSelf = this;
-    g_lastArg = s;
-    return g_result;
+//
+// Test taken from the Codex pass 33 unit rows/00605ce0/respell/006bbf20: the landed test does not link or pass against the respelt object. The comments above are the landed test's.
+#define FABLE_TEST_LINK_SUBJECT
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+struct StringBlock { const char* text; unsigned long length, capacity; unsigned char fastExtend; };
+class CCharString { public: StringBlock* data; bool operator!=(const char*) const; };
+class CRegion { public: const CCharString& GetDisplayName() const; };
+#ifndef FABLE_TEST_NATIVE_PANEL
+inline bool CCharString::operator!=(const char* text) const
+{
+    return strcmp(data ? data->text : "", text) != 0;
 }
-
-class CRegion { public:
-    char pad[0x18];
-    CCharString nameA;
-    CCharString nameB;
-};
-
-CCharString* __fastcall CRegion_GetDisplayName(CRegion* region);   // definition linked from the row object
-
+#endif
 int main()
 {
-    CRegion r;
-    g_result = true;
-    CCharString* ret = CRegion_GetDisplayName(&r);
-    if (ret != &r.nameB) { std::printf("FAIL: expected nameB\n"); return 1; }
-    if (g_calls != 1 || g_lastSelf != (const void*)&r.nameB) { std::printf("FAIL: wrong self\n"); return 1; }
-    if (g_lastArg == 0 || g_lastArg[0] != 0) { std::printf("FAIL: wrong arg (retail's pooled \"\")\n"); return 1; }
-    g_result = false;
-    g_lastArg = 0;
-    ret = CRegion_GetDisplayName(&r);
-    if (ret != &r.nameA) { std::printf("FAIL: expected nameA\n"); return 1; }
-    if (g_lastArg == 0 || g_lastArg[0] != 0) { std::printf("FAIL: wrong arg 2\n"); return 1; }
-    std::printf("CRegion_006bbf20_TEST PASS\n");
+    unsigned long region[0x58/4] = {0};
+    CCharString* name = reinterpret_cast<CCharString*>(&region[0x18/4]);
+    CCharString* display = reinterpret_cast<CCharString*>(&region[0x1c/4]);
+    for (unsigned i = 0; i < 8192; ++i) {
+        const char* value = i%3 ? "Bowerstone" : "";
+        StringBlock named = {"Oakvale", 7, 8, 0};
+        StringBlock shown = {value, static_cast<unsigned long>(strlen(value)),
+                             static_cast<unsigned long>(strlen(value))+1, 0};
+        name->data = (i & 2) ? &named : 0;
+        display->data = (i & 1) ? &shown : 0;
+        const bool useDisplay = display->data != 0 && *value != 0;
+        assert((*display != "") == useDisplay);
+        const CCharString& selected = reinterpret_cast<CRegion*>(region)->GetDisplayName();
+        assert(&selected == (useDisplay ? display : name));
+        assert(name->data == ((i & 2) ? &named : 0));
+        assert(display->data == ((i & 1) ? &shown : 0));
+    }
+    puts("006bbf20_TEST PASS 8192 region name identity and empty-text cases");
     return 0;
 }

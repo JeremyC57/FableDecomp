@@ -8628,7 +8628,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00515fa0	GetMaxSize	CReplaceSerialise<COldFileFormatMapHeader5,COldFileFormatMapHeader4>	__fastcall	long	2	long,long	1	yes	accepted									
 00516010	ConvertPreviousUnknownVersionUp	CReplaceSerialise<COldFileFormatMapHeader3, COldFileFormatMapHeader2>	unknown	undefined	0		0	yes	accepted									
 00516180	ReadVar<int>	CAFile	__thiscall	void	3	CAFile *,int *,CASuspendableProcess *	1	yes	accepted									
-00516200	GetAllThings	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CFilter_Bind3<CThingFilter_OverlappingArea,CThingFilter_HasNavigationInformation,CThingFilter_IsInQuestOrNullQuest> *,list<CThingPhysical_const*,std::allocator<CThingPhysical_const*>_> *	1	yes	accepted									
+00516200	GetAllThings<class_CThingPhysical,_class_std::list<class_CThingPhysical_const_*,_class_std::allocator<class_CThingPhysical_const_*>>,_class_CFilter_Bind3<class_CThingFilter_OverlappingArea,_class_CThingFilter_HasNavigationInformation,_class_CThingFilter_IsInQuestOrNullQuest>>	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CFilter_Bind3<CThingFilter_OverlappingArea,CThingFilter_HasNavigationInformation,CThingFilter_IsInQuestOrNullQuest> *,list<CThingPhysical_const*,std::allocator<CThingPhysical_const*>_> *	1	yes	accepted									
 005163b0	GetAllLeafThings<CThingBuilding, std::list<CThingPhysical const *, std::allocator<CThingPhysical const *>>, CFilter_Bind2<CThingFilter_IsInQuestOrNullQuest, CThingFilter_OverlappingArea>>	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_IsInQuestOrNullQuest,CThingFilter_OverlappingArea> *,list<CThingPhysical_const*,std::allocator<CThingPhysical_const*>_> *	1	yes	accepted									
 00516530	GetAllLeafThings<CThingObject, std::list<CThingPhysical const *, std::allocator<CThingPhysical const *>>, CFilter_Bind2<CThingFilter_IsInQuestOrNullQuest, CThingFilter_OverlappingArea>>	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_IsInQuestOrNullQuest,CThingFilter_OverlappingArea> *,list<CThingPhysical_const*,std::allocator<CThingPhysical_const*>_> *	1	yes	accepted									
 005166b0	GetAllLeafThings<CThingVillage, std::list<CThingPhysical const *, std::allocator<CThingPhysical const *>>, CFilter_Bind2<CThingFilter_IsInQuestOrNullQuest, CThingFilter_OverlappingArea>>	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_IsInQuestOrNullQuest,CThingFilter_OverlappingArea> *,list<CThingPhysical_const*,std::allocator<CThingPhysical_const*>_> *	1	yes	accepted									
@@ -9227,7 +9227,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0052f1b0	IsZoomIndependent	NUISystem::CComponent	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
 0052f3e0	GetRenderLayer	NUISystem::CComponent	__thiscall	long	1	CComponent *	1	yes	accepted									
 0052f430	RemoveFromHoveredList	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0052f440	CUIState	CUIState	__thiscall	undefined	2	CUIState *,CUIStateDef *	0	yes	accepted									
+0052f440	CUIState	NUISystem::CUIState	__thiscall	undefined	2	CUIState *,CUIStateDef *	0	yes	accepted									
 0052f500	GetColour	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0052f540	GetTargetColour	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0052f580	GetParentColour	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -9482,7 +9482,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053fc30	`scalar deleting destructor'	NUISystem::CScrollingViewport	__thiscall	void *	2	CScrollingViewport *,uint	1	yes	accepted									
 0053fc90	ClearHandle	NUISystem::CViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053fcd0	AddFakeChild	NUISystem::CViewport	__thiscall	void	2	CViewport *,CComponent *	1	yes	accepted									
-0053fd00	~CAction	CAction	__thiscall	void	1	CAction *	1	yes	accepted									
+0053fd00	~CAction	NUISystem::CAction	__thiscall	void	1	CAction *	1	yes	accepted									
 0053fdb0	AddParam	NUISystem::CAction	unknown	undefined	0		0	yes	accepted									
 0053fde0	AddParam	NUISystem::CAction	unknown	undefined	0		0	yes	accepted									
 0053fe30	SetPasswordBox	NUISystem::CEditBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -11260,7 +11260,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0059b6e0	GetPlayerMode	CTCInventoryTrade	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0059b6e4	GetScreenType	CTCInventoryTrade	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0059b6e8	GetInventoryShoppingValidity	CTCInventoryTrade	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0059b6ed	vfunc_75	CTCInventoryTrade	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0059b6ed	GetIsEnabled	CTCInventoryTrade	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0059b6f4	GetCategoryIndexForTradeType	CTCInventoryTrade	__thiscall	long	1	CTCInventoryTrade *	1	yes	accepted									
 0059b717	GlobalUpdate	CTCInventoryTrade	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0059b71c	OnItemHighlighted	CTCInventoryTrade	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -11566,9 +11566,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005b9d8c	CIVCountedPointer_Release_005b9d8c	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005b9d8c.cpp
 005b9de7	allocate	std::allocator<CEngineTextureMorph>	unknown	undefined	0		0	yes	accepted									
 005b9ef3	allocate	CRetailAllocator_12	unknown	undefined	0		0	yes	accepted									
-005ba0cc	CCountedPointer_Release_005ba0cc	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0cc.cpp
+005ba0cc	~CCountedPointer<class_C3DSkeletalMorph_const>	CCountedPointer<class_C3DSkeletalMorph_const>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0cc.cpp
 005ba0f8	~CCountedPointer<class_C3DSkeletalMorph>	CCountedPointer<class_C3DSkeletalMorph>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0f8.cpp
-005ba124	CCountedPointer_CopyCtor_005ba124	_global	__thiscall	undefined	2	CCountedPointer<CBankFileAsyncEntry> *,CCountedPointer<class_CBankFileAsyncEntry> *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_005ba124.cpp
+005ba124	CCountedPointer<class_C3DSkeletalMorph_const><class_C3DSkeletalMorph>	CCountedPointer<class_C3DSkeletalMorph_const>	__thiscall	undefined	2	CCountedPointer<CBankFileAsyncEntry> *,CCountedPointer<class_CBankFileAsyncEntry> *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_005ba124.cpp
 005ba146	__uninitialized_copy	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 005ba1cc	RbTreeIterator_PreIncrement_005ba1cc	_global	__thiscall	void	3	CRegion *,CCharString *,float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CRegion_SetMiniMapRegionExitTextOffsetX_005ba1cc.cpp
 005ba222	RbTreeIterator_PreIncrement_005ba222	_global	__thiscall	void	3	CRegion *,CCharString *,float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CRegion_SetMiniMapRegionExitTextOffsetX_005ba222.cpp
@@ -13907,8 +13907,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0064d3a5	GetPerceivedThings	NPlayerGui::CDrawPerceivers	__thiscall	void	2	CDrawPerceivers *,vector<CThing_const*,std::allocator<CThing_const*>_> *	1	yes	accepted									
 0064d3da	CDrawDamage	NPlayerGui::CDrawDamage	__thiscall	undefined	2	CCardPositionsDef *,CCardPositionsDef *	0	yes	accepted									
 0064d404	DrawMiniGameInfo	CDrawQuestInfo	__thiscall	void	2	CDrawQuestInfo *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
-0064d593	GetAbilityButtonMapping_0064d593	NPlayerGui	__thiscall	void	2	CDrawAbilityButtons *,vector<long,std::allocator<long>_> *	1	yes	accepted									
-0064d5e1	GetAbilityButtonMapping_0064d5e1	NPlayerGui	__thiscall	void	2	CDrawAbilityButtons *,vector<long,std::allocator<long>_> *	1	yes	accepted									
+0064d593	GetAbilityButtonMapping	NPlayerGui::CDrawAbilityButtons	__thiscall	void	2	CDrawAbilityButtons *,vector<long,std::allocator<long>_> *	1	yes	accepted									
+0064d5e1	GetAbilityPositionMapping	NPlayerGui::CDrawAbilityButtons	__thiscall	void	2	CDrawAbilityButtons *,vector<long,std::allocator<long>_> *	1	yes	accepted									
 0064d62f	ClearPrimitivesIfNecessary	NPlayerGui::CDrawQuickAccessIcons	__thiscall	void	1	CDrawQuickAccessIcons *	1	yes	accepted									
 0064d6a8	Update	NPlayerGui::CDrawQuickAccessIcons	__thiscall	void	1	CDrawQuickAccessIcons *	1	yes	accepted									
 0064d7a6	DrawChargeGraphic	CDrawQuickAccessIcons	__thiscall	void	4	CDrawQuickAccessIcons *,CEnginePrimitivePrepareInfo *,C2DVector *,long	1	yes	accepted									
@@ -14146,7 +14146,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00657138	CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>	CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 00657176	CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick>	CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 006571b4	DrawExpressionList	NPlayerGui::CDrawAbilityButtons	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-006571b7	vfunc_8	NPlayerGui::CDrawAbilityButtons	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+006571b7	DrawExpressionButton	NPlayerGui::CDrawAbilityButtons	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006571d0	Draw	NPlayerGui::CDrawMouseCursor	__thiscall	void	2	CDrawMouseCursor *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 006571f0	vfunc_2	NPlayerGui::CDrawAbilityButtonsPC	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00657200	GetAssignableSpecialMoveIndexForButtonDef	NPlayerGui::CDrawAbilityButtonsPC	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

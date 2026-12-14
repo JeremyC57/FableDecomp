@@ -1,6 +1,14 @@
-#include "engine/CReactionFrequencyTraits_LinearTime.h"  // retyped onto the PDB layout; byte parity re-verified
-struct CReactionFrequencyTraits_LinearTime; class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
-class CThingAICreature; struct CReactionFrequencyTraits_LinearTime_Methods : CReactionFrequencyTraits_LinearTime {
-    void LogReaction(const CThingAICreature&, bool);
-};
-void CReactionFrequencyTraits_LinearTime_Methods::LogReaction(const CThingAICreature&, bool){ this->FrameHappened = CWorld::GetFrame(); }
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00677970/respell/006fecf0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?LogReaction@CReactionFrequencyTraits_LinearTime@@UAEXABVCThingAICreature@@_N@Z
+#define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
+#define FABLE_RETAIL_OPINION_STRENGTH_PASS26
+#include "engine/CReactionFrequencyTraits_LinearTime.h"
+#include "engine/CWorld.h"
+
+void CReactionFrequencyTraits_LinearTime::LogReaction(const CThingAICreature& creature, bool started)
+{
+    FrameHappened=CWorld::GetFrame();
+}

@@ -1,4 +1,16 @@
-// Leaf: ?CTCWife_IsMarriedToThePlayer@@YI_NPAVCTCWife@@@Z
-#include "engine/CTCWife.h"  // retyped onto the PDB layout; byte parity re-verified
-class CTCWife; class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
-bool __fastcall CTCWife_IsMarriedToThePlayer(CTCWife* wife){ return wife->FrameGotMarriedToThePlayer <= CWorld::GetFrame() ? true : false; }
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00605ce0/respell/006cec80 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?IsMarriedToThePlayer@CTCWife@@QBE_NXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTCWIFE
+#define FABLE_RETAIL_CCHARSTRING
+#include "engine/CTCWife.h"
+#include "engine/CWorld.h"
+
+bool CTCWife::IsMarriedToThePlayer() const
+{
+    if (FrameGotMarriedToThePlayer <= CWorld::GetFrame())
+        return true;
+    return false;
+}

@@ -1,0 +1,5 @@
+# leaf ??_GCCardDef@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CCardDef@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	static	18	-	n	n	?ConstructCard@?A0xd79c363e@@YAXPAXABVCCardDef@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	_$E1
