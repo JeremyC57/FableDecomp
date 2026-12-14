@@ -1,0 +1,5 @@
+address	name	module	note
+00c21010	ResetPlaybackState	CSoundEvent	new start (43 B): vftable 0x012B3674 slot 4; inside the range the manifest gives 0x00C20F60 CountInto
+00c212f0	Set3DPosition	CSoundEvent	new start (22 B): vftable slot 5; inside the range the manifest gives 0x00C21040 Describe
+00c21310	SetPositionParameters	CSoundEvent	new start (27 B): vftable slot 6; inside the range the manifest gives 0x00C21040 Describe
+00c213c0	UpdateTrackedParameters	CSoundEvent	rename: the manifest line reads _global::Thiscall_CreatureOpinionUpdate

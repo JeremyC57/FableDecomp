@@ -1,0 +1,4 @@
+# leaf ?OnHeroEnterBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$CList@UCIntelligentThingPointer@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

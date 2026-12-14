@@ -1,7 +1,7 @@
 // CGameScriptInterface::EntityUnsetAsOpinionSource(const CScriptThing& thing, bool flag) const -- when the script thing holds a thing (slot 11, no validity check), clear its opinion source through the opinion reaction manager (CWorld+0x74, 0x007008C0 with the flag)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00890A80, length 37 bytes.
 // Callees: the script thing's virtual slot 11 (+0x2c) GetThing (no validity check), COpinionReactionManager::ClearOpinionSource @ 0x007008C0. Shape: the flag re-read from the stack, the manager loaded between the pushes, `ret 8`.
-// Leaf: EntityUnsetAsOpinionSource
+// Leaf: ?EntityUnsetAsOpinionSource@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 #include "fable_compiler.h"
 struct CDisplayEngine_Retail;
@@ -20,13 +20,13 @@ struct CInterfaceMap_Retail {                 // CVectorMap<ETCInterfaceType, CT
     SEntry* LowerBound(const long* type);   // 0x0040F020 (a second copy of the same body sits at 0x004365B0)
 };
 struct CThingPhysics_Retail;
-struct CThing_Retail {
+class CThing { public:
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
     virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
     virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
     virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031();
     virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037();
-    virtual CThing_Retail* GetStandingOnThing();    // slot 38 (+0x98)
+    virtual CThing* GetStandingOnThing();    // slot 38 (+0x98)
     unsigned char         _pad04[0xc];              // +0x04 .. +0x10
     unsigned char         m_type;                   // +0x10 (1 = the player creature, 2 = an AI creature, 3 = a building)
     unsigned char         _pad11[0xf];
@@ -46,7 +46,7 @@ struct CThing_Retail {
     unsigned char         m_93_2 : 6;
     void Kill(bool flag);                           // 0x004C9B80 (CThing::Kill)
     CScriptThing GetScriptThing();                  // 0x004C7E50 (CThing::GetScriptThing, by value through the hidden result pointer)
-    void AssignHomeBuilding(CThing_Retail* building);   // 0x00512210 (landed as AssignTarget_00512210; the label "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated)
+    void AssignHomeBuilding(CThing* building);   // 0x00512210 (landed as AssignTarget_00512210; the label "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated)
     void SetNewBrain(CDefPointer_Retail brain);     // 0x00833010 (CThingAICreature::SetNewBrain, the counted def pointer by value)
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
     {
@@ -119,17 +119,17 @@ struct CBaseIntelligentPointer_Retail {
     void* m_pItem;                                  // +0x04
     void* GetPItem();                               // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
 };
-struct CTCOpinionSource_Retail;
-struct COpinionReactionManager_Retail {
+class CTCOpinionSource;
+class COpinionReactionManager { public:
     unsigned char                  _pad[0x714];
     CBaseIntelligentPointer_Retail m_exclusiveSource;   // +0x714 (a CIntelligentPointer)
     void* GetExclusiveOpinionSource() { return m_exclusiveSource.GetPItem(); }   // inline: the intelligent pointer's item
-    const CCharString& GetThingAttitudeToPlayerAsString(CThing_Retail* thing);   // 0x007018B0
-    float GetOpinionValue(CThing_Retail* thing, long opinion);   // 0x00701750 (labelled COpinionReactionManager_GetOpinionValue)
-    bool AttachOpinionSource(CThing_Retail* thing, const CCharString& name, CTCOpinionSource_Retail** ppSource);   // 0x00700780
-    bool AttachOpinionSource(CThing_Retail* thing, long id, CTCOpinionSource_Retail** ppSource);   // 0x00700820
-    void ClearOpinionSource(CThing_Retail* thing, bool flag);   // 0x007008C0
-    void SetExclusiveOpinionSource(CThing_Retail* thing);   // 0x00700770 (16 bytes before AttachOpinionSource; the manifest label is propagated)
+    const CCharString& GetThingAttitudeToPlayerAsString(CThing* thing);   // 0x007018B0
+    float GetOpinionValue(CThing* thing, long opinion);   // 0x00701750 (labelled COpinionReactionManager_GetOpinionValue)
+    bool AttachOpinionSource(CThing& thing, const CCharString& name, CTCOpinionSource** ppSource) const;   // 0x00700780
+    bool AttachOpinionSource(CThing* thing, long id, CTCOpinionSource** ppSource);   // 0x00700820
+    void ClearOpinionSource(CThing& thing, bool flag);   // 0x007008C0
+    void SetExclusiveOpinionSource(CThing* thing);   // 0x00700770 (16 bytes before AttachOpinionSource; the manifest label is propagated)
 };
 class CWorld { public:
     virtual void v000(); virtual void v001(); virtual void v002();
@@ -139,10 +139,10 @@ class CWorld { public:
     unsigned char                   _pad64[4];
     CBulletTimeManager_Retail*      PBulletTimeManager_ptr;     // +0x68
     unsigned char                   _pad6c[8];
-    COpinionReactionManager_Retail* POpinionReactionManager_Data;   // +0x74
+    COpinionReactionManager* POpinionReactionManager_Data;   // +0x74
     unsigned char                   _pad78[0x68];
     bool                            CreatureGenerationEnabled;  // +0xe0
-    COpinionReactionManager_Retail* GetOpinionReactionManager() { return POpinionReactionManager_Data; }
+    COpinionReactionManager* GetOpinionReactionManager() { return POpinionReactionManager_Data; }
 };
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
@@ -151,7 +151,7 @@ class CWorld { public:
 
 void CGameScriptInterface::EntityUnsetAsOpinionSource(const CScriptThing& thing, bool flag) const
 {
-    CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+    CThing* t = ((CThing*)thing.GetPThing());
     if (t)
-        World->POpinionReactionManager_Data->ClearOpinionSource(t, flag);
+        World->POpinionReactionManager_Data->ClearOpinionSource(*t, flag);
 }

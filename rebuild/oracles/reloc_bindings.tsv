@@ -2847,7 +2847,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z	006e5660	008907d0
 ?g_OpinionAttitudeGraph@@3PAHA	01264b00	00890960
 ?AttachOpinionSource@COpinionReactionManager_Retail@@QAE_NPAUCThing_Retail@@JPAPAUCTCOpinionSource_Retail@@@Z	00700820	00890a50
-?ClearOpinionSource@COpinionReactionManager_Retail@@QAEXPAUCThing_Retail@@_N@Z	007008c0	00890a80
 ?CreatureUnsheathWeapon@CCombatManager_Retail@@QAEXPAUCThing_Retail@@J@Z	006ebdd0	00890ba0
 ?SetCinematicOverridingMusicSet@CMusicManager@@QAEXJ@Z	006bdf40	00891220
 ?SetOverridingMusicSet@CMusicManager@@QAEXJ_N@Z	006bdea0	00891220
@@ -6982,7 +6981,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?_M_insert_overflow@?$vector@PBVCBase@NHeroInformationScreens@@@std@@QAEXPAPBVCBase@NHeroInformationScreens@@ABQBV34@ABU__true_type@2@I_N@Z	0066ed1d	0066eda6
 ?GetKey@CInputEvent@@QBE?AW4EInputKey@@XZ	00a03b70	0066ee20
 ?GetMouseWheelMovement@CInputEvent@@QBEMXZ	00a03bb0	0066f540
-?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@@@Z	00784260	00784690
 ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z	004c9840	0079c660
 ?FinishMove@CTCBattleCharge@@QAEXPAVCThingCreatureBase@@_N@Z	007a7bf0	007a7d10
 ?DisplacementMonochromeEffectColourFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABVCRGBFloatColour@@@Z	006b8370	008901c0
@@ -13700,7 +13698,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ApplyScriptBrush@CWorldMap_Retail@@QAEXABVCCharString@@J@Z	004fe510	0088f480
 ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEXPAXABVC3DVector@@@Z	006b8310	008901a0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008903d0
-?AttachOpinionSource@COpinionReactionManager_Retail@@QAE_NPAUCThing_Retail@@ABVCCharString@@PAPAUCTCOpinionSource_Retail@@@Z	00700780	00890a20
 ?IsBoastTaken@CQuestManager@@QAE_NJVCCharString@@@Z	004af810	00891550
 ?RemoveBoast@CQuestManager@@QAEXJVCCharString@@@Z	004afe20	00891580
 ?ShowGuildMasterMessage@CGameUI_Retail@@QAEXABVCCharString@@J_N@Z	00437800	008918c0
@@ -23906,7 +23903,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?RemoveCrimeFromVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c5f80	006c6e20
 ?ReadAsUHUGE@CStringParser@@QAE_KXZ	009ba5b0	006c9900
 ?IsLevelLess@CThing@@QBE_NXZ	004c7930	006ca120
-?AttachOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	00700780	006ca400
+?AttachOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	00700780	007849c0
 ?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z	006d4db0	006d56e0
 ?SetMaxHealth@CThingPhysical@@QAEXM_N@Z	006a5260	006d8170
 ?SetMaxStamina@CTCHeroStats@@QAEXJ@Z	0057a730	006d8170
@@ -23935,7 +23932,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ??_7CTCObjectAugmentations@@6B@	0126a3a4	007673c0
 ?resize@?$vector@V?$CDefPointer@VCThingBaseDef@@@@@@QAEXKABV?$CDefPointer@VCThingBaseDef@@@@@Z	0076bf80	007673c0
 ?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	0077d080	0077cb60
-?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z	00700780	00784260
+?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z	00700780	007846b0
 ?ManualTrigger@CTCTrapBase@@QAEXXZ	00788388	007bdb66
 ?InitialActivate@CTCBase@@UAEXXZ	00686860	007e8820
 ?OnBoastAccepted@CTCBoastingPosition_Calls@@QAEXPAVCThingCreatureBase@@@Z	00782390	007ebbc0
@@ -42281,3 +42278,4 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z	00a64910	00a64ef0
 ?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	00a646e0	00a64910
 ?InsertFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	00a64740	00a64e70
+?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z	00784260	00784690

@@ -1,0 +1,52 @@
+address	leaf	catalog_name_now	catalog_name_new	manifest_now	catalog_module_now	action
+00c20720	?CheckState@CSoundEvent@@QAEXJ@Z	-	CSoundEvent::CheckState	CSoundEvent::CheckState	CSoundEvent	new row
+00c20750	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ	CSoundEvent::GetActivePlayer	CSoundEvent::GetActivePlayer	CSoundEvent::GetActivePlayer	CSoundEvent	same
+00c207a0	?IsPlayingVirtual@CSoundEvent@@QAEJXZ	CUnprovenStateObject_00C20720::IsState5_00C207A0	CSoundEvent::IsPlayingVirtual	CUnprovenStateObject_00C20720::IsState5_00C207A0	CSoundEvent	rename
+00c207c0	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ	CSoundEvent::IsWaitingOrPlayingPhysical	CSoundEvent::IsWaitingOrPlayingPhysical	CSoundEvent::IsWaitingOrPlayingPhysical	CSoundEvent	same
+00c207f0	??1CSoundEvent@@QAE@XZ	CSoundEvent::~CSoundEvent	CSoundEvent::~CSoundEvent	CSoundEvent::~CSoundEvent	CSoundEvent	same
+00c20810	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::StopListening	CSoundEvent::StopListening	CSoundEvent::StopListening	CSoundEvent	same
+00c20be0	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z	CSoundEvent::GetLevel	CSoundEvent::GetPlaybackPosition	CSoundEvent::GetLevel	CSoundEvent	rename
+00c20cb0	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	CSoundEvent::HasPositiveGain	CSoundEvent::HasPositiveGain	CSoundEvent::HasPositiveGain	CSoundEvent	same
+00c20df0	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::ResetLevel	CSoundEvent::RestartPlayback	CSoundEvent::ResetLevel	CSoundEvent	rename
+00c20ee0	?GetMode@CSoundEvent@@QAEJXZ	CSoundEvent::GetMode	CSoundEvent::GetMode	CSoundEvent::GetMode	CSoundEvent	same
+00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ	CSoundEvent::IsWaiting	CSoundEvent::IsWaiting	CSoundEvent::IsWaiting	CSoundEvent	same
+00c20f20	?IsPlayingPhysical@CSoundEvent@@QAEJXZ	CUnprovenStateObject_00C20720::IsState6_00C20F20	CSoundEvent::IsPlayingPhysical	CUnprovenStateObject_00C20720::IsState6_00C20F20	CSoundEvent	rename
+00c20f40	?IsVirtualPlayback@CSoundEvent@@QAEJXZ	CUnprovenStateObject_00C20720::IsState5_00C20F40	CSoundEvent::IsVirtualPlayback	CUnprovenStateObject_00C20720::IsState5_00C20F40	CSoundEvent	rename
+00c20f60	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z	CSoundEvent::CountInto	CSoundEvent::CountInto	CSoundEvent::CountInto	CSoundEvent	same
+00c21010	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	-	CSoundEvent::ResetPlaybackState	-::-	CSoundEvent	new row
+00c212f0	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z	-	CSoundEvent::Set3DPosition	-::-	CSoundEvent	new row
+00c21310	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z	-	CSoundEvent::SetPositionParameters	-::-	CSoundEvent	new row
+00c21330	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	CSoundEvent::GetRecordFlag	CSoundEvent::GetPositionFlag	CSoundEvent::GetRecordFlag	CSoundEvent	rename
+00c21360	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	CSoundEvent::ApplyPan	CSoundEvent::ApplyPan	CSoundEvent::ApplyPan	CSoundEvent	same
+00c213c0	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	-	CSoundEvent::UpdateTrackedParameters	_global::Thiscall_CreatureOpinionUpdate	CSoundEvent	new row
+00c21620	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::Stop	CSoundEvent::Stop	CSoundEvent::Stop	CSoundEvent	same
+00c216d0	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::YieldPhysicalPlayer	CSoundEvent::YieldPhysicalPlayer	CSoundEvent::YieldPhysicalPlayer	CSoundEvent	same
+00c21700	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::Restart	CSoundEvent::Restart	CSoundEvent::Restart	CSoundEvent	same
+00c21750	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z	CSoundEvent::AssignPhysicalPlayer	CSoundEvent::AssignPhysicalPlayer	CSoundEvent::AssignPhysicalPlayer	CSoundEvent	same
+00c21a20	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CThemeDisplay_00c21a20::ActivateThemeDensityDisplay	CSoundEvent::ResumeAfterData	CThemeDisplay_00c21a20::ActivateThemeDensityDisplay	CSoundEvent	rename
+00c21a50	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z	CSoundEvent::Update	CSoundEvent::Update	CSoundEvent::Update	CSoundEvent	same
+00c20850	?WaitForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::WaitForData	CSoundEvent::WaitForData	CSoundEvent::WaitForData	CSoundEvent	same
+00c20880	?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::WaitForMemory	CSoundEvent::WaitForMemory	CSoundEvent::WaitForMemory	CSoundEvent	same
+00c20920	?StopWaitingForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::StopWaitingForData	CSoundEvent::StopWaitingForData	CSoundEvent::StopWaitingForData	CSoundEvent	same
+00c20950	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	CSoundEvent::WaitForPhysicalPlayer	CSoundEvent::WaitForPhysicalPlayer	CSoundEvent::WaitForPhysicalPlayer	CSoundEvent	same
+00c209c0	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z	CSoundEvent::StopWaitingForPhysicalPlayer	CSoundEvent::StopWaitingForPhysicalPlayer	CSoundEvent::StopWaitingForPhysicalPlayer	CSoundEvent	same
+00c20a20	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z	CSoundEvent::PlayPhysical	CSoundEvent::PlayPhysical	CSoundEvent::PlayPhysical	CSoundEvent	same
+00c20b00	?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::PlayVirtual	CSoundEvent::PlayVirtual	CSoundEvent::PlayVirtual	CSoundEvent	same
+00c20b50	?StopPhysical@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z	CSoundEvent::StopPhysical	CSoundEvent::StopPhysical	CSoundEvent::StopPhysical	CSoundEvent	same
+00c20bb0	?StopVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::StopVirtual	CSoundEvent::StopVirtual	CSoundEvent::StopVirtual	CSoundEvent	same
+00c20ce0	?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z	CSoundEvent::SetPriority	CSoundEvent::SetPriority	CSoundEvent::SetPriority	CSoundEvent	same
+00c20e80	?SetPositionParameters@CSoundEvent@@QAEXMM@Z	CSoundEvent::MarkIfMatches	CSoundEvent::SetPositionParameters	CSoundEvent::MarkIfMatches	CSoundEvent	rename
+00c21040	?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z	CSoundEvent::Describe	CSoundEvent::Describe	CSoundEvent::Describe	CSoundEvent	same
+00c21560	?ReturnToIdle@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::ReturnToIdle	CSoundEvent::ReturnToIdle	CSoundEvent::ReturnToIdle	CSoundEvent	same
+00c21780	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::Play	CSoundEvent::Play	CSoundEvent::Play	CSoundEvent	same
+00c11950	?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z	_global::CEditControlCentre_UpdateAllThemeElements	CSoundEventManager::ResumeWaitingEvents	_global::CEditControlCentre_UpdateAllThemeElements	_unattributed	rename
+00c21ba0	??0CSoundEvent@@QAE@XZ	CSoundEvent::CSoundEvent	CSoundEvent::CSoundEvent	CSoundEvent::CSoundEvent	CScriptModuleBase	same
+00c21c20	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z	CSoundEvent::Initialise	CSoundEvent::Initialise	CSoundEvent::Initialise	CSoundEvent	same
+00c239b0	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z	_global::NScript_CEvent_InitializeSubscriptions	PKCFrallocStatic<CSoundEvent>::PKCFrallocStatic<CSoundEvent>	_global::NScript_CEvent_InitializeSubscriptions	_unattributed	rename
+00c20c50	?SetUserPitch@CSoundEvent@@QAEXM@Z	CSoundEvent::SetParam70	CSoundEvent::SetUserPitch	CSoundEvent::SetParam70	CSoundEvent	rename
+00c20c80	?SetUserGain@CSoundEvent@@QAEXM@Z	CSoundEvent::SetUserGain	CSoundEvent::SetUserGain	CSoundEvent::SetUserGain	CSoundEvent	same
+00c20e50	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z	CSoundEvent::Set3DPosition	CSoundEvent::Set3DPosition	CSoundEvent::Set3DPosition	CSoundEvent	same
+00c20eb0	?Set2DPosition@CSoundEvent@@QAEXM@Z	CSoundEvent::Set2DPosition	CSoundEvent::Set2DPosition	CSoundEvent::Set2DPosition	CSoundEvent	same
+00c34410	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	CVoiceParams::GetPitch	CQuadHolder::GetPitch	CVoiceParams::GetPitch	CVoiceParams	rename
+00c208e0	?StopWaitingForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::StopWaitingForMemory	CSoundEvent::StopWaitingForMemory	CSoundEvent::StopWaitingForMemory	CSoundEvent	same
+00c219f0	?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	CInputEventProcessor_00c219f0::ProcessEvent	CSoundEvent::RetryAfterMemory	CInputEventProcessor_00c219f0::ProcessEvent	CInputEventProcessor_00c219f0	rename

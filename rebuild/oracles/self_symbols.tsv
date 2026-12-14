@@ -30109,3 +30109,4 @@ address	symbol	status	leaf_given
 00700780	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	RELOCATION_MATCH	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z
 00751fc0	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z	RELOCATION_MATCH	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z
 00752b00	?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z	RELOCATION_MATCH	?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z
+00784260	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z	RELOCATION_MATCH	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z

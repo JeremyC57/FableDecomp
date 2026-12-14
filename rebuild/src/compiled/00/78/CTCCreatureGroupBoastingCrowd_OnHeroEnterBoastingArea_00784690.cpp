@@ -1,5 +1,5 @@
 // CTCCreatureGroupBoastingCrowd::OnHeroEnterBoastingArea() -- re-enters the crowd's current encouragement state when the quest manager has boasts on offer
-// Leaf: OnHeroEnterBoastingArea@CTCCreatureGroupBoastingCrowd
+// Leaf: ?OnHeroEnterBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pQuestManager (0x013B89FC) is the private static CCountedPointer<CQuestManager>
 //   CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -27,9 +27,9 @@ public:
     unsigned char          _pad00[0x68];
     CList<CIntelligentThingPointer> Boasts;                       // +0x68 list<CQuestManager::CBoast> (only empty() is used)
 };
-enum EBoastingCrowdState { BOASTING_CROWD_STATE_NONE };
 class CTCCreatureGroupBoastingCrowd {
 public:
+    enum EBoastingCrowdState { BOASTING_CROWD_STATE_NONE };   // nested (both PDBs: W4EBoastingCrowdState@1@)
     unsigned char       _pad00[0x2c];
     EBoastingCrowdState CrowdState;                      // +0x2c
     EBoastingCrowdState CurrentEncouragementState;       // +0x30

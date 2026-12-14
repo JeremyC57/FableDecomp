@@ -1,0 +1,9 @@
+# leaf ?SetTitle@CTCHero@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefClassBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefClassBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroTitleDef@@@@QBEPBVCHeroTitleDef@@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??4?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEAAV0@H@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ

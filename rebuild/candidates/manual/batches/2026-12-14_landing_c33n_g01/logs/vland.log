@@ -1,0 +1,41 @@
+addr       parity           behav  name
+006ca400   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CHeroTitleDef (engine/CHeroTitleDef.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006ca400   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+006ca400   RELOCATION_MATCH PASS   SetTitle
+00784260   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00784260   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784260   RELOCATION_MATCH PASS   EnterCrowdState
+00784690   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+00784690   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00784690   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00784690   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784690   RELOCATION_MATCH PASS   OnHeroEnterBoastingArea
+00890a20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00890a20   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00890a20   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00890a20   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00890a20   RELOCATION_MATCH PASS   EntitySetAsOpinionSource
+00890a80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00890a80   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00890a80   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00890a80   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00890a80   RELOCATION_MATCH PASS   EntityUnsetAsOpinionSource
+
+WINS: 5
+  006ca400 RELOCATION_MATCH CTCHero::?SetTitle@CTCHero@@QAEXJ@Z
+  00784260 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z
+  00784690 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?OnHeroEnterBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+  00890a20 RELOCATION_MATCH CGameScriptInterface::?EntitySetAsOpinionSource@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+  00890a80 RELOCATION_MATCH CGameScriptInterface::?EntityUnsetAsOpinionSource@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z

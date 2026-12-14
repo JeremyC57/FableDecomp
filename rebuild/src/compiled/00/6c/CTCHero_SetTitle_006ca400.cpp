@@ -1,11 +1,12 @@
 // CTCHero::SetTitle(long titleObjectDef) -- take the hero title from a title object def's CHeroTitleDef (a hero thing whose type byte is not 2 and that lacks interface 0x50 also gets the RIVAL_HERO_TITLE opinion source); an unknown def clears the title
+// Leaf: ?SetTitle@CTCHero@@QAEXJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CA400, length 214 bytes (+ int3 padding). __fastcall, `ret 4`.
 //         Ego_r.pdb: `?SetTitle@CTCHero@@QAEXJ@Z`.
 // Callees: CTCBase::GetDefinitionManager() const @ 0x006869D0, CDefinitionManager::GetPDefFromGlobalIndex(long) @ 0x009AD9E0
 //          (CDefPointer by hidden pointer), CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const T>*) const @ 0x005B1E5A
 //          (straight into the member), CCharString(const char*, long) @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0
 //          ("OPINION_SOURCE_RIVAL_HERO_TITLE" @ 0x0125EBF8), CTCBase::GetWorld @ 0x00686A70,
-//          COpinionReactionManager::AttachOpinionSource(CThing*, const CCharString&, CTCOpinionSource**) @ 0x00700780,
+//          COpinionReactionManager::AttachOpinionSource(CThing&, const CCharString&, CTCOpinionSource**) const @ 0x00700780,
 //          the defs' virtual slot 1.
 // Shape: the looked-up def is a by-value CDefPointer temporary released at the end through the ref-count base's DecRef /
 //        GetRefCount pair (the long `add eax,4 ; dec ; cmp ; mov [eax]` form); the cleared sub-def pointer is the
@@ -85,7 +86,7 @@ class CGameDefinitionManager : public CDefinitionManager { };
 
 class CTCOpinionSource;
 class COpinionReactionManager { public:
-    bool AttachOpinionSource(CThing* thing, const CCharString& name, CTCOpinionSource** ppSource);   // 0x00700780
+    bool AttachOpinionSource(CThing& thing, const CCharString& name, CTCOpinionSource** ppSource) const;   // 0x00700780
 };
 class CWorld { public:
     unsigned char _pad00[0x74];
@@ -134,7 +135,7 @@ void CTCHero::SetTitle(long titleObjectDef)
                 CCharString name("OPINION_SOURCE_RIVAL_HERO_TITLE", -1);
                 CThing* thing = ParentThing;
                 CWorld* world = &GetWorld();
-                world->OpinionReactionManager->AttachOpinionSource(thing, name, &source);
+                world->OpinionReactionManager->AttachOpinionSource(*thing, name, &source);
             }
         }
     } else {

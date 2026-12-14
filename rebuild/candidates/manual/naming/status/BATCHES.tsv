@@ -281,6 +281,7 @@ T1	signature	CShaderRenderManager	1	1	engine/CShaderRenderManager.h	0098b860
 T1	signature	CSpellContainerList	1	1		012475a0
 T1	signature	CSymbolMap	1	1	engine/CSymbolMap.h	009e55a0
 T1	signature	CTCAISummon	1	1	engine/CTCAISummon.h	007fdeb0
+T1	signature	CTCCreatureGroupBoastingCrowd	1	1	engine/CTCCreatureGroupBoastingCrowd.h	00784260
 T1	signature	CTCFireheartMinigame	1	1	engine/CTCFireheartMinigame.h	007e79c0
 T1	signature	CTCHero	1	1	engine/CTCHero.h	006c9fa0
 T1	signature	CTCInventoryBase	1	1		005bf482
@@ -400,7 +401,7 @@ T1	other	CIsThingConscious	2	3	engine/CIsThingConscious.h	00ef7ab0 012c2fe8
 T1	other	CLandscapeBackgroundLoadTask	2	2		00bdc000 00bf8c10
 T1	other	CManager	2	2	engine/CManager.h	006f90d0 006f96c0
 T1	other	CMemoryAllocatorBase	2	5	engine/CMemoryAllocatorBase.h	013d28d4 013d28d8
-T1	other	COpinionReactionManager	2	4	engine/COpinionReactionManager.h	00700780 00701750
+T1	other	COpinionReactionManager	2	3	engine/COpinionReactionManager.h	00700780 00701750
 T1	other	CParentDefClassBase	2	4	engine/CParentDefClassBase.h	00431ed0 0046ee98
 T1	other	CParticleEmitterList	2	2	engine/CParticleEmitterList.h	00aeb060 00aeb190
 T1	other	CParticleUpdateParameters	2	4	engine/CParticleUpdateParameters.h	006e2500 0125ffdc
@@ -968,6 +969,7 @@ T3	signature	GFSerialiseMapBinaryOut	5	5		00469309 004e910f 004ec85a 00756540 00
 T3	signature	CAnimateThing	4	4	engine/CAnimateThing.h	0070d0a0 0070d390 0070e650 0070e6a0
 T3	signature	CTCHeroStats	4	6	engine/CTCHeroStats.h	0057a6b8 0057ae53 0057bb8d 0057bc6e
 T3	signature	CGameCameraManager	3	5	engine/CGameCameraManager.h	00697ac0 00698840 0069ac90
+T3	signature	COpinionReactionManager	3	4	engine/COpinionReactionManager.h	006feae0 007004b0 007008c0
 T3	signature	CPlayerGui	3	3	engine/CPlayerGui.h	004387f0 00438cb0 00438ff0
 T3	signature	CTCInventoryExperience	3	3	engine/CTCInventoryExperience.h	0056e5de 0056e674 0056ef6f
 T3	signature	CTCTavernGame	3	3	engine/CTCTavernGame.h	005eadc0 005eaf30 005eb080
@@ -989,7 +991,6 @@ T3	signature	CInputProcessManager	2	2	engine/CInputProcessManager.h	00a0d4f0 00a
 T3	signature	CLandscapeBackgroundTreeNode	2	3	engine/CLandscapeBackgroundTreeNode.h	00bf6f80 00bf73a0
 T3	signature	CMiniMapDisplay	2	2	engine/CMiniMapDisplay.h	00829d90 0082ba00
 T3	signature	CNavigatorManager	2	2	engine/CNavigatorManager.h	00a14ee0 00a15470
-T3	signature	COpinionReactionManager	2	2	engine/COpinionReactionManager.h	006feae0 007004b0
 T3	signature	CPSCSplineBase	2	3	engine/CPSCSplineBase.h	00b215a0 00b22530
 T3	signature	CPersistContext	2	2	engine/CPersistContext.h	009baa10 009badd0
 T3	signature	CSubtitleRenderer	2	2	engine/CSubtitleRenderer.h	0048dba6 0049166e
@@ -1532,7 +1533,6 @@ T3	other	CObservable	1	1		0042bec0
 T3	other	COccupiableDef	1	1	engine/COccupiableDef.h	004d88fc
 T3	other	COpenCloseHelper	1	1		00a55c00
 T3	other	COpinionDeedReactionDef	1	1	engine/COpinionDeedReactionDef.h	0047955b
-T3	other	COpinionReactionManager	1	3	engine/COpinionReactionManager.h	007008c0
 T3	other	COpinionSet	1	2		00477428
 T3	other	COptimisedFace	1	2		00ad0100
 T3	other	COracleTablet	1	1		00cfee30
@@ -4006,7 +4006,6 @@ T3	-	CSplinePosParamData	2	4		00b20b10 00b21a00
 T3	-	CTCAIScratchpad	2	6	engine/CTCAIScratchpad.h	013bae50 013bae5c
 T3	-	CTCCombat_Methods	2	4		00733690 00734570
 T3	-	CTCCreatureGroup	2	4	engine/CTCCreatureGroup.h	00812e20 00813100
-T3	-	CTCCreatureGroupBoastingCrowd	2	4	engine/CTCCreatureGroupBoastingCrowd.h	00784260 00784920
 T3	-	CTCHeroAttachableAppearanceModifiers	2	4	engine/CTCHeroAttachableAppearanceModifiers.h	00706000 007066a0
 T3	-	CTCHeroMorph	2	3	engine/CTCHeroMorph.h	0071d3b0 0071dbd0
 T3	-	CTCHeroOnlineScoreboard	2	4	engine/CTCHeroOnlineScoreboard.h	0055f710 00560bb0
@@ -4834,6 +4833,7 @@ T3	-	CTCCarriedActionUseFish	1	3		007edb80
 T3	-	CTCContainer	1	2	engine/CTCContainer.h	008ed2b0
 T3	-	CTCContainerRewardHero	1	2	engine/CTCContainerRewardHero.h	0074e240
 T3	-	CTCCreatureExpression	1	2	engine/CTCCreatureExpression.h	00728ff0
+T3	-	CTCCreatureGroupBoastingCrowd	1	2	engine/CTCCreatureGroupBoastingCrowd.h	00784920
 T3	-	CTCDExplosion	1	2	engine/CTCDExplosion.h	004e3ee1
 T3	-	CTCDPhysicalObstruction_00c2a8c0	1	2		00c2a8c0
 T3	-	CTCDPhysicalObstruction_00c2a9b0	1	2		00c2a9b0
