@@ -414444,6 +414444,21 @@ $catalog = @(
         TestSource = '00/ef/NScriptCjosstestscriptsScript_Main_00ef9280_test.cpp'
         PassPattern = '00ef9280_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0089ce70'
+        Module = 'CGameScriptInterface'
+        Source = '00/89/CGameScriptInterface_IsThingAwareOfOtherThingInAnyWay_0089ce70.cpp'
+        TestSource = '00/89/CGameScriptInterface_IsThingAwareOfOtherThingInAnyWay_0089ce70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS11'
+        PassPattern = '0089ce70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0099c1e0'
+        Module = 'CWideString'
+        Source = '00/99/CWideString_Replace_0099c1e0.cpp'
+        TestSource = '00/99/CWideString_Replace_0099c1e0_test.cpp'
+        PassPattern = '0099c1e0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

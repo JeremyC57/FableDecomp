@@ -31063,3 +31063,5 @@ address	symbol	status	leaf_given
 00c461e0	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	RELOCATION_MATCH	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z
 00e19560	?SpawnBalverines@CQ_WhiteBalverineWWScript@NScript@@QAEXXZ	RELOCATION_MATCH	?SpawnBalverines@CQ_WhiteBalverineWWScript@NScript@@QAEXXZ
 00ef9280	?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ
+0089ce70	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	RELOCATION_MATCH	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+0099c1e0	?Replace@CWideString@@QAEXABV1@0@Z	RELOCATION_MATCH	?Replace@CWideString@@QAEXABV1@0@Z

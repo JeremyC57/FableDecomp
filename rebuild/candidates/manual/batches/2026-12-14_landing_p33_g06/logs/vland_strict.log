@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0089ce70   RELOCATION_MATCH PASS   IsThingAwareOfOtherThingInAnyWay
+0099c1e0   RELOCATION_MATCH PASS   Replace
+0089c910   RELOCATION_MATCH PASS   CanThingBe_Sensed_ByOtherThing
+0099aed0   RELOCATION_MATCH PASS   CWideString
+0099b510   RELOCATION_MATCH PASS   ~CWideString
+0099b7d0   RELOCATION_MATCH PASS   operator=
+
+WINS: 6
+  0089ce70 RELOCATION_MATCH CGameScriptInterface::?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+  0099c1e0 RELOCATION_MATCH CWideString::?Replace@CWideString@@QAEXABV1@0@Z
+  0089c910 RELOCATION_MATCH CGameScriptInterface::?CanThingBe_Sensed_ByOtherThing@CGameScriptInterface@@ABE_NABVCScriptThing@@0J@Z
+  0099aed0 RELOCATION_MATCH CWideString::??0CWideString@@QAE@XZ
+  0099b510 RELOCATION_MATCH CWideString::??1CWideString@@QAE@XZ
+  0099b7d0 RELOCATION_MATCH CWideString::??4CWideString@@QAEABV0@ABV0@@Z
