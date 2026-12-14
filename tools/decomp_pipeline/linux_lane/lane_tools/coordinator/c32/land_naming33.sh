@@ -1,0 +1,91 @@
+# land_naming33.sh GROUP : land one Codex pass 33 naming group handed back by the naming agent
+#   (rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/naming/<GROUP>/) into the working tree, gate it, and commit with fin.sh.
+# Env: S (scratch lane root, required), CLAUDE_SESSION_URL (fin.sh trailer), DAY (default today). Stops at the first failed gate and
+#   restores the tree (git checkout / clean of what it touched); nothing is committed unless every gate passes.
+# Steps: clean tree; tracker baseline; copy FILES.tsv (sha1 must match); apply_table TABLE_CHANGES.tsv; append SELF_SYMBOLS.tsv;
+#   relabel_tab RELABEL.tsv; descriptive adds; labels to ghidra_out/labels_c33_naming_<DAY>.tsv; CATALOG.tsv (Source / TestSource /
+#   PassPattern / CompilerFlags per address); regrade every row of FILES.tsv + includers (strict leaf, plain headers: MATCH /
+#   RELOCATION_MATCH + PASS); pk_all --leaf 0 NEQ; tracker after == EXPECTED_MOVES.tsv; batch record; fin.sh.
+set -u
+: "${S:?set S}" "${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL}"; G=$1; C=$(cd "$(dirname "$0")" && pwd); cd "$(git -C "$C" rev-parse --show-toplevel)"
+source $S/wine/env.sh >/dev/null 2>&1; DAY=${DAY:-$(date -u +%F)}
+LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator
+N=rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/naming/$G; B=rebuild/candidates/manual/batches/${DAY}_landing_c33n_$G
+L=$S/landn/$G; rm -rf $L; mkdir -p $L
+stop() { echo "CHAIN_STOP $*"; git checkout -q -- rebuild ghidra_out 2>/dev/null; git clean -fdq rebuild ghidra_out 2>/dev/null; exit 1; }
+[ -d $N ] || { echo "no group folder $N"; exit 1; }
+[ -z "$(git status --porcelain)" ] || { echo "CHAIN_STOP dirty tree"; exit 1; }
+pgrep -x wineserver32 >/dev/null || { (setsid wineserver -p </dev/null >/dev/null 2>&1 &); sleep 1; (setsid wine cmd /c echo boot </dev/null >/dev/null 2>&1 &); sleep 6; }
+timeout 1800 python3 tools/decomp_pipeline/naming_status.py --dump-rec $L/base.json >/dev/null 2>&1 || stop baseline
+# 1. files
+rows=""
+while IFS=$'\t' read -r p sha n loc; do
+  [ "$p" = staged_path ] && continue; loc=$(eval echo "$loc"); case $p in include/*) p=rebuild/$p;; esac
+  mkdir -p "$(dirname $p)"; cp "$loc" "$p" || stop "copy $p"; [ "$(sha1sum $p | cut -c1-40)" = "$sha" ] || stop "sha1 $p"
+  a=$(echo "$p" | grep -oE '_[0-9a-f]{8}(_test)?\.cpp$' | grep -oE '[0-9a-f]{8}'); [ -n "$a" ] && rows="$rows $a"
+done < $N/FILES.tsv
+rows=$(echo $rows | tr ' ' '\n' | sort -u | tr '\n' ' '); echo "rows: $rows"; echo $rows | tr ' ' '\n' > $L/rows.txt
+# 2. tables
+if [ "$(grep -vc '^action' $N/TABLE_CHANGES.tsv 2>/dev/null || echo 0)" -gt 0 ]; then python3 $LT/naming_batch/apply_table.py $N/TABLE_CHANGES.tsv > $L/apply_table.log 2>&1 || stop apply_table; grep -q "misses 0" $L/apply_table.log || stop "apply_table misses"; tail -2 $L/apply_table.log; fi
+if [ -f $N/SELF_SYMBOLS.tsv ]; then grep -v '^address' $N/SELF_SYMBOLS.tsv | grep . >> rebuild/oracles/self_symbols.tsv || true; fi
+if [ -f $N/RELABEL.tsv ] && [ "$(grep -vc '^addr' $N/RELABEL.tsv)" -gt 0 ]; then grep -v '^addr' $N/RELABEL.tsv | grep . > $L/relabel.tsv; python3 $LC/relabel_tab.py $L/relabel.tsv || stop relabel; fi
+if [ -f $N/DESCRIPTIVE.tsv ] && [ "$(grep -vc '^address' $N/DESCRIPTIVE.tsv)" -gt 0 ]; then python3 $LC/session_kit/desc_add.py $N/DESCRIPTIVE.tsv || stop desc_add; fi
+if [ -f $N/LABELS.tsv ] && [ "$(grep -vc '^address' $N/LABELS.tsv)" -gt 0 ]; then LF=ghidra_out/labels_c33_naming_$DAY.tsv; [ -f $LF ] || printf 'address\tname\tevidence\n' > $LF; grep -v '^address' $N/LABELS.tsv | grep . >> $LF; fi
+if [ -f $N/CATALOG.tsv ] && [ "$(grep -vc '^address' $N/CATALOG.tsv)" -gt 0 ]; then python3 - $N/CATALOG.tsv <<'PY' || stop catalog
+import sys, re, csv
+p = 'rebuild/build_candidates.ps1'; s = open(p, encoding='utf-8', newline='').read()
+key = {'source': 'Source', 'test': 'TestSource', 'pass': 'PassPattern', 'flags': 'CompilerFlags', 'module': 'Module'}
+for r in csv.DictReader(open(sys.argv[1]), delimiter='\t'):
+    a = r['address'].lower(); m = re.search(r"(    \[pscustomobject\]@\{\r?\n        Address = '%s'\r?\n.*?\n    \})" % a, s, re.S); assert m, a
+    blk = m.group(1)
+    for c, k in key.items():
+        v = (r.get(c) or '').strip()
+        if not v: continue
+        if re.search(r"        %s = '[^']*'" % k, blk): blk = re.sub(r"(        %s = ')[^']*(')" % k, lambda x: x.group(1) + v + x.group(2), blk)
+        else: blk = blk.replace("        PassPattern", "        %s = '%s'\n        PassPattern" % (k, v), 1)
+    s = s.replace(m.group(1), blk)
+open(p, 'w', encoding='utf-8', newline='').write(s)
+PY
+fi
+# 3. regrade (strict leaf; header verdict as HEAD per the naming agent's HDR_AS_HEAD rule)
+mkdir -p $L/rc; python3 $LT/recheck.py $L/rc --with-includers $rows > $L/recheck.txt 2>&1 || stop recheck
+LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lv timeout 6000 python3 -u $LT/vland.py $L/rc/payload.json $L/rc/oracle.tsv --recheck-landed > $L/vland.log 2>&1 </dev/null
+n=$(python3 -c "import json;print(len(json.load(open('$L/rc/payload.json'))['result']['authored']))")
+ok=$(grep -cE '^[0-9a-f]{8} +(MATCH|RELOCATION_MATCH) +PASS ' $L/vland.log); echo "regrade $ok / $n"; [ "$ok" = "$n" ] || { grep -E '^[0-9a-f]{8} ' $L/vland.log | grep -vE ' (MATCH|RELOCATION_MATCH) +PASS | WARN '; stop "regrade $ok/$n"; }
+# 4. pk_all
+neq=0; for a in $rows; do o=$(ls $L/lv/${a:0:2}/${a:2:2}/$a/$a.obj 2>/dev/null) || continue; f=$(ls rebuild/src/compiled/${a:0:2}/${a:2:2}/*_$a.cpp | head -1)
+  leaf=$(grep -m1 -oP '^//\s*Leaf:\s*\K\?\S+' $f); [ -z "$leaf" ] && leaf=$(awk -F'\t' -v a=$a '$1==a{s=$2} END{print s}' rebuild/oracles/self_symbols.tsv)
+  python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv > $L/pk_$a.tsv 2>&1; neq=$((neq + $(grep -c '^NEQ' $L/pk_$a.tsv))); done
+echo "pk NEQ $neq"; [ $neq -eq 0 ] || stop "pk NEQ $neq"
+# 5. tracker
+timeout 1800 python3 tools/decomp_pipeline/naming_status.py --dump-rec $L/after.json >/dev/null 2>&1 || stop "tracker dump"
+python3 - $L/base.json $L/after.json $N/EXPECTED_MOVES.tsv <<'PY' > $L/tracker.txt || { cat $L/tracker.txt; stop tracker; }
+import json, csv, sys
+b, a = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
+st = lambda r: (r or {}).get('status', '-')
+mv = {x: (st(b.get(x)), st(a.get(x))) for x in set(b) | set(a) if st(b.get(x)) != st(a.get(x))}
+exp = {r['address'].lower(): (r['from'], r['to']) for r in csv.DictReader(open(sys.argv[3]), delimiter='\t')}
+bad = [f'UNEXPECTED {x} {v}' for x, v in mv.items() if exp.get(x) != v] + [f'MISSING {x} {v}' for x, v in exp.items() if x not in mv]
+print(f'moves {len(mv)} expected {len(exp)}'); print(*bad, sep='\n'); sys.exit(1 if bad else 0)
+PY
+cat $L/tracker.txt
+# 6. record + commit
+mkdir -p $B/logs; cp $N/README.md $B/AGENT_README.md; cp $L/rows.txt $B/; cp $L/vland.log $L/tracker.txt $B/logs/; cp $L/pk_*.tsv $B/logs/ 2>/dev/null; [ -f $L/apply_table.log ] && cp $L/apply_table.log $B/logs/
+sed -i "s|$S|\$S|g" $B/logs/* 2>/dev/null
+cat > $B/README.md <<EOF
+# Landing c33n_$G ($DAY): Codex pass 33 naming group $G
+
+Prepared and gated by the naming agent (\`pending/2026-12-14_codex_pass33_return/naming/$G/\`, copied here as AGENT_README.md); landed by the
+coordinator (account A) with \`coordinator/c32/land_naming33.sh\`.
+
+## Coordinator's checks
+- Files: every FILES.tsv entry copied from scratch and equal to its SHA-1.
+- Tables: TABLE_CHANGES through apply_table (\`logs/apply_table.log\`, misses 0); SELF_SYMBOLS / RELABEL / DESCRIPTIVE / LABELS / CATALOG as handed back.
+- Regrade on the landed tree, rows + includers, strict leaf: $ok / $n MATCH or RELOCATION_MATCH with test PASS (\`logs/vland.log\`).
+- pk_all --leaf: 0 NEQ (\`logs/pk_*.tsv\`).
+- Tracker (naming_status before v after): $(head -1 $L/tracker.txt), none unexpected (\`logs/tracker.txt\`).
+EOF
+git add -A ghidra_out $B
+bash $C/fin.sh "land: Codex pass 33 naming group $G ($(echo $rows | wc -w) rows)" "Renames prepared and gated by the naming agent (naming/$G); regrade $ok / $n, pk_all 0 NEQ, tracker as expected." || stop fin
+rm -rf $L/lv
+echo LANDED_NAMING_$G
