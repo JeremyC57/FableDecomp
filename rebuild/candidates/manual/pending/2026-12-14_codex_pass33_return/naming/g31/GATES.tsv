@@ -1,0 +1,17 @@
+address	new_grade_strict	new_test	head_grade	head_test	objcmp_vs_head	pk_all_new	head_NEQ	gained_holds	vftables	includers	old_self	new_self
+00c28220	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?MoveResource@PKCHandleBasedMemoryPool@@UAEXPAXJ00K@Z	?MoveResource@PKCHandleBasedMemoryPool@@UAEXPAXJ00K@Z
+00c29cd0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?CanMoveResource@PKCHandleBasedMemoryPool@@UAEHPAXJ@Z	?CanMoveResource@PKCHandleBasedMemoryPool@@UAEHPAXJ@Z
+00c29ce0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?ValidateResource@PKCHandleBasedMemoryPool@@UAEXPAX@Z	?ValidateResource@PKCHandleBasedMemoryPool@@UAEXPAX@Z
+00c29d30	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetUserGain@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z	?SetUserGain@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z
+00c29fa0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetIndexSlot@CSoundEventGroup@@UAEPAJXZ	?GetIndexSlot@CSoundEventGroup@@UAEPAJXZ
+00c2a390	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z
+00c34370	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z	?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z
+00c34410	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+00c344d0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetUserPitch@CQuadHolder@@QAEHM@Z	?SetUserPitch@CQuadHolder@@QAEHM@Z
+00c34500	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetUserGain@CQuadHolder@@QAEHM@Z	?SetUserGain@CQuadHolder@@QAEHM@Z
+00c34580	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Set2DPosition@CQuadHolder@@QAEHM@Z	?Set2DPosition@CQuadHolder@@QAEHM@Z
+00c345f0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetPan@CQuadHolder@@QBEMXZ	?GetPan@CQuadHolder@@QBEMXZ
+00c35370	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetPosition@CVirtualPlayer@@UAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z	?GetPosition@CVirtualPlayer@@UAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+00c35440	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Release@CVirtualPlayer@@UAEXXZ	?Release@CVirtualPlayer@@UAEXXZ
+00c35450	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Finish@CVirtualPlayer@@UAEXXZ	?Finish@CVirtualPlayer@@UAEXXZ
+00c35460	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Update@CVirtualPlayer@@UAEXXZ	?Update@CVirtualPlayer@@UAEXXZ
