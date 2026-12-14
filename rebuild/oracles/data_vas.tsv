@@ -4001,7 +4001,7 @@ va	section	kind	evidence
 0x01375494	.data	bound	?g_InstallerBufferSize@@3JA (witness 00413c50)
 0x01375498	.data	bound	?g_NoInstallBuffers@@3JA (witness 00413c50)
 0x0137549C	.data	bound	?GEngineMemoryInit@@3VCEngineMemoryInit@@A (witness 00435190)
-0x01375550	.data	bound	?g_framesPerSecond@@3JA (witness 00643f13)
+0x01375550	.data	bound	?g_framesPerSecond@@3JA (witness 0057cb7e)
 0x01375600	.data	bound	?g_LastMemLogTime@@3NA (witness 00415e85)
 0x013756E9	.data	bound	?g_bDebugHelpers@@3_NA (witness 007254b0)
 0x013756EA	.data	bound	?g_bHeroRunOption@@3_NA (witness 007e0750)

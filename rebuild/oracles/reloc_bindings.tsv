@@ -1500,7 +1500,7 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?InsertN@CRetailVector_006426a0@@QAEXPAJKABJ@Z	00642440	006426a0
 ?helper@CPredicate_And@@QAEXPAUCIsThingAlive@@@Z	0041a7c0	00643bef
 ?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ	0082a1d0	00643de5
-?g_framesPerSecond@@3JA	01375550	00643f13
+?g_framesPerSecond@@3JA	01375550	0057cb7e
 ?GetSpiritScoreText@PlayerManagerMethods@@QBE_NJAAVCWideString@@@Z	0044a2a0	00644424
 ?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ	00438570	006448a4
 ?erase@CRetailDamageList@NPlayerGui@@QAE?AUiterator@12@U312@@Z	00655125	00644ce2

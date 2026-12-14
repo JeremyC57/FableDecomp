@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057cb7e   LEAF_MISMATCH(?ProcessDrunkenness@CTCHeroStats@@QAEXXZ) PASS   ProcessDrunkenness
+
+WINS: 0
