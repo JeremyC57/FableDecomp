@@ -47,7 +47,7 @@ for rnd in range(5):
     shutil.rmtree(G+'/stage',ignore_errors=True)
     r=subprocess.run([T+'run.sh',G,g],capture_output=True,text=True); open(f'{G}/run_{rnd}.log','w').write(r.stdout+r.stderr)
     if 'deletes;' not in (open(G+'/census.log').read() if os.path.exists(G+'/census.log') else ''): raise SystemExit('census failed: '+open(f'{G}/run_{rnd}.log').read()[-600:])
-    drop={}
+    drop={}; releaf=False
     for l in open(G+'/ROWS.tsv').read().splitlines()[1:]:
         q=l.split('\t')
         if q[1]!='SAME': drop[q[0]]=f'NOT_SAME after the merge: objcmp {q[1]}'
@@ -58,6 +58,15 @@ for rnd in range(5):
         if int(d.get('NEQ','0') or 0)>int(d.get('head_NEQ','0') or 0): drop.setdefault(a,f"PK: {d.get('NEQ')} NEQ copies (HEAD {d.get('head_NEQ')})")
         elif int(d.get('gained_holds','0') or 0)>0: drop.setdefault(a,f"PK: {d.get('gained_holds')} gained copies not EQ and reachable")
     ren=[l.split('\t') for l in open(G+'/RENAMES.tsv').read().splitlines()[1:]]
+    renamers=set(x[0] for x in ren); selfl=set(l.split('\t')[0] for l in open(G+'/SELF_SYMBOLS.tsv').read().splitlines() if l.strip())
+    for l in open(G+'/FORMS.tsv').read().splitlines()[1:]:
+        q=l.split('\t')
+        if q[1]=='hybrid' and q[0] not in renamers:
+            # nothing left to rename on current HEAD: no body port. With a self line to add the row becomes leaf-only, else it is dropped
+            if q[0] in selfl:
+                ns=next((r.split('\t')[7] for r in open(G+'/ROWS.tsv').read().splitlines()[1:] if r.split('\t')[0]==q[0]),'')
+                if ns: open(f'{G}/leafonly/{q[0]}','w').write(ns); releaf=True; continue
+            drop.setdefault(q[0],'NO_RENAME_LEFT: on current HEAD the unit changes no symbol of the object; replacing the body would be a text port with no naming effect')
     for x in ren:
         for v in ('NO_DESCRIPTIVE','NO_DESCRIPTIVE_MARK','ANON_HASH_UNPROVEN','OLD_PDB_NEW_NOT','NEW_IS_STANDIN'):
             if v in x[-1].split(';'): drop.setdefault(x[0],f'NAME: {v} at {x[1]}: {x[4][:160]}')
@@ -81,7 +90,7 @@ for rnd in range(5):
             ing=[a for a in q[1:] if a in rows]
             for a in (ing if len(ing)<2 else ing[:1]): drop.setdefault(a,f'LINK: LNK2005 {q[0]} defined in {q[1]}.obj and {q[2]}.obj (HEAD link has no such duplicate)')
     print(f'round {rnd}: {len(rows)} rows, drop {len(drop)}; {lk.strip()[-90:]}')
-    if not drop: break
+    if not drop and not releaf: break
     for a,why in drop.items(): dropped.append((a,why)); rows.remove(a)
     # dropping a row can leave its closure partners inconsistent: the next round's tracker run decides
 pre=open(D+f'predrop_{g}.tsv').read().splitlines()[1:] if os.path.exists(D+f'predrop_{g}.tsv') else []

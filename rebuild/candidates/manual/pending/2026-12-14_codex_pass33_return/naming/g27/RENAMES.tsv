@@ -1,0 +1,3 @@
+row	target	kind	old	new	old_pdb	new_pdb	target_self	table_spellings	verdict
+006a7c60	00411570	callee	?Compare@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	-	EF	?Compare@?$CBasicString@D@@KIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z | ?Compare@@YIJPBD0@Z | ?Compare@N006d41f0@@YIHPBD0@Z | ?Compare_00411570@@YIJPBD0@Z	OK
+00ee2a80	00411570	callee	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	-	EF	?Compare@?$CBasicString@D@@KIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z | ?Compare@@YIJPBD0@Z | ?Compare@N006d41f0@@YIHPBD0@Z | ?Compare_00411570@@YIJPBD0@Z	OK
