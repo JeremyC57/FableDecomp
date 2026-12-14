@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00c271d0   RELOCATION_MATCH PASS   ~CCodaPlayback
+00c29eb0   RELOCATION_MATCH PASS   ~CSoundEventGroup
+00c29f50   RELOCATION_MATCH PASS   CSoundEventGroup
+00c61bd0   RELOCATION_MATCH PASS   ~CPKArray
+
+WINS: 4
+  00c271d0 RELOCATION_MATCH CCodaPlayback::??1CCodaPlayback@@QAE@XZ
+  00c29eb0 RELOCATION_MATCH CSoundEventGroup::??1CSoundEventGroup@@QAE@XZ
+  00c29f50 RELOCATION_MATCH CSoundEventGroup::??0CSoundEventGroup@@QAE@XZ
+  00c61bd0 RELOCATION_MATCH CPKArray::??1CPKArray@@QAE@XZ

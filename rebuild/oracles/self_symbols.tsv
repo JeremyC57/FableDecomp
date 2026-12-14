@@ -30350,3 +30350,7 @@ address	symbol	status	leaf_given
 00c1e260	??1CDriver@@QAE@XZ	RELOCATION_MATCH	??1CDriver@@QAE@XZ
 00c1e5a0	??0CDriver@@QAE@PAUCSample@@ABUCSoundPlayParameters@@@Z	RELOCATION_MATCH	??0CDriver@@QAE@PAUCSample@@ABUCSoundPlayParameters@@@Z
 00c1ea20	?IsUnreferenced@CSample@@QBE_NXZ	MATCH	?IsUnreferenced@CSample@@QBE_NXZ
+00c271d0	??1CCodaPlayback@@QAE@XZ	RELOCATION_MATCH	??1CCodaPlayback@@QAE@XZ
+00c29eb0	??1CSoundEventGroup@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventGroup@@QAE@XZ
+00c29f50	??0CSoundEventGroup@@QAE@XZ	RELOCATION_MATCH	??0CSoundEventGroup@@QAE@XZ
+00c61bd0	??1CPKArray@@QAE@XZ	RELOCATION_MATCH	??1CPKArray@@QAE@XZ

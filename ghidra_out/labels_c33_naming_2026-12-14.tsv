@@ -168,3 +168,7 @@ address	name	evidence
 00c1e260	CDriver::~CDriver	Codex pass 33 naming: ??1CDriver@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names
 00c1e5a0	CDriver::CDriver	Codex pass 33 naming: ??0CDriver@@QAE@PAUCSample@@ABUCSoundPlayParameters@@@Z (PDB sets: -); object equal to HEAD apart from names
 00c1ea20	CSample::IsUnreferenced	Codex pass 33 naming: ?IsUnreferenced@CSample@@QBE_NXZ (PDB sets: -); object equal to HEAD apart from names
+00c271d0	CCodaPlayback::~CCodaPlayback	Codex pass 33 naming: ??1CCodaPlayback@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names
+00c29eb0	CSoundEventGroup::~CSoundEventGroup	Codex pass 33 naming: ??1CSoundEventGroup@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names
+00c29f50	CSoundEventGroup::CSoundEventGroup	Codex pass 33 naming: ??0CSoundEventGroup@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names
+00c61bd0	CPKArray::~CPKArray	Codex pass 33 naming: ??1CPKArray@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names

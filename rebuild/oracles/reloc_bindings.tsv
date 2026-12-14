@@ -42161,3 +42161,4 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?DestroyOwner@CScriptHost@@QAEXPAUCSample@@@Z	00c0ec10	00c0ec60
 ?IsUnreferenced@CSample@@QBE_NXZ	00c1ea20	00c0ec90
 ??_7CDriver@@6B@	012b33f0	00c1e260
+??_7CSoundEventGroup@@6B@	012b40a4	00c29eb0

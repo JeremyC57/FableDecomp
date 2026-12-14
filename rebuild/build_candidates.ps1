@@ -121721,14 +121721,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c271d0'
-        Module = '_global'
+        Module = 'CCodaPlayback'
         Source = '00/c2/global_SoundObjectSetVtablec271d0_00c271d0.cpp'
         TestSource = '00/c2/global_SoundObjectSetVtablec271d0_00c271d0_test.cpp'
         PassPattern = 'PASS_00c271d0'
     }
     [pscustomobject]@{
         Address = '00c29eb0'
-        Module = 'CSteeringGroup'
+        Module = 'CSoundEventGroup'
         Source = '00/c2/CSteeringGroup_CSteeringGroup_00c29eb0.cpp'
         TestSource = '00/c2/CSteeringGroup_CSteeringGroup_00c29eb0_test.cpp'
         PassPattern = '00c29eb0_TEST PASS'
@@ -184656,7 +184656,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c61bd0'
-        Module = '_unattributed'
+        Module = 'CPKArray'
         Source = '00/c6/unattributed_ReleaseMember00c61bd0_00c61bd0.cpp'
         TestSource = '00/c6/unattributed_ReleaseMember00c61bd0_00c61bd0_test.cpp'
         PassPattern = '00c61bd0_TEST PASS'
@@ -305775,7 +305775,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c29f50'
-        Module = 'CSteeringGroup'
+        Module = 'CSoundEventGroup'
         Source = '00/c2/CSteeringGroup_CSteeringGroup_00c29f50.cpp'
         TestSource = '00/c2/CSteeringGroup_CSteeringGroup_00c29f50_test.cpp'
         PassPattern = '00c29f50_TEST PASS'
