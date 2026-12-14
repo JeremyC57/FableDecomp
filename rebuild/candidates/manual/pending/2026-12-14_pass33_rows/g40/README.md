@@ -25,7 +25,7 @@ engine/CPhysicsFacesSegmentLeaf.h already declares that slot. PDB spelling wins 
   oracle name and manifest already read `CPhysicsFacesSegmentLeaf::Sizeof`. No reloc_bindings line names 0x00A86100.
 - The file keeps its name (`CPhysicsFacesSegmentLeaf_Sizeof_00a86100.*`).
 
-0x00A86B10 itself is in kit g41 (it needs this kit landed first).
+0x00A86B10 itself is held in kit g49 (FINDINGS.tsv; its 0x00A86B30 probe still DIFFs), not in g41.
 
 ## Gates (`land_check.sh`; `logs/`)
 | Gate | Result |

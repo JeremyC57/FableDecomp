@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+0065a5bb	CompilerFlags	-	/O2 /Oy /W3 /EHsc	census 2026-12-14 (full_census LANDED_STATE): RELOCATION_MATCH only with the verify_and_land /EHsc sweep; source // Flags: /EHsc (pass 33 kit g45 re-author)
