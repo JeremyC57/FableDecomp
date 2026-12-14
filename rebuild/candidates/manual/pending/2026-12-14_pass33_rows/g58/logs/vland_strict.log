@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00677970   RELOCATION_MATCH PASS   TransferIn
+
+WINS: 1
+  00677970 RELOCATION_MATCH CPersistTraits<CReactionFrequencyTraitsArray>::?TransferIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCReactionFrequencyTraitsArray@@@Z

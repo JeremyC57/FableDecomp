@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z	006fee20	00677970	relocation identity pair of the new row 00677970
+add	??0CReactionFrequencyTraits_LinearTime@@QAE@MM@Z	006ff9a0	00677970	relocation identity pair of the new row 00677970
+add	??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z	006fed30	00677970	relocation identity pair of the new row 00677970
