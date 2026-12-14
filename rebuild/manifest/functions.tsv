@@ -37657,7 +37657,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a64530	GetNoAreas	CMemoryAllocatorVariableSize	__thiscall	ulong	1	CMemoryAllocatorVariableSize *	1	yes	accepted									
 00a64560	GetNoAllocatedAreas	CMemoryAllocatorVariableSize	__thiscall	ulong	1	CMemoryAllocatorVariableSize *	1	yes	accepted									
 00a64590	GetFragmentation	CMemoryAllocatorVariableSize	__thiscall	float	1	CMemoryAllocatorVariableSize *	1	yes	accepted									
-00a646e0	RotateLeft	CMemoryAllocatorVariableSize	__thiscall	void	2	CMemoryAllocatorVariableSize *,CMemoryArea *	1	yes	accepted									
+00a646e0	RotateRight	CMemoryAllocatorVariableSize	__thiscall	void	2	CMemoryAllocatorVariableSize *,CMemoryArea *	1	yes	accepted									
 00a64740	InsertFixup	CMemoryAllocatorVariableSize	__thiscall	void	2	CMemoryAllocatorVariableSize *,CMemoryArea *	1	yes	accepted									
 00a64910	RemoveFromTreeFixup	CMemoryAllocatorVariableSize	__thiscall	void	3	CMemoryAllocatorVariableSize *,CMemoryArea *,CDeletedNodeChildInfo *	1	yes	accepted									
 00a64c10	GetTreeAreaWithSizeGreaterThanOrEqualTo	CMemoryAllocatorVariableSize	__thiscall	CMemoryArea *	2	CMemoryAllocatorVariableSize *,ulong	1	yes	accepted									
@@ -58659,3 +58659,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00985a60	MarriageCommentUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 00986830	BackAwayUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 0062cbb0	EATempWorldEventForWhateverYouWant	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00a64680	RotateLeft	CMemoryAllocatorVariableSize	__thiscall	void	2	CMemoryAllocatorVariableSize *,CMemoryArea *	1	yes	accepted									

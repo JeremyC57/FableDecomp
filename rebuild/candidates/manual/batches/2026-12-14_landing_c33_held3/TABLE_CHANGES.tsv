@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?InsertFixup@CMemoryAllocatorVariableSize@@QAEXPAUCMemoryArea@@@Z	00a64740	00a64e70	held5
+delete	?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	00a646e0	00a64910	held5
+add	?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	00a646e0	00a64910	held5
+add	?InsertFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	00a64740	00a64e70	held5

@@ -1,0 +1,14 @@
+# leaf ?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?GFIsSignedAngleWithinRange@@YI_NMM@Z
+EQ	EQ	00437160	b,c	pickany	30	30	n	n	?GFGetSign@@YIJM@Z
+EQ	EQ	007517b0	b	pickany	32	32	n	n	?SetHeadTurnState@CTCLook@@AAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetHeadTurnRangeXY@CTCLook@@ABEMXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetHeadTurnRangeYZUp@CTCLook@@ABEMXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetHeadTurnRangeYZDown@CTCLook@@ABEMXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetEyesTurnRangeXY@CTCLook@@ABEMXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetEyesTurnRangeYZ@CTCLook@@ABEMXZ
+EQ	EQ	00751fc0	a,b,c	strong	58	58	y	y	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z

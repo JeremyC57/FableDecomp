@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00752b00   RELOCATION_MATCH PASS   SetHeadLooking
+00751fc0   RELOCATION_MATCH PASS   IsWithinYZHeadRange
+007bb1f0   RELOCATION_MATCH PASS   FrameUpdate
+007badd0   MATCH            PASS   GetDeedType
+007bb660   RELOCATION_MATCH PASS   GetAllThings
+00700780   RELOCATION_MATCH PASS   AttachOpinionSource
+00a64680   MATCH            PASS   RotateLeft
+00a646e0   MATCH            PASS   RotateRight
+00a64740   MATCH            PASS   InsertFixup
+00a64910   RELOCATION_MATCH PASS   RemoveFromTreeFixup
+00a64e70   RELOCATION_MATCH PASS   InsertIntoTree
+00a64ef0   RELOCATION_MATCH PASS   RemoveFromTree
+
+WINS: 12
+  00752b00 RELOCATION_MATCH CTCLook::?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z
+  00751fc0 RELOCATION_MATCH CTCLook::?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z
+  007bb1f0 RELOCATION_MATCH CTCTrespasser::?FrameUpdate@CTCTrespasser@@UAEXXZ
+  007badd0 MATCH CTCTrespasser::?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z
+  007bb660 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z
+  00700780 RELOCATION_MATCH COpinionReactionManager::?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z
+  00a64680 MATCH CMemoryAllocatorVariableSize::?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+  00a646e0 MATCH CMemoryAllocatorVariableSize::?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+  00a64740 MATCH CMemoryAllocatorVariableSize::?InsertFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+  00a64910 RELOCATION_MATCH CMemoryAllocatorVariableSize::?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z
+  00a64e70 RELOCATION_MATCH CMemoryAllocatorVariableSize::?InsertIntoTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@0@Z
+  00a64ef0 RELOCATION_MATCH CMemoryAllocatorVariableSize::?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z

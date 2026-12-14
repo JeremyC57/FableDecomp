@@ -1,0 +1,5 @@
+address	name	evidence
+00a64680	CMemoryAllocatorVariableSize::RotateLeft	held5 / c33 held-rows landing 2026-12-14: MATCH; Ego_r RotateLeft (ego_r.exe 0x00C06600) instruction-identical, first read node+4 (PRightChild) in both PDB builds, lib_memory_allocator_variable_size.obj in FableWin + Ego_r
+00a646e0	CMemoryAllocatorVariableSize::RotateRight	held5 / c33 held-rows landing 2026-12-14: MATCH; Ego_r RotateRight (ego_r.exe 0x00C06660) instruction-identical, first read +0x10 (PLeftChild); was RotateLeft (crossed)
+00752b00	CTCLook::SetHeadLooking	held5 / c33 held-rows landing 2026-12-14: RELOCATION_MATCH; Ego_r + FableWin tc_look.obj, callee sequence 6 of 6, ret 0x14
+007bb1f0	CTCTrespasser::FrameUpdate	held5 / c33 held-rows landing 2026-12-14: RELOCATION_MATCH; Ego_r + FableWin tc_trespasser.obj, callee sequence 35 of 35, vftable slot 9

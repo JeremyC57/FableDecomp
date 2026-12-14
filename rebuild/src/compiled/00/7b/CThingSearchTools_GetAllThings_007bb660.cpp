@@ -1,131 +1,104 @@
-// CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) [TThing = CThingAICreature, TContainer = std::list<CIntelligentPointer<CThingAICreature> >, TFilter = CThingFilter_HasBuildingAsHomeOrWork] -- append an intelligent pointer to every scan-visible AI creature whose work or home building is the filter's building
-// Leaf: GetAllThings
-// Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
-// to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
-// CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
-// keeps its CThingList view of the returned std::list<CClass*>. Leaf bytes and relocation offsets unchanged.
-// Retail: Fable.exe (TLC, VC7.1) @ 0x007BB660, 179 bytes (`ret 8`).
-// Callees: PeekClassList() 0x0049C770, CBaseIntelligentPointer::GetPItem 0x00A01B50 (inlined filter: work building +0x170 first, then home +0x168),
-// list<CIntelligentPointer<CThingAICreature> >::push_back 0x006604EB, CIntelligentPointer<CThingAICreature> vtable 0x0123E7E0.
-// Model: CThingSearchTools from engine/CThingSearchTools.h (`this` is only passed through to the list getter);
-// CThing, the thing lists, the result container and the filters are local retail-layout models.
-// Shape: scan test, then the type-mask test (mask copied into a local), then the filter on the thing reference.
-// A vector push takes a by-value ThingCast<T> temporary (homed in the dead argument slot and shared with the
-// __true_type tag: the same-TU noinline overflow stand-in shows VC7.1 the tag is never read); a list push
-// inserts before end() reading end()->prev once; an intelligent-pointer push builds a named temporary.
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+// Leaf: ??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_BUILDING_GETTERS_PASS26
+#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
+#define FABLE_RETAIL_VILLAGER_INTERACTION_EVENT
+#define FABLE_RETAIL_TRESPASSER_ACCESSORS
+#define FABLE_RETAIL_UPDATE_CURFEW_PASS29
+#ifdef _DEBUG
+#include <cassert>
+#endif
+#define FABLE_RETAIL_CTCENEMY_ISENEMYOF_PASS30
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CCLASSFACTORY_CLASSLIST
+#define FABLE_RETAIL_CCLASSFACTORY_GETCLASSLIST
+#define FABLE_RETAIL_SEARCH_CLASS_LIST_OWNER
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_SIMPLE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCTRESPASSER
+#define FABLE_RETAIL_CTCTRESPASSER_FRAMEUPDATE
+#define FABLE_RETAIL_CTCTRESPASSABLE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_GETFRAMESPERSECOND
+#define FABLE_RETAIL_CWORLD_OPINIONREACTIONMANAGER
+#define FABLE_RETAIL_COPINIONREACTIONMANAGER_ATTACHOPINIONSOURCE
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CTCVolumeContainmentTracker.h"
+#include "engine/CTCTrespasser.h"
+#include "engine/CTCTrespassable.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
+#include "engine/CWorld.h"
+#include "engine/COpinionReactionManager.h"
 #include "engine/CThingSearchTools.h"
-#include <stdlib.h>
+#include "engine/CMainGameComponent.h"
+#include "engine/ThingAlive.h"
 
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __true_type { __true_type() {} };
+#include "engine/EOpinionDeedType.h"
+#include "engine/EOpinionPostDeedType.h"
 
-// ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
-// Retail CThing sits 0x10 below the PDB from ThingTypeFlags on: UsingComponents +0x20 [PDB +0x20],
-// ThingTypeFlags +0x6c [PDB +0x7c], the state bit byte +0x91 [PDB +0xa1] = Dead 0x01,
-// IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20.
-class CThing { public:
-    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
-    unsigned char _pad_0x00[0x20];
-    unsigned char UsingComponents[0x24];              // +0x20 bitset<274> of present thing components
-    unsigned char _pad_0x44[0x6c - 0x44];
-    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
-    unsigned char _pad_0x70[0x91 - 0x70];
-    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
+#include "engine/CThingFilter_HasBuildingAsHomeOrWork.h"
 
-    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
-    bool IsIncludedInThingScans() const
-    {
-        unsigned char f = StateBits;
-        unsigned char nf = ~f;
-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
-            return true;
-        return false;
-    }
-};
-
-// The type test: the mask is copied into a local first, so the CThing (mask 0) test folds late and
-// keeps retail's `xor dl,dl ; jne`, and a byte-sized mask compares through the low byte.
-template <class T> inline bool IsThingOfType(const CThing* thing)
+#ifndef FABLE_TEST_TRESPASSER_DECLARATIONS
+inline bool CThingFilter_HasBuildingAsHomeOrWork::operator()(const CThingAICreature& creature) const
 {
-    unsigned long mask = T::ThingTypeMask;
-    return (thing->ThingTypeFlags & mask) == mask;
+    return creature.GetWorkBuilding() == &Building || creature.GetHomeBuilding() == &Building;
 }
 
-// The thing as the searched type, returned by value (a fresh temporary for push_back's const T&).
-template <class T> inline T* ThingCast(CThing* thing) { return (T*)thing; }
+typedef std::list<CIntelligentPointer<CThingAICreature> > CreatureList;
+template void CThingSearchTools::GetAllThings<CThingAICreature,CreatureList,CThingFilter_HasBuildingAsHomeOrWork>(
+    const CThingFilter_HasBuildingAsHomeOrWork&, CreatureList&) const;
 
-// The thing manager's lists: std::list<CThing*> (STLport: the node pointer at +0, node = next, prev, value).
-struct CThingList {
-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
-    SNode* m_pHead;
-    struct iterator {
-        SNode* m_pNode;
-        iterator(SNode* node) : m_pNode(node) {}
-        CThing* operator*() const { return m_pNode->m_value; }
-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
-    };
-    iterator begin() { return iterator(m_pHead->m_pNext); }
-    iterator end() { return iterator(m_pHead); }
-};
-
-// The result: STLport list<CIntelligentPointer<T> >, push_back out of line (0x006604EB); the pointer is built in a
-// named stack temporary: CBaseIntelligentPointer() 0x00A01B10, SetPItem 0x00A01B90, ~CBaseIntelligentPointer 0x00A01C10.
-class CBaseObject;
-struct CBaseObjectPointer { CBaseObject* Object; unsigned long RefCount; };
-struct CBaseIntelligentPointer {
-public:
-    CBaseObject* GetPItem() const;   // 0x00A01B50 (Ego_r.pdb ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ)
-public:
-    CBaseObjectPointer* PData;
-    CBaseIntelligentPointer();                        // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();               // 0x00A01C10
-    void SetPItem(CBaseObject* item);                 // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x0123E7E0
-    CIntelligentPointer(T* p) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)p); }
-};
-template <class T> struct CResultList {
-    void push_back(const T& x);                       // 0x006604EB
-};
-
-class CBaseObject;
-// CThingAICreature: retail HomeBuilding +0x168, WorkBuilding +0x170 (Ego_r.pdb +0x190/+0x198), each a
-// CIntelligentPointer<CThingBuilding> read through CBaseIntelligentPointer::GetPItem 0x00A01B50.
-struct CBuildingPointer {
-    void* _vfptr;
-    void* PData;
-};
-class CThingAICreature : public CThing { public:
-    enum { ThingTypeMask = 0x1f };
-    unsigned char _pad_0x94[0x168 - sizeof(CThing)];
-    CBuildingPointer HomeBuilding;                    // +0x168
-    CBuildingPointer WorkBuilding;                    // +0x170
-};
-class CThingFilter_HasBuildingAsHomeOrWork { public:
-    CBaseObject* Building;
-    bool operator()(const CThingAICreature& creature) const
-    {
-        return ((CBaseIntelligentPointer*)&(creature.WorkBuilding))->GetPItem() == Building || ((CBaseIntelligentPointer*)&(creature.HomeBuilding))->GetPItem() == Building;
-    }
-};
-
-struct CThingSearchToolsMethods : CThingSearchTools {
-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
-};
-
-// Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
-template <class TThing, class TContainer, class TFilter>
-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
+#define FABLE_RETAIL_POINTER_ACCESS_PASS33
+#include "engine/CBaseIntelligentPointerAccess.h"
+#include "engine/CBaseObject.h"
+__declspec(noinline) inline void CBaseIntelligentPointer::SetPItem(CBaseObject* item)
 {
-    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))
-            { CIntelligentPointer<TThing> pointer((TThing*)thing); result.push_back(pointer); }
+    if (PData != 0 && PData->object == item && item != 0)
+        return;
+    ClearData();
+    if (item != 0) {
+        CBaseObjectPointer* data = item->IntelligentPointer;
+        if (data != 0) {
+            PData = data;
+            data->refcount++;
+            return;
+        }
+        PData = new CBaseObjectPointer;
+        PData->object = item;
+        PData->refcount = 1;
+        item->IntelligentPointer = PData;
     }
 }
+#include "engine/CThingManager.h"
+__declspec(noinline) inline const std::list<CClass*>& CThingSearchTools::PeekClassList() const { return ThingManager.GetClassList(); }
 
-template void CThingSearchToolsMethods::GetAllThings<CThingAICreature, CResultList<CIntelligentPointer<CThingAICreature> >, CThingFilter_HasBuildingAsHomeOrWork >(const CThingFilter_HasBuildingAsHomeOrWork&, CResultList<CIntelligentPointer<CThingAICreature> >&);
+#endif

@@ -400,6 +400,7 @@ T1	other	CIsThingConscious	2	3	engine/CIsThingConscious.h	00ef7ab0 012c2fe8
 T1	other	CLandscapeBackgroundLoadTask	2	2		00bdc000 00bf8c10
 T1	other	CManager	2	2	engine/CManager.h	006f90d0 006f96c0
 T1	other	CMemoryAllocatorBase	2	5	engine/CMemoryAllocatorBase.h	013d28d4 013d28d8
+T1	other	COpinionReactionManager	2	4	engine/COpinionReactionManager.h	00700780 00701750
 T1	other	CParentDefClassBase	2	4	engine/CParentDefClassBase.h	00431ed0 0046ee98
 T1	other	CParticleEmitterList	2	2	engine/CParticleEmitterList.h	00aeb060 00aeb190
 T1	other	CParticleUpdateParameters	2	4	engine/CParticleUpdateParameters.h	006e2500 0125ffdc
@@ -594,7 +595,6 @@ T1	other	CObject	1	1		006c2170
 T1	other	CObjectCacheGroupCollection	1	1		00bdeb50
 T1	other	CObjectTypeCollection	1	1		00bde600
 T1	other	CObserver	1	1	engine/CObserver.h	0052da20
-T1	other	COpinionReactionManager	1	1	engine/COpinionReactionManager.h	00701750
 T1	other	COptimisedPrimitive	1	1	engine/COptimisedPrimitive.h	00acd0e0
 T1	other	COrbitState	1	1		00b16410
 T1	other	CParticleEmitter	1	1	engine/CParticleEmitter.h	00af0380
@@ -657,7 +657,7 @@ T1	other	CTCHeroOpinionDeedLog	1	1	engine/CTCHeroOpinionDeedLog.h	006c5630
 T1	other	CTCInventoryAbilities	1	1	engine/CTCInventoryAbilities.h	00c222b0
 T1	other	CTCInventoryExperience	1	2	engine/CTCInventoryExperience.h	00572636
 T1	other	CTCParamsPhysicsBase	1	2	engine/CTCParamsPhysicsBase.h	006a06e0
-T1	other	CTCParticleAttachmentTracker	1	1		0071a940
+T1	other	CTCParticleAttachmentTracker	1	1	engine/CTCParticleAttachmentTracker.h	0071a940
 T1	other	CTCPerceiveThing	1	2	engine/CTCPerceiveThing.h	00744730
 T1	other	CTCPhysicsBase	1	1	engine/CTCPhysicsBase.h	006b0c10
 T1	other	CTCRegionDisplay	1	1	engine/CTCRegionDisplay.h	00639ba0
@@ -796,7 +796,6 @@ T3	standin_alias	CEngineWorldMap	2	2	engine/CEngineWorldMap.h	00b3edf0 00b3ee80
 T3	standin_alias	CGPUScratchBufferTextureManager	2	2	engine/CGPUScratchBufferTextureManager.h	00f36ee0 00f36f10
 T3	standin_alias	CGameEventPackageSet	2	2	engine/CGameEventPackageSet.h	009f1730 009f1750
 T3	standin_alias	CInputProcessGameBase	2	2	engine/CInputProcessGameBase.h	00687c70 00687ce0
-T3	standin_alias	CMemoryAllocatorVariableSize	2	2	engine/CMemoryAllocatorVariableSize.h	00a646e0 00a64c10
 T3	standin_alias	CQuestManager	2	3	engine/CQuestManager.h	004af3c0 004afdd0
 T3	standin_alias	CResource	2	2	engine/CResource.h	009fbf50 009fc450
 T3	standin_alias	CResourceBank	2	3	engine/CResourceBank.h	009fc380 009fc3d0
@@ -889,6 +888,7 @@ T3	standin_alias	CLightningOrbDef	1	1	engine/CLightningOrbDef.h	004e1a26
 T3	standin_alias	CMainGameComponentInit	1	1	engine/CMainGameComponentInit.h	004131d0
 T3	standin_alias	CMap	1	1	engine/CMap.h	0081e920
 T3	standin_alias	CMemoryAllocator	1	1	engine/CMemoryAllocator.h	009f1f10
+T3	standin_alias	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSize.h	00a64c10
 T3	standin_alias	CMemoryDataInputStream	1	1	engine/CMemoryDataInputStream.h	00994570
 T3	standin_alias	CMessageEventDef	1	1	engine/CMessageEventDef.h	0045bdb6
 T3	standin_alias	CMessageEventFilter_HasExtraData	1	1		006af1a0
@@ -1038,7 +1038,7 @@ T3	signature	CCombatAction_WillEnflameInto	1	1	engine/CCombatAction_WillEnflameI
 T3	signature	CComponent	1	1		00530260
 T3	signature	CCompositeBlendDesc	1	1	engine/CCompositeBlendDesc.h	006caba0
 T3	signature	CCompressorZlib	1	1	engine/CCompressorZlib.h	00a3ab90
-T3	signature	CControlsDef	1	1		00430470
+T3	signature	CControlsDef	1	1	engine/CControlsDef.h	00430470
 T3	signature	CCounter	1	1	engine/CCounter.h	00d90670
 T3	signature	CCreatureActionBase	1	2	engine/CCreatureActionBase.h	00693b30
 T3	signature	CCreatureAction_BanditKingThrowWeapons	1	1	engine/CCreatureAction_BanditKingThrowWeapons.h	008c7fd0
@@ -1145,7 +1145,6 @@ T3	signature	CInputManager	1	3	engine/CInputManager.h	009f4c60
 T3	signature	CJoystick	1	1	engine/CJoystick.h	009e4420
 T3	signature	CLandscapeTesselatorBase	1	1	engine/CLandscapeTesselatorBase.h	00be3660
 T3	signature	CLevelLoader	1	1	engine/CLevelLoader.h	006c26b0
-T3	signature	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSize.h	00a64e70
 T3	signature	CMeshDataBank	1	1	engine/CMeshDataBank.h	00a23b00
 T3	signature	CModeConversation	1	1		008d92c0
 T3	signature	CModeStandBase	1	1	engine/CModeStandBase.h	0073d860
@@ -1335,7 +1334,6 @@ T3	other	CMatrix4x4	2	2	engine/CMatrix4x4.h	00a5cab0 00a5cb00
 T3	other	CMessageEventFilter_IsTargettedAtThing	2	3		006af1e0 006af290
 T3	other	CMultiStatBar	2	2		00646d90 00646da7
 T3	other	CNetworkClient	2	2	engine/CNetworkClient.h	00419352 004ae9d0
-T3	other	COpinionReactionManager	2	7	engine/COpinionReactionManager.h	00700780 007008c0
 T3	other	COptimisedPrimitive	2	2	engine/COptimisedPrimitive.h	00ac85d0 00acd900
 T3	other	CPhysicsForceModelBase	2	2		00850410 008fa7e0
 T3	other	CPixelFormat	2	3	engine/CPixelFormat.h	009e3800 009e3820
@@ -1534,6 +1532,7 @@ T3	other	CObservable	1	1		0042bec0
 T3	other	COccupiableDef	1	1	engine/COccupiableDef.h	004d88fc
 T3	other	COpenCloseHelper	1	1		00a55c00
 T3	other	COpinionDeedReactionDef	1	1	engine/COpinionDeedReactionDef.h	0047955b
+T3	other	COpinionReactionManager	1	3	engine/COpinionReactionManager.h	007008c0
 T3	other	COpinionSet	1	2		00477428
 T3	other	COptimisedFace	1	2		00ad0100
 T3	other	COracleTablet	1	1		00cfee30
@@ -2154,7 +2153,6 @@ T3	standin	CVtable_012b7e60	2	2		00c47030 012b7e60
 T3	standin	CVtable_012bf050	2	4		00c74420 00c74450
 T3	standin	CVtable_012bf1f4	2	2		00c88a30 012bf1f4
 T3	standin	CWound_00c5eca0	2	2		00c5e2b0 00c5ead0
-T3	standin	GetAllThings	2	2		00516200 007bb660
 T3	standin	PKCFrallocStatic	2	2		01212a90 01212ab0
 T3	standin	PKCTRRedblackTree_00c18d50	2	2		00c18d50 00c19110
 T3	standin	PKCTRRedblackTree_00c18df0	2	2		00c18df0 00c19130
@@ -3287,6 +3285,7 @@ T3	standin	FrontEndHistoryDequeIterator_0059a959	1	1		0059a959
 T3	standin	FrontEndHistoryDequeIterator_0059aa1d	1	1		0059aa1d
 T3	standin	FrontEndHistoryDequeIterator_0059aae0	1	1		0059aae0
 T3	standin	FrontEndHistoryDequeMapAllocator_0059a9f9	1	1		0059a9f9
+T3	standin	GetAllThings	1	1		00516200
 T3	standin	GetEvent	1	1		008ac7a0
 T3	standin	GetPBestLeafThing	1	1		007f7040
 T3	standin	ListNodeOwner_0043019f	1	1		0043019f
@@ -5385,7 +5384,7 @@ T3	shared name (2 addresses)	CRetailTree_erase00b98350	2	2		00b98800 00b98890
 T3	shared name (2 addresses)	CRetailTree_erase00bce4b0	2	2		00bce550 00bce5e0
 T3	shared name (2 addresses)	CRetailVector_pod8	2	2		00515c20 00a96ae0
 T3	shared name (2 addresses)	CShape	2	2		00761bd0 00765050
-T3	shared name (2 addresses)	CThingFilter_HasBuildingAsHome	2	2		006a7f70 006a7f90
+T3	shared name (2 addresses)	CThingFilter_HasBuildingAsHome	2	2	engine/CThingFilter_HasBuildingAsHome.h	006a7f70 006a7f90
 T3	shared name (2 addresses)	CThingNoiseDef	2	2	engine/CThingNoiseDef.h	00c3a760 00c3a780
 T3	shared name (2 addresses)	CUIMiniMapMarker	2	2		005fa530 00613510
 T3	shared name (2 addresses)	SNamedCountedPointer	2	2		00a0a550 00a0a610

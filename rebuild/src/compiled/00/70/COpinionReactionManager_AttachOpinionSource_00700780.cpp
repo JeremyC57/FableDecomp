@@ -1,70 +1,29 @@
-// COpinionReactionManager::AttachOpinionSource(CThing* thing, const CCharString& sourceDefName, CTCOpinionSource** ppSource) -- find the thing's opinion-source component (adding a "CTCOpinionSource" TC when it has none), hand it back through ppSource, and push the named source def onto it
-// Leaf: ?AttachOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z
-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00700780, length 146 bytes (padded to 160). The (CThing*, long) overload
-// at 0x00700820 is the same body with PushNewSourceDef(long).
-// Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020, CCharString::CCharString(const char*, long)
-//          @ 0x0099EBF0, CThing::AddTC(const CCharString&, bool, CTCParamsBase*) @ 0x004C9D60, ~CCharString @ 0x0099EAE0,
-//          CTCOpinionSource::PushNewSourceDef(const CCharString&) @ 0x00771620. String "CTCOpinionSource" @ 0x0123B61C.
-// Shape: with no out pointer the result goes to a local VC homes in the (already loaded) `thing` slot; the
-// component lookup is the landed out-parameter GetInterface template (TC type 0x50 = bit 16 of presence word 2);
-// the AddTC name is a named CCharString local in its own block (built in the dead ppSource slot before the
-// trailing pushes); the result is re-read through ppSource for the null test; `x && f()` with the shared false tail.
-#include "fable_compiler.h"
-class CTCBase;
-class CTCOpinionSource { public:
-    bool PushNewSourceDef(const class CCharString& defName);   // 0x00771620
-    bool PushNewSourceDef(long defIndex);                      // 0x007714B0
-};
-class CTCParamsBase;
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    virtual void v00();
-    unsigned char _pad04[0x1c];
-    unsigned long m_presentBits[9];         // +0x20 bitset of the interface types present
-    CInterfaceMap m_interfaces;             // +0x44
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-public:
-    CTCBase* AddTC(const CCharString&, bool, const CTCParamsBase*);   // 0x004C9D60
-};
+// Flags: /O2 /Oy /W3
+// Leaf: ?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCOPINIONSOURCE
+#define FABLE_RETAIL_CTCOPINIONSOURCE_NAMED_SOURCE_PASS33
+#define FABLE_RETAIL_COPINIONREACTIONMANAGER_ATTACHOPINIONSOURCE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/ETCInterfaceType.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCOpinionSource.h"
+#include "engine/COpinionReactionManager.h"
 
-enum { TC_OPINION_SOURCE = 0x50 };
-
-class COpinionReactionManager {
-public:
-    bool AttachOpinionSource(CThing* thing, const CCharString& sourceDefName, CTCOpinionSource** ppSource);
-};
-
-bool COpinionReactionManager::AttachOpinionSource(CThing* thing, const CCharString& sourceDefName, CTCOpinionSource** ppSource)
+bool COpinionReactionManager::AttachOpinionSource(CThing& owner, const CCharString& name,
+    CTCOpinionSource** target) const
 {
-    CTCOpinionSource* source;
-    if (!ppSource)
-        ppSource = &source;
-    if (!thing->GetInterface(ppSource, TC_OPINION_SOURCE))
-    {
-        CCharString name("CTCOpinionSource", -1);
-        *ppSource = (CTCOpinionSource*)thing->AddTC(name, false, 0);
+    CTCOpinionSource* local;
+    if (!target)
+        target = &local;
+    if (!owner.GetTC(target)) {
+        CCharString component("CTCOpinionSource");
+        *target = static_cast<CTCOpinionSource*>(owner.AddTC(component, false, 0));
     }
-    if (*ppSource && (*ppSource)->PushNewSourceDef(sourceDefName))
+    if (*target && (*target)->PushNewSourceDef(name))
         return true;
     return false;
 }

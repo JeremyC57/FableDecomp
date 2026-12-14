@@ -205394,8 +205394,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00a646e0'
         Module = 'CMemoryAllocatorVariableSize'
-        Source = '00/a6/CMemoryAllocatorVariableSize_RotateLeft_00a646e0.cpp'
-        TestSource = '00/a6/CMemoryAllocatorVariableSize_RotateLeft_00a646e0_test.cpp'
+        Source = '00/a6/CMemoryAllocatorVariableSize_RotateRight_00a646e0.cpp'
+        TestSource = '00/a6/CMemoryAllocatorVariableSize_RotateRight_00a646e0_test.cpp'
         PassPattern = '00a646e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -413684,6 +413684,34 @@ $catalog = @(
         TestSource = '01/21/global_Unwind012152d0_012152d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '012152d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00752b00'
+        Module = 'CTCLook'
+        Source = '00/75/CTCLook_SetHeadLooking_00752b00.cpp'
+        TestSource = '00/75/CTCLook_SetHeadLooking_00752b00_test.cpp'
+        PassPattern = '00752b00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007bb1f0'
+        Module = 'CTCTrespasser'
+        Source = '00/7b/CTCTrespasser_FrameUpdate_007bb1f0.cpp'
+        TestSource = '00/7b/CTCTrespasser_FrameUpdate_007bb1f0_test.cpp'
+        PassPattern = '007bb1f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a64ef0'
+        Module = 'CMemoryAllocatorVariableSize'
+        Source = '00/a6/CMemoryAllocatorVariableSize_RemoveFromTree_00a64ef0.cpp'
+        TestSource = '00/a6/CMemoryAllocatorVariableSize_RemoveFromTree_00a64ef0_test.cpp'
+        PassPattern = '00a64ef0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a64680'
+        Module = 'CMemoryAllocatorVariableSize'
+        Source = '00/a6/CMemoryAllocatorVariableSize_RotateLeft_00a64680.cpp'
+        TestSource = '00/a6/CMemoryAllocatorVariableSize_RotateLeft_00a64680_test.cpp'
+        PassPattern = '00a64680_TEST PASS'
     }
 )
 

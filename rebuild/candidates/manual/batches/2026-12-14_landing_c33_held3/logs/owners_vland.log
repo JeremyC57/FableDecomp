@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00752b00   RELOCATION_MATCH PASS   SetHeadLooking
+007bb1f0   RELOCATION_MATCH PASS   FrameUpdate
+00a64ef0   RELOCATION_MATCH PASS   RemoveFromTree
+
+WINS: 3
+  00752b00 RELOCATION_MATCH CTCLook::?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z
+  007bb1f0 RELOCATION_MATCH CTCTrespasser::?FrameUpdate@CTCTrespasser@@UAEXXZ
+  00a64ef0 RELOCATION_MATCH CMemoryAllocatorVariableSize::?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+
+LANDED 3 wins into src/compiled + tests + catalog + oracle
+  CTCLook_SetHeadLooking_00752b00
+  CTCTrespasser_FrameUpdate_007bb1f0
+  CMemoryAllocatorVariableSize_RemoveFromTree_00a64ef0

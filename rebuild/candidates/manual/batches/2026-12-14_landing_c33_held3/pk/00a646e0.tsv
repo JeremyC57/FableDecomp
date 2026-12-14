@@ -1,0 +1,7 @@
+# leaf ?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?IsNodeBlack@CMemoryAllocatorVariableSize@@IBE_NPBVCMemoryArea@1@@Z
+EQ	EQ	00a64680	c	strong	84	84	n	n	?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+EQ	EQ	00a64740	a2,b,c	strong	464	464	n	n	?InsertFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+EQ	EQ	00a64910	a2,b,c	strong	757	757	n	n	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z
+EQ	EQ	00a64e70	b,c	strong	122	122	n	n	?InsertIntoTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@0@Z
+EQ	EQ	00a64ef0	b,c	strong	305	305	n	n	?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z

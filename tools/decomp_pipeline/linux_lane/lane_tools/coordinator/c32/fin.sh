@@ -13,7 +13,7 @@ $1
 $2
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: ${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to this session's link}
+Claude-Session: ${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to the session link}
 EOM
 git fetch -q origin FullDecomp-B && git merge --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict"
 for i in 1 2 3 4; do git push -q -u origin FullDecomp && break; sleep $((i*5)); done; git log --oneline | head -1; echo FIN_OK

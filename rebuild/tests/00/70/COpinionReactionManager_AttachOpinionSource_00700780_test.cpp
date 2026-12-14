@@ -1,39 +1,89 @@
-// behaviour test for 0x00700780 COpinionReactionManager::AttachOpinionSource
+#include <cassert>
 #include <cstdio>
-class CTCBase { public: int dummy; };
-class CTCOpinionSource : public CTCBase { public:
-    int pushed;
-    bool PushNewSourceDef(const char* n) { pushed = n[0]; return n[0] != 0; }
-};
-static CTCOpinionSource g_added;
-static int g_addCalls = 0;
-class CThing { public:
-    bool has; CTCOpinionSource* comp; bool addFails;
-    bool GetInterface(CTCOpinionSource** ppOut, long) { if (has) { *ppOut = comp; return true; } return false; }
-    CTCBase* AddTC(const char* name, bool, void*) { ++g_addCalls; if (addFails || name[0] != 'C') return 0; return &g_added; }
-};
-static bool AttachOpinionSource(CThing* thing, const char* defName, CTCOpinionSource** ppSource)
+#include <cstring>
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCOPINIONSOURCE
+#define FABLE_RETAIL_CTCOPINIONSOURCE_NAMED_SOURCE_PASS33
+#define FABLE_RETAIL_COPINIONREACTIONMANAGER_ATTACHOPINIONSOURCE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/ETCInterfaceType.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCOpinionSource.h"
+#include "engine/COpinionReactionManager.h"
+
+static unsigned allocated, added, pushed, released;
+static bool canAdd, pushOK;
+static CTCOpinionSource* component;
+static CThing* expectedOwner;
+static const CCharString* sourceName;
+static const CCharString* componentName;
+inline CCharString::CCharString(const char* text, long n) : PStringData(0)
 {
-    CTCOpinionSource* source;
-    if (!ppSource) ppSource = &source;
-    if (!thing->GetInterface(ppSource, 0x50))
-        *ppSource = (CTCOpinionSource*)thing->AddTC("CTCOpinionSource", false, 0);
-    if (*ppSource && (*ppSource)->PushNewSourceDef(defName))
-        return true;
-    return false;
+    assert(n == -1);
+    if (!strcmp(text, "CTCOpinionSource")) {
+        ++allocated;
+        componentName = this;
+    } else {
+        assert(!strcmp(text, "OPINION_SOURCE_TRESPASSER"));
+        sourceName = this;
+    }
+}
+inline CCharString::~CCharString()
+{
+    if (componentName == this) {
+        ++released;
+        componentName = 0;
+    }
+}
+inline CTCBase* CThing::AddTC(const CCharString& type, bool replace, const CTCParamsBase* params)
+{
+    ++added;
+    assert(this == expectedOwner && &type == componentName && !replace && !params);
+    return canAdd ? component : 0;
+}
+inline bool CTCOpinionSource::PushNewSourceDef(const CCharString& name)
+{
+    ++pushed;
+    assert(this == component && &name == sourceName);
+    return pushOK;
+}
+template<class T> static void setField(void* base, unsigned offset, T value)
+{
+    memcpy(static_cast<unsigned char*>(base)+offset, &value, sizeof(value));
 }
 int main()
 {
-    CTCOpinionSource own; own.pushed = -1; g_added.pushed = -1;
-    CThing withTC = { true, &own, false };
-    CThing without = { false, 0, false };
-    CThing failing = { false, 0, true };
-    CTCOpinionSource* out = 0;
-    int bad = !AttachOpinionSource(&withTC, "Guard", &out) || out != &own || own.pushed == -1 || g_addCalls != 0;
-    bad |= !AttachOpinionSource(&without, "Guard", 0) || g_added.pushed == -1 || g_addCalls != 1;
-    bad |= AttachOpinionSource(&failing, "Guard", &out) || out != 0;
-    bad |= AttachOpinionSource(&withTC, "", 0);
-    if (bad) { std::printf("00700780_TEST FAIL\n"); return 1; }
-    std::printf("00700780_TEST PASS\n");
-    return 0;
+    unsigned long storage[128] = {0}, api[128] = {0}, service[128] = {0};
+    expectedOwner = reinterpret_cast<CThing*>(storage);
+    component = reinterpret_cast<CTCOpinionSource*>(api);
+    COpinionReactionManager* manager = reinterpret_cast<COpinionReactionManager*>(service);
+    CCharString name("OPINION_SOURCE_TRESPASSER");
+    CCharString type("CTCOpinionSource");
+    expectedOwner->AddTC(type, false, 0);
+    component->PushNewSourceDef(name);
+    for (unsigned i=0; i<8192; ++i) {
+        bool present = (i&1)!=0, request = (i&2)!=0;
+        canAdd = (i&4)!=0;
+        pushOK = (i&8)!=0;
+        std::pair<ETCInterfaceType,CTCBase*> entries[3];
+        entries[0].first = static_cast<ETCInterfaceType>(i%79);
+        entries[1].first = TCI_OPINION_SOURCE;
+        entries[1].second = component;
+        entries[2].first = static_cast<ETCInterfaceType>(81 + i%90);
+        setField(storage, 0x28, present ? 1UL<<16 : 0UL);
+        setField(storage, 0x44, entries + (i/16)%2);
+        setField(storage, 0x48, entries + 2 + (i/32)%2);
+        CTCOpinionSource* result = reinterpret_cast<CTCOpinionSource*>(service);
+        allocated = released = added = pushed = 0;
+        const bool ok = manager->AttachOpinionSource(*expectedOwner, name, request ? &result : 0);
+        assert(ok == ((present || canAdd) && pushOK));
+        assert(allocated == unsigned(!present) && released == allocated && added == allocated);
+        assert(pushed == unsigned(present || canAdd));
+        if (request)
+            assert(result == (present || canAdd ? component : 0));
+    }
+    puts("8192 existing and added opinion-source cases\n00700780_TEST PASS");
 }

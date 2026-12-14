@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a64680   MATCH            PASS   RotateLeft
+
+WINS: 1
+  00a64680 MATCH CMemoryAllocatorVariableSize::?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CMemoryAllocatorVariableSize_RotateLeft_00a64680
