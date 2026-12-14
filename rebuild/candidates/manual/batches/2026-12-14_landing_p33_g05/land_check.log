@@ -1,0 +1,23 @@
+rows: 8; owners: 11
+catalog 8 manifest 0 oracle 8
+bounds added 0
+relabel 2 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+table lines 5 to apply; 0 adds already in the table
+{'add': 5} misses 0
+multi-target before 20 after 20 new []
+self_symbols lines added 8
+descriptive lines added 0 (already present 0 )
+regrade 19 / 19 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+pk_all EQ 93 NOADDR 414 NEQ 0
+vtgate2: 3 objects with a vftable, 3 OK, 0 as recorded in VT_ACCEPT.tsv
+link: 8 row objects + 67 definers: rc=145 LNK2005/LNK1169 lines=9; definers alone: rc=145 LNK2005/LNK1169 lines=4; new LNK2005 symbols 0
+owner link: 11 new owner objects + 9 definers: rc=145 LNK2005/LNK1169 lines=2; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols gained 0
+moves 3 expected 3
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 8
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 8
+RESERVED marked 8
+P33_G05_GATES_PASS

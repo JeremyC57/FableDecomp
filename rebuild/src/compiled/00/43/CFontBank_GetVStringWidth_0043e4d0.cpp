@@ -6,38 +6,43 @@
 // width and GFAYToVY (0x009E1DD0) on the height; only the width is returned, the height result is popped.
 // Layout: CFontBank (Ego_r.pdb, 0x10) declared with its virtuals so the slot call compiles; the generated header models
 // the vptr as a data member. C2DExtentsF {float Width, Height} has constructors (returned through memory).
-#include <stddef.h>
-class CWideString {
-public:
-    void* PStringData;
-    const wchar_t* GetAsCharArray() const;                     // 0x0099AF10
-};
-class C2DExtentsF {
-public:
-    float Width;
-    float Height;
-    C2DExtentsF() {}
-    C2DExtentsF(float width, float height) : Width(width), Height(height) {}
-};
-float __fastcall GFAXToVX(float x);                      // 0x009E1DA0
-float __fastcall GFAYToVY(float y);                               // 0x009E1DD0 ?GFAYToVY@@YIMM@Z (Ego_r + FableWin; NF285, was GFAYToVY_009e1dd0)
-class CFontManager;
-class CFontBank {
-public:
-    unsigned long FontHeight;                            // +0x04
-    void*         Name_PStringData;                      // +0x08
-    CFontManager* PManager;                              // +0x0c
-    virtual ~CFontBank();
-    virtual C2DExtentsF GetStringExtents(const wchar_t* text, bool wrap) const;
-    C2DExtentsF GetVStringExtents(const CWideString& text) const
-    {
-        C2DExtentsF extents = GetStringExtents(text.GetAsCharArray(), false);
-        extents.Width = GFAXToVX(extents.Width);
-        return C2DExtentsF(extents.Width, GFAYToVY(extents.Height));
-    }
-    float GetVStringWidth(const CWideString& text) const;
-};
-float CFontBank::GetVStringWidth(const CWideString& text) const
-{
-    return GetVStringExtents(text).Width;
+// Coordinator fix (pass 33 rows, route R-LNK2005-HEADER, 2026-12-14): retail emitted ?GetVStringWidth@CFontBank@@QBEMABVCWideString@@@Z
+//   once per user as a pick-any COMDAT; the row defined it strongly, so Codex pass 33 row 0x00437D10, which emits the same
+//   shared-header body, gave LNK2005 in the real link. The row now takes that row's header text (its prelude below) and emits the
+//   one pick-any COMDAT through an anonymous-namespace helper (GOTCHAS nf86 / nf88; form of 0x004CDAE0 / 0x008C7A70).
+//   Was: a row-local model and strong definition (35 lines).
+// Coordinator fix (pass 33 rows, route R-LNK2005-HEADER, 2026-12-14): retail emitted ?GetVStringWidth@CFontBank@@QBEMABVCWideString@@@Z
+//   once per user as a pick-any COMDAT; the row defined it strongly, so Codex pass 33 row 0x00437D10, which emits the same
+//   shared-header body, gave LNK2005 in the real link. The row now takes that row's header text (its prelude below) and emits the
+//   one pick-any COMDAT through an anonymous-namespace helper (GOTCHAS nf86 / nf88; form of 0x004CDAE0 / 0x008C7A70).
+//   Was: a row-local model and strong definition (22 lines).
+// Coordinator fix (pass 33 rows, route R-LNK2005-HEADER, 2026-12-14): retail emitted ?GetVStringWidth@CFontBank@@QBEMABVCWideString@@@Z
+//   once per user as a pick-any COMDAT; the row defined it strongly, so Codex pass 33 row 0x00437D10, which emits the same
+//   shared-header body, gave LNK2005 in the real link. The row now takes that row's header text (its prelude below) and emits the
+//   one pick-any COMDAT through an anonymous-namespace helper (GOTCHAS nf86 / nf88; form of 0x004CDAE0 / 0x008C7A70).
+//   Was: a row-local model and strong definition (26 lines).
+#ifndef FABLE_TEST_FORMAT_MODEL
+#define FABLE_RETAIL_PLAYERGUI_FORMAT_STRING_PASS32
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_C2DRECT
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CFONTBANK
+#define FABLE_RETAIL_CFONTBANK_VSTRINGWIDTH_INLINE
+#define FABLE_RETAIL_CWSTRINGPARSER_READUNTIL
+#define FABLE_RETAIL_CWSTRINGPARSER_INLINE_CTOR
+#define FABLE_RETAIL_CWSTRINGPARSER_INIT
+#include "engine/CPlayerGui.h"
+#include "engine/C2DBoxF.h"
+#include "engine/CFontBank.h"
+#include "engine/CWParsedItem.h"
+#include "engine/CWStringParser.h"
+#endif
+
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared body out of line as a pick-any COMDAT (retail
+// 0x0043E4D0 is that out-of-line copy). Internal to this TU; never called.
+typedef float (CFontBank::*OwnerFn)(const CWideString&) const;
+OwnerFn ReferenceOwner() { return &CFontBank::GetVStringWidth; }
 }

@@ -33653,7 +33653,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0099f9b0	GFBoolToCharString	_global	__fastcall	CCharString	1	bool	1	yes	accepted									
 0099fa50	CCharString	CCharString	__thiscall	undefined	3	CCharString *,CAFile *,long	0	yes	accepted									
 0099fa90	GFByteSizeToCharString	_global	unknown	undefined	0		0	yes	accepted									
-0099fb60	GFIntToCharString_JoinList	_global	unknown	undefined	0		0	yes	accepted									
+0099fb60	GFIntVectorToCharString	_global	unknown	undefined	0		0	yes	accepted									
 0099fdb0	GFGetTopBit	_global	__thiscall	CSurface *	2	CEngine *,long	1	yes	accepted									
 0099ff20	OnReadFinished	CFileInstaller::CActiveFile	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CActiveFile_OnReadFinished_0099ff20.cpp
 009a0020	MemCopy	_global	__fastcall	void	3	CDebugScriptElement *,CDebugScriptElement *,CDebugScriptElement *	1	yes	accepted									
@@ -46625,7 +46625,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c45980	UpdateLevel	CAmbientCube	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
 00c45990	Render_CheckAmbientCubeLighting	_global	unknown	undefined	0		0	yes	accepted									
 00c45f30	CCamera_InitializeOcclusionGrid	_global	unknown	undefined	0		0	yes	accepted									
-00c461e0	CMatrix::InterpolateViewport	CMatrix	unknown	undefined	0		0	yes	accepted									
+00c461e0	InterpolateLevel	CAmbientCube	unknown	undefined	0		0	yes	accepted									
 00c462e0	Interpolate	CFloatQuad	__thiscall	float	2	CTCPhysicsControlled *,float	1	yes	accepted									
 00c46360	Add	CEntryArray_012b7d50	unknown	undefined	0		0			discovered	gapscan							
 00c463a0	~CRegionSnapshot	CRegionSnapshot	unknown	undefined	0		0	yes	accepted									

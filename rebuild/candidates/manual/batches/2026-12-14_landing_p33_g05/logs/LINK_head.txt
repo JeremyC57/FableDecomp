@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+0043e4d0.obj : error LNK2005: "public: class C2DExtentsF __thiscall CFontBank::GetVStringExtents(class CWideString const &)const " (?GetVStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@@Z) already defined in 00437210.obj
+0043e520.obj : error LNK2005: "public: __thiscall CWStringParser::CWStringParser(unsigned short const *)" (??0CWStringParser@@QAE@PBG@Z) already defined in 00437260.obj
+006e7bd0.obj : error LNK2005: "public: __thiscall CScriptGameResourceObjectMovieBase::CScriptGameResourceObjectMovieBase(void)" (??0CScriptGameResourceObjectMovieBase@@QAE@XZ) already defined in 006e7b60.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33_g05\lnk_head\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

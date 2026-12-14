@@ -1,0 +1,9 @@
+address	name	evidence
+00437d10	CPlayerGui::FormatStringForArea	Codex pass 33 row, landed 2026-12-14 kit g05; leaf ?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z
+0099fb60	_global::GFIntVectorToCharString	Codex pass 33 row, landed 2026-12-14 kit g05; leaf ?GFIntVectorToCharString@@YI?AVCCharString@@ABV?$vector@JV?$allocator@J@std@@@std@@@Z
+00afae50	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere	Codex pass 33 row, landed 2026-12-14 kit g05; leaf ?AddToBoundingSphere@CPSCRenderSprite@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
+00baa870	CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList	Codex pass 33 row, landed 2026-12-14 kit g05; leaf ?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+00bd3070	CEnginePrimitiveManagerAnimatedMeshesBase::RenderMeshPrimitive	Codex pass 33 row, landed 2026-12-14 kit g05; leaf ?RenderMeshPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveAnimatedMesh@@W4ERenderPassType@@@Z
+00c461e0	CAmbientCube::InterpolateLevel	Codex pass 33 row, landed 2026-12-14 kit g05; leaf ?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z
+00e19560	NScript::CQ_WhiteBalverineWWScript::SpawnBalverines	Codex pass 33 row, landed 2026-12-14 kit g05; leaf ?SpawnBalverines@CQ_WhiteBalverineWWScript@NScript@@QAEXXZ
+00ef9280	NScript::Cjoss_test_scriptsScript::Main	Codex pass 33 row, landed 2026-12-14 kit g05; leaf ?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ

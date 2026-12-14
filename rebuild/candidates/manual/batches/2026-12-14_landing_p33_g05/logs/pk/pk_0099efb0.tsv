@@ -1,0 +1,11 @@
+# leaf ??4CCharString@@QAEABV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IncRef@CCharStringData@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?DecRef@CCharStringData@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefs@CCharStringData@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?DeallocateData@?$CBasicString@D@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??1?$CBasicString@D@@QAE@XZ
+EQ	EQ	009a0430	c	pickany	44	44	n	n	??1CCharStringData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??_GCCharStringData@@QAEPAXI@Z
+EQ	EQ	0099e9b0	a,b,c	pickany	87	87	y	y	?UnassignString@CCharString@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?SetString@CCharString@@IAEXABV1@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceOwner@?A0x016aaccd@@YAP8CCharString@@AEABV2@ABV2@@ZXZ

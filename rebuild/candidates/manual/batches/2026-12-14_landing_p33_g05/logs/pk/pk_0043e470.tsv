@@ -1,0 +1,5 @@
+# leaf ??0CRGBFloatColour@@QAE@ABVCRGBColour@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBFloatColour@@QAEXMMMM@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	strong	32	-	n	n	?EmitOwnerConstructor@?A0x25569ebe@@YAXPAXABVCRGBColour@@@Z

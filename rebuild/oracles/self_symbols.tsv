@@ -31055,3 +31055,11 @@ address	symbol	status	leaf_given
 0068dd00	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 007d3f80	?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ
 01223cb0	_$E4	RELOCATION_MATCH	_$E4
+00437d10	?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	RELOCATION_MATCH	?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z
+0099fb60	?GFIntVectorToCharString@@YI?AVCCharString@@ABV?$vector@JV?$allocator@J@std@@@std@@@Z	RELOCATION_MATCH	?GFIntVectorToCharString@@YI?AVCCharString@@ABV?$vector@JV?$allocator@J@std@@@std@@@Z
+00afae50	?AddToBoundingSphere@CPSCRenderSprite@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z	RELOCATION_MATCH	?AddToBoundingSphere@CPSCRenderSprite@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
+00baa870	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z	RELOCATION_MATCH	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+00bd3070	?RenderMeshPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveAnimatedMesh@@W4ERenderPassType@@@Z	RELOCATION_MATCH	?RenderMeshPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveAnimatedMesh@@W4ERenderPassType@@@Z
+00c461e0	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	RELOCATION_MATCH	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z
+00e19560	?SpawnBalverines@CQ_WhiteBalverineWWScript@NScript@@QAEXXZ	RELOCATION_MATCH	?SpawnBalverines@CQ_WhiteBalverineWWScript@NScript@@QAEXXZ
+00ef9280	?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ

@@ -414387,6 +414387,63 @@ $catalog = @(
         TestSource = '01/22/global_dynamicinitializerforPOINTCALLFRIENDDISTANCE_01223cb0_test.cpp'
         PassPattern = '01223cb0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00437d10'
+        Module = 'CPlayerGui'
+        Source = '00/43/CPlayerGui_FormatStringForArea_00437d10.cpp'
+        TestSource = '00/43/CPlayerGui_FormatStringForArea_00437d10_test.cpp'
+        PassPattern = '00437d10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0099fb60'
+        Module = '_global'
+        Source = '00/99/global_GFIntVectorToCharString_0099fb60.cpp'
+        TestSource = '00/99/global_GFIntVectorToCharString_0099fb60_test.cpp'
+        PassPattern = '0099fb60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00afae50'
+        Module = 'NParticleEngine::CPSCRenderSprite'
+        Source = '00/af/NParticleEngineCPSCRenderSprite_AddToBoundingSphere_00afae50.cpp'
+        TestSource = '00/af/NParticleEngineCPSCRenderSprite_AddToBoundingSphere_00afae50_test.cpp'
+        PassPattern = '00afae50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00baa870'
+        Module = 'CEnginePrimitiveManagerRepeatedZSprites'
+        Source = '00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderFromSortList_00baa870.cpp'
+        TestSource = '00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderFromSortList_00baa870_test.cpp'
+        PassPattern = '00baa870_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00bd3070'
+        Module = 'CEnginePrimitiveManagerAnimatedMeshesBase'
+        Source = '00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_RenderMeshPrimitive_00bd3070.cpp'
+        TestSource = '00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_RenderMeshPrimitive_00bd3070_test.cpp'
+        PassPattern = '00bd3070_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c461e0'
+        Module = 'CAmbientCube'
+        Source = '00/c4/CAmbientCube_InterpolateLevel_00c461e0.cpp'
+        TestSource = '00/c4/CAmbientCube_InterpolateLevel_00c461e0_test.cpp'
+        PassPattern = '00c461e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e19560'
+        Module = 'NScript::CQ_WhiteBalverineWWScript'
+        Source = '00/e1/NScriptCQWhiteBalverineWWScript_SpawnBalverines_00e19560.cpp'
+        TestSource = '00/e1/NScriptCQWhiteBalverineWWScript_SpawnBalverines_00e19560_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol9'
+        PassPattern = '00e19560_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ef9280'
+        Module = 'NScript::Cjoss_test_scriptsScript'
+        Source = '00/ef/NScriptCjosstestscriptsScript_Main_00ef9280.cpp'
+        TestSource = '00/ef/NScriptCjosstestscriptsScript_Main_00ef9280_test.cpp'
+        PassPattern = '00ef9280_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
