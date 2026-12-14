@@ -1,4 +1,6 @@
 # equiv_check.py: repo include v repo include + units/eventunit63/HEADER.diff (pin_asserts: 0 asserts moved)
-rows checked: 3003 (every landed row whose source or test names libpk/ or includes a compiled c-range file)
-rows whose preprocessed text differs: 0
-control (a token planted at the top of libpk/CSoundEventGroup.h, 3 rows sampled, 1 of them a real includer): flagged 1
+include closure of the three headers (headers that include them, transitively): engine/CSoundManagerLH.h libpk/CAmbientEvent.h libpk/CPooledResource.h libpk/CSoundEventGroup.h libpk/CSoundEventManager.h libpk/CSoundEventSet.h libpk/CSoundEventStartParams.h libpk/CSoundSystem.h libpk/CSoundSystemOwner.h libpk/CUnprovenSoundWorld_00c1c460.h libpk/CVirtualPlayer.h libpk/SoundPosition.h libpk/SoundPositionTransforms.h 
+rows that include a closure header in their source or test: 98; with the rows that include those rows' sources: 121
+run 1: 3003 rows (source or test names libpk/ or includes a compiled c-range file): differ 0
+run 2: the 121 closure includers (59 of them were not in run 1: engine/CSoundManagerLH.h reaches the headers): differ 0
+control: a token planted at the top of the three headers, same 121 rows: 46 rows flagged. The other rows include a closure header whose include of the three headers is behind an opt-in they do not define, so the headers never reach their preprocessed text.

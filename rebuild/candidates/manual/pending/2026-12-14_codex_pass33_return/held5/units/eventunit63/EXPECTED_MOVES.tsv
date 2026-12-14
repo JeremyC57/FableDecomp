@@ -41,6 +41,8 @@ address	from	to	staged_row	catalog	spellings_before	spellings_after
 00c21a50	agree_unverified	agree_descriptive	y	CSoundEvent::Update	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z (00c12880,self)	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z (00c12880,self)
 00c21ba0	split_unknown	agree_descriptive	y	CSoundEvent::CSoundEvent	??0CScriptModuleBase@@QAE@XZ (self) || ??0SEntry_00c239b0@@QAE@XZ (00c239b0)	??0CSoundEvent@@QAE@XZ (00c239b0,self)
 00c21d50	standin	agree_descriptive	y	CSoundEvent::GetIndexSlot	?GetAddr@T@@QAEPAUSub@@XZ (self)	?GetIndexSlot@CSoundEvent@@UAEPAJXZ (self)
+00c26410	split_unknown	agree_unverified	n	CStreamBuffer::AddUsers	?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (self) || ?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z (00c20950)	?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c20950,self)
+00c26480	split_unknown	agree_unverified	n	CStreamBuffer::RemoveUsers	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (self) || ?Stop@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z (00c209c0)	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c209c0,self)
 00c34530	split_unknown	agree_unverified	n	CPositionHolder::SetPosition	?Matches@CSoundParams@@QAE_NJJ@Z (00c20e80) || ?SetPosition@CPositionHolder@@QAE_NMM@Z (self)	?SetPosition@CPositionHolder@@QAE_NMM@Z (00c20e80,self)
 01212a10	agree_unverified	agree_std	n	_global::Unwind@01212a10	?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z (self)	?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z (self)
 01212a18	agree_unverified	agree_std	n	_global::Unwind@01212a18	?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z (self)	?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z (self)

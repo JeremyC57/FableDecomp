@@ -1,8 +1,8 @@
 # relocfix_cmp.py: the stock relocation reader (reloc_identity.function_relocs) against the patched one, same arguments, row by row
 ## HEAD objects: 46 landed rows of this landing + 10 landed Option S units (owners 006f5c10 00981410 00c55270 00a64ef0 00752b00 007bb1f0 00ca4570 00aa5c80 00c6e630 00a9ad80 and their members)
 rows compared 111, identical 111, different 0, skipped 17
-## the staged landing's objects (unit + edited rows) and the census rows
-rows compared 99, identical 96, different 3, skipped 19
+## the staged landing's objects (unit + edited rows) and the 52 census rows
+rows compared 120, identical 117, different 3, skipped 19
   DIFF 00c20720 ?CheckState@CSoundEvent@@QAEXJ@Z 2 3
   DIFF 00c21310 ?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z None 2
   DIFF 00c21750 ?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z None 3

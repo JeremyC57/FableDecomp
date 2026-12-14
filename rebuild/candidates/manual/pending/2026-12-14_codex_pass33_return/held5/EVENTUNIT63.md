@@ -16,7 +16,7 @@ from the repo and the Codex extract and reproduces every sha1. Nothing from the 
 | Unit (`eventunit63/`) | 26 | Option S owner 0x00C213C0 + 25 thin rows: Codex's sources and tests, plus one `// Descriptive:` line per row and the owner comment. 5 new rows (0x00C20720, 0x00C21010, 0x00C212F0, 0x00C21310, 0x00C213C0), 21 landed rows replaced. |
 | Window rows (`ev_window/`) | 23 | Landed rows of 0x00C20720..0x00C21D30 and the vftable's slot 0 at 0x00C21D50, **merge rule**: the landed file with only rename edits (`tools/EDITS_window.py`, every replacement asserted) and landed tests untouched. The 14 rows that carried their own `CheckState` body lose it (`tools/strip_checkstate.py`). One exception, 0x00C21C20 `Initialise`: Codex's respell unit, source and test (reason below). |
 | Callers (`ev_callers/`) | 6 | Landed rows outside the window that bind old spellings at window addresses (0x00C10CD0, 0x00C11950, 0x00C12270, 0x00C12300, 0x00C12680, 0x00C239B0): merge rule, **bindings only**; their own names stay as they are. |
-| Header overlay | 3 files | `HEADER.diff`: Codex's AFTER_MERGE.json on `libpk/CSoundEventGroup.h`, `CSoundEventSet.h`, `CVirtualPlayer.h`. Additive, all under the new opt-in `FABLE_RETAIL_STATE_OWNER_PASS33`. |
+| Header overlay | 0 lines removed, 0 asserts moved (`pin_asserts.py`). `equiv_check.py`: 3,003 landed rows (source or test names `libpk/` or includes a compiled c-range file) and then the 121 rows of the true include closure (13 headers reach the three, one of them `engine/CSoundManagerLH.h`; 59 of the 121 were not in the first run): **0 differ** in both. Planted-token control on the 121: 46 flagged; the other 75 include a closure header whose include of the three sits inside an opt-in block, so the headers never enter their preprocessed text. No landed file defines `FABLE_RETAIL_STATE_OWNER_PASS33` | `HEADER_EQUIV.txt` |
 
 The first pass used Codex's full respell units for 18 rows. That was redone under the coordinator's merge rule (naming/README.md) after it
 turned out that those units also change callee names outside the window and moved four agreeing addresses to a split.
@@ -42,7 +42,7 @@ keep the objdump result when the leaf is not exactly one such function of the re
 Proof that nothing else changes (`relocfix/COMPARE.txt`, `tools/relocfix_cmp.py`: old reader v patched reader, same arguments, per row):
 - 111 HEAD objects (the 46 landed rows of this landing and ten landed Option S units, 73 rows, owners 0x006F5C10, 0x00981410, 0x00C55270,
   0x00A64EF0, 0x00752B00, 0x007BB1F0, 0x00CA4570, 0x00AA5C80, 0x00C6E630, 0x00A9AD80): **111 identical**.
-- 99 gradings of the staged landing's and the census rows' objects: 96 identical; the 3 that differ are exactly 0x00C20720 (wrong function -> its
+- 120 gradings of the staged landing's and the census rows' objects: 117 identical; the 3 that differ are exactly 0x00C20720 (wrong function -> its
   own), 0x00C21310 and 0x00C21750 (unchecked -> checked).
 - With the patched reader, pk_all on 0x00C20720 reads 25 EQ, 1 NOADDR, 0 NEQ (stock: 2 NEQ lines for the bogus address).
 `TABLE_EDITS.tsv` was produced with the patched reader and holds no bogus line. If the patch is not wanted, apply `TABLE_EDITS.tsv` by hand
@@ -111,15 +111,16 @@ the table edits and the descriptive lines; grading with `recheck.py --with-inclu
 | Purity | every staged source `genuine`; no `__asm` / `naked` / `_emit` / `volatile` added. 0x00C10CD0 already carries a `FABLE_FORCEINLINE` helper at HEAD (not touched) | `crawl/purity.py` over the staged files |
 | pk_all, all 55 objects | 650 EQ, 57 NOADDR, 0 real NEQ (the 2 NEQ lines on 0x00C20720 are the stock reader's bogus address; 0 with the patch). HEAD's 47 objects: 34 NEQ copies (the stand-in bodies). The only NOADDR copies a leaf reaches are 8 `__ehhandler$` statics, as at HEAD | `PK_ALL_new.tsv`, `PK_ALL_head.tsv` |
 | s_unit_check `--objdir` | owner 0x00C213C0 with 25 members: OK, DEF checked (323 units; the 3 FAIL lines are HEAD's own) | `S_UNIT_CHECK.log` |
-| Real VC7.1 link (`c32x/work/lnk.py`) | unit owner object + the 29 edited rows (30 objects): rc 0, **0 LNK2005 / LNK1169**. With the 32 census rows added (62 objects): no duplicate row definition; the only lines are the CRT's own `type_info` pair (one census object is /MD, the rest LIBC). HEAD control, 47 objects: 36 LNK2005 lines (29 `CheckState`, 2 `CheckState_00C20720`, 2 `GetActivePlayer`, `GetMode`, `IsWaitingOrPlayingPhysical`) | `LINK.txt` |
-| One address, one name | among the 55 staged rows and 32 census rows, every window address has one spelling, except two splits that exist at HEAD and involve rows outside the landing (below) | `ONE_NAME_CHECK.tsv` (`tools/consist.py`) |
-| Tracker, fresh HEAD baseline | 49 moves, **none to a split or stand-in**: 24 split_unknown -> agree_descriptive, 6 agree_unverified -> agree_descriptive, 7 new agree_descriptive, 3 standin -> agree_descriptive, 3 split_unknown -> agree_unverified, 1 split_unknown -> agree_std, 5 funclets agree_unverified -> agree_std. No address gains a spelling; one loses two (0x00C20840, 7 -> 5) | `EXPECTED_MOVES.tsv`, `SPELLING_MOVES.tsv` |
+| Real VC7.1 link (`c32x/work/lnk.py`) | unit owner object + the 29 edited rows (30 objects): rc 0, **0 LNK2005 / LNK1169**. With the 52 census rows added (82 objects): no duplicate row definition; the only lines are the CRT's own `type_info` pair (one census object is /MD, the rest LIBC). HEAD control, 47 objects: 36 LNK2005 lines (29 `CheckState`, 2 `CheckState_00C20720`, 2 `GetActivePlayer`, `GetMode`, `IsWaitingOrPlayingPhysical`) | `LINK.txt` |
+| One address, one name | among the 55 staged rows and 52 census rows, every window address has one spelling, except two splits that exist at HEAD and involve rows outside the landing (below). Staged rows against each other (`ONE_NAME_CHECK_staged_only.tsv`): three addresses outside the window carry two or three spellings, all three as at HEAD (0x00C13620 pool `Get` under three placeholder array classes, 0x00C25C60 `GetSample` returning long or a pointer, the lock global 0x0143BB14) | `ONE_NAME_CHECK.tsv` (`tools/consist.py`) |
+| Tracker, fresh HEAD baseline | 51 moves, **none to a split or stand-in**: 24 split_unknown -> agree_descriptive, 6 agree_unverified -> agree_descriptive, 7 new agree_descriptive, 3 standin -> agree_descriptive, 5 split_unknown -> agree_unverified (0x00C206E0, 0x00C208E0, 0x00C26410, 0x00C26480, 0x00C34530: callees now bound under their landed self), 1 split_unknown -> agree_std, 5 funclets agree_unverified -> agree_std. No address gains a spelling; one loses two (0x00C20840, 7 -> 5) | `EXPECTED_MOVES.tsv`, `SPELLING_MOVES.tsv` |
 | Header overlay | 0 lines removed, 0 asserts moved (`pin_asserts.py`); `equiv_check.py` over 3,003 landed rows (every row whose source or test names `libpk/` or includes a compiled c-range file): **0 differ**. No landed file defines `FABLE_RETAIL_STATE_OWNER_PASS33` | `HEADER_EQUIV.txt` |
 | vftables | `??_7CSoundEvent@@6B@` as the unit object and as the constructor row emit it: 12 slots each, every slot symbol at the retail slot's address (8 selves, 4 slot bindings), 0 differ. vtgate2 itself cannot run here: it finds retail tables through RTTI and libpk has none ("retail vftable not found") | `VFTABLE_012b3674.txt` (`tools/vftable_ev.py`) |
 
-Census: the 34 landed rows outside the window and the unedited rows inside it whose source names a window address
-(`CENSUS_ROWS.txt`) were compiled as they stand and read with the same relocation map; that is how the six callers were found and how the
-table removals were checked.
+Census (`CENSUS_ROWS.txt`): 52 landed rows outside the landing were compiled as they stand and read with the same relocation map. 32 name
+a window address in their source (that is how the six callers were found). 20 more name an address **outside** the window at which a
+binding line is removed, or are the tables' witnesses there; none of them still binds a removed spelling, so no line needed rewitnessing
+and the five split -> agree moves outside the window stand.
 
 **Left as it is at HEAD (rows outside this landing):**
 - 0x00C20840 `IsActive`: the self is `QBEJXZ`; eight landed callers outside the window (0x00C120A0, 0x00C12140, 0x00C123B0, 0x00C12460,
@@ -148,18 +149,36 @@ the naming pass's to rename. If its groups stage those six rows, they must start
    0x00C219F0, 0x00C21BA0, 0x00C213B0, 0x00C21D50). File names are left as they are (several carry old names; renaming them is optional).
 5. Manifest: `MANIFEST.tsv` (three new starts 0x00C21010, 0x00C212F0, 0x00C21310; the name of 0x00C213C0). Oracle lines for the 5 new
    rows: 0x00C20720 43 B, 0x00C21010 43 B, 0x00C212F0 22 B, 0x00C21310 27 B, 0x00C213C0 415 B.
-6. Tables: `TABLE_EDITS.tsv` (52 removals of bindings whose witness was respelled, 35 additions, 4 vftable slot bindings, 55 self
-   lines; no line needed rewitnessing among the census rows). `DESCRIPTIVE.tsv` (action column). `EXPECTED_MOVES.tsv` for the tracker stage.
+6. Tables: `TABLE_EDITS.tsv` (52 removals of bindings whose witness was respelled, 33 additions, 4 vftable slot bindings, 55 self
+   lines; no line needed rewitnessing among the 52 census rows). `CALLEE_NAMES.tsv` gives the basis of every added binding whose
+   target is not a staged row (21 lines). `DESCRIPTIVE.tsv` (action column). `EXPECTED_MOVES.tsv` for the tracker stage.
 7. Grade the 16 rows of `HDR_AS_HEAD.txt` with strict leaf and plain headers, everything else strict; link one object per unit
    (any one of the 26 unit objects) with the other rows.
 
+## Stated plainly
+
+- **16 of the 29 edited landed rows are graded with plain headers, not strict** (`HDR_AS_HEAD.txt`): their landed text declares local
+  classes and is HEADER_POLICY under strict headers at HEAD already. They pass strict leaf. Moving them onto the shared headers is what
+  Codex's full rewrites do and what the merge rule declines.
+- **Codex's respell units were not used** for the landed rows, except 0x00C21C20. The callers outside the window got binding-only edits
+  in place of Codex's caller respells; their own renames remain for the naming pass.
+- **22 landed tests are replaced by Codex's**: the 21 landed rows that become unit members (each thin row's test is Codex's unit test
+  with that row's marker) and 0x00C21C20. All other landed tests are untouched.
+- **The merge edits are not renames only.** Besides respelt declarations, calls and Leaf lines they add pointer casts where a respelt
+  parameter type meets a local type (`(CPanel*)manager`, `(CSoundEventStats*)stats`, `(CSoundEventManager*)this`,
+  `(CPhysicalPlayer*)slot`), the `virtual` keyword on three slot functions (0x00C21380 loses its explicit vptr member for the compiler's),
+  a `return` in 0x00C213B0 (void -> long, same bytes), one opt-in define in 0x00C20A20 so it takes three holder methods from the shared
+  header, and the twelve slot declarations in the constructor row. Every edited row is byte-identical in grade to HEAD.
+- **vtgate2 could not run** (no RTTI in libpk). The slot check here is my own script. 8 of the 12 slots are checked against selves; the
+  other 4 are bound from the slot itself, so they agree by construction.
+- **The unit's vftable names four addresses that have no row** (0x00C20FD0, 0x00C20FE0, 0x00C20FF0, 0x00C21000). They are named in the
+  tables and in DESCRIPTIVE.tsv but not reconstructed.
+- The staged rows still disagree with each other at three addresses outside the window, exactly as they do at HEAD (gate table).
+
 ## Not done / limits
 
-- The table removals were checked against the census rows only (rows whose source names a window address). A removed spelling at an
-  address outside the window could still be bound by a landed row that names no window address; the lander's witness stage should
-  re-derive those 16 lines (`TABLE_EDITS.tsv`, removals whose target is outside 0x00C20720..0x00C21D60).
 - The eight non-const `IsActive` callers and 0x00C12940 were not respelled (outside the window, see above).
 - `IsAudible` and `GetGain` were kept although the position reading suggests better names.
 - File renames (e.g. `CSoundEvent_GetLevel_00c20be0.cpp`, `CUnprovenStateObject00C20720_...`) were not staged.
-- The relocation-reader patch was proven on 210 gradings (111 HEAD, 99 staged and census), not on the whole catalog.
+- The relocation-reader patch was proven on 231 gradings (111 HEAD, 120 staged and census), not on the whole catalog.
 - The four vftable slot functions 0x00C20FD0, 0x00C20FE0, 0x00C20FF0, 0x00C21000 are named but not authored as rows.

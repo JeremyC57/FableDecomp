@@ -66,8 +66,6 @@ reloc_bindings	add	?GetPan@CQuadHolder@@QBEMXZ	00c345f0	00c21a50
 reloc_bindings	add	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	00c34410	00c21a50
 reloc_bindings	add	?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	00c26410	00c20950
 reloc_bindings	add	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	00c26480	00c209c0
-reloc_bindings	add	?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	00c26410	00c20ce0
-reloc_bindings	add	?Stop@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	00c26480	00c20ce0
 reloc_bindings	add	?SetPosition@CPositionHolder@@QAE_NMM@Z	00c34530	00c20e80
 reloc_bindings	add	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z	00c20be0	00c21040
 reloc_bindings	add	?StopVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c20bb0	00c21560

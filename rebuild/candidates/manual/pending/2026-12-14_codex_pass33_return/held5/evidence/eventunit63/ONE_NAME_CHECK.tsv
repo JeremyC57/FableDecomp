@@ -1,17 +1,19 @@
 target	catalog_name	verdict	staged_self	staged_binders	other_landed_spellings
-00000000	-	OK		__except_list <- 00c115d0,00c11950,00c11f50,00c120a0,00c12140,00c12270,00c12300,00c123b0,00c12460,00c12520,00c125e0,00c12680,00c12720,00c127c0,00c12880,00c12940,00c13470,00c13620,00c21040,00c21780,00c21ba0,00c22100,00c22840,00c239b0,00c271f0	
+00000000	-	OK		__except_list <- 00c115d0,00c11950,00c11f50,00c120a0,00c12140,00c12270,00c12300,00c123b0,00c12460,00c12520,00c125e0,00c12680,00c12720,00c127c0,00c12880,00c12940,00c13470,00c13620,00c13700,00c21040,00c21780,00c21ba0,00c22100,00c22840,00c239b0,00c271f0	
 00bfe9bc	MSVCR71.DLL::operator_delete	OK		??3@YAXPAX@Z <- 00c12140,00c13470,00c21780	
 00bfea1a	operator new	OK		??2@YAPAXI@Z <- 00c21780	
 00bfea70	__ftol2	OK		__ftol2 <- 00c271f0	
 00bfeb1c	MSVCR71.DLL::operator_delete[]	OK		??_V@YAXPAX@Z <- 00c23ba0	
 00bfeb22	MSVCR71.DLL::operator_new[]	OK		??_U@YAPAXI@Z <- 00c239b0	
 00bfeed8	`eh_vector_destructor_iterator'	OTHER_CALLERS_DIFFER		??_M@YGXPAXIHP6EX0@Z@Z <- 00c23ba0	___ehvec_dtor@16 (self) <- 00bfeed8
-00c0ba40	CString::~CString	OTHER_CALLERS_DIFFER		??1CString@@QAE@XZ <- 00c12720,00c127c0,00c13620,00c21040,00c22840,00c239b0	??1CString_00c0e360@@QAE@XZ <- 00c0e360
+00c0b130	CAudioParamBlock::GetPitch	OTHER_CALLERS_DIFFER		?GetPitch@CAudioParamBlock@@QBEMMG@Z <- 00c34410	?Apply@CTarget_00c15c00@@QAEMPAXG@Z <- 00c15c00
+00c0b420	CTarget::Apply	OTHER_CALLERS_DIFFER		?GetGain@CAudioParamBlock@@QBEMMG@Z <- 00c34440	?Apply@CTarget@@QAEXMG@Z <- 00c15a70
+00c0ba40	CString::~CString	OTHER_CALLERS_DIFFER		??1CString@@QAE@XZ <- 00c12720,00c127c0,00c13620,00c13700,00c21040,00c22840,00c239b0	??1CString_00c0e360@@QAE@XZ <- 00c0e360
 00c0bfe0	CString::CString	OTHER_CALLERS_DIFFER		??0CString@@QAE@PBD@Z <- 00c21040	??0CString (self) <- 00c0bfe0
 00c0dab0	CString::CString	OTHER_CALLERS_DIFFER		??0CString@@QAE@ABV0@@Z <- 00c21040	??0CMemberN@@QAE@PAX@Z <- 00c1fcc0 | ??0CShaderResourceBase_00c3b710@@QAE@ABU0@@Z <- 00c3b670
-00c0dec0	CString::operator<<(char const *)	OK		??6CString@@QAIAAV0@PBD@Z <- 00c13620,00c21040,00c22840,00c239b0	
+00c0dec0	CString::operator<<(char const *)	OK		??6CString@@QAIAAV0@PBD@Z <- 00c13620,00c13700,00c21040,00c22840,00c239b0	
 00c0ded0	CString::operator<<(double)	OK		??6CString@@QAIAAV0@N@Z <- 00c21040	
-00c0df00	CString::operator<<(long)	OK		??6CString@@QAIAAV0@J@Z <- 00c13620,00c21040,00c22840,00c239b0	
+00c0df00	CString::operator<<(long)	OK		??6CString@@QAIAAV0@J@Z <- 00c13620,00c13700,00c21040,00c22840,00c239b0	
 00c0df10	CString::operator<<(unsigned long)	OK		??6CString@@QAIAAV0@K@Z <- 00c21040	
 00c0ffc0	PKCProtectionInstance::PKCProtectionInstance	OK		??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z <- 00c115d0,00c11950,00c11f50,00c120a0,00c12140,00c12270,00c12300,00c123b0,00c12460,00c12520,00c125e0,00c12680,00c12720,00c127c0,00c12880,00c12940,00c13470,00c271f0	
 00c0ffe0	PKCProtectionInstance::~PKCProtectionInstance	OK		??1PKCProtectionInstance@@QAE@XZ <- 00c115d0,00c11950,00c11f50,00c120a0,00c12140,00c12270,00c12300,00c123b0,00c12460,00c12520,00c125e0,00c12680,00c12720,00c127c0,00c12880,00c12940,00c13470,00c271f0	
@@ -40,10 +42,10 @@ target	catalog_name	verdict	staged_self	staged_binders	other_landed_spellings
 00c12940	CSoundEventManager::StartEvent	OK	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z		
 00c13470	CSoundEventManager::~CSoundEventManager	OK	??1CSoundEventManager@@QAE@XZ		
 00c13620	PKCFrallocStatic<CSoundEvent>::Get	STAGED_SPLIT	?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z	??ACSoundEventPool@@QAEAAUCSoundEvent@@K@Z <- 00c11cb0 | ?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K@Z <- 00c120a0,00c12460,00c12520 | ?Get@CEntityArray_00c12270@@QAEPAUCSoundEvent@@K@Z <- 00c12270 | ?Get@CPanelItemArray@@QAEPAUCSoundEvent@@K@Z <- 00c12300 | ?Get@CSoundEventPool@@QAEPAUCSoundEvent@@K@Z <- 00c123b0,00c125e0,00c12680,00c12720,00c12880 | ?GetAt@CSoundEventPool@@QAEPAUCSoundEvent@@K@Z <- 00c12140	
-00c13700	PKCFrallocStatic<CPlaybackSlot>::Get	STAGED_SPLIT		?Get@?$PKCFrallocStatic@UCPlaybackSlot@@@@QAEPAUCPlaybackSlot@@K@Z <- 00c11f50 | ?Get@CPlaybackPool_00c127c0@@QAEPAUCPlaybackSlot_00c127c0@@K@Z <- 00c127c0	?Get@CCheckedArray@@QAEPAUCEntry@@K@Z <- 00c12000
+00c13700	PKCFrallocStatic<CPlaybackSlot>::Get	STAGED_SPLIT	?Get@?$PKCFrallocStatic@UCPlaybackSlot@@@@QAEPAUCPlaybackSlot@@K@Z	?Get@?$PKCFrallocStatic@UCPlaybackSlot@@@@QAEPAUCPlaybackSlot@@K@Z <- 00c11f50 | ?Get@CPlaybackPool_00c127c0@@QAEPAUCPlaybackSlot_00c127c0@@K@Z <- 00c127c0	?Get@CCheckedArray@@QAEPAUCEntry@@K@Z <- 00c12000
 00c14560	PKCWorkerQueue_00c14560::~PKCWorkerQueue_00c14560	OTHER_CALLERS_DIFFER		??1PKCWorkerQueue_00c14560@@QAE@XZ <- 00c13470	??1PKCWorkerQueue_00c14560@ (self) <- 00c14560
 00c14630	PKCWorkerQueue_00c14630::~PKCWorkerQueue_00c14630	OTHER_CALLERS_DIFFER		??1PKCWorkerQueue_00c14630@@QAE@XZ <- 00c13470	??1PKCWorkerQueue_00c14630@ (self) <- 00c14630
-00c16750	CDebugBreak::CDebugBreak	OK		??0CDebugBreak@@QAE@XZ <- 00c13620,00c22840,00c239b0	
+00c16750	CDebugBreak::CDebugBreak	OK		??0CDebugBreak@@QAE@XZ <- 00c13620,00c13700,00c22840,00c239b0	
 00c1b9c0	CSoundPlayParameters::GetVolume	OTHER_CALLERS_DIFFER		?GetVolume@CSoundPlayParameters@@QBEMXZ <- 00c12940	?GetGain@CSoundPlayParameters@@QBEMXZ <- 00c20580 | ?GetLevel@CChickenSign@@QAEMXZ (self) <- 00c1b9c0
 00c1b9e0	CSoundPlayParameters::GetPitch	OTHER_CALLERS_DIFFER		?GetPitch@CSoundPlayParameters@@QBEMXZ <- 00c12940	?GetFloatTLX@CGraphicFrameData@@QAEMXZ (self) <- 00c1b9e0
 00c1ba00	CSoundPlayParameters::GetPan	OTHER_CALLERS_DIFFER		?GetPan@CSoundPlayParameters@@QBEMXZ <- 00c12940	?GetPitchVar@CSoundPlayParameters@@QBEMXZ <- 00c20580 | ?GetU1@CGenericVertex@@QAEMXZ (self) <- 00c1ba00
@@ -60,14 +62,19 @@ target	catalog_name	verdict	staged_self	staged_binders	other_landed_spellings
 00c1bbc0	CSoundPlayParameters::SetPriority	OTHER_CALLERS_DIFFER		?SetPriority@CSoundPlayParameters@@QAEXJ@Z <- 00c12940	?Set14@CRecordBuilder_00c16310@@QAEXJ@Z <- 00c16310 | ?SetCurrentMapNumber_a@CThing@@QAEXG@Z (self) <- 00c1bbc0 | ?SetPriority@CSoundPlayParameters@@QAEXI@Z <- 00c2e2b0 | ?SetWordA@CChickenSign@@QAEXG@Z <- 00c1bc90
 00c1bc90	CChickenSign::Init	OTHER_CALLERS_DIFFER		?Initialise@CSoundPlayParameters@@QAEXXZ <- 00c12940	?Init@CChickenSign@@QAEXXZ (self) <- 00c1bc90
 00c1bd10	CSoundPlayParameters::CSoundPlayParameters	OTHER_CALLERS_DIFFER		??0CSoundPlayParameters@@QAE@XZ <- 00c12940	??0CRecordBuilder_00c16310@@QAE@XZ <- 00c16310
-00c1bd60	CFloatPair::SetX	OK		?SetX@CFloatPair@@QAEXM@Z <- 00c34370	
-00c1bd70	CFloatPair::SetY	OK		?SetY@CFloatPair@@QAEXM@Z <- 00c34370	
+00c1bd40	CFloatPair::GetX	OK	?GetX@CFloatPair@@QBEMXZ	?GetX@CFloatPair@@QBEMXZ <- 00c34530	
+00c1bd50	CFloatPair::GetY	OTHER_CALLERS_DIFFER	?GetY@CFloatPair@@QBEMXZ	?GetY@CFloatPair@@QBEMXZ <- 00c34530	?GetValue@CFractalSource_00c457e0@@QAEMXZ <- 00c457e0
+00c1bd60	CFloatPair::SetX	OK	?SetX@CFloatPair@@QAEXM@Z	?SetX@CFloatPair@@QAEXM@Z <- 00c34370,00c34530	
+00c1bd70	CFloatPair::SetY	OK	?SetY@CFloatPair@@QAEXM@Z	?SetY@CFloatPair@@QAEXM@Z <- 00c34370,00c34530	
+00c1bda0	CDistanceFalloff_00c1bda0::GetAttenuation	OTHER_CALLERS_DIFFER		?GetAttenuation@CDistanceFalloff@@QBEMM@Z <- 00c34440	?Calculate@CFalloffCurve_00c1bda0@@QAEMM@Z <- 00c458a0 | ?GetAttenuation@CDistanceFalloff_00c1bda0@@QAEMM@Z (self) <- 00c1bda0
 00c1c070	C3DVector::SwapYZ	OK		?SwapYZ@C3DVector@@QBE?AV1@XZ <- 00c271f0	
 00c1c230	CAudioResources::~CAudioResources	OK		??1CAudioResources@@QAE@XZ <- 00c13470	
 00c1c460	CAudioResources::UpdateSourcePositions	OK		?UpdateSourcePositions@CAudioResources@@QAEXXZ <- 00c271f0	
 00c1c6a0	CAudioResources::Update	OK		?Update@CAudioResources@@QAEXXZ <- 00c12880	
 00c1ea60	CSoundSample::LoadData	OK	?LoadData@CSoundSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	?LoadData@CSoundSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z <- 00c21780	
 00c1ea80	CSoundSample::GetSize	OTHER_CALLERS_DIFFER		?GetSize@CSoundSample@@QAEJXZ <- 00c21780	?GetMemoryFootprint@CMap@@QAEJXZ (self) <- 00c1ea80
+00c20340	CSoundPosition::GetDistance	OTHER_CALLERS_DIFFER		?GetDistance@CVoicePosition@@QBEMPBUCVector3@@@Z <- 00c34440	?GetDistance@CSoundPosition@@QBEMABVC3DVector@@@Z (self) <- 00c20340
+00c20370	CTCScriptedControl::IsActive	OTHER_CALLERS_DIFFER		?UIStyleRecordEquals@@YI_NPBUSUIStyleRecord_00c345b0@@0@Z <- 00c345b0	?CTCScriptedControl_IsActive@@YIHPAVCTCScriptedControl@@0@Z (self) <- 00c20370
 00c20390	CSoundPosition::CSoundPosition	OTHER_CALLERS_DIFFER		??0CSoundPosition@@QAE@XZ <- 00c20a20	??0CNavigationLayer@@QAE@XZ <- 00c10a30 | ??0COcclusionBase_00c20390@@QAE@XZ <- 00c34320 | ??0CPosition_00c2bb10@@QAE@XZ <- 00c2bb10
 00c20580	CSoundPlayParameterOverride::ApplyTo	OK		?ApplyTo@CSoundPlayParameterOverride@@QBEXAAUCSoundPlayParameters@@@Z <- 00c12940	
 00c206e0	CSoundEvent::GetPlaybackKind	OK	?GetPlaybackKind@CSoundEvent@@QAEJXZ	?GetPlaybackKind@CSoundEvent@@QAEJXZ <- 00c213b0	
@@ -124,14 +131,14 @@ target	catalog_name	verdict	staged_self	staged_binders	other_landed_spellings
 00c21ba0	CSoundEvent::CSoundEvent	OK	??0CSoundEvent@@QAE@XZ	??0CSoundEvent@@QAE@XZ <- 00c239b0	
 00c21c20	CSoundEvent::Initialise	STAGED_SPLIT	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N555@Z <- 00c12940	
 00c21d50	CSoundEvent::GetIndexSlot	OK	?GetIndexSlot@CSoundEvent@@UAEPAJXZ		
-00c21df0	CSoundEventSet::IsBusy	OK		?IsBusy@CSoundEventSet@@QAEJXZ <- 00c11f00	
+00c21df0	CSoundEventSet::IsBusy	OK	?IsBusy@CSoundEventSet@@QAEJXZ	?IsBusy@CSoundEventSet@@QAEJXZ <- 00c11f00	
 00c21e20	CLookupOwner_00c21e20::FindInChildThenSelf	OTHER_CALLERS_DIFFER		?Find@CSoundEventSet@@QAEPAUCObserver@@PAX@Z <- 00c115d0	?Find@CObservable@@QAEPAUCObserver@@PAX@Z <- 00c113b0 | ?Find@CObservable_00c11330@@QAEPAUCObserver_00c11330@@PAX@Z <- 00c11330 | ?Find@CObservable_00c114b0@@QAEPAUCObserver_00c114b0@@PAX@Z <- 00c114b0 | ?Find@CObservable_00c11650@@QAEPAUCObserver_00c11650@@PAX@Z <- 00c11650 | ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z <- 00c11c00 | ?FindInChildThenSelf@CLookupOwner_00c21e20@@QAEPAUCObject@@J@Z (self) <- 00c21e20 | ?FindInChildThenSelf@CSoundEventSet@@QAEPAVCSoundEvent@@J@Z <- 00c11520
 00c21e50	CSoundEventSet::GetFreeSlot	OK		?GetFreeSlot@CSoundEventSet@@QAEPAXXZ <- 00c10c90,00c10cd0	
 00c21e60	CSoundEventSet::FindItem	OK	?FindItem@CSoundEventSet@@QAEPAUCSoundEvent@@K@Z	?FindItem@CSoundEventSet@@QAEPAUCSoundEvent@@K@Z <- 00c11f00	
 00c21e90	NScript::CIsThingAlive::operator()	OTHER_CALLERS_DIFFER		?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z <- 00c271f0	?Op@C@@QAEXXZ (self) <- 00c21e90
 00c21eb0	CSoundEventSet::FindEntry	OK	?FindEntry@CSoundEventSet@@QAEPAUCSoundEventEntry@@K@Z	?FindEntry@CSoundEventSet@@QAEPAUCSoundEventEntry@@K@Z <- 00c10c90	
-00c21ee0	CRegistryOwner_00c21ee0::Lookup	OTHER_CALLERS_DIFFER		?FindNext@CRegistry_00c11950@@QAEPAUCSoundEvent@@PAX@Z <- 00c11950	?Lookup@CRegistryOwner_00c21ee0@@QAEJJ@Z (self) <- 00c21ee0
-00c21f30	CTCInventoryAbilities::AddLearnedExpression	OTHER_CALLERS_DIFFER		?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z <- 00c21620	?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z (self) <- 00c21f30
+00c21ee0	CRegistryOwner_00c21ee0::Lookup	STAGED_SPLIT	?Lookup@CRegistryOwner_00c21ee0@@QAEJJ@Z	?FindNext@CRegistry_00c11950@@QAEPAUCSoundEvent@@PAX@Z <- 00c11950	
+00c21f30	CTCInventoryAbilities::AddLearnedExpression	STAGED_SPLIT	?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z	?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z <- 00c21620	
 00c21f50	_unattributed::WriteToFile_00c21f50	OTHER_CALLERS_DIFFER		?FindNext@CSoundEventSet@@QAEPAUCItem_00c12140@@PAUCTarget_00c12140@@@Z <- 00c12140	?WriteToFile_00c21f50@CChunkedFileRawDataChunk_00c21f50@@QAEJPAX@Z (self) <- 00c21f50
 00c21fa0	_unattributed::WriteToFile_00c21fa0	OTHER_CALLERS_DIFFER		?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z <- 00c12520	?WriteToFile_00c21fa0@CChunkedFileRawDataChunk_00c21fa0@@QAEJPAX@Z (self) <- 00c21fa0
 00c21ff0	_unattributed::WriteToFile_00c21ff0	OTHER_CALLERS_DIFFER		?FindWithField10@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z <- 00c12460	?WriteToFile_00c21ff0@CChunkedFileRawDataChunk_00c21ff0@@QAEJPAX@Z (self) <- 00c21ff0
@@ -140,6 +147,7 @@ target	catalog_name	verdict	staged_self	staged_binders	other_landed_spellings
 00c22260	CUnprovenCollectionOwner_00C22260::ApplyFilter	OTHER_CALLERS_DIFFER		?Remove@CSoundEventSet@@QAEXPAUCTarget_00c12140@@@Z <- 00c12140	?ApplyFilter@CUnprovenCollectionOwner_00C22260@@QAEXPAX@Z (self) <- 00c22260
 00c222b0	CTCInventoryAbilities::AddLearnedExpression	OTHER_CALLERS_DIFFER		?AddGroup@CSteeringGroupList@@QAEXPAUCSteeringGroup@@@Z <- 00c29ee0	?AddLearnedExpression@CTCInventoryAbilities@@QAEXJ@Z (self) <- 00c222b0
 00c22520	CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet	OK		??1CSoundEventSet@@QAE@XZ <- 00c13470	
+00c22820	CTexture::GetNoLevels	OTHER_CALLERS_DIFFER		?remove_00c22820@TList@@QAEXABQAVCTCBase@@@Z <- 00c21f30	?GetNoLevels@@YIJPAVCTexture@@HPAX@Z (self) <- 00c22820
 00c22840	PKCFrallocStatic<CSoundEvent>::Return	STAGED_SPLIT	?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z	?InitEntry@CEventSubscription_00c239b0@@QAEXPAUCSoundEvent@@@Z <- 00c239b0	
 00c239b0	_global::NScript_CEvent_InitializeSubscriptions	OTHER_CALLERS_DIFFER	??0CEventSubscription_00c239b0@@QAE@K@Z		??0CTable_00c239b0@@QAE@J@Z <- 00c222d0
 00c23ba0	CVtable_012b3a94::~CVtable_012b3a94	OTHER_CALLERS_DIFFER	??1CVtable_012b3a94		??1CVtable_012b3a94@@QAE@XZ <- 00c22520
@@ -157,8 +165,8 @@ target	catalog_name	verdict	staged_self	staged_binders	other_landed_spellings
 00c262e0	CStreamBuffer::Attach	OTHER_CALLERS_DIFFER		?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSoundSample@@JJ@Z <- 00c21780	?Attach@CStreamBuffer@@QAEXPAUCPanel@@PAUCSoundSample@@JJ@Z (self) <- 00c262e0 | ?Attach@CStreamBuffer@@QAEXPAVCPooledResourceManager@@PAVCSoundSample@@JJ@Z <- 00c267e0
 00c26390	CStreamBuffer::Release	STAGED_SPLIT		?Detach@CEntry_00c12140@@QAEXPAUCSoundEventManager@@@Z <- 00c12140 | ?Release@CStreamBuffer@@QAEXPAUCSoundEventManager@@@Z <- 00c21780	?Detach@CItem_00c26de0@@QAEXPAUCOwner_00c26de0@@@Z <- 00c26de0 | ?Release@CStreamBuffer@@ (self) <- 00c26390 | ?Release@CStreamBuffer@@QAEXPAUCPanel@@@Z <- 00c22080 | ?Release@CStreamBuffer@@QAEXPAVCPooledResourceManager@@@Z <- 00c267e0
 00c26400	CStreamBuffer::~CStreamBuffer	STAGED_SPLIT		??1CEntry_00c12140@@QAE@XZ <- 00c12140 | ??1CStreamBuffer@@QAE@XZ <- 00c21780	??1CItem_00c26de0@@QAE@XZ <- 00c26de0 | ?M@C00c26400@@QAEXXZ (self) <- 00c26400
-00c26410	CStreamBuffer::AddUsers	STAGED_SPLIT		?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z <- 00c20950,00c20a20 | ?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z <- 00c20ce0	
-00c26480	CStreamBuffer::RemoveUsers	STAGED_SPLIT		?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z <- 00c209c0,00c20b50 | ?Stop@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z <- 00c20ce0	
+00c26410	CStreamBuffer::AddUsers	OK	?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z <- 00c20950,00c20a20,00c20ce0	
+00c26480	CStreamBuffer::RemoveUsers	OK	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z <- 00c209c0,00c20b50,00c20ce0	
 00c26580	CPooledResource::Deactivate	STAGED_SPLIT		?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z <- 00c12460,00c12520 | ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z <- 00c123b0 | ?Reset@CItem_00c12140@@QAEXPAUCSoundEventManager@@@Z <- 00c12140	?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z <- 00c265e0
 00c271b0	-	OK		?FullRange@@YGMJJJJ@Z <- 00c271f0	
 00c271e0	CPhysicalPlayer::UpdateManagerTime	OK		?UpdateManagerTime@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@@Z <- 00c271f0	
@@ -169,8 +177,13 @@ target	catalog_name	verdict	staged_self	staged_binders	other_landed_spellings
 00c27b70	CPKVoiceParams::GetTrackBit0	OK		?GetTrackBit0@CPKVoiceParams@@QBE_NXZ <- 00c12940	
 00c27b80	CPKVoiceParams::GetTrackBit1	OK		?GetTrackBit1@CPKVoiceParams@@QBE_NXZ <- 00c12940	
 00c27b90	CPKVoiceParams::GetTrackBit2	OK		?GetTrackBit2@CPKVoiceParams@@QBE_NXZ <- 00c12940	
+00c283c0	PKCHandleBasedMemoryPool::Lock	OK		?Lock@PKCHandleBasedMemoryPool@@QAEXJ@Z <- 00c26410	
+00c283e0	PKCHandleBasedMemoryPool::Unlock	OK		?Unlock@PKCHandleBasedMemoryPool@@QAEXJ@Z <- 00c26480	
 00c28c20	PKCHandleBasedMemoryPool::Allocate	OTHER_CALLERS_DIFFER		?Allocate@PKCHandleBasedMemoryPool@@QAEJPAJJ@Z <- 00c22100	?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z (self) <- 00c28c20
+00c29dc0	CSoundEventGroup::GetPositionFlag	OK	?GetPositionFlag@CSoundEventGroup@@UAE_NPAUCSoundEventManager@@@Z		
+00c29ec0	CSteeringGroup::AddAgent	OTHER_CALLERS_DIFFER	?AddAgent@CSteeringGroup@@QAEXPAVCSteeringAgent@@@Z		?AddMember@CSoundGroup_00c29ec0@@QAEXPAUCSoundInstance_00c131c0@@@Z <- 00c131c0 | ?Update@CTrailListener_00c29f70@@QAEXJ@Z <- 00c29f70
 00c29ee0	CSteeringGroup::RemoveAgent	STAGED_SPLIT	?RemoveAgent@CSteeringGroup@@QAEXPAUCSteeringWorld@@PAVCSteeringAgent@@@Z	?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z <- 00c21620	
+00c29f50	CSteeringGroup::CSteeringGroup	OTHER_CALLERS_DIFFER	??0CSteeringGroup		??0SEntry_00c24050@@QAE@XZ <- 00c24050
 00c2d7d0	CAudioFormat::GetBlockAlign	OK		?GetBlockAlign@CAudioFormat@@QAEKXZ <- 00c271f0	
 00c2d8e0	CTCTavernGame::IsBetting	OTHER_CALLERS_DIFFER		?HasLoop@CAudioFormat@@QAEJXZ <- 00c271f0	?IsBetting@@YI_NPAVCTCTavernGame@@@Z (self) <- 00c2d8e0
 00c2d900	_global::GetMember_dword0x4_00c2d900	OTHER_CALLERS_DIFFER		?GetLoopStart@CAudioFormat@@QBEKXZ <- 00c271f0	?DrawGetEnvironment@@YIHPBE@Z (self) <- 00c2d900 | ?GetLoopStart@CSampleInfo@@QBEKXZ <- 00c351b0
@@ -181,14 +194,14 @@ target	catalog_name	verdict	staged_self	staged_binders	other_landed_spellings
 00c33fd0	CODA_3DSourceSetPosition	OK		_CODA_3DSourceSetPosition@8 <- 00c271f0	
 00c34320	CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager	OTHER_CALLERS_DIFFER		??0COcclusion_00c21ba0@@QAE@XZ <- 00c21ba0	??0CEnginePrimitiveOcclusionManager@@QAE@XZ (self) <- 00c34320
 00c34370	CEnginePrimitiveOcclusionManager::Set	STAGED_SPLIT	?Set@CEnginePrimitiveOcclusionManager	?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z <- 00c21c20	
-00c34410	CVoiceParams::GetPitch	OTHER_CALLERS_DIFFER		?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z <- 00c20880,00c20950,00c20a20,00c20b00,00c21a50	?GetPitch@CVoiceParams@@QBEMPBUCVoiceContext@@@Z (self) <- 00c34410
-00c34440	CVoiceParams::GetGain	OTHER_CALLERS_DIFFER		?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z <- 00c20a20,00c20cb0,00c21a50	?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z (self) <- 00c34440
-00c344d0	CVoiceParams::SetPitchScale	OTHER_CALLERS_DIFFER		?SetFloat38@CUnprovenSoundParams_00c344d0@@QAEJM@Z <- 00c20c50	?SetPitchScale@CVoiceParams@@QAEHM@Z (self) <- 00c344d0
-00c34500	CVoiceParams::SetGainScale	OTHER_CALLERS_DIFFER		?SetUserGain@CUnprovenSoundParams_00c344d0@@QAEJM@Z <- 00c20c80	?SetGainScale@CVoiceParams@@QAEHM@Z (self) <- 00c34500
-00c34530	CPositionHolder::SetPosition	OK		?SetPosition@CPositionHolder@@QAE_NMM@Z <- 00c20e80	
+00c34410	CVoiceParams::GetPitch	STAGED_SPLIT	?GetPitch@CVoiceParams@@QBEMPBUCVoiceContext@@@Z	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z <- 00c20880,00c20950,00c20a20,00c20b00,00c21a50	
+00c34440	CVoiceParams::GetGain	STAGED_SPLIT	?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z	?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z <- 00c20a20,00c20cb0,00c21a50	
+00c344d0	CVoiceParams::SetPitchScale	STAGED_SPLIT	?SetPitchScale@CVoiceParams@@QAEHM@Z	?SetFloat38@CUnprovenSoundParams_00c344d0@@QAEJM@Z <- 00c20c50	
+00c34500	CVoiceParams::SetGainScale	STAGED_SPLIT	?SetGainScale@CVoiceParams@@QAEHM@Z	?SetUserGain@CUnprovenSoundParams_00c344d0@@QAEJM@Z <- 00c20c80	
+00c34530	CPositionHolder::SetPosition	OK	?SetPosition@CPositionHolder@@QAE_NMM@Z	?SetPosition@CPositionHolder@@QAE_NMM@Z <- 00c20e80	
 00c34580	CVoiceParams::SetUnprovenParameter28	OTHER_CALLERS_DIFFER		?Set2DPosition@CUnprovenSoundParams_00c344d0@@QAEJM@Z <- 00c20eb0	?SetUnprovenParameter28@CVoiceParams@@QAEHM@Z (self) <- 00c34580
-00c345b0	SUIStyleRecord_00c345b0::Assign	OTHER_CALLERS_DIFFER		?Set3DPosition@CUnprovenSoundParams_00c344d0@@QAEJABUCSoundPosition@@@Z <- 00c20e50	?Assign@SUIStyleRecord_00c345b0@@QAEJABU1@@Z (self) <- 00c345b0
-00c345f0	_global::GetMember_float0x28_00c345f0	OTHER_CALLERS_DIFFER		?GetPan@CQuadHolder@@QBEMXZ <- 00c20a20,00c21a50	?M@C00c345f0@@QAEMXZ (self) <- 00c345f0
+00c345b0	SUIStyleRecord_00c345b0::Assign	STAGED_SPLIT	?Assign@SUIStyleRecord_00c345b0@@QAEJABU1@@Z	?Set3DPosition@CUnprovenSoundParams_00c344d0@@QAEJABUCSoundPosition@@@Z <- 00c20e50	
+00c345f0	_global::GetMember_float0x28_00c345f0	STAGED_SPLIT	?M@C00c345f0@@QAEMXZ	?GetPan@CQuadHolder@@QBEMXZ <- 00c20a20,00c21a50	
 00c34600	CQuadHolder::GetValue	OK		?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ <- 00c20a20,00c21040,00c21330,00c213c0,00c21a50	
 00c351b0	CWeaponDrawState::Initialize	OTHER_CALLERS_DIFFER		?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z <- 00c20880,00c20950,00c20b00	?Initialize@CWeaponDrawState@@QAEXPBUCSampleSource@@PBUSPlayRequest@@M@Z (self) <- 00c351b0
 00c35370	CEnvelope_012b37dc::GetPosition	OK	?GetPosition@CEnvelope_012b37dc@@UAEXPAXPAUSEnvelopePosition_012b37dc@@@Z		
@@ -206,9 +219,10 @@ target	catalog_name	verdict	staged_self	staged_binders	other_landed_spellings
 012b3674	-	OK		??_7CSoundEvent@@6B@ <- 00c207f0,00c21ba0	
 012b37dc	-	OK		??_7CListener_00c21ba0@@6B@ <- 00c21ba0	
 012b3a94	-	STAGED_SPLIT		??_7CEventSubscription_00c239b0@@6B@ <- 00c239b0 | ??_7CVtable_012b3a94@@6B@ <- 00c23ba0	
-0139c900	-	OK		?_afxPchNil@@3PADA <- 00c13620,00c22840,00c239b0	
+012b40a4	-	OK		??_7CSteeringGroup@@6B@ <- 00c29f50	
+0139c900	-	OK		?_afxPchNil@@3PADA <- 00c13620,00c13700,00c22840,00c239b0	
 0143bafc	-	OK		?g_soundLock@@3VPKCCriticalSection@@A <- 00c271f0	
 0143bb14	-	STAGED_SPLIT		?g_lock_0143bb14@@3UCGlobalLockTarget@@A <- 00c12300 | ?g_lock_0143bb14@@3VPKCCriticalSection@@A <- 00c115d0,00c11950,00c11f50,00c120a0,00c12140,00c12270,00c123b0,00c12460,00c12520,00c125e0,00c12680,00c12720,00c127c0,00c12880,00c12940,00c13470	?g_AtmosProfileSection_0143bb14@@3PAEA <- 00c14820 | ?g_AudioProfileSection_0143bb14@@3PAEA <- 00c0aa10 | ?g_SteeringTimer@@3PADA <- 00c094a0 | ?g_settingsLock@@3UPKCCriticalSection@@A <- 00c14b50 | ?g_settingsLock@@3VPKCCriticalSection@@A <- 00c14b50
-0143bb2c	-	STAGED_SPLIT		?g_pfnAssertHook@@3P6IXPBD@ZA <- 00c13620,00c22840 | ?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA <- 00c239b0	?AssertHook_0143bb2c@@3P6IXPBD@ZA <- 00c0c0c0 | ?g_SteeringCallback@@3P6AXXZA <- 00c094a0 | ?g_pfnErrorReport@@3P6IXPBD@ZA <- 00c09920 | ?g_pfnLogSink@@3P6IXPBD@ZA <- 00c22b40
+0143bb2c	-	STAGED_SPLIT		?g_pfnAssertHook@@3P6IXPBD@ZA <- 00c13620,00c13700,00c22840 | ?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA <- 00c239b0	?AssertHook_0143bb2c@@3P6IXPBD@ZA <- 00c0c0c0 | ?g_SteeringCallback@@3P6AXXZA <- 00c094a0 | ?g_pfnErrorReport@@3P6IXPBD@ZA <- 00c09920 | ?g_pfnLogSink@@3P6IXPBD@ZA <- 00c22b40
 014400f4	-	OK		__imp__ceil <- 00c271f0	
 01440124	-	OTHER_CALLERS_DIFFER		__imp__rand <- 00c12940	?g_getCount@@3P6AHXZA <- 00c62350

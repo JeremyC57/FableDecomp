@@ -29,7 +29,6 @@ edit('00c20880',W,leaf='?WaitForMemory'+M)
 edit('00c20920',W,leaf='?StopWaitingForData'+M)
 edit('00c20b00',W,leaf='?PlayVirtual'+M)
 edit('00c20bb0',W,leaf='?StopVirtual'+M)
-edit('00c20ce0',W,leaf='?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z')
 edit('00c21780',W)
 # the stream buffer: the class name of the landed selves 0x00C26410 / 0x00C26480 (?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z, ?RemoveUsers@...),
 # bound here under exactly those spellings (was the stand-in CSoundChannel::Start / Stop)
@@ -39,6 +38,7 @@ edit('00c20950',W,[AU,RU,('m_pChannel->Start(manager,','m_pChannel->AddUsers((CP
 edit('00c209c0',W,[AU,RU,('channel->Stop(manager,','channel->RemoveUsers((CPanel*)manager,')],[('CSoundChannel','CStreamBuffer')],leaf='?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z')
 edit('00c20a20',W,[AU,RU,('m_pChannel->Start(manager,','m_pChannel->AddUsers((CPanel*)manager,')],[('CSoundChannel','CStreamBuffer')],leaf='?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z')
 edit('00c20b50',W,[AU,RU,('channel->Stop(manager,','channel->RemoveUsers((CPanel*)manager,')],[('CSoundChannel','CStreamBuffer')],leaf='?StopPhysical@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z')
+edit('00c20ce0',W,[AU,RU,('m_pChannel->Stop(manager,','m_pChannel->RemoveUsers((CPanel*)manager,'),('m_pChannel->Start(manager,','m_pChannel->AddUsers((CPanel*)manager,')],[('CSoundChannel','CStreamBuffer')],leaf='?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z')
 edit('00c21560',W,[('void* LeaveState2(','void  LeaveState2('),('void* LeaveState3(','struct CStreamBuffer* LeaveState3('),('void* LeaveState4(','void  LeaveState4('),
                    ('void* LeaveState5(','void  LeaveState5('),('void* LeaveState6(','struct CStreamBuffer* LeaveState6(')],
      [('LeaveState2','StopWaitingForData'),('LeaveState3','StopWaitingForPhysicalPlayer'),('LeaveState4','StopWaitingForMemory'),('LeaveState5','StopVirtual'),('LeaveState6','StopPhysical')])

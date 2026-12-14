@@ -128,12 +128,6 @@ WINS: 2
 00c20bb0   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
 00c20bb0   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
 00c20bb0   RELOCATION_MATCH PASS   StopVirtual
-00c20ce0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
-00c20ce0   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
-00c20ce0   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
-00c20ce0   WARN RELOC_NAME: ?Stop@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z -> 00c26480 labelled 'CStreamBuffer::RemoveUsers'
-00c20ce0   WARN RELOC_NAME: ?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z -> 00c26410 labelled 'CStreamBuffer::AddUsers'
-00c20ce0   RELOCATION_MATCH PASS   SetPriority
 00c20e80   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
 00c20e80   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
 00c20e80   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
@@ -196,3 +190,9 @@ WINS: 4
 00c20a20   WARN RELOC_NAME: ?GetPan@CQuadHolder@@QBEMXZ -> 00c345f0 labelled '_global::GetMember_float0x28_00c345f0'
 00c20a20   RELOCATION_MATCH PASS   PlayPhysical
 WINS: 4
+## 0x00C20CE0 after its stream-buffer respell (strict leaf + plain headers)
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20ce0   RELOCATION_MATCH PASS   SetPriority

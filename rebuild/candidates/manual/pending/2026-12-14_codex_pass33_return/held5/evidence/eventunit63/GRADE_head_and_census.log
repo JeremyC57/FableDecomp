@@ -244,3 +244,25 @@ WINS: 33
 00c213b0   RELOCATION_MATCH PASS   ForwardIgnoringArgs_00c213b0
 00c21d50   MATCH            PASS   sub_00c21d50
 WINS: 2
+## cen2: 20 more census rows (landed rows that name an address outside the window where a binding line is removed), final sandbox
+00c13700   RELOCATION_MATCH PASS   Get
+00c1bd40   MATCH            PASS   GetX
+00c1bd50   MATCH            PASS   GetY
+00c1bd60   MATCH            PASS   SetX
+00c1bd70   MATCH            PASS   SetY
+00c21df0   MATCH            PASS   IsBusy
+00c21ee0   MATCH            PASS   Lookup
+00c21f30   RELOCATION_MATCH PASS   AddLearnedExpression
+00c26410   RELOCATION_MATCH PASS   AddUsers
+00c26480   RELOCATION_MATCH PASS   RemoveUsers
+00c29dc0   MATCH            PASS   GetPositionFlag
+00c29ec0   MATCH            PASS   AddAgent
+00c29f50   RELOCATION_MATCH PASS   CSteeringGroup
+00c34410   RELOCATION_MATCH PASS   GetPitch
+00c34440   RELOCATION_MATCH PASS   GetGain
+00c344d0   MATCH            PASS   SetPitchScale
+00c34500   MATCH            PASS   SetGainScale
+00c34530   RELOCATION_MATCH PASS   SetPosition
+00c345b0   RELOCATION_MATCH PASS   Assign
+00c345f0   MATCH            PASS   GetMember_float0x28_00c345f0
+WINS: 20
