@@ -1,0 +1,43 @@
+action	symbol	target	witness	note
+delete	??0?$fpair_00a03bb0@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@QAE@XZ	00a03bb0	00445920	naming
+delete	??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z	004abe90	00eed6b0	naming
+delete	??0CElement12_004abe90@@QAE@ABU0@@Z	004abe90	00d34d10	naming
+rewitness	??0CScriptThing@@QAE@PAX@Z	004abe90	00ef2150	naming: residual binder(s) 00ef2150
+delete	??0CScriptThingRetail@@QAE@ABU0@@Z	004abe90	00cd2757	naming
+rewitness	??_7CScriptThingArg@@6B@	01238c8c	00edc720	naming: residual binder(s) 00edc720
+delete	??_7CSpawnedFuncEnemyDeath@@6B@	012f7ebc	00f083a0	naming
+delete	??_7CSpawnedFuncWatch@@6B@	012ed6b8	00e9dac0	naming
+rewitness	?Add@CQ_AcolyteParentScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	00cb7e50	00edc720	naming: residual binder(s) 00edc720
+delete	?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncEnemyDeath@@ABVCCharString@@@Z	00cb7e50	00f083a0	naming
+delete	?Add@CQ_MinionClifftopChaseScript@NScript@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00da7d30	naming
+delete	?Add@CV_IntroductionToTrophiesScript@NScript@@QAEXPAUCSpawnedFuncWatch@@ABVCCharString@@@Z	00cb7e50	00e9dac0	naming
+delete	?CompleteLoad@CFrameData@@QAEXXZ	009fc440	009ff710	naming
+delete	?CompleteLoad@CFrameData_009ff6b0@@QAEXXZ	009fc440	009ff6b0	naming
+delete	?ConvertToMeshStats@C3DMeshLODInfo@@QAEXXZ	00a24870	00a249a0	naming
+delete	?DeleteData@@YIXPAUCGuiVar@@@Z	00cb8d10	00cb7e50	naming
+delete	?GetDeviceNumber@CActiveJoystick@@QBEJXZ	0049bb40	0042e3ee	naming
+delete	?GetMouseWheel@CInputEvent@@QBEMXZ	00a03bb0	0042e3ee	naming
+rewitness	?GetWheelDelta@CInputEvent@@QBEMXZ	00a03bb0	0068b2e0	naming: residual binder(s) 0068b2e0,0068b7c0,00691130
+delete	?HandleNull@CScriptThing@@QAEXPAV1@@Z	004abe90	004abe60	naming
+delete	?IsLocked@CActiveJoystick@@QBE_NXZ	0049bb50	0042e3ee	naming
+delete	?M@P@@QAEXPAUS@@@Z	009fc020	009fc440	naming
+rewitness	?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	005fb140	0068b2e0	naming: residual binder(s) 0068b2e0,0068b7c0
+delete	?ProcessInput@CConsole@@QAEXABVCInputEvent@@@Z	009ea530	0042e3ee	naming
+delete	?RemoveFromList@C3DMeshLODInfo_Methods@@QAEXXZ	009fc440	00a24870	naming
+delete	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@QAEXPAVCEngineInternalPrimitiveRepeatedZSprite@@@Z	00baa870	00bac0f0	naming
+delete	?SetPredicate@CSignpost@CPersonalScript_alextestScript@NScript@@QAEXABVCIsThingAlive@3@@Z	00f35b10	00eed6b0	naming
+delete	?UploadFrame@CFrameData@@QAE_N_N@Z	009ff220	009ff710	naming
+delete	?UploadFrame@CFrameData_009ff6b0@@QAE_NJ@Z	009ff220	009ff6b0	naming
+delete	?WatchForAcolyteDeath@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	00e6ad20	00e6aac0	naming
+delete	?WatchForAcolyteHit@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	00e6af20	00e6aac0	naming
+delete	?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00e9dc80	00e9dac0	naming
+delete	?_M_fill_insert@CSortList@@QAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@KABQAV2@@Z	00bac800	00bac0f0	naming
+add	?ConvertToMeshStats@C3DMeshLODInfo@@AAEXXZ	00a24870	00a249a0	naming
+add	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z	00baa870	00bac0f0	naming
+add	?_M_fill_insert@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@IABQAV3@@Z	00bac800	00bac0f0	naming
+add	?DeleteData@?$CCountedPointer@VCSpawnedFuncBase@@@@SIXPAX@Z	00cb8d10	00cb7e50	naming
+add	??_7?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@6B@	012e84d4	00e6aac0	naming
+add	?WatchForAcolyteDeath@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z	00e6ad20	00e6aac0	naming
+add	?WatchForAcolyteHit@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z	00e6af20	00e6aac0	naming
+add	??_7?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@6B@	012ed6b8	00e9dac0	naming
+add	?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXVCScriptThing@@@Z	00e9dc80	00e9dac0	naming

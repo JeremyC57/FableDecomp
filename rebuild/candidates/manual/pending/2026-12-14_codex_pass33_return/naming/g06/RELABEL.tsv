@@ -1,0 +1,16 @@
+00445920	CGamePlayerInterface	GetMouseWheelMovement
+0049bb50	CGameJoystickManager	HasExplicitMainPlayerJoystickDeviceNumber
+009fc440	CResource	RemoveFromResourceList
+00a03bb0	CInputEvent	GetMouseWheelMovement
+00cb8d10	CCountedPointer<class_CSpawnedFuncBase>	DeleteData
+00d34d10	std	uninitialized_fill_n<class_CScriptThing_*,_unsigned_int,_class_CScriptThing>
+00e23eb0	NScript::CQR_EscortTraderScript	ForceEnableWait
+00e23f30	NScript::CQR_EscortTraderScript::CTraderToEscort	GetRandomSpeech
+00e24090	NScript::CQR_EscortTraderScript	ForceDisableFollow
+00e24210	NScript::CQR_EscortTraderScript	InFinalRegion
+00e24260	NScript::CQR_EscortTraderScript	GetTraderRandomSpeechEnabled
+00e242d0	NScript::CQR_EscortTraderScript	ExpressionEnableFollow
+00e24450	NScript::CQR_EscortTraderScript	ExpressionEnableWait
+00eb6200	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	AttackHero
+00f14270	NScript::CQ_ArenaScript	GetFanfareMusic
+00f36ee0	CGPUScratchBufferTextureManager	StartTextureUse

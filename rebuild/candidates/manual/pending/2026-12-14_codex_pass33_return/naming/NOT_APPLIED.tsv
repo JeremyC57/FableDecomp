@@ -140,6 +140,14 @@ respell/0064a515	0064a515	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: G
 respell/00656ba2	00656ba2	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
 respell/00656bd8	00656bd8	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
 respell/00656caa	00656caa	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+respell/00b91460	00b91460	g06: PACKAGE_RELATIVE_INCLUDE: the unit includes ../00b90270/00b90270.cpp (a sibling unit by package path); the compile never finishes outside the package layout
+respell/00d167c0	00d167c0	g06: PK: 2 gained copies not EQ and reachable
+respell/00d169e0	00d169e0	g06: PK: 2 gained copies not EQ and reachable
+respell/00d16dc0	00d16dc0	g06: PK: 2 gained copies not EQ and reachable
+respell/00d9d4f0	00d9d4f0	g06: PK: 2 gained copies not EQ and reachable
+respell/00e1f3e0	00e1f3e0	g06: PK: 2 gained copies not EQ and reachable
+respell/00e38f80	00e38f80	g06: PK: 2 gained copies not EQ and reachable
+respell/00f08a30	00f08a30	g06: PK: 2 gained copies not EQ and reachable
 respell/00a15140	00a15140	g10: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a76060	00a76060	g10: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a792e0	00a792e0	g10: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)

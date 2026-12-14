@@ -1,0 +1,31 @@
+address	from	to	self_leaf
+00445920	split_fixable	agree_pdb	?GetMouseWheelMovement@CGamePlayerInterface@@QBEMABVCInputEvent@@@Z
+0049bb40	split_fixable	agree_pdb	?GetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QBEJXZ
+0049bb50	split_fixable	agree_pdb	?HasExplicitMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QBE_NXZ
+004abe60	rtti_identified	agree_pdb	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ
+0068ae30	rtti_identified	agree_pdb	?ProcessInput@CInputProcessInventoryMapScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+009ea530	split_fixable	agree_pdb	?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z
+009fc020	split_fixable	agree_pdb	?RemoveResource@CResourceList@@QAEXAAVCResource@@@Z
+009fc440	split_fixable	agree_pdb	?RemoveFromResourceList@CResource@@QAEXXZ
+009ff220	split_fixable	agree_pdb	?UploadFrame@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z
+00a24870	split_unknown	agree_pdb	?ConvertToMeshStats@C3DMeshLODInfo@@AAEXXZ
+00baa870	agree_unverified	agree_pdb	
+00cb8d10	split_unknown	agree_pdb	?DeleteData@?$CCountedPointer@VCSpawnedFuncBase@@@@SIXPAX@Z
+00cd2757	split_fixable	agree_pdb	??0CScreenFilterSThingByPass@@QAE@AAVCScriptThing@@_N@Z
+00d34d10	standin	agree_descriptive	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z
+00daada0	standin	agree_pdb	?OnPersist@CQ_NewOakValeIntroScript@NScript@@UAEXAAVCPersistContext@@@Z
+00e23eb0	agree_unverified	agree_pdb	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e23f30	agree_unverified	agree_pdb	?GetRandomSpeech@CTraderToEscort@CQR_EscortTraderScript@NScript@@AAE?AVCCharString@@XZ
+00e24090	agree_unverified	agree_pdb	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e24210	agree_unverified	agree_pdb	?InFinalRegion@CQR_EscortTraderScript@NScript@@QAE_NXZ
+00e24260	agree_unverified	agree_pdb	?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@NScript@@QAE_NXZ
+00e242d0	agree_unverified	agree_pdb	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
+00e24450	agree_unverified	agree_pdb	?ExpressionEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
+00e6ad20	split_fixable	agree_pdb	?WatchForAcolyteDeath@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z
+00e6af20	split_unknown	split_fixable	?WatchForAcolyteHit@CV_ChapelOfEvilScript@@QAEXVCScriptThing@@@Z
+00e9dc80	split_fixable	agree_pdb	?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXVCScriptThing@@@Z
+00eb6200	agree_unverified	agree_pdb	?AttackHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00f14270	split_fixable	agree_pdb	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z
+00f36ee0	split_fixable	agree_pdb	?StartTextureUse@CGPUScratchBufferTextureManager@@QAEPAVCTexture@@J@Z
+012e84d4	-	agree_pdb	
+012ed6b8	agree_std	agree_pdb	
