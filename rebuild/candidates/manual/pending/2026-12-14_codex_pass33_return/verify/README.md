@@ -53,3 +53,12 @@ Extents (`extent_check.tsv`, `extent_records.tsv`): every oracle was cut at Code
 manifest start, 19 end exactly at it, 23 are followed by code; for 17 of those the following code is a start `rebuild/manifest/manifest-gaps.tsv`
 already records (as in pass 32). Six have unrecorded code after the extent and need an extent check at landing: 0x007FF460, 0x00986B10,
 0x00A69180 (TAIL_NEW), 0x00879900, 0x00BF4570 (C32_FIX), 0x00D0FE80 (T1B).
+
+## Naming changes (census only, 2026-12-14; owner: "apply all of codex's naming changes too along with the headers")
+Tables: LABELS.tsv 128, NEW_NAMES.tsv 375, DESCRIPTIVE.tsv 360 (+ DESCRIPTIVE_SOURCES.tsv 335), REGISTRY_REMOVE.tsv 20, REGISTRY_REPLACE.tsv 2,
+NAME_CONFLICTS.tsv / CONFLICT_REVIEW.tsv 408. Respell units: 1,351 (1,038 under `respell/`, 313 under `rows/<addr>/respell/`), 1,339 on landed
+rows, renaming 1,404 distinct addresses (`respell_census.tsv`; Codex's BINDINGS.tsv come in ten column layouts, normalised there).
+Self record v HEAD: 773 old == HEAD's self_symbols line, 343 callee-only (no self record), 2 already at the new name, 233 differ; 232 of the
+233 are rows with no self_symbols line (check against the row's `// Leaf:` at landing). Two addresses get two different new names across
+units: 0x0099A300 (`??1CAFile@@UAE@XZ` v `??1CBaseClassNonCopyable@@MAE@XZ`) and 0x007F6DF0 (two anonymous-namespace hashes of one name).
+To land in place with the headers, after the held rows (land_check pre / land / post per run: tracker, pk, witness).
