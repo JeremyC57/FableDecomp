@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z -> ?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z	00c6aae0	00c6ac90	GameCODA 2.10 SalSwReverb.obj name (one source, vendor SDK library) wins over the descriptive name; landed 0x00C6AAE0 and its caller 0x00C6AC90 respelled (pass 33 kit g51)
+replace	?ApplySoftware@CAudioSource@@QAEXPAVCAudioObject@@K@Z -> ?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	00c733d0	00c72e00	GameCODA 2.10 SalOpenALVoice.obj name (one source, vendor SDK library) wins over the stand-in; landed caller 0x00C72E00 respelled (pass 33 kit g51), held Codex row 0x00C733D0 defines it

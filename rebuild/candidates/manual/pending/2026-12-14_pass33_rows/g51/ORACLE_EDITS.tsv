@@ -1,0 +1,3 @@
+address	field	old	new
+00c72a40	name	CAudioSource::SetSourceProperty	CSalOpenALVoice::SetBuffer
+00c6aae0	name	ScaleAccumulate16RampMMX	mmxMixFadeUnaligned

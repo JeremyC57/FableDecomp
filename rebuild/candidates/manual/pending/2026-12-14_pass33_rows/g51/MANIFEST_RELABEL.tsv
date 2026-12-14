@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c72a40	CSalOpenALVoice	SetBuffer	SetSourceProperty	CAudioSource
+00c6aae0	_global	mmxMixFadeUnaligned	ScaleAccumulate16RampMMX	_global

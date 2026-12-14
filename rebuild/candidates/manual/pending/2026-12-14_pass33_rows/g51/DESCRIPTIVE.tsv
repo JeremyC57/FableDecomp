@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+replace	00c72a40	?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z	one-source:gamecoda-sdk	GameCODA 2.10 CODAApi.lib SalOpenALVoice.obj (protected non-virtual overload; exact symbol); no PDB; pass 33 kit g51; was:?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z
+replace	00c6aae0	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z	one-source:gamecoda-sdk	GameCODA 2.10 CODAApi.lib SalSwReverb.obj file-static MMX kernel (exact symbol); no PDB; pass 33 kit g51; was:?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z
+add	00c733d0	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	one-source:gamecoda-sdk	GameCODA 2.10 CODAApi.lib SalOpenALVoice.obj (exact symbol; the 2D twin of CSalOpenAL3DVoice::CalcParams); no PDB; pass 33 kit g51 (binding of landed caller 0x00C72E00; held Codex row 0x00C733D0)

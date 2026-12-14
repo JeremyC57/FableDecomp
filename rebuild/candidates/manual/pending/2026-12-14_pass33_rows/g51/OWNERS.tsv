@@ -1,0 +1,5 @@
+address	leaf
+00c6aae0	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z
+00c6ac90	?MixBlockRamped@CSoundMixer@@QAEXPBFFF@Z
+00c72a40	?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z
+00c72e00	?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z

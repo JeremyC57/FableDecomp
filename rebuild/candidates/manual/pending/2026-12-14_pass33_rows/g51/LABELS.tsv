@@ -1,0 +1,4 @@
+address	name	evidence
+00c72a40	CSalOpenALVoice::SetBuffer	GameCODA 2.10 SDK respell, pass 33 kit g51 (?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z)
+00c6aae0	mmxMixFadeUnaligned	GameCODA 2.10 SDK respell, pass 33 kit g51 (?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z)
+00c733d0	CSalOpenAL2DVoice::CalcParams	GameCODA 2.10 SDK name, pass 33 kit g51 (?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z)

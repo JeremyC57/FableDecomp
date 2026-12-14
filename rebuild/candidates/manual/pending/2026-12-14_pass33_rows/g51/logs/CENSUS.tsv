@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z	00c6aae0	0	-	ok
+?ApplySoftware@CAudioSource@@QAEXPAVCAudioObject@@K@Z	00c733d0	0	-	ok
+?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z	00c72a40	0	-	ok
+# residual binders: 0
