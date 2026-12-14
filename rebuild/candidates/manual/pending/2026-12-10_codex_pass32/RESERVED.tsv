@@ -112,7 +112,7 @@ address	name	set	length	note
 009f73c0	CVsyncCallbackTimer::OnPostSwapScreens	UNMATCHED	736	landed 2026-12-12 batches/2026-12-12_landing_c32x_k1n (was: Codex pass 32 (owner 2026-12-10))
 009fb110	CTexture::SaveToDataStream	UNMATCHED	736	landed 2026-12-11 batches/2026-12-11_landing_c32w_c2 (was: Codex pass 32, owner 2026-12-10)
 00a04200	Math_NormalizeVector2D	UNMATCHED	384	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
-00a10390	WordWrap_FindNextLineW	UNMATCHED	464	Codex pass 32 (owner 2026-12-10)
+00a10390	WordWrap_FindNextLineW	UNMATCHED	464	landed 2026-12-14 batches/2026-12-14_landing_pass33_g50 (was: Codex pass 32 (owner 2026-12-10))
 00a10b80	WordWrap_String::TokenizeA	UNMATCHED	576	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00a12d20	CPhysicsMeshObject::GetNavigationLineList	UNMATCHED	448	landed 2026-12-12 batches/2026-12-12_landing_c32x_s1d (was: Codex pass 32 (owner 2026-12-10))
 00a18fc0	CNavigatorFlyer::?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	UNMATCHED	1136	landed 2026-12-11 batches/2026-12-11_landing_c32w_c1 (was: Codex pass 32, owner 2026-12-10)

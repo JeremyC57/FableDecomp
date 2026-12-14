@@ -414563,6 +414563,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00879900_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a10390'
+        Module = '_global'
+        Source = '00/a1/global_WordWrapFindNextLineW_00a10390.cpp'
+        TestSource = '00/a1/global_WordWrapFindNextLineW_00a10390_test.cpp'
+        PassPattern = '00a10390_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

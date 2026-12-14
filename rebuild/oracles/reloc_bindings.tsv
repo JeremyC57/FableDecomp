@@ -42150,3 +42150,5 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetPhiForTargetedThing@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@@Z	008798c0	00879900
 ?GetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QBEMXZ	00789a50	00879900
 ?IsUsingProjectileTargetingAnalogueZoom@CTCHeroRangedAttacks@@QBE_NXZ	00789ba0	00879900
+?WordWrap_FindNonWhiteSpaceBackward@@YIPBGPBG0@Z	00a10350	00a10390
+?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z	00a10310	00a10390

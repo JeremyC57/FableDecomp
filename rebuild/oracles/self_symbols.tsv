@@ -31082,3 +31082,4 @@ address	symbol	status	leaf_given
 00878a50	?StatRegisterMode@CProjectileWeapon@NCameraModes@@SIXXZ	RELOCATION_MATCH	?StatRegisterMode@CProjectileWeapon@NCameraModes@@SIXXZ
 00a86100	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ	RELOCATION_MATCH	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ
 00879900	?Update@CProjectileWeapon@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?Update@CProjectileWeapon@NCameraModes@@UAEXXZ
+00a10390	?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z	RELOCATION_MATCH	?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z
