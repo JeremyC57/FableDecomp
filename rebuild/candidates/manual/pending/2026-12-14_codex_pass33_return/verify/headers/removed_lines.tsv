@@ -1,0 +1,83 @@
+engine/C3DVector.h	#ifdef FABLE_RETAIL_CREATURE_NAV_NEXT_POS_PASS30
+engine/C3DVector.h	#if defined(FABLE_RETAIL_C3DVECTOR_MAGNITUDE_X_THEN_YZ)
+engine/CASoundManager.h	    virtual bool ExtractMetaData(const CWideString& fileName, long flags) = 0;            // slot 51 (+0xCC) LH 0x00A3E800 (descriptive)
+engine/CBankFile.h	#ifdef FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
+engine/CCountedPointer.h	#elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA)
+engine/CDefinitionManager.h	#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_INSTANTIATESUBDEF
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    unsigned long lights = num_point_lights > 5 ? 5 : num_point_lights;
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    ApplyVertexShader(VertexShadersPalSkin[PointLightShaderIndex[lights]]);
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	}
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderEnv(unsigned long num_point_lights)
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	{
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    ApplyVertexShader(VertexShadersPalSkinEnv[PointLightShaderIndex[lights]]);
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	}
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderShadow(unsigned long num_point_lights, unsigned long)
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	{
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    if (num_point_lights > 5)
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	        num_point_lights = 5;
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    ApplyVertexShader(VertexShadersPalSkinShadow[PointLightShaderIndex[num_point_lights]]);
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	}
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderEnvShadow(unsigned long num_point_lights)
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	{
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    if (num_point_lights > 5)
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	        num_point_lights = 5;
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    unsigned long index = PointLightShaderIndex[num_point_lights];
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    ApplyVertexShader(VertexShadersPalSkinEnvShadow[index]);
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	}
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderDP3BumpShadow(unsigned long num_point_lights)
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	{
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    if (num_point_lights > 5)
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	        num_point_lights = 5;
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    unsigned long index = PointLightShaderIndex[num_point_lights];
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	    ApplyVertexShader(VertexShadersPalSkinDP3BumpShadow[index]);
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	}
+engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderSpotLight(unsigned long num_point_lights)
+engine/CEnginePrimitiveRenderUtil.h	#ifdef FABLE_RETAIL_MESH_MIPMAP_PASS30
+engine/CEngineSimulationBase.h	    virtual void CalcAndSetRunState() = 0;                               // slot 8
+engine/CEngineSubPrimitiveAnimatedMesh.h	FABLE_STATIC_ASSERT(sizeof(CEngineSubPrimitiveAnimatedMesh)==36);
+engine/CEngineTextureMorph.h	#ifndef FABLE_RETAIL_HERO_MODIFIER_DRAW_PASS29
+engine/CEngineTextureMorph.h	#ifdef FABLE_RETAIL_HERO_MODIFIER_DRAW_PASS29
+engine/CFilter_Bind3.h	#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_SHOT_COLLISION_PASS30
+engine/CGraphicInfo.h	#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
+engine/CGraphicInfo.h	#ifdef FABLE_RETAIL_LANDSCAPE_INLINE_COPIES_PASS30
+engine/CIVCountedPointer.h	#if defined(FABLE_RETAIL_CTHINGMARKER_DRAW_PASS29)
+engine/CJoystick.h	#ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
+engine/CPersonalScript_EmptyScript.h	    virtual CScriptBase* GetParentScript() const;
+engine/CPersonalScript_EmptyScript.h	    CEmptyData* GetMasterData();
+engine/CPersonalScript_EmptyScript.h	private:
+engine/CPersonalScript_EmptyScript.h	    virtual void Init();
+engine/CPersonalScript_EmptyScript.h	    virtual void Main();
+engine/CPersonalScript_GlobalThingsScript.h	        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_GlobalThingsScript&, CScriptDataBase*, const CScriptThing&);
+engine/CPersonalScript_GlobalThingsScript.h	        virtual CScriptBase* GetParentScript() const;
+engine/CPersonalScript_GlobalThingsScript.h	    private:
+engine/CPersonalScript_GlobalThingsScript.h	        virtual void Main();
+engine/CPlayerGui.h	    static const class CPlayerGuiDef& __fastcall PeekGuiDef();          // 0x00438570
+engine/CQ_ArenaScript.h	        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_ArenaScript&,CScriptDataBase*,const CScriptThing&);
+engine/CQ_ArenaScript.h	        virtual void Main();
+engine/CQ_OpeningGraveyardSecretPassageScript.h	        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OpeningGraveyardSecretPassageScript&,CScriptDataBase*,const CScriptThing&);
+engine/CQ_OpeningGraveyardSecretPassageScript.h	        virtual CScriptBase* GetParentScript() const;
+engine/CQ_OpeningGraveyardSecretPassageScript.h	        CQ_SunnyvaleMasterData* GetMasterData();
+engine/CQ_OpeningGraveyardSecretPassageScript.h	    protected:
+engine/CQ_OpeningGraveyardSecretPassageScript.h	        CQ_OpeningGraveyardSecretPassageScript& ParentClass;
+engine/CQ_OpeningGraveyardSecretPassageScript.h	        CQ_SunnyvaleMasterData* PMasterData;
+engine/CQ_OpeningGraveyardSecretPassageScript.h	    private:
+engine/CQ_OpeningGraveyardSecretPassageScript.h	        virtual void Init();
+engine/CQ_OpeningGraveyardSecretPassageScript.h	        virtual void Main();
+engine/CQ_UndeadRisingScript.h	FABLE_STATIC_ASSERT(sizeof(NScript::CQ_UndeadRisingScript) == 0x78);
+engine/CScriptThing.h	inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
+engine/CTCFishing.h	#ifdef _MSC_VER
+engine/CTCHeroAttachableAppearanceModifiers.h	    bool GetHiddenMaterialNames(std::set<CCharString>& names) const;   // 0x00706860
+engine/CTCInventoryQuests.h	#endif
+engine/CTCInventoryWeapons.h	public:
+engine/CThingSearchTools.h	#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+engine/CWorldMap.h	#ifdef _MSC_VER
+engine/CWorldMap.h	#ifdef _MSC_VER
+engine/Cjoss_test_scriptsScript.h	FABLE_STATIC_ASSERT(sizeof(NScript::Cjoss_test_scriptsScript) == 0x48);
+engine/NGraphicAppearance_CTCGraphicAppearance.h	#endif
+engine/NPlayerGui_CDrawQuestInfo.h	#endif
+engine/NScript_CQR_EscortTraderScript.h	#endif
+libpk/CSoundEventGroup.h	#endif
+libpk/PKCHandleBasedMemoryPool.h	#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE
+libpk/PKCHandleBasedMemoryPool.h	#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE
+stlport/fable_containers.h	            _Construct(this->_M_finish,x); ++this->_M_finish;
+stlport/fable_containers.h	#ifdef FABLE_RETAIL_CTCTALK_ANIM_RESERVE_CONST_PASS31

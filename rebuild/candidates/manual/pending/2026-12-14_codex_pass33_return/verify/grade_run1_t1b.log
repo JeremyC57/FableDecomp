@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00d0fe80   RELOCATION_MATCH PASS   sub_00d0fe80
+00d109f0   RELOCATION_MATCH PASS   sub_00d109f0
+00d27d20   RELOCATION_MATCH PASS   sub_00d27d20
+00d767f0   RELOCATION_MATCH PASS   sub_00d767f0
+00e200b0   RELOCATION_MATCH PASS   sub_00e200b0
+00e8d2d0   RELOCATION_MATCH PASS   sub_00e8d2d0
+00eea240   RELOCATION_MATCH PASS   sub_00eea240
+
+WINS: 7
+  00d0fe80 RELOCATION_MATCH _global::?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
+  00d109f0 RELOCATION_MATCH _global::?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
+  00d27d20 RELOCATION_MATCH _global::?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ
+  00d767f0 RELOCATION_MATCH _global::?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
+  00e200b0 RELOCATION_MATCH _global::?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+  00e8d2d0 RELOCATION_MATCH _global::?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ
+  00eea240 RELOCATION_MATCH _global::?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ
