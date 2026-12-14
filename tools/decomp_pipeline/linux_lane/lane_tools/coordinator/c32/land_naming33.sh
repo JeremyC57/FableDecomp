@@ -21,7 +21,7 @@ pgrep -x wineserver32 >/dev/null || { (setsid wineserver -p </dev/null >/dev/nul
 timeout 1800 python3 tools/decomp_pipeline/naming_status.py --dump-rec $L/base.json >/dev/null 2>&1 || stop baseline
 # 1. files
 rows=""
-while IFS=$'\t' read -r p sha n loc; do
+while IFS=$'\t' read -r p sha n loc rest; do
   [ "$p" = staged_path ] && continue; loc=$(eval echo "$loc"); case $p in include/*) p=rebuild/$p;; esac
   mkdir -p "$(dirname $p)"; cp "$loc" "$p" || stop "copy $p"; [ "$(sha1sum $p | cut -c1-40)" = "$sha" ] || stop "sha1 $p"
   a=$(echo "$p" | grep -oE '_[0-9a-f]{8}(_test)?\.cpp$' | grep -oE '[0-9a-f]{8}'); [ -n "$a" ] && rows="$rows $a"
