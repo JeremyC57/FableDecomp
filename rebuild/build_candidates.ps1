@@ -414607,6 +414607,14 @@ $catalog = @(
         TestSource = '00/c7/CSalOpenAL2DVoice_CalcParams_00c733d0_test.cpp'
         PassPattern = '00c733d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '008e5880'
+        Module = 'CTCPhysicsStandard'
+        Source = '00/8e/CTCPhysicsStandard_PerformStepBasedMovement_008e5880.cpp'
+        TestSource = '00/8e/CTCPhysicsStandard_PerformStepBasedMovement_008e5880_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '008e5880_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

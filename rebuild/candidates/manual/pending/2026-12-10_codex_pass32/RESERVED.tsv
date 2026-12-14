@@ -75,7 +75,7 @@ address	name	set	length	note
 0089ce70	CGameScriptInterface::?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	UNMATCHED	624	landed 2026-12-14 batches/2026-12-14_landing_pass33_g06 (was: Codex pass 32 (owner 2026-12-10))
 008af990	CombatDialogueManager::GetBestSpeechForCreature	UNMATCHED	688	landed 2026-12-14 batches/2026-12-14_landing_pass33_g01 (was: Codex pass 32 (owner 2026-12-10))
 008e28f0	NCreatureMode::CModeThunderLightningStorm::NCreatureMode::CModeThunderLightningStorm::vfunc_3	UNMATCHED	416	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp6 (was: Codex pass 32, owner 2026-12-10)
-008e5880	CTCPhysicsStandard::PerformStepBasedMovement	UNMATCHED	1216	Codex pass 32 (owner 2026-12-10)
+008e5880	CTCPhysicsStandard::PerformStepBasedMovement	UNMATCHED	1216	landed 2026-12-14 batches/2026-12-14_landing_pass33_g54 (was: Codex pass 32 (owner 2026-12-10))
 008e8e50	GetStrafeAnimationName	UNMATCHED	416	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp1 (was: Codex pass 32, owner 2026-12-10)
 008e9b70	NCreatureMode::CModeStrafe::AnimUpdate	UNMATCHED	1712	landed 2026-12-14 batches/2026-12-14_landing_pass33_g03 (was: Codex pass 32 (owner 2026-12-10))
 008f12d0	CTCTavernGameCardBase::ProcessInput	UNMATCHED	1104	landed 2026-12-11 batches/2026-12-11_landing_c32x_w1n (was: Codex pass 32, owner 2026-12-10)

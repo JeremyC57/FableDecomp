@@ -31088,3 +31088,4 @@ address	symbol	status	leaf_given
 00c6ad10	?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z	RELOCATION_MATCH	?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z
 00c72d00	?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z	RELOCATION_MATCH	?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
 00c733d0	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	RELOCATION_MATCH	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z
+008e5880	?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z	RELOCATION_MATCH	?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
