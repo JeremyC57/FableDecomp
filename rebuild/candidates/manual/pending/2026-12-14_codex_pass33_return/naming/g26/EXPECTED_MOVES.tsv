@@ -1,0 +1,7 @@
+address	from	to	self_leaf
+00403a10	split_fixable	agree_pdb	?GetAsCharArray@CCharString@@QBEPBDXZ
+0099abf0	split_fixable	agree_pdb	?SetPosition@CDiskFileWin32@@UAEXJ@Z
+00c6aa10	split_unknown	agree_descriptive	?mmxMixUnaligned@@YAXPBFIPAHG@Z
+00c6ac60	split_unknown	agree_descriptive	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
+00c6acc0	split_unknown	agree_descriptive	?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z
+00c6ad10	agree_unverified	agree_descriptive	

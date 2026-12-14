@@ -9,6 +9,12 @@ else: rows=next(l.split('\t')[4].split(',') for l in open(D+'groups.tsv').read()
 unit={l.split('\t')[1]:l.split('\t')[0] for l in open(D+'eligible.tsv').read().splitlines()}
 sw={r['address']:r for r in csv.DictReader(open(D+'sweep_rows.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE) if unit.get(r['address'])==r['unit']}
 renamed=set(l.split('\t')[0] for l in open(D+'sweep_renames.tsv').read().splitlines()[1:])
+if (os.path.exists(G+'/notes') or os.path.exists(f'{S}/naming/{g}.claim')) and not os.environ.get('FORCE'):
+    import time
+    # another queue owns this group: wait until its notes exist (so the caller's follow-up steps cannot disturb a run), then leave
+    while not os.path.exists(G+'/notes'): time.sleep(20)
+    time.sleep(30); print(f'{g}: built by another queue'); sys.exit(0)
+open(f'{S}/naming/{g}.claim','w').write(str(os.getpid()))
 if os.path.exists(G): shutil.rmtree(G)
 os.makedirs(G+'/leafonly'); dropped=[]
 # follow-up rows without a Codex unit (data/extra_rows.tsv: group, address, old class token, new class token): the landed source and

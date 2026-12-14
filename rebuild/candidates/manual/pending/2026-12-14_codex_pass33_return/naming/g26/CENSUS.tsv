@@ -1,0 +1,13 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+?ClearEvents@CEAXListener@@QAEXXZ	00c60410	00c60930	00c60af0,00c61b40,00c683c0,00c68510,00c68f90	35	n
+?Mix@CSoftwareMixer@@QAEXPBFKG@Z	00c6acc0	00c5c880	-	32	n
+?MixMono@CSoftwareMixer@@QAEXPBFG@Z	00c6ac60	00c5c800	-	1	n
+?MixMonoRamped@CSoftwareMixer@@QAEXPBFGF@Z	00c6ac90	00c5c800	-	0	n
+?MixRamped@CSoftwareMixer@@QAEXPBFKGF@Z	00c6ad10	00c5c880	-	7	n
+?MixSamplesMMX@@YAXPBEJPAJG@Z	00c6aa10	00c6acc0	-	0	n
+?Ramp@CVolumeScaler@@QAEXPAXGJ@Z	00c6ac90	00c54ea0	-	0	n
+?Scale@CVolumeScaler@@QAEXPAXG@Z	00c6ac60	00c54ea0	-	1	n
+?ScaleSamplesByPackedVolume@@YAXPAXJPBXG@Z	00c6aa10	00c6ac60	-	0	n
+?g_EmptyCharString_0129AAF4@@3PADA	0129aaf4	00403a10	-	4	n
+?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	00c5c800	00c5b0f0,00c5c360	0	n
+__TI2?AUCBBBFileException@@	01369380	0099abf0	0099a6a0	11	n

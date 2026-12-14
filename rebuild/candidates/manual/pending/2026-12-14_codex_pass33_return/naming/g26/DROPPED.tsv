@@ -1,0 +1,23 @@
+address	unit	reason
+00404720	rows/00509a20/respell/00404720	PK: 1 gained copies not EQ and reachable
+00c09380	respell/00c09380	NAME: NO_DESCRIPTIVE at 00c10320: ??1CLockPair_00c10100@@QAE@XZ
+00c094a0	respell/00c094a0	NAME: NO_DESCRIPTIVE at 00c0a6d0: ??0CLockPair_00c10100@@QAE@XZ
+00c1bb80	respell/00c1bb80	NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
+00c1bba0	respell/00c1bba0	NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
+00c22520	respell/00c22520	NAME: NEW_IS_STANDIN at 012b3860: ??_7CVtable_012b3860@@6B@
+00c2e2b0	respell/00c2e2b0	NAME: NO_DESCRIPTIVE at 00c0e870: ?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z
+00c44ab0	respell/00c44ab0	NAME: NO_DESCRIPTIVE at 00c0b420: ?GetGain@CAudioParamBlock@@QBEMMG@Z
+00c44f80	respell/00c44f80	NAME: NEW_IS_STANDIN at 012b7ca0: ??_7CVtable_012b7ca0@@6B@
+00c683c0	respell/00c683c0	TRACKER: NEW_SPLIT 00c64420 agree_unverified -> split_unknown ?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z (00c683c0) || ?SetPrimaryFXSlotID@CEAXListener@@QAEJU_GUID@@@Z (00c67ae0)
+00c645d0	respell/00c645d0	TRACKER: NEW_SPLIT 00c645d0 agree_unverified -> split_unknown ?SetDistanceFactor@CEAXListener@@QAEJM@Z (00c67ae0) || ?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z (00c683c0,self)
+00c64630	respell/00c64630	TRACKER: NEW_SPLIT 00c64630 agree_unverified -> split_unknown ?SetAirAbsorptionHF@CEAXListener@@QAEJM@Z (00c67ae0) || ?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z (00c683c0,self)
+00c646e0	respell/00c646e0	TRACKER: NEW_SPLIT 00c646e0 agree_unverified -> split_unknown ?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z (00c683c0,self) || ?SetHFReference@CEAXListener@@QAEJM@Z (00c67ae0)
+00c67f60	respell/00c67f60	TRACKER: NEW_SPLIT 00c67f60 agree_unverified -> split_unknown ?CommitDeferredSettings@CEAXListener@@QAEJXZ (00c68f90) || ?CommitEAX3@CEAXListener@@AAEHXZ (00c683c0,self)
+00c6ac90	respell/00c6ac90	TRACKER: NEW_SPLIT 00c6aae0 agree_descriptive -> split_unknown ?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z (self) || ?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z (00c6ac90)
+00c097f0	respell/00c097f0	TRACKER: MORE_SPELLINGS 00c16580 split_unknown 2 -> 3 ??1CHelper_00c09380@@QAE@XZ (00c09380) || ??1CVtable012b2ab0@@QAE@XZ (00c097f0) || ?ClearAllChildPrimitives@CEnginePrimitiveRenderer@@QAEXXZ (self)
+00c23ba0	respell/00c23ba0	TRACKER: NEW_SPLIT 00c23ba0 standin -> split_unknown ??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ (self) || ??1CVtable_012b3a94@@QAE@XZ (00c22520)
+00c23fe0	respell/00c23fe0	TRACKER: NEW_SPLIT 00c23fe0 standin -> split_unknown ??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ (self) || ??1CVtable_012b3a9c@@QAE@XZ (00c22520)
+00c24240	respell/00c24240	TRACKER: NEW_SPLIT 00c24240 standin -> split_unknown ??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ (self) || ??1CVtable_012b3aa4@@QAE@XZ (00c22520)
+00c383d0	respell/00c383d0	TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
+00c62530	respell/00c62530	TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
+00c2c7b0	respell/00c2c7b0	TRACKER: NEW_SPLIT 00c2c7b0 standin -> split_unknown ?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c383d0) || ?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (self)

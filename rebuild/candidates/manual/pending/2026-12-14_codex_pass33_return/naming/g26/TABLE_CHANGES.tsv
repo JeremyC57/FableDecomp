@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+rewitness	?ClearEvents@CEAXListener@@QAEXXZ	00c60410	00c60af0	naming: residual binder(s) 00c60af0,00c61b40,00c683c0,00c68510,00c68f90
+delete	?Mix@CSoftwareMixer@@QAEXPBFKG@Z	00c6acc0	00c5c880	naming
+delete	?MixMono@CSoftwareMixer@@QAEXPBFG@Z	00c6ac60	00c5c800	naming
+delete	?MixMonoRamped@CSoftwareMixer@@QAEXPBFGF@Z	00c6ac90	00c5c800	naming
+delete	?MixRamped@CSoftwareMixer@@QAEXPBFKGF@Z	00c6ad10	00c5c880	naming
+delete	?MixSamplesMMX@@YAXPBEJPAJG@Z	00c6aa10	00c6acc0	naming
+delete	?Ramp@CVolumeScaler@@QAEXPAXGJ@Z	00c6ac90	00c54ea0	naming
+delete	?Scale@CVolumeScaler@@QAEXPAXG@Z	00c6ac60	00c54ea0	naming
+delete	?ScaleSamplesByPackedVolume@@YAXPAXJPBXG@Z	00c6aa10	00c6ac60	naming
+delete	?g_EmptyCharString_0129AAF4@@3PADA	0129aaf4	00403a10	naming
+rewitness	?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	00c5b0f0	naming: residual binder(s) 00c5b0f0,00c5c360
+rewitness	__TI2?AUCBBBFileException@@	01369380	0099a6a0	naming: residual binder(s) 0099a6a0
+add	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z	00c6ac60	00c54ea0	naming
+add	?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z	00c6ac90	00c54ea0	naming
+add	?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z	00c6acc0	00c5c880	naming
+add	?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z	00c6ad10	00c5c880	naming
+add	?mmxMixUnaligned@@YAXPBFIPAHG@Z	00c6aa10	00c6ac60	naming

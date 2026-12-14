@@ -1,0 +1,5 @@
+00403a10	CCharString	GetAsCharArray
+00c60410	CEAXListener	DeleteChangesList
+00c6aa10	_global	mmxMixUnaligned
+00c6ac60	CSalBaseReverb	MixSourceMono
+00c6acc0	CSalBaseReverb	MixSourceDiscreteMultichannel
