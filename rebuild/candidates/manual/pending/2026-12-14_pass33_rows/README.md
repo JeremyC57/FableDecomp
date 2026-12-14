@@ -47,6 +47,13 @@ Completeness checks:
   them are not pass 33 rows. The four orphans this task named (0x004199C0, 0x007FA26C, 0x00A43E30, 0x0132D470) are reconciled here,
   and g01 dropped them from UNMATCHED_NOW.
 
+## Landing update (2026-12-14, after g16)
+
+The coordinator landed g10 (0x00BDC510, bfbf099067), g14 (c6a9ef971e), g20 (0x00BF4570 + ClipPatch owner port + gap 0x00BF5880,
+fd8bc231a9), g15 (56763c696d) and g16 (bc11e1fa99). `RECONCILE.tsv` now reads 142 landed, 36 held, 38 interior, 1 not code. The
+tables in the rest pass section below are as of dff6b70bd8. Two more agents work the open held rows in kits g40-g49 (link and vtable
+rows) and g50-g59 (naming rows).
+
 ## Rest pass update (2026-12-14, kits g11-g16)
 `RECONCILE.tsv` gives every address's state after the rest pass, as of dff6b70bd8 (g13 landed). It has 217 lines: the 167 above plus 50
 census lines (`sets` CENSUS:* / NAME_FIX:*; `../2026-12-14_full_census/`). The state table above is the first reconcile's.

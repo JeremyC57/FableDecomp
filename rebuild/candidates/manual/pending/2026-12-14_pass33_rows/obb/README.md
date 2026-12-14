@@ -1,4 +1,7 @@
-# 0x00ADE080 C3DBoundingBox::InitialiseFromOBB: bounded intrinsic attempt (2026-12-14), row stays held
+# 0x00ADE080 C3DBoundingBox::InitialiseFromOBB: bounded intrinsic attempt (2026-12-14)
+
+**Update (2026-12-14): landed** in 84996247fc (kit g09) as grade `retail_asm` through a macro-wrapped `__asm` in a shared header with a
+`FABLE_PORTABLE` twin, after the owner allowed the asm header on this evidence. The text below is the record of the attempt.
 
 ASM_RULES rule 2 lets a row go past plain C++ only on retail bytes no VC7.1 C++ or intrinsic spelling emits, cited by address and
 instruction; rule 2 also says register choice and scheduling never qualify. Codex ran 75 trials (27 C++, 24 intrinsic, 24 matrix;
