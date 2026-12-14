@@ -33,7 +33,8 @@ rows=$(echo $rows | tr ' ' '\n' | sort -u | tr '\n' ' '); echo "rows: $rows"; ec
 # table-only kit: grade the witness rows before the table change; after it they must grade identically (older rows may carry
 #   LEAF_MISMATCH from before the strict-leaf rule, which a table line cannot fix or cause)
 TONLY=0; [ -f $N/FILES.tsv ] || TONLY=1
-if [ $TONLY = 1 ]; then mkdir -p $L/rc0; python3 $LT/recheck.py $L/rc0 --with-includers $rows > $L/recheck0.txt 2>&1 || stop recheck0
+NOROWS=0; [ -z "$(echo $rows)" ] && NOROWS=1   # a kit that changes neither files nor table lines (e.g. a descriptive-only remove list)
+if [ $TONLY = 1 ] && [ $NOROWS = 0 ]; then mkdir -p $L/rc0; python3 $LT/recheck.py $L/rc0 --with-includers $rows > $L/recheck0.txt 2>&1 || stop recheck0
   LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lv0 timeout 6000 python3 -u $LT/vland.py $L/rc0/payload.json $L/rc0/oracle.tsv --recheck-landed > $L/vland0.log 2>&1 </dev/null
   grep -E '^[0-9a-f]{8} ' $L/vland0.log | grep -v ' WARN ' | awk '{print $1,$2,$3}' > $L/grades0.txt; fi
 # 2. tables
@@ -107,6 +108,7 @@ for a in open(sys.argv[1]).read().split():
 print('flags bad', len(bad), *bad, sep='\n  '); sys.exit(1 if bad else 0)
 PY
 # 3. regrade (strict leaf; header verdict as HEAD per the naming agent's HDR_AS_HEAD rule)
+if [ $NOROWS = 1 ]; then echo "regrade: no rows (kit changes no files and no table lines)"; ok=0; n=0; neq=0; else
 mkdir -p $L/rc; python3 $LT/recheck.py $L/rc --with-includers $rows > $L/recheck.txt 2>&1 || stop recheck
 LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lv timeout 6000 python3 -u $LT/vland.py $L/rc/payload.json $L/rc/oracle.tsv --recheck-landed > $L/vland.log 2>&1 </dev/null
 n=$(python3 -c "import json;print(len(json.load(open('$L/rc/payload.json'))['result']['authored']))")
@@ -139,6 +141,7 @@ elif [ $neq -gt 0 ]; then   # rows can carry NEQ copies from before this group: 
   echo "pk NEQ at HEAD $(wc -l < $L/pk_neq_head.txt), now $(wc -l < $L/pk_neq_new.txt), gained $(wc -l < $L/pk_gained.txt)"
   [ -s $L/pk_gained.txt ] && { cat $L/pk_gained.txt; stop "pk gained NEQ copies"; }
 fi
+fi   # NOROWS
 # 5. tracker
 timeout 1800 python3 tools/decomp_pipeline/naming_status.py --dump-rec $L/after.json >/dev/null 2>&1 || stop "tracker dump"
 python3 - $L/base.json $L/after.json $N/EXPECTED_MOVES.tsv <<'PY' > $L/tracker.txt || { cat $L/tracker.txt; stop tracker; }
