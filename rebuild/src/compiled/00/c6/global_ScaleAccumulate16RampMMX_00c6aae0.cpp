@@ -1,39 +1,43 @@
-// ScaleAccumulate16RampMMX(const short* src, unsigned long count, long* dst, short initial, short step) -- libpk MMX mixer: scale 8 16-bit samples per pass by a 4-lane volume ramp (pmulhw; the ramp advances by 4*step after each quad, saturating) and add them, widened to 32 bits, into the accumulator
-// Leaf: ScaleAccumulate16RampMMX
-// Flags: /GS
-// Retail-asm: 0x00C6AB43 `pmulhw mm0,mm7` -- retail runs this hand-written MMX loop (movq/pmulhw/paddsw/punpcklwd/psrad/paddd, `align 16` loop head, `emms`) as inline asm in a C shell; the ramp/increment words are built in C.
-// Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
-//   no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family SIMD_LIBPK.
-// Shape (retry1): the parked "ecx input, caller-cleaned ret" convention is VC7.1's own private convention for a same-TU static: with
-//   the same-TU caller below it passes `initial` in ecx and the caller pops the four stack words. `initial` is declared before
-//   `step` (the canonical operand order of gains[1] = `lea edx,[ecx+eax]`). The MMX twin of the SSE2 ScaleAccumulate16Ramp (0x00C5D1F0).
+// mmxMixFadeUnaligned(const short* src, unsigned int count, int* dst, unsigned short volume, short step) -- libpk / GameCODA MMX mixer: scale 8 16-bit samples per pass by a 4-lane volume ramp (pmulhw; the ramp advances by 4*step after each quad, saturating) and add them, widened to 32 bits, into the accumulator
+// Leaf: ?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z
+// Flags: /O2 /Oy /W3 /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C6AAE0, 211 bytes, aligned /GS frame (`and esp,-16` through ebx), plain `ret`.
-// Name: descriptive (NF93 q11382): ScaleAccumulate16RampMMX, the MMX twin of the SSE2 ScaleAccumulate16Ramp 0x00C5D1F0 (no libpk /
-//   GameCODA PDB, and no such name in the GameCODA 2.10 SDK libs); was the banned placeholder name of this address.
-// Identity (descriptive): one of five byte-identical copies (0x00C5BEF0, 0x00C6AAE0, 0x00C6F1A0, 0x00C6F800, 0x00C6FC80) of one libpk
-//   kernel, each called only from small register-loading thunks (this copy's own); libpk has no PDB.
+// Name: GameCODA 2.10 CODAApi.lib SalSwReverb.obj `?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z` (one source, the vendor SDK library: the
+//   file-static MMX kernel, exact parameter types). Pass 33 kit g51 respelled the landed descriptive ScaleAccumulate16RampMMX
+//   (K / PAJ / F) to it, with its same-TU caller 0x00C6AC90; body from the Codex pass 33 respell unit 00c6aae0 (read as data).
+#define FABLE_RETAIL_CSALBASEREVERB_DISCRETE_MIX
+// Retail-asm: 0x00C6AB43 pmulhw in the ramp kernel.
+// SalSwReverb.obj identifies the file-static kernel. Retail uses a /GS stack cookie.
+#define FABLE_RETAIL_CODA_HOST_ALLOCATION_PASS23
+#include "rebuild_abi.h"
+#include "engine/CSalOpenALReverb.h"
 #include "libpk/MixKernelsSIMD.h"
-#ifndef _MSC_VER
-#define __cdecl
-#endif
-static __declspec(noinline) void __cdecl ScaleAccumulate16RampMMX(const short* src,unsigned long count,long* dst,short initial,short step){
+
 #ifdef _MSC_VER
-__declspec(align(16)) short gains[4];__declspec(align(16)) short increments[4];
-gains[0]=(short)(initial+0*step);
-gains[1]=(short)(initial+1*step);
-gains[2]=(short)(initial+2*step);
-gains[3]=(short)(initial+3*step);
-increments[0]=(short)(step*4);
-increments[1]=(short)(step*4);
-increments[2]=(short)(step*4);
-increments[3]=(short)(step*4);
-LIBPK_MMX_SCALE_ACCUMULATE16_RAMP(count, src, dst, gains, increments);
+#define SAL_MIX_ALIGN16 __declspec(align(16))
 #else
-int gains[4];for(int i=0;i<4;++i)gains[i]=(short)(initial+i*step);
-for(unsigned long block=0;block<count*2;++block){for(int lane=0;lane<4;++lane){int product=(int)src[block*4+lane]*gains[lane];int high=product>>16;dst[block*4+lane]+=high*2;}for(int lane=0;lane<4;++lane){int next=gains[lane]+(short)(step*4);gains[lane]=next>32767?32767:(next<-32768?-32768:next);}}
+#define SAL_MIX_ALIGN16
 #endif
+
+static void FABLE_CDECL mmxMixFadeUnaligned(const short* src, unsigned int count,
+                                                            int* dst, unsigned short volume, short step)
+{
+    SAL_MIX_ALIGN16 short gains[4];
+    SAL_MIX_ALIGN16 short increments[4];
+    gains[0] = static_cast<short>(volume);
+    gains[1] = static_cast<short>(volume + step);
+    gains[2] = static_cast<short>(volume + 2 * step);
+    gains[3] = static_cast<short>(volume + 3 * step);
+    increments[0] = static_cast<short>(4 * step);
+    increments[1] = static_cast<short>(4 * step);
+    increments[2] = static_cast<short>(4 * step);
+    increments[3] = static_cast<short>(4 * step);
+    LIBPK_MMX_SCALE_ACCUMULATE16_RAMP(count, src, dst, gains, increments);
 }
-// Same-TU caller (stand-in for the this copy's register-loading thunk). Not graded.
-void __cdecl MixQuadsMMX_00c6aae0(const short* src,unsigned long count,long* dst,short initial,short step){
-ScaleAccumulate16RampMMX(src,count,dst,initial,step);
+
+// Fidelity: scaffolding, not retail. Retain the landed test entry unchanged.
+// The internal kernel requires a direct same-unit call for its private ABI.
+void FABLE_CDECL MixQuadsMMX_00c6aae0(const short* src,unsigned long count,long* dst,short initial,short step)
+{
+    mmxMixFadeUnaligned(src,count,reinterpret_cast<int*>(dst),static_cast<unsigned short>(initial),step);
 }

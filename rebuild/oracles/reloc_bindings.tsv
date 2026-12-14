@@ -31849,7 +31849,7 @@ _D3DXCreateTextureFromFileExW@56	00bfefd4	009fa340
 ?ReadDataNonAsync@CBankFileAsyncEntry@@QAEXKPAXK@Z	009d52b0	00b41fa0
 ?WaterStaticMapBankFileName@@3VCCharString@@A	01436ec8	00b41fa0
 ?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	01436ea8	00beae50
-?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z	00c6aae0	00c6ac90
+?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z	00c6aae0	00c6ac90
 ??$GetPFirstThingInRoughArea@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@V3@@@$$CBVCThingAICreature@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@V3@@@PAPBVCThingAICreature@@@Z	009871c0	00986210
 ??_7CNavigatorManagerExternalInterface@@6B@	01238b8c	0049cdd0
 ??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z	004ae080	004a6e30
@@ -34323,7 +34323,7 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ??_7CListener_00c287e0@@6B@	012b37fc	00c287e0
 ??_7CStackOwner_00c287e0@@6B@	012b4098	00c287e0
 ?Cleanup@CStackOwner_00c287e0@@QAEXXZ	00c27e60	00c287e0
-?ApplySoftware@CAudioSource@@QAEXPAVCAudioObject@@K@Z	00c733d0	00c72e00
+?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	00c733d0	00c72e00
 ?ComputePitchScale@CAudioSource@@QAEXPBM_J@Z	00c71f80	00c72e00
 ?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	00c72af0	00c72e00
 ?StartExponentialFade@CAudioSource@@QAEX_JM@Z	00c720c0	00c72e00

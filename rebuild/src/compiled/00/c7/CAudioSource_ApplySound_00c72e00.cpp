@@ -11,7 +11,8 @@
 //   CAudioSource so that their spellings do not change in this run (the SDK relocations at the same sites name them, a one-source lead,
 //   F-NFB30-1): InitializeProperties 0x00C72AF0 (SDK InitParams), StartExponentialFade 0x00C720C0 (CalcLevelEnvDecay), UpdateGain
 //   0x00C72200 (CalcLevelEnvelope), SetPitchProperties 0x00C71F10 (UpdatePitchLFO), ComputePitchScale 0x00C71F80 (CalcPitchLFO),
-//   ApplySoftware 0x00C733D0 (CSalOpenAL2DVoice::CalcParams). The source keeps the landed row-local
+//   CSalOpenAL2DVoice::CalcParams 0x00C733D0 (GameCODA 2.10 SalOpenALVoice.obj; pass 33 kit g51 respelled the call from the
+//   stand-in CAudioSource::ApplySoftware, as the 3D branch already calls CSalOpenAL3DVoice::CalcParams). The source keeps the landed row-local
 //   layout CAudioObject (the stand-in parameter type of those callees); the platform object is B's engine/CSalOpenAL.h model
 //   (g_OpenAL 0x0143BDB0, GetUpdateFlags +0x108, the inline SourceI resolver of alSourcei +0x5C; AL_LOOPING = 0x1007), which replaces
 //   the row-local stand-in CAudioContext / g_AudioContext of the landed row. Bit tests are (unsigned char)(x >> N) & 1 (retail
@@ -38,6 +39,7 @@
 #include "engine/CCodaSource.h"
 #include "engine/CSalOpenALVoice.h"
 #include "engine/CSalOpenAL3DVoice.h"
+#include "engine/CSalOpenAL2DVoice.h"
 struct CAudioMaster {
     unsigned char  _pad00[0x54];
     long           PendingUpdate;                        // +0x54
@@ -72,7 +74,6 @@ struct CAudioSource {                                    // binder only: the lan
     void StartExponentialFade(__int64 now, float duration);                           // 0x00C720C0
     bool UpdateGain(const CFadeParams* fade, bool restart, __int64 now);              // 0x00C72200
     unsigned long InitializeProperties(CAudioObject* sound, const CAudioSourceProperties* props, __int64 now);   // 0x00C72AF0
-    void ApplySoftware(CAudioObject* sample, unsigned long flags);                    // 0x00C733D0
 };
 
 void CSalOpenALVoice::CalcParams(const CCodaSource* pcSource, CREFTIME rtTime)
@@ -119,8 +120,8 @@ void CSalOpenALVoice::CalcParams(const CCodaSource* pcSource, CREFTIME rtTime)
             const CCoda3DSource* stream = sound->IsStreamed() ? (const CCoda3DSource*)sound : 0;
             static_cast<CSalOpenAL3DVoice*>(this)->CalcParams(stream, flags);
         } else {
-            CAudioObject* sample = sound->IsStreamed() ? 0 : sound;
-            pThis->ApplySoftware(sample, flags);
+            const CCoda2DSource* sample = sound->IsStreamed() ? 0 : (const CCoda2DSource*)sound;
+            static_cast<CSalOpenAL2DVoice*>(this)->CalcParams(sample, flags);
         }
     }
     m_ffStatus &= ~1;

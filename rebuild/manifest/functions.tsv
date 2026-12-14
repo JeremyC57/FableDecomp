@@ -47504,7 +47504,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c6a8b0	BeginScript	NScript::CQ_GuildTrainingSkillScript	unknown	undefined	0		0	yes	accepted									
 00c6a9f0	`scalar deleting destructor'	CReverbProcessor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a9f0.cpp
 00c6aa10	mmxMixUnaligned	_global	unknown	undefined	0		0	yes	accepted									
-00c6aae0	ScaleAccumulate16RampMMX	_global	unknown	undefined	0		0	yes	accepted									
+00c6aae0	mmxMixFadeUnaligned	_global	unknown	undefined	0		0	yes	accepted									
 00c6abf0	SetFlagReturnZero_00c6abf0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00c6ac00	sub_00c6ac00	_global	unknown	undefined	0		0			discovered	gapscan							
 00c6ac10	sub_00c6ac10	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -47661,7 +47661,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c72800	SetPlayCursor	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c72910	`scalar deleting destructor'	CSalOpenALVoice	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c72910.cpp
 00c72930	Create	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
-00c72a40	SetSourceProperty	CAudioSource	unknown	undefined	0		0	yes	accepted									
+00c72a40	SetBuffer	CSalOpenALVoice	unknown	undefined	0		0	yes	accepted									
 00c72af0	InitializeProperties	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72c40	UpdateQueue	CSalOpenALVoice	unknown	undefined	0		0	yes	accepted									
 00c72d00	sub_00c72d00	_gapscan	unknown	undefined	0		0			discovered	gapscan							

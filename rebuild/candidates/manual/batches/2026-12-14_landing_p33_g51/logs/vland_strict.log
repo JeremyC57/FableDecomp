@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00c6aae0   RELOCATION_MATCH PASS   mmxMixFadeUnaligned
+00c6ac90   RELOCATION_MATCH PASS   MixBlockRamped
+00c72a40   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72a40   RELOCATION_MATCH PASS   SetBuffer
+00c72e00   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72e00   WARN RELOC_NAME: ?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z -> 00c733d0 labelled 'CAudioSource::ApplySoftware'
+00c72e00   RELOCATION_MATCH PASS   CalcParams
+
+WINS: 4
+  00c6aae0 RELOCATION_MATCH _global::?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z
+  00c6ac90 RELOCATION_MATCH CSoundMixer::?MixBlockRamped@CSoundMixer@@QAEXPBFFF@Z
+  00c72a40 RELOCATION_MATCH CSalOpenALVoice::?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z
+  00c72e00 RELOCATION_MATCH CSalOpenALVoice::?CalcParams@CSalOpenALVoice@@AAEXPBVCCodaSource@@_J@Z
