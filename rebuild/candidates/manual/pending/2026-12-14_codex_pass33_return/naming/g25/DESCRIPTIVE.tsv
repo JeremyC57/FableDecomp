@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+remove	00bf3700	?Init@C@@QAEXHGG@Z	one-source:caller-binding	consistent landed spelling (caller bindings + self agree); class C; name absent from Ego_r/FableWin/Ego_d, FSE manifest and retail strings; Lionhead style; class known to PDB/RTTI, only the member name is a guess
+remove	00f27680	?Size@?$CPersistContext_TransferableVector@VCHeroSoulsCreatureDef@@@@EAEJXZ	style	consistent landed spelling (caller bindings + self agree); class CPersistContext_TransferableVector; name absent from Ego_r/FableWin/Ego_d, FSE manifest and retail strings; Lionhead style; class known to PDB/RTTI, only the member name is a guess

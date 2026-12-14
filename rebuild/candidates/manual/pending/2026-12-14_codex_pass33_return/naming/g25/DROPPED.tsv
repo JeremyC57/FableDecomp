@@ -1,0 +1,20 @@
+address	unit	reason
+00a2e960	rows/00509a20/respell/00a2e960	TEST: LINK_FAIL with the landed test and with the Codex test
+00a256f0	rows/00509a20/respell/00a256f0	PK: 35 gained copies not EQ and reachable
+00a3a360	respell/00a3a360	PK: 6 gained copies not EQ and reachable
+00a86100	respell/00a86100	PK: 1 NEQ copies (HEAD 0)
+00a15140	respell/00a15140	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a472f0	respell/00a472f0	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a75c20	respell/00a75c20	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a75ca0	respell/00a75ca0	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a75ce0	respell/00a75ce0	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a75d20	respell/00a75d20	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a75d60	respell/00a75d60	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a76060	respell/00a76060	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a76770	respell/00a76770	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a770b0	respell/00a770b0	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a78b20	respell/00a78b20	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a792e0	respell/00a792e0	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a79b30	respell/00a79b30	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a7cb50	respell/00a7cb50	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a76340	respell/00a76340	MULTI_TARGET: ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A would be bound at two addresses

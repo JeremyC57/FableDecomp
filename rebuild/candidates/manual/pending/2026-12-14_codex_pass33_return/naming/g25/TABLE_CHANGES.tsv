@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	??4CElement12_00515320@@QAEAAU0@ABU0@@Z	00515320	00a74e50	naming
+delete	??4CElement4_00517720@@QAEAAU0@ABU0@@Z	00517720	00a82620	naming
+delete	?LowerBound@CDummyObjectMap@@QBEPAUSDummyObjectEntry@@ABK@Z	00a31790	00a2ea60	naming
+rewitness	?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A	0139a728	00b6dc40	naming: residual binder(s) 00b6dc40,00be06b0
+add	??_G?$CDefPointer@$$CBVCTattooDef@@@@QAEPAXI@Z	0057f9bf	00580a0b	naming
+add	?GetAllHelperPointNames@CPhysicsMesh@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00a6d050	00a11820	naming

@@ -1,0 +1,5 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+??4CElement12_00515320@@QAEAAU0@ABU0@@Z	00515320	00a74e50	-	1	n
+??4CElement4_00517720@@QAEAAU0@ABU0@@Z	00517720	00a82620	-	0	n
+?LowerBound@CDummyObjectMap@@QBEPAUSDummyObjectEntry@@ABK@Z	00a31790	00a2ea60	-	5	n
+?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A	0139a728	00be0420	00b6dc40,00be06b0	2	n

@@ -1,0 +1,7 @@
+0057f9bf	CDefPointer<class_CTattooDef_const>	`scalar_deleting_destructor'
+00580a0b	std	__destroy_aux<class_CDefPointer<class_CTattooDef_const>_*>
+00a74e50	std	__copy<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*,_int>
+00a82620	std	fill<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>
+00cd1fb1	std::vector<class_CScriptThing,_class_std::allocator<class_CScriptThing>>	operator[]
+00df9b50	CActiveEntityScript<class_NScript::CQ_TraderConflictEvilScript>	`scalar_deleting_destructor'
+00f27680	CPersistContext_TransferableVectorOfSubComponents<class_CHeroSoulsCreatureDef>	Size

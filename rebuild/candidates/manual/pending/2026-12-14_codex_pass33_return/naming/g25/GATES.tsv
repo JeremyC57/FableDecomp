@@ -1,0 +1,22 @@
+address	new_grade_strict	new_test	head_grade	head_test	objcmp_vs_head	pk_all_new	head_NEQ	gained_holds	vftables	includers	old_self	new_self
+0057f9bf	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=1 NEQ=0 NOADDR=3	0	0	-	-	??_G?$CDefPointer@$$CBVCUnprovenDef_0057f9bf@@@@QAEPAXI@Z	??_G?$CDefPointer@$$CBVCTattooDef@@@@QAEPAXI@Z
+00580a0b	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=1 NEQ=0 NOADDR=3	0	0	-	-	?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z	??$__destroy_aux@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCTattooDef@@@@0ABU__false_type@0@@Z
+00a03ba0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?M@C00a03ba0@@QAEMXZ	?GetJoystickButtonPressureFraction@CInputEvent@@QBEMXZ
+00a11820	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	-	-	?Run@T@@QAEXXZ	?GetAllHelperPointNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+00a23f50	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=5	0	0	-	-	?IsLoaded@C3DAnimationInfo_Methods@@QAE_NXZ	?IsLoaded@C3DAnimationInfo@@QBE_NXZ
+00a2ea60	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=2	0	0	-	-	?HasDummyObject@C3DMeshStats@@QBE_NK@Z	?HasDummyObject@C3DMeshStats@@QBE_NK@Z
+00a3a2c0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?CWADBankStateBlock_GetDefault@@YGXH@Z	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+00a3a2d0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?CWADBankStateBlock_CreateCRC@@YIHXZ	?CreateCRC@CWADBankStateBlock@@UAEKXZ
+00a3a2e0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Set@CWADBankStateBlock@@QAEXPBVCBankStateBlock@@@Z	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+00a3be20	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?C3DAnimationStateAlpha_Validate@@YIXXZ	?Validate@C3DAnimationStateAlpha@@UAEXXZ
+00a3c350	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=1 NEQ=0 NOADDR=3	0	0	-	-	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABUCCountedPointer@@@Z	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z
+00a5b200	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	-	-	?CCachedFile_GetLength@@YIHPAUS@@@Z	?GetLength@CCachedFile@@UBEJXZ
+00a74e50	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	-	-	?Copy_CElement12_00515320_00a74e50@@YIPAUCElement12_00515320@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy@PAV?$CArray@VC2DLineF@@@@PAV1@H@std@@YIPAV?$CArray@VC2DLineF@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a75a80	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	-	-	?CNavNavigableLeafNode_GetRegion@@YIHPBE@Z	?GetRegion@CNavNavigableLeafNode@@UBEPBVCNavRegion@@XZ
+00a82620	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Fill_CElement4_00517720_00a82620@@YIXPAUCElement4_00517720@@0ABU1@@Z	??$fill@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V12@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABV10@@Z
+00be0420	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=4	0	0	-	-	?SetBlockToHighPriority@CEngineStaticMapFileBlockManager@@QAEXJ@Z	?SetBlockToHighPriority@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+00bf3700	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Init@C@@QAEXHGG@Z	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z
+00cd1fb1	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	-	-	??ACSmallVector12@@QAEAAUCSmallVector12Element@@K@Z	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+00df9b50	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=2 NEQ=0 NOADDR=7	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 OK (0 BAD lines) | BAD lines only in new: 0	-	?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z
+00f27680	MATCH	PASS	MATCH	PASS	SAME	EQ=1 NEQ=0 NOADDR=13	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 OK (0 BAD lines) | BAD lines only in new: 0	-	?Size@?$CPersistContext_TransferableVector@VCHeroSoulsCreatureDef@@@@EAEJXZ	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEJXZ
+00f36f10	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	-	-	?M@S@@QAEPAXH@Z	?StartSurfaceUse@CGPUScratchBufferTextureManager@@QAEPAVCSurface@@J@Z

@@ -1,0 +1,20 @@
+address	name	evidence
+0057f9bf	CDefPointer<class_CTattooDef_const>::`scalar_deleting_destructor'	Codex pass 33 naming: ??_G?$CDefPointer@$$CBVCTattooDef@@@@QAEPAXI@Z (PDB sets: F); object equal to HEAD apart from names
+00580a0b	std::__destroy_aux<class_CDefPointer<class_CTattooDef_const>_*>	Codex pass 33 naming: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCTattooDef@@@@0ABU__false_type@0@@Z (PDB sets: -); object equal to HEAD apart from names
+00a03ba0	CInputEvent::GetJoystickButtonPressureFraction	Codex pass 33 naming: ?GetJoystickButtonPressureFraction@CInputEvent@@QBEMXZ (PDB sets: EF); object equal to HEAD apart from names
+00a11820	CPhysicsMeshObject::GetAllHelperPointNames	Codex pass 33 naming: ?GetAllHelperPointNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z (PDB sets: EF); object equal to HEAD apart from names
+00a23f50	C3DAnimationInfo::IsLoaded	Codex pass 33 naming: ?IsLoaded@C3DAnimationInfo@@QBE_NXZ (PDB sets: EF); object equal to HEAD apart from names
+00a3a2c0	CWADBankStateBlock::GetDefault	Codex pass 33 naming: ?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z (PDB sets: F); object equal to HEAD apart from names
+00a3a2d0	CWADBankStateBlock::CreateCRC	Codex pass 33 naming: ?CreateCRC@CWADBankStateBlock@@UAEKXZ (PDB sets: F); object equal to HEAD apart from names
+00a3a2e0	CWADBankStateBlock::Set	Codex pass 33 naming: ?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z (PDB sets: F); object equal to HEAD apart from names
+00a3be20	C3DAnimationStateAlpha::Validate	Codex pass 33 naming: ?Validate@C3DAnimationStateAlpha@@UAEXXZ (PDB sets: EF); object equal to HEAD apart from names
+00a3c350	C3DAnimationBlendState::SetSkeletalMorph	Codex pass 33 naming: ?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z (PDB sets: EF); object equal to HEAD apart from names
+00a5b200	CCachedFile::GetLength	Codex pass 33 naming: ?GetLength@CCachedFile@@UBEJXZ (PDB sets: EF); object equal to HEAD apart from names
+00a74e50	std::__copy<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*,_int>	Codex pass 33 naming: ??$__copy@PAV?$CArray@VC2DLineF@@@@PAV1@H@std@@YIPAV?$CArray@VC2DLineF@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z (PDB sets: -); object equal to HEAD apart from names
+00a75a80	CNavNavigableLeafNode::GetRegion	Codex pass 33 naming: ?GetRegion@CNavNavigableLeafNode@@UBEPBVCNavRegion@@XZ (PDB sets: F); object equal to HEAD apart from names
+00a82620	std::fill<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	Codex pass 33 naming: ??$fill@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V12@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABV10@@Z (PDB sets: -); object equal to HEAD apart from names
+00bf3700	CEngineLandscapePatch::Initialise	Codex pass 33 naming: ?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z (PDB sets: EF); object equal to HEAD apart from names
+00cd1fb1	std::vector<class_CScriptThing,_class_std::allocator<class_CScriptThing>>::operator[]	Codex pass 33 naming: ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z (PDB sets: F); object equal to HEAD apart from names
+00df9b50	CActiveEntityScript<class_NScript::CQ_TraderConflictEvilScript>::`scalar_deleting_destructor'	Codex pass 33 naming: ??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z (PDB sets: D); object equal to HEAD apart from names
+00f27680	CPersistContext_TransferableVectorOfSubComponents<class_CHeroSoulsCreatureDef>::Size	Codex pass 33 naming: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEJXZ (PDB sets: EF); object equal to HEAD apart from names
+00f36f10	CGPUScratchBufferTextureManager::StartSurfaceUse	Codex pass 33 naming: ?StartSurfaceUse@CGPUScratchBufferTextureManager@@QAEPAVCSurface@@J@Z (PDB sets: EF); object equal to HEAD apart from names
