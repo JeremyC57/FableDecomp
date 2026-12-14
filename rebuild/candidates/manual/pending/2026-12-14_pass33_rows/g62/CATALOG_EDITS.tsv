@@ -1,0 +1,4 @@
+address	field	old	new	evidence
+0078971d	CompilerFlags	/O2 /Oy /W3 /O1 /Oy-	/O2 /Oy /W3 /Gr /Os	tc_trap.obj size build, as the source // Flags line and the held row 0x0078891D (pass 33 kit g62)
+007898cc	CompilerFlags	-	/O2 /Oy /W3 /Gr /Os	source // Flags: /Gr /Os (pass 33 kit g62)
+007898cc	PassPattern	AUTO_TINY_007898cc_TEST PASS	007898cc_TEST PASS	the respelled test prints 007898cc_TEST PASS (pass 33 kit g62)

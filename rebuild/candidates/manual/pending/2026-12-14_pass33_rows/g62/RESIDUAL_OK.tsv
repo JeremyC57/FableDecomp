@@ -1,0 +1,4 @@
+symbol	reason
+??RCThingFilter_IsAffectedByTraps@@QBE_NABVCThing@@@Z	the one hit is 0x007892EA's own source (line 1 comment), whose leaf and self are the anonymous-namespace ??RCThingFilter_IsAffectedByTraps@?A0xedf0dd2a@@QBE_NABVCThing@@@Z; no table line is left and no other landed row binds 0x007892EA
+?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z	the hits are other landed GetAllThingsInRoughArea rows modelling their own CThingSearchTools_Calls stand-in at their own addresses; retail calls 0x0078971D only from 0x00788A40 inside the held row 0x0078891D (rel32 scan of .text; no absolute reference)
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	the hits are other AutoTiny stand-in rows (0x005C2C42, 0x005C2C1F, ...) at their own addresses; retail calls 0x007898CC only from 0x00788AE3 inside the held row 0x0078891D (rel32 scan of .text; no absolute reference)

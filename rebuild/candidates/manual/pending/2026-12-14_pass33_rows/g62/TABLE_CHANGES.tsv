@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	??RCThingFilter_IsAffectedByTraps@@QBE_NABVCThing@@@Z -> ??RCThingFilter_IsAffectedByTraps@?A0xedf0dd2a@@QBE_NABVCThing@@@Z	007892ea	0078971d	the respelled 0x0078971D (Ego_r / FableWin template) calls the tc_trap.obj anonymous-namespace filter; same spelling as 0x007892EA's self (pass 33 kit g62)
+replace	?AutoTinyFinishRead_00770670@@YIXPAX0PAD@Z -> ??$__destroy_aux@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@0ABU__false_type@0@@Z	00770670	007898cc	the respelled 0x007898CC (FableWin ~vector) calls STLport __destroy_aux, 0x00770670's own self spelling (pass 33 kit g62)

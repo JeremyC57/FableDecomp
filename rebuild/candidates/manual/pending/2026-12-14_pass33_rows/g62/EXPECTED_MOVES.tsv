@@ -1,0 +1,6 @@
+address	from	to
+005bc2d7	standin	agree_unverified
+00770670	split_unknown	agree_descriptive
+007892ea	split_fixable	agree_pdb
+0078971d	agree_unverified	agree_pdb
+007898cc	standin	agree_pdb
