@@ -1,0 +1,39 @@
+action	symbol	target	witness	note
+add	?dtor@Str@@QAEXXZ	0099eae0	00891490	naming fix4: p33/g08 deleted this line; 00891490 still bind it
+add	?g_EmptyCharString_0129AAF4@@3PADA	0129aaf4	004b64e0	naming fix4: p33/g26 deleted this line; 004b64e0,00995ae0 still bind it
+rewitness	??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ	004db5bb	0076e6a0	naming fix4: witness no longer binds it (004e366b); 0076e6a0,00770990,00770ac0,008651b0 bind it
+rewitness	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ	00a01b50	0065f152	naming fix4: witness no longer binds it (0065f116); 0065f152,006e1080,00771660,0093e8c0 bind it
+rewitness	?g_registeredObstacles@@3UCObstaclesList@@A	013d2834	006cd890	naming fix4: witness no longer binds it (006ce670); 006cd890,006cdd50 bind it
+rewitness	?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	00a01b90	008110a0	naming fix4: witness no longer binds it (006e1080); 008110a0,0084ae00,0084b010,00982320 bind it
+rewitness	?SetIsStaticMap@CBankFile@@QAEX_N@Z	009d5230	00b2cb40	naming fix4: witness no longer binds it (00a42b80); 00b2cb40 bind it
+rewitness	__imp__toupper	014400dc	00c8dd30	naming fix4: witness no longer binds it (00bfed16); 00c8dd30 bind it
+rewitness	?Clear@CSlot_00c3cb30@@QAEXXZ	00c3c930	00c3d160	naming fix4: witness no longer binds it (00c3caa0); 00c3d160 bind it
+rewitness	??_7CVtable_012BF050@@6B@	012bf050	00c74480	naming fix4: witness no longer binds it (00c74450); 00c74480 bind it
+rewitness	?AddAction@CTCScriptedControl@@QAEXPAUCActionBase@NTCScriptedControl@@@Z	007137d0	00904030	naming fix4: witness no longer binds it (00903ca0); 00904030 bind it
+rewitness	?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z	00cbe512	00d00050	naming fix4: witness no longer binds it (00da0d90); 00d00050,00da0ef0,00dcedf0,00dd03d0,00dd0f60,00ddc6c0,00ddc980,00df1830,00dfca90,00e07640,00e0f8a0,00e4e0e0,00e5fd40,00e64210,00ea59e0,00ea8c20,00ec68a0 bind it
+rewitness	?g_DefaultAnimComponents@@3VCAnimComponentMap@@A	013b8c30	005e0300	naming fix4: witness no longer binds it (005e0380); 005e0300,00669cb0,00738980,0085ad30,00867f60,00867fe0,008c7b30 bind it
+rewitness	?g_pWorld@@3PAVCWorld@@A	013b86a0	006e28a0	naming fix4: witness no longer binds it (005eb4b0); 006e28a0,006e28d0,006e2dc0,0095f9a0 bind it
+rewitness	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z	0075c040	0075b000	naming fix4: witness no longer binds it (007ddf90); 0075b000,00a91640,00b13530,00b18060,00b1a700,00b1a870,00b21e90,00b22100,00b22670,00bd2a90 bind it
+rewitness	??0?$CArray@G@@QAE@ABV0@@Z	00a87090	00a86b30	naming fix4: witness no longer binds it (00f3d830); 00a86b30,00f3f960 bind it
+rewitness	?Cleanup@SubObject@@QAEXXZ	0099eae0	00451b82	naming fix4: witness no longer binds it (0043020a); 00451b82 bind it
+rewitness	?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU_Rb_tree_node_base@2@ABK@Z	005d84f2	005d8676	naming fix4: witness no longer binds it (005d8933); 005d8676 bind it
+rewitness	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	00c27ef0	00c28400	naming fix4: witness no longer binds it (00c27ef0); 00c28400,00c28580,00c28690,00c286f0 bind it
+rewitness	?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z	00500eb0	004b3060	naming fix4: witness no longer binds it (004b2510); 004b3060,004b33e0 bind it
+rewitness	?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	00a01b50	00859d80	naming fix4: witness no longer binds it (00857b70); 00859d80,00866d80 bind it
+rewitness	?SetPositionAssumeWithinSourceChunk@CMemoryDataInputStream@@QAEXK@Z	00993c10	00be91e0	naming fix4: witness no longer binds it (00b6d940); 00be91e0 bind it
+rewitness	??1?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE@XZ	0051b720	00502e90	naming fix4: witness no longer binds it (0051b720); 00502e90 bind it
+rewitness	?g_KeyRedefinerFlag@@3EA	013b864f	00408820	naming fix4: witness no longer binds it (00557eb0); 00408820 bind it
+rewitness	?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ	0041a850	0055c600	naming fix4: witness no longer binds it (0054c050); 0055c600 bind it
+rewitness	?ProcessChangeState@CChangingStateComponent@NUISystem@@MAEXXZ	0052c920	005546f0	naming fix4: witness no longer binds it (0053e4e0); 005546f0 bind it
+rewitness	?OnRemove@CTCBase@@UAEXXZ	006867f0	007e93c0	naming fix4: witness no longer binds it (004d2b2a); 007e93c0 bind it
+rewitness	?OnBlowBlocked@CCreatureActionBase@@UAEX_N@Z	006927f0	00858cc0	naming fix4: witness no longer binds it (0062f230); 00858cc0 bind it
+rewitness	?SetLength@CDiskFileWin32@@UAEXJ@Z	0099a560	009f4590	naming fix4: witness no longer binds it (009f5bd0); 009f4590 bind it
+rewitness	?OnHovered@CHoverable@NUISystem@@MAEXXZ	0055bae0	0055aeb0	naming fix4: witness no longer binds it (00558ec0); 0055aeb0 bind it
+rewitness	??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ	004db5bb	0076e6a0	naming fix4: witness no longer binds it (00770d60); 0076e6a0,00770990,00770ac0,008651b0 bind it
+rewitness	?DrawPreparePrimitivesForRendering@CThing@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	004c7540	006a64d0	naming fix4: witness no longer binds it (008367b0); 006a64d0 bind it
+rewitness	?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z	0052e9c0	00537956	naming fix4: witness no longer binds it (0053e950); 00537956,0055b9f0 bind it
+rewitness	?Update@CComponent@NUISystem@@UAEXM@Z	00531ec0	0052c7e0	naming fix4: witness no longer binds it (005334a0); 0052c7e0 bind it
+rewitness	?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ	005bc66f	00576c39	naming fix4: witness no longer binds it (005f3bcf); 00576c39,005fd0b0,0061b5f0 bind it
+rewitness	?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z	005bf4ed	005c2e82	naming fix4: witness no longer binds it (005f3bcf); 005c2e82 bind it
+rewitness	?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	005bfb01	005c99fd	naming fix4: witness no longer binds it (005f3bcf); 005c99fd bind it
+rewitness	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	0040fe60	00463732	naming fix4: witness no longer binds it (00619620); 00463732,006c9e40 bind it

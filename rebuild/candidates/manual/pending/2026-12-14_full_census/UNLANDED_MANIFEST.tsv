@@ -1,0 +1,89 @@
+address	manifest_name	module	agent_verdict	compiled_status	other_agent_35
+00437d10	FormatStringForArea	CPlayerGui			n
+00446ef0	SetControlScheme	CGamePlayerInterface			n
+004a1c41	Catch@004a1c41	_global			y
+004a1c8e	OnShowTrophyInitialise	CTCTrophy			y
+004ca019	ConstructFromParams	CThing			y
+00509a20	GetMapNavigationAreaUpdateInfo	CWorldMap			n
+005239cd	CThingDeadCreature_SavePersistentState	_global			y
+00537e70	ContainerUI_HandleMouseInput	_global			y
+00564d5d	_Copy_impl<CAppearanceModifierGraphics::CEntry*,CAppearanceModifierGraphics::CEntry*>	_Copy_impl<CAppearanceModifierGraphics::CEntry*,CAppearanceModifierGraphics			y
+00590f0b	GetItemsListUIComponentPC	CTCInventory			n
+005b9641	DrawPreparePrimitivesForRendering	CTCInventoryClothing	discovered		n
+005eadd6	SetStateAfterYesNoAlt	CTCTavernGame			y
+005eaf46	SetStateAfterYesNo_mid	CTCInventoryMap			y
+005eb08d	SetStateAfterOK_mid	CTCInventoryMap			y
+00605ce0	UpdateVisitedRegions	CTCInventoryMap			n
+00677970	TransferIn	CPersistTraits<CReactionFrequencyTraitsArray>			n
+0070e2a0	CalcCachedAnims	CAnimateThing			n
+00745840	CTCPerceiveThing::vfunc_11	CTCPerceiveThing	discovered		n
+0074b77c	CTCCreatureGenerator_SpawnInArea	_global			y
+0074bc30	DrawDebugInfo	CTCCreatureGenerator			y
+0078891d	PerformPossibleTrapDamage	CTCMeleeTrap			n
+007c977c	OnSerialise	CTCCreatureGeneratorCreator			y
+007fae34	Resize	CPersistContext_TransferableVector<CHeroMarriageInfo>			y
+0080aad1	OnCreate	CTCActionUseBuyHouse			y
+0080bfec	Resize	CPersistContext_TransferableVector<CHeroMarriageInfo>			y
+00879900	Update	NCameraModes::CProjectileWeapon	discovered		n
+0088eda0	CameraUseScreenEffect	CGameScriptInterface	PASS	PASS	n
+0088edb0	CameraCancelScreenEffect	CGameScriptInterface	PASS	PASS	n
+0089ce70	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	CGameScriptInterface			n
+008e5880	PerformStepBasedMovement	CTCPhysicsStandard			n
+008f92ef	Catch@008f92ef	_global			y
+008f92fd	sub_008f92fd	_gapscan	discovered		y
+009277cb	_Tree<std::_Tmap_traits<long,CCharString,std::less<long>,std::allocator<std::pair<long_const_,CCharString>_>,0>_>	_Tree<std::_Tmap_traits<long,CCharString,std::less<long>,std::allocator<std			y
+009397e0	CAIStateGroup_SitRoundCampfire::OnReplace	CAIStateGroup_SitRoundCampfire			n
+0094ab00	Update	CAIStateGroup_GoToPub			n
+0099c1e0	Replace	CWideString			n
+0099fb60	GFIntToCharString_JoinList	_global			n
+009f5de9	Catch@009f5de9	_global		PASS	y
+00a10390	WordWrap_FindNextLineW	_global			n
+00a446ce	NScript_CIngredientOwner_RunThread	_global			y
+00a446f4	Catch@00a446f4	_global		PASS	y
+00a446fa	Init	CIngredientOwner			y
+00a44719	NScript_MicroThread_Idle	_global			y
+00a46594	GetDefaultVal<CObjectAugmentationParticleSet>	_global			y
+00a74180	NavMesh_ProcessLine_Indices	_global			n
+00a7a0a0	SetUpRegions	CNavQuadTree			n
+00a7a5e0	InitialiseLines	CNavQuadTree	PASS	PASS	n
+00a7a8d0	Initialise	CNavQuadTree	PASS		n
+00a86b10	FUN_00a86b10	_global	discovered		n
+00ade080	InitialiseFromOBB	C3DBoundingBox			n
+00afae50	AddToBoundingSphere	NParticleEngine::CPSCRenderSprite	discovered		n
+00ba115c	RenderPrimitive	CEnginePrimitiveManagerStaticMeshesBase			y
+00baa870	RenderFromSortList	CEnginePrimitiveManagerRepeatedZSprites			n
+00bc3f3d	RenderSubPrimitive	CEnginePrimitiveManagerParticleLineGroup			y
+00bd3070	RenderMeshPrimitive	CEnginePrimitiveManagerAnimatedMeshesBase			n
+00bd71cc	RenderPrimitive	CEnginePrimitiveManagerAnimatedMeshesBase			y
+00bfeea9	sub_00bfeea9	_gapscan	discovered		y
+00bfef20	ReleaseTexture	CFrameData			y
+00c0bf9b	CCharString_CopyRange_FromOffset	_global			y
+00c29a30	Catch@00c29a30	_global			y
+00c29a3c	Catch@00c29a3c	_global			y
+00c461e0	CMatrix::InterpolateViewport	CMatrix			n
+00c61d10	Trigger	CAmbientEvent			n
+00c64420	SetPrimaryFXSlotID	CEaxContext			n
+00c6ad10	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	_global			n
+00c72d00	sub_00c72d00	_gapscan	discovered		n
+00c733d0	ApplySoftware	CAudioSource			n
+00cb2590	ImeUI_FormatCompStringDisplay	_global			n
+00cf0d20	Main	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2	discovered		n
+00cf4ec0	Main	NScript::CQ_ArenaHoldingScriptScript::CFanMarker	discovered		n
+00cfbdf0	Main	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost	discovered		n
+00d0ee70	CheckForFirstAreaMassacre	NScript::CQ_BanditCampBossBattleScript			n
+00d2988b	Main	CHookCoastTeleporter			y
+00d6bb91	Quest_EnemyGuard_Monitor	_global			y
+00d9c680	Main	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer			n
+00db1f00	Main	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman	discovered		n
+00ddd430	Main	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard			n
+00e01900	MakeTraderComment	CQ_TraderEscortScript			n
+00e19560	SpawnBalverines	NScript::CQ_WhiteBalverineWWScript	discovered		n
+00e20600	Main	NScript::CQR_EscortTraderScript::CTraderToEscort	discovered		n
+00e2ec30	GetTrickster	CV_AmbushScamScript			n
+00e93eb0	Main	NScript::CV_HauntedHouseScript	discovered		n
+00eb55d0	Main	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	discovered		n
+00ee91e0	Main	NScript::CGlobal_DebugCycleThroughSpeechScript	PASS		n
+00ef9280	Main	NScript::Cjoss_test_scriptsScript	discovered		n
+00f1eed0	PlayWave	CQ_ArenaScript			n
+00f3fbe0	ReleaseTexture	CFrameData			y
+0122a2f0	DynamicInit_013bb6a4	_global			n
