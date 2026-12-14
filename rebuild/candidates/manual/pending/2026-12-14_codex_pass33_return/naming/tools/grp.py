@@ -87,7 +87,7 @@ elif stage == 'derive':
         return sym
     def generated(s): return s.startswith(('$', '__', '??_C', '_')) or '@std@@' in s or s.startswith(('??_G', '??_E', '??_7', '??_8', '??_R', '??2@', '??3@', '??_U@', '??_V@', '??_H@', '??_I@', '??_L@', '??_M@'))
     Pd = R + '/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/'
-    havedesc = set(tuple(l.split('\t')[:2]) for l in rd(S + '/naming/data/desc_extra.tsv').splitlines() if os.path.exists(S + '/naming/data/desc_extra.tsv')) if os.path.exists(S + '/naming/data/desc_extra.tsv') else set()
+    havedesc = set(tuple(l.split('\t')[:2]) for f in ('desc_extra.tsv', 'desc_manual.tsv') if os.path.exists(S + '/naming/data/' + f) for l in rd(S + '/naming/data/' + f).splitlines() if l.strip())
     havedesc |= set((l.split('\t')[0].lower(), l.split('\t')[1]) for l in rd(Pd + 'DESCRIPTIVE.tsv').splitlines()[1:]) | set((l.split('\t')[0], l.split('\t')[1]) for l in rd(R + '/rebuild/oracles/descriptive_names.tsv').splitlines()[1:] if '\t' in l)
     # ---- self changes
     selfchg = {}; ssl = []; relabel = []; labels = []
@@ -180,7 +180,7 @@ if stage == 'meta':
     cdesc = {}
     for l in rd(P + 'DESCRIPTIVE.tsv').splitlines()[1:]:
         q = l.split('\t'); cdesc[(q[0].lower(), q[1])] = q
-    xdesc = {tuple(l.split('\t')[:2]): l for l in rd(S + '/naming/data/desc_extra.tsv').splitlines()} if os.path.exists(S + '/naming/data/desc_extra.tsv') else {}
+    xdesc = {tuple(l.split('\t')[:2]): l for f in ('desc_extra.tsv', 'desc_manual.tsv') if os.path.exists(S + '/naming/data/' + f) for l in rd(S + '/naming/data/' + f).splitlines() if l.strip()}
     rdesc = collections.defaultdict(list)
     for l in rd(R + '/rebuild/oracles/descriptive_names.tsv').splitlines()[1:]:
         q = l.split('\t'); rdesc[q[0]].append(q)

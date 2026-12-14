@@ -1,0 +1,5 @@
+address	name	evidence
+00c271d0	CCodaPlayback::~CCodaPlayback	Codex pass 33 naming: ??1CCodaPlayback@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names
+00c29eb0	CSoundEventGroup::~CSoundEventGroup	Codex pass 33 naming: ??1CSoundEventGroup@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names
+00c29f50	CSoundEventGroup::CSoundEventGroup	Codex pass 33 naming: ??0CSoundEventGroup@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names
+00c61bd0	CPKArray::~CPKArray	Codex pass 33 naming: ??1CPKArray@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names

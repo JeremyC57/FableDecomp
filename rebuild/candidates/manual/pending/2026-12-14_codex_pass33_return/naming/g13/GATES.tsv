@@ -1,0 +1,5 @@
+address	new_grade_strict	new_test	head_grade	head_test	objcmp_vs_head	pk_all_new	head_NEQ	gained_holds	vftables	includers	old_self	new_self
+00c271d0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 BAD (1 BAD lines) | BAD lines only in new: 0	-	??1T@@QAE@XZ	??1CCodaPlayback@@QAE@XZ
+00c29eb0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 BAD (1 BAD lines) | BAD lines only in new: 0	-	??1CSteeringGroup@@QAE@XZ	??1CSoundEventGroup@@QAE@XZ
+00c29f50	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 BAD (1 BAD lines) | BAD lines only in new: 0	-	??0CSteeringGroup@@QAE@XZ	??0CSoundEventGroup@@QAE@XZ
+00c61bd0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?ReleaseMember_00c61bd0@CClass_00c61bd0@@QAEXXZ	??1CPKArray@@QAE@XZ

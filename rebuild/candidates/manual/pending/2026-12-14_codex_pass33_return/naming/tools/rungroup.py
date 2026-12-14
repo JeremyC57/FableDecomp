@@ -10,10 +10,29 @@ sw={r['address']:r for r in csv.DictReader(open(D+'sweep_rows.tsv'),delimiter='\
 renamed=set(l.split('\t')[0] for l in open(D+'sweep_renames.tsv').read().splitlines()[1:])
 if os.path.exists(G): shutil.rmtree(G)
 os.makedirs(G+'/leafonly'); dropped=[]
+# follow-up rows without a Codex unit (data/extra_rows.tsv: group, address, old class token, new class token): the landed source and
+# test with that token respelt and nothing else (minimal form), so a renamed class keeps one name across every landed row
+import glob
+extra={}
+if os.path.exists(D+'extra_rows.tsv'):
+    for l in open(D+'extra_rows.tsv').read().splitlines():
+        q=l.split('\t')
+        if len(q)>=4 and q[0]==g: extra.setdefault(q[1],[]).append((q[2],q[3]))
+os.makedirs(G+'/ovr')
+for a,subs in extra.items():
+    if a not in rows: rows.append(a)
+    unit[a]='-'
+    src=glob.glob(f'/home/user/FableDecomp/rebuild/src/compiled/{a[:2]}/{a[2:4]}/*_{a}.cpp')[0]; tst=glob.glob(f'/home/user/FableDecomp/rebuild/tests/{a[:2]}/{a[2:4]}/*_{a}_test.cpp')
+    for f,o in [(src,f'{G}/ovr/{a}.cpp')]+[(x,f'{G}/ovr/{a}_test.cpp') for x in tst]:
+        t0=open(f,encoding='utf-8',newline='').read(); t1=t0
+        for old_,new_ in subs: t1=re.sub(r'(?<![A-Za-z0-9_])'+re.escape(old_)+r'(?![A-Za-z0-9_])',new_,t1)
+        if t1!=t0 or f==src: open(o,'w',encoding='utf-8',newline='').write(t1)
 for a in rows:
-    if a not in renamed: open(f'{G}/leafonly/{a}','w').write(sw[a]['new_self'])
+    if a not in renamed and a in sw: open(f'{G}/leafonly/{a}','w').write(sw[a]['new_self'])
 for rnd in range(5):
     open(G+'/units.tsv','w').write(''.join(f'{a}\t{P}{unit[a]}\n' for a in rows))
+    for a in list(extra):
+        if a not in rows: extra.pop(a)
     shutil.rmtree(G+'/stage',ignore_errors=True)
     r=subprocess.run([T+'run.sh',G,g],capture_output=True,text=True); open(f'{G}/run_{rnd}.log','w').write(r.stdout+r.stderr)
     drop={}

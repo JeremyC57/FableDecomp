@@ -1,0 +1,22 @@
+address	unit	reason
+00c22920	respell/00c22920	PK: 1 gained copies not EQ and reachable
+00c22a40	respell/00c22a40	PK: 1 gained copies not EQ and reachable
+00c22b40	respell/00c22b40	PK: 1 gained copies not EQ and reachable
+00c23370	respell/00c23370	PK: 1 gained copies not EQ and reachable
+00c23420	respell/00c23420	PK: 1 gained copies not EQ and reachable
+00c23c10	respell/00c23c10	PK: 1 gained copies not EQ and reachable
+00c23e00	respell/00c23e00	PK: 1 gained copies not EQ and reachable
+00c24050	respell/00c24050	PK: 1 gained copies not EQ and reachable
+00c287e0	respell/00c287e0	PK: 1 gained copies not EQ and reachable
+00c44eb0	respell/00c44eb0	PK: 2 gained copies not EQ and reachable
+00c454e0	respell/00c454e0	PK: 1 gained copies not EQ and reachable
+00c45590	respell/00c45590	PK: 1 gained copies not EQ and reachable
+00c09380	respell/00c09380	NAME: NO_DESCRIPTIVE at 00c10320: ??1CLockPair_00c10100@@QAE@XZ
+00c094a0	respell/00c094a0	NAME: NO_DESCRIPTIVE at 00c0a6d0: ??0CLockPair_00c10100@@QAE@XZ
+00c097f0	respell/00c097f0	TRACKER: MORE_SPELLINGS 00c16580 split_unknown 2 -> 3 ??1CHelper_00c09380@@QAE@XZ (00c09380) || ??1CVtable012b2ab0@@QAE@XZ (00c097f0) || ?ClearAllChildPrimitives@CEnginePrimitiveRenderer@@QAEXXZ (self)
+00c27e60	respell/00c27e60	TRACKER: MORE_SPELLINGS 00c27e60 split_unknown 2 -> 3 ?Cleanup@CStackOwner_00c287e0@@QAEXXZ (00c287e0) || ?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ (00c28240) || ?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ (self)
+00c22520	respell/00c22520	TRACKER: NEW_SPLIT 00c287e0 standin -> split_unknown ??1CStackOwner_00c287e0@@QAE@XZ (self) || ??1PKCHandleBasedMemoryPool@@QAE@XZ (00c22520)
+00c44f80	respell/00c44f80	TRACKER: MORE_SPELLINGS 00c22a00 split_unknown 2 -> 3 ??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ (00c44f80) || ??1CBankArray@@QAE@XZ (00c22520) || ?ChangeScene@@YIXPAVCGraphicDataBank@@@Z (self)
+00c23ba0	respell/00c23ba0	TRACKER: NEW_SPLIT 00c23ba0 standin -> split_unknown ??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ (self) || ??1CVtable_012b3a94@@QAE@XZ (00c22520)
+00c23fe0	respell/00c23fe0	TRACKER: NEW_SPLIT 00c23fe0 standin -> split_unknown ??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ (self) || ??1CVtable_012b3a9c@@QAE@XZ (00c22520)
+00c24240	respell/00c24240	TRACKER: NEW_SPLIT 00c24240 standin -> split_unknown ??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ (self) || ??1CVtable_012b3aa4@@QAE@XZ (00c22520)

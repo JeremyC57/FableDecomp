@@ -1,0 +1,8 @@
+row	target	kind	old	new	old_pdb	new_pdb	target_self	table_spellings	verdict
+00c271d0	00c271d0	self	??1T@@QAE@XZ	??1CCodaPlayback@@QAE@XZ	-	-	??1CCodaPlayback@@QAE@XZ	??1SEntry_00c23e00@@QAE@XZ	NEW_NOT_PDB
+00c271d0	012b4034	callee	??_7T@@6B@	??_7CCodaPlayback@@6B@	-	-		??_7CCodaPlayback@@6B@	OK
+00c29eb0	00c29eb0	self	??1CSteeringGroup@@QAE@XZ	??1CSoundEventGroup@@QAE@XZ	-	-	??1CSoundEventGroup@@QAE@XZ	??1SEntry_00c24050@@QAE@XZ	NEW_NOT_PDB
+00c29eb0	012b40a4	callee	??_7CSteeringGroup@@6B@	??_7CSoundEventGroup@@6B@	-	-			OK
+00c29f50	00c29f50	self	??0CSteeringGroup@@QAE@XZ	??0CSoundEventGroup@@QAE@XZ	-	-	??0CSoundEventGroup@@QAE@XZ	??0SEntry_00c24050@@QAE@XZ	NEW_NOT_PDB
+00c29f50	012b40a4	callee	??_7CSteeringGroup@@6B@	??_7CSoundEventGroup@@6B@	-	-			OK
+00c61bd0	00c61bd0	self	?ReleaseMember_00c61bd0@CClass_00c61bd0@@QAEXXZ	??1CPKArray@@QAE@XZ	-	-	??1CPKArray@@QAE@XZ	??1CLast_00c44f80@@QAE@XZ	NEW_NOT_PDB
