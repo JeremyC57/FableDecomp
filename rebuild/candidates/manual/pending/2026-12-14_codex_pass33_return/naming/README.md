@@ -20,6 +20,16 @@ repo-relative paths (`FILES.tsv` has the SHA-1s). `tools/` is the kit that produ
 4. `link.sh`: a real VC7.1 link (`c32x/work/lnk.py`) of the group's new objects with the HEAD objects of the landed definers of every
    renamed target, and the same link with the group's HEAD objects; gate = no LNK2005 / LNK1169 the HEAD link lacks.
 
+## Merge rule (coordinator, 2026-12-14)
+Staged sources are the **landed file with only the edits the rename needs** (the `// Leaf:` line, respelt declarations and calls, comments
+that named an old spelling); every other landed comment and line stays. Tests are the landed tests, untouched unless a row's README says
+otherwise. Codex's unit is the reference for the new spellings and for the object the merge must reproduce; its text is not copied.
+Each group's `EDITS.py` is the exact edit list (`tools/medit.py` helpers: every `sub` asserts its match count).
+- `// Leaf:` becomes the full decorated symbol on every staged row (the strict-leaf gate needs it; landed rows often carry a bare name).
+- **Header policy:** a landed row that still declares local classes is refused by `LANDVERIFY_STRICT_HEADERS=1` at HEAD already. Such a row
+  is graded strict leaf + plain headers, the same header verdict HEAD's own text gets (`HDR_AS_HEAD.txt`); moving it onto the shared headers
+  is what Codex's full rewrite did and is exactly the change the merge rule declines. Rows HEAD passes strict are graded strict.
+
 ## Rules applied
 - A row is in a group only when: new grade MATCH / RELOCATION_MATCH under strict headers + strict leaf, test PASS under the repo's test
   contract, and objcmp says SAME (bytes, relocation offsets and kinds equal; only symbol names differ). Anything else is in
