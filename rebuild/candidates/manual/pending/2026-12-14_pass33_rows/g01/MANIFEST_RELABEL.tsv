@@ -1,0 +1,17 @@
+address	module	name	manifest_name_now	manifest_module_now
+00419880	NGlobalConsole	GetAbilityEnumFromString	HeroAbility_StringToID	_global
+004a1cb0	CWorld	PreparePrimitivesForEngine	CWorld::PreparePrimitivesForEngine	CWorld
+00589402	CTCInventory	GetStyleCardsListUIComponentPC	GetStyleCardsListUIComponent	CTCInventory
+006a6840	CThingPhysical::CHealthOverTimeHelper	Update	FUN_006a6840	_global
+006bb4a0	CGameTimeManager	IsVillageTimeBetween	FUN_006bb4a0	_global
+00723e50	CTCPhysicsStandard	SetRHSetAsFlushOnNormal	CCharacter_UpdateOrientation	_global
+007c84f0	std	find<CThingGameObject **, CThingGameObject *>	FUN_007c84f0	_global
+007ff460	CTCDHeroSuit	StatGetInterfaceType	FUN_007ff460	_global
+00825f10	std::_Rb_tree_base<unsigned __int64, std::allocator<unsigned __int64>>	~_Rb_tree_base<unsigned __int64, std::allocator<unsigned __int64>>	FUN_00825f10	_global
+00856310	`anonymous namespace'	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	_global
+00858e00	`anonymous namespace'	GetHelperPointNamesFromStrikeEventName	GetHelperPointNamesFromStrikeEventName	`anonymousnamespace'
+00873690	NCameraModes::CFirstPerson	Update	CVertexBufferWin32_UpdateTransform	_global
+00879680	NCameraModes::CProjectileWeapon	GetPhiForPosition	ProjectileWeapon_CalcPhiAngle	_global
+00985d50	CAIStateGroup_OpinionReactionRoot	ShoutAweUpdate	FUN_00985d50	_global
+00986b10	std::_List_iterator<CClass *, std::_Const_traits<CClass *>>	_List_iterator<CClass *, std::_Const_traits<CClass *>>	FUN_00986b10	_global
+0099e750	_global	GFHexCharStringToInt	FUN_0099e750	_global

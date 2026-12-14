@@ -1,0 +1,17 @@
+address	from	to	self_leaf
+00419880	-	agree_pdb	?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z
+004a1cb0	-	agree_pdb	?PreparePrimitivesForEngine@CWorld@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+005a94bd	-	agree_pdb	?OpenInventory@CTCInventoryTrade@@UAEXXZ
+006224c0	-	agree_pdb	?OpenInventoryPC@CTCInventoryQuests@@UAEXXZ
+00671600	-	agree_pdb	?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z
+006a6840	-	agree_pdb	?Update@CHealthOverTimeHelper@CThingPhysical@@QAEXAAV2@@Z
+006bb4a0	-	agree_pdb	?IsVillageTimeBetween@CGameTimeManager@@QBE_NJJ@Z
+00723e50	-	agree_pdb	?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z
+007c84f0	-	agree_std	??$find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@@Z
+007ff460	-	agree_pdb	?StatGetInterfaceType@CTCDHeroSuit@@SI?AW4ETCInterfaceType@@XZ
+00825f10	-	agree_descriptive	??1?$_Rb_tree_base@_KV?$allocator@_K@std@@@std@@QAE@XZ
+00873690	-	agree_pdb	?Update@CFirstPerson@NCameraModes@@UAEXXZ
+00986b10	-	agree_std	??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@ABU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@1@@Z
+0099e750	-	agree_pdb	?GFHexCharStringToInt@@YIKABVCCharString@@@Z
+013756ec	-	agree_pdb	
+0137574b	-	agree_pdb	
