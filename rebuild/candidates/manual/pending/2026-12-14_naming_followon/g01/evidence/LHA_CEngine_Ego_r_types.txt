@@ -1,0 +1,113 @@
+# llvm-pdbutil dump --types of Ego_r.pdb (repacked to 4 KB blocks with lane_tools/anniv/repack4k.py): LHA::CEngine and the records its event methods use
+   0x62CC0 | LF_CLASS [size = 52] `LHA::CEngine`
+             unique name: `VCEngine@LHA@@`
+             vtable: 0x2113F, base list: <no type>, field list: 0x62CBF
+             options: has ctor / dtor | contains nested class | has unique name | overloaded operator | overloaded operator=, sizeof 4
+   0x62CBF | LF_FIELDLIST [size = 1192]
+             - LF_VFUNCTAB type = 0x62C7D
+             - LF_ONEMETHOD [name = `SetHeadroomBits`]
+               type = 0x62C7F, vftable offset = 0, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetCodaMonitorAllowedPostStopTailDurationMS`]
+               type = 0x62C7F, vftable offset = 4, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `EnableHRTFHemisphereMirroring`]
+               type = 0x62C80, vftable offset = 8, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetEventParamsCallback`]
+               type = 0x62C83, vftable offset = 12, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `GetSampleRate`]
+               type = 0x62C84, vftable offset = 16, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetCaptureOutputCallback`]
+               type = 0x62C87, vftable offset = 20, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetInterruptBehaviourIncorporatesPriority`]
+               type = 0x62C80, vftable offset = 24, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetPlatform2DGain`]
+               type = 0x62C88, vftable offset = 28, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `GetPlatform2DGain`]
+               type = 0x62C89, vftable offset = 32, attrs = public pure intro virtual
+             - LF_NESTTYPE [name = `EOutputConfigs`, parent = 0x62C8B]
+             - LF_ONEMETHOD [name = `SetOutputConfig`]
+               type = 0x62C8D, vftable offset = 36, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `GetOutputConfig`]
+               type = 0x62C8E, vftable offset = 40, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetRolloffCurve`]
+               type = 0x62C8F, vftable offset = 44, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetListenerSpatialData`]
+               type = 0x62C91, vftable offset = 48, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetListenerPos`]
+               type = 0x62C93, vftable offset = 52, attrs = public pure intro virtual
+             - LF_METHOD [name = `PlayEvent`, # overloads = 3, overload list = 0x62CA1]
+             - LF_METHOD [name = `FindEvent`, # overloads = 2, overload list = 0x62CA6]
+             - LF_ONEMETHOD [name = `StopAllEvents`]
+               type = 0x62CA7, vftable offset = 76, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `StopEmitterEvents`]
+               type = 0x62C7F, vftable offset = 80, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `StopEventsWithUserData`]
+               type = 0x62C7F, vftable offset = 84, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `EventStop`]
+               type = 0x62C7F, vftable offset = 88, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `EventRelease`]
+               type = 0x62C7F, vftable offset = 92, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `EventSetPan`]
+               type = 0x62CA8, vftable offset = 96, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `EventSetGain`]
+               type = 0x62CA8, vftable offset = 100, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `EventSetPitch`]
+               type = 0x62CA8, vftable offset = 104, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `EventSet3DPos`]
+               type = 0x62CAA, vftable offset = 108, attrs = public pure intro virtual
+             - LF_NESTTYPE [name = `E_EVENT_STATES`, parent = 0x62CAC]
+             - LF_ONEMETHOD [name = `EventGetPosition`]
+               type = 0x62CAE, vftable offset = 112, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `EventGetState`]
+               type = 0x62CAF, vftable offset = 116, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `GetWaitingEventCount`]
+               type = 0x62CB0, vftable offset = 120, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `GetPlayingEventCount`]
+               type = 0x62CB0, vftable offset = 124, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetReverbTailWaitTimeMS`]
+               type = 0x62C88, vftable offset = 128, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetReverbFadeUpTimeMS`]
+               type = 0x62C88, vftable offset = 132, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetReverbFadeDownTimeMS`]
+               type = 0x62C88, vftable offset = 136, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetReverbParameters`]
+               type = 0x62CB5, vftable offset = 140, attrs = public pure intro virtual
+             - LF_ONEMETHOD [name = `SetReverbLevel`]
+               type = 0x62CB6, vftable offset = 144, attrs = public pure intro virtual
+             - LF_METHOD [name = `CEngine`, # overloads = 2, overload list = 0x62CBC]
+             - LF_ONEMETHOD [name = `operator=`]
+               type = 0x62CBE, vftable offset = -1, attrs = public compiler-generated
+   0x62C7F | LF_MFUNCTION [size = 28]
+             return type = 0x0003 (void), # args = 1, param list = 0x1312
+             class type = 0x62C0C, this type = 0x62C7E, this adjust = 0
+             calling conv = thiscall, options = None
+   0x62CA8 | LF_MFUNCTION [size = 28]
+             return type = 0x0003 (void), # args = 2, param list = 0x29BB
+             class type = 0x62C0C, this type = 0x62C7E, this adjust = 0
+             calling conv = thiscall, options = None
+   0x62CA9 | LF_ARGLIST [size = 16]
+             0x0075 (unsigned): `unsigned`
+              0x62BE6: `const LHA::CVector&`
+   0x62CAA | LF_MFUNCTION [size = 28]
+             return type = 0x0003 (void), # args = 2, param list = 0x62CA9
+             class type = 0x62C0C, this type = 0x62C7E, this adjust = 0
+             calling conv = thiscall, options = None
+   0x62CAB | LF_FIELDLIST [size = 116]
+             - LF_ENUMERATE [E_STATE_INVALID = -1]
+             - LF_ENUMERATE [E_STATE_WAITING = 0]
+             - LF_ENUMERATE [E_STATE_PLAYING_VIRTUAL = 1]
+             - LF_ENUMERATE [E_STATE_PLAYING_PHYSICAL = 2]
+   0x62CAC | LF_ENUM [size = 76] `LHA::CEngine::E_EVENT_STATES`
+             unique name: `W4E_EVENT_STATES@CEngine@LHA@@`
+             field list: 0x62CAB, underlying type: 0x0074 (int)
+             options: has unique name | is nested
+   0x62CAD | LF_ARGLIST [size = 16]
+             0x0075 (unsigned): `unsigned`
+              0x4ACB: `int&`
+   0x62CAE | LF_MFUNCTION [size = 28]
+             return type = 0x0040 (float), # args = 2, param list = 0x62CAD
+             class type = 0x62C0C, this type = 0x62C7E, this adjust = 0
+             calling conv = thiscall, options = None
+   0x62CAF | LF_MFUNCTION [size = 28]
+             return type = 0x0074 (int), # args = 1, param list = 0x1312
+             class type = 0x62C0C, this type = 0x62C7E, this adjust = 0
+             calling conv = thiscall, options = None

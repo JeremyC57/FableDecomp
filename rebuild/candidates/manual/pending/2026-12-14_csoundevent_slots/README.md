@@ -47,7 +47,7 @@ The 26 unit tests are one file with a marker line. They defined inline controlle
 defining them, the controllers are removed, `IsAudible` (a window row outside the unit) gets a controller, and each forwarder is called and
 checked: `ResetLevel` reproduces `RestartPlayback`'s effects, `QueryAudible` returns the controller's value both ways and passes the
 manager on, the two setters reach `SetUserGain(float)` / `SetUserPitch(float)` in order with the value. The four new tests are the same
-file with their own marker. `tools/mk_g1.py` holds every edit (each replacement asserted).
+file with their own marker. `tools/mk_g1.py` holds the test edits and the new thin files (each replacement asserted); the four owner bodies and the header line were written by hand.
 
 ## Names
 
@@ -109,3 +109,11 @@ After landing: the dashboard and README counts (+4 rows), and the "Open" line ab
 ## Not done
 - No rename (see Names). `CSoundEvent_ResetLevel_00c20df0.cpp` keeps its old file name.
 - The tests call the forwarders directly; nothing dispatches through a vptr (the fixture images have none), as in the landed unit tests.
+
+## Corrections after landing (2026-12-14)
+- Landed by the coordinator as 2343bd5f45 (labels 4afa856438).
+- `land_check.sh` piped `apply_new_rows.py` into `tee` without `pipefail`, so a failure of that step did not stop the script (the
+  coordinator hit it on a catalog with LF line endings). The follow-on check scripts use `set -o pipefail`.
+- `NAME_REVIEW.md` says the retail manager table 0x012B2748 has 37 entries. Measured: the word after the 37th entry (0x012B27DC) is
+  zero and 0x012B27E0 is the next table the image references; every slot's `ret N` agrees with its `LHA::CEngine` record
+  (`../2026-12-14_naming_followon/g01/SLOTS.tsv`).

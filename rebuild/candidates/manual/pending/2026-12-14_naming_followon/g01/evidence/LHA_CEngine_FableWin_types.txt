@@ -1,0 +1,19 @@
+# llvm-pdbutil dump --types of FableWin.pdb (repacked to 4 KB blocks), grep -n -A2 of the LHA::CEngine event methods (line numbers of the dump)
+2059963:             - LF_ONEMETHOD [name = `EventStop`]
+2059964-               type = 0x70BAB, vftable offset = 88, attrs = public pure intro virtual
+2059965:             - LF_ONEMETHOD [name = `EventRelease`]
+2059966-               type = 0x70BAB, vftable offset = 92, attrs = public pure intro virtual
+2059967:             - LF_ONEMETHOD [name = `EventSetPan`]
+2059968-               type = 0x70BD4, vftable offset = 96, attrs = public pure intro virtual
+2059969:             - LF_ONEMETHOD [name = `EventSetGain`]
+2059970-               type = 0x70BD4, vftable offset = 100, attrs = public pure intro virtual
+2059971:             - LF_ONEMETHOD [name = `EventSetPitch`]
+2059972-               type = 0x70BD4, vftable offset = 104, attrs = public pure intro virtual
+2059973:             - LF_ONEMETHOD [name = `EventSet3DPos`]
+2059974-               type = 0x70BD6, vftable offset = 108, attrs = public pure intro virtual
+2059975-             - LF_NESTTYPE [name = `E_EVENT_STATES`, parent = 0x70BD8]
+2059976:             - LF_ONEMETHOD [name = `EventGetPosition`]
+2059977-               type = 0x70BDA, vftable offset = 112, attrs = public pure intro virtual
+2059978:             - LF_ONEMETHOD [name = `EventGetState`]
+2059979-               type = 0x70BDB, vftable offset = 116, attrs = public pure intro virtual
+2059980-             - LF_ONEMETHOD [name = `GetWaitingEventCount`]

@@ -1,0 +1,26 @@
+address	slot	old_self	new_self	objcmp_vs_head	renamed_relocation_targets	grade	headers
+00c10b00	1	?SetMember888@CUnprovenPKInterface_012B2748@@UAEXJ@Z	?SetCodaMonitorAllowedPostStopTailDurationMS@CSoundEventManager@@UAEXI@Z	SAME	-	RELOCATION_MATCH	strict
+00c10ba0	4	?GetSelected@CEditControlCentre_00c10ba0@@QAEPAXXZ	?GetSampleRate@CSoundEventManager@@UAEHXZ	SAME	-	RELOCATION_MATCH	strict
+00c10c10	5	?Find@CEditControlCentre_00c10c10@@QAEPAXPAX@Z	?SetCaptureOutputCallback@CSoundEventManager@@UAEHPAVCCaptureOutput@LHA@@@Z	SAME	-	RELOCATION_MATCH	strict
+00c10c80	3	?Set@T@@QAEXH@Z	?SetEventParamsCallback@CSoundEventManager@@UAEXPAVCEventParamsCallback@LHA@@@Z	SAME	-	MATCH	strict
+00c10db0	10	?IsRunning@CUnprovenPKInterface_012B2748@@UAEHXZ	?GetOutputConfig@CSoundEventManager@@UAE?AW4EOutputConfigs@CEngine@LHA@@XZ	SAME	-	MATCH	strict
+00c10dd0	11	?ProcessGuard@CEditControlCentre_00c10dd0@@QAEJPAX@Z	?SetRolloffCurve@CSoundEventManager@@UAEHM@Z	SAME	-	RELOCATION_MATCH	strict
+00c10fe0	12	?SetFrame@CPhysicalPrimitiveMesh_00c10fe0@@QAEXPBUC3DVector_00c10fe0@@00@Z	?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z	SAME	-	RELOCATION_MATCH	strict
+00c110a0	13	?SetPosition@CPhysicalPrimitiveMesh_00c110a0@@QAEXPBUC3DVector_00c110a0@@@Z	?SetListenerPos@CSoundEventManager@@UAEXABVCVector@LHA@@@Z	SAME	-	RELOCATION_MATCH	strict
+00c11120	7	?SetMember7C0@CUnprovenPKInterface_012B2748@@UAEXM@Z	?SetPlatform2DGain@CSoundEventManager@@UAEXM@Z	SAME	-	RELOCATION_MATCH	strict
+00c11150	8	?GetValue@CAudioListener_00c11150@@QAEMXZ	?GetPlatform2DGain@CSoundEventManager@@UAEMXZ	SAME	-	RELOCATION_MATCH	strict
+00c11200	6	?SetMember884@CUnprovenPKInterface_012B2748@@UAEXE@Z	?SetInterruptBehaviourIncorporatesPriority@CSoundEventManager@@UAEX_N@Z	SAME	-	RELOCATION_MATCH	strict
+00c11330	22	?ProcessSelection@CInventory_00c11330@@QAEXPAX@Z	?EventStop@CSoundEventManager@@UAEXI@Z	SAME	-	RELOCATION_MATCH	strict
+00c113b0	25	?Inventory_ProcessWeaponSelection_00c113b0@CObserved_00c113b0@@QAEXPAX0@Z	?EventSetGain@CSoundEventManager@@UAEXIM@Z	SAME	-	RELOCATION_MATCH	as HEAD (plain)
+00c11430	26	?Inventory_ProcessSecondaryAction_00c11430@CObserved_00c11430@@QAEXPAX0@Z	?EventSetPitch@CSoundEventManager@@UAEXIM@Z	SAME	-	RELOCATION_MATCH	as HEAD (plain)
+00c114b0	23	?NotifyObserver@CInventory_00c114b0@@QAEXPAX@Z	?EventRelease@CSoundEventManager@@UAEXI@Z	SAME	-	RELOCATION_MATCH	strict
+00c115d0	24	?DispatchToEntry@CSoundEventManager@@QAEXPAX0@Z	?EventSetPan@CSoundEventManager@@UAEXIM@Z	SAME	-	RELOCATION_MATCH	as HEAD (plain)
+00c11650	28	?GetItemValue@CInventory_00c11650@@QAEMPAXPAM@Z	?EventGetPosition@CSoundEventManager@@UAEMIAAH@Z	SAME	-	RELOCATION_MATCH	strict
+00c11710	32	?AddConstraintRepeat_00c11710@CParticleProgram_00c11710@@QAEXPAX@Z	?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z	SAME	-	RELOCATION_MATCH	strict
+00c11780	33	?AddConstraintRepeat_00c11780@CParticleProgram_00c11780@@QAEXPAX@Z	?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z	SAME	-	RELOCATION_MATCH	strict
+00c117f0	34	?AddConstraintRepeat_00c117f0@CParticleProgram_00c117f0@@QAEXPAX@Z	?SetReverbFadeDownTimeMS@CSoundEventManager@@UAEXM@Z	SAME	-	RELOCATION_MATCH	strict
+00c11860	35	?SetTheme@CEditControlCentre_00c11860@@QAE_NPBUSTheme_00c11860@@@Z	?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z	SAME	-	RELOCATION_MATCH	strict
+00c118e0	36	?Transfer@CPersistContext_00c118e0@@QAEXPAX0@Z	?SetReverbLevel@CSoundEventManager@@UAEXMM@Z	SAME	-	RELOCATION_MATCH	strict
+00c119d0	18	?ProcessAnimationState@CCombatStateTable_00c119d0@@QAEJPAXPAUCEntry_00c119d0@@@Z	?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z	SAME	-	RELOCATION_MATCH	as HEAD (plain)
+00c11ac0	17	?FindFirstEntryState@CSoundEventManager@@UAEJPAXPBUSObjectKey_00c196a0@@@Z	?FindEvent@CSoundEventManager@@UAEHIABVCET@LHA@@@Z	SAME	-	RELOCATION_MATCH	strict
+00c11c00	29	?QueryBinding@CInventory_00c11c00@@QAEJPAX@Z	?EventGetState@CSoundEventManager@@UAEHI@Z	SAME	-	RELOCATION_MATCH	strict

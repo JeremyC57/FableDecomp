@@ -1,0 +1,38 @@
+slot	vftable_offset	LHA::CEngine_method	pdb_signature(Ego_r+FableWin)	pdb_argument_bytes	retail_function	retail_ret_N	agree	self_at_HEAD	g01
+0	0	SetHeadroomBits	void (unsigned)	4	00c10b30	4	yes	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z	already under its LHA::CEngine name
+1	4	SetCodaMonitorAllowedPostStopTailDurationMS	void (unsigned)	4	00c10b00	4	yes	?SetMember888@CUnprovenPKInterface_012B2748@@UAEXJ@Z	renamed
+2	8	EnableHRTFHemisphereMirroring	void (bool)	4	00c10a90	4	yes	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z	already under its LHA::CEngine name
+3	12	SetEventParamsCallback	void (LHA::CEventParamsCallback*)	4	00c10c80	4	yes	?Set@T@@QAEXH@Z	renamed
+4	16	GetSampleRate	int ()	0	00c10ba0	0	yes	?GetSelected@CEditControlCentre_00c10ba0@@QAEPAXXZ	renamed
+5	20	SetCaptureOutputCallback	int (LHA::CCaptureOutput*)	4	00c10c10	4	yes	?Find@CEditControlCentre_00c10c10@@QAEPAXPAX@Z	renamed
+6	24	SetInterruptBehaviourIncorporatesPriority	void (bool)	4	00c11200	4	yes	?SetMember884@CUnprovenPKInterface_012B2748@@UAEXE@Z	renamed
+7	28	SetPlatform2DGain	void (float)	4	00c11120	4	yes	?SetMember7C0@CUnprovenPKInterface_012B2748@@UAEXM@Z	renamed
+8	32	GetPlatform2DGain	float ()	0	00c11150	0	yes	?GetValue@CAudioListener_00c11150@@QAEMXZ	renamed
+9	36	SetOutputConfig	int (LHA::CEngine::EOutputConfigs)	4	00c10d40	4	yes	?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z	already under its LHA::CEngine name
+10	40	GetOutputConfig	LHA::CEngine::EOutputConfigs ()	0	00c10db0	0	yes	?IsRunning@CUnprovenPKInterface_012B2748@@UAEHXZ	renamed
+11	44	SetRolloffCurve	int (float)	4	00c10dd0	4	yes	?ProcessGuard@CEditControlCentre_00c10dd0@@QAEJPAX@Z	renamed
+12	48	SetListenerSpatialData	void (const LHA::CVector&, const LHA::CVector&, const LHA::CVector&)	12	00c10fe0	12	yes	?SetFrame@CPhysicalPrimitiveMesh_00c10fe0@@QAEXPBUC3DVector_00c10fe0@@00@Z	renamed
+13	52	SetListenerPos	void (const LHA::CVector&)	4	00c110a0	4	yes	?SetPosition@CPhysicalPrimitiveMesh_00c110a0@@QAEXPBUC3DVector_00c110a0@@@Z	renamed
+14	56	PlayEvent	int (LHA::CBank&, unsigned, unsigned, const LHA::CEventPlayOptions&)	16	00c12e50	16	yes	?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z	already under its LHA::CEngine name
+15	60	PlayEvent	int (LHA::CDriver*, float, const LHA::CEventPlayOptions&)	12	00c12d50	12	yes	?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z	left alone (the Codex naming work references it)
+16	64	PlayEvent	int (const LHA::CET&, const LHA::CEventPlayOptions&)	8	00c133d0	8	yes	?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z	left alone (the Codex naming work references it)
+17	68	FindEvent	int (unsigned, const LHA::CET&)	8	00c11ac0	8	yes	?FindFirstEntryState@CSoundEventManager@@UAEJPAXPBUSObjectKey_00c196a0@@@Z	renamed
+18	72	FindEvent	int (unsigned, LHA::CDriver*)	8	00c119d0	8	yes	?ProcessAnimationState@CCombatStateTable_00c119d0@@QAEJPAXPAUCEntry_00c119d0@@@Z	renamed
+19	76	StopAllEvents	void ()	0	00c123b0	0	yes	?Shutdown@CSoundEventManager@@QAEXXZ	not in g01: landed on the shared header as Shutdown (QAE), bound by the destructor row 0x00C13470
+20	80	StopEmitterEvents	void (unsigned)	4	00c12520	4	yes	?StopEventsWithField24@CSoundEventManager@@UAEXPAX@Z	left alone (the Codex naming work references it)
+21	84	StopEventsWithUserData	void (unsigned)	4	00c12460	4	yes	?StopEventsWithField10@CSoundEventManager@@UAEXPAX@Z	not in g01: landed on the shared header (StopEventsWithField10), needs the header virtual respelt
+22	88	EventStop	void (unsigned)	4	00c11330	4	yes	?ProcessSelection@CInventory_00c11330@@QAEXPAX@Z	renamed
+23	92	EventRelease	void (unsigned)	4	00c114b0	4	yes	?NotifyObserver@CInventory_00c114b0@@QAEXPAX@Z	renamed
+24	96	EventSetPan	void (unsigned, float)	8	00c115d0	8	yes	?DispatchToEntry@CSoundEventManager@@QAEXPAX0@Z	renamed
+25	100	EventSetGain	void (unsigned, float)	8	00c113b0	8	yes	?Inventory_ProcessWeaponSelection_00c113b0@CObserved_00c113b0@@QAEXPAX0@Z	renamed
+26	104	EventSetPitch	void (unsigned, float)	8	00c11430	8	yes	?Inventory_ProcessSecondaryAction_00c11430@CObserved_00c11430@@QAEXPAX0@Z	renamed
+27	108	EventSet3DPos	void (unsigned, const LHA::CVector&)	8	00c11520	8	yes	?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z	not in g01: landed on the shared header (SetEventPosition) with a linking test
+28	112	EventGetPosition	float (unsigned, int&)	8	00c11650	8	yes	?GetItemValue@CInventory_00c11650@@QAEMPAXPAM@Z	renamed
+29	116	EventGetState	int (unsigned)	4	00c11c00	4	yes	?QueryBinding@CInventory_00c11c00@@QAEJPAX@Z	renamed
+30	120	GetWaitingEventCount	unsigned ()	0	00c125e0	0	yes	?CountWaitingEvents@CSoundEventManager@@QAEKXZ	not in g01: landed as CountWaitingEvents (QAE) on a local model
+31	124	GetPlayingEventCount	unsigned ()	0	00c12680	0	yes	?CountPlayingEvents@CSoundEventManager@@QAEJXZ	left alone (the Codex naming work references it)
+32	128	SetReverbTailWaitTimeMS	void (float)	4	00c11710	4	yes	?AddConstraintRepeat_00c11710@CParticleProgram_00c11710@@QAEXPAX@Z	renamed
+33	132	SetReverbFadeUpTimeMS	void (float)	4	00c11780	4	yes	?AddConstraintRepeat_00c11780@CParticleProgram_00c11780@@QAEXPAX@Z	renamed
+34	136	SetReverbFadeDownTimeMS	void (float)	4	00c117f0	4	yes	?AddConstraintRepeat_00c117f0@CParticleProgram_00c117f0@@QAEXPAX@Z	renamed
+35	140	SetReverbParameters	bool (const LHA::CReverbParameters&)	4	00c11860	4	yes	?SetTheme@CEditControlCentre_00c11860@@QAE_NPBUSTheme_00c11860@@@Z	renamed
+36	144	SetReverbLevel	void (float, float)	8	00c118e0	8	yes	?Transfer@CPersistContext_00c118e0@@QAEXPAX0@Z	renamed

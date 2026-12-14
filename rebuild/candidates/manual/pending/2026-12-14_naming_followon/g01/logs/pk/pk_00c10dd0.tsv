@@ -1,0 +1,4 @@
+# leaf ?SetRolloffCurve@CSoundEventManager@@UAEHM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?PokeListener@COwner_00c10dd0@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L707
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetRolloffCurve@CSoundEventManager@@UAEHM@Z

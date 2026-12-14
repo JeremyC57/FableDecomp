@@ -1,0 +1,27 @@
+old_self	target	binding_lines	bindings_at_target	other_sources_naming_the_method
+?SetMember888@CUnprovenPKInterface_012B2748@@UAEXJ@Z	00c10b00	0	0	-
+?GetSelected@CEditControlCentre_00c10ba0@@QAEPAXXZ	00c10ba0	0	0	-
+?Find@CEditControlCentre_00c10c10@@QAEPAXPAX@Z	00c10c10	0	0	-
+?Set@T@@QAEXH@Z	00c10c80	0	0	-
+?IsRunning@CUnprovenPKInterface_012B2748@@UAEHXZ	00c10db0	0	0	-
+?ProcessGuard@CEditControlCentre_00c10dd0@@QAEJPAX@Z	00c10dd0	0	0	-
+?SetFrame@CPhysicalPrimitiveMesh_00c10fe0@@QAEXPBUC3DVector_00c10fe0@@00@Z	00c10fe0	0	0	-
+?SetPosition@CPhysicalPrimitiveMesh_00c110a0@@QAEXPBUC3DVector_00c110a0@@@Z	00c110a0	0	0	-
+?SetMember7C0@CUnprovenPKInterface_012B2748@@UAEXM@Z	00c11120	0	0	-
+?GetValue@CAudioListener_00c11150@@QAEMXZ	00c11150	0	0	-
+?SetMember884@CUnprovenPKInterface_012B2748@@UAEXE@Z	00c11200	0	0	-
+?ProcessSelection@CInventory_00c11330@@QAEXPAX@Z	00c11330	0	0	-
+?Inventory_ProcessWeaponSelection_00c113b0@CObserved_00c113b0@@QAEXPAX0@Z	00c113b0	0	0	-
+?Inventory_ProcessSecondaryAction_00c11430@CObserved_00c11430@@QAEXPAX0@Z	00c11430	0	0	-
+?NotifyObserver@CInventory_00c114b0@@QAEXPAX@Z	00c114b0	0	0	-
+?DispatchToEntry@CSoundEventManager@@QAEXPAX0@Z	00c115d0	0	0	-
+?GetItemValue@CInventory_00c11650@@QAEMPAXPAM@Z	00c11650	0	0	-
+?AddConstraintRepeat_00c11710@CParticleProgram_00c11710@@QAEXPAX@Z	00c11710	0	0	-
+?AddConstraintRepeat_00c11780@CParticleProgram_00c11780@@QAEXPAX@Z	00c11780	0	0	-
+?AddConstraintRepeat_00c117f0@CParticleProgram_00c117f0@@QAEXPAX@Z	00c117f0	0	0	-
+?SetTheme@CEditControlCentre_00c11860@@QAE_NPBUSTheme_00c11860@@@Z	00c11860	0	0	-
+?Transfer@CPersistContext_00c118e0@@QAEXPAX0@Z	00c118e0	0	0	-
+?ProcessAnimationState@CCombatStateTable_00c119d0@@QAEJPAXPAUCEntry_00c119d0@@@Z	00c119d0	0	0	-
+?FindFirstEntryState@CSoundEventManager@@UAEJPAXPBUSObjectKey_00c196a0@@@Z	00c11ac0	0	0	-
+?QueryBinding@CInventory_00c11c00@@QAEJPAX@Z	00c11c00	0	0	-
+# residual binders: 0

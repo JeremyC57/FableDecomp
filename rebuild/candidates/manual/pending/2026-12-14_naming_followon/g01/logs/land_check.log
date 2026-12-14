@@ -1,0 +1,11 @@
+# residual binders: 0
+rows: 25
+descriptive lines 25
+flags bad 0
+regrade 45 / 45 (rows + funclet includers)
+STANDIN_LEAF warnings 0
+pk_all EQ 0 NOADDR 42 NEQ 0
+link (25 objects): rc=0 LNK2005/LNK1169 lines=0
+moves 45 expected 45
+addresses that gain a spelling: 0
+FOLLOWON_GATES_PASS
