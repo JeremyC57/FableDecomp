@@ -1,5 +1,5 @@
 // CCodaPlayback::GetPlayProgress(CPanel* panel, SPlayProgress* progress) -- under the audio module lock, report how far the CODA source has played (position / length) and its loops left; a stopped source, or a one-shot that sat at position 0 after it started for longer than the panel's end timeout, reports 1.0 and 0 loops
-// Leaf: ?GetPlayProgress@CCodaPlayback@@
+// Leaf: ?GetPlayProgress@CCodaPlayback@@UAEXPAUCPanel@@PAUSPlayProgress@@@Z
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C27890, 257 bytes, thiscall, `ret 8`. Slot 2 of the CCodaPlayback vtable 0x012B4034

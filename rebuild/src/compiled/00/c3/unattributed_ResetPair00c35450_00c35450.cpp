@@ -1,4 +1,4 @@
-// CClass_00c35450::ResetPair_00c35450() -- stores 3 at +0x10 and 0 at +0x8
+// CVirtualPlayer::Finish() -- stores 3 at +0x10 and 0 at +0x8
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C35450, oracle length 15 bytes.
 // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); the batch README records the lane verdict.
@@ -7,16 +7,12 @@
 // Tiny-body shape `ResetPair` synthesised from the instruction pattern (the class comes from the
 // manifest label when it is a plain class name, else the method is landed under a descriptive
 // placeholder); member names are descriptive. 
-struct CClass_00c35450 {
-    unsigned char _pad1[0x8];
-    long m_second;                          // +0x8
-    unsigned char _pad2[0x4];
-    long m_first;                          // +0x10
-    void ResetPair_00c35450();
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c35450 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?Finish@CVirtualPlayer@@UAEXXZ
+// Flags: /O2 /Oy /W3
+// Descriptive: CVirtualPlayer slot in the table installed by the sound event constructor.
+#include "libpk/CVirtualPlayer.h"
 
-void CClass_00c35450::ResetPair_00c35450()
-{
-    m_first = 3;
-    m_second = 0;
-}
+void CVirtualPlayer::Finish() { Phase = Finished; LoopsRemaining = 0; }

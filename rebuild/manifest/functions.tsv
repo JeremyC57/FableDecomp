@@ -45131,9 +45131,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c276b0	Update	CCodaPlayback	unknown	undefined	0		0	yes	accepted									
 00c27760	Playback_LogStatus	_global	unknown	undefined	0		0	yes	accepted									
 00c27890	GetPlayProgress	CCodaPlayback	unknown	undefined	0		0			discovered	gapscan							
-00c279a0	Flush	CRenderQueue_00c279a0	__thiscall	void	1	CDraw2DText *	1	yes	accepted									
-00c279e0	Flush	CQueueOwner_00c279e0	__thiscall	void	2	CGameScriptInterface *,CCharString	1	yes	accepted									
-00c27a20	CancelPending	CScriptMailboxClient_00c27a20	__thiscall	void	1	CTCInventory *	1	yes	accepted									
+00c279a0	ResetLoopCount	CCodaPlayback	__thiscall	void	1	CDraw2DText *	1	yes	accepted									
+00c279e0	ResetPlayback	CCodaPlayback	__thiscall	void	2	CGameScriptInterface *,CCharString	1	yes	accepted									
+00c27a20	Finish	CCodaPlayback	__thiscall	void	1	CTCInventory *	1	yes	accepted									
 00c27a60	CTCInventory_ProcessItemAddHelper	_global	unknown	undefined	0		0	yes	accepted									
 00c27af0	CCodaPlayback	CCodaPlayback	unknown	undefined	0		0	unmeasured	accepted									
 00c27b70	GetTrackBit0	CPKVoiceParams	__thiscall	bool	1	CTCPhysicsStandard *	1	yes	accepted									
@@ -45201,10 +45201,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c29c00	~CBuffer_00c29c00	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c29c30	push_back	std::vector<PKCHandleBasedMemoryPool::CHandleInfo, std::allocator<PKCHandleBasedMemoryPool::CHandleInfo>>	__thiscall	void	2	CParticleProgram *,C2DVector *	1	yes	accepted									
 00c29ca0	~CBuffer_00c29ca0	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c29cd0	sub_00c29cd0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c29ce0	sub_00c29ce0	_global	unknown	undefined	0		0			discovered	gapscan							
+00c29cd0	CanMoveResource	PKCHandleBasedMemoryPool	unknown	undefined	0		0			discovered	gapscan							
+00c29ce0	ValidateResource	PKCHandleBasedMemoryPool	unknown	undefined	0		0			discovered	gapscan							
 00c29d00	VisitOne	NUnprovenLibraryCallbacks::CGroup	unknown	undefined	0		0			discovered	gapscan							
-00c29d30	VisitTwo	NUnprovenLibraryCallbacks::CGroup	unknown	undefined	0		0			discovered	gapscan							
+00c29d30	SetUserGain	CSoundEventGroup	unknown	undefined	0		0			discovered	gapscan							
 00c29d60	VisitThree	NUnprovenLibraryCallbacks::CGroup	unknown	undefined	0		0			discovered	gapscan							
 00c29d90	VisitFour	NUnprovenLibraryCallbacks::CGroup	unknown	undefined	0		0			discovered	gapscan							
 00c29dc0	sub_00c29dc0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
@@ -45213,7 +45213,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c29ee0	RemoveAgent	CSteeringGroup	unknown	undefined	0		0	yes	accepted									
 00c29f50	CSoundEventGroup	CSoundEventGroup	unknown	undefined	0		0	unmeasured	review-low									
 00c29f70	Initialise	CSoundEventGroup	__thiscall	float	2	CGameScriptInterface *,C3DVector *	1	yes	accepted									
-00c29fa0	sub_00c29fa0	_global	unknown	undefined	0		0			discovered	gapscan							
+00c29fa0	GetIndexSlot	CSoundEventGroup	unknown	undefined	0		0			discovered	gapscan							
 00c29fb0	~PKCSemaphore	PKCSemaphore	__thiscall	void	1	CPersistTraits<CReactionFrequencyTraitsArray> *	1	yes	accepted									
 00c29fc0	PKCSemaphore	PKCSemaphore	unknown	undefined	0		0	yes	accepted									
 00c2a090	Wait	PKCSemaphore	unknown	undefined	0		0	yes	accepted									
@@ -45228,7 +45228,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2a300	SetEntryValue	CResourceRegistry	unknown	undefined	0		0	yes	accepted									
 00c2a320	HasEntry	CResourceRegistry	unknown	undefined	0		0	yes	accepted									
 00c2a340	LookupMappedValue	_unattributed	__thiscall	EAIStateGroupType	1	CAIBrain *	1	yes	accepted									
-00c2a390	Evaluate	CHeightSource	unknown	undefined	0		0	yes	accepted									
+00c2a390	GetTrackHeight	CGridCursorWorld	unknown	undefined	0		0	yes	accepted									
 00c2a3d0	Acquire	CSharedEntryTable	unknown	undefined	0		0	yes	accepted									
 00c2a450	sub_00c2a450	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00c2a460	sub_00c2a460	_unattributed	unknown	undefined	0		0			discovered	gapscan							
@@ -45794,15 +45794,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c34140	SetVectorC	_global	__thiscall	CChunkedFileChunk *	2	CChunkedFileSuperChunk *,CChunkedFileChunk *	1	yes	accepted									
 00c34180	SetHeadTurnStatesOnAcceptingObject	_global	__thiscall	void	2	CDisplayViewManager *,CViewBase *	1	yes	accepted									
 00c34320	CEnginePrimitiveOcclusionManager	CEnginePrimitiveOcclusionManager	__thiscall	undefined	1	CEnginePrimitiveOcclusionManager *	0	yes	accepted									
-00c34370	Set	CEnginePrimitiveOcclusionManager	__thiscall	void	2	CScriptModuleBase *,CRightHandedSet *	1	yes	accepted									
-00c34410	GetPitch	CVoiceParams	unknown	undefined	0		0	yes	accepted									
+00c34370	Set	CQuadHolder	__thiscall	void	2	CScriptModuleBase *,CRightHandedSet *	1	yes	accepted									
+00c34410	GetPitch	CQuadHolder	unknown	undefined	0		0	yes	accepted									
 00c34440	GetGain	CVoiceParams	unknown	undefined	0		0	yes	accepted									
-00c344d0	SetPitchScale	CVoiceParams	__thiscall	bool	3	CGuiInputProcess *,CInputProcessManager *,CGuiWindowManager *	1	yes	accepted									
-00c34500	SetGainScale	CVoiceParams	__thiscall	bool	3	CGuiInputProcess *,CInputProcessManager *,CGuiWindowManager *	1	yes	accepted									
+00c344d0	SetUserPitch	CQuadHolder	__thiscall	bool	3	CGuiInputProcess *,CInputProcessManager *,CGuiWindowManager *	1	yes	accepted									
+00c34500	SetUserGain	CQuadHolder	__thiscall	bool	3	CGuiInputProcess *,CInputProcessManager *,CGuiWindowManager *	1	yes	accepted									
 00c34530	SetPosition	CPositionHolder	unknown	undefined	0		0	yes	accepted									
-00c34580	SetUnprovenParameter28	CVoiceParams	__thiscall	bool	3	CGuiInputProcess *,CInputProcessManager *,CGuiWindowManager *	1	yes	accepted									
+00c34580	Set2DPosition	CQuadHolder	__thiscall	bool	3	CGuiInputProcess *,CInputProcessManager *,CGuiWindowManager *	1	yes	accepted									
 00c345b0	Set3DPosition	CQuadHolder	__thiscall	bool	2	CStringParser *,CParsedItem *	1	yes	accepted									
-00c345f0	GetMember_float0x28_00c345f0	_global	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\DrawGetSeaLevel_DrawGetSeaLevel_00c345f0.cpp
+00c345f0	GetPan	CQuadHolder	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\DrawGetSeaLevel_DrawGetSeaLevel_00c345f0.cpp
 00c34600	GetValue	CQuadHolder	__fastcall	C2DBoxF	1	C2DBoxF *	1	yes	accepted									
 00c34630	DecodeAdpcmToPcm	_global	unknown	undefined	0		0	yes	accepted									
 00c34710	ScalarDeletingDestructor	CVtable_012b4f9c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
@@ -45858,10 +45858,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c35190	`scalar deleting destructor'	CVtable_012b504c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190.cpp
 00c351b0	Initialize	CWeaponDrawState	unknown	undefined	0		0	yes	accepted									
 00c35290	SetPitch	CVirtualPlayer	unknown	undefined	0		0			discovered	gapscan							
-00c35370	GetPosition	CEnvelope_012b37dc	unknown	undefined	0		0			discovered	gapscan							
-00c35440	sub_00c35440	_global	unknown	undefined	0		0			discovered	gapscan							
-00c35450	ResetPair_00c35450	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c35460	Release	CEnvelope_012b37dc	unknown	undefined	0		0			discovered	gapscan							
+00c35370	GetPosition	CVirtualPlayer	unknown	undefined	0		0			discovered	gapscan							
+00c35440	Release	CVirtualPlayer	unknown	undefined	0		0			discovered	gapscan							
+00c35450	Finish	CVirtualPlayer	unknown	undefined	0		0			discovered	gapscan							
+00c35460	Update	CVirtualPlayer	unknown	undefined	0		0			discovered	gapscan							
 00c354a0	~CInputObject_00c48290	CInputObject_00c48290	__thiscall	CCharString	1	CV_RandomPopulationSimScript *	1	yes	accepted									
 00c35510	ThreadManager_ValidateAndProcess	_global	unknown	undefined	0		0	yes	accepted									
 00c355e0	CWorkerThread_00c355e0	CWorkerThread_00c355e0	unknown	undefined	0		0	yes	accepted									

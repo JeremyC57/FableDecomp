@@ -68523,7 +68523,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c345f0'
-        Module = '_global'
+        Module = 'CQuadHolder'
         Source = '00/c3/DrawGetSeaLevel_DrawGetSeaLevel_00c345f0.cpp'
         TestSource = '00/c3/DrawGetSeaLevel_DrawGetSeaLevel_00c345f0_test.cpp'
         PassPattern = 'OK_00c345f0'
@@ -106950,21 +106950,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c29cd0'
-        Module = '_gapscan'
+        Module = 'PKCHandleBasedMemoryPool'
         Source = '00/c2/gapscan_sub00c29cd0_00c29cd0.cpp'
         TestSource = '00/c2/gapscan_sub00c29cd0_00c29cd0_test.cpp'
         PassPattern = 'PASS_00c29cd0'
     }
     [pscustomobject]@{
         Address = '00c29ce0'
-        Module = '_gapscan'
+        Module = 'PKCHandleBasedMemoryPool'
         Source = '00/c2/gapscan_sub00c29ce0_00c29ce0.cpp'
         TestSource = '00/c2/gapscan_sub00c29ce0_00c29ce0_test.cpp'
         PassPattern = 'PASS_00c29ce0'
     }
     [pscustomobject]@{
         Address = '00c29fa0'
-        Module = '_gapscan'
+        Module = 'CSoundEventGroup'
         Source = '00/c2/gapscan_sub00c29fa0_00c29fa0.cpp'
         TestSource = '00/c2/gapscan_sub00c29fa0_00c29fa0_test.cpp'
         PassPattern = 'PASS_00c29fa0'
@@ -116514,7 +116514,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c35440'
-        Module = '_gapscan'
+        Module = 'CVirtualPlayer'
         Source = '00/c3/gapscan_sub00c35440_00c35440.cpp'
         TestSource = '00/c3/gapscan_sub00c35440_00c35440_test.cpp'
         PassPattern = 'PASS_00c35440'
@@ -184821,7 +184821,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c35450'
-        Module = '_unattributed'
+        Module = 'CVirtualPlayer'
         Source = '00/c3/unattributed_ResetPair00c35450_00c35450.cpp'
         TestSource = '00/c3/unattributed_ResetPair00c35450_00c35450_test.cpp'
         PassPattern = '00c35450_TEST PASS'
@@ -199099,7 +199099,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c279a0'
-        Module = 'CRenderQueue_00c279a0'
+        Module = 'CCodaPlayback'
         Source = '00/c2/CRenderQueue00c279a0_Flush_00c279a0.cpp'
         TestSource = '00/c2/CRenderQueue00c279a0_Flush_00c279a0_test.cpp'
         PassPattern = '00c279a0_TEST PASS'
@@ -202740,7 +202740,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c279e0'
-        Module = 'CQueueOwner_00c279e0'
+        Module = 'CCodaPlayback'
         Source = '00/c2/CQueueOwner00c279e0_Flush_00c279e0.cpp'
         TestSource = '00/c2/CQueueOwner00c279e0_Flush_00c279e0_test.cpp'
         PassPattern = '00c279e0_TEST PASS'
@@ -215428,7 +215428,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c27a20'
-        Module = 'CScriptMailboxClient_00c27a20'
+        Module = 'CCodaPlayback'
         Source = '00/c2/CScriptMailboxClient00c27a20_CancelPending_00c27a20.cpp'
         TestSource = '00/c2/CScriptMailboxClient00c27a20_CancelPending_00c27a20_test.cpp'
         PassPattern = '00c27a20_TEST PASS'
@@ -230651,7 +230651,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c34370'
-        Module = 'CEnginePrimitiveOcclusionManager'
+        Module = 'CQuadHolder'
         Source = '00/c3/CEnginePrimitiveOcclusionManager_Set_00c34370.cpp'
         TestSource = '00/c3/CEnginePrimitiveOcclusionManager_Set_00c34370_test.cpp'
         PassPattern = '00c34370_TEST PASS'
@@ -305851,7 +305851,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2a390'
-        Module = 'CHeightSource'
+        Module = 'CGridCursorWorld'
         Source = '00/c2/CHeightSource_Evaluate_00c2a390.cpp'
         TestSource = '00/c2/CHeightSource_Evaluate_00c2a390_test.cpp'
         PassPattern = '00c2a390_TEST PASS'
@@ -306677,7 +306677,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c34410'
-        Module = 'CVoiceParams'
+        Module = 'CQuadHolder'
         Source = '00/c3/CVoiceParams_GetPitch_00c34410.cpp'
         TestSource = '00/c3/CVoiceParams_GetPitch_00c34410_test.cpp'
         PassPattern = '00c34410_TEST PASS'
@@ -358270,21 +358270,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c344d0'
-        Module = 'CVoiceParams'
+        Module = 'CQuadHolder'
         Source = '00/c3/CVoiceParams_SetPitchScale_00c344d0.cpp'
         TestSource = '00/c3/CVoiceParams_SetPitchScale_00c344d0_test.cpp'
         PassPattern = '00c344d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c34500'
-        Module = 'CVoiceParams'
+        Module = 'CQuadHolder'
         Source = '00/c3/CVoiceParams_SetGainScale_00c34500.cpp'
         TestSource = '00/c3/CVoiceParams_SetGainScale_00c34500_test.cpp'
         PassPattern = '00c34500_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c34580'
-        Module = 'CVoiceParams'
+        Module = 'CQuadHolder'
         Source = '00/c3/CVoiceParams_SetUnprovenParameter28_00c34580.cpp'
         TestSource = '00/c3/CVoiceParams_SetUnprovenParameter28_00c34580_test.cpp'
         PassPattern = '00c34580_TEST PASS'
@@ -359875,7 +359875,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c29d30'
-        Module = 'NUnprovenLibraryCallbacks::CGroup'
+        Module = 'CSoundEventGroup'
         Source = '00/c2/NUnprovenLibraryCallbacksCGroup_VisitTwo_00c29d30.cpp'
         TestSource = '00/c2/NUnprovenLibraryCallbacksCGroup_VisitTwo_00c29d30_test.cpp'
         PassPattern = '00c29d30_TEST PASS'
@@ -370457,7 +370457,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c35370'
-        Module = 'CEnvelope_012b37dc'
+        Module = 'CVirtualPlayer'
         Source = '00/c3/CEnvelope012b37dc_GetPosition_00c35370.cpp'
         TestSource = '00/c3/CEnvelope012b37dc_GetPosition_00c35370_test.cpp'
         PassPattern = '00c35370_TEST PASS'
@@ -393284,7 +393284,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c35460'
-        Module = 'CEnvelope_012b37dc'
+        Module = 'CVirtualPlayer'
         Source = '00/c3/CEnvelope012b37dc_Release_00c35460.cpp'
         TestSource = '00/c3/CEnvelope012b37dc_Release_00c35460_test.cpp'
         PassPattern = '00c35460_TEST PASS'

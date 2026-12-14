@@ -1,0 +1,64 @@
+addr       parity           behav  name
+00c25ca0   MATCH            PASS   ~CSampleRef
+00c262a0   MATCH            PASS   CStreamBuffer
+00c27550   RELOCATION_MATCH PASS   SetPosition
+00c275e0   RELOCATION_MATCH PASS   SetSourceProperty20
+00c27670   WARN RELOC_NAME: _CodaSource_SetPropertyFCUnlessAccepted@8 -> 00c35f20 labelled '_global::Enable2DSceneRenderingOnRejectingObject'
+00c27670   RELOCATION_MATCH PASS   SetSourcePropertyFC
+00c27890   WARN SHARED_HEADER_AVAILABLE CCodaPlayback (libpk/CCodaPlayback.h)
+00c27890   RELOCATION_MATCH PASS   GetPlayProgress
+00c279a0   RELOCATION_MATCH PASS   ResetLoopCount
+00c279e0   WARN RELOC_NAME: ?ProcessQueue_00c35c50@@YGXPAXJJ@Z -> 00c35c50 labelled '_global::DispatchNavigationUpdate_00c35c50'
+00c279e0   RELOCATION_MATCH PASS   ResetPlayback
+00c27a20   WARN RELOC_NAME: ?NotifyTarget@@YGXPAUCMailboxTarget@@JJ@Z -> 00c35c30 labelled '_unattributed::ForwardIfStateMask217'
+00c27a20   RELOCATION_MATCH PASS   Finish
+00c27af0   WARN SHARED_HEADER_AVAILABLE CCodaPlayback (libpk/CCodaPlayback.h)
+00c27af0   RELOCATION_MATCH PASS   CCodaPlayback
+00c28220   RELOCATION_MATCH PASS   MoveResource
+00c29cd0   MATCH            PASS   CanMoveResource
+00c29ce0   MATCH            PASS   ValidateResource
+00c29d30   MATCH            PASS   SetUserGain
+00c29fa0   MATCH            PASS   GetIndexSlot
+00c2a390   RELOCATION_MATCH PASS   GetTrackHeight
+00c34370   RELOCATION_MATCH PASS   Set
+00c34410   RELOCATION_MATCH PASS   GetPitch
+00c344d0   MATCH            PASS   SetUserPitch
+00c34500   MATCH            PASS   SetUserGain
+00c34580   MATCH            PASS   Set2DPosition
+00c345f0   MATCH            PASS   GetPan
+00c35370   RELOCATION_MATCH PASS   GetPosition
+00c35440   MATCH            PASS   Release
+00c35450   MATCH            PASS   Finish
+00c35460   MATCH            PASS   Update
+012133d2   RELOCATION_MATCH PASS   Unwind@012133d2
+01213429   RELOCATION_MATCH PASS   Unwind@01213429
+
+WINS: 28
+  00c25ca0 MATCH _global::??1CSampleRef@@QAE@XZ
+  00c262a0 MATCH CSoundFormat_00c262a0::??0CStreamBuffer@@QAE@XZ
+  00c27550 RELOCATION_MATCH CCodaPlayback::?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z
+  00c275e0 RELOCATION_MATCH CCodaPlayback::?SetSourceProperty20@CCodaPlayback@@UAEXM@Z
+  00c27670 RELOCATION_MATCH CCodaPlayback::?SetSourcePropertyFC@CCodaPlayback@@UAEXM@Z
+  00c27890 RELOCATION_MATCH CCodaPlayback::?GetPlayProgress@CCodaPlayback@@UAEXPAUCPanel@@PAUSPlayProgress@@@Z
+  00c279a0 RELOCATION_MATCH CCodaPlayback::?ResetLoopCount@CCodaPlayback@@UAEXXZ
+  00c279e0 RELOCATION_MATCH CCodaPlayback::?ResetPlayback@CCodaPlayback@@UAEXXZ
+  00c27a20 RELOCATION_MATCH CCodaPlayback::?Finish@CCodaPlayback@@UAEXXZ
+  00c27af0 RELOCATION_MATCH CCodaPlayback::??0CCodaPlayback@@QAE@XZ
+  00c28220 RELOCATION_MATCH PKCHandleBasedMemoryPool::?MoveResource@PKCHandleBasedMemoryPool@@UAEXPAXJ00K@Z
+  00c29cd0 MATCH PKCHandleBasedMemoryPool::?CanMoveResource@PKCHandleBasedMemoryPool@@UAEHPAXJ@Z
+  00c29ce0 MATCH PKCHandleBasedMemoryPool::?ValidateResource@PKCHandleBasedMemoryPool@@UAEXPAX@Z
+  00c29d30 MATCH CSoundEventGroup::?SetUserGain@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z
+  00c29fa0 MATCH CSoundEventGroup::?GetIndexSlot@CSoundEventGroup@@UAEPAJXZ
+  00c2a390 RELOCATION_MATCH CGridCursorWorld::?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z
+  00c34370 RELOCATION_MATCH CQuadHolder::?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z
+  00c34410 RELOCATION_MATCH CQuadHolder::?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+  00c344d0 MATCH CQuadHolder::?SetUserPitch@CQuadHolder@@QAEHM@Z
+  00c34500 MATCH CQuadHolder::?SetUserGain@CQuadHolder@@QAEHM@Z
+  00c34580 MATCH CQuadHolder::?Set2DPosition@CQuadHolder@@QAEHM@Z
+  00c345f0 MATCH CQuadHolder::?GetPan@CQuadHolder@@QBEMXZ
+  00c35370 RELOCATION_MATCH CVirtualPlayer::?GetPosition@CVirtualPlayer@@UAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+  00c35440 MATCH CVirtualPlayer::?Release@CVirtualPlayer@@UAEXXZ
+  00c35450 MATCH CVirtualPlayer::?Finish@CVirtualPlayer@@UAEXXZ
+  00c35460 MATCH CVirtualPlayer::?Update@CVirtualPlayer@@UAEXXZ
+  012133d2 RELOCATION_MATCH _global::Unwind@012133d2
+  01213429 RELOCATION_MATCH _global::Unwind@01213429

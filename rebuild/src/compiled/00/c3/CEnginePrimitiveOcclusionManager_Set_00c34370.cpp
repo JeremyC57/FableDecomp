@@ -1,5 +1,4 @@
 // CEnginePrimitiveOcclusionManager::Set(const SOcclusionSetup* setup, const SOcclusionFade* fade) -- copy a setup record: the mode word always, the head record and both ranges when the mode is non-zero (else only the fallback value), then the fade record
-// Leaf: ?Set@CEnginePrimitiveOcclusionManager
 // Vendor naming wave V1 (one address, one name): 0x00C1BD60 ?SetX@CFloatPair@@QAEXM@Z (was ?SetFirst@SRange@@QAEXM@Z); 0x00C1BD70 ?SetY@CFloatPair@@QAEXM@Z (was ?SetSecond@SRange@@QAEXM@Z)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C34370, length 160 bytes (146 + int3 padding).
 // Callees: the 8-byte range's SetFirst @ 0x00C1BD60 (`[ecx] = arg`) and SetSecond @ 0x00C1BD70
@@ -12,51 +11,34 @@
 // four 1.0f floats +0x2c..+0x38, two shorts +0x3c/+0x3e). Member names are descriptive.
 // Shape: plain record assignments (implicit operator=); `if ((m_mode = setup->mode) != 0)` tests the loaded
 // register (`test eax,eax`) -- a separate `if (setup->mode)` re-reads memory with `cmp [esi],0`.
-struct SOcclusionHead {                 // 16 bytes (0x00C20390 zeroes three dwords and a byte)
-    long a, b, c;
-    bool flag;
-};
-struct CFloatPair {
-    float first, second;
-    void SetX(float v);             // 0x00C1BD60
-    void SetY(float v);            // 0x00C1BD70
-};
-struct SOcclusionFade {                 // 20 bytes
-    float f0, f1, f2, f3;
-    short s0, s1;
-};
-struct SOcclusionSetup {
-    long           mode;                // +0x00
-    SOcclusionHead head;                // +0x04
-    float          rangeFirst;          // +0x14
-    float          rangeSecond;         // +0x18
-    long           fallback;            // +0x1c
-    float          secondRangeSecond;   // +0x20
-    long           extra;               // +0x24
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c34370 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: copy the playback request and voice levels at event +0x38.
+#define FABLE_RETAIL_SOUND_EVENT_LEVELS_PASS33
+#define FABLE_RETAIL_LIBPK_SOUND_RANGES_PASS33
+#define FABLE_RETAIL_SOUND_EVENT_INITIALISE_PASS33
+#define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+#include "libpk/CSoundEventGroup.h"
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#include "libpk/CSoundEventManager.h"
 
-class CEnginePrimitiveOcclusionManager { public:
-    SOcclusionHead m_head;              // +0x00
-    long           m_mode;              // +0x10
-    CFloatPair         m_range;             // +0x14
-    CFloatPair         m_secondRange;       // +0x1c
-    long           m_extra;             // +0x24
-    long           m_fallback;          // +0x28
-    SOcclusionFade m_fade;              // +0x2c
-    void Set(const SOcclusionSetup* setup, const SOcclusionFade* fade);
-};
-
-void CEnginePrimitiveOcclusionManager::Set(const SOcclusionSetup* setup, const SOcclusionFade* fade)
+void CQuadHolder::Set(const SPKPlaybackRequest* request, const SVoiceLevels* levels)
 {
-    if ((m_mode = setup->mode) != 0) {
-        m_head = setup->head;
-        m_range.SetX(setup->rangeFirst);
-        m_range.SetY(setup->rangeSecond);
-        m_secondRange.SetX(0);
-        m_secondRange.SetY(setup->secondRangeSecond);
-        m_extra = setup->extra;
+    if ((m_mode = request->Is3D) != 0) {
+        Value = request->Position;
+        Distance.SetX(request->MinDistance);
+        Distance.SetY(request->MaxDistance);
+        Fade.SetX(0.0f);
+        Fade.SetY(request->FadeEnd);
+        Reserved24 = request->m_callback;
     } else {
-        m_fallback = setup->fallback;
+        m_pan = request->Pan;
     }
-    m_fade = *fade;
+    Levels = *levels;
 }

@@ -1,0 +1,4 @@
+# leaf ?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	17	-	n	n	?AssignCodaVector@@YAXAAU_CVECTOR@@ABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1400
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z

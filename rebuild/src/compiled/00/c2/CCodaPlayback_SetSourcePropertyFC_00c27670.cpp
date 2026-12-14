@@ -1,6 +1,5 @@
 // CCodaPlayback::SetSourcePropertyFC(float value) -- under the CODA profile section (0x0143BAFC) forward the value to the playback source held at +0x0c: the helper asks the source (virtual slot 1) whether it accepts and, when it does NOT, stores the value at +0xfc with dirty bit 9 (0x00C445C0; the landed 0x00C35F20 types it as bool, the setter reads a float)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C27670, length 50 bytes.
-// Leaf: ?SetSourcePropertyFC@CCodaPlayback@@QAEXM@Z
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Callees: PKCProtectionInstance::PKCProtectionInstance(void*) @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 (the 8-byte scoped lock),
 // CodaSource_SetPropertyFCUnlessAccepted @ 0x00C35F20 (a free `__stdcall` (source, value) helper, `ret 8`).
@@ -14,19 +13,17 @@
 //   (slots 0 0x00C275E0, 1 SetVolume 0x00C27620, 6 0x00C27670, 7 SetPosition 0x00C27550), whose landed rows build
 //   under /EHsc with the CODA C API declared extern "C"; the class takes that name (descriptive, no PDB), the method
 //   keeps its descriptive name.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c27670 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?SetSourcePropertyFC@CCodaPlayback@@UAEXM@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: Playback table 012B4034 slot 6. See PROOF.md for old bindings.
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#include "libpk/CCodaPlayback.h"
 #include "libpk/PKCProtectionInstance.h"
-
-extern PKCCriticalSection g_soundLock;       // 0x0143BAFC
-extern "C" void __stdcall CodaSource_SetPropertyFCUnlessAccepted(void* source, float value);   // 0x00C35F20
-
-struct CCodaPlayback {
-    long  m_reserved00;                            // +0x00
-    long  m_reserved04;                            // +0x04
-    long  m_reserved08;                            // +0x08
-    void* m_pSource;                               // +0x0c (the CODA source)
-    void SetSourcePropertyFC(float value);
-};
-
+extern PKCCriticalSection g_soundLock;
+extern "C" void __stdcall CodaSource_SetPropertyFCUnlessAccepted(CHANDLE, float);
 void CCodaPlayback::SetSourcePropertyFC(float value)
 {
     PKCProtectionInstance lock(&g_soundLock);

@@ -4301,7 +4301,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4892	land0411l	00c26090	?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z	partial	?Equip@CItem_00c26de0@@QAEJPAUCOwner_00c26de0@@J@Z || ?FinishLoading@CStreamBuffer@@QAEJPAVCPooledResourceManager@@J@Z
 4893	land0411l	00c26400	??1CStreamBuffer@@QAE@XZ	partial	??1CEntry_00c12140@@QAE@XZ || ??1CItem_00c26de0@@QAE@XZ || ?M@C00c26400@@QAEXXZ
 4894	land0411l	00c25c60	?GetSample@CSampleRef@@QAEPAUCSoundSample@@XZ	partial	?Get@T@@QAEHXZ || ?GetBlock@SEventKey@@QBEPAUSEventBlock@@XZ || ?GetSample@CSampleRef@@QAEJXZ
-4895	land0411l	00c25ca0	??1CSampleRef@@QAE@XZ	partial	?M@C00c25ca0@@QAEXXZ
+4895	land0411l	00c25ca0	??1CSampleRef@@QAE@XZ	closed	
 4896	land0411m	0054ff10	?GetValue@CText@NUISystem@@UAEABVCWideString@@XZ	closed	
 4897	land0411m	0054fff0	?GetAlignment@CText@NUISystem@@UBE?AW4ETextAlignement@2@XZ	closed	
 4898	land0411m	0054ff20	?GetFont@CText@NUISystem@@UAEAAV?$CCountedPointer@VCFontBank@@@@XZ	closed	
