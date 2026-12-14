@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006ff9a0   RELOCATION_MATCH PASS   CReactionFrequencyTraits_LinearTime
+006fee20   RELOCATION_MATCH PASS   CReactionFrequencyTraits_ControlledCount
+
+WINS: 2
+  006ff9a0 RELOCATION_MATCH CReactionFrequencyTraits_LinearTime::??0CReactionFrequencyTraits_LinearTime@@QAE@MM@Z
+  006fee20 RELOCATION_MATCH CReactionFrequencyTraits_ControlledCount::??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z

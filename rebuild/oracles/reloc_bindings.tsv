@@ -1954,8 +1954,6 @@ __CIfmod	00bfeb28	006f99b0
 ?IntrosortLoop_006fd1e0@@YIXPAUSElement12@@00JUSCompare@@@Z	006fd1e0	006fd380
 ??1CList_0048ca60@@QAE@XZ	0048ca60	006fe780
 ??_7CGameCameraBase@@6B@	01264a8c	006fe780
-??_7CReactionFrequencyTraits_ControlledCountRetail@@6B@	01264b94	006fee20
-??_7CReactionFrequencyTraits_LinearTimeRetail@@6B@	01264b64	006ff9a0
 ?PushNewSourceDef@CTCOpinionSource@@QAE_NJ@Z	007714b0	00700820
 ?resize@?$CArray@M@@QAEXKABM@Z	00442770	007020d0
 ??_7CTCQuestCard@@6B@	01264c44	007026a0
