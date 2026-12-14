@@ -12,9 +12,11 @@ source $S/wine/env.sh >/dev/null 2>&1; DAY=${DAY:-$(date -u +%F)}
 LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator
 N=rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/naming/$G; B=rebuild/candidates/manual/batches/${DAY}_landing_c33n_$G
 L=$S/landn/$G; rm -rf $L; mkdir -p $L
-stop() { echo "CHAIN_STOP $*"; git checkout -q -- rebuild ghidra_out 2>/dev/null; git clean -fdq rebuild ghidra_out 2>/dev/null; exit 1; }
+# restore only what a landing touches; other agents keep uncommitted notes under rebuild/candidates/manual/pending/ (never touched here)
+TOUCH="rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1 rebuild/candidates/manual/naming/status ghidra_out"
+stop() { echo "CHAIN_STOP $*"; git checkout -q -- $TOUCH 2>/dev/null; git clean -fdq rebuild/src rebuild/tests ghidra_out $B 2>/dev/null; exit 1; }
 [ -d $N ] || { echo "no group folder $N"; exit 1; }
-[ -z "$(git status --porcelain)" ] || { echo "CHAIN_STOP dirty tree"; exit 1; }
+[ -z "$(git status --porcelain -- $TOUCH)" ] || { echo "CHAIN_STOP dirty tree under the landing paths"; exit 1; }
 pgrep -x wineserver32 >/dev/null || { (setsid wineserver -p </dev/null >/dev/null 2>&1 &); sleep 1; (setsid wine cmd /c echo boot </dev/null >/dev/null 2>&1 &); sleep 6; }
 timeout 1800 python3 tools/decomp_pipeline/naming_status.py --dump-rec $L/base.json >/dev/null 2>&1 || stop baseline
 # 1. files
@@ -29,7 +31,25 @@ rows=$(echo $rows | tr ' ' '\n' | sort -u | tr '\n' ' '); echo "rows: $rows"; ec
 if [ "$(grep -vc '^action' $N/TABLE_CHANGES.tsv 2>/dev/null || echo 0)" -gt 0 ]; then python3 $LT/naming_batch/apply_table.py $N/TABLE_CHANGES.tsv > $L/apply_table.log 2>&1 || stop apply_table; grep -q "misses 0" $L/apply_table.log || stop "apply_table misses"; tail -2 $L/apply_table.log; fi
 if [ -f $N/SELF_SYMBOLS.tsv ]; then grep -v '^address' $N/SELF_SYMBOLS.tsv | grep . >> rebuild/oracles/self_symbols.tsv || true; fi
 if [ -f $N/RELABEL.tsv ] && [ "$(grep -vc '^addr' $N/RELABEL.tsv)" -gt 0 ]; then grep -v '^addr' $N/RELABEL.tsv | grep . > $L/relabel.tsv; python3 $LC/relabel_tab.py $L/relabel.tsv || stop relabel; fi
-if [ -f $N/DESCRIPTIVE.tsv ] && [ "$(grep -vc '^address' $N/DESCRIPTIVE.tsv)" -gt 0 ]; then python3 $LC/session_kit/desc_add.py $N/DESCRIPTIVE.tsv || stop desc_add; fi
+if [ -f $N/DESCRIPTIVE.tsv ]; then python3 - $N/DESCRIPTIVE.tsv <<'PY' || stop descriptive
+# the agent's DESCRIPTIVE.tsv: either descriptive_names columns (address symbol basis note) or a leading `action` column (add / remove)
+import sys, csv
+p = 'rebuild/oracles/descriptive_names.tsv'; s = open(p).read().rstrip('\n').split('\n')
+rows = [r for r in csv.reader(open(sys.argv[1]), delimiter='\t') if r and any(x.strip() for x in r)]
+if not rows: sys.exit(0)
+hdr = rows[0]; act = hdr[0] == 'action'; add = rem = 0
+have = {l.split('\t')[0]: i for i, l in enumerate(s)}
+for r in rows[1:]:
+    a, q = (r[0], r[1:]) if act else ('add', r)
+    q[0] = q[0].lower().replace('0x', '')
+    if a == 'remove':
+        assert q[0] in have, ('remove missing', q[0]); s[have[q[0]]] = None; rem += 1
+    elif a == 'add':
+        assert q[0] not in have, ('one address one name', q[0]); s.append('\t'.join(q[:4])); add += 1
+    else: sys.exit('unknown action ' + a)
+open(p, 'w').write('\n'.join(l for l in s if l is not None) + '\n'); print('descriptive add', add, 'remove', rem)
+PY
+fi
 if [ -f $N/LABELS.tsv ] && [ "$(grep -vc '^address' $N/LABELS.tsv)" -gt 0 ]; then LF=ghidra_out/labels_c33_naming_$DAY.tsv; [ -f $LF ] || printf 'address\tname\tevidence\n' > $LF; grep -v '^address' $N/LABELS.tsv | grep . >> $LF; fi
 if [ -f $N/CATALOG.tsv ] && [ "$(grep -vc '^address' $N/CATALOG.tsv)" -gt 0 ]; then python3 - $N/CATALOG.tsv <<'PY' || stop catalog
 import sys, re, csv
@@ -86,6 +106,9 @@ coordinator (account A) with \`coordinator/c32/land_naming33.sh\`.
 - Tracker (naming_status before v after): $(head -1 $L/tracker.txt), none unexpected (\`logs/tracker.txt\`).
 EOF
 git add -A ghidra_out $B
+# fin.sh stages everything under rebuild/ docs/ tools/: refuse to run while another agent has uncommitted files outside this group's paths
+other=$(git status --porcelain | awk '{print $NF}' | grep -E '^rebuild/candidates/manual/pending/' | grep -v "^$N/" | head -5)
+[ -z "$other" ] || stop "uncommitted files of another agent: $other"
 bash $C/fin.sh "land: Codex pass 33 naming group $G ($(echo $rows | wc -w) rows)" "Renames prepared and gated by the naming agent (naming/$G); regrade $ok / $n, pk_all 0 NEQ, tracker as expected." || stop fin
 rm -rf $L/lv
 echo LANDED_NAMING_$G
