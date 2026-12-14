@@ -134,7 +134,7 @@ if [ $TONLY = 1 ]; then   # same inline copies as before the table change (old w
   echo "witness pk NEQ identical before and after: $(wc -l < $L/pk_neq1.txt)"
 elif [ $neq -gt 0 ]; then   # rows can carry NEQ copies from before this group: build the same rows at HEAD and allow none gained
   W=$L/headwt; git worktree add -q --detach $W HEAD || stop "head worktree"
-  ( cd $W && mkdir -p $L/rch && python3 $LT/recheck.py $L/rch $rows > $L/recheck_head.txt 2>&1 && LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lvh timeout 6000 python3 -u $LT/vland.py $L/rch/payload.json $L/rch/oracle.tsv --recheck-landed > $L/vland_head.log 2>&1 </dev/null
+  ( cd $W && export FABLE_ROOT=$W && mkdir -p $L/rch && python3 $LT/recheck.py $L/rch $rows > $L/recheck_head.txt 2>&1 && LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lvh timeout 6000 python3 -u $LT/vland.py $L/rch/payload.json $L/rch/oracle.tsv --recheck-landed > $L/vland_head.log 2>&1 </dev/null
     for a in $rows; do o=$(ls $L/lvh/${a:0:2}/${a:2:2}/$a/$a.obj 2>/dev/null) || continue; f=$(ls rebuild/src/compiled/${a:0:2}/${a:2:2}/*_$a.cpp 2>/dev/null | head -1); [ -n "$f" ] || continue
       leaf=$(grep -m1 -oP '^//\s*Leaf:\s*\K\?\S+' $f); [ -z "$leaf" ] && leaf=$(awk -F'\t' -v a=$a '$1==a{s=$2} END{print s}' rebuild/oracles/self_symbols.tsv)
       python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv 2>&1 | grep '^NEQ' | awk -F'\t' -v a=$a '{print a"\t"$3"\t"$NF}'; done | sort -u > $L/pk_neq_head.txt )
