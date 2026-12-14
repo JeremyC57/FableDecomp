@@ -414485,6 +414485,13 @@ $catalog = @(
         TestSource = '00/d7/NScriptCQHangingTreeGoodScript_DoConversations_00d767f0_test.cpp'
         PassPattern = '00d767f0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ade080'
+        Module = 'C3DBoundingBox'
+        Source = '00/ad/C3DBoundingBox_InitialiseFromOBB_00ade080.cpp'
+        TestSource = '00/ad/C3DBoundingBox_InitialiseFromOBB_00ade080_test.cpp'
+        PassPattern = '00ade080_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

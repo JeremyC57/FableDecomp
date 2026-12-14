@@ -31068,3 +31068,4 @@ address	symbol	status	leaf_given
 00e2ec30	?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ	RELOCATION_MATCH	?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ
 00f1eed0	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ	RELOCATION_MATCH	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ
 00d767f0	?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
+00ade080	?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z	RELOCATION_MATCH	?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z

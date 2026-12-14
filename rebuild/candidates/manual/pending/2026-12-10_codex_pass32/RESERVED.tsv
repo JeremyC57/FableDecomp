@@ -139,7 +139,7 @@ address	name	set	length	note
 00ac8360	QuadricOptimiserInternals::CVertexPairContraction::IsIllegal	UNMATCHED	480	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00ac9a60	QuadricOptimiserInternals::COptimisedPrimitive::FindAdjacentFaces	UNMATCHED	752	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00add690	C3DBoundingSphere::FastBuildFromPoints	UNMATCHED	656	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
-00ade080	C3DBoundingBox::InitialiseFromOBB	UNMATCHED	2880	Codex pass 32 (owner 2026-12-10)
+00ade080	C3DBoundingBox::InitialiseFromOBB	UNMATCHED	2880	landed 2026-12-14 batches/2026-12-14_landing_pass33_g09 (was: Codex pass 32 (owner 2026-12-10))
 00ae1a90	CParticleProgram::ExecuteProgram	UNMATCHED	304	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp2 (was: Codex pass 32, owner 2026-12-10)
 00afae50	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere	UNMATCHED	2416	landed 2026-12-14 batches/2026-12-14_landing_pass33_g05 (was: Codex pass 32 (owner 2026-12-10))
 00b30610	CEngineCamera::ClipBox	UNMATCHED	720	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp2 (was: Codex pass 32, owner 2026-12-10)

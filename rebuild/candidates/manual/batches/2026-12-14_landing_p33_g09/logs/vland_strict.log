@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ade080   RELOCATION_MATCH PASS   InitialiseFromOBB
+
+WINS: 1
+  00ade080 RELOCATION_MATCH C3DBoundingBox::?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z
