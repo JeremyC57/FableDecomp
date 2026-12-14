@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?WordWrap_FindNonWhiteSpaceBackward@@YIPBGPBG0@Z	00a10350	00a10390	relocation identity pair of the new row 00a10390 (the landed spelling of 0x00A10350)
+add	?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z	00a10310	00a10390	relocation identity pair of the new row 00a10390 (the landed spelling of 0x00A10310)

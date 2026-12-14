@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a10390   RELOCATION_MATCH PASS   WordWrap_FindNextLineW
+
+WINS: 1
+  00a10390 RELOCATION_MATCH _global::?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z
