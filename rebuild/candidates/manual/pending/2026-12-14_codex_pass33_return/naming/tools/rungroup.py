@@ -1,0 +1,57 @@
+# rungroup.py <gNN> [rows comma list] : build $S/naming/<gNN> from data/groups.tsv (or the given rows), run the pipeline, drop rows that
+# are not clean or that cause a tracker regression, rerun until stable (max 4 rounds). Dropped rows -> <G>/DROPPED.tsv (address reason).
+import os,sys,subprocess,csv,shutil,re,collections
+S=os.environ['S']; D=S+'/naming/data/'; T=S+'/naming/tools/'; g=sys.argv[1]; G=f'{S}/naming/{g}'
+P='/home/user/FableDecomp/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/'
+if len(sys.argv)>2: rows=sys.argv[2].split(',')
+else: rows=next(l.split('\t')[4].split(',') for l in open(D+'groups.tsv').read().splitlines() if l.split('\t')[0]==g)
+unit={l.split('\t')[1]:l.split('\t')[0] for l in open(D+'eligible.tsv').read().splitlines()}
+sw={r['address']:r for r in csv.DictReader(open(D+'sweep_rows.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE) if unit.get(r['address'])==r['unit']}
+renamed=set(l.split('\t')[0] for l in open(D+'sweep_renames.tsv').read().splitlines()[1:])
+if os.path.exists(G): shutil.rmtree(G)
+os.makedirs(G+'/leafonly'); dropped=[]
+for a in rows:
+    if a not in renamed: open(f'{G}/leafonly/{a}','w').write(sw[a]['new_self'])
+for rnd in range(5):
+    open(G+'/units.tsv','w').write(''.join(f'{a}\t{P}{unit[a]}\n' for a in rows))
+    shutil.rmtree(G+'/stage',ignore_errors=True)
+    r=subprocess.run([T+'run.sh',G,g],capture_output=True,text=True); open(f'{G}/run_{rnd}.log','w').write(r.stdout+r.stderr)
+    drop={}
+    for l in open(G+'/ROWS.tsv').read().splitlines()[1:]:
+        q=l.split('\t')
+        if q[1]!='SAME': drop[q[0]]=f'NOT_SAME after the merge: objcmp {q[1]}'
+        elif 'MATCH' not in q[4]: drop[q[0]]=f'GRADE: {q[4]} (header verdict worse than HEAD, leaf mismatch or not genuine)'
+        elif q[5]!='PASS': drop[q[0]]=f'TEST: {q[5]} with the landed test and with the Codex test'
+    for l in open(G+'/PK.tsv').read().splitlines():
+        q=l.split('\t'); a=q[0]; d=dict(x.split('=',1) for x in q[1:] if '=' in x)
+        if int(d.get('NEQ','0') or 0)>int(d.get('head_NEQ','0') or 0): drop.setdefault(a,f"PK: {d.get('NEQ')} NEQ copies (HEAD {d.get('head_NEQ')})")
+        elif int(d.get('gained_holds','0') or 0)>0: drop.setdefault(a,f"PK: {d.get('gained_holds')} gained copies not EQ and reachable")
+    ren=[l.split('\t') for l in open(G+'/RENAMES.tsv').read().splitlines()[1:]]
+    for x in ren:
+        for v in ('NO_DESCRIPTIVE','NO_DESCRIPTIVE_MARK','ANON_HASH_UNPROVEN','OLD_PDB_NEW_NOT'):
+            if v in x[-1].split(';'): drop.setdefault(x[0],f'NAME: {v} at {x[1]}: {x[4][:160]}')
+    for l in open(G+'/TRACKER_BAD.txt').read().splitlines():
+        t=l.split(' ',2)[1]; hit=[x[0] for x in ren if x[1]==t] or ([t] if t in rows else [])
+        for a in hit: drop.setdefault(a,'TRACKER: '+l[:300])
+    for l in open(G+'/VT.tsv').read().splitlines():
+        q=l.split('\t')
+        if len(q)>3 and not q[3].endswith(': 0'): drop.setdefault(q[0],f'VFTABLE: vtgate2 has BAD lines HEAD lacks ({q[1]} / {q[2]})')
+    at=open(G+'/apply_table_dry.log').read()
+    m=re.search(r"multi-target before (\d+) after (\d+) new (\[.*\])",at)
+    if m and m.group(1)!=m.group(2):
+        for s in re.findall(r"'([^']+)'",m.group(3)):
+            for x in ren:
+                if s in x[4].split(' | '): drop.setdefault(x[0],f'MULTI_TARGET: {s} would be bound at two addresses')
+    if 'misses 0' not in at: print('apply_table misses!',at[-300:])
+    lk=open(G+'/LINK.txt').read()
+    for l in open(G+'/LINK_NEW_DUPS.tsv').read().splitlines():
+        q=l.split('\t')
+        if len(q)==3:
+            ing=[a for a in q[1:] if a in rows]
+            for a in (ing if len(ing)<2 else ing[:1]): drop.setdefault(a,f'LINK: LNK2005 {q[0]} defined in {q[1]}.obj and {q[2]}.obj (HEAD link has no such duplicate)')
+    print(f'round {rnd}: {len(rows)} rows, drop {len(drop)}; {lk.strip()[-90:]}')
+    if not drop: break
+    for a,why in drop.items(): dropped.append((a,why)); rows.remove(a)
+    # dropping a row can leave its closure partners inconsistent: the next round's tracker run decides
+open(G+'/DROPPED.tsv','w').write('address\tunit\treason\n'+''.join(f'{a}\t{unit[a]}\t{w}\n' for a,w in dropped))
+print('final',len(rows),'rows; dropped',len(dropped)); print(open(G+'/moves.log').read()[:300])

@@ -68,7 +68,26 @@ elif stage == 'derive':
         return g
     gh, gn = grades('head'), grades('new')
     rows = [a for a, _ in us]; inG = set(rows)
-    def pdb(s): return ''.join(k for k in 'EFD' if s in PD[k]) or '-'
+    def an(s): return ANON.sub('?A0x', s)
+    PDA = {k: set(an(x) for x in PD[k] if '?A0x' in x) for k in PD}
+    def pdb(s): return ''.join(k for k in 'EFD' if s in PD[k] or ('?A0x' in s and an(s) in PDA[k])) or '-'
+    amap = {}
+    if os.path.exists(S + '/naming/data/anon_map.tsv'):
+        for l in rd(S + '/naming/data/anon_map.tsv').splitlines():
+            q = l.split('\t'); amap[(q[0], q[1])] = q[2]
+    unproven = set()
+    def rh(sym, t, row=None):
+        """an anonymous-namespace symbol with retail's hash (PDB / table spelling); unknown -> the row is marked"""
+        if '?A0x' not in sym: return sym
+        r = amap.get((t, an(sym)))
+        if r: return r
+        c = [s for s in tab[t] if an(s) == an(sym)]
+        if len(c) == 1: return c[0]
+        if row: unproven.add((row, t, sym))
+        return sym
+    def generated(s): return s.startswith(('$', '__', '??_C', '_')) or '@std@@' in s or s.startswith(('??_G', '??_E', '??_7', '??_8', '??_R', '??2@', '??3@', '??_U@', '??_V@', '??_H@', '??_I@', '??_L@', '??_M@'))
+    Pd = R + '/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/'
+    havedesc = set((l.split('\t')[0].lower(), l.split('\t')[1]) for l in rd(Pd + 'DESCRIPTIVE.tsv').splitlines()[1:]) | set((l.split('\t')[0], l.split('\t')[1]) for l in rd(R + '/rebuild/oracles/descriptive_names.tsv').splitlines()[1:] if '\t' in l)
     # ---- self changes
     selfchg = {}; ssl = []; relabel = []; labels = []
     cat = {}
@@ -79,9 +98,13 @@ elif stage == 'derive':
         old, new = oc[a][2], oc[a][3]
         st = gn[a][0] if a in gn else '?'
         cur = ss.get(a)
-        if ANON.sub('?A0x', old) != ANON.sub('?A0x', new) or not cur or cur[1] != new:
-            if not (cur and cur[1] == new): ssl.append(f'{a}\t{new}\t{st}\t{new}')
-        if old != new: selfchg[a] = (old, new)
+        if an(old) == an(new):
+            # same name (only the scratch hash could differ): a self line is added only when the row has none, with retail's hash
+            if not cur or not cur[1]:
+                n2 = rh(new, a)
+                if '?A0x' not in n2 or n2 != new or (a, an(new)) in amap: ssl.append(f'{a}\t{n2}\t{st}\t{n2}')
+            continue
+        n2 = rh(new, a, a); ssl.append(f'{a}\t{n2}\t{st}\t{n2}'); selfchg[a] = (old, n2)
     # ---- table changes
     tc = []; notes = []; adds = set(); dels = set()
     newbind = collections.defaultdict(set)   # (sym,target) -> rows in the group that bind it after
@@ -93,8 +116,11 @@ elif stage == 'derive':
             if tab[t].get(s) == a:
                 # the row was the table witness of a spelling it no longer binds
                 dels.add((s, t, a))
+        hn = set((an(s), t) for s, t in H[a])
         for (s, t) in sorted(N[a] - H[a]):
-            if s not in tab[t] and (s, t) not in adds: adds.add((s, t)); tc.append(('add', s, t, a))
+            if (an(s), t) in hn and '?A0x' in s: continue          # the same anonymous name, hash of another compile
+            s2 = rh(s, t, a)
+            if s2 not in tab[t] and (s2, t) not in adds: adds.add((s2, t)); tc.append(('add', s2, t, a))
     # self lines: the table also holds (self symbol, self address, witness) pairs from callers; old self spelling is handled by callers' own diff
     tcl = [('delete', s, t, a) for (s, t, a) in sorted(dels)] + tc
     open(G + '/TABLE_CHANGES.raw.tsv', 'w').write('action\tsymbol\ttarget\twitness\tnote\n' + ''.join(f'{x[0]}\t{x[1]}\t{x[2]}\t{x[3]}\t\n' for x in tcl))
@@ -108,8 +134,8 @@ elif stage == 'derive':
         for s, t in H[a]: ht[t].add(s)
         for s, t in N[a]: nt[t].add(s)
         for t in sorted(set(ht) | set(nt)):
-            if ht[t] != nt[t]:
-                ren.append((a, t, 'callee', ' | '.join(sorted(ht[t] - nt[t])), ' | '.join(sorted(nt[t] - ht[t]))))
+            if set(map(an, ht[t])) != set(map(an, nt[t])):
+                ren.append((a, t, 'callee', ' | '.join(sorted(ht[t] - nt[t])), ' | '.join(sorted(rh(x, t) for x in nt[t] - ht[t]))))
     out = ['row\ttarget\tkind\told\tnew\told_pdb\tnew_pdb\ttarget_self\ttable_spellings\tverdict']
     for a, t, k, old, new in ren:
         v = []
@@ -118,7 +144,11 @@ elif stage == 'derive':
         if t in np_ and oc.get(t, ['', ''])[1] == 'SAME': tself = oc[t][3]
         for n in news:
             if any(pdb(o) != '-' for o in olds) and pdb(n) == '-': v.append('OLD_PDB_NEW_NOT')
-            if pdb(n) == '-' and not n.startswith(('$', '_', '??_C')): v.append('NEW_NOT_PDB')
+            if pdb(n) == '-' and not generated(n):
+                v.append('NEW_NOT_PDB')
+                if (t, n) not in havedesc: v.append('NO_DESCRIPTIVE')
+                elif k == 'self' and '// Descriptive:' not in np_[a]['source_cpp']: v.append('NO_DESCRIPTIVE_MARK')
+            if any(u[0] == a and u[1] == t for u in unproven): v.append('ANON_HASH_UNPROVEN')
             if tself and ANON.sub('?A0x', tself) != ANON.sub('?A0x', n) and k == 'callee': v.append('SELF_DIFFERS')
             # the new symbol already bound at another address
             others = [x for x in tab if x != t and n in tab[x]]
@@ -152,12 +182,18 @@ if stage == 'meta':
     rdesc = collections.defaultdict(list)
     for l in rd(R + '/rebuild/oracles/descriptive_names.tsv').splitlines()[1:]:
         q = l.split('\t'); rdesc[q[0]].append(q)
-    rel = []; lab = ['address\tname\tevidence']; desc = ['action\taddress\tsymbol\tbasis\tnote']; catl = ['address\tModule\tSource\tTestSource\tPassPattern\tCompilerFlags']
+    rel = []; lab = ['address\tname\tevidence']; desc = ['action\taddress\tsymbol\tbasis\tnote']; catl = ['address\tsource\ttest\tpass\tflags\tmodule']
     chg = [r for r in rows if r[1] == 'SAME' and r[6] != r[7]]
     if chg:
         q = subprocess.run(['python3', LT + '/c32x/tools/qname.py'] + [r[7] for r in chg], capture_output=True, text=True).stdout.splitlines()
         for r, l in zip(chg, q):
             mod, name = (l.split('\t') + [''])[:2]
+            g = re.match(r'\?\?_([GE])(.+?)@@[A-Z]', r[7])
+            if g:   # deleting destructors: llvm-undname's quoted name does not survive qname's split
+                cls = subprocess.run(['python3', LT + '/c32x/tools/qname.py', '??1' + g.group(2) + '@@QAE@XZ'], capture_output=True, text=True).stdout.split('\t')[0].strip()
+                mod, name = cls, "`scalar_deleting_destructor'" if g.group(1) == 'G' else "`vector_deleting_destructor'"
+            elif "'" in name or '`' in name: continue
+            mod = mod.replace(' ', '_'); name = name.replace(' ', '_')
             if not name or not mod: continue
             if cat.get(r[0]) != f'{mod}::{name}' and not ANON.search(r[7]): rel.append(f'{r[0]}\t{mod}\t{name}')
             lab.append(f'{r[0]}\t{mod}::{name}\tCodex pass 33 naming: {r[7]} (PDB sets: {pdb(r[7])}); object equal to HEAD apart from names')
@@ -183,7 +219,7 @@ if stage == 'meta':
         hf = ' '.join(h.get('flags', [])); nf = ' '.join(n.get('flags', []))
         if h['pass_pattern'] != n['pass_pattern'] or hf != nf:
             fl = ('/O2 /Oy /W3 ' + nf).strip() if nf else ''
-            catl.append(f"{a}\t{kv.get('Module','')}\t{kv['Source']}\t{kv.get('TestSource','')}\t{n['pass_pattern']}\t{fl if hf != nf else kv.get('CompilerFlags','')}")
+            catl.append(f"{a}\t\t\t{n['pass_pattern'] if h['pass_pattern'] != n['pass_pattern'] else ''}\t{fl if hf != nf else ''}\t")
     open(G + '/RELABEL.tsv', 'w').write(''.join(x + '\n' for x in rel)); open(G + '/LABELS.tsv', 'w').write('\n'.join(lab) + '\n')
     open(G + '/DESCRIPTIVE.tsv', 'w').write('\n'.join(dict.fromkeys(desc)) + '\n'); open(G + '/CATALOG.tsv', 'w').write('\n'.join(catl) + '\n')
     print('relabel', len(rel), 'labels', len(lab) - 1, 'descriptive', len(desc) - 1, 'catalog', len(catl) - 1)

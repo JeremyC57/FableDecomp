@@ -1,0 +1,14 @@
+00436830	NThingMap::CThingMap	PeekCell
+00436a80	std::vector<class_NThingMap::CThingMap_*,_class_std::allocator<class_NThingMap::CThingMap_*>>	erase
+0045bdb6	CMessageEventDef	operator=
+006191d0	std::pair<long_const,_class_CRegion>	`scalar_deleting_destructor'
+00699560	CGameCameraManager	SetEarthquakeAt
+006e1b10	NParticleEngine::CParticleEmitter	GetCurrentPos
+006f91e0	NAnimationEvents::CManager	GetEmbeddedEvents
+006f9bb0	NAnimationEvents::CManager	GetEvents
+0078954d	CThingSearchTools	GetAllThingsInRoughArea<class_CThingCreatureBase,_class_std::vector<class_CIntelligentPointer<class_CThing>,_class_std::allocator<class_CIntelligentPointer<class_CThing>>>,_class_CFilter_Bind2<class_CThingFilter_None,_class_CThingFilter_IsThingAbleToBeEngagedInCombat>>
+009bde70	CSubTitle	CSubTitle
+00a3a380	CCountedPointer<class_CWADBankStateBlock>	CCountedPointer<class_CWADBankStateBlock>
+00aeb550	NParticleEngine::CParticleEmitterManager	StartFrame
+00aee560	NParticleEngine::CParticleEmitter	PreparePrimitives
+00f274d0	CPersistContext	TransferVectorOfSubComponents<class_CHeroSoulsCreatureDef>

@@ -20,15 +20,27 @@ repo-relative paths (`FILES.tsv` has the SHA-1s). `tools/` is the kit that produ
 4. `link.sh`: a real VC7.1 link (`c32x/work/lnk.py`) of the group's new objects with the HEAD objects of the landed definers of every
    renamed target, and the same link with the group's HEAD objects; gate = no LNK2005 / LNK1169 the HEAD link lacks.
 
-## Merge rule (coordinator, 2026-12-14)
-Staged sources are the **landed file with only the edits the rename needs** (the `// Leaf:` line, respelt declarations and calls, comments
-that named an old spelling); every other landed comment and line stays. Tests are the landed tests, untouched unless a row's README says
-otherwise. Codex's unit is the reference for the new spellings and for the object the merge must reproduce; its text is not copied.
-Each group's `EDITS.py` is the exact edit list (`tools/medit.py` helpers: every `sub` asserts its match count).
-- `// Leaf:` becomes the full decorated symbol on every staged row (the strict-leaf gate needs it; landed rows often carry a bare name).
-- **Header policy:** a landed row that still declares local classes is refused by `LANDVERIFY_STRICT_HEADERS=1` at HEAD already. Such a row
-  is graded strict leaf + plain headers, the same header verdict HEAD's own text gets (`HDR_AS_HEAD.txt`); moving it onto the shared headers
-  is what Codex's full rewrite did and is exactly the change the merge rule declines. Rows HEAD passes strict are graded strict.
+## Source forms (coordinator, 2026-12-14)
+- **minimal** (g01): the landed file with only the edits the rename needs (`EDITS.py`), landed test untouched.
+- **hybrid** (g02 on, automated): the landed file's comments (the leading block and every full-line inline note; old leaf names updated
+  from the row's measured renames; the old `// Leaf:` / `// Flags:` lines dropped), two lines saying the body was ported and that the
+  landed comments describe the pre-port body where they mention local models or stand-ins, then the Codex unit's text. No local model is
+  added: the body is Codex's shared-header port, and the strict-header gate checks it.
+- **leaf-only**: the unit renames nothing in the object; the landed file keeps everything and only `// Leaf:` becomes the full symbol.
+- Tests: the landed test wherever it links and passes against the new object; otherwise Codex's test under the landed test's leading
+  comments (`FORMS.tsv` per group).
+- Header policy: strict headers, or HEAD's own verdict where HEAD's text is refused too (`HDR_AS_HEAD.txt`); a row whose verdict is worse
+  than HEAD's is dropped. `// Leaf:` is always the full decorated symbol (retail's hash for anonymous-namespace names).
+
+## Selection (`NOT_APPLIED.tsv`, `NAME_REVIEW.md`)
+- Every landed respell unit was swept (new text v HEAD text, objects compared). A unit is eligible only when its object equals HEAD's
+  apart from names. Phase 1 = units cited by a selection table or note of the return; phase 2 = the uncited ones (coordinator: include
+  them, same gates). Superseded / outside-selection units, the CSoundEvent rows, name-review holds and every row a gate drops are in
+  `NOT_APPLIED.tsv` with the reason.
+- Groups are the connected components of "row renames address" (so no renamed address is shared between groups), ordered by addresses
+  reaching agree_pdb; `tools/rungroup.py` drops a row on: objcmp not SAME, grade or test failure, pk_all NEQ / gained reachable copy,
+  a tracker regression (new split, worse status, more spellings), a new multi-target symbol, a vftable gate line HEAD lacks, a new
+  LNK2005, a non-PDB name without a descriptive line (or its `// Descriptive:` mark), an anonymous-namespace name without retail's hash.
 
 ## Rules applied
 - A row is in a group only when: new grade MATCH / RELOCATION_MATCH under strict headers + strict leaf, test PASS under the repo's test

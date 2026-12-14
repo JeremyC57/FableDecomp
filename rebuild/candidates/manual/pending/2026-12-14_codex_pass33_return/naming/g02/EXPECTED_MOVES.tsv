@@ -1,0 +1,51 @@
+address	from	to	self_leaf
+00436830	split_unknown	split_fixable	?PeekCell@CThingMap@NThingMap@@QBEABVCThingMapCell@2@EKK@Z
+0045bdb6	split_fixable	agree_pdb	??4CMessageEventDef@@QAEAAV0@ABV0@@Z
+004611a1	rtti_identified	agree_pdb	?Copy@CAttackPatternDef@@UAEXPBVCDefClassBase@@@Z
+00462888	rtti_identified	agree_pdb	?Copy@CPlayerDef@@UAEXPBVCDefClassBase@@@Z
+004978a0	split_fixable	agree_pdb	?GFFloatRandom@@YIMMPAK@Z
+0049d810	split_fixable	agree_pdb	?GetWorldSeed@CWorld@@QBEPAKXZ
+0051a110	split_fixable	agree_pdb	??1CRegion@@QAE@XZ
+005cbcea	agree_unverified	agree_pdb	?OnItemSelected@CTCInventoryWeapons@@UAEXJAA_N@Z
+006191d0	standin	agree_pdb	??_G?$pair@$$CBJVCRegion@@@std@@QAEPAXI@Z
+00699560	split_fixable	agree_pdb	?SetEarthquakeAt@CGameCameraManager@@QAEXABVC3DVector@@MM_N@Z
+006e1b10	split_unknown	split_fixable	?GetCurrentPos@CParticleEmitter@NParticleEngine@@QBE?AVC3DVector@@XZ
+006f91e0	split_unknown	agree_pdb	?GetEmbeddedEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+006f9b50	split_unknown	agree_pdb	?GetExtraEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+006f9bb0	standin	agree_pdb	?GetEvents@CManager@NAnimationEvents@@UBEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+0070c770	split_unknown	agree_pdb	?IsAnimStateBlendValid@?A0xf05c70b4@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z
+0070e520	split_unknown	split_fixable	?UpdateCachedAnims@CAnimateThing@@ABEXXZ
+0070e650	split_fixable	agree_pdb	?GetInterpolatedMeshAnim@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@M@Z
+0070e680	agree_unverified	agree_pdb	?GetPMeshAnims@CAnimateThing@@QBEXPAPAVC3DAnimationBlendState@@0@Z
+0076e4d0	split_fixable	agree_pdb	?GetLastWeaponTrailPoints@CTCWeaponTrail@@ABE_NAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@3@@Z
+0076ea60	agree_unverified	agree_pdb	?GetAllTrailsLastWeaponTrailPoints@CTCWeaponTrail@@QBEXAAV?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@@Z
+007892ea	split_unknown	split_fixable	??RCThingFilter_IsAffectedByTraps@?A0xedf0dd2a@@QBE_NABVCThing@@@Z
+0078954d	split_fixable	agree_pdb	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_IsThingAbleToBeEngagedInCombat@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_IsThingAbleToBeEngagedInCombat@@@@AAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
+0088ece0	rtti_identified	agree_pdb	?CameraShake@CGameScriptInterface@@UBEXMM@Z
+009bde70	agree_descriptive	agree_pdb	??0CSubTitle@@QAE@XZ
+00a13c60	split_fixable	agree_pdb	?Rotate@C3DVector@@QAEXABV1@M@Z
+00a24d70	split_fixable	agree_pdb	?BuildSharedAnimation@CAnimationData@C3DAnimationInfo@@QAEXXZ
+00a25530	split_fixable	agree_pdb	?GetMeshStats@C3DMeshInfo@@QBE?AV?$CCountedPointer@$$CBVC3DMeshStats@@@@XZ
+00a2acc0	split_fixable	agree_pdb	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z
+00a36ec0	split_fixable	agree_pdb	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+00a3a2f0	standin	agree_pdb	
+00a3a380	standin	agree_pdb	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
+00a50bf0	split_fixable	agree_pdb	?GetAllEvents@C3DAnimationStats@@QBEXAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+00aeb2d0	split_unknown	split_fixable	?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAUCEmitterList@2@JABVCEnginePrimitivePrepareInfo@@@Z
+00aeb550	split_unknown	agree_pdb	?StartFrame@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00aeb990	agree_unverified	agree_pdb	?PreparePrimitives@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00aee560	split_unknown	split_fixable	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z
+00af08d0	split_unknown	split_fixable	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1J111@Z
+00af40b0	split_unknown	split_fixable	?PreparePrimitives@CParticleSystem@@QAEXMPAVCEnginePrimitivePrepareInfo@@PAVCEnginePrimitiveHandle@@@Z
+00bc7a50	agree_unverified	agree_pdb	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
+00bd9ce0	split_fixable	agree_pdb	?FreeDisposalList@CEngineLandscapeMemoryManager@@QAEXXZ
+00bdc020	split_fixable	agree_pdb	?UpdateBackgroundTesselation@CEngineLandscapeMap@@QAEXXZ
+00bdc180	split_fixable	agree_pdb	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z
+00bdc510	split_unknown	split_fixable	
+00f270d0	split_fixable	agree_pdb	??1CHeroSoulsCreatureDef@@UAE@XZ
+00f274d0	split_fixable	agree_pdb	??$TransferVectorOfSubComponents@VCHeroSoulsCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@@Z
+00f27650	split_fixable	agree_pdb	??0CHeroSoulsCreatureDef@@QAE@XZ
+00f27710	split_unknown	agree_std	?resize@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEXIABVCHeroSoulsCreatureDef@@@Z
+012fb570	agree_std	agree_pdb	
+0139950c	agree_descriptive	agree_pdb	
+013b86c9	agree_descriptive	agree_pdb	

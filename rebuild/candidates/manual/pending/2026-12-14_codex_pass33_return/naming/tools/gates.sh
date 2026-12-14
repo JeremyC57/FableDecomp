@@ -10,13 +10,16 @@ SH=$G/shadow; cp $R/rebuild/oracles/reloc_bindings.tsv $G/tab.tmp; { cat $R/rebu
 python3 $L/c32x/tools/mkshadow.py $SH $R $(cd $G/stage && find rebuild -type f | while read f; do echo "$f=$G/stage/$f"; done) rebuild/oracles/reloc_bindings.tsv=$G/tab.tmp rebuild/oracles/self_symbols.tsv=$G/ss.tmp > /dev/null
 FABLE_ROOT=$SH python3 $L/naming_batch/apply_table.py $G/TABLE_CHANGES.tsv > $G/apply_table_shadow.log 2>&1
 # 1 tracker (in the same shadow, + descriptive changes)
+[ -s $G/RELABEL.tsv ] && python3 $T/relabel_shadow.py $SH $G/RELABEL.tsv
 if [ -s $G/DESCRIPTIVE.tsv ]; then rm $SH/rebuild/oracles/descriptive_names.tsv; python3 $T/desc_apply.py $R/rebuild/oracles/descriptive_names.tsv $G/DESCRIPTIVE.tsv > $SH/rebuild/oracles/descriptive_names.tsv; fi
 (cd $SH && FABLE_ROOT=$SH python3 tools/decomp_pipeline/naming_status.py --out $G/trk_out --dump-rec $G/trk_new.json > $G/trksim.log 2>&1) || echo "naming_status rc=$?"
 python3 $T/moves.py $A/trk/rec.json $G/trk_new.json $G > $G/moves.log 2>&1; rm -rf $G/trk_out
 # vftables
-: > $G/VT.tsv
+mkdir -p $G/pk; : > $G/VT.tsv
 for a in $(cut -f1 $G/units.tsv); do no=$G/wnew/${a:0:2}/${a:2:2}/$a/$a.obj; ho=$G/whead/${a:0:2}/${a:2:2}/$a/$a.obj
-  if [ -f $no ] && llvm-objdump -t $no 2>/dev/null | grep -q '??_7'; then n=$(cd $SH && W=$SH FABLE_ROOT=$SH python3 -I $R/$L/coordinator/vtgate2.py $no 2>&1 | tail -1); h=$(W=$R python3 -I $L/coordinator/vtgate2.py $ho 2>&1 | tail -1); printf '%s\tnew: %s\thead: %s\n' $a "$n" "$h" >> $G/VT.tsv; fi; done
+  if [ -f $no ] && llvm-objdump -t $no 2>/dev/null | grep -q '??_7'; then (cd $SH && W=$SH FABLE_ROOT=$SH python3 -I $R/$L/coordinator/vtgate2.py $no > $G/pk/vt_new_$a.txt 2>&1); W=$R python3 -I $L/coordinator/vtgate2.py $ho > $G/pk/vt_head_$a.txt 2>&1
+    nb=$(grep -c BAD $G/pk/vt_new_$a.txt); hb=$(grep -c BAD $G/pk/vt_head_$a.txt); onlynew=$(grep BAD $G/pk/vt_new_$a.txt | grep -v GATE2 | sed 's/[0-9a-f]\{8\}\.obj//g' | sort -u | grep -v -x -F -f <(grep BAD $G/pk/vt_head_$a.txt | sed 's/[0-9a-f]\{8\}\.obj//g' | sort -u) | wc -l)
+    printf '%s\tnew: %s (%s BAD lines)\thead: %s (%s BAD lines)\tBAD lines only in new: %s\n' $a "$(tail -1 $G/pk/vt_new_$a.txt)" $nb "$(tail -1 $G/pk/vt_head_$a.txt)" $hb $onlynew >> $G/VT.tsv; fi; done
 mkdir -p $G/pk; : > $G/PK.tsv
 tail -n +2 $G/ROWS.tsv | while IFS=$'\t' read a oc hg ht ng nt old new rest; do
   no=$G/wnew/${a:0:2}/${a:2:2}/$a/$a.obj; ho=$G/whead/${a:0:2}/${a:2:2}/$a/$a.obj

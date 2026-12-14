@@ -1,0 +1,11 @@
+address	unit	reason
+00447a40	rows/00446ef0/respell/00447a40	PK: 9 gained copies not EQ and reachable
+00502170	respell/00502170	PK: 3 gained copies not EQ and reachable
+0078971d	rows/0078891d/respell/0078971d	PK: 3 NEQ copies (HEAD 2)
+00a24a80	rows/00509a20/respell/00a24a80	PK: 35 gained copies not EQ and reachable
+00b90270	respell/00b90270	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (8 BAD lines) / head: GATE2 BAD (9 BAD lines))
+00af08d0	rows/004a1cb0/respell/00af08d0	LINK: LNK2005 ??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z defined in 00af08d0.obj and 00aee560.obj (HEAD link has no such duplicate)
+00af3fb0	rows/004a1cb0/respell/00af3fb0	LINK: LNK2005 ?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NAAVC3DBoundingSphere@@MABV?$CParticleUpdateParameters@KK@2@@Z defined in 00af3fb0.obj and 00aed2f0.obj (HEAD link has no such duplicate)
+00aed2f0	rows/004a1cb0/respell/00aed2f0	LINK: LNK2005 ?GetCurrentPos@CParticleEmitter@NParticleEngine@@QBE?AVC3DVector@@XZ defined in 00aed2f0.obj and 006e1b10.obj (HEAD link has no such duplicate)
+00aeb2d0	rows/004a1cb0/respell/00aeb2d0	LINK: LNK2005 ?Insert@CParticleEmitterList@NParticleEngine@@AAE_NAAV?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@ABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@J@Z defined in 00aeb190.obj and 00aeb2d0.obj (HEAD link has no such duplicate)
+00af40b0	rows/004a1cb0/respell/00af40b0	LINK: LNK2005 ?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z defined in 00af40b0.obj and 00aee560.obj (HEAD link has no such duplicate)

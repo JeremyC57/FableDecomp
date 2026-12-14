@@ -1,0 +1,74 @@
+action	symbol	target	witness	note
+rewitness	??0CCharString@N_0099aed0@@QAE@XZ	0099aed0	0055de90	naming: residual binder(s) 0055de90
+delete	??0CCreatureEntry@@QAE@XZ	00f27650	00f274d0	naming
+rewitness	??0CEnginePrimitiveParticleGroup@@QAE@MPBVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	00af08d0	00aee240	naming: residual binder(s) 00aee240
+delete	??0CPointPairVector@@QAE@ABV0@@Z	0076fb00	0076ea60	naming
+delete	??1CCreatureEntry@@QAE@XZ	00f270d0	00f274d0	naming
+rewitness	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z	00431ed0	0045d57d	naming: residual binder(s) 0045d57d,004e45f7,004e6cc6
+delete	??4CMeshPointer@@QAEAAU0@ABU0@@Z	00a2acc0	00a25e70	naming
+delete	??_7?$CPersistContext_TransferableVector@VCCreatureEntry@@@@6B@	012fb570	00f274d0	naming
+rewitness	?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z	00431ed0	004611d6	naming: residual binder(s) 004611d6
+delete	?BaseGetPMeshAnims@CAnimateThingBase@@QAEXXZ	0070e520	0070e680	naming
+rewitness	?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z	00a24a80	00b393d0	naming: residual binder(s) 00b393d0
+delete	?BuildSharedAnimation@CAnimationData@@QAEXXZ	00a24d70	00a269c0	naming
+delete	?ClearTexturePool@CEngineLandscapeMemoryManagerCallView@@QAEXXZ	00bd9ce0	00b684f0	naming
+delete	?ConstructQuake@@YIXPAUCQuake@@ABU1@@Z	0069c860	00699560	naming
+delete	?Destroy@CMeshPointer@@QAEXXZ	00a36ec0	00b82100	naming
+delete	?Destroy_00a3a2f0@@YIXPAX@Z	00a3a2f0	00a3a380	naming
+delete	?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAU?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@2@JABUCEnginePrimitivePrepareInfo@2@@Z	00aeb2d0	00aeb990	naming
+delete	?FirstPass@CRenderHelper_006f9bb0@@QAEXPAX0@Z	006f91e0	006f9bb0	naming
+delete	?FloatRandom@@YIMMPAUCQuakeRandom@@@Z	004978a0	00699560	naming
+rewitness	?GetAnimationStats@C3DAnimationInfo@@QAE?AUCCountedPointer_C3DAnimationStats@@XZ	00a269c0	006f9240	naming: residual binder(s) 006f9240,006f9790
+delete	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z	00b83750	00b82100	naming
+rewitness	?GetCell@CThingMap@NThingMap@@QAEAAUCThingMapCell@@EKK@Z	00436830	0078971d	naming: residual binder(s) 0078971d
+delete	?GetEmbeddedEventNames_00a50bf0@C3DAnimationStats@@QBEXPAX@Z	00a50bf0	006f91e0	naming
+delete	?GetLastWeaponTrailPoints@CTCWeaponTrail@@QBE_NAAVCPointPairVector@@ABVCWeaponTrailList@@@Z	0076e4d0	0076ea60	naming
+rewitness	?GetMapwhoArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z	00436500	0078971d	naming: residual binder(s) 0078971d
+delete	?GetMesh@C3DMeshInfo@@QBE_NAAUCMeshPointer@@KK@Z	00a25e70	00b82100	naming
+rewitness	?GetObject@CTCInterface31@@QBEPAUCTypedObject@@XZ	0073a6e0	0080e480	naming: residual binder(s) 0080e480
+delete	?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ	0049d810	00699560	naming
+delete	?Insert@CQuakeArray@@QAEXPAUCQuake@@ABU2@ABUCQuakePodTag@@I_N@Z	0069d300	00699560	naming
+rewitness	?IsAugmentation@@YI_NJ@Z	005d97f0	005bec92	naming: residual binder(s) 005bec92
+delete	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABUCEnginePrimitivePrepareInfo@2@@Z	00aee560	00aeb990	naming
+delete	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMPBVCEnginePrimitivePrepareInfo@@PAVCEnginePrimitiveHandle@@@Z	00af40b0	00aee560	naming
+delete	?Release@SubA@@QAE_JXZ	0099aed0	009bde70	naming
+delete	?Release@SubB@@QAE_JXZ	0099e4b0	009bde70	naming
+delete	?Rotate@CQuakeVector@@QAEXABU1@M@Z	00a13c60	00699560	naming
+delete	?SecondPass@CRenderHelper_006f9bb0@@QAEXPAX0@Z	006f9b50	006f9bb0	naming
+delete	?SetEarthquakeAt@CCamObj@@QAEXPAVC3DVector@@MM_N@Z	00699560	0088ece0	naming
+delete	?StartFrame@CParticleEmitterManager@NParticleEngine@@QAEXABUCEnginePrimitivePrepareInfo@2@@Z	00aeb550	00aeb990	naming
+delete	?UpdateBackgroundLOD@CEngineLandscapeMapCallView@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	00bdc180	00b684f0	naming
+delete	?UpdateBackgroundTesselation@CEngineLandscapeMapCallView@@QAEXXZ	00bdc020	00b684f0	naming
+rewitness	?UpdateCachedAnims@CAnimateThing@@QAEXXZ	0070e520	0070e6a0	naming: residual binder(s) 0070e6a0
+delete	?UpdateForeground@CEngineLandscapeMapCallView@@QAE?AW4LS_LOADING_STATUS@@XZ	00bdc510	00b684f0	naming
+delete	?ValidateAnimationStates@CMeshDataBankAnimationAccess@@QAI_NPBVC3DAnimationBlendState@@@Z	0070c770	0070e520	naming
+delete	?_M_insert_overflow@CPointPairVectorVector@@QAEXPAVCPointPairVector@@ABV2@ABU__false_type@@I_N@Z	00770bb0	0076ea60	naming
+delete	?clear@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEXXZ	00aec840	00aeb990	naming
+rewitness	?erase@?$RetailVector@PAVCThingMap@NThingMap@@@@QAEPAPAVCThingMap@NThingMap@@PAPAV23@0@Z	00436a80	0078971d	naming: residual binder(s) 0078971d
+delete	?g_ParticlesEnabled@NParticleEngine@@3_NA	0139950c	00aeb990	naming
+delete	?g_ValidateAnimationStates@@3_NA	013b86c9	0070e520	naming
+delete	?push_back@ThingVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ad520	0078954d	naming
+delete	?resize@?$vector@VCCreatureEntry@@@@QAEXJABVCCreatureEntry@@@Z	00f27710	00f274d0	naming
+rewitness	@BaseCopy@12	00431ed0	004e4648	naming: residual binder(s) 004e4648,004ec0f0
+delete	@InnerDtor_0051a110@4	0051a110	006191d0	naming
+add	?_M_insert_overflow@?$vector@VCQuake@CGameCameraManager@@V?$allocator@VCQuake@CGameCameraManager@@@std@@@std@@IAEXPAVCQuake@CGameCameraManager@@ABV34@ABU__false_type@2@I_N@Z	0069d300	00699560	naming
+add	?GetAllEvents@C3DAnimationStats@@QBEXAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	00a50bf0	006f91e0	naming
+add	?GetEmbeddedEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	006f91e0	006f9bb0	naming
+add	?GetExtraEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	006f9b50	006f9bb0	naming
+add	?EnableAnimationLoadingStallReductionTechnique@NGlobalConsole@@3_NA	013b86c9	0070e520	naming
+add	?IsAnimStateBlendValid@?A0x22a65229@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z	0070c770	0070e520	naming
+add	?UpdateCachedAnims@CAnimateThing@@ABEXXZ	0070e520	0070e650	naming
+add	?_M_insert_overflow@?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@IAEXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@2@ABV32@ABU__false_type@2@I_N@Z	00770bb0	0076ea60	naming
+add	?GetMapwhoArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z	00436500	0078954d	naming
+add	?PeekCell@CThingMap@NThingMap@@QBEABVCThingMapCell@2@EKK@Z	00436830	0078954d	naming
+add	?erase@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@PAPAV34@0@Z	00436a80	0078954d	naming
+add	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z	00a2acc0	00a25e70	naming
+add	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z	00a3a2f0	00a3a380	naming
+add	?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAV?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@JABVCEnginePrimitivePrepareInfo@@@Z	00aeb2d0	00aeb990	naming
+add	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	00aee560	00aeb990	naming
+add	?RenderingEnabled@NParticleEngine@@3_NA	0139950c	00aeb990	naming
+add	?StartFrame@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00aeb550	00aeb990	naming
+add	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	00af08d0	00aee560	naming
+add	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z	00af40b0	00aee560	naming
+add	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	00bdc510	00b684f0	naming
+add	??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@6B@	012fb570	00f274d0	naming
