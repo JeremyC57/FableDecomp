@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+remove	00e95390	??0?$CEntityScriptBinding@UCQ_EndGameFocalSitesScript@NScript@@@@QAE@ABVCCharString@@PAUCQ_EndGameFocalSitesScript@NScript@@P6A?AV?$CCountedPointer@VCEntityScriptBase@@@@1PAVCScriptDataBase@@PAVCScriptThing@@@ZK@Z	style	consistent landed spelling (caller bindings + self agree); class CEntityScriptBinding; name absent from Ego_r/FableWin/Ego_d, FSE manifest and retail strings; Lionhead style; class known to PDB/RTTI, only the member name is a guess

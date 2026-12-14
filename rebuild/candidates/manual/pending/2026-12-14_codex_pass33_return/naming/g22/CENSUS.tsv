@@ -1,0 +1,16 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@Z	00ce10b0	00df99f0	-	120	n
+??0CActiveEntityScriptBase@EntityScriptBinding_00df99f0@@QAE@PAVCScriptThing@@III@Z	00ce1110	00df99f0	-	89	n
+??_7?$CEntityScriptBinding@UCQ_EndGameFocalSitesScript@NScript@@@@6B@	012ecc98	00e95390	-	2	n
+??_7CActiveEntityScript@EntityScriptBinding_00df99f0@@6B@	012deaac	00df99f0	-	1	n
+??_7CScriptThingArg@@6B@	01238c8c	00edc720	-	0	n
+?Add@CQ_AcolyteParentScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	00cb7e50	00edc720	-	18	n
+?CUserProfileManager_CaptureBackBufferForUIBackground@@YIXPAVCUserProfileManager@@@Z	00406cc0	004075b0	-	0	n
+?Destroy_0065d2df@@YIXPAX@Z	0065d2df	0065e33b	-	0	n
+?GetWorkspaceSize@CCompressorZlib@@SAJXZ	00a3a7d0	00996230	009967e0,00996a40	3	n
+?Initialise@CVertexBufferWin32Native@@QAE_NHJJKH@Z	00a63150	00bf3380	-	14	n
+?Push@CSubList@@QAEXPAUCComponentPtr@@@Z	007118c0	0070d900	-	68	n
+?ReleaseResources@CEngineVertexBufferPool@@QAEXXZ	00bf32b0	00bf3380	-	1	n
+?destroy@Pair@@QAEXUAlloc@@@Z	004a9760	0065572d	-	2	n
+?g_forcedFadeDistanceInt@@3HA	01375710	004bc180	-	0	n
+?g_useForcedFadeDistance@@3EA	013b86ca	004bc180	-	0	n

@@ -358,3 +358,17 @@ respell/00c45440	00c45440	g21: NAME: NEW_IS_STANDIN at 00c45440: ?TransferAllFro
 respell/00c454b0	00c454b0	g21: NAME: NEW_IS_STANDIN at 00c454b0: ?IsEqual@CVtable_012b7ce8@@UBEHPBX0@Z
 respell/00c454d0	00c454d0	g21: NAME: NEW_IS_STANDIN at 00c454d0: ?IsLess@CVtable_012b7ce8@@UBEHPBX0@Z
 respell/00d71b30	00d71b30	g21: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (00d71b30) || ?NullString@CScriptThing@@2VCCharString@@A (00e39140)
+rows/005b9641/respell/0043f450	0043f450	g22: PK: 2 gained copies not EQ and reachable
+rows/005b9641/respell/004c2130	004c2130	g22: PK: 2 gained copies not EQ and reachable
+rows/0070e2a0/respell/004c3cd0	004c3cd0	g22: PK: 2 gained copies not EQ and reachable
+respell/00a87120	00a87120	g22: PK: 1 NEQ copies (HEAD 0)
+respell/00a87140	00a87140	g22: PK: 1 NEQ copies (HEAD 0)
+respell/00d16bb0	00d16bb0	g22: PK: 2 gained copies not EQ and reachable
+respell/00f08c30	00f08c30	g22: PK: 2 gained copies not EQ and reachable
+respell/00f09640	00f09640	g22: PK: 2 gained copies not EQ and reachable
+respell/00989bf0	00989bf0	g22: NAME: NO_DESCRIPTIVE at 013bc3b0: ?ps_constants@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4PAVC4DVector@@A
+rows/00677970/respell/006fee20	006fee20	g22: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (1 BAD lines))
+rows/00677970/respell/006ff9a0	006ff9a0	g22: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (5 BAD lines) / head: GATE2 BAD (1 BAD lines))
+rows/005a94bd/respell/005bc988	005bc988	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
+rows/005a94bd/respell/005bcae3	005bcae3	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
+respell/007868a0	007868a0	g22: LINK: LNK2005 ??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z defined in 00787060.obj and 007868a0.obj (HEAD link has no such duplicate)

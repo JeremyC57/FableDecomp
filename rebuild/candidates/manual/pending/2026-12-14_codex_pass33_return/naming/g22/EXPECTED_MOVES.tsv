@@ -1,0 +1,36 @@
+address	from	to	self_leaf
+00403a00	split_fixable	agree_pdb	?GetLength@CCharString@@QBEJXZ
+004047d0	rtti_identified	agree_pdb	??_GCStringParser@@UAEPAXI@Z
+00405c10	split_fixable	agree_pdb	??2@YAPAXIPAX@Z
+004075b0	split_fixable	agree_pdb	?CaptureBackBufferForUIBackgroundIfNonExistant@CUserProfileManager@@QAEXXZ
+00447a20	rtti_conflict	agree_pdb	??_GCInputTypeKeyboardKeyEvent@@UAEPAXI@Z
+00447a70	agree_unverified	agree_pdb	?GetType@CInputTypeMouseButtonEvent@@UBE?AW4EInputType@NControlSystem@@XZ
+00447a80	agree_unverified	agree_pdb	?IsInputTypeWithButton@CInputTypeMouseButtonEvent@@UBE_NW4EXboxControllerButton@@@Z
+00447a90	agree_unverified	agree_pdb	?IsInputTypeWithMouseButton@CInputTypeMouseButtonEvent@@UBE_NW4EMouseButtonControl@@@Z
+00447ad0	rtti_conflict	agree_pdb	??_GCInputTypeXboxPadButtonEvent@@UAEPAXI@Z
+00447af0	rtti_conflict	agree_pdb	??_GCInputTypeXboxPadLeftStickEvent@@UAEPAXI@Z
+00447b10	rtti_conflict	agree_pdb	??_GCInputTypeXboxPadRightStickEvent@@UAEPAXI@Z
+00447b30	rtti_conflict	agree_pdb	??_GCInputTypeMouseMovementEvent@@UAEPAXI@Z
+00447b50	rtti_conflict	agree_pdb	??_GCInputTypeMouseWheelMovementEvent@@UAEPAXI@Z
+00447b70	rtti_conflict	agree_pdb	??_GCInputTypeMouseWheelMovementUpEvent@@UAEPAXI@Z
+00447b90	rtti_conflict	agree_pdb	??_GCInputTypeMouseWheelMovementDownEvent@@UAEPAXI@Z
+0047d1ac	agree_unverified	agree_pdb	?DrawPreparePrimitivesForRendering@CTCInGameMenu@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+004a9760	split_fixable	agree_pdb	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+004bc180	split_fixable	agree_pdb	?GetFadeDistance@CTCGraphicAppearance@NGraphicAppearance@@QBEMXZ
+004bf9e0	split_fixable	agree_pdb	?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z
+0065572d	split_fixable	agree_pdb	??$fill@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0ABV1@@Z
+0065d2df	standin	agree_pdb	
+0065e33b	split_fixable	agree_pdb	??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@PAVCVillageTaskCarryCrate@@@Z
+0070d900	split_fixable	agree_pdb	?RemoveAllAnimsWithTypeFlags@CAnimateThing@@QAEXK@Z
+007118c0	split_fixable	agree_pdb	??$remove_if@VCHasTypeFlags@CAnimSet@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXVCHasTypeFlags@CAnimSet@@@Z
+00996230	split_fixable	agree_pdb	?ReadZlibCompressed@CDataInputStream@@UAEXPAXJ@Z
+00a63150	split_fixable	agree_pdb	?Initialise@CVertexBufferWin32@@QAE_NW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+00bf32b0	split_fixable	agree_pdb	?ReleaseResources@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAEXXZ
+00bf3380	split_fixable	agree_pdb	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+00df99f0	standin	agree_pdb	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+00e95390	agree_descriptive	agree_pdb	??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+012deaac	standin	agree_pdb	
+012ecc98	agree_std	agree_pdb	
+012f3ecc	-	agree_pdb	
+01375710	split_unknown	split_fixable	
+013b86ca	split_unknown	split_fixable	

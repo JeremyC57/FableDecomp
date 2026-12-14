@@ -1,0 +1,15 @@
+address	unit	reason
+0043f450	rows/005b9641/respell/0043f450	PK: 2 gained copies not EQ and reachable
+004c2130	rows/005b9641/respell/004c2130	PK: 2 gained copies not EQ and reachable
+004c3cd0	rows/0070e2a0/respell/004c3cd0	PK: 2 gained copies not EQ and reachable
+00a87120	respell/00a87120	PK: 1 NEQ copies (HEAD 0)
+00a87140	respell/00a87140	PK: 1 NEQ copies (HEAD 0)
+00d16bb0	respell/00d16bb0	PK: 2 gained copies not EQ and reachable
+00f08c30	respell/00f08c30	PK: 2 gained copies not EQ and reachable
+00f09640	respell/00f09640	PK: 2 gained copies not EQ and reachable
+00989bf0	respell/00989bf0	NAME: NO_DESCRIPTIVE at 013bc3b0: ?ps_constants@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4PAVC4DVector@@A
+006fee20	rows/00677970/respell/006fee20	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (1 BAD lines))
+006ff9a0	rows/00677970/respell/006ff9a0	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (5 BAD lines) / head: GATE2 BAD (1 BAD lines))
+005bc988	rows/005a94bd/respell/005bc988	MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
+005bcae3	rows/005a94bd/respell/005bcae3	MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
+007868a0	respell/007868a0	LINK: LNK2005 ??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z defined in 00787060.obj and 007868a0.obj (HEAD link has no such duplicate)
