@@ -36,6 +36,9 @@ struct CHeader {                                // PKCHandleBasedMemoryPool::CHe
 // Original VC7.1 standard header, supplied by the RTM compiler distribution.
 #include <vector>
 #else
+#ifdef FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+void __cdecl operator delete(void*) throw();
+#endif
 namespace std {
 template<class _Ty> class allocator { };
 
@@ -59,14 +62,32 @@ public:
     _Ty* _Myfirst;                              // +0x04
     _Ty* _Mylast;                               // +0x08
     _Ty* _Myend;                                // +0x0c
+#ifdef FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+    // This compact pool view contains only trivial CHandleInfo entries.
+    ~vector() {
+        if (_Myfirst)
+            ::operator delete(_Myfirst);
+        _Myfirst = 0;
+        _Mylast = 0;
+        _Myend = 0;
+    }
+#endif
 };
 }
 
 #endif // existing compact declaration branch
 
+#ifdef FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+#include "engine/CString.h"
+class PKCFailedAllocationHandler {
+public:
+    virtual ~PKCFailedAllocationHandler() {}
+    virtual int HandleFailure(long size);
+};
+#endif
 class PKCHandleBasedMemoryPool {
 public:
-#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE
+#if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
     // Retail opt-in (Codex pass22): original both-PDB nested types plus native
     // pool allocation/free and C298D0's four-byte non-scalar element operations.
     // Existing owner-approved libpk identity retained; default branch untouched.
@@ -117,15 +138,33 @@ public:
     long                  LockCount;            // +0x18
     long                  LargestFreeArea;      // +0x1c
     unsigned char         _pad20[0x34 - 0x20];
+#ifdef FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+    PKCFailedAllocationHandler DefaultFailureHandler;
+    PKCFailedAllocationHandler* FailureHandler;
+    void ReleaseBuffer();
+#else
     void*                 m_defaultHandler;     // +0x34 embedded default handler (one vptr)
     void*                 FailureHandler;       // +0x38
+#endif
     CHeader*              FreeLists[256];       // +0x3c
-#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE
+#if defined(FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE) || defined(FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33)
     std::vector<CHandleInfo> Handles;
 #else
     std::vector<CHeader*> Handles;              // +0x43c
 #endif
     long                  FirstUnusedHandle;    // +0x44c
+#ifdef FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
+    // The constructor sets the word at +0x450 to _afxPchNil.
+    // Cleanup calls the CString destructor on this same word.
+#ifdef FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+    CString Name;
+#else
+    char* Name;
+#endif
+    PKCHandleBasedMemoryPool();
+    ~PKCHandleBasedMemoryPool();
+    bool Initialise(unsigned long size, unsigned long flags);
+#endif
 protected:
     void  InternalSetResource(long handle, void* resource);   // 0x00C28540
     void* InternalGetResource(long handle);                   // 0x00C28560

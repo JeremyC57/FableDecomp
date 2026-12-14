@@ -11,6 +11,11 @@
 class CNavRegionConnection;
 class CNavRegion {
 public:
+#ifdef FABLE_RETAIL_NAV_REGION_COPY_DECL_PASS33
+    // The implicit memberwise copy is emitted at 00A83110. Users of
+    // this declaration call that instantiation from its owning object.
+    CNavRegion(const CNavRegion&);
+#endif
     long RegionID;                                                       // +0x0
     std::list<CCountedPointer<CNavRegionConnection> > Connections;      // +0x4
 #ifdef FABLE_RETAIL_NAV_REGION_SEARCH_PASS32

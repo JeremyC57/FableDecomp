@@ -551,19 +551,39 @@ public:
 #ifdef FABLE_RETAIL_CRENDERSTATEMANAGER_ORIGINAL_FORMALS_PASS22
     FABLE_FORCEINLINE void SetZBufferWriteEnable(bool enabled) { SetRenderState(enabled ? 1 : 0, DeviceState.ZBufferWriteEnable); }
 #else
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    FABLE_FORCEINLINE void SetZBufferWriteEnable(bool enable) { SetRenderState(enable, DeviceState.ZBufferWriteEnable); }
+#else
     FABLE_FORCEINLINE void SetZBufferWriteEnable(bool enable) { SetRenderState(enable ? 1 : 0, DeviceState.ZBufferWriteEnable); }
+#endif
 #endif
     FABLE_FORCEINLINE void SetZBufferEnable(bool enable) { SetRenderState(enable ? 1 : 0, DeviceState.ZBufferEnable); }
     FABLE_FORCEINLINE void SetZBufferTestFunc(ZBUFFER_FUNC func) { SetRenderState(D3DZBufferFuncModeTable[func], DeviceState.ZBufferFunc); }
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    FABLE_FORCEINLINE void SetAlphaBlendEnable(bool enable) { SetRenderState(enable, DeviceState.AlphaBlendEnable); }
+#else
     FABLE_FORCEINLINE void SetAlphaBlendEnable(bool enable) { SetRenderState(enable ? 1 : 0, DeviceState.AlphaBlendEnable); }
+#endif
     FABLE_FORCEINLINE void SetSourceAlphaBlendMode(ALPHA_BLEND_MODE mode) { SetRenderState(D3DAlphaBlendModeTable[mode], DeviceState.SourceAlphaBlendMode); }
     FABLE_FORCEINLINE void SetDestAlphaBlendMode(ALPHA_BLEND_MODE mode) { SetRenderState(D3DAlphaBlendModeTable[mode], DeviceState.DestAlphaBlendMode); }
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    FABLE_FORCEINLINE void SetAlphaTestEnable(bool enable) { SetRenderState(enable, DeviceState.AlphaTestEnable); }
+#else
     FABLE_FORCEINLINE void SetAlphaTestEnable(bool enable) { SetRenderState(enable ? 1 : 0, DeviceState.AlphaTestEnable); }
+#endif
     FABLE_FORCEINLINE void SetAlphaTestFunc(ALPHA_TEST_FUNC func) { SetRenderState(D3DAlphaFuncModeTable[func], DeviceState.AlphaTestFunc); }
     FABLE_FORCEINLINE void SetAlphaRef(unsigned long ref) { SetRenderState(ref, DeviceState.AlphaRef); }
     FABLE_FORCEINLINE void SetBlendOp(BLEND_OP op) { SetRenderState(D3DBlendOpModeTable[op], DeviceState.BlendOpMode); }
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    FABLE_FORCEINLINE void SetFogEnable(bool enable) { SetRenderState(enable, DeviceState.FogEnable); }
+#else
     FABLE_FORCEINLINE void SetFogEnable(bool enable) { SetRenderState(enable ? 1 : 0, DeviceState.FogEnable); }
+#endif
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    FABLE_FORCEINLINE void SetSpecularEnable(bool enable) { SetRenderState(enable, DeviceState.SpecularEnable); }
+#else
     FABLE_FORCEINLINE void SetSpecularEnable(bool enable) { SetRenderState(enable ? 1 : 0, DeviceState.SpecularEnable); }
+#endif
     FABLE_FORCEINLINE void SetClippingEnable(bool enable) { SetRenderState(enable ? 1 : 0, DeviceState.ClippingEnable); }
     FABLE_FORCEINLINE void SetTextureFilterModeMin(long stage, TEXTURE_FILTER_MODE mode) { SetRenderState(D3DTextureFilterModeTable[mode], DeviceState.TextureFilterModeMin[stage]); }
     FABLE_FORCEINLINE void SetTextureFilterModeMag(long stage, TEXTURE_FILTER_MODE mode) { SetRenderState(D3DTextureFilterModeTable[mode], DeviceState.TextureFilterModeMag[stage]); }
@@ -619,7 +639,11 @@ public:
     // ?SetColourWriteEnable@CRenderStateManager@@QAEX_N@Z has no out-of-line copy in retail; 0x00BF02A9.. expands it into
     // SetRenderState on ColourWriteEnable (+0x28; value 0 for false). The true value 0xF (all four channels) is the landed
     // 0x00B8D420's spelling `value ? 15 : 0`.
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    FABLE_FORCEINLINE void SetColourWriteEnable(bool enable) { SetRenderState(15 * enable, DeviceState.ColourWriteEnable); }
+#else
     FABLE_FORCEINLINE void SetColourWriteEnable(bool enable) { SetRenderState(enable ? 15 : 0, DeviceState.ColourWriteEnable); }
+#endif
 #else
     void SetColourWriteEnable(bool);
 #endif

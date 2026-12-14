@@ -11,8 +11,23 @@
 #include "engine/CArray.h"
 class CMemoryFile : public CAFile {
 public:
+#ifdef FABLE_RETAIL_MEMFILE_DEFAULT_PASS33
+    CMemoryFile();
+#else
     CMemoryFile() : Opened(false) { }
+#endif
+#if defined(FABLE_RETAIL_MEMFILE_CONSTRUCTORS_PASS33) || defined(FABLE_RETAIL_MEMORY_FILE_LIFETIME_PASS33)
+    CMemoryFile(const CWideString& pathname, FileAccessType access, unsigned long flags);
+    CMemoryFile(const CMemoryFile& other);
+#endif
+#ifdef FABLE_RETAIL_MEMORY_FILE_LIFETIME_PASS33
+    virtual ~CMemoryFile();
+#elif defined(FABLE_RETAIL_MEMFILE_CONSTRUCTORS_PASS33)
+    // Inline-budget: slot zero expands Close, wide path and data-buffer release at 004120c0.
+    virtual FABLE_FORCEINLINE ~CMemoryFile() { Close(); }
+#else
     virtual ~CMemoryFile() { Close(); }
+#endif
     virtual void Open(const CWideString&,FileAccessType,unsigned long);   // 0x009E94A0
     virtual void Close();                                                 // 0x009E9390
 #ifdef FABLE_RETAIL_CMEMORYFILE_OPENFROMFILE
@@ -36,10 +51,17 @@ public:
     virtual long GetPosition() const;
     virtual void SetLength(long);
     virtual long GetLength() const;
+#ifdef FABLE_RETAIL_PROFILE_SAVE_PASS33
+    virtual bool IsOpen() const { return Opened; }
+#else
     virtual bool IsOpen() const;
+#endif
     virtual CWideString GetPathname() const { return Pathname; }
     virtual CAFile* Clone() const;
 private:
+#ifdef FABLE_RETAIL_MEMFILE_COPY_PASS33
+    void Copy(const CMemoryFile& other);
+#endif
     FileAccessType AccessType;                                            // +0x04
     long Position;                                                        // +0x08
     long Length;                                                          // +0x0C

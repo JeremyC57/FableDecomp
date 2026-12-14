@@ -33,7 +33,23 @@ public:
 #endif
     bool GetAnimEventsBetweenTimes(unsigned long anim, CSmallVector<CEvent, 32>& events, float start_time, float end_time) const;   // 0x006F99B0
 private:
+#ifdef FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
+    // Ego_r 0071E860, 0071F6A0 and 0071F810. The virtual declaration
+    // supplies the primary vptr that occupies word zero in the flat model.
+    typedef std::vector<std::pair<CCharString,float> > Events;
+    void GetEmbeddedEvents(unsigned long, Events&) const;
+    void GetExtraEvents(unsigned long, Events&) const;
+    const CSmallVector<CEvent,32>* GetPExtraAnimEvents(unsigned long anim) const
+    {
+        CVectorMap<unsigned long,CSmallVector<CEvent,32> >::const_iterator it = AnimToExtraEventsMap.Find(anim);
+        return it == AnimToExtraEventsMap.end() ? 0 : &it->second;
+    }
+public:
+    virtual void GetEvents(unsigned long, Events&) const;
+private:
+#else
     void*                __vfptr;                                        // +0x00
+#endif
     const CMeshDataBank* MeshDataBank;                                   // +0x04
     CSymbolMap           EventSymbolMap;                                 // +0x08
 #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29

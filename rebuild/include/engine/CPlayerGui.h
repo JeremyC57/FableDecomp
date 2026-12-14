@@ -370,7 +370,10 @@ public: void AddHitByMelee(CThing&,CThing&,const C3DVector&);
 #ifdef FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
     // Retail opt-in (chunk 855, row 0x00490BE0): Ego_r.pdb 0x0044B230 / FableWin.pdb 0x01A80EA0 ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
     // (public static __fastcall), out of line in retail at 0x00438570 (no this set up at its callers). Declaration only.
-    static const class CPlayerGuiDef& __fastcall PeekGuiDef();          // 0x00438570
+    static const class CPlayerGuiDef& __fastcall PeekGuiDef();
+#if defined(FABLE_RETAIL_PLAYER_GUI_DEF_CACHE) && !defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
+    static CDefPointer<const CPlayerGuiDef> PGuiDef;
+#endif          // 0x00438570
 #endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY
     // hand3c opt-in (row 0x00439BB0 CPlayerGui::UpdateMoney): Ego_r.pdb / FableWin.pdb ?UpdateMoney@CPlayerGui@@AAEXXZ (private; FableWin

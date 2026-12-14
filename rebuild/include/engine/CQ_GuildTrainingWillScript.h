@@ -23,6 +23,13 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_GuildTrainingWillScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
+#ifdef FABLE_RETAIL_CQ_GUILDTRAININGWILLSCRIPT_IMPLICIT_DTOR_PASS33
+    CQ_GuildTrainingWillScript(CScriptDataBase*, CGameScriptInterfaceBase&);
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
+#endif
     long TargetsHit;                                                     // +0x48
     long TutorialState;                                                  // +0x4c
     long TotalTrainingDummiesCounter;                                    // +0x50
@@ -44,8 +51,8 @@ public:
     };
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingWillScript) == 0x6c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingWillScript::CTheRealGuildmaster) == 0x1c);
+FABLE_STATIC_ASSERT_AT(47, sizeof(NScript::CQ_GuildTrainingWillScript) == 0x6c);
+FABLE_STATIC_ASSERT_AT(48, sizeof(NScript::CQ_GuildTrainingWillScript::CTheRealGuildmaster) == 0x1c);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_GUILDTRAININGWILLSCRIPT_H

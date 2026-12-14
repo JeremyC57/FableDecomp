@@ -35,6 +35,12 @@ public:
         CArray<CMeshMorphSetParts> MeshParts;                 // +0x00
         CEngineTextureMorphSet OriginalMeshTextureMorphs;     // +0x0C
     };
+#ifdef FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW
+protected:
+    virtual void DoMorphUpdate();
+public:
+    virtual CMeshMorphSet* GetMeshTextureMorphs() const = 0;
+#endif
 #endif
 };
 #endif

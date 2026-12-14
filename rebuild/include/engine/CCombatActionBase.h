@@ -340,6 +340,12 @@ protected:
 #endif
     void ResetMeleeCombatAbilityEffects();                               // 0x00859660
     CIntelligentPointer<CThing> PTarget;                                 // +0xa8
+#if defined(FABLE_RETAIL_COMBAT_TARGET_PASS33) && !defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30)
+public:
+    // FableWin 02838020. The packed retail action base ends at +A8.
+    const CThing* GetTarget() const;
+protected:
+#endif
 #ifdef FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
 public:
     // FableWin 0x02838020 expands the intelligent pointer at native +0xA8.

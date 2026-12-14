@@ -24,7 +24,16 @@ class CVillageTaskPatrol : public CVillageTaskBase {
 public:
     CVillageTaskPatrol(const CVillageTaskPatrol &);
     CVillageTaskPatrol(const CThingTrackNode &);
+#ifdef FABLE_RETAIL_CVILLAGETASKPATROL_ASSIGNMENT_PASS33
+    // Inferred: FableWin marks the const virtual member inline. The same
+    // pointer comparison occurs in the other village assignment queries.
+    virtual bool IsCreatureAssignedToTask(const CThing& creature) const
+    {
+        return CreatureAssignedToTask == &creature;
+    }
+#else
     virtual bool IsCreatureAssignedToTask(const CThing &) const;
+#endif
     virtual void AssignCreatureToTask(const CThing &);
     virtual EVillageTaskType GetTaskType() const;
     virtual bool IsValid() const;

@@ -1,5 +1,11 @@
 #ifndef FABLE_ENGINE_NCREATUREMODE_H
 #define FABLE_ENGINE_NCREATUREMODE_H
+#ifdef FABLE_RETAIL_TARGET_FILTER_ENGAGED_PASS33
+// Retail 0085FBC0 and the 0093D800 call both use this reference.
+#include "rebuild_abi.h"
+class CThing;
+namespace NCreatureMode { bool FABLE_FASTCALL IsAbleToBeEngagedInCombat(const CThing&); }
+#endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_ISTOBLOCK_PASS30
 #include "fable_compiler.h"
 class CThing;

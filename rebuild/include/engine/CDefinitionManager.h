@@ -274,7 +274,7 @@ protected:
     unsigned char RecompiledDefs[12];
 };
 FABLE_STATIC_ASSERT_AT(146, sizeof(CDefinitionManager)==0xd0);
-#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_INSTANTIATESUBDEF
+#if defined(FABLE_RETAIL_CDEFINITIONMANAGER_INSTANTIATESUBDEF) && !defined(FABLE_RETAIL_DEFINITION_INDEX_OWNER)
 // ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z (Ego_r.pdb / FableWin.pdb): make sure the
 // def is loaded, then hand out a counted copy of its record's handle (retail 0x009ADBE5..0x009ADBFF inside InstantiateSubDef).
 inline CDefPointer<CDefClassBase> CDefinitionManager::GetPDefFromGlobalIndex(long index)
@@ -467,6 +467,32 @@ bool CDefClassBase::GetSubDef(CDefPointer<const T>* out)const
  }
  return false;
 }
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
+// Fidelity: scaffolding, not retail. Select the same size and frame settings as the
+// 005b1efc owner, preserving the shared template semantics and its typed output.
+#include "engine/CTattooDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
+{
+    const CSubDefInfo* info = GetPSubDefInfo(CTattooDef::StatGetTypeName());
+    if (info) {
+        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+        out->SetDynamicCast(def);
+        return true;
+    }
+    return false;
+}
+#if defined(_MSC_VER)
+// Restore the calling translation unit's command-line settings.
+#pragma optimize("", on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CENTITYSOUNDDEF_SIZE_BODY
 // Nested opt-in (AUTH23 2026-11-22, row 0x0066B370 CTCSoundPlayer::PlayAllSoundEvents). Fidelity: scaffolding, not retail: it is for link
 // determinism and makes no claim about retail's text. A /O2 TU that keeps the GetSubDef body visible emits its own pick-any copy of

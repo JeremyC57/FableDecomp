@@ -21,7 +21,22 @@ struct SSampleHeader {unsigned long m_number;CString m_fileName;
 #else
 struct SSampleHeader {unsigned long m_number;CString m_fileName;};
 #endif
+#ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+struct SDriverRecord {
+ unsigned long m_number,m_sample,unused;
+ unsigned short driverGroup,group;
+ unsigned priority;
+ int loopCount;
+ unsigned short pitchSendFaders,gainSendFaders,gain,pitch;
+ unsigned char flags,pad21;
+ unsigned short pitchVar;
+ float minDist,maxDist;
+ int frequencyDivisor;
+};
+FABLE_STATIC_ASSERT_AT(154, sizeof(SDriverRecord)==0x30);
+#else
 struct SDriverRecord {unsigned long m_number,m_sample;};
+#endif
 struct CEventRecord;
 // Native receivers0/10/20: shared16-slot typed-list prefix plus transfer/key slots.
 template<class T>class CBankRecordList:public PKCTRList<T>{public:
@@ -148,6 +163,9 @@ struct CBankProcessor{
 #endif
  bool m_bSampleNameTriggers,m_bNamedTriggers;
  void AddSampleNameTriggers();
+#ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+ void AddDriver(const SDriverRecord* record); // 00C2E2B0
+#endif
 #ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDEVENTTRIGGER
  // NF65 overlay opt-in (row 0x00C2E7A0): the event's criteria-string trigger step, the spelling the landed AddEvent 0x00C2E8D0 /
  // AddSubEvent 0x00C2E960 bind (?AddEventTrigger@CBankProcessor@@QAEXABUCEventRecord@@_N@Z; descriptive, libpk has no PDB). Out of line.

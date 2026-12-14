@@ -41,6 +41,11 @@ private:
 public:
 #endif
 #endif
+#ifdef FABLE_RETAIL_MINION_GETGOSSIPPHRASE
+    // Opt-in (B12B run 12, row 0x0092F310): Ego_r.pdb / FableWin.pdb ?GetGossipPhrase@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NAAK@Z
+    // (public, `ret 4`; called by TestOrDoInteraction 0x0092FAB0). Declaration only.
+    bool GetGossipPhrase(unsigned long& gossip_group_index);                          // 0x0092F310
+#endif
     virtual bool IsTimingCritical() const;                                // slot 7 0x008FEC7D ?IsTimingCritical@CAIStateGroup_MinionReactToPlayerInteraction@@UBE_NXZ
     virtual void OnReplace();                                             // slot 10 0x0092ECC0 ?OnReplace@CAIStateGroup_MinionReactToPlayerInteraction@@UAEXXZ
     virtual bool IsRunnable();                                            // slot 11 0x00930A70 ?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ

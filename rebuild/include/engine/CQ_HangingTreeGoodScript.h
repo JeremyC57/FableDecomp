@@ -50,7 +50,24 @@ public:
     class CHTG_AmbushPoint : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };        // 0x00D6FD70
     class CHTG_AmbushPointRear : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };    // 0x00D6FF30
     class CHTG_AmbushPointCond : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };    // 0x00D6FE50
+#ifdef FABLE_RETAIL_HANGINGTREEGOOD_BACKUP_PASS33
+    // FableWin type 12C04 and SpawnEnemies at 00D736B0.
+    void SpawnEnemies(const C3DVector& position, CCharString name, long count);
+    class CHTG_AmbushPointBackup : public CEntityScriptBase {
+    protected:
+        CQ_HangingTreeGoodScript& ParentClass;
+        CQ_SunnyvaleMasterData* PMasterData;
+    public:
+        CHTG_AmbushPointBackup(CQ_HangingTreeGoodScript&, CScriptDataBase*, const CScriptThing&);
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&, CScriptDataBase*, const CScriptThing&);
+        virtual CScriptBase* GetParentScript() const;
+        CQ_SunnyvaleMasterData* GetMasterData();
+    private:
+        virtual void Main();
+    };
+#else
     class CHTG_AmbushPointBackup : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };  // 0x00D70010
+#endif
 #ifdef FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS
     class CHTG_Executioner;                                              // defined below (agent T1B1 opt-in)
 #else
@@ -116,17 +133,183 @@ protected:
     CQ_HangingTreeGoodScript& ParentClass;
     CQ_SunnyvaleMasterData* PMasterData;
 public:
+#ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_FAMILY_PASS33
+    // Inferred: FableWin module 23 flags the constructor, Alloc, GetParentScript,
+    // Init, OnPredicateFail and Main inline. The factory installs 012d28a0.
+    CHTG_Prisoner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+    {
+        PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
+    }
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(
+        CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    {
+        return CCountedPointer<CEntityScriptBase>(new CHTG_Prisoner(parent, data, me));
+    }
+#else
     CHTG_Prisoner(CQ_HangingTreeGoodScript&, CScriptDataBase*, const CScriptThing&);
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&, CScriptDataBase*, const CScriptThing&);
+#endif
+#ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_FAMILY_PASS33
+    virtual CScriptBase* GetParentScript() const { return &ParentClass; }
+#else
     virtual CScriptBase* GetParentScript() const;
+#endif
     CQ_SunnyvaleMasterData* GetMasterData();
 private:
     CScriptThing ChopBlockMarker;
     bool ReturningToParty;
     bool GuardsCalledAfterMe;
+#ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_FAMILY_PASS33
+    virtual void Init()
+    {
+        Game.MiniMapAddMarker(Me, "HUD_ORB_QUEST_CORE");
+        GuardsCalledAfterMe = false;
+    }
+#else
     virtual void Init();
+#endif
+#ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_FAMILY_PASS33
+    virtual void OnPredicateFail()
+    {
+        if (Me.MsgIsKilledBy("SCRIPT_NAME_HERO")) {
+            ParentClass.HeroKilledPrisoner = true;
+            ParentClass.MissionSucceeded = true;
+            return;
+        }
+        if (Me.MsgIsKilledBy("HTG_Executioner")) {
+            ParentClass.MissionSucceeded = true;
+            return;
+        }
+        if (Me.MsgIsKilledBy(""))
+            ParentClass.MissionFailed = true;
+    }
+#else
     virtual void OnPredicateFail();
+#endif
+#ifdef FABLE_RETAIL_HANGINGTREEGOOD_PRISONER_MAIN_PASS33
+    virtual void Main()
+    {
+        {
+            CIsThingAlive filter(Me);
+            SetPredicate(filter);
+        }
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return;
+        CScriptGameResourceObjectScriptedThingBase prisoner;
+        if (prisoner.IsValid())
+            prisoner.Release();
+        while (!Game.StartScriptingEntity(Me, prisoner, (EScriptAIPriority)4)) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return;
+        }
+        if (IsActiveThreadTerminating())
+            return;
+        CScriptThing exitPoint;
+        Game.EntitySetAsHavingBoundHands(Me, true);
+        Game.SetIsThingForcePushable(Me, false);
+        while (!ParentClass.PartySuccessfullySetUp) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return;
+        }
+        if (IsActiveThreadTerminating())
+            return;
+        while (ParentClass.HTG_State != 7) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return;
+            if (ParentClass.HTG_State == 2) {
+                if (IsActiveThreadTerminating())
+                    return;
+                prisoner.FollowThing(ParentClass.Leader, 1.0f, true);
+                while (ParentClass.HTG_State == 2) {
+                    Game.NewScriptFrame();
+                    if (IsActiveThreadTerminating())
+                        return;
+                }
+                if (IsActiveThreadTerminating())
+                    return;
+            } else if (ParentClass.HTG_State == 5) {
+                if (IsActiveThreadTerminating())
+                    return;
+                exitPoint = Game.GetNearestWithDefName(Me, "REGION_EXIT_POINT");
+                GuardsCalledAfterMe = false;
+                prisoner.ClearCommands();
+                if (exitPoint.IsAlive() && exitPoint.GetName() != "NoQuestRoute") {
+                    if (IsActiveThreadTerminating())
+                        return;
+                    while (ParentClass.HTG_State == 5) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return;
+                        if (!GuardsCalledAfterMe && !ReturningToParty
+                            && IsDistanceBetweenThingsOver(Me, ParentClass.Leader, 12.0f)) {
+                            long conversation = Game.AddNewConversation(ParentClass.Leader, false, false);
+                            Game.AddPersonToConversation(conversation, Game.GetHero());
+                            Game.AddLineToConversation(conversation, "TEXT_QST_030_GUARD_PRISONER_ESCAPING", false, ParentClass.Leader, Game.GetHero());
+                            GuardsCalledAfterMe = true;
+                        } else if (!prisoner.IsPerformingScriptTask()) {
+                            prisoner.MoveToPosition(exitPoint.GetPos(), 0.0f, (EScriptEntityMoveType)0, false, true);
+                            ParentClass.PrisonerEscaping = true;
+                            ReturningToParty = false;
+                        } else if (IsDistanceBetweenThingsUnder(Me, exitPoint, 1.5f)) {
+                            FadeOutAndKillEntity(Me, 0.5f, true, true);
+                            ParentClass.BanditsFlee = true;
+                            Game.Pause(10.0f);
+                            ParentClass.ReasonForFailing = "TEXT_QST_030_FAILURE_PRISONER_ESCAPED";
+                            ParentClass.MissionFailed = true;
+                        } else {
+                            bool closeToHero = IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 3.0f);
+                            if (closeToHero && !ReturningToParty) {
+                                prisoner.ClearCommands();
+                                prisoner.FollowThing(ParentClass.Leader, 1.0f, true);
+                                if (GuardsCalledAfterMe) {
+                                    long conversation = Game.AddNewConversation(Me, false, false);
+                                    Game.AddLineToConversation(conversation, "TEXT_QST_030_PRISONER_RETURNING", false, Me, Game.GetHero());
+                                    GuardsCalledAfterMe = false;
+                                }
+                                ReturningToParty = true;
+                                ParentClass.PrisonerEscaping = false;
+                            } else if (ReturningToParty && IsDistanceBetweenThingsOver(Me, Game.GetHero(), 4.0f)) {
+                                prisoner.ClearCommands();
+                                ReturningToParty = false;
+                            }
+                        }
+                    }
+                    if (IsActiveThreadTerminating())
+                        return;
+                    prisoner.ClearCommands();
+                }
+            } else {
+                if (IsActiveThreadTerminating())
+                    return;
+                prisoner.ClearCommands();
+                while (ParentClass.HTG_State != 2 && ParentClass.HTG_State != 7) {
+                    Game.NewScriptFrame();
+                    if (IsActiveThreadTerminating())
+                        return;
+                }
+                if (IsActiveThreadTerminating())
+                    return;
+            }
+        }
+        if (IsActiveThreadTerminating())
+            return;
+        prisoner.ClearCommands();
+        if (prisoner.IsValid())
+            prisoner.Release();
+        for (;;) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return;
+        }
+    }
+#else
     virtual void Main();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(32171, sizeof(CQ_HangingTreeGoodScript::CHTG_Prisoner) == 0x2c);
 }

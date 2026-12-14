@@ -64,10 +64,39 @@ public:
     };
     class CDragonGate : public CEntityScriptBase {
     public:
+#if defined(FABLE_RETAIL_DRAGON_GATE_MAIN_PASS33) || defined(FABLE_RETAIL_DRAGON_GATE_ALLOC_PASS33) || defined(FABLE_TEST_DRAGON_GATE_CTOR)
+        // Inferred: FableWin module 23 marks Alloc, the constructor and Main
+        // inline. Main starts at section 2 offset 01e58c70.
+        CDragonGate(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
+            : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+        {
+            PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
+        }
+#endif
+#if defined(FABLE_RETAIL_DRAGON_GATE_MAIN_PASS33) || defined(FABLE_RETAIL_DRAGON_GATE_ALLOC_PASS33)
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(
+            CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        {
+            return CCountedPointer<CEntityScriptBase>(new CDragonGate(parent, data, me));
+        }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_GlobalThingsScript&, CScriptDataBase*, const CScriptThing&);
+#endif
         virtual CScriptBase* GetParentScript() const;
     private:
+#ifdef FABLE_RETAIL_DRAGON_GATE_MAIN_PASS33
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            SetPredicate(CIsThingAlive(Me));
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            Game.SetThingAsUsable(Me, false);
+        }
+#else
         virtual void Main();
+#endif
     protected:
         NScript::CPersonalScript_GlobalThingsScript & ParentClass;
     protected:

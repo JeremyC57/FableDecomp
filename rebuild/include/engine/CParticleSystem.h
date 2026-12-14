@@ -33,6 +33,9 @@ class CDecal;
 #endif
 // Layout: native ctor00af4e10 and original TPI complete fields; size0x70.
 class CParticleSystem:public CBaseClass {
+#ifdef FABLE_RETAIL_PARTICLE_EMITTER_VISIBILITY
+ friend class CParticleEmitter;
+#endif
 public:
 #ifdef FABLE_RETAIL_CPARTICLESYSTEM_INVERSE_TRANSLATE_PASS26
  // Both PDBs, donor02f5e230 caller; native00b201d0.
@@ -156,6 +159,10 @@ public:CParticleSystem();virtual ~CParticleSystem();
  const CParticleEmitter& GetParentEmitter()const{return *PParentEmitter;}
  typedef std::list<CParticle*>::iterator ParticleIterator;
  void ClearParticle(ParticleIterator&);
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEAR_ALL_PASS33
+ // Ego_r 00AB83C0 and FableWin. Mutable engine handle reference.
+ void ClearAllParticles(CEnginePrimitiveHandle&);
+#endif
  std::list<CParticle*>& GetParticleList(){return Particles;}
  void SetGlobalAlpha(const float alpha){GlobalAlpha=alpha;}
  void SetNormalisedTime(bool enabled,float value){NormalisedTimeEnabled=enabled;NormalisedTime=value;}

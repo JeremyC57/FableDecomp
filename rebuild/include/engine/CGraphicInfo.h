@@ -124,6 +124,13 @@ private:
     friend class CGraphicInfoFrame;
 #endif
     CGraphicDataBank* GetBank() const {return Bank;}
+#ifdef FABLE_RETAIL_CGRAPHICINFO_GETTRANSPARENCYTYPE
+    // Opt-in (wfE7, row 0x00BD3070; chunk 4010 text): FableWin.pdb ?GetTransparencyType@CGraphicInfo@@QBE?AW4ETransparencyType@CGraphicDataBank@@XZ
+    // (inline; reads the header byte +0x10, 0x00BD50DD `mov al,[edx+10h]`). The PDB returns CGraphicDataBank::ETransparencyType (no enumerators
+    // recovered; the header has no such enum): the byte is returned as stored.
+public:
+    unsigned char GetTransparencyType() const {return Header.TransparencyType;}
+#endif
 #ifdef FABLE_RETAIL_CGRAPHICINFO_LOADFRAME
     // Retail opt-in (chunk 2004, row 0x009FED30 CGraphicDataBank::LoadGraphicFrame): Ego_r.pdb
     // ?InitialiseFramesAsSurfaceSections@CGraphicInfo@@AAEXAAVCManagedTexture@@CAAV?$CCountedPointer@VCTexture@@@@_N2@Z (private; the
@@ -146,6 +153,11 @@ private:
     CGraphicInfoFrame* Frames;
 };
 FABLE_STATIC_ASSERT_AT(121, sizeof(CGraphicInfo)==44);
+#if defined(FABLE_RETAIL_CGRAPHICINFOFRAME_ISALPHA) && defined(FABLE_RETAIL_CGRAPHICINFO_GETTRANSPARENCYTYPE)
+// Opt-in (wfE7, row 0x00BD3070; chunk 4010 text): FableWin.pdb ?IsAlpha@CGraphicInfoFrame@@QBE_NXZ, inline in retail (0x00BD50DA..0x00BD50E0
+// `mov edx,[eax+0Ch] ; mov al,[edx+10h] ; test al,al`).
+inline bool CGraphicInfoFrame::IsAlpha() const {return GraphicInfo->GetTransparencyType()!=0;}
+#endif
 #ifdef FABLE_RETAIL_CGRAPHICINFO_PASS22_SPRITE
 // Retail opt-in (Codex pass22): exact original header accessors, native0x0077C59C..0x0077C608.
 inline unsigned long CGraphicInfoFrame::GetWidth() const { return GraphicInfo->PeekGraphicHeader().FrameWidth; }
@@ -158,7 +170,7 @@ inline bool CGraphicInfoFrame::IsAlpha() const { return GraphicInfo->PeekGraphic
 // FableWin.pdb ?GetTextureType@CGraphicInfoFrame@@QBE?AW4ETextureType@CGraphicDataBank@@XZ (inline: GraphicInfo +0xC, then +0x1C).
 inline CGraphicDataBank::ETextureType CGraphicInfoFrame::GetTextureType() const {return GraphicInfo->GetTextureType();}
 #endif
-#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
+#if defined(FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME) || defined(FABLE_RETAIL_VOLUME_TEXTURE_TOUCH_PASS33)
 // Retail opt-in (chunk 2031, rows 0x00B54E30 CEngineWeatherRenderer::RenderSnow / 0x00B65A20 CEngineSkyRenderer::RenderOuterSky): the inline
 // frame fetch both rows expand (0x00B54ECE..0x00B54FF0 with mipmap level 0 and flags 0). Bodies modelled on the landed out-of-line sibling
 // CGraphicInfoFrame::GetTexture 0x00B66C10 (same tests in the same order) with the frame shared instead of its texture:
@@ -236,6 +248,8 @@ FABLE_FORCEINLINE void CGraphicInfoFrame::TouchFrame(unsigned long mipmap_level)
 #endif
 
 #endif
+#endif
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
 // GetFrame: the control flow of the landed out-of-line copy 0x0041C260 (uncalled COMDAT) and of the landed CGraphicInfo::GetFrame 0x009FF8D0
 // that expands it.
 #ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_ORIGINAL_GETFRAME_POINTER_GUARD_PASS22
@@ -434,7 +448,7 @@ FABLE_FORCEINLINE bool CGraphicInfoFrame::GetTexture(const CTexture** texture, u
 // Retail opt-in (chunk 2045, row 0x00BB8EF0): FableWin.pdb ?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z (donor 0x01D2D7A0), inline in
 // retail: 0x00BB8F49..0x00BB8F81 reads GraphicList (+0x1E0 begin / +0x1E4 end), divides by sizeof(CGraphicInfo) 0x2C and returns the element
 // address for an index below the count, else 0. Defined here because the element type must be complete.
-#ifdef FABLE_RETAIL_LANDSCAPE_INLINE_COPIES_PASS30
+#if defined(FABLE_RETAIL_LANDSCAPE_INLINE_COPIES_PASS30) || defined(FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHIC_FORCEINLINE)
 FABLE_FORCEINLINE
 #else
 inline

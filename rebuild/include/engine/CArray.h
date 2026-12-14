@@ -113,7 +113,16 @@ public:
 #ifdef FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
     // Both original PDBs: user-written copy ctor/dtor attr0x3; assignment generated0x103.
     // FableWin033264B0 forwards copy to vector;02C89C80/01CA07F0 only call base dtor.
+#ifdef FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
+    // The parent definition's copy constructor calls the vector directly.
+    FABLE_FORCEINLINE
+#endif
     CArray(const CArray& other) : std::vector<T>(other) { }
+#if defined(FABLE_RETAIL_ENGINE_MORPH_MESH_ENTRY_PASS33) && !defined(FABLE_RETAIL_ENGINE_MORPH_GROWTH_PASS33)
+    // Fidelity: scaffolding, not retail. Forward the complete vector to
+    // its normal copy constructor when building a mesh entry from values.
+    explicit CArray(const std::vector<T>& source) : std::vector<T>(source) { }
+#endif
     ~CArray() { }
 #endif
     CArray() : std::vector<T>() { }

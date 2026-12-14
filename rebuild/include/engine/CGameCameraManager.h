@@ -44,6 +44,9 @@ class CWorld; class CThing; class CThingGameObject; class CThingCreatureBase; cl
 class CCameraModeDef; class CCameraManagerSetDef; class CCameraManagerDef;
 class CGameCameraManager : public CAIGameCameraBase {
 public:
+#ifdef FABLE_RETAIL_EARTHQUAKE_PASS33
+    void SetEarthquakeAt(const C3DVector&, float strength, float length, bool global);
+#endif
     CGameCameraManager(const CWorld& world);                             // 0x0069AE80 ??0CGameCameraManager@@QAE@ABVCWorld@@@Z
     virtual void Update();                                               //  0 0x0069B790
     virtual CCamera GetRenderCamera(float interpolation) const;          //  1 0x00697F30
@@ -97,6 +100,14 @@ private:
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_EARTHQUAKE_PASS26
     // Both original PDBs: private UpdateEarthquake; original World getter is public and inline.
     void UpdateEarthquake();
+#ifdef FABLE_RETAIL_CAMERA_UPDATE_PASS33
+    void UpdatePrepareFlags();
+    void UpdateCreatureControlAngleXY();
+    void UpdateRightStickLookAround();
+public:
+    void CameraValidationCheck();
+private:
+#endif
 public:
     const CWorld& GetWorld() const { return World; }
 private:
@@ -369,6 +380,9 @@ class CThing; class C3DVector;
 #pragma pack(push, 1)
 class CGameCameraManager {
 public:
+#ifdef FABLE_RETAIL_RUMBLE_ACTIVATION_PASS33
+    void SetEarthquakeAt(const C3DVector&, float strength, float length, bool global);
+#endif
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_RESETCAMERA
  // Retail opt-in (wfA1, row 0x006D0830 CTCWife::GlobalUpdate): Ego_r.pdb ?ResetCamera@CGameCameraManager@@QAEXXZ (0x006C2B40);
  // retail 0x0069A990 (reloc_bindings), called at 0x006D0B98. Declaration only.

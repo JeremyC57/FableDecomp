@@ -91,7 +91,12 @@ public:
     // Chunk 728 (row 0x0074B770): GetAllThings<T,Container,Filter>, out of line in retail (Ego_r.pdb
     // ??$GetAllThings@VCThingMarker@@V?$vector@PAVCThingMarker@@...@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXAB...@AAV...@Z;
     // retail instance 0x0074D940). A declaration only: no layout change.
-#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#if defined(FABLE_TEST_TRESPASSER_DECLARATIONS)
+protected:
+    const std::list<CClass*>& PeekClassList() const;
+public:
+    template<class T,class Container,class Filter> void GetAllThings(const Filter&,Container&)const;
+#elif defined(FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY)
     // Chunk 768 (row 0x005EBFA0 CTCTavernGame::CameraUseCameraPoint): the GetAllThings<T,Container,Filter> body (retail instance
     // 0x005ED860 <CThing, vector<CThing*>, CThingFilter_HasScriptName>, landed: PeekClassList 0x0049C770, the scan test, the filter on
     // the thing, push_back; the CThing type-mask test folds), a same-TU noinline body like GetAllLeafThings above: the caller then knows
@@ -143,6 +148,12 @@ public:
 #else
     template<class T,class Container,class Filter>
     void GetAllThings(const Filter&,Container&)const;
+#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+    // 0049C770 is also called by the navigation specialization at 00516200.
+protected:
+    const std::list<CClass*>& PeekClassList() const;
+public:
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING
     // Chunk 1010 (row 0x008930F0 CGameScriptInterface::GetThingWithScriptName): GetPFirstThing<Filter,T>, out of line in retail
@@ -243,6 +254,9 @@ public:
     // The search statics, GetAllThingMapsInArea and the inline PeekCell (FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE) are
     // those of FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA, which must be on too.
 protected:
+#ifdef FABLE_RETAIL_MELEE_TRAP_SEARCH_COPIES_PASS33
+    C2DBoxI GetMapwhoArea(const NThingMap::CThingMap& map,long layer,const C2DBoxI& area) const;
+#else
     C2DBoxI GetMapwhoArea(const NThingMap::CThingMap& map,long layer,const C2DBoxI& area) const {
         const NThingMap::CLayerInfo& layer_info=NThingMap::LayerInfo[layer];
         C2DBoxI clipped_area;
@@ -252,6 +266,7 @@ protected:
         clipped_area.BRY=((area.BRY-1)>>layer_info.ScaleShift)+1;
         return clipped_area;
     }
+#endif
 public:
     template<class T,class Container,class Filter>
 #if defined(_MSC_VER) && (defined(FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_NOINLINE_PASS27) || defined(FABLE_RETAIL_CTHINGSEARCHTOOLS_SEARCH_BUDGET_PASS27))

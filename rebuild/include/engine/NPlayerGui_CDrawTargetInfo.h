@@ -8,6 +8,9 @@ namespace NPlayerGui {
 // The two donor PDBs identify the fields. Native Draw updates them at +0x28 and +0x44.
 class CDrawTargetInfo : public CDrawBase {
 public:
+#ifdef FABLE_RETAIL_DRAW_TARGET_CTOR_PASS33
+    CDrawTargetInfo(CPlayerGui&, std::vector<CDrawBase*>&);
+#endif
     void Draw(const CEnginePrimitivePrepareInfo& info);
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWTARGETINFO_HP15_DECLS
     // HP15 opt-in (2026-11-29, RHP7-6 / RHP12-3): add-only, non-virtual, both PDB sets: ?OnEventAttack@CDrawTargetInfo@NPlayerGui@@QAEXXZ

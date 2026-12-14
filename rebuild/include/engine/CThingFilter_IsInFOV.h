@@ -47,6 +47,7 @@ private:
  bool AngleTest3D;
 };
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#ifndef FABLE_RETAIL_TARGET_FOV_CTOR_EXTERNAL_PASS33
 inline CThingFilter_IsInFOV::CThingFilter_IsInFOV(const C3DVector& from_pos,const C3DVector& facing_vector,float fov,float test_point_rad,bool angle_test_3d)
  :FromPos(from_pos),AngleTest3D(angle_test_3d)
 {
@@ -61,5 +62,6 @@ inline CThingFilter_IsInFOV::CThingFilter_IsInFOV(const C3DVector& from_pos,cons
  if(sqr_mag>DELTA_NOTIONAL_ZERO)Direction/=GFRoot(sqr_mag);
  FromPos-=Direction*displacement;
 }
+#endif
 #endif
 #endif

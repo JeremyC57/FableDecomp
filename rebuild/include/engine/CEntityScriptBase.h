@@ -22,7 +22,13 @@
 #include "engine/CScriptThing.h"
 class CGameScriptInterfaceBase;
 
+#if defined(FABLE_TEST_RESTART_MARKER_PASS33) && defined(FABLE_TEST_LINK_SUBJECT) && defined(_MSC_VER)
+// Fixture only. The test service ends a base lifetime without calling a virtual.
+// The production entity constructor supplies the class table and slot zero.
+class __declspec(novtable) CEntityScriptBase {
+#else
 class CEntityScriptBase {
+#endif
 public:
 #ifdef FABLE_RETAIL_SCYTHE_BEFORE_TABLETS_PASS27
     CEntityScriptBase(CGameScriptInterfaceBase& game, const CScriptThing& me);

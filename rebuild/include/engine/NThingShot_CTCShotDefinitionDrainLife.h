@@ -15,6 +15,18 @@ CThing* FABLE_FASTCALL CreateShot(long,CThing*,CThing*,const CThing*,float,float
 #endif
 namespace NThingShot {
 class CTCShotDefinitionDrainLife : public CTCShotDefinitionBase {
+#ifdef FABLE_RETAIL_DRAIN_LIFE_CTOR_PASS33
+public:
+    CTCShotDefinitionDrainLife(CThing&);
+    virtual ~CTCShotDefinitionDrainLife();
+    virtual CCharString GetClassTypeName() const;
+    virtual bool GetStatToModifyOnHit(EHeroExperienceStatCategory&);
+protected:
+    virtual void InitAttachedEffects();
+    virtual void UpdateCollision(bool&);
+    virtual bool IsNegatedHit() const;
+    virtual bool IsCreateParticleEffectOnHit() const;
+#endif
 #ifdef FABLE_RETAIL_DRAIN_PULSE_PASS29
 public:
     void SetAmountToHeal(float value) { AmountToHeal = value; }

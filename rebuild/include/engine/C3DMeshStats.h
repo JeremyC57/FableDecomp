@@ -92,6 +92,9 @@ public:
  // 0x00A89A70), 8/9 GetDummyObjectTransformAnimated (two-state 0x00A8A5F0, called through +0x20 at 0x00B39141 / one-state 0x00A8A220).
 #ifdef FABLE_RETAIL_C3DMESHOBJECT_DUMMY_PAIR_PASS24
  const std::pair<unsigned long, C3DDummyObject>* FindDummyObjectsBegin(unsigned long name_crc) const;
+#ifdef FABLE_RETAIL_C3DMESHSTATS_DUMMY_RANGE_END_PASS33
+ const std::pair<unsigned long, C3DDummyObject>* FindDummyObjectsEnd(unsigned long name_crc) const;
+#endif
 #endif
  const C3DDummyObject* GetDummyObject(unsigned long name_crc,unsigned long index)const;   // 0x00A2E920
  virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&,const C3DAnimationBlendState&,C3DAnimationManager&)const=0;

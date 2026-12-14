@@ -7,6 +7,9 @@
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
 #include <stddef.h>
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CACTIONUSEDEF_TUTORIAL_CATEGORY_PASS33
+#include "engine/ETutorialCategory.h"
+#endif
 
 #ifdef FABLE_RETAIL_CACTIONUSEDEF_VIRTUAL_MODEL
 // Opt-in (NF330, 2026-11-24; generator NF322 genmodel.py, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
@@ -34,7 +37,11 @@ public:
     bool          SnapToActionPoint;                         // +0x2c
     bool          IgnoreActionPoints;                        // +0x2d
     unsigned char _pad_0x2e[0x2];                            // +0x2e
+#ifdef FABLE_RETAIL_CACTIONUSEDEF_TUTORIAL_CATEGORY_PASS33
+    ETutorialCategory TutorialCategory;  // Ego_r CActionUseDef +0x30
+#else
     unsigned char TutorialCategory[0x4];                     // +0x30 ETutorialCategory
+#endif
 #ifdef FABLE_RETAIL_CACTIONUSEDEF_CTOR_DECL
     // Opt-in (agent DEF, 2026-12-06, row 0x0044F7AD CActionUseDef::Alloc): declaration only, no layout change. ??0CActionUseDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the
     // landed out-of-line default constructor 0x0044C253; Alloc reaches it by a tail `jmp` after operator new.
@@ -70,7 +77,11 @@ public:
     bool          SnapToActionPoint;                         // +0x2c
     bool          IgnoreActionPoints;                        // +0x2d
     unsigned char _pad_0x2e[0x2];                            // +0x2e
+#ifdef FABLE_RETAIL_CACTIONUSEDEF_TUTORIAL_CATEGORY_PASS33
+    ETutorialCategory TutorialCategory;  // Ego_r CActionUseDef +0x30
+#else
     unsigned char TutorialCategory[0x4];                     // +0x30 ETutorialCategory
+#endif
 #ifdef FABLE_RETAIL_CACTIONUSEDEF_ALLOC
 // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
 // ?Alloc@CActionUseDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.

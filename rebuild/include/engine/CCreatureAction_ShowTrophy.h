@@ -10,7 +10,9 @@ class CThingCreatureBase;
 class CCreatureAction_ShowTrophy : public CCreatureActionBase {
 public:
     CCreatureAction_ShowTrophy(CThingCreatureBase&, CThing&, const CCharString&, long);
+#ifndef FABLE_RETAIL_SHOWTROPHY_IMPLICIT_DTOR_PASS33
     virtual ~CCreatureAction_ShowTrophy();
+#endif
     virtual void Initialise();
     virtual void PerformAction();
     virtual void FinishAction();
@@ -21,6 +23,6 @@ private:
     bool PostedDeed;
     CIntelligentPointer<CThing> PEmitter;
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ShowTrophy) == 0xc0);
+FABLE_STATIC_ASSERT_AT(24, sizeof(CCreatureAction_ShowTrophy) == 0xc0);
 #endif
 #endif

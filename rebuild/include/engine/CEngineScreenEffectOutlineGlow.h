@@ -122,6 +122,11 @@ class CEngineScreenEffectOutlineGlow : public CEngineComponent {
 public:
     CEngineScreenEffectOutlineGlow(const CEngineInit&); // 0x00B891B0 ??0CEngineScreenEffectOutlineGlow@@QAE@ABVCEngineInit@@@Z
     virtual unsigned long PeekSceneFilterFlags() const;
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_DEPTHTRANSFORM
+    // Opt-in (chunk 4010, row 0x00BD3070): Ego_r.pdb ?SetupDepthBufferTransform@CEngineScreenEffectOutlineGlow@@QAEXABVCMatrix3x4@@@Z
+    // (Ego_r 0x00A2FD30; retail 0x00B89070 is an empty `ret 4`; called on 0x01436E3C with &ObjectTransform at 0x00BD531E).
+    void SetupDepthBufferTransform(const class CMatrix3x4& object_transform);   // 0x00B89070
+#endif
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_OUTLINERENDERING
     // FAM13 (CEnginePrimitiveRenderer::Render 0x00B33010, layer 0x80 around sub-primitive list 0xD): Ego_r.pdb / FableWin.pdb names.
     void BeginOutlineRendering();                     // 0x00B89A20 ?BeginOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ

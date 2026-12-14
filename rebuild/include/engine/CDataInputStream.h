@@ -170,6 +170,9 @@ private:
     virtual void InternalReadNextSourceChunk(const unsigned char*&,long&);
     virtual bool NeedsBufferedRead(long);
     virtual void InternalReadUnbuffered(unsigned char*,long);
+#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_MEMORY_SOURCE_PASS33
+    friend class CMemoryDataInputStream;
+#endif
     unsigned long StreamPos;
     long StreamSize;
     const unsigned char* CurrentSourcePtr;

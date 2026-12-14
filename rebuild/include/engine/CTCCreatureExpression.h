@@ -8,7 +8,25 @@
 #include "engine/ETCInterfaceType.h"
 class CAnimateThing;
 class CAnimateThingUpdate;
+#ifdef FABLE_RETAIL_CREATURE_EXPRESSION_PASS33
+#include "stlport/fable_containers.h"
+#endif
 class CTCCreatureExpression : public CTCBase {
+#ifdef FABLE_RETAIL_CREATURE_EXPRESSION_PASS33
+protected:
+    // Ego_r CExpressionState 20 bytes. Retail STLport list at +0C, bool at +10.
+    class CExpressionState {
+    public:
+        long AnimIndex;
+        float MaxWeight, Weight, OldWeight;
+        bool Primary;
+        unsigned char Stage;
+        void Update(float time);
+    };
+    std::list<CExpressionState> ExpressionStates;
+    bool Blinking;
+    void UpdateBlinking(CAnimateThing&, const CAnimateThingUpdate&);
+#endif
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CREATURE_EXPRESSION; }
     void Update(CAnimateThing& animation, const CAnimateThingUpdate& update);   // 0x00729200

@@ -13,6 +13,9 @@
 class CSkeletalMorphDef : public CSubDefClassBase {
 public:
     CArray<CDefString> SkeletalMorphs;                                  // +0x28
+#ifdef FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CSkeletalMorphDef"); }
+#endif
 #ifdef FABLE_RETAIL_CSKELETALMORPHDEF_VIRTUAL_DECLS
     // Opt-in (wfh5 F-WH4-DEFS-5; unit 0x004E2895 the implicit constructor + 0x004E3DEF the scalar deleting destructor): declarations only, no
     // layout change. The overrides retail's vftable 0x012429EC holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:

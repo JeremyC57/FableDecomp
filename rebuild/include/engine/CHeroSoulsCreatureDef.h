@@ -10,7 +10,9 @@ class CHeroSoulsCreatureDef : public CSubDefClassBase {
 public:
     CHeroSoulsCreatureDef();
     CHeroSoulsCreatureDef(const CHeroSoulsCreatureDef&);
+#ifndef FABLE_RETAIL_CHEROSOULSCREATUREDEF_IMPLICIT_DTOR
     virtual ~CHeroSoulsCreatureDef();
+#endif
 #ifdef FABLE_RETAIL_CHEROSOULSCREATUREDEF_COPY
     // Opt-in (NF190, 2026-11-20, row 0x00F27180): slot 19 of vtable 0x012FB500 (Ego_r.pdb / FableWin.pdb
     // ?Copy@CHeroSoulsCreatureDef@@UAEXPBVCDefClassBase@@@Z), a tail call to operator= 0x00F27190.

@@ -18,7 +18,14 @@
 namespace NUISystem {
 class CUIStateDef : public CParentDefClassBase {
 public:
+#if defined(FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR) && defined(FABLE_RETAIL_CUISTATEDEF_EXTERNAL_DTOR_WITH_OVERRIDES)
+    // The state transfer vector calls the original ordinary destructor at 0x00624DC0.
+    virtual ~CUIStateDef();
+#endif
     CUIStateDef();                                                   // 0x00630350
+#ifdef FABLE_RETAIL_QUEST_STATE_FILL_PASS33
+    CUIStateDef& operator=(const CUIStateDef&);
+#endif
     CUIStateDef(const CUIStateDef&);                                 // 0x006250B0
 #ifndef FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
     virtual ~CUIStateDef();                                          // 0x00624DC0
@@ -37,7 +44,9 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();                          // 0x00625150
 #endif
+#ifndef FABLE_RETAIL_CUISTATEDEF_NATURAL_ALIGNMENT_PASS33
     unsigned char _pad_39[3];
+#endif
     unsigned long GraphicIndex;                                      // +0x3c
     unsigned long StateChangeFlag;                                   // +0x40
     EStateChangeType StateChangeType;                                // +0x44
@@ -48,9 +57,9 @@ public:
     std::vector<unsigned long,std::allocator<unsigned long> > ChildrenNotAffected;   // +0x6c
     bool LinearChange;                                               // +0x78
 };
-FABLE_STATIC_ASSERT(sizeof(CUIStateDef)==0x7c);
-FABLE_STATIC_ASSERT(offsetof(CUIStateDef,GraphicIndex)==0x3c);
-FABLE_STATIC_ASSERT(offsetof(CUIStateDef,ChildrenNotAffected)==0x6c);
+FABLE_STATIC_ASSERT_AT(51, sizeof(CUIStateDef)==0x7c);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CUIStateDef,GraphicIndex)==0x3c);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CUIStateDef,ChildrenNotAffected)==0x6c);
 }
 #endif
 

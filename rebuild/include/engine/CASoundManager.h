@@ -217,7 +217,12 @@ public:
     virtual float GetInstantGainFader(unsigned long groupMask) = 0;                       // slot 48 (+0xC0) LH 0x00A3EA80
     virtual bool GetMusicOffset(float& offset) = 0;                                       // slot 49 (+0xC4) LH 0x00A3E480
     virtual void FreezeAtmosMaps(bool freeze) = 0;                                        // slot 50 (+0xC8) LH 0x00A3E3C0
-    virtual bool ExtractMetaData(const CWideString& fileName, long flags) = 0;            // slot 51 (+0xCC) LH 0x00A3E800 (descriptive)
+#ifdef FABLE_RETAIL_SOUND_METADATA_WRITE_PASS33
+    // Slot 51 receives the address of the binary writer after the path at 00418c3b.
+    virtual bool ExtractMetaData(const CWideString& fileName, class CBinaryFileDataWriter* writer) = 0;
+#else
+    virtual bool ExtractMetaData(const CWideString& fileName, long flags) = 0;
+#endif            // slot 51 (+0xCC) LH 0x00A3E800 (descriptive)
     virtual void SetHeadRelativePosition(const C3DVector& position);                      // slot 52 (+0xD0) 0x009936B0; LH 0x00A41800
     virtual void SetHeadroomBits(unsigned long bits);                                     // slot 53 (+0xD4) 0x009936C0; LH 0x00A3E330
 #ifdef FABLE_RETAIL_CASOUNDMANAGER_ENABLE_NAMES

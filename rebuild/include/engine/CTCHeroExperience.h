@@ -95,6 +95,9 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CREATEFISH_PASS29
     long GetFishingLevel() const { return FishingLevel; }
+#ifdef FABLE_RETAIL_FISHING_UPDATE_PASS33
+    void SetFishingLevel(long level) { FishingLevel = level; }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CREATOR_UPDATE_PASS29
     long GetRoughExperienceLevel() const;

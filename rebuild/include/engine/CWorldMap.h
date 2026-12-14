@@ -692,7 +692,10 @@ FABLE_STATIC_ASSERT_AT(407, offsetof(CWorldMap, PassabilityBeingShown) == 0xd5);
 
 #include "engine/CMapInfo.h"
 // Inline-budget: the native caller retains a direct call to the shared clipping owner.
-#ifdef _MSC_VER
+#if defined(_MSC_VER) && defined(FABLE_RETAIL_CWORLDMAP_NAVIGATION_CLIP_OWNER_PASS33)
+// 004FC4D0 expands the box copy and clipping operation in the called function.
+__declspec(noinline)
+#elif defined(_MSC_VER)
 #pragma auto_inline(off)
 #endif
 inline C2DBoxI CWorldMap::ClipAndConvertWorldMapAreaToLocalArea(long map, const C2DBoxI& area) const {
@@ -705,7 +708,7 @@ inline C2DBoxI CWorldMap::ClipAndConvertWorldMapAreaToLocalArea(long map, const 
     box.BRY-=info.Area.TLY;
     return box;
 }
-#ifdef _MSC_VER
+#if defined(_MSC_VER) && !defined(FABLE_RETAIL_CWORLDMAP_NAVIGATION_CLIP_OWNER_PASS33)
 #pragma auto_inline(on)
 #endif
 #endif

@@ -34,6 +34,9 @@ class CQ_SunnyvaleMasterData;
 class CQ_UndeadRisingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     virtual void RegisterMain();                                         // 0x00E0B0A0 (slot 1)
+#ifdef FABLE_RETAIL_FIREFLY_FIXTURE_PASS33
+    CQ_UndeadRisingScript(CScriptDataBase*, CGameScriptInterfaceBase&);
+#endif
     virtual void Main();                                                 // 0x00E0B160 (slot 2)
     virtual void Init();                                                 // 0x00E0B020 (slot 3)
     void WatchForTermination();                                          // 0x00E0C350
@@ -47,7 +50,11 @@ public:
     bool MissionSucceeded;                                               // +0x52
     bool MissionFailed;                                                  // +0x53
     bool LightsActivated[8];                                             // +0x54
+#ifdef FABLE_RETAIL_UNDEAD_RISING_FIREFLY_PASS29
+    enum { NOT_ACTIVE, GRUNT_BATTLE, BOSS_BATTLE, FINISHED } quest_status;
+#else
     enum { QUEST_STATUS_NOT_STARTED, QUEST_STATUS_COLLECTING_TOKENS, QUEST_STATUS_FIGHTING_BOSSES, QUEST_STATUS_COMPLETED } quest_status;   // +0x5c
+#endif
     std::vector<CScriptThing> activation_points;                         // +0x60
     std::vector<CScriptThing> boss_points;                               // +0x6c
     class CUndeadRisingFirefly;                                          // Alloc 0x00E0C970
@@ -57,7 +64,28 @@ public:
     class CUndeadRisingCentre;                                           // Alloc 0x00E0D760
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_UndeadRisingScript) == 0x78);
+FABLE_STATIC_ASSERT_AT(60, sizeof(NScript::CQ_UndeadRisingScript) == 0x78);
+#ifdef FABLE_RETAIL_UNDEAD_RISING_FIREFLY_PASS29
+namespace NScript {
+class CQ_UndeadRisingScript::CUndeadRisingFirefly : public CEntityScriptBase {
+public:
+
+#ifdef FABLE_RETAIL_FIREFLY_FIXTURE_PASS33
+    virtual ~CUndeadRisingFirefly();
+#endif
+    CUndeadRisingFirefly(CQ_UndeadRisingScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(parent.Game, me), ParentClass(parent), PMasterData((CQ_SunnyvaleMasterData*)data) {}
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_UndeadRisingScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+private:
+    virtual void Main();
+    virtual void Init();
+protected:
+    CQ_UndeadRisingScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+};
+}
+#endif
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_UNDEADRISINGSCRIPT_H

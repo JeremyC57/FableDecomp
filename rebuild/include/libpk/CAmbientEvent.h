@@ -87,28 +87,77 @@ struct CAmbientDef {
     PKCFlagPatch Patch;
     CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);
 };
+#ifdef FABLE_RETAIL_AMBIENT_VOLUME_PASS33
+#include "libpk/PKCTRList.h"
+class CUnprovenListItem_012b4190 {
+public:
+    unsigned char Unrecovered00[12];
+    float Peak;
+    void Accumulate(float);
+};
+struct CVtable_012b4150 : PKCTRItemVisitor<CUnprovenListItem_012b4190> {
+    virtual ~CVtable_012b4150() {}
+};
+struct CAmbientVolumeVisitor : CVtable_012b4150 {
+    explicit CAmbientVolumeVisitor(float);
+    float Volume;
+    virtual void Visit(CUnprovenListItem_012b4190*);
+    virtual ~CAmbientVolumeVisitor();
+};
+#if defined(_MSC_VER) && defined(FABLE_RETAIL_VOLUME_VISITOR_CTOR_PASS33)
+__declspec(noinline)
+#endif
+inline CAmbientVolumeVisitor::~CAmbientVolumeVisitor() {}
+struct CAmbientVolumeList : PKCTRList<CUnprovenListItem_012b4190> {
+    virtual int IsEqual(const void*, const void*) const;
+    virtual int IsLess(const void*, const void*) const;
+    virtual int IsKeyEqual(const void*, const void*) const;
+    virtual int IsKeyLess(const void*, const void*) const;
+};
+#endif
 class CAmbientEmitter {
 public:
     CAmbientZone* Zone;
     CAmbientDef* Definition;
+#ifdef FABLE_RETAIL_AMBIENT_VOLUME_PASS33
+    unsigned char Unrecovered08[0x50-8];
+    CAmbientVolumeList Channels;
+    unsigned char Unrecovered58[0x80-0x58];
+    void UpdateVolume();
+#else
     unsigned char Unrecovered08[0x78];
+#endif
     CPKArray Cells;
+#ifdef FABLE_RETAIL_AMBIENT_GAIN_PASS33
     float GetVolume() const;
+    float GetAdjustedVolume(); // 00C44AB0 returns a float consumed by 00C44DC0.
+#else
+    float GetVolume() const;
+#endif
 #ifdef FABLE_RETAIL_AMBIENT_ZONE_PASS32
     void Update();                                    // 00C44E80
 #endif
 };
 class CPKVoiceHandle {
 public:
+#ifdef FABLE_RETAIL_AMBIENT_HANDLE_GAIN_PASS33
+    void* SoundDefinition;
+    unsigned long DueTime;
+    bool Random;
+    long Handle;
+    void UpdateScaledParameter(CAmbientEmitter*);
+#endif
     CGridListenerLink* GetContext(CAmbientEmitter* emitter);
     CSoundEventManager* GetEventManager(CAmbientEmitter* emitter);
 };
 class CAmbientEvent : public CPKVoiceHandle {
 public:
+#ifndef FABLE_RETAIL_AMBIENT_HANDLE_GAIN_PASS33
     void* SoundDefinition;
     unsigned long DueTime;
     bool Random;
     long Handle;
+#endif
     CAmbientEvent(void* definition, bool random);
     void Trigger(CAmbientEmitter* emitter);
 };

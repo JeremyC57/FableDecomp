@@ -30,6 +30,35 @@ public:
     static std::map<CCharString, std::vector<CCharString> > GossipVillages;
     static std::map<CCharString, std::vector<CCharString> > GossipFactions;
 #endif
+#if defined(FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_GETTERS) && defined(FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_MAPS) && defined(FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_BOOL_MAPS)
+    // FableWin stream 637 records k by value for these five getters.
+    static bool* FABLE_FASTCALL GetActiveGossipCategories(CCharString k)
+    {
+        if (ActiveGossipCategories.find(k) == ActiveGossipCategories.end()) return 0;
+        return &ActiveGossipCategories[k];
+    }
+    static bool* FABLE_FASTCALL GetIsGossipForPlayer(CCharString k)
+    {
+        if (IsGossipForPlayer.find(k) == IsGossipForPlayer.end()) return 0;
+        return &IsGossipForPlayer[k];
+    }
+    static const std::map<CCharString, std::vector<CCharString> >& FABLE_FASTCALL GetGossip() { return Gossip; }
+    static const std::vector<CCharString>* FABLE_FASTCALL GetGossip(CCharString k)
+    {
+        if (Gossip.find(k) == Gossip.end()) return 0;
+        return &Gossip[k];
+    }
+    static const std::vector<CCharString>* FABLE_FASTCALL GetGossipVillages(CCharString k)
+    {
+        if (GossipVillages.find(k) == GossipVillages.end()) return 0;
+        return &GossipVillages[k];
+    }
+    static const std::vector<CCharString>* FABLE_FASTCALL GetGossipFactions(CCharString k)
+    {
+        if (GossipFactions.find(k) == GossipFactions.end()) return 0;
+        return &GossipFactions[k];
+    }
+#endif
 #ifdef FABLE_RETAIL_CTCAISCRATCHPAD_ADDGOSSIP
     // NF208 opt-in (2026-11-20, FP-VECTORINSERT, row 0x008AE5E0): FableWin.pdb ?AddGossip@CTCAIScratchpad@@SIXVCCharString@@0@Z
     // (public static __fastcall, two by-value strings; retail 0x008AE5E0 `ret 8`, `Gossip[name].push_back(value)`). Declaration only.

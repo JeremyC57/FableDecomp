@@ -13,6 +13,13 @@ class CTCSkeletalMorph : public CTCBase
 {
 public:
     virtual ~CTCSkeletalMorph();
+#ifdef FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
+    CTCSkeletalMorph(CThing& thing);
+    virtual void OnCreate();
+    virtual void Copy(const CTCBase&);
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+#endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType()
     {
         return TCI_SKELETAL_MORPH;

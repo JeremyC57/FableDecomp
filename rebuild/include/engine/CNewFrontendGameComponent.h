@@ -43,6 +43,9 @@ class CFontBank; class CGraphicDataBank; class CMeshDataBank; class CASoundBank;
 template <class T> class CDefPointer; class CFrontEndDef;
 namespace NGameText { class CDataBank; }
 class CNewFrontendGameComponent : public CGameComponent {
+#ifdef FABLE_RETAIL_TEST_ACCESS_FRONTEND_INPUT_PASS33
+    friend struct FrontendInputFixture;
+#endif
 private:
     static CNewFrontendGameComponent* m_pNewFrontendGameComponent;       // 0x013B871C
     CCountedPointer<const CFontBank> m_pMenuFont;                        // +0x10

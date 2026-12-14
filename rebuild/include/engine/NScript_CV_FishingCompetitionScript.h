@@ -51,6 +51,10 @@ public:
 private:
  virtual void Main();
  virtual void OnPredicateFail();
+#ifdef FABLE_RETAIL_FISH_ORGANISER_CUTSCENE_PASS33
+ // Ego_r 00ee0bd0 and FableWin 039ebdd0, caller 00e81b40.
+ void PlayCutscene(CCharString);
+#endif
 protected:
  CV_FishingCompetitionScript* ParentClass;                               // +0x14
  CQ_SunnyvaleMasterData* PMasterData;                                    // +0x18
@@ -67,6 +71,6 @@ protected:
  std::vector<CCharString> FishDef;                                       // +0x6c
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_FishingCompetitionScript::CFishCompOrganiser) == 0x78);
+FABLE_STATIC_ASSERT_AT(70, sizeof(NScript::CV_FishingCompetitionScript::CFishCompOrganiser) == 0x78);
 #endif
 #endif

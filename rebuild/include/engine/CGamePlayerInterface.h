@@ -144,6 +144,10 @@ public:
     bool IsRequireAttackButtonHeldForFlourish() const;
 #endif
 public:
+#ifdef FABLE_RETAIL_INPUT_WHEEL_PASS33
+    // Same declaration as the expression-frame model, with no layout change.
+    float GetMouseWheelMovement(const CInputEvent& event) const;
+#endif
 #ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_INITIALINFO
     // NF378 add-only opt-in (rows 0x00445AE0 / 0x00445B40): Ego_r.pdb / FableWin.pdb ?SaveInitialInfo@CGamePlayerInterface@@AAEXXZ and
     // ?LoadInitialInfo@CGamePlayerInterface@@AAEXXZ (private, out of line). Declarations only.

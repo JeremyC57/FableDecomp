@@ -58,12 +58,22 @@ public:
     virtual CCharString GetDebugName() const;                            // slot 1  ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ
     IDirect3DPixelShader9* GetD3DPixelShader() const;                    // ?GetD3DPixelShader@CPixelShader@@QBEPAUIDirect3DPixelShader9@@XZ
     bool IsInitialised() const;                                          // ?IsInitialised@CPixelShader@@QBE_NXZ
+#ifdef FABLE_RETAIL_PIXEL_SHADER_UNINITIALISE_PASS33
+    // FableWin 03032B40. The null assignment follows the last-release callback.
+    void Uninitialise()
+    {
+        if (Data)
+            Data->Release();
+        Data = 0;
+    }
+#else
     void Uninitialise();                                                 // ?Uninitialise@CPixelShader@@QAEXXZ
+#endif
 private:
     virtual unsigned long CountReferences();                             // slot 2  0x00987EE0 ?CountReferences@CPixelShader@@EAEKXZ
 public:
     CPixelShaderData* Data;                                              // +0x04
 };
-FABLE_STATIC_ASSERT(sizeof(CPixelShader) == 0x8);
+FABLE_STATIC_ASSERT_AT(67, sizeof(CPixelShader) == 0x8);
 
 #endif // FABLE_ENGINE_CPIXELSHADER_H

@@ -19,14 +19,29 @@
 #include "rebuild_abi.h"
 #include "engine/CBaseClass.h"
 #include "engine/fable_nscript_forward.h"
+#if defined(FABLE_TEST_FIREHEART_VILLAGER_PASS33) && defined(FABLE_TEST_LINK_SUBJECT) && defined(_MSC_VER)
+// Fixture only. Temporary construction uses no virtual calls. Production supplies the complete table.
+class __declspec(novtable) CScriptThing : public CBaseClass {
+#else
 class CScriptThing : public CBaseClass {
+#endif
 public:
     CScriptThing();                                                      // 0x006E7B40
 #ifndef FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
     CScriptThing(const CScriptThing&);                                   // 0x004ABE90
 #endif
     virtual ~CScriptThing();                                             // slot 0  0x004AB170 (scalar deleting); 0x004AA840
+#ifdef FABLE_RETAIL_CSCRIPTTHING_INLINE_NAME_PASS33
+    // Inferred: FableWin marks CScriptThing::GetName inline. Slot 1
+    // (004AA8B0) and the script watchers use the same null fallback.
+    virtual const CCharString& GetName() const {
+        const CScriptThing* imp = PImp.Data;
+        if (!imp) return NullString;
+        return imp->GetName();
+    }
+#else
     virtual const CCharString& GetName() const;                                                              //  1 0x004AA8B0
+#endif
     virtual CCharString GetDefName() const;                                                                  //  2 0x004AA8D0
     virtual CCharString GetDataString() const;                                                               //  3 0x004AA900
     virtual void SetDataString(const CCharString&);                                                          //  4 0x004AA930
@@ -180,7 +195,13 @@ inline CScriptThing::CScriptThing() {}
 // Inline-budget: retail expands the outer assignment and calls its counted-pointer assignment at 14 sites.
 #pragma inline_depth(1)
 #endif
+#ifdef FABLE_RETAIL_BANDIT_KING_ACTOR_PASS33
+// Inline-budget: expand the handle assignment in the spawn expression. The
+// temporary CScriptThing destructors remain separate calls.
+inline CScriptThing& CScriptThing::operator=(const CScriptThing& other)
+#else
 FABLE_FORCEINLINE CScriptThing& CScriptThing::operator=(const CScriptThing& other)
+#endif
 {
     CBaseClass::operator=(other);
     PImp = other.PImp;
@@ -193,6 +214,11 @@ FABLE_FORCEINLINE CScriptThing& CScriptThing::operator=(const CScriptThing& othe
 
 #ifdef FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 inline CScriptThing::~CScriptThing() {}
+#endif
+#ifdef FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33
+// Inline-budget: the scalar deleting destructor at 004AB170 expands
+// the 66-byte complete destructor, including the counted member.
+FABLE_FORCEINLINE CScriptThing::~CScriptThing() {}
 #endif
 #ifdef FABLE_RETAIL_AMBUSH_TRADERS_SPY_INLINES_PASS30
 
@@ -333,7 +359,12 @@ inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return
 // Inline-budget: the speech loop copies the handle and expands cleanup to the native calls.
 FABLE_FORCEINLINE CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
+#ifdef FABLE_RETAIL_SPEECH_EXIT_PASS33
+FABLE_FORCEINLINE
+#else
+inline
+#endif
+bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
 #endif
 #ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
 // Row 0x00DA71E0 GuardChatter: the Guard argument's cleanup and the state query 0x004AAA90 (slot 13: AI_STATE_NONE on a null
@@ -349,4 +380,17 @@ inline EAIStateGroupType CScriptThing::GetCurrentStateGroupType() const {
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 #endif
 
+#ifdef FABLE_RETAIL_JOSS_HIT_MESSAGE_WRAPPERS
+// FableWin script_thing.hpp lines 68 and 71 and retail owners 004AAB50/004AABB0.
+inline bool CScriptThing::MsgIsHitByWithFlourish(const CCharString& name) const
+{
+    if (PImp.IsNull()) return false;
+    return PImp->MsgIsHitByWithFlourish(name);
+}
+inline bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString& name, float& distance) const
+{
+    if (PImp.IsNull()) return false;
+    return PImp->MsgIsHitByWithProjectileWeapon(name, distance);
+}
+#endif
 #endif // FABLE_ENGINE_CSCRIPTTHING_H

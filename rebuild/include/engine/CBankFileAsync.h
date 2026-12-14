@@ -15,11 +15,17 @@ class CThreadedFile;class CMovableResourceMemoryPool;class CLoadingMemoryFailure
 // Complete original member range on the established0x110 retail CBankFile base.
 class CBankFileAsync : public CBankFile {
 public:
+#ifdef FABLE_RETAIL_CBANK_DISCARD_PASS33
+    void DiscardAsyncData(CCountedPointer<CBankFileAsyncData>& data);
+#endif
     virtual ~CBankFileAsync();
     virtual bool OpenReadOnly(const CCharString&,unsigned long);
     virtual void OpenReadWrite(const CCharString&,unsigned long,unsigned long);
     virtual bool OpenFileReadOnly(const CWideString&,unsigned long);
     virtual void OpenFileReadWrite(const CWideString&,unsigned long,unsigned long);
+#ifdef FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33
+    CBankFileAsync();
+#endif
     virtual void Close();
 #ifdef FABLE_RETAIL_CBANKFILEASYNC_SETENABLEFAILUREHANDLING
     // b24c4 opt-in (row 0x00402510 GFMain): Ego_r.pdb ?SetEnableFailureHandling@CBankFileAsync@@SIX_N@Z, out of line
@@ -84,7 +90,11 @@ private:
     unsigned char ReadsToRestart[12]; // same original set type
 #endif
     CBankFileAsyncData* LastRestartingData;
+#ifdef FABLE_RETAIL_CBANK_DISCARD_PASS33
+    std::list<CCountedPointer<CBankFileAsyncData> > DisposalList;
+#else
     unsigned char DisposalList[4]; // std::list<CCountedPointer<CBankFileAsyncData> >
+#endif
     bool NonCached,DisableAsync;
 #if defined(FABLE_RETAIL_CBANKFILEASYNC_DATA) || defined(FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY)
     // Retail 009D54A0 passes this object's critical section at +0x14c.

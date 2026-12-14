@@ -24,6 +24,9 @@ public:
     virtual ~CConsole();
     void Initialise(char, EInputKey, const CFontBank*);   // 009ED190.
     void RunScript(const CWideString&);                    // 009EC890.
+#ifdef FABLE_RETAIL_FRONTEND_INPUT_PASS33
+    bool ProcessInput(const CInputEvent& event);
+#endif
 #ifdef FABLE_RETAIL_CCONSOLE_ACTIVE
     // Opt-in (agent DEF, 2026-12-06, rows 0x006344C0 CPlayer::InitModeConsole / 0x0062A110 CWorld::EAConsoleToggleState): FableWin.pdb
     // ?IsActive@CConsole@@QBE_NXZ (display_engine.obj, 20 bytes at /Od) and ?SetActive@CConsole@@QAEX_N@Z (player_modes.obj, 25 bytes): one PDB

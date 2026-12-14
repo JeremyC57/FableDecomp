@@ -9,6 +9,9 @@ class CBankFileAsyncData;
 // this member at +0x5c, corroborating the 20-byte retail manager.
 class CEngineStaticMapFileBlockManager {
 public:
+#ifdef FABLE_RETAIL_STATIC_MAP_PRIORITY_PASS33
+    void SetBlockToHighPriority(long index);
+#endif
     ~CEngineStaticMapFileBlockManager();
 #ifdef FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ADDREQUEST
     // Retail opt-in (chunk F2, row 0x00BE06B0): Ego_r.pdb ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z. Declaration only.

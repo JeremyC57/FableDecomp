@@ -42,6 +42,13 @@ public:
     ~CRegion();
     void LoadBinary(CDataInputStream& stream);
 #endif
+#ifdef FABLE_RETAIL_CREGION_EXTERNAL_COPY_PASS33
+// The quest inventory calls the ordinary 0051A900 copy constructor.
+// The implicitly generated destructor still owns the full 0051A110 body.
+public:
+    CRegion();
+    CRegion(const CRegion& other);
+#endif
 #ifdef FABLE_RETAIL_CREGION_ASSIGN
     // Nested opt-in (agent4008 scout, row 0x0060EEB0 CTCInventoryMap::ConstructPCMapList): Ego_r.pdb + FableWin.pdb
     // ??4CRegion@@QAEAAV0@ABV0@@Z, out of line in retail at 0x00519B80 (reloc_bindings.tsv binds that symbol there; the row calls it

@@ -19,6 +19,9 @@ public:
     unsigned long GetUnusedFrames() const; // original03176f30, native009fbf70
     void SetResourceSize(unsigned long); // original both PDBs, native009fbf20
 #endif
+#ifdef FABLE_RETAIL_MESH_LOD_ACCESS_PASS33
+    void SetAsUnloadable();
+#endif
     void SetAsMRU(); // native009fc4a0
 #ifdef FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
     // Retail opt-in (chunk 2031, rows 0x00B54E30 / 0x00B65A20): FableWin.pdb ?TouchResource@CResource@@QAEXXZ (no Ego_r.pdb copy), inline:
@@ -32,6 +35,9 @@ private:
     void ListInsert(CResource* prev, CResource* next);                   // 0x009FBF90
 public:
 #endif
+#endif
+#ifdef FABLE_RETAIL_CRESOURCE_SET_AS_UNLOADABLE_PASS33
+    void SetAsUnloadable();
 #endif
     CResource();                                                         // 0x009FBEC0 (??0CResource@@QAE@XZ, bound)
 #if defined(FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE) && !(defined(FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) && defined(FABLE_RETAIL_CGRAPHICINFOFRAME_FREE))

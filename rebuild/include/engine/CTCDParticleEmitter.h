@@ -22,6 +22,10 @@ private:
  class CParticleCreationParameters {
  public:
   bool InterpolatingParticle,ParticleCreationDisabled,UpdateParametersSet,AlwaysUpdateFlag;
+#ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE_PASS33
+  CParticleCreationParameters(long start, long end, float blend, const CRightHandedSet& axes);
+  CParticleCreationParameters(long id, const CRightHandedSet& axes);
+#endif
   long StartParticleID,EndParticleID;
   float Interpolate;
   CRightHandedSet RHSet;

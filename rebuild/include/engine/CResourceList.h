@@ -11,9 +11,18 @@ public:
 #ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD
 // Retail opt-in (Codex pass19): original Ego_r/FableWin types and donor calls; native animation rows 00a24d70/00a26ad0. See NAMING_EVIDENCE.md.
     void ShrinkResources(unsigned long);
+#ifdef FABLE_RETAIL_CRESOURCE_SET_MAXIMUM_PASS33
+    void SetMaximumMemory(unsigned long size);
+#endif
+#endif
+#ifdef FABLE_RETAIL_CRESOURCE_UNLOAD_NEXT_PASS33
+    bool UnloadNextResource(unsigned long min_size);
 #endif
     virtual ~CResourceList();
     virtual bool HandleFailedAllocation(unsigned long);
+#ifdef FABLE_RETAIL_CRESOURCELIST_FRAME_END_PASS33
+    void FrameEnd();
+#endif
 #ifdef FABLE_RETAIL_TEXTUREPOOL_RESIZE_PASS30
     // FableWin 031777D0 and Ego_r 00B6BE90 agree on the reference parameter.
     void AddResource(CResource& resource);                              // 0x009FBFE0

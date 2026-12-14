@@ -83,6 +83,9 @@ public:
     template<class T> T* AllocArrayOfObjectsNoConstuctors(long count, CMovableResource* parent);
     template<class T> T* AllocAlignedArrayOfObjectsNoConstuctors(long count, long alignment, CMovableResource* parent);
 #endif
+#ifdef FABLE_RETAIL_LANDSCAPE_LOAD_SCENE_PASS33
+    void FreeDisposalList();
+#endif
     void* AllocVirtual(long size, CMovableResource* owner);              // 0x00BD9AF0 ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
     void FreeVirtual(void* block);                                       // 0x00BD9B90 ?FreeVirtual@CEngineLandscapeMemoryManager@@QAEXPAX@Z
     CIndexBuffer* AllocateIndexBuffer(CMovableResource* owner, long count, unsigned long usage, EIndexBufferFormat format, EPrimitiveType type);   // 0x00BDA360

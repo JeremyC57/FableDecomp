@@ -157,6 +157,9 @@ public:
     // 0x00574576, CloseInventoryInternal, CloseInventoryInternalPC; CloseInventory 0x0056F30B calls slot 89), so the default
     // path's OpenInventoryInternalPC declaration above is skipped under this opt-in.
     virtual void UpdateMenuScrollButtonsItem();                                     // 0x0056EF2D slot 29
+#ifdef FABLE_RETAIL_EXPERIENCE_OPEN_PASS33
+    virtual void OpenInventory();
+#endif
     virtual void CloseInventory();                                                  // 0x0056F30B slot 31
     virtual void OpenInventoryInternal(bool);                                       // 0x00577216 slot 86
     virtual void OpenInventoryInternalPC(bool);                                     // 0x00577AC0 slot 87

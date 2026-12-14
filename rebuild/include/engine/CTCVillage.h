@@ -33,6 +33,11 @@ class CVillageTaskTorch; class CVillageTaskHorn; class CVillageTaskPatrol; class
 class CVillageTaskSecuritySweep; class CVillageTaskCarryCrate;
 #pragma pack(push, 1)
 class CTCVillage : public CTCBase {
+#ifdef FABLE_RETAIL_VILLAGE_ADD_TORCH_PASS33
+public:
+    void AddTorchToVillage(CThing&);
+private:
+#endif
 #ifdef FABLE_RETAIL_BED_GLOBAL_UPDATE_PASS29
 public: void OnHeroSlept();
 #endif
@@ -340,6 +345,9 @@ public:
     std::list<CCountedPointer<CVillageTaskPickCrops> > CropTasks; // +0x58
     std::list<CCountedPointer<CVillageTaskSecuritySweep> > SecuritySweepTasks; // +0x5c
     std::list<CCountedPointer<CVillageTaskCarryCrate> > CrateTasks; // +0x60
+#ifdef FABLE_RETAIL_VILLAGE_CRATE_TASKS_PASS33
+    void AddCrateTasksFromAndTo(const std::vector<long>& from, const std::vector<long>& to);
+#endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_MIRROREDCRIMES
     std::set<long>   PlayersCrimes;                          // +0x64 (Q19 opt-in: the Ego_r.pdb type)
 #else

@@ -68,8 +68,15 @@ struct CPKVoiceParams {
  CSoundPosition Position;                 // +0x30 (Relative +0x3c)
  float Pan;                               // +0x40
  unsigned short WhichCallbacks;           // +0x44
+#ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+ // Inferred: +48 reaches SPKPlaybackRequest::FadeEnd via 00C12940.
+ // The second value travels with it through 00C14A80 and 00C34370.
+ float Unrecovered48;
+ float Unrecovered4c;
+#else
  long Unrecovered48;                      // +0x48
  long Unrecovered4c;                      // +0x4c
+#endif
 #else
 #ifdef FABLE_RETAIL_CPKVOICEPARAMS_POSITION_PASS23
  // Native C10A30 and independent request ctorC266E0 construct C20390 at+30.
@@ -101,10 +108,12 @@ FABLE_STATIC_ASSERT_AT(26, offsetof(CPKVoiceParams,Position)==0x30);
 FABLE_STATIC_ASSERT_AT(40, sizeof(CPKVoiceParams)==0x50);
 FABLE_STATIC_ASSERT_AT(41, offsetof(CPKVoiceParams,Position)==0x30);
 FABLE_STATIC_ASSERT_AT(42, offsetof(CPKVoiceParams,WhichCallbacks)==0x44);
+#ifndef FABLE_RETAIL_VOICE_PARAMS_CALLED_PASS33
 // The constructor 0x00C10A30, expanded inline by 0x00C266E0.
 inline CPKVoiceParams::CPKVoiceParams()
  : EmitterId(0), UserData(0), Gain(1.0f), Pitch(1.0f), Is3D(0), Pan(0.0f), WhichCallbacks(0), Unrecovered48(0), Unrecovered4c(0)
 {
 }
+#endif
 #endif
 #endif

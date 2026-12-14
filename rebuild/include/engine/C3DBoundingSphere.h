@@ -9,6 +9,9 @@
 class C3DBoundingSphere {
 public:
     C3DBoundingSphere() : Center(0.0f,0.0f,0.0f), Radius(0.0f) { }
+#ifdef FABLE_RETAIL_PARTICLE_EMITTER_VISIBILITY
+    void Set(const C3DVector& center,float radius) { Center = center; Radius = radius; }
+#endif
 #ifdef FABLE_RETAIL_C3DBOUNDINGSPHERE_ADDTOBOUNDS
     // Opt-in (wfD6, row 0x00B01900): Ego_r ?AddToBounds@C3DBoundingSphere@@QAEXABVC3DVector@@M@Z, out of line at 0x00ADDD80 (reloc_bindings). Declaration only.
     void AddToBounds(const C3DVector& point, float radius);

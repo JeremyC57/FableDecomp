@@ -12,6 +12,9 @@ class CParticleEmitter;
 class CParticleEmitterManager {
 public:
  CParticleEmitter* CreateInterpolatedEmitter(long fromHandle,long toHandle,float interpolate,const C3DVector& position,const CRightHandedSet& orientation,bool force);
+#ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE_PASS33
+ CParticleEmitter* CreateEmitter(long id, const C3DVector& position, bool force, const CRightHandedSet& orientation);
+#endif
 };
 CParticleEmitterManager& FABLE_FASTCALL GetParticleEmitterManager();
 }

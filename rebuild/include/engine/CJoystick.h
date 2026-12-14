@@ -80,7 +80,7 @@ public:
     long           NoEventScansRunning;                      // +0xd14
 };
 #pragma pack(pop)
-#ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
+#if defined(FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT) || defined(FABLE_RETAIL_FISHING_UPDATE_PASS33) || defined(FABLE_RETAIL_RUMBLE_ACTIVATION_PASS33)
 // Original nested type has natural alignment and sizeof20 in both PDBs.
 class CJoystick::CInitRumble {public:
 #ifdef FABLE_RETAIL_CJOYSTICK_INITRUMBLE_BODY_PASS26

@@ -279,6 +279,9 @@ public:
     std::map<long,NUISystem::CComponent*>& GetAssignedIcons() { return AssignedIcons; }
     std::vector<long>& GetQuickAccessItems() { return QuickAccessItems; }
 #endif
+#ifdef FABLE_RETAIL_INVENTORY_HIGHLIGHT_PASS33
+    void SetHighlightedItemAsQuickAccessItem(long slot);
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORY_OPENINVENTORY
     // Retail opt-in (agentC23, row 0x0058578B; first written by the acctB lane): Ego_r.pdb 0x005F4D20 / FableWin.pdb 0x0212841C
     // ?OpenInventory@CTCInventory@@UAEXXZ, the console inventory's top-level menu (CTCInventory vtable 0x01250DE4 slot 30 = the base

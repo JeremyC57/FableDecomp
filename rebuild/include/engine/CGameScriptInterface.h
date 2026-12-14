@@ -31,6 +31,10 @@ class CGameScriptInterface : public CGameScriptInterfaceBase {
 private:
     // Both original PDBs: private const method; donor 02A90CA0 and retail 0089C910, ret 12.
     bool CanThingBe_Sensed_ByOtherThing(const CScriptThing&, const CScriptThing&, long) const;
+#ifdef FABLE_RETAIL_SENSED_OWNER_PASS33
+    // Fidelity: scaffolding, not retail. Only 0089C910 takes its own private address.
+    friend struct SensedAddress;
+#endif
 #endif
 #ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_IMPSETENTITYASALLY
 private:

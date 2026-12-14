@@ -48,6 +48,9 @@ private:
     CIntelligentPointer<CThing> PTarget;                                 // +0x0c
 #ifdef FABLE_RETAIL_CTCBATTLECHARGE_STARTUP_PASS24
     // Ego_d complete class and native reads at 0x007A7724–0x007A7755.
+#ifdef FABLE_TEST_BATTLE_CHARGE_ACCESS
+    friend struct ChargeTestAccess;
+#endif
     void CreateStartUpEffect();
     CDefPointer<const CSpecialAbilitiesBattleChargeDef> PDef;             // +0x14
 #ifdef FABLE_RETAIL_CTCBATTLECHARGE_CREATEHIT_PASS27

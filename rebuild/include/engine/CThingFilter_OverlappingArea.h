@@ -13,5 +13,30 @@ public:
 private:
     const C2DBoxI& Area;
 };
+#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_NAVIGATION_FILTERS_PASS33
+#include "engine/CThingPhysical.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/C2DBoxI.h"
+#include "engine/GFFloatToLongCeil.h"
+FABLE_FORCEINLINE bool CThingFilter_OverlappingArea::operator()(const CThing& thing) const
+{
+    const CTCPhysicsBase* physics = thing.GetPhysicsTC();
+    if (physics) {
+        C3DVector centre;
+        float radius;
+        physics->GetBoundingInfo(centre,radius);
+        radius=(float)GFFloatToLongCeil(radius);
+        C2DBoxI box(Area);
+        box.BRX=(long)((float)box.BRX+radius);
+        box.TLX=(long)((float)box.TLX-radius);
+        box.TLY=(long)((float)box.TLY-radius);
+        box.BRY=(long)((float)box.BRY+radius);
+        long x=(long)centre.X;
+        long y=(long)centre.Y;
+        return x>=box.TLX && x<box.BRX && y>=box.TLY && y<box.BRY;
+    }
+    return false;
+}
+#endif
 #endif
 #endif

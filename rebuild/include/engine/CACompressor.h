@@ -9,7 +9,9 @@ class CCompressionInfo;
 class CACompressor : public CBaseClass {
 public:
     CACompressor(long);
+#ifndef FABLE_RETAIL_CACOMPRESSOR_IMPLICIT_DTOR_PASS33
     virtual ~CACompressor();
+#endif
     virtual void CompressAsImage(void*,unsigned long,void*,unsigned long,long,long,long,CCompressionInfo&);
     virtual void Compress(void*,unsigned long,void*,unsigned long,CCompressionInfo&);
     virtual void Decompress(void*,unsigned long,void*,unsigned long,CCompressionInfo&);
@@ -20,7 +22,7 @@ protected:
     bool CompressionOn;
     std::vector<unsigned char> OwnWorkspace;
 };
-FABLE_STATIC_ASSERT(sizeof(CACompressor)==28);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CACompressor)==28);
 #endif // FABLE_ENGINE_CACOMPRESSOR_H
 #else
 #ifndef FABLE_ENGINE_CACOMPRESSOR_H
@@ -47,12 +49,12 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CACompressor) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CACompressor, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CACompressor, Workspace) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CACompressor, WorkspaceSize) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CACompressor, CompressionOn) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CACompressor, OwnWorkspace) == 0x10);
+FABLE_STATIC_ASSERT_AT(50, sizeof(CACompressor) == 0x1c);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CACompressor, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CACompressor, Workspace) == 0x4);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CACompressor, WorkspaceSize) == 0x8);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CACompressor, CompressionOn) == 0xc);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CACompressor, OwnWorkspace) == 0x10);
 
 #endif // FABLE_ENGINE_CACOMPRESSOR_H
 #endif // FABLE_RETAIL_CACOMPRESSOR

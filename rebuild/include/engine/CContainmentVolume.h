@@ -12,6 +12,12 @@ class CMovableResourceMemoryPool;
 class CPlane;
 class CContainmentVolume {
 public:
+#ifdef FABLE_RETAIL_CONTAINMENT_PLANE_TEST_PASS33
+    bool IsContainingPoint(const class C3DVector& point) const;
+private:
+    template<class TTest> bool IsContaining(const TTest& test) const;
+public:
+#endif
     CContainmentVolume();
     virtual ~CContainmentVolume();
     bool Initialise(const CPlane* planes, unsigned long count, CMovableResourceMemoryPool* memory_pool);

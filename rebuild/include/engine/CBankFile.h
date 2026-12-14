@@ -224,7 +224,7 @@ public:
 #else
     unsigned char               PackedDataType[0x10];        // +0x58 CPackedUIntArray
 #endif
-#ifdef FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
+#if defined(FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES) || defined(FABLE_RETAIL_CBANKFILE_ENTRY_VALIDITY_PASS33)
     CPackedUIntArray            PackedValid;                 // +0x68
 #else
     unsigned char               PackedValid[0x10];           // +0x68 CPackedUIntArray
@@ -283,6 +283,9 @@ public:
 #else
     unsigned char               ChecksumCache[0x18];         // +0xf8 CChecksumCacheFile
 #endif
+#if defined(FABLE_RETAIL_CBANKFILE_ENTRY_VALIDITY_PASS33) && !defined(FABLE_RETAIL_CBANKFILE_ENTRYQUERY) && !defined(FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES)
+    bool EntryExists(unsigned long index) const;
+#endif
 #ifdef FABLE_RETAIL_CBANKFILE_ENTRYQUERY
     // Chunk 749 (row 0x005502E0 NUISystem::CMesh::Draw): Ego_r.pdb ?EntryExists@CBankFile@@QBE_NK@Z (0x009CC190) and
     // ?GetEntryDataType@CBankFile@@QBEKK@Z (0x009CC210), both out of line.
@@ -296,12 +299,16 @@ public:
 #ifdef FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
     // Ego_r.pdb ?GetEntrySymbol@CBankFile@@QBE?AVCCharString@@K@Z (0x009CC1D0) and ?GetEntryDataType@CBankFile@@QBEKK@Z (0x009CC210):
     // the landed bodies, expanded inline by FindIndicesByFilename 0x009CCEF0.
+#ifdef FABLE_RETAIL_CBANKFILE_SYMBOL_OWNER_PASS33
+    CCharString GetEntrySymbol(unsigned long index) const;
+#else
     CCharString GetEntrySymbol(unsigned long index) const
     {
         if (Symbols.empty())
             return CCharString("(Unknown)", -1);
         return CCharString(*(Symbols.begin() + index));
     }
+#endif
 #ifdef FABLE_RETAIL_PASS31_CBANKFILE_ENTRY_TYPE_OWNER
     unsigned long GetEntryDataType(unsigned long index) const;
 #else

@@ -35,6 +35,9 @@ enum EMeshType { MESH_TYPE_NONE = 0, MESH_TYPE_OCCUPIED = 1 };
 #endif
 class CTools {
 public:
+#ifdef FABLE_RETAIL_CAMERA_TOOLS_FRAME_PASS33
+    void FrameUpdate();
+#endif
 #ifdef FABLE_RETAIL_NCAMERAMODES_CTOOLS_FRUSTRUM_POS
     // Retail opt-in (Codex pass 24): Ego_r 0x0085B8F0 and FableWin 0x029C2520 name this const member.
     // Retail 0x00697F50 and 0x00697F80 call the same body at 0x00875120 with two other positions and Camera.GetFOV().

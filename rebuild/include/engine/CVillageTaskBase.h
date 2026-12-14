@@ -20,4 +20,9 @@ public:
     CVillageTaskBase& operator=(const CVillageTaskBase&);
 };
 FABLE_STATIC_ASSERT(sizeof(CVillageTaskBase)==8);
+#ifdef FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33
+// Retail 0065ef94 calls CBaseObject directly. The base constructor also has a standalone copy at 00658301.
+inline CVillageTaskBase::CVillageTaskBase() {}
+inline CVillageTaskBase::~CVillageTaskBase() {}
+#endif
 #endif

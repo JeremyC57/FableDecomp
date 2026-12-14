@@ -18,6 +18,15 @@ protected:
     void GenerateListItems(const std::vector<CActionInputControl>&);
 public:
 #endif
+#ifdef FABLE_RETAIL_REDEFINER_KEY_LIST_PASS33
+    virtual void Update(float);
+    virtual void OnActivate();
+protected:
+    void BuildKeyList();
+    void ClearList();
+    void UpdateUndefinedWarning(float);
+public:
+#endif
     CRedefinerList(long);
     CRedefinerList(const CRedefinerList&);
     virtual ~CRedefinerList();

@@ -61,8 +61,17 @@ struct CGridListener {
     CVector3 Position;
 };
 struct CGridListenerHolder {
+#ifdef FABLE_RETAIL_AMBIENT_GAIN_PASS33
+    unsigned char Unrecovered00[0x34];
+    struct CAudioParamBlock* GainBlock;
+#else
     unsigned char Unrecovered00[0x38];
+#endif
+#ifdef FABLE_RETAIL_AMBIENT_EVENT_MANAGER_PASS33
+    struct CSoundEventManager* EventManager;
+#else
     CGridListener* Listener;
+#endif
 #ifdef FABLE_RETAIL_AMBIENT_ZONE_PASS32
     unsigned char Unrecovered3C[0x34];
     float UpdateRate;                      // +70, 00C36442 divides 1000 by this rate

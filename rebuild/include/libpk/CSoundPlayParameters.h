@@ -33,7 +33,13 @@ public:
     void SetMaxDist(float);
     void SetPriority(unsigned int);
     void SetLoopCount(int);
+#ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
     void SetGainSendFaders(unsigned short);
+    void SetStreamed(bool);    // 00C1BC30
+    void SetPositional(bool);  // 00C1BC50
+#else
+    void SetGainSendFaders(unsigned short);
+#endif
     void SetPitchSendFaders(unsigned short);
     void SetGroup(unsigned int);
     void SetInterruptable(bool);

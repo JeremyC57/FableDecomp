@@ -68,6 +68,10 @@ private:
 #ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_HEROIMITATION
     // Nested opt-in (egod e12, row 0x00985440; with _WIFEUPDATE): Ego_r.pdb / FableWin.pdb ?TurnToFace@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
     // (retail 0x0095EDF0, out of line) and ?HeroImitationPlayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ (0x00985440). Declarations only.
+#ifdef FABLE_RETAIL_SHOUT_AWE_UPDATE_PASS33
+    // Ego_r 009A7180. SHOUT_AWE table record at 013BBF90.
+    bool ShoutAweUpdate();
+#endif
     bool TurnToFace();                                                  // 0x0095EDF0
     bool HeroImitationPlayUpdate();                                     // 0x00985440
 #endif

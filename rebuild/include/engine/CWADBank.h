@@ -14,8 +14,12 @@
 class CWADBank : public CBankFileAsync {
 public:
     void AddFile(const CWideString& name);
+#ifdef FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33
+protected:
+    virtual unsigned long GetDataFormatVersion();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CWADBank) == 0x164);
+FABLE_STATIC_ASSERT_AT(18, sizeof(CWADBank) == 0x164);
 #else
 #pragma pack(push, 1)
 class CWADBank {

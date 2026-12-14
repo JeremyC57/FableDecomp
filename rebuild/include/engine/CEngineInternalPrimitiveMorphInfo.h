@@ -35,6 +35,10 @@ FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveMorphInfo)==0x38);
 // Layout notes: see that header (retail sizeof 0x38: TextureDecals +0x00, CompositeSurfaces +0x10, names +0x20, array +0x2C).
 #include "rebuild_abi.h"
 #include "engine/CVectorMap.h"
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_GETTEXTUREDECAL
+#include "engine/CEngineTextureDecal.h"
+#include "fable_compiler.h"
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_HIDDENMATERIALS
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"

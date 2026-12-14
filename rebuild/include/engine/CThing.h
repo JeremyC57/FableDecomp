@@ -402,7 +402,11 @@ public:
 #if defined(FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE) || defined(FABLE_RETAIL_CTHING_HASTC_MATERIALISED)   // FABLE_RETAIL_CTHING_HASTC_MATERIALISED (wf17, row 0x007E2A60 CTCFineDialogue::GlobalUpdate): same body, own opt-in; retail `and cl,1 ; mov [esp+13h],cl` at 0x007E2AC1 / 0x007E2B9E / 0x007E2C27. No layout change.
     // Native0076efeb and0076f1d6 materialise the component-presence boolean.
 #ifdef FABLE_RETAIL_WEAPON_TRAIL_DRAW_PASS29
+#ifdef FABLE_RETAIL_MELEE_TRAP_SEARCH_COPIES_PASS33
+    bool HasTC(ETCInterfaceType type) const;
+#else
     bool HasTC(ETCInterfaceType type) const { return UsingComponents.test(type); }
+#endif
 #else
     bool HasTC(ETCInterfaceType type) const { const bool& found=UsingComponents.test(type); return found; }
 #endif
@@ -464,7 +468,12 @@ public:
     // component straight into ecx for the next call, `mov ecx,[eax+4]`; the if form goes through eax, 276 v 272 bytes). Gate
     // results over the first 140 migrated rows: the if form 106 passing, this form 115, a superset.
     template<class T> FABLE_FORCEINLINE bool GetTC(ETCInterfaceType id,T** ptc) {
+#ifdef FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+        // The inventory trade menus call bitset<274>::test on UsingComponents at +0x20.
+        if(UsingComponents.test(id)) {
+#else
         if(HasTC(id)) {
+#endif
             ETCInterfaceType type=id;
             CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >* map=&Components;
             CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::iterator it=map->LowerBound(type);
@@ -533,7 +542,11 @@ public:
     // Original FableWin GetTC<CTCCreatureNavigation>: ptc, CTCBase& base.
     // Existing GetTC inline-owner policy is retained; no added force-inline rung.
     template<class T> FABLE_FORCEINLINE bool GetTC(T** ptc) {
+#ifdef FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+        if(UsingComponents.test(T::StatGetInterfaceType())) {
+#else
         if(HasTC(T::StatGetInterfaceType())) {
+#endif
             CTCBase& base=GetTC(T::StatGetInterfaceType());
             *ptc=GFDebugPDynamicCast(&base,(T*)0);
             return true;
@@ -541,6 +554,33 @@ public:
         return false;
     }
 #else
+#ifdef FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33
+    // Inline-budget: the first target loop calls LowerBound at caller +354h.
+    // Keep the reference form below for the later inlined line-of-sight check.
+    template<class T> FABLE_FORCEINLINE bool GetTC(ETCInterfaceType id,T** ptc) {
+#ifdef FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+        // The inventory trade menus call bitset<274>::test on UsingComponents at +0x20.
+        if(UsingComponents.test(id)) {
+#else
+        if(HasTC(id)) {
+#endif
+            ETCInterfaceType type=id;
+            CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >* map=&Components;
+
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::iterator it=map->LowerBound(type);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+
+            *ptc=(T*)((it==map->end()||type<it->first)?map->end():it)->second;
+            return true;
+        }
+        return false;
+    }
+#endif
     template<class T> FABLE_FORCEINLINE bool GetTC(T** result) {
         if(HasTC(T::StatGetInterfaceType())) {
 #ifdef FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
@@ -556,7 +596,11 @@ public:
     }
 #endif // FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
     template<class T> FABLE_FORCEINLINE bool PeekTC(T** result) const {
+#if defined(FABLE_RETAIL_MELEE_TRAP_SEARCH_COPIES_PASS33) || defined(FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33)
+        if(UsingComponents.test(T::StatGetInterfaceType())) {
+#else
         if(HasTC(T::StatGetInterfaceType())) {
+#endif
 #ifdef FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
             // Retail opt-in (agent4007, row 0x0061B610 CTCInventoryQuests::ConstructQuestList): the const twin of the
             // FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN body above -- the const GetTC(id) reference, then the checked cast. Evidence:
@@ -1010,7 +1054,11 @@ inline bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing)
 {
 #ifdef FABLE_RETAIL_COIN_GOLF_ALIVE_RETURN_PASS32
     // FableWin 01CCA150 short-circuits the pointer and IsDead tests.
+#ifdef FABLE_RETAIL_COIN_GOLF_BOOL_RESULT_PASS33
+    return static_cast<bool>(thing != 0 && !thing->IsDead());
+#else
     return thing != 0 && !thing->IsDead();
+#endif
 #else
     if (thing != 0 && thing->IsDead() == 0)
         return true;

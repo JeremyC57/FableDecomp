@@ -48,6 +48,9 @@ public:
     void CalculateTextureChangeFlags();                                  // 0x00A89380
     C3DPrimitive2* LockPrimitive(unsigned long);                         // 0x00A89250
     void UnlockPrimitive(unsigned long);                                 // 0x00A892A0
+#ifdef FABLE_RETAIL_MESH_STATS_PASS33
+    void ConvertToMeshStats();
+#endif
     unsigned long Sizeof() const;                                        // 0x00A893C0
 #endif
 #ifdef FABLE_RETAIL_STATICBLOCKS_ORIGINAL_ACCESSORS

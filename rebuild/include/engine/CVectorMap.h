@@ -1,6 +1,17 @@
 #ifndef FABLE_ENGINE_CVECTORMAP_H
 #define FABLE_ENGINE_CVECTORMAP_H
 #include "fable_compiler.h"
+
+#ifdef FABLE_RETAIL_CPAIR_TO_SINGLE_FIRST_PASS33
+// Ego_d, Ego_r and FableWin record SingleListToFill as a reference to the output container.
+template<class Container> class CPairToSingleFirst {
+    Container& SingleListToFill;
+public:
+    explicit CPairToSingleFirst(Container& output) : SingleListToFill(output) {}
+    template<class Pair> void operator()(const Pair& value) const { SingleListToFill.push_back(value.first); }
+};
+#endif
+
 // CVectorMap<K,V,CompareType> (Codex pass 11 consolidation, one model): Ego_r TPI CVectorMap derives CArray<pair<K,V> >
 // (a public STLport vector); retail LowerBound reads start +0 / finish +4, Compare is at +12 and Dirty at +13 (sizeof 0x10,
 // the "CVectorMap 0x10" container size of the generated headers). LowerBound is out of line in retail (every caller calls it).
@@ -23,6 +34,11 @@ public:
 template<class K,class V,class CompareType=CKeyPairCompareLess<K,V> >
 class CVectorMap : public CArray<std::pair<K,V> > {
 public:
+#ifdef FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
+    // 0046EE98 copies the vector through 0046EECF and copies Dirty inline.
+    FABLE_FORCEINLINE CVectorMap(const CVectorMap& other)
+        : CArray<std::pair<K,V> >(other), Compare(other.Compare), Dirty(other.Dirty) {}
+#endif
     typedef std::pair<K,V> value_type;
     typedef value_type* iterator;
     typedef const value_type* const_iterator;
@@ -30,6 +46,10 @@ public:
     // Opt-in (chunk 766, row 0x004304E0): FableWin.pdb ??0?$CVectorMap@...@@QAE@XZ (82 instances; Ego_r inlines it). Retail's
     // body clears the Dirty byte after the vector's three zero words (CParentDefClassBase ctor 0x00430370 `mov [esi+36h],al`).
     CVectorMap() : Dirty(false) { }
+#endif
+#ifdef FABLE_RETAIL_CVECTORMAP_ORIGINAL_COPY_PASS33
+    FABLE_FORCEINLINE CVectorMap(const CVectorMap& source)
+        : CArray<std::pair<K,V> >(source), Compare(source.Compare), Dirty(source.Dirty) {}
 #endif
     iterator LowerBound(const K&);
 #ifdef FABLE_RETAIL_CVECTORMAP_PODIUM_UPPERBOUND
@@ -113,7 +133,13 @@ public:
         if(i!=this->end()&&!Compare(key,i->first))return i;
         return this->end();
 #else
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+        if (i == this->end() || key < i->first)
+            return this->end();
+        return i;
+#else
         return i==this->end() || key<i->first ? this->end() : i;
+#endif
 #endif
     }
 #endif
@@ -122,6 +148,12 @@ public:
     FABLE_FORCEINLINE
 #endif
     const_iterator Find(const K& key) const {
+#ifdef FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
+        const_iterator found=LowerBound(key);
+        const_iterator last=this->end();
+        if(found!=last && !Compare(key,found->first)) return found;
+        return last;
+#else
 #ifdef FABLE_RETAIL_ATMOS_MAP_CONST_FIND
         const_iterator i=LowerBound(key);
         const_iterator e=this->end();
@@ -129,7 +161,14 @@ public:
         return i;
 #else
         const_iterator i=LowerBound(key);
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+        if (i == this->end() || key < i->first)
+            return this->end();
+        return i;
+#else
         return i==this->end() || key<i->first ? this->end() : i;
+#endif
+#endif
 #endif
     }
 #ifdef FABLE_RETAIL_CVECTORMAP_ASSIGN
@@ -367,7 +406,11 @@ typename CVectorMap<K,V,CompareType>::const_iterator CVectorMap<K,V,CompareType>
     while(count>0) {
         long half=count/2;
         const_iterator middle=first+half;
+#ifdef FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
+        if(Compare(middle->first,key)) { first=middle+1; count-=half+1; }
+#else
         if(middle->first<key) { first=middle+1; count-=half+1; }
+#endif
         else count=half;
     }
     return first;

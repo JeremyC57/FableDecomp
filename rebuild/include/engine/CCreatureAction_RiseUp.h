@@ -14,6 +14,10 @@ class CCreatureAction_RiseUp : public CCombatActionBase {
 public:
     CCreatureAction_RiseUp(CThingCreatureBase& creature);                    // 0x008BD880
     CCreatureAction_RiseUp(CThingCreatureBase& creature, CThing& target);    // (Ego_r; not bound here)
+#ifdef FABLE_RETAIL_RISE_REMOVE_UNDERGROUND_PASS33
+protected:
+    void RemoveUndergroundMode();
+#endif
 private:
     bool FaceTarget;                                                         // +0x114 (Ego_r +300)
 #ifdef FABLE_RETAIL_CCREATUREACTION_RISEUP_RTTI_DECLS

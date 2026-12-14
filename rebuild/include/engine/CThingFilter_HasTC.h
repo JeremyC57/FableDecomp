@@ -17,4 +17,17 @@ public:
 #endif
 };
 FABLE_STATIC_ASSERT(sizeof(CThingFilter_HasTC)==4);
+#ifdef FABLE_RETAIL_THING_IN_REGION_PASS33
+// FableWin TPI 2618b gives the private reference, region, constructor and const operator.
+class CWorldMap;
+class CThingFilter_InRegion : public std::unary_function<CThing,bool> {
+public:
+    CThingFilter_InRegion(const CWorldMap& map, long id) : WorldMap(map), RegionID(id) {}
+    bool operator()(const CThing&) const;
+private:
+    const CWorldMap& WorldMap;
+    long RegionID;
+};
+FABLE_STATIC_ASSERT(sizeof(CThingFilter_InRegion)==8);
+#endif
 #endif

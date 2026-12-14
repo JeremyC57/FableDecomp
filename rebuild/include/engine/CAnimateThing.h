@@ -69,6 +69,10 @@ public:
  void GetAllCombinationAnims(std::vector<CAnimSet*>&);
 #ifdef FABLE_RETAIL_CANIMATETHING_REMOVE_COMBINATION_CALL_PASS24
  void RemoveCombinationAnim(const CAnimSet* anim);
+#ifdef FABLE_RETAIL_CANIMATETHING_TYPE_FLAGS_PASS33
+ // FableWin 01E97620.
+ void RemoveAllAnimsWithTypeFlags(unsigned long flags);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CANIMATETHING_GETTHINGSCALE
  // Retail opt-in (row 0x0070CE10): FableWin.pdb ?GetThingScale@CAnimateThing@@QBEMXZ, inline in retail (the caller reads Scale +0x88).
@@ -105,7 +109,11 @@ public:
  // FABLE_RETAIL_CANIMSET_TYPE.
 #ifdef FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
  // FableWin 01D92820 checks the vector, then calls CAnimSet::IsFinished.
+#ifdef FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+ bool IsMainAnimFinished() const { return CurrentAnim.MainAnimSet.Anims.empty() || CurrentAnim.MainAnimSet.Finished; }
+#else
  bool IsMainAnimFinished() const { return CurrentAnim.MainAnimSet.Anims.empty() || CurrentAnim.MainAnimSet.IsFinished(); }
+#endif
 #elif defined(FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED)
  // NF59 (queue q10507): 0x0070C0E0 is the private const ?IsAnimationFinished@CAnimateThing@@ABE_NXZ (Ego_r.pdb 0x005752F0 / FableWin.pdb
  // 0x01E96330; retail placement = FableWin order GetMeshBank / IsAnimationFinished / AnimsCanBeIgnored). FableWin's public

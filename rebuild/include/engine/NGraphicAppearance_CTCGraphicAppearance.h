@@ -377,6 +377,12 @@ public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_GRAPHIC_APPEARANCE_NEW;}
 #endif
     void SetAsChanged(unsigned long); // Original both PDBs, native004bf9e0.
+#ifdef FABLE_RETAIL_GRAPHIC_APPEARANCE_DIRTY_PASS33
+protected:
+    // Ego_r and FableWin name this method. Retail 004BF9E0 calls 004BF9A0.
+    void ClearAllPrimitives();
+public:
+#endif
 #endif
 public:
 #endif
@@ -441,5 +447,42 @@ public:
 }
 #ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
 FABLE_STATIC_ASSERT_AT(299, sizeof(NGraphicAppearance::CTCGraphicAppearance)==0x5c);
+#endif
+#ifdef FABLE_RETAIL_GRAPHIC_APPEARANCE_RENDER_POSITION_PASS33
+#include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
+#include "engine/NGraphicAppearance_CMeshInfo.h"
+#include "engine/CMeshDataBank.h"
+#include "engine/C3DMeshInfo.h"
+#include "engine/CThing.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CTCPhysicsBase.h"
+namespace NGraphicAppearance {
+inline void CTCGraphicAppearance::GetAllMeshes(std::vector<CMeshInfo>& meshes) const
+{
+    meshes.reserve(4);
+    for (std::list<CAGraphicAppearanceComponent*>::const_iterator it = Components.begin(); it != Components.end(); ++it)
+        (*it)->GetMeshesUsed(meshes);
+}
+inline bool CTCGraphicAppearance::IsResourcesLoadedForMesh(const CMeshInfo& mesh, bool begin_loading) const
+{
+    const C3DMeshInfo* mesh_info = PMeshBank->PeekMeshInfo(mesh.Index);
+    bool loaded = mesh_info->IsLoaded();
+    if (!loaded && begin_loading)
+        mesh_info->BeginLoading((unsigned long)-1, false, false);
+    return loaded;
+}
+}
+
+namespace {
+inline C3DVector FABLE_FASTCALL GetRenderPositionForThing(const CThing& thing, float interpolation)
+{
+    const CTCPhysicsBase* physics = thing.GetPhysicsTC();
+    C3DVector location(interpolation == 1.0f ? physics->GetPosition() :
+        (physics->GetPosition() - physics->GetLastPosition()) * interpolation + physics->GetLastPosition());
+    if (thing.GetType() == 2)
+        location.Z += physics->GetRenderZOffset(interpolation);
+    return location;
+}
+}
 #endif
 #endif

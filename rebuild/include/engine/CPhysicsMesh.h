@@ -45,8 +45,15 @@ class CCharString;
 #endif
 class CPhysicsMesh : public CIVCountedPointeeBase {
 public:
+#ifdef FABLE_RETAIL_PHYSICS_HELPER_POSITION_PASS33
+    C3DVector GetHelperPointPositionStatic(const CCharString& name, long index) const;
+#endif
 #ifdef FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31
     void GetAllHelperPointNames(std::vector<CCharString>& names) const;
+#ifdef FABLE_RETAIL_CPHYSICSMESH_HELPER_POSITION_PASS33
+    // The native mesh-object transform calls this mesh-space lookup at 0x00A6C9C0.
+    C3DVector GetHelperPointPositionStatic(const CCharString& name, long index) const;
+#endif
 #endif
 #ifdef FABLE_RETAIL_CPHYSICSMESH_GET_NAVIGATION_LINES_PASS32
     // Both original game PDBs return the selected array by const reference.
@@ -111,6 +118,11 @@ private:
 #ifdef FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
     // Ego_r 00C12C10 and FableWin 033C7AB0 name the private navigation builder.
     void CalculateLayeredNavigationLineInfo();
+#ifdef FABLE_RETAIL_NAVIGATION_LINE_CALLER_PASS33
+    // The signed level count and both navigation builders are private.
+    long CalculateNumberOfNavigationLineLevels() const;
+    void CalculateNavigationLineInfo();
+#endif
 #endif
     void GenerateLineListFromBaseline(float base_line_z, CArray<C2DLineF>& line_list,
                                       CArray<long>& used_face_list) const;

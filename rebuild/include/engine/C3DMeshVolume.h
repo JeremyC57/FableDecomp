@@ -16,6 +16,9 @@ public:
 #ifdef FABLE_RETAIL_PHYSICS_MESH_FILE_MAPS_PASS29
     CCharString GetName() const { return Name; }
 #endif
+#ifdef FABLE_RETAIL_MESH_VOLUME_POINT_PASS33
+    bool IsContainingPoint(const class C3DVector& point) const;
+#endif
     const CContainmentVolume* GetConvexVolume() const { return ConvexVolume.Get(); }
 private:
     CCharString                         Name;           // +0x00

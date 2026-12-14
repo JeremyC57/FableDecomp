@@ -157,6 +157,11 @@ public:
     void Update(const CEnginePrimitivePrepareInfo& interpolation);                     // 0x0064401C
     void Draw(const CEnginePrimitivePrepareInfo& interpolation, bool drawing_hud);     // 0x00648820
 protected:
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_GETMINIMAP_PASS33
+public:
+    CMiniMapDisplay& GetMiniMap() { return MiniMap; }
+protected:
+#endif
     CMiniMapDisplay    MiniMap;                                          // +0x28
     bool               Enabled;                                          // +0xe8
     bool               Active;                                           // +0xe9

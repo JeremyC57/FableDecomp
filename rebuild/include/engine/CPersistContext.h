@@ -133,6 +133,10 @@ public:
     template<class T> void TransferVector(std::vector<T,std::allocator<T> >&);
     template<class V,class K> void TransferMap(std::map<K,V,std::less<K>,std::allocator<std::pair<const K,V> > >&);
     template<class T> void TransferVectorOfSubComponents(std::vector<T,std::allocator<T> >&);
+#if defined(FABLE_RETAIL_NAMED_SUBCOMPONENTS_DECL_ONLY_PASS33) && !defined(FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED)
+    // Declaration only for callers of the separately compiled named transfer, 00F274D0.
+    template<class T> void TransferVectorOfSubComponents(const char*,std::vector<T,std::allocator<T> >&);
+#endif
 #ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
     // Retail opt-in (chunk 1018, row 0x00F334E0): the named overload, the PDB spelling ??$TransferVectorOfSubComponents@V<T>@@@CPersistContext@@
     // QAEXPBDAAV?$vector@...@std@@@Z kept by the TLC-added (no-RTTI) modules (`ret 8`; body below the class).
@@ -142,6 +146,10 @@ public:
     // The rebuilt virtual spells out this field's inlined binary transfer. This
     // grants access to that member alone without changing layout or dispatch.
     friend void CDegradableDef::Transfer(CPersistContext&);
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREDEF_BINARY_MODE
+    // 0x00671600 spells out the two inlined IsBinary comparisons.
+    friend void CThingCreatureDef::Transfer(CPersistContext&);
 #endif
 protected:
     void CheckCRC(const char*);

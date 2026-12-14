@@ -4,6 +4,10 @@
 // PDB complete48-byte object. The unnamed first word and IV-counted filenames handle retain their storage.
 class C3DMeshMaterial {
 public:
+#ifdef FABLE_RETAIL_C3DMESHMATERIAL_GETDECALID
+    // Scout 4010 (row 0x00BD3070): FableWin.pdb ?GetDecalID@C3DMeshMaterial@@QBEJXZ (17b/9i, FableWin 0x02E8E830); +0x0C.
+    long GetDecalID() const{return DecalID;}
+#endif
 #ifdef FABLE_RETAIL_C3DMESH2_LOADBINARY
  // Retail opt-in (Codex pass22): both-PDB exact public LoadBinary signature and native caller.
  void LoadBinary(class CMemoryDataInputStream&,const class CGraphicDataBank*);

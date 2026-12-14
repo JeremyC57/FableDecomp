@@ -6,7 +6,10 @@
 // 0080C6D0 uses the five-input filter shared with the player-targeting search.
 #include "engine/CFilter_Bind2.h"
 #include "engine/CFilter_Bind3.h"
+// 00807F20 uses only the search predicate. Avoid emitting unrelated constructor bodies.
+#ifndef FABLE_RETAIL_TARGET_SEARCH_DECL_ONLY_PASS33
 #include "engine/CThingFilter_IsInTargetingRangeAndFOV.h"
+#endif
 #include "engine/CThingFilter_IsInFOV.h"
 #include "engine/CTargetPointFilters.h"
 #include "engine/CThingCompare_BestForTargeting2.h"
@@ -62,6 +65,7 @@ class CGetBestTargetInDirection{
 public:CGetBestTargetInDirection(const C3DVector&,const C3DVector&,float);void operator()(const NPlayerTargeting::CTargetPoint&);const NPlayerTargeting::CTargetPoint* GetPBestTargetPoint()const{return PBestTargetPoint;}
 };
 }
+#ifndef FABLE_RETAIL_TARGET_SEARCH_DECL_ONLY_PASS33
 namespace {
 CGetBestTargetInDirection::CGetBestTargetInDirection(const C3DVector& base_pos,const C3DVector& towards,float direction)
  :BasePos(base_pos),Direction(direction),PBestTargetPoint(0),CosThetaBestAngle(-2.0f)
@@ -71,6 +75,7 @@ CGetBestTargetInDirection::CGetBestTargetInDirection(const C3DVector& base_pos,c
  if(TestLine.GetSquaredMagnitude()>DELTA_NOTIONAL_ZERO*DELTA_NOTIONAL_ZERO)TestLine.AccurateNormalise();
 }
 }
+#endif
 namespace NGlobalConsole{extern bool GTargetingTargetPreferenceIn3D;}
 #endif
 #endif

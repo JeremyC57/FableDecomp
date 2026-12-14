@@ -7,17 +7,27 @@
 // ?InitMovement@CTCShotDefinitionThrowPredictive@NThingShot@@MAEXXZ (retail 0x007BC38A, vtable 0x0123CE9C slot 33).
 namespace NThingShot {
 class CTCShotDefinitionThrow : public CTCShotDefinitionBase {
+#ifdef FABLE_RETAIL_THROW_CTOR_PASS33
+public:
+    CTCShotDefinitionThrow(CThing&);
+    virtual CCharString GetClassTypeName() const;
+#endif
 protected:
     virtual void InitMovement();
     virtual void OnSubShotTrigger();
 };
 class CTCShotDefinitionThrowPredictive : public CTCShotDefinitionThrow {
+#ifdef FABLE_RETAIL_THROW_CTOR_PASS33
+public:
+    CTCShotDefinitionThrowPredictive(CThing&);
+    virtual CCharString GetClassTypeName() const;
+#endif
 protected:
     virtual void InitMovement();
 };
 #ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
-FABLE_STATIC_ASSERT(sizeof(CTCShotDefinitionThrow)==0x9c);
-FABLE_STATIC_ASSERT(sizeof(CTCShotDefinitionThrowPredictive)==0x9c);
+FABLE_STATIC_ASSERT_AT(19, sizeof(CTCShotDefinitionThrow)==0x9c);
+FABLE_STATIC_ASSERT_AT(20, sizeof(CTCShotDefinitionThrowPredictive)==0x9c);
 #endif
 }
 #endif

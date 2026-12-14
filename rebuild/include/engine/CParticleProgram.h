@@ -91,6 +91,10 @@ public:
     // ?SaveStateToInterpolateFrom@CParticleProgram@@QAEXAAVCParticleSimulation@@@Z). Declarations only: no layout change.
     bool SetupSimulation(CParticleSimulation& simulation, CMovableResourceMemoryPool& pool) const;      // 0x00AE0050
     void SimulationStep(CParticleSimulation& simulation, const CParticleContext& context) const;        // 0x00AE2CB0
+#ifdef FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
+    void SimulationStep(CParticleSimulation&, const CParticleContext&, const C3DAnimationBlendState&,
+                        C3DAnimationManager&, const C3DVector*, const C3DMesh2&) const;
+#endif
     void SaveStateToInterpolateFrom(CParticleSimulation& simulation);                                   // 0x00ADF5B0
 #endif
 private:

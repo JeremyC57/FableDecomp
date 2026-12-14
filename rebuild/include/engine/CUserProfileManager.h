@@ -28,6 +28,9 @@
 // both spell the singleton accessor ?Get@CUserProfileManager@@SIAAV1@XZ (static __fastcall, returns a reference; retail
 // 0x0040D2A0 lazily news 0x140 bytes into 0x013B7D4C); ?ProcessPendingTutorials@CUserProfileManager@@QAEXXZ = retail 0x0040BB30.
 // Landed rows (e.g. NUISystemCSlider_GetValueFromProfile_0054bbb0.cpp) declare the same Get locally.
+#ifdef FABLE_RETAIL_UI_BACKGROUND_CAPTURE_PASS33
+class CTexture;
+#endif
 class CUserProfileManager {
 public:
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_ORIGINAL_TARGETING_QUERY
@@ -78,6 +81,9 @@ public:
  float CameraSensitivityNewProfile;
  unsigned char _pad_cyl_134[12];
 #endif
+#ifdef FABLE_RETAIL_CONTROL_SCHEME_PASS32
+    const std::vector<CActionInputControl>& GetAssignedInputsPassive();
+#endif
     static CUserProfileManager& __fastcall Get();                         // 0x0040D2A0
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME
     // NF235 opt-in (2026-11-22, q12656; row 0x00496070 ~ the CFrontendGameComponent ctor, which expands CFrontendGameComponent::LoadProfile
@@ -111,7 +117,16 @@ public:
     // CBaseClass; read in place by TakeQuickScreenshot (lea edx,[eax+8]) for GetValidProfileName. Layout-only prefix: do not combine with
     // the VOLUME / SCOREBOARD layout opt-ins.
     unsigned char _pad_profilename_0x00[0x08];                           // +0x00 vptr, CBaseClass
+#ifdef FABLE_RETAIL_PROFILE_SAVE_PASS33
     CWideString ProfileName;                                              // +0x08
+    bool UseNewProfileValues;                                             // +0x0c
+    void Save();
+protected:
+    void SaveGameState(CAFile& file);
+public:
+#else
+    CWideString ProfileName;                                              // +0x08
+#endif
 #endif
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SAVENAMES
     // Retail opt-in (chunk F2, row 0x00406AE0): Ego_r.pdb / FableWin.pdb ?GetManualSaveFileName@CUserProfileManager@@QBE?AVCWideString@@J@Z
@@ -316,6 +331,11 @@ public:
     bool ShowTargetingStatus;                                            // +0x6c
     unsigned char _pad_ts_0x6d[0x134 - 0x6d];                            // EffectsDetail .. CameraSensitivityNewProfile
     bool ShowTargetingStatusNewProfile;                                  // +0x134
+#ifdef FABLE_RETAIL_UI_BACKGROUND_CAPTURE_PASS33
+    // Ego_r PBackBufferTexture at +0x13c, retail at +0x138.
+    CTexture* PBackBufferTexture;
+    void CaptureBackBufferForUIBackgroundIfNonExistant();
+#endif
 #endif
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_AUDIODEFAULTS
     // agentNF28 repair opt-in (row 0x004083B0 ?SetDefaultValuesAudio@CUserProfileManager@@QAEXXZ, Ego_r.pdb 0x00406350 / FableWin.pdb

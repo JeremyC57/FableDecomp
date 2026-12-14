@@ -26,7 +26,14 @@ public:
 #endif
 #ifdef FABLE_RETAIL_GREETING_PASS23
     // Both original PDBs and native00683e83: signed title-group tag at +30.
+#ifdef FABLE_RETAIL_HERO_TITLE_ASSIGN_PASS33
+    // Ego_r Title +28 read by CTCHero::SetTitle at 006ca438.
+    unsigned char _before_title[0x28-0x25];
+    EHeroTitle Title;
+    unsigned char _before_greet[0x30-0x2c];
+#else
     unsigned char _before_greet[0x30-0x25];
+#endif
     long HeroTitleGreetToHeroTag;
 #ifdef FABLE_RETAIL_CHEROTITLEDEF_COMMENTTAGS
     // Nested opt-in (agent T1B2 request, 2026-12-08, rows 0x009856C0 / 0x00985890 CAIStateGroup_OpinionReactionRoot::HeroTitle*IsRunnable):

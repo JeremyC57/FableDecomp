@@ -40,6 +40,9 @@ public:
 public:
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
+#ifdef FABLE_RETAIL_MESSAGE_DEF_ASSIGN_PASS33
+    CMessageEventDef& operator=(const CMessageEventDef& other);
+#endif
 #endif
 };
 #endif

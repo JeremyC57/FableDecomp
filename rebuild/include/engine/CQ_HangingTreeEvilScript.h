@@ -82,12 +82,58 @@ public:
     void SpawnEnemies(const C3DVector&, CCharString, long);
     class CHTE_AmbushPoint : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_AMBUSH_WAIT_PASS33
+        CHTE_AmbushPoint(CQ_HangingTreeEvilScript& parent, CScriptDataBase* data, const CScriptThing& me)
+            : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+        {
+            PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
+        }
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(
+            CQ_HangingTreeEvilScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        {
+            return CCountedPointer<CEntityScriptBase>(new CHTE_AmbushPoint(parent, data, me));
+        }
+        virtual CScriptBase* GetParentScript() const { return &ParentClass; }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeEvilScript&, CScriptDataBase*, const CScriptThing&);
+#ifdef FABLE_RETAIL_AMBUSH_POINT_VIRTUALS_PASS33
+        // FableWin 0377DEF0 and 0377DF40, retail factory 00D69D50.
+        CHTE_AmbushPoint(CQ_HangingTreeEvilScript&, CScriptDataBase*, const CScriptThing&);
+        virtual CScriptBase* GetParentScript() const;
+#endif
+#endif
     protected:
         CQ_HangingTreeEvilScript& ParentClass;
         CQ_SunnyvaleMasterData* PMasterData;
     private:
+#ifdef FABLE_RETAIL_AMBUSH_WAIT_PASS33
+        virtual void Init() {}
+        // Inferred: the PDBs mark Main inline in this script header at lines 849-857.
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            while (!IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 35.0f)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) {
+#if defined(_MSC_VER) && !defined(_DEBUG) && !defined(FABLE_PORTABLE)
+                // Inferred: dead conditional temporary -- the unused flag survives at entry.
+                return true ? _Fail_Val.Return() : void(Me.GetDataString());
+#else
+                return _Fail_Val.Return();
+#endif
+            }
+            ParentClass.SpawnEnemies(Me.GetPos(), Me.GetDataString(), 2);
+            ParentClass.SpawnEnemies(Me.GetPos(), "CREATURE_BS_GUARD_CROSSBOW", 1);
+            Game.RemoveThing(Me, false, true);
+        }
+#else
+#ifdef FABLE_RETAIL_AMBUSH_POINT_VIRTUALS_PASS33
+        virtual void Init(); // FableWin 0377DF60
+#endif
         virtual void Main();
+#endif
     };
 #else
     class CHTE_AmbushPoint : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeEvilScript&,CScriptDataBase*,const CScriptThing&); };   // Alloc 0x00D69D50

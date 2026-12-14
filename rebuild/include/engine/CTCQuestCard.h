@@ -94,6 +94,9 @@ public:
     CWideString GetQuestObjective() const;                               // 0x00702470
     CCharString GetRegionName() const;                                   // 0x007025A0
     CDefPointer<const CQuestCardDef> GetPDef() const { return PDef; }
+#ifdef FABLE_RETAIL_CARD_ACTIVATION_PASS33
+    bool IsActivatable() const;
+#endif
     // FableWin.pdb inline accessors (absent from Ego_r.pdb's out-of-line set; the row reads the members in place):
     // ?GetScriptQuestName@CTCQuestCard@@QBEABVCCharString@@XZ 0x01C4B570 (+0x28), ?GetGoldReward@CTCQuestCard@@QBEJXZ 0x01C5B470 (+0x2C),
     // ?GetRenownReward@CTCQuestCard@@QBEJXZ 0x01C5B490 (+0x30).

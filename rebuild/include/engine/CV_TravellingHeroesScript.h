@@ -24,6 +24,10 @@ public:
     void ThunderChatter();                                               // 0x00EE29D0
     void PlayCutscene(CCharString name);                                 // 0x00EE2DB0
 #endif
+#ifdef FABLE_RETAIL_TRAVELLING_HEROES_CONVERSATION_PASS33
+    // Ego_r and FableWin agree on the public member at 00EE2A80.
+    void DoConversation(long line);
+#endif
     CScriptGameResourceObjectScriptedThingBase seh_Rival;
     CScriptGameResourceObjectScriptedThingBase seh_Girl;
     CScriptGameResourceObjectScriptedThingBase seh_Boy;

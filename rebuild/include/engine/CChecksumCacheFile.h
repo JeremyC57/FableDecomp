@@ -14,7 +14,13 @@ public:
     void Close();
     unsigned long GetChecksum(const CWideString& path);
 private:
+#ifdef FABLE_RETAIL_CHECKSUM_ENTRY_PASS33
+    friend struct CChecksumEntryAccess;
+#endif
     struct CEntry {
+#ifdef FABLE_RETAIL_CHECKSUM_ENTRY_CTOR_DECL_PASS33
+        CEntry();
+#endif
         CDateAndTime TimeStamp;
         unsigned long Checksum;
     };
@@ -24,6 +30,6 @@ private:
     bool NeedsSaving;
 };
 
-FABLE_STATIC_ASSERT(sizeof(CChecksumCacheFile) == 0x18);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CChecksumCacheFile) == 0x18);
 #endif
 #endif

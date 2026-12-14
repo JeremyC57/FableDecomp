@@ -58,6 +58,10 @@ public:
     void SaveToDataStream(class CDataOutputStream& stream);
 #ifdef FABLE_RETAIL_VOLUME_LOAD_FROM_STREAM_PASS32
     void LoadFromDataStream(class CDataInputStream& stream);
+#ifdef FABLE_RETAIL_VOLUME_LOAD_EXISTING_PASS33
+    // Ego_r 00BEA700, FableWin 0332D950. Uses the existing D3D resource.
+    void LoadFromDataStreamToExistingVolume(class CDataInputStream& stream);
+#endif
 #endif
 #endif
 };

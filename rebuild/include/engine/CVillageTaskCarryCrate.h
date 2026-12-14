@@ -41,7 +41,9 @@ public:
 private:
     bool IsCreatureValidForTask(const CThing &) const;
 public:
+#ifndef FABLE_RETAIL_CARRY_CRATE_CTOR_PASS33
     virtual ~CVillageTaskCarryCrate();
+#endif
     CVillageTaskCarryCrate & operator=(const CVillageTaskCarryCrate &);
 };
 FABLE_STATIC_ASSERT_AT(42, sizeof(CVillageTaskCarryCrate)==0x20);

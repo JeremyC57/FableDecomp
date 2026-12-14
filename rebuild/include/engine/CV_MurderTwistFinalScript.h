@@ -48,6 +48,23 @@ public:
     // Both PDBs and native Init at 00EB5500 establish the member order and original types.
     class CMurderTwistAssassinGuard : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_ASSASSIN_GUARD_REGISTRATION_PASS33
+        // Inferred: FableWin register_scripts and the 00eb5450 allocation.
+        CMurderTwistAssassinGuard(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
+            : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+        {
+            PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
+        }
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(
+            CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        {
+            return CCountedPointer<CEntityScriptBase>(new CMurderTwistAssassinGuard(parent, data, me));
+        }
+#elif defined(FABLE_TEST_GHOST_GUARD_FACTORY_PASS33) && defined(FABLE_TEST_LINK_SUBJECT)
+        CMurderTwistAssassinGuard(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me);
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(
+            CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me);
+#endif
         virtual CScriptBase* GetParentScript() const;
     protected:
         CV_MurderTwistFinalScript& ParentClass;
@@ -58,11 +75,262 @@ public:
         bool PreemptiveAttackInProgress;
     private:
         virtual void Init();
+#if defined(FABLE_RETAIL_ASSASSIN_GUARD_REGISTRATION_PASS33) || (defined(FABLE_TEST_GHOST_GUARD_FACTORY_PASS33) && defined(FABLE_TEST_LINK_SUBJECT))
+        // Both original PDBs and slot 4 at 012f036c + 0x10, target 00eb69d0.
+        virtual void OnPersist(CPersistContext&);
+#endif
+#ifdef FABLE_RETAIL_ASSASSIN_GUARD_REGISTRATION_PASS33
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            // Inferred: 00eb55df stores an unused conditional-temporary flag.
+            // The folded expression is unknown. Without the flag Main loses eight bytes.
+#if defined(_MSC_VER) && !defined(_DEBUG) && !defined(FABLE_PORTABLE)
+            true ? void() : void(CIsThingAlive(Me));
+#endif
+            {
+                CIsThingAlive filter(Me);
+                SetPredicate(filter);
+            // Inline-budget: block exit calls the complete destructor at 00e241b0.
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            if (MyEntityHandle.IsValid()) MyEntityHandle.Release();
+            while (!Game.StartScriptingEntity(Me, MyEntityHandle, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            bool trusts_hero = ParentClass.DoesAssassinTrustHero();
+            while (ParentClass.AssassinState == ASSASSIN_STATE_0 || ParentClass.AssassinState == ASSASSIN_STATE_1) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                if (trusts_hero) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    DoAskingHeroToTalkToAssassin();
+                } else {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    DoAskingHeroToTalkToAssassin();
+                }
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            while (ParentClass.AssassinState == ASSASSIN_STATE_3) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                DoSayingThankYouToHero();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            if (ParentClass.AssassinState == ASSASSIN_STATE_2) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                AttackHero();
+            }
+            while (true) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+#else
         virtual void Main();
+#endif
+#ifdef FABLE_RETAIL_ASSASSIN_GUARD_ASK_PASS33
+        // 00eb5750. Inline-budget: cancellation during or after a speech wait
+        // leaves the pause scope, then calls the complete movie destructor.
+        void DoAskingHeroToTalkToAssassin()
+        {
+            TRetVoid _Fail_Val;
+            if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                CScriptGameResourceObjectMovieBase speech_movie;
+                {
+                    Game.StartMovieSequence("", speech_movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    if (HasBeenSpokenTo) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        if (NextLine > 2) NextLine = 1;
+                        CCharString full_text_name = "TEXT_QST_B07_HENCHMAN_BUSY" + Me.GetDataString() + GFIntToCharString(NextLine);
+                        if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+                            MyEntityHandle.Speak(Game.GetHero(),full_text_name,GROUP_SELECT_NONE,false,true,false);
+                            while (MyEntityHandle.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating()) goto askBusy;
+                            }
+                            if (IsActiveThreadTerminating()) goto askFinished;
+                        }
+                        ++NextLine;
+                    } else {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+                            MyEntityHandle.Speak(Game.GetHero(),"TEXT_QST_B07_HENCHMAN_BUSY" + Me.GetDataString(),GROUP_SELECT_NONE,false,true,false);
+                            while (MyEntityHandle.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating()) goto askFirst;
+                            }
+                            if (IsActiveThreadTerminating()) goto askTalk;
+                        }
+                        HasBeenSpokenTo = true;
+                    }
+                }
+                goto normalAsk;
+            askBusy:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            askFinished:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            askFirst:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            askTalk:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            normalAsk:
+                ;
+            }
+            if ((Me.MsgIsHitBy("SCRIPT_NAME_HERO") ||
+                (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") &&
+                 !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) &&
+                !ParentClass.HasHeroEnflamedEntity(Me)) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                CScriptGameResourceObjectMovieBase speech_movie;
+                {
+                    Game.StartMovieSequence("", speech_movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    if (NextLine > 2) NextLine = 1;
+                    CCharString full_text_name = "TEXT_QST_B07_HENCHMAN_ATTACKED" + Me.GetDataString() + GFIntToCharString(NextLine);
+                    if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+                        MyEntityHandle.Speak(Game.GetHero(),full_text_name,GROUP_SELECT_NONE,false,true,false);
+                        while (MyEntityHandle.IsPerformingScriptTask()) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating()) goto hitBusy;
+                        }
+                        if (IsActiveThreadTerminating()) goto hitFinished;
+                    }
+                    ++NextLine;
+                }
+                goto normalHit;
+            hitBusy:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            hitFinished:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            normalHit:
+                ;
+            }
+        }
+#else
         void DoAskingHeroToTalkToAssassin();
+#endif
 #ifdef FABLE_RETAIL_MURDER_ASSASSIN_GUARD_MAIN_PASS32
         // FableWin Main +0x227 and +0x26f, both classes' PDB publics.
+#ifdef FABLE_RETAIL_ASSASSIN_GUARD_THANKS_PASS33
+        // 00eb5d50. Inline-budget: cancellation exits after the pause guard use
+        // the full movie destructor. Normal exits release the counted member.
+        void DoSayingThankYouToHero()
+        {
+            TRetVoid _Fail_Val;
+            if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                CScriptGameResourceObjectMovieBase speech_movie;
+                {
+                    Game.StartMovieSequence("", speech_movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    if (NextLine > 2) NextLine = 1;
+                    CCharString full_text_name = "TEXT_QST_B07_HENCHMAN_THANKS" + Me.GetDataString() + GFIntToCharString(NextLine);
+                    if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+                        MyEntityHandle.Speak(Game.GetHero(), full_text_name, GROUP_SELECT_NONE, false, true, false);
+                        while (MyEntityHandle.IsPerformingScriptTask()) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        }
+                        if (IsActiveThreadTerminating()) goto stopTalking;
+                    }
+                    ++NextLine;
+                }
+                goto talked;
+            stopTalking:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            talked:
+                ;
+            }
+            if ((Me.MsgIsHitBy("SCRIPT_NAME_HERO") ||
+                 (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") &&
+                  !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) &&
+                !ParentClass.HasHeroEnflamedEntity(Me)) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                CScriptGameResourceObjectMovieBase speech_movie;
+                {
+                    Game.StartMovieSequence("", speech_movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    if (Game.GetHealth(MyEntityHandle.GetScriptThing()) > 0.0f) {
+                        MyEntityHandle.Speak(Game.GetHero(), "TEXT_QST_B07_HENCHMAN_DOUBLE_CROSSED" + Me.GetDataString(), GROUP_SELECT_NONE, false, true, false);
+                        while (MyEntityHandle.IsPerformingScriptTask()) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating()) goto stopAttack;
+                        }
+                        if (IsActiveThreadTerminating()) goto stopAttack;
+                    }
+                    ParentClass.AssassinState = ASSASSIN_STATE_2;
+                }
+                goto attacked;
+            stopAttack:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            attacked:
+                ;
+            }
+        }
+#else
         void DoSayingThankYouToHero();
+#endif
         void AttackHero();
 #endif
     };

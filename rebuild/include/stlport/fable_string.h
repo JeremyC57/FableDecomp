@@ -53,6 +53,9 @@ static int __cdecl compare(const C* s1,const C* s2,size_t n) {
 #else
 public:static int __cdecl compare(const C*,const C*,size_t);
 #endif
+#ifdef FABLE_RETAIL_WIDE_LENGTH_PASS33
+    static C* move(C* dest, const C* source, size_t count) { return count ? static_cast<C*>(memmove(dest, source, count * sizeof(C))) : dest; }
+#endif
 #ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
     static void assign(C& out, const C& value) { out = value; }
 #endif
@@ -237,6 +240,12 @@ public:
     void _M_throw_length_error() const { puts("basic_string");abort(); }
     void _M_throw_out_of_range() const { puts("basic_string");abort(); }
 #else
+#ifdef FABLE_RETAIL_WIDE_LENGTH_PASS33
+    // The throw helper terminates with abort in the wide append owner.
+#if defined(FABLE_RETAIL_WIDE_APPEND_LENGTH_ERROR_PASS33) && defined(_MSC_VER)
+    __declspec(noreturn)
+#endif
+#endif
     void _M_throw_length_error() const;
     void _M_throw_out_of_range() const;
 #endif
@@ -269,6 +278,11 @@ public:
     enum { npos=-1 };
     allocator_type get_allocator() const { return this->_M_end_of_storage; }
     basic_string();
+#ifdef FABLE_RETAIL_WIDE_LENGTH_PASS33
+    basic_string(size_type count, C value, const A& a=A());
+    _Self& append(size_type count, C value);
+    void resize(size_type count, C value);
+#endif
     basic_string(const C* s,const A& a=A());
 #ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
     basic_string(const C* text, size_type count, const A& a=A()) : _Base(a) {

@@ -50,6 +50,9 @@ public:
     friend class CScopedCritical;
     CHandleBasedMemoryPool();
     virtual ~CHandleBasedMemoryPool();
+#ifdef FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_RESIZEPOOL
+    bool ResizePool(unsigned long newPoolSize, float timeBudget);
+#endif
     bool PartialDefragment(long size);                       // 0x00A02DF0 (?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z)
 protected:
     virtual void MoveResource(void*, long, void*, void*, unsigned long);
@@ -111,7 +114,7 @@ public:
     CCharString               Name;                          // +0x448
     _RTL_CRITICAL_SECTION     CriticalSection;               // +0x44c
 };
-FABLE_STATIC_ASSERT(sizeof(CHandleBasedMemoryPool) == 0x464);
+FABLE_STATIC_ASSERT_AT(114, sizeof(CHandleBasedMemoryPool) == 0x464);
 #endif
 #elif defined(FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL)
 #ifndef FABLE_ENGINE_CHANDLEBASEDMEMORYPOOL_H

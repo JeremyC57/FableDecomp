@@ -49,18 +49,104 @@ public:
     };
     class CM_RestartMarker : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_RESTART_MARKER_PASS33
+        // Inferred from FableWin module 23 fInlSpec on the constructor and factory.
+        CM_RestartMarker(CQ_OakValeBanditRaidScript& parent, CScriptDataBase* data, const CScriptThing& me)
+            : CEntityScriptBase(parent.Game, me), ParentClass(parent),
+              PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OakValeBanditRaidScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        {
+            return CCountedPointer<CEntityScriptBase>(new CM_RestartMarker(parent, data, me));
+        }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OakValeBanditRaidScript&,CScriptDataBase*,const CScriptThing&);
+#endif
         virtual CScriptBase* GetParentScript() const;
         CQ_SunnyvaleMasterData* GetMasterData();
     private:
         virtual void Init();
+#ifdef FABLE_RETAIL_RESTART_MARKER_PASS33
+        // Inferred from FableWin module 23. Keep ordinary release outside the pause scope.
+        virtual void Main()
+        {
+            if (IsActiveThreadTerminating())
+                return;
+            for (;;) {
+                {
+                    std::vector<CScriptThing> thing_vec;
+                    while (!ParentClass.OpenGates) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return;
+                    }
+                    if (IsActiveThreadTerminating())
+                        return;
+                    ParentClass.GateClosed = false;
+                    {
+                        CScriptGameResourceObjectScriptedThingBase seh_hero;
+                        if (seh_hero.IsValid())
+                            seh_hero.Release();
+                        while (!Game.StartScriptingEntity(Game.GetHero(), seh_hero, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating())
+#pragma inline_depth(0)
+                                return;
+#pragma inline_depth()
+                        }
+                        if (IsActiveThreadTerminating())
+#pragma inline_depth(0)
+                            return;
+#pragma inline_depth()
+                        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
+                        mymap["HERO"] = seh_hero;
+                        {
+                            CScriptGameResourceObjectMovieBase speech_movie;
+                            Game.StartMovieSequence("", speech_movie);
+                            {
+                                CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                                Game.FadeScreenOut(1.0f, 1.0f, CRGBColour(0,0,0,255));
+                                Game.Pause(1.0f);
+                                Game.FadeScreenIn();
+                                if (ParentClass.PopulateLevel()) {
+                                    if (IsActiveThreadTerminating()) {
+                                        goto cancelled;
+                                    }
+                                    RunCutsceneMacro("CS_BANDITRAID_GATEOPEN",mymap,0,0,false,false);
+                                } else {
+                                    if (IsActiveThreadTerminating()) {
+                                        goto cancelled;
+                                    }
+                                    RunCutsceneMacro("CS_BANDITRAID_GATEOPEN_NONE",mymap,0,0,false,false);
+                                }
+                            }
+                            goto completed;
+        cancelled:
+#pragma inline_depth(0)
+                            return;
+#pragma inline_depth()
+        completed:
+                            ;
+                        }
+#pragma inline_depth(0)
+                    }
+                    ParentClass.OpenGates = false;
+                    ParentClass.StopWhistling = false;
+                }
+#pragma inline_depth()
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return;
+            }
+        }
+#else
         virtual void Main();
+#endif
     protected:
         CQ_OakValeBanditRaidScript& ParentClass;
         CQ_SunnyvaleMasterData* PMasterData;
     };
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_OakValeBanditRaidScript)==0x78);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_OakValeBanditRaidScript::COakValeBanditRaidBandit)==0x1c);
+FABLE_STATIC_ASSERT_AT(64, sizeof(NScript::CQ_OakValeBanditRaidScript)==0x78);
+FABLE_STATIC_ASSERT_AT(65, sizeof(NScript::CQ_OakValeBanditRaidScript::COakValeBanditRaidBandit)==0x1c);
 #endif

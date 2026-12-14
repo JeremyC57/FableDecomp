@@ -18,6 +18,54 @@
 #include "engine/CTattooDef.h"
 #include "stlport/fable_containers.h"
 class CThingBaseDef;
+#ifdef FABLE_RETAIL_HERO_PARTICLE_MORPHS_PASS33
+#include "engine/EHeroMorphType.h"
+#include "engine/CVectorMap.h"
+#include "engine/CSubDefClassBase.h"
+#include "engine/CDefString.h"
+#include "engine/CIntelligentPointer.h"
+
+// EMeshLocationPoint and the entry layout come from FableWin TPI 26d69, 26d6d.
+enum EMeshLocationPoint {
+    MESH_LOCATION_NONE,
+    MESH_LOCATION_POS,
+    MESH_LOCATION_DUMMY,
+    MESH_LOCATION_HELPER
+};
+class CParticleMorphs {
+public:
+    class CEntry {
+    public:
+        EHeroMorphType MorphType;
+        bool Blending;
+        EMeshLocationPoint Location;
+        CDefString LocationName;
+        long LocationIndex;
+        long ParticleIndex;
+        long SecondParticleIndex;
+        float StartAtMorphStrength;
+        float EndAtMorphStrength;
+    };
+    bool GetAllMorphsOfType(EHeroMorphType, std::vector<CEntry>&) const;
+private:
+    typedef CVectorMap<EHeroMorphType, CEntry, CKeyPairCompareLess<EHeroMorphType, CEntry> > TMorphMultiMap;
+    TMorphMultiMap Morphs;
+};
+FABLE_STATIC_ASSERT(sizeof(CParticleMorphs::CEntry)==0x24);
+FABLE_STATIC_ASSERT(sizeof(CParticleMorphs)==0x10);
+
+class CHeroMorphDef : public CSubDefClassBase {
+public:
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CHeroMorphDef", -1); }
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+    virtual void Transfer(CPersistContext&);
+    unsigned char _unmodelled_25[0x48 - 0x25];
+    CParticleMorphs ParticleMorphs;
+    CParticleMorphs IdleParticleMorphs;
+};
+FABLE_STATIC_ASSERT(sizeof(CHeroMorphDef)==0x68);
+#endif
 #ifdef FABLE_RETAIL_CTCHEROMORPH_TATTOONAMES
 class CWideString;
 #endif
@@ -28,14 +76,32 @@ class CTCHeroMorph : public CTCAppearanceMorphBase {
 public:
     virtual void OnSerialise(CPersistContext& context, bool in_game);
 private:
+#ifdef FABLE_RETAIL_HERO_PARTICLE_MORPHS_PASS33
+    void AddParticles(EHeroMorphType type, float strength);
+    unsigned char _unmodelled_0c[8];
+    std::list<CIntelligentPointer<CThing> > ParticleEmitters;
+    std::list<CIntelligentPointer<CThing> > IdleParticleEmitters;
+#else
     unsigned char _unmodelled_0c[0x10];
+#endif
     std::vector<CDefPointer<const CThingBaseDef> > Tattoos;
 #ifdef FABLE_RETAIL_HERO_APPEARANCE_UPDATE_PASS30
     unsigned char _unmodelled_28[0x0c];
     long FrameTattoosChanged;
     unsigned char _unmodelled_38[8];
 #else
+#ifdef FABLE_RETAIL_HERO_ACTIVATE_PASS33
+    unsigned char _unmodelled_28[0x15];
+    bool Changed;
+    unsigned char _unmodelled_3e[2];
+protected:
+    void InitialiseCustomTattoos() const;
+public:
+    virtual void OnInitialActivate();
+private:
+#else
     unsigned char _unmodelled_28[0x18];
+#endif
 #endif
     float Strength, Berserk, Will, Skill, Age, Morality, Fatness, Tan;
     bool Teenager;
@@ -47,6 +113,9 @@ public:
     long GetFrameTattoosLastChanged() const { return FrameTattoosChanged; }
 #endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_APPEARANCE_MORPH; }
+#ifdef FABLE_RETAIL_SCRIPT_HERO_TATTOO_PASS33
+    void AddTattoo(const CThing& tattoo);
+#endif
 #ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
     float GetMorphStrength(EHeroMorphType morph_type) const;
 #endif

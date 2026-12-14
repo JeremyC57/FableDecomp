@@ -18,7 +18,11 @@ public:
 #ifdef FABLE_RETAIL_VECTOR_NORMALISE_PASS29
     const C4DVector& operator/=(float scale) { X /= scale; Y /= scale; Z /= scale; W /= scale; return *this; }
 #endif
+#ifdef FABLE_RETAIL_C4DVECTOR_DEFAULT_OUTOFLINE
+    C4DVector();
+#else
     C4DVector() { }
+#endif
     C4DVector(float x,float y,float z,float w) : X(x),Y(y),Z(z),W(w) { }
     C4DVector(const C3DVector& v,float w) : X(v.X),Y(v.Y),Z(v.Z),W(w) { }
     void Initialise(const C3DVector& vect,float w) { X=vect.X; Y=vect.Y; Z=vect.Z; W=w; }

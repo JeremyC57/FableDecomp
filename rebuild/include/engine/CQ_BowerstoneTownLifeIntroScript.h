@@ -30,7 +30,174 @@ public:
     bool ArenaFinished;                                                  // +0x48
     bool DoneGuardSpeech;                                                // +0x49
     bool PoshGuardComplete;                                              // +0x4a
+#ifdef FABLE_RETAIL_BOWERSTONE_GUARD_MAIN_PASS33
+    // Inferred: FableWin and Ego_r mark Main, Alloc, Init and GetParentScript inline.
+    class CBowerstoneIntroGuard : public CEntityScriptBase {
+    public:
+        CBowerstoneIntroGuard(CQ_BowerstoneTownLifeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me)
+
+#ifdef FABLE_TEST_LINK_SUBJECT
+        ;
+#else
+        : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+        {
+            PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
+        }
+#endif
+
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(
+            CQ_BowerstoneTownLifeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me)
+
+#ifdef FABLE_TEST_LINK_SUBJECT
+        ;
+#else
+        {
+            return CCountedPointer<CEntityScriptBase>(new CBowerstoneIntroGuard(parent, data, me));
+        }
+#endif
+
+        virtual CScriptBase* GetParentScript() const
+#ifdef FABLE_TEST_LINK_SUBJECT
+        ;
+#else
+        { return &ParentClass; }
+#endif
+
+    protected:
+        CQ_BowerstoneTownLifeIntroScript& ParentClass;
+        CQ_SunnyvaleMasterData* PMasterData;
+    private:
+        virtual void Init()
+
+#ifdef FABLE_TEST_LINK_SUBJECT
+        ;
+#else
+        {
+            Game.SetThingHasInformation(Me, false, true, false);
+            Game.EntitySetAsKillable(Me, false, true);
+        }
+#endif
+
+        virtual void OnPersist(CPersistContext&)
+#ifdef FABLE_TEST_LINK_SUBJECT
+        ;
+#else
+        {}
+#endif
+
+        virtual void OnPredicateFail()
+#ifdef FABLE_TEST_LINK_SUBJECT
+        ;
+#else
+        {}
+#endif
+
+        virtual void Main()
+
+#ifdef FABLE_TEST_LINK_SUBJECT
+        ;
+#else
+        {
+            TRetVoid _Fail_Val;
+            SetPredicate(CIsThingAlive(Me));
+            CScriptGameResourceObjectScriptedThingBase seh_me;
+            if (seh_me.IsValid()) seh_me.Release();
+            while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) {
+                _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            }
+
+            if (!ParentClass.DoneGuardSpeech) {
+                if (IsActiveThreadTerminating()) {
+                    _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                    return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+                }
+
+                std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
+                CScriptGameResourceObjectScriptedThingBase seh_Hero;
+                while (!Game.StartScriptingEntity(Game.GetHero(), seh_Hero, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                    Game.NewScriptFrame();
+                    if (IsActiveThreadTerminating()) {
+                        _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                        return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+                    }
+
+                }
+                if (IsActiveThreadTerminating()) {
+                    _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                    return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+                }
+
+                mymap["HERO"] = seh_Hero;
+                mymap["Guard"] = seh_me;
+                {
+                    // Inferred: the editor has just a movie local. This scope
+                    // owns that handle until after the pause guard exits.
+                    // Without it VC7.1 expands the counted release at +333.
+                    struct SpeechMovie {
+                        CScriptGameResourceObjectMovieBase movie;
+                    } speech;
+                    Game.StartMovieSequence("", speech.movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    Game.FixMovieSequenceCamera(true);
+                    RunCutsceneMacro("CS_BOWERSTONE_INTRO_TOWN", mymap, 0, 0, false, true);
+                    Game.FixMovieSequenceCamera(false);
+                    AddLogbookTutorialEntry("TEXT_QST_LOG_TOWNS_LAWANDORDER");
+                    AddLogbookTutorialEntry("TEXT_QST_LOG_TOWNS_PUBS");
+                    ParentClass.DoneGuardSpeech = true;
+                }
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+
+            if (seh_me.IsValid()) seh_me.Release();
+
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        }
+#endif
+
+    };
+#else
     class CBowerstoneIntroGuard;                                         // Alloc 0x00D24210
+#endif
     class CBowerstoneIntroGuardToPosh;                                   // Alloc 0x00D24330
 #ifdef FABLE_RETAIL_CQ_BOWERSTONETOWNLIFEINTROSCRIPT_ALLOC
     // Retail opt-in (NF436, row 0x00D253B0 Alloc): FableWin.pdb ??_7CQ_BowerstoneTownLifeIntroScript@NScript@@6B@ / LF_CLASS (all public: the user ctor, static
@@ -62,7 +229,7 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh)==0x1c);
+FABLE_STATIC_ASSERT_AT(65, sizeof(NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh)==0x1c);
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

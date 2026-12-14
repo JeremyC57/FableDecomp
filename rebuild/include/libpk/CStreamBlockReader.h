@@ -6,7 +6,11 @@ class CPooledResource;
 class CStreamBlockReader {
 public:
  virtual void Close();
+#ifdef FABLE_RETAIL_STREAM_SAMPLE_READ_PASS33
+ virtual bool Read(unsigned long,unsigned long,unsigned long,void*,void*,long);
+#else
  virtual bool Read(unsigned long,unsigned long,unsigned long,void*,CPooledResource*,long);
+#endif
  virtual unsigned long GetBlockSize();
 };
 unsigned long __fastcall GetStreamBlockOffset(CStreamBlockReader*,unsigned long);

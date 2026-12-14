@@ -25,7 +25,12 @@ public:
 #endif
     FABLE_SPAWNEDFUNC_INLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1), P1 par1)
         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) { }
+#ifdef FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+    // Shared slot 4 has its own 00DA77F0 owner. It expands the argument copy.
+    virtual void SuspendableProcess();
+#else
     virtual void SuspendableProcess() { (PClass->*Func)(Par1); StopRunning = true; }   // slot 4 (retail: the call, then StopRunning)
+#endif
 #ifdef FABLE_RETAIL_CSPAWNEDFUNC1_ORIGINAL_ACCESS
 protected:
 #endif

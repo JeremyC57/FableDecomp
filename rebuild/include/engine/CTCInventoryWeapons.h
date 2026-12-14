@@ -21,16 +21,49 @@ class CEnginePrimitiveHandle;                                            // engi
 #include "fable_string.h"
 class CThing;
 namespace NUISystem { class CComponent; class CList; class CManager; class CViewport; class CUIMiscThingsDef; }
+#ifdef FABLE_RETAIL_INVENTORY_WEAPONS_LIFETIME_PASS33
+#include "engine/CDefIndex.h"
+#else
 class CDefIndex {                                                        // Ego_r.pdb CDefIndex (4 bytes: long Val)
 public:
     long Val;
 };
+#endif
 class CTCInventoryWeapons : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+#ifdef FABLE_RETAIL_INVENTORY_WEAPONS_LIFETIME_PASS33
 public:
+    static CTCBase* __fastcall Alloc(CThing&);
+    virtual ~CTCInventoryWeapons();
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);
+    virtual void OnKill();
+    virtual void GlobalUpdate(bool);
+    virtual void OpenInventory();
+    virtual void CloseInventory();
+    virtual void OnItemHighlighted(long);
+    virtual CThing* GetItemOfTypeInInventory(long);
+    virtual void ProcessButtonAHeld();
+    virtual void ProcessButtonBHeld();
+    virtual void ProcessButtonBReleased();
+    virtual void ReturnAllConfiscatedItems();
+    virtual const std::vector<long>& GetInitialItems() const;
+    virtual CWideString GetScreenName() const;
+protected:
+    virtual void OnSerialise(CPersistContext&, bool);
+    virtual void OnItemAdded(long, bool, bool);
+#endif
+public:
+#ifdef FABLE_RETAIL_INVENTORY_SELECT_PASS33
+    virtual void OnItemSelected(long itemDefIndex, bool& handled);
+#endif
 #ifdef FABLE_RETAIL_CDRAWABILITYBUTTONS_TEST_CTORS_PASS27
     CTCInventoryWeapons(CThing&);
 #endif
 
+#ifdef FABLE_RETAIL_INVENTORY_HIGHLIGHT_PASS33
+    void SetHighlightedWeaponAsActiveWeapon();
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYWEAPONS_PROCESSBUTTONARELEASED
     // NF95 opt-in (q11234, row 0x005C2E2A): Ego_r.pdb (0x00624FB7) + FableWin.pdb (0x0238044C) ?ProcessButtonAReleased@CTCInventoryWeapons@@UAEXXZ,
     // an override of the base virtual. Declaration only: no layout change.

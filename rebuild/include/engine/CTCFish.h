@@ -22,6 +22,9 @@ public:
 #endif
     float GetLength() const { return Length; }
     float GetWeight() const { return Weight; }
+#ifdef FABLE_RETAIL_FISHING_UPDATE_PASS33
+    float GetSpeed() const { return Speed; }
+#endif
 #ifdef FABLE_RETAIL_CTCFISH_MOSTRECENTFISHWEIGHT
     // NF92 opt-in (round 7, q11209 row 0x005BEDCB NInventory::CItem::UpdateItemStats): Ego_d.pdb PUB32 ?MostRecentFishWeight@CTCFish@@2MA
     // (public static float), retail 0x013BAE80: CGameScriptInterface::UpdateFishWeight 0x008959B0 stores the caught fish's Weight (+0x14)

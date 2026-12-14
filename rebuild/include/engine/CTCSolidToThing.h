@@ -20,9 +20,16 @@ public:
 #ifdef FABLE_RETAIL_CTCSOLIDTOTHING_CTOR_PASS23
     // Both original PDB constructor PUBLICs; declaration only.
     CTCSolidToThing(CThing&);
+#ifdef FABLE_RETAIL_SOLID_TO_THING_LIFETIME_PASS33
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+#endif
 #endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_SOLID_TO_THING; }
     void AddThingNotSolidTo(const CThing* thing);                    // 0x00770FA0
+#ifdef FABLE_RETAIL_CTCSOLIDTOTHING_FRAME_PASS33
+    virtual void FrameUpdate();
+#endif
 #ifdef FABLE_RETAIL_CTCSOLIDTOTHING_REMOVETHINGNOTSOLIDTO
     // Overlay opt-in (row 0x009735D0): Ego_r.pdb / FableWin.pdb ?RemoveThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z, out of
     // line at 0x00770F20 (landed). Declaration only; no layout change.

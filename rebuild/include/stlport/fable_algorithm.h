@@ -133,6 +133,9 @@ template <class It, class F> F FABLE_FASTCALL for_each(It first, It last, F f); 
 // native004b8e40 searches CCharString pointers, first/last in ecx/edx.
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
 // Original STLport4.6.2 _algobase.c:98-139; tag never escapes the complete body.
+#ifdef FABLE_RETAIL_TRIGGERER_RANGE_CALLS_PASS33
+template<class It,class T> It FABLE_FASTCALL __find(It first,It last,const T& value,const random_access_iterator_tag&);
+#else
 template<class It,class T> inline It FABLE_FASTCALL __find(It first,It last,const T& value,const random_access_iterator_tag&){
  typename iterator_traits<It>::difference_type trip_count=(last-first)>>2;
  for(;trip_count>0;--trip_count){
@@ -148,6 +151,7 @@ template<class It,class T> inline It FABLE_FASTCALL __find(It first,It last,cons
  case 0:default:return last;
  }
 }
+#endif
 template<class It,class T> inline It FABLE_FASTCALL find(It first,It last,const T& value) {
 #elif defined(FABLE_RETAIL_STLP_FIND_NOINLINE_BODY)
 // Retail opt-in (wf15 row 0x007BF510 CTCShotDefinitionBase::OnCollision): the same STLport 4.6 _algobase.c body, called out of

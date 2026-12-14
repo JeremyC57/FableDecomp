@@ -28,10 +28,29 @@ namespace NUISystem { class CComponent; class CYesNo; }
 #if defined(FABLE_RETAIL_CTCINGAMEMENU_SAVEGAME) && (!defined(FABLE_RETAIL_CTCINGAMEMENU_SAVELOAD) || !defined(FABLE_RETAIL_CTCINGAMEMENU_VIDEODIALOGS))
 #error "CTCInGameMenu SaveGame needs the SAVELOAD and VIDEODIALOGS layouts"
 #endif
+#ifdef FABLE_RETAIL_MENU_CLEANUP_PASS33
+#include "engine/CInventoryDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/CEnginePrimitiveHandle.h"
+namespace std {
+template<> vector<CEnginePrimitiveHandle>::~vector();
+template<> vector<CCharString>::~vector();
+template<> vector<CWideString>::~vector();
+}
+#endif
 class CTCInGameMenu : public CTCBase {
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_IN_GAME_MENU; }
+#ifdef FABLE_RETAIL_MENU_CLEANUP_PASS33
+    virtual ~CTCInGameMenu();
+    virtual void OnCreate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);
+    virtual CCharString GetClassTypeName() const;
+#endif
     bool IsOpen() const { return InGameMenuOpen; }
+#ifdef FABLE_RETAIL_MENU_CLEANUP_PASS33
+    void SetPDef(long globalDefIndex);
+#endif
     bool VerifySignatureCached(const CWideString&);                  // 0x0047ED0A
 #ifdef FABLE_RETAIL_CTCINGAMEMENU_CLOSEINGAMEMENU
     // Opt-in (agent DEF, 2026-12-06, row 0x006362D0 CPlayer::UninitModeNavigateInGameMenu): Ego_r.pdb + FableWin.pdb
@@ -100,13 +119,24 @@ private:
     EScreenType   ActiveScreen;                                      // +0x18
     unsigned char _pad_0x1c[0x28 - 0x1c];
 #else
+#ifdef FABLE_RETAIL_MENU_CLEANUP_PASS33
+    CDefPointer<const CInventoryDef> PDef;
+    long GlobalDefIndex;
+    unsigned char _pad_0x18[0x28 - 0x18];
+#else
     unsigned char _pad_0x0d[0x28 - 0x0d];
+#endif
 #endif
     std::vector<CWideString> FileNames;                              // +0x28
 #ifdef FABLE_RETAIL_CTCINGAMEMENU_SAVEGAME
     // Ego_r / FableWin original member; STLport vector is twelve bytes in retail.
     std::vector<CDateAndTime> FileTimes;                              // +0x34
+#ifdef FABLE_RETAIL_MENU_CLEANUP_PASS33
+    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;
+    std::vector<CEnginePrimitiveHandle> MenuPrimitiveHandles;
+#else
     unsigned char _pad_0x40[0x58 - 0x40];
+#endif
 #else
     unsigned char _pad_0x34[0x58 - 0x34];                            // +0x34 FileTimes, PrimitiveHandles, MenuPrimitiveHandles
 #endif
@@ -126,7 +156,12 @@ private:
 #ifdef FABLE_RETAIL_CTCINGAMEMENU_SAVELOAD
 #ifdef FABLE_RETAIL_CTCINGAMEMENU_VIDEODIALOGS
 #ifdef FABLE_RETAIL_CTCINGAMEMENU_SAVEGAME
+#ifdef FABLE_RETAIL_MENU_CLEANUP_PASS33
+    double LastRenderTime;
+    bool OpenInventory;
+#else
     unsigned char _pad_0x9c[0xac - 0x9c];
+#endif
     NUISystem::CYesNo* m_pOKDialog;                                  // +0xac
 #else
     unsigned char _pad_0x9c[0xb0 - 0x9c];

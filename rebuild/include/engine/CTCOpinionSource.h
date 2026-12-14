@@ -24,6 +24,9 @@
 #include "engine/CFactionDef.h"
 #include "engine/CDefPointer.h"
 #endif
+#ifdef FABLE_RETAIL_OPINION_SOURCE_POP_PASS33
+#include "stlport/fable_containers.h"
+#endif
 class CTCOpinionSource : public CTCBase {
 #ifdef FABLE_RETAIL_GREETING_PASS23
 public:
@@ -32,6 +35,9 @@ public:
 private:
 #endif
 public:
+#ifdef FABLE_RETAIL_CTCOPINIONSOURCE_NAMED_SOURCE_PASS33
+    bool PushNewSourceDef(const class CCharString&);
+#endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_OPINION_SOURCE; }
 #ifdef FABLE_RETAIL_OPINION_FILTER_PASS27
     bool IsReactToSelfPermitted() const { return ReactToSelfPermitted; }
@@ -43,6 +49,11 @@ public:
     const bool* PeekReactionFlags() const { return ReactionFlags; }
 #endif
     bool IsAlwaysAwareOf() const { return AlwaysAwareOf; }
+#ifdef FABLE_RETAIL_OPINION_SOURCE_POP_PASS33
+    bool SetupFromDef(long defIndex);                     // 007713c0
+    bool PopCurrentSourceDef();                           // 00771510
+    bool IsClearOfDefs() const { return DefStack.empty(); }
+#endif
 #ifdef FABLE_RETAIL_GET_OPINIONS_PASS30
     bool PeekBypassesPersonality() const { return BypassesPersonality; }
     bool PeekRelativeEffect() const { return RelativeEffect; }
@@ -69,7 +80,11 @@ public:
     void PostVirtualDeed(EOpinionDeedType deed, float duration);         // 0x007712F0
 #endif
 private:
+#ifdef FABLE_RETAIL_OPINION_SOURCE_POP_PASS33
+    std::vector<long> DefStack;                          // +0x0c, Ego_r, three STLport pointers
+#else
     unsigned long    DefStack_[3];                       // +0x0c std::vector<long> DefStack (retail STLport, 12 bytes)
+#endif
     bool             UseNavLineOfSight;                  // +0x18
     bool             WitnessesWillNotAttack;             // +0x19
     bool             WitnessesWillOverrideFactionEnemy;  // +0x1a

@@ -103,6 +103,11 @@ public:
 #endif
     // Codex pass 13 (rows 0x00EEDC20 / 0x00E8BEF0): FableWin ??0CRGBColour@@QAE@EEE@Z, inline in retail (R, G, B then A = 0xFF stored
     // in order through Initialise).
+#ifdef FABLE_RETAIL_CRGBCOLOUR_CTOR3_FORCEINLINE
+    // Inline-budget opt-in (row 0x00F1EED0 CQ_ArenaScript::PlayWave): the FableWin three-channel constructor, forced; retail stores
+    // R, G, B, A = 0xFF in place for the cold final FadeScreenOut argument (plain inline: 11 hunks).
+    FABLE_FORCEINLINE
+#endif
     CRGBColour(unsigned char r,unsigned char g,unsigned char b) { Initialise(r,g,b,255); }
 #elif defined(FABLE_RETAIL_CRGBCOLOUR_DWORD_COPY)
     // Retail opt-in (chunk 1018, row 0x00405220 TransferIMEColour): the PDB copy constructor ??0CRGBColour@@QAE@ABV0@@Z copies the

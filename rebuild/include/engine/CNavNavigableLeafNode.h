@@ -55,6 +55,10 @@ public:
 };
 class CNavNavigableLeafNode : public CANavQuadTreeNode {
 public:
+#ifdef FABLE_RETAIL_NAV_LEAF_DTOR_PASS33
+    // The deleting destructor calls the out-of-line destructor at 00A76A80.
+    virtual ~CNavNavigableLeafNode();
+#endif
 
 #ifdef FABLE_RETAIL_NAV_BUILD_LEAF_VTABLE_PASS30
     // The editor donor and retail vtable identify these derived overrides.

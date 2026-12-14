@@ -22,6 +22,27 @@ class CCardDef : public CParentDefClassBase {
 public:
 #ifdef FABLE_RETAIL_CCARDDEF_CTOR_PASS29
     CCardDef();
+#ifdef FABLE_RETAIL_CCARDDEF_COPY_EMISSION_PASS33
+    CCardDef(const CCardDef& other);
+#endif
+#ifdef FABLE_RETAIL_CCARDDEF_VALUE_ASSIGNMENT_PASS33
+    // All three PDBs name the CCardDef assignment. The card draw copies
+    // the resource and definition fields inline, then assigns the vector.
+    CCardDef& operator=(const CCardDef& other)
+    {
+        CDefPointeeBase::operator=(other);
+        PDefManager = other.PDefManager;
+        GlobalIndex = other.GlobalIndex;
+        Setup = other.Setup;
+        Template = other.Template;
+        DefaultValsApplied = other.DefaultValsApplied;
+        InstantiationName = other.InstantiationName;
+        SubDefInfoMap = other.SubDefInfoMap;
+        CardName = other.CardName;
+        CardVal = other.CardVal;
+        return *this;
+    }
+#endif
 #endif
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19
@@ -30,6 +51,19 @@ public:
     long          CardVal;                                  // +0x40
 };
 #ifdef FABLE_RETAIL_CCARDDEF_CTOR_PASS29
+#ifdef FABLE_RETAIL_CCARDDEF_COPY_EMISSION_PASS33
+// FableWin 01C3FF35 and Ego_r 00507DD7 identify the ordinary copy constructor.
+// Its size-mode placement copy emits the 28-byte scalar deleting destructor at
+// 004EC0D4. The default constructor at 007D7A00 expands both base constructors.
+inline CCardDef::CCardDef(const CCardDef& other)
+    : CParentDefClassBase(other), CardName(other.CardName), CardVal(other.CardVal)
+{
+}
+template void std::_Construct<CCardDef, CCardDef>(CCardDef*, const CCardDef&);
+#ifdef _MSC_VER
+#pragma optimize("t", on)
+#endif
+#endif
 inline CCardDef::CCardDef() {}
 #endif
 #if defined(_MSC_VER) && defined(FABLE_RETAIL_CCARDDEF_CTOR_PASS29)

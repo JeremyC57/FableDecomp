@@ -37,6 +37,12 @@ protected:
     std::basic_string<unsigned short> Data;
 public:
     long NoRefs;
+#ifdef FABLE_RETAIL_WIDE_LENGTH_PASS33
+    // Original 02F69670, 02F69710 and 02F697A0, lib_wide_string.
+    CWideStringData(long length) : Data((unsigned int)length, L' '), NoRefs(1) {}
+    void Resize(long length) { Data.resize(length, 0); }
+    void SetChar(long position, wchar_t value) { Data[position] = value; }
+#endif
 #ifdef FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
     // Original lib_wide_string constructors. Both allocation paths expand these.
     FABLE_FORCEINLINE CWideStringData(const wchar_t* text) : Data(text), NoRefs(1) {}
@@ -185,6 +191,21 @@ protected:
     void DeallocateData() { if(PData) { delete[] PData; PData=0; } }
 #endif
 public:
+#ifdef FABLE_RETAIL_CCHARSTRING_FAST_LESS_THAN_PASS33
+    FABLE_FORCEINLINE bool FastLessThan(const CBasicString& other) const {
+        if (StringLength < other.StringLength) return true;
+        if (StringLength > other.StringLength) return false;
+        const unsigned long* left = reinterpret_cast<const unsigned long*>(PData);
+        const unsigned long* right = reinterpret_cast<const unsigned long*>(other.PData);
+        for (unsigned long i=0; i<StringLength; i+=sizeof(unsigned long)/sizeof(T)) {
+            if (*left < *right) return true;
+            if (*left > *right) return false;
+            ++left;
+            ++right;
+        }
+        return false;
+    }
+#endif
 #ifdef FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
     // Original02F65050 calls DeallocateData then clears lengths, preserving both flag bits.
     ~CBasicString() { DeallocateData(); StringLength=0; DataLength=0; }
@@ -597,6 +618,12 @@ protected:
     // 0x0099B560). Declaration only (FABLE_RETAIL_CWIDESTRING_REPLACE_PASS24 declares the same member).
     void MakeOwnCopyOfData();
 #endif
+#ifdef FABLE_RETAIL_WIDE_LENGTH_PASS33
+    // FableWin 02F66E00, unsigned long overload.
+    CWideStringData* AllocStringData(unsigned long length) {
+        return new CWideStringData(length);
+    }
+#endif
     CWideStringData* AllocStringData(                          // 0x0099B3C0 protected (Ego_r / FableWin: IAE)
         const wchar_t* text,
         long length);
@@ -656,9 +683,25 @@ CWideString FABLE_FASTCALL operator+(
     const wchar_t* left,
     const CWideString& right);
 
+#ifdef FABLE_RETAIL_SCRIPT_LITERAL_EQUALITY_PASS33
+// Inferred: these three script comparisons expand the null arm and call
+// CBasicString<char>::Compare. Keep that expansion local to the script TU.
+// This is a source helper only. It has no independent retail address.
+static bool ScriptTextEquals(const CCharString& value, const char* text);
+#ifdef FABLE_RETAIL_SCRIPT_NAMED_COMPARISON_PASS33
+static bool ScriptValueEquals(const CCharString& value, const char* text);
+#endif
+#endif
+
 class CCharString
 {
 public:
+#ifdef FABLE_RETAIL_SCRIPT_LITERAL_EQUALITY_PASS33
+    friend bool ScriptTextEquals(const CCharString& value, const char* text);
+#ifdef FABLE_RETAIL_SCRIPT_NAMED_COMPARISON_PASS33
+    friend bool ScriptValueEquals(const CCharString& value, const char* text);
+#endif
+#endif
 #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
     CCharString(class CAFile& file,long length);
     bool FastCompare(const CCharString& other) const;
@@ -791,7 +834,11 @@ public:
     // Same result as the default spelling.
     long GetLength() const { if (PStringData == 0) return 0; else return (long)PStringData->Data.GetLength(); }
 #else
+#ifdef FABLE_RETAIL_CCHARSTRING_GETLENGTH_DECL_PASS33
+    long GetLength() const;
+#else
     long GetLength() const { return PStringData==0 ? 0 : (long)PStringData->Data.GetLength(); }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCHARSTRING_FORCEINLINE_ISEMPTY
     // Per-TU inline opt-in (p25O, row 0x00960120 CAIStateGroup_DeedReactionRoot::Update; like FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ):
@@ -859,7 +906,11 @@ public:
     // select spelling above gives [ecx+eax] at the first site only (the second site's text then outranks the offset for eax).
     const char* GetAsCharArray() const { if (PStringData==0) return &NullChar; return PStringData->Data.PeekData(); }
 #else
+#ifdef FABLE_RETAIL_CCHARSTRING_GETASCHARARRAY_DECL_PASS33
+    const char* GetAsCharArray() const;
+#else
     const char* GetAsCharArray() const { return PStringData==0 ? &NullChar : PStringData->Data.PeekData(); }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCHARSTRING_CONTAINS
     // Retail opt-in (chunk 788, row 0x00E693F0 NScript::CV_ChapelOfEvilScript::Main): FableWin.pdb ?Contains@CCharString@@QBE_NABV1@@Z
@@ -1029,6 +1080,32 @@ private:
 #endif
 };
 
+#ifdef FABLE_RETAIL_SCRIPT_LITERAL_EQUALITY_PASS33
+static FABLE_FORCEINLINE bool ScriptTextEquals(const CCharString& value, const char* text)
+{
+    if (!value.PStringData) {
+        if (strcmp(text, "") == 0) return true;
+    } else {
+        return value.PStringData->Data == text;
+    }
+    return false;
+}
+#ifdef FABLE_RETAIL_SCRIPT_NAMED_COMPARISON_PASS33
+// Inferred: 00DF6010 compares the returned strings using a named basic
+// string reference. Neither internal comparison survives the retail link.
+static FABLE_FORCEINLINE bool ScriptValueEquals(const CCharString& value, const char* text)
+{
+    if (!value.PStringData) {
+        if (strcmp(text, "") == 0) return true;
+    } else {
+        const CBasicString<char>& data = value.PStringData->Data;
+        return data == text;
+    }
+    return false;
+}
+#endif
+#endif
+
 #ifdef FABLE_RETAIL_TAVERN_SERVING_PASS29
 long FABLE_FASTCALL GFCharStringToInt(const CCharString&);
 #endif
@@ -1197,4 +1274,68 @@ inline const CCharString& CCharString::operator+=(const CCharString& other) {
     return *this;
 }
 #endif
+#endif
+#ifdef FABLE_RETAIL_WIDE_LITERAL_PASS33
+inline CWideString::CWideString(const wchar_t* text) : PStringData(0)
+{
+    ++NoStrings;
+    UnassignString();
+    // The literal constructor calls AllocStringData out of line at 0099B70B.
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+    if (text && *text) PStringData = AllocStringData(text, -1);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+}
+
+#endif
+
+// Pass 33. One selectable body for calls and copies in lib_wide_string.
+// Fidelity: scaffolding, not retail. The editor defines these members in
+// the source unit. These opt-ins expose the same bodies to separate owners.
+#ifdef FABLE_RETAIL_WIDE_ALLOC_PASS33
+inline CWideStringData* CWideString::AllocStringData(const wchar_t* text, long length)
+{
+    return length == -1 ? new CWideStringData(text) : new CWideStringData(text, length);
+}
+#endif
+#ifdef FABLE_RETAIL_WIDE_COPY_PASS33
+inline void CWideString::MakeOwnCopyOfData()
+{
+    if (PStringData && PStringData->NoRefs > 1) {
+        CWideStringData* copy = AllocStringData(PStringData->PeekStringData(), -1);
+        UnassignString();
+        PStringData = copy;
+    }
+}
+#endif
+#ifdef FABLE_RETAIL_WIDE_CONVERT_PASS33
+inline CWideString::operator const wchar_t*() const { return GetAsCharArray(); }
+#endif
+#ifdef FABLE_RETAIL_WIDE_DEFAULT_PASS33
+inline CWideString::CWideString() : PStringData(0) { ++NoStrings; }
+#endif
+#ifdef FABLE_RETAIL_WIDE_DESTROY_PASS33
+inline CWideString::~CWideString() { UnassignString(); --NoStrings; }
+#endif
+#ifdef FABLE_RETAIL_WIDE_ASSIGN_PASS33
+inline const CWideString& CWideString::operator=(const CWideString& other)
+{
+    SetString(other);
+    return *this;
+}
+#endif
+#ifdef FABLE_RETAIL_WIDE_APPEND_PASS33
+inline const CWideString& CWideString::operator+=(const CWideString& other)
+{
+    if (PStringData) {
+        MakeOwnCopyOfData();
+        PStringData->Append(other, -1);
+    } else {
+        SetString(other);
+    }
+    return *this;
+}
 #endif

@@ -58,6 +58,9 @@ public:
     // `mov ecx,[eax+10h] ; test ecx,ecx`), over Ego_r.pdb Title +0x10 (EHeroTitle) and HeroTitleObjectDef +0x14 split out of the opaque
     // bytes before PHeroTitleSubDef. Same layout.
     EHeroTitle GetTitle() const { return Title; }
+#ifdef FABLE_RETAIL_HERO_TITLE_ASSIGN_PASS33
+    void SetTitle(long titleDefIndex);  // 006ca400, as in the CTCHERO_TITLE view
+#endif
 private:
     unsigned char _before_title[0x10-sizeof(CTCBase)];
     EHeroTitle Title;                                                    // +0x10

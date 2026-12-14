@@ -4,7 +4,11 @@
 #include "engine/CBaseObject.h"
 #ifdef FABLE_RETAIL_CPARTICLEEMITTER_STARTFRAME_PASS23
 #include "engine/NParticleEngine_CEmitterDatabaseSerialiseInfo.h"
+#ifdef FABLE_RETAIL_PARTICLE_EMITTER_VISIBILITY
+#include "engine/CParticleUpdateParameters.h"
+#else
 #include "engine/NParticleEngine_CParticleUpdateParameters.h"
+#endif
 #include "engine/CEnginePrimitiveHandle.h"
 #include "engine/C3DOrientationInterpolator.h"
 #include "engine/C3DPositionInterpolator.h"
@@ -41,6 +45,17 @@ float __fastcall GetFadeOutStartDistance();float __fastcall GetFadeInStartDistan
 // Layout: Ego_r complete original fields, native vector12/update36; size0x16c.
 class CParticleEmitter:public CBaseObject {
 public:CParticleEmitter();virtual ~CParticleEmitter();
+#ifdef FABLE_RETAIL_PARTICLE_EMITTER_CURRENT_POS
+ // Both the FableWin emitter visibility fallback and the accessor call the matrix translation getter.
+ C3DVector GetCurrentPos() const;
+#endif
+#ifdef FABLE_RETAIL_PARTICLE_EMITTER_VISIBILITY
+ float GetFadeAlpha(float) const;
+#endif
+#ifdef FABLE_RETAIL_EMITTER_NAME_PASS33
+ // FableWin.pdb: ?GetName@CParticleEmitter@NParticleEngine@@QBEABVCCharString@@XZ.
+ const CCharString& GetName() const { return Name; }
+#endif
 #ifdef FABLE_RETAIL_EMITTER_CAMERA_ATTACHMENT_PASS29
  CRightHandedSet GetCurrentOrientation() const;
  const C3DVector& PeekEndPos() const { return PositionInterpolator.EndPosition; }
@@ -128,12 +143,21 @@ public:
 #endif
 protected:
  std::vector<CCountedPointer<CParticleSystem> > ParticleSystems;
+#if defined(FABLE_RETAIL_CPARTICLEEMITTER_CLEAR_ALL_PASS33) && !defined(FABLE_RETAIL_EMITTER_MANAGER_PREPARE_PASS32)
+public:
+ void ClearAllParticles(CIEngine*);
+protected:
+#endif
 #ifdef FABLE_RETAIL_CPARTICLEEMITTER_STARTFRAME_PASS23
  CParticleUpdateParameters<unsigned long,unsigned long> UpdateParameters;
  CEnginePrimitiveHandle PrimitiveGroupHandle;
 #else
  unsigned char UpdateParameters[36]; // Original NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>, unaccessed composite.
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_CLEAR_ALL_PASS33
+ CEnginePrimitiveHandle PrimitiveGroupHandle;
+#else
  unsigned char PrimitiveGroupHandle[8]; // Original CEnginePrimitiveHandle, unaccessed composite.
+#endif
 #endif
  unsigned short Priority:3;
  unsigned short IsScreenDisplacement:1;

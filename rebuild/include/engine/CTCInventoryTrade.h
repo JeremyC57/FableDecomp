@@ -32,6 +32,9 @@
 namespace NUISystem { class CComponent; class CList; class CViewport; }
 class CHairCardDef;
 class CTCInventoryTrade : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+#ifdef FABLE_RETAIL_TEST_ACCESS_0059FC17
+    friend struct Fixture0059fc17;
+#endif
 public:
     enum EInventoryCategoryIdentifier { INVENTORY_CATEGORY_UNKNOWN = 0 };   // W4EInventoryCategoryIdentifier@1@ (enumerators unproven)
     // W4EItem_Menu_Type@1@ (GetTypeFromDefIndexPC / GetMenuBranchFromDefIndexPC): 0 clothes, 1 weapons, 2 items -- the switch arms of
@@ -39,6 +42,22 @@ public:
     // GetTypeFromDefIndexPC 0x0059C447 returns 1 for the weapon categories, 0 for the clothing ones, 2 otherwise.
     // Enumerators as spelled in the LF_ENUMERATE records of Ego_r.pdb, Ego_d.pdb, FableWin.pdb and the Anniversary 360 PDB (2026-11-20).
     enum EItem_Menu_Type { MENU_TYPE_CLOTHING = 0, MENU_TYPE_WEAPONS = 1, MENU_TYPE_ITEMS = 2 };
+#ifdef FABLE_RETAIL_TRADE_DESTRUCTOR_PASS33
+    virtual ~CTCInventoryTrade();
+    // Ego_r and FableWin public overrides. The trade screen uses both
+    // 01253034 and the secondary table 0125301c at offset 0x130.
+    virtual void OnCreate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+    virtual void OnKill();
+    virtual CCharString GetClassTypeName() const;
+    virtual void GlobalUpdate(bool paused);
+    virtual void OnItemSelected(long itemDefIndex, bool& handled);
+    virtual void OnItemHighlighted(long itemDefIndex);
+    virtual void ProcessInventoryInputUp();
+    virtual void ProcessInventoryInputDown();
+    virtual void ProcessButtonAReleased();
+    virtual CWideString GetScreenName() const;
+#endif
 #ifdef FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29
     void ResetInventoryTradeItems();
 #else

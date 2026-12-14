@@ -8,7 +8,11 @@ protected:
     const Second& F2;
 public:
     CFilter_Bind2(const First& a,const Second& b):F1(a),F2(b){}
+#ifdef FABLE_RETAIL_BOUND_SCAN_FILTER_INLINE
+    template<class T> FABLE_FORCEINLINE bool operator()(const T& thing) const { return F1(thing) && F2(thing); }
+#else
     template<class T> bool operator()(const T& thing) const { return F1(thing) && F2(thing); }
+#endif
 };
 template<class First,class Second>
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST

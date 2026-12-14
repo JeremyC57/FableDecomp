@@ -39,6 +39,14 @@ namespace NUISystem { class CComponent; class CList; class CZoomingComponent; }
 // Layout: original TPI2aa6d and native constructor allocation258. The selected
 // serialiser independently addresses every used member at the offsets below.
 class CTCInventoryMap : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+#ifdef FABLE_RETAIL_TEST_ACCESS_00605CE0
+    friend struct Fixture00605ce0;
+#endif
+#ifdef FABLE_RETAIL_INPUT_PAN_MAP_PASS33
+public:
+    void PanMap(C2DVector delta);
+private:
+#endif
 public:
 #ifdef FABLE_RETAIL_CTCINVENTORYMAP_STATGETINTERFACETYPE
  // Retail opt-in (agent4007, row 0x0061B610 CTCInventoryQuests::ConstructQuestList): FableWin.pdb
@@ -82,6 +90,11 @@ public:
  };
 protected:
  virtual void OnSerialise(CPersistContext&,bool);
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_OPEN_PASS33
+public:
+ virtual void OpenInventory();
+protected:
+#endif
  std::vector<long> VisitedRegions;
  float AccumFadeTime;
 #ifdef FABLE_RETAIL_CTCINVENTORYMAP_LOGBOOK
@@ -123,7 +136,16 @@ private:
  NUISystem::CList* MapList;
  std::map<long,CRegion> MapRegions;
 #else
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_FINDTELEPORTS
+ std::vector<long> TeleportRegions;
+ unsigned char MapList[4],MapRegions[12];
+ void FindTeleports();
+#ifdef FABLE_TEST_ACCESS_005FC620
+ friend struct Fixture005fc620;
+#endif
+#else
  unsigned char TeleportRegions[12],MapList[4],MapRegions[12];
+#endif
 #endif
  C2DBoxI MapBox;
  bool WorldMapActive;

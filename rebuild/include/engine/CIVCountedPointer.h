@@ -32,7 +32,9 @@ public:
     // Inline-budget: retail expands the smart pointer destructor inside the 93-byte handle destructor.
     FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
 #else
-#if defined(FABLE_RETAIL_CTHINGMARKER_DRAW_PASS29)
+#if defined(FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_POINTEE_PASS33)
+    ~CIVCountedPointer() { if (Object) Object->Release(); }
+#elif defined(FABLE_RETAIL_CTHINGMARKER_DRAW_PASS29)
     ~CIVCountedPointer() { if (Object) Object->Release(); }
 #elif defined(FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR)
     // Nested opt-in (chunk 2013, row 0x00595CC1 CFrontEndManager::ConstructFileDescription, a `#pragma optimize("s")` TU): as

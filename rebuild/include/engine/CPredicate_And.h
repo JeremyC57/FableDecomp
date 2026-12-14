@@ -28,6 +28,9 @@ public:
 #else
     virtual ~CPredicate_And();                                           // slot 2
 #endif
+#ifdef FABLE_RETAIL_PREDICATE_AND_PRIVATE_PASS25
+private:
+#endif
     P1 Predicate1;                                                       // +0x04
     P2 Predicate2;
 };

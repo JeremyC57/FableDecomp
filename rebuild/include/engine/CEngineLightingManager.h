@@ -223,6 +223,13 @@ public:
     // Opt-in (bwf1 / agentC2, row 0x00BB3E80): Ego_r.pdb / FableWin.pdb ?SetupShaderSpotLight@CEngineLightingManager@@QAEXABVCMatrix3x4@@@Z (0x00B47390).
     void SetupShaderSpotLight(const CMatrix3x4& transform);              // 0x00B47390
 #endif
+#ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_SPOTLIGHT_REFLECTION
+    // Opt-in (wfE7, row 0x00BD3070; chunk 4010 text): Ego_r.pdb / FableWin.pdb ?SetupShaderSpotLight@CEngineLightingManager@@QAEXXZ (0x00B47310,
+    // called with no argument at 0x00BD3BFA) and the FableWin.pdb inline ?PeekPrimitiveReflectionColour@CEngineLightingManager@@QBEABVCRGBFloatColour@@XZ
+    // (14i/36b): ThemeChannels[CurrentThemeChannel.ChannelIndex0].ReflectionColour (0x00BD3D78..0x00BD3D8A: movzx [+0xE0], imul 70h, + [+0x3C] + 30h).
+    void SetupShaderSpotLight();                                          // 0x00B47310
+    const CRGBFloatColour& PeekPrimitiveReflectionColour() const { return ThemeChannels[CurrentThemeChannel.ChannelIndex0].ReflectionColour; }
+#endif
 #if defined(FABLE_RETAIL_CENGINELIGHTINGMANAGER_SHADOWED_UPDATE_PASS23) && !defined(FABLE_RETAIL_CENGINELIGHTINGMANAGER_FRAMESTART)
 private:
  void UpdateShadowedSpotLights();
@@ -367,6 +374,24 @@ public:
         }
     }
 #else
+#ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_FADEDSHADOW_MODE_CHECK
+    // Opt-in (chunk 4010, row 0x00BD3070 RenderMeshPrimitive; needs _MEMBERS and _PEEKGLOBALSHADOWMODE): the full FableWin.pdb body
+    // (debug ?SetEnableFadedShadowFactor@CEngineLightingManager@@QAEX_N@Z 24 instructions / 80 bytes; the text below without the
+    // mode test is 20 / 64, and a direct `ShadowMode != 1` test is exactly the missing 4 / 16: `mov eax,this ; cmp [eax+4694h],1 ; je ;
+    // mov byte [ebp+8],0`; through PeekGlobalShadowMode() it is 25 / 81).
+    // Retail 0x00BD3E22..0x00BD3E46 expands it with `true`: `cmp [ecx+4694h],1 ; mov al,1 ; je ; xor al,al ; cmp al,[ecx+0CEh]`.
+    // Second source: the landed 0x00B671A0 SetupBackgroundStates restates this body (retail out-of-line copy 0x00B66EB0).
+    // With `false` (RestoreDefaultPrimitiveParameters) the mode test folds away, so the default text below emits the same code there.
+    FABLE_FORCEINLINE void SetEnableFadedShadowFactor(bool enable)
+    {
+        if (ShadowMode != 1)
+            enable = false;
+        if (enable != FadedShadowDiffuseFactorEnabled) {
+            FadedShadowDiffuseFactorEnabled = enable;
+            StateUpdateFlags |= 1;
+        }
+    }
+#else
     FABLE_FORCEINLINE void SetEnableFadedShadowFactor(bool enable)
     {
         if (FadedShadowDiffuseFactorEnabled != enable) {
@@ -374,6 +399,7 @@ public:
             StateUpdateFlags |= 1;
         }
     }
+#endif
 #endif
     FABLE_FORCEINLINE void SetCurrentEnvironmentThemeChannel(const CEnginePrimitiveThemeChannelDesc& channel)
     {

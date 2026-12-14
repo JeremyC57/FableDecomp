@@ -29,6 +29,9 @@ public:
     virtual void FrameUpdate();
 private:
     EOpinionDeedType GetDeedType(long index) const;
+#ifdef FABLE_TEST_TRESPASSER_DECLARATIONS
+    friend struct CTrespasserTest;
+#endif
     bool SeeIfAnyOccupantsKnowAboutDeed(long index, EOpinionDeedType deed_type);
     long InsideBuildingNotTrespassingDeedHandle;
     long DeedHandles[3];

@@ -16,6 +16,10 @@ class CDrawQuickAccessIcons : public CDrawBase
 {
 public:
     virtual void Draw(const CEnginePrimitivePrepareInfo& info);
+#ifdef FABLE_RETAIL_QUICK_ACCESS_CONSTRUCTION_PASS33
+    CDrawQuickAccessIcons(CPlayerGui&, std::vector<CDrawBase*>&);
+    virtual void ClearPrimitivesIfNecessary();
+#endif
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_HP15_DECLS
     // HP15 opt-in (2026-11-29, RHP7-6 / RHP12-3): add-only, non-virtual, both PDB sets: ?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z
     // (the CPlayerGui::ToggleQuickAccessCharge 0x00437A10 forward's callee). Declaration only.

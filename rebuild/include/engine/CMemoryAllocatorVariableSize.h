@@ -69,6 +69,7 @@ protected:
     void RotateRight(CMemoryArea* node);
     void RemoveFromTree(CMemoryArea* area_to_remove);
     void RemoveFromTreeFixup(CMemoryArea* area, const CDeletedNodeChildInfo* info);
+    bool IsNodeBlack(const CMemoryArea* pnode) const { return pnode == 0 || pnode->Colour == 1; }   // FableWin.pdb ?IsNodeBlack@CMemoryAllocatorVariableSize@@IBE_NPBVCMemoryArea@1@@Z (inlined everywhere in release)
 #endif
     CMemoryAreaChunk* PFirstChunk;              // +0xc1c
     long              MinChunkSize;             // +0xc20

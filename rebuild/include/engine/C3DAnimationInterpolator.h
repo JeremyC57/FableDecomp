@@ -6,6 +6,10 @@ class C3DAnimationInterpolator : public CBaseClass {
 public:
 #ifndef FABLE_RETAIL_C3DANIMATIONINTERPOLATOR_IMPLICIT
  C3DAnimationInterpolator();
+#ifdef FABLE_RETAIL_CLOTHING_INTERPOLATOR_STATE_CTOR_PASS33
+ C3DAnimationInterpolator(const C3DAnimationBlendState& start,const C3DAnimationBlendState& end)
+     : StartState(start), EndState(end) {}
+#endif
 #ifndef FABLE_RETAIL_C3DANIMATIONINTERPOLATOR_GENERATED_DTOR_PASS23
  virtual ~C3DAnimationInterpolator();
 #endif // Both original dtor0x107 generated; default/two-state ctors are user0x3.

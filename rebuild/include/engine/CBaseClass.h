@@ -9,12 +9,18 @@
 // vtable store in a derived copy ctor, landed chunk 577 0x00DCEDF0 / chunk 578 0x00F05F30: write `: CBaseClass(other)`).
 #include "rebuild_abi.h"
 
+#if (defined(FABLE_TEST_ARENA_SCRIPT_BASE_PASS33) || defined(FABLE_TEST_FIREHEART_INIT_PASS33)) && defined(FABLE_TEST_LINK_SUBJECT) && defined(_MSC_VER)
+// The fixture services track construction and destruction. The in-game
+// script copy supplies its own vtable and both deleting destructors.
+class __declspec(novtable) CBaseClass {
+#else
 class CBaseClass {
+#endif
 public:
     CBaseClass();                                                        // 0x0099A2D0
     virtual ~CBaseClass();                                               // slot 0  0x0099A2E0
 };
-FABLE_STATIC_ASSERT(sizeof(CBaseClass) == 0x4);
+FABLE_STATIC_ASSERT_AT(17, sizeof(CBaseClass) == 0x4);
 
 #ifdef FABLE_RETAIL_CBASECLASS_INLINE_DESTRUCTOR_PASS32
 // Inline-budget: the retail base deleting destructor calls the base destructor.

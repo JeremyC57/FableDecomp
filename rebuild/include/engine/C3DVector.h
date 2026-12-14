@@ -471,7 +471,10 @@ public:
 #endif
 #endif
 #endif
-#ifdef FABLE_RETAIL_CREATURE_NAV_NEXT_POS_PASS30
+#ifdef FABLE_RETAIL_LIBPK_TRACKED_POSITION_PASS33
+    // The existing 00C256F0 operator takes both vector references in registers.
+    int FABLE_FASTCALL operator==(const C3DVector&) const;
+#elif defined(FABLE_RETAIL_CREATURE_NAV_NEXT_POS_PASS30)
     // Original approximate comparison at FableWin 0x02479D00 in c_creature_navigation.obj.
 #ifdef _MSC_VER
 #pragma intrinsic(fabs)
@@ -631,7 +634,13 @@ public:
     FABLE_VECTOR_INLINE const C3DVector operator/(float scale) const
     {
         float one_on_scale = 1.0f / scale;
+#ifdef FABLE_RETAIL_C3DVECTOR_DIV_SPRITE_GROUP_Y_PASS33
+        // Bracket: Y keeps the three divided vectors scheduled at 00BAB21F..00BAB25C.
+        // Grouping Z instead changes 19 bytes at the slot-four upload.
+        return C3DVector(X * one_on_scale, (Y * one_on_scale), Z * one_on_scale);
+#else
         return C3DVector(X * one_on_scale, Y * one_on_scale, (Z * one_on_scale));
+#endif
     }
 #else
     FABLE_VECTOR_INLINE const C3DVector operator/(float v)const{float reciprocal=1.0f/v;return C3DVector(X*reciprocal,Y*reciprocal,Z*reciprocal);}
@@ -682,7 +691,9 @@ public:
 #endif
 #endif // FABLE_RETAIL_SHADOW_ACCURATE_MAGNITUDE_PASS31
 #endif
-#if defined(FABLE_RETAIL_C3DVECTOR_MAGNITUDE_X_THEN_YZ)
+#ifdef FABLE_RETAIL_AMBIENT_DISTANCE_PASS33
+    float GetMagnitude() const; // 00C25970, libpk voice offset
+#elif defined(FABLE_RETAIL_C3DVECTOR_MAGNITUDE_X_THEN_YZ)
     // Retail opt-in (egod e03, row 0x008E5D40 CTCPhysicsStandard::Move): the named squared sum as X plus the Y/Z pair. There retail loads
     // the copied components Z, Y, X and forms (Y*Y + Z*Z) + X*X (0x008E5D57..0x008E5D85); FableWin.pdb ?GetMagnitude@C3DVector@@QBEMXZ
     // is 26i/66b (this text, fwsize SAME). FITTED grouping (the other 26i texts give other orders there). Body only.

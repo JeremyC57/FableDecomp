@@ -26,7 +26,24 @@ public:
     };
     class CSignpost : public CEntityScriptBase {
     public:
+#if defined(FABLE_RETAIL_SIGNPOST_MAIN_PASS33) || defined(FABLE_RETAIL_SIGNPOST_ALLOC_PASS33) || defined(FABLE_TEST_SIGNPOST_CTOR)
+        // Inferred: FableWin module 23 marks Alloc, the constructor and Main
+        // inline. Main starts at section 2 offset 02353aa0.
+        CSignpost(CPersonalScript_alextestScript& parent, CScriptDataBase* data, const CScriptThing& me)
+            : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+        {
+            PMasterData = static_cast<CalextestData*>(data);
+        }
+#endif
+#if defined(FABLE_RETAIL_SIGNPOST_MAIN_PASS33) || defined(FABLE_RETAIL_SIGNPOST_ALLOC_PASS33)
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(
+            CPersonalScript_alextestScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        {
+            return CCountedPointer<CEntityScriptBase>(new CSignpost(parent, data, me));
+        }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_alextestScript&,CScriptDataBase*,const CScriptThing&);
+#endif
         virtual CScriptBase* GetParentScript() const;
         CalextestData* GetMasterData();
     protected:
@@ -34,7 +51,36 @@ public:
         CalextestData* PMasterData;
     private:
         virtual void Init();
+#ifdef FABLE_RETAIL_SIGNPOST_MAIN_PASS33
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            {
+                CIsThingAlive alive(Me);
+                SetPredicate(alive);
+            }
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            while (!IsActiveThreadTerminating()) {
+                if (Me.MsgIsUsedBy("SCRIPT_NAME_HERO")) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    Game.DisplayGameInfo("TEXT_QST_055_DIARY_LOCKED");
+                    while (!Game.MsgIsGameInfoClickedPast()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                Game.NewScriptFrame();
+            }
+        }
+#else
         virtual void Main();
+#endif
     };
     class CBurningPerson : public CEntityScriptBase {
     public:

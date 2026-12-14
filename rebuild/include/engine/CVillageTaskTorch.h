@@ -20,7 +20,16 @@ public:
     CVillageTaskTorch(const CVillageTaskTorch&);
     virtual ~CVillageTaskTorch();
     virtual void AssignCreatureToTask(const CThing&);
+#ifdef FABLE_RETAIL_CVILLAGETASKTORCH_ASSIGNMENT_PASS33
+    // Inferred: FableWin marks the const virtual member inline. The same
+    // pointer comparison occurs in the other village assignment queries.
+    virtual bool IsCreatureAssignedToTask(const CThing& creature) const
+    {
+        return CreatureAssignedToTask == &creature;
+    }
+#else
     virtual bool IsCreatureAssignedToTask(const CThing&) const;
+#endif
     bool IsAnyCreatureAssignedToTask() const;
     virtual EVillageTaskType GetTaskType() const;
     virtual bool IsValid() const;
@@ -36,7 +45,7 @@ public:
 #endif
     CVillageTaskTorch& operator=(const CVillageTaskTorch&);
 };
-FABLE_STATIC_ASSERT(sizeof(CVillageTaskTorch)==0x18);
+FABLE_STATIC_ASSERT_AT(39, sizeof(CVillageTaskTorch)==0x18);
 #else
 #pragma pack(push, 1)
 class CVillageTaskTorch {
@@ -48,10 +57,10 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CVillageTaskTorch) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CVillageTaskTorch, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CVillageTaskTorch, Torch) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CVillageTaskTorch, CreatureAssignedToTask) == 0x10);
+FABLE_STATIC_ASSERT_AT(51, sizeof(CVillageTaskTorch) == 0x18);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CVillageTaskTorch, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CVillageTaskTorch, Torch) == 0x8);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CVillageTaskTorch, CreatureAssignedToTask) == 0x10);
 
 #endif // FABLE_RETAIL_CVILLAGETASKTORCH
 #endif // FABLE_ENGINE_CVILLAGETASKTORCH_H

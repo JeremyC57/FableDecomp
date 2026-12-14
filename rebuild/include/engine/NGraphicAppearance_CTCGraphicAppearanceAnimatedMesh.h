@@ -15,8 +15,11 @@ class CTCGraphicAppearanceAnimatedMesh : public CTCBase, public CAGraphicAppeara
 public:
     virtual bool OnAppearanceDraw(CTCGraphicAppearance& tc_appearance, const CGraphicAppearanceDrawInfo& draw_info);   // 0x0077B350
     virtual void OnAppearanceClear();
+#ifdef FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW
+    static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_GRAPHIC_APPEARANCE_BASIC_COMPONENT; }
+#endif
     CPrimitive* PrimHandle;                                 // +0x10
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh) == 0x14);
+FABLE_STATIC_ASSERT_AT(21, sizeof(NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh) == 0x14);
 #endif // FABLE_ENGINE_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCEANIMATEDMESH_H

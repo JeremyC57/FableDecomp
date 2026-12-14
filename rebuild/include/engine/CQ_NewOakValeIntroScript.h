@@ -35,10 +35,89 @@ public:
 #else
     enum EBadDeeds { };
 #endif
+#ifdef FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_INIT_INLINE
+    // Retail opt-in (B12A run 18 trial, row 0x00DAADD0; EXTRA_RULES 2026-11-27 R1/R2): FableWin.pdb register_scripts.obj marks the ctor
+    // 0x00DAAC00 and Init `has eh | marked inline`: both bodies in the class; with the ctor here the script vtable 0x012D7A28 is emitted
+    // and with it Init. Ctor = the landed 0x00DAAC00 shape (base init only, members default-constructed).
+    CQ_NewOakValeIntroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+#else
     CQ_NewOakValeIntroScript(CScriptDataBase*, CGameScriptInterfaceBase&);  // 0x00DAAC00
+#endif
     virtual void RegisterMain();                                         // 0x00DAACE0
     virtual void Main();                                                 // 0x00DABAC0
+#ifdef FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_INIT_INLINE
+    // Inferred: in class (FableWin.pdb register_scripts.obj `marked inline`, R1). 0x00DAADD0.
+// Included in the original CQ_NewOakValeIntroScript class declaration.
+// One speech series per deed category, gender and numbered line.
+#define OAKVALE_SPEECH_LINE(vector, prefix, number) \
+    do { vector.push_back(prefix "_" #number); } while (0)
+
+#define OAKVALE_SPEECH_FOUR(vector, prefix) \
+    OAKVALE_SPEECH_LINE(vector, prefix, 10); \
+    OAKVALE_SPEECH_LINE(vector, prefix, 20); \
+    OAKVALE_SPEECH_LINE(vector, prefix, 30); \
+    OAKVALE_SPEECH_LINE(vector, prefix, 40)
+#define OAKVALE_SPEECH_FIVE(vector, prefix) \
+    OAKVALE_SPEECH_FOUR(vector, prefix); \
+    OAKVALE_SPEECH_LINE(vector, prefix, 50)
+#define OAKVALE_SPEECH_SIX(vector, prefix) \
+    OAKVALE_SPEECH_FIVE(vector, prefix); \
+    OAKVALE_SPEECH_LINE(vector, prefix, 60)
+
+#define OAKVALE_DEED_SPEECH(group, stem, lines) \
+    do { \
+        { lines(VillagerSpeechFemale##group, "TEXT_QST_048_VILLAGER_DONE_" stem "_DEEDS_FEMALE"); } \
+        { lines(VillagerSpeechMale##group, "TEXT_QST_048_VILLAGER_DONE_" stem "_DEEDS_MALE"); } \
+    } while (0)
+
+virtual void Init()
+{
+    VictimShake = false;
+    DadFound = false;
+    AttackOver = false;
+    DadFinishedIntro = false;
+    BullySubdued = false;
+    BullyRanOff = false;
+    GivenHeroTeddy = false;
+    HeroAttackedVictim = false;
+    GoodDeedsPerformed = 0;
+    BadDeedsPerformed = 0;
+    GuardsDealtWithBadDeeds = 0;
+    HeroDiscoveredInfidelity = false;
+    BarrelManLeftHeroInCharge = false;
+    BarrelManSpokenToHeroOnReturn = false;
+    InstructionGiven_Barrels = false;
+    ReceiveKiss = false;
+    ReceiveHug = false;
+    BarrelBrokenPersistent = false;
+    TalkIntermittentTimer = 0;
+    GUIBullyHealthCounter = -999;
+    TeddyRuined = false;
+    GuardsSpokenOnce = false;
+    TalkingToWoman = false;
+    GivenSweets = false;
+    GivenTheresaChocs = false;
+    VictimComplainsAboutLosingTeddy = false;
+    if (false) {} else {
+        for (int i = 0; i < 5; ++i) {
+            WhichBadDeedsPerformed[i] = false;
+        }
+    }
+
+    OAKVALE_DEED_SPEECH(Bad, "BAD", OAKVALE_SPEECH_SIX);
+    OAKVALE_DEED_SPEECH(Both, "BOTH", OAKVALE_SPEECH_FOUR);
+    OAKVALE_DEED_SPEECH(Good, "GOOD", OAKVALE_SPEECH_SIX);
+    OAKVALE_DEED_SPEECH(Neither, "NO", OAKVALE_SPEECH_FIVE);
+}
+
+#undef OAKVALE_DEED_SPEECH
+#undef OAKVALE_SPEECH_SIX
+#undef OAKVALE_SPEECH_FIVE
+#undef OAKVALE_SPEECH_FOUR
+#undef OAKVALE_SPEECH_LINE
+#else
     virtual void Init();
+#endif
     virtual void OnPersist(CPersistContext&);
     void AddBadDeed(EBadDeeds);                                          // 0x00DAEA70
     void AddGoodDeed();
@@ -377,10 +456,156 @@ FABLE_STATIC_ASSERT_AT(352, sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_Bull
 namespace NScript {
 class CQ_NewOakValeIntroScript::CNOVI_AffairWoman : public CEntityScriptBase {
 public:
+#if defined(FABLE_RETAIL_NOVI_AFFAIR_WOMAN_MAIN_PASS33) || defined(FABLE_RETAIL_NOVI_AFFAIR_WOMAN_ALLOC_PASS33) || defined(FABLE_TEST_AFFAIR_WOMAN_CTOR)
+    // Inferred: register_scripts.obj flags the constructor, Alloc and Main inline.
+    // FableWin module 23 at 02096450, 02096390 and 020965b0, respectively.
+    CNOVI_AffairWoman(CQ_NewOakValeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+    {
+        PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
+    }
+#endif
+#if defined(FABLE_RETAIL_NOVI_AFFAIR_WOMAN_MAIN_PASS33) || defined(FABLE_RETAIL_NOVI_AFFAIR_WOMAN_ALLOC_PASS33)
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_NewOakValeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    {
+        return CCountedPointer<CEntityScriptBase>(new CNOVI_AffairWoman(parent, data, me));
+    }
+#else
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_NewOakValeIntroScript&, CScriptDataBase*, const CScriptThing&); // 0x00DB1DB0
+#endif
     virtual CScriptBase* GetParentScript() const;                        // 0x00DB1E50
 private:
+#ifdef FABLE_RETAIL_NOVI_AFFAIR_WOMAN_MAIN_PASS33
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        SetPredicate(CIsThingConscious(Me));
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        CScriptGameResourceObjectScriptedThingBase seh_me;
+        if (seh_me.IsValid()) seh_me.Release();
+        while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        CScriptThing AffairWife = Game.GetThingWithScriptName("NOVI_AffairWife");
+        CScriptThing AffairMan = Game.GetThingWithScriptName("NOVI_AffairMan");
+        if (false) {} else for (;; Game.NewScriptFrame()) {
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            if (IsDistanceFromThingToPositionOver(Me, Me.GetHomePos(), 0.1f)) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                float local_range = 0.0f;
+                C3DVector local_position = Me.GetHomePos();
+                EScriptEntityMoveType local_movetype = ENTITY_MOVE_WALK;
+                while (IsDistanceFromThingToPositionOver(seh_me.GetScriptThing(), local_position, local_range + 2.0f)) {
+                    Game.NewScriptFrame();
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    seh_me.MoveToPosition(local_position, local_range, local_movetype, false, true);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") ||
+                (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                ParentClass.TalkingToWoman = true;
+                CScriptGameResourceObjectMovieBase speech_movie;
+                Game.StartMovieSequence("", speech_movie);
+                CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                if (seh_me.IsValid()) seh_me.Release();
+                while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                    Game.NewScriptFrame();
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_AFFAIRWOMAN_ON_HIT", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+                ParentClass.AddBadDeed(CQ_NewOakValeIntroScript::BD_VIOLENCE);
+                ParentClass.TalkingToWoman = false;
+            }
+            if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                ParentClass.TalkingToWoman = true;
+                seh_me.ClearAllActions();
+                seh_me.ClearCommands();
+                CScriptGameResourceObjectMovieBase speech_movie;
+                Game.StartMovieSequence("", speech_movie);
+                CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                Game.EntitySetFacingAngleTowardsThing(AffairMan, Game.GetHero(), false);
+                if (seh_me.IsValid()) seh_me.Release();
+                while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                    Game.NewScriptFrame();
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_AFFAIRWOMAN_BUSY", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+                Game.EntitySetFacingAngleTowardsThing(AffairMan, Me, false);
+                ParentClass.TalkingToWoman = false;
+            }
+            if (ParentClass.ReceiveKiss && !seh_me.IsPerformingScriptTask()) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                seh_me.PlayAnimation("RECEIVE_KISS", false, true, false, true, NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations, false, false);
+                ParentClass.ReceiveKiss = false;
+            }
+            if (ParentClass.ReceiveHug && !seh_me.IsPerformingScriptTask()) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                seh_me.PlayAnimation("RECEIVE_HUG", false, true, false, true, NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations, false, false);
+                ParentClass.ReceiveHug = false;
+            }
+            if (IsDistanceBetweenThingsUnder(Me, AffairWife, 5.0f)) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                CScriptThing RunOffPos = Game.GetThingWithScriptName("AffairWomanRunOffPoint");
+                Game.EntitySetAsUseMovementInActions(Me, true);
+                Game.SetIsPushableByHero(Me, true);
+                {
+                    float local_range = 0.0f;
+                    C3DVector local_position = RunOffPos.GetPos();
+                    EScriptEntityMoveType local_movetype = ENTITY_MOVE_RUN;
+                    while (IsDistanceFromThingToPositionOver(seh_me.GetScriptThing(), local_position, local_range + 2.0f)) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        seh_me.MoveToPosition(local_position, local_range, local_movetype, false, true);
+                        while (seh_me.IsPerformingScriptTask()) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        }
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+                if (seh_me.IsValid()) seh_me.Release();
+                while (Game.IsCameraPosOnScreen(Me.GetPos())) {
+                    Game.NewScriptFrame();
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                Game.RemoveThing(Me, false, true);
+                return;
+            }
+        }
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+    }
+#else
     virtual void Main();                                                 // 0x00DB1F00
+#endif
     virtual void Init();                                                 // 0x00DB1E80
 protected:
     CQ_NewOakValeIntroScript& ParentClass;                               // +0x14

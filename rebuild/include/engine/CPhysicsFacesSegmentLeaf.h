@@ -25,8 +25,13 @@ protected:
     virtual void GetPossibleCollisionSet(float, const C3DVector&, const C3DVector&, std::vector<long, std::allocator<long> >&) const; // slot 4 0x00A86E20 ?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z
 public:
 #ifdef FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
+#ifdef FABLE_RETAIL_FACE_LEAF_CTOR_PASS33
+    // Ego_r 00C09D00. Out-of-line definition in retail at 00A86B10.
+    CPhysicsFacesSegmentLeaf(const CArray<unsigned short>& triangle_indices);
+#else
     CPhysicsFacesSegmentLeaf(const CArray<unsigned short>& triangle_indices)
         : TriangleListIndex(triangle_indices) { }
+#endif
     CArray<unsigned short> TriangleListIndex;
 #else
     unsigned char TriangleListIndex[0xc];                    // +0x04 CArray<unsigned_short>
@@ -34,6 +39,20 @@ public:
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(30, sizeof(CPhysicsFacesSegmentLeaf) == 0x10);
+#ifdef FABLE_RETAIL_FACE_LEAF_MEMBERS_PASS33
+// Inline-budget: the deleting destructor calls the 33-byte complete destructor.
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+inline CPhysicsFacesSegmentLeaf::~CPhysicsFacesSegmentLeaf()
+{
+}
+
+inline long CPhysicsFacesSegmentLeaf::Sizeof() const
+{
+    return sizeof(TriangleListIndex) + sizeof(unsigned short) * TriangleListIndex.capacity();
+}
+#endif
 FABLE_STATIC_ASSERT_AT(31, offsetof(CPhysicsFacesSegmentLeaf, TriangleListIndex) == 0x4);
 #else
 #pragma pack(push, 1)

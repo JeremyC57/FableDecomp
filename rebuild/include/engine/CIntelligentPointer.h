@@ -271,6 +271,21 @@ template<class T> bool FABLE_FASTCALL operator==(const CBaseObject* item,const C
 template<class T> bool FABLE_FASTCALL operator==(const CBaseObject* item,const CIntelligentPointer<T>& pointer);
 #endif
 #endif
+#ifdef FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+// The deleting destructor uses the size setting of the 0065d7ba owner.
+// Preserve the ordinary destructor at the command-line optimization level.
+class CThingObject;
+template<> inline CIntelligentPointer<CThingObject>::~CIntelligentPointer() {}
+template<> inline CIntelligentPointer<CThingObject>::CIntelligentPointer();
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CIntelligentPointer<CThingObject>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT_AT(33094, sizeof(CIntelligentPointer<CThingObject>)==8);
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
 // Fidelity: scaffolding, not retail. Size owner 0065E133 sets optimize("s",on).
 // The restore below uses optimize("",on); include this header before any TU-specific modes.

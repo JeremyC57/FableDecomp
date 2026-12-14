@@ -106,6 +106,12 @@ FABLE_FORCEINLINE C2DBoxI(const C2DBoxI& o):TLX(o.TLX),TLY(o.TLY),BRX(o.BRX),BRY
 // with a declaration only they are reloaded). The landed 0x004FAB40 separating-axis test, kept out of line (noinline).
 __declspec(noinline) bool Overlapping(const C2DBoxI& other) const   // 0x004FAB40
 {
+#ifdef FABLE_RETAIL_TARGET_MAP_AREA_PASS33
+    // Native 004FAB40 returns bool. The two-axis conjunction computes the
+    // full true/false result and short-circuits when the X ranges are disjoint.
+    return abs((TLX + (BRX - TLX) / 2) - (other.TLX + (other.BRX - other.TLX) / 2)) <= (BRX - TLX) / 2 + (other.BRX - other.TLX) / 2 &&
+           abs((TLY + (BRY - TLY) / 2) - (other.TLY + (other.BRY - other.TLY) / 2)) <= (BRY - TLY) / 2 + (other.BRY - other.TLY) / 2;
+#else
     if (abs((TLX + (BRX - TLX) / 2) - (other.TLX + (other.BRX - other.TLX) / 2)) <= (BRX - TLX) / 2 + (other.BRX - other.TLX) / 2)
     {
         long dy = abs((TLY + (BRY - TLY) / 2) - (other.TLY + (other.BRY - other.TLY) / 2));
@@ -113,6 +119,7 @@ __declspec(noinline) bool Overlapping(const C2DBoxI& other) const   // 0x004FAB4
             return true;
     }
     return false;
+#endif
 }
 #elif defined(FABLE_RETAIL_C2DBOXI_OVERLAPPING) || defined(FABLE_RETAIL_C2DBOXI_OVERLAPPING_BODY)
 // Nested opt-in (chunk 1013): Ego_r.pdb / FableWin.pdb ?Overlapping@C2DBoxI@@QBE_NABV1@@Z, out of line in retail at 0x004FAB40

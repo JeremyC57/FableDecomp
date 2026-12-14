@@ -19,6 +19,9 @@ namespace NParticleEngine { class CParticleEmitter; }
 namespace NPlayerGui {
 class CDrawMeleeActionButtonEffects : public CDrawBase {
 public:
+#ifdef FABLE_RETAIL_DRAW_MELEE_CTOR_PASS33
+    virtual void ClearPrimitivesIfNecessary();
+#endif
     void SetFlourishEffect(long effect) { FlourishEffect = effect; }
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24
     // HP24 opt-in: the ctor, Ego_r.pdb / FableWin.pdb ??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@
@@ -43,6 +46,6 @@ private:
 #ifndef FABLE_RETAIL_DEF_CLASS_BASE
 #error FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24 needs FABLE_RETAIL_DEF_CLASS_BASE (PMeleeAbilityDef +0x44)
 #endif
-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawMeleeActionButtonEffects) == 0x48);
+FABLE_STATIC_ASSERT_AT(46, sizeof(NPlayerGui::CDrawMeleeActionButtonEffects) == 0x48);
 #endif
 #endif

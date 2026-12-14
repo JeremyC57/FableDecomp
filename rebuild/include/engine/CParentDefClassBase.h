@@ -122,3 +122,13 @@ FABLE_STATIC_ASSERT_AT(116, offsetof(CParentDefClassBase, SubDefInfoMap) == 0x29
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 
 #endif // FABLE_ENGINE_CPARENTDEFCLASSBASE_H
+
+#if defined(FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33) && !defined(FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33_DEFINED)
+#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33_DEFINED
+// The original size-mode body at 0046ee98 copies the name and the subdefinition map.
+#pragma optimize("s",on)
+inline CParentDefClassBase::CParentDefClassBase(const CParentDefClassBase& other)
+    : CDefClassBase(other),InstantiationName(other.InstantiationName),SubDefInfoMap(other.SubDefInfoMap) {}
+#pragma optimize("",on)
+#endif
+

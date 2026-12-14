@@ -46,6 +46,12 @@ public: void SetInput(EInputType input);                                  // 0x0
 public: void SetGraphicsBank(CCountedPointer<CGraphicDataBank> graphics_bank);  // 0x0042A9B7
 #endif
 #ifdef FABLE_RETAIL_CMANAGER_MENUCOUNT
+#ifdef FABLE_RETAIL_CMANAGER_MENU_POOL_PASS33
+public:
+    static long OpenMenuCount;
+    static unsigned long PoolSizeBeforeMenus;
+    static unsigned long MenuPoolSize;
+#endif
 // Retail opt-in (chunk 1005, row 0x0056F30B CTCInventoryExperience::CloseInventory): FableWin.pdb / Ego_r.pdb
 // ?OnOpenMenus@CManager@NUISystem@@SIXXZ / ?OnCloseMenus@CManager@NUISystem@@SIXXZ (public static, fastcall), out of line at
 // 0x0041D122 / 0x0041D165 (Ego_r bodies 0x0042D956 67 bytes / 0x0042D999 51 bytes, retail 67 / 51). Declarations only.

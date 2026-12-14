@@ -127,7 +127,20 @@ public:
     };
     class CArenaEnemy : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_ARENA_ENEMY_MAIN_PASS33
+        // Inferred: register_scripts.obj marks the constructor, factory and Main inline.
+        CArenaEnemy(CQ_ArenaScript& parent_class, CScriptDataBase* pmaster_data, const CScriptThing& thing)
+            : CEntityScriptBase(parent_class.Game, thing), ParentClass(parent_class)
+        {
+            PMasterData = static_cast<CQ_SunnyvaleMasterData*>(pmaster_data);
+        }
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_ArenaScript& parent_class, CScriptDataBase* pmaster_data, const CScriptThing& thing)
+        {
+            return CCountedPointer<CEntityScriptBase>(new CArenaEnemy(parent_class, pmaster_data, thing));
+        }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_ArenaScript&,CScriptDataBase*,const CScriptThing&);
+#endif
         virtual CScriptBase* GetParentScript() const;
         CQ_SunnyvaleMasterData* GetMasterData();
     protected:
@@ -139,7 +152,91 @@ public:
         long MyCreatureType;
         virtual void Init();
         virtual void OnPredicateFail();
+#ifdef FABLE_RETAIL_ARENA_ENEMY_MAIN_PASS33
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            {
+                CIsThingConscious filter(Me);
+                SetPredicate(filter);
+                // Inline-budget: retail calls the complete predicate destructor at 00f1a9c3.
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            MyCreatureType = 0;
+            for (long i = 0; i < ParentClass.Rounds[ParentClass.ArenaRound].Waves[ParentClass.ArenaRoundWave].NumWaveCreatures; ++i) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                if (ParentClass.Rounds[ParentClass.ArenaRound].Waves[ParentClass.ArenaRoundWave].Creatures[i].CreatureType == Me.GetDefName()) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    MyCreatureType = i;
+                }
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            Game.EntitySetInFaction(Me, "FACTION_MONSTERS");
+            BigCreature = false;
+            if (Me.GetDefName() == "CREATURE_EARTH_TROLL_START_STANDING") {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                HealthBarIndex = Game.AddQuestInfoBarHealth(Me, CRGBColour(255, 255, 0), "HUD_QUEST_ICON_EARTH_TROLL", 1.0f);
+                BigCreature = true;
+            } else {
+                if (Me.GetDefName() == "CREATURE_ROCK_TROLL_START_STANDING") {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    HealthBarIndex = Game.AddQuestInfoBarHealth(Me, CRGBColour(255, 255, 0), "HUD_QUEST_ICON_ROCK_TROLL", 1.0f);
+                    BigCreature = true;
+                } else {
+                    if (Me.GetDefName() == "CREATURE_SCORPION_KING") {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        HealthBarIndex = Game.AddQuestInfoBarHealth(Me, CRGBColour(255, 255, 0), "HUD_QUEST_ICON_SCORPION_KING", 1.0f);
+                        BigCreature = true;
+                    }
+                }
+            }
+            // Inferred: the first iteration skips NewScriptFrame. Later iterations
+            // call it before the termination check. FableWin lines 2669 and 2703.
+            for (; true; Game.NewScriptFrame()) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                if (Me.MsgIsHitByWithFlourish("SCRIPT_NAME_HERO")) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    if (ParentClass.GlobalCrowdTimer.GetTime() <= 0) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        Game.PlayCriteriaSoundOnThing(Game.GetNearestWithScriptName(Game.GetHero(), "ArenaSpawn"), ParentClass.CrowdLoopTags[ParentClass.NewCrowdBaseLevel][3]);
+                        ParentClass.GlobalCrowdTimer = 10;
+                        ParentClass.NewCrowdPoints += 5;
+                    }
+                } else if (Me.MsgIsHitByWithDecapitate("SCRIPT_NAME_HERO")) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    if (ParentClass.GlobalCrowdTimer.GetTime() <= 8) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        Game.PlayCriteriaSoundOnThing(Game.GetNearestWithScriptName(Game.GetHero(), "ArenaSpawn"), ParentClass.CrowdLoopTags[ParentClass.NewCrowdBaseLevel][3]);
+                        ParentClass.GlobalCrowdTimer = 10;
+                        ParentClass.NewCrowdPoints += 7;
+                    }
+                } else {
+                    if (Me.MsgIsHitBy("SCRIPT_NAME_HERO")
+                        || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        ++ParentClass.NewCrowdPoints;
+                        Game.GiveThingBestEnemyTarget(Me, Game.GetHero());
+                    } else {
+                        if (Me.MsgIsHitBy("WhisperAlly") || Me.MsgIsHitByAnySpecialAbilityFrom("WhisperAlly")) {
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            Game.GiveThingBestEnemyTarget(Me, Game.GetThingWithScriptName("WhisperAlly"));
+                        }
+                    }
+                }
+            }
+            // The script generator retains its post-loop check in the debug build.
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+#else
         virtual void Main();
+#endif
     };
     class CArenaCellDoorGuard2 : public CEntityScriptBase {
     public:

@@ -51,6 +51,9 @@ private:
         const std::pair<C3DVector, C3DVector>& previous, const std::pair<C3DVector, C3DVector>& current, CThing& thing);
 #endif
     void PerformPossibleTrapDamage(float attack_point_radius, float damage_caused);
+#ifdef FABLE_TEST_TRAP_ACCESS
+    friend struct CMeleeTrapTest;
+#endif
 #endif
     void UpdateStrikeAction();                                           // 0x00788AEF ?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ (Ego_r donor 0x0078FF16, 0x1B bytes before UpdateTrap in both)
 public:

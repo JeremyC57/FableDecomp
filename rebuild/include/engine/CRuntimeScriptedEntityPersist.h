@@ -12,6 +12,9 @@ public:
         unsigned __int64 UID;
         CCharString PersistScript;
     };
+#ifdef FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
+    CVectorMap<unsigned __int64, CPersistInfo> PersistScripts;
+#endif
 };
 }
 #endif

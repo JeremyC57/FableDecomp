@@ -19,6 +19,9 @@
 #endif
 class COpinionPersonalityTraits {
 public:
+#ifdef FABLE_RETAIL_OPINION_TRAITS_CTOR
+    COpinionPersonalityTraits();
+#endif
     float BaseOffset;                                                    // +0x00
     float HeroStatScaling;                                               // +0x04
     float VillageOpinionScaling;                                         // +0x08

@@ -53,10 +53,14 @@ template<class I,class O,class P> inline O FABLE_FASTCALL remove_copy_if(I __fir
  return __result;
 }
 // Original STLport4.6.2 _algo.h:241-250.
+#ifdef FABLE_RETAIL_TRIGGERER_RANGE_CALLS_PASS33
+template<class I,class O,class T> O FABLE_FASTCALL remove_copy(I first,I last,O result,const T& value);
+#else
 template<class I,class O,class T> inline O FABLE_FASTCALL remove_copy(I first,I last,O result,const T& value){
  for(;first!=last;++first)if(!(*first==value)){*result=*first;++result;}
  return result;
 }
+#endif
 // Original STLport4.6.2 _algo.h:281-293, including the conditional lifetime of __next.
 template<class I,class P> inline I FABLE_FASTCALL remove_if(I __first,I __last,P __pred){
  __first=find_if(__first,__last,__pred);

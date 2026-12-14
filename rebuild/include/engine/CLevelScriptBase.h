@@ -41,7 +41,12 @@ public:
 #if defined(FABLE_RETAIL_DEMON_DOORS_REGISTRATION_PASS29) && defined(FABLE_RETAIL_CLEVELSCRIPTBASE)
     virtual ~CLevelScriptBase();
 #endif
+#if defined(FABLE_RETAIL_BANDIT_MISSION_SOURCE_PASS33) && defined(FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS)
+    // Original GetMasterData, 00F14250. Calls at editor source lines 625 and 667.
+    T* GetMasterData() { return &MasterScriptData; }
+#else
     T* GetMasterData();
+#endif
 #ifdef FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
     CGameScriptInterfaceBase& Game; // Original public reference, retail40.
     T& MasterScriptData; // Original public reference, retail44.

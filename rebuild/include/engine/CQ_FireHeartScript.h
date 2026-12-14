@@ -132,6 +132,146 @@ public:
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_FireHeartScript(data, game); }
 #endif
 };
+#ifdef FABLE_RETAIL_FIREHEART_VILLAGER_PASS33
+class CQ_FireHeartScript::CFH_Villager : public CEntityScriptBase {
+public:
+#ifdef FABLE_RETAIL_FIREHEART_VILLAGER_MAIN_PASS33
+    // Inferred from the FableWin inline flags on the entity factory and Main.
+    CFH_Villager(CQ_FireHeartScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(parent.Game, me), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_FireHeartScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    {
+        return CCountedPointer<CEntityScriptBase>(new CFH_Villager(parent, data, me));
+    }
+#else
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_FireHeartScript&,CScriptDataBase*,const CScriptThing&);
+#endif
+    virtual CScriptBase* GetParentScript() const;
+    CQ_SunnyvaleMasterData* GetMasterData();
+protected:
+    CQ_FireHeartScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    static const long NUM_VILLAGERS_IN_FIRST_GROUP=3;
+    long MyID;
+    bool IsInGroupOne() const { return MyID < NUM_VILLAGERS_IN_FIRST_GROUP; }
+#if defined(FABLE_TEST_LINK_SUBJECT) && defined(FABLE_TEST_FIREHEART_INIT_PASS33)
+    friend struct FireHeartInitFixture;
+#endif
+    virtual void Init();
+#ifdef FABLE_RETAIL_FIREHEART_VILLAGER_MAIN_PASS33
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        if ((IsInGroupOne() && ParentClass.HasHeroHitVillagersGroupOne) || (!IsInGroupOne() && ParentClass.HasHeroHitVillagersGroupTwo)) {
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            Game.RemoveThing(Me, false, true);
+            return _Fail_Val.Return();
+        }
+        CScriptGameResourceObjectScriptedThingBase seh_me;
+        if (seh_me.IsValid())
+            seh_me.Release();
+        while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+        }
+        if (IsActiveThreadTerminating())
+            return _Fail_Val.Return();
+        while (!ParentClass.MissionSucceeded) {
+            if (IsInGroupOne()) {
+                if (ParentClass.HasHeroHitVillagersGroupOne)
+                    break;
+            } else if (ParentClass.HasHeroHitVillagersGroupTwo)
+                break;
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") ||
+                (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") &&
+                 !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                if (IsInGroupOne()) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    ParentClass.HasHeroHitVillagersGroupOne = true;
+                } else {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    ParentClass.HasHeroHitVillagersGroupTwo = true;
+                }
+            } else if (ParentClass.ShouldVillagerSpeak[MyID]) {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                CCharString comment = "TEXT_QST_B01_VILLAGER" + GFIntToCharString(MyID) + "_COMMENT_NEW";
+                long conv = Game.AddNewConversation(Me, false, false);
+                Game.AddPersonToConversation(conv, Game.GetHero());
+                Game.AddLineToConversation(conv, comment, false, Me, Game.GetHero());
+                ParentClass.ShouldVillagerSpeak[MyID] = false;
+            }
+            if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                CScriptGameResourceObjectMovieBase speech_movie;
+                Game.StartMovieSequence("", speech_movie);
+                {
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                        seh_me.Speak(Game.GetHero(), "TEXT_QST_B01_VILLAGER" + GFIntToCharString(MyID) + "_ON_TALK", GROUP_SELECT_RANDOM_NO_REPEAT, false, true, false);
+                        while (seh_me.IsPerformingScriptTask()) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        if (IsActiveThreadTerminating()) goto interrupted;
+                    }
+                }
+                goto resumed;
+        interrupted:
+#pragma inline_depth(0)
+                return;
+#pragma inline_depth()
+        resumed:
+                ;
+            }
+        }
+        if (IsActiveThreadTerminating())
+            return _Fail_Val.Return();
+        if ((IsInGroupOne() && ParentClass.HasHeroHitVillagersGroupOne) || (!IsInGroupOne() && ParentClass.HasHeroHitVillagersGroupTwo)) {
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            seh_me.MoveToPosition(ParentClass.VillagerEscapeMarker.GetPos(), 1.0f, ENTITY_MOVE_RUN, false, true);
+            while (!seh_me.IsPerformingScriptTask()) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            while (seh_me.IsPerformingScriptTask()) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            if (GetSquaredDistanceBetweenThings(Me, ParentClass.VillagerEscapeMarker) <= 16.0f) {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                FadeOutAndKillEntity(Me, 2.5f, true, true);
+                return _Fail_Val.Return();
+            }
+        }
+        Game.RemoveThing(Me, false, true);
+    }
+#else
+    virtual void Main();
+#endif
+};
+FABLE_STATIC_ASSERT(sizeof(CQ_FireHeartScript::CFH_Villager)==0x20);
+#endif
 #ifdef FABLE_RETAIL_CQ_FIREHEARTSCRIPT_PRISONER
 // Retail opt-in (Account B p25A, row 0x00D3A4A0): the nested entity script CFH_Prisoner (Ego_r.pdb, 36 bytes = the landed Alloc
 // 0x00D36540's new size: CEntityScriptBase 0x14, ParentClass +0x14, PMasterData +0x18, Chosen +0x1c, MyCageNumber +0x20; vtable

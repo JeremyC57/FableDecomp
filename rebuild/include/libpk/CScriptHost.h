@@ -35,7 +35,14 @@ public:
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 class CNamedSet;
 struct SBankRequest {
+#ifdef FABLE_RETAIL_SOUND_BANK_API_PASS33
+ SBankRequest() : CriteriaTriggers(0), NumberTriggers(0), Chunk(4096) {}
+ CLockPair_00c10100* CriteriaTriggers;
+ CLockPair_00c10100* NumberTriggers;
+ unsigned long Chunk;
+#else
  CNamedSet* CriteriaTriggers;void* NumberTriggers;unsigned long Chunk;
+#endif
  bool SampleNameTriggers,NamedTriggers,Option76,Option74,Option75,EnableBothExtra;
 };
 #else
@@ -45,6 +52,23 @@ struct SLookupEntry { fable_i32 Key,Length,Offset; };
 // Existing descriptive CScriptHost spelling is retained consistently. Native
 // type012b25a8 is an audio host/bank with seven slots; owned component interiors
 // outside this function's used fields remain opaque. No invented inheritance.
+#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#include "libpk/CCustomDriver.h"
+// Descriptive: 012B2350 and the typed list at host +0x50.
+// The key passed to slot 17 is the address of a sample pointer.
+class CDriverList : public PKCTRList<CDriver> {
+public:
+ CDriverList();
+ virtual ~CDriverList();
+ virtual int IsEqual(const void*,const void*) const;
+ virtual int IsLess(const void*,const void*) const;
+ virtual int IsKeyEqual(const void*,const void*) const;
+ virtual int IsKeyLess(const void*,const void*) const;
+ virtual void TransferAllFrom(PKCTRList<CDriver>*);
+ virtual CDriver* FindByKey(CSample* const&);
+ unsigned char Unrecovered08[8];
+};
+#endif
 class CScriptHost {
 public:
  CScriptHost(void* owner);
@@ -57,12 +81,50 @@ public:
  virtual ~CScriptHost();
  void* Payload;
  void* Owner;
+#ifdef FABLE_RETAIL_SOUND_BANK_API_PASS33
+ CLockPair_00c10100 Locks;
+#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+ CSample** Samples;
+ unsigned long SampleCapacity,SampleCount;
+ unsigned char Unrecovered38[0x10];
+#else
+ unsigned char Unrecovered2c[0x1c];
+#endif
+ unsigned long GetAlignment() const;
+ void Lock();
+ void Unlock();
+#else
+#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+ unsigned char Unrecovered0c[0x20];
+#ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
+ CPtrArray<CSample*> Samples;
+#else
+ CSample** Samples;
+ unsigned long SampleCapacity,SampleCount;
+#endif
+ unsigned char Unrecovered38[0x10];
+#else
  unsigned char Unrecovered0c[0x3c];
+#endif
+#endif
  long Deferred,HighestPriority;
+#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+ CDriverList Drivers;
+ unsigned char Unrecovered60[0x44];
+ void DeleteAllScripts();
+ void ClearAll();
+ void PurgeUnreferencedOwners();
+#else
  unsigned char Unrecovered50[0x54];
+#endif
 #ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
  struct CSample* CreateMemorySample(const struct CAudioFormat&, void*, unsigned int);
+#ifdef FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
+ // C32X and the 00C0E870 owner both spell the packed parameter record as a struct.
+ struct CDriver* CreateDriver(struct CSample*, const struct CSoundPlayParameters&);
+#else
  struct CDriver* CreateDriver(struct CSample*, const class CSoundPlayParameters&);
+#endif
  void DeleteDriver(struct CDriver*);
  void DestroyOwner(struct CSample*);
 #endif

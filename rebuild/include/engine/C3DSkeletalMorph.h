@@ -48,7 +48,19 @@ public:
     unsigned char BoneMorphs[12];                                                     // +0x04 CArray<C3DSkeletalBoneMorph>
 #endif
 };
+#ifdef FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
+#include "engine/CArray.h"
+#include "engine/CBaseClassNonCopyable.h"
+class C3DSkeletalMorphParameter;
+class C3DSkeletalMorph : public CBaseClassNonCopyable {
+    CArray<CCountedPointer<C3DSkeletalMorphParameter> > MorphParameters;
+    CCountedPointer<C3DSkeletalMorphTarget> CombinedMorph;
+public:
+    C3DSkeletalMorph();
+    virtual ~C3DSkeletalMorph();
+#else
 class C3DSkeletalMorph {
+#endif
 public:
     CCountedPointer<const C3DSkeletalMorphTarget> PeekCombinedMorph() const;           // 0x00A45260
 };

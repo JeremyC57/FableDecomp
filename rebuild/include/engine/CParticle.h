@@ -100,11 +100,19 @@ public:
 #endif
     bool IsActive(float time) const
     {
+#ifdef FABLE_RETAIL_CPARTICLE_BOUNDING_ACTIVE_OWNER_PASS32
+        return IsActive() && (Lifetimer > 0 ||
+            GFFastFloatToLong(time * 255.0f) * (1.0f / 255.0f) >= GetCreationTime());
+#else
         if (Lifetimer > 0) return true;
         long creation = GFFastFloatToLong(time * 255.0f);
         return creation * (1.0f / 255.0f) >= GetCreationTime();
+#endif
     }
     // Original donor02F27C00/02F27C40 call the genuine vector interpolation member.
+#ifdef FABLE_RETAIL_CPARTICLE_BOUNDING_POS_PASS32
+    FABLE_FORCEINLINE
+#endif
     C3DVector GetInterpolatedPos(float interp)const{return PositionBuffer[1].Interpolate(PositionBuffer[0],interp);}
 #ifdef FABLE_RETAIL_CPARTICLE_INTERPOLATEDORIENTATION
     // Opt-in (wfD6, row 0x00B01900): FableWin ?GetInterpolatedOrientation@CParticle@NParticleEngine@@QBE?AVCQuaternion@@M@Z, the landed
@@ -152,6 +160,10 @@ public:
     // 0x02F18ED0, same instruction counts as the CDecal twins of FABLE_RETAIL_CDECAL_CLEAR): ?GetParentHandle@CParticle@NParticleEngine@@
     // QBE_NJAAVCEnginePrimitiveHandle@@@Z, ?GetPrimID@...@QBE_NJJAAJ@Z (FABLE_RETAIL_CPARTICLE_SPRITE has the same body),
     // ?ClearParentHandle@...@QAEXJ@Z (FABLE_FORCEINLINE: VC7.1's inline budget otherwise calls it), ?ClearAll@...@QAEXXZ.
+#ifdef FABLE_RETAIL_CPARTICLE_PARENT_INLINE_PASS33
+    // Inline-budget: ClearParticle expands both the first read and the loop read.
+    FABLE_FORCEINLINE
+#endif
     bool GetParentHandle(long group, CEnginePrimitiveHandle& handle) const {
         if (ParentHandleList.size() > group) { handle = ParentHandleList[group]; return !handle.IsNull(); }
         return false;

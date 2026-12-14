@@ -8,11 +8,16 @@ struct SPKPlaybackRequest {                                 // 0x28 bytes
     float         MinDistance;                                 // +0x14
     float         MaxDistance;                                  // +0x18
     float Pan;                                  // +0x1c
+#ifdef FABLE_RETAIL_SOUND_EVENT_LEVELS_PASS33
+    float FadeEnd;                                          // +0x20
+#else
     unsigned long m_userData;                               // +0x20
+#endif
     unsigned long m_callback;                               // +0x24
     SPKPlaybackRequest();                                   // 0x00C108A0
 };
 
+#ifndef FABLE_RETAIL_SOUND_EVENT_LEVELS_PASS33
 struct SVoiceLevels {                                       // 0x14 bytes
     float          Gain;
     float          VoiceGain;
@@ -22,6 +27,7 @@ struct SVoiceLevels {                                       // 0x14 bytes
     unsigned short PitchSendFaders;
     SVoiceLevels() : Gain(1.0f), VoiceGain(1.0f), Pitch(1.0f), VoicePitch(1.0f), GainSendFaders(0), PitchSendFaders(0) {}
 };
+#endif
 
 struct SEventKey {
     long m_flags;
@@ -30,8 +36,15 @@ struct SEventKey {
 
 struct CDriver;
 struct CSample;
+#ifdef FABLE_RETAIL_LIBPK_ACQUIRE_EVENT_PASS33
+#include "libpk/CSoundEventSet.h"
+#endif
 struct CSoundEventManager;
+#ifndef FABLE_RETAIL_SOUND_EVENT_INITIALISE_PASS33
 struct CSoundEvent {
+#ifdef FABLE_RETAIL_LIBPK_ACQUIRE_EVENT_PASS33
+    void Stop(CSoundEventManager*);
+#endif
     long IsActive() const;                                  // 0x00C20840
     void Initialise(CSoundEventManager* manager, long id, long delay, long priority, CSample* sample, CDriver* driver,
                     long category, long loopCount, long looped, const SPKPlaybackRequest* request, const SEventKey* key,
@@ -39,13 +52,27 @@ struct CSoundEvent {
 };
 
 struct CSoundEventManager {
+#ifdef FABLE_RETAIL_LIBPK_ACQUIRE_EVENT_PASS33
+    unsigned char Unrecovered00[0x2c];
+    CSoundEventSet m_events;
+    unsigned char UnrecoveredAfterEvents[0x88c-0x2c-sizeof(CSoundEventSet)];
+    void UpdateItems();
+#else
     unsigned char Unrecovered00[0x88c];
+#endif
     CSoundEvent* StartEvent(CDriver*, long flags, const CPKVoiceParams*, long* eventId);
     long          m_nextId;                                 // +0x88c
+#ifdef FABLE_RETAIL_LIBPK_EXISTING_EVENT_PASS33
+    // Same interface as CSoundEventManager.h at 00C11230 and CSampleRef::Bind.
+    int CheckExisting(class CSoundSample* sample, long driverKey, long group, long emitter,
+                      long interruptable, unsigned long priority);
+#else
     long CheckExisting(CSample* sample, CDriver* driver, long category, long loopCount, long looped, long priority);   // 0x00C11230
+#endif
     CSoundEvent* AcquireEvent(unsigned long priority);      // 0x00C11F00
     CSoundEvent* StartEvent(CSample* sample, const CSoundPlayParameters* source, long flags, CDriver* driver,
                             const CPKVoiceParams* voice, long* eventId);
 };
+#endif
 
 #endif

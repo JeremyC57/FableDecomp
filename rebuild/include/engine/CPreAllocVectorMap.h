@@ -38,4 +38,41 @@ private:
     unsigned long Size;                                                  // +0x08
     bool Dirty;                                                          // +0x0C
 };
+#ifdef FABLE_RETAIL_PREALLOC_VECTOR_MAP_BOUND_SEARCH_PASS33
+template<class K,class V,class Compare>
+typename CPreAllocVectorMap<K,V,Compare>::const_iterator
+CPreAllocVectorMap<K,V,Compare>::LowerBound(const K& key) const {
+    long len=Size;
+    iterator first=Elements;
+    while (len>0) {
+        long half=len/2;
+        iterator mid=first+half;
+        if (mid->first < key) {
+            first=mid+1;
+            len=len-half-1;
+        } else {
+            len=half;
+        }
+    }
+    return first;
+}
+
+template<class K,class V,class Compare>
+typename CPreAllocVectorMap<K,V,Compare>::const_iterator
+CPreAllocVectorMap<K,V,Compare>::UpperBound(const K& key) const {
+    long len=Size;
+    iterator first=Elements;
+    while (len>0) {
+        long half=len/2;
+        iterator mid=first+half;
+        if (!(key < mid->first)) {
+            first=mid+1;
+            len=len-half-1;
+        } else {
+            len=half;
+        }
+    }
+    return first;
+}
+#endif
 #endif // FABLE_ENGINE_CPREALLOCVECTORMAP_H

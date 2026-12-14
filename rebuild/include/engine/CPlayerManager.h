@@ -5,6 +5,9 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CBaseClassNonCopyable.h"
+#ifdef FABLE_RETAIL_CPLAYERMANAGER_TYPED_PLAYERS_PASS33
+#include "stlport/fable_containers.h"
+#endif
 class CGameDefinitionManager;
 class CMainGameComponent;
 class CPlayer;
@@ -55,7 +58,11 @@ public:
 private:
     CMainGameComponent*     Component;                       // +0x04
     CGameDefinitionManager* DefinitionManager;               // +0x08
+#ifdef FABLE_RETAIL_CPLAYERMANAGER_TYPED_PLAYERS_PASS33
+    std::vector<CPlayer*> Players;
+#else
     unsigned char           Players[0xc];                    // +0x0c vector<CPlayer*>
+#endif
     long                    PlayerNeutral;                   // +0x18
     long                    MainPlayer;                      // +0x1c
     unsigned char           HeroSwapPlayerScriptNames[0xc];  // +0x20 vector<CCharString>

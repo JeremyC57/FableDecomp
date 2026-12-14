@@ -10,12 +10,26 @@
 
 class CDefPointeeBase : public CResource {
 public:
+#ifdef FABLE_RETAIL_CDEFPOINTEEBASE_INLINE_COPY_PASS33
+    CDefPointeeBase() {}
+    CDefPointeeBase(const CDefPointeeBase& other);
+#endif
 #ifdef FABLE_RETAIL_DEFINITION_ORIGINAL_USER_CONSTRUCTORS_PASS22
     // Both original PDBs: user default constructor attr0x3.
     CDefPointeeBase();
 #endif
     virtual ~CDefPointeeBase() { }                                       // slot 0  0x0042D9A0 (scalar deleting; inline dtor)
 };
+#ifdef FABLE_RETAIL_CDEFPOINTEEBASE_INLINE_COPY_PASS33
+// 0046644C calls the original resource copy, 0046649A, directly.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+FABLE_FORCEINLINE CDefPointeeBase::CDefPointeeBase(const CDefPointeeBase& other) : CResource(other) {}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 FABLE_STATIC_ASSERT_AT(15, sizeof(CDefPointeeBase) == 0x1c);
 
 #endif // FABLE_ENGINE_CDEFPOINTEEBASE_H

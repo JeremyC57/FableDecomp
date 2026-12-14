@@ -15,10 +15,15 @@ public:
     virtual void RunSimulation() = 0;                                    // slot 6 (+0x18)
     virtual bool IsRunning() const = 0;                                  // slot 7
 protected:
-    virtual void CalcAndSetRunState() = 0;                               // slot 8
+#ifdef FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
+    // Both 00B81230 and the test of AL after slot 8 require a boolean result.
+    virtual bool CalcAndSetRunState() = 0;
+#else
+    virtual void CalcAndSetRunState() = 0;
+#endif                               // slot 8
 private:
     ERunState RunState;                                                  // +0x04
     unsigned char SimStepOffset;                                         // +0x08
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineSimulationBase) == 12);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CEngineSimulationBase) == 12);
 #endif

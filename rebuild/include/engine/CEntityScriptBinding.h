@@ -24,8 +24,13 @@ public:
     // expands it where a plain inline ctor stays a call).
     __forceinline
 #endif
+#ifdef FABLE_RETAIL_CENTITYSCRIPTBINDING_CTOR_DECL_PASS33
+    // The disabled hero binding has no constructor call or vtable in the retail script.
+    CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags);
+#else
     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
+#endif
     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }                // slot 0
 protected:
     virtual CCountedPointer<CActiveEntityScriptBase> CreateActiveEntityScript(const CScriptThing&, FableNScriptUInt64); // slot 1

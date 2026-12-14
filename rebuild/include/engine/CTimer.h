@@ -27,6 +27,10 @@ class CTimer {
 public:
     CTimer();                                                            // 0x00CD4450
 #ifdef FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL
+#if defined(FABLE_RETAIL_PRISON_EVENT_PASS33) && defined(_MSC_VER)
+    // WhisperCommentTimer and both attack_timer exits call the shared destructor.
+    __declspec(noinline)
+#endif
     ~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }                     // 0x00CD4470
 #else
     ~CTimer();                                                           // 0x00CD4470

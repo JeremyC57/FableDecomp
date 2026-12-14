@@ -67,4 +67,27 @@ public:
     float GetSquaredDist(const C2DVector& point);                        // 0x00A57770
 #endif
 };
+#ifdef FABLE_RETAIL_C2DLINEF_NAVIGATION_COPY_PASS33
+// The const line assignment at 00515320 calls __copy_ptrs at 00511FF0.
+// That 57-byte specialization expands the random-access loop in STLport 4.6.
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+namespace std {
+template<> FABLE_FORCEINLINE C2DLineF* FABLE_FASTCALL __copy(const C2DLineF* first,const C2DLineF* last,C2DLineF* result,const random_access_iterator_tag&,int*) {
+    for (int count=last-first;count>0;--count) {
+        *result=*first;
+        ++first;
+        ++result;
+    }
+    return result;
+}
+template<>
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+inline C2DLineF* FABLE_FASTCALL __copy_ptrs(const C2DLineF* first,const C2DLineF* last,C2DLineF* result,const __false_type&) {
+    return __copy(first,last,result,random_access_iterator_tag(),(int*)0);
+}
+}
+#endif
 #endif // FABLE_ENGINE_C2DLINEF_H

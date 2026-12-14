@@ -75,7 +75,12 @@ public:
  const NThingMap::CThingMapCell & PeekCell(unsigned char p0, unsigned long p1, unsigned long p2) const;
 #endif
  NThingMap::CThingMapCell & GetCell(unsigned char p0,unsigned long p1,unsigned long p2){return Cells[p0][MapwhoLevelInfo[p0].Extents.X*p2+p1];}
+#ifdef FABLE_RETAIL_TARGET_MAP_AREA_PASS33
+ // The map search reads Area directly at +0x20.
+ const C2DBoxI& GetArea() const { return Area; }
+#else
  const C2DBoxI & GetArea() const;
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
  const C2DExtentsI & GetLayerExtents(long p0) const{return MapwhoLevelInfo[p0].Extents;}
 #else
@@ -99,7 +104,7 @@ protected:
 public:
  CThingMap & operator=(const NThingMap::CThingMap & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CThingMap)==52);
+FABLE_STATIC_ASSERT_AT(102, sizeof(CThingMap)==52);
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
 class CLayerInfo {public:long Size,ScaleShift;CRGBColour UsedColour,UnusedColour;};
 extern const CLayerInfo LayerInfo[];
@@ -161,7 +166,11 @@ public:
     // Q18 opt-in (rows 0x006FE7C0 / 0x008780D0): FableWin.pdb ?PeekCell@CThingMap@NThingMap@@QBEABVCThingMapCell@2@EKK@Z, inline in
     //   retail (0x008781B0 `movzx eax,byte ptr [esp+14h]`: the layer narrowed to the unsigned char parameter, then the layer*20 /
     //   layer*12 element offsets). Body only: no layout change.
+#ifdef FABLE_RETAIL_MELEE_TRAP_SEARCH_COPIES_PASS33
+    const CThingMapCell& PeekCell(unsigned char layer, unsigned long x, unsigned long y) const;
+#else
     const CThingMapCell& PeekCell(unsigned char layer, unsigned long x, unsigned long y) const { return Cells[layer][MapwhoLevelInfo[layer].Extents.X*y+x]; }
+#endif
 #endif
     std::vector<CMapwhoLevelInfo>              MapwhoLevelInfo;   // +0x04
     CThingMapManager*                          Manager;           // +0x10
@@ -169,7 +178,7 @@ public:
     C2DBoxI                                    Area;              // +0x20
     long                                       NoThings;          // +0x30
 };
-FABLE_STATIC_ASSERT(sizeof(CThingMap) == 0x34);
+FABLE_STATIC_ASSERT_AT(172, sizeof(CThingMap) == 0x34);
 #if defined(FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_BODY) || defined(FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA) || defined(FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY) || defined(FABLE_RETAIL_CTHINGSEARCHTOOLS_TCSINROUGHAREA_BODY)
 extern long MaxLayers;
 class CLayerInfo {public:long Size,ScaleShift;CRGBColour UsedColour,UnusedColour;};

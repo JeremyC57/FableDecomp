@@ -42,6 +42,9 @@ inline CThingFilter_IsAICreatureWillingToAttack::CThingFilter_IsAICreatureWillin
     : SourceCreature(creature) {}
 inline CThingFilter_IsAICreatureAwareOfMoreGenerous::CThingFilter_IsAICreatureAwareOfMoreGenerous(const CThingAICreature* creature)
     : PCreature(creature) {}
+#ifdef FABLE_RETAIL_TARGETINGAI_FILTER_LINK_PASS33
+inline
+#endif
 CThingFilter_IsValidAttackTargetForCreature::CThingFilter_IsValidAttackTargetForCreature(
     const CThingAICreature& creature, const std::vector<const CThing*>& exclusion_list, bool check_awareness)
     : FilterWilling(creature), FilterAware(&creature), FilterNot(creature), FilterEnemy(creature),
@@ -57,6 +60,9 @@ CThingFilter_IsValidAttackTargetForCreature::CThingFilter_IsValidAttackTargetFor
 inline bool CThingFilter_IsAICreatureAwareOfMoreGenerous::operator()(const CThingCreatureBase& test_thing) const {
     return NCreatureAI::IsAwareOfThingMoreGenerous(PCreature, &test_thing, false);
 }
+#ifdef FABLE_RETAIL_TARGETINGAI_FILTER_LINK_PASS33
+inline
+#endif
 bool CThingFilter_IsValidAttackTargetForCreature::operator()(const CThingCreatureBase& test_thing) const {
     if ((!CheckAwareness || FilterAware(test_thing)) && FilterEnemy(test_thing) && FilterWilling(test_thing) &&
         FilterNot(test_thing) && FilterNotInList(test_thing) && FilterAbleToBeEngaged(test_thing)) {

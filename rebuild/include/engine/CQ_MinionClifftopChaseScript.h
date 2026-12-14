@@ -92,6 +92,136 @@ public:
 };
 }
 FABLE_STATIC_ASSERT_AT(69, sizeof(NScript::CQ_MinionClifftopChaseScript) == 0x6c);
+#ifdef FABLE_RETAIL_MINION_LEAD_GUARD_PASS33
+#ifdef FABLE_RETAIL_MINION_LEAD_MAIN_PASS33
+// Inline-budget: the constructor emits the stored copy and argument cleanup as calls.
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+template<> FABLE_FORCEINLINE CSpawnedFunc1<NScript::CQ_MinionClifftopChaseScript, CScriptThing>::CSpawnedFunc1(
+    const CCharString& name, unsigned long id, NScript::CQ_MinionClifftopChaseScript* pclass,
+    void (NScript::CQ_MinionClifftopChaseScript::*func)(CScriptThing), CScriptThing par1)
+    : CSpawnedFuncBase(name,id), Func(func), PClass(pclass), Par1(par1) { }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
+// Ego_r CGuardToLeadTheWay has ParentClass +14, PMasterData +18 and HealthBarID +1C.
+namespace NScript {
+class CQ_MinionClifftopChaseScript::CGuardToLeadTheWay : public CEntityScriptBase {
+public:
+#if defined(FABLE_RETAIL_MINION_LEAD_MAIN_PASS33) || defined(FABLE_RETAIL_MINION_LEAD_ALLOC_PASS33)
+    // Inferred: FableWin module 23 marks Alloc 020722B0 and the ctor 02072370 inline.
+    CGuardToLeadTheWay(CQ_MinionClifftopChaseScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+    {
+        PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
+    }
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionClifftopChaseScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    {
+        return CCountedPointer<CEntityScriptBase>(new CGuardToLeadTheWay(parent, data, me));
+    }
+#else
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionClifftopChaseScript&, CScriptDataBase*, const CScriptThing&);
+#endif
+#ifdef FABLE_RETAIL_MINION_LEAD_PARENT_PASS33
+    // Inferred: FableWin module 23 at 020723C0 marks GetParentScript inline.
+    virtual CScriptBase* GetParentScript() const { return &ParentClass; }
+#else
+    virtual CScriptBase* GetParentScript() const;
+#endif
+protected:
+    CQ_MinionClifftopChaseScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    long HealthBarID;
+#ifdef FABLE_RETAIL_MINION_LEAD_INIT_PASS33
+    // Inferred: FableWin module 23 at 020723E0 marks Init inline.
+    virtual void Init()
+    {
+        Game.MiniMapAddMarker(Me, "HUD_ORB_GREEN_SMALL");
+    }
+#else
+    virtual void Init();
+#endif
+#ifdef FABLE_RETAIL_MINION_LEAD_MAIN_PASS33
+    // Inferred: FableWin register_scripts.obj at 02072470 marks Main inline.
+    virtual void Main()
+    {
+        {
+            CIsThingAlive alive(Me);
+            SetPredicate(alive);
+        }
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating()) return;
+        CScriptGameResourceObjectScriptedThingBase guard;
+        Game.EntityAttachToScript(Me, Game.GetActiveQuestName());
+        CScriptThing attacker = Game.GetNearestWithScriptName(Game.GetHero(), "MinionAttackingGuard");
+        while (attacker.IsDead()) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return;
+            attacker = Game.GetNearestWithScriptName(Game.GetHero(), "MinionAttackingGuard");
+            Game.Pause(0.5f);
+        }
+        if (IsActiveThreadTerminating()) return;
+        if (attacker.IsAlive()) {
+            if (IsActiveThreadTerminating()) return;
+            Game.GiveThingBestEnemyTarget(Me, attacker);
+            Game.GiveThingBestEnemyTarget(attacker, Me);
+            while (attacker.IsAlive()) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return;
+                if (Me.MsgIsHitBy("")) {
+                    if (IsActiveThreadTerminating()) return;
+                    Game.ModifyThingHealth(Me, 100.0f, false);
+                }
+            }
+            if (IsActiveThreadTerminating()) return;
+        }
+        if (guard.IsValid()) guard.Release();
+        while (!Game.StartScriptingEntity(Me, guard, SCRIPT_AI_PRIORITY_HIGH)) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return;
+        }
+        if (IsActiveThreadTerminating()) return;
+        if (!ParentClass.PointedToPrisonPath) {
+            if (IsActiveThreadTerminating()) return;
+            long conversation = Game.AddNewConversation(Me, false, false);
+            Game.AddPersonToConversation(conversation, Game.GetHero());
+    // Inline-budget: keep the temporary construction and release at 006E7B40 and 004AA840.
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            Game.AddLineToConversation(conversation, "TEXT_QST_045_" + Me.GetDataString() + "_HINT_10",
+                                       false, Me, CScriptThing());
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            ParentClass.PointedToPrisonPath = true;
+        }
+        guard.Release();
+        Game.EntityFollowThing(Me, Game.GetHero(), 3.0f, true);
+        Game.SetEntityAsRegionFollowing(Game.GetHero(), Me, true);
+        Game.DisplayQuestInfo(true);
+        HealthBarID = Game.AddQuestInfoBarHealth(Me, CRGBColour(0,255,0,255), "HUD_QUEST_ICON_GUARD", 1.0f);
+        ParentClass.AddSpawnedFunction(
+            new CSpawnedFunc1<CQ_MinionClifftopChaseScript, CScriptThing>(
+                CCharString("ParentClass.") + CCharString("GuardChatter"),
+                0, &ParentClass, &CQ_MinionClifftopChaseScript::GuardChatter, Me), CCharString(""));
+        while (!ParentClass.MissionFailed && !ParentClass.MissionSucceeded) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return;
+        }
+        if (IsActiveThreadTerminating()) return;
+        Game.RemoveThing(Me, false, true);
+    }
+#else
+    virtual void Main();
+#endif
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionClifftopChaseScript::CGuardToLeadTheWay)==0x20);
+#endif
 #ifdef FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_MAPKEEPER
 // Opt-in (chunk 797): the CMapKeeper entity script (Ego_r.pdb CMapKeeper, 44 bytes: ParentClass +0x14, PMasterData +0x18,
 // DoneIntro +0x1c, ImprisonedFX +0x20; the offsets the landed Init 0x00DA4350 / OnPredicateFail 0x00DA4300 use). Entity vtable

@@ -18,6 +18,9 @@ public:
 class CThreadedFileManager {
 public:
 #endif
+#ifdef FABLE_RETAIL_BANK_WAIT_PASS33
+    void WaitForObjectToFinish(unsigned long uid);
+#endif
 #ifdef FABLE_RETAIL_CTHREADEDFILEMANAGER_PROCESSOBJECTS_PRIVATE
     // Add-only opt-in (NF293, 2026-11-23; row 0x0098ECD0): Ego_r.pdb + FableWin.pdb ?ProcessObjects@CThreadedFileManager@@AAEXXZ (private);
     // the landed binder 0x0098F2A0 binds AAE. Declaration only.

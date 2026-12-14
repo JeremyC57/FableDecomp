@@ -10,6 +10,10 @@ public:
 #endif
     float GetDuration() const { return Duration; }
 private:
+#ifdef FABLE_RETAIL_LIPSYNC_GETDATA_PASS33
+    friend class CLipSyncDataBank;
+    void BeginLoading(unsigned long index, CLipSyncDataBank& bank);
+#endif
     class CData;
     CIVCountedPointer<CData> Data;
     float Duration;
@@ -37,6 +41,12 @@ public:
         return size;
     }
 private:
+#ifdef FABLE_RETAIL_LIPSYNC_GETDATA_PASS33
+    friend class CLipSyncDataBank;
+public:
+    void BuildLipSync();
+private:
+#endif
     CCountedPointer<CLipSyncSampleData> LipSyncData;
     CCountedPointer<CBankFileAsyncData> FileData;
     CLipSyncDataBankEntry* Owner;

@@ -13,6 +13,12 @@
 class C3DVector;class CQuaternion;class CMatrix3x4;class C3DAnimFile;class CDataInputStream;class CDataOutputStream;class CChunkedFileLoader;class CChunkedFileSaver;class CChunkedFileSuperChunk;class CSimpleMemoryPool;class C3DAnimFileSequenceChunk;class C3DAnimFileObjectChunk;class C3DAnimFileRootChunk;class C3DAnimFileHelpersChunk;class C3DAnimFileMovementVectorChunk;class C3DAnimFileBoneMaskChunk;class C3DAnimationSequenceData;class C3DAnimationSequence;class CMovableResourceMemoryPool;class CMovableResource;
 // Layout: original raw PDB fields and bases; retail sizes reconciled by native accesses and 12-byte vectors.
 class C3DAnimationStats:public CBaseObject{public:
+#ifdef FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
+ void GetAllEvents(std::vector<std::pair<CCharString,float> >& events) const;
+#endif
+#ifdef FABLE_RETAIL_MESH_HAS_EVENT_PASS33
+ bool HasEvent(const class CCharString& name) const;
+#endif
 C3DAnimationStats(const C3DAnimationStats&);
 C3DAnimationStats();
 virtual ~C3DAnimationStats();

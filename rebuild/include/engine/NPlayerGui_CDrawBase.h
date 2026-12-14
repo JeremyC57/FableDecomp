@@ -44,6 +44,14 @@ protected:
     bool Drawing;
     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;
 };
+#ifdef FABLE_RETAIL_DRAW_MONEY_CTOR_PASS33
+// The global GUI registers a CDrawMoney at 0064d2c5. Its first virtual overrides the base at 0125a544.
+class CDrawMoney : public CDrawBase {
+public:
+    CDrawMoney(CPlayerGui&, std::vector<CDrawBase*>&);
+    virtual void ClearPrimitivesIfNecessary();
+};
+#endif
 #else
 class CDrawBase {
 public:

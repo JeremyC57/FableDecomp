@@ -52,10 +52,50 @@ template<> CNavigationPosition* FABLE_FASTCALL __copy<CNavigationPosition*,CNavi
 #endif
 #endif
 #ifdef FABLE_RETAIL_NAV_AREA_RAW_PAIR_COPY
+#ifdef FABLE_RETAIL_NAV_LAYER_PAIRS_PASS33
+// Inline-budget: the three range operations stay callable. Each expands the key and list
+// construction, while single-element insertions in Initialise still call the pair copy.
+// Without the const-range specialization the vector copy expands to 106 bytes instead of 87.
+typedef pair<unsigned __int64, list<C2DLineF> > NavLinePair;
+#ifdef _MSC_VER
+#define FABLE_NAV_RANGE_BODY __declspec(noinline) inline
+#else
+#define FABLE_NAV_RANGE_BODY inline
+#endif
+template<> FABLE_NAV_RANGE_BODY NavLinePair* FABLE_FASTCALL
+__uninitialized_fill_n<NavLinePair*, unsigned int, NavLinePair>(
+    NavLinePair* first, unsigned int n, const NavLinePair& x, const __false_type&)
+{
+    NavLinePair* cur = first;
+    for (; n > 0; --n, ++cur)
+        new (&*cur) NavLinePair(x.first, x.second);
+    return cur;
+}
+template<> FABLE_NAV_RANGE_BODY NavLinePair* FABLE_FASTCALL
+__uninitialized_copy<const NavLinePair*, NavLinePair*>(
+    const NavLinePair* first, const NavLinePair* last, NavLinePair* result, const __false_type&)
+{
+    NavLinePair* cur = result;
+    for (; first != last; ++first, ++cur)
+        new (&*cur) NavLinePair(first->first, first->second);
+    return cur;
+}
+template<> FABLE_NAV_RANGE_BODY NavLinePair* FABLE_FASTCALL
+__uninitialized_copy<NavLinePair*, NavLinePair*>(
+    NavLinePair* first, NavLinePair* last, NavLinePair* result, const __false_type&)
+{
+    NavLinePair* cur = result;
+    for (; first != last; ++first, ++cur)
+        new (&*cur) NavLinePair(first->first, first->second);
+    return cur;
+}
+#undef FABLE_NAV_RANGE_BODY
+#else
 template<> pair<unsigned __int64,list<C2DLineF> >* FABLE_FASTCALL
 __uninitialized_copy<pair<unsigned __int64,list<C2DLineF> >*,pair<unsigned __int64,list<C2DLineF> >*>(
  pair<unsigned __int64,list<C2DLineF> >*,pair<unsigned __int64,list<C2DLineF> >*,
  pair<unsigned __int64,list<C2DLineF> >*,const __false_type&);
+#endif
 #endif
 #ifdef FABLE_RETAIL_NAV_AREA_PAIR_GROW
 template<>

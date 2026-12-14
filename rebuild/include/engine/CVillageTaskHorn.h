@@ -25,7 +25,16 @@ public:
     CVillageTaskHorn(CThing &);
 #endif
     virtual void AssignCreatureToTask(const CThing &);
+#ifdef FABLE_RETAIL_CVILLAGETASKHORN_ASSIGNMENT_PASS33
+    // Inferred: FableWin marks the const virtual member inline. The same
+    // pointer comparison occurs in the other village assignment queries.
+    virtual bool IsCreatureAssignedToTask(const CThing& creature) const
+    {
+        return CreatureAssignedToTask == &creature;
+    }
+#else
     virtual bool IsCreatureAssignedToTask(const CThing &) const;
+#endif
     virtual EVillageTaskType GetTaskType() const;
     virtual bool IsValid() const;
     virtual bool IsTaskAvailable() const;
@@ -41,7 +50,7 @@ public:
     virtual ~CVillageTaskHorn();
     CVillageTaskHorn & operator=(const CVillageTaskHorn &);
 };
-FABLE_STATIC_ASSERT(sizeof(CVillageTaskHorn)==0x18);
+FABLE_STATIC_ASSERT_AT(44, sizeof(CVillageTaskHorn)==0x18);
 #else
 #pragma pack(push, 1)
 class CVillageTaskHorn {
@@ -53,10 +62,10 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CVillageTaskHorn) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CVillageTaskHorn, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CVillageTaskHorn, PHorn) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CVillageTaskHorn, CreatureAssignedToTask) == 0x10);
+FABLE_STATIC_ASSERT_AT(56, sizeof(CVillageTaskHorn) == 0x18);
+FABLE_STATIC_ASSERT_AT(57, offsetof(CVillageTaskHorn, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(58, offsetof(CVillageTaskHorn, PHorn) == 0x8);
+FABLE_STATIC_ASSERT_AT(59, offsetof(CVillageTaskHorn, CreatureAssignedToTask) == 0x10);
 
 #endif // FABLE_RETAIL_CVILLAGETASKHORN
 #endif // FABLE_ENGINE_CVILLAGETASKHORN_H

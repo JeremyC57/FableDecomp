@@ -79,4 +79,76 @@ protected:
     PKCContainer_00c17b70* m_pImpl;             // +0x04 the container implementation (usually the owner's embedded morphable)
 };
 
+#if defined(FABLE_RETAIL_AMBIENT_VISITORS_PASS33) || defined(FABLE_RETAIL_EVENT_VISITORS_PASS33)
+// 012B1C90 is the common visitor. Each concrete adapter dereferences
+// a container item reference before dispatching to its typed callback.
+struct CVtable_012b1c90 {
+    virtual void Visit(void* item) = 0;
+    virtual ~CVtable_012b1c90() { }
+};
+template<class T> struct PKCTRItemVisitor {
+    virtual void Visit(T* item) = 0;
+};
+#endif
+#ifdef FABLE_RETAIL_AMBIENT_VISITORS_PASS33
+class CUnprovenListItem_012b7bc8;
+struct CParam_012b7c08 : CVtable_012b1c90 {
+    explicit CParam_012b7c08(void* visitor)
+        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b7bc8>*>(visitor)) { }
+    virtual void Visit(void* item);
+    virtual ~CParam_012b7c08() { }
+    PKCTRItemVisitor<CUnprovenListItem_012b7bc8>* m_value;
+};
+class CUnprovenListItem_012b4190;
+struct CParam_012b4250 : CVtable_012b1c90 {
+    explicit CParam_012b4250(void* visitor)
+        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b4190>*>(visitor)) { }
+    virtual void Visit(void* item);
+    virtual ~CParam_012b4250() { }
+    PKCTRItemVisitor<CUnprovenListItem_012b4190>* m_value;
+};
+#endif
+#ifdef FABLE_RETAIL_EVENT_VISITORS_PASS33
+class CUnprovenListItem_012b39b8;
+struct CParam_012b3abc : CVtable_012b1c90 {
+    explicit CParam_012b3abc(void* visitor)
+        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b39b8>*>(visitor)) { }
+    virtual void Visit(void* item);
+    virtual ~CParam_012b3abc() { }
+    PKCTRItemVisitor<CUnprovenListItem_012b39b8>* m_value;
+};
+class CUnprovenListItem_012b3a38;
+struct CParam_012b3bf0 : CVtable_012b1c90 {
+    explicit CParam_012b3bf0(void* visitor)
+        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b3a38>*>(visitor)) { }
+    virtual void Visit(void* item);
+    virtual ~CParam_012b3bf0() { }
+    PKCTRItemVisitor<CUnprovenListItem_012b3a38>* m_value;
+};
+class CUnprovenListItem_012b3938;
+struct CParam_012b3aac : CVtable_012b1c90 {
+    explicit CParam_012b3aac(void* visitor)
+        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b3938>*>(visitor)) { }
+    virtual void Visit(void* item);
+    virtual ~CParam_012b3aac() { }
+    PKCTRItemVisitor<CUnprovenListItem_012b3938>* m_value;
+};
+class CUnprovenListItem_012b3978;
+struct CParam_012b3ab4 : CVtable_012b1c90 {
+    explicit CParam_012b3ab4(void* visitor)
+        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b3978>*>(visitor)) { }
+    virtual void Visit(void* item);
+    virtual ~CParam_012b3ab4() { }
+    PKCTRItemVisitor<CUnprovenListItem_012b3978>* m_value;
+};
+class CUnprovenListItem_012b39f8;
+struct CParam_012b3ba0 : CVtable_012b1c90 {
+    explicit CParam_012b3ba0(void* visitor)
+        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b39f8>*>(visitor)) { }
+    virtual void Visit(void* item);
+    virtual ~CParam_012b3ba0() { }
+    PKCTRItemVisitor<CUnprovenListItem_012b39f8>* m_value;
+};
+#endif
+
 #endif

@@ -45,6 +45,31 @@
 #endif
 namespace NScript {
 class CQ_SunnyvaleMasterData;
+#if defined(FABLE_RETAIL_BANDIT_KING_ACTOR_PASS33) && defined(FABLE_RETAIL_BANDIT_KING_MISSION_PASS33)
+// Fidelity: local scaffolding. These helpers describe the lifetime and inline
+// boundaries of the actor handles. Neither name is a recovered game symbol.
+struct BanditIntroActor {
+    CScriptGameResourceObjectScriptedThingBase handle;
+    FABLE_FORCEINLINE BanditIntroActor() {}
+    FABLE_FORCEINLINE ~BanditIntroActor();
+};
+
+// Inline-budget: retail calls the complete scripted handle destructor twice.
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+FABLE_FORCEINLINE BanditIntroActor::~BanditIntroActor() {}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+
+template<class Script>
+FABLE_FORCEINLINE void CreateBanditKing(Script& script, CScriptThing& BanditKing)
+{
+    BanditKing = script.Game.CreateCreature("CREATURE_BOSS_BANDIT_KING",
+        script.Game.GetThingWithScriptName("BanditKingSpawn").GetPos(), "BanditKing", false);
+}
+#endif
 class CQ_BanditCampBossBattleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
 #ifdef FABLE_RETAIL_GATE2_GUARD_CTORS_PASS31
@@ -61,7 +86,457 @@ public:
     // Retail opt-in (chunk 787): the spawned thread bodies Main 0x00D038E0 hands to CSpawnedFunc (thread-name literals + Ego_r.pdb
     //   ?<Name>@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ), and the nested entity scripts its bindings allocate (Ego_r.pdb
     //   ?Alloc@<Class>@CQ_BanditCampBossBattleScript@NScript@@SI...); declarations only, no layout change.
+#if defined(FABLE_RETAIL_BANDIT_KING_ACTOR_PASS33) && defined(FABLE_RETAIL_BANDIT_KING_MISSION_PASS33)
+    // Inferred: FableWin module 23 marks this member inline.
+    void BanditKingMissionProcess()
+    {
+        // Inline-budget: depth zero retains the retail calls for temporary
+        // actors, map construction and outer cleanup on cancellation.
+        TRetVoid _Fail_Val;
+        while (!Game.IsLevelLoaded("BanditCampBoss")) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+        }
+        if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+        Game.CancelUsingAbility(HERO_ABILITY_GHOST_SWORD_SPELL);
+        Game.CancelUsingAbility(HERO_ABILITY_SUMMON_SPELL);
+        Game.SetAbilityAvailability(HERO_ABILITY_GHOST_SWORD_SPELL, false);
+        Game.SetAbilityAvailability(HERO_ABILITY_SUMMON_SPELL, false);
+        Game.AutoSaveCheckPoint();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        Game.SetThingAsUsable(Game.GetThingWithScriptName("Gate3Inner"), false);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        Game.SetTeleportingAsActive(false);
+        CScriptThing BanditKing;
+        Game.OverrideMusic(MUSIC_SET_NULL, false, false);
+        {
+            CreateBanditKing(*this, BanditKing);
+            BanditIntroActor seh_king;
+            BanditIntroActor seh_hero;
+            Game.StartScriptingEntity(BanditKing, seh_king.handle, SCRIPT_AI_PRIORITY_HIGHEST);
+            Game.StartScriptingEntity(Game.GetHero(), seh_hero.handle, SCRIPT_AI_PRIORITY_HIGHEST);
+            std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
+            mymap["HERO"] = seh_hero.handle;
+            // Fidelity: a local wrapper preserves the counted release at scope exit.
+            struct SpeechMovie { CScriptGameResourceObjectMovieBase movie; } speech;
+            Game.StartMovieSequence("", speech.movie);
+            CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+            Game.FixMovieSequenceCamera(true);
+            Game.SetAllowScreenFadingIfAlreadyFaded(true);
+            RunCutsceneMacro("CS_BANDITKING_INTRO_BLACK", mymap, 0, 0, false, false);
+            Game.SetAllowScreenFadingIfAlreadyFaded(false);
+            mymap["HERO"] = seh_hero.handle;
+            mymap["KING"] = seh_king.handle;
+            RunCutsceneMacro("CS_BANDITKING_INTRO", mymap, 0, 0, false, true);
+            Game.FixMovieSequenceCamera(false);
+        }
+        long ScaredHealth = (Game.GetHealth(BanditKing)) / 4;
+        Game.ActivateQuest("Q_BanditCamp_Barriers");
+        std::vector<CScriptThing> AllWalls;
+        Game.GetAllThingsWithScriptName("InvisibleWall", AllWalls);
+        if (false) {} else for (long i = 0; i < AllWalls.size(); ++i) {
+            if (IsActiveThreadTerminating()) {
+                _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            }
+            Game.EntitySetAsDrawable(AllWalls[i], false);
+        }
+        if (IsActiveThreadTerminating()) {
+            _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        }
+        Game.EntitySetAsKillable(BanditKing, false, true);
+        BanditKingFightStarted = true;
+        GetMasterData()->BodyGuardsMustStandAndWait = true;
+        Game.OverrideMusic(MUSIC_SET_BOSS, false, false);
+        {
+            CScriptGameResourceObjectScriptedThingBase seh_king;
+            Game.StartScriptingEntity(BanditKing, seh_king, SCRIPT_AI_PRIORITY_HIGHEST);
+            {
+                CTimer DelayBanditKingTimer;
+                DelayBanditKingTimer = 5;
+                Game.EntitySetFacingAngleTowardsThing(BanditKing, Game.GetHero(), false);
+                while (DelayBanditKingTimer.GetTime() > 0) {
+                    Game.NewScriptFrame();
+                    if (IsActiveThreadTerminating()) { _Fail_Val.Return(); goto cancelDuringDelay; }
+                }
+                if (IsActiveThreadTerminating()) { _Fail_Val.Return(); goto cancelAfterDelay; }
+                seh_king.Release();
+            }
+            // Keep the two cancellation paths separate. The timer is already
+            // gone here. Only a normal exit calls seh_king.Release().
+            goto delayComplete;
+        cancelDuringDelay:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        cancelAfterDelay:
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        delayComplete:
+            ;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        Game.DisplayQuestInfo(true);
+        long HealthBarIndex = Game.AddQuestInfoBar(Game.GetHealth(BanditKing), 0.0f, CRGBColour(255, 0, 0), CRGBColour(255, 0, 0), "HUD_QUEST_ICON_TWINBLADE", "", 1.0f);
+        while (Game.GetHealth(BanditKing) > ScaredHealth) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) {
+                _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            }
+            Game.UpdateQuestInfoBar(HealthBarIndex, Game.GetHealth(BanditKing), -1.0f, -1.0f);
+        }
+        if (IsActiveThreadTerminating()) {
+            _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        }
+        Game.DeactivateQuest("Q_BanditCamp_Barriers", 0);
+        Game.DisplayQuestInfo(false);
+        Game.RemoveQuestInfoElement(HealthBarIndex);
+        Game.StopOverrideMusic(false);
+        Game.ModifyThingHealth(BanditKing, ScaredHealth - Game.GetHealth(BanditKing), false);
+        if (BanditKing.IsAlive()) {
+            if (IsActiveThreadTerminating()) {
+                _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            }
+            BanditKingFightEnded = true;
+            GetMasterData()->BodyGuardsMustStandAndWait = false;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            CScriptThing Sister = Game.CreateCreature("CREATURE_SISTER", Game.GetThingWithScriptName("BanditKingSpawn").GetPos(), "HeroSister", false);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            {
+                BanditsNeededForCutscene = true;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                CScriptGameResourceObjectScriptedThingBase seh_king;
+                CScriptGameResourceObjectScriptedThingBase seh_hero;
+                CScriptGameResourceObjectScriptedThingBase seh_sister;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+                Game.StartScriptingEntity(BanditKing, seh_king, SCRIPT_AI_PRIORITY_HIGHEST);
+                Game.StartScriptingEntity(Sister, seh_sister, SCRIPT_AI_PRIORITY_HIGHEST);
+                Game.StartScriptingEntity(Game.GetHero(), seh_hero, SCRIPT_AI_PRIORITY_HIGHEST);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+                mymap["KING"] = seh_king;
+                mymap["HERO"] = seh_hero;
+                mymap["SISTER"] = seh_sister;
+                {
+                    struct SpeechMovie { CScriptGameResourceObjectMovieBase movie; } speech;
+                    Game.StartMovieSequence("", speech.movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    Game.FixMovieSequenceCamera(true);
+                    RunCutsceneMacro("CS_BANDITKING_THERESA", mymap, 0, 0, false, true);
+                    Game.PlayAVIMovie("Data\\Video\\3_theresa_flashback_comp.xmv");
+                    TheresaFrescoShown = true;
+                    mymap["KING"] = seh_king;
+                    mymap["HERO"] = seh_hero;
+                    mymap["SISTER"] = seh_sister;
+                    RunCutsceneMacro("CS_BANDITKING_THERESA_END", mymap, 0, 0, false, true);
+                    Game.FixMovieSequenceCamera(false);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                    Game.RemoveThing(Game.GetNearestWithScriptName(Game.GetThingWithScriptName("Gate3Inner"), "CROWDBANDITS"), false, true);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                    Game.RemoveThing(Game.GetNearestWithScriptName(Game.GetThingWithScriptName("Gate3Inner"), "CROWDBANDITS"), false, true);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+                    Game.ResetPlayerCreatureCombatMultiplier();
+                    Game.GiveHeroExperience(pGlobalScriptDef->BAC_TheresaExperienceGift);
+                    BanditsNeededForCutscene = false;
+                }
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            ItsAllOver = true;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        Game.Pause(0.2f);
+        Game.FadeScreenIn();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        Game.OpenDoor(Game.GetThingWithScriptName("Gate3Inner"));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        Game.SetAbilityAvailability(HERO_ABILITY_GHOST_SWORD_SPELL, true);
+        Game.SetAbilityAvailability(HERO_ABILITY_SUMMON_SPELL, true);
+        while (!Game.IsLevelLoaded("BanditCampResidential")) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) {
+                _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            }
+        }
+        if (IsActiveThreadTerminating()) {
+            _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        }
+        if (TwinBladeKilled) {
+            if (IsActiveThreadTerminating()) {
+                _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            }
+            Game.GiveHeroRenownPoints(pGlobalScriptDef->BAC_RenownAward);
+            Game.GiveHeroMorality(pGlobalScriptDef->BAC_TwinBladeKilledMorality);
+        } else {
+            if (IsActiveThreadTerminating()) {
+                _Fail_Val.Return();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            }
+            Game.GiveHeroMorality(pGlobalScriptDef->BAC_TwinBladeSavedMorality);
+        }
+        Game.SetTeleportingAsActive(true);
+        MissionSucceeded = true;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    }
+#elif defined(FABLE_RETAIL_BANDIT_KING_MISSION_PASS33)
+    // Inferred: FableWin module 23 marks this member inline.
+    void BanditKingMissionProcess()
+    {
+        TRetVoid _Fail_Val;
+        while (!Game.IsLevelLoaded("BanditCampBoss")) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+        }
+        if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+        Game.CancelUsingAbility(HERO_ABILITY_GHOST_SWORD_SPELL);
+        Game.CancelUsingAbility(HERO_ABILITY_SUMMON_SPELL);
+        Game.SetAbilityAvailability(HERO_ABILITY_GHOST_SWORD_SPELL, false);
+        Game.SetAbilityAvailability(HERO_ABILITY_SUMMON_SPELL, false);
+        Game.AutoSaveCheckPoint();
+        Game.SetThingAsUsable(Game.GetThingWithScriptName("Gate3Inner"), false);
+        Game.SetTeleportingAsActive(false);
+        CScriptThing BanditKing;
+        Game.OverrideMusic(MUSIC_SET_NULL, false, false);
+        {
+            BanditKing = Game.CreateCreature("CREATURE_BOSS_BANDIT_KING", Game.GetThingWithScriptName("BanditKingSpawn").GetPos(), "BanditKing", false);
+            CScriptGameResourceObjectScriptedThingBase seh_king;
+            CScriptGameResourceObjectScriptedThingBase seh_hero;
+            Game.StartScriptingEntity(BanditKing, seh_king, SCRIPT_AI_PRIORITY_HIGHEST);
+            Game.StartScriptingEntity(Game.GetHero(), seh_hero, SCRIPT_AI_PRIORITY_HIGHEST);
+            std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
+            mymap["HERO"] = seh_hero;
+            CScriptGameResourceObjectMovieBase speech_movie;
+            Game.StartMovieSequence("", speech_movie);
+            CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+            Game.FixMovieSequenceCamera(true);
+            Game.SetAllowScreenFadingIfAlreadyFaded(true);
+            RunCutsceneMacro("CS_BANDITKING_INTRO_BLACK", mymap, 0, 0, false, false);
+            Game.SetAllowScreenFadingIfAlreadyFaded(false);
+            mymap["HERO"] = seh_hero;
+            mymap["KING"] = seh_king;
+            RunCutsceneMacro("CS_BANDITKING_INTRO", mymap, 0, 0, false, true);
+            Game.FixMovieSequenceCamera(false);
+        }
+        long ScaredHealth = (Game.GetHealth(BanditKing)) / 4;
+        Game.ActivateQuest("Q_BanditCamp_Barriers");
+        std::vector<CScriptThing> AllWalls;
+        Game.GetAllThingsWithScriptName("InvisibleWall", AllWalls);
+        if (false) {} else for (long i = 0; i < AllWalls.size(); ++i) {
+            if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+            Game.EntitySetAsDrawable(AllWalls[i], false);
+        }
+        if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+        Game.EntitySetAsKillable(BanditKing, false, true);
+        BanditKingFightStarted = true;
+        GetMasterData()->BodyGuardsMustStandAndWait = true;
+        Game.OverrideMusic(MUSIC_SET_BOSS, false, false);
+        {
+            CScriptGameResourceObjectScriptedThingBase seh_king;
+            Game.StartScriptingEntity(BanditKing, seh_king, SCRIPT_AI_PRIORITY_HIGHEST);
+            CTimer DelayBanditKingTimer;
+            DelayBanditKingTimer = 5;
+            Game.EntitySetFacingAngleTowardsThing(BanditKing, Game.GetHero(), false);
+            while (DelayBanditKingTimer.GetTime() > 0) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+            }
+            if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+            seh_king.Release();
+        }
+        Game.DisplayQuestInfo(true);
+        long HealthBarIndex = Game.AddQuestInfoBar(Game.GetHealth(BanditKing), 0.0f, CRGBColour(255, 0, 0), CRGBColour(255, 0, 0), "HUD_QUEST_ICON_TWINBLADE", "", 1.0f);
+        while (Game.GetHealth(BanditKing) > ScaredHealth) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+            Game.UpdateQuestInfoBar(HealthBarIndex, Game.GetHealth(BanditKing), -1.0f, -1.0f);
+        }
+        if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+        Game.DeactivateQuest("Q_BanditCamp_Barriers", 0);
+        Game.DisplayQuestInfo(false);
+        Game.RemoveQuestInfoElement(HealthBarIndex);
+        Game.StopOverrideMusic(false);
+        Game.ModifyThingHealth(BanditKing, ScaredHealth - Game.GetHealth(BanditKing), false);
+        if (BanditKing.IsAlive()) {
+            if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+            BanditKingFightEnded = true;
+            GetMasterData()->BodyGuardsMustStandAndWait = false;
+            CScriptThing Sister = Game.CreateCreature("CREATURE_SISTER", Game.GetThingWithScriptName("BanditKingSpawn").GetPos(), "HeroSister", false);
+            {
+                BanditsNeededForCutscene = true;
+                CScriptGameResourceObjectScriptedThingBase seh_king;
+                CScriptGameResourceObjectScriptedThingBase seh_hero;
+                CScriptGameResourceObjectScriptedThingBase seh_sister;
+                Game.StartScriptingEntity(BanditKing, seh_king, SCRIPT_AI_PRIORITY_HIGHEST);
+                Game.StartScriptingEntity(Sister, seh_sister, SCRIPT_AI_PRIORITY_HIGHEST);
+                Game.StartScriptingEntity(Game.GetHero(), seh_hero, SCRIPT_AI_PRIORITY_HIGHEST);
+                std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
+                mymap["KING"] = seh_king;
+                mymap["HERO"] = seh_hero;
+                mymap["SISTER"] = seh_sister;
+                CScriptGameResourceObjectMovieBase speech_movie;
+                Game.StartMovieSequence("", speech_movie);
+                CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                Game.FixMovieSequenceCamera(true);
+                RunCutsceneMacro("CS_BANDITKING_THERESA", mymap, 0, 0, false, true);
+                Game.PlayAVIMovie("Data\\Video\\3_theresa_flashback_comp.xmv");
+                TheresaFrescoShown = true;
+                mymap["KING"] = seh_king;
+                mymap["HERO"] = seh_hero;
+                mymap["SISTER"] = seh_sister;
+                RunCutsceneMacro("CS_BANDITKING_THERESA_END", mymap, 0, 0, false, true);
+                Game.FixMovieSequenceCamera(false);
+                Game.RemoveThing(Game.GetNearestWithScriptName(Game.GetThingWithScriptName("Gate3Inner"), "CROWDBANDITS"), false, true);
+                Game.RemoveThing(Game.GetNearestWithScriptName(Game.GetThingWithScriptName("Gate3Inner"), "CROWDBANDITS"), false, true);
+                Game.ResetPlayerCreatureCombatMultiplier();
+                Game.GiveHeroExperience(pGlobalScriptDef->BAC_TheresaExperienceGift);
+                BanditsNeededForCutscene = false;
+            }
+            ItsAllOver = true;
+        }
+        Game.Pause(0.2f);
+        Game.FadeScreenIn();
+        Game.OpenDoor(Game.GetThingWithScriptName("Gate3Inner"));
+        Game.SetAbilityAvailability(HERO_ABILITY_GHOST_SWORD_SPELL, true);
+        Game.SetAbilityAvailability(HERO_ABILITY_SUMMON_SPELL, true);
+        while (!Game.IsLevelLoaded("BanditCampResidential")) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+        }
+        if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+        if (TwinBladeKilled) {
+            if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+            Game.GiveHeroRenownPoints(pGlobalScriptDef->BAC_RenownAward);
+            Game.GiveHeroMorality(pGlobalScriptDef->BAC_TwinBladeKilledMorality);
+        } else {
+            if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
+            Game.GiveHeroMorality(pGlobalScriptDef->BAC_TwinBladeSavedMorality);
+        }
+        Game.SetTeleportingAsActive(true);
+        MissionSucceeded = true;
+    }
+#else
     void BanditKingMissionProcess();                                     // 0x00D109F0
+#endif
     void WatchForBanditCampGates();                                      // 0x00D04770
     void ProcessHostageCutscenes();                                      // 0x00D0FE80
     void CheckForFirstAreaMassacre();                                    // 0x00D0EE70

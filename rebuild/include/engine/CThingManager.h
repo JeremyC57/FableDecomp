@@ -38,6 +38,9 @@ class CThingSearchTools;                                        // chunk 765
 class CEnginePrimitivePrepareInfo;                              // chunk 734: PreparePrimitivesForEngine's parameter
 #endif
 class CThingManager : public CClassFactory {
+#ifdef FABLE_RETAIL_SEARCH_CLASS_LIST_OWNER
+    friend class CThingSearchTools;
+#endif
 #ifdef FABLE_RETAIL_QUEST_MANAGER_DEACTIVATE
 public:
     void DeleteThingsWithSectionName(const CCharString& section);

@@ -8,5 +8,16 @@ class CThingFilter_HasNavigationInformation : public std::unary_function<CThingP
 public:
     bool operator()(const CThingPhysical&) const;
 };
+#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_NAVIGATION_FILTERS_PASS33
+#include "engine/CThingPhysical.h"
+#include "engine/CTCPhysicsBase.h"
+FABLE_FORCEINLINE bool CThingFilter_HasNavigationInformation::operator()(const CThingPhysical& thing) const
+{
+    const CTCPhysicsBase* physics=thing.GetPhysicsTC();
+    if (physics && physics->HasNavigationLayers())
+        return thing.CanBlockNavigatingCreature();
+    return thing.CanBlockNavigatingCreature();
+}
+#endif
 #endif
 #endif

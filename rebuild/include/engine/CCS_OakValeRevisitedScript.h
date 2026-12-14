@@ -26,7 +26,31 @@ public:
     virtual ~CCS_OakValeRevisitedScript();
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);
     virtual void RegisterMain();
+#ifdef FABLE_RETAIL_OAKBAY_WAIT_PASS33
+    // Inferred: the PDBs mark Main inline in this script header at lines 18-28.
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        PostAddScriptedEntities();
+        Game.PostAddScriptedEntities();
+        while (!Game.IsRegionLoaded("OakBay")) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+        if (IsActiveThreadTerminating()) {
+#if defined(_MSC_VER) && !defined(_DEBUG) && !defined(FABLE_PORTABLE)
+            // Inferred: dead conditional temporary -- the unused flag survives at entry.
+            return true ? _Fail_Val.Return() : void(CCharString("OakBay"));
+#else
+            return _Fail_Val.Return();
+#endif
+        }
+        AddLogbookStoryEntry(100);
+        OakVale();
+    }
+#else
     virtual void Main();
+#endif
     void OakValeFire();
     void OakVale();
     std::vector<CScriptThing, std::allocator<CScriptThing> > FirePoint;   // +0x48

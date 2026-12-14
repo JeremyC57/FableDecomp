@@ -131,55 +131,93 @@ FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshe
 }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShader(unsigned long num_point_lights, unsigned long)
 {
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    unsigned long lights = num_point_lights;
+    if (lights > 5)
+        lights = 5;
+#else
     unsigned long lights = num_point_lights > 5 ? 5 : num_point_lights;
+#endif
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShadersPalSkin[PointLightShaderIndex[lights]], true);
+#else
     ApplyVertexShader(VertexShadersPalSkin[PointLightShaderIndex[lights]]);
+#endif
 }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderEnv(unsigned long num_point_lights)
 {
     unsigned long lights = num_point_lights;
     if (lights > 5)
         lights = 5;
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShadersPalSkinEnv[PointLightShaderIndex[lights]], true);
+#else
     ApplyVertexShader(VertexShadersPalSkinEnv[PointLightShaderIndex[lights]]);
+#endif
 }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderShadow(unsigned long num_point_lights, unsigned long)
 {
     if (num_point_lights > 5)
         num_point_lights = 5;
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShadersPalSkinShadow[PointLightShaderIndex[num_point_lights]], true);
+#else
     ApplyVertexShader(VertexShadersPalSkinShadow[PointLightShaderIndex[num_point_lights]]);
+#endif
 }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderEnvShadow(unsigned long num_point_lights)
 {
     if (num_point_lights > 5)
         num_point_lights = 5;
     unsigned long index = PointLightShaderIndex[num_point_lights];
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShadersPalSkinEnvShadow[index], true);
+#else
     ApplyVertexShader(VertexShadersPalSkinEnvShadow[index]);
+#endif
 }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderDP3BumpShadow(unsigned long num_point_lights)
 {
     if (num_point_lights > 5)
         num_point_lights = 5;
     unsigned long index = PointLightShaderIndex[num_point_lights];
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShadersPalSkinDP3BumpShadow[index], true);
+#else
     ApplyVertexShader(VertexShadersPalSkinDP3BumpShadow[index]);
+#endif
 }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderSpotLight(unsigned long num_point_lights)
 {
     unsigned long lights = num_point_lights;
     if (lights > 5)
         lights = 5;
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShadersPalSkinSpotlight[PointLightShaderIndex[lights]], true);
+#else
     ApplyVertexShader(VertexShadersPalSkinSpotlight[PointLightShaderIndex[lights]]);
+#endif
 }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderSpotShadow(unsigned long num_point_lights, unsigned long)
 {
     if (num_point_lights > 5)
         num_point_lights = 5;
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShadersPalSkinSpotShadow[PointLightShaderIndex[num_point_lights]], true);
+#else
     ApplyVertexShader(VertexShadersPalSkinSpotShadow[PointLightShaderIndex[num_point_lights]]);
+#endif
 }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::ApplyPalSkinVertexShaderEnvSpotShadow(unsigned long num_point_lights)
 {
     if (num_point_lights > 5)
         num_point_lights = 5;
     unsigned long index = PointLightShaderIndex[num_point_lights];
+#ifdef FABLE_RETAIL_ANIMATED_MESH_STATE_PASS33
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShadersPalSkinEnvSpotShadow[index], true);
+#else
     ApplyVertexShader(VertexShadersPalSkinEnvSpotShadow[index]);
+#endif
 }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::Apply2DPalSkinVertexShader() { ApplyVertexShader(VertexShaders2DPalSkin); }
 FABLE_ANIMATEDMESHESBASE_HELPER_INLINE void CEnginePrimitiveManagerAnimatedMeshesBase::Apply2DPalSkinVertexShaderEnv() { ApplyVertexShader(VertexShaders2DPalSkinEnv); }

@@ -19,8 +19,26 @@ public:
 // only (needs FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3 for EEventType and the base declaration; no layout change).
     virtual EEventType GetType() const;                      // slot 1, 0x0083CF60
 #endif // FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3
+#ifdef FABLE_RETAIL_EVENT_ORIGINATORS_PASS33
+    virtual EEventType GetType() const;
+    // FableWin GetPTriggeredBy, receiver const. Ego_r TriggeredBy at +8.
+    CThing* GetPTriggeredBy() const { return TriggeredBy.Get(); }
+#endif
     CIntelligentPointer<CThing> TriggeredBy;                 // +0x08
 };
+#ifdef FABLE_RETAIL_EVENT_ORIGINATORS_PASS33
+// Ego_r CEventItemUsed is 16 bytes. Both PDBs give the CThing&
+// constructor. FableWin identifies GetPUsedBy and the virtual GetType.
+class CEventItemUsed : public CEventBase {
+public:
+    CEventItemUsed(CThing&);
+    virtual ~CEventItemUsed();
+    virtual EEventType GetType() const;
+    CThing* GetPUsedBy() const { return UsedBy.Get(); }
+    CIntelligentPointer<CThing> UsedBy;
+};
+FABLE_STATIC_ASSERT(sizeof(CEventItemUsed) == 0x10);
+#endif
 } // namespace NEntityEvents
-FABLE_STATIC_ASSERT(sizeof(NEntityEvents::CEventTriggered) == 0x10);
+FABLE_STATIC_ASSERT_AT(25, sizeof(NEntityEvents::CEventTriggered) == 0x10);
 #endif // FABLE_ENGINE_NENTITYEVENTS_CEVENTTRIGGERED_H

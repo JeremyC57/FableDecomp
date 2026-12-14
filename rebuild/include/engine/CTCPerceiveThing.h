@@ -60,7 +60,11 @@ public:
  bool IsPlayerExtendedLineOfSight() const;
  bool IsPlayerIgnoreFOVLineOfSight() const;
 #ifdef FABLE_RETAIL_HEARING
+#ifdef FABLE_RETAIL_PERCEPTION_AWARENESS_SIZE_COPY
+ bool IsAwareOfThing()const;
+#else
  bool IsAwareOfThing()const{return AwarenessTimer!=0.0f;}
+#endif
  bool IsAwarenessOfThingDirect()const{return DirectAwareness;}
 #elif defined(FABLE_RETAIL_CTCPERCEIVETHING_AWAREOFTHING)
  // Opt-in (chunk Q16, row 0x00957DB0 CAIStateGroup_MinionBehaviourCrowdBase::Update): IsAwareOfThing expanded in retail (`fld [+0x18];

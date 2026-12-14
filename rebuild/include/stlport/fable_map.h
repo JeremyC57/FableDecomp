@@ -254,11 +254,18 @@ typedef _Rb_global<bool> _Rb_global_inst;
 #if defined(FABLE_RETAIL_GUILDSEAL_STL_OWNERS_PASS30) && defined(_MSC_VER)
 #pragma optimize("",on)
 #endif
+#ifdef FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33
+// Retail iterator comparisons 0041c820 and 0041c830 use the speed-built member copies.
+#pragma optimize("t",on)
+#endif
 struct _Rb_tree_base_iterator {
     _Rb_tree_node_base* _M_node;
     bool operator==(const _Rb_tree_base_iterator& y)const{return _M_node==y._M_node;}
     bool operator!=(const _Rb_tree_base_iterator& y)const{return _M_node!=y._M_node;}
 };
+#ifdef FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33
+#pragma optimize("s",on)
+#endif
 #if defined(FABLE_RETAIL_GUILDSEAL_STL_OWNERS_PASS30) && defined(_MSC_VER)
 #pragma optimize("y",off)
 #pragma optimize("s",on)
@@ -308,7 +315,14 @@ template<class V,class Traits>struct _Rb_tree_iterator:public _Rb_tree_base_iter
 };
 template<class V,class A>struct _Rb_tree_base {
 public:
+#ifdef FABLE_TEST_TREE_BASE_DECL_PASS33
+    _Rb_tree_base(const A& a);
+#else
+#ifdef FABLE_RETAIL_PRISON_EVENT_PASS33
+    FABLE_FORCEINLINE
+#endif
     _Rb_tree_base(const A& a):_M_header(allocator<_Rb_tree_node<V> >(),(_Rb_tree_node<V>*)0){_M_header._M_data=_M_header.allocate(1);}
+#endif
     ~_Rb_tree_base(){_M_header.deallocate(_M_header._M_data,1);}
 protected:
     _STLP_alloc_proxy<_Rb_tree_node<V>*,_Rb_tree_node<V>,allocator<_Rb_tree_node<V> > > _M_header;
@@ -359,6 +373,9 @@ public:
     bool empty() const { return _M_node_count==0; }
 #endif
 private:
+#ifdef FABLE_RETAIL_PRISON_EVENT_PASS33
+    FABLE_FORCEINLINE
+#endif
     void _M_empty_initialize(){this->_M_header._M_data->_M_color=false;this->_M_header._M_data->_M_parent=0;this->_M_header._M_data->_M_left=this->_M_header._M_data;this->_M_header._M_data->_M_right=this->_M_header._M_data;}
 public:
 #ifdef FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
@@ -1842,6 +1859,38 @@ template<> FABLE_FORCEINLINE set<unsigned long>::~set() {}
 #pragma inline_depth()
 #endif
 #endif
+#if defined(FABLE_RETAIL_STLP_LONG_LONG_STOCK_MAP_PASS33) && defined(_MSC_VER)
+// Fidelity: scaffolding, not retail. These map<long,long> members are size-compiled
+// at 004DB948, 004DB91F, 004DD2B1, 004DD287, 004DF86C and 004DF885. The speed-built
+// GetStockList expands them but must emit the same selectable standalone bodies.
+namespace std {
+typedef map<long,long> CLongLongMapSizeOwner;
+typedef _Rb_tree<long,pair<const long,long>,_Select1st<pair<const long,long> >,less<long>,allocator<pair<const long,long> > > CLongLongTreeSizeOwner;
+typedef allocator<pair<const long,long> > CLongLongStockAllocator;
+typedef _Rb_tree_base<pair<const long,long>,CLongLongStockAllocator> CLongLongTreeBaseSizeOwner;
+#pragma optimize("s", on)
+template<> inline CLongLongTreeBaseSizeOwner::_Rb_tree_base(const CLongLongStockAllocator& alloc)
+    : _M_header(allocator<_Rb_tree_node<pair<const long,long> > >(), (_Rb_tree_node<pair<const long,long> >*)0)
+{
+    _M_header._M_data = _M_header.allocate(1);
+}
+template<> inline void CLongLongTreeSizeOwner::clear() {
+    if (_M_node_count != 0) {
+        _M_erase(static_cast<_Rb_tree_node<pair<const long,long> >*>(this->_M_header._M_data->_M_parent));
+        this->_M_header._M_data->_M_left = this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent = 0;
+        this->_M_header._M_data->_M_right = this->_M_header._M_data;
+        _M_node_count = 0;
+    }
+}
+template<> inline CLongLongTreeSizeOwner::~_Rb_tree() { clear(); }
+template<> inline CLongLongTreeSizeOwner::_Rb_tree(const less<long>& compare, const CLongLongStockAllocator& alloc)
+  : _Rb_tree_base<pair<const long,long>,CLongLongStockAllocator>(alloc), _M_node_count(0), _M_key_compare(compare) { _M_empty_initialize(); }
+template<> inline CLongLongMapSizeOwner::map() : _M_t(less<long>(),CLongLongStockAllocator()) {}
+template<> inline CLongLongMapSizeOwner::~map() {}
+#pragma optimize("", on)
+}
+#endif
 #if defined(FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER) && defined(_MSC_VER)
 // DEF46 opt-in (2026-12-07; the CVertexGroupBlock-family rows 0x00A96DA0 / 0x00ADD020 / 0x00AD9F10, R45-1). Fidelity: scaffolding, not retail.
 // Those /O2 TUs expand map<unsigned long, long>'s tree members inline and also emit them as pick-any COMDATs. Retail kept the size-optimised
@@ -1877,6 +1926,29 @@ template<> inline void CULongLongTreeSizeOwner::clear()
     }
 }
 template<> inline CULongLongTreeSizeOwner::~_Rb_tree() { clear(); }
+}
+#pragma optimize("", on)
+#endif
+#if defined(FABLE_RETAIL_CAST_TREE_CLEAR_SIZE_PASS33) && defined(_MSC_VER)
+// Fidelity: scaffolding, not retail. The cast clear owner at 00cd3699 and
+// its 00cd344a callee both optimize for size. This specialization has the
+// existing generic body. Reset to the command line below, so do not carry
+// an optimize setting across this opt-in. Include after the value types.
+#pragma optimize("s", on)
+namespace std {
+typedef pair<const CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastValue;
+typedef _Rb_tree<CCharString, CCutsceneCastValue, _Select1st<CCutsceneCastValue>,
+                 less<CCharString>, allocator<CCutsceneCastValue> > CCutsceneCastTree;
+template<> inline void CCutsceneCastTree::clear()
+{
+    if (_M_node_count != 0) {
+        _M_erase(static_cast<_Rb_tree_node<CCutsceneCastValue>*>(this->_M_header._M_data->_M_parent));
+        this->_M_header._M_data->_M_left = this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent = 0;
+        this->_M_header._M_data->_M_right = this->_M_header._M_data;
+        _M_node_count = 0;
+    }
+}
 }
 #pragma optimize("", on)
 #endif

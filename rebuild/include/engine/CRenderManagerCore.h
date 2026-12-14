@@ -62,7 +62,19 @@ class CTexture;
 class CVolumeTexture;
 struct IDirect3DDevice9;
 struct IDirect3DResource9;
+#ifdef FABLE_RETAIL_WORLD_MATRIX_PASS33
+// Direct3D 9 SDK d3d9types.h, _D3DMATRIX. This opt-in uses the named fields.
+#if !defined(_D3D9TYPES_H_) && !defined(D3D_MATRIX_DEFINED)
+struct _D3DMATRIX {
+    float _11, _12, _13, _14;
+    float _21, _22, _23, _24;
+    float _31, _32, _33, _34;
+    float _41, _42, _43, _44;
+};
+#endif
+#else
 struct _D3DMATRIX;
+#endif
 enum EPrimitiveType;
 class CRenderManagerCore : public CRenderStateManager {
 public:
@@ -223,7 +235,21 @@ public:
 public:
     bool IsRendering();
 private:
+#ifdef FABLE_RETAIL_WORLD_MATRIX_PASS33
+    // Both PDBs identify this private member. SetWorldTransform expands it.
+    void SetD3DMatrix(_D3DMATRIX& m, float m11, float m12, float m13, float m14,
+                      float m21, float m22, float m23, float m24,
+                      float m31, float m32, float m33, float m34,
+                      float m41, float m42, float m43, float m44)
+    {
+        m._11 = m11; m._12 = m12; m._13 = m13; m._14 = m14;
+        m._21 = m21; m._22 = m22; m._23 = m23; m._24 = m24;
+        m._31 = m31; m._32 = m32; m._33 = m33; m._34 = m34;
+        m._41 = m41; m._42 = m42; m._43 = m43; m._44 = m44;
+    }
+#else
     void SetD3DMatrix(_D3DMATRIX &, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
+#endif
 private:
 #ifdef FABLE_RETAIL_PASS22_CORE_ORIGINAL_TEXTURE_BINDING
 FABLE_FORCEINLINE void AttachD3DTextureToStage(long stage, IDirect3DBaseTexture9* d3d_texture)
@@ -344,7 +370,27 @@ public:
     void SetMaterial(const class CRGBColour&, const class CRGBColour&);   // 0x00A0AA10
 #endif
     void SetVertexFormat(unsigned long);
+#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_FLUSHRENDER_FORCEINLINE
+    // Opt-in (AUTH21, row 0x00BD3070 RenderMeshPrimitive): FableWin.pdb ?FlushRender@CRenderManagerCore@@QAEXXZ (no Ego_r.pdb or retail
+    // out-of-line copy; retail expands it in place). Deselects stream 0 through SelectVertexBuffer(0, 0), clears the index buffer, unbinds
+    // every bound texture stage below TextureStagesInUse, then zeroes the count. The text 7 landed rows carry in-row (0x00BA1B00,
+    // 0x00BA6240, 0x00B8B780, ...), FABLE_FORCEINLINE as they spell it. In-class: an out-of-class body after the class reshuffles
+    // 0x00BD3070's block layout (DIFFER 11016v11288), and the in-class body gives the in-row bytes.
+    FABLE_FORCEINLINE void FlushRender()
+    {
+        SelectVertexBuffer(0, 0);
+        PD3DDevice->SetIndices(0);
+        for (long stage = 0; stage < TextureStagesInUse; ++stage) {
+            if (CurrentlySelectedTextures[stage]) {
+                CurrentlySelectedTextures[stage] = 0;
+                PD3DDevice->SetTexture(stage, 0);
+            }
+        }
+        TextureStagesInUse = 0;
+    }
+#else
     void FlushRender();
+#endif
 #ifdef FABLE_RETAIL_CRENDERMANAGERCORE_WAITWHILEGPUISBUSY
     // Retail opt-in (chunk 2018, row 0x00B2D330): Ego_r.pdb ?WaitWhileGPUIsBusy@CRenderManagerCore@@QAEXXZ (Ego_r 0x00B74540, a 16-byte
     // stub between DrawAsIndexedTris(user) 0x00B74500 and CheckBufferedTextures 0x00B74550 = retail 0x00A0AF40 / 0x00A0AF80 / 0x00A0AF90):

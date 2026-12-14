@@ -44,7 +44,11 @@ public:
 #ifdef FABLE_RETAIL_MINION_CONFIRMATION_PASS29
     enum EOnlineScoreboardActivity { OSA_BRIBES = 37 };
 #else
+#ifdef FABLE_RETAIL_FISHING_STAGES_PASS33
+    enum EOnlineScoreboardActivity { OSA_BIGGEST_FISH = 7 };
+#else
     enum EOnlineScoreboardActivity { };
+#endif
 #endif
 #endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_HERO_ONLINE_SCOREBOARD; }

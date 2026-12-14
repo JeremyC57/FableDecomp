@@ -10,6 +10,10 @@ class CStaticMapGenerationVisibiilityInfo {
 public:
     struct CMapDesc {
         std::set<long> VisibleMaps;
+#ifdef FABLE_RETAIL_STATIC_MAP_DESC_DESTRUCTOR_DECL_PASS33
+        // The vector insertion unit calls the separate destructor at 00517850.
+        ~CMapDesc();
+#endif
     };
     struct CSeaBodyDesc {
         CCharString Identifier;

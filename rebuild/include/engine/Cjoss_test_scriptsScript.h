@@ -19,11 +19,28 @@ class Cjoss_test_scriptsScript : public CLevelScriptBase<Cjoss_test_scriptsData>
 public:
     Cjoss_test_scriptsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<Cjoss_test_scriptsData>(data, game) { }
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game); // 0x00EF9EE0
+#ifdef FABLE_RETAIL_JOSS_HERO_ENTITY_PASS33
+    class CSCRIPT_NAME_HERO;
+#endif
     virtual void RegisterMain();                            // slot 1  0x00EF91C0
     virtual void Main();                                    // slot 2  0x00EF9280
 };
+#ifdef FABLE_RETAIL_JOSS_HERO_ENTITY_PASS33
+class Cjoss_test_scriptsScript::CSCRIPT_NAME_HERO : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(Cjoss_test_scriptsScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+    Cjoss_test_scriptsData* GetMasterData();
+private:
+    virtual void Main();
+    virtual void Init();
+protected:
+    Cjoss_test_scriptsScript& ParentClass;
+    Cjoss_test_scriptsData* PMasterData;
+};
+#endif
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::Cjoss_test_scriptsScript) == 0x48);
+FABLE_STATIC_ASSERT_AT(26, sizeof(NScript::Cjoss_test_scriptsScript) == 0x48);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CJOSS_TEST_SCRIPTSSCRIPT_H

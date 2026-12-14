@@ -78,6 +78,21 @@ protected:
     unsigned char _pad_0x04[0x2c-4];
     std::vector<CCountedPointer<CJoystick> > PJoysticks;
     unsigned char _pad_0x38[0x80-0x38];
+#elif defined(FABLE_RETAIL_ACTION_NAME_PASS33)
+// ?GetKeyboard@CInputManager@@QAEAAVCKeyboard@@XZ in FableWin.
+// GetActionName expands the accessor and calls GetKeyName in slot 4.
+public:
+    CKeyboard& GetKeyboard() { return *PKeyboard; }
+protected:
+    unsigned char _pad_0x04[0x28-4];
+    boost::scoped_ptr<CKeyboard> PKeyboard;
+    unsigned char _pad_0x2c[0x80-0x2c];
+#elif defined(FABLE_RETAIL_EVENT_SCAN_END_PASS33)
+protected:
+    // NoEventScansRunning at +0x20, mutated by the const scan operations.
+    unsigned char _pad_0x04[0x20-4];
+    mutable long NoEventScansRunning;
+    unsigned char _pad_0x24[0x80-0x24];
 #elif defined(FABLE_RETAIL_CINPUTMANAGER_EVENTFLAGS)
     // Retail opt-in (chunk 1022, row 0x00418289 CMainGameComponent::Update): FableWin.pdb ?IsLoadingEvents@CInputManager@@QBE_NXZ
     // (0x018A6700) / ?IsSavingEvents@CInputManager@@QBE_NXZ (0x018A6720), inline in retail (Update tests PInputManager's bytes +0x38

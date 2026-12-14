@@ -15,6 +15,9 @@ class C2DVector;
 class C3DVector;
 #endif
 enum EInputKey {
+#ifdef FABLE_RETAIL_ACTION_NAME_PASS33
+    KB_NULL=0, KB_LSHIFT=42, KB_RSHIFT=54, KB_SPACE=57,
+#endif
 #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INIT_PASS30
     KB_HASH = 0x29  // EInputKey in FableWin 0x26D4, Ego_r 0x3094, and Ego_d 0x26D4.
 #endif
@@ -50,6 +53,10 @@ public:
     void SetCurrentTime(double time) { CurrentTime = static_cast<float>(time); }
 #endif
     EInputEventType GetType() const;                                     // 0x00A03B40 ?GetType@CInputEvent@@QBE?AW4EInputEventType@@XZ
+#ifdef FABLE_RETAIL_INPUT_WHEEL_PASS33
+    float GetMouseWheelMovement() const;
+    float GetJoystickButtonPressureFraction() const;
+#endif
     EInputKey GetKey() const;                                            // 0x00A03B70 ?GetKey@CInputEvent@@QBE?AW4EInputKey@@XZ
 #ifdef FABLE_RETAIL_CINPUTEVENT_GETCHAR
     // Opt-in (NF62, row 0x00691AE0 CInputProcessPhotojournalCapture::ProcessInput): Ego_r.pdb ?GetChar@CInputEvent@@QBE_WXZ (retail

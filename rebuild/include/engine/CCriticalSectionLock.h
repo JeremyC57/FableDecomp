@@ -6,6 +6,9 @@
 struct _RTL_CRITICAL_SECTION;
 class CCriticalSectionLock {
 public:
+#ifdef FABLE_RETAIL_BANK_WAIT_PASS33
+    bool IsLocked() const { return Locked; }
+#endif
     CCriticalSectionLock(_RTL_CRITICAL_SECTION&,bool);
     ~CCriticalSectionLock();
 #ifdef FABLE_RETAIL_CRITICAL_SECTION_LOCK_METHODS_PASS32

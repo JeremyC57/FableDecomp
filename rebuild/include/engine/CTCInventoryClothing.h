@@ -62,6 +62,10 @@ class CTCInventoryClothing
 #endif
 {
 public:
+#ifdef FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW
+    // Retail vtable 0124356C slot 11. Ego_r 005650FF and FableWin 01E1C846.
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_STAT_INTERFACE_PASS26
     // FableWin 0x01900290, Ego_d GetTC instantiation, retail vtable getter and lookup key 18.
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_INVENTORY_CLOTHING; }
@@ -240,8 +244,35 @@ public:
 #else
     unsigned char ClothingMenuEntries[0xc];                  // +0x134 vector<std::pair<EClothingSuitPart,NUISystem::CComponent_*>,std::allocator<std::pair<EClothingSuitPart,NUISystem::CComponent_*>_>_>
 #endif
+#ifdef FABLE_RETAIL_CLOTHING_LIFETIME_PASS33
+    // Ego_r fields and the retail primary and secondary tables at 0124356c and 01243558.
+    std::map<EClothingSuitPart,long> CurrentClothingSelected; // +0x140
+    CTCInventoryClothing(CThing&);
+    virtual ~CTCInventoryClothing();
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void OnKill();
+    virtual void OpenInventory();
+    virtual void CloseInventory();
+    virtual void OnItemHighlighted(long);
+    virtual void OnItemDeselected(long, bool&);
+    virtual void RemoveItemFromInventory(long, long);
+    virtual void GetItemDescription(CWideString&, long, bool) const;
+    virtual const std::vector<long>& GetInitialItems() const;
+    virtual CWideString GetScreenName() const;
+protected:
+    virtual void OnSerialise(CPersistContext&, bool);
+    virtual void OnItemAdded(long, bool, bool);
+public:
+#else
     unsigned char CurrentClothingSelected[0xc];              // +0x140 map<EClothingSuitPart,long,std::less<EClothingSuitPart>,std::allocator<std::pair<EClothingSuitPart_const_,long>_>_>
+#endif
+#ifdef FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW
+    std::map<long, CEnginePrimitiveHandle> MorphPrimitiveHandles; // +0x14c
+#else
     unsigned char MorphPrimitiveHandles[0xc];                // +0x14c map<long,CEnginePrimitiveHandle,std::less<long>,std::allocator<std::pair<long_const_,CEnginePrimitiveHandle>_>_>
+#endif
     CThing*       PMannequin;                                // +0x158
     bool          UseMannequin;                              // +0x15c
     bool          LoadedFromSaveGame;                        // +0x15d

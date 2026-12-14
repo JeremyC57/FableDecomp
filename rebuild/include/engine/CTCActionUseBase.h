@@ -94,4 +94,12 @@ public:
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(75, sizeof(CTCActionUseBase) == 0x14);
+#ifdef FABLE_RETAIL_CTCACTIONUSEPICKUP_PASS33
+// RTTI CTCActionUsePickUp derives directly from CTCActionUseBase. Ego_r gives size 20.
+class CTCActionUsePickUp : public CTCActionUseBase {
+public:
+    virtual void OnActionUse(CThing& user);
+};
+FABLE_STATIC_ASSERT(sizeof(CTCActionUsePickUp)==0x14);
+#endif
 #endif

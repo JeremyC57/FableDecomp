@@ -7,9 +7,13 @@ class CDrawQuickAccessIconsPC : public CDrawQuickAccessIcons
 {
 public:
     virtual void Draw(const CEnginePrimitivePrepareInfo& info);
+#ifdef FABLE_RETAIL_QUICK_ACCESS_CONSTRUCTION_PASS33
+    CDrawQuickAccessIconsPC(CPlayerGui&, std::vector<CDrawBase*>&);
+    virtual void ClearPrimitivesIfNecessary();
+#endif
 protected:
     std::vector<CEnginePrimitiveHandle> HotBarPrimitiveHandles;
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawQuickAccessIconsPC) == 0xA0);
+FABLE_STATIC_ASSERT_AT(14, sizeof(NPlayerGui::CDrawQuickAccessIconsPC) == 0xA0);
 #endif

@@ -19,7 +19,16 @@
 #include "engine/CBaseClassNonCopyable.h"
 #include "engine/fable_nscript_forward.h"
 
+#ifdef FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
+#include "engine/CCountedPointer.h"
+#include "engine/CVectorMap.h"
+#include "engine/CSymbolMap.h"
+#include "engine/CRuntimeScriptedEntityPersist.h"
+class CActiveEntityScriptBase;
+class __declspec(novtable) CScriptBase : public CBaseClassNonCopyable {
+#else
 class CScriptBase : public CBaseClassNonCopyable {
+#endif
 public:
     CScriptBase();                                                       // 0x00CB8110
     virtual ~CScriptBase();                                              // slot 0  0x00CBD4F0 (scalar deleting); 0x00CBD510
@@ -64,12 +73,22 @@ protected:
     void LoadEntityScript(FableNScriptUInt64, CActiveEntityScriptBase&);
     void SaveEntityScript(FableNScriptUInt64, CActiveEntityScriptBase&);
 public:
+#ifdef FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
+    std::list<CCountedPointer<CSpawnedFuncBase> > Threads;
+    CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > EntityScripts;
+    CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>,
+               CCompareString<CCountedPointer<CEntityScriptBindingBase> > > EntityScriptBindings;
+    unsigned long LastWorldUpdateFrame;
+    CSpawnedFuncBase* PActiveThread;
+    NScript::CRuntimeScriptedEntityPersist RuntimeScriptedEntityPersist;
+#else
     unsigned char     Threads[0x4];                                      // +0x04 std::list<CCountedPointer<CSpawnedFuncBase> >
     unsigned char     EntityScripts[0x10];                               // +0x08 CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, ..>
     unsigned char     EntityScriptBindings[0x10];                        // +0x18 CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, ..>
     unsigned long     LastWorldUpdateFrame;                              // +0x28
     CSpawnedFuncBase* PActiveThread;                                     // +0x2c
     unsigned char     RuntimeScriptedEntityPersist[0x10];                // +0x30 NScript::CRuntimeScriptedEntityPersist
+#endif
 };
 FABLE_STATIC_ASSERT_AT(68, sizeof(CScriptBase) == 0x40);
 

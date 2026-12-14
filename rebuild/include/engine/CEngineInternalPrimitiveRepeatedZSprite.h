@@ -19,9 +19,32 @@ struct CObjectEntry;
 #include "engine/CEngineInternalPrimitiveOcclusionBase.h"
 #include "engine/C3DBoundingSphere.h"
 #include "engine/C3DBoundingBox.h"
+#ifdef FABLE_RETAIL_REPEATED_SPRITE_TRANSITION_PASS33
+#include "engine/CEnginePrimitiveRenderer.h"
+namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }
+#endif
 class CEngineInternalPrimitiveRepeatedZSprite : public CEngineInternalPrimitiveOcclusionBase {
 public:
+#ifdef FABLE_RETAIL_REPEATED_SPRITE_FRUSTUM_PASS33
+    // Ego_r 00A60C80, FableWin 02ED26B0. Overrides slot 20 of 012A524C.
+    virtual bool IsInsideFrustum(const CEngineCamera& camera, bool ignoreFrustum);
+#endif
+#ifdef FABLE_RETAIL_REPEATED_SPRITE_TRANSITION_PASS33
+    // Shared body for the original owner and the sort-list renderer.
+    CEngineFadeDistance GetTransitionFade() const
+    {
+        CEngineFadeDistance fade(FadeInStart, FadeInEnd);
+        float min_mesh_dist = NEngineInternal::GPPrimitiveRenderer->GetMinimumZSpriteAsMeshDistance();
+        float max_mesh_dist = NEngineInternal::GPPrimitiveRenderer->GetMaximumZSpriteAsMeshDistance();
+        float clamped_dist = fade.MaxDrawDistance < min_mesh_dist ? min_mesh_dist :
+            (fade.MaxDrawDistance > max_mesh_dist ? max_mesh_dist : fade.MaxDrawDistance);
+        fade.FadeBeginDistance -= fade.MaxDrawDistance - clamped_dist;
+        fade.MaxDrawDistance = clamped_dist;
+        return fade;
+    }
+#else
     CEngineFadeDistance GetTransitionFade() const;                       // 0x00BAA460
+#endif
     C3DMeshInfo*  Mesh;                                      // +0x50
     float         FadeInStart;                               // +0x54
     float         FadeInEnd;                                 // +0x58

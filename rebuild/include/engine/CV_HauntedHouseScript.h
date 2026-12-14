@@ -24,7 +24,105 @@ class CQ_SunnyvaleMasterData;
 class CV_HauntedHouseScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     virtual void RegisterMain();                                         // 0x00E93DA0 (slot 1)
+#ifdef FABLE_RETAIL_HAUNTED_MAIN_PASS33
+    // Inferred: FableWin register_scripts stream 23, fInlSpec on Main.
+    // Inline-budget: the final loop calls the non-const subscript. The
+    // final termination path retains the empty TRetVoid::Return call.
+    // The generated script has a constant-false branch before each candle loop.
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        bool DoneThisBefore = false;
+        CScriptThing FXBarrier;
+        CScriptThing Forcefield1;
+        CScriptThing Forcefield2;
+        std::vector<CScriptThing> Candles;
+        while (!Game.IsQuestCompleted("Q_TraderEscort")) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            if (!DoneThisBefore && Game.IsRegionLoaded("HauntedHouse")) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                FXBarrier = Game.GetThingWithScriptName("PreBarrierHere");
+                Forcefield1 = Game.CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_01", FXBarrier.GetPos(), "", 0.0f, false, false);
+                Forcefield2 = Game.CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_02", FXBarrier.GetPos(), "", 0.0f, false, false);
+                CScriptThing CellarDoor = Game.GetThingWithScriptName("HH_CellarDoor");
+                Game.SetThingAsUsable(CellarDoor, false);
+                CScriptThing LockableDoor = Game.GetThingWithScriptName("DoorToLock");
+                Game.EntitySetAsDrawable(LockableDoor, false);
+                Game.GetAllThingsWithScriptName("CandleToLight", Candles);
+                if (false) {} else for (long i = 0; i < Candles.size(); ++i) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    Game.EntitySetLightAsOn(Candles.begin()[i], false);
+                }
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                DoneThisBefore = true;
+            }
+            if (FXBarrier.IsAlive() && Forcefield1.IsDead() && Forcefield2.IsDead()) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                Forcefield1 = Game.CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_01", FXBarrier.GetPos(), "", 0.0f, false, false);
+                Forcefield2 = Game.CreateEffect("NEW_RED_FORCEFIELD_IDLE_SMALL_02", FXBarrier.GetPos(), "", 0.0f, false, false);
+            }
+            if (DoneThisBefore && !Game.IsRegionLoaded("HauntedHouse")) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                DoneThisBefore = false;
+            }
+        }
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        if (Forcefield1.IsAlive() && Forcefield2.IsAlive()) {
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            Game.RemoveThing(Forcefield1, false, true);
+            Game.RemoveThing(Forcefield2, false, true);
+        }
+        AddEntityScriptBinding(new CEntityScriptBinding<CV_HauntedHouseScript>("M_UndeadHere", this, &CM_UndeadHere::Alloc, 0));
+        AddEntityScriptBinding(new CEntityScriptBinding<CV_HauntedHouseScript>("HHUndead", this, &CHHUndead::Alloc, 0));
+        AddEntityScriptBinding(new CEntityScriptBinding<CV_HauntedHouseScript>("M_QuestControl", this, &CM_QuestControl::Alloc, 0));
+        AddEntityScriptBinding(new CEntityScriptBinding<CV_HauntedHouseScript>("M_HeroInsideHouse", this, &CM_HeroInsideHouse::Alloc, 0));
+        PostAddScriptedEntities();
+        Game.PostAddScriptedEntities();
+        AddSpawnedFunction(new CSpawnedFunc<CV_HauntedHouseScript>("CheckRegionLeaving", 0, this, &CV_HauntedHouseScript::CheckRegionLeaving), CCharString(""));
+        while (!InHouse) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            while (!Game.IsRegionLoaded("HauntedHouse")) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            Game.GetAllThingsWithScriptName("CandleToLight", Candles);
+            if (false) {} else for (long i = 0; i < Candles.size(); ++i) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                Game.EntitySetLightAsOn(Candles.begin()[i], false);
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            while (Game.IsRegionLoaded("HauntedHouse") && !InHouse) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        if (false) {} else for (long i = 0; i < Candles.size(); ++i) {
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            Game.EntitySetLightAsOn(Candles.begin()[i], true);
+        }
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        while (!CellarDoorOpen) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        if (false) {} else for (long i = 0; i < Candles.size(); ++i) {
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            Game.EntitySetLightAsOn(Candles[i], false);
+        }
+        if (IsActiveThreadTerminating()) {
+            void (TRetVoid::*finish)() = &TRetVoid::Return;
+            return (_Fail_Val.*finish)();
+        }
+    }
+#else
     virtual void Main();                                                 // 0x00E93EB0 (slot 2)
+#endif
     virtual void Init();                                                 // 0x00E93D80 (slot 3)
     virtual void OnPersist(CPersistContext&);                            // 0x00E93E60 (slot 4)
 #ifdef FABLE_RETAIL_HAUNTED_FAMILY_PASS31

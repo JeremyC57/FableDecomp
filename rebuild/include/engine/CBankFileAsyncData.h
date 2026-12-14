@@ -38,6 +38,11 @@ public:
 #endif
     static void FABLE_FASTCALL DiscardAsyncData(CCountedPointer<CBankFileAsyncData>&);
 #endif
+#ifdef FABLE_RETAIL_BANK_WAIT_PASS33
+private:
+    bool SetupBuffer(bool allocate);
+public:
+#endif
     virtual ~CBankFileAsyncData();
 #ifdef FABLE_RETAIL_CBANKFILEASYNCDATA_SIZEOF
     // wf22 (row 0x00A24520): Ego_r.pdb ?Sizeof@CBankFileAsyncData@@QBEKXZ (retail 0x009D5620, landed). Declaration only.
@@ -84,6 +89,9 @@ private:
     // Retail-volatile: Ego_r c09d / FableWin bd67 are LF_MODIFIER(T_BOOL, flags=2); +44/+45/+46 only. Completion 0x009D54C0 writes Finished and 0x009D54CC writes AllowRestart; native write 0x009D5566 writes BufferLocked.
     volatile bool Finished;
     volatile bool BufferLocked;
+#ifdef FABLE_RETAIL_CBANK_ASYNC_FINISH_PASS33
+    mutable
+#endif
     volatile bool AllowRestart;
     bool Aborted;
 };

@@ -82,6 +82,10 @@ public:
     public:
         long FramesLeftForAddingHealth;                                  // +0x0
         float HealthLeftToAdd;                                           // +0x4
+#ifdef FABLE_RETAIL_HEALTH_HELPER_UPDATE_PASS33
+        // Ego_r 00685D80, FableWin 01F22C30, retail 006A6840.
+        void Update(CThingPhysical& thing);
+#endif
     };
 #endif
 #if defined(FABLE_RETAIL_CTHINGPHYSICAL_CTOR) || defined(FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR)

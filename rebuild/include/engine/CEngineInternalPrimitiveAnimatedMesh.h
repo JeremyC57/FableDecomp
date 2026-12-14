@@ -23,6 +23,18 @@ class CEngineInternalPrimitiveAnimatedMesh:public CEngineInternalPrimitiveMeshBa
 public:
 
 #ifdef FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
+#if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE) && defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ACCESSORS)
+ // Opt-in (chunk 4010 scout, row 0x00BD3070): FableWin.pdb inline accessors listed around RenderMeshPrimitive (debug sizes: PeekRenderInfo
+ // 9i/19b, PeekMesh 10i/22b, PeekLights 10i/21b, GetLOD 10i/22b) and the out-of-line
+ // ?GetBoneTransformations@CEngineInternalPrimitiveAnimatedMesh@@QAEPBVCMatrix4x4@@XZ (retail 0x00BD2D90, bound in reloc_bindings; call 0x00BD56D5).
+ // RenderInfo (retail +0xE0): Lights +0xE0 (0x00BD3B14), Mesh +0xE4 (0x00BD318D), ObjectTransform +0xEC (0x00BD3257..), Distance +0x11C
+ // (0x00BD5792). Bodies FITTED (check with fwsize).
+ const CEngineRenderInfoAnimatedMesh* PeekRenderInfo()const{return &RenderInfo;}
+ const C3DMesh2& PeekMesh()const{return *PeekRenderInfo()->Mesh;}
+ const CEngineLocalLightArray& PeekLights()const{return *PeekRenderInfo()->Lights;}
+ unsigned long GetLOD()const{return PeekRenderInfo()->LOD;}
+ const CMatrix4x4* GetBoneTransformations();                            // 0x00BD2D90
+#endif
 // Original two PDBs, donor02E82300 and native00BD71B0; evidence in00bd71cc.
 #ifdef FABLE_RETAIL_DEBUG_BONE_PASS29
  const CEngineRenderInfoAnimatedMesh* PeekRenderInfo() const { return &RenderInfo; }

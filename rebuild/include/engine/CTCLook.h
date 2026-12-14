@@ -17,6 +17,9 @@ namespace NAnimationEntryBodge { class CAnimEntryLite; }
 namespace NGraphicAppearance { class CPrimitive; }
 // Full original Ego_r 0x2cf37 owner; all data members retained.
 class CTCLook : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {
+#ifdef FABLE_RETAIL_CTCLOOK_TEST_ACCESS
+ friend struct CHeadLookingTest;
+#endif
 public:
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType();
  virtual ETCInterfaceType GetInterfaceType() const;

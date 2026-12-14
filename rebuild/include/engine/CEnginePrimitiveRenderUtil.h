@@ -5,6 +5,28 @@
 // static fastcall (SI) functions in the PDBs and are declared where a row needs them.
 #include "rebuild_abi.h"
 #include "engine/CBaseClassNonCopyable.h"
+#if defined(FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_APPLYPIXELSHADER_FORCEINLINE) || defined(FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_SETTEXTUREFACTOR_FORCEINLINE) || defined(FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_GETCURRENT2DALPHAMASKINFO_FORCEINLINE) || \
+    defined(FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_ALPHAMASKTEXTUREMODE_FORCEINLINE) || defined(FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_ALPHABLENDSTATES_FORCEINLINE)
+// Nested opt-ins (AUTH21, row 0x00BD3070 RenderMeshPrimitive; advisor 2026-11-21: a row-local FABLE_FORCEINLINE body of a member this
+// header models goes in the header). The FABLE_FORCEINLINE bodies of the FableWin.pdb inline members ApplyPixelShader, SetTextureFactor,
+// Set2DAlphaMaskTextureMode / DisableTextureFiltering, SetupAlphaBlendingStatesFromRenderFlags (in-class) and GetCurrent2DAlphaMaskInfo
+// (after the class) (no Ego_r.pdb or retail out-of-line copy; retail expands them in place). Each needs its
+// declaring opt-in. Texts: the landed in-row bodies (0x00BA5260, 0x00BB30A0, 0x00BA1B00, ...). The engine globals use the landed spellings.
+#include "fable_compiler.h"
+#include "engine/CEngineRenderEnums.h"
+#include "engine/RenderStateEnums.h"
+#include "engine/C4DVector.h"
+#include "engine/CRGBFloatColour.h"
+#include "engine/GFDebugPDynamicCast.h"
+#include "engine/CEnginePrimitiveTypeInfo.h"
+#include "engine/CRenderManager.h"
+#include "engine/CShaderRenderManager.h"
+namespace NEngineInternal {
+extern CRenderManager* GPRenderManager;               // 0x01436E18
+extern CShaderRenderManager* GPShaderRenderManager;   // 0x01436E14
+extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo; // 0x01436E84
+}
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_ANIMATEDMESH
 class CEngineMeshEffect;
 class CEngineMeshEffectOutline;
@@ -272,7 +294,38 @@ public:
     // Opt-in (chunk 2060 row 0x00BA5260, lane bwf1 row 0x00BD3070: both RenderMeshPrimitive rows expand it): FableWin.pdb
     // ?SetupAlphaBlendingStatesFromRenderFlags@CEnginePrimitiveRenderUtil@@QAEXKW4ERenderPassType@@EE@Z (268 bytes / 71 debug instructions;
     // no Ego_r.pdb or retail out-of-line copy). The including row defines the body.
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_ALPHABLENDSTATES_FORCEINLINE
+    FABLE_FORCEINLINE void SetupAlphaBlendingStatesFromRenderFlags(unsigned long render_flags, ERenderPassType pass, unsigned char alpha, unsigned char alpha_ref)
+    {
+        if (pass == RENDER_PASS_Z_WRITE) {
+            NEngineInternal::GPRenderManager->SetZBufferWriteEnable(true);
+            NEngineInternal::GPRenderManager->SetAlphaBlendEnable(false);
+            NEngineInternal::GPRenderManager->SetAlphaTestEnable(true);
+            NEngineInternal::GPRenderManager->SetAlphaRef(alpha_ref);
+            NEngineInternal::GPRenderManager->SetColourWriteEnable(false);
+        } else {
+            if (render_flags & 2) {
+                NEngineInternal::GPRenderManager->SetAlphaTestEnable(true);
+                NEngineInternal::GPRenderManager->SetAlphaRef((alpha * alpha_ref) >> 8);
+            } else {
+                NEngineInternal::GPRenderManager->SetAlphaTestEnable(false);
+                NEngineInternal::GPRenderManager->SetAlphaRef(0);
+            }
+            if (render_flags & 1) {
+                NEngineInternal::GPRenderManager->SetZBufferWriteEnable(false);
+                NEngineInternal::GPRenderManager->SetAlphaBlendEnable(true);
+                NEngineInternal::GPRenderManager->SetSourceAlphaBlendMode(ALPHA_BLEND_SRC_ALPHA);
+                NEngineInternal::GPRenderManager->SetDestAlphaBlendMode(ALPHA_BLEND_INV_SRC_ALPHA);
+                NEngineInternal::GPRenderManager->SetAlphaTestEnable(true);
+            } else {
+                NEngineInternal::GPRenderManager->SetZBufferWriteEnable(true);
+                NEngineInternal::GPRenderManager->SetAlphaBlendEnable(false);
+            }
+        }
+    }
+#else
     void SetupAlphaBlendingStatesFromRenderFlags(unsigned long render_flags, ERenderPassType pass, unsigned char alpha, unsigned char alpha_ref);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL
     // Retail opt-in (chunk 742, the particle manager render passes 0x00BBE090 / 0x00BC25F0 / 0x00BC3F30; chunk 723c's RenderSingleSprite
@@ -281,7 +334,14 @@ public:
     // SetupBlendOpState maps the primitive blend op (1, 2, default) to the D3D blend op and SetupAlphaBlendingStatesFromBlendMode the
     // blend mode (3, 4, default) to the source / dest blend factors, true when the colour must be premultiplied by alpha.
     static void __fastcall ApplyVertexShader(const CVertexShader& shader);   // ?ApplyVertexShader@CEnginePrimitiveRenderUtil@@SIXABVCVertexShader@@@Z
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_APPLYPIXELSHADER_FORCEINLINE
+    FABLE_FORCEINLINE static void __fastcall ApplyPixelShader(const CPixelShader& shader)
+    {
+        NEngineInternal::GPShaderRenderManager->ApplyPixelShader(shader);
+    }
+#else
     static void __fastcall ApplyPixelShader(const CPixelShader& shader);     // ?ApplyPixelShader@CEnginePrimitiveRenderUtil@@SIXABVCPixelShader@@@Z
+#endif
     static CEngineCamera& __fastcall GetCurrentCamera();                 // ?GetCurrentCamera@CEnginePrimitiveRenderUtil@@SIAAVCEngineCamera@@XZ
     void SetupBlendOpState(EEnginePrimitiveBlendOp op);                   // ?SetupBlendOpState@CEnginePrimitiveRenderUtil@@QAEXW4EEnginePrimitiveBlendOp@@@Z
     bool SetupAlphaBlendingStatesFromBlendMode(EEnginePrimitiveBlendMode mode);   // ?SetupAlphaBlendingStatesFromBlendMode@CEnginePrimitiveRenderUtil@@QAE_NW4EEnginePrimitiveBlendMode@@@Z
@@ -296,7 +356,17 @@ public:
     // Opt-in (chunk 851, row 0x00BA1B00 DisplayMirroredTextures): Ego_r.pdb / FableWin.pdb
     // ?SetTextureFactor@CEnginePrimitiveRenderUtil@@SIXABVCRGBFloatColour@@@Z, no out-of-line copy in retail (0x00BA1BDC / 0x00BA1F56
     // expand it: pixel-shader constant 2 when pixel shaders are on, else the TEXTUREFACTOR render state). The row defines the body.
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_SETTEXTUREFACTOR_FORCEINLINE
+    FABLE_FORCEINLINE static void __fastcall SetTextureFactor(const CRGBFloatColour& colour)
+    {
+        if (NEngineInternal::GPShaderRenderManager->GetPixelShadersEnabled())
+            NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(2, C4DVector(colour.R, colour.G, colour.B, colour.A));
+        else
+            NEngineInternal::GPRenderManager->SetTextureFactor(colour.GetRGBColour().IntValue);
+    }
+#else
     static void __fastcall SetTextureFactor(const CRGBFloatColour& colour);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_OUTLINESTENCIL
     // Opt-in (chunk 892, row 0x00BF01E0): Ego_r.pdb / FableWin.pdb
@@ -352,6 +422,28 @@ public:
     // (no Ego_r.pdb or retail copy: the row reads [g_pPrimitiveRendererSharedData+21Ch] / [+220h] in place). The including row defines the bodies.
     static const CPixelShader& __fastcall GetPixelShaderShadowBufferRender();
     static const CPixelShader& __fastcall GetPixelShaderShadowBufferRenderAlpha();
+#endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_ALPHAMASKTEXTUREMODE
+    // Opt-in (wfE7, row 0x00BD3070): only the two 2D alpha-mask texture-mode helpers of CLOTH2D (FableWin.pdb ?Set2DAlphaMaskTextureMode@CEnginePrimitiveRenderUtil@@QAEXK_N0@Z,
+    // ?DisableTextureFiltering@CEnginePrimitiveRenderUtil@@QAEXK@Z), for rows that already declare GetCurrent2DAlphaMaskInfo via _ANIMATEDMESH. No retail copy; the row defines the bodies.
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_ALPHAMASKTEXTUREMODE_FORCEINLINE
+    FABLE_FORCEINLINE void Set2DAlphaMaskTextureMode(unsigned long stage, bool mask_objects_outside_mask, bool filter)
+    {
+        if (!filter)
+            DisableTextureFiltering(stage);
+        NEngineInternal::GPRenderManager->SetTextureUVModeU(stage, TEXTURE_UV_CLAMP);
+        NEngineInternal::GPRenderManager->SetTextureUVModeV(stage, TEXTURE_UV_CLAMP);
+    }
+    FABLE_FORCEINLINE void DisableTextureFiltering(unsigned long stage)
+    {
+        NEngineInternal::GPRenderManager->SetTextureFilterModeMag(stage, TEXTURE_FILTER_POINT);
+        NEngineInternal::GPRenderManager->SetTextureFilterModeMin(stage, TEXTURE_FILTER_POINT);
+        NEngineInternal::GPRenderManager->SetTextureMipMapMode(stage, TEXTURE_MIPMAP_DISABLE);
+    }
+#else
+    void Set2DAlphaMaskTextureMode(unsigned long stage, bool mask_objects_outside_mask, bool filter);
+    void DisableTextureFiltering(unsigned long stage);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_STATICMESHSHADERS
     // Opt-in (agentC20, row 0x00BA2350 CEnginePrimitiveManagerStaticMeshesBase::SetupRenderModeShadersAndConstants): the remaining FableWin.pdb static
@@ -446,7 +538,20 @@ public:
 
 FABLE_STATIC_ASSERT_AT(110, sizeof(CEnginePrimitiveRenderUtil) == 0x4);
 
-#ifdef FABLE_RETAIL_MESH_MIPMAP_PASS30
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_GETCURRENT2DALPHAMASKINFO_FORCEINLINE
+// GetCurrent2DAlphaMaskInfo is defined after the class: it needs the complete CEnginePrimitive2DViewportManager, which derives from
+// CEnginePrimitiveManager : CEnginePrimitiveRenderUtil. Needs FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER_ALPHAMASK (GetCurrentAlphaMask).
+#include "engine/CEnginePrimitive2DViewportManager.h"
+FABLE_FORCEINLINE const C2DAlphaMaskInfo* CEnginePrimitiveRenderUtil::GetCurrent2DAlphaMaskInfo()
+{
+    CEnginePrimitive2DViewportManager* manager = GFDebugPDynamicCast(NEngineInternal::GPPrimitiveTypeInfo->GetPrimitiveManager(ENGINE_PRIMITIVE_2D_VIEWPORT),
+                                                                      (CEnginePrimitive2DViewportManager*)0);
+    return manager->GetCurrentAlphaMask();
+}
+#endif
+
+
+#if defined(FABLE_RETAIL_MESH_MIPMAP_PASS30) || defined(FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_GETMIPMAPSIZEMULTIPLIER_INLINE)
 #include "engine/CEnginePrimitiveRendererSharedData.h"
 namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData; }
 // FableWin GetMipmapSizeMultiplier and the shared-data member at +0xB0 in retail.

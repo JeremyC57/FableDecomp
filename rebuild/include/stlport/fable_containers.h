@@ -80,7 +80,12 @@ namespace std {
 // the tag's address without storing to it (UpdateShadowedSpotLights 0x00B47F82..0x00B47F91, SwitchDoorsOnAndOff 0x00DEFB10;
 // 558 landed rows declared the tags this way locally before the default path did).
 #if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER))
+#ifdef FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33
+// STLport type_traits.h empty dispatch tag. Assignment uses the value-initialised form.
+struct __true_type { };
+#else
 struct __true_type { __true_type() { } };
+#endif
 #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
 // Retail opt-in (Codex 2026-11-09): original STLport4.6.2 type_traits.h line65.
 // 00b803e9 writes a zero byte for the value-initialised tag argument.
@@ -197,9 +202,14 @@ template<class _Tp1,class _Tp2> struct _OKToMemCpy {
 template<class _Tp1,class _Tp2> inline _OKToMemCpy<_Tp1,_Tp2> _IsOKToMemCpy(_Tp1*,_Tp2*) { return _OKToMemCpy<_Tp1,_Tp2>(); }
 #endif
 // _algobase.h
+#ifdef FABLE_RETAIL_STLP_BYTE_GROWTH_PASS33
+// The byte growth routines call 0047CE40 using fastcall.
+void FABLE_FASTCALL fill(unsigned char*,unsigned char*,const unsigned char&);
+#else
 inline void fill(unsigned char* first,unsigned char* last,const unsigned char& value) {
     unsigned char tmp=value;memset(first,tmp,last-first);
 }
+#endif
 template<class Size> inline unsigned char* fill_n(unsigned char* first,Size n,const unsigned char& value) {
     fill(first,first+n,value);return first+n;
 }
@@ -376,10 +386,15 @@ template<class T> inline T* copy(const T* first,const T* last,T* result) {
 #endif
 #if defined(FABLE_RETAIL_PASS22_SCOREBOARD_COPY_BACKWARD_ORIGINAL) || defined(FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22)
 // Actual STLport4.6.2 _algobase.h182..185 and224..226, including empty-range guard.
+#ifdef FABLE_RETAIL_STLP_BYTE_GROWTH_PASS33
+// 00405BC0 handles the POD backward move in 00485F3A.
+void* FABLE_FASTCALL __copy_trivial_backward(const void*,const void*,void*);
+#else
 inline void* __copy_trivial_backward(const void* __first,const void* __last,void* __result) {
     const ptrdiff_t _Num=(const char*)__last-(const char*)__first;
     return (_Num>0)?memmove((char*)__result-_Num,__first,_Num):__result;
 }
+#endif
 template<class I,class O> inline O __copy_backward_ptrs(I __first,I __last,O __result,const __true_type&) {
     return (O)__copy_trivial_backward(__first,__last,__result);
 }
@@ -753,6 +768,9 @@ public:
 #endif
 template<class _Tp> class allocator {
 public:
+#ifdef FABLE_RETAIL_STLP_OAKVALE_CONSTRUCT_PASS33
+    void construct(_Tp* p, const _Tp& v) { std::_Construct(p,v); }
+#endif
     allocator() { }
     allocator(const allocator&) { }
     template<class _Tp1> allocator(const allocator<_Tp1>&) { }
@@ -828,6 +846,9 @@ template<class _Value, class _Tp, class _MaybeReboundAlloc>
 class _STLP_alloc_proxy : public _MaybeReboundAlloc {
 public:
     _Value _M_data;
+#ifdef FABLE_RETAIL_PRISON_EVENT_PASS33
+    FABLE_FORCEINLINE
+#endif
     _STLP_alloc_proxy(const _MaybeReboundAlloc& a, _Value p)
         : _MaybeReboundAlloc(a), _M_data(p) { }
 #ifdef FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
@@ -1198,7 +1219,12 @@ public:
 #endif
     void push_back(const _Tp& x) {
         if(this->_M_finish!=this->_M_end_of_storage._M_data) {
-            _Construct(this->_M_finish,x); ++this->_M_finish;
+#ifdef FABLE_RETAIL_STLP_OAKVALE_CONSTRUCT_PASS33
+            this->_M_end_of_storage.construct(this->_M_finish,x);
+#else
+            _Construct(this->_M_finish,x);
+#endif
+ ++this->_M_finish;
         } else _M_insert_overflow(this->_M_finish,x,_IsPODType(),1,true);
     }
 #endif
@@ -1520,7 +1546,12 @@ template<class _Tp,class _Alloc> FABLE_STLP_OVERFLOW_OUTOFLINE void vector<_Tp,_
 #else
     _Tp* newFinish=(_Tp*)__copy_trivial(this->_M_start,position,newStart);
 #endif
+#ifdef FABLE_RETAIL_STLP_BYTE_GROWTH_PASS33
+    fill(newFinish,newFinish+fillLength,x);
+    newFinish+=fillLength;
+#else
     newFinish=fill_n(newFinish,fillLength,x);
+#endif
 #ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
     if(!atEnd) newFinish=(_Tp*)__copy_trivial_inline(position,this->_M_finish,newFinish);
 #else
@@ -1610,7 +1641,9 @@ template<class _Tp,class _Alloc> __declspec(noinline) void vector<_Tp,_Alloc>::r
         const size_type old_size=size();
         _Tp* tmp;
         if(this->_M_start) {
-#ifdef FABLE_RETAIL_CTCTALK_ANIM_RESERVE_CONST_PASS31
+#if defined(FABLE_RETAIL_STLP_VECTOR_RESERVE_CONST_SOURCE_PASS33)
+            tmp=_M_allocate_and_copy(n,static_cast<const _Tp*>(this->_M_start),static_cast<const _Tp*>(this->_M_finish));
+#elif defined(FABLE_RETAIL_CTCTALK_ANIM_RESERVE_CONST_PASS31)
             // STLport copies the original CAnimInit range through const iterators.
             tmp=_M_allocate_and_copy(n,static_cast<const _Tp*>(this->_M_start),static_cast<const _Tp*>(this->_M_finish));
 #else
@@ -1704,7 +1737,11 @@ template<class _Tp,class _Alloc> void vector<_Tp,_Alloc>::_M_fill_insert(iterato
                 __copy_backward_ptrs(position,old_finish-n,old_finish,_IsPODType());
                 fill(position,position+n,x_copy);
             } else {
+#ifdef FABLE_RETAIL_STLP_BYTE_GROWTH_PASS33
+                fill(this->_M_finish,this->_M_finish+(n-elems_after),x_copy);
+#else
                 uninitialized_fill_n(this->_M_finish,n-elems_after,x_copy);
+#endif
                 this->_M_finish+=n-elems_after;
 #ifdef FABLE_RETAIL_ARENA_FILL_UNINITIALIZED_COPY_PASS29
                 std::uninitialized_copy(position,old_finish,this->_M_finish);
@@ -1718,7 +1755,15 @@ template<class _Tp,class _Alloc> void vector<_Tp,_Alloc>::_M_fill_insert(iterato
 #endif
                 fill(position,old_finish,x_copy);
             }
+#if defined(FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33) && defined(_MSC_VER)
+            // Inline-budget: 00D34B30 destroys the saved CScriptThing with
+            // a call on each exit. Its deleting destructor expands that same body.
+#pragma inline_depth(0)
+#endif
         } else _M_insert_overflow(position,x,_IsPODType(),n,false);
+#if defined(FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33) && defined(_MSC_VER)
+#pragma inline_depth()
+#endif
     }
 }
 #endif
@@ -2123,7 +2168,16 @@ public:
     const_reverse_iterator rend() const { return const_reverse_iterator(begin()); }
 #endif
     bool empty() const { return this->_M_node._M_data->_M_next==this->_M_node._M_data; }
+#ifdef FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
+    // Component list copy construction calls the range insert owner at 0042b945.
+    template<class Input> void insert(iterator position,Input first,Input last);
+#else
     template<class Input> void insert(iterator position,Input first,Input last) { _M_insert_dispatch(position,first,last,__false_type()); }
+#endif
+#ifdef FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_DECL_PASS33
+    // Connection-list copy calls the out-of-line member template at 00A80E90.
+    template<class Input> void _M_insert_dispatch(iterator, Input, Input, const __false_type&);
+#else
 #ifdef FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_NOINLINE
     // Per-TU opt-in (row 0x00607330): STLport's range-insert body visible but kept out of line, as the retail TU calls it at every
     // site (list<CComponent*>::_M_insert_dispatch 0x0042B4C3 at 0x0060780B / 0x006095B3, the CDeletion copies).
@@ -2134,6 +2188,7 @@ public:
     void _M_insert_dispatch(iterator position,Input first,Input last,const __false_type&) { for(;first!=last;++first) insert(position,*first); }
 #else
     template<class Input> void _M_insert_dispatch(iterator position,Input first,Input last,const __false_type&) { for(;first!=last;++first) insert(position,*first); }
+#endif
 #endif
 protected:
 #ifdef FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE
@@ -3396,7 +3451,13 @@ template<> FABLE_FORCEINLINE bool* uninitialized_fill_n<bool*,size_t,bool>(bool*
     return __uninitialized_fill_n(first,n,x,__true_type());
 }
 #pragma optimize("y", off)
+// Inline-budget: FillInPolygons calls the 49-byte bool vector fill owner twice.
+// With this body available for expansion, VC71 instead calls the CArray wrapper.
+#ifdef FABLE_RETAIL_STRIPIFIER_BOOL_FILL_CALL_PASS33
+template<> __declspec(noinline) inline vector<bool, allocator<bool> >::vector(size_type n,const bool& value,const allocator<bool>& a)
+#else
 template<> inline vector<bool, allocator<bool> >::vector(size_type n,const bool& value,const allocator<bool>& a)
+#endif
     : _Vector_base<bool, allocator<bool> >(n,a)
 {
     this->_M_finish=uninitialized_fill_n(this->_M_start,n,value);
@@ -3556,6 +3617,67 @@ template<> FABLE_FORCEINLINE vector<unsigned short>& vector<unsigned short>::ope
 }
 template<> vector<long>& vector<long>::operator=(const vector<long>&);
 #endif
+#ifdef FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33
+// STLport _vector.c, float specialization. The solver assigns a returned vector.
+// Return construction expands the mutable range dispatch, while the size-built
+// assignment and allocation helpers call the separate const-iterator instantiation.
+template<> inline vector<float>::vector(const vector<float>& x)
+    : _Vector_base<float,allocator<float> >(x.size(),x.get_allocator())
+{
+    this->_M_finish=__uninitialized_copy(x._M_start,x._M_finish,this->_M_start,__true_type());
+}
+// Inline-budget: the retail size-built assignment expands both trivial copies,
+// calls _M_allocate_and_copy and _M_clear, then dispatches the new tail out of line.
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<class T,class Alloc> void vector<T,Alloc>::_M_clear()
+{
+    _Destroy(this->_M_start,this->_M_finish);
+    this->_M_end_of_storage.deallocate(this->_M_start,this->_M_end_of_storage._M_data-this->_M_start);
+}
+template<> float* __uninitialized_copy<const float*,float*>(const float* first,const float* last,float* result,const __true_type&);
+template<class T> FABLE_FORCEINLINE __true_type __cdecl _Is_POD(T*) {return __true_type();}
+#ifdef _MSC_VER
+#pragma optimize("y",off)
+#pragma optimize("s",on)
+#endif
+template<> template<> inline float* vector<float>::_M_allocate_and_copy<const float*>(size_type n,const float* first,const float* last)
+{
+    float* start=this->_M_end_of_storage.allocate(n);
+    __true_type pod;
+    __uninitialized_copy(first,last,start,pod);
+    return start;
+}
+
+#ifdef _MSC_VER
+#pragma auto_inline(off)
+#endif
+template<> inline vector<float>& vector<float>::operator=(const vector<float>& x)
+{
+    if (&x!=this) {
+        const size_type xlen=x.size();
+        if (xlen>capacity()) {
+            float* tmp=_M_allocate_and_copy(xlen,(const float*)x._M_start+0,(const float*)x._M_finish+0);
+            _M_clear();
+            this->_M_start=tmp;
+            this->_M_end_of_storage._M_data=this->_M_start+xlen;
+        } else if (size()>=xlen) {
+            float* i=__copy_ptrs((const float*)x._M_start+0,(const float*)x._M_finish+0,this->_M_start,_IsPODType());
+            _Destroy(i,this->_M_finish);
+        } else {
+            __copy_ptrs((const float*)x._M_start,(const float*)x._M_start+size(),this->_M_start,_IsPODType());
+            __uninitialized_copy((const float*)x._M_start+size(),(const float*)x._M_finish+0,this->_M_finish,_Is_POD(this->_M_finish));
+        }
+        this->_M_finish=this->_M_start+xlen;
+    }
+    return *this;
+}
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#pragma optimize("",on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_STLP_VECTOR_LONG_CLEAR_OWNER_PASS32
 // Native 00485D1A builds the STLport clear body for size and calls the 00440590
 // range erase. 007FF2F0 also expands this same clear into both index resets.
@@ -3566,6 +3688,26 @@ template<> inline void vector<long, allocator<long> >::clear() { erase(begin(),e
 #ifdef _MSC_VER
 #pragma optimize("",on)
 #endif
+#endif
+#ifdef FABLE_RETAIL_CAMERA_THING_GROW_PASS33
+// Inline-budget: the area search expands push_back but calls the growth helper.
+// Float and pair growth must still expand inside the numerical solvers.
+template<> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+void vector<const CThing*>::_M_insert_overflow(iterator position,const CThing* const& x,const __true_type&,size_type fillLength,bool atEnd)
+{
+    const size_type oldSize=size();
+    const size_type len=oldSize+(max)(oldSize,fillLength);
+    iterator newStart=this->_M_end_of_storage.allocate(len);
+    iterator newFinish=static_cast<iterator>(__copy_trivial(this->_M_start,position,newStart));
+    newFinish=fill_n(newFinish,fillLength,x);
+    if (!atEnd)
+        newFinish=static_cast<iterator>(__copy_trivial(position,this->_M_finish,newFinish));
+    _M_clear();
+    _M_set(newStart,newFinish,newStart+len);
+}
 #endif
 #ifdef FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26
 // The 00485ff3 owner uses a frame pointer and optimizes for size. Preserve the

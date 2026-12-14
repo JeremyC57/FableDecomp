@@ -67,6 +67,17 @@ public:
     void TransferOut(CPersistContext& context,CCharString& out,const T& value);
 #endif
 };
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_ENGINE_GRAPHIC_PASS33
+#include "engine/CEngineGraphic.h"
+// FableWin 0200AE40 constructs the fourteen-byte default and sets its render size to one.
+template<> class CPersistTraits<CEngineGraphic> {
+public:
+    CEngineGraphic DefaultVal;
+    CPersistTraits();
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CEngineGraphic& value);
+    void TransferBinaryOut(CDataOutputStream& stream, const CEngineGraphic& value);
+};
+#endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_VECTOR_DEFAULT_PASS26
 // FableWin 01899CF0 constructs DefaultVal with two zero floats. Its vector writer
 // takes a reference at 019C73F6. Integral writers in the same PDB take values.

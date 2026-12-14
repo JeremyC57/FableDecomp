@@ -6,7 +6,12 @@
 #include "engine/CDefPointer.h"
 #include "engine/CFishingDef.h"
 #include "fable_string.h"
-#ifdef _MSC_VER
+#ifdef FABLE_RETAIL_FISHING_STAGES_PASS33
+// FableWin TPI 0x2c186, the six EFishingStage enumerators.
+enum EFishingStage {
+    STAGE_NONE = 0, STAGE_INSTRUCTIONS, STAGE_START, STAGE_HOOK, STAGE_REEL, STAGE_FINISH
+};
+#elif defined(_MSC_VER)
 enum EFishingStage;
 #else
 enum EFishingStage {};
@@ -35,6 +40,18 @@ public:
  unsigned long ReelingInSoundID,FishEscapingSoundID;
  long CurrentFishWeight;
  CDefPointer<const CFishingDef> PDef;
+#ifdef FABLE_RETAIL_FISHING_UPDATE_PASS33
+public:
+    virtual void FrameUpdate();
+protected:
+    void SetStage(EFishingStage stage) {
+        if (Stage != stage) {
+            Stage = stage;
+            StageInitialised = false;
+        }
+    }
+public:
+#endif
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_FISHING;}
  CDefPointer<const CFishingDef> GetPDef()const{return PDef;}
 #ifdef FABLE_RETAIL_CTCFISHING_GOFISHING

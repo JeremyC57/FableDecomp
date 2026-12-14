@@ -212,6 +212,14 @@ public:
 #endif
     CCharStringData*              Filename_PStringData;      // +0x16c CCharString::PStringData
 #ifdef FABLE_RETAIL_CMESHDATABANK
+#ifdef FABLE_RETAIL_CMESHDATABANK_STATS_LOADING_PASS33
+    friend class C3DMeshInfo;
+private:
+    static unsigned long NextMeshID;
+    unsigned long AllocateMeshID() { return NextMeshID++; }
+public:
+    CResourceBank& GetMeshResourceBank() { return MeshResourceBank; }
+#endif
     CResourceBank                 MeshResourceBank;          // +0x170
     CResourceBank                 MeshStatsResourceBank;     // +0x1ec
     CResourceBank                 AnimationResourceBank;     // +0x268

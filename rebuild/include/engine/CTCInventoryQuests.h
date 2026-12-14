@@ -204,4 +204,238 @@ public:
     virtual void CloseInventory();                                                                 // 31 0x00621C80
 #endif // FABLE_RETAIL_CTCINVENTORYQUESTS_CLOSEINVENTORY
 };
+
+#ifdef FABLE_RETAIL_QUEST_UI_SIZE_OWNERS_PASS33
+// Link ownership for the quest inventory UI. Include after CAction, CUIState, CList and CText.
+// The menu expands these inline expressions, but retained copies are shared size-mode owners.
+// 0042BE50 retains a frame and calls both list-base constructors.
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+#ifdef _MSC_VER
+#pragma optimize("y",off)
+#endif
+namespace NUISystem {
+inline CAction::CAction() : ActionType(UI_ACTION_TYPE_NONE), Valid(true) {}
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline void FABLE_FASTCALL CCountedPointer<NUISystem::CAction>::DeleteData(void* data) {delete static_cast<NUISystem::CAction*>(data);}
+template<> inline void CCountedPointer<NUISystem::CAction>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+template<> inline void CCountedPointer<NUISystem::CList>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+template<> inline void CCountedPointer<NUISystem::CText>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+template<> inline CCountedPointer<NUISystem::CAction>::~CCountedPointer() { ReleaseData(); }
+template<> inline CCountedPointer<NUISystem::CList>::~CCountedPointer() { ReleaseData(); }
+template<> inline void CCountedPointer<NUISystem::CList>::ShareData(NUISystem::CList* data, CCPPointerInfo* info)
+{
+    if (Info != info) {
+        ReleaseData();
+        Data = data;
+        Info = info;
+        if (Info)
+            ++Info->RefCount;
+    }
+}
+template<> inline void CCountedPointer<NUISystem::CText>::ShareData(NUISystem::CText* data, CCPPointerInfo* info)
+{
+    if (Info != info) {
+        ReleaseData();
+        Data = data;
+        Info = info;
+        if (Info)
+            ++Info->RefCount;
+    }
+}
+template<> template<> inline void CCountedPointer<NUISystem::CList>::SetStaticCast<NUISystem::CComponent>(const CCountedPointer<NUISystem::CComponent>& other)
+{
+    ShareData(static_cast<NUISystem::CList*>(other.Data),other.Info);
+}
+template<> template<> inline void CCountedPointer<NUISystem::CText>::SetStaticCast<NUISystem::CComponent>(const CCountedPointer<NUISystem::CComponent>& other)
+{
+    ShareData(static_cast<NUISystem::CText*>(other.Data),other.Info);
+}
+template<> inline void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* data)
+{
+    ReleaseData();
+    Data = data;
+    if (data)
+        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+}
+// STLport map<unsigned long,CUIState> hinted and ordinary insert paths.
+// Preserve the ordinary node and iterator types and the shared tree implementation.
+namespace std {
+typedef pair<const unsigned long,NUISystem::CUIState> StateRecord;
+typedef _Rb_tree<unsigned long,StateRecord,_Select1st<StateRecord>,less<unsigned long>,allocator<StateRecord> > StateTree;
+typedef _Rb_tree_iterator<StateRecord,_Nonconst_traits<StateRecord> > StateIterator;
+template<> inline StateIterator& StateIterator::operator++()
+{
+    _M_node=_Rb_global_inst::_M_increment(_M_node);
+    return *this;
+}
+template<> inline StateIterator& StateIterator::operator--()
+{
+    _M_node=_Rb_global_inst::_M_decrement(_M_node);
+    return *this;
+}
+template<> inline _Rb_tree_node<StateRecord>* StateTree::_M_create_node(const StateRecord& x)
+{
+    _Link_type p=this->_M_header.allocate(1);
+    new(static_cast<void*>(&p->_M_value_field)) StateRecord(x);
+    return p;
+}
+template<> inline StateIterator StateTree::_M_insert(_Rb_tree_node_base* raw_x,_Rb_tree_node_base* raw_y,const StateRecord& value,_Rb_tree_node_base* raw_w) {
+    _Link_type w=(_Link_type)raw_w;
+    _Link_type x=(_Link_type)raw_x;
+    _Link_type y=(_Link_type)raw_y;
+    _Link_type z;
+    if(y==this->_M_header._M_data || (w==0 && (x!=0 || _M_key_compare(_Select1st<StateRecord>()(value),_S_key(y))))) {
+        z=_M_create_node(value);
+        _S_left(y)=z;
+        if(y==this->_M_header._M_data) {_M_root()=z;_M_rightmost()=z;}
+        else if(y==_M_leftmost()) _M_leftmost()=z;
+    } else {
+        z=_M_create_node(value);
+        _S_right(y)=z;
+        if(y==_M_rightmost()) _M_rightmost()=z;
+    }
+    _S_parent(z)=y;
+    _S_left(z)=0;
+    _S_right(z)=0;
+    _Rb_global_inst::_Rebalance(z,this->_M_header._M_data->_M_parent);
+    ++_M_node_count;
+    return iterator(z);
+}
+template<> inline pair<StateIterator,bool> StateTree::insert_unique(const StateRecord& v) {
+    _Link_type y=this->_M_header._M_data;
+    _Link_type x=_M_root();
+    bool comp=true;
+    while(x!=0) {
+        y=x;
+        comp=_M_key_compare(_Select1st<StateRecord>()(v),_S_key(x));
+        x=comp?_S_left(x):_S_right(x);
+    }
+    iterator j=iterator(y);
+    if(comp)
+        if(j==begin()) return pair<iterator,bool>(_M_insert(y,y,v),true);
+        else --j;
+    if(_M_key_compare(_S_key(j._M_node),_Select1st<StateRecord>()(v)))
+        return pair<iterator,bool>(_M_insert(x,y,v),true);
+    return pair<iterator,bool>(j,false);
+}
+template<> inline StateIterator StateTree::insert_unique(iterator position,const StateRecord& v) {
+    if(position._M_node==this->_M_header._M_data->_M_left) {
+        if(size()<=0)
+            return insert_unique(v).first;
+        if(_M_key_compare(_Select1st<StateRecord>()(v),_S_key(position._M_node)))
+            return _M_insert(position._M_node,position._M_node,v);
+        else {
+            bool comp_pos_v=_M_key_compare(_S_key(position._M_node),_Select1st<StateRecord>()(v));
+            if(comp_pos_v==false)
+                return position;
+            iterator after=position;
+            ++after;
+            if(after._M_node==this->_M_header._M_data)
+                return _M_insert(0,position._M_node,v,position._M_node);
+            if(_M_key_compare(_Select1st<StateRecord>()(v),_S_key(after._M_node))) {
+                if(_S_right(position._M_node)==0)
+                    return _M_insert(0,position._M_node,v,position._M_node);
+                else
+                    return _M_insert(after._M_node,after._M_node,v);
+            }
+            else
+                return insert_unique(v).first;
+        }
+    }
+    else if(position._M_node==this->_M_header._M_data) {
+        if(_M_key_compare(_S_key(_M_rightmost()),_Select1st<StateRecord>()(v)))
+            return _M_insert(0,_M_rightmost(),v,position._M_node);
+        else
+            return insert_unique(v).first;
+    }
+    else {
+        iterator before=position;
+        --before;
+        bool comp_v_pos=_M_key_compare(_Select1st<StateRecord>()(v),_S_key(position._M_node));
+        if(comp_v_pos && _M_key_compare(_S_key(before._M_node),_Select1st<StateRecord>()(v))) {
+            if(_S_right(before._M_node)==0)
+                return _M_insert(0,before._M_node,v,before._M_node);
+            else
+                return _M_insert(position._M_node,position._M_node,v);
+        }
+        else {
+            iterator after=position;
+            ++after;
+            bool comp_pos_v=!comp_v_pos;
+            if(!comp_v_pos)
+                comp_pos_v=_M_key_compare(_S_key(position._M_node),_Select1st<StateRecord>()(v));
+            if((!comp_v_pos) && comp_pos_v &&
+               (after._M_node==this->_M_header._M_data || _M_key_compare(_Select1st<StateRecord>()(v),_S_key(after._M_node)))) {
+                if(_S_right(position._M_node)==0)
+                    return _M_insert(0,position._M_node,v,position._M_node);
+                else
+                    return _M_insert(after._M_node,after._M_node,v);
+            }
+            else {
+                if(comp_v_pos==comp_pos_v)
+                    return position;
+                else
+                    return insert_unique(v).first;
+            }
+        }
+    }
+}
+template<> inline StateIterator map<unsigned long,NUISystem::CUIState>::insert(iterator position,const StateRecord& value)
+{
+    return _M_t.insert_unique(position,value);
+}
+}
+template<> inline CCountedPointer<NUISystem::CAction>::CCountedPointer(NUISystem::CAction* data) : Data(data)
+{
+    if (data)
+        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+    else
+        Info = 0;
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif // FABLE_RETAIL_QUEST_UI_SIZE_OWNERS_PASS33
+
 #endif

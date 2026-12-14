@@ -93,6 +93,36 @@ struct CSoundPosition;
 // see CSoundEventManager_PlayEvent_00c12e50 NOTES), and the driver overload of StartEvent 0x00C12CD0 in its landed spelling.
 #include "engine/LHA_CBank.h"
 namespace LHA { class CEventPlayOptions; }
+#ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+struct CDriver;
+namespace LHA { class CET; }
+struct SObjectKey_00c196a0;
+struct CSoundDriverList {
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual long IsValid(unsigned long) = 0;
+    virtual unsigned long GetCount() = 0;
+    virtual void Slot6() = 0;
+    virtual CDriver* GetItem(unsigned long) = 0;
+};
+struct CObject_00c196a0 {
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4() = 0;
+    virtual CSoundDriverList* GetList() = 0;
+};
+struct CObjectMap_00c196a0 {
+    CObject_00c196a0* Find(const SObjectKey_00c196a0*);
+};
+struct CSoundSystem {
+    unsigned char Unrecovered00[0x68];
+    CObjectMap_00c196a0* EventMap;
+};
+#endif
 struct CDriver;
 struct CSoundEvent;
 #else
@@ -112,6 +142,12 @@ struct CSoundEventManager {
  virtual void AddToWorld(void*);
 #endif
  virtual void SetMember888(long);
+#ifdef FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
+    void ResumeWaitingEvents(CSample*);
+#ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+    CPhysicalPlayer* GetPhysicalPlayer(unsigned long);
+#endif
+#endif
  virtual void EnableHRTFHemisphereMirroring(bool);
 #ifdef FABLE_RETAIL_EVENT_PARAMS_CALLBACK_PASS32
  virtual void SetEventParamsCallback(LHA::CEventParamsCallback* callback);
@@ -130,6 +166,13 @@ struct CSoundEventManager {
  virtual void SetListenerPosition(const CSoundPosition*);
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
  virtual int PlayEvent(LHA::CBank&,unsigned int,unsigned int,const LHA::CEventPlayOptions&); // 0x00C12E50
+#ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+ // LHA::CEngine slots 15 and 16, Ego_r 0x62CC0 / FableWin 0x70BEC.
+ virtual int PlayEvent(LHA::CDriver*,float,const LHA::CEventPlayOptions&);
+ virtual int PlayEvent(const LHA::CET&,const LHA::CEventPlayOptions&);
+ long PlaySoundList(CObject_00c196a0*,const LHA::CEventPlayOptions&);
+ long PlaySoundList(CObject_00c196a0*,const CPKVoiceParams*);
+#endif
 #else
  virtual long PlayStreamed(CStreamSoundBank*,long,unsigned long,const Input*);
 #endif
@@ -147,7 +190,12 @@ struct CSoundEventManager {
  virtual void ResetEvent(long); // C11330 forwards event slot1, then world update.
  virtual void ResetEventPlayback(long); // C114B0 forwards event slot4.
  virtual void SetEventPan(long,float); // C115D0 forwards event slot7.
+#ifdef FABLE_RETAIL_AMBIENT_HANDLE_GAIN_PASS33
+ // LHA::CEngine slot 25, Ego_r 0x62CA8 and FableWin 0x70BD4.
+ virtual void EventSetGain(unsigned int,float);
+#else
  virtual void SetEventGain(long,float); // C113B0 forwards event slot2.
+#endif
  virtual void SetEventPlaybackParameter(long,float); // C11430 forwards event slot3.
  virtual void SetEventPosition(long,const C3DVector&); // C11520 forwards slots8 and5.
 #endif
@@ -155,7 +203,12 @@ struct CSoundEventManager {
  unsigned char Unrecovered04[4];
  C3DVector ListenerPosition,ListenerFront,ListenerTop;
 #else
+#ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+ CSoundSystem* Owner;
+ unsigned char Unrecovered08[0x24];
+#else
  unsigned char Unrecovered04[0x28];
+#endif
 #endif
  CSoundEventSet m_events;
 #if defined(FABLE_RETAIL_POSITIONAL_AUDIO_RESOURCES)

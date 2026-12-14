@@ -26,11 +26,19 @@ public:
 #endif
     };
     CQ_BountyHuntScript(CScriptDataBase*,CGameScriptInterfaceBase&);
+#ifndef FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_IMPLICIT_DTOR_PASS33
     virtual ~CQ_BountyHuntScript();
+#endif
     virtual void RegisterMain();
     virtual void Main();
     virtual void Init();
     virtual void OnPersist(CPersistContext&);
+#ifdef FABLE_RETAIL_ENTITY_INIT_WATCHERS_PASS33
+    void WatchForHostage1Killed(CScriptThing);
+    void WatchForDeputy2Killed(CScriptThing);
+    void WatchForHostage2Killed(CScriptThing);
+    void WatchForLeaderKilled(CScriptThing);
+#endif
     void SpawnBanditGangGrunts(CCharString spawnName);
 #ifdef FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_WATCHFORDECAPITATION
     // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForDecapitation@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z. Declaration only.

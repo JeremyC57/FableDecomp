@@ -53,10 +53,15 @@ public:
     unsigned long RefCount;                                              // +0x0
     void (FABLE_FASTCALL* DeleteFunc)(void*);                             // +0x4
     void* Data;                                                          // +0x8
+#if defined(FABLE_TEST_RESTART_MARKER_PASS33) && defined(FABLE_TEST_LINK_SUBJECT)
+// Fixture only. Use the counted block constructor emitted by the real script factory.
+    CCPPointerInfo(unsigned long refCount, void (FABLE_FASTCALL* deleteFunc)(void*), void* data);
+#else
     CCPPointerInfo(unsigned long refCount, void (FABLE_FASTCALL* deleteFunc)(void*), void* data)
         : RefCount(refCount), DeleteFunc(deleteFunc), Data(data) { }     // FableWin.pdb ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCPPointerInfo) == 0xc);
+FABLE_STATIC_ASSERT_AT(59, sizeof(CCPPointerInfo) == 0xc);
 
 #ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
 // All real instantiated member signatures from both PDB23-member records.
@@ -97,6 +102,9 @@ public:
 #else
 template <class T> class CCountedPointer {
 public:
+#ifdef FABLE_RETAIL_PARTICLE_COUNTED_ELEMENT_PASS33
+    typedef T element_type;
+#endif
     T* Data;                                                             // +0x0
     CCPPointerInfo* Info;                                                // +0x4
 
@@ -140,17 +148,27 @@ public:
     // where the body below would be expanded. Declaration only; the retail body is the default one.
     CCountedPointer(const CCountedPointer& other);
 #else
+#ifdef FABLE_RETAIL_SPEECH_POINTER_COPY_PASS33
+    // 00ee91e0 expands the script actor handle copy.
+    FABLE_FORCEINLINE
+#endif
     CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
     {
         if (Info)
             ++Info->RefCount;
     }
 #endif
+#ifdef FABLE_RETAIL_QUEST_INFO_ADD_PASS33
+    // These HUD additions call the shared converting copies at 00654b36,
+    // 00654bc0, 00654c4a and 00654c8f. Their owners supply the body.
+    template <class U> CCountedPointer(const CCountedPointer<U>& other);
+#else
     template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info)
     {
         if (Info)
             ++Info->RefCount;
     }
+#endif
 #if defined(FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_NOINLINE)
     // Per-TU opt-in (agentNF 2026-11-10, the NUISystem TUs): the destructor is `{ ReleaseData(); }` and ReleaseData is the release with
     // Data zeroed before Info. Evidence: Ego_r.pdb ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ is a 5-byte function (0x00438DDC,
@@ -163,6 +181,9 @@ public:
 // FableWin names the temporary destructor. Retail 0049060F calls its ReleaseData member.
 #if defined(FABLE_RETAIL_SUBTITLE_PREPARE_FONT_DTOR_PASS30) && defined(_MSC_VER)
     __forceinline
+#endif
+#ifdef FABLE_RETAIL_SPEECH_EXIT_PASS33
+    FABLE_FORCEINLINE
 #endif
     ~CCountedPointer() { ReleaseData(); }
 #elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY)
@@ -178,6 +199,26 @@ public:
     // body is visible to c2 (it does not keep the address) but not expanded. Pair with FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR.
     __declspec(noinline)
 #endif
+#ifdef FABLE_RETAIL_PRISON_EVENT_PASS33
+    // Inferred from the shared scripted-thing release. Validate vanishes in release builds.
+    ~CCountedPointer()
+    {
+        Validate();
+        if (Info) {
+            FABLE_RETAIL_ASSERT_ARM(Data != 0);
+            --Info->RefCount;
+            if (!Info->RefCount) {
+                Info->DeleteFunc(Info->Data);
+                delete Info;
+                Validate();
+            }
+            Validate();
+        }
+        Data = 0;
+        Info = 0;
+        Validate();
+    }
+#else
     ~CCountedPointer()
     {
         if (Info) {
@@ -191,6 +232,7 @@ public:
         Info = 0;
     }
 #endif
+#endif
 #ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY
     // Retail opt-in (Pass22, whole parent00D29880): native00D29C17 calls the
     // original CCountedPointer<CScriptGameResourceObjectScriptedThingBase>
@@ -198,6 +240,10 @@ public:
     // Both PDBs identify this member; default inline body remains unchanged below.
     CCountedPointer& operator=(const CCountedPointer& other);
 #else
+#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_EXPAND_ASSIGN_PASS33
+    // Inline-budget: 00DA7D30 expands the entire counted assignment, including the prior release.
+    FABLE_FORCEINLINE
+#endif
     CCountedPointer& operator=(const CCountedPointer& other)
     {
         ShareData(other.Data, other.Info);
@@ -223,7 +269,11 @@ public:
     T* get() const { return Data; }
     bool IsNull() const { return Data == 0; }
     unsigned long GetReferenceCount() const { return Info ? Info->RefCount : 0; }   // unproven body (FableWin name only)
+#ifdef FABLE_RETAIL_PRISON_EVENT_PASS33
+    FABLE_FORCEINLINE void Validate() const { FABLE_RETAIL_ASSERT_ARM((Data == 0) == (Info == 0)); }
+#else
     void Validate() const;                                               // FableWin.pdb only (debug build check)
+#endif
 #if defined(FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_NOINLINE)
     // NF73 opt-in (row 0x00597006 CFrontEndManager::RefreshAvailableProfilesForDelete): the _RELEASEDATA body (Data zeroed before Info),
     // visible to the TU but kept out of line, as the retail CFrontEndManager TU calls its COMDATs (0x004291DE CComponent, 0x00429160
@@ -246,7 +296,15 @@ public:
     }
 #elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY)
     void ReleaseData();                                                  // out of line (0x004291DE for CComponent): the _RELEASEDATA body
-#elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA)
+#elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA) || defined(FABLE_RETAIL_ASSASSIN_GUARD_THANKS_PASS33) || defined(FABLE_RETAIL_ASSASSIN_GUARD_ASK_PASS33)
+#ifdef FABLE_RETAIL_SPEECH_EXIT_PASS33
+    FABLE_FORCEINLINE
+#endif
+#if defined(FABLE_RETAIL_WHITE_BALVERINE_SPAWN_PASS33) && !defined(FABLE_RETAIL_SPEECH_EXIT_PASS33)
+    // Inline-budget: 00E19560 expands the actor release in its summon loop.
+    // The counted destructor retains the existing inlining policy.
+    FABLE_FORCEINLINE
+#endif
     void ReleaseData()                                                   // 0x004291DE (CComponent): Data zeroed before Info
     {
         if (Info) {
@@ -260,6 +318,10 @@ public:
         Info = 0;
     }
 #else
+#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_EXPAND_ASSIGN_PASS33
+    // Inline-budget: 00DA7D30 expands the entire counted assignment, including the prior release.
+    FABLE_FORCEINLINE
+#endif
     void ReleaseData()
     {
         if (Info) {
@@ -295,6 +357,10 @@ public:
     // the #else one (landed self row 0x00CE1040 instantiates it).
     void ShareData(T* data, CCPPointerInfo* info);
 #else
+#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_EXPAND_ASSIGN_PASS33
+    // Inline-budget: 00DA7D30 expands the entire counted assignment, including the prior release.
+    FABLE_FORCEINLINE
+#endif
     void ShareData(T* data, CCPPointerInfo* info)
     {
         if (Info != info) {
@@ -795,5 +861,130 @@ template<> inline CCountedPointer<NUISystem::CComponent>::~CCountedPointer()
 #pragma optimize("", on)
 #endif
 #endif
+
+#ifdef FABLE_RETAIL_SCOPED_MOVIE_PASS33
+// Inline-budget: 00d246c0 expands the delete path through ReleaseData at
+// 006e7bd0, while the scoped movie in Main calls the counted destructor.
+// Inferred validation sites follow the MovieBase editor release and the
+// existing scripted handle. Their exact diagnostic expressions are unknown.
+#include "fable_compiler.h"
+#include "fable_assert.h"
+class CScriptGameResourceObjectMovieBase;
+template<> inline void CCountedPointer<CScriptGameResourceObjectMovieBase>::Validate() const
+{
+    FABLE_RETAIL_ASSERT_ARM((Data == 0) == (Info == 0));
+}
+
+#ifdef _MSC_VER
+#pragma inline_depth(4)
+#endif
+template<> FABLE_FORCEINLINE void CCountedPointer<CScriptGameResourceObjectMovieBase>::ReleaseData()
+{
+    Validate();
+    if (Info) {
+        FABLE_RETAIL_ASSERT_ARM(Data != 0);
+        --Info->RefCount;
+        if (!Info->RefCount) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+            Validate();
+        }
+        Validate();
+    }
+    Data = 0;
+    Info = 0;
+    Validate();
+}
+
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+template<> inline CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer() { ReleaseData(); }
+#endif
+#ifdef FABLE_RETAIL_SKELETAL_POINTER_RELEASE_PASS33
+// Fidelity: scaffolding, not retail. Match size owner 005ba0f8.
+// This block resets optimize("",on). Include before any row-head optimize pragma.
+class C3DSkeletalMorph;
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline void CCountedPointer<C3DSkeletalMorph>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
+
+#ifdef FABLE_RETAIL_CONST_SKELETAL_POINTER_RELEASE_PASS33
+// Fidelity: scaffolding, not retail. Match size owner 005ba0cc.
+// This block resets optimize("",on). Include before any row-head optimize pragma.
+class C3DSkeletalMorph;
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline void CCountedPointer<const C3DSkeletalMorph>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
+
+#ifdef FABLE_RETAIL_SKELETAL_POINTER_DTOR_PASS33
+// Fidelity: scaffolding, not retail. Match size owner 005ba4f1.
+// This block resets optimize("",on). Include before any row-head optimize pragma.
+class C3DSkeletalMorph;
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CCountedPointer<C3DSkeletalMorph>::~CCountedPointer() { ReleaseData(); }
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
+
+#ifdef FABLE_RETAIL_CONST_SKELETAL_POINTER_DTOR_PASS33
+// Fidelity: scaffolding, not retail. Match size owner 005ba4e5.
+// This block resets optimize("",on). Include before any row-head optimize pragma.
+class C3DSkeletalMorph;
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CCountedPointer<const C3DSkeletalMorph>::~CCountedPointer() { ReleaseData(); }
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
+
+
+#ifdef FABLE_RETAIL_CGRAPHICDATABANK_POINTER_DTOR_PASS33
+// Shared size-mode destructor. Its call to ReleaseData is also expanded at the quest menu sites.
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CCountedPointer<CGraphicDataBank>::~CCountedPointer() { ReleaseData(); }
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif // FABLE_RETAIL_CGRAPHICDATABANK_POINTER_DTOR_PASS33
 
 #endif // FABLE_ENGINE_CCOUNTEDPOINTER_H

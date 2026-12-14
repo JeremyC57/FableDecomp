@@ -109,6 +109,10 @@ protected:
     bool InitGraphics();
     void InitPlayerManager();
     void InitWorld();
+#ifdef FABLE_RETAIL_INIT_WORLD_PASS33
+    bool InitEventPackageLoading(const wchar_t* name);
+    bool InitEventPackageSaving(const wchar_t* name);
+#endif
     void InitDisplayEngine();
     void CreatePlayers();
     void InitParticleEngine();

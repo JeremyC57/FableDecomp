@@ -20,6 +20,10 @@ public:
  static CMatrix3x4 FABLE_FASTCALL GetRotationMatrixForTransformFromTo(const CRightHandedSet&,const CRightHandedSet&);
 #endif
 public:
+#ifdef FABLE_RETAIL_C3DMESHOBJECT_RENDER_CONSTRUCTOR_PASS33
+ C3DMeshObject(const C3DMeshInfo*,const C3DVector&,const CRightHandedSet&,float);
+ C3DMeshObject& operator=(const C3DMeshObject&);
+#endif
  #ifdef FABLE_RETAIL_C3DMESHOBJECT_INLINE
  // Retail opt-in (row 0x004C0560 GetHelperPoint): ctor / IsAnimated expanded in place; dtor body visible (expanded at the
  // loop continue, called as COMDAT 0x004C3200 at the returns).
@@ -33,7 +37,13 @@ public:
  // Ego_r 00B8D180 and FableWin 031F7A90 agree on the class, constness and arguments.
  void GetDummyObjectPositionStatic(const CCharString&, long, C3DVector&, C3DVector&, C3DVector&) const;
 #endif
+#ifdef FABLE_RETAIL_C3D_MESH_OBJECT_SET_MESH_PASS33
+ void SetMesh(const C3DMeshInfo*);
+#endif
  bool HasHelperPoint(const CCharString&)const;
+#ifdef FABLE_RETAIL_MESH_HAS_EVENT_PASS33
+ bool HasEvent(const CCharString&, const C3DAnimationBlendState&, const C3DAnimationManager&) const;
+#endif
 #ifdef FABLE_RETAIL_C3DMESHOBJECT_SETPOSITIONMATRIX_PASS32
  void SetPositionMatrix(const C3DVector& position,const class CRightHandedSet& axes,float scale);
 #endif

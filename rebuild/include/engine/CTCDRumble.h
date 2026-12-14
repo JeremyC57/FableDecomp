@@ -8,6 +8,9 @@
 class CRumbleDef;
 class CTCDRumble : public CTCDriverBase {
 public:
+#ifdef FABLE_RETAIL_RUMBLE_ACTIVATION_PASS33
+    virtual void OnInitialActivate();
+#endif
     static CThing* FABLE_FASTCALL Create(const C3DVector& targetpos, EQuakeStrength strength,
                                          EQuakeLength length, bool global);
 #ifdef FABLE_RETAIL_RUMBLE_CREATE_PASS31

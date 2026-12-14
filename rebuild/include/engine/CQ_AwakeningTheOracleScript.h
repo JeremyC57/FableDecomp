@@ -123,8 +123,25 @@ private:
 class CQ_AwakeningTheOracleScript::CNecropolisGhost : public CEntityScriptBase {
 public:
     typedef CQ_AwakeningTheOracleScript TParentClass;
+#if defined(FABLE_RETAIL_NECROPOLIS_GHOST_MAIN_PASS33) || defined(FABLE_RETAIL_NECROPOLIS_GHOST_ALLOC_PASS33) || defined(FABLE_TEST_NECROPOLIS_GHOST_CTOR)
+    // Inferred: FableWin module 23 marks constructor, Alloc, and Main inline.
+    // Section 2 offsets 01eec3d0, 01eec310 and 01eec510, respectively.
+    CNecropolisGhost(CQ_AwakeningTheOracleScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+    {
+        PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
+    }
+#else
     CNecropolisGhost(CQ_AwakeningTheOracleScript&, CScriptDataBase*, const CScriptThing&);
+#endif
+#if defined(FABLE_RETAIL_NECROPOLIS_GHOST_MAIN_PASS33) || defined(FABLE_RETAIL_NECROPOLIS_GHOST_ALLOC_PASS33)
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_AwakeningTheOracleScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    {
+        return CCountedPointer<CEntityScriptBase>(new CNecropolisGhost(parent, data, me));
+    }
+#else
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_AwakeningTheOracleScript&, CScriptDataBase*, const CScriptThing&); // 0x00CFBCE0
+#endif
     virtual CScriptBase* GetParentScript() const;
     CQ_SunnyvaleMasterData* GetMasterData();
 protected:
@@ -135,7 +152,109 @@ private:
     void SetGraveNumber() { MyGraveNumber = ++ParentClass.GraveNumbersGivenOut; }
     virtual void Init();
     virtual void OnPersist(CPersistContext&);
+#ifdef FABLE_RETAIL_NECROPOLIS_GHOST_MAIN_PASS33
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        SetPredicate(CIsThingAlive(Me));
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return _Fail_Val.Return();
+        CScriptThing DiggingPoint;
+        SetGraveNumber();
+        if (ParentClass.DiggingPoints.size() > (unsigned long)ParentClass.PositionTaken) {
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            DiggingPoint = ParentClass.DiggingPoints[ParentClass.PositionTaken];
+            ++ParentClass.PositionTaken;
+        }
+        {
+            CScriptThing GhostStandsHere = Game.GetNearestWithScriptName(DiggingPoint, "GhostPos");
+            GhostStandsHere.SetDataString("SpotTaken");
+            Game.EntityTeleportToThing(Me, GhostStandsHere, false);
+        }
+        // The generated script uses the VC6 for-scope wrapper on both loops.
+        if (false) {} else for (;; Game.NewScriptFrame()) {
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            CTimer DiggingFlash;
+            CTimer ConvDelay;
+            while (Game.IsDiggingSpotEnabled(DiggingPoint)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                if (DiggingFlash == 0) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    Game.CreateEffect("Ghost_Appear_01", Me.GetPos(), "", 0.0f, false, false);
+                    DiggingFlash = 8;
+                }
+                if (ConvDelay == 0 && IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 15.0f) && MyGraveNumber < 13) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    Game.CreateEffect("Ghost_Appear_01", Me.GetPos(), "", 0.0f, false, false);
+                    long HLStyleConversationIndex = Game.AddNewConversation(Me, false, false);
+                    Game.AddPersonToConversation(HLStyleConversationIndex, Game.GetHero());
+                    if (Game.EntityGetSex(Me) == 1 /* SEX_MALE */) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        Game.AddLineToConversation(HLStyleConversationIndex, "TEXT_QST_B03_GHOST_MALE_NEAR_GRAVE" + GFIntToCharString(MyGraveNumber), false, Me, Game.GetHero());
+                    }
+                    else {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        Game.AddLineToConversation(HLStyleConversationIndex, "TEXT_QST_B03_GHOST_NEAR_GRAVE" + GFIntToCharString(MyGraveNumber), false, Me, Game.GetHero());
+                    }
+                    ConvDelay = 16;
+                }
+            }
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            Game.CreateEffect("Ghost_Appear_01", Me.GetPos(), "", 0.0f, false, false);
+            if (ParentClass.DiggingPoints.size() != 0) {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                if (false) {} else for (long i = 0; i < ParentClass.DiggingPoints.size(); ++i) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    DiggingPoint = ParentClass.DiggingPoints[i];
+                    if (Game.GetNearestWithScriptName(DiggingPoint, "GhostPos").GetDataString() != "SpotTaken") {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        break;
+                    }
+                    else {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                }
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                CScriptThing GhostStandsHere = Game.GetNearestWithScriptName(DiggingPoint, "GhostPos");
+                if (GhostStandsHere.GetDataString() != "SpotTaken") {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    Game.EntityTeleportToThing(Me, GhostStandsHere, false);
+                    GhostStandsHere.SetDataString("SpotTaken");
+                    SetGraveNumber();
+                    Game.EntitySetFacingAngleTowardsThing(Me, DiggingPoint, false);
+                }
+                else {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    Game.RemoveThing(Me, false, true);
+                }
+            }
+            else {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                Game.RemoveThing(Me, false, true);
+            }
+        }
+    }
+#else
     virtual void Main();                                                 // 0x00CFBDF0
+#endif
 };
 #endif
 }

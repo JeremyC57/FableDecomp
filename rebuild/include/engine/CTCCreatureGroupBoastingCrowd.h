@@ -21,7 +21,20 @@
 class CThingMarker;class CThingVillage;class CThingAICreature;class CGroupMemberData;class C3DVector;class CTCCreatureGroupBoastingCrowd;
 #include "engine/CTCCreatureGroup.h"
 class CTCCreatureGroupBoastingCrowd:public CTCCreatureGroup {
+#ifdef FABLE_RETAIL_CROWD_STATE_PASS33
+public:
+    // FableWin TPI 2c159, field list 2c158. LAST aliases the final encouragement.
+    enum EBoastingCrowdState {
+        EBCS_OFFLINE, EBCS_ANTICIPATION, EBCS_ENCOURAGEMENT_TO_FIRST,
+        EBCS_ENCOURAGEMENT_TO_MIDDLE, EBCS_ENCOURAGEMENT_TO_FINAL,
+        EBCS_ENCOURAGEMENT_LAST = EBCS_ENCOURAGEMENT_TO_FINAL,
+        EBCS_POST_BOAST_GOOD, EBCS_POST_BOAST_EVIL,
+        EBCS_WELL_WISHES, EBCS_ILL_WISHES, EBCS_ANNOYED_NO_BOASTING,
+        EBCS_HERO_ATTACKED_CROWD, EBCS_LAST
+    };
+#else
 public: enum EBoastingCrowdState;
+#endif
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() {return TCI_CREATURE_GROUP_BOASTING_CROWD;}
  virtual ETCInterfaceType GetInterfaceType()const;
  static CTCBase* FABLE_FASTCALL Alloc(CThing&);

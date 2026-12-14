@@ -29,8 +29,16 @@ public:
 };
 FABLE_STATIC_ASSERT(sizeof(WordWrap_String)==12);
 extern unsigned int g_uCP;
+#ifdef FABLE_RETAIL_WORDWRAP_ENTRY_NATIVE_PASS33
+// The landed width callback and line-finder caller use WordWrapWideChar.
+// Keep the other helpers in the tree's default 16-bit code-unit ABI.
+#include "engine/WordWrapWideChar.h"
+extern unsigned (FABLE_FASTCALL *GetWidthW)(FableWordWrapWideChar);
+const FableWordWrapWideChar* FABLE_FASTCALL WordWrap_FindNextLineW(const FableWordWrapWideChar*,unsigned,const FableWordWrapWideChar**);
+#else
 extern unsigned (FABLE_FASTCALL *GetWidthW)(WordWrapCharacter);
 const WordWrapCharacter* FABLE_FASTCALL WordWrap_FindNextLineW(const WordWrapCharacter*,unsigned,const WordWrapCharacter**);
+#endif
 const WordWrapCharacter* FABLE_FASTCALL WordWrap_FindNonWhiteSpaceForward(const WordWrapCharacter*);
 
 #ifdef FABLE_RETAIL_WORDWRAP_CHARACTER_PREDICATES_PASS32
@@ -80,6 +88,23 @@ static WORDWRAP_OUT_OF_LINE bool IsEastAsianChar(WordWrapCharacter c)        // 
     return (c >= 0x1100 && c <= 0x11FF) || (c >= 0x3000 && c <= 0xD7AF) || (c >= 0xF900 && c <= 0xFAFF) || (c >= 0xFF00 && c <= 0xFFDC);
 }
 
+#if defined(FABLE_RETAIL_WORDWRAP_BREAK_OWNER_PASS33) || defined(FABLE_RETAIL_WORDWRAP_LOCAL_BREAK_PASS33)
+// Opt-in for the four callers which expand the complete break test.
+// The arguments here are pointer values without side effects.
+#define WORDWRAP_BREAK_BETWEEN(text) \
+    ((WORDWRAP_IS_WHITE_SPACE(*(text)) || \
+     IsEastAsianChar(*(text)) || IsEastAsianChar((text)[-1])) && \
+     !IsNonBeginningChar(*(text)) && !IsNonEndingChar((text)[-1]))
+#define WORDWRAP_BREAK_AT(text,start) ((text)!=(start) && WORDWRAP_BREAK_BETWEEN(text))
+#ifdef FABLE_RETAIL_WORDWRAP_BREAK_OWNER_PASS33
+bool FABLE_FASTCALL WordWrap_CanBreakLineAt(const WordWrapCharacter* text, const WordWrapCharacter* start)
+{
+    if (text == start)
+        return false;
+    return WORDWRAP_BREAK_BETWEEN(text);
+}
+#endif
+#else
 inline bool FABLE_FASTCALL WordWrap_CanBreakLineAt(const WordWrapCharacter* text, const WordWrapCharacter* start)
 {
     if (text == start)
@@ -87,6 +112,7 @@ inline bool FABLE_FASTCALL WordWrap_CanBreakLineAt(const WordWrapCharacter* text
     return (WORDWRAP_IS_WHITE_SPACE(*text) || IsEastAsianChar(*text) || IsEastAsianChar(text[-1]))
         && !IsNonBeginningChar(*text) && !IsNonEndingChar(text[-1]);
 }
+#endif
 #undef WORDWRAP_OUT_OF_LINE
 #endif
 #endif

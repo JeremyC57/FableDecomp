@@ -6,6 +6,13 @@
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CIntelligentPointer.h"
+#ifdef FABLE_RETAIL_QUEST_HANDLE_DTOR_PASS33
+// The destructor of MiniGameBar calls the shared handle-vector destructor
+// while expanding the vector<long> destructor for ExtraElements.
+namespace std {
+template<> vector<CEnginePrimitiveHandle>::~vector();
+}
+#endif
 class CThingPhysical;
 #ifdef FABLE_RETAIL_CDRAWQUESTINFO_COUNTER
 class CCounter;
@@ -35,6 +42,11 @@ public:
     // define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS for retail's. Declaration only; no layout change.
     virtual void ClearPrimitivesIfNecessary();                           // 0x00644D0E (slot 0)
 #endif
+#ifdef FABLE_RETAIL_QUEST_REMOVE_THING_PASS33
+    // Ego_r at 0068F590 and 0068F5F0, and the same public members in FableWin.
+    void RemoveElement(long id);
+    void RemoveElementsForThing(const CThing& thing);
+#endif
     enum EElementType {QUEST_INFO_ELEMENT_NONE=0, QUEST_INFO_ELEMENT_BAR=1, QUEST_INFO_ELEMENT_TIMER=2, QUEST_INFO_ELEMENT_COUNTER=3, QUEST_INFO_ELEMENT_COUNTER_LIST=4, QUEST_INFO_ELEMENT_COUNTER_TICK=5, QUEST_INFO_ELEMENT_MINIGAME_BAR=6};
     class CQuestInfoElement {
     public:
@@ -54,6 +66,10 @@ public:
     // Retail opt-in (Codex2026-11-10): both PDB nested class types, native fields1c..28.
     class CQuestInfoElementCounter : public CQuestInfoElement {
     public:
+#ifdef FABLE_RETAIL_QUEST_INFO_ADD_PASS33
+        CQuestInfoElementCounter(const CCounter& counter, long graphic, float scale);
+        CQuestInfoElementCounter(long graphic, long maximum, float scale);
+#endif
         virtual float DrawAt(const C2DVector&,const CEnginePrimitivePrepareInfo&);
         virtual EElementType GetType()const;
         const class ::CCounter* PCounter;
@@ -115,12 +131,21 @@ public:
         bool Ticked;
     };
 #endif
+#ifdef FABLE_RETAIL_QUEST_BAR_DTOR_PASS33
+    void RemoveElement(long id);
+#endif
     class CQuestInfoElementMiniGameBar : public CQuestInfoElement {
     public:
+#ifdef FABLE_RETAIL_QUEST_BAR_DTOR_PASS33
+        ~CQuestInfoElementMiniGameBar();
+#endif
         virtual float DrawAt(const C2DVector&,const CEnginePrimitivePrepareInfo&);
         virtual bool Update();
         virtual EElementType GetType() const;
         EMiniGameType Type;
+#ifdef FABLE_RETAIL_QUEST_INFO_ADD_PASS33
+        CQuestInfoElementMiniGameBar(EMiniGameType type);
+#endif
         float Percentage;
         CRGBColour Colour,FadeColour;
         bool Updatable;
@@ -182,6 +207,15 @@ public:
     CQuestInfoElement* GetElementByIndex(long index) const;              // 0x00644FC5
 private:
 #endif
+#ifdef FABLE_RETAIL_QUEST_INFO_ADD_PASS33
+public:
+    long AddBar(float maximum, float minimum, const CRGBColour& colour, const CRGBColour& fadeColour,
+                const CCharString& first, const CCharString& second, float scale);
+    long AddCounter(const CCounter& counter, const CCharString& symbol, float scale);
+    long AddTick(EGameAction action, bool ticked, float scale);
+    long AddMiniGameBar(EMiniGameType type, long data);
+private:
+#endif
 #ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADDELEMENT
     void AddElement(CCountedPointer<CQuestInfoElement> pelement);
 #endif
@@ -205,4 +239,8 @@ FABLE_STATIC_ASSERT_AT(131, sizeof(CDrawQuestInfo::CQuestInfoElementMiniGameBar)
 FABLE_STATIC_ASSERT_AT(132, sizeof(CDrawQuestInfo::CQuestInfoElementBar)==0x58);
 FABLE_STATIC_ASSERT_AT(133, sizeof(CDrawQuestInfo)==0x5c);
 }
+#ifdef FABLE_RETAIL_QUEST_INFO_ADD_PASS33
+// Base-element counted copies share the out-of-line destructor 0043e1c0.
+template<> CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::~CCountedPointer();
+#endif
 #endif

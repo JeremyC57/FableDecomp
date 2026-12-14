@@ -27,6 +27,9 @@ class CPerItemData;
 class CItem {
 public:
     CItem(const CItem&);
+#ifdef FABLE_RETAIL_ITEM_DESCRIPTION_PASS33
+    CWideString GetItemDescription() const;
+#endif
 #ifdef FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN
     // Opt-in (p25A, row 0x005C2118 CPersistTraits<NInventory::CItem>::TransferIn): FableWin.pdb ??0CItem@NInventory@@QAE@JJPBVCPerItemData@1@J@Z
     // (out of line at 0x005BEC40; called at 0x005C26FD for the temporary assigned to the result). In that TU the temporary's destructor is
@@ -756,7 +759,12 @@ private:
 #else
  unsigned char InventoryAnimRenderBox[16];
 #endif
+#ifdef FABLE_RETAIL_INVENTORY_ANIM_RHSETS_PASS33
+ // Current and previous 24-byte orientation frames at +0xcc and +0xe4.
+ CRightHandedSet InventoryAnimCurrentRHSet,InventoryAnimLastRHSet;
+#else
  unsigned char InventoryAnimCurrentRHSet[24],InventoryAnimLastRHSet[24];
+#endif
  float InventoryAnimCurrentXRotationAngle,InventoryAnimLastXRotationAngle;
  float InventoryAnimCurrentYRotationAngle,InventoryAnimLastYRotationAngle;
  float InventoryAnimCurrentZRotationAngle,InventoryAnimLastZRotationAngle;

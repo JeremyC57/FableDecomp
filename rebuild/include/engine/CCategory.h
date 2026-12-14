@@ -68,6 +68,9 @@ private:
  bool Selected,DisplayItems;
 public:
  void GetAllItemsInCategory(std::vector<std::pair<long,long> >&) const;
+#ifdef FABLE_RETAIL_HIGHLIGHTED_ITEM_PASS33
+ CWideString GetHighlightedItemText(const CGameDefinitionManager& definitions) const;
+#endif
 #ifdef FABLE_RETAIL_CCATEGORY_ASSIGN_DECL
  // Opt-in (agent DEF2, 2026-12-06; rows 0x00621C80 / 0x00621720 CTCInventoryQuests::CloseInventory(PC)): the copy assignment
  // ??4CCategory@NInventory@@QAEAAV01@ABV01@@Z, out of line in retail at 0x006255B0 (the landed row; both rows call it from the inline

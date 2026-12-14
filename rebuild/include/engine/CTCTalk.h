@@ -27,6 +27,9 @@ private:
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_TALK; }
     bool IsTalking() const;
+#if defined(FABLE_RETAIL_CTCTALK_GETDIALOGUEVOICE_DECL_PASS33) && !defined(FABLE_RETAIL_CTCTALK_GETDIALOGUEVOICE)
+    CCharString GetDialogueVoice() const; // 004FAEE0 test of the shared inline owner
+#endif
 #ifdef FABLE_RETAIL_CTCTALK_GETDIALOGUEVOICE
     // NF59 opt-in (row 0x005EB3A0 CTCTavernGame::GetTextWithNarrator): FableWin.pdb 0x01C9F740 ?GetDialogueVoice@CTCTalk@@QBE?AVCCharString@@XZ
     // (no Ego_r.pdb copy: inline in the release build; the row copies DialogueVoice +0x38 into the by-value temporary). No layout change.

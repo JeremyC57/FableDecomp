@@ -1,5 +1,8 @@
 #ifndef FABLE_LIBPK_CSOUNDSYSTEM_H
 #define FABLE_LIBPK_CSOUNDSYSTEM_H
+#ifdef FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#include "libpk/CSoundSystemOwner.h"
+#else
 // libpk sound system interface (agentC40, rows 0x00A3E520 / 0x00A3E830): the object CSoundManagerLH keeps at +0x40 (created by the
 // factory 0x00C096E0; vtable 0x012B1E24). The audio library has no PDB and no RTTI names: every class and method name here is
 // DESCRIPTIVE, spelled as the landed CSoundManagerLH rows spell them (CSoundSystem, CSoundPlayer, CSoundEventManager, GetEventManager);
@@ -58,4 +61,5 @@ public:
     CVtable012b2ab0* CustomDrivers;
 #endif
 };
+#endif
 #endif

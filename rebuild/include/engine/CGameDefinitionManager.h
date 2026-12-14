@@ -50,6 +50,9 @@ public:
     // (0x0044E98D GetDef<CGlobalDef> 0x0043FEB0 +0xD0, GetDef<CEngineDef> 0x00430096 +0xD4, GetDef<CEnvironmentDef> 0x00451354 +0xD8,
     // GetDef<CHeroStatsDef> 0x004513B9 +0xDC). Names descriptive (both manager records are forward-only). No layout change.
 public:
+#ifdef FABLE_RETAIL_CONTROL_SCHEME_PASS32
+    CDefPointer<const CGlobalDef> GetPGlobalDef() const {return PGlobalDef;}
+#endif
     CDefPointer<const CGlobalDef> PGlobalDef;                           // +0xd0 (descriptive name)
     CDefPointer<const CEngineDef> PEngineDef;                           // +0xd4 (descriptive name)
     CDefPointer<const CEnvironmentDef> PEnvironmentDef;                 // +0xd8 (descriptive name)

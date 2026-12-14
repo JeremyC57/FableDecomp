@@ -7,6 +7,16 @@
 #include "engine/CIntelligentPointer.h"
 // Original layout from Ego_r, corroborated by native ReturnToDesiredPos and TrackTarget.
 class CTCKrakenTentacle : public CTCBase {
+#ifdef FABLE_RETAIL_KRAKEN_TENTACLE_CTOR_PASS33
+public:
+    CTCKrakenTentacle(CThing&);
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnDie();
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+#endif
 public:
     const CKrakenTentacleDef& GetTentacleDef() const { return *PTentacleDef; }
 private:

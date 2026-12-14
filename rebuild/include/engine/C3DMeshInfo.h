@@ -25,6 +25,9 @@ enum EBankLoadPriority;                                                  // MS f
 class C3DMesh2;
 class CGraphicDataBank;
 #endif
+#ifdef FABLE_RETAIL_MESH_LOD_ACCESS_PASS33
+class C3DMeshLODInfo;
+#endif
 class C3DMeshInfo : public CMeshDataBankEntry {
 public:
 #ifdef FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
@@ -129,7 +132,16 @@ private:
 #ifdef FABLE_RETAIL_C3DMESHINFO_RESET
     virtual void Reset();
 #endif
+#ifdef FABLE_RETAIL_MESH_LOD_ACCESS_PASS33
+    C3DMeshLODInfo* GetLODInfo(unsigned long lod) const;
+#endif
+#ifdef FABLE_RETAIL_MESH_STATS_PASS33
+    void RemoveLOD(unsigned long lod, bool keep_as_mesh_stats) const;
+#endif
     class CMeshData;
+#ifdef FABLE_RETAIL_CMESHDATABANK_STATS_LOADING_PASS33
+    mutable
+#endif
     CIVCountedPointer<CMeshData> MeshData;
     C3DBoundingBox BoundingBox;
     C3DBoundingSphere BoundingSphere;

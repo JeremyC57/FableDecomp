@@ -46,7 +46,11 @@ public:
 #endif
 private:
     unsigned char StringMap[12];                                         // +0x00 std::map<CCharString,long>
+#ifdef FABLE_RETAIL_CDEFSTRINGTABLE_STREAM_PASS33
+    CMemoryDataOutputStream StringStream;
+#else
     unsigned char StringStream[24];                                      // +0x0C CMemoryDataOutputStream
+#endif
     unsigned long StringCount;                                           // +0x24
     unsigned long SharedCount;                                           // +0x28
     unsigned long RandomID;                                              // +0x2C

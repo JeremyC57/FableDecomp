@@ -635,6 +635,9 @@ public:
     // returns a reference), out of line in retail at 0x00662EF0. Declaration only: no layout change.
     const class CAnimationEntry& GetRandomAnimFromNameWithFilter(const CCharString& name, const class CAnimFilterBase& filter) const;   // 0x00662EF0
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ANIMMOVEMENTVECTOR_PASS33
+    C3DVector GetAnimMovementVector(long animation) const;
+#endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ANIMMOVEMENTDISTANCE
     // NF62 opt-in (2026-11-17, row 0x00747330 CTCStealth::InitialiseSneakSpeed): Ego_r.pdb / FableWin.pdb
     // ?GetAnimMovementDistance@CThingCreatureBase@@QBEMJ@Z (const, by bank index; out of line in retail at 0x006627A0, `push anim ;

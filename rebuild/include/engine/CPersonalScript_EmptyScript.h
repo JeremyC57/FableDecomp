@@ -185,13 +185,53 @@ protected:
     CPersonalScript_EmptyScript& ParentClass;
     CEmptyData* PMasterData;
 public:
+#ifdef FABLE_RETAIL_OPINION_MAN_PASS33
+    // Inferred: FableWin register_scripts marks the constructor, Alloc and Main inline.
+    COpinionMan(CPersonalScript_EmptyScript& parent_class, CScriptDataBase* pmaster_data, const CScriptThing& thing)
+        : CEntityScriptBase(parent_class.Game, thing), ParentClass(parent_class)
+    {
+        PMasterData = static_cast<CEmptyData*>(pmaster_data);
+    }
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript& parent_class, CScriptDataBase* pmaster_data, const CScriptThing& thing)
+    {
+        return CCountedPointer<CEntityScriptBase>(new COpinionMan(parent_class, pmaster_data, thing));
+    }
+#else
     COpinionMan(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
+#endif
     virtual CScriptBase* GetParentScript() const;
     CEmptyData* GetMasterData();
 private:
     virtual void Init();
+#ifdef FABLE_RETAIL_OPINION_MAN_PASS33
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        CScriptThing hero_guide = Game.GetThingWithScriptName("HeroGuideDude");
+        SetPredicate(CIsThingConscious(Me) && CIsThingAlive(hero_guide));
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        bool show_quest_cards = false;
+        // The loop increment yields after each interaction.
+        for (; true; Game.NewScriptFrame()) {
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            while (!Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            Game.SetHeroGuideToShowQuestCardsWhenSpokenTo(show_quest_cards);
+            show_quest_cards = !show_quest_cards;
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+        // FableWin retains this generated check after the loop.
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+    }
+#else
     virtual void Main();
+#endif
 };
 class CPersonalScript_EmptyScript::CWalker : public CEntityScriptBase {
 public:

@@ -20,14 +20,69 @@ class CScriptDataBase;
 namespace NScript {
 class CGlobal_GiveHeroItemsFromRewardChestScript : public CLevelScriptNoMasterBase {
 public:
+#if defined(FABLE_RETAIL_REWARD_CHEST_FACTORY_PASS33) || defined(FABLE_TEST_REWARD_CHEST_CTOR)
+    // Inferred: FableWin module 23 marks the constructor, Alloc and Main inline.
+#ifdef FABLE_TEST_REWARD_CHEST_CTOR
+    CGlobal_GiveHeroItemsFromRewardChestScript(CGameScriptInterfaceBase& game);
+#else
+    CGlobal_GiveHeroItemsFromRewardChestScript(CGameScriptInterfaceBase& game) : CLevelScriptNoMasterBase(game) {}   // out-of-line copy 0x00EEC3E0
+#endif
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase& game)
+    {
+        return new CGlobal_GiveHeroItemsFromRewardChestScript(game);
+    }
+#else
     CGlobal_GiveHeroItemsFromRewardChestScript(CGameScriptInterfaceBase& game) : CLevelScriptNoMasterBase(game) {}   // out-of-line copy 0x00EEC3E0
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00EEC750
+#endif
     virtual void RegisterMain();                                         // 0x00EEC690 (slot 1)
+#ifdef FABLE_RETAIL_REWARD_CHEST_FACTORY_PASS33
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        SetPredicate(NScript::CIsThingConscious(Game.GetHero()));
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        Game.SetQuestAsPersistent(Game.GetActiveQuestName(), false);
+        bool rewardChest = false;
+        CScriptThing target = Game.GetMostRecentValidUsedTarget();
+        if (target.IsAlive()) {
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            if (ScriptTextEquals(target.GetDefName(), "OBJECT_CHEST_REWARD_ON_DEATH")) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                rewardChest = true;
+            }
+            Game.GiveHeroItemsFromContainer(target, false);
+            Game.RemoveThing(target, false, true);
+        }
+        while (!Game.IsHeroControlledByPlayer()) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        if (rewardChest) {
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            if (!Game.IsHeroChild()) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                if (Game.DisplayTutorial((ETutorialCategory)10)) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    while (!Game.MsgIsTutorialClickedPast()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+            }
+        }
+        Game.DeactivateQuestLater(Game.GetActiveQuestName(), 0);
+    }
+#else
     virtual void Main();                                                 // 0x00EEC410 (slot 2)
+#endif
     virtual void Init();                                                 // 0x00EEC400 (slot 3)
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CGlobal_GiveHeroItemsFromRewardChestScript) == 0x44);
+FABLE_STATIC_ASSERT_AT(30, sizeof(NScript::CGlobal_GiveHeroItemsFromRewardChestScript) == 0x44);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CGLOBAL_GIVEHEROITEMSFROMREWARDCHESTSCRIPT_H

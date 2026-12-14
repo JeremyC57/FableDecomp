@@ -18,6 +18,12 @@ enum EThreadedFileDeviceID { THREADED_FILE_DEVICE_HARD_DISK, THREADED_FILE_DEVIC
 class CThreadedFile
 {
 public:
+#ifdef FABLE_RETAIL_BANK_WAIT_PASS33
+    void WaitForObjectToFinish(unsigned long uid);
+private:
+    static class CThreadedFileManager Manager;
+public:
+#endif
     CThreadedFile();                                                    // 0x0098DFD0
     bool Open(const CWideString& filename, bool noCaching);             // 0x0098E1E0
 #ifdef FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27

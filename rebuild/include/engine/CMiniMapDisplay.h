@@ -89,6 +89,9 @@ public:
     void InitialiseOnRegionLoad(const class CCharString& name);                                              // 0x0082A180
     void InitialiseMiniMapFileLoading_Region(const class CRegion& region, const class CCharString& name, bool b);   // 0x00829D90
 #endif
+#ifdef FABLE_RETAIL_RISE_REMOVE_UNDERGROUND_PASS33
+    void UpdateMarkers(bool immediate);
+#endif
 #ifdef FABLE_RETAIL_CMINIMAPDISPLAY_ADDMARKER
     void AddMarker(const CThing&,long);
 #endif
@@ -178,7 +181,11 @@ private:
     bool          MiniMapIsPrisonCourtyard2;                 // +0x41
     bool          MiniMapIsHeadsmansHillNorth;               // +0x42
     bool          MiniMapIsHeadsmansHillSouth;               // +0x43
+#ifdef FABLE_RETAIL_MINIMAP_DISPLAY_LIFETIME_PASS33
+    std::vector<CMinimapData> MinimapList; // +0x44
+#else
     unsigned char MinimapList[0xc];                          // +0x44 vector<CMinimapData>
+#endif
     CTexture*     RegionMinimapTexture;                      // +0x50
 #ifdef FABLE_RETAIL_CMINIMAPDISPLAY_GETDRAWPOSITION
     CRegionMinimap RegionMinimap;                            // +0x54

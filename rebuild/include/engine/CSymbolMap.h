@@ -17,6 +17,11 @@
 template<class V> class CCompareString {
 public:
     bool operator()(const CCharString& a,const CCharString& b) const { return a.FastCompare(b); }
+#ifdef FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+    bool operator()(const std::pair<CCharString,V>& a, const std::pair<CCharString,V>& b) const {
+        return a.first.FastCompare(b.first);
+    }
+#endif
 };
 #else
 template<class V> class CCompareString { };

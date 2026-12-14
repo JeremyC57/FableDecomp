@@ -17,7 +17,11 @@ public:
     // constructor in the class, as retail inlines it in each derived Alloc (CScriptBase::CScriptBase 0x00CB8110, Game +0x40, then the
     // derived vtable; no call to the out-of-line copy). Its unreferenced out-of-line copy 0x00CDD2F0 is a pick-any COMDAT: that row emits
     // it from this definition. Same signature ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z (FableWin).
+#ifdef FABLE_RETAIL_LEVEL_NOMASTER_ORIGINAL_REFERENCE_PASS29
+    CLevelScriptNoMasterBase(CGameScriptInterfaceBase& game) : Game(game) {}
+#else
     CLevelScriptNoMasterBase(CGameScriptInterfaceBase& game) : Game(&game) {}
+#endif
 #else
     CLevelScriptNoMasterBase(CGameScriptInterfaceBase& game);
 #endif

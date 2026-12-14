@@ -34,6 +34,12 @@ protected:
 #endif
     unsigned char _pad_0xde[2];
 public: static CClass* __fastcall Alloc();
+#ifdef FABLE_RETAIL_CTHINGVILLAGE_CREATE_PASS33
+    static CThingVillage* __fastcall Create(long index, const C3DVector& position, long player);
+protected:
+    bool ConstructFromParams(long index, const C3DVector& position, long player);
+public:
+#endif
 #ifdef FABLE_RETAIL_CTHINGVILLAGE_DEFINITION
     // Retail opt-in (agentNF9, row 0x0083B520). Ego_r.pdb ?PeekDefinition@CThingVillage@@IBE?AV?$CDefPointer@$$CBVCThingVillageDef@@@@XZ
     // (protected const, the def by value; no out-of-line copy in Fable.exe: the row expands it, add-ref and release sharing one null

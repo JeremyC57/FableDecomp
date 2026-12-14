@@ -41,4 +41,15 @@ inline unsigned long FABLE_FASTCALL GFGetNextPowerOfTwo(unsigned long value)
         return 0;
     return 1 << GFGetTopBit(value * 2 - 1);
 }
+#ifdef FABLE_RETAIL_GFGETTOPBITINBYTE
+// Opt-in (AUTH21, row 0x00BD3070 RenderMeshPrimitive; needs header claim: no shared home existed): FableWin.pdb GFGetTopBitInByte
+// (S_GPROC32, inline in retail), the byte-table form of GFGetTopBit: the index of the highest set bit of a byte, read from the 256-entry
+// table GTopBitInByteTable 0x0143B990 (the landed spelling, 9 rows; Anniversary PDB GTopBitInByteTable, unsigned char[256]). The text
+// 5 landed rows carry in-row (0x00BA2350, 0x00BA5260, 0x00BB3E80, ...).
+extern unsigned char GTopBitInByteTable[256];   // 0x0143B990
+inline unsigned long FABLE_FASTCALL GFGetTopBitInByte(unsigned char value)
+{
+    return GTopBitInByteTable[value];
+}
+#endif
 #endif

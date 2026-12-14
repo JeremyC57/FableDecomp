@@ -40,6 +40,11 @@ class CMeleeCombatAbilityDef;
 #endif
 namespace NThingShot {
 class CTCShotDefinitionBase : public CTCBase {
+#ifdef FABLE_RETAIL_SHOT_BASE_CTOR_PASS33
+public:
+    virtual void OnRemove();
+    virtual ETCInterfaceType GetInterfaceType() const;
+#endif
 #ifdef FABLE_RETAIL_MULTISHOT_LIFETIMES_PASS23
 // Both complete original PDB type records; real lifetimes for self-contained fixtures.
 public: CTCShotDefinitionBase(CThing&); virtual ~CTCShotDefinitionBase();

@@ -20,6 +20,23 @@ template<class T>bool CDefClassBase::GetSubDef(CDefPointer<const T>* def)const {
  }
  return false;
 }
+#if defined(FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33) && defined(_MSC_VER)
+// Fidelity: scaffolding, not retail. The 005cc10e CCarryableDef owner uses
+// optimize("s", on). Ends with optimize("", on), restoring command-line
+// settings. Do not use a row-head optimization pragma before this header.
+#pragma optimize("s", on)
+template<> inline __declspec(noinline)
+bool CDefClassBase::GetSubDef<CCarryableDef>(CDefPointer<const CCarryableDef>* def) const {
+    const CSubDefInfo* psub_def_info = GetPSubDefInfo(CCarryableDef::StatGetTypeName());
+    if (psub_def_info) {
+        CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+        def->SetDynamicCast(pbase);
+        return true;
+    }
+    return false;
+}
+#pragma optimize("", on)
+#endif
 #if defined(FABLE_RETAIL_CDEFCLASSBASE_EXPRESSION_SPEED_INSTANCE_PASS26) && defined(_MSC_VER)
 #include "engine/CExpressionSubDef.h"
 // Fidelity: scaffolding, not retail. The 005DA240 owner uses default /O2 /Oy /W3.

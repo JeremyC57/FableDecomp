@@ -30,7 +30,11 @@ struct CSubTitle {
     long FrameEnd;
     float StartTime;
     float EndTime;
+#ifdef FABLE_RETAIL_SUBTITLE_CTOR_DECL_PASS33
+    CSubTitle();
+#else
     CSubTitle() {}
+#endif
     CSubTitle(const CSubTitle& other);                  // 0x009BDE00
 };
 

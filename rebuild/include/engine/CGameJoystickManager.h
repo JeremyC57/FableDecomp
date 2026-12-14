@@ -25,6 +25,10 @@ public:
     // 0x00496E00..0x00496E0B: `push [esi+14h] ; call 0x0049BB90 ; mov ecx,eax ; call 0x0049BB30`). Declarations only; no layout change.
     static CGameJoystickManager& __fastcall Get();           // 0x0049BB90
     void SetMainPlayerJoystickDeviceNumber(long device);     // 0x0049BB30
+#ifdef FABLE_RETAIL_FRONTEND_JOYSTICK_PASS33
+    long GetMainPlayerJoystickDeviceNumber() const;
+    bool HasExplicitMainPlayerJoystickDeviceNumber() const;
+#endif
 #endif
     long          MainPlayerJoystickDeviceNumber;            // +0x04
     bool          MainPlayerJoystickDeviceNumberSet;         // +0x08

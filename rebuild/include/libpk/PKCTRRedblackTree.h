@@ -40,5 +40,91 @@ public:
     long Count;
 };
 FABLE_STATIC_ASSERT(sizeof(PKCTRRedblackTree)==40);
+#ifdef FABLE_RETAIL_LIBPK_AMBIENT_LISTS_PASS33
+#include "libpk/PKCFrallocStatic.h"
+// The two tree-backed lists share slots 5-15 with abstract lists
+// 012B7BC8 and 012B4190. Only the first has a key lookup at slot 17.
+// The item types retain the descriptive names of their landed forwarders.
+class CUnprovenListItem_012b7bc8;
+struct CVtable_012b7ca0 : public PKCTRList<CUnprovenListItem_012b7bc8> {
+    virtual int IsEqual(const void*, const void*) const;
+    virtual int IsLess(const void*, const void*) const;
+    virtual int IsKeyEqual(const void*, const void*) const;
+    virtual int IsKeyLess(const void*, const void*) const;
+    virtual void TransferAllFrom(PKCTRList<CUnprovenListItem_012b7bc8>*);
+    virtual CUnprovenListItem_012b7bc8* FindByKey(const void* key);
+    PKCTRRedblackTree m_node;
+    CVtable_012b7ca0(void* allocator);
+    virtual ~CVtable_012b7ca0() { }
+};
+
+class CUnprovenListItem_012b4190;
+struct CVtable_012b7ce8 : public PKCTRList<CUnprovenListItem_012b4190> {
+    virtual int IsEqual(const void*, const void*) const;
+    virtual int IsLess(const void*, const void*) const;
+    virtual int IsKeyEqual(const void*, const void*) const;
+    virtual int IsKeyLess(const void*, const void*) const;
+    virtual void TransferAllFrom(PKCTRList<CUnprovenListItem_012b4190>*);
+    PKCTRRedblackTree m_node;
+    CVtable_012b7ce8(void* allocator) : PKCTRList<CUnprovenListItem_012b4190>(&m_node), m_node(static_cast<PKCTRAllocator*>(allocator)) { }
+    virtual ~CVtable_012b7ce8() { }
+};
+
+class CAmbientEmitter;
+class CPKArray {
+public:
+    unsigned long m_capacity;
+    unsigned long* m_pData;
+    unsigned long m_count;
+    CPKArray(unsigned long capacity);
+    ~CPKArray();
+};
+struct COwnerPart_00c44eb0 { long Get1C(); };   // 0x00C1E750
+struct COwner_00c44eb0 {
+    unsigned char _pad[8];
+    COwnerPart_00c44eb0* m_pPart;          // +8
+};
+
+struct CResourceTable_00c44eb0 { long Lookup(long key); };   // 0x00C36CF0
+struct CRegistry_00c44eb0 {
+    virtual void Slot0();
+    virtual void Slot4();
+    virtual void Slot8();
+    virtual void SlotC();
+    virtual void Slot10();
+    virtual void Slot14();
+    virtual void Slot18();
+    virtual void Slot1C();
+    virtual void Remove(CAmbientEmitter*);
+    virtual void Register(void* entry);    // slot 0x24
+};
+struct CResourceWorld {
+    CResourceTable_00c44eb0* m_pResources; // +0
+    unsigned char _pad[0x10];
+    CRegistry_00c44eb0 m_registry;         // +0x14
+    unsigned char _pad2[0x164 - 0x18];
+    long m_resourceKey;                    // +0x164
+};
+
+class CAmbientEmitter { public:
+    CResourceWorld* m_pWorld;              // +0
+    COwner_00c44eb0* m_pOwner;             // +4
+    PKCFrallocStatic<PKCTRRedblackNode> m_8;                   // +8
+    CVtable_012b7ca0 m_20;                 // +0x20
+    CVtable_012b7ce8 m_50;              // +0x50
+    CPKArray m_80;                  // +0x80
+    void InitializeThingFilters();         // 0x00C44C50 (stand-in member name kept: DECISIONS_W22_RESOLVED item 1)
+    void AcquireSounds();                  // 0x00C44CE0 (landed ?AcquireSounds@CAmbientEmitter@@QAEXXZ)
+    void ReleaseSounds();
+    void ClearEvents();
+    ~CAmbientEmitter();
+    CAmbientEmitter(CResourceWorld* world, void* owner);    // ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z
+};
+
+FABLE_STATIC_ASSERT(sizeof(CVtable_012b7ca0)==0x30);
+FABLE_STATIC_ASSERT(sizeof(CVtable_012b7ce8)==0x30);
+FABLE_STATIC_ASSERT(sizeof(CPKArray)==0xc);
+FABLE_STATIC_ASSERT(sizeof(CAmbientEmitter)==0x8c);
+#endif
 #endif
 #endif

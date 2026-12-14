@@ -16,7 +16,18 @@ public:
     CCreatureAction_Die(CThingCreatureBase& creature, bool flip_facing);   // 0x008ED650
     virtual void PerformAction();
 protected:
+#ifdef FABLE_RETAIL_ACTION_DIE_CLONE_PASS33
+    // FableWin S_PUB32 ?Clone@CCreatureAction_Die@@UBEPAVCCreatureActionBase@@XZ, slot 11.
+public:
+    // FableWin public overrides at slots 4, 12 and 68 in the retail table 01287FC4.
+    virtual void FinishAction();       // 008ED830
+    virtual void Initialise();         // 008ED770
+    virtual void OnAnimationLoaded();  // 008ED7A0
+#endif
     virtual CCreatureActionBase* Clone() const;
+#ifdef FABLE_RETAIL_ACTION_DIE_CLONE_PASS33
+protected:
+#endif
     bool Flip;                                                     // +0xA8
 #ifdef FABLE_RETAIL_CCREATUREACTION_DIE_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement

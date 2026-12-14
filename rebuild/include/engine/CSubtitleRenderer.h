@@ -255,6 +255,9 @@ public:
     // retail (CTCTavernGame::FrameUpdate reads the byte +0xFD of the CPlayerGui singleton = SubtitleRenderer +0x18 + DisplayingText
     // +0xE5 in place). Member functions only: the layout is unchanged on both paths.
     bool IsDisplayingText() const { return DisplayingText; }
+#ifdef FABLE_RETAIL_FISHING_UPDATE_PASS33
+    void SetButton1Alpha(unsigned char alpha) { Button1Alpha = alpha; }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CSUBTITLERENDERER_CUTSCENE
     // Retail opt-in (row 0x00CBFB7D RunCutsceneMacro; hand885 text): Ego_r.pdb / FableWin.pdb ?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z,

@@ -10,7 +10,25 @@
 #include "libpk/CSoundPosition.h"
 #include "libpk/CVirtualPlayer.h"
 struct CPhysicalPlayer;
+#ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+class CSoundEvent;
+class CString;
+struct SPlayDesc {
+    long Mode;
+    CSoundPosition Position;
+    float Range[2];
+    float Pan;
+    float Minimum, Maximum;
+    SPlayDesc() : Mode(0), Position(), Minimum(0.0f), Maximum(0.0f) {}
+};
+struct CPhysicalPlayer {
+    void Play(CSoundEventManager*,SPlayDesc*,CSoundEvent*,SSamplePlaybackPosition*,float,float);
+};
+#endif
 struct CSoundChannel;
+#ifdef FABLE_RETAIL_SOUND_EVENT_INITIALISE_PASS33
+#include "libpk/CSoundEventStartParams.h"
+#endif
 #endif
 struct CSoundEventManager;
 class CSoundEventGroup;
@@ -43,21 +61,58 @@ public:
     CSoundEvent();
     ~CSoundEvent();
     void CheckState(long expected);
+#ifdef FABLE_RETAIL_EVENT_RESUME_PASS33
+    void StopWaitingForData(CSoundEventManager*);
+    void ResumeAfterData(CSoundEventManager*);
+#endif
     long GetMode();
     void SetUserPitch(float pitch);
     void SetUserGain(float gain);
     void Set3DPosition(const CSoundPosition& position);
     void Set2DPosition(float pan);
     void UpdateTrackedParameters(CSoundEventManager* manager);
+#ifdef FABLE_RETAIL_SOUND_EVENT_INITIALISE_PASS33
+    void Play(CSoundEventManager*);
+#ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+    void Stop(CSoundEventManager*);
+    void WaitForData(CSoundEventManager*);
+    void WaitForMemory(CSoundEventManager*);
+    void WaitForPhysicalPlayer(CSoundEventManager*,struct CStreamBuffer*);
+    void PlayPhysical(CSoundEventManager*,CStreamBuffer*,CPhysicalPlayer*);
+#ifdef FABLE_RETAIL_EVENT_RETRY_QUEUE_PASS33
+    void StopWaitingForMemory(CSoundEventManager*);
+    CStreamBuffer* StopWaitingForPhysicalPlayer(CSoundEventManager*);
+    long RetryAfterMemory(CSoundEventManager*);
 #endif
+#endif
+    void PlayVirtual(CSoundEventManager*);
+    long HasPositiveGain(CSoundEventManager*);
+    long IsPlayingVirtual();
+    void Initialise(CSoundEventManager*, long, long, long, CSample*, CDriver*, long, long, long,
+                    const SPKPlaybackRequest*, const SEventKey*, const SVoiceLevels*, bool, bool, bool, bool);
+#endif
+#endif
+#ifdef FABLE_RETAIL_SOUND_EVENT_INITIALISE_PASS33
+#ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+    SSamplePlaybackPosition Playback;
+#else
+    SEventKey Key;
+#endif
+#else
     unsigned char UnrecoveredState04[8];
+#endif
     long Index;
 #ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
     unsigned char UnrecoveredState10[4];
     unsigned long Priority;
     CSampleRef Sample;
     unsigned long Pending;
+#ifdef FABLE_RETAIL_SOUND_EVENT_INITIALISE_PASS33
+    bool Streamed;
+    unsigned char UnrecoveredState2d[3];
+#else
     unsigned char UnrecoveredState2c[4];
+#endif
 #elif defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23)
 #ifdef FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
     // NF63 (round 7, row 0x00C120A0): the pointer-identity keys the manager's stop filters compare (+0x10 by StopEventsWithField10
@@ -92,10 +147,19 @@ public:
     CQuadHolder PositionHolder;
     CVirtualPlayer VirtualPlayer;
     CPhysicalPlayer* PhysicalPlayer;
+#ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+    CStreamBuffer* Channel;
+#else
     CSoundChannel* Channel;
+#endif
     unsigned long Dirty;
     unsigned short State, TrackFlags;
+#ifdef FABLE_RETAIL_SOUND_EVENT_INITIALISE_PASS33
+    bool Active;
+    unsigned char UnrecoveredStateb1[3];
+#else
     unsigned char UnrecoveredStateb0[4];
+#endif
 #elif defined(FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23)
     CQuadHolder PositionHolder;
     void* PPlayingData;
@@ -114,6 +178,10 @@ FABLE_STATIC_ASSERT_AT(104, offsetof(CSoundEvent, TrackFlags) == 0xAE);
 // Slots012B40A4..012B40C4 correspond exactly to the concrete event prefix.
 class CSoundEventGroup {
 public:
+#ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+    void Initialise(CSoundEventManager*,long,CSoundEvent*);
+    void AddMember(CSoundEvent*);
+#endif
     virtual long* GetIndexSlot();
     virtual void ResetLevel(CSoundEventManager* manager);
     virtual void SetUserGain(CSoundEventManager* manager,float gain);
@@ -123,6 +191,15 @@ public:
     virtual void SetPositionParameters(CSoundEventManager* manager,float first,float second);
     virtual void ApplyPan(CSoundEventManager* manager,float pan);
     virtual bool GetPositionFlag(CSoundEventManager* manager);
+#ifdef FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+    // Slots 9 and 10 dispatch to the first member. Slot 11 visits Next
+    // until one member reports true or the chain ends.
+    virtual float GetGain(CSoundEventManager* manager, long* remaining);
+    virtual long GetPlaybackKind(CSoundEventManager* manager);
+    virtual bool QueryAudible(CSoundEventManager* manager);
+    CSoundEventGroup();
+    ~CSoundEventGroup();
+#endif
     long Index;
     CSoundEvent* First;
 };

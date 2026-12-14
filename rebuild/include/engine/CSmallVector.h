@@ -30,6 +30,10 @@ public:
     // Opt-in (agent BEH18 request, 2026-12-06, row 0x004CA930 CThing::CreateFromDef): FableWin.pdb (one PDB set)
     // ?size@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEJXZ and ??A?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEABVCEntry@CThingComponentSet@@K@Z,
     // inline in retail (0x004CA965 `movsx eax,byte ptr [esi+3Dh]`, 0x004CA984 `mov ecx,[esi+39h] ; mov edx,[ecx+edi]`). Members only: no layout change.
+#ifdef FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
+    const T* begin() const { return Start; }
+    const T* end() const { return Start + Size; }
+#endif
     long size() const { return Size; }
     const T& operator[](unsigned long index) const { return Start[index]; }
 #endif

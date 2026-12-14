@@ -144,6 +144,11 @@ public:
     bool GetTexture(const CTexture**,unsigned long,unsigned long) const;
     const CTexture* GetBlankTexture() const; // native009fd3f0
     void TouchFrame(unsigned long) const;
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_ISALPHA
+    // Opt-in (chunk 4010, row 0x00BD3070): FableWin.pdb ?IsAlpha@CGraphicInfoFrame@@QBE_NXZ (inline; 0x00BD50DA `mov edx,[eax+0Ch] ;
+    // mov al,[edx+10h] ; test al,al`: the graphic's transparency type is not 0). Body in engine/CGraphicInfo.h. FITTED.
+    bool IsAlpha() const;
+#endif
 #ifdef FABLE_RETAIL_CGRAPHICINFO_TEXTURETYPE
     // Retail opt-in (wf8, row 0x00BA4A40): FableWin.pdb ?GetTextureType@CGraphicInfoFrame@@QBE?AW4ETextureType@CGraphicDataBank@@XZ;
     // the inline body is in engine/CGraphicInfo.h (needs the complete CGraphicInfo). No layout change.

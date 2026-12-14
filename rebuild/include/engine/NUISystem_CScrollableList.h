@@ -11,6 +11,10 @@
 namespace NUISystem {
 class CScrollableList : public CChangingStateComponent {
 public:
+#ifdef FABLE_RETAIL_REDEFINER_KEY_LIST_PASS33
+    virtual void Update(float);
+    virtual void OnActivate();
+#endif
     CScrollableList(long);
     CScrollableList(const CScrollableList&);
     virtual ~CScrollableList();

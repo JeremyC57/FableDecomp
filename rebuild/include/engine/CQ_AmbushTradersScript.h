@@ -46,6 +46,10 @@ public:
     virtual void Init();
     virtual void OnPersist(CPersistContext&);
 #ifdef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_DEATH_WATCH_PASS32
+#ifdef FABLE_RETAIL_ENTITY_INIT_WATCHERS_PASS33
+    void WatchForHeroAttackOnContact(CScriptThing);
+    void WatchForContactDeath(CScriptThing);
+#endif
     void WatchForEnemyDeath(CScriptThing enemy); // 00F08590
     void EntityCountDecrease(CCharString defName); // 00F088E0
 #endif

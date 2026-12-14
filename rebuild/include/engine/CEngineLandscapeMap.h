@@ -35,6 +35,9 @@ public:
 #else
     static void __fastcall operator delete[](void* p);                                    // ??_V..@SIXPAX@Z (FableWin)
 #endif
+#ifdef FABLE_RETAIL_PATCH_CLEAR_PASS33
+    void Clear();
+#endif
     void RenderForeground();
     void RenderForegroundWater();
     CEngineLandscapePatch();                                                              // 0x00BF3A10
@@ -81,7 +84,7 @@ public:
     bool ForegroundNeeded : 1;
     CCountedPointer<CBankFileAsyncData> LoadingPatch;
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineLandscapePatch) == 72);
+FABLE_STATIC_ASSERT_AT(84, sizeof(CEngineLandscapePatch) == 72);
 // Ego_r.pdb CEngineTexturePalette (retail 24 bytes: the CArray is 12).
 class CEngineTexturePalette {
 public:
@@ -100,7 +103,14 @@ public:
         long PatchTreeFileBlockPos;
         long PatchTreeFileBlockSize;
     };
+#ifdef FABLE_RETAIL_MAP_VISIBILITY_PASS33
+    void OnMapVisibilityChanged(bool visible);
+#endif
     virtual ~CEngineLandscapeMap();
+#ifdef FABLE_RETAIL_LANDSCAPE_LOAD_SCENE_PASS33
+    LS_LOADING_STATUS UpdateBackgroundLOD(class CLandscapeGPUUpdateQueue&, double, bool);
+    void UpdateBackgroundTesselation();
+#endif
     LS_LOADING_STATUS UpdateForeground();
     const CEngineMap* PeekEngineMap() const { return Map; }
 private:
@@ -135,11 +145,11 @@ public:
     CEngineLandscapeLODMap* LODMap;
     CLandscapeBackgroundDynamicBuildTemplate* BackgroundBuildTemplate;
 };
-FABLE_STATIC_ASSERT(offsetof(CEngineLandscapeMap, MapFileEntry) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CEngineLandscapeMap, MapFileHeader) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CEngineLandscapeMap, LoadingPatches) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CEngineLandscapeMap, MemoryFreeingLocked) == 0x5C);
-FABLE_STATIC_ASSERT(offsetof(CEngineLandscapeMap, IsDynamic) == 0x5D);
+FABLE_STATIC_ASSERT_AT(138, offsetof(CEngineLandscapeMap, MapFileEntry) == 0x18);
+FABLE_STATIC_ASSERT_AT(139, offsetof(CEngineLandscapeMap, MapFileHeader) == 0x24);
+FABLE_STATIC_ASSERT_AT(140, offsetof(CEngineLandscapeMap, LoadingPatches) == 0x38);
+FABLE_STATIC_ASSERT_AT(141, offsetof(CEngineLandscapeMap, MemoryFreeingLocked) == 0x5C);
+FABLE_STATIC_ASSERT_AT(142, offsetof(CEngineLandscapeMap, IsDynamic) == 0x5D);
 
 
 #endif

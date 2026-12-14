@@ -17,7 +17,29 @@ class CAnimateThingUpdate;
 class C3DAnimationInfo;
 #endif
 class CTransitionBlendAlpha{public:float CurrentAlpha,LastAlpha;CTransitionBlendAlpha(float a,float b):CurrentAlpha(a),LastAlpha(b){}};
+#ifdef FABLE_RETAIL_CANIMSET_REMOVE_PREDICATES_PASS33
+// FableWin 01E9F5F0, 01EA6AB0. Ego_r records the single pointer P.
+template<class T> class CPointersEquivalent {
+    T* P;
+public:
+    explicit CPointersEquivalent(T* p) : P(p) {}
+    bool operator()(const T& value) const { return P == &value; }
+};
+#endif
 class CAnimSet{friend class CAnimateThing;public:
+#ifdef FABLE_RETAIL_CANIMSET_SORT_PRIORITY_PASS33
+ // Ego_d.pdb and FableWin.pdb both publish the public const long getter.
+ long GetPriority() const { return Priority; }
+#endif
+#ifdef FABLE_RETAIL_CANIMSET_REMOVE_PREDICATES_PASS33
+ // FableWin 01E97040, 01EA5480. Ego_r gives the long Type field.
+ class CIsType {
+     long Type;
+ public:
+     explicit CIsType(long type) : Type(type) {}
+     bool operator()(const CAnimSet& anim) const { return anim.Type == Type; }
+ };
+#endif
 #ifdef FABLE_RETAIL_LOOK_HEAD_ANIM
  // Layout: original complete data retained; native percentage pair1c/20 after retail vectors.
  CAnimFrameInfo GetFrame()const{return CAnimFrameInfo(CurrentPercentageComplete,LastPercentageComplete);}
@@ -92,11 +114,24 @@ class CAnimSet{friend class CAnimateThing;public:
  // (inline: the byte +0x50) and ?IsFinished@CAnimSet@@QBE_NXZ (called out of line in that TU: the COMDAT 0x00668A80, `Anims` empty or
  // the Finished bit +0x51 & 2). Declaration of IsFinished only.
  long GetType()const{return Type;}
+#ifdef FABLE_RETAIL_CANIMATETHING_TYPE_FLAGS_PASS33
+ // FableWin 01E97680 and 01EA5650. Ego_r names the signed Flags member.
+ class CHasTypeFlags {
+     long Flags;
+ public:
+     explicit CHasTypeFlags(long flags) : Flags(flags) {}
+     bool operator()(const CAnimSet& anim) const { return (anim.TypeFlags & Flags) != 0; }
+ };
+#endif
  unsigned long GetFlags()const{return Flags;}                         // ?GetFlags@CAnimSet@@QBEKXZ (inline: +0x40)
 #ifdef FABLE_RETAIL_CANIMSET_STRAFE_ACCESSORS_PASS24
 #ifdef FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
  // FableWin 01D92880 and retail 008E9F6D read the Finished bit directly.
+#ifdef FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+ bool IsFinished() const;
+#else
  bool IsFinished() const { return Finished; }
+#endif
 #else
  bool IsFinished() const { return Anims.empty() || Finished; }
 #endif
@@ -115,6 +150,11 @@ class CAnimSet{friend class CAnimateThing;public:
  // (out of line, retail 0x0070C900, landed), ?GetFirstMeshAnim@CAnimSet@@QBE?AVC3DAnimationStateAlpha@@M@Z (FableWin 0x01E99780, inline),
  // and the private ?GetInterpolatedAlpha@CAnimSet@@ABEMM@Z (FableWin 0x01E992B0, inline), ?GetInterpolatedInternalAlpha@CAnimSet@@ABEMMJ@Z
  // (FableWin 0x01E99330, inline), ?GetInterpolatedTime@CAnimSet@@ABEMMJ@Z (out of line, retail 0x0070C800, landed).
+#ifdef FABLE_RETAIL_CANIMSET_START_END_MESH_PASS33
+ // FableWin 01E9A680 and 01E9AA50 use the previous and current animation endpoints.
+ CIVCountedPointer<C3DAnimationStateBase> GetStartMeshAnim() const;
+ CIVCountedPointer<C3DAnimationStateBase> GetEndMeshAnim() const;
+#endif
  CIVCountedPointer<C3DAnimationStateBase> GetMeshAnim(float alpha)const;   // 0x0070C900
  C3DAnimationStateAlpha GetFirstMeshAnim(float alpha)const{float blend=GetInterpolatedInternalAlpha(alpha,0);return C3DAnimationStateAlpha(Anims[0],GetInterpolatedTime(alpha,0),blend);}
 private:
@@ -164,9 +204,20 @@ unsigned long Flags;
 unsigned long TypeFlags;
 long AnimDelay;
 long Priority;
+#ifdef FABLE_RETAIL_CREATURE_EXPRESSION_PASS33
+// Access for the bit-only check at the end of UpdateBlinking. The out-of-line
+// IsFinished also checks an empty vector. Original friendship is inferred.
+friend class CTCCreatureExpression;
+#endif
 unsigned char Type;
 bool Looping:1;
+#ifdef FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+// Access for the expanded strafe check, preserving private storage.
+friend class NCreatureMode::CModeStrafe;
 bool Finished:1;
+#else
+bool Finished:1;
+#endif
 bool Forwards:1;
 bool HadUpdate:1;
 bool OwnedByMainAnim:1;

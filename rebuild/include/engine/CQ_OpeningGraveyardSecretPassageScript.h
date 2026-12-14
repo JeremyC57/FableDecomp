@@ -200,7 +200,20 @@ public:
     };
     class CStartGravekeeperCutsceneMarker : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_GRAVEKEEPER_MARKER_PASS33
+        // Inferred: FableWin register_scripts marks the constructor, Alloc and Main inline.
+        CStartGravekeeperCutsceneMarker(CQ_OpeningGraveyardSecretPassageScript& parent_class, CScriptDataBase* pmaster_data, const CScriptThing& thing)
+            : CEntityScriptBase(parent_class.Game, thing), ParentClass(parent_class)
+        {
+            PMasterData = static_cast<CQ_SunnyvaleMasterData*>(pmaster_data);
+        }
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OpeningGraveyardSecretPassageScript& parent_class, CScriptDataBase* pmaster_data, const CScriptThing& thing)
+        {
+            return CCountedPointer<CEntityScriptBase>(new CStartGravekeeperCutsceneMarker(parent_class, pmaster_data, thing));
+        }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OpeningGraveyardSecretPassageScript&,CScriptDataBase*,const CScriptThing&);
+#endif
         virtual CScriptBase* GetParentScript() const;
         CQ_SunnyvaleMasterData* GetMasterData();
     protected:
@@ -208,7 +221,23 @@ public:
         CQ_SunnyvaleMasterData* PMasterData;
     private:
         virtual void Init();
+#ifdef FABLE_RETAIL_GRAVEKEEPER_MARKER_PASS33
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            SetPredicate(CIsThingConscious(Me));
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            while (!IsDistanceBetweenThingsUnder(Game.GetHero(), Me, 5.0f)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            ParentClass.GravekeeperCutsceneStart = true;
+        }
+#else
         virtual void Main();
+#endif
     };
     class CSecretPassageWoman : public CEntityScriptBase {
     public:

@@ -765,7 +765,13 @@ public:
 #ifdef FABLE_RETAIL_CMATRIX3X4_ZSPRITE_SOURCE_GEOMETRY_PASS26
     // FableWin 01D129F0 and matching PDB source lines 807–811 establish the coordinate-first products.
         destination.X = pSource.X * E11 + pSource.Y * E21 + pSource.Z * E31 + E41;
+#ifdef FABLE_RETAIL_CMATRIX3X4_SPRITE_Y_PASS33
+        // Bracket: 00BAAE27 accumulates X and Z before Y. The front
+        // control point uses the existing in-place overload at 00BAAE77.
+        destination.Y = (pSource.X * E12) + pSource.Z * E32 + pSource.Y * E22 + E42;
+#else
         destination.Y = pSource.X * E12 + pSource.Y * E22 + pSource.Z * E32 + E42;
+#endif
         destination.Z = pSource.X * E13 + pSource.Y * E23 + pSource.Z * E33 + E43;
 #else
         destination.X=E11*pSource.X+E21*pSource.Y+E31*pSource.Z+E41;
