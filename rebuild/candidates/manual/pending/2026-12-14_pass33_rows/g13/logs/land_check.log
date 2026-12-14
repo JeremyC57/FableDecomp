@@ -1,0 +1,24 @@
+rows: 5; owners: 8
+catalog 5 manifest 0 oracle 5
+bounds added 0
+relabel 3 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+table lines 6 to apply; 1 adds already in the table
+{'add': 6} misses 0
+multi-target before 20 after 20 new []
+self_symbols lines added 5
+descriptive lines added 0 (already present 0 )
+regrade 13 / 13 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+pk_all EQ 142 NOADDR 524 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 2)
+vtgate2: 5 objects with a vftable, 5 OK, 0 as recorded in VT_ACCEPT.tsv
+option S: the row link drops the parent objects 0092a3f0 
+link: 5 row objects + 91 definers: rc=145 LNK2005/LNK1169 lines=8; definers alone: rc=145 LNK2005/LNK1169 lines=8; new LNK2005 symbols 0
+owner link: 8 new owner objects + 32 definers: rc=145 LNK2005/LNK1169 lines=3; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=3; LNK2005 symbols gained 0
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 5
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 5
+RESERVED marked 5
+P33_G13_GATES_PASS

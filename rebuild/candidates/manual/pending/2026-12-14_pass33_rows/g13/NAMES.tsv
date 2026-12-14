@@ -1,0 +1,6 @@
+address	leaf	module	name	codex_label	pdb	desc	manifest_now
+00590f0b	?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z	CTCInventory	GetItemsListUIComponentPC	CTCInventory::GetItemsListUIComponentPC	y	-	CTCInventory::GetItemsListUIComponentPC
+0094ab00	?Update@CAIStateGroup_GoToPub@@MAEXXZ	CAIStateGroup_GoToPub	Update	CAIStateGroup_GoToPub::Update	y	-	CAIStateGroup_GoToPub::Update
+00a74180	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ	CPhysicsMesh	CalculateLayeredNavigationLineInfo	CPhysicsMesh::CalculateLayeredNavigationLineInfo	y	-	_global::NavMesh_ProcessLine_Indices
+00e01900	?MakeTraderComment@CQ_TraderEscortScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ETraderComment@12@@Z	NScript::CQ_TraderEscortScript	MakeTraderComment	NScript::CQ_TraderEscortScript::MakeTraderComment	y	-	CQ_TraderEscortScript::MakeTraderComment
+0122a2f0	_$E2	CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice	`dynamic atexit destructor for 'interaction''	CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice local interaction destructor	-	-	_global::DynamicInit_013bb6a4

@@ -1,0 +1,6 @@
+address	name	evidence
+00590f0b	CTCInventory::GetItemsListUIComponentPC	Codex pass 33 row, landed 2026-12-14 kit g13; leaf ?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+0094ab00	CAIStateGroup_GoToPub::Update	Codex pass 33 row, landed 2026-12-14 kit g13; leaf ?Update@CAIStateGroup_GoToPub@@MAEXXZ
+00a74180	CPhysicsMesh::CalculateLayeredNavigationLineInfo	Codex pass 33 row, landed 2026-12-14 kit g13; leaf ?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ
+00e01900	NScript::CQ_TraderEscortScript::MakeTraderComment	Codex pass 33 row, landed 2026-12-14 kit g13; leaf ?MakeTraderComment@CQ_TraderEscortScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ETraderComment@12@@Z
+0122a2f0	CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice::`dynamic atexit destructor for 'interaction''	Codex pass 33 row, landed 2026-12-14 kit g13; leaf _$E2

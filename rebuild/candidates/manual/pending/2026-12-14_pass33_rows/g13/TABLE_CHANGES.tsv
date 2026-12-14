@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?ConstructItemCategoryListPC@CTCInventory@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4_N@Z	005907ab	00590f0b	relocation identity pair of the new row 00590f0b
+add	?TITLE_NAME@?A0x04afc15b@@3VCCharString@@A	013b8b4c	00590f0b	relocation identity pair of the new row 00590f0b
+add	?PayAtBar@CAIStateGroup_GoToPub@@IAE_NXZ	0094aac0	0094ab00	relocation identity pair of the new row 0094ab00
+add	?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z	00860130	0094ab00	relocation identity pair of the new row 0094ab00
+add	?GenerateLineListFromBaseline@CPhysicsMesh@@ABEXMAAV?$CArray@VC2DLineF@@@@AAV?$CArray@J@@@Z	00a73e50	00a74180	relocation identity pair of the new row 00a74180
+add	?LowerBound@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QAEPAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@ABVCCharString@@@Z	00a747b0	00a74180	relocation identity pair of the new row 00a74180
+add	?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	00e01900	relocation identity pair of the new row 00e01900

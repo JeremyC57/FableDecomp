@@ -1,0 +1,9 @@
+address	leaf
+0042b040	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+0042bed4	??0CDeletion@NUISystem@@QAE@XZ
+0042cd84	??0CDeletion@NUISystem@@QAE@ABV01@@Z
+005936c2	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z
+008aae20	??8CScriptThing@@QBE_NABV0@@Z
+009482a0	?GetSeat@CAIStateGroup_GoToPub@@IAE_NPAVCThing@@PBVCCharString@@@Z
+00a73e50	?GenerateLineListFromBaseline@CPhysicsMesh@@ABEXMAAV?$CArray@VC2DLineF@@@@AAV?$CArray@J@@@Z
+00a73cf0	?GetNumberOfNavigationLineLevels@CPhysicsMesh@@QBEJXZ

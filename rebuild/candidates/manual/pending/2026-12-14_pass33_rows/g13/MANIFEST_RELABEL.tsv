@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a74180	CPhysicsMesh	CalculateLayeredNavigationLineInfo	NavMesh_ProcessLine_Indices	_global
+00e01900	NScript::CQ_TraderEscortScript	MakeTraderComment	MakeTraderComment	CQ_TraderEscortScript
+0122a2f0	CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice	`dynamic atexit destructor for 'interaction''	DynamicInit_013bb6a4	_global
