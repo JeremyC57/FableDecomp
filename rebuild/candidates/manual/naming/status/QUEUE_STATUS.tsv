@@ -10,7 +10,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9	520	00c442f0	?GetInfo@CircularQueue@@QAEAAUSQueueInfo@@AAU2@@Z	closed	
 10	520	00c62440	?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z	partial	?GetHandleTable@CHandleOwner_00c62460@@QAEPAUCHandleTable_00c62460@@PAUSContext_00c62460@@@Z || ?GetHandleTable@CHandleOwner_00c62500@@QAEPAUCHandleTable_00c62500@@PAUSContext_00c62500@@@Z
 11	520	00c46f40	?GetVolume@CAmbientSource@@QAEMXZ	closed	
-12	520	00c20720	?CheckState@CSoundEvent@@QAEXJ@Z	partial	?CheckState_00C20720@CUnprovenStateObject_00C20720@@QAEXJ@Z || ?Clear@Object@Row00c21c20@@QAEXH@Z || ?Dispatch@CThemeDisplay_00c21a20@@QAEXJ@Z || ?Init@CScriptModuleBase@@QAEXJ@Z
+12	520	00c20720	?CheckState@CSoundEvent@@QAEXJ@Z	closed	
 13	520	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	closed	
 14	521	00433df0	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAV01@ABV01@@Z	closed	
 15	521	00433d8a	??$__uninitialized_copy@PBVCWideString@@PAV1@@std@@YIPAVCWideString@@PBV1@0PAV1@ABU__false_type@0@@Z	partial	??$__uninitialized_copy@PAVCWideString@@PAV1@@std@@YIPAVCWideString@@PAV1@00ABU__false_type@0@@Z || ?_Uninit_copy@@YIXHHPAXPBX@Z
@@ -1360,12 +1360,12 @@ line	tag	address	correct_symbol	status	other_spellings
 1397	594	00ca7030	?ResetEndOfStream@CBaseRenderer@@UAEJXZ	closed	
 1398	594	00ca4d60	?ResetEndOfStreamTimer@CBaseRenderer@@QAEXXZ	no_binding	
 1401	594	00ca7930	?NotifyEvent@CBaseFilter@@QAEJJJJ@Z	closed	
-1402	594	00c207a0	?IsPlayingVirtual@CSoundEvent@@QAEJXZ	partial	?IsPlayingVirtual_00c207a0@CSoundEvent@@QAEJXZ || ?IsState5_00C207A0@CUnprovenStateObject_00C20720@@QAEHXZ
-1403	594	00c20720	?CheckState@CSoundEvent@@QAEXJ@Z	partial	?CheckState_00C20720@CUnprovenStateObject_00C20720@@QAEXJ@Z || ?Clear@Object@Row00c21c20@@QAEXH@Z || ?Dispatch@CThemeDisplay_00c21a20@@QAEXJ@Z || ?Init@CScriptModuleBase@@QAEXJ@Z
-1404	594	00c213c0	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	partial	?Bind@Object@Row00c21c20@@QAEXPAUOwner@2@@Z
-1405	594	00c21780	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	partial	?HandleEvent@CInputEventProcessor_00c219f0@@QAEXPAVCInputEvent@@@Z || ?Process@CThemeDisplay_00c21a20@@QAEXJ@Z || ?Yes@Object@Row00c21c20@@QAEXPAUOwner@2@@Z
-1406	594	00c20cb0	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	partial	?Check@Object@Row00c21c20@@QAEHPAUOwner@2@@Z
-1407	594	00c20b00	?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	partial	?No@Object@Row00c21c20@@QAEXPAUOwner@2@@Z
+1402	594	00c207a0	?IsPlayingVirtual@CSoundEvent@@QAEJXZ	closed	
+1403	594	00c20720	?CheckState@CSoundEvent@@QAEXJ@Z	closed	
+1404	594	00c213c0	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	closed	
+1405	594	00c21780	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	closed	
+1406	594	00c20cb0	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	closed	
+1407	594	00c20b00	?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	closed	
 1408	594	00c3c9a0	?GetFree@CNodePool@@QAEPAUCPooledNode@@XZ	partial	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ || ?GetFree@CNodePool@@QAEPAVCPooledNode@@XZ || ?GetFreeHead@CVoicePool@@QAEPAUCPooledVoice@@XZ || ?GetHead@CObjectPool_0143bc00@@QAEPAVCVtable_012b4f84@@XZ || ?Take@CPool_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ
 1409	594	00c3c9b0	?PushActive@CNodePool@@QAEXPAUCPooledNode@@@Z	partial	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z || ?Add@CObjectPool_0143bc00@@QAEXPAVCVtable_012b4f84@@@Z || ?PushActive@CNodePool@@QAEXPAVCPooledNode@@@Z || ?PushActive@CVoicePool@@QAEXPAUCPooledVoice@@@Z || ?Register@CPool_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z
 1410	594	00c3ca30	?PopFree@CNodePool@@QAEXXZ	partial	?PopFree@CVoicePool@@QAEXXZ || ?RemoveFree@CCodaObjectList@@QAEXXZ || ?RemoveHead@CObjectPool_0143bc00@@QAEXXZ || ?Touch@CPool_00c3dcd0@@QAEXXZ
@@ -4290,12 +4290,12 @@ line	tag	address	correct_symbol	status	other_spellings
 4881	land0411k2	00ae1320	?ClingToMesh@CParticleProgram@@ABEXAAVCParticleSimulation@@ABVC3DAnimationBlendState@@AAVC3DAnimationManager@@PBVC3DVector@@ABVC3DMesh2@@@Z	closed	
 4882	land0411k2	00ae29d0	?SetupSimulation@CParticleProgram@@QBE_NAAVCParticleSimulation@@ABVC3DAnimationBlendState@@AAVC3DAnimationManager@@PBVC3DVector@@ABVC3DMesh2@@AAVCMovableResourceMemoryPool@@ABVCParticleContext@@@Z	closed	
 4883	land0411k2	00988e80	?UpdateLocalisedSphereMapping@CShaderRenderManager@@AAEXXZ	closed	
-4884	land0411l	00c207f0	??1CSoundEvent@@QAE@XZ	partial	??1SEntry_00c239b0@@QAE@XZ
-4885	land0411l	00c21ba0	??0CSoundEvent@@QAE@XZ	open	??0SEntry_00c239b0@@QAE@XZ
-4886	land0411l	012b3674	??_7CSoundEvent@@6B@	partial	??_7CScriptModuleBase@@6B@
-4887	land0411l	00c21780	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	partial	?HandleEvent@CInputEventProcessor_00c219f0@@QAEXPAVCInputEvent@@@Z || ?Process@CThemeDisplay_00c21a20@@QAEXJ@Z || ?Yes@Object@Row00c21c20@@QAEXPAUOwner@2@@Z
-4888	land0411l	00c20a20	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z	partial	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@PAUCPhysicalPlayer@@@Z
-4889	land0411l	00c20950	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	partial	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@@Z
+4884	land0411l	00c207f0	??1CSoundEvent@@QAE@XZ	closed	
+4885	land0411l	00c21ba0	??0CSoundEvent@@QAE@XZ	closed	
+4886	land0411l	012b3674	??_7CSoundEvent@@6B@	closed	
+4887	land0411l	00c21780	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	closed	
+4888	land0411l	00c20a20	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z	closed	
+4889	land0411l	00c20950	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	closed	
 4890	land0411l	00c262e0	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSoundSample@@JJ@Z	partial	?Attach@CStreamBuffer@@QAEXPAUCPanel@@PAUCSoundSample@@JJ@Z || ?Attach@CStreamBuffer@@QAEXPAVCPooledResourceManager@@PAVCSoundSample@@JJ@Z
 4891	land0411l	00c26390	?Release@CStreamBuffer@@QAEXPAUCSoundEventManager@@@Z	partial	?Detach@CEntry_00c12140@@QAEXPAUCSoundEventManager@@@Z || ?Detach@CItem_00c26de0@@QAEXPAUCOwner_00c26de0@@@Z || ?Release@CStreamBuffer@@QAEXPAUCPanel@@@Z || ?Release@CStreamBuffer@@QAEXPAVCPooledResourceManager@@@Z
 4892	land0411l	00c26090	?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z	partial	?Equip@CItem_00c26de0@@QAEJPAUCOwner_00c26de0@@J@Z || ?FinishLoading@CStreamBuffer@@QAEJPAVCPooledResourceManager@@J@Z
@@ -4451,7 +4451,7 @@ line	tag	address	correct_symbol	status	other_spellings
 5043	land0411y	009ce8d0	?BeginUpdateEntries@CBankFile@@QAEXXZ	closed	
 5044	land0411y	00cacaf0	??1CBaseObject@@QAE@XZ	open	??1CMyBaseObject@@QAE@XZ
 5045	land0411y	0099a430	??1CBaseObject@@MAE@XZ	partial	??1CBaseObjectDtor@@UAE@XZ
-5046	land0411y	00c206e0	?GetPlaybackKind@CSoundEvent@@QAEJXZ	partial	?Method@CClass_00c213b0@@QAEXXZ
+5046	land0411y	00c206e0	?GetPlaybackKind@CSoundEvent@@QAEJXZ	closed	
 5047	land0411y	00c4d240	?CreatePooledEvent@CRenderLayerWin32@@QAEJJPAUCNodePool@@PAJ1JPAPAUCPooledEvent@@@Z	partial	?UpdateSlot@CRenderLayerWin32@@QAEJJPAUSStateSlot@@PAJ1JJ@Z
 5049	land0411y	00c295b0	?_Insert_n@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEXViterator@12@IABQAVCHeader@PKCHandleBasedMemoryPool@@@Z	closed	
 5050	land0411y	00c222d0	??0CSoundEventSet@@QAE@JJJ@Z	partial	??0CSoundEventSet@@QAE@MMM@Z
@@ -4562,7 +4562,7 @@ line	tag	address	correct_symbol	status	other_spellings
 5169	land0411zg	00c27b70	?GetTrackBit0@CPKVoiceParams@@QBE_NXZ	closed	
 5170	land0411zg	00c27b80	?GetTrackBit1@CPKVoiceParams@@QBE_NXZ	closed	
 5171	land0411zg	00c27b90	?GetTrackBit2@CPKVoiceParams@@QBE_NXZ	closed	
-5172	land0411zg	00c21c20	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N33_N@Z	open	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N555@Z || ?Initialize@Object@Row00c21c20@@QAEXPAUOwner@2@IIIPAVCSoundSample@@JJJIPBXPBII_N44E@Z
+5172	land0411zg	00c21c20	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N33_N@Z	open	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N555@Z || ?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z
 5173	land0411zg	00c38d60	?Update@CInstance@@QAEXKKK@Z	closed	
 5174	land0411zg	00c38a40	?Query@CInstance@@QAE_NPA_NPAUSStreamFormat@@@Z	partial	?Query@CActivationReceptor_00c38b20@@QAE_NPA_NJ@Z || ?ReceiveStatus@CStreamPlayer_00c38a40@@QAE_NPA_NPAUCStreamRange_00c38a40@@@Z
 5175	land0411zg	00c38ac0	?Current@CInstance@@QAEPAUSItem_00c38b20@@XZ	partial	?Current@CActivationReceptor_00c38b20@@QAEPAUSItem_00c38b20@@XZ || ?ReceiveMessage@CMessageReceiver_00c38ac0@@QAEJXZ
@@ -8339,7 +8339,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10470	land1117fu	00a23c60	?AreTexturesLoaded@C3DMeshInfo@@QBE_NXZ	closed	
 10472	land1117fu	00c3aa50	?SetRange@CBufferedRangeReader@@QAEJKK@Z	closed	
 10473	land1117fu	00c30f60	?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z	closed	
-10474	land1117fu	00c21c20	?Initialise@CSoundEvent@@QAEX...@Z	open	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N555@Z || ?Initialize@Object@Row00c21c20@@QAEXPAUOwner@2@IIIPAVCSoundSample@@JJJIPBXPBII_N44E@Z
+10474	land1117fu	00c21c20	?Initialise@CSoundEvent@@QAEX...@Z	open	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N555@Z || ?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z
 10477	land1117fu	00c62920	??0CPKDecompressedStream@@...	open	??0CPKDecompressedStream@@QAE@PAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@@Z
 10478	land1117fu	00c31d80	??0PKCAutoFile@@QAE@PAVCAudioFile@@@Z	closed	
 10480	land1117fu	00c1eee0	??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z	closed	
@@ -9797,7 +9797,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12149	land1120nf181	00c10940	??1logic_error@std@@UAE@XZ	open	??1CCardPositionsDef@@UAE@XZ || @FableBaseDtor_c10a10@4
 12151	land1120nf181	009bbbf0	??1CPersistContext	open	?CheckUnknownSymbols@CPersistContext@@QAEXXZ
 12154	land1120nf182	004c73b0	??3CThing@@KIXPAX@Z	partial	?CThingPhysicalSwitch_del@@YIXPAX@Z || ?DeleteHelper@CThingBuilding@@QAEXXZ || ?free_this@CThingCreatureBase@@QAEXXZ || ?mesh_free@@YIXPAX@Z || ?op_delete_4c73b0@@YIXPAVCThingHolySite@@@Z
-12155	land1120nf182	00c21ba0	??0CScriptModuleBase@@QAE@XZ	open	??0SEntry_00c239b0@@QAE@XZ
+12155	land1120nf182	00c21ba0	??0CScriptModuleBase@@QAE@XZ	open	??0CSoundEvent@@QAE@XZ
 12160	land1120nf183	00416268	?BeginInputSaving@CMainGameComponent@@IAEXABVCWideString@@@Z	open	?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z
 12161	land1120nf183	013b8384	?GPRenderManager@@3PAVCRenderManager@@A	partial	?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A || ?g_pRenderManager2D@@3PAVCRenderManager2D@@A
 12162	land1120nf183	01436e44	?GPWeatherRenderer@NEngineInternal@@3PAVCEngineWeatherRenderer@@A	open	?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A || ?g_pShaderBankStateBlock@@3PAUCShaderBankStateBlock@@A

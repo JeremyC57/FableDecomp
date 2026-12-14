@@ -44739,7 +44739,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c206e0	GetPlaybackKind	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20720	CheckState	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20750	GetActivePlayer	CSoundEvent	unknown	undefined	0		0	yes	accepted									
-00c207a0	IsState5_00C207A0	CUnprovenStateObject_00C20720	unknown	undefined	0		0	yes	accepted									
+00c207a0	IsPlayingVirtual	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c207c0	IsWaitingOrPlayingPhysical	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c207f0	~CSoundEvent	CSoundEvent	unknown	undefined	0		0	unmeasured	review-low									
 00c20810	StopListening	CSoundEvent	__thiscall	void	1	CActionSummonerLightningAttackTarget *	1	yes	accepted									
@@ -44754,39 +44754,39 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c20b00	PlayVirtual	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20b50	StopPhysical	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20bb0	StopVirtual	CSoundEvent	unknown	undefined	0		0	yes	accepted									
-00c20be0	GetLevel	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c20be0	GetPlaybackPosition	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20c10	IsAudible	CSoundEvent	unknown	undefined	0		0	yes	accepted									
-00c20c50	SetParam70	CSoundEvent	__thiscall	void	2	CTCCreatureOpinionOfHero *,CCharString *	1	yes	accepted									
+00c20c50	SetUserPitch	CSoundEvent	__thiscall	void	2	CTCCreatureOpinionOfHero *,CCharString *	1	yes	accepted									
 00c20c80	SetUserGain	CSoundEvent	__thiscall	void	2	CTCCreatureOpinionOfHero *,CCharString *	1	yes	accepted									
 00c20cb0	HasPositiveGain	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20ce0	SetPriority	CSoundEvent	unknown	undefined	0		0	yes	accepted									
-00c20df0	ResetLevel	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c20df0	RestartPlayback	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20e50	Set3DPosition	CSoundEvent	__thiscall	void	2	CTCCreatureOpinionOfHero *,CCharString *	1	yes	accepted									
-00c20e80	MarkIfMatches	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c20e80	SetPositionParameters	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20eb0	Set2DPosition	CSoundEvent	__thiscall	void	2	CTCCreatureOpinionOfHero *,CCharString *	1	yes	accepted									
 00c20ee0	GetMode	CSoundEvent	__thiscall	long	1	CCombatActionBase *	1	yes	accepted									
 00c20ef0	IsWaiting	CSoundEvent	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c2\0x00C20EF0_global_IsStateStreaming_2to4.cpp				
-00c20f20	IsState6_00C20F20	CUnprovenStateObject_00C20720	unknown	undefined	0		0	yes	accepted									
-00c20f40	IsState5_00C20F40	CUnprovenStateObject_00C20720	unknown	undefined	0		0	yes	accepted									
+00c20f20	IsPlayingPhysical	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c20f40	IsVirtualPlayback	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20f60	CountInto	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c21040	Describe	CSoundEvent	unknown	undefined	0		0	yes	accepted									
-00c21330	GetRecordFlag	CSoundEvent	__thiscall	bool	1	CPlayer *	1	yes	accepted									
+00c21330	GetPositionFlag	CSoundEvent	__thiscall	bool	1	CPlayer *	1	yes	accepted									
 00c21360	ApplyPan	CSoundEvent	unknown	undefined	0		0			discovered	gapscan							
 00c21380	GetGain	CSoundEvent	unknown	undefined	0		0			discovered	gapscan							
-00c213b0	ForwardIgnoringArgs_00c213b0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c213c0	Thiscall_CreatureOpinionUpdate	_global	unknown	undefined	0		0	yes	accepted									
+00c213b0	GetPlaybackKind	CSoundEvent	unknown	undefined	0		0			discovered	gapscan							
+00c213c0	UpdateTrackedParameters	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c21560	ReturnToIdle	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c21620	Stop	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c216d0	YieldPhysicalPlayer	CSoundEvent	__thiscall	void	3	CWorldMap *,CScriptedMapBrush *,bool	1	yes	accepted									
 00c21700	Restart	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c21750	AssignPhysicalPlayer	CSoundEvent	__thiscall	int	2	basic_string<char,std::char_traits<char>,std::allocator<char>_> *,char *	1	yes	accepted									
 00c21780	Play	CSoundEvent	unknown	undefined	0		0	yes	accepted									
-00c219f0	ProcessEvent	CInputEventProcessor_00c219f0	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c21a20	ActivateThemeDensityDisplay	CThemeDisplay_00c21a20	__thiscall	void	2	CEditControlCentre *,long	1	yes	accepted									
+00c219f0	RetryAfterMemory	CSoundEvent	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
+00c21a20	ResumeAfterData	CSoundEvent	__thiscall	void	2	CEditControlCentre *,long	1	yes	accepted									
 00c21a50	Update	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c21ba0	CSoundEvent	CSoundEvent	__thiscall	undefined	1	CScriptModuleBase *	0	yes	accepted									
 00c21c20	Initialise	CSoundEvent	unknown	undefined	0		0	yes	accepted									
-00c21d50	sub_00c21d50	_global	unknown	undefined	0		0			discovered	gapscan							
+00c21d50	GetIndexSlot	CSoundEvent	unknown	undefined	0		0			discovered	gapscan							
 00c21d80	SetMemberConst_00c21d80	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c21d80.cpp
 00c21d90	sub_00c21d90	_global	unknown	undefined	0		0			discovered	gapscan							
 00c21dc0	ScalarDeletingDestructor	CVtable_012b37fc	unknown	undefined	0		0			discovered	gapscan							
@@ -58660,3 +58660,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00986830	BackAwayUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 0062cbb0	EATempWorldEventForWhateverYouWant	CWorld	unknown	undefined	0		0			discovered	function_partition							
 00a64680	RotateLeft	CMemoryAllocatorVariableSize	__thiscall	void	2	CMemoryAllocatorVariableSize *,CMemoryArea *	1	yes	accepted									
+00c21010	ResetPlaybackState	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c212f0	Set3DPosition	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c21310	SetPositionParameters	CSoundEvent	unknown	undefined	0		0	yes	accepted									

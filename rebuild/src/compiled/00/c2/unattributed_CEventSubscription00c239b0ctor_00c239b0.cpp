@@ -1,4 +1,6 @@
 // CEventSubscription_00c239b0::CEventSubscription(count) -- EH-framed constructor (vtable 0x012B3A94; the manifest's "NScript_CEvent_InitializeSubscriptions"; the landed 0x00C23C10 is the POD-entry twin): the count at +4, +8 / +0xc cleared; a zero count leaves the two tables at +0x10 / +0x14 empty; otherwise a 180-byte-per-entry table is built with `new[]` (MSVCR71 operator new[] @ 0x00BFEB22, the raw block freed on unwind; `__ehvec_ctor` with 0x00C21BA0 / 0x00C207F0) and a word-per-entry table allocated with `new long[]` (operator new[] @ 0x00BFEB22), each failure raising "EMEM"-style warnings ("Memory allocation failure", d:\dev\audio\ver_fable_1.5_b\libpk\PKCFrallocStatic.h lines 63 and 65: an MFC-style string in a nested block handed to the log sink at 0x0143BB2C, then the empty trace temporary @ 0x00C16750 -- the first string and trace in the dead argument slot, the second trace on a free frame byte; states 0 and 1), and every entry is initialised (@ 0x00C22840)
+// Leaf: ??0CEventSubscription_00c239b0@@QAE@K@Z
+// 2026-12-14: the element class is spelled CSoundEvent (constructor 0x00C21BA0, destructor 0x00C207F0). This row's own name is left to the naming pass.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C239B0, oracle length 489 bytes. Built under /EHsc.
 // Retail bytes:  ... (as 0x00C23C10, the entry table from `imul eax,eax,0B4h ; add eax,4 ; push eax ; call operator new[] ; ... mov [eax],edi ; call __ehvec_ctor` with 0x00C21BA0 / 0x00C207F0, the block freed on unwind; the entries initialised @ 0x00C22840 every 0B4h bytes) ...
 // The class is named by address.
@@ -20,10 +22,10 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
     CDebugBreak();                         // 0x00C16750
 };
 
-struct SEntry_00c239b0 {                    // 180 bytes per entry, built and torn down out of line
+struct CSoundEvent {                    // 180 bytes per entry, built and torn down out of line
     unsigned char _body[0xb4];
-    SEntry_00c239b0();                           // 0x00C21BA0
-    ~SEntry_00c239b0();                          // 0x00C207F0
+    CSoundEvent();                           // 0x00C21BA0
+    ~CSoundEvent();                          // 0x00C207F0
 };
 
 struct CEventSubscription_00c239b0 {
@@ -31,9 +33,9 @@ struct CEventSubscription_00c239b0 {
     unsigned long m_count;                 // +4
     long m_8;
     long m_c;
-    SEntry_00c239b0* m_pEntries;           // +0x10
+    CSoundEvent* m_pEntries;           // +0x10
     long* m_pSlots;                        // +0x14
-    void InitEntry(SEntry_00c239b0* entry);   // 0x00C22840
+    void InitEntry(CSoundEvent* entry);   // 0x00C22840
     CEventSubscription_00c239b0(unsigned long count);
 };
 
@@ -45,7 +47,7 @@ CEventSubscription_00c239b0::CEventSubscription_00c239b0(unsigned long count)
         m_pSlots = 0;
         return;
     }
-    m_pEntries = new SEntry_00c239b0[count];
+    m_pEntries = new CSoundEvent[count];
     if (!m_pEntries) {
         {
             CString line;

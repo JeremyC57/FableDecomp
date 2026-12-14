@@ -1,5 +1,6 @@
 // CSoundEvent::WaitForData(CSoundEventManager* manager) -- state 1 -> 2: the event joins the manager's waiting-for-data list (+0x134)
-// Leaf: WaitForData
+// Leaf: ?WaitForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20850, 43 bytes (`ret 4`). Descriptive names (no PDB or RTTI covers libpk): the
 //   manifest's "Thiscall_SetStateValue_2" is propagated. Class: the 0xB4-byte sound event of the libpk audio library (vtable 0x012B3674,
 //   state word +0xAC; chunk 433 names it CSoundEvent and its owner, passed to every method, CSoundEventManager).
@@ -110,16 +111,7 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     void WaitForData(CSoundEventManager* manager);
 };
 
-// Same-TU body of CheckState 0x00C20720 (retail compiles it above its callers): a switch on the state word whose
-// cases are all empty. VC7.1 tracks the register use of callees compiled earlier in the TU, so the callers keep `this`
-// in ecx across the call. (VC7.1 folds the empty switch to `ret 4` where retail keeps its jump table; only the
-// function named on line 1 is graded from this file.)
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
 void CSoundEvent::WaitForData(CSoundEventManager* manager)
 {

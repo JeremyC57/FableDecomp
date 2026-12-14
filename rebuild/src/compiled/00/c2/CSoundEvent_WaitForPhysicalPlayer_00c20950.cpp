@@ -1,5 +1,6 @@
-// CSoundEvent::WaitForPhysicalPlayer(CSoundEventManager* manager, CSoundChannel* channel) -- state 1 -> 3: takes the channel, starts the virtual player (sample, level record, pitch), joins the manager's waiting-for-player list (+0x164) and starts the channel at the event's priority
-// Leaf: WaitForPhysicalPlayer
+// CSoundEvent::WaitForPhysicalPlayer(CSoundEventManager* manager, CStreamBuffer* channel) -- state 1 -> 3: takes the channel, starts the virtual player (sample, level record, pitch), joins the manager's waiting-for-player list (+0x164) and starts the channel at the event's priority
+// Leaf: ?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20950, 109 bytes (`ret 8`). Descriptive names (no PDB or RTTI covers libpk): the
 //   manifest's "Thiscall_WeaponSetupInitialize" is propagated. Class: the 0xB4-byte sound event of the libpk audio library (vtable 0x012B3674,
 //   state word +0xAC; chunk 433 names it CSoundEvent and its owner, passed to every method, CSoundEventManager).
@@ -9,8 +10,8 @@
 //   embedded virtual player, +0xA0 the physical player, +0xA4 a channel. Chunk 431 and the landed 0x00C208E0 /
 //   0x00C21620 / 0x00C21330 use placeholder names for the same class (CPanelItem, CStateMachineObject, ...).
 // Callers: 0x00C216E9, 0x00C219D4. Counterpart: StopWaitingForPhysicalPlayer 0x00C209C0 (3 -> 1).
-// Callees: CheckState @ 0x00C20720 (1), CSampleRef::GetSample @ 0x00C25C60, CSoundParams::GetPitch @ 0x00C34410,
-//   CVirtualPlayer::Start @ 0x00C351B0, the list's Add slot 9 (+0x24), CSoundChannel::Start @ 0x00C26410.
+// Callees: CheckState @ 0x00C20720 (1), CSampleRef::GetSample @ 0x00C25C60, CQuadHolder::GetPitch @ 0x00C34410,
+//   CVirtualPlayer::Start @ 0x00C351B0, the list's Add slot 9 (+0x24), CStreamBuffer::Start @ 0x00C26410.
 // Shape: the channel store precedes the sample fetch; the sample is a named local fetched before the pitch.
 struct CSoundEventManager;
 struct CSoundEvent;
@@ -71,9 +72,9 @@ struct CPhysicalPlayer : CSoundPlayer {
     void Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SEventLevel* level, float pitch, float gain);   // 0x00C271F0
 };
 
-struct CSoundChannel {
-    void Start(CSoundEventManager* manager, long priority);  // 0x00C26410
-    void Stop(CSoundEventManager* manager, long priority);   // 0x00C26480
+struct CStreamBuffer {
+    void AddUsers(struct CPanel* panel, long priority);  // 0x00C26410
+    void RemoveUsers(struct CPanel* panel, long priority);   // 0x00C26480
 };
 
 struct CSampleRef {                         // +0x18
@@ -81,12 +82,12 @@ struct CSampleRef {                         // +0x18
     long GetSample();                       // 0x00C25C60 (first word)
 };
 
-struct CSoundParams {                       // +0x38
+struct CQuadHolder {                       // +0x38
     unsigned char _pad00[0x10];
     long m_mode;                            // +0x10 (event +0x48)
     unsigned char _pad14[0x40 - 0x14];
-    float GetPitch(CSoundEventManager* manager);   // 0x00C34410
-    float GetGain(CSoundEventManager* manager);    // 0x00C34440
+    float GetPitch(const CSoundEventManager* manager) const;   // 0x00C34410
+    float GetGain(const CSoundEventManager* manager) const;    // 0x00C34440
     bool Matches(long a, long b);           // 0x00C34530
     float GetDistance();                    // 0x00C345F0
     SEventRecord GetRecord() const;         // 0x00C34600 (hidden result)
@@ -98,37 +99,28 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     unsigned char _pad0c[0x14 - 0x0c];
     long m_priority;                        // +0x14
     CSampleRef m_sample;                    // +0x18
-    CSoundParams m_params;                  // +0x38
+    CQuadHolder m_params;                  // +0x38
     CVirtualPlayer m_virtualPlayer;          // +0x78
     CPhysicalPlayer* m_pPhysicalPlayer;      // +0xA0
-    CSoundChannel* m_pChannel;              // +0xA4
+    CStreamBuffer* m_pChannel;              // +0xA4
     unsigned long m_dirty;                  // +0xA8
     unsigned short m_state;                 // +0xAC
     unsigned char _padae[2];
     bool m_listening;                       // +0xB0
     unsigned char _padb1[3];
     void CheckState(long expected);         // 0x00C20720
-    void WaitForPhysicalPlayer(CSoundEventManager* manager, CSoundChannel* channel);
+    void WaitForPhysicalPlayer(CSoundEventManager* manager, CStreamBuffer* channel);
 };
 
-// Same-TU body of CheckState 0x00C20720 (retail compiles it above its callers): a switch on the state word whose
-// cases are all empty. VC7.1 tracks the register use of callees compiled earlier in the TU, so the callers keep `this`
-// in ecx across the call. (VC7.1 folds the empty switch to `ret 4` where retail keeps its jump table; only the
-// function named on line 1 is graded from this file.)
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
-void CSoundEvent::WaitForPhysicalPlayer(CSoundEventManager* manager, CSoundChannel* channel)
+void CSoundEvent::WaitForPhysicalPlayer(CSoundEventManager* manager, CStreamBuffer* channel)
 {
     CheckState(1);
     m_pChannel = channel;
     long sample = m_sample.GetSample();
     m_virtualPlayer.Start(sample, &m_level, m_params.GetPitch(manager));
     manager->m_waitingForPlayer.Add(this);
-    m_pChannel->Start(manager, m_priority);
+    m_pChannel->AddUsers((CPanel*)manager, m_priority);
     m_state = 3;
 }

@@ -1,0 +1,4 @@
+# leaf ??0CSoundEvent@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CListener_00c21ba0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L389
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoundEvent@@QAE@XZ

@@ -1,0 +1,4 @@
+# leaf ?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCStreamBuffer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L474
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z

@@ -1,11 +1,12 @@
 // CSoundEvent::SetPriority(CSoundEventManager* manager, long priority) -- move the event to a new priority: take it out of its state's queue (waiting for a physical player: the channel and the manager's queue; waiting for memory: that queue; playing physically: the channel at twice the priority) and out of the manager's priority list, store the priority, then put it back everywhere
-// Leaf: ?SetPriority@CSoundEvent@@
+// Leaf: ?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20CE0, 261 bytes (thiscall, `ret 8`). The bound spelling
 //   ?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z (reloc_bindings, landed caller ResetLevel 0x00C20DF0, which calls
 //   it with priority 1); only caller 0x00C20E02. Descriptive names (no PDB or RTTI covers libpk); the manifest's
 //   "EquipmentState_UpdateInventory" is propagated.
-// Callees: CheckState 0x00C20720 (-1, same-TU stand-in as in the landed siblings), CSoundChannel::Stop 0x00C26480 /
-//   CSoundChannel::Start 0x00C26410 (thiscall: manager, priority), the manager's event lists' Remove / Add (slots 8 / 9)
+// Callees: CheckState 0x00C20720 (-1, same-TU stand-in as in the landed siblings), CStreamBuffer::Stop 0x00C26480 /
+//   CStreamBuffer::Start 0x00C26410 (thiscall: manager, priority), the manager's event lists' Remove / Add (slots 8 / 9)
 //   on +0x164 (state 3), +0x194 (state 4) and +0x1C4 (the priority list).
 // Layout: the landed CSoundEvent / CSoundEventManager model of ResetLevel 0x00C20DF0, plus the manager's list at +0x1C4.
 // Shape: the state is re-read after the list updates; the priority test returns through the final epilogue.
@@ -70,9 +71,9 @@ struct CPhysicalPlayer : CSoundPlayer {
     void Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SEventLevel* level, float pitch, float gain);   // 0x00C271F0
 };
 
-struct CSoundChannel {
-    void Start(CSoundEventManager* manager, long priority);  // 0x00C26410
-    void Stop(CSoundEventManager* manager, long priority);   // 0x00C26480
+struct CStreamBuffer {
+    void AddUsers(struct CPanel* panel, long priority);  // 0x00C26410
+    void RemoveUsers(struct CPanel* panel, long priority);   // 0x00C26480
 };
 
 struct CSampleRef {                         // +0x18
@@ -100,7 +101,7 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     CSoundParams m_params;                  // +0x38
     CVirtualPlayer m_virtualPlayer;          // +0x78
     CPhysicalPlayer* m_pPhysicalPlayer;      // +0xA0
-    CSoundChannel* m_pChannel;              // +0xA4
+    CStreamBuffer* m_pChannel;              // +0xA4
     unsigned long m_dirty;                  // +0xA8
     unsigned short m_state;                 // +0xAC
     unsigned char _padae[2];
@@ -113,16 +114,7 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     void ResetLevel(CSoundEventManager* manager);
 };
 
-// Same-TU body of CheckState 0x00C20720 (retail compiles it above its callers): a switch on the state word whose
-// cases are all empty. VC7.1 tracks the register use of callees compiled earlier in the TU, so the callers keep `this`
-// in ecx across the call. (VC7.1 folds the empty switch to `ret 4` where retail keeps its jump table; only the
-// function named on line 1 is graded from this file.)
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
 void CSoundEvent::SetPriority(CSoundEventManager* manager, long priority)
 {
@@ -130,20 +122,20 @@ void CSoundEvent::SetPriority(CSoundEventManager* manager, long priority)
     if (priority == m_priority)
         return;
     if (m_state == 3) {
-        m_pChannel->Stop(manager, m_priority);
+        m_pChannel->RemoveUsers((CPanel*)manager, m_priority);
         manager->m_waitingForPlayer.Remove(this);
     } else if (m_state == 4)
         manager->m_waitingForMemory.Remove(this);
     else if (m_state == 6)
-        m_pChannel->Stop(manager, m_priority * 2);
+        m_pChannel->RemoveUsers((CPanel*)manager, m_priority * 2);
     manager->m_byPriority.Remove(this);
     m_priority = priority;
     manager->m_byPriority.Add(this);
     if (m_state == 3) {
-        m_pChannel->Start(manager, m_priority);
+        m_pChannel->AddUsers((CPanel*)manager, m_priority);
         manager->m_waitingForPlayer.Add(this);
     } else if (m_state == 4)
         manager->m_waitingForMemory.Add(this);
     else if (m_state == 6)
-        m_pChannel->Start(manager, m_priority * 2);
+        m_pChannel->AddUsers((CPanel*)manager, m_priority * 2);
 }

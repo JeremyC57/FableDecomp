@@ -1,5 +1,6 @@
 // CSoundEvent::StopPhysical(CSoundEventManager* manager) -- state 6 -> 1: the physical player reads the level back into the record and detaches from the manager, the channel is stopped at twice the event's priority, both pointers are dropped and the channel returned
-// Leaf: StopPhysical
+// Leaf: ?StopPhysical@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20B50, 95 bytes (`ret 4`). Descriptive names (no PDB or RTTI covers libpk): the
 //   manifest's "CTCInventory_OnMapBrushApplied" is propagated. Class: the 0xB4-byte sound event of the libpk audio library (vtable 0x012B3674,
 //   state word +0xAC; chunk 433 names it CSoundEvent and its owner, passed to every method, CSoundEventManager).
@@ -10,7 +11,7 @@
 //   0x00C21620 / 0x00C21330 use placeholder names for the same class (CPanelItem, CStateMachineObject, ...).
 // Callers: 0x00C215A0, 0x00C216E0, 0x00C21738. Counterpart: PlayPhysical 0x00C20A20 (1 -> 6).
 // Callees: CheckState @ 0x00C20720 (6), the physical player's ReadLevel slot 2 (+8) and Detach @ 0x00C27A60 (landed as
-//   CInventoryItem_00c27a60::Rebind), CSoundChannel::Stop @ 0x00C26480.
+//   CInventoryItem_00c27a60::Rebind), CStreamBuffer::Stop @ 0x00C26480.
 // Shape: the channel is a named local (ebx, the result); `m_priority * 2` is `shl eax,1`; the two null stores share
 //   one zeroed eax, channel first.
 struct CSoundEventManager;
@@ -72,9 +73,9 @@ struct CPhysicalPlayer : CSoundPlayer {
     void Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SEventLevel* level, float pitch, float gain);   // 0x00C271F0
 };
 
-struct CSoundChannel {
-    void Start(CSoundEventManager* manager, long priority);  // 0x00C26410
-    void Stop(CSoundEventManager* manager, long priority);   // 0x00C26480
+struct CStreamBuffer {
+    void AddUsers(struct CPanel* panel, long priority);  // 0x00C26410
+    void RemoveUsers(struct CPanel* panel, long priority);   // 0x00C26480
 };
 
 struct CSampleRef {                         // +0x18
@@ -102,34 +103,25 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     CSoundParams m_params;                  // +0x38
     CVirtualPlayer m_virtualPlayer;          // +0x78
     CPhysicalPlayer* m_pPhysicalPlayer;      // +0xA0
-    CSoundChannel* m_pChannel;              // +0xA4
+    CStreamBuffer* m_pChannel;              // +0xA4
     unsigned long m_dirty;                  // +0xA8
     unsigned short m_state;                 // +0xAC
     unsigned char _padae[2];
     bool m_listening;                       // +0xB0
     unsigned char _padb1[3];
     void CheckState(long expected);         // 0x00C20720
-    CSoundChannel* StopPhysical(CSoundEventManager* manager);
+    CStreamBuffer* StopPhysical(CSoundEventManager* manager);
 };
 
-// Same-TU body of CheckState 0x00C20720 (retail compiles it above its callers): a switch on the state word whose
-// cases are all empty. VC7.1 tracks the register use of callees compiled earlier in the TU, so the callers keep `this`
-// in ecx across the call. (VC7.1 folds the empty switch to `ret 4` where retail keeps its jump table; only the
-// function named on line 1 is graded from this file.)
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
-CSoundChannel* CSoundEvent::StopPhysical(CSoundEventManager* manager)
+CStreamBuffer* CSoundEvent::StopPhysical(CSoundEventManager* manager)
 {
     CheckState(6);
     m_pPhysicalPlayer->ReadLevel(manager, &m_level);
     m_pPhysicalPlayer->Detach(manager);
-    CSoundChannel* channel = m_pChannel;
-    channel->Stop(manager, m_priority * 2);
+    CStreamBuffer* channel = m_pChannel;
+    channel->RemoveUsers((CPanel*)manager, m_priority * 2);
     m_pChannel = 0;
     m_pPhysicalPlayer = 0;
     m_state = 1;

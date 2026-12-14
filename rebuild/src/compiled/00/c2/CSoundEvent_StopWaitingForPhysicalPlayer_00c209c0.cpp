@@ -1,5 +1,6 @@
 // CSoundEvent::StopWaitingForPhysicalPlayer(CSoundEventManager* manager) -- state 3 -> 1: stops the channel at the event's priority, leaves the manager's waiting-for-player list (+0x164), drops the channel, reads the virtual player's level back into the record and returns the channel
-// Leaf: StopWaitingForPhysicalPlayer
+// Leaf: ?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C209C0, 91 bytes (`ret 4`). Descriptive names (no PDB or RTTI covers libpk): the
 //   manifest's "CTCInventory_OnItemUnequipped" is propagated. Class: the 0xB4-byte sound event of the libpk audio library (vtable 0x012B3674,
 //   state word +0xAC; chunk 433 names it CSoundEvent and its owner, passed to every method, CSoundEventManager).
@@ -9,7 +10,7 @@
 //   embedded virtual player, +0xA0 the physical player, +0xA4 a channel. Chunk 431 and the landed 0x00C208E0 /
 //   0x00C21620 / 0x00C21330 use placeholder names for the same class (CPanelItem, CStateMachineObject, ...).
 // Callers: 0x00C215D2, 0x00C2171D, 0x00C21760. Counterpart: WaitForPhysicalPlayer 0x00C20950.
-// Callees: CheckState @ 0x00C20720 (3), CSoundChannel::Stop @ 0x00C26480, the list's Remove slot 8 (+0x20), the
+// Callees: CheckState @ 0x00C20720 (3), CStreamBuffer::Stop @ 0x00C26480, the list's Remove slot 8 (+0x20), the
 //   virtual player's ReadLevel slot 2 (+8).
 // Shape: the channel is a named local (edi, also the result); the null store is scheduled before the slot-2 call.
 struct CSoundEventManager;
@@ -71,9 +72,9 @@ struct CPhysicalPlayer : CSoundPlayer {
     void Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SEventLevel* level, float pitch, float gain);   // 0x00C271F0
 };
 
-struct CSoundChannel {
-    void Start(CSoundEventManager* manager, long priority);  // 0x00C26410
-    void Stop(CSoundEventManager* manager, long priority);   // 0x00C26480
+struct CStreamBuffer {
+    void AddUsers(struct CPanel* panel, long priority);  // 0x00C26410
+    void RemoveUsers(struct CPanel* panel, long priority);   // 0x00C26480
 };
 
 struct CSampleRef {                         // +0x18
@@ -101,32 +102,23 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     CSoundParams m_params;                  // +0x38
     CVirtualPlayer m_virtualPlayer;          // +0x78
     CPhysicalPlayer* m_pPhysicalPlayer;      // +0xA0
-    CSoundChannel* m_pChannel;              // +0xA4
+    CStreamBuffer* m_pChannel;              // +0xA4
     unsigned long m_dirty;                  // +0xA8
     unsigned short m_state;                 // +0xAC
     unsigned char _padae[2];
     bool m_listening;                       // +0xB0
     unsigned char _padb1[3];
     void CheckState(long expected);         // 0x00C20720
-    CSoundChannel* StopWaitingForPhysicalPlayer(CSoundEventManager* manager);
+    CStreamBuffer* StopWaitingForPhysicalPlayer(CSoundEventManager* manager);
 };
 
-// Same-TU body of CheckState 0x00C20720 (retail compiles it above its callers): a switch on the state word whose
-// cases are all empty. VC7.1 tracks the register use of callees compiled earlier in the TU, so the callers keep `this`
-// in ecx across the call. (VC7.1 folds the empty switch to `ret 4` where retail keeps its jump table; only the
-// function named on line 1 is graded from this file.)
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
-CSoundChannel* CSoundEvent::StopWaitingForPhysicalPlayer(CSoundEventManager* manager)
+CStreamBuffer* CSoundEvent::StopWaitingForPhysicalPlayer(CSoundEventManager* manager)
 {
     CheckState(3);
-    CSoundChannel* channel = m_pChannel;
-    channel->Stop(manager, m_priority);
+    CStreamBuffer* channel = m_pChannel;
+    channel->RemoveUsers((CPanel*)manager, m_priority);
     manager->m_waitingForPlayer.Remove(this);
     m_pChannel = 0;
     m_virtualPlayer.ReadLevel(manager, &m_level);

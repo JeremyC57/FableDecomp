@@ -1,5 +1,6 @@
 // CSoundEvent::MarkIfMatches(long a, long b) -- after the any-state check, flags the event dirty (bits 1 and 2 of +0xA8) when its parameter block matches (a, b)
-// Leaf: MarkIfMatches
+// Leaf: ?SetPositionParameters@CSoundEvent@@QAEXMM@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20E80, 43 bytes (`ret 8`). Descriptive names (no PDB or RTTI covers libpk): the
 //   manifest's "CThing_SetPhysicsFlags" is propagated. Class: the 0xB4-byte sound event of the libpk audio library (vtable 0x012B3674,
 //   state word +0xAC; chunk 433 names it CSoundEvent and its owner, passed to every method, CSoundEventManager).
@@ -9,7 +10,7 @@
 //   embedded virtual player, +0xA0 the physical player, +0xA4 a channel. Chunk 431 and the landed 0x00C208E0 /
 //   0x00C21620 / 0x00C21330 use placeholder names for the same class (CPanelItem, CStateMachineObject, ...).
 // Caller: 0x00C21323. Siblings 0x00C20C50 / 0x00C20C80 set bit 0 / bit 1 from the block's other two tests.
-// Callees: CheckState @ 0x00C20720 (-1), CSoundParams::Matches @ 0x00C34530 (bool).
+// Callees: CheckState @ 0x00C20720 (-1), CPositionHolder::SetPosition @ 0x00C34530 (bool).
 // Shape: `test al,al` on the bool; `or dword ptr [esi+0A8h],6`.
 struct CSoundEventManager;
 struct CSoundEvent;
@@ -80,13 +81,13 @@ struct CSampleRef {                         // +0x18
     long GetSample();                       // 0x00C25C60 (first word)
 };
 
-struct CSoundParams {                       // +0x38
+struct CPositionHolder {                       // +0x38
     unsigned char _pad00[0x10];
     long m_mode;                            // +0x10 (event +0x48)
     unsigned char _pad14[0x40 - 0x14];
     float GetPitch(CSoundEventManager* manager);   // 0x00C34410
     float GetGain(CSoundEventManager* manager);    // 0x00C34440
-    bool Matches(long a, long b);           // 0x00C34530
+    bool SetPosition(float first, float second);           // 0x00C34530
     float GetDistance();                    // 0x00C345F0
     SEventRecord GetRecord() const;         // 0x00C34600 (hidden result)
 };
@@ -97,7 +98,7 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     unsigned char _pad0c[0x14 - 0x0c];
     long m_priority;                        // +0x14
     CSampleRef m_sample;                    // +0x18
-    CSoundParams m_params;                  // +0x38
+    CPositionHolder m_params;                  // +0x38
     CVirtualPlayer m_virtualPlayer;          // +0x78
     CPhysicalPlayer* m_pPhysicalPlayer;      // +0xA0
     CSoundChannel* m_pChannel;              // +0xA4
@@ -107,23 +108,14 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     bool m_listening;                       // +0xB0
     unsigned char _padb1[3];
     void CheckState(long expected);         // 0x00C20720
-    void MarkIfMatches(long a, long b);
+    void SetPositionParameters(float first, float second);
 };
 
-// Same-TU body of CheckState 0x00C20720 (retail compiles it above its callers): a switch on the state word whose
-// cases are all empty. VC7.1 tracks the register use of callees compiled earlier in the TU, so the callers keep `this`
-// in ecx across the call. (VC7.1 folds the empty switch to `ret 4` where retail keeps its jump table; only the
-// function named on line 1 is graded from this file.)
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
-void CSoundEvent::MarkIfMatches(long a, long b)
+void CSoundEvent::SetPositionParameters(float first, float second)
 {
     CheckState(-1);
-    if (m_params.Matches(a, b))
+    if (m_params.SetPosition(first, second))
         m_dirty |= 6;
 }

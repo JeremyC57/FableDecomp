@@ -1,5 +1,6 @@
 // CSoundEvent::IsAudible(CSoundEventManager* manager) -- true when the event's current level (from its active player or its own record) is muted-flagged or below full gain, else 0
 // Leaf: ?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20C10, 60 bytes (`ret 4`). Descriptive names (no PDB or RTTI covers libpk): the
 //   manifest's "InputEvent_ValidateForContext" is propagated. Class: the 0xB4-byte sound event of the libpk audio library (vtable 0x012B3674,
 //   state word +0xAC; chunk 433 names it CSoundEvent and its owner, passed to every method, CSoundEventManager).
@@ -10,7 +11,7 @@
 //   0x00C21620 / 0x00C21330 use placeholder names for the same class (CPanelItem, CStateMachineObject, ...).
 // Callers: 0x00C112A0, 0x00C11CDA (chunk 431 CPanel::UpdateItems, "IsHandled"), 0x00C11FB0 (CPanel::OnKey), and the
 //   vtable thunk 0x00C20FE0 (vtable 0x012B3674 slot 3).
-// Callees: GetLevel @ 0x00C20BE0 (thiscall: manager, &level), the constant 1.0f @ 0x0122DED8.
+// Callees: GetPlaybackPosition @ 0x00C20BE0 (thiscall: manager, &level), the constant 1.0f @ 0x0122DED8.
 // Shape: no CheckState call; the 8-byte level is a frame local (`sub esp,8 ; lea eax,[esp]`), the mute word is tested
 //   as an integer first, then `fcomp ; test ah,5 ; jnp` for gain < 1.0f.
 // agentNF57 (q10493): returns bool, as the landed callers (0x00C11230 / 0x00C11CB0 / 0x00C11F50 all test al and bind the _N
@@ -19,7 +20,7 @@
 struct CSoundEventManager;
 struct CSoundEvent;
 
-struct SEventLevel {                        // the 8-byte level record at +4
+struct SSamplePlaybackPosition {                        // the 8-byte level record at +4
     float m_gain;                           // +0
     long m_muted;                           // +4
 };
@@ -60,19 +61,19 @@ struct CSoundEventManager {
 
 struct CSoundPlayer {                       // polymorphic player: the embedded virtual one (+0x78) or the physical one (+0xA0)
     virtual void v00(); virtual void v01();
-    virtual void ReadLevel(CSoundEventManager* manager, SEventLevel* level);   // slot 2 (+8)
+    virtual void ReadLevel(CSoundEventManager* manager, SSamplePlaybackPosition* level);   // slot 2 (+8)
     virtual void v03();
     virtual void Update();                  // slot 4 (+0x10)
 };
 
 struct CVirtualPlayer : CSoundPlayer {      // embedded at +0x78
     unsigned char _body[0x28 - 4];
-    void Start(long sample, SEventLevel* level, float pitch);   // 0x00C351B0
+    void Start(long sample, SSamplePlaybackPosition* level, float pitch);   // 0x00C351B0
 };
 
 struct CPhysicalPlayer : CSoundPlayer {
     void Detach(CSoundEventManager* manager);   // 0x00C27A60
-    void Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SEventLevel* level, float pitch, float gain);   // 0x00C271F0
+    void Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SSamplePlaybackPosition* level, float pitch, float gain);   // 0x00C271F0
 };
 
 struct CSoundChannel {
@@ -98,7 +99,7 @@ struct CSoundParams {                       // +0x38
 
 struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no RTTI)
     void* __vftable;                        // +0x00
-    SEventLevel m_level;                    // +0x04
+    SSamplePlaybackPosition m_level;                    // +0x04
     unsigned char _pad0c[0x14 - 0x0c];
     long m_priority;                        // +0x14
     CSampleRef m_sample;                    // +0x18
@@ -112,14 +113,14 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     bool m_listening;                       // +0xB0
     unsigned char _padb1[3];
     void CheckState(long expected);         // 0x00C20720
-    void GetLevel(CSoundEventManager* manager, SEventLevel* level);   // 0x00C20BE0
+    void GetPlaybackPosition(CSoundEventManager* manager, SSamplePlaybackPosition* level);   // 0x00C20BE0
     bool IsAudible(CSoundEventManager* manager);
 };
 #pragma auto_inline(on)
 
 bool CSoundEvent::IsAudible(CSoundEventManager* manager)
 {
-    SEventLevel level;
-    GetLevel(manager, &level);
+    SSamplePlaybackPosition level;
+    GetPlaybackPosition(manager, &level);
     return level.m_muted != 0 || level.m_gain < 1.0f;
 }

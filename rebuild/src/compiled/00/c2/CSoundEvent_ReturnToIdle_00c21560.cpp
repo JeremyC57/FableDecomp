@@ -1,5 +1,6 @@
 // CSoundEvent::ReturnToIdle(CSoundEventManager* owner) -- leave whatever active state the event is in (2..6) through that state's own exit transition, then check that the event ended in the idle state 1
 // Leaf: ?ReturnToIdle@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Vendor naming V2 (plan phase 1, one address, one name): 0x00C20720 ?CheckState@CSoundEvent@@QAEXJ@Z (was ?ChangeState@CSoundEvent@@QAEXJ@Z)
 // Naming (sweep1, 2026-10-25): libpk class set CSoundEventManager (vtable 0x012B2748) / CSoundEventSet (its +0x2C
 //   member) / CSoundEvent (0xB4 bytes, vtable 0x012B3674): the describer 0x00C21040 called by TraceEvents/
@@ -25,11 +26,11 @@ struct CSoundEvent {                             // 0xB4-byte state-machine even
     unsigned char  _pad00[0xac];
     unsigned short m_state;                     // +0xAC
     void  CheckState(long state);              // 0x00C20720
-    void* LeaveState2(CSoundEventManager* owner);      // 0x00C20920
-    void* LeaveState3(CSoundEventManager* owner);      // 0x00C209C0
-    void* LeaveState4(CSoundEventManager* owner);      // 0x00C208E0
-    void* LeaveState5(CSoundEventManager* owner);      // 0x00C20BB0
-    void* LeaveState6(CSoundEventManager* owner);      // 0x00C20B50
+    void  StopWaitingForData(CSoundEventManager* owner);      // 0x00C20920
+    struct CStreamBuffer* StopWaitingForPhysicalPlayer(CSoundEventManager* owner);      // 0x00C209C0
+    void  StopWaitingForMemory(CSoundEventManager* owner);      // 0x00C208E0
+    void  StopVirtual(CSoundEventManager* owner);      // 0x00C20BB0
+    struct CStreamBuffer* StopPhysical(CSoundEventManager* owner);      // 0x00C20B50
     void  ReturnToIdle(CSoundEventManager* owner);
 };
 
@@ -37,21 +38,17 @@ struct CSoundEvent {                             // 0xB4-byte state-machine even
 // Same-TU stand-in for the retail state helper 0x00C20720 (retail: a byte-indexed jump table over the state word
 // whose every case is empty; it touches only eax): compiled above the caller so VC7.1 knows it preserves ecx.
 extern long g_soundEventRequestedState;          // stand-in only (not a retail global)
-__declspec(noinline) void CSoundEvent::CheckState(long state)
-{
-    g_soundEventRequestedState = state;
-}
 #pragma auto_inline(on)
 
 void CSoundEvent::ReturnToIdle(CSoundEventManager* owner)
 {
     CheckState(-1);
     switch (m_state) {
-    case 2: LeaveState2(owner); break;
-    case 6: LeaveState6(owner); break;
-    case 5: LeaveState5(owner); break;
-    case 3: LeaveState3(owner); break;
-    case 4: LeaveState4(owner); break;
+    case 2: StopWaitingForData(owner); break;
+    case 6: StopPhysical(owner); break;
+    case 5: StopVirtual(owner); break;
+    case 3: StopWaitingForPhysicalPlayer(owner); break;
+    case 4: StopWaitingForMemory(owner); break;
     }
     CheckState(1);
 }

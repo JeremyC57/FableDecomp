@@ -1,5 +1,6 @@
 // CSoundEvent::PlayVirtual(CSoundEventManager* manager) -- state 1 -> 5: starts the event's virtual player with its sample, its level record and the parameter block's pitch for the manager
-// Leaf: PlayVirtual
+// Leaf: ?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20B00, 65 bytes (`ret 4`). Descriptive names (no PDB or RTTI covers libpk): the
 //   manifest's "Thiscall_WeaponDrawSetState" is propagated. Class: the 0xB4-byte sound event of the libpk audio library (vtable 0x012B3674,
 //   state word +0xAC; chunk 433 names it CSoundEvent and its owner, passed to every method, CSoundEventManager).
@@ -9,7 +10,7 @@
 //   embedded virtual player, +0xA0 the physical player, +0xA4 a channel. Chunk 431 and the landed 0x00C208E0 /
 //   0x00C21620 / 0x00C21330 use placeholder names for the same class (CPanelItem, CStateMachineObject, ...).
 // Callers: 0x00C21B7E, 0x00C21D22. Counterpart: StopVirtual 0x00C20BB0 (5 -> 1).
-// Callees: CheckState @ 0x00C20720 (1), CSampleRef::GetSample @ 0x00C25C60, CSoundParams::GetPitch @ 0x00C34410,
+// Callees: CheckState @ 0x00C20720 (1), CSampleRef::GetSample @ 0x00C25C60, CQuadHolder::GetPitch @ 0x00C34410,
 //   CVirtualPlayer::Start @ 0x00C351B0.
 // Shape: the sample is a named local (edi) fetched before the manager argument is even loaded.
 struct CSoundEventManager;
@@ -81,12 +82,12 @@ struct CSampleRef {                         // +0x18
     long GetSample();                       // 0x00C25C60 (first word)
 };
 
-struct CSoundParams {                       // +0x38
+struct CQuadHolder {                       // +0x38
     unsigned char _pad00[0x10];
     long m_mode;                            // +0x10 (event +0x48)
     unsigned char _pad14[0x40 - 0x14];
-    float GetPitch(CSoundEventManager* manager);   // 0x00C34410
-    float GetGain(CSoundEventManager* manager);    // 0x00C34440
+    float GetPitch(const CSoundEventManager* manager) const;   // 0x00C34410
+    float GetGain(const CSoundEventManager* manager) const;    // 0x00C34440
     bool Matches(long a, long b);           // 0x00C34530
     float GetDistance();                    // 0x00C345F0
     SEventRecord GetRecord() const;         // 0x00C34600 (hidden result)
@@ -98,7 +99,7 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     unsigned char _pad0c[0x14 - 0x0c];
     long m_priority;                        // +0x14
     CSampleRef m_sample;                    // +0x18
-    CSoundParams m_params;                  // +0x38
+    CQuadHolder m_params;                  // +0x38
     CVirtualPlayer m_virtualPlayer;          // +0x78
     CPhysicalPlayer* m_pPhysicalPlayer;      // +0xA0
     CSoundChannel* m_pChannel;              // +0xA4
@@ -111,16 +112,7 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     void PlayVirtual(CSoundEventManager* manager);
 };
 
-// Same-TU body of CheckState 0x00C20720 (retail compiles it above its callers): a switch on the state word whose
-// cases are all empty. VC7.1 tracks the register use of callees compiled earlier in the TU, so the callers keep `this`
-// in ecx across the call. (VC7.1 folds the empty switch to `ret 4` where retail keeps its jump table; only the
-// function named on line 1 is graded from this file.)
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
 void CSoundEvent::PlayVirtual(CSoundEventManager* manager)
 {

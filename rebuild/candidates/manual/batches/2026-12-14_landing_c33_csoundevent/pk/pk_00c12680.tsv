@@ -1,0 +1,6 @@
+# leaf ?CountPlayingEvents@CSoundEventManager@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?IsPlaying@CSoundEvent@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumEvents@CSoundEventManager@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L374
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CountPlayingEvents@CSoundEventManager@@QAEJXZ

@@ -1,86 +1,298 @@
-// Behaviour test for 00c21330: src/00c21330.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
-// and arguments are observable. CSoundEvent::GetRecordFlag(long unused)
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CSoundEvent::GetRecordFlag(long unused) -- false when the object's long at +0x48 (getter 0x00C20EE0) is zero, else byte +0xC of the 16-byte record copied out of the member at +0x38 (getter 0x00C34600)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C21330, length 42 bytes.
-// Identity: renamed (sweep1, 2026-10-25) from CPlayer::IsFirstPersonTargeting (the catalog label was doubtful: Ego_r.pdb
-//   ?IsFirstPersonTargeting@CPlayer@@QBE_NXZ takes no argument while this body ends in `ret 4`). It is slot 8 of the
-//   CSoundEvent vtable 0x012B3674 (0x012B3694 -> 0x00C21330), whose class is the libpk sound event (FINDINGS chunk 434,
-//   agent434 NOTES: "a CSoundEvent query: parameter-block mode +0x48, then the record flag byte from GetRecord
-//   0x00C34600"); the method name is descriptive. Callees: 0x00C20EE0 = `push -1 ; call CheckState 0x00C20720 ;
-//   mov eax,[ecx+48h] ; ret` (manifest "CCombatActionBase::GetAnimationTransitionInTime" propagated); 0x00C34600 copies
-//   the four dwords of the parameter block's record into its hidden result (manifest "GFToScreen" propagated).
-// Callees: the +0x48 getter @ 0x00C20EE0, the record getter @ 0x00C34600 (`__fastcall`, hidden result).
-// Shape: the record is a 16-byte local returned by value through the hidden pointer (`lea eax,[esp]
-// ; push eax`), its byte +0xC is the result; the early `xor al,al` exit. Retail keeps `this` in ecx across the
-// 0x00C20EE0 call: both that getter and its callee 0x00C20720 are compiled in the same TU above the caller and never
-// touch ecx (VC7.1 callee register-usage knowledge), so their bodies are written out here.
-struct SEventRecord {                            // 16 bytes, copied whole by the getter
-    long          m_a;
-    long          m_b;
-    long          m_c;
-    bool          m_flag;                          // +0x0c (the result)
-    unsigned char _pad[3];
-    SEventRecord() { }
-};
-struct CSoundParams {
-    SEventRecord GetRecord() const;              // 0x00C34600
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+#define FABLE_RETAIL_STATE_OWNER_PASS33
+#define FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+#define FABLE_RETAIL_EVENT_RETRY_QUEUE_PASS33
+#define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
+#define FABLE_RETAIL_LIBPK_SOUND_RANGES_PASS33
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_LIBPK_TRACKED_POSITION_PASS33
+#define FABLE_RETAIL_SOUND_EVENT_INITIALISE_PASS33
+#define FABLE_RETAIL_EVENT_RESUME_PASS33
+#define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#include "libpk/CSoundEventGroup.h"
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_EVENT_PARAMS_CALLBACK_PASS32
+#include "libpk/CSoundEventManager.h"
+// The fixture supplies aligned retail-sized event and manager images. These rows
+// use direct member calls and never dispatch through the two images' own vptrs.
+union EventImage { unsigned long align; unsigned char bytes[sizeof(CSoundEvent)]; };
+union ManagerImage { unsigned long align; unsigned char bytes[sizeof(CSoundEventManager)]; };
+class Probe : public LHA::CEventParamsCallback {
+public:
+    void GetParams(unsigned int id, float* gain, float* pitch, LHA::CVector* pos, float* pan);
 };
 
-struct CSoundEvent {
-    unsigned char        _pad00[0x38];
-    CSoundParams m_params;                 // +0x38
-    unsigned char        _pad39[0x48 - 0x39];
-    long                 m_mode;                // +0x48
-    unsigned char        _pad4c[0xac - 0x4c];
-    unsigned short       m_state;                  // +0xac
-    long GetMode() const;                       // 0x00C20EE0
-    void CheckState(long state) const;             // 0x00C20720
-    bool GetRecordFlag(long unused) const;
+static float oldGain, oldPitch, oldPan, dx;
+static unsigned int expectedId, flags, mode, mutation, observed, errors, checks, setterOrder, setters;
+static CSoundEvent* current;
+static void check(bool ok) { ++checks; if (!ok) ++errors; }
+static void logSetter(unsigned int n) { setterOrder = setterOrder * 5 + n; ++setters; }
+void Probe::GetParams(unsigned int id, float* gain, float* pitch, LHA::CVector* pos, float* pan) {
+    ++observed;
+    check(expectedId == id);
+    check((gain != 0) == ((flags & 1) != 0));
+    check((pitch != 0) == ((flags & 2) != 0));
+    check((pos != 0) == (mode != 0 && (flags & 4) != 0));
+    check((pan != 0) == (mode == 0 && (flags & 4) != 0));
+    if (gain) { check(*gain == oldGain); if (mutation & 1) *gain += 2; }
+    if (pitch) { check(*pitch == oldPitch); if (mutation & 2) *pitch -= 3; }
+    if (pos) {
+        check(pos->X == dx && pos->Y == dx + 1 && pos->Z == dx + 2);
+        if (mutation & 4) { pos->X += 3; pos->Y -= 4; pos->Z += 5; }
+        if (mutation & 8) current->PositionHolder.Value.Relative = !current->PositionHolder.Value.Relative;
+    }
+    if (pan) { check(*pan == oldPan); if (mutation & 4) *pan += 4; }
+}
+inline CSoundPosition CQuadHolder::GetValue() const { return Value; }
+inline void CSoundEvent::SetUserGain(float val) { logSetter(1); PositionHolder.m_userGain = val; }
+inline void CSoundEvent::SetUserPitch(float val) { logSetter(2); PositionHolder.m_userPitch = val; }
+inline void CSoundEvent::Set3DPosition(const CSoundPosition& pos) { logSetter(3); PositionHolder.Value = pos; }
+inline void CSoundEvent::Set2DPosition(float val) { logSetter(4); PositionHolder.m_pan = val; }
+static int tracking() {
+    Probe callback;
+    EventImage eventImage;
+    ManagerImage managerImage;
+    CSoundEvent* event = reinterpret_cast<CSoundEvent*>(eventImage.bytes);
+    CSoundEventManager* manager = reinterpret_cast<CSoundEventManager*>(managerImage.bytes);
+    current = event;
+    // Exercise every setter fixture on a separate reset image before checking the callback paths.
+    memset(&eventImage, 0, sizeof(eventImage));
+    CSoundPosition pos = event->PositionHolder.GetValue();
+    event->SetUserGain(2);
+    event->SetUserPitch(3);
+    event->Set3DPosition(pos);
+    event->Set2DPosition(-1);
+    if (setters != 4 || setterOrder != 194 || event->PositionHolder.m_pan != -1) return 2;
+    int cases = 0;
+    for (unsigned int sample = 0; sample < 4096; ++sample) {
+        memset(&eventImage, 0xa5, sizeof(eventImage));
+        memset(&managerImage, 0x5a, sizeof(managerImage));
+        expectedId = 0xf0000000u + sample;
+        flags = (sample & 7) | ((sample & 0x100) ? 0x8000 : 0);
+        mode = (sample & 8) ? (sample & 0x400 ? 0xffffffff : 1) : 0;
+        mutation = (sample >> 4) & 15;
+        bool haveCallback = (sample & 0x200) != 0;
+        bool initialRelative = (sample & 0x800) != 0;
+        observed = setterOrder = setters = 0;
+        event->TrackFlags = (unsigned short)flags;
+        event->Sample.Key3 = (long)expectedId;
+        event->State = (unsigned short)(sample % 10);
+        event->PositionHolder.m_mode = mode;
+        event->PositionHolder.m_userGain = oldGain = sample * 0.5f;
+        event->PositionHolder.m_userPitch = oldPitch = 15.0f - sample * 0.25f;
+        event->PositionHolder.m_pan = oldPan = sample * 0.125f - 40;
+        dx = 0.25f * sample;
+        event->PositionHolder.Value.Position.X = dx;
+        event->PositionHolder.Value.Position.Y = dx + 1;
+        event->PositionHolder.Value.Position.Z = dx + 2;
+        event->PositionHolder.Value.Relative = initialRelative;
+        manager->EventParamsCallback = haveCallback ? &callback : 0;
+        event->UpdateTrackedParameters(manager);
+        bool active = flags != 0 && haveCallback;
+        bool g = active && (flags & mutation & 1);
+        bool p = active && (flags & mutation & 2);
+        bool pos = active && mode && (flags & 4);
+        bool pan = active && !mode && (flags & mutation & 4);
+        unsigned int order = 0;
+        if (g) order = 1;
+        if (p) order = order * 5 + 2;
+        if (pos) order = order * 5 + 3;
+        if (pan) order = order * 5 + 4;
+        check(observed == (unsigned int)active);
+        check(order == setterOrder);
+        check(setters == (unsigned int)(g + p + pos + pan));
+        check(event->PositionHolder.m_userGain == oldGain + (g ? 2 : 0));
+        check(event->PositionHolder.m_userPitch == oldPitch - (p ? 3 : 0));
+        check(event->PositionHolder.m_pan == oldPan + (pan ? 4 : 0));
+        bool change = pos && (mutation & 4);
+        CSoundPosition actual = event->PositionHolder.GetValue();
+        check(actual.Position.X == dx + (change ? 3 : 0));
+        check(actual.Position.Y == dx + 1 - (change ? 4 : 0));
+        check(actual.Position.Z == dx + 2 + (change ? 5 : 0));
+        check(actual.Relative == (pos && (mutation & 8) ? !initialRelative : initialRelative));
+        ++cases;
+    }
+    if (errors) { printf("failed %u/%u\n", errors, checks); return 1; }
+    printf("Tracking %d cases, %u checks\n", cases, checks);
+    return 0;
+}
+static int states() {
+    EventImage image, before;
+    CSoundEvent* event = reinterpret_cast<CSoundEvent*>(image.bytes);
+    const long expectedStates[] = { -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 65535, -2147483647L, 2147483647L };
+    unsigned int cases = 0;
+    for (unsigned long state = 0; state <= 65535; ++state) {
+        memset(&image, (unsigned char)(state * 37u + 11u), sizeof(image));
+        event->State = (unsigned short)state;
+        before = image;
+        for (unsigned int j = 0; j < sizeof(expectedStates) / sizeof(*expectedStates); ++j) {
+            event->CheckState(expectedStates[j]);
+            if (memcmp(&image, &before, sizeof(image))) return 1;
+            ++cases;
+        }
+    }
+    printf("%u cases, all state words and complete images checked\n", cases);
+    return 0;
+}
+
+// Controllers for calls outside the 26 production members.
+// No controller supplies a production member from owners.cpp.
+static unsigned int actions;
+static void action(unsigned int n) { actions = 16 * actions + n; }
+inline long* CSoundEvent::GetIndexSlot() { return &Index; }
+inline void CSoundEvent::ResetLevel(CSoundEventManager*) { action(1); }
+inline void CSoundEvent::SetUserGain(CSoundEventManager*, float) { action(1); }
+inline void CSoundEvent::SetPlaybackParameter(CSoundEventManager*, float) { action(1); }
+inline float CSoundEvent::GetGain(CSoundEventManager*,long*) { action(1); return 0; }
+inline long CSoundEvent::GetPlaybackKind(CSoundEventManager*) { action(1); return 0; }
+inline bool CSoundEvent::QueryAudible(CSoundEventManager*) { action(1); return false; }
+inline CSampleRef::~CSampleRef() { action(1); }
+inline void CSampleRef::Release() { action(2); }
+inline void CSoundEvent::Play(CSoundEventManager*) { action(3); }
+inline void CSoundEvent::StopWaitingForData(CSoundEventManager*) { action(4); }
+inline void CSoundEvent::SetPositionParameters(float x,float y) { check(x==2 && y==3); action(5); }
+inline float CQuadHolder::GetGain(const CSoundEventManager*) const { return m_userGain; }
+inline float CQuadHolder::GetPitch(const CSoundEventManager*) const { return m_userPitch; }
+inline float CQuadHolder::GetPan() const { return m_pan; }
+inline void CSoundEventSet::ReturnEvent(CSoundEvent* e) { check(e==current); action(6); }
+inline void CSoundEventGroup::RemoveEvent(CSoundEventManager*,CSoundEvent* e) { check(e==current); action(7); }
+inline void CSoundEvent::ReturnToIdle(CSoundEventManager*) { State=1; action(8); }
+inline void CSoundEvent::WaitForPhysicalPlayer(CSoundEventManager*,CStreamBuffer* c) { check(!c); action(9); }
+inline CStreamBuffer* CSoundEvent::StopPhysical(CSoundEventManager*) { action(10); return 0; }
+inline void CSoundEvent::WaitForMemory(CSoundEventManager*) { action(11); }
+inline CStreamBuffer* CSoundEvent::StopWaitingForPhysicalPlayer(CSoundEventManager*) { action(12); return 0; }
+inline void CSoundEvent::PlayPhysical(CSoundEventManager*,CStreamBuffer* c,CPhysicalPlayer* p) { check(!c && !p); action(13); }
+inline void CSoundEvent::SetPriority(CSoundEventManager*,long priority) { check(priority==1); action(14); }
+inline void CSoundEvent::PlayVirtual(CSoundEventManager*) { action(15); }
+template<class T> static void requireMember(T p) { check(p!=0); }
+struct ListProbe {
+    virtual void unused0() { abort(); }
+    virtual void unused1() { abort(); }
+    virtual void unused2() { abort(); }
+    virtual void unused3() { abort(); }
+    virtual void unused4() { abort(); }
+    virtual void unused5() { abort(); }
+    virtual void unused6() { abort(); }
+    virtual void unused7() { abort(); }
+    virtual void Remove(CSoundEvent* e) { check(e==current); action(id); }
+    int id;
 };
-
-// Same-TU bodies of the two callees (retail's TU): 0x00C20720 switches on the word at +0xAC with every case
-// returning at once; 0x00C20EE0 calls it with -1 and returns the long at +0x48. Neither touches ecx.
-__declspec(noinline) void CSoundEvent::CheckState(long state) const
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
+static void attach(void* slot, int id) {
+    ListProbe* probe=new(slot) ListProbe;
+    probe->id=id;
 }
-__declspec(noinline) long CSoundEvent::GetMode() const
-{
-    CheckState(-1);
-    return m_mode;
+static int siblings() {
+    unsigned int base=checks;
+    EventImage image;
+    ManagerImage manager;
+    CSoundEvent* e=current=reinterpret_cast<CSoundEvent*>(image.bytes);
+    CSoundEventManager* m=reinterpret_cast<CSoundEventManager*>(manager.bytes);
+    memset(&image,0,sizeof(image));
+    memset(&manager,0,sizeof(manager));
+    requireMember(&CQuadHolder::GetPitch);
+    requireMember(&CQuadHolder::GetPan);
+    requireMember(&CSoundEvent::PlayVirtual);
+    requireMember(&CSoundEvent::Play);
+    requireMember(&CSoundEvent::StopWaitingForData);
+    requireMember(&CSoundEvent::StopPhysical);
+    requireMember(&CSoundEvent::WaitForMemory);
+    requireMember(&CSoundEvent::WaitForPhysicalPlayer);
+    requireMember(&CSoundEvent::StopWaitingForPhysicalPlayer);
+    requireMember(&CSoundEvent::PlayPhysical);
+    requireMember(&CSoundEvent::ReturnToIdle);
+    requireMember(&CSoundEvent::SetPriority);
+    requireMember(&CSoundEventSet::ReturnEvent);
+    requireMember(&CSoundEventGroup::RemoveEvent);
+    requireMember(&CSampleRef::Release);
+    requireMember(&CQuadHolder::GetGain);
+    void (CSoundEvent::*params)(float,float)=&CSoundEvent::SetPositionParameters;
+    requireMember(params);
+    // Make the six controlled slots visible to the production vftable.
+    actions=0;
+    e->CSoundEvent::ResetLevel(m);
+    e->CSoundEvent::SetPlaybackParameter(m,1);
+    e->CSoundEvent::SetUserGain(m,1);
+    e->CSoundEvent::GetGain(m,0);
+    e->CSoundEvent::GetPlaybackKind(m);
+    e->CSoundEvent::QueryAudible(m);
+    check(actions==0x111111);
+    EventImage detached;
+    memset(&detached,0,sizeof(detached));
+    reinterpret_cast<CSoundEvent*>(detached.bytes)->Sample.~CSampleRef();
+    check(actions==0x1111111);
+    check(e->CSoundEvent::GetIndexSlot()==&e->Index);
+    CSoundEventStats stats={0};
+    unsigned long player[20]={0};
+    e->PhysicalPlayer=reinterpret_cast<CPhysicalPlayer*>(player);
+    for (int state=0;state<=7;++state) {
+        e->State=(unsigned short)state;
+        check(e->IsWaiting()==(state>=2 && state<=4));
+        check(e->IsWaitingOrPlayingPhysical()==((state>=2 && state<=4) || state==6));
+        check(e->IsPlayingPhysical()==(state==6));
+        check(e->IsPlayingVirtual()==(state==5));
+        check(e->IsVirtualPlayback()==(state==5));
+        CEventPlayer* expected=state==6 ? static_cast<CEventPlayer*>(e->PhysicalPlayer) : 0;
+        if (state>=3 && state<=5) expected=&e->VirtualPlayer;
+        check(e->GetActivePlayer()==expected);
+        e->CountInto(&stats);
+        check(stats.WaitingForData==(state>=2) && stats.WaitingForPlayer==(state>=3) &&
+              stats.WaitingForMemory==(state>=4) && stats.Physical==(state>=6) &&
+              stats.Virtual==(state>=5) && stats.Total==0);
+    }
+    e->State=1;
+    e->Playback.Fraction=0.25f; e->Playback.LoopsRemaining=5;
+    SSamplePlaybackPosition pos;
+    e->GetPlaybackPosition(m,&pos);
+    check(pos.Fraction==0.25f && pos.LoopsRemaining==5);
+    e->CSoundEvent::ResetPlaybackState(m);
+    check(e->Playback.Fraction==1 && e->Playback.LoopsRemaining==0);
+    e->Playback=pos;
+    actions=0; e->RestartPlayback(m);
+    check(actions==14 && e->Playback.Fraction==1 && e->Playback.LoopsRemaining==0);
+    e->Update(m,1);
+    check(!e->Dirty);
+    e->PositionHolder.m_userGain=-1;
+    check(!e->HasPositiveGain(m));
+    e->PositionHolder.m_userGain=1;
+    check(e->HasPositiveGain(m)==1);
+    CSoundPosition record=e->PositionHolder.GetValue();
+    record.Relative=true;
+    for (int modeIndex=0;modeIndex<2;++modeIndex) {
+        e->PositionHolder.m_mode=modeIndex;
+        check(e->GetMode()==modeIndex);
+        e->CSoundEvent::Set3DPosition(m,record);
+        check(e->CSoundEvent::GetPositionFlag(m)==(modeIndex!=0));
+        e->CSoundEvent::ApplyPan(m,2.0f+modeIndex);
+        check(e->PositionHolder.m_pan==2.0f);
+        actions=0;
+        e->CSoundEvent::SetPositionParameters(m,2,3);
+        check(actions==(modeIndex ? 5u : 0u));
+    }
+    actions=0; e->State=2; e->ResumeAfterData(m); check(actions==0x43);
+    actions=0; e->State=6; e->YieldPhysicalPlayer(m); check(actions==0xa9);
+    actions=0; e->Restart(m); check(actions==0xab);
+    actions=0; e->State=3; e->Restart(m); check(actions==0xcb);
+    actions=0; e->AssignPhysicalPlayer(m,0); check(actions==0xcd);
+    attach(&m->m_events.ListeningEvents,3);
+    attach(&m->m_events.m_view198,4);
+    attach(&m->m_events.m_viewD8,5);
+    actions=0; e->Active=true; e->StopListening(m); check(!e->Active && actions==3);
+    unsigned long group[4]={0};
+    e->Group=reinterpret_cast<CSoundEventGroup*>(group);
+    actions=0; e->State=5; e->Active=true; e->Index=5; e->Pending=8;
+    e->Stop(m);
+    check(actions==0x8734526 && !e->State && e->Index==-1 && !e->Pending);
+    actions=0; e->~CSoundEvent(); check(actions==1);
+    printf("Event siblings %u checks, %u errors\n",checks-base,errors);
+    return errors!=0;
 }
-
-bool CSoundEvent::GetRecordFlag(long unused) const
-{
-    if (!GetMode())
-        return false;
-    SEventRecord record = m_params.GetRecord();
-    return record.m_flag;
-}
-
-// ---- stubs and driver ----
-static int g_records = 0; static const CSoundParams* g_holder = 0; static bool g_flag = false;
-SEventRecord CSoundParams::GetRecord() const
-{
-    ++g_records; g_holder = this;
-    SEventRecord r; r.m_a = 1; r.m_b = 2; r.m_c = 3; r.m_flag = g_flag; return r;
-}
-int main()
-{
-    static CSoundEvent player; memset(&player, 0, sizeof(player));
-    CHECK((char*)&player.m_state - (char*)&player == 0xac && (char*)&player.m_mode - (char*)&player == 0x48);
-    player.m_state = 3;
-    CHECK(!player.GetRecordFlag(0) && g_records == 0);        // +0x48 zero: early false
-    player.m_mode = 5; g_flag = true;
-    CHECK(player.GetRecordFlag(7) && g_records == 1 && g_holder == &player.m_params);
-    CHECK((const unsigned char*)g_holder - (const unsigned char*)&player == 0x38);
-    g_flag = false; player.m_state = 9;                                 // a state outside the switch changes nothing
-    CHECK(!player.GetRecordFlag(0) && g_records == 2);
-    if (fails == 0) printf("00c21330_TEST PASS\n");
-    return fails;
+int main() {
+    if (states() || tracking() || siblings()) return 1;
+    puts("00c21330_TEST PASS");
+    return 0;
 }

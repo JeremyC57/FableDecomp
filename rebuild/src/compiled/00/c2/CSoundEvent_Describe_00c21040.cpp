@@ -1,5 +1,6 @@
 // CSoundEvent::Describe(CSoundEventManager* manager) -- the trace description of one sound event: "EventId(<id>), Priority=<p>, State='<state>', offset(..), loops(..), " + behaviour emitter + 2D/3D position + base / user gain, returned by value
 // Leaf: ?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // The holder returns the shared event position. The describe routine prints its coordinates and head-relative flag.
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C21040, 684 bytes (body to the `ret 8` at 0x00C212D3; the 5-entry state jump table at
@@ -11,14 +12,14 @@
 //   6 "Playing using physical player", checked by hand against the table), "', offset(", "), loops(", "), ", " offset=1.0, ",
 //   "Emitter ID = " / "Not in behaviour, ", ", 3D(", "HEADRELATIVE:", ",", "2D(", ")", ", base gain(", "), user gain(".
 // Header: engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS adds the ctor/dtor/builder declarations, chunk 750 overlay).
-// Callees: CheckState 0x00C20720 (-1), GetLevel 0x00C20BE0 (manager, &level), GetMode 0x00C20EE0, CQuadHolder::GetRecord 0x00C34600
+// Callees: CheckState 0x00C20720 (-1), GetPlaybackPosition 0x00C20BE0 (manager, &level), GetMode 0x00C20EE0, CQuadHolder::GetRecord 0x00C34600
 //   (+0x38, hidden result), the libpk MFC-style CString: ctor(const char*) 0x00C0BFE0, copy ctor 0x00C0DAB0, dtor 0x00C0BA40 and the
 //   `__fastcall` builders operator<<(const char*) 0x00C0DEC0, (unsigned long) 0x00C0DF10, (long) 0x00C0DF00 (the bound spellings)
 //   and (double) 0x00C0DED0 (`fld qword [esp+4]`, `ret 8`; no spelling bound yet).
 // Layout: +0x0C event id, +0x14 priority, +0x24 behaviour emitter id, +0x38 the parameter block (its 2D pan +0x28 = event +0x60,
 //   base gain +0x2C, user gain +0x30: the landed setters 0x00C34580 / 0x00C34500 write those words), +0xAC state, +0xB0 in-behaviour
 //   flag. The level record (gain float, loop count long) and the 16-byte position record (x, y, z, head-relative flag) are the
-//   landed SEventLevel / CSoundPosition.
+//   landed SSamplePlaybackPosition / CSoundPosition.
 // Shape: each output line is one chained `<<` expression (VC evaluates the double arguments of the whole chain first, which
 //   is why retail stores two or three doubles before the first call); the first chain builds a CString temporary that copy-
 //   constructs the local; `return s;` copies into the hidden result (no NRVO in VC7.1).
@@ -27,7 +28,7 @@
 
 struct CSoundEventManager;
 
-struct SEventLevel {                         // the 8-byte level record (GetLevel's output)
+struct SSamplePlaybackPosition {                         // the 8-byte level record (GetPlaybackPosition's output)
     float m_gain;                            // +0
     long m_loops;                            // +4
 };
@@ -53,18 +54,12 @@ struct CSoundEvent {                         // 0xB4 bytes, vtable 0x012B3674 (n
     bool m_listening;                        // +0xB0 (in behaviour)
     unsigned char _padb1[3];
     void CheckState(long expected);          // 0x00C20720
-    void GetLevel(CSoundEventManager* manager, SEventLevel* level);   // 0x00C20BE0
+    void GetPlaybackPosition(CSoundEventManager* manager, SSamplePlaybackPosition* level);   // 0x00C20BE0
     long GetMode();                          // 0x00C20EE0
     CString Describe(CSoundEventManager* manager);
 };
 
-// Same-TU body of CheckState 0x00C20720 (the landed WaitForData stand-in); only Describe is graded from this file.
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
 CString CSoundEvent::Describe(CSoundEventManager* manager)
 {
@@ -77,8 +72,8 @@ CString CSoundEvent::Describe(CSoundEventManager* manager)
     case 5: s << "Playing using virtual player"; break;
     case 6: s << "Playing using physical player"; break;
     }
-    SEventLevel level;
-    GetLevel(manager, &level);
+    SSamplePlaybackPosition level;
+    GetPlaybackPosition(manager, &level);
     s << "', offset(" << level.m_gain * 100.0f << "), loops(" << level.m_loops << "), ";
     if (level.m_gain == 1.0f)
         s << " offset=1.0, ";

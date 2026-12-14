@@ -106899,7 +106899,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c21d50'
-        Module = '_gapscan'
+        Module = 'CSoundEvent'
         Source = '00/c2/gapscan_sub00c21d50_00c21d50.cpp'
         TestSource = '00/c2/gapscan_sub00c21d50_00c21d50_test.cpp'
         PassPattern = 'PASS_00c21d50'
@@ -184557,7 +184557,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c213b0'
-        Module = '_unattributed'
+        Module = 'CSoundEvent'
         Source = '00/c2/unattributed_ForwardIgnoringArgs00c213b0_00c213b0.cpp'
         TestSource = '00/c2/unattributed_ForwardIgnoringArgs00c213b0_00c213b0_test.cpp'
         PassPattern = '00c213b0_TEST PASS'
@@ -189064,7 +189064,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c21ba0'
-        Module = 'CScriptModuleBase'
+        Module = 'CSoundEvent'
         Source = '00/c2/CScriptModuleBase_CScriptModuleBasector_00c21ba0.cpp'
         TestSource = '00/c2/CScriptModuleBase_CScriptModuleBasector_00c21ba0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -199592,7 +199592,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c21a20'
-        Module = 'CThemeDisplay_00c21a20'
+        Module = 'CSoundEvent'
         Source = '00/c2/CThemeDisplay00c21a20_ActivateThemeDensityDisplay_00c21a20.cpp'
         TestSource = '00/c2/CThemeDisplay00c21a20_ActivateThemeDensityDisplay_00c21a20_test.cpp'
         PassPattern = '00c21a20_TEST PASS'
@@ -210893,7 +210893,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c219f0'
-        Module = 'CInputEventProcessor_00c219f0'
+        Module = 'CSoundEvent'
         Source = '00/c2/CInputEventProcessor00c219f0_ProcessEvent_00c219f0.cpp'
         TestSource = '00/c2/CInputEventProcessor00c219f0_ProcessEvent_00c219f0_test.cpp'
         PassPattern = '00c219f0_TEST PASS'
@@ -358019,21 +358019,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c207a0'
-        Module = 'CUnprovenStateObject_00C20720'
+        Module = 'CSoundEvent'
         Source = '00/c2/CUnprovenStateObject00C20720_IsState500C207A0_00c207a0.cpp'
         TestSource = '00/c2/CUnprovenStateObject00C20720_IsState500C207A0_00c207a0_test.cpp'
         PassPattern = '00c207a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c20f20'
-        Module = 'CUnprovenStateObject_00C20720'
+        Module = 'CSoundEvent'
         Source = '00/c2/CUnprovenStateObject00C20720_IsState600C20F20_00c20f20.cpp'
         TestSource = '00/c2/CUnprovenStateObject00C20720_IsState600C20F20_00c20f20_test.cpp'
         PassPattern = '00c20f20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c20f40'
-        Module = 'CUnprovenStateObject_00C20720'
+        Module = 'CSoundEvent'
         Source = '00/c2/CUnprovenStateObject00C20720_IsState500C20F40_00c20f40.cpp'
         TestSource = '00/c2/CUnprovenStateObject00C20720_IsState500C20F40_00c20f40_test.cpp'
         PassPattern = '00c20f40_TEST PASS'
@@ -413712,6 +413712,41 @@ $catalog = @(
         Source = '00/a6/CMemoryAllocatorVariableSize_RotateLeft_00a64680.cpp'
         TestSource = '00/a6/CMemoryAllocatorVariableSize_RotateLeft_00a64680_test.cpp'
         PassPattern = '00a64680_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c20720'
+        Module = 'CSoundEvent'
+        Source = '00/c2/CSoundEvent_CheckState_00c20720.cpp'
+        TestSource = '00/c2/CSoundEvent_CheckState_00c20720_test.cpp'
+        PassPattern = '00c20720_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c21010'
+        Module = 'CSoundEvent'
+        Source = '00/c2/CSoundEvent_ResetPlaybackState_00c21010.cpp'
+        TestSource = '00/c2/CSoundEvent_ResetPlaybackState_00c21010_test.cpp'
+        PassPattern = '00c21010_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c212f0'
+        Module = 'CSoundEvent'
+        Source = '00/c2/CSoundEvent_Set3DPosition_00c212f0.cpp'
+        TestSource = '00/c2/CSoundEvent_Set3DPosition_00c212f0_test.cpp'
+        PassPattern = '00c212f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c21310'
+        Module = 'CSoundEvent'
+        Source = '00/c2/CSoundEvent_SetPositionParameters_00c21310.cpp'
+        TestSource = '00/c2/CSoundEvent_SetPositionParameters_00c21310_test.cpp'
+        PassPattern = '00c21310_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c213c0'
+        Module = 'CSoundEvent'
+        Source = '00/c2/CSoundEvent_UpdateTrackedParameters_00c213c0.cpp'
+        TestSource = '00/c2/CSoundEvent_UpdateTrackedParameters_00c213c0_test.cpp'
+        PassPattern = '00c213c0_TEST PASS'
     }
 )
 

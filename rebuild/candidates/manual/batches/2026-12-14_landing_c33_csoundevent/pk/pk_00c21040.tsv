@@ -1,0 +1,5 @@
+# leaf ?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1300
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1301
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1302
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z

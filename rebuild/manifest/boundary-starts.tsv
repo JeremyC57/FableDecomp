@@ -531,3 +531,6 @@ address	module	name	length	evidence
 009322b0	_global	operator!=<CThingBuilding>	19	p31b (Account A, 2026-11-29): uncatalogued (UNLISTED_STARTS.tsv; 9 int3 after Update's ret 0x009322A6); FableWin ??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@PBVCBaseObject@@@Z in this TU after Update; no caller or address reference (retail keeps the COMDAT); not landed
 00c724f0	_global	FUN_00c724f0	18	p31c (Account A, 2026-11-29): uncatalogued (BOUNDS_FIX.tsv 0x00C72200 'next getter'); stdcall getter `*[esp+8] = [[esp+4]+30h] ; return 0 ; ret 8`; the last slot of the two audio-source tables at 0x012B8D14 / 0x012BEE8C (neighbour slots CAudioSource::Rewind, CCodaVoice::Reset); name not proven
 00a64680	CMemoryAllocatorVariableSize	RotateLeft	84	code 84 B ret 4, padding before and after; inside the manifest-gaps record after 0x00A64590; Ego_r RotateLeft instruction-identical (held5 ADDRESS_PROOF.tsv); option S thin row of 0x00A64EF0
+00c21010	CSoundEvent	ResetPlaybackState	43	new start (43 B): vftable 0x012B3674 slot 4; inside the range the manifest gives 0x00C20F60 CountInto
+00c212f0	CSoundEvent	Set3DPosition	22	new start (22 B): vftable slot 5; inside the range the manifest gives 0x00C21040 Describe
+00c21310	CSoundEvent	SetPositionParameters	27	new start (27 B): vftable slot 6; inside the range the manifest gives 0x00C21040 Describe

@@ -1,5 +1,6 @@
-// CSoundEvent::PlayPhysical(CSoundEventManager* manager, CSoundChannel* channel, CPhysicalPlayer* player) -- state 1 -> 6: takes the physical player and the channel, builds a play request from the parameter block (its record when the block has a mode, else its distance), starts the channel at twice the event's priority and plays the event on the physical player with the block's pitch and gain
-// Leaf: PlayPhysical
+// CSoundEvent::PlayPhysical(CSoundEventManager* manager, CStreamBuffer* channel, CPhysicalPlayer* player) -- state 1 -> 6: takes the physical player and the channel, builds a play request from the parameter block (its record when the block has a mode, else its distance), starts the channel at twice the event's priority and plays the event on the physical player with the block's pitch and gain
+// Leaf: ?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20A20, 218 bytes (`ret 0Ch`). Descriptive names (no PDB or RTTI covers libpk): the
 //   manifest's "CTCInventory_OnItemEquipped" is propagated. Class: the 0xB4-byte sound event of the libpk audio library (vtable 0x012B3674,
 //   state word +0xAC; chunk 433 names it CSoundEvent and its owner, passed to every method, CSoundEventManager).
@@ -11,7 +12,7 @@
 // Callers: 0x00C2176E, 0x00C21843, 0x00C219B8. Counterpart: StopPhysical 0x00C20B50 (6 -> 1).
 // Callees: CheckState @ 0x00C20720 (1), CSoundPosition::CSoundPosition @ 0x00C20390, the
 //   holder's GetValue @ 0x00C34600 / GetDistance @ 0x00C345F0 / GetGain @ 0x00C34440 / GetPitch @ 0x00C34410,
-//   CSoundChannel::Start @ 0x00C26410, the physical player's Play @ 0x00C271F0.
+//   CStreamBuffer::Start @ 0x00C26410, the physical player's Play @ 0x00C271F0.
 // Shape: the request is a frame struct with an inline constructor (mode 0 before the record's out-of-line
 //   constructor, the two trailing words after); the record comes back through a 16-byte hidden-result temporary and
 //   is copied in four dwords; right-to-left arguments make GetGain run before GetPitch.
@@ -24,6 +25,7 @@ struct SEventLevel {                        // the 8-byte level record at +4
 };
 
 #define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
 #include "libpk/CSoundPosition.h"
 
 struct SPlayDesc {                          // 0x28-byte physical play request built on the frame
@@ -69,9 +71,9 @@ struct CPhysicalPlayer : CSoundPlayer {
     void Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SEventLevel* level, float pitch, float gain);   // 0x00C271F0
 };
 
-struct CSoundChannel {
-    void Start(CSoundEventManager* manager, long priority);  // 0x00C26410
-    void Stop(CSoundEventManager* manager, long priority);   // 0x00C26480
+struct CStreamBuffer {
+    void AddUsers(struct CPanel* panel, long priority);  // 0x00C26410
+    void RemoveUsers(struct CPanel* panel, long priority);   // 0x00C26480
 };
 
 struct CSampleRef {                         // +0x18
@@ -83,10 +85,7 @@ struct CSoundParams {                       // +0x38
     CQuadHolder PositionHolder;
     long m_mode;                            // +0x10 (event +0x48)
     unsigned char _pad14[0x40 - 0x14];
-    float GetPitch(CSoundEventManager* manager);   // 0x00C34410
-    float GetGain(CSoundEventManager* manager);    // 0x00C34440
     bool Matches(long a, long b);           // 0x00C34530
-    float GetDistance();                    // 0x00C345F0
              // 0x00C34600 (hidden result)
 };
 
@@ -99,28 +98,19 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     CSoundParams m_params;                  // +0x38
     CVirtualPlayer m_virtualPlayer;          // +0x78
     CPhysicalPlayer* m_pPhysicalPlayer;      // +0xA0
-    CSoundChannel* m_pChannel;              // +0xA4
+    CStreamBuffer* m_pChannel;              // +0xA4
     unsigned long m_dirty;                  // +0xA8
     unsigned short m_state;                 // +0xAC
     unsigned char _padae[2];
     bool m_listening;                       // +0xB0
     unsigned char _padb1[3];
     void CheckState(long expected);         // 0x00C20720
-    void PlayPhysical(CSoundEventManager* manager, CSoundChannel* channel, CPhysicalPlayer* player);
+    void PlayPhysical(CSoundEventManager* manager, CStreamBuffer* channel, CPhysicalPlayer* player);
 };
 
-// Same-TU body of CheckState 0x00C20720 (retail compiles it above its callers): a switch on the state word whose
-// cases are all empty. VC7.1 tracks the register use of callees compiled earlier in the TU, so the callers keep `this`
-// in ecx across the call. (VC7.1 folds the empty switch to `ret 4` where retail keeps its jump table; only the
-// function named on line 1 is graded from this file.)
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
-void CSoundEvent::PlayPhysical(CSoundEventManager* manager, CSoundChannel* channel, CPhysicalPlayer* player)
+void CSoundEvent::PlayPhysical(CSoundEventManager* manager, CStreamBuffer* channel, CPhysicalPlayer* player)
 {
     CheckState(1);
     m_pChannel = channel;
@@ -130,8 +120,8 @@ void CSoundEvent::PlayPhysical(CSoundEventManager* manager, CSoundChannel* chann
     if (desc.m_mode)
         desc.m_record = m_params.PositionHolder.GetValue();
     else
-        desc.m_distance = m_params.GetDistance();
-    m_pChannel->Start(manager, m_priority * 2);
-    m_pPhysicalPlayer->Play(manager, &desc, this, &m_level, m_params.GetPitch(manager), m_params.GetGain(manager));
+        desc.m_distance = m_params.PositionHolder.GetPan();
+    m_pChannel->AddUsers((CPanel*)manager, m_priority * 2);
+    m_pPhysicalPlayer->Play(manager, &desc, this, &m_level, m_params.PositionHolder.GetPitch(manager), m_params.PositionHolder.GetGain(manager));
     m_state = 6;
 }

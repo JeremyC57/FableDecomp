@@ -1,0 +1,19 @@
+address	name	evidence
+00c20720	CSoundEvent::CheckState	c33 CSoundEvent unit (eventunit63) 2026-12-14: new row; leaf ?CheckState@CSoundEvent@@QAEXJ@Z; held5/units/eventunit63/NAMES.tsv
+00c207a0	CSoundEvent::IsPlayingVirtual	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?IsPlayingVirtual@CSoundEvent@@QAEJXZ; held5/units/eventunit63/NAMES.tsv
+00c20be0	CSoundEvent::GetPlaybackPosition	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z; held5/units/eventunit63/NAMES.tsv
+00c20c50	CSoundEvent::SetUserPitch	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?SetUserPitch@CSoundEvent@@QAEXM@Z; held5/units/eventunit63/NAMES.tsv
+00c20df0	CSoundEvent::RestartPlayback	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z; held5/units/eventunit63/NAMES.tsv
+00c20e80	CSoundEvent::SetPositionParameters	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?SetPositionParameters@CSoundEvent@@QAEXMM@Z; held5/units/eventunit63/NAMES.tsv
+00c20f20	CSoundEvent::IsPlayingPhysical	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?IsPlayingPhysical@CSoundEvent@@QAEJXZ; held5/units/eventunit63/NAMES.tsv
+00c20f40	CSoundEvent::IsVirtualPlayback	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?IsVirtualPlayback@CSoundEvent@@QAEJXZ; held5/units/eventunit63/NAMES.tsv
+00c21010	CSoundEvent::ResetPlaybackState	c33 CSoundEvent unit (eventunit63) 2026-12-14: new row; leaf ?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z; held5/units/eventunit63/NAMES.tsv
+00c212f0	CSoundEvent::Set3DPosition	c33 CSoundEvent unit (eventunit63) 2026-12-14: new row; leaf ?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z; held5/units/eventunit63/NAMES.tsv
+00c21310	CSoundEvent::SetPositionParameters	c33 CSoundEvent unit (eventunit63) 2026-12-14: new row; leaf ?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z; held5/units/eventunit63/NAMES.tsv
+00c21330	CSoundEvent::GetPositionFlag	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z; held5/units/eventunit63/NAMES.tsv
+00c213c0	CSoundEvent::UpdateTrackedParameters	c33 CSoundEvent unit (eventunit63) 2026-12-14: new row; leaf ?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z; held5/units/eventunit63/NAMES.tsv
+00c219f0	CSoundEvent::RetryAfterMemory	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z; held5/units/eventunit63/NAMES.tsv
+00c21a20	CSoundEvent::ResumeAfterData	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z; held5/units/eventunit63/NAMES.tsv
+00c21ba0	CSoundEvent::CSoundEvent	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ??0CSoundEvent@@QAE@XZ; held5/units/eventunit63/NAMES.tsv
+00c213b0	CSoundEvent::GetPlaybackKind	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?GetPlaybackKind@CSoundEvent@@UAEJPAUCSoundEventManager@@@Z; held5/units/eventunit63/NAMES.tsv
+00c21d50	CSoundEvent::GetIndexSlot	c33 CSoundEvent unit (eventunit63) 2026-12-14: rename; leaf ?GetIndexSlot@CSoundEvent@@UAEPAJXZ; held5/units/eventunit63/NAMES.tsv

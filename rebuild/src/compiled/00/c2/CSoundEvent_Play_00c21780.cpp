@@ -1,5 +1,6 @@
 // CSoundEvent::Play(CSoundEventManager* manager) -- start an idle (state 1) event: by its sample's load status stop it (0) or wait for data (2); else play from a cached stream buffer, or allocate pool memory and a new stream buffer, load or start streaming the sample, then play physically / wait for a physical player, wait for memory, or give up and stop
 // Leaf: ?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C21780, 622 bytes, thiscall `ret 4`, EH-framed (state 0 only around `new CStreamBuffer`).
 // Identity: the libpk sound event (vtable 0x012B3674; no RTTI / PDB, descriptive family names). Bound spelling
@@ -95,13 +96,7 @@ struct CSoundEvent {                             // 0xB4 bytes, vtable 0x012B367
     void Play(CSoundEventManager* manager);
 };
 
-// Same-TU body of CheckState 0x00C20720 (the landed WaitForData stand-in); only Play is graded from this file.
-#pragma auto_inline(off)
-__declspec(noinline) void CSoundEvent::CheckState(long expected)
-{
-    switch (m_state) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: break; }
-}
-#pragma auto_inline(on)
+// CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.
 
 void CSoundEvent::Play(CSoundEventManager* manager)
 {

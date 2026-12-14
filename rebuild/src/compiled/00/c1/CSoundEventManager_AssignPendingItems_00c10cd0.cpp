@@ -8,7 +8,7 @@
 //   manifest's "NUISystem_CSpellContainerList_PopulateSpells" is propagated. Callers 0x00C1137C, 0x00C11FD0, 0x00C128FA;
 //   the event set at +0x2c is the one of OnKey 0x00C11F00 / UpdateItems 0x00C11CB0.
 // Callees: the typed lists' GetNext (virtual slot 12, +0x30), CSoundEventSet::GetFreeSlot @ 0x00C21E50 (forwards to
-//   the set's +0x1f8 object, virtual slot 1), CSoundEvent::Assign @ 0x00C21750, CSoundEvent::Place @ 0x00C219F0.
+//   the set's +0x1f8 object, virtual slot 1), CSoundEvent::AssignPhysicalPlayer @ 0x00C21750, CSoundEvent::RetryAfterMemory @ 0x00C219F0.
 // Shape: the first loop is rotated (entry in esi, list in edi, set in ebp pushed only around it); the second keeps the
 //   entry in eax and jumps back to one shared `test eax,eax`: a plain `while (placed)`, `for (;;)` or `for` with a
 //   `return` all rotate it; the top-tested form needs the `__forceinline` early-return condition helper IsEntry.
@@ -16,8 +16,8 @@
 struct CSoundEventManager;
 
 struct CSoundEvent {                               // 0xB4 bytes (vtable 0x012B3674)
-    void Assign(CSoundEventManager* manager, void* slot);     // 0x00C21750 (events waiting for a physical player)
-    long Place(CSoundEventManager* manager);                  // 0x00C219F0 (events waiting for memory)
+    void AssignPhysicalPlayer(CSoundEventManager* manager, struct CPhysicalPlayer* player);     // 0x00C21750 (events waiting for a physical player)
+    long RetryAfterMemory(CSoundEventManager* manager);                  // 0x00C219F0 (events waiting for memory)
 };
 
 struct CSoundEventList {                           // typed event list over an implementation object (+0x164 waiting
@@ -58,12 +58,12 @@ void CSoundEventManager::AssignPendingItems()
         void* slot = m_eventSet.GetFreeSlot();
         if (!slot)
             break;
-        pending->Assign(this, slot);
+        pending->AssignPhysicalPlayer(this, (CPhysicalPlayer*)slot);
         pending = m_pending.GetNext();
     }
     CSoundEvent* placed = m_placed.GetNext();
     while (IsEntry(placed)) {
-        if (placed->Place(this) < 0)
+        if (placed->RetryAfterMemory(this) < 0)
             break;
         placed = m_placed.GetNext();
     }

@@ -1,4 +1,6 @@
 // CEditControlCentre_00c11950::UpdateAllThemeElements(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, every element the registry member at +0x2c yields for the key (@ 0x00C21EE0) is updated with `this` (@ 0x00C21A20) until the registry yields null
+// Leaf: ?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z
+// 2026-12-14: the callee at 0x00C21A20 is bound under its CSoundEvent name (ResumeAfterData). This row's own class and method names are still placeholders (naming pass).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C11950, oracle length 127 bytes. Built under /EHsc.
 // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push ebx ; push esi ; push edi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+10h] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ebx,[key] ; lea edi,[esi+2Ch] ; push ebx ; mov ecx,edi ; mov dword ptr [esp+20h],0 ; call CRegistry::FindNext ; test eax,eax ; je done ; loop: push esi ; mov ecx,eax ; call CElement::Update ; push ebx ; mov ecx,edi ; call CRegistry::FindNext ; test eax,eax ; jne loop ; done: lea ecx,[esp+0Ch] ; mov dword ptr [esp+1Ch],-1 ; call ~PKCProtectionInstance ; ...
@@ -9,13 +11,13 @@ extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
 
 struct CEditControlCentre_00c11950;
-struct CElement_00c11950 {
-    void Update(CEditControlCentre_00c11950* centre);   // 0x00C21A20
+struct CSoundEvent {
+    void ResumeAfterData(struct CSoundEventManager* manager);   // 0x00C21A20
 };
 
 struct CRegistry_00c11950 {
     long m_a;
-    CElement_00c11950* FindNext(void* key);   // 0x00C21EE0
+    CSoundEvent* FindNext(void* key);   // 0x00C21EE0
 };
 
 struct CEditControlCentre_00c11950 {
@@ -27,9 +29,9 @@ struct CEditControlCentre_00c11950 {
 void CEditControlCentre_00c11950::UpdateAllThemeElements(void* key)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    CElement_00c11950* element = m_registry.FindNext(key);
+    CSoundEvent* element = m_registry.FindNext(key);
     while (element) {
-        element->Update(this);
+        element->ResumeAfterData((CSoundEventManager*)this);
         element = m_registry.FindNext(key);
     }
 }
