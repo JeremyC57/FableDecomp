@@ -1,0 +1,17 @@
+# leaf ??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VC2DLineF@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VC2DLineF@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAEPAU?$_List_node@VC2DLineF@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAEXPAU?$_List_node@VC2DLineF@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VC2DLineF@@@std@@U12@V?$allocator@U?$_List_node@VC2DLineF@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@VC2DLineF@@@std@@U12@V?$allocator@U?$_List_node@VC2DLineF@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VC2DLineF@@@std@@@1@PAU?$_List_node@VC2DLineF@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z
+EQ	EQ	005127a0	b	pickany	62	62	n	n	??1?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	36	-	n	n	?ReferenceOwner@?A0xc05e194a@@YAXPAX@Z
