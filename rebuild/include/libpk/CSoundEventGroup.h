@@ -21,7 +21,11 @@ struct SPlayDesc {
     float Minimum, Maximum;
     SPlayDesc() : Mode(0), Position(), Minimum(0.0f), Maximum(0.0f) {}
 };
+#ifdef FABLE_RETAIL_STATE_OWNER_PASS33
+struct CPhysicalPlayer : CEventPlayer {
+#else
 struct CPhysicalPlayer {
+#endif
     void Play(CSoundEventManager*,SPlayDesc*,CSoundEvent*,SSamplePlaybackPosition*,float,float);
 };
 #endif
@@ -32,6 +36,12 @@ struct CSoundChannel;
 #endif
 struct CSoundEventManager;
 class CSoundEventGroup;
+#ifdef FABLE_RETAIL_STATE_OWNER_PASS33
+struct CSoundEventStats {
+    long WaitingForPlayer, WaitingForData, WaitingForMemory;
+    long Physical, Virtual, Total;
+};
+#endif
 // Descriptive audio-library identities: original names absent from all three PDBs.
 // Native C20390 / C345B0: three coordinate words and a byte flag, sizeof16.
 // Only used by the proven virtual prefix; no new implementation is supplied.
@@ -66,6 +76,25 @@ public:
     void ResumeAfterData(CSoundEventManager*);
 #endif
     long GetMode();
+#ifdef FABLE_RETAIL_STATE_OWNER_PASS33
+    CEventPlayer* GetActivePlayer();
+    void GetPlaybackPosition(CSoundEventManager*,SSamplePlaybackPosition*);
+    void Update(CSoundEventManager*,unsigned long);
+    long IsWaitingOrPlayingPhysical();
+    void ReturnToIdle(CSoundEventManager*);
+    void Restart(CSoundEventManager*);
+    long IsWaiting();
+    void CountInto(CSoundEventStats*);
+    void YieldPhysicalPlayer(CSoundEventManager*);
+    void AssignPhysicalPlayer(CSoundEventManager*, CPhysicalPlayer*);
+    struct CStreamBuffer* StopPhysical(CSoundEventManager*);
+    long IsPlayingPhysical();
+    long IsVirtualPlayback();
+    void RestartPlayback(CSoundEventManager*);
+    void StopListening(CSoundEventManager*);
+    void SetPriority(CSoundEventManager*,long);
+    void SetPositionParameters(float,float);
+#endif
     void SetUserPitch(float pitch);
     void SetUserGain(float gain);
     void Set3DPosition(const CSoundPosition& position);
@@ -178,6 +207,9 @@ FABLE_STATIC_ASSERT_AT(104, offsetof(CSoundEvent, TrackFlags) == 0xAE);
 // Slots012B40A4..012B40C4 correspond exactly to the concrete event prefix.
 class CSoundEventGroup {
 public:
+#ifdef FABLE_RETAIL_STATE_OWNER_PASS33
+    void RemoveEvent(CSoundEventManager*, CSoundEvent*);
+#endif
 #ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
     void Initialise(CSoundEventManager*,long,CSoundEvent*);
     void AddMember(CSoundEvent*);

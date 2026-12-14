@@ -317,6 +317,9 @@ struct CSoundEventSet:public PKCTRList<CPooledResource> {
 #endif
 #endif
  CSoundEventList ListeningEvents;
+#ifdef FABLE_RETAIL_STATE_OWNER_PASS33
+ void ReturnEvent(CSoundEvent*);
+#endif
 #ifdef FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
  // NativeC1C50B/C1C513 count atmanager+228; poolaccessC13700+10.
  unsigned char Unrecovered1d0[0x28];

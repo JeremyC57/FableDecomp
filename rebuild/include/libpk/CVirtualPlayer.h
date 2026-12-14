@@ -12,7 +12,22 @@ struct SSamplePlaybackPosition {
 
 // The virtual player inside an event is selected in playback states 3, 4 and 5.
 // The corresponding physical player is selected in state 6. These names are descriptive.
+#ifdef FABLE_RETAIL_STATE_OWNER_PASS33
+// Descriptive common prefix of physical and virtual players from 00C20750.
+struct CEventPlayer {
+    virtual void SetPitch(float) = 0;
+    virtual void SetGain(CSoundEventManager*,float) = 0;
+    virtual void GetPosition(CSoundEventManager*,SSamplePlaybackPosition*) = 0;
+    virtual void Release() = 0;
+    virtual void Update() = 0;
+    virtual void Finish() = 0;
+    virtual void SetDistance(float) = 0;
+    virtual void SetRecord(CSoundPosition*) = 0;
+};
+struct CVirtualPlayer : CEventPlayer {
+#else
 struct CVirtualPlayer {
+#endif
 #ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
     void Start(struct CSample*, SSamplePlaybackPosition*, float);
 #endif
