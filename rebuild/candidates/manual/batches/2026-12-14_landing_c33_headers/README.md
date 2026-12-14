@@ -22,3 +22,8 @@ records). This lands it ahead of the rows, as pass 31 and pass 32 did (`batches/
 - `check_portable_spellings`: 0 bare `__forceinline` in the 317 files.
 - Rows reaching any changed header (transitive `#include`, macros ignored, a superset): 32,527. Their input is unchanged except the 39
   above; a full VC7.1 regrade of all of them is the owner's call (days of compile time on the Linux lane).
+- Spot check after landing (owner, 2026-12-14: "randomly choose a hundred of the other affected rows"): 100 rows drawn with
+  `random.seed(20261214)` from the 32,486 affected catalog rows outside the 39 and the held3 units (`evidence/spot100_sample.txt`), each
+  compiled against the pre-batch headers (4643ffbeaf's `rebuild/include` as overlay) and the landed ones: 100 / 100 grade the same
+  (17 MATCH, 83 RELOCATION_MATCH, test PASS, identical warning lines; `evidence/spot100_*.log`), and all 100 objects are equal in code
+  (objdump -dr, `?A0x` masked) and in every data section.
