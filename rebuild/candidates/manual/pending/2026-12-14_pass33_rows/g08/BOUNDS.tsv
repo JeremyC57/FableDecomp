@@ -1,0 +1,2 @@
+start	length	name	evidence
+00d767f0	2884	NScript::CQ_HangingTreeGoodScript::DoConversations	Codex pass 33 row (2026-12-14): real start of ?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ; extent 2884 B (STATUS true_extent); referenced function start (function_partition REFERENCED_QUEUE)
