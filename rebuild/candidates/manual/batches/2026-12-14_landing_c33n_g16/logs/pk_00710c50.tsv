@@ -1,0 +1,7 @@
+# leaf ??$__destroy_aux@PAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YIXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_G?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Destroy@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YAXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@Z

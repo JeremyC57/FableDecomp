@@ -1,0 +1,11 @@
+# leaf ??$__insertion_sort@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@VCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@0VCAnimSetItPriorityLessThan@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPriority@CAnimSet@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?__copy_backward@std@@YAPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@QBEABVCAnimSet@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??RCAnimSetItPriorityLessThan@@QBE_NABU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?copy_backward@std@@YAPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@1@PAU21@00@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?__unguarded_linear_insert@std@@YAXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@1@U21@VCAnimSetItPriorityLessThan@@@Z
+NOADDR	NOADDR	-	-	pickany	106	-	n	n	?__linear_insert@std@@YAXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@1@0U21@VCAnimSetItPriorityLessThan@@@Z

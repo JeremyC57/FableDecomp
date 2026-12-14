@@ -1,0 +1,4 @@
+# leaf ??0CTCSolidToThing@@QAE@AAVCThing@@@Z  source_a=yes  
+NEQ	NEQ	00686830	b	pickany	5	11	n	n	??1CTCBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCTCSolidToThing@@UAEPAXI@Z

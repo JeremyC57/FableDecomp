@@ -1,5 +1,4 @@
 // std::__insertion_sort(CAnimSetIterator* first, CAnimSetIterator* last, CAnimSetItPriorityLessThan comp) -- STLport insertion sort of a vector of list<CAnimSet> const iterators by the anim set's Priority, everything inlined: a lower priority shifts the run up one slot and goes first, anything else sinks with the unguarded linear insert
-// Leaf: __insertion_sort
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00711190, 153 bytes, `ret 4` (__fastcall: first in ecx, last in edx, the
 // comparator slot on the stack -- the SGI/STLport algorithm TUs are /Gr). No callees: __linear_insert, copy_backward /
 // __copy_backward (counted loop) and __unguarded_linear_insert are all inlined.
@@ -11,33 +10,25 @@
 // Shape: the count of copy_backward is `(i - first) >> 2` from the frame constant `-4 - first` (strength-reduced), the
 // moved-down copy indexes `[edi+eax-4]`; the unguarded loop re-reads the value's priority (`mov ebp,[ecx+54h]`) after
 // each store because the iterator store may alias. VC7.1 leaves the helpers out of line unless they are __forceinline.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/0070e2a0/respell/00711190 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Descriptive: STLport specialization from native caller 007114c0.
+// Leaf: ??$__insertion_sort@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@VCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@0VCAnimSetItPriorityLessThan@@@Z
+// Flags: /O2 /Oy /W3
 #include "fable_compiler.h"
-class CAnimSet { public:                                 // retail layout (12-byte vectors)
-    unsigned char _before[0x4c];                  // UpdateMode, Anims, InternalAlphas, ... AnimDelay
-    long Priority;                                // +0x4C
-    unsigned char _after[0x0c];                   // Type, the flag bits, ...
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CANIMSETITPRIORITYLESSTHAN
+#define FABLE_RETAIL_CANIMSET_SORT_PRIORITY_PASS33
+#include "engine/CAnimSetItPriorityLessThan.h"
+typedef std::list<CAnimSet>::const_iterator AnimIterator;
+inline bool CAnimSetItPriorityLessThan::operator()(const AnimIterator& a,const AnimIterator& b) const {
+    return (*a).GetPriority()<(*b).GetPriority();
+}
+namespace std {
 
-struct SAnimSetNode {                             // list<CAnimSet> node
-    SAnimSetNode* _M_next;                        // +0x00
-    SAnimSetNode* _M_prev;                        // +0x04
-    CAnimSet      _M_data;                        // +0x08
-};
-
-struct CAnimSetIterator {                         // list<CAnimSet>::const_iterator
-    SAnimSetNode* _M_node;
-    const CAnimSet& operator*() const { return _M_node->_M_data; }
-};
-
-class CAnimSetItPriorityLessThan { public:               // empty functor, passed in a 4-byte slot
-    bool operator()(const CAnimSetIterator& a, const CAnimSetIterator& b) const { return (*a).Priority < (*b).Priority; }
-};
-
-struct random_access_iterator_tag {
-    random_access_iterator_tag() { }
-};
-
-FABLE_FORCEINLINE CAnimSetIterator* __copy_backward(CAnimSetIterator* first, CAnimSetIterator* last, CAnimSetIterator* result,
+FABLE_FORCEINLINE AnimIterator* __copy_backward(AnimIterator* first, AnimIterator* last, AnimIterator* result,
                                                 const random_access_iterator_tag&, int*)
 {
     for (int n = last - first; n > 0; --n)
@@ -45,14 +36,14 @@ FABLE_FORCEINLINE CAnimSetIterator* __copy_backward(CAnimSetIterator* first, CAn
     return result;
 }
 
-FABLE_FORCEINLINE CAnimSetIterator* copy_backward(CAnimSetIterator* first, CAnimSetIterator* last, CAnimSetIterator* result)
+FABLE_FORCEINLINE AnimIterator* copy_backward(AnimIterator* first, AnimIterator* last, AnimIterator* result)
 {
     return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
 }
 
-FABLE_FORCEINLINE void __unguarded_linear_insert(CAnimSetIterator* last, CAnimSetIterator val, CAnimSetItPriorityLessThan comp)
+FABLE_FORCEINLINE void __unguarded_linear_insert(AnimIterator* last, AnimIterator val, CAnimSetItPriorityLessThan comp)
 {
-    CAnimSetIterator* next = last;
+    AnimIterator* next = last;
     --next;
     while (comp(val, *next)) {
         *last = *next;
@@ -62,7 +53,7 @@ FABLE_FORCEINLINE void __unguarded_linear_insert(CAnimSetIterator* last, CAnimSe
     *last = val;
 }
 
-FABLE_FORCEINLINE void __linear_insert(CAnimSetIterator* first, CAnimSetIterator* last, CAnimSetIterator val, CAnimSetItPriorityLessThan comp)
+FABLE_FORCEINLINE void __linear_insert(AnimIterator* first, AnimIterator* last, AnimIterator val, CAnimSetItPriorityLessThan comp)
 {
     if (comp(val, *first)) {
         copy_backward(first, last, last + 1);
@@ -72,10 +63,13 @@ FABLE_FORCEINLINE void __linear_insert(CAnimSetIterator* first, CAnimSetIterator
         __unguarded_linear_insert(last, val, comp);
 }
 
-void __fastcall __insertion_sort(CAnimSetIterator* first, CAnimSetIterator* last, CAnimSetItPriorityLessThan comp)
+
+template<class I,class C> void __fastcall __insertion_sort(I first, I last, C comp)
 {
     if (first == last)
         return;
-    for (CAnimSetIterator* i = first + 1; i != last; ++i)
+    for (I i = first + 1; i != last; ++i)
         __linear_insert(first, i, *i, comp);
+}
+template void __fastcall __insertion_sort(AnimIterator*,AnimIterator*,CAnimSetItPriorityLessThan);
 }

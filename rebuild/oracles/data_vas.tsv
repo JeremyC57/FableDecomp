@@ -5050,7 +5050,7 @@ va	section	kind	evidence
 0x013BC3A0	.data	bound	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3af106f4@@3VCCharString@@A (witness 01223c60)
 0x013BC3A4	.data	bound	?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xaa8aeb7d@@3JB (witness 0096eb40)
 0x013BC3A8	.data	bound	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x42531127@@3VCCharString@@A (witness 01223c90)
-0x013BC3AC	.data	bound	?POINT_CALL_FRIEND_DISTANCE@@3MB (witness 009866c0)
+0x013BC3AC	.data	bound	_POINT_CALL_FRIEND_DISTANCE (witness 009866c0)
 0x013BC3B0	.data	bound	?constants@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4PAUCPixelShaderConstantVector@@A (witness 00989bf0)
 0x013BC430	.data	bound	?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA (witness 00989bf0)
 0x013BC440	.data	bound	?NoneStr@CShaderStats@?A0x12593912@@2VCCharString@@B (witness 0098dd10)

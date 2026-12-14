@@ -24242,7 +24242,6 @@ __imp___strupr	0144002c	00c0c910
 ??$__copy@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	0071f430	00721150
 ??$__uninitialized_copy@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PBV1@0PAV1@ABU__false_type@0@@Z	0071ea10	00721150
 ?_M_allocate_and_copy@CDefPointerVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IPBV2@0@Z	0071f2e0	00721150
-?Bar@BlendSub@@QAEXPAVC3DAnimationStateAlpha@@@Z	00a3d380	00a3c310
 ?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z	00a42980	00a42ac0
 ??$__destroy_aux@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@0ABU__false_type@0@@Z	00af0d80	00af10e0
 ??1SUpdateParameters@NParticleEngine@@QAE@XZ	006e2500	00af10e0
@@ -32345,7 +32344,6 @@ _sc_fDefaultLongReverbInputDelay	012bf138	00c78150
 ?top@CScreenStack@NUISystem@@QAEAAPAVCComponent@2@XZ	0059b039	0059a238
 ??_7CActionParamState@NUISystem@@6B@	012366ec	005cd074
 ??_7?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@6B@	0125bab0	00685f80
-?LowerBound@CNameCRCToIndexMap@@QBEPAUSNameIndex@@ABK@Z	009b21f0	009ad410
 ??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z	0099ae50	009e95f0
 ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	005198b0	00501450
 ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	0048d400	00501450
@@ -39908,7 +39906,6 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z	008546c0	00629a50
 ?GreetedThingReactingToBefore@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	0095f7d0	009845d0
 ?SetGreetedThingReactingTo@CAIStateGroup_OpinionReactionRoot@@AAEXXZ	0095f830	009845d0
-?POINT_CALL_FRIEND_DISTANCE@@3MB	013bc3ac	009866c0
 ??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00dc3df0	00dc3d70
 ??4CCategory@NInventory@@QAEAAV01@ABV01@@Z	006255b0	00621c80
 ??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z	00843470	0062a9c0
@@ -42152,3 +42149,5 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27d80	00c2c670
 ??_7CAmbientVolumeVisitor@@6B@	012b7bb4	00c44d80
 ?GetLevel@CAmbientCube@@QBEMXZ	00c45940	00c61f60
+_POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
+?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z	00a3d380	00a3c310

@@ -1,0 +1,9 @@
+00738d70	005ed300	??4?$CIntelligentPointer@$$CBVCThing@@@@QAEAAV0@ABV0@@Z
+00738d70	00737d50	??$__copy@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+0076e4d0	007700d0	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@V1@@2@ABU32@ABU__false_type@2@I_N@Z
+00770e50	00686830	??1CTCBase@@UAE@XZ
+009e97b0	0099a300	??1CAFile@@UAE@XZ
+00a84690	00a82620	??$fill@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V12@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABV10@@Z
+00a84690	00a826d0	??$__uninitialized_fill_n@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z
+00a84690	00a831d0	??$__uninitialized_copy@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@00ABU__false_type@0@@Z
+00a84690	00a83230	??$__copy_backward_ptrs@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@00ABU__false_type@0@@Z

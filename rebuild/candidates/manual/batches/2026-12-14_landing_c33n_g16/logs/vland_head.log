@@ -1,0 +1,101 @@
+addr       parity           behav  name
+006ac390   WARN SHARED_HEADER_AVAILABLE CExpressionDef (engine/CExpressionDef.h)
+006ac390   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006ac390   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006ac390   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006ac390   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ac390   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006ac390   LEAF_MISMATCH(?IsExpressionAvailable@CThingPlayerCreature@@QAE_NABVCCharSt) PASS   IsExpressionAvailable
+006e7b80   RELOCATION_MATCH PASS   ~CScriptGameResourceObjectMovieBase
+00700780   RELOCATION_MATCH PASS   AttachOpinionSource
+00701c90   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00701c90   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00701c90   LEAF_MISMATCH(?GetDef_00701c90@CDefinitionManager@@QAE_NABVCCharString@@AA) PASS   GetDef_00701c90
+0070fa30   LEAF_MISMATCH(?UninitCopy_0070fa30@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllo) PASS   UninitCopy_0070fa30
+00710310   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+00710310   WARN SHARED_HEADER_AVAILABLE CAnimSetItPriorityLessThan (engine/CAnimSetItPriorityLessThan.h)
+00710310   LEAF_MISMATCH(?merge@@YIPAUCAnimSetIterator@@PAU1@0000VCAnimSetItPriorityL) PASS   merge
+00710c50   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00710c50   LEAF_MISMATCH(?Destroy_00710c50@@YIXPAUCCountedPointer@@0J@Z) PASS   Destroy_00710c50
+00711190   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+00711190   WARN SHARED_HEADER_AVAILABLE CAnimSetItPriorityLessThan (engine/CAnimSetItPriorityLessThan.h)
+00711190   LEAF_MISMATCH(?__insertion_sort@@YIXPAUCAnimSetIterator@@0VCAnimSetItPrior) PASS   __insertion_sort
+00737750   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00737750   RELOCATION_MATCH PASS   __uninitialized_copy<CIntelligentPointer<CThing const> *, CIntelligentPointer<CThing const> *>
+00737d50   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00737d50   RELOCATION_MATCH PASS   __copy<CIntelligentPointer<CThing const> *, CIntelligentPointer<CThing const> *, int>
+00738d70   LEAF_MISMATCH(?erase@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$all) PASS   erase
+007398b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007398b0   RELOCATION_MATCH PASS   push_back
+00751fc0   RELOCATION_MATCH PASS   IsWithinYZHeadRange
+0075f2b0   WARN STANDIN_LEAF ??1?$CCountedPointer@VCUnprovenPointee_0075f2b0@@@@QAE@XZ (catalog CCountedPointer<CCardinalSpline>::Release; names another function)
+0075f2b0   RELOCATION_MATCH PASS   Release
+0076e4d0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveWeaponTrail (engine/CEnginePrimitiveWeaponTrail.h)
+0076e4d0   WARN SHARED_HEADER_AVAILABLE CTCWeaponTrail (engine/CTCWeaponTrail.h)
+0076e4d0   RELOCATION_MATCH PASS   GetLastWeaponTrailPoints
+0076f8e0   MATCH            PASS   __uninitialized_copy
+00770670   RELOCATION_MATCH PASS   __destroy_aux
+00770950   LEAF_MISMATCH(??1CRetailVector_SBufferEntry12@@QAE@XZ) PASS   ~CRetailVector_SBufferEntry12
+00770e50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00770e50   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00770e50   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00770e50   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+00770e50   RELOCATION_MATCH PASS   CTCSolidToThing
+007badd0   MATCH            PASS   GetDeedType
+007bb660   RELOCATION_MATCH PASS   GetAllThings
+007c7c40   RELOCATION_MATCH PASS   FrameUpdate
+007dcf90   WARN SHARED_HEADER_AVAILABLE CTCCreatureFlyOnSpline (engine/CTCCreatureFlyOnSpline.h)
+007dcf90   RELOCATION_MATCH PASS   CTCCreatureFlyOnSpline
+009866c0   RELOCATION_MATCH PASS   PointUpdate
+0099b510   RELOCATION_MATCH PASS   ~CWideString
+0099efb0   RELOCATION_MATCH PASS   operator=
+009ad410   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009ad410   RELOCATION_MATCH PASS   GetDefGlobalIndexFromName
+009e97b0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009e97b0   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+009e97b0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009e97b0   WARN SHARED_HEADER_AVAILABLE CMemoryFile (engine/CMemoryFile.h)
+009e97b0   RELOCATION_MATCH PASS   CMemoryFile
+00a01b10   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+00a01b10   RELOCATION_MATCH PASS   CBaseIntelligentPointer
+00a01b50   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+00a01b50   RELOCATION_MATCH PASS   GetPItem
+00a05840   LEAF_MISMATCH(?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ) PASS   RestoreCaptureBlock
+00a102b0   RELOCATION_MATCH PASS   WordWrap_CanBreakLineAt
+00a15890   RELOCATION_MATCH PASS   OutputWorld
+00a3c310   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+00a3c310   WARN RELOC_NAME: ?Bar@BlendSub@@QAEXPAVC3DAnimationStateAlpha@@@Z -> 00a3d380 labelled 'std::vector::push_back'
+00a3c310   RELOCATION_MATCH PASS   AddCombinationBlend
+00a7d170   LEAF_MISMATCH(?Copy_SElement12_00a7d170@@YIPAUSElement12@@PAU1@00USRandomA) PASS   Copy_SElement12_00a7d170
+00a84690   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a84690   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a84690   WARN STANDIN_LEAF ?_M_fill_insert@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@IABV32@@Z (catalog std::vector<std::list<C2DLineF, std::allocator<C2DLineF>>, std::allocator<std::list<C2DLineF, std::allocator<C2DLineF>>>>::_M_fill_insert; names another function)
+00a84690   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 26
+  006e7b80 RELOCATION_MATCH CScriptGameResourceObjectMovieBase::??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+  00700780 RELOCATION_MATCH COpinionReactionManager::?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z
+  00737750 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABU__false_type@0@@Z
+  00737d50 RELOCATION_MATCH std::??$__copy@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  007398b0 RELOCATION_MATCH std::vector::?push_back@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+  00751fc0 RELOCATION_MATCH CTCLook::?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z
+  0075f2b0 RELOCATION_MATCH CCountedPointer<CCardinalSpline>::??1?$CCountedPointer@VCUnprovenPointee_0075f2b0@@@@QAE@XZ
+  0076e4d0 RELOCATION_MATCH CTCWeaponTrail::?GetLastWeaponTrailPoints@CTCWeaponTrail@@ABE_NAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@3@@Z
+  0076f8e0 MATCH std::?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord14@FableCopy_0076f8e0@@@FableCopy_0076f8e0@@PBU23@0PAU23@ABU__false_type@@@Z
+  00770670 RELOCATION_MATCH std::?__destroy_aux@std@@YIXPAU?$CRetailVector@K@FableDestroy_00770670@@0ABU__false_type@@@Z
+  00770e50 RELOCATION_MATCH CTCSolidToThing::??0CTCSolidToThing@@QAE@AAVCThing@@@Z
+  007badd0 MATCH CTCTrespasser::?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z
+  007bb660 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z
+  007c7c40 RELOCATION_MATCH CTCTurncoat::?FrameUpdate@CTCTurncoat@@UAEXXZ
+  007dcf90 RELOCATION_MATCH CTCCreatureFlyOnSpline::??0CTCCreatureFlyOnSpline@@QAE@AAVCThing@@@Z
+  009866c0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?PointUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  0099b510 RELOCATION_MATCH CWideString::??1CWideString@@QAE@XZ
+  0099efb0 RELOCATION_MATCH CCharString::??4CCharString@@QAEABV0@ABV0@@Z
+  009ad410 RELOCATION_MATCH CDefinitionManager::?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+  009e97b0 RELOCATION_MATCH CMemoryFile::??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+  00a01b10 RELOCATION_MATCH CBaseIntelligentPointer::??0CBaseIntelligentPointer@@QAE@XZ
+  00a01b50 RELOCATION_MATCH CBaseIntelligentPointer::?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  00a102b0 RELOCATION_MATCH _global::?WordWrap_CanBreakLineAt@@YI_NPBG0@Z
+  00a15890 RELOCATION_MATCH CNavigatorManager::?OutputWorld@CNavigatorManager@@QAEXABVC2DVector@@E@Z
+  00a3c310 RELOCATION_MATCH C3DAnimationBlendState::?AddCombinationBlend@C3DAnimationBlendState@@QAEXABVC3DAnimationStateAlpha@@@Z
+  00a84690 RELOCATION_MATCH std::vector<std::list<C2DLineF>>::?_M_fill_insert@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@IABV32@@Z

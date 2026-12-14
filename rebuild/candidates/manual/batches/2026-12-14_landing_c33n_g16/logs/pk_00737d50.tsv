@@ -1,0 +1,4 @@
+# leaf ??$__copy@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QAEXPBVCThing@@@Z
+EQ	EQ	005ed300	b	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThing@@@@QAEAAV0@ABV0@@Z

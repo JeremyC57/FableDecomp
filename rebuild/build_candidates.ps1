@@ -29060,7 +29060,7 @@ $catalog = @(
         Module = 'CRenderStateManager'
         Source = '00/a0/CRenderStateManager_RestoreCaptureBlock_00a05840.cpp'
         TestSource = '00/a0/CRenderStateManager_RestoreCaptureBlock_00a05840_test.cpp'
-        PassPattern = 'FABLETLC_RESTORE_CAPTURE_BLOCK_BEHAVIOR PASS'
+        PassPattern = '00a05840_TEST PASS'
     }
     [pscustomobject]@{
         Address = '009e1d00'
@@ -85094,7 +85094,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075f2b0'
-        Module = 'CCountedPointer<CCardinalSpline>'
+        Module = 'CCountedPointer<class_CCardinalSpline>'
         Source = '00/75/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0075f2b0.cpp'
         TestSource = '00/75/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0075f2b0_test.cpp'
         PassPattern = 'PASS_0075f2b0'
@@ -170070,10 +170070,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a7d170'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a7/global_CopySElement1200a7d170_00a7d170.cpp'
         TestSource = '00/a7/global_CopySElement1200a7d170_00a7d170_test.cpp'
         PassPattern = '00a7d170_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00a7d290'
@@ -171543,10 +171544,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00770950'
-        Module = 'CRetailVector_SBufferEntry12'
+        Module = 'std::vector<class_std::vector<struct_std::pair<class_C3DVector,_class_C3DVector>,_class_std::allocator<struct_std::pair<class_C3DVector,_class_C3DVector>>>,_class_std::allocator<class_std::vector<struct_std::pair<class_C3DVector,_class_C3DVector>,_class_std::allocator<struct_std::pair<class_C3DVector,_class_C3DVector>>>>>'
         Source = '00/77/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00770950.cpp'
         TestSource = '00/77/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00770950_test.cpp'
         PassPattern = '00770950_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '007dc890'
@@ -179747,7 +179749,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070fa30'
-        Module = '_global'
+        Module = 'std'
         Source = '00/70/global_UninitCopy0070fa30_0070fa30.cpp'
         TestSource = '00/70/global_UninitCopy0070fa30_0070fa30_test.cpp'
         PassPattern = '0070fa30_TEST PASS'
@@ -179945,7 +179947,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00710c50'
-        Module = '_global'
+        Module = 'std'
         Source = '00/71/global_Destroy00710c50_00710c50.cpp'
         TestSource = '00/71/global_Destroy00710c50_00710c50_test.cpp'
         PassPattern = '00710c50_TEST PASS'
@@ -286596,6 +286598,7 @@ $catalog = @(
         Source = '00/76/std_uninitializedcopy_0076f8e0.cpp'
         TestSource = '00/76/std_uninitializedcopy_0076f8e0_test.cpp'
         PassPattern = '0076f8e0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '007705a0'
@@ -286611,6 +286614,7 @@ $catalog = @(
         Source = '00/77/std_destroyaux_00770670.cpp'
         TestSource = '00/77/std_destroyaux_00770670_test.cpp'
         PassPattern = '00770670_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00786da0'

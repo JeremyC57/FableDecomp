@@ -1,0 +1,5 @@
+# leaf ??$__uninitialized_copy@PAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@PAV1@@std@@YIPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@PAV1@00ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V1@@std@@YAXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@ABV1@@Z

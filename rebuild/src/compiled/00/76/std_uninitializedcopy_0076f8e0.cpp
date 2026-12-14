@@ -1,5 +1,4 @@
 // std::__uninitialized_copy(const SKeyedRecord18* first, const SKeyedRecord18* last, SKeyedRecord18* result, const __false_type&) -- 24-byte {key, two words + C3DVector} records: copy the key, then the record memberwise, return the end
-// Leaf: ?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord14@FableCopy_0076f8e0@@@FableCopy_0076f8e0@@PBU23@0PAU23@ABU__false_type@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076F8E0, length 75 bytes, `ret 8`.
 // Element: 24 bytes = a key dword +0 and a 20-byte record +4 (two dwords, then a C3DVector at +0xC) whose memberwise
@@ -15,33 +14,22 @@
 // Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
 // unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
 // is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __false_type { __false_type() { } };
-namespace FableCopy_0076f8e0 {
-#pragma pack(push, 1)
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/0078891d/respell/0076f8e0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__uninitialized_copy@PBU?$pair@VC3DVector@@V1@@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@V1@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+// Descriptive: one-source:caller. The frozen pair-vector copy constructor at 0076fb00 calls the typed 75-byte STLport copy.
+// Flags: /Gr /O2 /Oy
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
 #include "engine/C3DVector.h"
-#pragma pack(pop)
-struct SRecord14 {                                      // 20 bytes
-    long      m_word0;                                  // +0x00
-    long      m_word4;                                  // +0x04
-    C3DVector m_vector;                                 // +0x08
-    SRecord14(const SRecord14& other) : m_word0(other.m_word0), m_word4(other.m_word4), m_vector(other.m_vector) { }
-};
-template <class T1, class T2>
-struct pair {                                           // STLport pair: explicit memberwise copy constructor
-    T1 first;
-    T2 second;
-    pair(const pair& other) : first(other.first), second(other.second) { }
-};
-typedef pair<long, SRecord14> SKeyedRecord18;
-}
-namespace std {
-FableCopy_0076f8e0::SKeyedRecord18* __fastcall __uninitialized_copy(const FableCopy_0076f8e0::SKeyedRecord18* first, const FableCopy_0076f8e0::SKeyedRecord18* last,
-    FableCopy_0076f8e0::SKeyedRecord18* result, const __false_type&)
-{
-    FableCopy_0076f8e0::SKeyedRecord18* cur = result;
-    for (; first != last; ++first, ++cur)
-        new ((void*)cur) FableCopy_0076f8e0::SKeyedRecord18(*first);
-    return cur;
-}
-}
+#include "engine/CTCWeaponTrail.h"
+typedef std::vector<std::pair<C3DVector,C3DVector> > PointPairs;
+typedef std::pair<C3DVector,C3DVector> PointPair;
+typedef std::vector<PointPairs> Trails;
+template PointPair* FABLE_FASTCALL std::__uninitialized_copy(const PointPair*,const PointPair*,PointPair*,const std::__false_type&);

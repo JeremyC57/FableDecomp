@@ -12,18 +12,19 @@
 // first in ecx, last in edx, result + the two tag arguments on the stack (`ret 0Ch`). The
 // manifest label (`_Copy_impl<...>`) is propagated from Dinkumware; the body is SGI's.
 // One of 14 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a7d170 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__copy@PAVCNavigationPosition@@PAV1@H@std@@YIPAVCNavigationPosition@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Descriptive: the 12-byte element is CNavigationPosition from the ActionPoints erase call in Initialise.
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CNavigationPosition.h"
 
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SElement12* __fastcall Copy_SElement12_00a7d170(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
+namespace std {
+template CNavigationPosition* FABLE_FASTCALL __copy<CNavigationPosition*, CNavigationPosition*, int>(
+    CNavigationPosition*, CNavigationPosition*, CNavigationPosition*, const random_access_iterator_tag&, int*);
 }

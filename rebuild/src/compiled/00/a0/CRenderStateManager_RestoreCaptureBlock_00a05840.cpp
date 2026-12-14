@@ -1,23 +1,27 @@
-#include "fable_render_capture.h"
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a05840 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CRENDERSTATEMANAGER
+#include "engine/CRenderStateManager.h"
 
-void CRenderStateManagerCaptureView::RestoreCaptureBlock()
+// Ego_r 00B70300. State type 4 terminates a capture. A state already on
+// the update list still gets its desired value and mask restored.
+void CRenderStateManager::RestoreCaptureBlock()
 {
-    --captureCount2808;
-    CRenderStateEntry* entry =
-        captures0008[captureCount2808].entry00;
-    while (entry->captureType11 != 4)
-    {
-        entry->captureOffset08 -= captureOffset2814;
-        entry->capturedValue04 =
-            captures0008[captureCount2808].value04;
-        if (entry->queuedForRestore10 == 0)
-        {
-            entry->queuedForRestore10 = 1;
-            pendingRestores2008[pendingRestoreCount280C] = entry;
-            ++pendingRestoreCount280C;
+    --StateStackSize;
+    CStateInfo* state = StateStack[StateStackSize].State;
+    while (state->StateType != 4) {
+        state->BookmarkMask -= CurrentBookmarkMask;
+        state->DesiredState = StateStack[StateStackSize].Value;
+        if (!state->DirtyListFlag) {
+            state->DirtyListFlag = true;
+            StateUpdateList[StateUpdateListSize] = state;
+            ++StateUpdateListSize;
         }
-        --captureCount2808;
-        entry = captures0008[captureCount2808].entry00;
+        --StateStackSize;
+        state = StateStack[StateStackSize].State;
     }
-    captureOffset2814 >>= 1;
+    CurrentBookmarkMask >>= 1;
 }
