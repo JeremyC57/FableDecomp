@@ -1,0 +1,5 @@
+address	name	evidence
+00c20fd0	CSoundEvent::ResetLevel	CSoundEvent vftable 0x012B3674 slot 1, new row 2026-12-14 (Option S member of 0x00C213C0); leaf ?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z; descriptive (libpk has no PDB record)
+00c20fe0	CSoundEvent::QueryAudible	CSoundEvent vftable 0x012B3674 slot 11, new row 2026-12-14 (Option S member of 0x00C213C0); leaf ?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z; descriptive (libpk has no PDB record)
+00c20ff0	CSoundEvent::SetUserGain	CSoundEvent vftable 0x012B3674 slot 2, new row 2026-12-14 (Option S member of 0x00C213C0); leaf ?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z; descriptive (libpk has no PDB record)
+00c21000	CSoundEvent::SetPlaybackParameter	CSoundEvent vftable 0x012B3674 slot 3, new row 2026-12-14 (Option S member of 0x00C213C0); leaf ?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z; descriptive (libpk has no PDB record)
